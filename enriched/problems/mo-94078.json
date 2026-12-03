@@ -1,0 +1,36 @@
+{
+  "id": "mo-94078",
+  "title": "Generalizing the spectral radius of a unistochastic matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/94078",
+  "module": "OMAStatements.S_mo_94078",
+  "file": "statements/mo-94078.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-94078.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a square matrix $A$, and from it construct $B$ whose entries are the squared magnitudes of those in $A$. What can we say about the spectral radius of $B$? I know that for a unitary matrix $A$, $B$ is unistochastic so its spectral radius is 1, but I'm interested in the general case for arbitrary $A$.\n\nAlso, relatedly, for general $A$, what can be said of the column 1-norms of $B$? And what about the the column 1-norms of products of such $B$-type matrices?",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ),\n      (∀ j : Fin n, colOneNorm (sqMag A) j ≤ opNorm A ^ 2) ∧\n      (∀ i : Fin n, rowOneNorm (sqMag A) i ≤ opNorm A ^ 2) ∧\n      (A * Matrix.conjTranspose A = 1 →\n        (∀ j : Fin n, colOneNorm (sqMag A) j = 1) ∧\n        (∀ i : Fin n, rowOneNorm (sqMag A) i = 1)) ∧\n      opNorm (sqMag A) ≤ opNorm A ^ 2 ∧\n      (∀ μ : ℂ, (∃ v : Fin n → ℂ, v ≠ 0 ∧ (sqMag A).mulVec v = μ • v) →\n        ‖μ‖ ≤ opNorm A ^ 2 ∧\n        (∀ hn : 0 < n,\n          letI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩\n          ‖μ‖ ≤ Finset.univ.sup' Finset.univ_nonempty (colOneNorm (sqMag A)) ∧\n          ‖μ‖ ≤ Finset.univ.sup' Finset.univ_nonempty (rowOneNorm (sqMag A))))) ∧\n    (∀ (n : ℕ), 0 < n → ∀ c : ℝ, 0 ≤ c →\n      ∃ A : Matrix (Fin n) (Fin n) ℂ, opNorm A = c ∧\n        ∃ v : Fin n → ℂ, v ≠ 0 ∧ (sqMag A).mulVec v = ((c ^ 2 : ℝ) : ℂ) • v) ∧\n    (∃ A₁ : Matrix (Fin 2) (Fin 2) ℂ,\n      (∀ μ : ℂ, (∃ v : Fin 2 → ℂ, v ≠ 0 ∧ A₁.mulVec v = μ • v) → μ = 0) ∧\n      (∃ v : Fin 2 → ℂ, v ≠ 0 ∧ (sqMag A₁).mulVec v = (2 : ℂ) • v)) ∧\n    (∃ A₂ : Matrix (Fin 2) (Fin 2) ℂ,\n      (∃ v : Fin 2 → ℂ, v ≠ 0 ∧ A₂.mulVec v = (2 : ℂ) • v) ∧\n      (∀ μ : ℂ, (∃ v : Fin 2 → ℂ, v ≠ 0 ∧ (sqMag A₂).mulVec v = μ • v) → ‖μ‖ ≤ 2)) ∧\n    (∀ (n k : ℕ) (A : Fin k → Matrix (Fin n) (Fin n) ℂ) (j : Fin n),\n      let P := (List.ofFn fun r : Fin k => sqMag (A r)).prod\n      colOneNorm P j ≤ ∏ r : Fin k, opNorm (A r) ^ 2 ∧\n      (∀ hn : 0 < n,\n        letI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩\n        colOneNorm P j ≤ ∏ r : Fin k,\n          Finset.univ.sup' Finset.univ_nonempty (colOneNorm (sqMag (A r)))))",
+  "solution": {
+    "problem_id": "mo-94078",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-94078.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:33:52.966891+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:38Z"
+}

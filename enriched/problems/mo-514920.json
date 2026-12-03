@@ -1,0 +1,37 @@
+{
+  "id": "mo-514920",
+  "title": "When do two binary strings have the same characteristic polynomial?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/514920",
+  "module": "OMAStatements.S_mo_514920",
+  "file": "statements/mo-514920.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-514920.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a binary string $b=b_1\\cdots b_n$, let $H_b$ be the matrix with $b$ on the diagonal and $1$'s immediately above and below it:\n\n$$\nH_b=\n\\begin{pmatrix}\nb_1&1&&&\\\\\n1&b_2&1&&\\\\\n&1&b_3&\\ddots&\\\\\n&&\\ddots&\\ddots&1\\\\\n&&&1&b_n\n\\end{pmatrix}.\n$$\n\nLet $a_n$ be the number of distinct characteristic polynomials of $H_b$ as $b$ ranges over $\\{0,1\\}^n$.\n\nComputing the first fifteen terms gives\n\n$$\n2,3,6,10,20,36,72,134,270,526,1052,2072,4154,8231,16504,\\ldots\n$$\n\nReversing $b$ clearly preserves the characteristic polynomial. For $n\\leq7$, this is the only way two distinct strings can have the same characteristic polynomial.\n\nThe first exception occurs at $n=8$. The strings\n\n$$\n00011011,\\qquad 00100111\n$$\n\nare not reverses, but both give\n\n$$\nx^8-4x^7-x^6+17x^5-7x^4-19x^3+9x^2+4x-1.\n$$\n\nQuestions.\n\n• Is there a formula or asymptotic for $a_n$?\n\n• Apart from reversal, when do two binary strings have the same characteristic polynomial?",
+  "lean": "theorem main :\n    (∀ b : List Bool, (tridiagMat b.reverse).charpoly = (tridiagMat b).charpoly) ∧\n    (∀ n : ℕ, 0 < n → distinctCharpolyCount n ≤ 2 ^ (n - 1) + 2 ^ ((n + 1) / 2 - 1)) ∧\n    (∀ (w : List Bool) (x y : Bool),\n      (tridiagMat (w ++ [x] ++ w ++ [y] ++ w)).charpoly =\n        (tridiagMat (w ++ [y] ++ w ++ [x] ++ w)).charpoly ∧\n      (x ≠ y → w ≠ w.reverse →\n        w ++ [x] ++ w ++ [y] ++ w ≠ w ++ [y] ++ w ++ [x] ++ w ∧\n        (w ++ [x] ++ w ++ [y] ++ w).reverse ≠ w ++ [y] ++ w ++ [x] ++ w)) ∧\n    (∀ j : ℕ, ∃ S : Finset (List Bool),\n      S.card = 2 ^ (j + 1) ∧\n      (∀ w ∈ S, w.length = 3 ^ (j + 1) - 1 ∧ w.reverse ∈ S ∧ w ≠ w.reverse) ∧\n      ∃ p : Polynomial ℤ, ∀ w ∈ S, (tridiagMat w).charpoly = p) ∧\n    (∀ k : ℕ, 1 ≤ k →\n      distinctCharpolyCount (3 * k + 2) + (2 ^ (k - 1) - 2 ^ ((k + 1) / 2 - 1)) ≤\n        2 ^ (3 * k + 1) + 2 ^ ((3 * k + 3) / 2 - 1)) ∧\n    (∀ k : ℕ, 1 ≤ k → ∃ u v : List Bool,\n      u.length = 2 * k + 6 ∧ v.length = 2 * k + 6 ∧\n      u ≠ v ∧ u.reverse ≠ v ∧\n      (tridiagMat u).charpoly = (tridiagMat v).charpoly)",
+  "solution": {
+    "problem_id": "mo-514920",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-514920.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-03T19:33:00.648293+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:36Z"
+}

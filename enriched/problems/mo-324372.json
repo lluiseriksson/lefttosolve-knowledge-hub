@@ -1,0 +1,37 @@
+{
+  "id": "mo-324372",
+  "title": "Noncommutative Fredholm operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/324372",
+  "module": "OMAStatements.S_mo_324372",
+  "file": "statements/mo-324372.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324372.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a unital $C^*$-algebra and $F:H_A\\rightarrow H_A$ a Fredholm operator on the standard Hilbert $A$-module $H_A:=l^2(A)$. Is it true that $\\mbox{ker}(F)$ and $\\mbox{coker}(F)$ are finitely generated Hilbert $A$-modules?",
+  "lean": "theorem main : ∀ (A : Type) [CStarAlgebra A] (F : AdjointableOp A),\n    IsFredholmOp F →\n    IsFinGenHilbertModule A (kerSubmodule F) ∧ IsFinGenHilbertModule A (cokerModule F)",
+  "solution": {
+    "problem_id": "mo-324372",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-324372.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:29:46.010129+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:41Z"
+}

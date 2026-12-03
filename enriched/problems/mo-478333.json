@@ -1,0 +1,36 @@
+{
+  "id": "mo-478333",
+  "title": "Courant-Fischer for nonsymmetric matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/478333",
+  "module": "OMAStatements.S_mo_478333",
+  "file": "statements/mo-478333.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478333.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One way to write the Courant-Fischer theorem is the following: given symmetric $A$,\n$$\\sigma_k(A)=\\sup_{U\\in\\mathbb C^{n\\times k},U^*U=I}\\sigma_k(U^*AU)$$\nwhere $\\sigma_k$ is the $k$th largest singular value. Is there a version of this statement that holds for any matrix? I.e.\n$$\\sigma_k(A)\\le c_{n,k}\\sup_{U\\in \\mathbb C^{n\\times k},U^*U=I}\\sigma_k(U^*AU)$$\nfor some constants $c_{n,k}$?\n\nWhen $k=1$, one can show $c_{n,1}=2$ both suffices and is necessary (by the polarization identity). But I'm looking for references for higher $k$.",
+  "lean": "theorem main :\n    ∀ (n k : ℕ), 1 ≤ k → k ≤ n →\n      ∃ c : ℝ, 0 < c ∧\n        ∀ (A : Matrix (Fin n) (Fin n) ℂ),\n          A.toEuclideanLin.singularValues (k - 1) ≤\n            c * sSup {s : ℝ | ∃ U : Matrix (Fin n) (Fin k) ℂ,\n              U.conjTranspose * U = 1 ∧\n              s = (U.conjTranspose * A * U).toEuclideanLin.singularValues (k - 1)}",
+  "solution": {
+    "problem_id": "mo-478333",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-478333.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:32:11.617416+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:49Z"
+}

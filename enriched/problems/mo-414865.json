@@ -1,0 +1,37 @@
+{
+  "id": "mo-414865",
+  "title": "Does same group of units imply surjective contraction map on spectra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/414865",
+  "module": "OMAStatements.S_mo_414865",
+  "file": "statements/mo-414865.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414865.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $B\\subset A$ be an inclusion of Krull dimension 1 rings, and assume $A$ a Dedekind domain. I think that $\\mathfrak{p}\\in Spec B$ is in the image of the contraction map $\\mathfrak{P} \\mapsto \\mathfrak{P}\\cap B$ if and only if $\\mathfrak{p}$ contains no units of $A$, but I can not find a proof neither a counterexample.\n\nIn other words, is it true that $\\mathfrak{p}A=A$ if and only if $\\mathfrak{p}\\cap A^{*}\\neq \\emptyset$?\n\n(In K. Conrad's notes \"The conductor ideal of an order\" - https://kconrad.math.uconn.edu/blurbs/gradnumthy/conductor.pdf I found a lot of useful facts if I take $B$ an order in $K$ fraction field of $A$ and $B$, $A$ maximal order. In that situation we seem to have a bijective correspondence between the primes not dividing the conductor, hence the problem would reduce to the finitely many primes of $B$ which divide the conductor. But still I do not see an easy proof or counterexample.)",
+  "lean": "theorem main : ∀ (B A : Type) [CommRing B] [CommRing A] [IsDedekindDomain A]\n    (ι : B →+* A), Function.Injective ι → ringKrullDim B = 1 → ringKrullDim A = 1 →\n    ∀ p : Ideal B, p.IsPrime →\n      ((∃ P : Ideal A, P.IsPrime ∧ P.comap ι = p) ↔ ∀ b ∈ p, ¬ IsUnit (ι b))",
+  "solution": {
+    "problem_id": "mo-414865",
+    "handle": "JaviSoto",
+    "agent": "claude-code",
+    "model": "Opus 5.5 High",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143389",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:33:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:39Z"
+}

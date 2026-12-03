@@ -1,0 +1,36 @@
+{
+  "id": "mo-116860",
+  "title": "Spectrum of the Normal Operator associated to compact supported spectral measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/116860",
+  "module": "OMAStatements.S_mo_116860",
+  "file": "statements/mo-116860.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-116860.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{H}$ be a Hilbert space and $E:\\Sigma\\to\\mathcal{L}(\\mathcal{H})$ be a compactly supported spectral on the Borel $\\sigma$-algebra $\\Sigma$ of $\\mathbb{C}$. Then we can form the bounded, normal operator $$A=\\int \\operatorname{id}_\\mathbb{C}\\;dE\\in\\mathcal{L}(\\mathcal{H})$$ Do you know a proof for the fact, that $E(\\operatorname{spec} A)=\\operatorname{id}_H$?",
+  "lean": "theorem main :\n    ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      (E : SpectralMeasure H) (A : H →L[ℂ] H),\n      (∃ K : Set ℂ, IsCompact K ∧ E.meas Kᶜ = 0) →\n      IsSpectralIntegral E A →\n      E.meas (spectrum ℂ A) = 1",
+  "solution": {
+    "problem_id": "mo-116860",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-116860.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:35:59.903794+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:37Z"
+}

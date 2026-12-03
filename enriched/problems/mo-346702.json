@@ -1,0 +1,37 @@
+{
+  "id": "mo-346702",
+  "title": "Dual space of the completion of the space of Lipschitz functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/346702",
+  "module": "OMAStatements.S_mo_346702",
+  "file": "statements/mo-346702.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346702.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is a continuation of this post : Metrization of a topological vector space \n\nLet $C_{lip}(\\mathbb R^d)$ be the space of Lipschitz functions on $\\mathbb R^d$. We endow $C_{lip}(\\mathbb R^d)$ with the following topology: $(f_n)_{n\\ge 1} \\subset C_{lip}(\\mathbb R^d)$ converges to $f\\in C_{lip}(\\mathbb R^d)$ iff\n\n$$\\lim_{n\\to\\infty} \\left\\{\\left|\\int_{\\mathbb R^d}(f_n-f)(x)u(x)dx\\right| + \\left|\\int_{\\mathbb R^d}\\nabla(f_n-f)(x)\\cdot w(x)dx\\right|\\right\\} = 0,$$\n\nfor all $u:\\mathbb R^d\\to\\mathbb R$ and $w:\\mathbb R^d\\to\\mathbb R^d$ satisfying \n\n$$\\int_{\\mathbb R^d}|u(x)|(1+|x|)dx<\\infty \\quad\\mbox{and}\\quad \\int_{\\mathbb R^d}|w(x)|dx<\\infty.$$\n\nConsider the completion $\\overline{C}_{lip}(\\mathbb R^d)$ of $C_{lip}(\\mathbb R^d)$ w.r.t. this topology. Could we show that any linear continuous function $T: \\overline{C}_{lip}(\\mathbb R^d)\\to\\mathbb R$ must be of the form\n\n$$T(f)=\\int_{\\mathbb R^d}f(x)u(x)dx+\\int_{\\mathbb R^d}\\nabla f(x)w(x)dx?$$",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (T : UniformSpace.Completion (LipFun d) →L[ℝ] ℝ),\n      ∃ (u : Rd d → ℝ) (w : Rd d → Rd d),\n        Integrable (fun x => u x * (1 + ‖x‖)) ∧\n        Integrable w ∧\n        ∀ f : LipFun d, T (f : UniformSpace.Completion (LipFun d)) = pairing u w f",
+  "solution": {
+    "problem_id": "mo-346702",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-346702.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:29:49.966338+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:45Z"
+}

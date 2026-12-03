@@ -1,0 +1,37 @@
+{
+  "id": "mo-366970",
+  "title": "Potential p-norm on tuples of positive operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/366970",
+  "module": "OMAStatements.S_mo_366970",
+  "file": "statements/mo-366970.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-366970.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow-up to this question on p-norms of tuples of operators.\n\nConsider $\\left[\\begin{matrix} A \\\\ B \\end{matrix}\\right] \\in B(H)^2_+$, meaning $A,B\\geq 0$, and define\n$$\n\\left\\|\\left[\\begin{matrix} A \\\\ B \\end{matrix}\\right]\\right\\|_p = \\|(A)^p + (B)^p\\|^{1/p}.\n$$\nThe previous question's answer conclusively showed that the generalization of the above is a norm only when $p=2$. However, the proof does not immediately transfer to this more limited situation (at least I can't see how to do it).\n\nIn this new case, it is obvious that this satisfies the triangle inequality on the positive cone for $p=1$ and $p=2$.\n\nQ: For which $p$ does $\\|\\cdot\\|_p$ satisfy the triangle inequality on $B(H)^2_+$?\n\nIf the answer is \"no\" for some $p$ then I would be very interested in a specific example as well as a more general result.\n\nEdit: If this is established for any given p then one can create a norm via Haagerup's decomposition ideas.",
+  "lean": "theorem main :\n    ∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H],\n      2 ≤ Module.rank ℂ H →\n      ∀ p : ℝ, 0 < p →\n        ((∀ A₁ B₁ A₂ B₂ : H →L[ℂ] H,\n            0 ≤ A₁ → 0 ≤ B₁ → 0 ≤ A₂ → 0 ≤ B₂ →\n            tuplePNorm p (A₁ + A₂) (B₁ + B₂) ≤ tuplePNorm p A₁ B₁ + tuplePNorm p A₂ B₂) ↔\n          1 ≤ p ∧ p ≤ 2)",
+  "solution": {
+    "problem_id": "mo-366970",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-366970.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:30:08.785762+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:41Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-474971",
+  "title": "Computing the minimal polynomial of roots of polynomials with algebraic coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/474971",
+  "module": "OMAStatements.S_mo_474971",
+  "file": "statements/mo-474971.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474971.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p(x) = \\sum_{i=0}^{n} c_i x^i$ with $c_i \\in \\mathbb{A}$ with $q_i(c_i) = 0$ and all $q_i \\in \\mathbb{Q}[x]$ being minimal polynomials of the coefficients.\n\nLet $r$ be a zero of $p(x)$. Is there an algorithm to compute the minimal polynomial of $r$, $m(x) \\in \\mathbb{Q}[x]$?\n\nIn the case where $c_i \\in \\mathbb{Q}$ it's easy. But I can't see a way in general for algebraic coefficients even when their minimal polynomials are known.",
+  "lean": "theorem main :\n    ∀ {K : Type*} [Field K] [Algebra ℚ K] (p : K[X]),\n      p ≠ 0 →\n      (hp : ∀ i, IsAlgebraic ℚ (p.coeff i)) →\n      ∀ r : K, p.eval r = 0 →\n        IsAlgebraic ℚ r ∧\n        annihilatingPoly p hp ≠ 0 ∧\n        Polynomial.aeval r (annihilatingPoly p hp) = 0 ∧\n        (minpoly ℚ r).Monic ∧\n        Irreducible (minpoly ℚ r) ∧\n        minpoly ℚ r ∣ annihilatingPoly p hp ∧\n        Polynomial.aeval r (minpoly ℚ r) = 0 ∧\n        (∀ m : ℚ[X], m.Monic → Irreducible m → m ∣ annihilatingPoly p hp →\n          Polynomial.aeval r m = 0 → m = minpoly ℚ r)",
+  "solution": {
+    "problem_id": "mo-474971",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-474971.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:32:04.71926+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:40Z"
+}

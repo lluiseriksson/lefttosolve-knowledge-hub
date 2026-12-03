@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2211.09209",
+  "title": "Gaussian Riemann Derivatives",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2211.09209",
+  "module": "OMAStatements.S_arxiv_2211_09209",
+  "file": "statements/arxiv-2211.09209.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2211.09209.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We provide the exact expressions for their associated differences in terms of Gaussian binomial coefficients; we show that the two $n$th Gaussian derivatives satisfy the above classical theorem, and that the $n$th symmetric Gaussian derivative satisfies a symmetric version of the theorem; and we conjecture that these two results are false for every larger classes of generalized Riemann derivatives, thereby extending two recent conjectures by Ash and Catoiu, both of which we update by answering them in a few cases.\n\nJ. Marcinkiewicz and A. Zygmund proved in 1936 that, for all functions $f$ and points $x$, the existence of the $n$th Peano derivative $f_{(n)}(x)$ is equivalent to the existence of both $f_{(n-1)}(x)$ and the $n$th generalized Riemann derivative $\\widetilde{D}_nf(x)$, based at $x,x+h,x+2h,x+2^2h,\\ldots ,x+2^{n-1}h$. For $q\\neq 0,\\pm 1$, we introduce: two $q$-analogues of the $n$-th Riemann derivative ${D}_nf(x)$ of~$f$ at~$x$, the $n$-th Gaussian Riemann derivatives ${_q}{D}_nf(x)$ and ${_q}{\\bar D}_nf(x)$ are the $n$-th generalized Riemann derivatives based at $x,x+h,x+qh,x+q^2h,\\ldots ,x+q^{n-1}h$ and $x+h,x+qh,x+q^2h,\\ldots ,x+q^{n}h$; and one analog of the $n$-th symmetric Riemann derivative ${D}_n^sf(x)$, the $n$-th symmetric Gaussian Riemann derivative ${_q}{D}_n^sf(x)$ is the $n$-th generalized Riemann …",
+  "lean": "theorem main :\n    (∀ n : ℕ, 1 ≤ n → ∀ A : GRData n, ¬ IsGaussianNodes n (Set.range A.nodes) →\n      ¬ ∀ (f : ℝ → ℝ) (x : ℝ), PeanoDiff (n - 1) f x → GenRiemannDiff A f x → PeanoDiff n f x) ∧\n    (∀ n : ℕ, 3 ≤ n → ∀ A : GRData n, IsSymmetricGRD A → ¬ IsGaussianSymNodes n (Set.range A.nodes) →\n      ¬ ∀ (f : ℝ → ℝ) (x : ℝ), SymPeanoDiff (n - 2) f x → GenRiemannDiff A f x → SymPeanoDiff n f x)",
+  "solution": {
+    "problem_id": "arxiv-2211.09209",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/arxiv-2211.09209.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-03T19:35:29.767952+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:37Z"
+}

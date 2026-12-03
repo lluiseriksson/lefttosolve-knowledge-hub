@@ -1,0 +1,36 @@
+{
+  "id": "mo-191551",
+  "title": "the (2,2,1) boundedness of a \"product\" operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/191551",
+  "module": "OMAStatements.S_mo_191551",
+  "file": "statements/mo-191551.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-191551.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\{E_j\\}_{j\\in\\mathbb{Z}}$ and $\\{F_k\\}_{k\\in\\mathbb{Z}}$ be two collections of pairwise disjoint sets in $\\mathbb{R}$. Let $C(j,k)$ be a bounded function (e.g. $|C(j,k)|<1$) defined on $\\mathbb{Z}^2$. For Schwartz functions $f$ and $g$, consider the operator\n$$ T(f,g)=\\sum_{j\\in \\mathbb{Z}}\\sum_{k\\in \\mathbb{Z}}C(j,k)f_j g_k $$\nwhere $f_j$ and $g_k$ are defined by $\\hat{f_j}=\\hat{f}1_{E_j}$ and $\\hat{g_k}=\\hat{g}1_{F_k}$.\n\nIt seems that $T$ is similar to the product operator $fg$ or a paraproduct. So we may have $\\|T(f,g)\\|_1\\le C\\|f\\|_2\\|g\\|_2$ for some absolute constant $C$ and I'm trying to prove it. If the function $C(j,k)$ is independent of one of $j$ and $k$, then I can write the double sum as a product of two single sums and proceed with Cauchy-Schwarz and Plancherel. The real difficulty is that $C(j,k)$ depends on both $j$ and $k$. Any ideas?",
+  "lean": "theorem main :\n    ∃ A : NNReal, ∀ (E F : ℤ → Set ℝ),\n      (∀ j, MeasurableSet (E j)) → (∀ k, MeasurableSet (F k)) →\n      (Pairwise fun i j => Disjoint (E i) (E j)) →\n      (Pairwise fun i j => Disjoint (F i) (F j)) →\n      ∀ c : ℤ → ℤ → ℂ, (∀ j k, ‖c j k‖ < 1) →\n      ∀ f g : SchwartzMap ℝ ℂ,\n        (∫⁻ x, ‖op E F c f g x‖ₑ) ≤ ENNReal.ofReal ((A : ℝ) *\n          Real.sqrt (∫ x, ‖f x‖^2) * Real.sqrt (∫ x, ‖g x‖^2))",
+  "solution": {
+    "problem_id": "mo-191551",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143376",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:32:24.269795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:39Z"
+}

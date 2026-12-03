@@ -1,0 +1,37 @@
+{
+  "id": "mo-328019",
+  "title": "Fourier coeffients of Cantor measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/328019",
+  "module": "OMAStatements.S_mo_328019",
+  "file": "statements/mo-328019.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-328019.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $0<\\theta<\\frac{1}{2}$, denote by $\\mu_\\theta$ the uniform Cantor measure with dissection ratio $\\theta$. It is not hard to show that the Fourier–Stieltjes transform of $\\mu_\\theta$ is \n$$\n\\widehat{\\mu}_\\theta(\\xi)=\\prod_{k=1}^{\\infty} \\cos(\\pi\\theta^k\\xi)\n$$\n(up to scaling and constant multiple).\nIt is well known that $\\widehat{\\mu}_\\theta(\\xi)\\to 0$ as $\\xi\\to\\infty$ if and only if $\\theta$ is a Pisot number. \n\nNow we are concentrated on the case where $1/\\theta$ is an integer. We know that $\\limsup_{n\\in \\mathbb{Z}, n\\to\\infty} \\widehat{\\mu}_\\theta(n)>0$. It is not hard to see that $\\liminf_{n\\in \\mathbb{Z}, n\\to\\infty} \\widehat{\\mu}_\\theta(n)=0$. My question is whether we can characterize (or approximate) the set \n$$\nA_{\\epsilon}:=\\{n\\in \\mathbb{Z}: |\\widehat{\\mu}_\\theta(n)|>\\epsilon\\},\n$$\nfor $0<\\epsilon<1$. My second question is what the \"maximal\" set $B$ is such that \n$$\n\\liminf_{n\\in \\mathbb{Z}\\setminus B, n\\to\\infty} \\widehat{\\mu}_\\theta(n)>0.\n$$\nThanks.",
+  "lean": "theorem main :\n    ∀ d : ℕ, 3 ≤ d →\n      (∀ n : ℤ, Multipliable (fun k : ℕ => Real.cos (Real.pi * (n : ℝ) / (d : ℝ) ^ (k + 1)))) ∧\n      (∀ n : ℤ,\n        |cantorFourier d n| ≤\n          (Real.cos (Real.pi / (d : ℝ) ^ 2)) ^ badPosCount d n.natAbs) ∧\n      (∀ ε : ℝ, 0 < ε → ε < 1 →\n        ∃ K : ℕ, ∀ n ∈ largeFourierSet d ε, badPosCount d n.natAbs ≤ K) ∧\n      (0 < tailCosProd d ∧\n        (∀ n : ℤ, onlyExtremalDigits d n.natAbs →\n          (tailCosProd d) ^ (transCount d n.natAbs + 1) ≤ |cantorFourier d n|) ∧\n        (∀ r : ℕ, ∀ ε : ℝ, 0 < ε → ε < (tailCosProd d) ^ (r + 1) →\n          ∀ n : ℤ, onlyExtremalDigits d n.natAbs → transCount d n.natAbs ≤ r →\n            n ∈ largeFourierSet d ε) ∧\n        (∀ ε : ℝ, 0 < ε → ε < tailCosProd d → (largeFourierSet d ε).Infinite)) ∧\n      (∀ ε : ℝ, 0 < ε → ε < 1 → hasZeroDensity (largeFourierSet d ε)) ∧\n      (∀ B : Set ℤ, PosLiminfOn d Bᶜ → hasZeroDensity Bᶜ) ∧\n      (∀ B : Set ℤ, PosLiminfOn d Bᶜ →\n        ∃ B' : Set ℤ, B' ⊂ B ∧ (B \\ B').Infinite ∧ PosLiminfOn d (B'ᶜ)) ∧\n      (∀ B : Set ℤ, Bᶜ.Infinite → PosLiminfOn d Bᶜ →\n        ∃ B' : Set ℤ, B ⊂ B' ∧ B'ᶜ.Infinite ∧ PosLiminfOn d (B'ᶜ))",
+  "solution": {
+    "problem_id": "mo-328019",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-328019.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:29:47.944464+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:43Z"
+}

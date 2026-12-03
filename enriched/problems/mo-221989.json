@@ -1,0 +1,37 @@
+{
+  "id": "mo-221989",
+  "title": "On the embedding of a function space $X$ into $L^2\\cap L^4$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/221989",
+  "module": "OMAStatements.S_mo_221989",
+  "file": "statements/mo-221989.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-221989.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well-known that if $\\Omega\\in \\mathbb{R}^n$ is a bounded domain, then we have the embedding\n$$\nL^4({\\Omega})\\subset L^2({\\Omega})\n$$\nsince $||f||_{L^2(\\Omega)}\\leq C(\\Omega) ||f||_{L^4(\\Omega)}$ by Hölder's inequality. However, the above inequality no longer holds when $\\Omega$ is unbounded. \n\nNow, for general domain $\\Omega$, let us consider the set $\\mathcal{F}=\\{f:\\Omega\\to\\mathbb{R}:||f||_{L^2(\\Omega)}\\leq C||f||_{L^4(\\Omega)}< \\infty\\}$, and $C$ is an universal constant independent of $f$. I am wondering if there exists a function space $X$ such that $X\\subset\\mathcal{F}$, where $X$ contains functions with non-compact support. It is okay to assume $f$ is smooth.",
+  "lean": "theorem main :\n    ∃ (X : Submodule ℝ (ℝ → ℝ)) (C : ℝ),\n      0 < C ∧\n      ¬ FiniteDimensional ℝ X ∧\n      (∀ f ∈ X, ContDiff ℝ (⊤ : ℕ∞) f) ∧\n      (∃ f ∈ X, ¬ HasCompactSupport f) ∧\n      (∀ f ∈ X, MemLp f 2 volume ∧ MemLp f 4 volume ∧\n        (eLpNorm f 2 volume).toReal ≤ C * (eLpNorm f 4 volume).toReal)",
+  "solution": {
+    "problem_id": "mo-221989",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-221989.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:38:02.495298+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:51Z"
+}

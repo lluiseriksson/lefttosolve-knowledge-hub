@@ -1,0 +1,36 @@
+{
+  "id": "mo-306069",
+  "title": "On effective constructions in the functional analysis of Volterra's integration operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/306069",
+  "module": "OMAStatements.S_mo_306069",
+  "file": "statements/mo-306069.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306069.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V: L^2(0,1) \\to L^2(0,1)$ be the Volterra integration operator: $V(f)(x) := \\int_0^x f(t) \\, dt$. \n\nIs there a universal function $C(L,\\varepsilon) < \\infty$ such that the following uniform version of this question holds? For any continuous function $f \\in C([0,1])$ satisfying $1 \\leq f \\leq L$ on the whole segment $[0,1]$, there exist real numbers $a_0, a_1,\\ldots, a_M$ such that\n$$\n(1) \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\sum_{k=0}^M \\frac{|a_k|}{k!} \\leq C(L,\\varepsilon)\n$$\nand\n$$\n(2) \\quad \\quad \\quad \\quad \\quad \\quad \\Big\\| 1 - \\sum_{k =0}^M a_k V^k(f) \\Big\\|_{L^2(0,1)} \\leq \\varepsilon.\n$$\n\n(The $a_k/k!$ terms in (1) are natural once one notes that the operator $V^k$ has norm $\\leq 1/k!$.)\n\n[A: Yes! As @fedja explained in the comments, a compactness argument applies non-constructively to show that (1) is an automatic consequence of (2). Arguing for contradiction, suppose to the contrary that there is a sequence $f_n$ with $1 \\leq f_n \\leq L$ that requires an arbitrarily large sum in (1). The set $\\{ Vg \\mid |g| \\leq L \\}$ is compact in $C[0,1]$, since it consists of continuously differentiable functions of a bounded $C^1$ norm. Hence, on passing …",
+  "lean": "theorem main :\n    ∀ L : ℝ, 1 ≤ L → ∀ ε : ℝ, 0 < ε →\n      ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → ℝ,\n        ContinuousOn f (Set.Icc 0 1) →\n        (∀ x ∈ Set.Icc (0 : ℝ) 1, 1 ≤ f x ∧ f x ≤ L) →\n        ∃ (M : ℕ) (a : Fin (M + 1) → ℝ),\n          (∑ k : Fin (M + 1), |a k| / (k.val.factorial : ℝ)) ≤ C ∧\n          Real.sqrt (∫ x in (0 : ℝ)..1,\n            (1 - ∑ k : Fin (M + 1), a k * volterra^[k.val] f x) ^ 2) ≤ ε",
+  "solution": {
+    "problem_id": "mo-306069",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-306069.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:29:41.818347+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:34Z"
+}

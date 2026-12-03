@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1803.02515",
+  "title": "Staircases to analytic sum-sides for many new integer partition identities of Rogers-Ramanujan type",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1803.02515",
+  "module": "OMAStatements.S_arxiv_1803_02515",
+  "file": "statements/arxiv-1803.02515.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1803.02515.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Firstly, we conjecture a class of new partition identities related to the principally specialized characters of certain level $2$ modules for the affine Lie algebra $A_9^{(2)}$.\n\nWe utilize the technique of staircases and jagged partitions to provide analytic sum-sides to some old and new partition identities of Rogers-Ramanujan type. Firstly, we conjecture a class of new partition identities related to the principally specialized characters of certain level $2$ modules for the affine Lie algebra $A_9^{(2)}$. Secondly, we provide analytic sum-sides to some earlier conjectures of the authors. Next, we use these analytic sum-sides to discover a number of further generalizations. Lastly, we apply this technique to the well-known Capparelli identities and present analytic sum-sides which we believe to be new. All of the new conjectures presented in this article are supported by a strong mathematical evidence.",
+  "lean": "theorem main :\n    ∀ n : ℕ,\n      countPartitions n sumCond1 = countPartitions n prodCond1 ∧\n      countPartitions n sumCond2 = countPartitions n prodCond2 ∧\n      countPartitions n sumCond3 = countPartitions n prodCond3",
+  "solution": {
+    "problem_id": "arxiv-1803.02515",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/arxiv-1803.02515.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-03T19:35:25.507687+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:33Z"
+}

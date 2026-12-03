@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2510.22385",
+  "title": "Two $t$-analogues of the tree inversion enumerator",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2510.22385",
+  "module": "OMAStatements.S_arxiv_2510_22385",
+  "file": "statements/arxiv-2510.22385.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2510.22385.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In particular, we conjecture that their $q=-1$ specializations give two different, natural refinements of the zigzag numbers counting alternating permutations.\n\nIn this note, we introduce two $t$-analogues $I_n(q,t)$ and $\\widetilde{I}_n(q,t)$ of the tree inversion enumerator $I_n(q)$. Although similar, $I_n(q,t)$ and $\\widetilde{I}_n(q,t)$ are different. But they both seem to have interesting properties. In particular, we conjecture that their $q=-1$ specializations give two different, natural refinements of the zigzag numbers counting alternating permutations.",
+  "lean": "theorem main :\n    (∀ n : ℕ, 1 ≤ n →\n      treeInvEnum n (-1) =\n        ∑ w ∈ (Finset.univ : Finset (Equiv.Perm (Fin (n - 1)))).filter IsSimsun,\n          Polynomial.X ^ (n - 1 - permDes w)) ∧\n    (∀ n : ℕ, 2 ≤ n →\n      tildeTreeInvEnum n (-1) =\n        ∑ w ∈ (Finset.univ : Finset (Equiv.Perm (Fin n))).filter IsAlt,\n          Polynomial.X ^ (permBigDes w⁻¹ + 1))",
+  "solution": {
+    "problem_id": "arxiv-2510.22385",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/arxiv-2510.22385.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-03T19:35:35.499431+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:49Z"
+}

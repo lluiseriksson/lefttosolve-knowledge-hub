@@ -1,0 +1,36 @@
+{
+  "id": "mo-20351",
+  "title": "Generating cones having no surjections [in operator spaces]",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/20351",
+  "module": "OMAStatements.S_mo_20351",
+  "file": "statements/mo-20351.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-20351.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is this little toy known ?\n\nLet $E$ be some Banach space, and let $K$ be the closed unit ball\nof its dual, endowed with the weak-star topology. Also, let $j:E$ $\\rightarrow$ $C(K)$\nbe the natural embedding. Then, if $\\pi$ :$E$ $\\rightarrow$ $C(K)$\nis onto, one must have $\\left\\Vert \\pi-j\\right\\Vert $ > 1. [Applying\nthis to $E=$ $\\ell^{1}$, or to $E=C[0,1]$ (eventually, via Milutin)\nwould be interesting, I think.]",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n      (π : E →L[ℝ] C(dualUnitBall E, ℝ)),\n      Function.Surjective π → 1 < ‖π - canonicalEmbedding E‖",
+  "solution": {
+    "problem_id": "mo-20351",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-20351.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:37:56.352439+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:36Z"
+}

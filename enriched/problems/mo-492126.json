@@ -1,0 +1,37 @@
+{
+  "id": "mo-492126",
+  "title": "Preimages of Markov operators with prescribed $L^1$ norm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/492126",
+  "module": "OMAStatements.S_mo_492126",
+  "file": "statements/mo-492126.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492126.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\nu$ and $\\mu$ be two probability measures on measurable spaces $(X, \\mathcal{A})$ and $(Y, \\mathcal{B})$, respectively.\n\nA linear operator\n$$\nT : L^1(X, \\nu) \\to L^1(Y, \\mu)\n$$\nis called a Markov operator if it satisfies the following properties:\n\n• $T$ is positive: $f \\ge 0 \\implies Tf \\ge 0$,\n\n• $T\\mathbf{1}_X = \\mathbf{1}_Y$,\n\n• $T$ preserves integrals: for all $f \\in L^1(X, \\nu)$,\n$$\n\\int_Y Tf \\, d\\mu = \\int_X f \\, d\\nu.\n$$\nWe note $U$ and $V$ denote the open unit balls in $L^1(\\nu)$ and $L^1(\\mu)$, respectively.\nWe easily see that\n$$\nT(U) = V \\Longleftrightarrow \\forall \\varepsilon > 0,\\ \\forall f \\in L^1(\\mu),\\ \\exists g_\\varepsilon \\in L^1(\\nu)\\ \\text{such that}\\ T(g_\\varepsilon) = f\\ \\\\\\text{and}\\ \\|f\\|_{L^1(\\mu)} \\leq \\|g_\\varepsilon\\|_{L^1(\\nu)} \\leq \\|f\\|_{L^1(\\mu)} + \\varepsilon.\n$$\nI am thus wondering under which conditions we could have\n$$\nT(U) = V \\Longleftrightarrow \\forall f \\in L^1(\\mu),\\ \\exists g \\in L^1(\\nu)\\ \\text{such that}\\ T(g) = f\\ \\\\\\text{and}\\ \\|f\\|_{L^1(\\mu)} = \\|g\\|_{L^1(\\nu)}.\n$$\nA counterexample would be also very interesting to me. This question follows the previous one: Unit ball and Markov operator.",
+  "lean": "theorem main :\n    (∀ (X Y : Type) [MeasurableSpace X] [MeasurableSpace Y]\n        (ν : Measure X) (μ : Measure Y) [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]\n        (T : Lp ℝ 1 ν →ₗ[ℝ] Lp ℝ 1 μ),\n      IsMarkovOperator ν μ T →\n        ((∀ f : Lp ℝ 1 μ, ∃ g : Lp ℝ 1 ν, T g = f ∧ ‖g‖ = ‖f‖) ↔\n          (∀ f : Lp ℝ 1 μ, 0 ≤ f → ∃ g : Lp ℝ 1 ν, 0 ≤ g ∧ T g = f))) ∧\n    (∃ (X Y : Type) (_ : MeasurableSpace X) (_ : MeasurableSpace Y)\n        (ν : Measure X) (μ : Measure Y) (_ : IsProbabilityMeasure ν) (_ : IsProbabilityMeasure μ)\n        (T : Lp ℝ 1 ν →ₗ[ℝ] Lp ℝ 1 μ),\n      IsMarkovOperator ν μ T ∧\n      T '' Metric.ball (0 : Lp ℝ 1 ν) 1 = Metric.ball (0 : Lp ℝ 1 μ) 1 ∧\n      ¬ (∀ f : Lp ℝ 1 μ, ∃ g : Lp ℝ 1 ν, T g = f ∧ ‖g‖ = ‖f‖))",
+  "solution": {
+    "problem_id": "mo-492126",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-492126.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:32:22.450287+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:44Z"
+}

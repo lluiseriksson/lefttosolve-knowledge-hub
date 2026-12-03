@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2408.09589",
+  "title": "Counting Perfect Matchings In Dirac Hypergraphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2408.09589",
+  "module": "OMAStatements.S_arxiv_2408_09589",
+  "file": "statements/arxiv-2408.09589.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2408.09589.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In general, it is an open question to determine (even asymptotically) the values of $m_{d}(k,n)$, but we are nonetheless able to prove an analogue of the Cuckler-Kahn theorem, showing that if an n-vertex k-uniform hypergraph G has minimum d-degree at least $(1+γ)m_{d}(k,n)$ (for any constant $γ>0$), then the number of perfect matchings in G is controlled by an entropy-like parameter of G.\n\nOne of the foundational theorems of extremal graph theory is Dirac's theorem, which says that if an n-vertex graph G has minimum degree at least n/2, then G has a Hamilton cycle, and therefore a perfect matching (if n is even). Later work by Sárkozy, Selkow and Szemerédi showed that in fact Dirac graphs have many Hamilton cycles and perfect matchings, culminating in a result of Cuckler and Kahn that gives a precise description of the numbers of Hamilton cycles and perfect matchings in a Dirac graph G (in terms of an entropy-like parameter of G). In this paper we extend Cuckler and Kahn's result to perfect matchings in hypergraphs. For positive integers d < k, and for n divisible by k, let $m_{d}(k,n)$ be the minimum d-degree that ensures the existence of a perfect matching in an n-vertex k-uniform hypergraph. In general, it is an open question to determine (even asymptotically) the values of $m_{d}(k,n)$, but we are nonetheless able to prove …",
+  "lean": "theorem main : ∀ (n k : ℕ), 0 < n → 2 ≤ k →\n    ∀ (E : Finset (Finset (Fin n))), (∀ e ∈ E, e.card = k) →\n    ∀ (w : Finset (Fin n) → ℝ), FractionalPerfect E w →\n    ∀ C : ℝ, 0 < C →\n      (∀ e ∈ E, (C * (n : ℝ) ^ (k - 1))⁻¹ ≤ w e ∧ w e ≤ C / (n : ℝ) ^ (k - 1)) →\n      hypergraphEntropy E - entropy E w ≤ (2 * Real.log C / k) * n",
+  "solution": {
+    "problem_id": "arxiv-2408.09589",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143372",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-03T19:31:21.657574+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:42Z"
+}

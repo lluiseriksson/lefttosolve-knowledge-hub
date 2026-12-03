@@ -1,0 +1,37 @@
+{
+  "id": "mo-459627",
+  "title": "Do balls in expander graphs have small expansion?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/459627",
+  "module": "OMAStatements.S_mo_459627",
+  "file": "statements/mo-459627.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459627.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a $d$-regular infinite transitive expander graph $G$, and let $B_r$ be a ball of radius $r$ in $G$. Can one place any upper bounds on the expansion of $B_r$?\n\nMy intuition is that $B_r$ will have very low expansion, perhaps exponentially small in $r$. The reason for this is that expander graphs are locally tree-like, and finite trees -- which is what I am imagining obtaining upon restricting to $B_r$ -- are the worst possible expanders.\n\nI am thinking in particular about the case where $G$ is the Cayley graph of an infinite discrete group with exponential growth, but would be interested in understanding the answer more generally.",
+  "lean": "theorem main :\n    (∀ (d r : ℕ), 3 ≤ d → 1 ≤ r →\n      ∀ (V : Type) [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] [G.LocallyFinite],\n        (∀ v : V, (G.neighborFinset v).card = d) →\n        (∀ v : V, ∀ w : G.Walk v v, w.IsCycle → 2 * r + 1 < w.length) →\n        ∀ v₀ : V, ∃ hfin : (ball G v₀ r).Finite,\n          letI : Fintype ↑(ball G v₀ r) := hfin.fintype\n          Fintype.card ↑(ball G v₀ r) = 1 + d * ∑ i ∈ Finset.range r, (d - 1) ^ i ∧\n          cheegerConstant (G.induce (ball G v₀ r)) ≤\n            ((d : ℝ) - 2) / (((d : ℝ) - 1) ^ r - 1)) ∧\n    (∀ d : ℕ, 3 ≤ d →\n      ∃ (V : Type) (_ : Infinite V) (_ : DecidableEq V)\n        (G : SimpleGraph V) (_ : DecidableRel G.Adj) (_ : G.LocallyFinite),\n        (∀ v : V, (G.neighborFinset v).card = d) ∧\n        (∀ u v : V, ∃ φ : G ≃g G, φ u = v) ∧\n        (∀ S : Finset V, S.Nonempty →\n          ((d : ℝ) - 2) * (S.card : ℝ) ≤ ((edgeBoundaryFinset G S).card : ℝ)) ∧\n        (∀ v : V, ∀ w : G.Walk v v, ¬ w.IsCycle))",
+  "solution": {
+    "problem_id": "mo-459627",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-459627.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:31:51.964285+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:45Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-446414",
+  "title": "Schrödinger representation of the Heisenberg group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/446414",
+  "module": "OMAStatements.S_mo_446414",
+  "file": "statements/mo-446414.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446414.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Pi_{\\lambda}$ be the the Schrödinger representations of the Heisenberg group $H^n=\\Bbb C^n\\times\\Bbb R$. For $\\phi\\in L^2(\\Bbb R^n)$, we have\n$$\\Pi_{\\lambda} (x,y,t)\\phi(\\xi)=e^{i\\lambda t} e^{i\\lambda(x\\cdot \\xi+\\frac{1}{2}x\\cdot y)}\\phi(\\xi+y)\n$$ where $x\\cdot \\xi=\\sum^n_{i=1}x_i\\xi_i$ and $x\\cdot y=\\sum^n_{i=1}x_iy_i$ and $(x,y)\\in\\Bbb R^{n}\\times\\Bbb R^n$ and $t,\\lambda\\in\\Bbb R$.\n\nPut $\\Pi_{\\lambda}(X)\\phi=\\frac{d}{dt}\\Bigr\\rvert_{t=0}\\Big(\\Pi_\\lambda\\big(e^{tX}\\big)\\phi \\Bigr)\\ $ and $\\ X_j=\\frac{\\partial}{\\partial x_j}-\\frac{1}{2}y_j\\frac{\\partial}{\\partial t}$.\nWhy do we have:\n$$\\Pi_{\\lambda}(X_j)\\phi(\\xi)=-i\\lambda \\xi_j\\phi(\\xi)\\quad?\n$$",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (j : Fin n) (lam : ℝ),\n      let μ : Measure (Fin n → ℝ) := volume\n      ∀ (φ : Lp ℂ 2 μ) (u : ℝ → Lp ℂ 2 μ) (v : Lp ℂ 2 μ),\n        (∀ s : ℝ, ∀ᵐ ξ ∂μ, u s ξ =\n          Complex.exp (Complex.I * (lam : ℂ) * (s : ℂ) * (ξ j : ℂ)) * φ ξ) →\n        HasDerivAt u v 0 →\n        ∀ᵐ ξ ∂μ, v ξ = -Complex.I * (lam : ℂ) * (ξ j : ℂ) * φ ξ",
+  "solution": {
+    "problem_id": "mo-446414",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143272",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:31:17.143195+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:40Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-93149",
+  "title": "Generalizing inequality relating Euclidean distance & Frobenius norm to Bregman divergences such as relative entropy & von Neumann divergence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/93149",
+  "module": "OMAStatements.S_mo_93149",
+  "file": "statements/mo-93149.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-93149.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivation- A Special Case\n\nSupposing $A,B\\in\\mathbb{S}^{m\\times m}$ are symmetric positive semi-definite (SPD) matrices and $\\mathbf{x}\\in\\mathbb{R}^m$ is a unit vector where $\\|\\mathbf{x}\\|=1$, we found that the squared Euclidean distance of two quadratic forms $\\left(\\mathbf{x}^\\top A\\mathbf{x}-\\mathbf{x}^\\top B\\mathbf{x}\\right)^2$ is bounded by the squared Frobenius norm of difference of the two matrices $\\|A-B\\|_F^2$.\n\nDenoting the spectral decomposition of $A-B$ as $A-B=W\\Phi W^\\top$ where $\\Phi=\\mathrm{diag}\\left(\\phi_1,\\phi_2,\\ldots,\\phi_m\\right)$ is a diagonal matrix of eigenvalues, we have\n\\begin{eqnarray}\n&&\\left(\\mathbf{x}^\\top A\\mathbf{x}-\\mathbf{x}^\\top B\\mathbf{x}\\right)^2\n=\\left(\\mathbf{x}^\\top(A-B)\\mathbf{x}\\right)^2\n=\\left(\\mathbf{x}^\\top W\\Phi W^\\top\\mathbf{x}\\right)^2\\\\\\\n=&&\\left(\\sum_i{x_{W,i}^2\\phi_i}\\right)^2\n\\leq\\max_i{\\phi_i^2}\\leq\\sum_i{\\phi_i^2}\n=\\|A-B\\|_F^2\n\\end{eqnarray}\nwhere $W^\\top\\mathbf{x}=\\mathbf{x}_W=\\left[x_{W,1}\\;x_{W,2}\\;\\ldots\\;x_{W,m}\\right]^\\top$ and $\\mathbf{x}_W^\\top\\mathbf{x}_W=\\sum_i{x_{W,i}^2}=1$.\n\nTherefore, for $\\forall \\mathbf{x}\\in\\mathbb{R}^m\\;\\mathrm{s.t.}\\;\\|\\mathbf{x}\\|=1$, we have $\\left(\\mathbf{x}^\\top …",
+  "lean": "theorem main :\n    (∀ {n : Type*} [Fintype n] [DecidableEq n] (A B : Matrix n n ℝ) (x : n → ℝ),\n      A.IsSymm → B.IsSymm → x ⬝ᵥ x = 1 →\n      (x ⬝ᵥ A *ᵥ x - x ⬝ᵥ B *ᵥ x) ^ 2 ≤ ∑ i, ∑ j, (A i j - B i j) ^ 2) ∧\n    (∀ {n : Type*} [Fintype n] [DecidableEq n] (A B : Matrix n n ℝ) (x : n → ℝ),\n      A.PosDef → B.PosDef → x ⬝ᵥ x = 1 →\n      klDiv (x ⬝ᵥ A *ᵥ x) (x ⬝ᵥ B *ᵥ x) ≤ vonNeumannDiv A B) ∧\n    (∃ (A B : Matrix (Fin 2) (Fin 2) ℝ) (x : Fin 2 → ℝ),\n      A.PosDef ∧ B.PosDef ∧ x ⬝ᵥ x = 1 ∧\n      matrixBregmanCube A B < bregmanCube (x ⬝ᵥ A *ᵥ x) (x ⬝ᵥ B *ᵥ x))",
+  "solution": {
+    "problem_id": "mo-93149",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-93149.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:33:43.951403+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:44:35Z"
+}
