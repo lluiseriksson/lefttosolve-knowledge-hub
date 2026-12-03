@@ -1,0 +1,36 @@
+{
+  "id": "mo-143329",
+  "title": "Distribution of a product of two discrete i.i.d. variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/143329",
+  "module": "OMAStatements.S_mo_143329",
+  "file": "statements/mo-143329.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-143329.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The problem is to estimate the distribution of product of two $\\textit{discretized Gaussian}$ random variables with zero means. The discretized Gaussian means that the p.m.f. looks like \n\n$D_s(x)=\\rho_s(x)/\\rho(\\mathbb{Z}), x \\in \\mathbb{Z}$, \n\nwhere $\\rho_s(x)=exp(-x^2/s^2)$ is Gaussian subject to discrete support and $\\rho(\\mathbb{Z})$ is the normalization.\n\nThe question is: how to show that the product of two independant discrete Gaussians $X_1 \\leftarrow D_{s_1}, X_2\\leftarrow D_{s_2}$ is a subgaussian (namely, the tail decays exponentially and how fast it decays) except the argument that the resulting variable is bounded since the st.dev=$s_1s_2$? Assume no relatively good p.m.f. is expected like in continuous case (Normal Product Distribution)?\n\nThanks in advance.",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]\n      (s₁ s₂ : ℝ), 0 < s₁ → 0 < s₂ →\n      let rho : ℝ → ℤ → ℝ := fun s k => Real.exp (-(k : ℝ) ^ 2 / s ^ 2)\n      let Z : ℝ → ℝ := fun s => ∑' k : ℤ, rho s k\n      ∀ (X₁ X₂ : Ω → ℤ),\n      Measurable X₁ → Measurable X₂ → IndepFun X₁ X₂ P →\n      (∀ k : ℤ, (P {ω | X₁ ω = k}).toReal = rho s₁ k / Z s₁) →\n      (∀ k : ℤ, (P {ω | X₂ ω = k}).toReal = rho s₂ k / Z s₂) →\n      (∀ lam : ℝ, 0 < lam → lam < 2 / (s₁ * s₂) →\n        Integrable (fun ω => Real.exp (lam * |(X₁ ω : ℝ) * X₂ ω|)) P ∧\n        ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 0 ≤ t →\n          (P {ω | t ≤ |(X₁ ω : ℝ) * X₂ ω|}).toReal ≤ C * Real.exp (-lam * t)) ∧\n      (∀ k : ℕ,\n        (Z s₁ * Z s₂)⁻¹ * Real.exp (-(s₁⁻¹ ^ 2 + s₂⁻¹ ^ 2) * (k : ℝ) ^ 2) ≤\n          (P {ω | (k : ℝ) ^ 2 ≤ |(X₁ ω : ℝ) * X₂ ω|}).toReal) ∧\n      (¬ ∃ C c : ℝ, 0 < c ∧ ∀ t : ℝ, 0 ≤ t →\n        (P {ω | t ≤ |(X₁ ω : ℝ) * X₂ ω|}).toReal ≤ C * Real.exp (-c * t ^ 2))",
+  "solution": {
+    "problem_id": "mo-143329",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-143329.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:37:06.366398+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:14:40Z"
+}

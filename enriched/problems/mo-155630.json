@@ -1,0 +1,37 @@
+{
+  "id": "mo-155630",
+  "title": "Hitting edges in graphs at random and let them die with honor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/155630",
+  "module": "OMAStatements.S_mo_155630",
+  "file": "statements/mo-155630.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-155630.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G=(V,E)$ be a finite simple 2-connected graph. Let $B\\subseteq E$ be a set of bad edges of size $k:=|B|$. For each edge $e\\in E$ we toss a fair coin ($p=1/2$) and if the outcome is head, we hit the edge $e$ and we let it die (sorry about that).\nAt the end of the process, we consider the set of survived edges $S$ and we look at the graph $G[S]$ consisting of survived edges only. Let $C_1, \\ldots, C_n$ be the connected components of $G[S]$ and let $e=(u,v)$ be a dead edge: we say that $e$ died with honor if there exists just a single component $C_i$ s.t. $u,v\\in C_i$, that is $e$ dies with honor if it doesn't connect two different components of the survived edges graph.\n\nWhat can we say about the probability $P_H$ of the event $H=$\"all the bad edges $B$ are dead and at least one died with honor\" ? Can we lower bound somehow this probability as a function of $k$ ? Can we find structural hypothesis over $G$ or particular distributions for random $G$ in order to do that ?",
+  "lean": "theorem main :\n    (∀ n : ℕ, let G := cycleGraph (n+3)\n      TwoConn G ∧ ∀ B ⊆ G.edgeFinset,\n        probability G.edgeFinset B = if B.card = 1 then 1 / (2 : ℝ)^(n+3) else 0) ∧\n    (∀ (V : Type) (E B W : Finset (Sym2 V)), B ⊆ E → W ⊆ E → Disjoint B W →\n      (∃ u v : V, s(u,v) ∈ B ∧ (fromEdgeSet (W : Set (Sym2 V))).Reachable u v) →\n      1 / (2 : ℝ)^(B.card+W.card) ≤ probability E B)",
+  "solution": {
+    "problem_id": "mo-155630",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120117",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T23:48:25.269166+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:14:38Z"
+}

@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-03T21:04:47Z` (Cycle #42). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-03T21:14:44Z` (Cycle #43). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (356 enriched items)
+## Domain: `algebra_complexity_coding_info` (361 enriched items)
 
 - **`mo-482500`** (`pending` / `disproof`, 2026-12-03) — Dual of finite reflexive modules
   - Repos: `coding-discrete-information-geometry`, `coding-krawtchouk-chi2-geometry`, `coding-theory-delsarte-ml-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-482500.json`
@@ -66,8 +66,11 @@ Updated `2026-12-03T21:04:47Z` (Cycle #42). Each entry includes the Lean 4 theor
   - Repos: `openai-permanent-hamiltonian-circuit-certificates`, `vinogradov-two-source-extractors-certificates`, `entropic-games-qre-geometry`, `online-learning-bandits-games-geometry` | Detail: `enriched/problems/mo-511368.json`
   - Lean: `theorem main : ∀ {A B C D : Type} [Fintype A] [Fintype B] [Fintype C] [Fintype D]     (g : Game A B) (h : Game C D) {a b c d : ℝ}, 0 < a → 0 < b → 0 < c → 0 < d →     NE g a b → NE`
 
-## Domain: `analytic_number_theory_arithmetic` (209 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (213 enriched items)
 
+- **`mo-422892`** (`pending` / `proof`, 2026-12-03) — Martigale that maximizes its expected number of upcrossings/downcrossings
+  - Repos: `stochastic-martingale-markov-geometry`, `coding-discrete-information-geometry`, `hitting-time-index-certificates`, `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/mo-422892.json`
+  - Lean: `theorem main : ∀ (T : ℕ), 1 ≤ T → ∀ (ε : ℝ), 0 < ε → ε < 1 / 2 →     ∃ P : ProbabilityMeasure (Path T), admissible P ∧       ∀ Q : ProbabilityMeasure (Path T), admissible Q →      `
 - **`Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H2.R2.H1.R2.H2`** (`step` / `proof`, 2026-12-03) — Step H2 of Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H2.R2.H1
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H2.R2.H1.R2.H2.json`
 - **`Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H1.R2.H1.R1.H3`** (`step` / `proof`, 2026-12-03) — Step H3 of Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H1.R2.H1
@@ -123,11 +126,8 @@ Updated `2026-12-03T21:04:47Z` (Cycle #42). Each entry includes the Lean 4 theor
 - **`mo-263443`** (`pending` / `proof`, 2026-12-03) — 2D laplace equation with Robin boundary condition (Green function)
   - Repos: `local-certification-phase-boundary`, `mathlib-plane-tree-catalan`, `mito-polariton-resource-boundary-certificates`, `pde-semigroup-robin-blowup-timestepping` | Detail: `enriched/problems/mo-263443.json`
   - Lean: `theorem main : ∀ a A : ℝ, 0 < a → A ≠ 0 →     ¬ ∃ c : ℝ, ∀ y : ℝ,       (1 + c) * Real.log (a ^ 2 + y ^ 2) +         A * (2 * a * (c - 1) / (a ^ 2 + y ^ 2)) = 0`
-- **`mo-254730`** (`pending` / `proof`, 2026-12-03) — Doubts on a paper by Lang in Transcendental Number Theory
-  - Repos: `analytic-multiplicative-sieve-diophantine-geometry`, `equiangular-lines-dim18-20-certificates`, `heisenberg-large-davenport`, `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/mo-254730.json`
-  - Lean: `theorem main :     (∀ (d : ℕ) (z : Fin d → ℂ) (F : ℂ → ℂ) (S : ℕ),       0 < S →       (∀ k : Fin d → ℕ, (∀ i, 1 ≤ k i ∧ k i ≤ S) → F (∑ i, (k i : ℂ) * z i) = 0) →       (∃ k : Fin`
 
-## Domain: `erdos_combinatorics_graphs` (154 enriched items)
+## Domain: `erdos_combinatorics_graphs` (155 enriched items)
 
 - **`Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H2.R2.H1.R2.H2`** (`step` / `proof`, 2026-12-03) — Step H2 of Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H2.R2.H1
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H2.R2.H1.R2.H2.json`
@@ -187,7 +187,7 @@ Updated `2026-12-03T21:04:47Z` (Cycle #42). Each entry includes the Lean 4 theor
   - Repos: `erdos-36-minimum-overlap`, `gap-hamming-disambiguation-certificates`, `hypercube-generalized-turan-q4`, `beyond-gap-gibbs-certificates` | Detail: `enriched/problems/mo-443344.json`
   - Lean: `theorem main :     (∀ n N : ℕ, 1 ≤ n → 2 ≤ N → ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 2 →       1 - (N.choose 2 : ℝ) * Real.exp (-2 * (n : ℝ) * (1 / 2 - γ) ^ 2) ≤ minGapProb N n γ) ∧     (∀ n N `
 
-## Domain: `general` (80 enriched items)
+## Domain: `general` (82 enriched items)
 
 - **`mo-430703`** (`pending` / `proof`, 2026-12-03) — Is (the generalised) Sard's theorem optimal?
   - Repos: `sparse-monge-optimal-dp-and-rectangle-rank`, `harmonic-uncertainty-frame-geometry`, `additive-gkls-leaky-boundary`, `analytic-slice-partition-rank-separations-finite-fields` | Detail: `enriched/problems/mo-430703.json`
@@ -249,7 +249,7 @@ Updated `2026-12-03T21:04:47Z` (Cycle #42). Each entry includes the Lean 4 theor
   - Repos: `nearly-optimal-integer-roots-certificates`, `equiangular-lines-sharp-fixed-angle-families`, `markov-perturbation-variance-geometry`, `pauli-weyl-quantum-ricci-curvature` | Detail: `enriched/problems/mo-457623.json`
   - Lean: `theorem main :     (∀ α : ℝ, Irrational α → ∀ c ε : ℝ, 0 < ε → ε < 1 →       ∃ V : ℝ, Tendsto (fun N : ℕ => variance (spacings α c ε N)) atTop (𝓝 V)) ∧     (∀ c ε : ℝ, 0 < ε → ε < `
 
-## Domain: `spectral_matrix_operator_pde` (246 enriched items)
+## Domain: `spectral_matrix_operator_pde` (250 enriched items)
 
 - **`mo-135769`** (`pending` / `proof`, 2026-12-03) — Operators from $L^{\infty}$ to $L^{\infty}$
   - Repos: `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `functional-operator-fredholm-geometry`, `harmonic-uncertainty-legendre-toeplitz` | Detail: `enriched/problems/mo-135769.json`

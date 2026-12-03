@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T21:04:47Z` (Cycle #42).
+Updated `2026-12-03T21:14:44Z` (Cycle #43).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -20,6 +20,9 @@ Updated `2026-12-03T21:04:47Z` (Cycle #42).
   - Open step: `oeis-a272084.R1.H2`
 - **`oeis-a088508`** (1 open steps remaining; repos: general)
   - Open step: `oeis-a088508.R1.H2`
+- **`mo-478499`** (2 open steps remaining; repos: choi-tensor-power-positivity-and-indecomposability, paper134-walled-brauer-classification-npt-bound-entanglement, qst-resolvent-monotones-complete-convertibility, border-vp-vnp-residue-certificates, non-tracial-kms-ancilla-collapse-ricci, positive-grassmannian-plucker-chasm)
+  - Open step: `mo-478499.R1.H1`
+  - Open step: `mo-478499.R1.H2`
 - **`mo-504646`** (2 open steps remaining; repos: spectral-graph-extremal-geometry, coding-discrete-information-geometry, convex-variational-ball-geometry, curve-isoperimetric-csf-geometry, hypercube-edge-c6-q4, magnetic-laplacian-frustration-geometry)
   - Open step: `mo-504646.R1.H1`
   - Open step: `mo-504646.R1.H2`
@@ -84,15 +87,11 @@ Updated `2026-12-03T21:04:47Z` (Cycle #42).
   - Open step: `oeis-a345079.R1.H1`
   - Open step: `oeis-a345079.R1.H2`
   - Open step: `oeis-a345079.R1.H3`
-- **`Erdos813.erdos_813.variants.upper`** (3 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap, erdos-86-hypercube-c4)
-  - Open step: `Erdos813.erdos_813.variants.upper.R2.H2`
-  - Open step: `Erdos813.erdos_813.variants.upper.R1.H1`
-  - Open step: `Erdos813.erdos_813.variants.upper.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `98` steps solved in last 24h (`3447` total solved steps)
-- **`Erdos101.erdos_101`**: `11` steps solved in last 24h (`1102` total solved steps)
+- **`Erdos1052.erdos_1052`**: `97` steps solved in last 24h (`3447` total solved steps)
+- **`Erdos101.erdos_101`**: `10` steps solved in last 24h (`1102` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `9` steps solved in last 24h (`937` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `7` steps solved in last 24h (`323` total solved steps)

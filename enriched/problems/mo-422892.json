@@ -1,0 +1,36 @@
+{
+  "id": "mo-422892",
+  "title": "Martigale that maximizes its expected number of upcrossings/downcrossings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/422892",
+  "module": "OMAStatements.S_mo_422892",
+  "file": "statements/mo-422892.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422892.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T\\ge 1$ be some fixed integer. Consider a discrete-time martingale $(X_t)_{t=0,1,\\ldots, T}$ or a continous-time martingale $(X_t)_{0\\le t\\le T}$ (the latter can be continuous or cadlag if it helps) s.t.\n\n$$X_0=1/2 \\quad\\mbox{ and } \\quad \\mathbb P(X_T\\in \\{0,1\\})=1.\\quad\\quad\\quad (\\ast)$$\n\nFor every (fixed) $\\epsilon\\in (0,1/2)$, denote by $U_{\\epsilon}$ (resp. $D_{\\epsilon}$) the number of upcrossing (resp. downcorssing) of $X$ accross $[1/2-\\epsilon,1/2+\\epsilon]$ over $[0,T]$, see e.g. \nUpcrossings, Downcrossings, and Martingale Convergence\n. Does there exist a martingale satisfying $(\\ast)$ that maximizes $\\mathbb E[U_{\\epsilon}+D_{\\epsilon}]$ (or $\\mathbb E[\\max(U_{\\epsilon},D_{\\epsilon})]$)?\n\nAny answer, comments and references are highly appreciated.\n\nPS : In view of Doob’s upcrossing/downcrossing lemma, one has\n\n$$2\\epsilon\\mathbb E[U_{\\epsilon}]\\le \\mathbb E[\\max(1/2-\\epsilon-X_T,0)]=1/4-\\epsilon/2 \\quad\\mbox{and} \\quad 2\\epsilon\\mathbb E[D_{\\epsilon}]\\le \\mathbb E[\\max(X_T-1/2+\\epsilon,0)]= 1/4-\\epsilon/2.$$\n\nCould we expect the maximum is equal to $1/4\\epsilon-1/2$?",
+  "lean": "theorem main : ∀ (T : ℕ), 1 ≤ T → ∀ (ε : ℝ), 0 < ε → ε < 1 / 2 →\n    ∃ P : ProbabilityMeasure (Path T), admissible P ∧\n      ∀ Q : ProbabilityMeasure (Path T), admissible Q →\n        expectedCrossings ε Q ≤ expectedCrossings ε P",
+  "solution": {
+    "problem_id": "mo-422892",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143817",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T21:04:04.0468+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:14:42Z"
+}

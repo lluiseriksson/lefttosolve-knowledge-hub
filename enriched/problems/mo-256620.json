@@ -1,0 +1,36 @@
+{
+  "id": "mo-256620",
+  "title": "Roots of a partially holomorphic function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/256620",
+  "module": "OMAStatements.S_mo_256620",
+  "file": "statements/mo-256620.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-256620.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega$ be an open subset of $\\mathbb R^d$, let $U$ be an open subset of $\\mathbb C$ and let $f:\\Omega\\times U\\rightarrow\\mathbb C$ be a $C^\\infty$ function which is holomorphic with respect to $\\zeta$ on $U$. Let me assume that for some $(x_0,\\zeta_0)\\in \\Omega\\times U$,\n$$\nf(x_0,\\zeta_0)=0,\\quad \\frac{\\partial f}{\\partial \\zeta}(x_0,\\zeta_0)\\not=0.\n$$\nI want to show that there exists a smooth function $\\lambda$ defined near $x_0$ such that $\\lambda(x_0)=\\zeta_0$ and\n$$\nf(x,\\zeta)=e_0(x,\\zeta)(\\zeta-\\lambda(x)),\n$$\nwhere $e_0$ is a $C^\\infty$ non-vanishing function defined near $(x_0,\\zeta_0)$ which is holomorphic with respect to $\\zeta$ and $\\lambda$ is a $C^\\infty$ function defined near $x_0$.\n\nThis is obvious when $f$ is analytic by the holomorphic implicit function theorem.\nHowever, with $f$ only $C^\\infty$ with respect to $x$, I would like to avoid resorting to sophisticated arguments such as the Malgrange Preparation Theorem.",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (Ω : Set (Fin d → ℝ)) (U : Set ℂ)\n      (f : (Fin d → ℝ) × ℂ → ℂ) (x₀ : Fin d → ℝ) (ζ₀ : ℂ),\n      IsOpen Ω → IsOpen U → x₀ ∈ Ω → ζ₀ ∈ U →\n      ContDiffOn ℝ ∞ f (Ω ×ˢ U) →\n      (∀ x ∈ Ω, DifferentiableOn ℂ (fun ζ => f (x, ζ)) U) →\n      f (x₀, ζ₀) = 0 →\n      deriv (fun ζ => f (x₀, ζ)) ζ₀ ≠ 0 →\n      ∃ (Ω' : Set (Fin d → ℝ)) (U' : Set ℂ)\n        (lam : (Fin d → ℝ) → ℂ) (e₀ : (Fin d → ℝ) × ℂ → ℂ),\n        IsOpen Ω' ∧ x₀ ∈ Ω' ∧ Ω' ⊆ Ω ∧\n        IsOpen U' ∧ ζ₀ ∈ U' ∧ U' ⊆ U ∧\n        ContDiffOn ℝ ∞ lam Ω' ∧ lam x₀ = ζ₀ ∧\n        ContDiffOn ℝ ∞ e₀ (Ω' ×ˢ U') ∧\n        (∀ x ∈ Ω', DifferentiableOn ℂ (fun ζ => e₀ (x, ζ)) U') ∧\n        (∀ x ∈ Ω', ∀ ζ ∈ U', e₀ (x, ζ) ≠ 0) ∧\n        (∀ x ∈ Ω', ∀ ζ ∈ U', f (x, ζ) = e₀ (x, ζ) * (ζ - lam x))",
+  "solution": {
+    "problem_id": "mo-256620",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-256620.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:38:53.689628+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:14:39Z"
+}

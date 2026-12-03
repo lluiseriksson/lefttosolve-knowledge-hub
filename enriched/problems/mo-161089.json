@@ -1,0 +1,37 @@
+{
+  "id": "mo-161089",
+  "title": "Stationary Distribution for Markov-like system?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/161089",
+  "module": "OMAStatements.S_mo_161089",
+  "file": "statements/mo-161089.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-161089.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let \n\\begin{equation}\nA=\n\\begin{pmatrix}\n0 & a_{1,2} & a_{1,3} \\\\\na_{2,1} & 0 & a_{2,3} \\\\\na_{3,1} & a_{3,2} & 0\n\\end{pmatrix},\n\\end{equation}\n\n\\begin{equation}\nB=\n\\begin{pmatrix}\n0 & 1 & 1 \\\\\n1 & 0 & 1 \\\\\n1 & 1 & 0\n\\end{pmatrix}\n\\end{equation}\nwith $a_{i,j}>=0$ (no stochastic matrix) and $\\pi\\in\\mathbb{R_{}}_{+}^3$.\nThe system I want to solve is\n\\begin{equation}\n\\langle\\pi,\\pi B\\rangle=\\pi A\n\\end{equation},\nwhere $\\langle.,.\\rangle: \\mathbb{R}^3\\to\\mathbb{R}^3$ is the elementwise multiplication of two vectors. Via programming, I found that with an arbitrary starting vector $\\pi_0\\in\\mathbb{R}_{+}^3$, the following sequence converges to the desired solution $\\pi$:\n\\begin{equation}\n\\pi_{i+1}:=\\frac{\\pi_{i}A}{\\pi_{i}B},\n\\end{equation}\nwhere the fraction is again elementwise.\n\nCan anyone help me prove existence and uniqueness of a solution (except the trivial one) to the system via this convergence? It looks a bit like the stationary distribution of irreducible Markov Chains, but it is different.\n\nAlso thankful for references to literature or other posts here. Thanks!\n\nRemark: I already asked a quite similar question on Stackexchange Mathematics …",
+  "lean": "theorem main : ∀ (a : ℝ), 0 < a → ∀ (p : Fin 3 → ℝ), (∀ i, 0 ≤ p i) →\n    (Balance a p ↔ p 0 = 0 ∧ (p 1 = 0 ∨ p 2 = 0))",
+  "solution": {
+    "problem_id": "mo-161089",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122583",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T23:44:35.147791+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:14:38Z"
+}

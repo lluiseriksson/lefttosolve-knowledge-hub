@@ -1,8 +1,38 @@
 {
-  "updated_utc": "2026-12-03T21:04:47Z",
-  "cycle": 42,
-  "count": 705,
+  "updated_utc": "2026-12-03T21:14:44Z",
+  "cycle": 43,
+  "count": 716,
   "items": [
+    {
+      "problem_id": "mo-422892",
+      "title": "Martigale that maximizes its expected number of upcrossings/downcrossings",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T21:04:04.0468+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143817",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_422892",
+      "proofFile": "proofs/mo-422892.lean",
+      "lean_preview": "theorem main : ∀ (T : ℕ), 1 ≤ T → ∀ (ε : ℝ), 0 < ε → ε < 1 / 2 →\n    ∃ P : ProbabilityMeasure (Path T), admissible P ∧\n      ∀ Q : ProbabilityMeasure (Path T), admissible Q →\n        expectedCrossings ε Q ≤ expectedCrossings ε P",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "artin"
+      ],
+      "matched_repos": [
+        "stochastic-martingale-markov-geometry",
+        "coding-discrete-information-geometry",
+        "hitting-time-index-certificates",
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
     {
       "problem_id": "Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H2.R2.H1.R2.H2",
       "title": "Step H2 of Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H2.R2.H1",
@@ -4654,6 +4684,35 @@
       "priority_score": 102
     },
     {
+      "problem_id": "mo-448683",
+      "title": "An additive combinatoric probability question",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:39:16.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143450",
+      "fields": [
+        "Probability",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_448683",
+      "proofFile": "proofs/mo-448683.lean",
+      "lean_preview": "theorem main : Asymptotics.IsBigO Filter.atTop (fun n : ℕ ↦ expected (n+1)) (fun _ ↦ (1 : ℝ))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "additive-gkls-leaky-boundary",
+        "cartan-symmetric-space-synchronization",
+        "erdos-1033-triangle-degree-sum",
+        "hitting-time-index-certificates",
+        "hodge-conjecture-research-front"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
       "problem_id": "mo-397133",
       "title": "Canonical form of complex skew symmetric matrix",
       "outcome": "pending",
@@ -4720,6 +4779,38 @@
       "priority_score": 121
     },
     {
+      "problem_id": "mo-256620",
+      "title": "Roots of a partially holomorphic function",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:38:53.689628+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-256620.lean",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_256620",
+      "proofFile": "proofs/mo-256620.lean",
+      "lean_preview": "theorem main :\n    ∀ (d : ℕ) (Ω : Set (Fin d → ℝ)) (U : Set ℂ)\n      (f : (Fin d → ℝ) × ℂ → ℂ) (x₀ : Fin d → ℝ) (ζ₀ : ℂ),\n      IsOpen Ω → IsOpen U → x₀ ∈ Ω → ζ₀ ∈ U →\n      ContDiffOn ℝ ∞ f (Ω ×ˢ U) →\n      (∀ x ∈ Ω, DifferentiableOn ℂ (fun ζ => f (x, ζ)) U) →\n      f (x₀, ζ₀) = 0 →\n      deriv (fu",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "zeta"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
       "problem_id": "mo-249101",
       "title": "Fourier series and regular distribution",
       "outcome": "pending",
@@ -4753,6 +4844,38 @@
       ],
       "top_repo_score": 9,
       "priority_score": 120
+    },
+    {
+      "problem_id": "mo-247309",
+      "title": "An algebraically generated set of linear orders",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:38:12.638217+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-247309.lean",
+      "fields": [
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_247309",
+      "proofFile": "proofs/mo-247309.lean",
+      "lean_preview": "theorem main :\n    ∀ (L : Type) [LinearOrder L],\n      InS L ↔ (Countable L ∧ Nonempty L ∧ IsScattered L)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "pde-semigroup-robin-blowup-timestepping",
+        "quantum-cmlsi-reverse-kl",
+        "unitary-multiplicative-finite-free-info",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "grh-lean-linear-window-sharp-bounds"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
     },
     {
       "problem_id": "mo-235100",
@@ -4892,6 +5015,34 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-143329",
+      "title": "Distribution of a product of two discrete i.i.d. variables",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:37:06.366398+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-143329.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_143329",
+      "proofFile": "proofs/mo-143329.lean",
+      "lean_preview": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]\n      (s₁ s₂ : ℝ), 0 < s₁ → 0 < s₂ →\n      let rho : ℝ → ℤ → ℝ := fun s k => Real.exp (-(k : ℝ) ^ 2 / s ^ 2)\n      let Z : ℝ → ℝ := fun s => ∑' k : ℤ, rho s k\n      ∀ (X₁ X₂ : Ω → ℤ),\n      Measurable X₁ → ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "nfce-extensive-form-sharp-gap-and-support",
+        "coding-discrete-information-geometry",
+        "det-matrix-product-verification-certificates",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "lean-gaussian-field",
+        "matrix-logdet-means-resolvent-perron"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
       "problem_id": "mo-131903",
       "title": "purely non-algebraic extension that is not separable",
       "outcome": "pending",
@@ -4916,6 +5067,43 @@
       ],
       "top_repo_score": 6,
       "priority_score": 81
+    },
+    {
+      "problem_id": "mo-116940",
+      "title": "Does existence of an isolated solution imply the Jacobian determinant is non-zero?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:36:09.585454+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-116940.lean",
+      "fields": [
+        "General Algebra",
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_116940",
+      "proofFile": "proofs/mo-116940.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (f : Fin n → MvPowerSeries (Fin n) ℂ),\n      (∀ i, MvPowerSeries.constantCoeff (f i) = 0) →\n      (Ideal.span (Set.range f)).radical =\n        IsLocalRing.maximalIdeal (MvPowerSeries (Fin n) ℂ) →\n      Matrix.det (Matrix.of fun i j : Fin n => MvPowerSeries.pderiv ℂ j (f ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "matrix",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "polynomial-master-equations-certificates",
+        "det-matrix-product-verification-certificates",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "complex-polynomial-szego-mahler-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "harmonic-uncertainty-frame-geometry"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 123
     },
     {
       "problem_id": "mo-116860",
@@ -4954,6 +5142,41 @@
       "priority_score": 117
     },
     {
+      "problem_id": "arxiv-2611.19589",
+      "title": "On the false discovery rate of one-sided p-values under Gaussian dependence",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T19:35:53.910414+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/arxiv-2611.19589.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2611_19589",
+      "proofFile": "proofs/arxiv-2611.19589.lean",
+      "lean_preview": "theorem main : ∀ (K : ℕ) (q : ℝ), 1 ≤ K → 0 < q → q < 1 →\n    ∀ (S : Matrix (Fin K) (Fin K) ℝ) (I₀ : Finset (Fin K)) (a : Fin K → ℝ → ℝ),\n      IsCorrMatrix S → I₀.Nonempty →\n      (∀ i, Measurable (a i) ∧ Monotone (a i) ∧ ∀ x, a i x ∈ Set.Icc (0 : ℝ) 1) →\n      bhFDR K q S I₀ a ≤\n        sSup {p : ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "monotone",
+        "np"
+      ],
+      "matched_repos": [
+        "unitary-multiplicative-finite-free-info",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "det-matrix-product-verification-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "free-prob-sparse-hamiltonian-certificates",
+        "monotone-splitting-cayley-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 127
+    },
+    {
       "problem_id": "arxiv-2510.22385",
       "title": "Two $t$-analogues of the tree inversion enumerator",
       "outcome": "pending",
@@ -4984,6 +5207,38 @@
       ],
       "top_repo_score": 9,
       "priority_score": 109
+    },
+    {
+      "problem_id": "arxiv-2411.07689",
+      "title": "On the absence of quantitatively critical measure equivalence couplings",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T19:35:31.758343+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/arxiv-2411.07689.lean",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2411_07689",
+      "proofFile": "proofs/arxiv-2411.07689.lean",
+      "lean_preview": "theorem main :\n    ∃ (k l : ℕ), 0 < k ∧ 0 < l ∧\n      ∃ (Ω : Type) (_ : MeasurableSpace Ω) (μ : Measure Ω)\n        (C : MECoupling (k + l) k Ω μ),\n        IsLpCocycle C ((k : ℝ) / ((k + l : ℕ) : ℝ))",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "critical-steering-certificates",
+        "npt-bound-entanglement-sharp-fidelity-and-threshold",
+        "optimal-cnot-hardness-certificates",
+        "vinogradov-two-source-extractors-certificates",
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 106
     },
     {
       "problem_id": "arxiv-2211.09209",
@@ -21724,6 +21979,115 @@
       ],
       "top_repo_score": 11,
       "priority_score": 88
+    },
+    {
+      "problem_id": "mo-478499",
+      "title": "Is this generalized character always a character?",
+      "outcome": "open",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T23:48:27.655308+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122748",
+      "fields": [
+        "Group Theory",
+        "General Algebra"
+      ],
+      "difficulty": 57,
+      "module": "OMAStatements.S_mo_478499",
+      "proofFile": "proofs/mo-478499.lean",
+      "lean_preview": "theorem main :\n    ∀ (G : Type) [Group G] [Fintype G], ∀ p : ℕ, Nat.Prime p →\n      ∃ (n : ℕ) (ρ : Representation ℂ G (Fin n → ℂ)),\n        ∀ y : G, ρ.character y = centralizerCount p y",
+      "open_steps_remaining": [
+        "mo-478499.R1.H1",
+        "mo-478499.R1.H2"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "brauer",
+        "frobenius",
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "choi-tensor-power-positivity-and-indecomposability",
+        "paper134-walled-brauer-classification-npt-bound-entanglement",
+        "qst-resolvent-monotones-complete-convertibility",
+        "border-vp-vnp-residue-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 148
+    },
+    {
+      "problem_id": "mo-155630",
+      "title": "Hitting edges in graphs at random and let them die with honor",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T23:48:25.269166+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120117",
+      "fields": [
+        "Combinatorics",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_155630",
+      "proofFile": "proofs/mo-155630.lean",
+      "lean_preview": "theorem main :\n    (∀ n : ℕ, let G := cycleGraph (n+3)\n      TwoConn G ∧ ∀ B ⊆ G.edgeFinset,\n        probability G.edgeFinset B = if B.card = 1 then 1 / (2 : ℝ)^(n+3) else 0) ∧\n    (∀ (V : Type) (E B W : Finset (Sym2 V)), B ⊆ E → W ⊆ E → Disjoint B W →\n      (∃ u v : V, s(u,v) ∈ B ∧ (fromEdgeSet (W ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "graph-slepian-area-laws",
+        "hypercube-edge-c6-q4",
+        "psd-graph-positivity-clifford-chasm",
+        "split-graph-2pebbling",
+        "extremal-spectral-graph-envelopes"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-161089",
+      "title": "Stationary Distribution for Markov-like system?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T23:44:35.147791+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122583",
+      "fields": [
+        "Harmonic Analysis",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_161089",
+      "proofFile": "proofs/mo-161089.lean",
+      "lean_preview": "theorem main : ∀ (a : ℝ), 0 < a → ∀ (p : Fin 3 → ℝ), (∀ i, 0 ≤ p i) →\n    (Balance a p ↔ p 0 = 0 ∧ (p 1 = 0 ∨ p 2 = 0))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "artin",
+        "matrix"
+      ],
+      "matched_repos": [
+        "stochastic-martingale-markov-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "markov-perturbation-variance-geometry",
+        "matrix-logdet-means-resolvent-perron"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
     },
     {
       "problem_id": "oeis-a290633",

@@ -1,0 +1,37 @@
+{
+  "id": "mo-448683",
+  "title": "An additive combinatoric probability question",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/448683",
+  "module": "OMAStatements.S_mo_448683",
+  "file": "statements/mo-448683.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448683.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked the question in cs-theory stack exchange but was advised a pure math forum would be more apt. Link to the question:\nhttps://cstheory.stackexchange.com/questions/52930/an-additive-combinatoric-probability-question\nFor the sake of completeness I am once again writing the problem:\n\nLet $A,B \\subset [d]$, where $[d] = \\{0,...,d \\}$, such that $A\\cap B = \\phi$ and $|A| = |B| = \\frac{d+1}{2}$. I was studying the size of $|(2A \\cup 2B) \\triangle (A+B)|$, where $\\triangle$ is the symmetric difference, for a research problem. Note that $2A = \\{a+b | a,b \\in A \\}$ and $A+B = \\{a+b | a \\in A, b\\in B \\} $. I ran some simulations for random subsets of $A, B$ for different sizes of $d$ and I conjecture that for randomized subsets $A,B\\subset [d]$ satisfying the above property, $\\mathbb{E}\\left[|(2A\\cup 2B)\\triangle (A+B)|\\right] = \\mathcal{O}(1)$. I have been trying to prove the conjecture for some time but have been unable to. Any help would be appreciated.",
+  "lean": "theorem main : Asymptotics.IsBigO Filter.atTop (fun n : ℕ ↦ expected (n+1)) (fun _ ↦ (1 : ℝ))",
+  "solution": {
+    "problem_id": "mo-448683",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143450",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:39:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:14:38Z"
+}

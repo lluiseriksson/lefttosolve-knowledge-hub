@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2611.19589",
+  "title": "On the false discovery rate of one-sided p-values under Gaussian dependence",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2611.19589",
+  "module": "OMAStatements.S_arxiv_2611_19589",
+  "file": "statements/arxiv-2611.19589.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2611.19589.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We ask whether the global null is least favorable after optimizing over correlation matrices.\n\nWe study the false discovery rate (FDR) of the Benjamini-Hochberg procedure for $K$ hypotheses at nominal level $q$ under Gaussian dependence of one-sided p-values. We ask whether the global null is least favorable after optimizing over correlation matrices. We show that the global null attains the worst-case FDR for $K\\le3$ at every level. In dimension eight, an explicit mixed-null construction has FDR $21q/20$ for $0<q<1/2$. It exceeds the global-null maximum for all sufficiently small $q$, by a uniform extension of the known fixed-matrix small-level Simes bound. For $0<q<1/2$, we identify eight as the first inflation dimension in the monotone rank-one class and prove that $21q/20$ is its exact eight-dimensional maximum. In the same level range, the sharp multiplicative bound over all dimensions in this class is twice the omega constant $w = W(1)$, where $W$ is the Lambert $W$ function. This bound is approached as the dimension increases. We also give scale conditions for stability around the independence benchmark $m_0q/K$, where $m_0$ is the number of true nulls, and obtain a dimension-free upper bound of $q+q^2/2+O(q^3)$ at small levels under the global null with nonpositive correlations.",
+  "lean": "theorem main : ∀ (K : ℕ) (q : ℝ), 1 ≤ K → 0 < q → q < 1 →\n    ∀ (S : Matrix (Fin K) (Fin K) ℝ) (I₀ : Finset (Fin K)) (a : Fin K → ℝ → ℝ),\n      IsCorrMatrix S → I₀.Nonempty →\n      (∀ i, Measurable (a i) ∧ Monotone (a i) ∧ ∀ x, a i x ∈ Set.Icc (0 : ℝ) 1) →\n      bhFDR K q S I₀ a ≤\n        sSup {p : ℝ | ∃ S' : Matrix (Fin K) (Fin K) ℝ, IsCorrMatrix S' ∧ p = simesProb K q S'}",
+  "solution": {
+    "problem_id": "arxiv-2611.19589",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/arxiv-2611.19589.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-03T19:35:53.910414+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:14:42Z"
+}
