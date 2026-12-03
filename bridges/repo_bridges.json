@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-03T16:05:06Z",
-  "cycle": 13,
-  "count": 160,
+  "updated_utc": "2026-12-03T16:15:12Z",
+  "cycle": 14,
+  "count": 170,
   "items": [
     {
       "problem_id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H1.R1.H1",
@@ -3694,6 +3694,77 @@
       "priority_score": 117
     },
     {
+      "problem_id": "mo-412509",
+      "title": "Analysis proof of dual number spectral theorem",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T08:12:25.770613+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132064",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_412509",
+      "proofFile": "proofs/mo-412509.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (M : ℝ → Matrix (Fin n) (Fin n) ℝ),\n    ContDiff ℝ ∞ M →\n    (∀ t, (M t).IsSymm) →\n    ∃ U S : ℝ → Matrix (Fin n) (Fin n) ℝ,\n      (∀ t, U t ∈ Matrix.orthogonalGroup (Fin n) ℝ) ∧\n      (∀ t, (S t).IsDiag) ∧\n      (∀ t, M t = U t * S t * (U t)ᵀ) ∧\n      DifferentiableAt ℝ U 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix",
+        "spectral"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "orthogonal-minimax-coherence-and-conference-rigidity",
+        "differential-spectral-isoperimetric-geometry",
+        "extremal-spectral-graph-envelopes",
+        "finite-sample-spectral-certificates",
+        "ising-hubbard-spectral-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-457508",
+      "title": "The Dirichlet series of the harmonic numbers",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:12:24.120388+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129378",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_457508",
+      "proofFile": "proofs/mo-457508.lean",
+      "lean_preview": "theorem main :\n    (∀ s : ℂ, Summable (fun n : ℕ => (harmonic n : ℂ) / (n : ℂ) ^ s) ↔ 1 < s.re) ∧\n      (∃ G : ℂ → ℂ,\n        MeromorphicOn G Set.univ ∧\n        AnalyticOnNhd ℂ G {s : ℂ | ∀ m : ℕ, s ≠ 1 - (m : ℂ)} ∧\n        (∀ s : ℂ, 1 < s.re → G s = ∑' n : ℕ, (harmonic n : ℂ) / (n : ℂ) ^ s) ∧\n     ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "euler",
+        "information",
+        "zeta"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "coding-discrete-information-geometry",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "gaussian-steering-analytic-saturation-and-chsh"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "arxiv-2206.10115",
       "title": "On noncommutative bounded factorization domains and prime rings",
       "outcome": "pending",
@@ -3731,6 +3802,78 @@
       "priority_score": 124
     },
     {
+      "problem_id": "mo-284015",
+      "title": "A bounded operator associated with a principal bundle",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:04:35.281152+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131356",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_284015",
+      "proofFile": "proofs/mo-284015.lean",
+      "lean_preview": "theorem main :\n    ∀     {G X B : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]\n    [MeasurableSpace G] [BorelSpace G] (μ : MeasureTheory.Measure G) [μ.IsHaarMeasure]\n    [MeasureTheory.IsProbabilityMeasure μ]\n    [TopologicalSpace X] [TopologicalSpace B]\n    [MulActi",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "haar measure",
+        "lie group",
+        "operator"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "unitary-multiplicative-finite-free-info",
+        "functional-operator-fredholm-geometry",
+        "grh-lean-linear-window-sharp-bounds",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "analytic-multiplicative-sieve-diophantine-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 132
+    },
+    {
+      "problem_id": "mo-366559",
+      "title": "Sum of an operator with disconnected spectrum and a compact operator is strongly reducible",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T07:49:22.5259+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131634",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_366559",
+      "proofFile": "proofs/mo-366559.lean",
+      "lean_preview": "theorem main : ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    [TopologicalSpace.SeparableSpace H], ¬ FiniteDimensional ℂ H →\n    ∀ T : H →L[ℂ] H, ¬ IsConnected (spectrum ℂ T) →\n    ∀ K : H →L[ℂ] H, IsCompactOperator K →\n    ∃ P : H →L[ℂ] H, P * P = P ∧ P ≠ 0 ∧ P ≠ ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "hilbert",
+        "operator"
+      ],
+      "matched_repos": [
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "openai-strongly-polynomial-lp-certificates",
+        "openai-tensor-asymptotic-spectrum-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "strongly-poly-lp-certificates",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
       "problem_id": "oeis-a340874",
       "title": "A340874: Square root of the determinant of the 3 X 3 matrix [prime(k), prime(k+1), prime(k+2); prime(k+3), prime(k+4), prime(k+5); prime(k+",
       "outcome": "pending",
@@ -3765,6 +3908,78 @@
       "priority_score": 121
     },
     {
+      "problem_id": "mo-362036",
+      "title": "For which sets of $(n, m, k)$ does there exist an edge-labelling (using $k$ labels) on $K_n$, such that every single-labelled subgraph is $K_m$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:45:56.086532+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130927",
+      "fields": [
+        "Combinatorics",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_362036",
+      "proofFile": "proofs/mo-362036.lean",
+      "lean_preview": "theorem main : ∀ k : ℕ,\n    (∃ f : Fin k → Fin 16 → Fin 4,\n      (∀ d g, (Finset.univ.filter (fun p => f d p = g)).card = 4) ∧\n      (∀ p q, p ≠ q → ∃! d, f d p = f d q)) ↔ k = 5",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "group"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "spectral-graph-extremal-geometry",
+        "coding-krawtchouk-chi2-geometry",
+        "harmonic-uncertainty-frame-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-299622",
+      "title": "Density in the graph norm",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:38:36.08776+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131440",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_299622",
+      "proofFile": "proofs/mo-299622.lean",
+      "lean_preview": "theorem main : ¬ (∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H]\n    [CompleteSpace H] [SeparableSpace H] (D : Submodule ℂ H) (A : D →ₗ[ℂ] H),\n    Dense (D : Set H) →\n    (∀ y z : H, (∀ x : D, ⟪A x, y⟫_ℂ = ⟪(x : H), z⟫_ℂ) ↔\n      ∃ v : D, (v : H) = y ∧ A v = z) →\n    (¬ ∃ c : ℝ, ∀ x : D",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "group",
+        "hilbert",
+        "operator"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "graph-slepian-area-laws",
+        "psd-graph-positivity-clifford-chasm",
+        "spectral-graph-extremal-geometry",
+        "extremal-spectral-graph-envelopes",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 132
+    },
+    {
       "problem_id": "mo-196447",
       "title": "Local section of Lie Groupoids",
       "outcome": "pending",
@@ -3796,6 +4011,106 @@
       ],
       "top_repo_score": 7,
       "priority_score": 114
+    },
+    {
+      "problem_id": "oeis-a369692",
+      "title": "A369692: Connected domination number of the n X n grid graph.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:29:36.735329+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131323",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a369692",
+      "proofFile": "proofs/oeis-a369692.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 2 ≤ n →\n    a (3 * n) = n * (3 * n + 1) ∧ a (3 * n - 1) = 3 * n ^ 2 - 1 ∧\n    a (3 * n - 2) = (n - 1) * (3 * n + 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "graph-slepian-area-laws",
+        "psd-graph-positivity-clifford-chasm",
+        "extremal-spectral-graph-envelopes",
+        "quantum-graph-braess",
+        "split-graph-2pebbling"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 100
+    },
+    {
+      "problem_id": "mo-209687",
+      "title": "pro-p dense subgroup in the free group",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:29:35.983652+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129851",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_209687",
+      "proofFile": "proofs/mo-209687.lean",
+      "lean_preview": "theorem main : ∀ (p : ℕ), p.Prime → ∀ (n : ℕ) (H : Subgroup (FreeGroup (Fin n))),\n    H.FG → ProPDense p H →\n    ∃ K : Subgroup (FreeGroup (Fin n)), K ≤ H ∧ Nonempty (K ≃* FreeGroup (Fin n)) ∧\n      ProPDense p K",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "extension-complexity-nonadditivity-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "unitary-multiplicative-finite-free-info",
+        "extension-complexity-cartesian-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-182423",
+      "title": "Is every supersmooth function a local polynomial?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:26:06.292027+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131232",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_182423",
+      "proofFile": "proofs/mo-182423.lean",
+      "lean_preview": "theorem main : ∀ (c d : ℝ) (f : ℝ → ℝ), c < d →\n    ContDiffOn ℝ ∞ f (Ioo c d) →\n    (∀ a : ℕ → ℝ, ∀ᶠ x : Ioo c d in residual (Ioo c d),\n      Tendsto (fun n => a n * iteratedDerivWithin n f (Ioo c d) x) atTop (𝓝 0)) →\n    Dense {x : Ioo c d | ∃ (a b : ℝ) (p : Polynomial ℝ),\n      (x : ℝ) ∈ Ioo a b ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "hall",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "complex-polynomial-szego-mahler-geometry",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "polynomial-decomposition-reconfig-certificates",
+        "polynomial-heat-collapse"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
     },
     {
       "problem_id": "mo-452045",
@@ -4609,6 +4924,43 @@
       ],
       "top_repo_score": 6,
       "priority_score": 111
+    },
+    {
+      "problem_id": "mo-266031",
+      "title": "Number of distinguishable sequences in a graph-coloring game",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:55:45.521788+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123798",
+      "fields": [
+        "Combinatorics",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_266031",
+      "proofFile": "proofs/mo-266031.lean",
+      "lean_preview": "theorem main : summarize (games 5) = ⟨9576, 72, 3744, 5760, 0, 3744, 4392, 1440⟩",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "coloring",
+        "graph",
+        "ramsey",
+        "ring"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "hypercube-vertex-turan-q5",
+        "ramsey-multiplicity-k6",
+        "unary-tracker-t-count-lower-bounds",
+        "coding-discrete-information-geometry",
+        "erdos-1033-triangle-degree-sum"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
     },
     {
       "problem_id": "mo-133777",

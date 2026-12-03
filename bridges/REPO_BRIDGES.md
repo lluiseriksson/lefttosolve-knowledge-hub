@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-03T16:05:06Z` (Cycle #13). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-03T16:15:12Z` (Cycle #14). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (87 enriched items)
+## Domain: `algebra_complexity_coding_info` (96 enriched items)
 
 - **`mo-342233`** (`pending` / `proof`, 2026-12-03) — Counting special metrics on finite fields
   - Repos: `coding-theory-delsarte-ml-geometry`, `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry`, `coding-krawtchouk-chi2-geometry` | Detail: `enriched/problems/mo-342233.json`
@@ -66,7 +66,7 @@ Updated `2026-12-03T16:05:06Z` (Cycle #13). Each entry includes the Lean 4 theor
   - Repos: `det-matrix-product-verification-certificates`, `ac0-not-in-bqac0-qpoly-certificates`, `cartan-symmetric-space-synchronization`, `nfce-extensive-form-sharp-gap-and-support` | Detail: `enriched/problems/arxiv-1911.03942.json`
   - Lean: `theorem main : ∀ n m l k : ℕ,     let p := physicistsHermite n * physicistsHermite m *       physicistsHermite l * physicistsHermite k     Real.sqrt (2 / Real.pi) * (∫ x : ℝ, p.eva`
 
-## Domain: `analytic_number_theory_arithmetic` (61 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (63 enriched items)
 
 - **`mo-35017`** (`pending` / `proof`, 2026-12-03) — Differential equation of line tangent to caustics
   - Repos: `dynamical-contraction-symplectic-geometry`, `differential-spectral-isoperimetric-geometry`, `harmonic-uncertainty-frame-geometry`, `stochastic-martingale-markov-geometry` | Detail: `enriched/problems/mo-35017.json`
@@ -131,7 +131,7 @@ Updated `2026-12-03T16:05:06Z` (Cycle #13). Each entry includes the Lean 4 theor
   - Repos: `respaldo-riemann-prime-resolvent`, `respaldo-riemann-resolvent-programme`, `riemann-prime-resolvent`, `riemann-resolvent-programme` | Detail: `enriched/problems/oeis-a002410.json`
   - Lean: `theorem main : Statement`
 
-## Domain: `erdos_combinatorics_graphs` (40 enriched items)
+## Domain: `erdos_combinatorics_graphs` (45 enriched items)
 
 - **`Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H1
   - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H1.R1.H1.json`
@@ -227,7 +227,7 @@ Updated `2026-12-03T16:05:06Z` (Cycle #13). Each entry includes the Lean 4 theor
   - Lean: `theorem main : ∀ n : ℕ, a (n + 1) - a n =     (Module.finrank ℂ (CuspForm (Gamma0 96) (2 * ((n : ℤ) + 2))) : ℤ)`
   - **Open reduction steps remaining (4):** `oeis-a003185.R2.H2.R1.H1, oeis-a003185.R2.H2.R1.H2, oeis-a003185.R2.H1, oeis-a003185.R1.H1`
 
-## Domain: `spectral_matrix_operator_pde` (56 enriched items)
+## Domain: `spectral_matrix_operator_pde` (60 enriched items)
 
 - **`mo-127364`** (`pending` / `proof`, 2026-12-03) — Chernoff bound in the not-quite-sub-exponential case
   - Repos: `statistical-learning-concentration-geometry`, `openai-fft-logarithmic-exponent-certificates`, `ac0-not-in-bqac0-qpoly-certificates`, `hodge-conjecture-research-front` | Detail: `enriched/problems/mo-127364.json`
@@ -290,7 +290,7 @@ Updated `2026-12-03T16:05:06Z` (Cycle #13). Each entry includes the Lean 4 theor
   - Repos: `det-matrix-product-verification-certificates`, `orthogonal-minimax-coherence-and-conference-rigidity`, `extensive-form-nfce-sharp-gap-and-hardness`, `lean-transfer-matrix` | Detail: `enriched/problems/arxiv-1912.01126.json`
   - Lean: `theorem main : ∀ {K : Type*} [Field K] (a b c d : K) (t : ℤ → ℤ → K),     t 0 0 = 1 → t 1 0 = a + 1 →     (∀ n k : ℤ, (k < 0 ∨ n < k) → t n k = 0) →     (∀ n k : ℤ, 1 ≤ n → 0 ≤ k →`
 
-## Domain: `yang_mills_lattice_qft` (9 enriched items)
+## Domain: `yang_mills_lattice_qft` (10 enriched items)
 
 - **`mo-443843`** (`pending` / `disproof`, 2026-12-03) — Modules over the unipotent subalgebra as direct summands of modules over a semisimple Lie algebra
   - Repos: `lie-algebra-trainability-certificates`, `positive-grassmannian-plucker-chasm`, `grh-lean-linear-window-sharp-bounds`, `radical-turnpike-galois-barriers-and-sdp` | Detail: `enriched/problems/mo-443843.json`
@@ -298,6 +298,9 @@ Updated `2026-12-03T16:05:06Z` (Cycle #13). Each entry includes the Lean 4 theor
 - **`mo-158415`** (`pending` / `proof`, 2026-12-03) — On Eigenvalues of the symmetric linear transformation related to a lie algebra's representation?
   - Repos: `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `lie-algebra-trainability-certificates`, `det-matrix-product-verification-certificates`, `cartan-symmetric-space-synchronization` | Detail: `enriched/problems/mo-158415.json`
   - Lean: `theorem main :     ∀ {L W ι : Type} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]     [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] [Fintype ι],    `
+- **`mo-284015`** (`pending` / `proof`, 2026-12-02) — A bounded operator associated with a principal bundle
+  - Repos: `quantum-hedetniemi-operator-calculus`, `unitary-multiplicative-finite-free-info`, `functional-operator-fredholm-geometry`, `grh-lean-linear-window-sharp-bounds` | Detail: `enriched/problems/mo-284015.json`
+  - Lean: `theorem main :     ∀     {G X B : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]     [MeasurableSpace G] [BorelSpace G] (μ : MeasureTheory.Measure G)`
 - **`mo-196447`** (`pending` / `proof`, 2026-12-02) — Local section of Lie Groupoids
   - Repos: `vinogradov-two-source-extractors-certificates`, `local-certification-phase-boundary`, `ac0-not-in-bqac0-qpoly-certificates`, `openai-omega-nine-fourths-lower-bound-certificates` | Detail: `enriched/problems/mo-196447.json`
   - Lean: `theorem main : IsOpen {p : ℝ × ℝ | ∃ g d : Bisection,     Relation.TransGen Meets g d ∧     p ∈ (fun x : ℝ => (x, g.1 x)) '' (d.1.source ∩ g.1.source)}`

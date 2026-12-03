@@ -1,0 +1,36 @@
+{
+  "id": "mo-299622",
+  "title": "Density in the graph norm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/299622",
+  "module": "OMAStatements.S_mo_299622",
+  "file": "statements/mo-299622.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-299622.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T\\in B(H)$, where $H$ is a (separable) complex Hilbert space. Let $A$ be an unbounded self-adjoint operator acting in $H$. We denote by $D(A)$ its domain. We endow it with the graph norm, e.g., $\\|f\\|+ \\|A f\\|$. It is a Hilbert space.\n\nSuppose that $T \\in B(D(A))$ and that $T$ bijective from $H$ to $H$.\n\nSince $T$ is a homeomorphism from $H$ to $H$ it is clear that the closure of $TD(A)$ is dense in $H$ for the norm of $H$.\n\nIs it true in general that $TD(A)$ is dense in D(A), where the space is endowed with the graph norm ?",
+  "lean": "theorem main : ¬ (∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H]\n    [CompleteSpace H] [SeparableSpace H] (D : Submodule ℂ H) (A : D →ₗ[ℂ] H),\n    Dense (D : Set H) →\n    (∀ y z : H, (∀ x : D, ⟪A x, y⟫_ℂ = ⟪(x : H), z⟫_ℂ) ↔\n      ∃ v : D, (v : H) = y ∧ A v = z) →\n    (¬ ∃ c : ℝ, ∀ x : D, ‖A x‖ ≤ c * ‖(x : H)‖) →\n    ∀ (T : H →L[ℂ] H) (S : D →ₗ[ℂ] D), Function.Bijective T →\n      (∀ x : D, (S x : H) = T (x : H)) →\n      (∃ c : ℝ, ∀ x : D, ‖(S x : H)‖ + ‖A (S x)‖ ≤\n        c * (‖(x : H)‖ + ‖A x‖)) →\n      ∀ (x : D) (ε : ℝ), 0 < ε → ∃ y : D,\n        ‖(S y : H) - (x : H)‖ + ‖A (S y) - A x‖ < ε)",
+  "solution": {
+    "problem_id": "mo-299622",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131440",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T07:38:36.08776+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:15:07Z"
+}

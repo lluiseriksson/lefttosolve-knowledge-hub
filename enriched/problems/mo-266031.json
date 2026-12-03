@@ -1,0 +1,37 @@
+{
+  "id": "mo-266031",
+  "title": "Number of distinguishable sequences in a graph-coloring game",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/266031",
+  "module": "OMAStatements.S_mo_266031",
+  "file": "statements/mo-266031.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266031.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is an extended version of this question, more carefully presented for professional mathematicians.\n\nConsider a two-player game on the complete undirected graph $K_5$, in which edges are initially uncolored. Player A chooses an uncolored edge and colors it blue, then player B chooses an uncolored edge and colors it red. Players alternate until one player (the loser) is forced to have colored three edges forming a triangle with the same color. (Such a game can end in a draw, as $K_5$ can be expressed as the union of two 5-cycles, as Gerhard Paseman points out.) Assume that on each move a player avoids completing such a triangle, if possible.\n\nQuestions\n\n• How many distinguishable games are there? Two games are distinguishable if there is no permutation of the vertex labels (and hence edge labels) that yields the same sequence of moves.\n\n• What is the discrete distribution of total moves in distinguishable games, assuming each valid game is equally likely?\n\n• One can use Ramsey theory to count the number of end configurations that end in a draw. What is the number of distinguishable games than end in a loss for player A, loss for player B, or draw? \n\n• Generalize the above to …",
+  "lean": "theorem main : summarize (games 5) = ⟨9576, 72, 3744, 5760, 0, 3744, 4392, 1440⟩",
+  "solution": {
+    "problem_id": "mo-266031",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123798",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T01:55:45.521788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:15:01Z"
+}

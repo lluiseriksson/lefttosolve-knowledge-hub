@@ -1,0 +1,36 @@
+{
+  "id": "mo-284015",
+  "title": "A bounded operator associated with a principal bundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/284015",
+  "module": "OMAStatements.S_mo_284015",
+  "file": "statements/mo-284015.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284015.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $(X, B, G)$ is a $G$- principal bundle where $G$ is a compact topological or Lie group.\nThe normalized Haar measure of (each fiber of ) $X$ is denoted by $\\mu$.\nThe space of continuos complex valued function on $X$ is denoted by $C(X)$ which is equiped with the sup norm and the standard operation.\n\nTo this principal bundle, we associate a bounded linear operator $T: C(X) \\to C(B)$ with $T(f)(b)=\\int_{q^{-1}(b)} fd\\mu$.\n\nThe above linear map $T$ has a right invers $S_q :C(B) \\to C(X)$ with $S_q (g)= g\\circ q$. Moreover $S_q$ is a linear isometry.\n\nQuestion: Is it true that every isometric right inverse of $T$ is a multiplicative operator?If yes,are there some right inverse $S_p$ for some continuous $p:X \\to B$ but $p$ is not homotopic to $q$?In particular what is the answer to the above question for the hopf fibration $S^3 \\to S^2$?",
+  "lean": "theorem main :\n    ∀     {G X B : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]\n    [MeasurableSpace G] [BorelSpace G] (μ : MeasureTheory.Measure G) [μ.IsHaarMeasure]\n    [MeasureTheory.IsProbabilityMeasure μ]\n    [TopologicalSpace X] [TopologicalSpace B]\n    [MulAction G X] [ContinuousSMul G X]\n    (q : C(X, B)) (hq_surj : Function.Surjective q)\n    (hfree : ∀ (γ : G) (x : X), γ • x = x → γ = 1)\n    (hinv : ∀ (γ : G) (x : X), q (γ • x) = q x)\n    (horbit : ∀ x y : X, q x = q y → ∃ γ : G, γ • x = y)\n    (hloc : ∀ b : B, ∃ U : Set B, IsOpen U ∧ b ∈ U ∧ ∃ s : ↥U → X, Continuous s ∧\n      (∀ u : ↥U, q (s u) = (u : B)) ∧\n      Topology.IsEmbedding (fun p : ↥U × G => p.2 • s p.1))\n    (S : (B →ᵇ ℂ) →ₗᵢ[ℂ] (X →ᵇ ℂ))\n    (hS : ∀ (g : (B →ᵇ ℂ)) (x : X),\n      MeasureTheory.integral μ (fun γ : G => S g (γ • x)) = g (q x)),\n    ∀ g h : (B →ᵇ ℂ), S (g * h) = S g * S h",
+  "solution": {
+    "problem_id": "mo-284015",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131356",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T08:04:35.281152+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:15:04Z"
+}

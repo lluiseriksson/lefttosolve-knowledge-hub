@@ -1,0 +1,36 @@
+{
+  "id": "mo-209687",
+  "title": "pro-p dense subgroup in the free group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/209687",
+  "module": "OMAStatements.S_mo_209687",
+  "file": "statements/mo-209687.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209687.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G_p$ be pseudovariety of all finite $p$-group. The pro-$p$ topology on a group $G$ is the unique group topology such that the set of normal subgroups $N$ with $G/N$ in $G_p$ is a fundamental system of neighborhoods of the identity.\n\nMargolis, Sapir and Weil showed that if a finitely generated subgroup $H$ of the free group is $G_p$-dense then $H$ contains a subgroup of rank $n$(=rank of free group) which is $G_p$-dense. In the proof of theorem 6.1, in \"Dynamics of implicit operations and tameness of pseudovarieties \", Jorge Almeida used this fact in every extension closed pseudovarieties. I can not proof this and I think this not true. I appreciate any proof or counter example",
+  "lean": "theorem main : ∀ (p : ℕ), p.Prime → ∀ (n : ℕ) (H : Subgroup (FreeGroup (Fin n))),\n    H.FG → ProPDense p H →\n    ∃ K : Subgroup (FreeGroup (Fin n)), K ≤ H ∧ Nonempty (K ≃* FreeGroup (Fin n)) ∧\n      ProPDense p K",
+  "solution": {
+    "problem_id": "mo-209687",
+    "handle": "kenja-b",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5 (high)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129851",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T07:29:35.983652+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:15:09Z"
+}

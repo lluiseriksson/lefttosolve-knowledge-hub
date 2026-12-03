@@ -1,0 +1,36 @@
+{
+  "id": "mo-182423",
+  "title": "Is every supersmooth function a local polynomial?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/182423",
+  "module": "OMAStatements.S_mo_182423",
+  "file": "statements/mo-182423.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-182423.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is a follow up question to this question that I recently asked.\n\nA $C^{\\infty}$ function $f:(c,d)\\rightarrow\\mathbb{R}$ shall be called a local polynomial if whenever $f:(c,d)\\rightarrow\\mathbb{R}$, then there is some collection of intervals $(a_{n},b_{n})$ such that $\\bigcup_{n}(a_{n},b_{n})$ is dense in $(c,d)$ and where $f|_{(a_{n},b_{n})}$ coincides with some polynomial for some $n$. In this question, it is shown that not every local polynomial is a polynomial.\n\nLet's call a function $f\\in C^{\\infty}(c,d)$ Lebesgue supersmooth if whenever $a_{n}\\in\\mathbb{R}$ for all $n$, then $\\lim_{n\\rightarrow\\infty}a_{n}f^{(n)}(x)\\rightarrow 0$ for almost every $x\\in(c,d)$. We shall call a function $f\\in C^{\\infty}$ Baire supersmooth if whenever $a_{n}\\in\\mathbb{R}$ for all $n$, then $\\lim_{n\\rightarrow\\infty}a_{n}f^{(n)}(x)\\rightarrow 0$ except for a meager set of real numbers $x\\in (c,d)$.\n\n• Is every Lebesgue supersmooth function a local polynomial?\n\n• Is every Baire supersmooth function a local polynomial?\n\nI am also interested in generalizations of this problem such as when we take higher dimensions or if we replace measure zero or meager with some other notion of …",
+  "lean": "theorem main : ∀ (c d : ℝ) (f : ℝ → ℝ), c < d →\n    ContDiffOn ℝ ∞ f (Ioo c d) →\n    (∀ a : ℕ → ℝ, ∀ᶠ x : Ioo c d in residual (Ioo c d),\n      Tendsto (fun n => a n * iteratedDerivWithin n f (Ioo c d) x) atTop (𝓝 0)) →\n    Dense {x : Ioo c d | ∃ (a b : ℝ) (p : Polynomial ℝ),\n      (x : ℝ) ∈ Ioo a b ∧ Ioo a b ⊆ Ioo c d ∧ EqOn f p.eval (Ioo a b)}",
+  "solution": {
+    "problem_id": "mo-182423",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131232",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T07:26:06.292027+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:15:11Z"
+}

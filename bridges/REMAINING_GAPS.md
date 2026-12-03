@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T16:05:06Z` (Cycle #13).
+Updated `2026-12-03T16:15:12Z` (Cycle #14).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
