@@ -1,0 +1,36 @@
+{
+  "id": "mo-380248",
+  "title": "Gaussian concentration/isoperimetric inequality with correlated Gaussian measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/380248",
+  "module": "OMAStatements.S_mo_380248",
+  "file": "statements/mo-380248.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-380248.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Famous Gaussian concentration inequality states that:\n\nIf $\\mathrm{F}$ is 1 -Lip, and $\\mathbb{E} F(X)=0,$ and $X=(X_1,...,X_n) \\sim N\\left(0, I_{n}\\right),$ then we have for some absolute constant $C>0$\n$$\n\\|F(X)\\|_{\\psi_{2}} \\leq C\n$$\nuniformly for all $\\mathrm{n}$.\n\nI always thought the independent condition for $X_1,...,X_n$ here is indispensable. But today I came across a special case: for finite measure $G(\\cdot)$ on $\\mathbb{N}$, and $F(X):=\\log \\sum_i \\exp(X_i)G(i)$. If we have $\\sup_i \\mathbb{E}X_i^2 <C^2$, then\n\n$$\n\\|F(X)-\\mathbb{E}F(X)\\|_{\\psi_{2}} \\leq C\n$$\neven when $X_1,X_2,...$ are correlated. I wonder if there is a generalization of such concentration inequality for correlated Gaussians for a class of function $F$.",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (w : Fin n → ℝ) (S : Matrix (Fin n) (Fin n) ℝ) (C : ℝ),\n      0 < C → (∀ i, 0 ≤ w i) → (∑ i, w i) = 1 →\n      S.PosSemidef → (∀ i, S i i ≤ C ^ 2) →\n      let μ := multivariateGaussian (0 : EuclideanSpace ℝ (Fin n)) S\n      (∀ t : ℝ,\n        ∫ x, Real.exp (t * (logSumExp w x - ∫ y, logSumExp w y ∂μ)) ∂μ ≤\n          Real.exp (((Real.pi / 2) * C) ^ 2 * t ^ 2 / 2)) ∧\n      (∀ u : ℝ, 0 ≤ u →\n        μ.real {x | u ≤ |logSumExp w x - ∫ y, logSumExp w y ∂μ|} ≤\n          2 * Real.exp (-2 * u ^ 2 / (Real.pi ^ 2 * C ^ 2))) ∧\n      (∀ t : ℝ, 1 ≤ t ∨ t ≤ 0 →\n        ∫ x, Real.exp (t * logSumExp w x) ∂μ ≤ Real.exp (C ^ 2 * t ^ 2 / 2))) ∧\n    (∀ (n : ℕ) (S : Matrix (Fin n) (Fin n) ℝ) (σ : ℝ) (L : ℝ≥0)\n      (F : EuclideanSpace ℝ (Fin n) → ℝ),\n      0 ≤ σ → S.PosSemidef →\n      (∀ v : EuclideanSpace ℝ (Fin n), v.ofLp ⬝ᵥ S *ᵥ v.ofLp ≤ σ ^ 2 * ‖v‖ ^ 2) →\n      LipschitzWith L F →\n      let μ := multivariateGaussian (0 : EuclideanSpace ℝ (Fin n)) S\n      (∀ t : ℝ,\n        ∫ x, Real.exp (t * (F x - ∫ y, F y ∂μ)) ∂μ ≤\n          Real.exp (((Real.pi / 2) * (L : ℝ) * σ) ^ 2 * t ^ 2 / 2)) ∧\n      (∀ u : ℝ, 0 ≤ u →\n        μ.real {x | u ≤ F x - ∫ y, F y ∂μ} ≤\n          Real.exp (-2 * u ^ 2 / (Real.pi ^ 2 * (L : ℝ) ^ 2 * σ ^ 2))))",
+  "solution": {
+    "problem_id": "mo-380248",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-380248.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:30:18.05886+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:34:49Z"
+}

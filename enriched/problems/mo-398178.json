@@ -1,0 +1,36 @@
+{
+  "id": "mo-398178",
+  "title": "Bounding the length difference of two curves given the Fréchet distance between them",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/398178",
+  "module": "OMAStatements.S_mo_398178",
+  "file": "statements/mo-398178.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-398178.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two simple, closed, convex, planar curves $C_1$ and $C_2$, let their lengths be $\\ell_1$ and $\\ell_2$, respectively, and their Fréchet distance be $d_f$. We are trying to bound $|\\ell_1 - \\ell_2|$, their difference in length. Our current conjecture is that $|\\ell_1 - \\ell_2| \\leq 2\\pi d_f$, but we are unable to find anything in the literature about it. Any help regarding a proof would be appreciated.\n\nNote that since both $C_1$ and $C_2$ are convex, the Fréchet distance between them is the same as the Hausdorff distance according to this paper.\n\nAs a special case, if $C_2$ is a parallel curve of $C_1$ with distance $d_p$, $|\\ell_1 - \\ell_2| = 2\\pi d_p$ by this paper. Since both curves are simple, closed, and convex, the Fréchet distance $d_f = d_p$ (this is easily provable). Thus, this special case would reach the upper bound of our conjecture.",
+  "lean": "theorem main :\n    ∀ (K₁ K₂ : ConvexBody Plane) (d : ℝ), 0 ≤ d →\n      (K₁ : Set Plane) ⊆ (K₂ : Set Plane) + Metric.closedBall 0 d →\n      (K₂ : Set Plane) ⊆ (K₁ : Set Plane) + Metric.closedBall 0 d →\n      |convexPerim (K₁ : Set Plane) - convexPerim (K₂ : Set Plane)| ≤ 2 * Real.pi * d",
+  "solution": {
+    "problem_id": "mo-398178",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-398178.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:31:09.963154+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:34:47Z"
+}

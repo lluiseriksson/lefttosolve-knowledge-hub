@@ -1,0 +1,36 @@
+{
+  "id": "mo-381493",
+  "title": "Design a random variable which has the maximal correlation with another random variable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/381493",
+  "module": "OMAStatements.S_mo_381493",
+  "file": "statements/mo-381493.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381493.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$Y$ is a Gaussian distributed random variable with zero mean and known variance: $Y\\sim N(0,\\sigma_y)$. We measure $Y$ with a sensor, which is corrupted by white Gaussian noise: $Z=Y+V$; $V\\sim N(0,\\sigma_v)$.\n\nHow can I design a random variable $X$ depending on $Z$, $\\sigma_y$, $\\sigma_v$, and $\\sigma_x$ which results in $X$ having the distribution $X\\sim N(0,\\sigma_x)$ and having a maximal correlation with $Y$?\n\nInitial idea: We can take $\\hat{Y}$, the minimum mean square estimation (MMSE) of $Y$, and let $X=t\\hat{Y}$ with $t$ chosen to ensure that $X$ has the desired variance. But later I found this intuitive idea is not correct. I wonder if someone can answer this question.",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (Y V : Ω → ℝ) (vy vv vx : ℝ≥0),\n      0 < vy → 0 < vv → 0 < vx →\n      HasLaw Y (gaussianReal 0 vy) P →\n      HasLaw V (gaussianReal 0 vv) P →\n      IndepFun Y V P →\n      let Z : Ω → ℝ := fun ω => Y ω + V ω\n      let X_opt : Ω → ℝ := fun ω => optimalDesign vx vy vv (Z ω)\n      HasLaw X_opt (gaussianReal 0 vx) P ∧\n      cov[X_opt, Y; P] = optimalScale vx vy vv * (vy : ℝ) ∧\n      corr X_opt Y P = Real.sqrt ((vy : ℝ) / ((vy : ℝ) + (vv : ℝ))) ∧\n      ∀ (g : ℝ → ℝ), Measurable g → MemLp (fun ω => g (Z ω)) 2 P →\n        0 < Var[fun ω => g (Z ω); P] →\n        |corr (fun ω => g (Z ω)) Y P| ≤ corr X_opt Y P",
+  "solution": {
+    "problem_id": "mo-381493",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-381493.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:30:42.44479+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:34:49Z"
+}

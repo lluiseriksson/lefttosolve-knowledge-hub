@@ -1,0 +1,36 @@
+{
+  "id": "mo-389201",
+  "title": "\"Reversed\" Bernstein Inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/389201",
+  "module": "OMAStatements.S_mo_389201",
+  "file": "statements/mo-389201.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-389201.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm studying harmonic analysis by myself, and I read some online notes that introduce the Bernstein inequality. One of them mention a reversed form of the Bernstein inequality, which is stated below:\n\nLet $\\mathbb{T} = \\mathbb{R} / \\mathbb{Z} = [0,1]$ be the one-dimensional torus. Assume that a function $f \\in L^{1}(\\mathbb{T})$ satisfies $\\hat{f}(j) = 0$ for all $|j| < n$ (vanishing Fourier coefficients). Then for all $1 \\leq p \\leq \\infty$, there exists some constant $C$ independent of $n,p$ and $f$, such that\n$$\\|f'\\|_{p} \\geq Cn\\|f\\|_{p}$$\n\nIt seems that an easier problem can be obtained by replacing $f'$ with $f''$ in the above inequality. The easier problem is addressed in the MO post below:\n\nDoes there exist some $C$ independent of $n$ and $f$ such that $ \\|f''\\|_p \\geq Cn^2 \\| f \\|_p$, where $1 \\leq p\\leq \\infty$?\n\nHowever, it seems that the trick of convex Fourier coefficients used in the post above no longer applies to the harder problem (lower bounding the norm of the first derivative). Any suggestions/ideas?",
+  "lean": "theorem main :\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (n : ℕ), 1 ≤ n → ∀ (p : ℝ≥0∞), 1 ≤ p → ∀ (f : ℝ → ℂ),\n        Function.Periodic f 1 → ContDiff ℝ 1 f →\n        (∀ j : ℤ, j.natAbs < n →\n          ∫ x in (0 : ℝ)..1, f x * Complex.exp (-2 * Real.pi * Complex.I * j * x) = 0) →\n        ENNReal.ofReal (C * n) * eLpNorm f p (volume.restrict (Set.Ioo 0 1)) ≤\n          eLpNorm (deriv f) p (volume.restrict (Set.Ioo 0 1))",
+  "solution": {
+    "problem_id": "mo-389201",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-389201.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:31:05.636117+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:34:48Z"
+}

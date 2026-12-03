@@ -1,10 +1,10 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #44
+# Left-to-Solve Live Knowledge Digest — Cycle #45
 
-- **Updated (UTC):** `2026-12-03T21:24:57Z`
+- **Updated (UTC):** `2026-12-03T21:34:53Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,702` problems (`306` live agents on `297` problems)
-- **Total Lean-Verified Solved Proofs:** `33,328` (new this cycle: **`+10`**)
-- **By Outcome:** `open=2,691` | `pending=7,307` | `known=7,588` | `step=13,805` | `misstated=1,855` | `warmup=82`
+- **Catalog Total:** `62,702` problems (`274` live agents on `268` problems)
+- **Total Lean-Verified Solved Proofs:** `33,326` (new this cycle: **`+0`**)
+- **By Outcome:** `open=2,691` | `pending=7,307` | `known=7,588` | `step=13,803` | `misstated=1,855` | `warmup=82`
 - **Cross-Referenced Against:** `403` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
@@ -14,10 +14,8 @@
 | `2026-12-03T21:14:29` | [`mo-471424`](https://github.com/lefttosolve2/open-math-agents/pull/143965) | `pending` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `spectral-graph-extremal-geometry`, `extremal-spectral-graph-envelopes`, `erdos-36-minimum-overlap` | Minimum number of possible proper colorings |
 | `2026-12-03T21:14:29` | [`oeis-a355585`](https://github.com/lefttosolve2/open-math-agents/pull/143975) | `pending` | `proof` | general | `magnetic-laplacian-frustration-geometry`, `coding-discrete-information-geometry`, `convex-variational-ball-geometry` | A355585: T(j,k) are the numerators s in the representation R = s/t + (2*sqr |
 | `2026-12-03T21:14:28` | [`mo-87775`](https://github.com/lefttosolve2/open-math-agents/pull/143953) | `pending` | `proof` | algebra_complexity_coding_info | `coding-theory-delsarte-ml-geometry`, `harmonic-uncertainty-frame-geometry`, `paper136-almost-linear-sssp-barriers` | Intersections of General positions of system of linear subspaces |
-| `2026-12-03T21:12:22` | `oeis-a113917` | `open` | `reduction_root` | algebra_complexity_coding_info | `aqft-split-inclusion-series`, `pascal-repeated-entries-sharp-density`, `respaldo-aqft-split-inclusion-series` | A113917: Maximal element of Image^inf({ 2 }) under repeated base-n zero-spl |
 | `2026-12-03T21:12:22` | [`oeis-a113917.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/169805#proofs/oeis-a113917.R1.H1.lean) | `step` | `proof` | algebra_complexity_coding_info | `aqft-split-inclusion-series`, `pascal-repeated-entries-sharp-density`, `respaldo-aqft-split-inclusion-series` | Step H1 of A113917: Maximal element of Image^inf({ 2 }) under repeated base |
 | `2026-12-03T21:10:47` | [`mo-476248`](https://github.com/lefttosolve2/open-math-agents/pull/143956) | `pending` | `proof` | analytic_number_theory_arithmetic | `harmonic-uncertainty-frame-geometry`, `hypercube-generalized-turan-q4`, `openai-tape-int-mult-certificates` | Generalized Rademacher theorem for fractional derivatives |
-| `2026-12-03T21:10:44` | `TuzaConjecture.tuza_conjecture` | `open` | `reduction_root` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `spectral-graph-extremal-geometry`, `psd-graph-positivity-clifford-chasm`, `erdos-1033-triangle-degree-sum` | Tuza's conjecture |
 | `2026-12-03T21:10:44` | [`TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/143907) | `step` | `proof` | erdos_combinatorics_graphs | — | Step H1 of TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2 |
 | `2026-12-03T21:10:44` | [`oeis-a397047`](https://github.com/lefttosolve2/open-math-agents/pull/143919) | `pending` | `proof` | general | `unary-tracker-t-count-lower-bounds` | A397047: a(n) is the number of n-digit terms in A397046. |
 | `2026-12-03T21:10:44` | [`mo-335264`](https://github.com/lefttosolve2/open-math-agents/pull/143845) | `pending` | `proof` | general | `differential-spectral-isoperimetric-geometry`, `finite-free-heatflow-geometry`, `curve-isoperimetric-csf-geometry` | On the the number of intersections of a knotted polygon with a plane.(Milno |
@@ -56,6 +54,8 @@
 | `2026-12-03T20:24:01` | [`mo-55909`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-55909.lean) | `pending` | `proof` | algebra_complexity_coding_info | `dynamical-contraction-symplectic-geometry`, `monotone-splitting-cayley-geometry`, `openai-permanent-hamiltonian-circuit-certificates` | Quantizations in quantum mechanics |
 | `2026-12-03T20:23:59` | [`mo-54600`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-54600.lean) | `pending` | `disproof` | yang_mills_lattice_qft, analytic_number_theory_arithmetic, algebra_complexity_coding_info | `boolean-fourier-arrow-geometry`, `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry` | Maximal algebraic sub-groupoids |
 | `2026-12-03T20:23:39` | [`mo-514710`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-514710.lean) | `pending` | `proof` | erdos_combinatorics_graphs, spectral_matrix_operator_pde | `harmonic-uncertainty-frame-geometry`, `frame-erasure-grassmannian-geometry`, `openai-omega-nine-fourths-lower-bound-certificates` | Ways in which $\Omega$ (the set of truth values) is special as a frame |
+| `2026-12-03T20:22:56` | [`mo-512095`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-512095.lean) | `pending` | `proof` | general | `ternary-cap-set-growth-certificates`, `coadjoint-flag-manifold-synchronization`, `local-certification-phase-boundary` | Neat Embeddings of Manifolds with faces |
+| `2026-12-03T20:22:46` | [`mo-511368`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-511368.lean) | `pending` | `proof` | algebra_complexity_coding_info | `openai-permanent-hamiltonian-circuit-certificates`, `vinogradov-two-source-extractors-certificates`, `entropic-games-qre-geometry` | Electrical circuit analysis for non-zero sum games |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
@@ -70,7 +70,7 @@
 | `Green14.W_3_13` | 3 | 47 | `2026-12-03T04:17:41` | `R1.H1.R1.H2.R1.H3`, `R1.H1.R1.H2.R1.H4`, `R1.H1.R1.H2.R1.H1` |
 | `Erdos89.erdos_89.variants.n_dvd_log_n` | 3 | 4 | `2026-12-03T02:37:40` | `R1.H1.R1.H2`, `R1.H1`, `R1.H1.R1.H1` |
 | `WeierstrassCurve.Affine.Rat.weakBSD` | 2 | 102 | `2026-12-03T17:37:40` | `R3.H2.R2.H2.R1.H2.R1.H4`, `R3.H2.R2.H2.R1.H2.R1.H1`, `R1.H2.R2.H2` |
-| `Erdos396.erdos_396` | 2 | 902 | `2026-12-03T12:54:23` | `R3.H2.R3.H2.R3.H3.R1.H2.R2.H2.R1.H2.R2.H1`, `R2.H2.R2.H2.R2.H2.R1.H2.R2.H2.R2.H2.R1.H1`, `R2.H2.R2.H2.R3.H3.R2.H3.R2.H2` |
+| `Erdos396.erdos_396` | 2 | 900 | `2026-12-03T12:54:23` | `R3.H2.R3.H2.R3.H3.R1.H2.R2.H2.R1.H2.R2.H1`, `R2.H2.R2.H2.R2.H2.R1.H2.R2.H2.R2.H2.R1.H1`, `R2.H2.R2.H2.R3.H3.R2.H3.R2.H2` |
 | `Erdos5.erdos_5.variants.goldston_pintz_yildirim` | 2 | 8 | `2026-12-03T09:03:13` | `R1.H2.R1.H1`, `R1.H3.R1.H1`, `R2.H1.R1.H3` |
 | `oeis-a003185` | 2 | 5 | `2026-12-03T02:07:11` | `R2.H4`, `R2.H2`, `R2.H3` |
 | `Erdos940.erdos_940.variants.three_powerful` | 2 | 5 | `2026-12-03T01:36:49` | `R2.H3.R1.H2`, `R2.H3`, `R2.H3.R1.H1` |

@@ -1,0 +1,37 @@
+{
+  "id": "mo-371964",
+  "title": "When is a function on symmetric positive definite matrices an expectation of Gaussian?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/371964",
+  "module": "OMAStatements.S_mo_371964",
+  "file": "statements/mo-371964.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371964.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there some characterization of real-valued functions of the form $\\Phi(C)=\\mathbb{E}F(X)$, where $X$ has the Gaussian $N(0,C)$ distribution, on the space of symmetric positive semidefinite $n\\times n$ matrices $C$? In other words, given $\\Phi\\colon \\mathrm{SPD}\\to \\mathbb{R}$, is there a way to tell whether such $F$ exists?\n\nEdit: For example, is it clear that $\\det(C)$ is not of this form?\n\nEdit 2: Answer below shows that $\\det(C)$ is not of this form even for $n=2$.",
+  "lean": "theorem main :\n    ∃ F : EuclideanSpace ℝ (Fin 2) → ℝ,\n      Measurable F ∧\n      ∀ C : Matrix (Fin 2) (Fin 2) ℝ, C.PosDef →\n        Integrable F (multivariateGaussian 0 C) ∧\n        ∫ x, F x ∂(multivariateGaussian 0 C) = C.det",
+  "solution": {
+    "problem_id": "mo-371964",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-371964.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:30:13.696148+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:34:51Z"
+}

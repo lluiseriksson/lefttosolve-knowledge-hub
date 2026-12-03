@@ -1,0 +1,36 @@
+{
+  "id": "mo-364225",
+  "title": "On Glaeser's result for the square-root of a smooth non-negative function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/364225",
+  "module": "OMAStatements.S_mo_364225",
+  "file": "statements/mo-364225.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364225.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One of the results due to Georges Glaeser is the following: there exists a non-negative $C^\\infty$ function $f$ on the real line, flat at its zeroes, such that $\\sqrt{f}$ is not $C^2$. On the other hand, $\\sqrt{f}$ is $C^1$ for any such $f$.\n\nQuestion 1: is it possible to find $f$ as above such that $\\sqrt{f}$ is not twice differentiable at a point? In Glaeser's counterexample mentioned above, $\\sqrt{f}$ is twice differentiable with an unbounded second derivative.\n\nQuestion 2: is it possible to find $f$ as above such that there is no function $g$, $C^2$ on the real line such that $f=g^2$. Here $g$ is allowed to take negative values, which is not the case of $\\sqrt f$.\n\nQuestion 3: is it possible to find $f$ as above such that there is no $C^\\infty$ function $g:\\mathbb R\\longrightarrow \\mathbb C$ such that $f=\\vert g\\vert^2$.",
+  "lean": "theorem main :\n    (∀ f : ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) f → (∀ x, 0 ≤ f x) →\n        (∀ x, f x = 0 → ∀ k : ℕ, iteratedDeriv k f x = 0) →\n        Differentiable ℝ (fun x => √(f x)) ∧\n          ∀ x, DifferentiableAt ℝ (deriv (fun t => √(f t))) x) ∧\n    (∃ f : ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) f ∧ (∀ x, 0 ≤ f x) ∧\n        (∀ x, f x = 0 → ∀ k : ℕ, iteratedDeriv k f x = 0) ∧\n        ¬ ∃ g : ℝ → ℝ, ContDiff ℝ 2 g ∧ ∀ x, f x = g x ^ 2)",
+  "solution": {
+    "problem_id": "mo-364225",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-364225.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:30:06.578557+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:34:52Z"
+}

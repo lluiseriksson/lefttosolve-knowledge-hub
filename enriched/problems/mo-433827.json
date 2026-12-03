@@ -1,0 +1,36 @@
+{
+  "id": "mo-433827",
+  "title": "Exponential taylor series for multiple variables with linear constraints for coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/433827",
+  "module": "OMAStatements.S_mo_433827",
+  "file": "statements/mo-433827.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-433827.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to simplify the sum\n$$\n\\sum_{\\vec x \\in (\\mathbb{N}_0)^n: M\\vec x = \\vec b} \\prod_i \\frac{(a_i)^{x_i}}{x_i!},\n$$\nwhere $M$ is a $\\mathbb{N}_0$-valued $m\\times n$ matrix, $\\vec b$ is $\\mathbb{N}_0$-valued length-$m$ vector, and $a_i$ are real numbers. In my specific use case (if that makes it simpler by any chance), the $a_i$ are 4th roots of unity, i.e., $1$, $i$, $-1$, or $-i$, and the set of $\\vec x$ fulfilling $M\\vec x=\\vec b$ is finite.\n\nI found using Mathematica that for a special case of this, we have the very simple formula\n$$\n\\sum_{x_1, x_2: x_1+x_2=y} \\frac{a^{x_1} b^{x_2}}{x_1!x_2!} = \\frac{(a+b)^y}{y!}.\n$$\nThis way we can get rid of one variable $x_i$ which is involved in only one constraint in $M$. I thought maybe one could do some sort of Gaussian elimination on $M$ to use this for solving the general case, but this is only a vague idea so far.",
+  "lean": "theorem main :\n    (∀ (m n : ℕ) (M : Matrix (Fin m) (Fin n) ℕ),\n      (∀ i : Fin n, ∃ j : Fin m, 0 < M j i) →\n      ∀ (b : Fin m → ℕ) (a : Fin n → ℂ),\n        (∑' x : {x : Fin n → ℕ // M.mulVec x = b},\n          ∏ i : Fin n, a i ^ x.1 i / ((x.1 i).factorial : ℂ)) =\n        (2 * Real.pi : ℂ) ^ (-(m : ℤ)) *\n          ∫ θ in Set.pi Set.univ (fun _ : Fin m => Set.Icc 0 (2 * Real.pi)),\n            Complex.exp\n              (∑ i : Fin n, a i * Complex.exp (Complex.I * ∑ j : Fin m, (M j i : ℂ) * θ j) -\n                Complex.I * ∑ j : Fin m, (b j : ℂ) * θ j)) ∧\n    (∀ (n k : ℕ) (a : Fin n → ℂ),\n      (∑' x : {x : Fin n → ℕ // (∑ i : Fin n, x i) = k},\n        ∏ i : Fin n, a i ^ x.1 i / ((x.1 i).factorial : ℂ)) =\n      (∑ i : Fin n, a i) ^ k / (k.factorial : ℂ))",
+  "solution": {
+    "problem_id": "mo-433827",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-433827.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:31:41.42709+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:34:43Z"
+}

@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-03T21:24:57Z` (Cycle #44). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-03T21:34:53Z` (Cycle #45). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (370 enriched items)
+## Domain: `algebra_complexity_coding_info` (371 enriched items)
 
 - **`mo-471424`** (`pending` / `proof`, 2026-12-03) — Minimum number of possible proper colorings
   - Repos: `spectral-graph-extremal-geometry`, `extremal-spectral-graph-envelopes`, `erdos-36-minimum-overlap`, `graph-slepian-area-laws` | Detail: `enriched/problems/mo-471424.json`
@@ -10,16 +10,8 @@ Updated `2026-12-03T21:24:57Z` (Cycle #44). Each entry includes the Lean 4 theor
 - **`mo-87775`** (`pending` / `proof`, 2026-12-03) — Intersections of General positions of system of linear subspaces
   - Repos: `coding-theory-delsarte-ml-geometry`, `harmonic-uncertainty-frame-geometry`, `paper136-almost-linear-sssp-barriers`, `coding-discrete-information-geometry` | Detail: `enriched/problems/mo-87775.json`
   - Lean: `theorem main : ∀ (k : Type*) [Field k] (V : Type*) [AddCommGroup V] [Module k V]     [FiniteDimensional k V] (r n : ℕ), 0 < n → Module.finrank k V = r+1 →     ∀ m : Fin n → ℕ, (∀ i`
-- **`oeis-a113917`** (`open` / `reduction_root`, 2026-12-03) — A113917: Maximal element of Image^inf({ 2 }) under repeated base-n zero-split squaring.
-  - Repos: `aqft-split-inclusion-series`, `pascal-repeated-entries-sharp-density`, `respaldo-aqft-split-inclusion-series`, `split-graph-2pebbling` | Detail: `enriched/problems/oeis-a113917.json`
-  - Lean: `theorem main :     ∀ b : ℕ, 2 ≤ b → ∃ m : ℕ,       IsGreatest {y | Relation.ReflTransGen (ZeroSplit b) 2 y} m`
-  - **Open reduction steps remaining (1):** `oeis-a113917.R1.H2`
 - **`oeis-a113917.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of A113917: Maximal element of Image^inf({ 2 }) under repeated base-n zero-split squaring.
   - Repos: `aqft-split-inclusion-series`, `pascal-repeated-entries-sharp-density`, `respaldo-aqft-split-inclusion-series`, `split-graph-2pebbling` | Detail: `enriched/problems/oeis-a113917.R1.H1.json`
-- **`TuzaConjecture.tuza_conjecture`** (`open` / `reduction_root`, 2026-12-03) — Tuza's conjecture
-  - Repos: `spectral-graph-extremal-geometry`, `psd-graph-positivity-clifford-chasm`, `erdos-1033-triangle-degree-sum`, `graph-slepian-area-laws` | Detail: `enriched/problems/TuzaConjecture.tuza_conjecture.json`
-  - Lean: `theorem tuza_conjecture {V : Type} [Fintype V] (G : SimpleGraph V) :     triangleCoverNumber G ≤ 2 * trianglePackingNumber G`
-  - **Open reduction steps remaining (7):** `TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H2, TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H3, TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H4, TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H1, TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2`
 - **`mo-482500`** (`pending` / `disproof`, 2026-12-03) — Dual of finite reflexive modules
   - Repos: `coding-discrete-information-geometry`, `coding-krawtchouk-chi2-geometry`, `coding-theory-delsarte-ml-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-482500.json`
   - Lean: `theorem main : ∀ (A : Type) [CommRing A] (M : Type) [AddCommGroup M] [Module A M],     Module.Finite A M → Function.Bijective (Module.Dual.eval A M) →     Module.Finite A (Module.D`
@@ -66,8 +58,14 @@ Updated `2026-12-03T21:24:57Z` (Cycle #44). Each entry includes the Lean 4 theor
 - **`mo-74195`** (`pending` / `proof`, 2026-12-03) — Morphism lifting to the closure
   - Repos: `coding-theory-delsarte-ml-geometry`, `boolean-fourier-arrow-geometry`, `coding-discrete-information-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-74195.json`
   - Lean: `theorem main : ∀ {k A B C : Type} [CommRing k] [CommRing A]     [CommRing B] [CommRing C] [Algebra k A] [Algebra k B] [Algebra k C]     [Module.Flat k A]     (i : B →ₐ[k] C) (hi : `
+- **`mo-73858`** (`pending` / `disproof`, 2026-12-03) — Is tensor product flat with respect to the Hitchin connection?
+  - Repos: `dynamical-contraction-symplectic-geometry`, `symplectic-shadow-energy-geometry`, `differential-spectral-isoperimetric-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-73858.json`
+  - Lean: `theorem main : ∀ (a b : ℕ), 0 < a → 0 < b → ∀ f g : Family,     Theta a f → Horizontal a f → Theta b g → Horizontal b g →     Horizontal (a + b) (multiply f g)`
+- **`mo-57906`** (`pending` / `proof`, 2026-12-03) — Frobenius norms of Fourier coefficients of the symmetric group
+  - Repos: `det-matrix-product-verification-certificates`, `extensive-form-nfce-sharp-gap-and-hardness`, `lean-transfer-matrix`, `respaldo-lean-transfer-matrix` | Detail: `enriched/problems/mo-57906.json`
+  - Lean: `theorem main :     ∀ (n : ℕ), 2 ≤ n →     ∀ (f : Equiv.Perm (Fin n) → ℝ) (c : ℝ)       (U : Matrix (Fin n) (Fin (n - 1)) ℝ),     let P : Matrix (Fin n) (Fin n) ℝ := 1 - Matrix.of (`
 
-## Domain: `analytic_number_theory_arithmetic` (215 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (216 enriched items)
 
 - **`mo-476248`** (`pending` / `proof`, 2026-12-03) — Generalized Rademacher theorem for fractional derivatives
   - Repos: `harmonic-uncertainty-frame-geometry`, `hypercube-generalized-turan-q4`, `openai-tape-int-mult-certificates` | Detail: `enriched/problems/mo-476248.json`
@@ -128,15 +126,11 @@ Updated `2026-12-03T21:24:57Z` (Cycle #44). Each entry includes the Lean 4 theor
   - Repos: `immanant-hurwitz-stability`, `paper135-geodesic-flow-loglip`, `pde-spectral-energy-cfl-geometry`, `phase-retrieval-stability-exponents` | Detail: `enriched/problems/mo-295120.json`
   - Lean: `theorem main :     (∀ (m dm : Vec) (r dr g z : ℝ), 0 < r →       HasDerivAt (fun s : ℝ => energy (fun i => m i + s * dm i) (r+s*dr) g z)         ((∑ i, (m i / r) * dm i) + (g*z - (`
 
-## Domain: `erdos_combinatorics_graphs` (161 enriched items)
+## Domain: `erdos_combinatorics_graphs` (162 enriched items)
 
 - **`mo-471424`** (`pending` / `proof`, 2026-12-03) — Minimum number of possible proper colorings
   - Repos: `spectral-graph-extremal-geometry`, `extremal-spectral-graph-envelopes`, `erdos-36-minimum-overlap`, `graph-slepian-area-laws` | Detail: `enriched/problems/mo-471424.json`
   - Lean: `theorem main :     ∀ k s : ℕ, 0 < s → s ≤ k - 2 → ∀ (V : Type) [Finite V] (G : SimpleGraph V),       G.edgeSet.ncard = k + s → G.lineGraph.Colorable k →         k.factorial * (k - `
-- **`TuzaConjecture.tuza_conjecture`** (`open` / `reduction_root`, 2026-12-03) — Tuza's conjecture
-  - Repos: `spectral-graph-extremal-geometry`, `psd-graph-positivity-clifford-chasm`, `erdos-1033-triangle-degree-sum`, `graph-slepian-area-laws` | Detail: `enriched/problems/TuzaConjecture.tuza_conjecture.json`
-  - Lean: `theorem tuza_conjecture {V : Type} [Fintype V] (G : SimpleGraph V) :     triangleCoverNumber G ≤ 2 * trianglePackingNumber G`
-  - **Open reduction steps remaining (7):** `TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H2, TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H3, TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H4, TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H1, TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2`
 - **`TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2
   - Repos: none | Detail: `enriched/problems/TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H1.json`
 - **`Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H2.R1.H2.R2.H2.R2.H2`** (`step` / `proof`, 2026-12-03) — Step H2 of Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H2.R1.H2.R2.H2
@@ -182,11 +176,14 @@ Updated `2026-12-03T21:24:57Z` (Cycle #44). Each entry includes the Lean 4 theor
 - **`arxiv-2408.09589`** (`pending` / `proof`, 2026-12-03) — Counting Perfect Matchings In Dirac Hypergraphs
   - Repos: `spectral-graph-extremal-geometry`, `extremal-spectral-graph-envelopes`, `psd-graph-positivity-clifford-chasm`, `graph-slepian-area-laws` | Detail: `enriched/problems/arxiv-2408.09589.json`
   - Lean: `theorem main : ∀ (n k : ℕ), 0 < n → 2 ≤ k →     ∀ (E : Finset (Finset (Fin n))), (∀ e ∈ E, e.card = k) →     ∀ (w : Finset (Fin n) → ℝ), FractionalPerfect E w →     ∀ C : ℝ, 0 < C `
+- **`mo-381493`** (`pending` / `proof`, 2026-12-03) — Design a random variable which has the maximal correlation with another random variable
+  - Repos: `erdos-36-minimum-overlap`, `ac0-not-in-bqac0-qpoly-certificates`, `gaussian-steering-analytic-saturation-and-chsh`, `lean-gaussian-field` | Detail: `enriched/problems/mo-381493.json`
+  - Lean: `theorem main :     ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]       (Y V : Ω → ℝ) (vy vv vx : ℝ≥0),       0 < vy → 0 < vv → 0 < vx →       HasLaw Y `
 - **`mo-328019`** (`pending` / `proof`, 2026-12-03) — Fourier coeffients of Cantor measure
   - Repos: `harmonic-uncertainty-frame-geometry`, `tensor-perron-frobenius-scaling`, `ternary-cap-set-growth-certificates`, `boolean-fourier-arrow-geometry` | Detail: `enriched/problems/mo-328019.json`
   - Lean: `theorem main :     ∀ d : ℕ, 3 ≤ d →       (∀ n : ℤ, Multipliable (fun k : ℕ => Real.cos (Real.pi * (n : ℝ) / (d : ℝ) ^ (k + 1)))) ∧       (∀ n : ℤ,         |cantorFourier d n| ≤   `
 
-## Domain: `general` (87 enriched items)
+## Domain: `general` (89 enriched items)
 
 - **`oeis-a355585`** (`pending` / `proof`, 2026-12-03) — A355585: T(j,k) are the numerators s in the representation R = s/t + (2*sqrt(3)/Pi)*u/v of the resistance between two nodes separated by th
   - Repos: `magnetic-laplacian-frustration-geometry`, `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/oeis-a355585.json`
@@ -250,7 +247,7 @@ Updated `2026-12-03T21:24:57Z` (Cycle #44). Each entry includes the Lean 4 theor
   - Repos: `pde-semigroup-robin-blowup-timestepping`, `pde-spectral-energy-cfl-geometry` | Detail: `enriched/problems/mo-143924.json`
   - Lean: `theorem main :     (∀ z w, diagonal (hmul z w) =       ((diagonal z).1 * (diagonal w).1, (diagonal z).2 * (diagonal w).2)) ∧     (Function.LeftInverse undiagonal diagonal ∧ Functio`
 
-## Domain: `spectral_matrix_operator_pde` (255 enriched items)
+## Domain: `spectral_matrix_operator_pde` (260 enriched items)
 
 - **`mo-135769`** (`pending` / `proof`, 2026-12-03) — Operators from $L^{\infty}$ to $L^{\infty}$
   - Repos: `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `functional-operator-fredholm-geometry`, `harmonic-uncertainty-legendre-toeplitz` | Detail: `enriched/problems/mo-135769.json`

@@ -1,0 +1,37 @@
+{
+  "id": "mo-452695",
+  "title": "If $u$ is harmonic, $\\exists \\alpha,\\beta \\in \\mathbb{R},\\forall x\\in \\mathbb{R}^d,u(x) \\leq \\alpha |x|+\\beta,$ then $u$ is affine",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/452695",
+  "module": "OMAStatements.S_mo_452695",
+  "file": "statements/mo-452695.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452695.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We consider a harmonic function $u:\\mathbb{R}^d \\to \\mathbb{R}$ $(\\Delta u=0).$ Suppose that $$\\exists \\alpha,\\beta \\in \\mathbb{R},\\forall x\\in \\mathbb{R}^d,u(x)\\leq \\alpha |x|+\\beta.$$\n\nTherefore $u-u(0)$ is linear: $$\\exists\\lambda\\in \\mathbb{R}^d,\\forall x\\in \\mathbb{R}^d,u(x)=\\langle\\lambda,x\\rangle+u(0)$$\n\nI am looking for a probabilistic proof of this fact\n\nWe note that Liouville's theorem for bounded harmonic functions is a particular case, where we can use Ito's formula, martingale convergence and Blumenthal's $0$-$1$ law to prove it.\n\nHow to use probabilistic techniques to prove the above claim? (To be noted that it's sufficient to prove that partial derivatives of $u$ are constant)\n\nOther proofs are also appreciated.",
+  "lean": "theorem main :\n    ∀ {d : ℕ} (u : EuclideanSpace ℝ (Fin d) → ℝ),\n      InnerProductSpace.HarmonicOnNhd u Set.univ →\n      (∃ α β : ℝ, ∀ x : EuclideanSpace ℝ (Fin d), u x ≤ α * ‖x‖ + β) →\n      ∃ c : EuclideanSpace ℝ (Fin d), ∀ x : EuclideanSpace ℝ (Fin d),\n        u x = inner ℝ c x + u 0",
+  "solution": {
+    "problem_id": "mo-452695",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-452695.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:31:46.655073+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:34:42Z"
+}
