@@ -1,0 +1,36 @@
+{
+  "id": "mo-238296",
+  "title": "E-infinity operads explicit examples",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/238296",
+  "module": "OMAStatements.S_mo_238296",
+  "file": "statements/mo-238296.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238296.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was looking for particular and explicit examples of $E_\\infty$-operads. I know the $E_\\infty$-operad defined by Smith in http://arxiv.org/abs/math/0004003, and the Barratt-Eccles operad, but it is hard to find in the literature something concrete. Thanks!",
+  "lean": "theorem main :\n  (∀ (I : Type) [Fintype I], ∃ c : Op I, ∀ (n : ℕ) (x : X I n),\n    H c x (fun _ => 0) = x ∧ H c x (fun _ => 1) = (fun _ => c) ∧\n    ∀ (m : ℕ) (f : Fin m → Fin n) (p : Fin n → Fin 2), pull f (H c x p) = H c (pull f x) (pull f p)) ∧\n  (∀ (I : Type) (n : ℕ) (x : X I (n+1)) (f : I ≃ I), (∀ t, relabel f (x t) = x t) → f = Equiv.refl I) ∧\n  (∀ (I : Type) (J : I → Type) (m n : ℕ) (f : Fin m → Fin n) (a : X I n) (b : ∀ i, X (J i) n),\n    pull f (substX a b) = substX (pull f a) (fun i => pull f (b i))) ∧\n  (∀ (I K L : Type) (f : K ≃ I) (g : L ≃ K) (a : Op I),\n    relabel (Equiv.refl I) a = a ∧ relabel g (relabel f a) = relabel (g.trans f) a) ∧\n  (∀ (I : Type) (a : Op I) (i : I) (u : ℕ), comp unit (fun _ => a) (⟨(),i⟩,u) = a (i,u) ∧ comp a (fun _ => unit) (⟨i,()⟩,u) = a (i,u)) ∧\n  (∀ (I : Type) (J : I → Type) (K : (s : Sigma J) → Type) (a : Op I) (b : ∀ i, Op (J i)) (c : ∀ s, Op (K s)) (i : I) (j : J i) (k : K ⟨i,j⟩) (u : ℕ),\n    comp (comp a b) c (⟨⟨i,j⟩,k⟩,u) = comp a (fun i => comp (b i) (fun j => c ⟨i,j⟩)) (⟨i,⟨j,k⟩⟩,u)) ∧\n  (∀ (I L : Type) (J : I → Type) (M : L → Type) (f : L ≃ I) (g : ∀ l, M l ≃ J (f l)) (a : Op I) (b : ∀ i, Op (J i)) (l : L) (m : M l) (u : ℕ),\n    comp (relabel f a) (fun l => relabel (g l) (b (f l))) (⟨l,m⟩,u) = comp a b (⟨f l,g l m⟩,u))",
+  "solution": {
+    "problem_id": "mo-238296",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-238296.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:00:47.88714+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:15:01Z"
+}

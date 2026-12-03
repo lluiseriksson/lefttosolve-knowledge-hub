@@ -1,0 +1,37 @@
+{
+  "id": "mo-361349",
+  "title": "Real non-principal 2-blocks for finite groups of Lie type",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/361349",
+  "module": "OMAStatements.S_mo_361349",
+  "file": "statements/mo-361349.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361349.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it true that each finite group of Lie type has a non-principal real $2$-block? Here the principal block is the one containing the trivial character and a block is real if it contains the complex conjugates of its characters. \n\nNote: G. O. Michler and W. Willems proved, a long time ago, that each such group has a $p$-block of defect zero, for every prime $p$. However I do not know if they thought about the reality of such blocks.",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] [CharP K 2],\n      ∀ e : Algebra2 K, Central e →\n        e * e = e → e = 0 ∨ e = 1",
+  "solution": {
+    "problem_id": "mo-361349",
+    "handle": "SulkBash",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121518",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T11:06:38.488828+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:14:50Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-186358",
+  "title": "Are there good properties of the divided power completion map?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/186358",
+  "module": "OMAStatements.S_mo_186358",
+  "file": "statements/mo-186358.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-186358.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Y \\to X$ be a closed immersion of smooth schemes over, say, the ${\\rm Spec}(\\mathbb{Z}_p)$. The completion map $$X_{/Y}\\to X$$ is an ind-closed immersion (sometimes called pseudo-closed immersion) and in particular étale in the category of noetherian formal schemes. (It is unramified being an ind-closed immersion and flat, thus étale as e.g. to find in http://arxiv.org/abs/math/0605115 ).\n\nLet us denote by $I:= I_Y$ the ideal sheaf defining $Y$ and $\\mathcal{D}:= \\mathcal{D}_{\\mathcal{O}_Y, \\gamma}(\\mathcal{O}_X)$ the sheaf version divided power envelope of $Y$ in $X$ which comes together with an ideal sheaf $J$ equipped with divided power structures that are compatible with the divided power structures $\\gamma$ of $(p)\\subset \\mathbb{Z}_p$.\n\nLet $D_n:= \\underline{{\\rm Spec}}(\\mathcal{D}/J^{[n+1]})$ be the $n$-th order nilpotent divided power thickening and $D:= {\\rm colim}_n (D_n)$ the divided power completion of $Y$ in $X$ (though neither the $D_n$ nor $D$ are subschemes of $X$).\n\nI've been searching literature a lot trying to find good properties of the map \n$$ D\\to X_{/Y}$$ or perhaps of the map $D\\to X$. But haven't been able to find any. I hope that people working with …",
+  "lean": "theorem main : ∀ {A B : Type*} [CommRing A] [CommRing B]\n    (I : Ideal A) (J : Ideal B) (f : A →+* B) (δ : DividedPowers J)\n    (e : (A ⧸ I) ≃+* (B ⧸ J))\n    (_ : e.toRingHom.comp (Ideal.Quotient.mk I) = (Ideal.Quotient.mk J).comp f)\n    (_ : Ideal.map f I ≤ J) (n : ℕ),\n    ∃ g : (A ⧸ I ^ (n + 1)) →+* (B ⧸ pdFiltration δ (n + 1)),\n      g.comp (Ideal.Quotient.mk (I ^ (n + 1))) =\n        (Ideal.Quotient.mk (pdFiltration δ (n + 1))).comp f ∧\n      g.IsIntegral ∧\n      ∀ {K : Type*} [CommRing K] [IsReduced K], Function.Bijective\n        (fun h : (B ⧸ pdFiltration δ (n + 1)) →+* K => h.comp g)",
+  "solution": {
+    "problem_id": "mo-186358",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-186358.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:59:03.704973+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:15:03Z"
+}

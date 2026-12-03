@@ -1,0 +1,37 @@
+{
+  "id": "mo-186941",
+  "title": "What is the right categorical framework for diagonal approximations, cup and cap products and identities between them?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/186941",
+  "module": "OMAStatements.S_mo_186941",
+  "file": "statements/mo-186941.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-186941.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I wanted to know what is the right categorical analog for the diagonal approximation for the singular chain complex $\\Delta: C\\rightarrow C\\otimes C$ as a morphism in the homotopy category of chain complexes such that the identities between cup and cap products hold.\n\nI was thinking about the comonoid objects in the closed monoidal categories, where you can create caps and cups, but to have standart $identities$ between caps and cups as is in the situation of the singular chain complexes it is not enough to have triangle and cocomutativity coherence conditions for the comonoid object $C$. So I am interested to know better framework.",
+  "lean": "theorem main : ∀ {K : Type*} [Category K] [MonoidalCategory K] [SymmetricCategory K]\n    {C A B D : K} [ComonObj C] [IsCommComonObj C]\n    (f : C ⟶ A) (g : C ⟶ B) (h : C ⟶ D),\n    cup (cup f g) h ≫ (α_ A B D).hom = cup f (cup g h) ∧\n    cup f g ≫ (β_ A B).hom = cup g f ∧\n    cap (cup f g) ≫ (α_ A B C).hom = cap f ≫ A ◁ cap g ∧\n    cap f ≫ A ◁ g = cup f g ∧\n    cap (ComonObj.counit (X := C)) ≫ (λ_ C).hom = 𝟙 C",
+  "solution": {
+    "problem_id": "mo-186941",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-186941.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:59:05.506197+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:14:49Z"
+}

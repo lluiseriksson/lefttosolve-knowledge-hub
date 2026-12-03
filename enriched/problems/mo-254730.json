@@ -1,0 +1,36 @@
+{
+  "id": "mo-254730",
+  "title": "Doubts on a paper by Lang in Transcendental Number Theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/254730",
+  "module": "OMAStatements.S_mo_254730",
+  "file": "statements/mo-254730.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254730.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "... namely, in the seventh page of his Transcendental numbers & diophantine approximations. I do hope that somebody in the site has read this very paper recently... Here is a screenshot of the said page in the article under consideration:\n\nAlmost at the end of the second paragraph, Lang ascertains the existence of a largest integer $s$ such that $F(k\\cdot z) = 0$, for all $k$ with $1 \\leq k_{\\nu} \\leq s$. This allows me to state my first question:\n\nCan anybody tell me how it is that he infers it from what he has mentioned previously?\n\nIt would seem that after picking the largest such $s$, he was to \"fix\" it. Yet, in one of the last lines in that page of the article we find, between parentheses, the following phrase: \"for $s$ large\".\n\nHow are we supposed to reconcile this paragraph with the one in which he actually defines $s$ as the largest integer such that $F(k\\cdot z) = 0$, for all $k$ with $1 \\leq k_{\\nu} \\leq s$.\n\nWhile we are at it, is it correct the assertion in Murty & Rath's text on transcendental numbers (page 29) to the effect that a estimation of the type $\\log |F(w)| \\ll s^{5/2}$ implies that $|F(w)| \\geq C^{-s^{5/2}}$ for some $C>0$? \n\nThanks in advance for your …",
+  "lean": "theorem main :\n    (∀ (d : ℕ) (z : Fin d → ℂ) (F : ℂ → ℂ) (S : ℕ),\n      0 < S →\n      (∀ k : Fin d → ℕ, (∀ i, 1 ≤ k i ∧ k i ≤ S) → F (∑ i, (k i : ℂ) * z i) = 0) →\n      (∃ k : Fin d → ℕ, (∀ i, 1 ≤ k i) ∧ F (∑ i, (k i : ℂ) * z i) ≠ 0) →\n      ∃ s : ℕ, S ≤ s ∧\n        (∀ k : Fin d → ℕ, (∀ i, 1 ≤ k i ∧ k i ≤ s) → F (∑ i, (k i : ℂ) * z i) = 0) ∧\n        (∀ t : ℕ, (∀ k : Fin d → ℕ, (∀ i, 1 ≤ k i ∧ k i ≤ t) → F (∑ i, (k i : ℂ) * z i) = 0) → t ≤ s)) ∧\n    (∀ a : ℕ → ℝ, (∀ s : ℕ, s ≥ 1 → 0 < a s) →\n      (∃ A : ℝ, ∀ s : ℕ, s ≥ 1 → |Real.log (a s)| ≤ A * (s : ℝ) ^ (5 / 2 : ℝ)) →\n      ∃ C : ℝ, 0 < C ∧ ∀ s : ℕ, s ≥ 1 → C ^ (-((s : ℝ) ^ (5 / 2 : ℝ))) ≤ a s) ∧\n    (∃ a : ℕ → ℝ, (∀ s : ℕ, s ≥ 1 → 0 < a s) ∧\n      (∃ A : ℝ, 0 < A ∧ ∀ s : ℕ, s ≥ 1 → Real.log (a s) ≤ A * (s : ℝ) ^ (5 / 2 : ℝ)) ∧\n      ¬ ∃ C : ℝ, 0 < C ∧ ∀ s : ℕ, s ≥ 1 → C ^ (-((s : ℝ) ^ (5 / 2 : ℝ))) ≤ a s)",
+  "solution": {
+    "problem_id": "mo-254730",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-254730.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:00:57.039757+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:15:01Z"
+}

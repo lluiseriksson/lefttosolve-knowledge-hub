@@ -1,0 +1,36 @@
+{
+  "id": "mo-295120",
+  "title": "Proving that system is Hamiltonian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/295120",
+  "module": "OMAStatements.S_mo_295120",
+  "file": "statements/mo-295120.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-295120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is moved from math stackexchange, seems like it is a more advanced question. Here the link from the original question: https://math.stackexchange.com/questions/2666194/proving-that-system-is-hamiltonian\n\nI am trying to show that the PDEs governing stratified flow are Hamiltonian. The approach is based on the paper \"Nonlinear Stability Analysis of Stratified Fluid Equilibria which can be found here\nhttps://www.researchgate.net/publication/37465117_Nonlinear_Stability_Analysis_of_Stratified_Fluid_Equilibria\nOn page 390 the author suggest the reader to actually check directly that the equations of motion are Hamiltonian, this has been done for a similar problem already in section 7a.\n\nI know is quite a lengthy problem, but I dont know what I have done wrong, in the end one term in the euler equation has the factor 1/$\\varrho$ which shouldnt be there. Any advice is appreciated\n\nEquations to derive:\n\\begin{gather}\n\\label{gleichung1}\\frac{\\partial v}{\\partial t}= -\\frac{\\nabla p}{\\varrho}-\\nabla \\big(\\frac{1}{2}|v|^2 +gz \\big)+\\color{red}{v \\times curl~ v}\\\\\n\\frac{\\partial \\varrho }{\\partial t} = -v\\cdot \\nabla \\varrho\\notag\\\\\n\\operatorname{div} v =0\\notag\n\\end{gather}\nThe …",
+  "lean": "theorem main :\n    (∀ (m dm : Vec) (r dr g z : ℝ), 0 < r →\n      HasDerivAt (fun s : ℝ => energy (fun i => m i + s * dm i) (r+s*dr) g z)\n        ((∑ i, (m i / r) * dm i) + (g*z - (∑ i, (m i / r)^2)/2)*dr) 0) ∧\n    (∀ (v vt dρ dp dz : Vec) (D : Fin 3 → Vec) (ρ ρt g : ℝ), 0 < ρ →\n      (((∑ i, D i i) = 0 ∧ ρt = -(∑ j, v j * dρ j) ∧\n        ∀ i, ρ * vt i + ρt * v i =\n          momentumRhs v (fun j => ρ*v j) ρ D\n            (fun j k => dρ j * v k + ρ * D j k)\n            (fun k => g*dz k - ∑ j, v j * D k j) dp i) ↔\n      ((∑ i, D i i) = 0 ∧ ρt = -(∑ j, v j * dρ j) ∧\n        ∀ i, vt i = -dp i / ρ - ((∑ j, v j * D i j) + g*dz i) +\n          ∑ j, v j * (D i j - D j i))))",
+  "solution": {
+    "problem_id": "mo-295120",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-295120.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:03:24.772628+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:14:57Z"
+}

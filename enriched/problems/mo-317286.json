@@ -1,0 +1,36 @@
+{
+  "id": "mo-317286",
+  "title": "Nonabelian finite groups with \"locally commuting\" presentation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/317286",
+  "module": "OMAStatements.S_mo_317286",
+  "file": "statements/mo-317286.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-317286.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G = \\left\\langle S | R \\right\\rangle$ be a finitely presented group where S is a set of generators and R is a set of relations. We say that the presentation is \"locally commuting\" if whenever two generators $a, b$ appear in a word in R, the word $aba^{-1}b^{-1}$ also belongs to R. \nFollowing Slofstra, I'll call a group which admits a locally commuting presentation a \"solution group\". \n\nProblem:\nWhich finite nonabelian groups are solution groups?\n\n(Slofstra showed that every finitely-presented group embeds into a solution group. However, the methods used there seem too coarse for this problem. In particular, he gives a construction which takes finitely-presented G and outputs a solution group G' and embedding G -> G', but if we feed different presentations of the same group in for G we can get out different groups for G'.)\n\nI know of one infinite family of nonabelian finite solution groups. Quantum computing theorists know these as the $n$-qubit Pauli groups for $n\\geq 2$. They are also known as the Heisenberg groups over $\\mathbb F_2$. These are the $(n+2)\\times (n+2)$ upper-triangular matrices with the following structure:\n$$\n\\begin{pmatrix}\n1 & a & c \\\\\n0 & I_n & b \\\\\n0 & 0 …",
+  "lean": "theorem main : ∃ (k : ℕ) (rels : List (List (Fin k × Bool))),\n    LocallyCommuting rels ∧ Finite (Presented rels) ∧\n    (∃ x y : Presented rels, x * y ≠ y * x) ∧\n    ∀ n ≥ 2, ¬ Nonempty (Presented rels ≃* Pauli n)",
+  "solution": {
+    "problem_id": "mo-317286",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131917",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T10:21:08.820135+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:14:47Z"
+}

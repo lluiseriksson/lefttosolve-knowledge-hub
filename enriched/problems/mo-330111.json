@@ -1,0 +1,37 @@
+{
+  "id": "mo-330111",
+  "title": "Open Morphism of Schemes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/330111",
+  "module": "OMAStatements.S_mo_330111",
+  "file": "statements/mo-330111.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330111.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f: X \\to S$ a finite morphism between affine schemes $X=Spec(A), S= Spec(R)$. Denote by $\\phi:R \\to A$ the corresponding ring map.\n\nI'm looking for pure ring theoretical/algebraic tools/criterions do deside if $f$ is an open map (in topological sense). More concretely in the sense that which conditions for ring morphism $\\phi$ and resp the induced morphisms $\\phi_p: R_p \\to A_p$ on the family of localisations at $p$ imply that $f$ is open.\n\nBackground of my question is the following previous thread of mine: Finite and Locally Free Map is Open\n\nHere we have the situation that $f$ is a finite and locally free morphism and I want to deduce that this already imply that $f$ is open.\n\nObviously the problem is local so we can work with the setting as above and assume that $X,S$ affine and $A= R^n$ as $R$-module since $\\phi$ is in the given context exactly the map $R \\to R^n$.\n\nThe autor observes that by local freeness the stalks of $f_*\\mathcal{O}_X$ are non zero over an open subset of $S$.\n\nWhat does he mean? That at every point $s \\in S$ there is a stalk in $(\\phi_*\\mathcal{O}_X)_s \\cong \\mathcal{O}^n_{S,s}$ which can be extended to a section over an open subset $U \\subset S$? …",
+  "lean": "theorem main :\n    (∀ (R A : Type*) [CommRing R] [CommRing A] [Algebra R A]\n      [Module.Flat R A] [Algebra.FinitePresentation R A],\n      IsOpenMap (PrimeSpectrum.comap (algebraMap R A))) ∧\n    (∀ (R A : Type*) [CommRing R] [CommRing A] [Algebra R A]\n      [Module.Finite R A] [Module.Projective R A],\n      IsOpenMap (PrimeSpectrum.comap (algebraMap R A)))",
+  "solution": {
+    "problem_id": "mo-330111",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-330111.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:05:34.291002+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:14:59Z"
+}

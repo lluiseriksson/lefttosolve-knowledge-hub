@@ -1,0 +1,37 @@
+{
+  "id": "mo-358123",
+  "title": "Kazhdan Property T of semisimple Lie groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/358123",
+  "module": "OMAStatements.S_mo_358123",
+  "file": "statements/mo-358123.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358123.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading the paper [Margulis, G. A.; Nevo, A.; Stein, E. M., \nAnalogs of Wiener's ergodic theorems for semisimple Lie groups. II.\nDuke Math. J. 103 (2000), no. 2, 233–259] (MSN).\n\nI want to understand the following argument.\nLet $(G,K)$ be a Gelfand pair. Then $M(G,K)$ i.e. the set of all bi-$K$-invariant measures on $G$ is a commutative Banach algebra. Suppose $\\tau:G\\to B(\\mathcal H_\\tau)$ be a strongly continuous unitary representation of $G.$ Denote $A_{\\tau}:=\\overline{\\tau(M(G,K)}.$ Then spectrum of $A_\\tau$ can be identified with all positive definite spherical functions on $G.$ How do you see that?\n\nSecondly given a probability measure $\\mu\\in M(G,K)$ define $$\\|\\mu\\|_T:=\\sup\\{|\\phi_\\lambda(\\mu)|:\\text{$\\phi_\\lambda$ positive-definite spherical function}\\}.$$ Then $\\|\\mu\\|_T\\geq \\tau(\\mu).$\n\nI do not understand the identification of spectrum of $A_\\tau$ with positive-definite spherical functions. Secondly, what does one mean by $\\phi_\\lambda(\\mu)$ since $\\phi_\\lambda$ is supposed to be a function on $G$?",
+  "lean": "theorem main :\n    (integrated₂.range = ⊤ ∧ ¬ Nonempty ((ℂ →ₐ[ℂ] ℂ) ≃ {f // Sph₂ f})) ∧\n    (∀ {G H : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G]\n        [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n        (K : Subgroup G) (κ : Measure K) [IsProbabilityMeasure κ]\n        (μ : Measure G) [IsProbabilityMeasure μ]\n        (τ : G →* (H ≃ₗᵢ[ℂ] H)) (T : H →L[ℂ] H),\n      (∀ v : H, T v = ∫ x, τ x v ∂μ) →\n      let s := {r : ℝ | ∃ f : G → ℂ, SphericalPD K κ f ∧ r = ‖pairing f μ‖}\n      sSup s = 1 ∧ ‖T‖ ≤ sSup s)",
+  "solution": {
+    "problem_id": "mo-358123",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-358123.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:07:00.929685+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:14:48Z"
+}

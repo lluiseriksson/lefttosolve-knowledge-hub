@@ -1,0 +1,36 @@
+{
+  "id": "mo-361983",
+  "title": "The Node Theorem - an argument from physics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/361983",
+  "module": "OMAStatements.S_mo_361983",
+  "file": "statements/mo-361983.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361983.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The theorem on the number of zeros of a solution to a Sturm-Liouville equation is a well-know result in quantum mechanics. It doesn't seem to have a special name in the mathematics literature, but it is well-known as the Node Theorem in the physics literature. Without trying to be too precise - as I am not even sure about the conditions imposed for it to be true - the Node Theorem states that\n\nany eigenfunction $\\psi_n(x)$ corresponding to the $n$th eigenvalue of the one-dimensional Schrödinger equation, ordered in increasing magnitude, has exactly $n$ zeros.\n\nFor the reader's convenience, the one-dimensional Schrödinger equation is given by\n\n$-\\frac{\\hbar^2}{2m}\\frac{d^2\\psi(x)}{dx^2}+V(x)\\psi(x)=E\\psi(x)$,\n\nwhere $V(x)$ is commonly known as the potential of the quantum system. The Schrödinger equation belongs in a class of eigenvalue problems known as the Sturm-Liouville equations:\n\n$-(p(x)y')'+(q(x)-zr(x))y=0$.\n\nI will not specify the subtleties in the study of this equation; the interested reader is referred to the very nice text of Gerald Teschl, Ordinary Differential Equations and Dynamical Systems.\n\nI have seen an intuitive argument for the theorem in several physics …",
+  "lean": "theorem main :\n    ∀ (c : ℝ) (V : ℝ → ℝ), 0 < c → Continuous V →\n    ∀ (E : ℝ) (u : ℝ → ℝ), Eigenfunction c V E u →\n      let lower := {a : ℝ | a < |E| ∧ ∃ F v, Eigenfunction c V F v ∧ |F| = a}\n      let nodes := {x ∈ Set.Ioo (0 : ℝ) 1 | u x = 0}\n      lower.Finite → nodes.Finite ∧ nodes.ncard = lower.ncard",
+  "solution": {
+    "problem_id": "mo-361983",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-361983.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:07:02.689839+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:14:58Z"
+}

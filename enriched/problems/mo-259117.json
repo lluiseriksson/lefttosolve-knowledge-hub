@@ -1,0 +1,37 @@
+{
+  "id": "mo-259117",
+  "title": "The field of fractions of the rational group algebra of a torsion free abelian group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 41,
+  "points": 36,
+  "ref": "https://mathoverflow.net/questions/259117",
+  "module": "OMAStatements.S_mo_259117",
+  "file": "statements/mo-259117.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259117.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a torsion free abelian group (infinitely generated to get anything interesting). The group algebra $\\mathbb{Q}[G]$ is an integral domain. Let $\\mathbb{Q}(G)$ be its field of fractions.\n\n Are there non-isomorphic torsion free abelian groups $G$ and $H$ such that $\\mathbb{Q}(G)\\cong\\mathbb{Q}(H)$? If so, are there easy examples?\n\nThis is motivated by this question. There are examples of torsion free abelian groups $G$ where $G\\cong G\\oplus\\mathbb{Z}\\oplus\\mathbb{Z}$, but $G\\not\\cong G\\oplus\\mathbb{Z}$. Since $\\mathbb{Q}(G\\oplus\\mathbb{Z}\\oplus\\mathbb{Z})\\cong\\mathbb{Q}(G)(X,Y)$ and $\\mathbb{Q}(G\\oplus\\mathbb{Z})\\cong\\mathbb{Q}(G)(X)$, a negative answer to my question would give a positive answer to the motivating question.\n\nI've found a little about this construction in the literature, but not much. For example, in\n\nGervasio G. Bastos and T. M. Viswanathan, MR 942063 Torsion-free abelian groups, valuations and twisted group rings, Canad. Math. Bull. 31 (1988), no. 2, 139--146. \n\nit is proved that $\\mathbb{Q}(G)$ is a purely transcendental extension of $\\mathbb{Q}$ if and only if $G$ is free abelian.\n\nAny other relevant references would be welcome. Also, there are obvious …",
+  "lean": "theorem main :\n    ∃ (G H : Type) (groupG : CommGroup G) (groupH : CommGroup H),\n      letI : CommGroup G := groupG\n      letI : CommGroup H := groupH\n      IsMulTorsionFree G ∧ IsMulTorsionFree H ∧\n      (¬ Nonempty (G ≃* H)) ∧\n      Nonempty\n        (FractionRing (MonoidAlgebra ℚ G) ≃+* FractionRing (MonoidAlgebra ℚ H))",
+  "solution": {
+    "problem_id": "mo-259117",
+    "handle": "alireza-karimi",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172165#proofs/mo-259117.lean",
+    "points": 54,
+    "contributors": null,
+    "created_at": "2026-12-02T04:49:58.249191+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:14:52Z"
+}

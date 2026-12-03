@@ -1,0 +1,37 @@
+{
+  "id": "mo-178752",
+  "title": "Can the commuting condition in Jordan-Chevalley decomposition be replaced with this global criterion?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/178752",
+  "module": "OMAStatements.S_mo_178752",
+  "file": "statements/mo-178752.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-178752.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a reductive linear algebraic group defined over an algebraically closed field $k$ of arbitrary characteristic, and write $\\mathfrak{g}$ for its Lie algebra.\nThe Jordan-Chevalley decomposition of $X\\in\\mathfrak{g}$ is the unique decomposition $X=s+n$ with \n\n• $s\\in \\mathfrak{g}$ semisimple (i.e. in the Lie algebra of a torus in $G$),\n\n• $n\\in\\mathfrak{g}$ nilpotent (i.e. in the Lie algebra of a unipotent group in $G$), and\n\n• $[s,n]=0$.\n\nThe commutation relation (3) is equivalent to $[s,X]=0$, and hence to $X\\in\\mathfrak{c}_{\\mathfrak{g}}(s)$.\n\nIn very good characteristic, for every $X$, the stabilizer $C_G(X)$ is smooth and satisfies $\\text{Lie}\\, C_G(X) =\\mathfrak{c}_{\\mathfrak{g}}(X)$. Therefore $X\\in \\text{Lie}\\, C_G(X)$, and replacing (3) by\n\n3'. $C_G(X)(k)\\subset C_G(s)(k)$\n\nstill uniquely specifies the Jordan-Chevalley decomposition. Does replacing (3) with (3') uniquely specify the Jordan-Chevalley decomposition in any characteristic?\n\nExtra (more vague) questions if this is too hard:\n\nWould looking at the centralizer instead of just $k$-points help?\n\nDo centralizers of nilpotent elements (known if I understand correctly) give centralizers for general $X$ in an …",
+  "lean": "theorem main : ∀ (k : Type) [Field k] [IsAlgClosed k] [CharP k 2] (m : ℕ)\n    (x s n : Mat m k), inLie m k x → toral m k s →\n    nilpotentLie m k n → x = s + n →\n    (∀ g : Mat m k, sympl m k g → g * x = x * g → g * s = s * g) →\n    s * n = n * s",
+  "solution": {
+    "problem_id": "mo-178752",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-178752.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:59:01.615795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:14:55Z"
+}

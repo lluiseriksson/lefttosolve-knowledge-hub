@@ -1,0 +1,37 @@
+{
+  "id": "mo-314948",
+  "title": "Counting / characterizing the isolated points of a particular algebraic variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/314948",
+  "module": "OMAStatements.S_mo_314948",
+  "file": "statements/mo-314948.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314948.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm not a professional geometer / topologist, so please thanks for your patience :)\n\nSetup\n\nThe following questions are the first in a series of steps I'm undertaking in an attempt to break down a bigger question (MO link) into standalone chewable pieces.\n\nSo, let $F$ be a field (e.g $\\mathbb R$, $\\mathbb C$, $\\mathbb F_2$, etc.), $n$, $p$, $q$, and $r$ be positive integers and let $F^{n \\times p}$ and $Y \\in F^{n \\times r}$ be fixed matrices. Consider the system of equations in unknown matrices $U \\in F^{p \\times q}$ and $V \\in F^{q \\times r}$\n$$\n\\begin{split}\nX^T(XUV - Y)V^T &= 0 \\in F^{p \\times q},\\\\\nU^TX^T(XUV - Y) &= 0 \\in F^{q \\times r}.\n\\end{split}\n$$\n\nNote that this is a system of polynomial equations in the entries of the matrices $U$ and $V$. Thus the set of solutions to the above system of equations is an algebraic variety $\\Omega$ over the field $F$. I'm interested in the geometry and topology of $\\Omega$ (number and nature of isolated points, connected components, etc.).\n\nPossible questions\n\n• What is a good upper bound on the number of isolated points of $\\Omega$ ?\n\n• What is a good upper bound on the average number of isolated points of $\\Omega$ when the rows of $X$ …",
+  "lean": "theorem main : ∀ (F : Type*) [Field F] (n p q r : ℕ) (X : M F n p) (Y : M F n r), (Infinite F → ∀ z, isolated (q:=q) X Y z → z = (0,0)) ∧ (∀ [Fintype F], Nat.card {z : M F p q × M F q r // isolated (q:=q) X Y z} ≤ Fintype.card F ^ (p*q+q*r))",
+  "solution": {
+    "problem_id": "mo-314948",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-314948.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:04:24.260789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:14:59Z"
+}

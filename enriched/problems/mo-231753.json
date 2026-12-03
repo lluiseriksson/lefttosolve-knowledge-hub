@@ -1,0 +1,36 @@
+{
+  "id": "mo-231753",
+  "title": "Resolving quotient singularities without the quotient",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/231753",
+  "module": "OMAStatements.S_mo_231753",
+  "file": "statements/mo-231753.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231753.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This has been asked on MSE here, but has not had much traffic so I will ask a similar question here as many people here enjoy topics around resolving singularities.\n\nLet $X$ be a complex threefold with an action by a finite group $G$. Suppose the quotient $X/G$ is singular, and admits a crepant resolution, for example $G\\subset \\operatorname{SL}_3(\\mathbb{C})$ by Bridgeland-King-Reid. Instead of working with the quotient, can you blowup the fixed locus on $X$ to get fixed divisors so that the quotient of the blowup is smooth, and a crepant resolution of the quotient? In other words, is there some $\\widetilde{X}$ such that the following diagram commutes\n\\begin{array}{c}\n\\widetilde{X} & \\to & \\widetilde{X/G} & \\\\\n \\downarrow& & \\downarrow \\\\\nX & \\to & X/G\n\\end{array}\nwhere $\\widetilde{X/G}$ is a crepant resolution of $X/G$?\n\nThis is possible with transversal $A_n$ singularities, and triple Veronese singularities, but for example if $G = \\langle \\zeta_6\\times \\zeta_3\\times \\zeta_2\\rangle$ acts on $\\mathbb{C}^3$, where $\\zeta_n$ is a primitive $n$-th root of unity, then the $y$-axis is a transveral $A_1$, the $z$-axis is a transversal $A_2$, and these can be blown up to fixed …",
+  "lean": "theorem main :\n    ∀ (r a b c : ℤ), 1 < r → a + b + c = r →\n      IsCoprime r a → IsCoprime r b → IsCoprime r c →\n      Resolves r a b c (initial r) →\n      ∃ t : ℤ, 0 < t ∧ lat r a b c (t,t,t) ∧ ht (t,t,t) = r",
+  "solution": {
+    "problem_id": "mo-231753",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-231753.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:00:23.040669+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:15:03Z"
+}

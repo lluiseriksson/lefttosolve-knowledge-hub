@@ -1,0 +1,36 @@
+{
+  "id": "mo-263443",
+  "title": "2D laplace equation with Robin boundary condition (Green function)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/263443",
+  "module": "OMAStatements.S_mo_263443",
+  "file": "statements/mo-263443.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-263443.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's say that I know a fundamental solution for the Laplace equation in the whole plane:\n$$\\nabla^2u=\\delta\\quad \\text{in the sense of distributions,}$$\nand I need a solution for the laplace equation in the semiplane $x>0$.\n\nI know that if there are Dirichlet homogeneous conditions on the boundary:\n$$u(\\mathbf{x})=0\\quad\\mathbf{x}=(0,y)$$\nI can construct a solution $u_\\mathrm{D}$ in that semiplane satisfiying the condition by setting:\n\n$$u_\\mathrm{D}(x)=u(x)-u(-x) \\quad \\forall\\mathbf{x}=(x,y);x>0 $$\n\nI know I can do the same for homogeneous Neumann conditions:\n$$u'(\\mathbf{x})=0\\quad \\mathbf{x}=(0,y)$$\nthen the function\n$$u_\\mathrm{N}=u(x)+u(-x) $$\nwill also solve the problem on the on the semi plane with the Neumann boundary condition.\n\nMy question is: Can I do the same for homogeneous Robin boundary conditions i.e.:\n$$ u(\\mathbf{x})+Au'(\\mathbf{x})=0 \\quad \\mathbf{x}=(0,y) $$\n\nand if it is possible, who would be de expression?\n\nThank you",
+  "lean": "theorem main : ∀ a A : ℝ, 0 < a → A ≠ 0 →\n    ¬ ∃ c : ℝ, ∀ y : ℝ,\n      (1 + c) * Real.log (a ^ 2 + y ^ 2) +\n        A * (2 * a * (c - 1) / (a ^ 2 + y ^ 2)) = 0",
+  "solution": {
+    "problem_id": "mo-263443",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-263443.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:01:27.266909+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:14:57Z"
+}

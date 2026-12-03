@@ -1,0 +1,36 @@
+{
+  "id": "mo-420622",
+  "title": "Flasque sheaves on a site",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/420622",
+  "module": "OMAStatements.S_mo_420622",
+  "file": "statements/mo-420622.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420622.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a cross-post from MathStackexchange.\n\nWe define a flasque sheaf on a site as one whose first Čech cohomology vanishes for every covering of every object of the site. I know this definition is non-standard, but Lei Fu's 'Étale cohomology theory' uses it and shows it to be equivalent to the standard one (i.e, that all higher cohomology groups vanish for every object).\n\nIn the proof, he uses the following lemma which I could not prove: If $$0\\rightarrow F'\\rightarrow F\\rightarrow F''\\rightarrow 0$$ is an exact sequence and $F'$ and $F$ are flasque, so is $F''$. I am not entirely sure if this is true or if Fu has made a mistake, because I have never seen this claim made anywhere else.\n\nHere is the relevant section from the book:\n\nAs an aside, how does this relate to the 'restriction maps are surjective' definition?",
+  "lean": "theorem main : ∀ (A B D : Type) [AddCommGroup A] [AddCommGroup B] [AddCommGroup D]\n    (s : A →+ A) (t : B →+ B) (u : D →+ D) (i : A →+ B) (q : B →+ D),\n    Function.Involutive s → Function.Involutive t → Function.Involutive u →\n    SheafExact s t u i q → Flasque A s → Flasque B t → Flasque D u",
+  "solution": {
+    "problem_id": "mo-420622",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-420622.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:07:51.559364+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:14:56Z"
+}

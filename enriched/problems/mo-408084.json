@@ -1,0 +1,36 @@
+{
+  "id": "mo-408084",
+  "title": "Differential of exponential map with respect to the base point",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/408084",
+  "module": "OMAStatements.S_mo_408084",
+  "file": "statements/mo-408084.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408084.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,g)$ be a smooth Riemannian manifold embedded in $\\mathbb{R}^m$. I would like to understand the transformation formula which will allow me to pass from the integral $\\int_M \\dots dV_g(x)$ to $\\int_M \\dots dV_g(y)$ where $x \\mapsto y:=\\exp_x(\\epsilon v)$ for $v \\in \\mathbb{S}^{m-1}$ and $\\epsilon>0$, and $dV_g$ represents the integration w.r.t. the Riemann-Lebesgue volume measure.\n\nThis looks to me as we need to understand $\\frac{d}{dx} \\exp_x(\\epsilon v)$.\nAccording to the comments on this question it should be expressed in terms of $J(1)$, where $J$ is a Jacobi field satisfying certain initial conditions. Since I am beginner in this, I partially understand the connection with Jacobi field, but not really what are these initial conditions and how should the change of variables formula look like. Let me point out that I am interested in this question for small $\\epsilon$, so I would be happy to have something of the form $dV_g(x)=(1+O(\\epsilon))dV_g(y)$.\n\nCould someone direct me to the right answer?",
+  "lean": "theorem main :\n    ∃ (ι : ℝ → ℝ × ℝ) (v : ℝ × ℝ),\n      ContDiff ℝ ⊤ ι ∧\n      Topology.IsEmbedding ι ∧\n      (∀ x : ℝ, Function.Injective (fderiv ℝ ι x)) ∧\n      (∀ x w : ℝ,\n        ((fderiv ℝ ι x) w).1 ^ 2 + ((fderiv ℝ ι x) w).2 ^ 2 = w ^ 2) ∧\n      v.1 ^ 2 + v.2 ^ 2 = 1 ∧\n      ∀ (x : ℝ) (ε : ℝ), 0 < ε →\n        ε • v ∉ Set.range (fderiv ℝ ι x)",
+  "solution": {
+    "problem_id": "mo-408084",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-408084.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:07:04.914108+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:14:56Z"
+}

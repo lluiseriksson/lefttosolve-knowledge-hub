@@ -1,0 +1,104 @@
+{
+  "id": "Erdos599.erdos_599",
+  "title": "Erdős Problem 599",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 62,
+  "points": 26,
+  "ref": "https://www.erdosproblems.com/599",
+  "module": "FormalConjectures.ErdosProblems.«599»",
+  "file": "FormalConjectures/ErdosProblems/599.lean",
+  "line": 47,
+  "proofFile": "proofs/Erdos599.erdos_599.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "**Erdős Problem 599** (the Erdős–Menger conjecture).\n\nLet $G$ be a (possibly infinite) graph and let $A, B$ be disjoint independent sets of\nvertices. Must there exist a family $P$ of pairwise vertex-disjoint paths from $A$ to $B$,\nand a set $S$ of vertices containing exactly one vertex from each path in $P$, such that\nevery path from $A$ to $B$ contains at least one vertex of $S$?\n\nFor finite $G$ this is equivalent to Menger's theorem. The answer is **yes**, proved by\nAharoni and Berger [AhBe09].",
+  "lean": "theorem erdos_599 :\n    ∀ (V : Type) (G : SimpleGraph V) (A B : Set V),\n      Disjoint A B → G.IsIndepSet A → G.IsIndepSet B →\n      ∃ (ι : Type) (a b : ι → V) (p : ∀ i, G.Walk (a i) (b i)) (S : Set V),\n        (∀ i, a i ∈ A) ∧ (∀ i, b i ∈ B) ∧ (∀ i, (p i).IsPath) ∧\n        (Pairwise fun i j => Disjoint {v | v ∈ (p i).support} {v | v ∈ (p j).support}) ∧\n        S ⊆ {v | ∃ i, v ∈ (p i).support} ∧\n        (∀ i, ∃! v, v ∈ S ∧ v ∈ (p i).support) ∧\n        (∀ a' ∈ A, ∀ b' ∈ B, ∀ q : G.Walk a' b', q.IsPath → ∃ v ∈ q.support, v ∈ S)",
+  "solution": {
+    "problem_id": "Erdos599.erdos_599",
+    "handle": "dk8827",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/2099#closed",
+    "points": 3,
+    "contributors": [
+      "Ciphore",
+      "koolkao"
+    ],
+    "created_at": "2026-12-02T09:05:32.2807+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos599.erdos_599.R2.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (V : Type) [DecidableEq V] (G : SimpleGraph V) (A B : Set V),\n    Countable V → G.Connected → Disjoint A B → G.IsIndepSet A → G.IsIndepSet B →\n    let strictP : Set (Finset V) := {s | ∃ a ∈ A, ∃ b ∈ B, ∃ p : G.Walk a b,\n      p.IsPath ∧ ("
+    },
+    {
+      "id": "Erdos599.erdos_599.R2.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (V : Type) [DecidableEq V] (G : SimpleGraph V) (A B : Set V),\n    ¬ Countable V → G.Connected → Disjoint A B → G.IsIndepSet A → G.IsIndepSet B →\n    let strictP : Set (Finset V) := {s | ∃ a ∈ A, ∃ b ∈ B, ∃ p : G.Walk a b,\n      p.IsPath ∧"
+    },
+    {
+      "id": "Erdos599.erdos_599.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (V : Type) [DecidableEq V] (G : SimpleGraph V) (A B : Set V),\n    Disjoint A B → G.IsIndepSet A → G.IsIndepSet B →\n    let paths : Set (Finset V) := {s | ∃ a ∈ A, ∃ b ∈ B, ∃ p : G.Walk a b,\n      p.IsPath ∧ p.support.toFinset = s}\n    (∀ "
+    },
+    {
+      "id": "Erdos599.erdos_599.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A B : Set V),\n    let paths : Set (Finset V) := {s | ∃ a ∈ A, ∃ b ∈ B, ∃ p : G.Walk a b,\n      p.IsPath ∧ p.support.toFinset = s}\n    ∃ (F : Finset (Finset V)) (C : Finset V), ↑F"
+    },
+    {
+      "id": "Erdos599.erdos_599.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (V : Type) (G : SimpleGraph V) (A B : Set V),\n    ∃ (ι : Type) (a b : ι → V) (p : ∀ i, G.Walk (a i) (b i)) (S : Set V),\n      (∀ i, a i ∈ A) ∧ (∀ i, b i ∈ B) ∧ (∀ i, (p i).IsPath) ∧\n      (Pairwise fun i j => Disjoint {v | v ∈ (p i).suppo"
+    },
+    {
+      "id": "Erdos599.erdos_599.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (V : Type) (G : SimpleGraph V) (A B : Set V),\n    (∀ (T : Set V) (b : T → V) (q : ∀ t : T, G.Walk (b t) t.1),\n      (∀ t, b t ∈ A) → (∀ t, (q t).IsPath) →\n      (∀ t, (∀ x ∈ (q t).support.tail, x ∉ A) ∧\n        (∀ x ∈ (q t).support.dropLa"
+    },
+    {
+      "id": "Erdos599.erdos_599.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (V : Type) (G : SimpleGraph V) (A B : Set V), Disjoint A B →\n    ∃ (R : Set V) (S : Set R) (a : S → V) (p : ∀ s : S, G.Walk (a s) s.1.1),\n      (∀ s, a s ∈ A) ∧\n      (∀ (s : S) v, v ∈ (p s).support → v ∈ R → v = s.1.1) ∧\n      (Pairwise "
+    },
+    {
+      "id": "Erdos599.erdos_599.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (V : Type) (G : SimpleGraph V) (A B : Set V),\n    (∀ (T : Set V) (b : T → V) (q : ∀ t : T, G.Walk (b t) t.1),\n      (∀ t, b t ∈ A) →\n      (∀ t, (q t).IsPath) →\n      (∀ t, (∀ x ∈ (q t).support.tail, x ∉ A) ∧\n            (∀ x ∈ (q t).supp"
+    }
+  ],
+  "enriched_utc": "2026-12-03T20:14:51Z"
+}

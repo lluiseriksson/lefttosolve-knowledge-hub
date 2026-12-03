@@ -1,0 +1,36 @@
+{
+  "id": "mo-375301",
+  "title": "Lidskii's theorem for non trace-class operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/375301",
+  "module": "OMAStatements.S_mo_375301",
+  "file": "statements/mo-375301.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375301.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Lidskii's theorem states that for a trace-class operators, the trace is actually equal to the sum of eigenvalues.\n\nNow, there are operators with finite trace that are not trace-class. Of course, in such a case, talking about a trace is a bit dangerous, as it might depend on both, the ordering of the basis elements and the choice of basis.\n\nHowever, let's say our operator $T$ acts on a Hilbert space and is a Hilbert-Schmidt operator. In addition, we assume that there exist a choice of orthonormal basis such that $\\operatorname{tr}(T)$ exists.\n\nI ask: Does this imply that the eigenvalues of $T$ can be ordered in such a way that\n\n$$\\operatorname{tr}(T)=\\sum_{i=1}^{\\infty} \\lambda_i?$$\n\nOr put differently, is there any connection between the trace and the sum of eigenvalues for non-trace class operators?",
+  "lean": "theorem main :\n    ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      (T : H →L[ℂ] H) (b : HilbertBasis ℕ ℂ H) (z : ℂ),\n      Summable (fun n => ‖T (b n)‖ ^ 2) →\n      Tendsto (fun N => ∑ n ∈ Finset.range N, inner ℂ (b n) (T (b n))) atTop (𝓝 z) →\n      ∃ a : ℕ → ℂ,\n        (∀ n, a n = 0 ∨ Module.End.HasEigenvalue T.toLinearMap (a n)) ∧\n        (∀ μ : ℂ, μ ≠ 0 →\n          Cardinal.mk {n : ℕ // a n = μ} = Module.rank ℂ (Module.End.maxGenEigenspace T.toLinearMap μ)) ∧\n        Tendsto (fun N => ∑ n ∈ Finset.range N, a n) atTop (𝓝 z)",
+  "solution": {
+    "problem_id": "mo-375301",
+    "handle": "unbowedgod",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132943",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T09:09:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:14:50Z"
+}

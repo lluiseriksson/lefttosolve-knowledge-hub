@@ -1,0 +1,36 @@
+{
+  "id": "mo-173003",
+  "title": "Eigenvalue Gap Probability Through Method of Moments",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/173003",
+  "module": "OMAStatements.S_mo_173003",
+  "file": "statements/mo-173003.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-173003.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M_n$ be drawn from $n\\times n$ matrices under the Circular Orthogonal Ensemble (COE) distribution. Then the eigenvalues of $M_n$ all lie on the unit circle. Starting on the real line and going counterclockwise, order the eigenvalues $\\lambda_1,\\lambda_2,\\cdots,\\lambda_n$ by their argument, so that moving counterclockwise off the real line, $\\lambda_1$ is the first eigenvalue that one stumbles on. The gap probability $p_n(x)$ will be the probability that there are no eigenvalues with argument in the range $[0,x]$, where $x\\in[0,2\\pi)$. This is equivalent to saying $\\arg(\\lambda_1)\\geq x$. It is well known that $p_n(x)$ converges to a Gaudin-Mehta-like distribution $p(x)$ which looks something like $e^{-cx^2}I(x)$ where $I(x)$ is a special function. \n\nI have a sequence of random variables $X_n$ which I believe converge weakly to $p(x)$. Loosely speaking, $X_n$ comes from a point process of $n$ particles (\"eigenvalues\"). I'm wondering if there is a method-of-moments proof approach. I haven't seen anything similar done in the literature. I'm not even sure the moments of $p(x)$ satisfy a Carelman condition. To be more specific, usually when one proves results concerning $p(x)$ one …",
+  "lean": "theorem main : ∀ {Ω Ξ : Type*} [MeasurableSpace Ω] [MeasurableSpace Ξ]\n (μ : Measure Ω) (ν : Measure Ξ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]\n (N : ℕ → Ω → ℕ) (R : ℕ → Ξ → ℕ)\n (hN : ∀ n, Measurable (N n)) (hR : ∀ n, Measurable (R n))\n (bN : ∀ n w, N n w ≤ n) (bR : ∀ n w, R n w ≤ n)\n (p : ℝ) (B : ℕ → ℝ),\n Summable B →\n (∀ k, Tendsto (fun n => (∫ w, ((N n w).choose k : ℝ) ∂μ) - (∫ w, ((R n w).choose k : ℝ) ∂ν)) atTop (nhds 0)) →\n (∀ n k, |(∫ w, ((N n w).choose k : ℝ) ∂μ) - (∫ w, ((R n w).choose k : ℝ) ∂ν)| ≤ B k) →\n Tendsto (fun n => ν.real {w | R n w = 0}) atTop (nhds p) →\n ((∀ n, μ.real {w | N n w = 0} = ∑ k ∈ Finset.range (n+1), (-1:ℝ)^k * ∫ w, ((N n w).choose k : ℝ) ∂μ) ∧\n Tendsto (fun n => μ.real {w | N n w = 0}) atTop (nhds p))",
+  "solution": {
+    "problem_id": "mo-173003",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-173003.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:58:59.610277+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:14:46Z"
+}

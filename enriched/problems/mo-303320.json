@@ -1,0 +1,36 @@
+{
+  "id": "mo-303320",
+  "title": "Regular holonomic $\\mathcal{D}$-modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/303320",
+  "module": "OMAStatements.S_mo_303320",
+  "file": "statements/mo-303320.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303320.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An holonomic $\\mathcal{D}_X$-module on a smooth algebraic variety over $\\mathbb{C}$ is called regular if all its composition factors are minimal extensions of the form $L(Y,N)$, where $N$ is a regular integrable connection and the inclusion $i : Y \\rightarrow X$ is affine. Probably is stupid, but I don't understand why $L(Y,M)$ for $M$ an integrable connection on $Y$ is a regular holonomic $\\mathcal{D}_X$-module. Here's what I thought (please correct me if anything is wrong):\n\n• Being $M$ an integrable connection and being integrable connections characterized by $Ch(M) = T^{*}_XX = X \\times \\{ 0\\} \\subset T^{*}X$ we have that all its composition factors are integrable connections (from $Ch(M) = Ch(N) \\cup Ch(L)$ for an exact sequence $0 \\rightarrow N \\rightarrow M \\rightarrow L \\rightarrow 0$)\n\n• All the composition factor of $M$ are regular integrable connections\n\nHow can I conclude from this that $L(Y,M)$ is a regular holonomic $\\mathcal{D}_X$-module?",
+  "lean": "theorem main : ∃ a : ℂ[X], SimpleConn a ∧ ¬ LogAtInfinity a",
+  "solution": {
+    "problem_id": "mo-303320",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-303320.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:04:21.094907+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:15:00Z"
+}

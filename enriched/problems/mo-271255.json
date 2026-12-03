@@ -1,0 +1,36 @@
+{
+  "id": "mo-271255",
+  "title": "Geodesics on a minimal surface are Torsionless?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/271255",
+  "module": "OMAStatements.S_mo_271255",
+  "file": "statements/mo-271255.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-271255.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For any smooth continuous surface it is known that only lines of curvature $ (\\psi=0, \\pm \\pi/2, \\pi...) $ have zero geodesic torsion, ( time being keeping aside great circles on a sphere) :\n\n$$\\tau_g= (\\kappa_1- \\kappa_2) \\sin \\psi \\cos\\psi $$\n\nFor a minimal surface we have $$\\kappa_1<0,\\,2 H =(\\kappa_1+ \\kappa_2)=0, \\, \\tau_g = H\\, \\sin 2 \\psi =0 $$\n\nSo on a minimal surface all geodesics have zero Torsion, a result extremely easy to establish. \n\nFor torsion\n\n$$\\tau_g= (\\kappa_1- \\kappa_2) \\sin \\psi \\cos\\psi \\rightarrow (-\\kappa_1- \\kappa_2) \\sin \\psi \\cos\\psi, $$\n\nand likewise when the latter vanishes we have two real possibilities for \nTorsion-free geodesics on minimal surfaces:\n\n$$ H=0 ,\\tau_g=0, \\kappa_g=0 $$ \n\nSince $H$ is a factor of $\\tau_g$ both vanish together.\n\nTorsionless geodesics on a catenoid of revolution:\n\nIs this statement true in general? If so, what are Differential Geometry textbook references? If not, what could be conceptually incorrect in this context?\n\nThanks for your comments or answers.\n\nThey are indeed not torsionless. However, not deleting background of this, what appears to be a pitfall.\n\nFor normal curvature \n\nWe have all possible curvatures …",
+  "lean": "theorem main : ∀ X : ℝ → ℝ → V, (∀ i, ContDiff ℝ ⊤ (fun p : ℝ × ℝ => X p.1 p.2 i)) →\n (∀ u v, dot (du X u v) (dv X u v) = 0 ∧ dot (du X u v) (du X u v) = dot (dv X u v) (dv X u v) ∧ 0 < dot (du X u v) (du X u v) ∧ ∀ i, du (du X) u v i + dv (dv X) u v i = 0) →\n (∀ u, dot (du (du X) u 0) (du X u 0) = 0 ∧ dot (du (du X) u 0) (dv X u 0) = 0) → ∀ u, triple (du X u 0) (du (du X) u 0) (du (du (du X)) u 0) = 0",
+  "solution": {
+    "problem_id": "mo-271255",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-271255.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:01:29.160349+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:15:00Z"
+}

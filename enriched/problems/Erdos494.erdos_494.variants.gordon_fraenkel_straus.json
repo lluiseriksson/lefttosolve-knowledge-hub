@@ -1,0 +1,72 @@
+{
+  "id": "Erdos494.erdos_494.variants.gordon_fraenkel_straus",
+  "title": "Erdős Problem 494 — gordon fraenkel straus",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 31,
+  "fame": 55,
+  "points": 21,
+  "ref": "https://www.erdosproblems.com/494",
+  "module": "FormalConjectures.ErdosProblems.«494»",
+  "file": "FormalConjectures/ErdosProblems/494.lean",
+  "line": 141,
+  "proofFile": "proofs/Erdos494.erdos_494.variants.gordon_fraenkel_straus.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Gordon, Fraenkel, and Straus [GFS62] proved that the claim is true for all $k > 2$ when\n$|A|$ is sufficiently large.",
+  "lean": "theorem erdos_494.variants.gordon_fraenkel_straus :\n    ∀ k > 2, ∀ᶠ card in atTop, Erdos494Unique k card",
+  "solution": {
+    "problem_id": "Erdos494.erdos_494.variants.gordon_fraenkel_straus",
+    "handle": "jared-jasinski",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/10768#closed",
+    "points": 1,
+    "contributors": [
+      "minimumnz",
+      "steveDOTdigital"
+    ],
+    "created_at": "2026-12-02T02:52:22.734219+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (s : ℕ) (ε : ℝ), 0 < ε →\n  Set.Finite {pq : ℕ × ℕ | 0 < pq.1 ∧ 0 < pq.2 ∧\n    (∀ p : ℕ, p.Prime → p ∣ pq.1 → p ≤ s) ∧\n    (∀ p : ℕ, p.Prime → p ∣ pq.2 → p ≤ s) ∧\n    pq.1 ≠ pq.2 ∧ Nat.Coprime pq.1 pq.2 ∧\n    |(pq.2 : ℝ) - (pq.1 : ℝ)| < (p"
+    },
+    {
+      "id": "Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (ε : ℝ) (a b : ℕ), 0 < ε → 0 < a → 0 < b → a ≠ b →\n  Set.Finite {d : ℕ | 0 < d ∧\n    |((d*b : ℕ) : ℝ) - ((d*a : ℕ) : ℝ)| < ((d*b : ℕ) : ℝ) ^ (1 - ε)}"
+    },
+    {
+      "id": "Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ s n : ℕ, 2 < s → s < n → ¬ Erdos494.Erdos494Unique s n →\n    ∃ r : ℕ, 1 ≤ r ∧\n      (∑ i ∈ Finset.Icc 1 s, (-1 : ℤ) ^ (i - 1) * (Nat.choose n (s - i) : ℤ) * (i : ℤ) ^ (r - 1)) = 0\n\n-- Ridout (1957) theorem for S-smooth positive integers:\n"
+    },
+    {
+      "id": "Erdos494.erdos_494.variants.gordon_fraenkel_straus.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ (s : ℕ) (ε : ℝ), 0 < ε →\n    Set.Finite {pq : ℕ × ℕ | 0 < pq.1 ∧ 0 < pq.2 ∧\n      (∀ p : ℕ, p.Prime → p ∣ pq.1 → p ≤ s) ∧\n      (∀ p : ℕ, p.Prime → p ∣ pq.2 → p ≤ s) ∧\n      pq.1 ≠ pq.2 ∧\n      |(pq.2 : ℝ) - (pq.1 : ℝ)| < (pq.2 : ℝ) ^ (1 "
+    }
+  ],
+  "enriched_utc": "2026-12-03T20:14:53Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-437773",
+  "title": "Packing number of sparse vectors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/437773",
+  "module": "OMAStatements.S_mo_437773",
+  "file": "statements/mo-437773.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437773.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The packing number is defined as follows (defintion 4.2.4 here):\n\nA subset $K$ of a normed space $(\\mathbb{X},\\Vert\\cdot\\Vert)$ is called $\\epsilon$-separated, if $\\Vert x-y\\Vert> \\epsilon$ for all distinct points $x,y \\in K$. The packing number $P(M,\\Vert\\cdot\\Vert,\\epsilon$) of a set $M \\subset \\mathbb{X}$ is the largest cardnality of a set $K\\subseteq M$ such that $K$ is $\\epsilon$-separated.\n\nI am looking for results on lower bounds on the packing number of a set consisting of points which are at most $k$-sparse and lie in a unit Euclidean ball in $d$ dimensions. Formally, define\n\n$$M=\\left\\{x \\in \\mathbb{R}^d: \\Vert x\\Vert_2\\leq 1 \\text{ and } \\Vert x\\Vert_{0} \\leq k \\right\\}$$\n\nI am looking for lower bounds on $P(M,\\Vert \\cdot\\Vert_2,\\epsilon)$.\n\nI searched online for this but could only find results on upper bounds on the covering number of above set (see discussion after Eqn. (1) here). It would be of great help if somebody can provide references on this or provide a sketch of a lower bound.",
+  "lean": "theorem main : ∀ (d k : ℕ) (ε : ℝ), 0 < ε → ∀ s : ℕ, s ≤ k → s ≤ d →\n    ∃ P : Finset (Fin d → ℝ),\n      (∀ x ∈ P, (Finset.univ.filter (fun i => x i ≠ 0)).card ≤ k ∧\n        ∑ i, x i ^ 2 ≤ 1) ∧\n      ((P : Set (Fin d → ℝ)).Pairwise (fun x y => ε ^ 2 < ∑ i, (x i - y i) ^ 2)) ∧\n      d.choose s ≤ P.card * volume d s ε",
+  "solution": {
+    "problem_id": "mo-437773",
+    "handle": "scott-cmd11",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143586",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:08:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:14:55Z"
+}

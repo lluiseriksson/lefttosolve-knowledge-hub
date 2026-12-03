@@ -1,0 +1,37 @@
+{
+  "id": "mo-236866",
+  "title": "Finding the number of rational points effectively",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/236866",
+  "module": "OMAStatements.S_mo_236866",
+  "file": "statements/mo-236866.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $\\# P$ and $\\oplus P$. \n\nThere is a $\\# P$-hard problem: to find number of rational solutions of a system of polynomial equations over $\\mathbb{F}_2$. The corresponding $\\oplus P$-hard problem - to find this number modulo 2. \n\nHowever for algebraic variety $X$ there is Lefschetz formula for finding number of rational points: $\\sum_i (-1)^i \\mathrm{Tr}(F^*, H_c^i(X, \\mathbb{Q}_l))$ - here $F$ is Frobenius morphism. \n\nIf we change $l$-adic cohomology to de Rham cohomology we will get the number of rational points modulo 2.\n\nSo, to solve problems in $\\# P$ and $\\oplus P$ it is enough to find some traces of linear operators! :). I understand that it is not very simple because corresponding spaces are defined rather hard. But still:\n\nDoes anybody try to use it to prove that $\\# P$ or $\\oplus P$ belongs to $NP$ or $AM$ (https://en.wikipedia.org/wiki/Arthur%E2%80%93Merlin_protocol)? What is an encumbrance to do this? Can we use it to find some effective algorithms of finding number of rational points in some cases? \n\nUPD: well, I have understood an encumbrance: theorems of algebraic geometry often deals with irreducible algebraic varieties not with just algebraic sets. So, it is …",
+  "lean": "theorem main :\n    (∀ n : ℕ, Polynomial.derivative ((Polynomial.X : Polynomial (ZMod 2)) ^ (2 * n)) = 0) ∧\n    ¬ Module.Finite (ZMod 2) (LinearMap.ker (Polynomial.derivative (R := ZMod 2)))",
+  "solution": {
+    "problem_id": "mo-236866",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-236866.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:00:38.175768+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:15:02Z"
+}

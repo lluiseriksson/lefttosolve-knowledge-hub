@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T20:04:52Z` (Cycle #36).
+Updated `2026-12-03T20:15:12Z` (Cycle #37).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -26,10 +26,10 @@ Updated `2026-12-03T20:04:52Z` (Cycle #36).
 - **`mo-315313`** (2 open steps remaining; repos: npt-bound-entanglement-sharp-dimension-family, polynomial-master-equations-certificates, openai-strongly-polynomial-lp-certificates, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, complex-polynomial-szego-mahler-geometry)
   - Open step: `mo-315313.R1.H1`
   - Open step: `mo-315313.R1.H2`
-- **`oeis-a182084`** (2 open steps remaining; repos: spectral-graph-extremal-geometry, erdos-1033-triangle-degree-sum, graph-slepian-area-laws, psd-graph-positivity-clifford-chasm, respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
+- **`oeis-a182084`** (2 open steps remaining; repos: spectral-graph-extremal-geometry, erdos-1033-triangle-degree-sum, graph-slepian-area-laws, non-tracial-kms-ancilla-collapse-ricci, psd-graph-positivity-clifford-chasm, respaldo-riemann-prime-resolvent)
   - Open step: `oeis-a182084.R1.H1`
   - Open step: `oeis-a182084.R1.H2`
-- **`mo-218521`** (2 open steps remaining; repos: openai-fft-logarithmic-exponent-certificates, respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
+- **`mo-218521`** (2 open steps remaining; repos: openai-fft-logarithmic-exponent-certificates, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, hypercube-generalized-turan-q4)
   - Open step: `mo-218521.R1.H1`
   - Open step: `mo-218521.R1.H2`
 - **`oeis-a356430`** (2 open steps remaining; repos: heisenberg-large-davenport, ac0-not-in-bqac0-qpoly-certificates, equiangular-lines-sharp-fixed-angle-families, jordan-spin-factor-and-lie-border-rank, positive-grassmannian-plucker-chasm)
@@ -41,7 +41,7 @@ Updated `2026-12-03T20:04:52Z` (Cycle #36).
 - **`Erdos876.erdos_876.parts.i`** (2 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, envy-free-five-agent-certificates, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap)
   - Open step: `Erdos876.erdos_876.parts.i.R1.H1`
   - Open step: `Erdos876.erdos_876.parts.i.R1.H2`
-- **`mo-103359`** (2 open steps remaining; repos: dynamical-contraction-symplectic-geometry, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, paper135-geodesic-flow-loglip, point-span-tangent-absorption, respaldo-point-span-tangent-absorption)
+- **`mo-103359`** (2 open steps remaining; repos: dynamical-contraction-symplectic-geometry, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, non-tracial-kms-ancilla-collapse-ricci, paper135-geodesic-flow-loglip, point-span-tangent-absorption)
   - Open step: `mo-103359.R1.H1`
   - Open step: `mo-103359.R1.H2`
 - **`arxiv-2112.02854`** (2 open steps remaining; repos: abundant-factoring-sharp-exponents-and-endpoint, unary-tracker-t-count-lower-bounds, alphabet-lens, alphabet-lens-lab, alphabet-lens-lab-registry, bound-magic-exact-threshold-arf-dichotomy)
@@ -56,9 +56,12 @@ Updated `2026-12-03T20:04:52Z` (Cycle #36).
 - **`oeis-a273021`** (2 open steps remaining; repos: nearly-optimal-integer-roots-certificates, positive-grassmannian-plucker-chasm)
   - Open step: `oeis-a273021.R1.H1`
   - Open step: `oeis-a273021.R1.H2`
-- **`wp-turan-s-brick-factory-problem`** (2 open steps remaining; repos: spectral-graph-extremal-geometry, extremal-spectral-graph-envelopes, graph-slepian-area-laws, hypercube-vertex-turan-q5, psd-graph-positivity-clifford-chasm, quantum-graph-braess)
+- **`wp-turan-s-brick-factory-problem`** (2 open steps remaining; repos: spectral-graph-extremal-geometry, extremal-spectral-graph-envelopes, graph-slepian-area-laws, hypercube-generalized-turan-q4, hypercube-vertex-turan-q5, psd-graph-positivity-clifford-chasm)
   - Open step: `wp-turan-s-brick-factory-problem.R1.H3`
   - Open step: `wp-turan-s-brick-factory-problem.R1.H4`
+- **`Erdos1164.erdos_1164.variants.dembo_peres_rosen_zeitouni`** (2 open steps remaining; repos: erdos-36-minimum-overlap, ternary-cap-set-growth-certificates, erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers)
+  - Open step: `Erdos1164.erdos_1164.variants.dembo_peres_rosen_zeitouni.R1.H1`
+  - Open step: `Erdos1164.erdos_1164.variants.dembo_peres_rosen_zeitouni.R1.H2`
 - **`Green3.green_3`** (2 open steps remaining; repos: det-matrix-product-verification-certificates, unitary-multiplicative-finite-free-info, envy-free-cake5-certificates, envy-free-five-agent-certificates, finite-free-heatflow-geometry, finite-free-otto-villani)
   - Open step: `Green3.green_3.R2.H1.R1.H3.R1.H2`
   - Open step: `Green3.green_3.R2.H1.R1.H3`
@@ -87,10 +90,6 @@ Updated `2026-12-03T20:04:52Z` (Cycle #36).
   - Open step: `oeis-a293658.R1.H2.R1.H1`
   - Open step: `oeis-a293658.R1.H2.R1.H2`
   - Open step: `oeis-a293658.R1.H2`
-- **`oeis-a395909`** (3 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-170-sparse-rulers, hbar-perfect-edmonds-clifford, deterministic-dlp-optimal-collision-potentials-and-newton-filtering, nearly-optimal-integer-roots-certificates, optimal-cnot-hardness-certificates)
-  - Open step: `oeis-a395909.R1.H1`
-  - Open step: `oeis-a395909.R1.H2`
-  - Open step: `oeis-a395909.R1.H3`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
