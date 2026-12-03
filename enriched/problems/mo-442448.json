@@ -1,0 +1,36 @@
+{
+  "id": "mo-442448",
+  "title": "Closed graph correspondence which never contains the whole support",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/442448",
+  "module": "OMAStatements.S_mo_442448",
+  "file": "statements/mo-442448.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-442448.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $I=[a,b]$ with $a<b\\in\\mathbb{R}$ and denote by $\\mathcal{M}(I)$ the set of Borel probability measures on $I$ equipped with the topology induced by the weak convergence of measures.\n\nDoes there exist a correspondence $\\phi:\\mathcal{M}(I) \\to 2^I\\setminus\\{\\emptyset\\}$ which fulfills $\\mathrm{supp}(\\sigma)\\nsubseteq\\phi(\\sigma)$ (equivalently $\\sigma(\\phi(\\sigma))< 1$) for all $\\sigma\\in \\mathcal{M}(I)$ while simultaneously having a closed graph: $\\{(\\sigma,t)\\in \\mathcal{M}(I)\\times I \\mid t \\in \\phi(\\sigma)\\}$ closed (wrt. the product topology) in $\\mathcal{M}(I)\\times I$.",
+  "lean": "theorem main : ∀ a b : ℝ, a < b →\n    let I := ↥(Set.Icc a b)\n    ∃ φ : ProbabilityMeasure I → Set I,\n      (∀ μ, (φ μ).Nonempty ∧ ¬ (μ : Measure I).support ⊆ φ μ) ∧\n      IsClosed {z : ProbabilityMeasure I × I | z.2 ∈ φ z.1}",
+  "solution": {
+    "problem_id": "mo-442448",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137557",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T16:34:33.983332+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:34:38Z"
+}

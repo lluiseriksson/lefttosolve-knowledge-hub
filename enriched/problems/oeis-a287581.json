@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a287581",
+  "title": "A287581: Largest squarefree odd primitive abundant number with n prime factors.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A287581",
+  "module": "OMAStatements.S_oeis_a287581",
+  "file": "statements/oeis-a287581.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a287581.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "a(n+1) = (a(n)/p(n))*p'(n)*q(n), where p(n) = gpf(a(n)), p'(n) = nextprime(p(n)+1), q(n) = precprime(1/(2/sigma[-1](a(n)/p(n)*p'(n))-1)), sigma[-1](x) = sigma(x)/x; conjectured to hold for all n >= 5.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 5 ≤ n →\n      a (n + 1) = a n / gpf (a n) * nextPrimeAfter (gpf (a n)) * q n",
+  "solution": {
+    "problem_id": "oeis-a287581",
+    "handle": "xor2k",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136374",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T14:33:05.70493+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:34:44Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-483948",
+  "title": "Derived tensor products and regular sequences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483948",
+  "module": "OMAStatements.S_mo_483948",
+  "file": "statements/mo-483948.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483948.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R \\to A$ be a homomorphism of commutative rings, and let $x\\in R$ be an element (or a sequence of elements in $R$, if you prefer) that is both $R$-regular and $A$-regular. Then we have\n$$\nA\\otimes_R^L (R/xR) \\cong A/xA\n$$\nin $D(A)$ (the derived category of $A$-modules). But the both sides can be considered as objects of $D(R/xR)$. So I expect that the above isomorphism holds in $D(R/xR)$. Is it true?",
+  "lean": "theorem main : ∀ (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]\n    (x : R) (_ : IsSMulRegular R x) (_ : IsSMulRegular A x)\n    (P : ProjectiveResolution (ModuleCat.of R A)),\n    QuasiIso (((ModuleCat.extendScalars (Ideal.Quotient.mk (Ideal.span {x}))).mapHomologicalComplex\n      (ComplexShape.down ℕ)).map P.π)",
+  "solution": {
+    "problem_id": "mo-483948",
+    "handle": "scott-cmd11",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137148",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T15:52:41.920121+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:34:41Z"
+}

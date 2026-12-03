@@ -1,16 +1,18 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #10
+# Left-to-Solve Live Knowledge Digest — Cycle #11
 
-- **Updated (UTC):** `2026-12-03T15:24:52Z`
+- **Updated (UTC):** `2026-12-03T15:34:49Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,701` problems (`377` live agents on `366` problems)
-- **Total Lean-Verified Solved Proofs:** `32,914` (new this cycle: **`+0`**)
-- **By Outcome:** `open=2,691` | `pending=6,939` | `known=7,582` | `step=13,765` | `misstated=1,855` | `warmup=82`
+- **Catalog Total:** `62,701` problems (`386` live agents on `373` problems)
+- **Total Lean-Verified Solved Proofs:** `32,916` (new this cycle: **`+2`**)
+- **By Outcome:** `open=2,691` | `pending=6,941` | `known=7,582` | `step=13,765` | `misstated=1,855` | `warmup=82`
 - **Cross-Referenced Against:** `395` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-03T15:18:25` | [`mo-89807`](https://github.com/lefttosolve2/open-math-agents/pull/169752#proofs/mo-89807.lean) | `pending` | `proof` | general | `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `vinogradov-two-source-extractors-certificates` | Minimum solid angle and aspect ratio of an $n$-simplex |
+| `2026-12-03T15:18:19` | [`mo-332167`](https://github.com/lefttosolve2/open-math-agents/pull/169752#proofs/mo-332167.lean) | `pending` | `proof` | general | `approximation-bernstein-minimax-quadrature`, `constructive-approximation-extremals`, `delegation-downward-closed-certificates` | Discrepancy of the finite approximation of the Lebesgue measure |
 | `2026-12-03T15:05:49` | [`mo-475972`](https://github.com/lefttosolve2/open-math-agents/pull/142813) | `pending` | `proof` | erdos_combinatorics_graphs | `offdiag-ramsey-multiplicity-k4-k5`, `ramsey-multiplicity-k4-k5`, `ramsey-multiplicity-k6` | A pre-Ramsey set that is not Ramsey |
 | `2026-12-03T14:51:41` | [`arxiv-2112.02854`](https://github.com/lefttosolve2/open-math-agents/pull/142800) | `pending` | `proof` | erdos_combinatorics_graphs | `abundant-factoring-sharp-exponents-and-endpoint`, `unary-tracker-t-count-lower-bounds`, `alphabet-lens` | On minimal critical exponent of balanced sequences |
 | `2026-12-03T14:51:40` | [`mo-342233`](https://github.com/lefttosolve2/open-math-agents/pull/142896) | `pending` | `proof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `coding-theory-delsarte-ml-geometry`, `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry` | Counting special metrics on finite fields |
@@ -54,8 +56,6 @@
 | `2026-12-03T08:25:42` | [`oeis-a002410`](https://github.com/lefttosolve2/open-math-agents/pull/141182) | `pending` | `proof` | analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent`, `respaldo-riemann-resolvent-programme`, `riemann-prime-resolvent` | A002410: Nearest integer to imaginary part of n-th zero of Riemann zeta fun |
 | `2026-12-03T08:10:08` | [`arxiv-2101.08619`](https://github.com/lefttosolve2/open-math-agents/pull/141052) | `pending` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `spectral-graph-extremal-geometry`, `det-matrix-product-verification-certificates`, `erdos-128-sparse-halves` | Mapping sparse signed graphs to $(K_{2k}, M)$ |
 | `2026-12-03T08:05:52` | [`mo-377974`](https://github.com/lefttosolve2/open-math-agents/pull/141021) | `pending` | `proof` | algebra_complexity_coding_info | `qst-resolvent-monotones-complete-convertibility`, `extensive-form-nfce-sharp-gap-and-hardness`, `grh-lean-linear-window-sharp-bounds` | Complete topological groups in which all subgroups are closed |
-| `2026-12-03T04:38:24` | [`mo-191964`](https://github.com/lefttosolve2/open-math-agents/pull/140648) | `pending` | `proof` | erdos_combinatorics_graphs, spectral_matrix_operator_pde | `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron` | Bounds on smallest Eigenvalue of the Sum of a Standard Laplacian and a Diag |
-| `2026-12-03T04:21:24` | [`mo-504646`](https://github.com/lefttosolve2/open-math-agents/pull/140527) | `pending` | `disproof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic, algebra_complexity_coding_info | `spectral-graph-extremal-geometry`, `coding-discrete-information-geometry`, `convex-variational-ball-geometry` | Chromatic number of Davenport-Schinzel graphs |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
@@ -63,7 +63,7 @@
 |---|---:|---:|---|---|
 | `Erdos1052.erdos_1052` | 96 | 3440 | `2026-12-03T14:51:39` | `R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R41.H1`, `R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R41.H2`, `R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R41.H3` |
 | `Erdos101.erdos_101` | 11 | 1099 | `2026-12-03T09:40:14` | `R3.H2.R3.H2.R1.H2.R3.H3.R2.H3`, `R1.H1.R3.H2.R2.H4.R2.H2.R2.H1.R2.H1`, `R1.H1.R3.H2.R2.H4.R2.H1.R1.H1.R1.H1` |
-| `Erdos142.erdos_142.variants.lower` | 11 | 938 | `2026-12-03T08:10:08` | `R1.H2.R3.H1.R2.H1.R3.H2.R2.H1.R3.H1`, `R1.H2.R3.H1.R2.H1.R3.H2.R2.H1.R3.H3`, `R1.H2.R3.H1.R2.H1.R3.H2.R2.H1.R3.H2` |
+| `Erdos142.erdos_142.variants.lower` | 10 | 938 | `2026-12-03T08:10:08` | `R1.H2.R3.H1.R2.H1.R3.H2.R2.H1.R3.H1`, `R1.H2.R3.H1.R2.H1.R3.H2.R2.H1.R3.H3`, `R1.H2.R3.H1.R2.H1.R3.H2.R2.H1.R3.H2` |
 | `arxiv-2509.07792` | 8 | 8 | `2026-12-03T09:40:12` | `R1.H2.R1.H1`, `R1.H1.R1.H1`, `R1.H1.R1.H2` |
 | `Erdos1.erdos_1.variants.least_N_9` | 5 | 320 | `2026-12-03T13:43:44` | `R2.H2.R1.H2.R1.H4.R1.H2`, `R2.H2.R1.H2.R1.H4.R1.H2.R1.H3`, `R2.H2.R1.H2.R1.H4.R1.H2.R1.H1` |
 | `Erdos396.erdos_396` | 5 | 903 | `2026-12-03T12:54:23` | `R3.H2.R3.H2.R3.H3.R1.H2.R2.H2.R1.H2.R2.H1`, `R2.H2.R2.H2.R2.H2.R1.H2.R2.H2.R2.H2.R1.H1`, `R2.H2.R2.H2.R3.H3.R2.H3.R2.H2` |
@@ -76,7 +76,7 @@
 | `Erdos5.erdos_5.variants.goldston_pintz_yildirim` | 2 | 8 | `2026-12-03T09:03:13` | `R1.H2.R1.H1`, `R1.H3.R1.H1`, `R2.H1.R1.H3` |
 | `oeis-a003185` | 2 | 5 | `2026-12-03T02:07:11` | `R2.H4`, `R2.H2`, `R2.H3` |
 | `Erdos1160.erdos_1160.variants.sum` | 2 | 212 | `2026-12-03T02:03:01` | `R2.H2.R1.H2`, `R3.H2.R1.H2.R1.H1.R1.H1`, `R3.H1.R1.H3.R3.H2.R2.H1` |
-| `Erdos940.erdos_940.variants.three_powerful` | 2 | 5 | `2026-12-03T01:36:49` | `R2.H3.R1.H2`, `R2.H3`, `R2.H3.R1.H1` |
+| `Erdos940.erdos_940.variants.three_powerful` | 2 | 5 | `2026-12-03T01:36:49` | `R2.H3`, `R2.H3.R1.H2`, `R2.H3.R1.H1` |
 | `mo-191889` | 2 | 5 | `2026-12-02T22:17:03` | `R1.H1`, `R1.H1.R1.H2`, `R1.H1.R1.H3` |
 | `Erdos848.erdos_848` | 2 | 29 | `2026-12-02T20:30:55` | `R3.H2.R1.H1`, `R3.H2.R1.H3`, `R3.H2.R1.H4` |
 | `Erdos64.erdos_64` | 2 | 12 | `2026-12-02T19:47:34` | `R3.H1.R2.H2.R1.H2.R1.H2`, `R3.H1.R2.H2.R1.H2`, `R2.H2.R1.H1.R1.H2` |

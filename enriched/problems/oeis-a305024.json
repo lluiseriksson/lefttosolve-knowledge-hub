@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a305024",
+  "title": "A305024: Minimal number of squares, not all equal to 1, having as sum prime(n), such that their squares also sum to a prime; 0 if no such d",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A305024",
+  "module": "OMAStatements.S_oeis_a305024",
+  "file": "statements/oeis-a305024.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a305024.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It has been conjectured (cf. A126769) that any prime p >= 5 can be written in a nontrivial way as p = Sum (bi)^2 such that Sum (bi)^4 is also prime. This sequence lists the number of required terms b_i for each prime. · The two initial zeros say that this decomposition is not possible for prime(1) = 2 and prime(2) = 3, and are thus conjectured to be the only zeros of the sequence. Since we are interested in the minimal number of terms, we can consider only nonzero bi >= 1 and min{bi} >= 2 to avoid the trivial solution b_i = 1 for all i <= k = prime(n). · Conjecture: The sequence is bounded.",
+  "lean": "theorem main : (∀ n : ℕ, 1 ≤ n → (a n = 0 ↔ n ≤ 2)) ∧ ∃ B : ℕ, ∀ n : ℕ, 1 ≤ n → a n ≤ B",
+  "solution": {
+    "problem_id": "oeis-a305024",
+    "handle": "masmt555",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136768",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T15:14:50.227869+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:34:42Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-478387",
+  "title": "Surjectivity of kernel operator with kernel in $L^1(\\nu \\times \\mu)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/478387",
+  "module": "OMAStatements.S_mo_478387",
+  "file": "statements/mo-478387.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478387.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $ \\mu $ and $ \\nu $ be two finite and non discrete measures. Let's begin with a well-known fact. Let $ k \\in L^2(\\nu \\otimes \\mu) $, then we can define an operator $ \\tilde{T} $ as follows:\n\n$$\n\\tilde{T} : L^2(\\nu) \\to L^2(\\mu), \\quad g \\mapsto \\tilde{T} g \\text{ such that } \\tilde{T} g(x) = \\int g(y) k(x, y) \\, \\nu(dy).\n$$\n\n$ \\tilde{T} $ is Hilbert-Schmidt and thus compact. Using the property:\n\nLet $E$ and $F$ be two Banach spaces. Let $L$ be a compact operator. If $F$ is not finite-dimensional, then $L$ is not surjective,\n\nwe conclude that $ \\tilde{T} $ is not surjective since $ \\mu $ does not have a finite support.\n\nHere is my question: if we now define $T$ in $L^1(\\nu \\times \\mu)$:\n\n$$\nT : L^1(\\nu) \\to L^1(\\mu), \\quad g \\mapsto T g \\text{ such that } T g(x) = \\int g(y) k(x, y) \\, \\nu(dy),\n$$\nWe suppose $T$ bounded.\nI am asking whether $T$ can be surjective. The answer is less obvious since $T$ is not always compact: using Dunford-Pettis theorem, one shows that $T$ is weakly compact if and only if the family $(k(., y))_y$ is uniformly integrable with respect to $ \\mu $.",
+  "lean": "theorem main :\n    ∃ (X Y : Type) (_ : MeasurableSpace X) (_ : MeasurableSpace Y)\n      (μ : Measure X) (ν : Measure Y) (_ : IsFiniteMeasure μ) (_ : IsFiniteMeasure ν)\n      (k : X × Y → ℝ),\n      μ ≠ 0 ∧ ν ≠ 0 ∧ Atomless μ ∧ Atomless ν ∧ Integrable k (μ.prod ν) ∧\n      ∃ T : Lp ℝ 1 ν →L[ℝ] Lp ℝ 1 μ,\n        (∀ g : Lp ℝ 1 ν, (∀ᵐ x ∂μ, Integrable (fun y => g y * k (x, y)) ν) ∧\n            (T g : X → ℝ) =ᵐ[μ] fun x => ∫ y, g y * k (x, y) ∂ν) ∧\n        Function.Surjective T",
+  "solution": {
+    "problem_id": "mo-478387",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137515",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T16:29:28.918122+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:34:39Z"
+}

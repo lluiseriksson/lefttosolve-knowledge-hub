@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-03T15:24:52Z` (Cycle #10). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-03T15:34:49Z` (Cycle #11). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (71 enriched items)
+## Domain: `algebra_complexity_coding_info` (75 enriched items)
 
 - **`mo-342233`** (`pending` / `proof`, 2026-12-03) — Counting special metrics on finite fields
   - Repos: `coding-theory-delsarte-ml-geometry`, `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry`, `coding-krawtchouk-chi2-geometry` | Detail: `enriched/problems/mo-342233.json`
@@ -66,7 +66,7 @@ Updated `2026-12-03T15:24:52Z` (Cycle #10). Each entry includes the Lean 4 theor
   - Repos: `det-matrix-product-verification-certificates`, `ac0-not-in-bqac0-qpoly-certificates`, `cartan-symmetric-space-synchronization`, `nfce-extensive-form-sharp-gap-and-support` | Detail: `enriched/problems/arxiv-1911.03942.json`
   - Lean: `theorem main : ∀ n m l k : ℕ,     let p := physicistsHermite n * physicistsHermite m *       physicistsHermite l * physicistsHermite k     Real.sqrt (2 / Real.pi) * (∫ x : ℝ, p.eva`
 
-## Domain: `analytic_number_theory_arithmetic` (47 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (52 enriched items)
 
 - **`mo-342233`** (`pending` / `proof`, 2026-12-03) — Counting special metrics on finite fields
   - Repos: `coding-theory-delsarte-ml-geometry`, `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry`, `coding-krawtchouk-chi2-geometry` | Detail: `enriched/problems/mo-342233.json`
@@ -132,7 +132,7 @@ Updated `2026-12-03T15:24:52Z` (Cycle #10). Each entry includes the Lean 4 theor
   - Lean: `theorem main :     ∃ C : ℕ, 0 < C ∧ ∀ (m n : ℕ) (word : Fin m → Fin n), ¬ HasAlternation word →       ∃ color : Fin n → Fin C, ∀ i j : Fin m,         i.val + 1 = j.val → word i ≠ w`
   - **Open reduction steps remaining (2):** `mo-504646.R1.H1, mo-504646.R1.H2`
 
-## Domain: `erdos_combinatorics_graphs` (35 enriched items)
+## Domain: `erdos_combinatorics_graphs` (36 enriched items)
 
 - **`mo-475972`** (`pending` / `proof`, 2026-12-03) — A pre-Ramsey set that is not Ramsey
   - Repos: `offdiag-ramsey-multiplicity-k4-k5`, `ramsey-multiplicity-k4-k5`, `ramsey-multiplicity-k6`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/mo-475972.json`
@@ -180,6 +180,9 @@ Updated `2026-12-03T15:24:52Z` (Cycle #10). Each entry includes the Lean 4 theor
   - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `envy-free-five-agent-certificates`, `erdos-170-autocorrelation` | Detail: `enriched/problems/Erdos876.erdos_876.parts.i.json`
   - Lean: `theorem erdos_876.parts.i :     ∃ A : Set ℕ, A.Infinite ∧ IsSubsetSumFree A ∧ ∀ᶠ n : ℕ in atTop, gap A n < n`
   - **Open reduction steps remaining (2):** `Erdos876.erdos_876.parts.i.R1.H1, Erdos876.erdos_876.parts.i.R1.H2`
+- **`mo-442448`** (`pending` / `disproof`, 2026-12-02) — Closed graph correspondence which never contains the whole support
+  - Repos: `graph-slepian-area-laws`, `psd-graph-positivity-clifford-chasm`, `spectral-graph-extremal-geometry`, `extremal-spectral-graph-envelopes` | Detail: `enriched/problems/mo-442448.json`
+  - Lean: `theorem main : ∀ a b : ℝ, a < b →     let I := ↥(Set.Icc a b)     ∃ φ : ProbabilityMeasure I → Set I,       (∀ μ, (φ μ).Nonempty ∧ ¬ (μ : Measure I).support ⊆ φ μ) ∧       IsClosed`
 - **`mo-186663`** (`pending` / `proof`, 2026-12-02) — A conjecture of Erdos on consecutive differences of primes
   - Repos: `erdos-1033-triangle-degree-sum`, `erdos-36-minimum-overlap`, `erdos-128-sparse-halves`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/mo-186663.json`
   - Lean: `theorem main :     ∃ x : ℝ, Irrational x ∧       HasSum (fun n : ℕ =>         if primeGap n < primeGap (n + 1) then (1 : ℝ) / 2 ^ (n + 1) else 0) x`
@@ -195,12 +198,15 @@ Updated `2026-12-03T15:24:52Z` (Cycle #10). Each entry includes the Lean 4 theor
 - **`mo-212368`** (`open` / `disproof`, 2026-12-02) — An algebraic strengthening of the Saturation Conjecture
   - Repos: `ternary-cap-set-growth-certificates`, `border-vp-vnp-residue-certificates`, `coding-discrete-information-geometry`, `gaussian-steering-analytic-saturation-and-chsh` | Detail: `enriched/problems/mo-212368.json`
   - Lean: `theorem main :     ∀ (R : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]       [Finite (ResidueField R)]       (M : Type) [AddCommGroup M] [Module R M] [Finite M]     `
-- **`mo-248192`** (`pending` / `proof`, 2026-12-02) — Maximum density of a double-node-colored graph
-  - Repos: `spectral-graph-extremal-geometry`, `graph-slepian-area-laws`, `psd-graph-positivity-clifford-chasm`, `split-graph-2pebbling` | Detail: `enriched/problems/mo-248192.json`
-  - Lean: `theorem main :     ∃ C₁ C₂ : ℝ, 0 < C₁ ∧ 0 < C₂ ∧ ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c →       (∀ G : SimpleGraph (Node c), Rainbow G → (G.edgeSet.ncard : ℝ) ≤ C₂ * (c : ℝ) ^ 3) ∧       ∃ G :`
 
-## Domain: `general` (4 enriched items)
+## Domain: `general` (6 enriched items)
 
+- **`mo-89807`** (`pending` / `proof`, 2026-12-03) — Minimum solid angle and aspect ratio of an $n$-simplex
+  - Repos: `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `vinogradov-two-source-extractors-certificates`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-89807.json`
+  - Lean: `theorem main : ∀ d : ℕ, 2 ≤ d → ∃ c C : ℝ, 0 < c ∧ 0 < C ∧     ∀ (v : Fin (d + 1) → EuclideanSpace ℝ (Fin d)) (hv : AffineIndependent ℝ v),       c * (inradius v /           (⟨v, h`
+- **`mo-332167`** (`pending` / `proof`, 2026-12-03) — Discrepancy of the finite approximation of the Lebesgue measure
+  - Repos: `approximation-bernstein-minimax-quadrature`, `constructive-approximation-extremals`, `delegation-downward-closed-certificates`, `det-matrix-product-verification-certificates` | Detail: `enriched/problems/mo-332167.json`
+  - Lean: `theorem main : ∃ c C : ℝ, 0 < c ∧ ∀ N : ℕ, 2 ≤ N →     c * Real.log N / N ≤ a N ∧ a N ≤ C * Real.log N / N`
 - **`mo-358903`** (`pending` / `proof`, 2026-12-03) — A stronger generalized Jordan curve theorem
   - Repos: `ternary-cap-set-growth-certificates`, `curve-isoperimetric-csf-geometry`, `delegation-downward-closed-certificates`, `jordan-dyson-synchronization-dichotomy` | Detail: `enriched/problems/mo-358903.json`
   - Lean: `theorem main :     ¬ (∀ (n k : ℕ) (X : Set (sphereModel n)), Nonempty (↥X ≃ₕ sphereModel k) →       ∀ i : ℤ, predicted ↥(Xᶜ) ((n:ℤ)-k-1) i)`
@@ -216,7 +222,7 @@ Updated `2026-12-03T15:24:52Z` (Cycle #10). Each entry includes the Lean 4 theor
   - Lean: `theorem main : ∀ n : ℕ, a (n + 1) - a n =     (Module.finrank ℂ (CuspForm (Gamma0 96) (2 * ((n : ℤ) + 2))) : ℤ)`
   - **Open reduction steps remaining (4):** `oeis-a003185.R2.H2.R1.H1, oeis-a003185.R2.H2.R1.H2, oeis-a003185.R2.H1, oeis-a003185.R1.H1`
 
-## Domain: `spectral_matrix_operator_pde` (43 enriched items)
+## Domain: `spectral_matrix_operator_pde` (47 enriched items)
 
 - **`mo-443843`** (`pending` / `disproof`, 2026-12-03) — Modules over the unipotent subalgebra as direct summands of modules over a semisimple Lie algebra
   - Repos: `lie-algebra-trainability-certificates`, `positive-grassmannian-plucker-chasm`, `grh-lean-linear-window-sharp-bounds`, `radical-turnpike-galois-barriers-and-sdp` | Detail: `enriched/problems/mo-443843.json`

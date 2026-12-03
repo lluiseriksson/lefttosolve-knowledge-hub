@@ -1,8 +1,65 @@
 {
-  "updated_utc": "2026-12-03T15:24:52Z",
-  "cycle": 10,
-  "count": 121,
+  "updated_utc": "2026-12-03T15:34:49Z",
+  "cycle": 11,
+  "count": 133,
   "items": [
+    {
+      "problem_id": "mo-89807",
+      "title": "Minimum solid angle and aspect ratio of an $n$-simplex",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T15:18:25.511316+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169752#proofs/mo-89807.lean",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_89807",
+      "proofFile": "proofs/mo-89807.lean",
+      "lean_preview": "theorem main : ∀ d : ℕ, 2 ≤ d → ∃ c C : ℝ, 0 < c ∧ 0 < C ∧\n    ∀ (v : Fin (d + 1) → EuclideanSpace ℝ (Fin d)) (hv : AffineIndependent ℝ v),\n      c * (inradius v /\n          (⟨v, hv⟩ : Affine.Simplex ℝ (EuclideanSpace ℝ (Fin d)) d).circumradius) ^ (d - 1) ≤\n        minSolidAngle v ∧\n      minSolidAn",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "npt-bound-entanglement-sharp-dimension-family"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-332167",
+      "title": "Discrepancy of the finite approximation of the Lebesgue measure",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T15:18:19.488778+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169752#proofs/mo-332167.lean",
+      "fields": [
+        "Combinatorics",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_332167",
+      "proofFile": "proofs/mo-332167.lean",
+      "lean_preview": "theorem main : ∃ c C : ℝ, 0 < c ∧ ∀ N : ℕ, 2 ≤ N →\n    c * Real.log N / N ≤ a N ∧ a N ≤ C * Real.log N / N",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "approximation-bernstein-minimax-quadrature",
+        "constructive-approximation-extremals",
+        "delegation-downward-closed-certificates",
+        "det-matrix-product-verification-certificates",
+        "heisenberg-large-davenport",
+        "sparse-monge-optimal-dp-and-rectangle-rank"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
     {
       "problem_id": "mo-475972",
       "title": "A pre-Ramsey set that is not Ramsey",
@@ -2001,6 +2058,265 @@
       "priority_score": 97
     },
     {
+      "problem_id": "mo-442448",
+      "title": "Closed graph correspondence which never contains the whole support",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T16:34:33.983332+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137557",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_442448",
+      "proofFile": "proofs/mo-442448.lean",
+      "lean_preview": "theorem main : ∀ a b : ℝ, a < b →\n    let I := ↥(Set.Icc a b)\n    ∃ φ : ProbabilityMeasure I → Set I,\n      (∀ μ, (φ μ).Nonempty ∧ ¬ (μ : Measure I).support ⊆ φ μ) ∧\n      IsClosed {z : ProbabilityMeasure I × I | z.2 ∈ φ z.1}",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "graph-slepian-area-laws",
+        "psd-graph-positivity-clifford-chasm",
+        "spectral-graph-extremal-geometry",
+        "extremal-spectral-graph-envelopes",
+        "quantum-graph-braess",
+        "split-graph-2pebbling"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-478387",
+      "title": "Surjectivity of kernel operator with kernel in $L^1(\\nu \\times \\mu)$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T16:29:28.918122+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137515",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_478387",
+      "proofFile": "proofs/mo-478387.lean",
+      "lean_preview": "theorem main :\n    ∃ (X Y : Type) (_ : MeasurableSpace X) (_ : MeasurableSpace Y)\n      (μ : Measure X) (ν : Measure Y) (_ : IsFiniteMeasure μ) (_ : IsFiniteMeasure ν)\n      (k : X × Y → ℝ),\n      μ ≠ 0 ∧ ν ≠ 0 ∧ Atomless μ ∧ Atomless ν ∧ Integrable k (μ.prod ν) ∧\n      ∃ T : Lp ℝ 1 ν →L[ℝ] Lp ℝ 1 μ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "banach",
+        "hilbert",
+        "operator"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "functional-numradius-mercer-banach-lp",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "functional-operator-fredholm-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-483948",
+      "title": "Derived tensor products and regular sequences",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T15:52:41.920121+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137148",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_483948",
+      "proofFile": "proofs/mo-483948.lean",
+      "lean_preview": "theorem main : ∀ (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]\n    (x : R) (_ : IsSMulRegular R x) (_ : IsSMulRegular A x)\n    (P : ProjectiveResolution (ModuleCat.of R A)),\n    QuasiIso (((ModuleCat.extendScalars (Ideal.Quotient.mk (Ideal.span {x}))).mapHomologicalComplex\n      (ComplexSha",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "choi-tensor-power-positivity-and-indecomposability",
+        "openai-tensor-asymptotic-spectrum-certificates",
+        "tensor-perron-frobenius-scaling",
+        "point-span-tangent-absorption",
+        "respaldo-point-span-tangent-absorption"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "oeis-a305024",
+      "title": "A305024: Minimal number of squares, not all equal to 1, having as sum prime(n), such that their squares also sum to a prime; 0 if no such d",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T15:14:50.227869+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136768",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a305024",
+      "proofFile": "proofs/oeis-a305024.lean",
+      "lean_preview": "theorem main : (∀ n : ℕ, 1 ≤ n → (a n = 0 ↔ n ≤ 2)) ∧ ∃ B : ℕ, ∀ n : ℕ, 1 ≤ n → a n ≤ B",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "mo-331651",
+      "title": "Is unitary group paracompact?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T15:04:21.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136701",
+      "fields": [
+        "General Topology",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_331651",
+      "proofFile": "proofs/mo-331651.lean",
+      "lean_preview": "theorem main : ¬ ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H],\n    @ParacompactSpace (H ≃ₗᵢ[ℂ] H)\n      (TopologicalSpace.induced (fun U : H ≃ₗᵢ[ℂ] H => fun x : H => U x) inferInstance)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "group",
+        "hilbert",
+        "operator"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "unitary-multiplicative-finite-free-info",
+        "functional-operator-fredholm-geometry",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 132
+    },
+    {
+      "problem_id": "oeis-a235146",
+      "title": "A235146: a(n) = Least integer k such that it takes n iterations of \"factor and reverse bits of odd prime divisors\" (A235027) before a fixed",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T14:57:02.255219+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136611",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_oeis_a235146",
+      "proofFile": "proofs/oeis-a235146.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, 1 ≤ n → ∀ k : ℕ, IsLeast {k : ℕ | A235145 k = n} k →\n      k.Prime ∧ ¬ (revbits k).Prime ∧ k < A056539 k",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "jordan-spin-factor-and-lie-border-rank",
+        "nearly-optimal-integer-roots-certificates",
+        "quantum-cmlsi-reverse-kl"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "oeis-a287581",
+      "title": "A287581: Largest squarefree odd primitive abundant number with n prime factors.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T14:33:05.70493+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136374",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a287581",
+      "proofFile": "proofs/oeis-a287581.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, 5 ≤ n →\n      a (n + 1) = a n / gpf (a n) * nextPrimeAfter (gpf (a n)) * q n",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "abundant-factoring-sharp-exponents-and-endpoint"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "oeis-a360378",
+      "title": "A360378: a(n) = number of the column of the Wythoff array (A035513) that includes prime(n).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T14:32:37.488132+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172085#proofs/oeis-a360378.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a360378",
+      "proofFile": "proofs/oeis-a360378.lean",
+      "lean_preview": "theorem main : ∀ c : ℕ, 1 ≤ c →\n    {n : ℕ | 1 ≤ n ∧ ∃ r : ℕ, 1 ≤ r ∧ wythoff r c = Nat.nth Nat.Prime (n - 1)}.Infinite",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "nearly-optimal-integer-roots-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 95
+    },
+    {
       "problem_id": "oeis-a345079",
       "title": "A345079: Consider the coefficients in the expansion of the n-th cyclotomic polynomial. a(n) is the difference between the extremes.",
       "outcome": "pending",
@@ -2037,6 +2353,78 @@
       ],
       "top_repo_score": 7,
       "priority_score": 112
+    },
+    {
+      "problem_id": "mo-176755",
+      "title": "König-Wittstock norm on Banach space",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T13:50:08.65736+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135791",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_176755",
+      "proofFile": "proofs/mo-176755.lean",
+      "lean_preview": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n      (ℓ : E →ₗ[ℝ] ℝ) (a : E),\n      ℓ a = 1 →\n      IsRealNorm (konigWittstockNorm ℓ a) ∧ IsCompleteNorm (konigWittstockNorm ℓ a)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "group",
+        "operator"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "qst-resolvent-monotones-complete-convertibility",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "functional-numradius-mercer-banach-lp",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "mo-267273",
+      "title": "Simultaneous representations of elements of projective tensor products",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T13:50:06.636424+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131306",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_267273",
+      "proofFile": "proofs/mo-267273.lean",
+      "lean_preview": "theorem main :\n    ∀ (E F : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n      [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]\n      (T : E →L[ℝ] E) (S : F →L[ℝ] F)\n      (a : ℕ → E) (b : ℕ → F) (c : ℕ → E) (d : ℕ → F),\n      IsRep a b → cost a b < 1 →\n      IsRep c d ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "group",
+        "hilbert",
+        "operator",
+        "tensor"
+      ],
+      "matched_repos": [
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "det-matrix-product-verification-certificates",
+        "functional-numradius-mercer-banach-lp",
+        "positive-grassmannian-plucker-chasm",
+        "quantum-hedetniemi-operator-calculus"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
     },
     {
       "problem_id": "mo-261624",
