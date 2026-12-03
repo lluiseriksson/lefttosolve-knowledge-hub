@@ -1,0 +1,37 @@
+{
+  "id": "mo-440172",
+  "title": "Reverse Sobolev inequality for family of holomorphic functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/440172",
+  "module": "OMAStatements.S_mo_440172",
+  "file": "statements/mo-440172.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-440172.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote by $P_m$ the space of polynomials of degree $m$ in a single complex variable $x$. This is a \"Reverse Sobolev inequality\":\n\nTheorem. Let $U \\subset \\mathbb{C}^2$ be an open domain and $m>0$. Let $K \\subset \\mathbb{C}$ be compact and assume $[0,1] \\times K \\subset U$. Assume $f(x,y)$ is holomorphic on $U$ and,\n\\begin{align}\nx \\to f(x,y) \\in P_m \\text{ for each } y \\in K. \\tag{1}\n\\end{align}\nThere exists a constant $C<\\infty$ such that, for all $0 \\leq a < b \\leq 1$ and all $y \\in K$,\n$$\n\\int_a^b |f_x(x,y)| dx \\leq {C \\over b-a} \\int_a^b |f(x,y)| dx\n$$\n\nProof.\nDenote the derivative operator $D : P_m \\to P_m$. We endow $P_m$ with the norm $\\lVert p\\rVert_{L^1([0,1])}$. By finite dimensionality of $P_m$, $D$ must be continuous, since it is linear, and thus there is a constant $C$ such that\n$$\n\\lVert q'\\rVert_{L^1(0,1)} \\leq C \\lVert q\\rVert_{L^1(0,1)} \\text{ for } q \\in P_m.\n$$\nPutting $q(\\xi) = p((b-a)\\xi+a)$, we find the scalings\n$$\n\\lVert p'\\rVert_{L^1(a,b)} = \\lVert q'\\rVert_{L^1(0,1)} \\leq C \\lVert q\\rVert_{L^1(0,1)} = {C \\over b-a} \\lVert p\\rVert_{L^1(a,b)}\n$$\nWe then apply this estimate to the polynomial $p(x) = f(x,y)$ for each $y$ separately and the conclusion holds …",
+  "lean": "theorem main :\n    ∀ (U : Set (ℂ × ℂ)), IsOpen U → ∀ (m : ℕ), 0 < m → ∀ (K : Set ℂ), IsCompact K →\n    (∀ x : ℝ, x ∈ Set.Icc (0 : ℝ) 1 → ∀ y ∈ K, ((x : ℂ), y) ∈ U) →\n    ∀ (f : ℂ × ℂ → ℂ), DifferentiableOn ℂ f U →\n    (∀ y ∈ K, ∃ p : Polynomial ℂ, p.natDegree ≤ m ∧\n      ∀ x : ℂ, (x, y) ∈ U → f (x, y) = p.eval x) →\n    ∃ C : ℝ, ∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 → ∀ y ∈ K,\n      ∫ x in a..b, ‖deriv (fun z : ℂ => f (z, y)) (x : ℂ)‖ ≤\n        C / (b - a) * ∫ x in a..b, ‖f ((x : ℂ), y)‖",
+  "solution": {
+    "problem_id": "mo-440172",
+    "handle": "kenja-b",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5 (high)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130119",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T07:01:24.122618+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:54:39Z"
+}

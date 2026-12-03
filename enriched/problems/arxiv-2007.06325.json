@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2007.06325",
+  "title": "Approximate Vertex Enumeration",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2007.06325",
+  "module": "OMAStatements.S_arxiv_2007_06325",
+  "file": "statements/arxiv-2007.06325.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2007.06325.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It remains open whether or not the approximate double description method (without any restricting condition) is correct for polytopes of dimension 4 and higher.\n\nThe problem to compute the vertices of a polytope given by affine inequalities is called vertex enumeration. The inverse problem, which is equivalent by polarity, is called the convex hull problem. We introduce `approximate vertex enumeration' as the problem to compute the vertices of a polytope which is close to the original polytope given by affine inequalities. In contrast to exact vertex enumerations, both polytopes are not required to be combinatorially equivalent. Two algorithms for this problem are introduced. The first one is an approximate variant of Motzkin's double description method. Only under certain strong conditions, which are not acceptable for practical reasons, we were able to prove correctness of this method for polytopes of arbitrary dimension. The second method, called shortcut algorithm, is based on constructing a plane graph and is restricted to polytopes of dimension 2 and 3. We prove correctness of the shortcut algorithm. As a consequence, we also obtain correctness of the approximate double description method, only for dimension 2 and 3 but without any restricting conditions as still required for higher dimensions. We show that for dimension …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (U V : Finset (EuclideanSpace ℝ (Fin n))) (ε : ℝ), 0 ≤ ε →\n      (∀ u ∈ U, u ∉ convexHull ℝ ((U : Set _) \\ {u})) →\n      let P := convexHull ℝ (U : Set (EuclideanSpace ℝ (Fin n)))\n      let Q := convexHull ℝ (V : Set (EuclideanSpace ℝ (Fin n)))\n      (P ⊆ Q ∧ Q ⊆ (1 + ε) • P) ↔\n        ((V : Set (EuclideanSpace ℝ (Fin n))) ⊆ (1 + ε) • P ∧\n          ∀ u ∈ U, ∃ v ∈ Q, Covers U u v)",
+  "solution": {
+    "problem_id": "arxiv-2007.06325",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143257",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-03T18:44:40.205841+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:54:49Z"
+}

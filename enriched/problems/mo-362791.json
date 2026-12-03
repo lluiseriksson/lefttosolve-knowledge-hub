@@ -1,0 +1,36 @@
+{
+  "id": "mo-362791",
+  "title": "What fraction of fractions does Cantor's famous sequence enumerate?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/362791",
+  "module": "OMAStatements.S_mo_362791",
+  "file": "statements/mo-362791.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362791.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Cantor's famous sequence \n\n$\\frac{1}{1},\\frac{1}{2},\\frac{2}{1},\\frac{1}{3},\\frac{3}{1},\\frac{1}{4}, \\frac{2}{3},\\frac{3}{2},\\frac{4}{1}, \\frac{1}{5},\\frac{5}{1},\\frac{1}{6}, ...$\n\nprovides a bijection between natural numbers and positive rational numbers or cancelled fractions. \n\nAbout half of the fractions $q_i$ lie within $0 < x \\leq 1$. What is the limit of the ratio \n\n$\\lim\\limits_{k\\to\\infty}\\frac{|\\{x ∈ \\mathbb{R}| n < x \\leq n+1\\} ∩ \\{q_1, q_2, ..., q_k\\}|}{|\\{x ∈ \\mathbb{R} | 0 < x \\leq 1\\} ∩ \\{q_1, q_2, ..., q_k\\}|}$\nfor $n \\in \\mathbb{N}$?\n\nIs there an $n$ for which the limit is $0$? And if so, what is the first such $n$?",
+  "lean": "theorem main : ∀ n : ℕ,\n    Filter.Tendsto (fun k : ℕ ↦ (prefixCount n k : ℝ) / (prefixCount 0 k : ℝ))\n      Filter.atTop (nhds (2 / (((n:ℝ)+1)*((n:ℝ)+2))))",
+  "solution": {
+    "problem_id": "mo-362791",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143338",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T18:44:39.11679+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:54:53Z"
+}

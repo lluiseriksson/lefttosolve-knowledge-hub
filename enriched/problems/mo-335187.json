@@ -1,0 +1,37 @@
+{
+  "id": "mo-335187",
+  "title": "Étale endomorphism of $\\operatorname{GL}_n$ surjective over an algebraic closure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/335187",
+  "module": "OMAStatements.S_mo_335187",
+  "file": "statements/mo-335187.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-335187.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently reading chapter 1, exposé XXII of SGA7 and I am stuck at the following argument, left without explanation. It can be formulated like this:\n\nLet $k$ be a separably closed field and $\\bar{k}$ be an algebraic closure of it. Let $\\varphi$ be an étale endomorphism of the variety $\\operatorname{GL}_n/k$. If $\\varphi_{\\bar{k}}:\\operatorname{GL}_n(\\bar{k})\\to \\operatorname{GL}_n(\\bar{k})$ is surjective, then $\\varphi_{k}:\\operatorname{GL}_n(k)\\to \\operatorname{GL}_n(k)$ is surjective.\n\nI should say that I am not so confortable with algebraic geometry, but I am interested in a gentle explanation of this fact.\n\nMany thanks!",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] [IsSepClosed k] (n : ℕ)\n    (f : CoordinateRing k n →ₐ[k] CoordinateRing k n), f.toRingHom.Etale →\n    Function.Surjective (fun x : CoordinateRing k n →ₐ[k] AlgebraicClosure k => x.comp f) →\n      Function.Surjective (fun x : CoordinateRing k n →ₐ[k] k => x.comp f)",
+  "solution": {
+    "problem_id": "mo-335187",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127249",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T04:38:19.502326+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:54:48Z"
+}

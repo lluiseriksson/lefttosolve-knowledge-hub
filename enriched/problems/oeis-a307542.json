@@ -1,0 +1,59 @@
+{
+  "id": "oeis-a307542",
+  "title": "A307542: Even integers k such that there exists a prime p with p = min{q: q prime and (k - q) prime} and (k - p) < p^2.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A307542",
+  "module": "OMAStatements.S_oeis_a307542",
+  "file": "statements/oeis-a307542.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a307542.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This sequence is an extension of A244408. It is equivalent to \"Even numbers 2n such that the smallest prime p satisfying p+q=2n (p, q prime, p<=q) also satisfies p^2+p>2n.\" If p satisfies additionally p^2 < 2n the corresponding even numbers do not belong to A244408. These numbers are 10, 28, 54, 124, 368, 968, 3526. It is conjectured that a(81)=63274 is the last term. There are no more terms below 4*10^18.",
+  "lean": "theorem main : IsGreatest S 63274",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a307542.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ k : ℕ, 64298 < k → k % 4 = 0 →\r\n  (goldbachPrimes k).Nonempty →\r\n  ∃ q, q.Prime ∧ (k-q).Prime ∧ q*q+q ≤ k"
+    },
+    {
+      "id": "oeis-a307542.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ k : ℕ, 64298 < k → k % 4 = 2 →\r\n  (goldbachPrimes k).Nonempty →\r\n  ∃ q, q.Prime ∧ (k-q).Prime ∧ q*q+q ≤ k"
+    },
+    {
+      "id": "oeis-a307542.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "63274 ∈ S"
+    },
+    {
+      "id": "oeis-a307542.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ k ∈ S, k ≤ 63274"
+    }
+  ],
+  "enriched_utc": "2026-12-03T18:54:56Z"
+}

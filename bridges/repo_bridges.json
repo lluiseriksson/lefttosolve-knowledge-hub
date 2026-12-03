@@ -1,14 +1,223 @@
 {
-  "updated_utc": "2026-12-03T18:44:51Z",
-  "cycle": 29,
-  "count": 407,
+  "updated_utc": "2026-12-03T18:54:58Z",
+  "cycle": 30,
+  "count": 424,
   "items": [
+    {
+      "problem_id": "oeis-a307542",
+      "title": "A307542: Even integers k such that there exists a prime p with p = min{q: q prime and (k - q) prime} and (k - p) < p^2.",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-03T18:44:41.378135+00:00",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a307542",
+      "proofFile": "proofs/oeis-a307542.lean",
+      "lean_preview": "theorem main : IsGreatest S 63274",
+      "open_steps_remaining": [
+        "oeis-a307542.R1.H2.R1.H1",
+        "oeis-a307542.R1.H2.R1.H2",
+        "oeis-a307542.R1.H2"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "extension-complexity-nonadditivity-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 112
+    },
+    {
+      "problem_id": "oeis-a307542.R1.H1",
+      "title": "Step H1 of A307542: Even integers k such that there exists a prime p with p = min{q: q prime and (k - q) prime} and (k - p) < p^2.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-03T18:44:41.378135+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143322",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a307542_R1",
+      "proofFile": "proofs/oeis-a307542.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "arxiv-2007.06325",
+      "title": "Approximate Vertex Enumeration",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T18:44:40.205841+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143257",
+      "fields": [
+        "Approximation"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2007_06325",
+      "proofFile": "proofs/arxiv-2007.06325.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (U V : Finset (EuclideanSpace ℝ (Fin n))) (ε : ℝ), 0 ≤ ε →\n      (∀ u ∈ U, u ∉ convexHull ℝ ((U : Set _) \\ {u})) →\n      let P := convexHull ℝ (U : Set (EuclideanSpace ℝ (Fin n)))\n      let Q := convexHull ℝ (V : Set (EuclideanSpace ℝ (Fin n)))\n      (P ⊆ Q ∧ Q ⊆ (1 + ε)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "hypercube-vertex-turan-q5",
+        "graph-slepian-area-laws",
+        "paper133-hadwiger-4d-polytopes-and-shadow-peeling",
+        "psd-graph-positivity-clifford-chasm",
+        "spectral-graph-extremal-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 106
+    },
+    {
+      "problem_id": "mo-362791",
+      "title": "What fraction of fractions does Cantor's famous sequence enumerate?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T18:44:39.11679+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143338",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_362791",
+      "proofFile": "proofs/mo-362791.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ,\n    Filter.Tendsto (fun k : ℕ ↦ (prefixCount n k : ℝ) / (prefixCount 0 k : ℝ))\n      Filter.atTop (nhds (2 / (((n:ℝ)+1)*((n:ℝ)+2))))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "oeis-a293658",
+      "title": "A293658: Base-5 circular primes that are not base-5 repunits.",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-03T18:44:34.393885+00:00",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a293658",
+      "proofFile": "proofs/oeis-a293658.lean",
+      "lean_preview": "theorem main : IsGreatest {n : ℕ | IsCircularPrime n ∧ ¬ HasEqualDigits n} 3121",
+      "open_steps_remaining": [
+        "oeis-a293658.R1.H2.R1.H1",
+        "oeis-a293658.R1.H2.R1.H2",
+        "oeis-a293658.R1.H2"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "submodular-base-polytope-geometry",
+        "sunflower-base-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 106
+    },
+    {
+      "problem_id": "oeis-a293658.R1.H1",
+      "title": "Step H1 of A293658: Base-5 circular primes that are not base-5 repunits.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-03T18:44:34.393885+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143320",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a293658_R1",
+      "proofFile": "proofs/oeis-a293658.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "submodular-base-polytope-geometry",
+        "sunflower-base-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 40
+    },
+    {
+      "problem_id": "mo-378422",
+      "title": "$C^*$ algebras whose nontrivial projections form a non empty compact connected set",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T18:44:33.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143325",
+      "fields": [
+        "Operator Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_378422",
+      "proofFile": "proofs/mo-378422.lean",
+      "lean_preview": "theorem main :\n    ∃ (A : Type) (alg : NonUnitalCStarAlgebra A),\n      letI : NonUnitalCStarAlgebra A := alg\n      let P : Set A := {p | IsSelfAdjoint p ∧ p * p = p ∧ p ≠ 0 ∧\n        ¬ (∀ a : A, p * a = a ∧ a * p = a)}\n      (¬ ∃ f : NonUnitalStarAlgHom ℂ A (Matrix (Fin 2) (Fin 2) ℂ), Function.Bijec",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "operator"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "respaldo-lean-transfer-matrix",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
     {
       "problem_id": "mo-366626",
       "title": "With Khinchine's inequality, prove Fourier basis is unconditional in $L^{p}[0,1]$ only for $p=2$",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-03T18:37:36.000Z",
+      "created_at": "2026-12-03T18:37:39.782399+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143179",
       "fields": [
         "Operator Theory",
@@ -8012,6 +8221,42 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-440172",
+      "title": "Reverse Sobolev inequality for family of holomorphic functions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:01:24.122618+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130119",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_440172",
+      "proofFile": "proofs/mo-440172.lean",
+      "lean_preview": "theorem main :\n    ∀ (U : Set (ℂ × ℂ)), IsOpen U → ∀ (m : ℕ), 0 < m → ∀ (K : Set ℂ), IsCompact K →\n    (∀ x : ℝ, x ∈ Set.Icc (0 : ℝ) 1 → ∀ y ∈ K, ((x : ℂ), y) ∈ U) →\n    ∀ (f : ℂ × ℂ → ℂ), DifferentiableOn ℂ f U →\n    (∀ y ∈ K, ∃ p : Polynomial ℂ, p.natDegree ≤ m ∧\n      ∀ x : ℂ, (x, y) ∈ U → f (x, ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "operator",
+        "polynomial",
+        "sobolev"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "openai-strongly-polynomial-lp-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "paper151-sharp-low-degree-spectral-tests",
+        "polynomial-master-equations-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
       "problem_id": "mo-168967",
       "title": "Splitting lemma for semigroups or monoids",
       "outcome": "pending",
@@ -8174,6 +8419,40 @@
       "priority_score": 97
     },
     {
+      "problem_id": "mo-124919",
+      "title": "Angles of a triangle, in Hilbert spaces and in metric spaces",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T06:50:15.275571+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130577",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_124919",
+      "proofFile": "proofs/mo-124919.lean",
+      "lean_preview": "theorem main :\n    ∀ (V : Type) [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V] (A B C : V),\n      ¬ Collinear ℝ {A, B, C} →\n      ((EuclideanGeometry.angle A B C ≤ EuclideanGeometry.angle B A C ∧\n          EuclideanGeometry.angle A C B ≤ EuclideanGeometry.angle B A C) →\n        dis",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "hilbert"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry"
+      ],
+      "top_repo_score": 14,
+      "priority_score": 123
+    },
+    {
       "problem_id": "opg-half-integral-flow-polynomial-values",
       "title": "Half-integral flow polynomial values",
       "outcome": "open",
@@ -8237,6 +8516,41 @@
       ],
       "top_repo_score": 7,
       "priority_score": 97
+    },
+    {
+      "problem_id": "arxiv-2609.13417",
+      "title": "Prescribed Turán sign patterns for inverse Kazhdan-Lusztig polynomials of matroids",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T06:39:17.534117+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130307",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2609_13417",
+      "proofFile": "proofs/arxiv-2609.13417.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, ∃ Q : FiniteMatroid n → Polynomial ℤ, IsInverseKLFamily Q ∧\n      ∀ M : FiniteMatroid n,\n        let p := Q (M.delete M.loops)\n        2 ≤ p.natDegree → p.coeff 0 * p.coeff 2 ≤ (p.coeff 1) ^ 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "matroid",
+        "polynomial",
+        "turán"
+      ],
+      "matched_repos": [
+        "hitting-time-index-certificates",
+        "erdos-1033-triangle-degree-sum",
+        "lorentzian-matroid-certificates",
+        "openai-simple-polytope-diameter-certificates",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
     },
     {
       "problem_id": "mo-248192",
@@ -8368,6 +8682,46 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "arxiv-2301.06347",
+      "title": "A modular idealizer chain and unrefinability of partitions with repeated parts",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T06:27:48.533798+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130152",
+      "fields": [
+        "Associative Rings"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2301_06347",
+      "proofFile": "proofs/arxiv-2301.06347.lean",
+      "lean_preview": "theorem main :\n    ∀ (m j : ℕ) (base parts : Multiset ℕ), 2 ≤ parts.card → parts.sum = j →\n      BoundedPartition m (j ::ₘ base) → BoundedPartition m (parts + base) →\n      Splits m (parts.card - 1) (j ::ₘ base) (parts + base)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "frame",
+        "group",
+        "hall",
+        "ideal",
+        "ring"
+      ],
+      "matched_repos": [
+        "quantum-modular-divergence-geometry",
+        "sunflower-base-certificates",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "cartan-symmetric-space-synchronization",
+        "erdos-1033-triangle-degree-sum",
+        "matrix-logdet-means-resolvent-perron"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 148
     },
     {
       "problem_id": "mo-315313",
@@ -8772,6 +9126,40 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-420032",
+      "title": "Two questions regarding the reverse mathematics of Siegel's lemma",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T05:27:02.128162+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128956",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_420032",
+      "proofFile": "proofs/mo-420032.lean",
+      "lean_preview": "theorem main : ∀ (m n : ℕ) (f : Fin m → Fin n), n < m → ∃ i j, i ≠ j ∧ f i = f j",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "siegel"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "respaldo-lean-transfer-matrix",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "constructive-approximation-extremals"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "mo-415689",
       "title": "Extended adjoint of Volterra operator",
       "outcome": "pending",
@@ -9047,6 +9435,43 @@
       "priority_score": 112
     },
     {
+      "problem_id": "mo-503764",
+      "title": "Is there a group-theoretical underpinning to Giuga's conjecture?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:56:16.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128615",
+      "fields": [
+        "Number Theory",
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_503764",
+      "proofFile": "proofs/mo-503764.lean",
+      "lean_preview": "theorem main : ∀ p : ℕ, p.Prime → (1 + ∑ k ∈ Finset.Ico 1 p, k ^ (p - 1)) % p = 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "giuga",
+        "group",
+        "prime",
+        "wilson"
+      ],
+      "matched_repos": [
+        "paper134-walled-brauer-classification-npt-bound-entanglement",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "nearly-optimal-integer-roots-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 129
+    },
+    {
       "problem_id": "arxiv-2007.02301",
       "title": "On the Erdős primitive set conjecture in function fields",
       "outcome": "open",
@@ -9317,6 +9742,34 @@
       "priority_score": 121
     },
     {
+      "problem_id": "oeis-a321856",
+      "title": "A321856: Number of primes of the form 3*m + 2 <= n minus number of primes of the form 3*m + 1 <= n.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:45:34.562948+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128453",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a321856",
+      "proofFile": "proofs/oeis-a321856.lean",
+      "lean_preview": "theorem main : Set.Infinite {n : ℕ | 1 ≤ n ∧ a n < 0}",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 91
+    },
+    {
       "problem_id": "arxiv-2201.10791",
       "title": "Digraph analogues for the Nine Dragon Tree Conjecture",
       "outcome": "pending",
@@ -9350,6 +9803,76 @@
       ],
       "top_repo_score": 7,
       "priority_score": 118
+    },
+    {
+      "problem_id": "mo-303493",
+      "title": "Dirichlet series as rational zeta expressions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:38:20.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127689",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_303493",
+      "proofFile": "proofs/mo-303493.lean",
+      "lean_preview": "theorem main :\n    -- Question 2: existence, multiplicativity, and the Dirichlet series identity.\n    (∀ A B : Multiset ℂ, (f A B).IsMultiplicative ∧\n      ∀ s : ℂ, (∀ c ∈ A + B, c.re + 1 < s.re) →\n        LSeriesSummable (fun n => f A B n) s ∧ LSeries (fun n => f A B n) s = zetaRatio A B s) ∧\n    -",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "euler",
+        "prime",
+        "zeta"
+      ],
+      "matched_repos": [
+        "aqft-split-inclusion-series",
+        "respaldo-aqft-split-inclusion-series",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "npt-bound-entanglement-sharp-dimension-family"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-335187",
+      "title": "Étale endomorphism of $\\operatorname{GL}_n$ surjective over an algebraic closure",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:38:19.502326+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127249",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_335187",
+      "proofFile": "proofs/mo-335187.lean",
+      "lean_preview": "theorem main : ∀ (k : Type*) [Field k] [IsSepClosed k] (n : ℕ)\n    (f : CoordinateRing k n →ₐ[k] CoordinateRing k n), f.toRingHom.Etale →\n    Function.Surjective (fun x : CoordinateRing k n →ₐ[k] AlgebraicClosure k => x.comp f) →\n      Function.Surjective (fun x : CoordinateRing k n →ₐ[k] k => x.com",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-theory-delsarte-ml-geometry",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "frame-erasure-grassmannian-geometry",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
     },
     {
       "problem_id": "arxiv-2510.08947",
@@ -12296,6 +12819,39 @@
         "riemann-prime-resolvent",
         "erdos-1033-triangle-degree-sum",
         "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 112
+    },
+    {
+      "problem_id": "oeis-a290633",
+      "title": "A290633: Lexicographically earliest sequence of positive integers such that, for any m and n > 0, gcd(a(n), a(n+1)) > 1 and a(n) != a(n+2),",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T23:44:34.80001+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122676",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a290633",
+      "proofFile": "proofs/oeis-a290633.lean",
+      "lean_preview": "theorem main :\n    ∀ x y : ℕ, 1 ≤ x → 1 ≤ y → 1 < Nat.gcd x y → ∃ n : ℕ, 1 ≤ n ∧ a n = x ∧ a (n + 1) = y",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "graph",
+        "prime"
+      ],
+      "matched_repos": [
+        "paper144-pythagorean-hl-pairs",
+        "positive-curvature-clique-exclusion-certificates",
+        "aqft-split-inclusion-series",
+        "positive-grassmannian-plucker-chasm",
+        "respaldo-aqft-split-inclusion-series"
       ],
       "top_repo_score": 7,
       "priority_score": 112

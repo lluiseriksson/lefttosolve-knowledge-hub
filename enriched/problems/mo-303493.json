@@ -1,0 +1,36 @@
+{
+  "id": "mo-303493",
+  "title": "Dirichlet series as rational zeta expressions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/303493",
+  "module": "OMAStatements.S_mo_303493",
+  "file": "statements/mo-303493.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303493.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $D(f,s):=\\sum_{n=1}^\\infty \\frac{f(n)}{n^s}$, otherwise known as a Dirichlet series. When $f$ is a multiplicative, number theoretic function, $D(f,s)$ tends to be expressed as a rational product of zeta functions. For example, $D(\\mu,n) = \\zeta^{-1}(s)$, $D(\\sigma,n)=\\zeta(s)\\zeta(s-1)$, $D(\\phi,n) = \\zeta(s-1)/\\zeta(s)$, and many, many more. \n\nQuestion 1: Is it possible to deduce for which family of $f$, $D(f,s) = \\frac{\\prod_{a_i}\\zeta(s-a_i)}{\\prod_{b_i}\\zeta(s-b_i)}$?\n\nQuestion 2: Conversely, given an arbitrary such rational product of zeta functions, does it always correspond to some multiplicitive number-theroteic function? If yes, have any new \"interesting\" such functions been discovered by such methods?\n\nAs I understand, it the answer these questions should likely follow from Perron's formula, but I'm not seeing an obvious way of proceeding. In fact, the questions seem to reduce to basic generating function theory, along with the inclusion-exclusion principle, as many of the above known number-theoretic identities can be derived from it as such.",
+  "lean": "theorem main :\n    -- Question 2: existence, multiplicativity, and the Dirichlet series identity.\n    (∀ A B : Multiset ℂ, (f A B).IsMultiplicative ∧\n      ∀ s : ℂ, (∀ c ∈ A + B, c.re + 1 < s.re) →\n        LSeriesSummable (fun n => f A B n) s ∧ LSeries (fun n => f A B n) s = zetaRatio A B s) ∧\n    -- Question 1: characterization of the multiplicative functions with such a Dirichlet series.\n    (∀ (g : ArithmeticFunction ℂ), g.IsMultiplicative → ∀ A B : Multiset ℂ,\n      List.TFAE\n        [ g = f A B,\n          ∀ p : ℕ, p.Prime → bell g p * eulerFactor A p = eulerFactor B p,\n          ∃ σ₀ : ℝ, ∀ s : ℂ, σ₀ < s.re →\n            LSeriesSummable (fun n => g n) s ∧ LSeries (fun n => g n) s = zetaRatio A B s ]) ∧\n    -- Freeness: reduced representations are unique.\n    (∀ A B A' B' : Multiset ℂ, Disjoint A B → Disjoint A' B' →\n      (f A B = f A' B' ↔ A = A' ∧ B = B'))",
+  "solution": {
+    "problem_id": "mo-303493",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127689",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T04:38:20.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:54:47Z"
+}

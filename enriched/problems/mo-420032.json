@@ -1,0 +1,36 @@
+{
+  "id": "mo-420032",
+  "title": "Two questions regarding the reverse mathematics of Siegel's lemma",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/420032",
+  "module": "OMAStatements.S_mo_420032",
+  "file": "statements/mo-420032.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420032.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a short proof of the Roth theorem regarding the rational approximation of algebraic reals I found online (which made use of Siegel's Lemma), it was stated that \"Siegel's lemma is a corollary of the 'pigeonhole principle'\". In their paper, \"Where Pigeonhole Principles Meet Konig Lemmas\" (preprint arXiv:1912.03487v1 [math.LO] 7 Dec 2019), David Belanger, C.T. Chong, Wei Wang, Tin Lok Wong, and Yue Yang state that \"the pigeonhole principle for $\\Sigma_{2}$-definable injections with domain twice as large as as the codomain\" is strictly weaker than \"the usual pigeonhole principle for $\\Sigma_{2}$-definable injections (so that one could possibly speak of a sequence of pigeonhole principles listed from weakest to strongest). My questions, then, are simply these:\n\n• What is the weakest pigeonhole principle needed to derive Siegel's Lemma from, say, $RCA^*_0$ or $WKL^*_0$?\n\n• Could one prove very weak pigeonhole principles directly from $RCA^*_0$ and/or $WKL^*_0$ which would derive Siegel's Lemma and if not, why not?\n\nHere is Siegel's lemma:\n\nLet $A$ be an $M$ $\\times$ $N$ matrix with $M$ $\\lt$ $N$ and having entries in $\\bf Z$ of absolute value at most $Q$, where $\\bf Z$ is the set of …",
+  "lean": "theorem main : ∀ (m n : ℕ) (f : Fin m → Fin n), n < m → ∃ i j, i ≠ j ∧ f i = f j",
+  "solution": {
+    "problem_id": "mo-420032",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128956",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T05:27:02.128162+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:54:42Z"
+}

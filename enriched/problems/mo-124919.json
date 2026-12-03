@@ -1,0 +1,36 @@
+{
+  "id": "mo-124919",
+  "title": "Angles of a triangle, in Hilbert spaces and in metric spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/124919",
+  "module": "OMAStatements.S_mo_124919",
+  "file": "statements/mo-124919.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-124919.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Solid angles of a tetrahedron\n\nDoes the statement\n\n\"the side opposite the largest angle has the largest length (and similarly for smallest angle)\"\n\nhold in a) Hilbert spaces? b) metric spaces? (where angle is defined by the construction in: A new notion of angle between three points in a metric space by\nAndrea Mondino http://arxiv.org/abs/1302.0520), c) any other spaces where angles and lengths can be defined? d) in rational trigonometry the statement would be about spreads and quadrances in any field with any quadratic form, but how would you order the spreads and quadrances of a triangle in an arbitrary field?\n\nIn b) we have metric but no algebra, and in d) we have algebra but no metric.",
+  "lean": "theorem main :\n    ∀ (V : Type) [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V] (A B C : V),\n      ¬ Collinear ℝ {A, B, C} →\n      ((EuclideanGeometry.angle A B C ≤ EuclideanGeometry.angle B A C ∧\n          EuclideanGeometry.angle A C B ≤ EuclideanGeometry.angle B A C) →\n        dist A C ≤ dist B C ∧ dist A B ≤ dist B C) ∧\n      ((EuclideanGeometry.angle B A C ≤ EuclideanGeometry.angle A B C ∧\n          EuclideanGeometry.angle B A C ≤ EuclideanGeometry.angle A C B) →\n        dist B C ≤ dist A C ∧ dist B C ≤ dist A B)",
+  "solution": {
+    "problem_id": "mo-124919",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130577",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T06:50:15.275571+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:54:39Z"
+}

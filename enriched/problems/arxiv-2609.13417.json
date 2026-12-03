@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.13417",
+  "title": "Prescribed Turán sign patterns for inverse Kazhdan-Lusztig polynomials of matroids",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.13417",
+  "module": "OMAStatements.S_arxiv_2609_13417",
+  "file": "statements/arxiv-2609.13417.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.13417.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The universal first-index inequality remains open.\n\nGao and Xie conjectured that the coefficients of the ordinary, unnormalized inverse Kazhdan-Lusztig polynomial of every matroid are log-concave with no internal zeros. We give counterexamples and prove locality and composition formulas for deletions of projective charts. For every finite field and every nonempty finite set S contained in {2, 3, ...}, these formulas yield simple 3-connected matroids whose negative internal Turán determinants occur exactly at S. Their coefficients are positive and strictly decreasing. The polynomial degree can be prescribed above max S, and all selected Turán ratios can tend to zero simultaneously. The universal first-index inequality remains open.",
+  "lean": "theorem main :\n    ∀ n : ℕ, ∃ Q : FiniteMatroid n → Polynomial ℤ, IsInverseKLFamily Q ∧\n      ∀ M : FiniteMatroid n,\n        let p := Q (M.delete M.loops)\n        2 ≤ p.natDegree → p.coeff 0 * p.coeff 2 ≤ (p.coeff 1) ^ 2",
+  "solution": {
+    "problem_id": "arxiv-2609.13417",
+    "handle": "unbowedgod",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130307",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T06:39:17.534117+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:54:40Z"
+}
