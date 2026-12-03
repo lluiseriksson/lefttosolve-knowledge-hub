@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2212.07658",
+  "title": "Interpolation with the polynomial kernels",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2212.07658",
+  "module": "OMAStatements.S_arxiv_2212_07658",
+  "file": "statements/arxiv-2212.07658.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2212.07658.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "After this analysis several computational and theoretical aspects remain open, and we will outline possible further research directions in a concluding section.\n\nThe polynomial kernels are widely used in machine learning and they are one of the default choices to develop kernel-based classification and regression models. However, they are rarely used and considered in numerical analysis due to their lack of strict positive definiteness. In particular they do not enjoy the usual property of unisolvency for arbitrary point sets, which is one of the key properties used to build kernel-based interpolation methods. This paper is devoted to establish some initial results for the study of these kernels, and their related interpolation algorithms, in the context of approximation theory. We will first prove necessary and sufficient conditions on point sets which guarantee the existence and uniqueness of an interpolant. We will then study the Reproducing Kernel Hilbert Spaces (or native spaces) of these kernels and their norms, and provide inclusion relations between spaces corresponding to different kernel parameters. With these spaces at hand, it will be further possible to derive generic error estimates which apply to sufficiently smooth functions, thus escaping the native space. Finally, we will show how to employ an efficient stable …",
+  "lean": "theorem main : ∀ (d p N : ℕ) (a : ℝ) (x : Fin N → Fin d → ℝ), 0 ≤ a →\n    kernelMatrix p a x =\n        vandermonde p a x * Matrix.diagonal (fun ζ : idx d p a => weight p a ζ.1) *\n          (vandermonde p a x).transpose ∧\n      ((kernelMatrix p a x).det ≠ 0 ↔ (vandermonde p a x).rank = N)",
+  "solution": {
+    "problem_id": "arxiv-2212.07658",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114512",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-01T22:00:58.707556+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:44:41Z"
+}

@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T22:34:50Z` (Cycle #51).
+Updated `2026-12-03T22:44:51Z` (Cycle #52).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -68,6 +68,9 @@ Updated `2026-12-03T22:34:50Z` (Cycle #51).
 - **`oeis-a287945`** (2 open steps remaining; repos: paper138-pinwheel-pspace-density-gate-lifting, respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `oeis-a287945.R1.H1`
   - Open step: `oeis-a287945.R1.H2`
+- **`oeis-a323831`** (2 open steps remaining; repos: paper145-double-bracket-flows)
+  - Open step: `oeis-a323831.R1.H1`
+  - Open step: `oeis-a323831.R1.H2`
 - **`oeis-a273021`** (2 open steps remaining; repos: nearly-optimal-integer-roots-certificates, positive-grassmannian-plucker-chasm)
   - Open step: `oeis-a273021.R1.H1`
   - Open step: `oeis-a273021.R1.H2`
@@ -80,13 +83,10 @@ Updated `2026-12-03T22:34:50Z` (Cycle #51).
 - **`Green3.green_3`** (2 open steps remaining; repos: det-matrix-product-verification-certificates, unitary-multiplicative-finite-free-info, envy-free-cake5-certificates, envy-free-five-agent-certificates, finite-free-heatflow-geometry, finite-free-otto-villani)
   - Open step: `Green3.green_3.R2.H1.R1.H3.R1.H2`
   - Open step: `Green3.green_3.R2.H1.R1.H3`
-- **`oeis-a397047`** (2 open steps remaining; repos: unary-tracker-t-count-lower-bounds)
-  - Open step: `oeis-a397047.R1.H1`
-  - Open step: `oeis-a397047.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `96` steps solved in last 24h (`3449` total solved steps)
+- **`Erdos1052.erdos_1052`**: `96` steps solved in last 24h (`3450` total solved steps)
 - **`Erdos101.erdos_101`**: `9` steps solved in last 24h (`1102` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `7` steps solved in last 24h (`323` total solved steps)

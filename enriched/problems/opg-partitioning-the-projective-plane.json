@@ -1,0 +1,36 @@
+{
+  "id": "opg-partitioning-the-projective-plane",
+  "title": "Partitioning the Projective Plane",
+  "source": "Open Problem Garden",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 72,
+  "fame": 61,
+  "points": 74,
+  "ref": "https://www.openproblemgarden.org/op/partitioning_the_projective_plane",
+  "module": "OMAStatements.S_opg_partitioning_the_projective_plane",
+  "file": "statements/opg-partitioning-the-projective-plane.lean",
+  "line": 0,
+  "proofFile": "proofs/opg-partitioning-the-projective-plane.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main : ∀ S : Fin 4 → Set (Projectivization ℝ (EuclideanSpace ℝ (Fin 3))),\n    (Pairwise fun i j => Disjoint (S i) (S j)) → (⋃ i, S i) = Set.univ →\n      (∀ i, IsWeaklyOctahedral (S i)) → ∀ i, IsOctahedral (S i)",
+  "solution": {
+    "problem_id": "opg-partitioning-the-projective-plane",
+    "handle": "DavidZag",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139734",
+    "points": 74,
+    "contributors": null,
+    "created_at": "2026-12-03T02:18:00.095511+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:44:50Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-133708",
+  "title": "The Riemann Zeta Function summing over the Gamma Function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/133708",
+  "module": "OMAStatements.S_mo_133708",
+  "file": "statements/mo-133708.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133708.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Has anyone studied a function of the form\n$$\\eta(s) = \\sum_{n=1}^{\\infty} \\frac{1}{\\Gamma(n)^{s}} = \\sum_{n=0}^{\\infty}\\frac{1}{k!^s}$$\nThis series is appearing in my research on the volumetric properties of infinite families of polytopes and I am not sure how to evaluate the sum, or if this is a well-known function other than the fact that $\\eta(2) = I_{0}(2)$, where $I_{\\nu}(x)$ is the modified Bessel function of the first kind as seen here. I am interested in evaluating this series for any $s \\in (1,\\infty)$. For integer values of $s$ is it equal to a generalized hypergeometric function?\n\nEDIT: It would be sufficient for my purposes to prove that $\\eta(s)$ is finite for any $s \\in (0,\\infty)$, any ideas?",
+  "lean": "theorem main : ∀ {s : ℝ}, 0 < s →\n    Summable (fun n : ℕ => (1 : ℝ) / (Nat.factorial n : ℝ) ^ s)",
+  "solution": {
+    "problem_id": "mo-133708",
+    "handle": "Volkopat",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121032",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T22:00:57.00568+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:44:42Z"
+}

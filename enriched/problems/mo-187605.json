@@ -1,0 +1,37 @@
+{
+  "id": "mo-187605",
+  "title": "Proving that a space is Hilbert",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/187605",
+  "module": "OMAStatements.S_mo_187605",
+  "file": "statements/mo-187605.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-187605.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H=H_0^1(0,\\ell)\\times H_*^1(0,\\ell)\\times H_*^1(0,\\ell)$ be equipped with the norms\n\\begin{align*}\n\\|(\\varphi,\\psi,w)\\|_1^2&=A\\|\\varphi_x+\\psi+lw\\|_{L^2}^2+B\\|w_x-l\\varphi\\|_{L^2}^2+C\\|\\psi_x\\|_{L^2}^2,\\\\\n\\|(\\varphi,\\psi,w)\\|_2^2&=\\|\\varphi_x\\|_{L^2}^2+\\|w_x\\|_{L^2}^2+\\|\\psi_x\\|_{L^2}^2.\n\\end{align*}\nwhere $H_*^1(0,\\ell)=\\{f\\in H^1;\\;\\int_0^\\ell f(x)\\;dx=0\\}$ and $A$, $B$, $C$, $l$ are positive constants. It's also assumed $l\\neq \\frac{n\\pi}{\\ell}$, otherwise the condition $\\|U\\|_1=0\\Rightarrow U=0$ is not satisfied.\n\nSome research papers that deals with systems of PDEs from semigroup point of view (example) states $\\|\\cdot\\|_1$ and $\\|\\cdot\\|_2$ are equivalent. I've tried to prove it without success, so I'd like help.\n\nIt's pretty clear (from Poincaré inequality) that $\\|\\cdot\\|_1\\leq K\\|\\cdot\\|_2$ however the converse is not obvious for me. Of course, if we know that $H$ is complete with respect to $\\|\\cdot\\|_1$, (from open mapping theorem) it's not necessary to prove the converse but I'm having troubles to prove the completeness too.\n\nIf this question is not appropriate for the site, let me know and I will delete it.",
+  "lean": "theorem main :\n    ∀ (ℓ A B C l : ℝ),\n      0 < ℓ → 0 < A → 0 < B → 0 < C → 0 < l →\n      (∀ n : ℕ, l ≠ (n : ℝ) * Real.pi / ℓ) →\n      (∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧\n        ∀ φ ψ w : ℝ → ℝ, IsH01 ℓ φ → IsHStar1 ℓ ψ → IsHStar1 ℓ w →\n          c₁ * norm2Sq ℓ φ ψ w ≤ norm1Sq A B C l ℓ φ ψ w ∧\n            norm1Sq A B C l ℓ φ ψ w ≤ c₂ * norm2Sq ℓ φ ψ w) ∧\n      (∀ φs ψs ws : ℕ → ℝ → ℝ,\n        (∀ n, IsH01 ℓ (φs n)) →\n        (∀ n, IsHStar1 ℓ (ψs n)) →\n        (∀ n, IsHStar1 ℓ (ws n)) →\n        (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ m n : ℕ, N ≤ m → N ≤ n →\n          norm1Sq A B C l ℓ (φs m - φs n) (ψs m - ψs n) (ws m - ws n) < ε) →\n        ∃ φ ψ w : ℝ → ℝ, IsH01 ℓ φ ∧ IsHStar1 ℓ ψ ∧ IsHStar1 ℓ w ∧\n          ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n            norm1Sq A B C l ℓ (φs n - φ) (ψs n - ψ) (ws n - w) < ε)",
+  "solution": {
+    "problem_id": "mo-187605",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-187605.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T22:41:30.364965+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:44:47Z"
+}

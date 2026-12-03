@@ -1,0 +1,37 @@
+{
+  "id": "mo-364633",
+  "title": "A question regarding an analog of Young symmetrizer: the product row and column preserving subgroups without sign representation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/364633",
+  "module": "OMAStatements.S_mo_364633",
+  "file": "statements/mo-364633.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364633.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a rectangular Young diagram $\\lambda$ with $n = pq$ boxes, with $p$ rows and $q$ columns. If $C$ is the column preserving subgroup of $\\lambda$ and $R$ is the row preserving subgroup, then we normaly construct the Young symmetrizer by defining\n$$b = \\sum_{g \\in C} \\text{sign}(g) g,$$ and, $$a = \\sum_{g \\in R} g,$$ and the Young symmetrizer is $$c = ba.$$\n\nI am studying a slightly different problem, where one defines $b$ without $\\text{sign}(g)$:\n$$b' = \\sum_{g \\in C} g,$$ and then the analog of the Young symmetrizer is $c' =b' a$, the product of row and column preserving subgroups.\n\nIt is easy to see that unlike $c$, $c'$ is not an idempotent, i.e., $c' c' \\neq \\alpha c'$ for any $\\alpha$. Nevertheless, I would like to compute $\\frac{1}{n!}\\text{tr} (c' c')$ in the regular representation, i.e. the number of $(r_1,c_1,r_2,c_2)$ with $r_1,r_2 \\in R$ and $c_1,c_2 \\in C$ where $r_1 c_1 r_2 c_2 = id$.\n\nIndeed, one simple lower bound for $\\frac{1}{n!}\\text{tr} (c' c')$ is $\\frac{1}{n!}\\text{tr} (c c) = \\text{hook length}(\\lambda) \\times \\frac{1}{n!}\\text{tr}(c) =\\text{hook length}(\\lambda).$\n\nIs there anything known in the literature about the unsigned row and column product …",
+  "lean": "theorem main : ∀ p q : ℕ,\n    Nat.card {w : Cols p q × Cols p q × Rows p q × Rows p q //\n      ∀ x, row w.2.2.2 (col w.1 (row w.2.2.1 x)) = col w.2.1 x} =\n      ∑ c : Cols p q, ∑ d : Cols p q, term c d",
+  "solution": {
+    "problem_id": "mo-364633",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120878",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T21:53:05.296188+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:44:44Z"
+}

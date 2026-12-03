@@ -1,0 +1,37 @@
+{
+  "id": "mo-235610",
+  "title": "Growth of inner products between two random vectors on the sparse hypercube",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/235610",
+  "module": "OMAStatements.S_mo_235610",
+  "file": "statements/mo-235610.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235610.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We define the $s$-sparse hypercube in $\\mathbb{R}^d$ as \n\\begin{align}\n\\mathbb{H}_s = \\bigl \\{ {\\bf{v}} \\in \\{ -1, 0 , 1\\}^d \\colon \\| {\\bf{v}} \\|_0 = s \\bigr\\}, \n\\end{align}\nwhere $ \\| {\\bf v} \\|_0 $ is the number of nonzeros of vector ${\\bf v}$. Note that $\\mathbb{H}_s$ contains ${d \\choose s}\\cdot 2^s$ elements. I was wondering what is the structure of \n$\n|\\langle {\\bf v}_1 , {\\bf v}_2 \\rangle|\n$\nfor $ {\\bf v}_1 , {\\bf v}_2 \\in \\mathbb{H}_s$.\n\nFor any fixed ${\\bf v}$, define \n$$\nM_k = \\#\\bigl \\{ {\\bf v}_1 \\in \\mathbb{H}_s\\colon | \\langle {\\bf v}_1 , {\\bf v} \\rangle| = k \\bigr\\} \n$$\nas the number of vectors in $\\mathbb{H}_s$ whose inner product with ${\\bf v}$ is $k$ or $-k$. Here $k \\in \\{ 0, 1,\\ldots, s\\}$.\n\nI was wondering if we can derive some upper bound on $M_k/ M_{k-1}$ for all $k$. Or can we directly compute $M_k$ or derive some simple upper bound that can tell us the growth of this number?\n\nFrom a probabilistic point of view, if ${\\bf v}$ is uniformly taken over $\\mathbb{H}_s$, what is the distribution of $M_k$ like?",
+  "lean": "theorem main : ∀ (d s k : ℕ) (v : Fin d → Fin 3), (nz v).card = s →\n    M d s k v = ∑ a ∈ range (s+1), ∑ b ∈ range (s-a+1),\n      if ((a : ℤ) - b).natAbs = k then\n        s.choose a * (s-a).choose b * (d-s).choose (s-a-b) * 2^(s-a-b) else 0",
+  "solution": {
+    "problem_id": "mo-235610",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117957",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T21:53:06.479101+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:44:43Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-92873",
+  "title": "how to model a linear program with step-like cost function in the objective",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/92873",
+  "module": "OMAStatements.S_mo_92873",
+  "file": "statements/mo-92873.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-92873.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a large linear program with the following details.\n\nd1 to di are the variables, where di is an integer. The constraints are a series of inequalities of the form\n\nd1 < d3 < d7 < d23 (First set of constraints) \n\nd2 < d3 < d8 < d49 (second set of constraints) \n\nand so on. \n\nd1 = 1 is given.\n\nIn my problem, there could be several hundred thousand such simple inequalities.\n\nThe objective function is to minimize the following\n\ncost(d3 - d1) + cost(d7 - d3) + cost(d23 - d7) + cost(d3 - d2) + cost(d8 - d3) + cost(d49 - d8)\n\nfor this example. In this, cost(x) is a step function of the form\nif x < k1, cost(x) = 1\n k1 <= x < k2, cost(x) = 2\nand so, where k1 and k2 are known constants.\n\nI am looking for some guidance on modeling the step function in the objective.\n\nEven though I state that di's are integers, I am thinking that I can relax that assumption to not being an integer (since solving large ILPs are tough). If I relax that and change the constraints as\n\nd1 + 1 < d3 \n\nd3 + 1 < d7 \n\nd7 + 1 < d23 \n\nd2 + 1 < d3 \n\nd3 + 1 < d8 \n\nd8 + 1 < d49 \n\nand since I have a minimization problem, I am thinking that the di's will take distinct integer values. Can anybody help me with pointers on …",
+  "lean": "theorem main :\n    (∀ {n m : ℕ} (anchor : Fin n) (u v : Fin m → Fin n) (k : Steps) (B : ℕ),\n      (∃ x : Fin n → ℤ, x anchor = 1 ∧ (∀ e, x (u e) < x (v e)) ∧\n        ∑ e, cost k (x (v e) - x (u e)) ≤ B) ↔\n      ∃ j : Fin m → ℕ, (∑ e, (j e + 1)) ≤ B ∧ ∃ y : Fin n → ℝ, y anchor = 1 ∧\n        ∀ e, y (u e) + 1 ≤ y (v e) ∧\n          ∀ r : ℝ, k.cutoff (j e) = r → y (v e) ≤ y (u e) + ((⌈r⌉ - 1 : ℤ) : ℝ)) ∧\n    (∃ x : Fin 7 → ℝ, x 0 = 1 ∧ (∀ g ∈ exampleGaps x, 1 < g) ∧\n      x 0 = x 1 ∧ ¬ (∀ i, ∃ z : ℤ, x i = z) ∧\n      ∀ y : Fin 7 → ℝ, y 0 = 1 → (∀ g ∈ exampleGaps y, 1 < g) →\n        ((exampleGaps x).map (fun g => if g < 10 then 1 else 2)).sum ≤\n        ((exampleGaps y).map (fun g => if g < 10 then 1 else 2)).sum)",
+  "solution": {
+    "problem_id": "mo-92873",
+    "handle": "scott-cmd11",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144278",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T22:38:33.680435+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:44:48Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-151893",
+  "title": "Energy barriers between Hadamard matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/151893",
+  "module": "OMAStatements.S_mo_151893",
+  "file": "statements/mo-151893.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-151893.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hadamard matrices may be characterized as $n\\times n$ real orthogonal matrices $U$ that achieve the lowest possible \"energy\" as defined by the (scaled and shifted) entry-wise 1-norm:\n$$\nE(U)=n^2 -\\sqrt{n}\\,\\sum_{i=1}^n \\sum_{j=1}^n |U_{i j}|.\n$$\nWe'll consider only those $n$ for which Hadamard matrices exist; their energy is zero.\n\nI'm interested in the minimum energy \"barrier\" between distinct Hadamard matrices. Let $U_0$ and $U_1$ be distinct Hadamard matrices and $U_t$ a continuous map from the unit interval to orthogonal matrices (a \"curve\") with these matrices as endpoints. The energy barrier, for this curve, is the maximum over $t$ of the energy:\n$$\n\\Delta E(U_t)=\\max_t E(U_t).\n$$\nFinally, define $\\Delta E$ as the infimum of energy barriers over all curves that join any pair of distinct Hadamard matrices.\n\n$\\Delta E$ is easily bounded above by $90^\\circ$ Givens rotations (as curves) that have the effect of swapping two rows or columns of a Hadamard matrix; the maximum energy, at the halfway point, is $(2-\\sqrt{2})n$. Is this bound sharp, or are there smaller barriers?",
+  "lean": "theorem main :\n    ∃ (n : ℕ) (U : ℝ → RealMatrix n) (b : ℝ),\n      0 < n ∧ ContinuousOn U (Set.Icc 0 1) ∧\n      NormalizedHadamard (U 0) ∧ NormalizedHadamard (U 1) ∧ U 0 ≠ U 1 ∧\n      b < (2 - Real.sqrt 2) * (n : ℝ) ∧\n      ∀ t ∈ Set.Icc 0 1, U t * (U t)ᵀ = 1 ∧ energy (U t) ≤ b",
+  "solution": {
+    "problem_id": "mo-151893",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120822",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T21:53:08.794388+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:44:43Z"
+}

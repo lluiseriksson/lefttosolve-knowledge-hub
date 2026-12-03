@@ -1,0 +1,36 @@
+{
+  "id": "mo-404643",
+  "title": "If the girth of a $2k$-regular graph $G$ is larger than the diameter of a tree $T$ with $k$ edges, then $G$ is decomposed into copies of $T$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/404643",
+  "module": "OMAStatements.S_mo_404643",
+  "file": "statements/mo-404643.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-404643.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to prove that ‘If the girth of a $2k$-regular graph $G$ is larger than the diameter of a $k$-edge tree $T$, then $G$ is covered by edge-disjoint copies of $T$.’\n\nI tried several ways to solve this problem:\n\n• Use the fact ‘If $\\delta(G)\\ge k$, $G$ contains a $k$-edge tree as a subgraph.’\n\n• Consider the tree-packing and tree-covering problem.\n\n• Create a proper algorithm.\n\nI searched papers about this problem, and I found that Haggkvist proved it.\n\nHere is the reference: page 130 of Decompositions of complete bipartite graphs.\n\nBut unfortunately, he said the manuscript containing his proof is not formally published.\n\nSo the only thing I know is this statement is true, and Haggkvist used it as a theorem.\n\nBut I cannot still find nice proof or strategy about it.\n\nWould you help me?",
+  "lean": "theorem main : ∀ (V W : Type) [Fintype V] [Fintype W]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (T : SimpleGraph W) (k : ℕ),\n    T.IsTree → T.edgeSet.ncard = k → (∀ v, G.degree v = 2*k) →\n    (∀ u w : W, (T.dist u w : ℕ∞) < G.egirth) →\n    ∃ f : V → W → V,\n      (∀ a, Function.Injective (f a) ∧ ∀ u w, T.Adj u w → G.Adj (f a u) (f a w)) ∧\n      ∀ e ∈ G.edgeSet, ∃! p : V × T.edgeSet, (p.2.val.map (f p.1)) = e",
+  "solution": {
+    "problem_id": "mo-404643",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117673",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T21:45:25.379206+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:44:45Z"
+}
