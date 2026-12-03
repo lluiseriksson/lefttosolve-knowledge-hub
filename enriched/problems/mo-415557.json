@@ -1,0 +1,36 @@
+{
+  "id": "mo-415557",
+  "title": "Full reflective subcategories of CAT",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/415557",
+  "module": "OMAStatements.S_mo_415557",
+  "file": "statements/mo-415557.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415557.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question was originally posted on Stackexchange but remains unanswered there.\n\nCAT (considered there as a classical 1-category) is known to have plenty of full reflective subcategories: e.g. all discrete categories, all single-object categories, all groupoids, all thin categories, and intersections thereof, constitute such subcategories. Each of them, as well as many others, satisfies the following property: the reflection arrow for any non-empty category is surjective on objects. Does CAT have a full reflective subcategory that fails to satisfy this property?\n\nThe following is known about such subcategory, provided that it exists:\n\n• it consists of gaunt categories (those that do not have non-identity isomorphisms)\n\n• it contains at least one non-thin category\n\n• it isn’t closed under the formation of full subcategories (i.e. contains a category some of whose full subcategories don’t belong to it)",
+  "lean": "theorem main :\n    ∃ (P : ObjectProperty Cat.{u, u}) (L : Cat.{u, u} ⥤ P.FullSubcategory)\n      (adj : L ⊣ P.ι) (C : Cat.{u, u}),\n      Nonempty C ∧ ¬ Function.Surjective (adj.unit.app C).toFunctor.obj",
+  "solution": {
+    "problem_id": "mo-415557",
+    "handle": "kenja-b",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142047",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T22:22:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:24:48Z"
+}

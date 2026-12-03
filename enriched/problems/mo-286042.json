@@ -1,0 +1,36 @@
+{
+  "id": "mo-286042",
+  "title": "Stationary distribution of mixture of Markov Chain with \"complete\" Markov Chain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/286042",
+  "module": "OMAStatements.S_mo_286042",
+  "file": "statements/mo-286042.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-286042.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I already asked this question in StackExchange, but found little attention. So I'm just going to copy-paste my original question here.\n\nLet $P$ be a stochastic matrix (of an irreducible Markov Chain) with stationary distribution $\\pi^T$ (i.e. $\\pi^T P = \\pi^T$) and let further $E$ be the matrix of all $1$'s. \n\nGiven an $\\alpha \\in [0,1]$, is it possible to find an expression for the stationary distribution of \n$$\\alpha P + \\frac{(1-\\alpha)}{n}E,$$\ndepending on $\\pi$ and $\\frac{1}{n}\\mathbb{1}$, where $\\mathbb{1}$ is the vector of all $1$'s?\n\nMore generally; given two transition matrices of irreducible Markov Chains $P_1$ and $P_2$ with stationary distributions $\\pi_1^T$ and $\\pi_2^T$, respectively. Can one find a general formula to calculate the stationary distribution of \n$$\\alpha P_1 + (1-\\alpha)P_2 \\quad,$$\nfor $\\alpha \\in [0,1]$?",
+  "lean": "theorem main :\n    ¬ (∀ (n : ℕ), 0 < n →\n      ∀ (a : ℝ), a ∈ Set.Icc (0 : ℝ) 1 →\n      ∃ F : (Fin n → ℝ) → (Fin n → ℝ) → (Fin n → ℝ),\n        ∀ (P : Matrix (Fin n) (Fin n) ℝ) (p : Fin n → ℝ),\n          (∀ i j, 0 ≤ P i j) →\n          (∀ i, (∑ j, P i j) = 1) →\n          (∀ i j : Fin n, ∃ k : ℕ, 0 < (P ^ k) i j) →\n          (∀ i, 0 ≤ p i) → (∑ i, p i) = 1 →\n          Matrix.vecMul p P = p →\n          let q := F p (fun _ => (1 : ℝ) / (n : ℝ))\n          let Q : Matrix (Fin n) (Fin n) ℝ :=\n            fun i j => a * P i j + (1 - a) / (n : ℝ)\n          (∀ i, 0 ≤ q i) ∧ (∑ i, q i) = 1 ∧ Matrix.vecMul q Q = q)",
+  "solution": {
+    "problem_id": "mo-286042",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116016",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T22:23:52.922782+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:24:45Z"
+}

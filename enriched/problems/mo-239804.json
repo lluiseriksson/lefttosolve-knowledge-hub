@@ -1,0 +1,36 @@
+{
+  "id": "mo-239804",
+  "title": "Multivariable Weighted shift and subnormality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/239804",
+  "module": "OMAStatements.S_mo_239804",
+  "file": "statements/mo-239804.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239804.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have asked this question in mathstackexchange but didn't get any answer. I hope, I will get my answer here.\n\nLet $\\mathbb B^m$ denote the Euclidean ball in $\\mathbb C^m.$ Does there exist a Reinhardt measure $\\mu$ supported on $\\partial \\mathbb B^m,$ the boundary of the ball, so that the Hilbert space $H^2(\\mu)$, closure of all the polynomials in $m$ variables in $L^2(\\mu)$, becomes a Reproducing Kernel Hilbert space with kernel $K$ having the following property $K(0,0)=1$ and $\\partial_{z_i}\\bar{\\partial}_{z_j}(K(z,z)|_{z=0} = \\delta_{i,j}?$\n\nI know the answer in the $m=1$ case. The usual Hardy space with Szegő kernel $S(z,w) = \\frac{1}{1-z\\bar w}$ serves the purpose. In fact I suspect, in this case, this is the only one. But in general, when $m > 1,$ the kernel for the Hardy space is of the form $$K(z,w)= \\frac{1}{(1- \\langle z, w \\rangle )^m}$$ But here in this case, we have $\\partial_{z_i}\\bar{\\partial}_{z_j}(K(z,z)|_{z=0} = m \\delta_{i,j}.$ But if we consider the Kernel function $K(z,w)= \\frac{1}{1-\\langle z, w \\rangle},$ then the problem is that it doesn't arise from any measure supported on $\\partial \\mathbb B^m.$ At this point I am stuck.\n\nAny help or comment would be …",
+  "lean": "theorem main : ∃ m : ℕ, 2 ≤ m ∧ ∃ μ : Measure (E m), IsFiniteMeasure μ ∧\n    μ (Metric.sphere (0 : E m) 1)ᶜ = 0 ∧ IsReinhardt μ ∧\n    ∃ K : E m → E m → ℂ, IsKernel μ K ∧ K 0 0 = 1 ∧\n      ∀ i j : Fin m, dz i (dzbar j fun z => K z z) 0 = if i = j then 1 else 0",
+  "solution": {
+    "problem_id": "mo-239804",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117732",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T22:16:42.200151+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:25:03Z"
+}

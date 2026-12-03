@@ -1,0 +1,37 @@
+{
+  "id": "mo-244105",
+  "title": "Is every bijective analytic map bi-analytic?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/244105",
+  "module": "OMAStatements.S_mo_244105",
+  "file": "statements/mo-244105.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244105.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that\n\n• $E$ and $F$ are complex Banach spaces and $U\\subset E$ and $V\\subset F$ are open subses.\n\n• $f\\colon U\\to V$ is analytic\n\n• $f\\colon U\\to V$ is bijective\n\nIs $f$ bi-analytic? (i.e. is its inverse $f^{-1}\\colon V\\to U$ analytic?)\n\nI heard this result is known but I could not find a reference\n\nEDIT: As pointed out by @abx my original question in the real analytic setting has trivial counter examples.",
+  "lean": "theorem main :\n    ∀ (E F : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]\n      [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]\n      (U : Set E) (V : Set F) (f : E → F),\n      IsOpen U → IsOpen V → AnalyticOnNhd ℂ f U → Set.BijOn f U V →\n      ∃ g : F → E, AnalyticOnNhd ℂ g V ∧ ∀ x ∈ U, g (f x) = x",
+  "solution": {
+    "problem_id": "mo-244105",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141510",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T09:03:13.356856+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:24:57Z"
+}

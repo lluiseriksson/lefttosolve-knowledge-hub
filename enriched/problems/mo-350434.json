@@ -1,0 +1,37 @@
+{
+  "id": "mo-350434",
+  "title": "Complete invariant of filtered chain complexes under chain homotopy equivalence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/350434",
+  "module": "OMAStatements.S_mo_350434",
+  "file": "statements/mo-350434.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350434.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Betti numbers are a complete invariant of chain complexes of vector spaces modulo chain homotopy equivalence.\n\nCan we similarly find complete invariants for (say, finite dimensional) filtered chain complexes? In particular, do the dimensions of the spaces appearing in the spectral sequence give a complete invariant?",
+  "lean": "theorem main : ∀ (k : Type) [Field k] (C D : ChainComplex (ModuleCat k) ℤ),\n    (∀ n, FiniteDimensional k (C.X n)) →\n    (∃ N : ℕ, ∀ n : ℤ, (N : ℤ) < |n| → Subsingleton (C.X n)) →\n    (∀ n, FiniteDimensional k (D.X n)) →\n    (∃ N : ℕ, ∀ n : ℤ, (N : ℤ) < |n| → Subsingleton (D.X n)) →\n    ∀ (Φ : Filtration C) (Ψ : Filtration D),\n    (FiltHomotopyEquivalent Φ Ψ ↔\n      ∀ r p n : ℤ, 1 ≤ r → pageDim Φ r p n = pageDim Ψ r p n)",
+  "solution": {
+    "problem_id": "mo-350434",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131654",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T22:22:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:24:50Z"
+}

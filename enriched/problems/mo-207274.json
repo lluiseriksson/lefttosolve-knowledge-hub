@@ -1,0 +1,37 @@
+{
+  "id": "mo-207274",
+  "title": "Writing a function as a sum of functions of bounded diameter",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/207274",
+  "module": "OMAStatements.S_mo_207274",
+  "file": "statements/mo-207274.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207274.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This problem is distilled from one arising in a study of complex random variables, but I've removed as much baggage as I can without (I hope) making it trivial.\n\nFix $D>0$. A function $f:\\mathbb R\\to\\mathbb R$ is $D$-basic if there are $x_1,x_2\\in\\mathbb R$ and $p_1,p_2\\ge 0$ such that\n$|x_1-x_2|\\le D$, $f(x_1)=p_1$, $f(x_2)=p_2$, $f(x)=0$ for $x\\notin\\lbrace x_1,x_2\\rbrace$, and $p_1x_1+p_2x_2=0$.\n\nIf you like random variables, this is like a real random variable of mean 0 supported on 2 points at most $D$ apart; but for convenience I won't assume $p_1+p_2=1$.\n\nNow define $F_D$ to be the set of all functions which are a sum of $D$-basic functions. I.e., $f\\in F_p$ if $f(x)=\\sum f_j(x)$ where $f_j$ is $D$-basic for all $j$.\n\nQuestion 1. Is there a characterisation of $F_D$ that doesn't just restate the definition?\n\nAll nonnegative functions $f$ on a finite support $X$ with $\\max X-\\min X\\le D$ and $\\sum_{x\\in X}xf(x)=0$ are in $F_D$ (easy induction proof) but many other functions are in there too.\n\nQuestion 2. Given a nonnegative $f$ of finite support, how can we tell if it is in $F_D$? How can we find the smallest $D$ such that $f\\in F_D$?\n\nSince any $D$-basic functions in a …",
+  "lean": "theorem main : ∀ (m n : ℕ) (x y f g : ℕ → ℝ)\n    (_hx : ∀ i, x i < 0) (_hy : ∀ j, 0 < y j)\n    (_hf : ∀ i, 0 ≤ f i) (_hg : ∀ j, 0 ≤ g j)\n    (_hxmono : ∀ i < m, ∀ k < m, i ≤ k → x i ≤ x k)\n    (_hymono : ∀ j < n, ∀ k < n, j ≤ k → y j ≤ y k)\n    (D : ℝ) (_hD : 0 ≤ D),\n    let a := fun i => -x i * f i\n    let b := fun j => y j * g j\n    Pieces m n x y f g D ↔ pref a m = pref b n ∧ diameter m n x y a b ≤ D",
+  "solution": {
+    "problem_id": "mo-207274",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141478",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T22:22:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:24:46Z"
+}

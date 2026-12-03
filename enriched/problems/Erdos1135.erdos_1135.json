@@ -1,0 +1,348 @@
+{
+  "id": "Erdos1135.erdos_1135",
+  "title": "Erdős Problem 1135",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Dynamical Systems",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 76,
+  "fame": 74,
+  "points": 102,
+  "ref": "https://www.erdosproblems.com/1135",
+  "module": "FormalConjectures.ErdosProblems.«1135»",
+  "file": "FormalConjectures/ErdosProblems/1135.lean",
+  "line": 47,
+  "proofFile": "proofs/Erdos1135.erdos_1135.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Collatz conjecture states that for any positive integer $n$, there exists a natural\nnumber $m$ such that the $m$-th term of the sequence is 1.",
+  "lean": "theorem erdos_1135 : type_of% CollatzConjecture.collatz_conjecture",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H4.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let T := fun n : ℕ => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2\n  ∀ n : ℕ, 2048 < n → n % 8 = 3 → n % 65536 ∈ ([251, 763, 2043, 2811, 3323, 4347, 6139, 6395, 7419, 8443, 8955, 9467, 10235, 10491, 11003, 11515, 12539, 14331, 14587, 15099,"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H4.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let T := fun n : ℕ => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2\n  ∀ n : ℕ, 2048 < n → n % 8 = 3 → n % 65536 ∈ ([33019, 34811, 36091, 37115, 38907, 39163, 40699, 41211, 42235, 43003, 43259, 43771, 44283, 45307, 47355, 47867, 48123, 49147,"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R2.H1.R2.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ n : ℕ, 2048 < n → n%8 = 3 → remains (n%65536) →\n  ∃ k : ℕ, let s := ((range k).filter fun i => T^[i] n % 2 = 1).card\n    (n-2+2*s)*(3^s)^6 < (n-2)*(2^k)^6"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R2.H1.R2.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ n : ℕ, 2048 < n → n%8 = 7 → remains (n%65536) →\n  ∃ k : ℕ, let s := ((range k).filter fun i => T^[i] n % 2 = 1).card\n    (n-2+2*s)*(3^s)^6 < (n-2)*(2^k)^6"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H3.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "let T := fun n : ℕ => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2\n  ∀ n k t m a : ℕ,\n    2048 < n → n % 8 = 7 →\n    n % 1024 ∈ ([31, 63, 127, 159, 191, 223, 255, 319, 383, 415, 447, 479, 511, 543,\n      639, 671, 703, 767, 799, 831, 895, 9"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H3.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "let T := fun n : ℕ => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2\n  ∀ n k t m a : ℕ,\n    2048 < n → 10 ≤ k → n + 1 = 2 ^ k * m → Odd m →\n    3 ^ k * m - 1 = 2 ^ t * a → Odd a → t ≤ k → n ≤ a →\n    ∃ j : ℕ, T^[j] a < n"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 51,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) →\n    n % 256 ∈ ([27, 31, 47, 63, 71, 91, 103, 111, 127, 155, 159, 167, 191,\n      207, 223, 231, 239, 251, 255] : List ℕ) →\n    n % 243 ∉ ([10, 91] : List ℕ) →\n    n % 2187 ∉ ("
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 51,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 9 = 5 →\n    n % 256 ∈ ([27, 31, 47, 63, 71, 91, 103, 111, 127, 155, 159, 167, 191,\n      207, 223, 231, 239, 251, 255] : List ℕ) →\n    n % 2187 ∉ ([410, 1139] : List ℕ) →\n    ∃ k : ℕ, collatzStep^[k] n < n"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R2.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 8192 ∈ ([27, 31, 47, 63, 71, 91, 103, 111, 127, 155, 159, 167, 223, 239, 251, 283, 319, 327, 359, 411, 415, 447, 479, 487, 495, 511, 559, 603, 639, 667, 671, 703, 743, 751"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R2.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 8192 ∈ ([2119, 2139, 2151, 2159, 2175, 2207, 2215, 2255, 2279, 2287, 2299, 2303, 2367, 2375, 2407, 2459, 2463, 2495, 2511, 2527, 2535, 2543, 2559, 2651, 2671, 2687, 2715, "
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R2.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 8192 ∈ ([4095, 4123, 4127, 4143, 4167, 4187, 4207, 4255, 4263, 4287, 4303, 4319, 4335, 4347, 4351, 4379, 4399, 4415, 4423, 4511, 4543, 4575, 4583, 4591, 4607, 4635, 4639, "
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R2.H4.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 8192 ∈ ([6191, 6207, 6235, 6247, 6255, 6271, 6303, 6311, 6351, 6367, 6383, 6395, 6399, 6427, 6463, 6471, 6503, 6527, 6555, 6591, 6623, 6639, 6655, 6703, 6759, 6767, 6783, "
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 262144 ∈ ([12359, 12607, 12847, 13083, 13343, 13871, 14107, 14367, 14619, 14655, 14663, 15131, 15135, 15387, 15391, 15663, 15679, 15899, 15903, 16155, 28743, 28975, 28991,"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 262144 ∈ ([78663, 78879, 78895, 79131, 79175, 79407, 79643, 79903, 80199, 80667, 80671, 80927, 81199, 81435, 81439, 81691, 94279, 94491, 94511, 94527, 94751, 95007, 95047,"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 262144 ∈ ([144199, 144415, 144431, 144667, 144711, 145179, 145439, 145691, 145727, 145735, 146203, 146207, 146459, 146463, 146735, 146751, 146971, 146975, 147227, 159815, "
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H4.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 262144 ∈ ([209439, 209455, 209691, 209735, 209951, 209967, 210203, 210247, 210479, 210715, 211227, 211263, 211271, 211739, 211995, 211999, 212271, 212287, 212507, 212511, "
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 262144 ∈ ([27, 31, 47, 63, 71, 283, 319, 327, 795, 1051, 1055, 1307, 1343, 1583, 1819, 1863, 2111, 2375, 2843, 2879, 3099, 3355, 3391, 3399, 3631, 3867, 3871, 4123, 4127, "
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 262144 ∈ ([53019, 53023, 65563, 65567, 65583, 65599, 65607, 65819, 65855, 65863, 66591, 66843, 66879, 67119, 67355, 67399, 67647, 67911, 68379, 68415, 68911, 68927, 69151,"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 262144 ∈ ([131143, 131355, 131399, 131867, 132123, 132127, 132379, 132415, 132655, 132891, 133183, 133447, 133915, 134171, 134427, 134447, 134471, 134687, 134703, 134939, "
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 262144 ∈ ([196927, 196935, 197403, 197659, 197663, 197915, 198191, 198427, 198471, 198719, 198983, 199451, 199487, 199707, 199963, 199983, 199999, 200007, 200223, 200239, "
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 262144 ∈ ([8219, 8223, 8239, 8255, 8475, 8511, 8751, 8987, 9023, 9031, 9243, 9247, 9287, 9499, 9535, 9775, 10011, 10303, 10311, 11039, 11071, 11291, 11295, 11547, 11583, 1"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 262144 ∈ ([73759, 73775, 73791, 74055, 74287, 74523, 74559, 74567, 74779, 74783, 74823, 75035, 75071, 75311, 75547, 75839, 76103, 76575, 76607, 76827, 76831, 77083, 77595,"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 262144 ∈ ([139547, 139583, 139591, 139823, 140059, 140103, 140315, 140319, 140359, 140571, 140847, 141083, 141383, 141639, 142111, 142143, 142363, 142367, 142619, 142655, "
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 262144 ∈ ([205083, 205119, 205127, 205359, 205595, 205631, 205639, 205851, 205855, 205895, 206107, 206143, 206383, 206619, 206911, 206919, 207175, 207647, 207679, 207899, "
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 262144 ∈ ([4167, 4399, 4415, 4423, 4639, 4891, 4935, 5147, 5151, 5403, 5447, 5659, 5679, 5915, 6171, 6191, 6427, 6463, 6471, 6939, 6943, 7195, 7707, 7727, 7963, 7999, 2101"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 262144 ∈ ([69959, 70471, 70683, 70687, 70703, 70983, 71195, 71215, 71451, 71707, 71727, 71963, 71999, 72007, 72475, 72479, 73263, 73499, 73535, 86087, 86299, 86335, 86811,"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 262144 ∈ ([135963, 136007, 136219, 136223, 136239, 136475, 136519, 136751, 136987, 137243, 137263, 137535, 137543, 138011, 138015, 138267, 138779, 138799, 139035, 139071, "
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 1 < n → n % 27 ∈ ([1, 4, 7, 10, 16, 19, 25] : List ℕ) → n % 262144 ∈ ([201031, 201247, 201499, 201543, 201755, 201775, 202011, 202055, 202267, 202287, 202523, 202779, 202799, 203035, 203071, 203079, 203547, 203551, 203803, 204315, "
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let T := fun n : ℕ => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2\n  ∀ n : ℕ, 2048 < n → n % 16384 ∈ ([1071, 2095, 3119, 7215, 9263, 10287, 11311, 15407] : List ℕ) → ∃ k : ℕ, T^[k] n < n"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let T := fun n : ℕ => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2\n  ∀ n : ℕ, 2048 < n → n % 16384 ∈ ([1135, 9327] : List ℕ) → ∃ k : ℕ, T^[k] n < n"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let T := fun n : ℕ => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2\n  ∀ n : ℕ, 2048 < n → n % 16384 ∈ ([207, 1231, 5327, 7375, 8399, 9423, 13519, 15567, 303, 1327, 2351, 6447, 8495, 9519, 10543, 14639, 463, 4559, 6607, 7631, 8655, 12751, 147"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let T := fun n : ℕ => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2\n  ∀ n : ℕ, 2048 < n → n % 8 = 7 → n % 16384 ∈ ([47, 111, 239, 495, 559, 751, 1007, 1263, 1487, 1519, 1583, 1743, 1775, 1903, 2159, 2255, 2287, 2511, 2543, 2671, 2767, 2799, "
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let T := fun n : ℕ => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2\n  ∀ n : ℕ, 2048 < n → n % 16384 ∈ ([3143, 5191, 6215, 7239, 11335, 13383, 14407, 15431] : List ℕ) → ∃ k : ℕ, T^[k] n < n"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let T := fun n : ℕ => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2\n  ∀ n : ℕ, 2048 < n → n % 16384 ∈ ([4199, 12391] : List ℕ) → ∃ k : ℕ, T^[k] n < n"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let T := fun n : ℕ => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2\n  ∀ n : ℕ, 2048 < n → n % 16384 ∈ ([1191, 9383, 231, 4327, 6375, 7399, 8423, 12519, 14567, 15591, 7495, 15687, 4455, 12647, 3559, 5607, 6631, 7655, 11751, 13799, 14823, 1584"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let T := fun n : ℕ => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2\n  ∀ n : ℕ, 2048 < n → n % 8 = 7 → n % 16384 ∈ ([71, 103, 167, 327, 359, 487, 743, 839, 871, 1095, 1127, 1255, 1351, 1383, 1511, 1639, 1767, 1863, 1895, 1959, 2119, 2151, 221"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let T := fun n : ℕ => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2\n  ∀ n : ℕ, 2048 < n → n % 16384 ∈ ([5371, 13563] : List ℕ) → ∃ k : ℕ, T^[k] n < n"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H4.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let T := fun n : ℕ => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2\n  ∀ n : ℕ, 2048 < n → n % 16384 ∈ ([1787, 3835, 4859, 5883, 9979, 12027, 13051, 14075] : List ℕ) → ∃ k : ℕ, T^[k] n < n"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H4.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let T := fun n : ℕ => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2\n  ∀ n : ℕ, 2048 < n → n % 16384 ∈ ([1019, 3067, 4091, 5115, 9211, 11259, 12283, 13307] : List ℕ) → ∃ k : ℕ, T^[k] n < n"
+    },
+    {
+      "id": "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H4.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let T := fun n : ℕ => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2\n  ∀ n : ℕ, 2048 < n → n % 8 = 3 → n % 16384 ∈ ([251, 763, 1275, 2043, 2299, 2811, 3323, 4347, 6139, 6395, 6907, 7163, 7419, 7931, 8187, 8443, 8955, 9467, 10235, 10491, 11003"
+    }
+  ],
+  "enriched_utc": "2026-12-03T22:25:13Z"
+}

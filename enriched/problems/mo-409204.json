@@ -1,0 +1,37 @@
+{
+  "id": "mo-409204",
+  "title": "Difficulty about Jordan decomposition, (and also an ambiguity about the quadratic forms in indecomposable Jordan components of quadratic modules)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/409204",
+  "module": "OMAStatements.S_mo_409204",
+  "file": "statements/mo-409204.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409204.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand a concept through solving some exercises, but I can't solve one of them, and I need a hint and guide.\n\nI asked my questions in the boxes (See the end of this question). (I think that I solved 14.17., and I write my attempt at the end, but I have some doubts about that)\n\nThese are exercises 14.17. and 14.18., in the last section of Chapter 14 of the book \"Modular Forms, A Classical Approach, by Henri Cohen and Fredrik Stromberg\":\n\nExercise 14.17. With notation as in Lemma 14.5.3 show that:\n(i) If $p > 2$, then $\\underline{A}^t_{p^k}$ is the discriminant form of the lattice $\\mathbb{Z}_p \\subseteq \\mathbb{Q}_p$ with quadratic form $Q(x) = p^kt^{−1}x^2$ where $t^{-1}$ is the inverse of $t \\mod p$. (Hint: $p^{−k}\\mathbb{Z}_p/\\mathbb{Z}_p \\cong \\mathbb{Z}/p^k\\mathbb{Z}_p$.)\n\nExercise 14.18. Use an explicit isomorphism between $\\mathbb{Z}/6\\mathbb{Z}$ and $\\mathbb{Z}/3\\mathbb{Z} \\oplus \\mathbb{Z}/2\\mathbb{Z}$ to show that the discriminant form of the lattice $L = \\mathbb{Z}$ with quadratic form $Q(x) = 3x^2$ has Jordan decomposition $D \\cong \\underline{A}^1_{3} \\oplus \\underline{A}^3_{2}$.\n\nSome concepts appeared in the exercises: In this book the Gram matrix …",
+  "lean": "theorem main :\n    TwoSummands 3 ∧\n    (∀ p : ℕ, p.Prime → Odd p → TwoSummands p) ∧\n    (∀ p q : ℕ, p.Prime → q.Prime → Odd p → Odd q →\n      if p = q then TwoSummands (p * q) else ThreeSummands p q)",
+  "solution": {
+    "problem_id": "mo-409204",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142228",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T22:22:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:24:52Z"
+}

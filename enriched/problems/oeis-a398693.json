@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a398693",
+  "title": "A398693: Cardinality of the unique largest subdirectly irreducible factor of the lattice of partitions of n under the dominance order.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 30,
+  "ref": "https://oeis.org/A398693",
+  "module": "OMAStatements.S_oeis_a398693",
+  "file": "statements/oeis-a398693.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a398693.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The set of partitions of n can be given a complete lattice structure as first shown by Brylawski. This lattice has an irredundant decomposition as a subdirect product of subdirectly irreducible factor lattices; for n >= 13, there is a unique largest factor lattice in this decomposition, the size of which is a(n). For n < 13 the subdirectly irreducible factors of highest cardinality are not always unique and have a different structure not fitting the size formula conjectured to hold below. · Conjecture: a(n) = A000041(n) - 4*n + 7 - (-1)^n (verified for n <= 60).",
+  "lean": "theorem main :\n    ∀ n : ℕ, 13 ≤ n →\n      IsGreatest {k : ℤ | ∃ θ : Setoid (Nat.Partition n), IsCong θ ∧ MeetIrr θ ∧\n          ((Nat.card (Quotient θ) : ℕ) : ℤ) = k}\n        ((Fintype.card (Nat.Partition n) : ℤ) - 4 * n + 7 - (-1) ^ n)",
+  "solution": {
+    "problem_id": "oeis-a398693",
+    "handle": "xor2k",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141790",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-03T09:40:11.254784+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:24:55Z"
+}

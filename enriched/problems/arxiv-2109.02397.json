@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2109.02397",
+  "title": "On optimal cloaking-by-mapping transformations",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2109.02397",
+  "module": "OMAStatements.S_arxiv_2109_02397",
+  "file": "statements/arxiv-2109.02397.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2109.02397.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this work, as in [4], we formulate the problem of minimizing anisotropy as an energy minimization problem. Our main goal is to provide strong evidence for the conjecture that for cloaks with circular boundaries, non-radial transformations do not lead to lower degree of anisotropy.\n\nA central ingredient of cloaking-by-mapping is the diffeomorphisn which transforms an annulus with a small hole into an annulus with a finite size hole, while being the identity on the outer boundary of the annulus. The resulting meta-material is anisotropic, which makes it difficult to manufacture. The problem of minimizing anisotropy among radial transformations has been studied in [4]. In this work, as in [4], we formulate the problem of minimizing anisotropy as an energy minimization problem. Our main goal is to provide strong evidence for the conjecture that for cloaks with circular boundaries, non-radial transformations do not lead to lower degree of anisotropy. In the final section, we consider cloaks with non-circular boundaries and show that in this case, non-radial cloaks may be advantageous, when it comes to minimizing anisotropy.",
+  "lean": "theorem main : ∀ (φ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2))\r\n    (ψ : EuclideanSpace ℝ (Fin 2) → ℝ) (x : EuclideanSpace ℝ (Fin 2)),\r\n    DifferentiableAt ℝ φ x → DifferentiableAt ℝ ψ x → (∀ᶠ y in 𝓝 x, ‖φ y‖ = 1) →\r\n    ∑ i : Fin 2, ∑ j : Fin 2,\r\n        (fderiv ℝ (fun y => Real.exp (ψ y) • φ y) x (EuclideanSpace.single j 1) i) ^ 2 =\r\n      ‖Real.exp (ψ x) • φ x‖ ^ 2 *\r\n        ((∑ i : Fin 2, ∑ j : Fin 2, (fderiv ℝ φ x (EuclideanSpace.single j 1) i) ^ 2) +\r\n          ∑ j : Fin 2, (fderiv ℝ ψ x (EuclideanSpace.single j 1)) ^ 2)",
+  "solution": {
+    "problem_id": "arxiv-2109.02397",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141179",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-03T22:22:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:24:44Z"
+}

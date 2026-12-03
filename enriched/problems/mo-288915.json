@@ -1,0 +1,37 @@
+{
+  "id": "mo-288915",
+  "title": "Characterisation of reflexive modules for general rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/288915",
+  "module": "OMAStatements.S_mo_288915",
+  "file": "statements/mo-288915.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288915.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A module $M$ over a general ring A is called reflexive in case the canonical evaluation map $e_M: M \\rightarrow M^{**}$ is an isomorphism, when $(-)^{*}:=Hom_A(-,A)$. Is $M$ reflexive iff $M \\cong M^{**}$ for some isomorphism?\nI am interested in counterexamples or proofs for finitely generated or finitely presented $M$. See Are there non-reflexive modules isomorphic to their bi-dual? for a counter example for infinitely generated $M$.\nFor a positive answer in special cases see Characterisation of reflexive modules .",
+  "lean": "theorem main : ∀ (A M : Type u) [Ring A] [AddCommGroup M] [Module A M] [Module.Finite A M],\n    Function.Bijective (evaluation A M) ↔ Nonempty (M ≃ₗ[A] Bidual A M)",
+  "solution": {
+    "problem_id": "mo-288915",
+    "handle": "kenja-b",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (high)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142320",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T22:22:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:24:51Z"
+}

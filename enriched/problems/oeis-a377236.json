@@ -1,0 +1,43 @@
+{
+  "id": "oeis-a377236",
+  "title": "A377236: The mod value of the consecutive pairs of terms in A377182.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A377236",
+  "module": "OMAStatements.S_oeis_a377236",
+  "file": "statements/oeis-a377236.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a377236.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is conjectured the sequence contains all numbers > 1.",
+  "lean": "theorem main :\n    ∃ a : ℕ → ℕ, Valid a ∧ (∀ b, Valid b → a = b ∨ Earlier a b) ∧\n      ∀ m : ℕ, 1 < m → ∃ i : ℕ, remainder a i = m",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a377236.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∃ a : ℕ → ℕ, OMA.S_oeis_a377236.Valid a ∧\n    ∀ b, OMA.S_oeis_a377236.Valid b → a = b ∨ OMA.S_oeis_a377236.Earlier a b"
+    },
+    {
+      "id": "oeis-a377236.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ a : ℕ → ℕ, OMA.S_oeis_a377236.Valid a →\n    (∀ b, OMA.S_oeis_a377236.Valid b → a = b ∨ OMA.S_oeis_a377236.Earlier a b) →\n      ∀ m : ℕ, 1 < m → ∃ i : ℕ, OMA.S_oeis_a377236.remainder a i = m"
+    }
+  ],
+  "enriched_utc": "2026-12-03T22:25:14Z"
+}

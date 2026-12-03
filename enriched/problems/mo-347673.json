@@ -1,0 +1,37 @@
+{
+  "id": "mo-347673",
+  "title": "On weak compactness of the unit ball in a reflexive Banach space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/347673",
+  "module": "OMAStatements.S_mo_347673",
+  "file": "statements/mo-347673.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347673.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is a well known result in functional analysis that a Banach space $X$ is reflexive if and only if the unit ball is weakly compact (compact in the weak topology). This result is also known as Kakutani's theorem. However so far to my knowledge all the proofs for this theorem use in a way or another the Banach-Alaoglu theorem. Is there a topological proof using the definition of open cover/finite subcover? Below I present such a 'proof' for at least in one direction of the statement and in this respect I would like to know whether: \n\n• its 'proof' is mathematically correct \n\n• does it appear elsewhere in the literature?\n\nTheorem: Let $(X, \\|\\cdot\\|)$ be a reflexive Banach space then the unit ball $\\mathbb{B}:=\\{x\\in X| \\|x\\|\\leqslant 1\\}$ is weakly compact. \n\nProof: Suppose $(X,\\|\\cdot\\|)$ is reflexive but $\\mathbb{B}$ is not weakly compact. Note that the collection of open sets $U(f;\\varepsilon):=\\{x\\in X| |f(x)|<\\varepsilon\\}$ where $\\varepsilon>0$ and $f$ is a bounded linear functional on $X$ forms a subbasis $\\mathcal{B}$ for the weak topology $T_W$. From Alexander subbasis theorem it follows that there is an open cover $\\{U_i\\}_{i\\in I}$ of $\\mathbb{B}$ in $\\mathcal{B}$ which …",
+  "lean": "theorem main :\n    ∀ (𝕜 : Type) [RCLike 𝕜] (X : Type) [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X],\n      Function.Surjective (NormedSpace.inclusionInDoubleDual 𝕜 X) →\n        IsCompact (toWeakSpace 𝕜 X '' Metric.closedBall (0 : X) 1)",
+  "solution": {
+    "problem_id": "mo-347673",
+    "handle": "kenja-b",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5 (high)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/138785",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T22:22:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:24:41Z"
+}

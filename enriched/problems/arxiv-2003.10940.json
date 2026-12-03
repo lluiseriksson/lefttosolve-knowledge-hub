@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2003.10940",
+  "title": "On the threshold condition for Dörfler marking",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2003.10940",
+  "module": "OMAStatements.S_arxiv_2003_10940",
+  "file": "statements/arxiv-2003.10940.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2003.10940.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is an open question if the threshold condition $θ< θ_\\star$ for the Dörfler marking parameter is necessary to obtain optimal algebraic rates of adaptive finite element methods.\n\nIt is an open question if the threshold condition $θ< θ_\\star$ for the Dörfler marking parameter is necessary to obtain optimal algebraic rates of adaptive finite element methods. We present a (non-PDE) example fitting into the common abstract convergence framework (axioms of adaptivity) and which is potentially converging with exponential rates. However, for Dörfler marking $θ> θ_\\star$ the algebraic converges rate can be made arbitrarily small.",
+  "lean": "theorem main : ∀ θ ε s : ℝ, 0 < θ → θ < 1 → 0 < ε → 0 < s →\n    ∃ (M : ℕ) (κ α : ℝ), 0 < M ∧ 0 < κ ∧ κ < θ ∧ θ < κ + ε ∧\n      0 < α ∧ α * (M : ℝ) < s ∧\n      (let S := ∑ j ∈ range M, ((2 : ℝ) ^ (-s / (M : ℝ))) ^ j\n       κ + (1-κ) / S = θ) ∧\n      ∀ N E : ℕ → ℝ,\n        (∀ l, (M : ℝ) * 2^l ≤ N l) →\n        (∀ l, E l = ((2 : ℝ) ^ (-(α*(M : ℝ) + s)))^l) →\n        ∀ B : ℝ, ∃ l, B < (N l)^(2*s) * E l",
+  "solution": {
+    "problem_id": "arxiv-2003.10940",
+    "handle": "tomo3141592653",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141153",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-03T08:20:12.60446+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:24:59Z"
+}
