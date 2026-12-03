@@ -1,0 +1,36 @@
+{
+  "id": "mo-34671",
+  "title": "A calculus question related to quantization dimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/34671",
+  "module": "OMAStatements.S_mo_34671",
+  "file": "statements/mo-34671.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-34671.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Going through some old papers, I came up with a simple-looking problem I thought about 5 years ago or so. \n\nMO wants motivation ... Associated to a probability measure on a metric space is something called \"quantization dimension\" ... this involves defining a function $D \\colon (0,\\infty) \\to (0,\\infty)$. Exactly how is not the point here, but see for example \n\nhttp://www.ams.org/mathscinet-getitem?mr=1877974\n\nLindsay, L. J. and Mauldin, R. D.\nQuantization dimension for conformal iterated function systems.\nNonlinearity 15 (2002), no. 1, 189--199. \n\nIt was observed numerically that $D$ is increasing and concave, but proof was lacking. When we do this for the simplest possible self-similar measure (similarities with ratios $s_1, s_2$ and probabilities $p_1, p_2$) I still did not solve it, even though it looks like an elementary calculus exercise. Here it is.\n\n Let $s_1, s_2, p_1, p_2$ be positive real numbers such that $s_1 < 1$, $s_2 < 1$, $p_1+p_2=1$. For $r>0$ define $D = D(r)$ implicitly by\n $$\n\\left(p_1 s_1^r\\right)^{D/(r+D)} + \\left(p_2 s_2^r\\right)^{D/(r+D)} = 1.\n$$\n Then:\n\n Does it follow that $D'(r) \\ge 0$? [YES]\n\n Does it follow that $D''(r) \\le 0$? [OPEN]\n\nAt least it was …",
+  "lean": "theorem main :\n    ∀ (s₁ s₂ p₁ p₂ : ℝ),\n      0 < s₁ → s₁ < 1 →\n      0 < s₂ → s₂ < 1 →\n      0 < p₁ → 0 < p₂ → p₁ + p₂ = 1 →\n      ∃ D : ℝ → ℝ,\n        (∀ r > 0, 0 < D r ∧\n          (p₁ * s₁ ^ r) ^ (D r / (r + D r)) +\n            (p₂ * s₂ ^ r) ^ (D r / (r + D r)) = 1) ∧\n        (∀ r > 0, ∀ d > 0,\n          (p₁ * s₁ ^ r) ^ (d / (r + d)) +\n            (p₂ * s₂ ^ r) ^ (d / (r + d)) = 1 → d = D r) ∧\n        (∀ r > 0, DifferentiableAt ℝ D r ∧ 0 ≤ deriv D r)",
+  "solution": {
+    "problem_id": "mo-34671",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-34671.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T17:59:05.77277+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:14:56Z"
+}

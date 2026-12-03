@@ -1,0 +1,37 @@
+{
+  "id": "mo-288487",
+  "title": "Extension of a generalized function to the plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/288487",
+  "module": "OMAStatements.S_mo_288487",
+  "file": "statements/mo-288487.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288487.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\phi$ be a generalized function on $\\mathbb{R}^2\\backslash\\{0\\}$, and assume that its differential $d\\phi$ extends to the whole plane $\\mathbb{R}^2$.\n\n Q. Does $\\phi$ also extend to $\\mathbb{R}^2$?",
+  "lean": "theorem main :\n    ∀ (φ : TestFunc puncturedPlane →ₗ[ℝ] ℝ) (U V : TestFunc plane →ₗ[ℝ] ℝ),\n      IsDist φ → IsDist U → IsDist V →\n      (∀ f : TestFunc puncturedPlane,\n        U (includeTest (Set.subset_univ _) f) = -φ (testPartialX f)) →\n      (∀ f : TestFunc puncturedPlane,\n        V (includeTest (Set.subset_univ _) f) = -φ (testPartialY f)) →\n      ∃ φ_ext : TestFunc plane →ₗ[ℝ] ℝ,\n        IsDist φ_ext ∧\n        ∀ f : TestFunc puncturedPlane,\n          φ_ext (includeTest (Set.subset_univ _) f) = φ f",
+  "solution": {
+    "problem_id": "mo-288487",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-288487.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T17:56:13.245512+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:14:57Z"
+}

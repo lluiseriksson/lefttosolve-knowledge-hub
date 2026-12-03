@@ -1,0 +1,37 @@
+{
+  "id": "mo-348805",
+  "title": "spectrum of multiplicative morphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/348805",
+  "module": "OMAStatements.S_mo_348805",
+  "file": "statements/mo-348805.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-348805.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T:[0,1]\\to[0,1]$ be a continuous map, which is neither surjective nor injective. Put\n$$\nC([0,1])\\ni f\\mapsto \\Phi(f):=f\\circ T\\in C([0,1]).\n$$\nNotice that, under the above conditions, $0\\in\\sigma(\\Phi)$.\n\nI'm searching for an example of $\\Phi$ as above such that \n$$\n0<\\operatorname{dist}\\left(\\sigma_{ph}(\\Phi),(\\sigma(\\Phi)\\setminus\\sigma_{ph}(\\Phi))\\right)<1,\n$$\nwhere $\\sigma_{ph}$ stands for \"peripheral spectrum\".\n\nI'm also searching for examples $\\Phi$ satisfying, additionally, \n$$\n\\sigma_{ph}(\\Phi)\\supsetneq\\{1\\}.\n$$",
+  "lean": "theorem main :\n    ∃ T : C(I, I),\n      ¬ Function.Surjective T ∧\n      ¬ Function.Injective T ∧\n      0 < setDist (peripheralSpectrum (koopmanOp T))\n            (spectrum ℂ (koopmanOp T) \\ peripheralSpectrum (koopmanOp T)) ∧\n      setDist (peripheralSpectrum (koopmanOp T))\n            (spectrum ℂ (koopmanOp T) \\ peripheralSpectrum (koopmanOp T)) < 1",
+  "solution": {
+    "problem_id": "mo-348805",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-348805.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T17:59:33.235905+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:14:56Z"
+}

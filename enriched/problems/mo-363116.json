@@ -1,0 +1,36 @@
+{
+  "id": "mo-363116",
+  "title": "Subspaces of $L_p([0,1])$ whose unit ball is compact for the topology of convergence in measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/363116",
+  "module": "OMAStatements.S_mo_363116",
+  "file": "statements/mo-363116.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363116.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Any information about the following questions would be welcome.\n\n• I wonder whether there are (well-known or easy) closed and infinite dimensional subspaces of $L_p([0,1])$ ($1<p<\\infty$) whose unit ball is compact for the topology of convergence in measure.\n\n• If they do exist, can they be described or characterized? (Do they linearly embed into $\\ell_p$ or into $\\ell_2$?)\n\nNote that, in the case $p=1$, such subspaces of $L_1([0,1])$ were already considered in the literature. For instance, in a paper called \"On subspaces of $L^1$ which embed into $\\ell_1$\", G. Godefroy, N.J. Kalton and D.Li obtained a description of the subspaces whose unit ball is compact and locally convex in measure (Thereom 3.3 and Corollary 3.5 therein). In their words: \"Corollary 3.5 somehow means that the subspaces of $L^1$ whose unit ball is i $\\tau_m$-compact locally convex are close to the trivial ones, that is, to w$^*$-closed subspaces of copies of $\\ell_1$ generated in $L^1$ by a sequence of disjoint indicator functions.\" \n\nHowever, there exist subspaces of $L^1$ whose unit ball is compact but not locally convex in measure (Theorem 4.1 therein).",
+  "lean": "theorem main : ∀ (p : ENNReal) [Fact (1 ≤ p)], 1 < p → p ≠ ⊤ →\n    ∃ V : Submodule ℝ (Lp ℝ p ((volume : Measure ℝ).restrict (Set.Icc (0 : ℝ) 1))),\n      IsClosed (V : Set (Lp ℝ p ((volume : Measure ℝ).restrict (Set.Icc (0 : ℝ) 1)))) ∧\n      ¬ FiniteDimensional ℝ V ∧\n      ∀ f : ℕ → Lp ℝ p ((volume : Measure ℝ).restrict (Set.Icc (0 : ℝ) 1)),\n        (∀ n, f n ∈ V ∧ ‖f n‖ ≤ 1) →\n        ∃ g ∈ V, ‖g‖ ≤ 1 ∧ ∃ φ : ℕ → ℕ, StrictMono φ ∧\n          TendstoInMeasure ((volume : Measure ℝ).restrict (Set.Icc (0 : ℝ) 1))\n            (fun n => ⇑(f (φ n))) Filter.atTop ⇑g",
+  "solution": {
+    "problem_id": "mo-363116",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143150",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T18:10:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:14:59Z"
+}

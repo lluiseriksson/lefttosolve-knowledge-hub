@@ -1,0 +1,37 @@
+{
+  "id": "mo-207547",
+  "title": "Finite trigonometric polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/207547",
+  "module": "OMAStatements.S_mo_207547",
+  "file": "statements/mo-207547.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207547.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I noticed by numerical and some explicit calculations for a few examples that for real-valued finitely supported functions $\\phi \\in L^2(\\mathbb{R})$ we have that \n\n$T(x):= \\sum_{n \\in \\mathbb{Z}} |\\hat{\\phi}(x+2 \\pi n)|^2$ is only a trigonometric polynomial $T(x) = a_0 + a_1 \\cos( x) + ...+a_n \\cos(n x) $ for some $n \\in \\mathbb{N}$ and coefficients $a_0,..,a_n.$\n\nNow, the thing is that we apparently only have $T \\in L^1([0,2\\pi]),$ so it is not even clear to me that there is a Fourier series converging to $T$ at all. Despite, if there is one, then it is clear (by symmetry) that only $\\cos$ terms should appear. Nevertheless, the thing that confused me most is that the Fourier expansion is apparently always finite. I guess this must be somehow related to the compact support of $\\phi$. But it is not obvious to me where this actually comes from.\n\nDoes anybody know why this happens?\n\nA very simple (I tested also harder ones) is\n\n$$ \\phi(x) = \\chi_{[-1,1]}$$ \n\nthen $$\\sum_{n \\in \\mathbb{Z}} |\\sin^2(x+2\\pi n)(x+2 \\pi n)^{-2}| = \\frac{1}{2}+ \\frac{1}{2} \\cos(x)$$\n\nand now notice that $$\\frac{1}{\\pi} \\int_{-\\pi}^{\\pi} \\sum_{n \\in \\mathbb{Z}} |\\sin^2(x+2\\pi n)(x+2 \\pi n)^{-2}| …",
+  "lean": "theorem main :\n    ∀ (φ : ℝ → ℝ), MeasureTheory.MemLp φ 2 MeasureTheory.volume → HasCompactSupport φ →\n      ∃ (N : ℕ) (a : ℕ → ℝ), ∀ (x : ℝ),\n        HasSum (fun n : ℤ =>\n          ‖∫ t : ℝ, (φ t : ℂ) * Complex.exp (-Complex.I * (x + 2 * Real.pi * n) * t)‖ ^ 2)\n          (∑ k ∈ Finset.range (N + 1), a k * Real.cos (k * x))",
+  "solution": {
+    "problem_id": "mo-207547",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-207547.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T17:54:10.474496+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:14:47Z"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "oeis-a273021",
+  "title": "A273021: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with 2*x*y + y*z - z*w - w*x a square, where w is a positive integer an",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A273021",
+  "module": "OMAStatements.S_oeis_a273021",
+  "file": "statements/oeis-a273021.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a273021.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: (i) a(n) > 0 for all n > 0, and a(n) = 1 only for n = 1, 11, 31, 47, 55, 71, 105, 115, 119, 253, 383, 385, 4^k*m (k = 0,1,2,... and m = 2, 22, 23, 30, 330).",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ x y z w : ℕ, 0 < w ∧ x ≤ y ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n      IsSquare (2 * x * y + y * z - z * w - w * x : ℤ)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a273021.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, n ≤ 300 →\n    (0 < n → ∃ x y z w : ℕ, 0 < w ∧ x ≤ y ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n    IsSquare (2 * x * y + y * z - z * w - w * x : ℤ))"
+    },
+    {
+      "id": "oeis-a273021.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 300 < n →\n    (0 < n → ∃ x y z w : ℕ, 0 < w ∧ x ≤ y ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n    IsSquare (2 * x * y + y * z - z * w - w * x : ℤ))"
+    }
+  ],
+  "enriched_utc": "2026-12-03T18:15:01Z"
+}

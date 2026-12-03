@@ -1,0 +1,37 @@
+{
+  "id": "mo-254834",
+  "title": "Is this simple oscillatory integral operator uniformly bounded on $L^2$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/254834",
+  "module": "OMAStatements.S_mo_254834",
+  "file": "statements/mo-254834.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254834.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\phi(t,s)$ be a real-valued function smooth away from the diagonal, and equal to 0 on the diagonal. Assume that $0\\le \\phi(t,s)\\le |t-s|$ for $t,s\\in \\mathbb{R}$. Let\n$$T_\\lambda f(t)=\\int \\frac{\\sin(\\lambda\\phi(t,s))}{|t-s|}f(s)ds,\\ \\lambda\\gg1$$\nThen do we have the uniform bound $$||T_\\lambda||_{L^2[0,1]\\to L^2[0,1]}\\le C,$$\nwhere $C$ is a constant independent of $\\lambda$?\n\nFor example, if $\\phi(t,s)=|t-s|$, it is well known that the answer is YES, by the multiplier theorem. Indeed, $\\frac{\\sin(\\lambda(t-s))}{t-s}$ is essentially the Dirichlet kernel for the partial summation of one-dimensional Fourier series. But I don't know whether this simple generalization has been considered before. \n\nAny comments are welcome;) I will be grateful if you can point out some related references to me. Thanks!",
+  "lean": "theorem main :\n    ∀ φ : ℝ × ℝ → ℝ,\n      ContDiffOn ℝ (⊤ : ℕ∞) φ {p : ℝ × ℝ | p.1 ≠ p.2} →\n      (∀ t : ℝ, φ (t, t) = 0) →\n      (∀ t s : ℝ, 0 ≤ φ (t, s) ∧ φ (t, s) ≤ |t - s|) →\n      ∃ C : ℝ, ∃ Λ : ℝ, ∀ lam : ℝ, Λ ≤ lam →\n        ∀ f : ℝ → ℝ, Measurable f → IntegrableOn (fun s => (f s) ^ 2) (Set.Icc (0 : ℝ) 1) →\n          ∫ t in Set.Icc (0 : ℝ) 1,\n            (∫ s in Set.Icc (0 : ℝ) 1, (Real.sin (lam * φ (t, s)) / |t - s|) * f s) ^ 2 ≤\n            C ^ 2 * ∫ s in Set.Icc (0 : ℝ) 1, (f s) ^ 2",
+  "solution": {
+    "problem_id": "mo-254834",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-254834.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T17:55:40.267409+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:14:43Z"
+}

@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T18:05:18Z` (Cycle #25).
+Updated `2026-12-03T18:15:02Z` (Cycle #26).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -14,6 +14,8 @@ Updated `2026-12-03T18:05:18Z` (Cycle #25).
   - Open step: `oeis-a374613.R1.H1`
 - **`oeis-a217564`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `oeis-a217564.R1.H1`
+- **`oeis-a272084`** (1 open steps remaining; repos: openai-tape-int-mult-certificates)
+  - Open step: `oeis-a272084.R1.H2`
 - **`oeis-a088508`** (1 open steps remaining; repos: general)
   - Open step: `oeis-a088508.R1.H2`
 - **`mo-504646`** (2 open steps remaining; repos: spectral-graph-extremal-geometry, coding-discrete-information-geometry, convex-variational-ball-geometry, curve-isoperimetric-csf-geometry, hypercube-edge-c6-q4, magnetic-laplacian-frustration-geometry)
@@ -46,6 +48,9 @@ Updated `2026-12-03T18:05:18Z` (Cycle #25).
 - **`oeis-a287945`** (2 open steps remaining; repos: paper138-pinwheel-pspace-density-gate-lifting, respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `oeis-a287945.R1.H1`
   - Open step: `oeis-a287945.R1.H2`
+- **`oeis-a273021`** (2 open steps remaining; repos: nearly-optimal-integer-roots-certificates, positive-grassmannian-plucker-chasm)
+  - Open step: `oeis-a273021.R1.H1`
+  - Open step: `oeis-a273021.R1.H2`
 - **`Green3.green_3`** (2 open steps remaining; repos: det-matrix-product-verification-certificates, unitary-multiplicative-finite-free-info, envy-free-cake5-certificates, envy-free-five-agent-certificates, finite-free-heatflow-geometry, finite-free-otto-villani)
   - Open step: `Green3.green_3.R2.H1.R1.H3.R1.H2`
   - Open step: `Green3.green_3.R2.H1.R1.H3`
@@ -58,14 +63,14 @@ Updated `2026-12-03T18:05:18Z` (Cycle #25).
 - **`Green14.W_3_13`** (2 open steps remaining; repos: general)
   - Open step: `Green14.W_3_13.R1.H1.R1.H2.R1.H2`
   - Open step: `Green14.W_3_13.R1.H1.R2.H2`
-- **`Erdos813.erdos_813.variants.upper`** (3 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap, erdos-86-hypercube-c4)
-  - Open step: `Erdos813.erdos_813.variants.upper.R2.H2`
-  - Open step: `Erdos813.erdos_813.variants.upper.R1.H1`
-  - Open step: `Erdos813.erdos_813.variants.upper.R1.H2`
 - **`oeis-a345079`** (3 open steps remaining; repos: openai-strongly-polynomial-lp-certificates, polynomial-master-equations-certificates, complex-polynomial-szego-mahler-geometry, polynomial-decomposition-reconfig-certificates, polynomial-heat-collapse, nearly-optimal-integer-roots-certificates)
   - Open step: `oeis-a345079.R1.H1`
   - Open step: `oeis-a345079.R1.H2`
   - Open step: `oeis-a345079.R1.H3`
+- **`Erdos813.erdos_813.variants.upper`** (3 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap, erdos-86-hypercube-c4)
+  - Open step: `Erdos813.erdos_813.variants.upper.R2.H2`
+  - Open step: `Erdos813.erdos_813.variants.upper.R1.H1`
+  - Open step: `Erdos813.erdos_813.variants.upper.R1.H2`
 - **`oeis-a395909`** (3 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-170-sparse-rulers, hbar-perfect-edmonds-clifford, deterministic-dlp-optimal-collision-potentials-and-newton-filtering, nearly-optimal-integer-roots-certificates, optimal-cnot-hardness-certificates)
   - Open step: `oeis-a395909.R1.H1`
   - Open step: `oeis-a395909.R1.H2`
@@ -92,21 +97,10 @@ Updated `2026-12-03T18:05:18Z` (Cycle #25).
   - Open step: `oeis-a271778.R1.H2.R1.H2`
   - Open step: `oeis-a271778.R1.H1`
   - Open step: `oeis-a271778.R1.H2`
-- **`oeis-a003185`** (4 open steps remaining; repos: general)
-  - Open step: `oeis-a003185.R2.H2.R1.H1`
-  - Open step: `oeis-a003185.R2.H2.R1.H2`
-  - Open step: `oeis-a003185.R2.H1`
-  - Open step: `oeis-a003185.R1.H1`
-- **`mo-191889`** (5 open steps remaining; repos: openai-fft-logarithmic-exponent-certificates, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, unary-tracker-t-count-lower-bounds, ac0-not-in-bqac0-qpoly-certificates, nearly-optimal-integer-roots-certificates)
-  - Open step: `mo-191889.R1.H3.R1.H1`
-  - Open step: `mo-191889.R1.H3.R1.H2`
-  - Open step: `mo-191889.R1.H1.R1.H1`
-  - Open step: `mo-191889.R1.H2`
-  - Open step: `mo-191889.R1.H3`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `97` steps solved in last 24h (`3442` total solved steps)
+- **`Erdos1052.erdos_1052`**: `98` steps solved in last 24h (`3443` total solved steps)
 - **`Erdos101.erdos_101`**: `11` steps solved in last 24h (`1101` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `8` steps solved in last 24h (`323` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
@@ -120,6 +114,8 @@ Updated `2026-12-03T18:05:18Z` (Cycle #25).
 - **`oeis-a003185`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`Erdos940.erdos_940.variants.three_powerful`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`mo-191889`**: `2` steps solved in last 24h (`5` total solved steps)
+- **`oeis-a273021`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`oeis-a272084`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`arxiv-2107.05744`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`Erdos813.erdos_813.variants.upper`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`Erdos1206.erdos_1206.parts.ii`**: `1` steps solved in last 24h (`2` total solved steps)
@@ -134,5 +130,3 @@ Updated `2026-12-03T18:05:18Z` (Cycle #25).
 - **`oeis-a271714`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a271644`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`opg-unfriendly-partitions`**: `1` steps solved in last 24h (`2` total solved steps)
-- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `1` steps solved in last 24h (`30` total solved steps)
-- **`OeisA115257.conjecture`**: `1` steps solved in last 24h (`1` total solved steps)

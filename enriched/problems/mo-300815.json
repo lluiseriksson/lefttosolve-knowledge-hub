@@ -1,0 +1,36 @@
+{
+  "id": "mo-300815",
+  "title": "Relative interior of a normal cone at a face of a convex polytope?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/300815",
+  "module": "OMAStatements.S_mo_300815",
+  "file": "statements/mo-300815.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300815.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $A$ is a nonempty convex polytope in $\\mathbb{R}^n$. Suppose $F$ is a face of $A$. \n\nConsider the normal cone of $A$ at $F$:\n\n $C_A(F)=\\{v\\in\\mathbb{R}^n:v\\cdot x\\geq v\\cdot y\\ \\forall\\ x\\in F,y\\in A\\}$. \n\nIs it true that $ri(C_A(F))=\\{v\\in\\mathbb{R}^n:F=\\arg\\max_{x\\in A}v\\cdot x\\}$? where $ri$ denotes the relative interior.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (V : Finset (EuclideanSpace ℝ (Fin n))), V.Nonempty →\n    ∀ (F : Set (EuclideanSpace ℝ (Fin n))), F.Nonempty →\n      Convex ℝ F → IsExtreme ℝ (convexHull ℝ (V : Set (EuclideanSpace ℝ (Fin n)))) F →\n      let A : Set (EuclideanSpace ℝ (Fin n)) := convexHull ℝ (V : Set (EuclideanSpace ℝ (Fin n)))\n      let C : Set (EuclideanSpace ℝ (Fin n)) := {v | ∀ x ∈ F, ∀ y ∈ A, inner ℝ v y ≤ inner ℝ v x}\n      intrinsicInterior ℝ C = {v | F = {x ∈ A | ∀ y ∈ A, inner ℝ v y ≤ inner ℝ v x}}",
+  "solution": {
+    "problem_id": "mo-300815",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-300815.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T17:56:50.594579+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:14:51Z"
+}

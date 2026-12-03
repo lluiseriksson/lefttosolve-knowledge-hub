@@ -1,0 +1,37 @@
+{
+  "id": "mo-237783",
+  "title": "For $P$ $\\mathbb{Z}G$-projective, $\\mathbb{Q}\\otimes P$ is $\\mathbb{Q}G$-free",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/237783",
+  "module": "OMAStatements.S_mo_237783",
+  "file": "statements/mo-237783.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-237783.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking for a proof of a theorem of Swan [1, Theorem 3]: \n\n If $G$ is a finite group and $P$ a finitely generated projective $\\mathbb{Z}G$-module, then $\\mathbb{Q}\\otimes_\\mathbb{Z}P$ is a free $\\mathbb{Q}G$-module.\n\nThe cited paper merely says: This can be proved by computing the character of $G$ on $\\mathbb{Q}\\otimes_\\mathbb{Z}P$. \n\nUnfortunately, I don't see how this hint shows freeness. \n\n(1) Swan, Richard G. Projective modules over finite groups. Bull. Amer. Math. Soc. 65 (1959), no. 6, 365--367",
+  "lean": "theorem main :\n    ∀ (G : Type*) [Group G] [Fintype G] (P : Type*) [AddCommGroup P]\n      [Module (MonoidAlgebra ℤ G) P] [Module.Finite (MonoidAlgebra ℤ G) P]\n      [Module.Projective (MonoidAlgebra ℤ G) P],\n      Module.Free (MonoidAlgebra ℚ G) (rationalRep G P).asModule",
+  "solution": {
+    "problem_id": "mo-237783",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-237783.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T17:55:12.449508+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:14:58Z"
+}

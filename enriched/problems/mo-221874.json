@@ -1,0 +1,36 @@
+{
+  "id": "mo-221874",
+  "title": "Local zetafunction of T-group and Lie-ring coincide",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/221874",
+  "module": "OMAStatements.S_mo_221874",
+  "file": "statements/mo-221874.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-221874.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Grunewald, Segal and Smith define in \"Subgroups of finite index in nilpotent groups\" a zetafunction associated to a finitely generated, torsion-free nilpotent group G by counting normal subgroups corresponding to their index: $$\\zeta^\\triangleleft_G(s)=\\sum_{n} a_nn^{-s},$$\nwhere $a_n=\\{H\\leq G: |G:H]=n\\}$.\nThis zetafunction decomposes as an Euler product by counting normal subgroups of p-powered index.\n\nFor such a group of nilpotency class 2 they define a Lie-ring by $L=G/Z(G)\\oplus Z(G)$ with $Z(G)$ the center of $G$. Then they remark that it is easy to see that for every prime $p$ the number of normal subgroups of $G$ of index $p^k$ and of ideals of $L$ of index $p^k$ coincide.\nChristopher Voll states a similar result in \"Zeta functions of groups and enumeration in Bruhat-Tits buildings\" by considering $\\mathfrak{L}=G/G'\\oplus G'$ with $G'$ the commutator subgroup.\n\nCan someone give me an idea how to prove one of these results?",
+  "lean": "theorem main :\n    ∀ {G : Type*} [Group G] [Group.FG G] [IsMulTorsionFree G]\n      [Group.IsNilpotent G] (hclass : Group.nilpotencyClass G ≤ 2)\n      (p : ℕ), p.Prime → ∀ (k : ℕ),\n      Nonempty\n        ({ N : Subgroup G // N.Normal ∧ N.index = p ^ k } ≃\n          { I : LieIdeal ℤ (AssocLieRing G hclass) //\n            I.toSubmodule.toAddSubgroup.index = p ^ k })",
+  "solution": {
+    "problem_id": "mo-221874",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-221874.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T17:54:20.502186+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:14:40Z"
+}

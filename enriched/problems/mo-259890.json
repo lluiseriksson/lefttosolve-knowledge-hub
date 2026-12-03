@@ -1,0 +1,36 @@
+{
+  "id": "mo-259890",
+  "title": "Does the tensor algebra $T(V)$ of $V$ isomorphic to the symmetric algebra of the free Lie algebra over $V$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/259890",
+  "module": "OMAStatements.S_mo_259890",
+  "file": "statements/mo-259890.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259890.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a finite dimensional vector space. Let $T(V)$ be the tensor algebra over $V$. \n\nDo we have $T(V) \\cong S(Lie(V))$ as a graded vector space? Here $S(Lie(V))$ is the symmetric algebra of the free Lie algebra over $V$. \n\nThank you very much.",
+  "lean": "theorem main :\n    ∀ {k V : Type*} [Field k] [AddCommGroup V] [Module k V] [FiniteDimensional k V],\n      DirectSum.IsInternal (symmPiece k V) ∧\n        ∀ n : ℕ, Nonempty\n          (↥((LinearMap.range (TensorAlgebra.ι k : V →ₗ[k] TensorAlgebra k V)) ^ n) ≃ₗ[k]\n            symmPiece k V n)",
+  "solution": {
+    "problem_id": "mo-259890",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-259890.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T17:55:42.570283+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:14:36Z"
+}

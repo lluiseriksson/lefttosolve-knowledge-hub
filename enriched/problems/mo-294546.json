@@ -1,0 +1,37 @@
+{
+  "id": "mo-294546",
+  "title": "Generalizing the Fourier isomorphism between Sobolev spaces and weighted $L^2$ spaces to (locally) compact groups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/294546",
+  "module": "OMAStatements.S_mo_294546",
+  "file": "statements/mo-294546.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-294546.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivating examples:\n\n• Let $V$ be a real vector space with Haar measure $dv$. The fourier transform induces the following topological isomorphism: $$H^s(V,dv) \\cong L^2(V^*,(1+|v^*|^2)^sdv^*)$$ \nThe LHS being the $W^{s,2}$-type Sobolev space and the RHS a weighted $L^2$ space on the dual.\n\n• Consider $S^1$ a circle with haar measure $d\\theta$. Fourier transform Induces a topological isomorphism: $$H^s(S^1,d\\theta) \\cong l^2(\\mathbb{Z},(1+|n|^2)^s dn)$$ Here the LHS is again the sobolev space and on the RHS $dn$ is the counting measure on $\\mathbb{Z}$ (This example can be generalized to any finite dimensional torus by suitably modifying both sides).\n\nNotice we get the usual Fourier transform isomorphism by putting $s=0$.\n\n Question: Is there a generalization of the above to non-abelian Fourier transforms on (locally?) compact lie groups? (assuming of course the existence of a Plancherel measure).\n\nElaboration:\n\nSuppose $G$ is a compact (connected) lie group (for simplicity), let $dg$ denote the Haar measure and $d\\mu$ the Plancherel measure on $\\hat{G}$. Does there exist a function $q: \\hat{G} \\to \\mathbb{R}$ (a weight, hopefully $q$ will be just the eigenvalue of the Caisimir) …",
+  "lean": "theorem main :\n    -- 1. Classical circle baseline: derivative multiplier, Parseval, and exact Sobolev equivalence\n    ((∀ (S : Finset ℤ) (c : ℤ → ℂ) (k : ℕ) (n : ℤ),\n        (∫ θ in (0 : ℝ)..1,\n            iteratedDeriv k (trigPoly S c) θ * Complex.exp (-(2 * Real.pi * Complex.I * n * θ))) =\n          (2 * Real.pi * Complex.I * n) ^ k * (if n ∈ S then c n else 0)) ∧\n      (∀ (S : Finset ℤ) (c : ℤ → ℂ) (k : ℕ),\n        (∫ θ in (0 : ℝ)..1, ‖iteratedDeriv k (trigPoly S c) θ‖ ^ 2) =\n          ∑ n ∈ S, (2 * Real.pi * n) ^ (2 * k) * ‖c n‖ ^ 2) ∧\n      (∀ (m : ℕ) (S : Finset ℤ) (c : ℤ → ℂ),\n        circleSobolevNormSq m S c ≤ ∑ n ∈ S, (1 + (2 * Real.pi * n) ^ 2) ^ m * ‖c n‖ ^ 2 ∧\n        ∑ n ∈ S, (1 + (2 * Real.pi * n) ^ 2) ^ m * ‖c n‖ ^ 2 ≤\n          (2 : ℝ) ^ m * circleSobolevNormSq m S c ∧\n        ∑ n ∈ S, (1 + (n : ℝ) ^ 2) ^ m * ‖c n‖ ^ 2 ≤\n          (2 : ℝ) ^ m * circleSobolevNormSq m S c ∧\n        circleSobolevNormSq m S c ≤\n          (2 * Real.pi) ^ (2 * m) * ∑ n ∈ S, (1 + (n : ℝ) ^ 2) ^ m * ‖c n‖ ^ 2)) ∧\n    -- 2. Non-abelian finite-group Schur multiplier theorem & explicit S₃ Peter–Weyl Sobolev isomorphism\n    ((∀ (G : Type) [Group G] [Fintype G] (d : ℕ)\n        (k : G → ℂ) (ρ : G →* Matrix (Fin d) (Fin d) ℂ),\n        IsCentralKernel k → IsHermitianKernel k → IsUnitaryRep ρ → IsSchurIrrep ρ →\n        ∃ lam : ℝ,\n          groupFourier ρ k = (lam : ℂ) • (1 : Matrix (Fin d) (Fin d) ℂ) ∧\n          ∀ (f : G → ℂ) (m : ℕ),\n            groupFourier ρ ((fun u => u + haarConv k u)^[m] f) =\n              (((1 + lam) ^ m : ℝ) : ℂ) • groupFourier ρ f) ∧\n      (∃ (ρ₀ : Equiv.Perm (Fin 3) →* Matrix (Fin 1) (Fin 1) ℂ)\n         (ρ₁ : Equiv.Perm (Fin 3) →* Matrix (Fin 1) (Fin 1) ℂ)\n         (ρ₂ : Equiv.Perm (Fin 3) →* Matrix (Fin 2) (Fin 2) ℂ),\n        IsUnitaryRep ρ₀ ∧ IsSchurIrrep ρ₀ ∧\n        IsUnitaryRep ρ₁ ∧ IsSchurIrrep ρ₁ ∧\n        IsUnitaryRep ρ₂ ∧ IsSchurIrrep ρ₂ ∧\n        (∀ (f : Equiv.Perm (Fin 3) → ℂ) (g : Equiv.Perm (Fin 3)),\n          f g = (groupFourier ρ₀ f * (ρ₀ g)ᴴ).trace +\n                (groupFourier ρ₁ f * (ρ₁ g)ᴴ).trace +\n                2 * (groupFourier ρ₂ f * (ρ₂ g)ᴴ).trace) ∧\n        (∀ f : Equiv.Perm (Fin 3) → ℂ,\n          (1 / 6 : ℝ) * ∑ g : Equiv.Perm (Fin 3), ‖f g‖ ^ 2 =\n            hsNormSq (groupFourier ρ₀ f) +\n            hsNormSq (groupFourier ρ₁ f) +\n            2 * hsNormSq (groupFourier ρ₂ f)) ∧\n        (∀ (m : ℕ) (f : Equiv.Perm (Fin 3) → ℂ),\n          (1 / 6 : ℝ) * ∑ g : Equiv.Perm (Fin 3), ‖((fun u => u + s3Laplacian u)^[m] f) g‖ ^ 2 =\n            (1 + 0 : ℝ) ^ (2 * m) * hsNormSq (groupFourier ρ₀ f) +\n            (1 + 6 : ℝ) ^ (2 * m) * hsNormSq (groupFourier ρ₁ f) +\n            2 * (1 + 3 : ℝ) ^ (2 * m) * hsNormSq (groupFourier ρ₂ f)))) ∧\n    -- 3. Exact su(2) Hermitian generators, commutation relations, and Casimir eigenvalue n(n+2)/4\n    (∀ n : ℕ,\n      (su2Jx n)ᴴ = su2Jx n ∧ (su2Jy n)ᴴ = su2Jy n ∧ (su2Jz n)ᴴ = su2Jz n ∧\n      su2Jx n * su2Jy n - su2Jy n * su2Jx n = Complex.I • su2Jz n ∧\n      su2Jy n * su2Jz n - su2J",
+  "solution": {
+    "problem_id": "mo-294546",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-294546.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-03T17:56:17.552663+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:14:39Z"
+}

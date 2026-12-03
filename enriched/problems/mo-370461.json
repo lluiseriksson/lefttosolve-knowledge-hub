@@ -1,0 +1,37 @@
+{
+  "id": "mo-370461",
+  "title": "Is Sobolev limit of bijective maps surjective?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/370461",
+  "module": "OMAStatements.S_mo_370461",
+  "file": "statements/mo-370461.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-370461.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a cross-post.\n\nLet $\\Omega_1,\\Omega_2 \\subseteq \\mathbb R^2$ be open, connected, bounded, with non-empty $C^1$ boundaries. Let $f_n:\\bar\\Omega_1 \\to \\bar\\Omega_2$ be $C^1$ be bijective maps with $\\det(df_n)>0$, and suppose that $f_n$ converges to a $C^1$ function $f: \\bar\\Omega_1 \\to \\bar\\Omega_2$ strongly in $W^{1,2}$.\n\nQuestion: Must $f$ be surjective?\n\nNote that $f$ is surjective if and only if $|f^{-1}(y)| \\le 1$ a.e. on $\\Omega_2$:\n\nBy the area formula\n$$\n \\int_{\\Omega_1} \\det df_n = \\int_{\\Omega_2} |f_n^{-1}(y)|=\\text{Vol}(\\Omega_2),\n$$\nso\n$$\n\\int_{\\Omega_2} |f^{-1}(y)|= \\int_{\\Omega_1} \\det df =\\lim_{n \\to \\infty} \\int_{\\Omega_1} \\det df_n=\\text{Vol}(\\Omega_2).\n$$\nThis implies the claim.",
+  "lean": "theorem main :\n    ∀ (Ω₁ Ω₂ : Set (EuclideanSpace ℝ (Fin 2))),\n      IsOpen Ω₁ → IsOpen Ω₂ →\n      IsConnected Ω₁ → IsConnected Ω₂ →\n      Bornology.IsBounded Ω₁ → Bornology.IsBounded Ω₂ →\n      (frontier Ω₁).Nonempty → (frontier Ω₂).Nonempty →\n      HasC1Boundary Ω₁ → HasC1Boundary Ω₂ →\n      ∀ (f_n : ℕ → EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2))\n        (f : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)),\n        (∀ n, ∀ x ∈ closure Ω₁, ContDiffAt ℝ 1 (f_n n) x) →\n        (∀ n, BijOn (f_n n) (closure Ω₁) (closure Ω₂)) →\n        (∀ n, ∀ x ∈ Ω₁, 0 < (fderiv ℝ (f_n n) x).det) →\n        (∀ x ∈ closure Ω₁, ContDiffAt ℝ 1 f x) →\n        MapsTo f (closure Ω₁) (closure Ω₂) →\n        Tendsto (fun n => ∫ x in Ω₁, ‖f_n n x - f x‖ ^ 2) atTop (𝓝 0) →\n        Tendsto (fun n => ∫ x in Ω₁, ‖fderiv ℝ (f_n n) x - fderiv ℝ f x‖ ^ 2) atTop (𝓝 0) →\n        SurjOn f (closure Ω₁) (closure Ω₂)",
+  "solution": {
+    "problem_id": "mo-370461",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-370461.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T18:00:08.56849+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:14:54Z"
+}

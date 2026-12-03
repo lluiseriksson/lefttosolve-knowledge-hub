@@ -1,0 +1,36 @@
+{
+  "id": "mo-283824",
+  "title": "Concentration of norm of projection onto a subspace",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/283824",
+  "module": "OMAStatements.S_mo_283824",
+  "file": "statements/mo-283824.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283824.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $x$ be a random vector uniformly distributed on the unit sphere $\\mathbb{S}^{n-1}$. Let $V$ be a linear subspace of dimension $k$ and let $P_V(x)$ be the orthogonal projection of $x$ onto $V$.\nI have seen quoted in the literature that \n\\begin{align}\n\\mathbb{P}[|\\left\\| P_V(x)\\right\\|_2 - \\sqrt{k/n} | \\le \\epsilon] \\ge 1 -2\\exp(-n\\epsilon^2/2). \\, \\, \\, \\, \\, \\, \\, (1)\n\\end{align} However, i can still not find a concrete proof. What i do understand is that for a $1$-Lipschitz function $f:\\mathbb{S}^{n-1} \\rightarrow \\mathbb{R}$ such as $x \\mapsto |\\left\\| P_V(x)\\right\\|_2$, we have that \n\\begin{align}\n\\mathbb{P}[|f - M_f | \\le \\epsilon] \\ge 1 -2\\exp(-n\\epsilon^2/2), \\, \\, \\, \\, \\, \\, \\, (2)\n\\end{align} where $M_f$ is the median of $f$. (2) mostly follows from the isoperimetric inequality on the sphere. The issue though with (1) is that $\\sqrt{k/n}$ does not seem to be the median of $x \\mapsto |\\left\\| P_V(x)\\right\\|_2$. Is anyone able to provide a clean argument for (1) or a self-contained reference in the literature? Many thanks.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (_hn : 0 < n) (V : Submodule ℝ (EuclideanSpace ℝ (Fin n)))\n      (ε : ℝ) (_hε : 0 ≤ ε),\n      1 - 2 * Real.exp (- (n : ℝ) * ε ^ 2 / 2) ≤\n        (sphereUniformMeasure n).real\n          {x : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 |\n            |‖V.orthogonalProjectionOnto x.1‖ -\n              √((Module.finrank ℝ V : ℝ) / n)| ≤ ε}",
+  "solution": {
+    "problem_id": "mo-283824",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-283824.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T17:56:00.433345+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:14:58Z"
+}

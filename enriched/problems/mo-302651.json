@@ -1,0 +1,36 @@
+{
+  "id": "mo-302651",
+  "title": "Analytic families of compact self-adjoint operators: eigenvalue extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/302651",
+  "module": "OMAStatements.S_mo_302651",
+  "file": "statements/mo-302651.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302651.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $A(t), t \\in \\mathbb{R}$, is an analytic family of compact self-adjoint operators on a Hilbert space. The Kato-Rellich theorem says that every non-zero eigenvalue of $A(t)$ splits into one or more analytic eigenvalue functions $\\lambda(t)$. These eigenvalue functions can be extended analytically as long as $\\lambda(t) \\ne 0$. Kato cautions in his book Perturbation Theory of Linear Operators that it might not be possible to continue the eigenvalue function analytically after $\\lambda(t) = 0$, but he does not include an example. Are there simple examples where the eigenvalues cannot be extended analytically after reaching 0?",
+  "lean": "theorem main :\n    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)\n      (A : ℝ → (H →L[ℂ] H)) (δ : ℝ) (lam : ℝ → ℝ),\n      0 < δ ∧\n      (∀ t : ℝ, AnalyticAt ℝ A t) ∧\n      (∀ t : ℝ, IsCompactOperator (A t)) ∧\n      (∀ t : ℝ, IsSelfAdjoint (A t)) ∧\n      AnalyticOnNhd ℝ lam (Set.Ioo 0 δ) ∧\n      (∀ t ∈ Set.Ioo 0 δ, lam t ≠ 0 ∧ ∃ v : H, v ≠ 0 ∧ A t v = (lam t : ℂ) • v) ∧\n      Tendsto lam (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) ∧\n      (∀ (ε : ℝ), 0 < ε → ∀ (mu : ℝ → ℝ),\n        AnalyticOnNhd ℝ mu (Set.Ioo (-ε) ε) →\n        (∀ t ∈ Set.Ioo 0 (min δ ε), mu t = lam t) →\n        ∃ t ∈ Set.Ioo (-ε) ε, ¬ ∃ v : H, v ≠ 0 ∧ A t v = (mu t : ℂ) • v)",
+  "solution": {
+    "problem_id": "mo-302651",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-302651.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T17:57:15.779065+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:14:42Z"
+}

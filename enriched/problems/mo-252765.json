@@ -1,0 +1,36 @@
+{
+  "id": "mo-252765",
+  "title": "Completely positive maps with commuting ranges can be extended to maximal tensor product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/252765",
+  "module": "OMAStatements.S_mo_252765",
+  "file": "statements/mo-252765.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-252765.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to do the following exercise from Brown and Ozawa's book.\n\n Exercise $3.5.1.$ Let $\\varphi: A \\to B(H)$ and $\\psi: B \\to B(H)$ be\n c.p. maps with commuting ranges. Show that there exists a c.p. map\n $\\varphi \\times_{max} \\psi: A \\otimes_{max} B \\to B(H)$ such that\n $\\varphi \\times_{max} \\psi(a\\otimes b)=\\varphi(a)\\psi(b)$ for all\n $a\\in A$ and $b\\in B$.\n\nMaybe it worth mention that I didn't read the chapters regarding c.p. maps and I know just Stinespring Theorem and the definition of c.p. maps. \n\nSo, I'm afraid this is the reason that no solution coming to my mind.\n\nHowever, I hope that I just need to use continuity of tensor products, Stinespring Theorem + \"lifting of commutant\", and universality of the maximal tensor product.\n\nHowever, I don't know how to collect the above to solution.\n\nI prefer a hint than a full-solution,\nThank you!",
+  "lean": "theorem main :\n    ∀ (A B C H : Type)\n      [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]\n      [CStarAlgebra B] [PartialOrder B] [StarOrderedRing B]\n      [CStarAlgebra C] [PartialOrder C] [StarOrderedRing C]\n      [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      (ιA : A →⋆ₐ[ℂ] C) (ιB : B →⋆ₐ[ℂ] C),\n      IsMaxTensorProduct A B C ιA ιB →\n      ∀ (φ : A →CP (H →L[ℂ] H)) (ψ : B →CP (H →L[ℂ] H)),\n        (∀ a b, φ a * ψ b = ψ b * φ a) →\n        ∃ Φ : C →CP (H →L[ℂ] H), ∀ a b, Φ (ιA a * ιB b) = φ a * ψ b",
+  "solution": {
+    "problem_id": "mo-252765",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-252765.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T17:55:17.742973+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:14:41Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-330798",
+  "title": "source of argument about relative primeness of simple closed curves on tori",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/330798",
+  "module": "OMAStatements.S_mo_330798",
+  "file": "statements/mo-330798.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330798.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have know this argument for decades. I have no idea of its source. If anyone knows (not guesses) its origin, then I would be very appreciative. My guesses are among Ralph Fox, JHC Whitehead, RH Bing, GT Whyburn, RL Moore. But a reference as well as a name would be the best outcome. Even a reference to a textbook with the argument (no guesses please, I can do that myself) would be good.\n\nHere is the argument.\n\nLet K be a continuum (compact connected set) in the plane. Let K+r\nrepresent the hirozontal translate of K by r units parallel to the\nx-axis.\n\nTo prove: if r>0, s>0, t=r+s, then if K and K+r are disjoint and\nif k and K+s are disjoint, then K and K+t are disjoint.\n\nProof:\n\nConsider A=K, B=K+r, C=K+t=K+r+s. Assume A and B are disjoint, and B\nand C are disjoint. This matches the hypothesis. We must show that A\nand C are disjoint.\n\nLet M be a point of greatest height in B and let m be a point of least\nheight in B. Let d be 1/3 of the smaller of the two distances d(A,B)\nand d(B,C). The N_d(B) neighborhood of all points no more than d from B\nis open and connected. It is also disjoint from N_d(A) and N_d(C).\nThere is a polygonal embedded path P from M to m in N_d(B) that never …",
+  "lean": "theorem main :\n    ∀ (K : Set (ℝ × ℝ)) (r s : ℝ),\n      IsCompact K → IsConnected K → 0 < r → 0 < s →\n      Disjoint K ((fun p : ℝ × ℝ => (p.1 + r, p.2)) '' K) →\n      Disjoint K ((fun p : ℝ × ℝ => (p.1 + s, p.2)) '' K) →\n      Disjoint K ((fun p : ℝ × ℝ => (p.1 + (r + s), p.2)) '' K)",
+  "solution": {
+    "problem_id": "mo-330798",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-330798.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T17:58:13.373532+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:14:50Z"
+}

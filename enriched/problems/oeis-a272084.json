@@ -1,0 +1,43 @@
+{
+  "id": "oeis-a272084",
+  "title": "A272084: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with 4*x^2 + 5*y^2 + 20*z*w a square, where x,y,z,w are nonnegative int",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A272084",
+  "module": "OMAStatements.S_oeis_a272084",
+  "file": "statements/oeis-a272084.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a272084.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: (i) a(n) > 0 for all n > 0, and a(n) = 1 only for n = 2^k*q (k = 0,1,2,... and q = 1, 3, 7), 4^k*m (k = 0,1,2,... and m = 21, 30, 38, 62, 70, 77, 142, 217, 237, 302, 382, 406, 453, 670).",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ x y z w : ℕ, z < w ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n      IsSquare (4 * x ^ 2 + 5 * y ^ 2 + 20 * z * w)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a272084.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, n ≤ 300 →\n    (0 < n → ∃ x y z w : ℕ, z < w ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n    IsSquare (4 * x ^ 2 + 5 * y ^ 2 + 20 * z * w))"
+    },
+    {
+      "id": "oeis-a272084.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 300 < n →\n    (0 < n → ∃ x y z w : ℕ, z < w ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n    IsSquare (4 * x ^ 2 + 5 * y ^ 2 + 20 * z * w))"
+    }
+  ],
+  "enriched_utc": "2026-12-03T18:15:01Z"
+}
