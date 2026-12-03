@@ -1,0 +1,36 @@
+{
+  "id": "mo-485612",
+  "title": "Representation theory applied to abstract harmonic analysis",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/485612",
+  "module": "OMAStatements.S_mo_485612",
+  "file": "statements/mo-485612.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-485612.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a compact group and $(\\pi_1,H_1),(\\pi_2,H_2)$ to unitary and irreducible representation which are not unitarily equivalent.\nMy question is the following: Is there some way two guarantee the existence of some $g \\in G$ such that the spectrum of $\\pi_1(g)$ and $\\pi_2(g)$ are disjoint?\n\nThanks in advance to the community",
+  "lean": "theorem main :\n    ∀ (G H₁ H₂ : Type)\n      [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G]\n      [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁] [CompleteSpace H₁]\n      [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]\n      (π₁ : UnitaryRep G H₁) (π₂ : UnitaryRep G H₂),\n      IsIrreducible π₁ →\n      IsIrreducible π₂ →\n      ¬ UnitarilyEquiv π₁ π₂ →\n      ∃ g : G, Disjoint (spectrum ℂ (π₁.op g)) (spectrum ℂ (π₂.op g))",
+  "solution": {
+    "problem_id": "mo-485612",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111874",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T22:37:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:14:45Z"
+}

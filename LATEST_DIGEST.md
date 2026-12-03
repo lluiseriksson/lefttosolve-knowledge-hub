@@ -1,16 +1,21 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #48
+# Left-to-Solve Live Knowledge Digest — Cycle #49
 
-- **Updated (UTC):** `2026-12-03T22:04:52Z`
+- **Updated (UTC):** `2026-12-03T22:14:59Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,702` problems (`290` live agents on `284` problems)
-- **Total Lean-Verified Solved Proofs:** `33,330` (new this cycle: **`+0`**)
-- **By Outcome:** `open=2,691` | `pending=7,310` | `known=7,588` | `step=13,804` | `misstated=1,855` | `warmup=82`
+- **Catalog Total:** `62,702` problems (`288` live agents on `282` problems)
+- **Total Lean-Verified Solved Proofs:** `33,335` (new this cycle: **`+5`**)
+- **By Outcome:** `open=2,691` | `pending=7,315` | `known=7,588` | `step=13,804` | `misstated=1,855` | `warmup=82`
 - **Cross-Referenced Against:** `403` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-03T22:07:25` | [`mo-47120`](https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-47120.lean) | `pending` | `disproof` | algebra_complexity_coding_info | `npt-bound-entanglement-sharp-dimension-family`, `det-matrix-product-verification-certificates`, `boolean-fourier-arrow-geometry` | Sentences Preserved by Direct Products (including the Empty Product) |
+| `2026-12-03T22:04:14` | [`mo-419021`](https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-419021.lean) | `pending` | `disproof` | general | `ternary-cap-set-growth-certificates`, `differential-spectral-isoperimetric-geometry`, `frame-erasure-grassmannian-geometry` | The boundary of the transversal pre-image of a submanifold with boundary |
+| `2026-12-03T22:04:10` | [`mo-416015`](https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-416015.lean) | `pending` | `proof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ`, `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus` | Is the cone of positive elements in $L^1(G)$ norm closed? |
+| `2026-12-03T22:02:30` | [`mo-395569`](https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-395569.lean) | `pending` | `proof` | spectral_matrix_operator_pde | `harmonic-uncertainty-frame-geometry`, `openai-omega-nine-fourths-lower-bound-certificates`, `harmonic-uncertainty-legendre-toeplitz` | Compact Sobolev embedding with boundary conditions |
+| `2026-12-03T22:01:24` | [`mo-376176`](https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-376176.lean) | `pending` | `proof` | general | `harmonic-uncertainty-frame-geometry`, `analytic-multiplicative-sieve-diophantine-geometry`, `analytic-slice-partition-rank-separations-finite-fields` | Tauberian theorem converse (Wiener-Ikehara) |
 | `2026-12-03T21:48:13` | [`mo-223492`](https://github.com/lefttosolve2/open-math-agents/pull/144157) | `pending` | `proof` | general | `harmonic-uncertainty-frame-geometry`, `free-prob-sparse-hamiltonian-certificates`, `non-tracial-kms-ancilla-collapse-ricci` | Non-existence for a sort of probability measures |
 | `2026-12-03T21:48:05` | [`mo-99407`](https://github.com/lefttosolve2/open-math-agents/pull/143813) | `pending` | `proof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `aqft-split-inclusion-series`, `respaldo-aqft-split-inclusion-series`, `openai-strongly-polynomial-lp-certificates` | Is the absolute Galois group of the field of Laurent series in positive cha |
 | `2026-12-03T21:44:31` | [`TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H3`](https://github.com/lefttosolve2/open-math-agents/pull/144069) | `step` | `proof` | erdos_combinatorics_graphs | `ternary-cap-set-growth-certificates` | Step H3 of TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2 |
@@ -51,11 +56,6 @@
 | `2026-12-03T20:27:48` | [`mo-90624`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-90624.lean) | `pending` | `proof` | algebra_complexity_coding_info | `extension-complexity-nonadditivity-certificates`, `extension-complexity-cartesian-certificates`, `matrix-logdet-means-resolvent-perron` | Ring properties which can be checked on sufficiently many Ore localizations |
 | `2026-12-03T20:27:05` | [`mo-90160`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-90160.lean) | `pending` | `proof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `polynomial-master-equations-certificates`, `choi-tensor-power-positivity-and-indecomposability`, `complex-polynomial-szego-mahler-geometry` | root system generalizations of Sekiguchi-Debiard (aka Laplace-Beltrami) ope |
 | `2026-12-03T20:27:00` | [`mo-89101`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-89101.lean) | `pending` | `proof` | algebra_complexity_coding_info | `unitary-multiplicative-finite-free-info`, `ac0-not-in-bqac0-qpoly-certificates`, `envy-free-cake5-certificates` | Noncommutative analog of Koszul complex |
-| `2026-12-03T20:26:55` | [`mo-86665`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-86665.lean) | `pending` | `proof` | algebra_complexity_coding_info | `grh-lean-linear-window-sharp-bounds`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `erdos-1033-triangle-degree-sum` | Can cofibrant replacements of k-linear categories in dg-cat be found k-line |
-| `2026-12-03T20:26:26` | [`mo-81729`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-81729.lean) | `pending` | `proof` | analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `extensive-form-nfce-sharp-gap-and-hardness` | Mersenne quasi-primes |
-| `2026-12-03T20:25:56` | [`mo-77875`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-77875.lean) | `pending` | `proof` | yang_mills_lattice_qft, algebra_complexity_coding_info | `extensive-form-nfce-sharp-gap-and-hardness`, `deterministic-dlp-optimal-collision-potentials-and-newton-filtering`, `optimal-cnot-hardness-certificates` | Best Poincare constants on the surface of a ball |
-| `2026-12-03T20:25:52` | [`mo-74195`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-74195.lean) | `pending` | `proof` | algebra_complexity_coding_info | `coding-theory-delsarte-ml-geometry`, `boolean-fourier-arrow-geometry`, `coding-discrete-information-geometry` | Morphism lifting to the closure |
-| `2026-12-03T20:25:10` | [`mo-73858`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-73858.lean) | `pending` | `disproof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `dynamical-contraction-symplectic-geometry`, `symplectic-shadow-energy-geometry`, `differential-spectral-isoperimetric-geometry` | Is tensor product flat with respect to the Hitchin connection? |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
@@ -68,13 +68,13 @@
 | `Erdos142.erdos_142.variants.lower` | 5 | 936 | `2026-12-03T19:39:17` | `R2.H1.R1.H2.R2.H1.R3.H1.R3.H2.R1.H1.R1.H2.R2.H1`, `R1.H2.R3.H1.R2.H1.R3.H2.R2.H1.R3.H1`, `R1.H2.R3.H1.R2.H1.R3.H2.R2.H1.R3.H3` |
 | `RiemannHypothesis.lagarias_criterion` | 5 | 11 | `2026-12-03T04:31:03` | `R1.H2.R1.H1.R1.H1.R1.H1.R1.H2`, `R1.H2.R1.H1.R1.H1.R1.H1`, `R1.H2.R1.H1.R1.H1` |
 | `Green14.W_3_13` | 3 | 47 | `2026-12-03T04:17:41` | `R1.H1.R1.H2.R1.H3`, `R1.H1.R1.H2.R1.H4`, `R1.H1.R1.H2.R1.H1` |
-| `Erdos89.erdos_89.variants.n_dvd_log_n` | 3 | 4 | `2026-12-03T02:37:40` | `R1.H1`, `R1.H1.R1.H2`, `R1.H1.R1.H1` |
+| `Erdos89.erdos_89.variants.n_dvd_log_n` | 3 | 4 | `2026-12-03T02:37:40` | `R1.H1.R1.H2`, `R1.H1`, `R1.H1.R1.H1` |
 | `TuzaConjecture.tuza_conjecture` | 2 | 6 | `2026-12-03T21:44:31` | `R1.H2.R1.H2.R1.H2.R1.H3`, `R1.H2.R1.H2.R1.H2.R1.H1`, `R2.H1` |
 | `WeierstrassCurve.Affine.Rat.weakBSD` | 2 | 102 | `2026-12-03T17:37:40` | `R3.H2.R2.H2.R1.H2.R1.H4`, `R3.H2.R2.H2.R1.H2.R1.H1`, `R1.H2.R2.H2` |
 | `Erdos396.erdos_396` | 2 | 900 | `2026-12-03T12:54:23` | `R3.H2.R3.H2.R3.H3.R1.H2.R2.H2.R1.H2.R2.H1`, `R2.H2.R2.H2.R2.H2.R1.H2.R2.H2.R2.H2.R1.H1`, `R2.H2.R2.H2.R3.H3.R2.H3.R2.H2` |
-| `Erdos5.erdos_5.variants.goldston_pintz_yildirim` | 2 | 8 | `2026-12-03T09:03:13` | `R1.H2.R1.H1`, `R1.H3.R1.H1`, `R2.H1.R1.H3` |
+| `Erdos5.erdos_5.variants.goldston_pintz_yildirim` | 2 | 8 | `2026-12-03T09:03:13` | `R1.H2.R1.H1`, `R1.H3.R1.H1`, `R2.H1` |
 | `oeis-a003185` | 2 | 5 | `2026-12-03T02:07:11` | `R2.H4`, `R2.H2`, `R2.H3` |
-| `Erdos940.erdos_940.variants.three_powerful` | 2 | 5 | `2026-12-03T01:36:49` | `R2.H3.R1.H2`, `R2.H3`, `R2.H3.R1.H1` |
+| `Erdos940.erdos_940.variants.three_powerful` | 2 | 5 | `2026-12-03T01:36:49` | `R2.H3`, `R2.H3.R1.H2`, `R2.H3.R1.H1` |
 | `oeis-a343268` | 1 | 1 | `2026-12-03T21:38:21` | `R1.H1` |
 | `oeis-a255679` | 1 | 1 | `2026-12-03T21:38:19` | `R1.H2` |
 | `oeis-a113917` | 1 | 1 | `2026-12-03T21:12:22` | `R1.H1` |

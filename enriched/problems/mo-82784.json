@@ -1,0 +1,37 @@
+{
+  "id": "mo-82784",
+  "title": "Gromov-Hausdorff convergence for locally finite spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/82784",
+  "module": "OMAStatements.S_mo_82784",
+  "file": "statements/mo-82784.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-82784.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Update: I've edited the question, since maybe it was a bit confusing and it's better to start with a more basic question.\n\nI'm looking for properties of Gromov-Hausdorff convergence in the particular case when all metrics $d_n$ and $d$ are defined on a fixed finite or countable set $X$ and they give rise to locally finite spaces.\n\nFix a point $x\\in X$ and denote by $R_x^n$ (resp. $R_x$) the radius of the smallest closed ball, in the metric $d_n$ (resp. $d$), about $x$ which contains at least two points. I suppose that every $(X,d_n)$ is $\\delta_n$-connected; i.e. $\\delta_n$ is a non-negative real number such that\n\n• $|R_x^n-R_y^n|\\leq\\delta_n$, for all $x,y\\in X$\n\n• If $\\delta'\\geq0$ verifies $|R_x^n-R_y^n|\\leq\\delta'$, for all $x,y\\in X$, then $\\delta'\\geq\\delta_n$\n\n• For all $x,y\\in X$, there is a $\\delta_n$-connection; i.e. a finite sequence of points $x_0,x_1,\\ldots,x_{n-1},x_n$ such that $x_0=x$, $x_n=y$ and $d(x_i,x_{i-1})\\leq\\min(R_{x_i}^n+\\delta_n,R_{x_{i-1}}^n+\\delta_n)$, for all $i=1,\\ldots,n$.\n\nExample: connected graph are $0$-connected spaces. If you like, I am just studying deformations of graphs.\n\n Question: Suppose that $(X,d_n)$ is a sequence of …",
+  "lean": "theorem main : ∀ (X : Type) [Countable X] (dn : ℕ → X → X → ℝ) (d : X → X → ℝ) (δn : ℕ → ℝ),\n    (∀ n, IsMetric (dn n)) → IsMetric d →\n    (∀ n, LocallyFinite (dn n)) → LocallyFinite d →\n    (∀ n, DeltaConnected (dn n) (δn n)) → (∀ n, Chains d (dn n) (δn n)) → GHTendsto dn d →\n    ∃ δ : ℝ, Filter.Tendsto δn Filter.atTop (nhds δ) ∧ DeltaConnected d δ",
+  "solution": {
+    "problem_id": "mo-82784",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142106",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T10:57:59.987186+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:14:57Z"
+}

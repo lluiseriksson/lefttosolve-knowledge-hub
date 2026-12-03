@@ -1,8 +1,165 @@
 {
-  "updated_utc": "2026-12-03T22:04:52Z",
-  "cycle": 48,
-  "count": 786,
+  "updated_utc": "2026-12-03T22:14:59Z",
+  "cycle": 49,
+  "count": 801,
   "items": [
+    {
+      "problem_id": "mo-47120",
+      "title": "Sentences Preserved by Direct Products (including the Empty Product)",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T22:07:25.91714+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-47120.lean",
+      "fields": [
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_47120",
+      "proofFile": "proofs/mo-47120.lean",
+      "lean_preview": "theorem main :\n    ∀ (L : FirstOrder.Language.{0, 0}) (φ : L.Sentence),\n      PreservedByDirectProducts φ ↔\n        ∃ ψ : L.Sentence, IsStrictHorn ψ ∧\n          ∀ (M : Type) [L.Structure M] [Nonempty M], (M ⊨ φ ↔ M ⊨ ψ)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "boolean"
+      ],
+      "matched_repos": [
+        "npt-bound-entanglement-sharp-dimension-family",
+        "det-matrix-product-verification-certificates",
+        "boolean-fourier-arrow-geometry",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-419021",
+      "title": "The boundary of the transversal pre-image of a submanifold with boundary",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T22:04:14.018704+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-419021.lean",
+      "fields": [
+        "Differential Geometry",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_419021",
+      "proofFile": "proofs/mo-419021.lean",
+      "lean_preview": "theorem main :\n    ∀ (dM dN : ℕ) (M bM : Set (Fin dM → ℝ)) (A bA : Set (Fin dN → ℝ))\n      (f : (Fin dM → ℝ) → (Fin dN → ℝ)),\n      IsSubmanifoldWithBoundary dM M bM →\n      IsSubmanifoldWithBoundary dN A bA →\n      bM.Nonempty →\n      bA.Nonempty →\n      ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f →\n     ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "differential-spectral-isoperimetric-geometry",
+        "frame-erasure-grassmannian-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 90
+    },
+    {
+      "problem_id": "mo-416015",
+      "title": "Is the cone of positive elements in $L^1(G)$ norm closed?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T22:04:10.581889+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-416015.lean",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_416015",
+      "proofFile": "proofs/mo-416015.lean",
+      "lean_preview": "theorem main : ¬ IsClosed positiveCone",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "group",
+        "operator"
+      ],
+      "matched_repos": [
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
+        "functional-numradius-mercer-banach-lp",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "mo-395569",
+      "title": "Compact Sobolev embedding with boundary conditions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T22:02:30.719086+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-395569.lean",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_395569",
+      "proofFile": "proofs/mo-395569.lean",
+      "lean_preview": "theorem main :\n    ∃ Ω : Set ℝ, IsOpen Ω ∧ Bornology.IsBounded Ω ∧ Ω.Nonempty ∧\n      IsCompact (closure (H1.val '' {u : H1 Ω | InH10 Ω u ∧ h1Norm u ≤ 1})) ∧\n      ¬ IsCompact (closure (H1.val '' {u : H1 Ω | h1Norm u ≤ 1}))",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "sobolev"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "local-certification-phase-boundary",
+        "mito-polariton-resource-boundary-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-376176",
+      "title": "Tauberian theorem converse (Wiener-Ikehara)",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T22:01:24.271697+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-376176.lean",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_376176",
+      "proofFile": "proofs/mo-376176.lean",
+      "lean_preview": "theorem main :\n    (∀ (s : StieltjesFunction ℝ) (A : ℝ),\n      Tendsto (fun v : ℝ => s v / v) atTop (𝓝 A) →\n      ∀ θ₀ : ℝ, 0 ≤ θ₀ → θ₀ < Real.pi / 2 →\n        Tendsto (fun z : ℂ => (z - 1) * ∫ v in Set.Ici (1 : ℝ), (v : ℂ) ^ (-z) ∂s.measure)\n          (𝓝[{z : ℂ | 1 < z.re ∧ |Complex.arg (z - 1)| ≤ ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "null-cone-gravity-sharp-resummation-tauberian"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 84
+    },
     {
       "problem_id": "mo-223492",
       "title": "Non-existence for a sort of probability measures",
@@ -12839,6 +12996,38 @@
       "priority_score": 76
     },
     {
+      "problem_id": "mo-275274",
+      "title": "Sums of quadratic forms over finite abelian groups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T11:21:52.375906+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142300",
+      "fields": [
+        "General Algebra",
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_275274",
+      "proofFile": "proofs/mo-275274.lean",
+      "lean_preview": "theorem main : ∀ (A : Type*) [AddCommGroup A] [Fintype A] [DecidableEq A]\n    (q : A ≃+ AddChar A ℂ),\n    ∑ a : A, q a a = (Real.sqrt (Fintype.card A) : ℂ) *\n      ∑ z ∈ nthRootsFinset (2 * (Fintype.card A).factorial) (1 : ℂ),\n        (rootMultiplicity z (fourier q).charpoly : ℂ) * z",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier",
+        "group"
+      ],
+      "matched_repos": [
+        "boolean-fourier-arrow-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "fourier-sqrtlog-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 96
+    },
+    {
       "problem_id": "arxiv-2605.04214",
       "title": "On the biggest purely non-free conformal actions on compact Riemann surfaces and their asymptotic properties",
       "outcome": "pending",
@@ -12871,6 +13060,70 @@
       ],
       "top_repo_score": 8,
       "priority_score": 121
+    },
+    {
+      "problem_id": "SparseRuler.wichmann_conjecture",
+      "title": "Wichmann's conjecture on optimal rulers.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T11:21:47.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142221",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 59,
+      "module": "FormalConjectures.Wikipedia.SparseRuler",
+      "proofFile": "proofs/SparseRuler.wichmann_conjecture.lean",
+      "lean_preview": "theorem wichmann_conjecture :\n    ∃ N : ℕ, ∀ g : List ℕ, IsOptimal g → N < g.sum →\n      ∃ r s : ℕ, g = wichmannGaps r s ∨ g = (wichmannGaps r s).reverse",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "optimal-transport-sinkhorn-geometry",
+        "quantum-cmlsi-reverse-kl",
+        "sparse-monge-optimal-dp-and-rectangle-rank",
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
+        "heisenberg-large-davenport"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 82
+    },
+    {
+      "problem_id": "mo-108295",
+      "title": "System of Equations Upper Bound",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T11:03:23.73529+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142129",
+      "fields": [
+        "Combinatorics",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_108295",
+      "proofFile": "proofs/mo-108295.lean",
+      "lean_preview": "theorem main : ∃ c : ℝ, ∀ n : ℕ, ∀ d : Fin n → ℕ, ∀ r : Fin n → ℝ,\n    Admissible d → IsSolution d r → ∀ i, r i ≤ (n : ℝ) ^ c",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "graph",
+        "ideal"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "harmonic-uncertainty-frame-geometry",
+        "psd-graph-positivity-clifford-chasm",
+        "spectral-graph-extremal-geometry",
+        "erdos-128-sparse-halves",
+        "erdos-170-sparse-rulers"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
     },
     {
       "problem_id": "mo-77930",
@@ -12906,6 +13159,68 @@
       ],
       "top_repo_score": 7,
       "priority_score": 114
+    },
+    {
+      "problem_id": "mo-82784",
+      "title": "Gromov-Hausdorff convergence for locally finite spaces",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T10:57:59.987186+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142106",
+      "fields": [
+        "Convex & Discrete Geometry",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_82784",
+      "proofFile": "proofs/mo-82784.lean",
+      "lean_preview": "theorem main : ∀ (X : Type) [Countable X] (dn : ℕ → X → X → ℝ) (d : X → X → ℝ) (δn : ℕ → ℝ),\n    (∀ n, IsMetric (dn n)) → IsMetric d →\n    (∀ n, LocallyFinite (dn n)) → LocallyFinite d →\n    (∀ n, DeltaConnected (dn n) (δn n)) → (∀ n, Chains d (dn n) (δn n)) → GHTendsto dn d →\n    ∃ δ : ℝ, Filter.Te",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "convex-variational-ball-geometry",
+        "spectral-graph-extremal-geometry",
+        "quantum-entropic-metric-geometry",
+        "coding-discrete-information-geometry",
+        "magnetic-laplacian-frustration-geometry",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 14,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-241856",
+      "title": "Elementary proof of Ramanujan's \"most beautiful identity\"",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T10:25:41.713055+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175110#proofs/mo-241856.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_241856",
+      "proofFile": "proofs/mo-241856.lean",
+      "lean_preview": "theorem main : ∀ q : ℂ, ‖q‖ < 1 →\n    ∑' n : ℕ, (Fintype.card (Nat.Partition (5 * n + 4)) : ℂ) * q ^ n =\n      5 * (∏' n : ℕ, (1 - q ^ (5 * (n + 1)))) ^ 5 / (∏' n : ℕ, (1 - q ^ (n + 1))) ^ 6",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "hardy",
+        "ramanujan"
+      ],
+      "matched_repos": [
+        "analytic-slice-partition-rank-separations-finite-fields"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 108
     },
     {
       "problem_id": "oeis-a342309",
@@ -13079,6 +13394,35 @@
       ],
       "top_repo_score": 13,
       "priority_score": 112
+    },
+    {
+      "problem_id": "mo-330781",
+      "title": "Mini-$abc$ conjecture",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T09:52:59.406753+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141929",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_330781",
+      "proofFile": "proofs/mo-330781.lean",
+      "lean_preview": "theorem main :\n    ∀ ε : ℝ, 0 < ε →\n      {t : ℕ × ℕ × ℕ |\n        0 < t.1 ∧ 0 < t.2.1 ∧ t.1 + t.2.1 = t.2.2 ∧\n          Nat.Coprime t.1 t.2.1 ∧\n            1 + ε < Real.log (t.2.2 : ℝ) /\n              Real.log (restrictedRadical (t.1 * t.2.1 * t.2.2) : ℝ)}.Finite",
+      "open_steps_remaining": [
+        "mo-330781.R1.H1",
+        "mo-330781.R1.H2"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "abc",
+        "prime"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 78
     },
     {
       "problem_id": "mo-411946",
@@ -24349,6 +24693,143 @@
       ],
       "top_repo_score": 10,
       "priority_score": 112
+    },
+    {
+      "problem_id": "mo-485612",
+      "title": "Representation theory applied to abstract harmonic analysis",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T22:37:47.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111874",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_485612",
+      "proofFile": "proofs/mo-485612.lean",
+      "lean_preview": "theorem main :\n    ∀ (G H₁ H₂ : Type)\n      [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G]\n      [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁] [CompleteSpace H₁]\n      [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]\n      (π₁ : UnitaryRep G ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "openai-tensor-asymptotic-spectrum-certificates",
+        "unitary-multiplicative-finite-free-info",
+        "vinogradov-two-source-extractors-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "arxiv-2610.00275",
+      "title": "Joint Lower Bounds for Zeroth-Order Nonconvex Optimization on Euclidean Balls",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T22:33:26.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114158",
+      "fields": [
+        "Approximation"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2610_00275",
+      "proofFile": "proofs/arxiv-2610.00275.lean",
+      "lean_preview": "theorem main :\n    (∀ (d : ℕ) (f : EuclideanSpace ℝ (Fin d) → ℝ) (H δ : ℝ), ContDiff ℝ 1 f → 0 ≤ H →\n      (∀ x y, ‖gradient f x - gradient f y‖ ≤ H * ‖x - y‖) → 0 < δ →\n      ∀ x, ‖gradient f x‖ ≤ goldsteinResidual f δ x + H * δ) ∧\n    (∀ (d : ℕ) (L₀ ε Δ R δ : ℝ) (x₀ : EuclideanSpace ℝ (Fin d)), 0 ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "revenue-query-sample-certificates",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "approximation-bernstein-minimax-quadrature",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "respaldo-finite-sample-spectral-certificates",
+        "beyond-gap-gibbs-certificates"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 112
+    },
+    {
+      "problem_id": "mo-465882",
+      "title": "Given a low-rank symmetric positive semidefinite matrix and a basis of its nullspace, is there a fast way to get the nonzero eigenvalues?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T22:33:25.529283+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119042",
+      "fields": [
+        "General Algebra",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_465882",
+      "proofFile": "proofs/mo-465882.lean",
+      "lean_preview": "theorem main : ∀ (k n a b : ℕ) (A : Matrix (Fin k) (Fin a) ℝ)\n    (B : Matrix (Fin b) (Fin k) ℝ),\n    let L := A * A.transpose + B.transpose * B\n    let T := L.toEuclideanLin\n    ∀ _kernelBasis : Module.Basis (Fin n) ℝ (LinearMap.ker T),\n      ∃ U : OrthonormalBasis (Fin (k - n)) ℝ (LinearMap.ker T)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "laplacian",
+        "matrix",
+        "polynomial",
+        "positive semidefinite"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "matrix-logdet-means-resolvent-perron",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "lean-transfer-matrix",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "openai-strongly-polynomial-lp-certificates"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-350532",
+      "title": "Conditions on a ring which make the kernel of certain matrices over the power series ring trivial",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T22:33:23.184068+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118458",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_350532",
+      "proofFile": "proofs/mo-350532.lean",
+      "lean_preview": "theorem main :\n    ∀ (R : Type) [Field R] (n : ℕ) (φ : Matrix (Fin n) (Fin n) R⟦X⟧),\n      (∀ v : Fin n → R[X], φ.mulVec (fun i => (v i : R⟦X⟧)) = 0 → v = 0) →\n      ∀ w : Fin n → R⟦X⟧, φ.mulVec w = 0 → w = 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "lean-transfer-matrix",
+        "respaldo-lean-transfer-matrix",
+        "respaldo-p-vs-np-research-front",
+        "equiangular-lines-sharp-fixed-angle-families"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
     },
     {
       "problem_id": "mo-142344",

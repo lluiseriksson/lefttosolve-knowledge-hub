@@ -1,0 +1,37 @@
+{
+  "id": "mo-419021",
+  "title": "The boundary of the transversal pre-image of a submanifold with boundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/419021",
+  "module": "OMAStatements.S_mo_419021",
+  "file": "statements/mo-419021.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419021.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A similar question on MSE without answer.\n\nLet $M, N$ be smooth manifolds such that $\\partial N=\\varnothing$. Let $A$ be a smoothly embedded submanifold of $N$ such that $\\partial A\\neq \\varnothing$. Suppose, $f\\colon M\\to N$ be a smooth map with $f\\pitchfork A,\\ f\\pitchfork \\partial A$. In case $\\partial M\\neq \\varnothing$, we also assume that the restriction $f\\big|\\partial M\\to N$ is transverse to $A$.\n\nIs it true that $f^{-1}(A)$ is a smoothly embedded submanifold of $M$\nwith $$\\partial f^{-1}(A)=\\begin{cases}f^{-1}(\\partial A)&\\text{ if\n }\\partial M=\\varnothing,\\\\ \\big(f^{-1}(A)\\cap \\partial M\\big)\\cup\n f^{-1}(\\partial A) &\\text{ if }\\partial M\\neq\n \\varnothing.\\end{cases}$$",
+  "lean": "theorem main :\n    ∀ (dM dN : ℕ) (M bM : Set (Fin dM → ℝ)) (A bA : Set (Fin dN → ℝ))\n      (f : (Fin dM → ℝ) → (Fin dN → ℝ)),\n      IsSubmanifoldWithBoundary dM M bM →\n      IsSubmanifoldWithBoundary dN A bA →\n      bM.Nonempty →\n      bA.Nonempty →\n      ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f →\n      Transversal f M bM A bA →\n      Transversal f M bM bA ∅ →\n      Transversal f bM ∅ A bA →\n      Transversal f bM ∅ bA ∅ →\n      IsSubmanifoldWithBoundary dM (M ∩ f ⁻¹' A)\n        ((M ∩ f ⁻¹' A ∩ bM) ∪ (M ∩ f ⁻¹' bA))",
+  "solution": {
+    "problem_id": "mo-419021",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-419021.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T22:04:14.018704+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:14:49Z"
+}

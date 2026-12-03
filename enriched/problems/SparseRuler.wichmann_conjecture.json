@@ -1,0 +1,36 @@
+{
+  "id": "SparseRuler.wichmann_conjecture",
+  "title": "Wichmann's conjecture on optimal rulers.",
+  "source": "Wikipedia",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 59,
+  "fame": 85,
+  "points": 63,
+  "ref": "https://en.wikipedia.org/wiki/Sparse_ruler",
+  "module": "FormalConjectures.Wikipedia.SparseRuler",
+  "file": "FormalConjectures/Wikipedia/SparseRuler.lean",
+  "line": 104,
+  "proofFile": "proofs/SparseRuler.wichmann_conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "**Wichmann's conjecture on optimal rulers.** Every optimal ruler of sufficiently large\nlength is a Wichmann ruler $W(r, s)$ (up to reflection, i.e. reversing the segment list).\nPosed by Wichmann [Wi63]. The Wikipedia article records that no optimal ruler of length\n$1, 13, 17, 23$ or $58$ is a Wichmann ruler, and that every other optimal length up to $213$ is\nattained by one; non-Wichmann optimal rulers also occur alongside Wichmann ones at lengths\n$9, 29, 50$ and $68$.",
+  "lean": "theorem wichmann_conjecture :\n    ∃ N : ℕ, ∀ g : List ℕ, IsOptimal g → N < g.sum →\n      ∃ r s : ℕ, g = wichmannGaps r s ∨ g = (wichmannGaps r s).reverse",
+  "solution": {
+    "problem_id": "SparseRuler.wichmann_conjecture",
+    "handle": "NOELOO6",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142221",
+    "points": 63,
+    "contributors": null,
+    "created_at": "2026-12-03T11:21:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:14:52Z"
+}

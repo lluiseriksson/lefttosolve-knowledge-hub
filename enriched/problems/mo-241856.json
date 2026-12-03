@@ -1,0 +1,36 @@
+{
+  "id": "mo-241856",
+  "title": "Elementary proof of Ramanujan's \"most beautiful identity\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/241856",
+  "module": "OMAStatements.S_mo_241856",
+  "file": "statements/mo-241856.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-241856.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Ramanujan presented many identities, Hardy chose one\nwhich for him represented the best of Ramanujan. There are many proofs for this identity. \n\n(for example, H. H. Chan’s proof, M. Hirschhorn's proof...)\n\nIs there an elementary proof for Ramanujan's \"most beautiful\" identity? \n\n$$\\displaystyle{\\sum_{n=0}^\\infty p(5n+4)q^n}=5\\frac{(q^5;q^5)^5_\\infty}{(q;q)^6_\\infty}$$ for $|q|<1$, where $p(n)$ is the partition function, and $(a; q)_\\infty := \\prod_{n \\geq 0} (1 - a q^n)$.",
+  "lean": "theorem main : ∀ q : ℂ, ‖q‖ < 1 →\n    ∑' n : ℕ, (Fintype.card (Nat.Partition (5 * n + 4)) : ℂ) * q ^ n =\n      5 * (∏' n : ℕ, (1 - q ^ (5 * (n + 1)))) ^ 5 / (∏' n : ℕ, (1 - q ^ (n + 1))) ^ 6",
+  "solution": {
+    "problem_id": "mo-241856",
+    "handle": "trevorm7",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175110#proofs/mo-241856.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T10:25:41.713055+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:14:57Z"
+}

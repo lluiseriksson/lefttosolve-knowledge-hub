@@ -1,0 +1,36 @@
+{
+  "id": "mo-395569",
+  "title": "Compact Sobolev embedding with boundary conditions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/395569",
+  "module": "OMAStatements.S_mo_395569",
+  "file": "statements/mo-395569.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-395569.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be some metric measure space on which Sobolev spaces can be defined in a reasonable way. In many cases, $H^1(X)$ is compactly embedded in $L^2(X)$ (e.g., if $X=\\Omega$ is a bounded open set of $\\mathbb R^d$), and in that case, $H^1_0(X)$ is of course compactly embedded in $L^2(X)$, too. In many cases, on the other hand, $H^1_0(X)$ is not compactly embedded in $L^2(X)$ (e.g., $X=\\Omega=\\mathbb R^d_+$), let alone $H^1(X)$.\n\nMy question is now, whether structures $X$ are known such that the embedding of $H^1_0(X)$ in $L^2(X)$ is compact but that of $H^1(X)$ is not.",
+  "lean": "theorem main :\n    ∃ Ω : Set ℝ, IsOpen Ω ∧ Bornology.IsBounded Ω ∧ Ω.Nonempty ∧\n      IsCompact (closure (H1.val '' {u : H1 Ω | InH10 Ω u ∧ h1Norm u ≤ 1})) ∧\n      ¬ IsCompact (closure (H1.val '' {u : H1 Ω | h1Norm u ≤ 1}))",
+  "solution": {
+    "problem_id": "mo-395569",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-395569.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T22:02:30.719086+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:14:44Z"
+}

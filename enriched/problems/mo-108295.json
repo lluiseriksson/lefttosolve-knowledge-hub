@@ -1,0 +1,37 @@
+{
+  "id": "mo-108295",
+  "title": "System of Equations Upper Bound",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/108295",
+  "module": "OMAStatements.S_mo_108295",
+  "file": "statements/mo-108295.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-108295.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked a related question on math.stackexchange here but would now like to obtain a better bound. This question comes from a graph theory problem. I'll restate the new question here:\n\nFor $i=1,2,\\ldots,n$, let $d_i$ be a sequence of positive integers satisfying $d_1\\geq\\cdots\\geq d_n$ with $2\\leq d_i\\leq n-1$, and $r_i$ a sequence of positive real numbers that satisfy the following system of equations:\n\n$$d_i=\\sum_{j=1}^n \\frac{r_ir_j}{1+r_ir_j}$$\n\nfor each $i=1,2\\ldots,n$.\n\nI have additional constraints that $d_1+\\cdots+d_n$ is even and for every $1\\leq k\\leq n$,\n\n$$\\sum_{i=1}^k d_i < k(k-1)+\\sum_{i=k+1}^n\\min(d_i,k)$$\n\n(this is the strict Erdos Gallai theorem for the degrees of a graph). \n\nQuestion: Can we find a qualitative bound on $r_i$ in terms of $n$? I would ideally like a bound of the form $n^c$ for some constant $c$ (that doesn't depend on $n$, $r_i$ or $d_i$). If such a bound doesn't exist, is there a counterexample or are there additional \"mild\" conditions on the $d_i$'s that can yield such a bound (for example, $d^2_{\\mbox{max}}:=d^2_n\\leq \\frac{1}{2}\\sum_{i=1}^nd_i$ gives a bound of $n^7$). ?\n\nNotice that in the previous question, a bound of $n^{2n}$ was obtained …",
+  "lean": "theorem main : ∃ c : ℝ, ∀ n : ℕ, ∀ d : Fin n → ℕ, ∀ r : Fin n → ℝ,\n    Admissible d → IsSolution d r → ∀ i, r i ≤ (n : ℝ) ^ c",
+  "solution": {
+    "problem_id": "mo-108295",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142129",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T11:03:23.73529+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:14:53Z"
+}

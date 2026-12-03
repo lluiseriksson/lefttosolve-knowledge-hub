@@ -1,0 +1,37 @@
+{
+  "id": "mo-465882",
+  "title": "Given a low-rank symmetric positive semidefinite matrix and a basis of its nullspace, is there a fast way to get the nonzero eigenvalues?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/465882",
+  "module": "OMAStatements.S_mo_465882",
+  "file": "statements/mo-465882.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-465882.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a (possibly dense) $k\\times k$ real matrix $L = AA^T + B^T B$, a type of combinatorial Laplacian (self-adjoint, symmetric, positive semidefinite) of rank $(k-n)$ and possibly repeated nonzero eigenvalues. Suppose I have obtained a basis for the nullspace of $L$ through other means, which has $n$ vectors.\n\nI want the least nonzero eigenvalues of $L$. Because $L$ is singular, many standard methods give a great deal of trouble for my computation.\n\nFor example, I have a $30,000\\times 30,000$ matrix $L$ with rank $844$ (null space dimension $29156$). Computing the eigenvalues of this with the C++ package Eigen's SelfAdjointEigenSolver for eigenvalues only, which uses a symmetric QR algorithm. This computation takes $1.2$ hours on a reasonable processor (HPC node, not sure of exact specs, and definitely not memory-constrained). I have tried the Spectra C++ library, which uses an implicitly restarted Arnoldi/Lanczos method, but this tends to be unstable, even when using shift-and-invert tricks (shift by small nonzero number).\n\nMeanwhile through the matlab web interface I can compute all eigenvalues of a random $30,000\\times 30,000$ matrix in about $2$ seconds. It is sometimes …",
+  "lean": "theorem main : ∀ (k n a b : ℕ) (A : Matrix (Fin k) (Fin a) ℝ)\n    (B : Matrix (Fin b) (Fin k) ℝ),\n    let L := A * A.transpose + B.transpose * B\n    let T := L.toEuclideanLin\n    ∀ _kernelBasis : Module.Basis (Fin n) ℝ (LinearMap.ker T),\n      ∃ U : OrthonormalBasis (Fin (k - n)) ℝ (LinearMap.ker T)ᗮ,\n        let C : Matrix (Fin (k - n)) (Fin (k - n)) ℝ :=\n          fun i j => ⟪(U i : EuclideanSpace ℝ (Fin k)), T (U j)⟫_ℝ\n        C.det ≠ 0 ∧ L.charpoly = Polynomial.X ^ n * C.charpoly",
+  "solution": {
+    "problem_id": "mo-465882",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119042",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T22:33:25.529283+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:14:41Z"
+}

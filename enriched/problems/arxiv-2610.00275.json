@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.00275",
+  "title": "Joint Lower Bounds for Zeroth-Order Nonconvex Optimization on Euclidean Balls",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.00275",
+  "module": "OMAStatements.S_arxiv_2610_00275",
+  "file": "statements/arxiv-2610.00275.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.00275.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The gap is local to the query ball; a matching minimax characterization at a common radius and the corresponding unrestricted global-gap lower bound remain open here.\n\nWe prove a joint stochastic zeroth-order lower bound for Goldstein stationarity on a Euclidean query ball, even when the ball is guaranteed to contain a stationary point. In dimension $d$, let $f=\\mathbb{E}[F(\\cdot;ξ)]$, assume $\\mathbb{E}[\\operatorname{Lip}(F(\\cdot;ξ))^2]\\le L_0^2$, and bound the initial objective gap over the ball by $Δ$. For neighborhood radius $δ>0$ and residual tolerance $\\varepsilon>0$, our smooth hard family requires $Ω(dL_0^2Δ/(δ\\varepsilon^3))$ scalar evaluations for success probability $1/2$, against randomized adaptive algorithms that may retain and repeatedly query each sampled function. The result holds for $\\varepsilon\\le cL_0$, $Δ\\ge Cδ\\varepsilon$, and $d\\ge C[1+\\log(2+ΔL_0^2/(δ\\varepsilon^3))]$, on a constructed ball of radius $Θ(Δ/\\varepsilon)$. A sequence of localized regions forces repeated direction estimation, and an adaptive Gaussian posterior argument controls sample reuse. The result establishes a joint dimension and accuracy obstruction on solvable bounded-domain instances. The gap is local to the query ball; a matching minimax characterization at a common radius and the corresponding unrestricted global-gap lower bound remain open here.",
+  "lean": "theorem main :\n    (∀ (d : ℕ) (f : EuclideanSpace ℝ (Fin d) → ℝ) (H δ : ℝ), ContDiff ℝ 1 f → 0 ≤ H →\n      (∀ x y, ‖gradient f x - gradient f y‖ ≤ H * ‖x - y‖) → 0 < δ →\n      ∀ x, ‖gradient f x‖ ≤ goldsteinResidual f δ x + H * δ) ∧\n    (∀ (d : ℕ) (L₀ ε Δ R δ : ℝ) (x₀ : EuclideanSpace ℝ (Fin d)), 0 < d → 0 < ε → ε < L₀ →\n      0 < R → R < Δ / ε → 0 < δ →\n      ∃ f : EuclideanSpace ℝ (Fin d) → ℝ,\n        ContDiff ℝ 1 f ∧\n        (∀ H : ℝ, 0 < H → ∀ x y, ‖gradient f x - gradient f y‖ ≤ H * ‖x - y‖) ∧\n        (∀ x y, |f x - f y| ≤ L₀ * ‖x - y‖) ∧\n        (∀ x ∈ Metric.closedBall x₀ R, f x₀ - f x ≤ Δ) ∧\n        ∀ x, ε < goldsteinResidual f δ x ∧ ε < ‖gradient f x‖)",
+  "solution": {
+    "problem_id": "arxiv-2610.00275",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114158",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-01T22:33:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:14:47Z"
+}

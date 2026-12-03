@@ -1,0 +1,37 @@
+{
+  "id": "mo-275274",
+  "title": "Sums of quadratic forms over finite abelian groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/275274",
+  "module": "OMAStatements.S_mo_275274",
+  "file": "statements/mo-275274.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275274.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a finite abelian group. Let $q:A\\times A\\to \\mathbb{C}^{\\times}$ be a non-degenerate bicharacter (that is: for every $a\\in A$ $q(a,-)$ and $q(-,a)$ are characters of $A$, which are trivial if and only if $a=1$).\n\nWhat can we say about the sum $$\\sum_{a\\in A}q(a,a)$$ (where the sum is being taken in $\\mathbb{C}$?)\n\nCan this sum be expressed by any invariants of $q$ or of $A$?",
+  "lean": "theorem main : ∀ (A : Type*) [AddCommGroup A] [Fintype A] [DecidableEq A]\n    (q : A ≃+ AddChar A ℂ),\n    ∑ a : A, q a a = (Real.sqrt (Fintype.card A) : ℂ) *\n      ∑ z ∈ nthRootsFinset (2 * (Fintype.card A).factorial) (1 : ℂ),\n        (rootMultiplicity z (fourier q).charpoly : ℂ) * z",
+  "solution": {
+    "problem_id": "mo-275274",
+    "handle": "scott-cmd11",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142300",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T11:21:52.375906+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:14:52Z"
+}

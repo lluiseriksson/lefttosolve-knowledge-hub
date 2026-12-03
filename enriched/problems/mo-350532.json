@@ -1,0 +1,36 @@
+{
+  "id": "mo-350532",
+  "title": "Conditions on a ring which make the kernel of certain matrices over the power series ring trivial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/350532",
+  "module": "OMAStatements.S_mo_350532",
+  "file": "statements/mo-350532.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350532.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a (unital) commutative ring and let $\\varphi$ be an $n\\times n$ matrix over $R[[x]]$. Are there any conditions on $R$ which guarantee that $\\ker(\\varphi)\\cap R[x]^n=0$ implies $\\ker(\\varphi)=0$? Certainly some conditions are necessary. By the example at the very end of this paper, there are $1\\times 1$ matrices for which the implication fails. However, by Theorem 5 of the same paper, this issue is fixed if $R$ is assumed to be Noetherian (in fact, the theorem gives the much stronger implication $\\ker(\\varphi)\\cap R=0\\Rightarrow\\ker(\\varphi)=0$). This does not give an answer for the case that $\\varphi$ is not $1\\times 1$ though.\n\nI am not sure whether the implication holds even in the case that $R$ is a field. I am particularly interested in the case $R=k[[x_1,\\ldots,x_m]]$ for a field, $k$, but there will be no hope on that front if it does not work when $R$ is a field. If the implication does not hold under any nondegenerate conditions, will the answer change if we assume the entries of $\\varphi$ are all polynomials?\n\nEdit: As per Mohan's suggestion, in the case that $R$ is Noetherian and the entries of $\\varphi$ are polynomials, the implication is true by flatness. …",
+  "lean": "theorem main :\n    ∀ (R : Type) [Field R] (n : ℕ) (φ : Matrix (Fin n) (Fin n) R⟦X⟧),\n      (∀ v : Fin n → R[X], φ.mulVec (fun i => (v i : R⟦X⟧)) = 0 → v = 0) →\n      ∀ w : Fin n → R⟦X⟧, φ.mulVec w = 0 → w = 0",
+  "solution": {
+    "problem_id": "mo-350532",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118458",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T22:33:23.184068+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:14:43Z"
+}

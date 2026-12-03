@@ -1,0 +1,36 @@
+{
+  "id": "mo-47120",
+  "title": "Sentences Preserved by Direct Products (including the Empty Product)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/47120",
+  "module": "OMAStatements.S_mo_47120",
+  "file": "statements/mo-47120.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-47120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the class of all structures for a given signature in first-order logic. Let $S_i$ be a family of structures, and $\\oplus S_i$ be the direct product of the family. You can extend the notion of a direct product to the cover the case of an empty family as follows. Let the underlying carrier set be a set with one element, $\\lbrace x \\rbrace$. For every function symbol, $f$, let $f(x, \\ldots, x) = x$. For every relation symbol, $R$, let $R(x, \\ldots, x)$ be true. If you consider the category of all structures with a given signature with homomorphisms as the morphisms, this is exactly the categorical direct product for an empty family.\n\nIs it known what sentences are preserved by direct products, including the empty direct product? Most Horn sentences are still preserved. (The exception is Horn sentences with no positive literals.) The standard example of a non-Horn sentence preserved by direct products (the sentence \"there exists an atom\" in the signature of Boolean algebras) is not preserved by the empty direct product. It's tempting to conjecture that the sentences preserved by direct products, including the empty product, are exactly the sentences equivalent to a Horn …",
+  "lean": "theorem main :\n    ∀ (L : FirstOrder.Language.{0, 0}) (φ : L.Sentence),\n      PreservedByDirectProducts φ ↔\n        ∃ ψ : L.Sentence, IsStrictHorn ψ ∧\n          ∀ (M : Type) [L.Structure M] [Nonempty M], (M ⊨ φ ↔ M ⊨ ψ)",
+  "solution": {
+    "problem_id": "mo-47120",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-47120.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T22:07:25.91714+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:14:48Z"
+}

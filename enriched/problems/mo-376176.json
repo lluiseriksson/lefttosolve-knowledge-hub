@@ -1,0 +1,36 @@
+{
+  "id": "mo-376176",
+  "title": "Tauberian theorem converse (Wiener-Ikehara)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/376176",
+  "module": "OMAStatements.S_mo_376176",
+  "file": "statements/mo-376176.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376176.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Jacob Korevaar provides a nice converse to to Wiener-Ikehara tauberian theorem on p. 125 of his Tauberian Theory book:\nFor the non-decreasing, locally of bounded variation function $s$, if we have $\\dfrac{s(v)}{v} \\to A$ then the analytic function $f(z)=\\int_1^{\\infty}v^{-z}ds(v)$ on $x>1$ has pole type behavior at $z=1$ meaning that in some region it behaves like $\\dfrac{A}{z-1}$. My question is what can we say about the situation that $0<\\liminf\\dfrac{s(v)}{v}<\\limsup\\dfrac{s(v)}{v}<\\infty$ instead? I know that it is possible to get singularity at other part of the line $x=1$ in this case, but can we say we have to have pole type behavior?",
+  "lean": "theorem main :\n    (∀ (s : StieltjesFunction ℝ) (A : ℝ),\n      Tendsto (fun v : ℝ => s v / v) atTop (𝓝 A) →\n      ∀ θ₀ : ℝ, 0 ≤ θ₀ → θ₀ < Real.pi / 2 →\n        Tendsto (fun z : ℂ => (z - 1) * ∫ v in Set.Ici (1 : ℝ), (v : ℂ) ^ (-z) ∂s.measure)\n          (𝓝[{z : ℂ | 1 < z.re ∧ |Complex.arg (z - 1)| ≤ θ₀}] 1) (𝓝 (A : ℂ))) ∧\n    (∀ (s : StieltjesFunction ℝ) (c C : ℝ), 0 < c →\n      (∀ᶠ v in atTop, c ≤ s v / v ∧ s v / v ≤ C) →\n      ∀ ε : ℝ, 0 < ε →\n        ∀ᶠ x in 𝓝[>] (1 : ℝ),\n          c - ε ≤ (x - 1) * ∫ v in Set.Ici (1 : ℝ), v ^ (-x) ∂s.measure ∧\n            (x - 1) * ∫ v in Set.Ici (1 : ℝ), v ^ (-x) ∂s.measure ≤ C + ε) ∧\n    (∃ (s : StieltjesFunction ℝ) (c C : ℝ),\n      0 < c ∧\n      (∀ᶠ v in atTop, c ≤ s v / v ∧ s v / v ≤ C) ∧\n      liminf (fun v : ℝ => s v / v) atTop < limsup (fun v : ℝ => s v / v) atTop ∧\n      ¬ ∃ L : ℂ,\n        Tendsto (fun x : ℝ => ((x : ℂ) - 1) * ∫ v in Set.Ici (1 : ℝ), (v : ℂ) ^ (-(x : ℂ)) ∂s.measure)\n          (𝓝[>] (1 : ℝ)) (𝓝 L))",
+  "solution": {
+    "problem_id": "mo-376176",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-376176.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T22:01:24.271697+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:14:51Z"
+}

@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T22:04:52Z` (Cycle #48).
+Updated `2026-12-03T22:14:59Z` (Cycle #49).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -81,9 +81,9 @@ Updated `2026-12-03T22:04:52Z` (Cycle #48).
 - **`oeis-a397047`** (2 open steps remaining; repos: unary-tracker-t-count-lower-bounds)
   - Open step: `oeis-a397047.R1.H1`
   - Open step: `oeis-a397047.R1.H2`
-- **`oeis-a088910`** (2 open steps remaining; repos: general)
-  - Open step: `oeis-a088910.R1.H1`
-  - Open step: `oeis-a088910.R1.H2`
+- **`mo-330781`** (2 open steps remaining; repos: general)
+  - Open step: `mo-330781.R1.H1`
+  - Open step: `mo-330781.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
