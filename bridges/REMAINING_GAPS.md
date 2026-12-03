@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T21:44:57Z` (Cycle #46).
+Updated `2026-12-03T21:54:54Z` (Cycle #47).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -87,14 +87,15 @@ Updated `2026-12-03T21:44:57Z` (Cycle #46).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `98` steps solved in last 24h (`3449` total solved steps)
+- **`Erdos1052.erdos_1052`**: `98` steps solved in last 24h (`3448` total solved steps)
 - **`Erdos101.erdos_101`**: `9` steps solved in last 24h (`1102` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `7` steps solved in last 24h (`937` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `7` steps solved in last 24h (`323` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `5` steps solved in last 24h (`936` total solved steps)
 - **`RiemannHypothesis.lagarias_criterion`**: `5` steps solved in last 24h (`11` total solved steps)
 - **`Green14.W_3_13`**: `3` steps solved in last 24h (`47` total solved steps)
 - **`Erdos89.erdos_89.variants.n_dvd_log_n`**: `3` steps solved in last 24h (`4` total solved steps)
+- **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `2` steps solved in last 24h (`102` total solved steps)
 - **`Erdos396.erdos_396`**: `2` steps solved in last 24h (`900` total solved steps)
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `2` steps solved in last 24h (`8` total solved steps)
@@ -103,7 +104,6 @@ Updated `2026-12-03T21:44:57Z` (Cycle #46).
 - **`oeis-a343268`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a255679`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a113917`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`TuzaConjecture.tuza_conjecture`**: `1` steps solved in last 24h (`5` total solved steps)
 - **`Constant14.c14_le_432`**: `1` steps solved in last 24h (`4` total solved steps)
 - **`oeis-a271665`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`wpc-illumination-conjecture`**: `1` steps solved in last 24h (`1` total solved steps)

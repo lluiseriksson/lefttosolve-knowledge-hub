@@ -1,0 +1,36 @@
+{
+  "id": "mo-350551",
+  "title": "Extension Operator for $W^{1,\\infty}(U,X)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/350551",
+  "module": "OMAStatements.S_mo_350551",
+  "file": "statements/mo-350551.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350551.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading through some lectures on Sobolev spaces and the vector-valued (or Banach space valued) version of them. At this moment I am very interested in extension operators for the vector-valued Sobolev space $W^{1,\\infty}(I,X)$ where $X$ is a Banach space and I is a compact interval. For $p\\neq\\infty$ there are many references for extension operator for $W^{1,p}(I,X)$, however for $p=\\infty$ I can not find good results. My question is, is there an extension operator $E:W^{1,\\infty}(I,X)\\to W^{1,\\infty}(\\mathbb{R},X)$ under the general assumption that $X$ is a Banach space? What I thought was the following: it is known that $W^{1,\\infty}(I,X)$ coincides with the space of Lipschitz functions. By the Kirszbraun theorem there exists a Lipschitz extension of such functions but one has to assume that $X$ is a Hilbert space and even then one is not ready because $W^{1,\\infty}(\\mathbb{R},X)$ is bigger than the space of Lipschitz functions on $\\mathbb{R}$, isn't it? Can maybe someone assists with this question?",
+  "lean": "theorem main :\n    ∀ {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]\n      (a b : ℝ) (hab : a ≤ b) (u : ℝ → X) (L : NNReal),\n      LipschitzOnWith L u (Set.Icc a b) →\n      LipschitzWith 1 (clamp a b) ∧\n      (∀ t : ℝ, clamp a b t ∈ Set.Icc a b) ∧\n      (∀ t ∈ Set.Icc a b, clamp a b t = t) ∧\n      LipschitzWith L (extension a b u) ∧\n      (∀ t ∈ Set.Icc a b, extension a b u t = u t) ∧\n      (∀ (v : ℝ → X) (t : ℝ),\n        extension a b (u + v) t = extension a b u t + extension a b v t) ∧\n      (∀ (c : ℝ) (t : ℝ),\n        extension a b (c • u) t = c • extension a b u t)",
+  "solution": {
+    "problem_id": "mo-350551",
+    "handle": "Volkopat",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122018",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T23:01:14.171652+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:54:42Z"
+}

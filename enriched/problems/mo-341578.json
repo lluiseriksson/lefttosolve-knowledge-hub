@@ -1,0 +1,37 @@
+{
+  "id": "mo-341578",
+  "title": "Worst case performance of heuristic for the non-Eulerian windy postman problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/341578",
+  "module": "OMAStatements.S_mo_341578",
+  "file": "statements/mo-341578.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-341578.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The windy postman problem seeks the cheapest tour in a complete undirected graph, that traverses each edge at least once; the cost of traversing an edge is positive and may depend on the direction, in which an edge is traversed.\n\nIt can be assumed that the graph is complete.\n\nZaw Win has proved that the problem is solvable in polynomial time if the graph is eulerian and NP-hard otherwise.\n\nNow, as the graph is complete, it is eulerian, iff the number of vertices is odd and a complete non-eulerian graph can be rendered eulerian by removing the edges of a perfect matching, which leads to the following\n\nQuestions:\n\n• in an optimal solution to a non-Eulerian windy postman problem of a complete graph the set of edges that are traversed more than once constitute to a perfect matching and each of those edges is traversed exactly twice?\n\n• what is the performance of the heuristic of taking as the edges of the perfect matching the ones whose weight-sum over both directions of traversal is minimal and then adding the edges of the shortest euler tour through the other edges?\n\n• Is the minimum weight matching the best choice of edges to traverse twice?\n\nthe rationale behind the heuristic is …",
+  "lean": "theorem main : ∀ (n : ℕ), 2 ≤ n → Even n → ∀ c : Fin n → Fin n → ℝ,\n    (∀ u v, u ≠ v → 0 < c u v) → ∀ (m : ℕ) (walk : Fin (m+1) → Fin n),\n      tour walk →\n        (∀ (l : ℕ) (alt : Fin (l+1) → Fin n), tour alt → cost c walk ≤ cost c alt) →\n        matchingRepeat walk",
+  "solution": {
+    "problem_id": "mo-341578",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121154",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T22:51:58.43977+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:54:42Z"
+}

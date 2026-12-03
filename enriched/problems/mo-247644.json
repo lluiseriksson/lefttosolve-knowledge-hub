@@ -1,0 +1,36 @@
+{
+  "id": "mo-247644",
+  "title": "Bound on the joint distribution of three real random variables with given two dimensional marginals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/247644",
+  "module": "OMAStatements.S_mo_247644",
+  "file": "statements/mo-247644.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247644.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X,Y,Z$ be real r.v. with $(X,Y)$, $(Y,Z)$ and $(Z,X)$ centered unit normal. How large can $\\mathbb E (XYZ)$ be?",
+  "lean": "theorem main :\n    (∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (X Y Z : Ω → ℝ), Measurable X → Measurable Y → Measurable Z →\n      Measure.map (fun ω => (X ω, Y ω)) P = (gaussianReal 0 1).prod (gaussianReal 0 1) →\n      Measure.map (fun ω => (Y ω, Z ω)) P = (gaussianReal 0 1).prod (gaussianReal 0 1) →\n      Measure.map (fun ω => (Z ω, X ω)) P = (gaussianReal 0 1).prod (gaussianReal 0 1) →\n      Integrable (fun ω => X ω * Y ω * Z ω) P ∧\n        ∫ ω, X ω * Y ω * Z ω ∂P ≤ Real.sqrt (2 / Real.pi)) ∧\n    (∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)\n      (X Y Z : Ω → ℝ), Measurable X ∧ Measurable Y ∧ Measurable Z ∧\n      Measure.map (fun ω => (X ω, Y ω)) P = (gaussianReal 0 1).prod (gaussianReal 0 1) ∧\n      Measure.map (fun ω => (Y ω, Z ω)) P = (gaussianReal 0 1).prod (gaussianReal 0 1) ∧\n      Measure.map (fun ω => (Z ω, X ω)) P = (gaussianReal 0 1).prod (gaussianReal 0 1) ∧\n      ∫ ω, X ω * Y ω * Z ω ∂P = (Real.sqrt (2 / Real.pi)) ^ 3)",
+  "solution": {
+    "problem_id": "mo-247644",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-247644.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:29:00.636814+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:54:45Z"
+}

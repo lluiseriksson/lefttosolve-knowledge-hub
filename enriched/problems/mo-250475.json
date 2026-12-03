@@ -1,0 +1,36 @@
+{
+  "id": "mo-250475",
+  "title": "Does an analytic continuation for a particular Leibniz series exist?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/250475",
+  "module": "OMAStatements.S_mo_250475",
+  "file": "statements/mo-250475.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250475.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define a Leibniz series as follows,\n\\begin{eqnarray*}\nL(x) & = & \\sum_{k=1}^{\\infty}(-1)^{k}e^{-kx}\\ln k,\\ \\ x>0\n\\end{eqnarray*}\n\nI have two questions: (I) Is there an explicit formula for $L(x)$?\n(II) Does the analytic continuation for $L(x)$ from region $x>0$\nto region $x<0$ exist?",
+  "lean": "theorem main :\n    (∀ x : ℝ, 0 < x →\n      HasSum (fun k : ℕ => (-1 : ℝ) ^ (k + 1) * Real.exp (-((k + 1 : ℕ) : ℝ) * x) *\n        Real.log ((k + 1 : ℕ) : ℝ)) (leibnizContinuation x).re ∧\n      (leibnizContinuation x).im = 0) ∧\n    AnalyticOnNhd ℂ leibnizContinuation {w : ℂ | |w.im| < Real.pi}",
+  "solution": {
+    "problem_id": "mo-250475",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-250475.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:29:09.883146+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:54:44Z"
+}

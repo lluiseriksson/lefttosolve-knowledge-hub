@@ -1,8 +1,98 @@
 {
-  "updated_utc": "2026-12-03T21:44:57Z",
-  "cycle": 46,
-  "count": 763,
+  "updated_utc": "2026-12-03T21:54:54Z",
+  "cycle": 47,
+  "count": 776,
   "items": [
+    {
+      "problem_id": "mo-223492",
+      "title": "Non-existence for a sort of probability measures",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T21:48:13.465393+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144157",
+      "fields": [
+        "Probability",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_223492",
+      "proofFile": "proofs/mo-223492.lean",
+      "lean_preview": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (W X : ℝ≥0 → Ω → ℝ)\n    (hW : ∀ t, Measurable (W t)) (hX : ∀ t, Measurable (X t))\n    (hpaths : ∀ᵐ ω ∂P, Continuous (fun t => W t ω) ∧ Continuous (fun t => X t ω))\n    (hlaw : ∀ (n : ℕ) (t : Fin n → ℝ≥0",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "free-prob-sparse-hamiltonian-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "openai-tape-int-mult-certificates",
+        "respaldo-lean-gaussian-field"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 84
+    },
+    {
+      "problem_id": "mo-99407",
+      "title": "Is the absolute Galois group of the field of Laurent series in positive characteristic finitely generated?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T21:48:05.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143813",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_99407",
+      "proofFile": "proofs/mo-99407.lean",
+      "lean_preview": "theorem main :\n    ∀ (K : Type*) [Field K] (p : ℕ) [Fact p.Prime] [CharP K p],\n      let F := LaurentSeries K\n      let A := SeparableClosure F\n      Infinite {E : IntermediateField F A // IsGalois F E ∧ Module.finrank F E = p} ∧\n        ¬ ∃ S : Finset (A ≃ₐ[F] A), Dense (Subgroup.closure (S : Set (",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "galois",
+        "group",
+        "polynomial",
+        "prime"
+      ],
+      "matched_repos": [
+        "aqft-split-inclusion-series",
+        "respaldo-aqft-split-inclusion-series",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "radical-turnpike-galois-barriers-and-sdp",
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H3",
+      "title": "Step H3 of TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-03T21:44:31.87135+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144069",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_TuzaConjecture_tuza_conjecture_R1_H2_R1_H2_R1_H2_R1",
+      "proofFile": "proofs/TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 43
+    },
     {
       "problem_id": "mo-255629",
       "title": "Compact Lie group action on non-Hausdorff (but CGWH) space with Hausdorff quotient",
@@ -7050,6 +7140,147 @@
       "priority_score": 102
     },
     {
+      "problem_id": "mo-250475",
+      "title": "Does an analytic continuation for a particular Leibniz series exist?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:29:09.883146+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-250475.lean",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_250475",
+      "proofFile": "proofs/mo-250475.lean",
+      "lean_preview": "theorem main :\n    (∀ x : ℝ, 0 < x →\n      HasSum (fun k : ℕ => (-1 : ℝ) ^ (k + 1) * Real.exp (-((k + 1 : ℕ) : ℝ) * x) *\n        Real.log ((k + 1 : ℕ) : ℝ)) (leibnizContinuation x).re ∧\n      (leibnizContinuation x).im = 0) ∧\n    AnalyticOnNhd ℂ leibnizContinuation {w : ℂ | |w.im| < Real.pi}",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "aqft-split-inclusion-series",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "respaldo-aqft-split-inclusion-series"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-247644",
+      "title": "Bound on the joint distribution of three real random variables with given two dimensional marginals",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:29:00.636814+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-247644.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_247644",
+      "proofFile": "proofs/mo-247644.lean",
+      "lean_preview": "theorem main :\n    (∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (X Y Z : Ω → ℝ), Measurable X → Measurable Y → Measurable Z →\n      Measure.map (fun ω => (X ω, Y ω)) P = (gaussianReal 0 1).prod (gaussianReal 0 1) →\n      Measure.map (fun ω => (Y ω, Z ω)) P = (gaus",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "heisenberg-large-davenport",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "mo-239037",
+      "title": "Ramanujan-type sum",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:28:41.137034+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-239037.lean",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_239037",
+      "proofFile": "proofs/mo-239037.lean",
+      "lean_preview": "theorem main :\n    ((∑' k : ℕ, (k : ℝ) / (Real.exp (Real.pi * k / 2) + 1) : ℝ) : ℂ) =\n      (7 * (Real.pi : ℂ) ^ 2 + 6 * (qPolyGamma1 (Real.exp (2 * Real.pi)) 1 +\n        qPolyGamma1 (Real.exp (2 * Real.pi)) (1 - Complex.I / 2) -\n        qPolyGamma1 (Real.exp (2 * Real.pi)) (1 + Complex.I / 4) -\n   ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "ramanujan"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "harmonic-uncertainty-legendre-toeplitz"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-238486",
+      "title": "Concentration of U-statistics for exchangable distributions (and the unbounded case)",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:27:55.844103+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-238486.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_238486",
+      "proofFile": "proofs/mo-238486.lean",
+      "lean_preview": "theorem main :\n    (∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)\n        (w : ℕ → Ω → ℝ) (h : ℝ → ℝ → ℝ),\n      (∀ i, Measurable (w i)) ∧\n      ExchangeableSeq P w ∧\n      Measurable (Function.uncurry h) ∧\n      (∀ x y, h x y = h y x) ∧\n      (∀ x y, |h x y| ≤ 1)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "statistical-learning-concentration-geometry",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "mo-235796",
+      "title": "condition for $f \\in H^{1/2} \\cap C^0$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:27:49.957754+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-235796.lean",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_235796",
+      "proofFile": "proofs/mo-235796.lean",
+      "lean_preview": "theorem main :\n    (∀ n : ℕ,\n      ∫ x in Set.Ioo (0 : ℝ) Real.pi, (Real.sin ((n : ℝ) * x)) ^ 2 / (Real.sin x) ^ 2 =\n        Real.pi * (n : ℝ)) ∧\n    (∀ f : ℝ → ℂ, Continuous f → Function.Periodic f 1 →\n      douglasIntegral f =\n        4 * ∑' k : ℤ, ENNReal.ofReal (|(k : ℝ)| * ‖fourierHat f k‖ ^ 2)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier",
+        "operator"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "ternary-cap-set-growth-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "vinogradov-two-source-extractors-certificates",
+        "boolean-fourier-arrow-geometry",
+        "fourier-sqrtlog-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
       "problem_id": "mo-229230",
       "title": "Generalization of the Bollobas theorem in extremal set theory",
       "outcome": "pending",
@@ -7475,6 +7706,34 @@
       ],
       "top_repo_score": 10,
       "priority_score": 123
+    },
+    {
+      "problem_id": "mo-131324",
+      "title": "Probability $k$ bins are non-empty.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:22:40.301954+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-131324.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_131324",
+      "proofFile": "proofs/mo-131324.lean",
+      "lean_preview": "theorem main :\n    (∀ (m N : ℕ), 0 < m → ∀ (S : Finset (Fin m)),\n      ((Finset.univ.filter (fun X : Fin N → Fin m => ∀ b ∈ S, ∃ i, X i = b)).card : ℝ) /\n          (m : ℝ) ^ N =\n        ∑ j ∈ Finset.range (S.card + 1),\n          (-1 : ℝ) ^ j * (S.card.choose j : ℝ) * (1 - (j : ℝ) / m) ^ N) ∧\n    (∀ ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "bound-magic-exact-threshold-arf-dichotomy",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "paper143-bound-magic-barriers",
+        "revenue-query-sample-certificates",
+        "symplectic-magic-certificates",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
     },
     {
       "problem_id": "mo-104900",
@@ -9478,6 +9737,42 @@
       ],
       "top_repo_score": 12,
       "priority_score": 108
+    },
+    {
+      "problem_id": "mo-230383",
+      "title": "Structure theorem for non connected graded Hopf algebras",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T17:54:26.28134+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-230383.lean",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_230383",
+      "proofFile": "proofs/mo-230383.lean",
+      "lean_preview": "theorem main :\n    (∀ (k : Type) [Field k] [CharZero k],\n      IsCocommutative k (AddMonoidAlgebra k (ZMod 2)) ∧\n      Module.finrank k (AddMonoidAlgebra k (ZMod 2)) = 2 ∧\n      Subsingleton (PrimitiveLie k (AddMonoidAlgebra k (ZMod 2))) ∧\n      IsEmpty (AddMonoidAlgebra k (ZMod 2) ≃ₐ[k]\n        Uni",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "lie algebra",
+        "monoid",
+        "rack",
+        "tensor"
+      ],
+      "matched_repos": [
+        "lie-algebra-trainability-certificates",
+        "universal-ancilla-collapse-ricci-curvature",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "finite-free-otto-villani",
+        "tensor-perron-frobenius-scaling",
+        "unitary-multiplicative-finite-free-info"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
     },
     {
       "problem_id": "mo-221874",
@@ -23633,6 +23928,117 @@
       ],
       "top_repo_score": 7,
       "priority_score": 97
+    },
+    {
+      "problem_id": "mo-350551",
+      "title": "Extension Operator for $W^{1,\\infty}(U,X)$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T23:01:14.171652+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122018",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_350551",
+      "proofFile": "proofs/mo-350551.lean",
+      "lean_preview": "theorem main :\n    ∀ {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]\n      (a b : ℝ) (hab : a ≤ b) (u : ℝ → X) (L : NNReal),\n      LipschitzOnWith L u (Set.Icc a b) →\n      LipschitzWith 1 (clamp a b) ∧\n      (∀ t : ℝ, clamp a b t ∈ Set.Icc a b) ∧\n      (∀ t ∈ Set.Icc a b, clamp a b t = t) ∧\n  ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "group",
+        "hilbert",
+        "operator",
+        "sobolev"
+      ],
+      "matched_repos": [
+        "extension-complexity-nonadditivity-certificates",
+        "functional-numradius-mercer-banach-lp",
+        "quantum-hedetniemi-operator-calculus",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "extension-complexity-cartesian-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-341578",
+      "title": "Worst case performance of heuristic for the non-Eulerian windy postman problem",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T22:51:58.43977+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121154",
+      "fields": [
+        "Combinatorics",
+        "Computational Complexity"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_341578",
+      "proofFile": "proofs/mo-341578.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ), 2 ≤ n → Even n → ∀ c : Fin n → Fin n → ℝ,\n    (∀ u v, u ≠ v → 0 < c u v) → ∀ (m : ℕ) (walk : Fin (m+1) → Fin n),\n      tour walk →\n        (∀ (l : ℕ) (alt : Fin (l+1) → Fin n), tour alt → cost c walk ≤ cost c alt) →\n        matchingRepeat walk",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "euler",
+        "graph",
+        "np",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
+        "extension-complexity-nonadditivity-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "psd-graph-positivity-clifford-chasm",
+        "erdos-36-minimum-overlap"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 138
+    },
+    {
+      "problem_id": "mo-504642",
+      "title": "Can non-planar degree-8 graphs support Game of Life glider dynamics?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T22:47:10.065427+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117850",
+      "fields": [
+        "Combinatorics",
+        "Dynamical Systems"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_504642",
+      "proofFile": "proofs/mo-504642.lean",
+      "lean_preview": "theorem main : ∃ (V : Type) (_ : DecidableEq V) (N : V → Finset V)\n    (T : V ≃ V) (A : Finset V),\n    (∀ v, (N v).card = 8 ∧ v ∉ N v) ∧\n    (∀ u v, v ∈ N u → u ∈ N v) ∧\n    (∀ u v, Relation.EqvGen (fun x y => y ∈ N x) u v) ∧\n    (∃ u v, obstructingEdge N u v) ∧ preserves N T ∧ supportsGlider N T A ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "ring"
+      ],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "spectral-graph-extremal-geometry",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "erdos-1033-triangle-degree-sum",
+        "graph-slepian-area-laws",
+        "psd-graph-positivity-clifford-chasm"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
     },
     {
       "problem_id": "mo-142344",

@@ -1,0 +1,36 @@
+{
+  "id": "mo-239037",
+  "title": "Ramanujan-type sum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/239037",
+  "module": "OMAStatements.S_mo_239037",
+  "file": "statements/mo-239037.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239037.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Could you show that\n$$\\sum _{k=0}^{\\infty } \\frac{k}{e^{\\frac{\\pi k}{2}}+1}=\\frac{7 \\pi ^2+6 \\left(\\psi _{e^{2 \\pi }}^{(1)}(1)+\\psi _{e^{2 \\pi }}^{(1)}\\left(1-\\frac{i}{2}\\right)-\\psi _{e^{2 \\pi }}^{(1)}\\left(1+\\frac{i}{4}\\right)-\\psi _{e^{2 \\pi }}^{(1)}\\left(1-\\frac{i}{4}\\right)\\right)}{24 \\pi ^2}$$ using the Mellin transform?",
+  "lean": "theorem main :\n    ((∑' k : ℕ, (k : ℝ) / (Real.exp (Real.pi * k / 2) + 1) : ℝ) : ℂ) =\n      (7 * (Real.pi : ℂ) ^ 2 + 6 * (qPolyGamma1 (Real.exp (2 * Real.pi)) 1 +\n        qPolyGamma1 (Real.exp (2 * Real.pi)) (1 - Complex.I / 2) -\n        qPolyGamma1 (Real.exp (2 * Real.pi)) (1 + Complex.I / 4) -\n        qPolyGamma1 (Real.exp (2 * Real.pi)) (1 - Complex.I / 4))) /\n      (24 * (Real.pi : ℂ) ^ 2)",
+  "solution": {
+    "problem_id": "mo-239037",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-239037.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:28:41.137034+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:54:46Z"
+}

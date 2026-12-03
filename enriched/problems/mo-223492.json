@@ -1,0 +1,37 @@
+{
+  "id": "mo-223492",
+  "title": "Non-existence for a sort of probability measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/223492",
+  "module": "OMAStatements.S_mo_223492",
+  "file": "statements/mo-223492.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-223492.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We suppose $X$ solves our SDE $dX_{t}=-X_{t}dt+dW_{t}$ for $t\\geq0$ with initial condition $X_{0}=0$ w.r.t to our measure $P$ on $(\\Omega,\\mathcal{F})$.\n$W_{t}$ is standard Wiener.\nThis solution is given by\n\\begin{align}\nX_{t}=e^{-t}X_{0}+\\int_{0}^{t}e^{s-t}dW_{s}=\\int_{0}^{t}e^{s-t}dW_{s}\n\\end{align}\n Let $\\mathcal{F}_{t}$ be the natural Filtration of our process $X_{t}$, i.e. $\\mathcal{F}_{t}=\\sigma(X_{s}:s\\leq t)$. For $t>0$ we define a new prob. measures $\\{Q_{\\theta,t}:\\theta\\in\\mathbb{R}\\}$ on $\\mathcal{F}_{t}$ by\n\\begin{align}\n\\frac{dQ_{\\theta,t}}{dP^{t}}=exp[\\theta X_{t}-\\phi_{t}(\\theta)]\\,,\\theta\\in\\mathbb{R}\n\\end{align}\nwhere $P^{t}$ is the restriction of $P$ on the $\\sigma$-field\n$\\mathcal{F}_{t}$ and $\\phi_{t}$ is the cumulant transform of $X_{t}$, i.e. $\\phi_{t}(\\theta):=\\log(E[e^{\\theta X_{t}}])$. So that we really define new prob. measures. $\\phi_{t}(\\theta)$ is given by\n\\begin{align}\n\\phi_{t}(\\theta)=\\frac{1}{4}\\theta^{2}(1-e^{-2t})\n\\end{align}\nQuestion: Why doesn't there exist a class of probability measures $\\{P_{\\theta}:\\theta\\in\\mathbb{R}\\}$ such that $P_{\\theta}^{t}=Q_{\\theta,t}$?\nWhere $P_{\\theta}^{t}$ is again the restriction of $P_{\\theta}$ to …",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (W X : ℝ≥0 → Ω → ℝ)\n    (hW : ∀ t, Measurable (W t)) (hX : ∀ t, Measurable (X t))\n    (hpaths : ∀ᵐ ω ∂P, Continuous (fun t => W t ω) ∧ Continuous (fun t => X t ω))\n    (hlaw : ∀ (n : ℕ) (t : Fin n → ℝ≥0) (a b : Fin n → ℝ),\n      Measure.map (fun ω => ∑ i : Fin n, (a i * W (t i) ω + b i * X (t i) ω)) P =\n        gaussianReal 0 (Real.toNNReal (∑ i : Fin n, ∑ j : Fin n,\n          kernelInner (t i) (t j) (a i) (b i) (a j) (b j)))),\n    ¬ ∃ R : ℝ → Measure Ω, (∀ θ, IsProbabilityMeasure (R θ)) ∧\n      ∀ (θ : ℝ) (t : ℝ≥0), 0 < t → ∀ A : Set Ω,\n        MeasurableSet[⨆ s : Set.Iic t, MeasurableSpace.comap (X s.1) (borel ℝ)] A →\n        R θ A = ∫⁻ ω in A, ENNReal.ofReal\n          (Real.exp (θ * X t ω - θ ^ 2 * (1 - Real.exp (-2 * (t : ℝ))) / 4)) ∂P",
+  "solution": {
+    "problem_id": "mo-223492",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144157",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T21:48:13.465393+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:54:43Z"
+}

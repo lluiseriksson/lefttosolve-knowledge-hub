@@ -1,0 +1,36 @@
+{
+  "id": "mo-99407",
+  "title": "Is the absolute Galois group of the field of Laurent series in positive characteristic finitely generated?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/99407",
+  "module": "OMAStatements.S_mo_99407",
+  "file": "statements/mo-99407.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-99407.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $K$ is an algebraically closed field of characteristic $p>0$, then $K((t))$, the field of Laurent series with coefficients in $K$, has infinitely many Galois extensions of degree $p$. Indeed, since the field $F_{p^n}$ with $p^n$ elements is contained in $K$, the Galois group of the polynomial $X^{p^n}-X=t^{-1}$ is isomorphic to the additive group of $F_{p^n}$, i.e. to $(\\mathbb{Z}/p\\mathbb{Z})^n$. Therefore the absolute Galois group of $K((t))$ is not finitely generated. Note that this argument only uses the fact that $K$ contains $\\mathbb{F}_{p^n}$ for infinitely many $n$'s.\n\nMy question is whether the same holds true for arbitrary $K$ of positive charactersitic (perhaps we need to further assume that $K$ is infinite?). \n\nNote that if $K$ is of characteristic $0$, then the restriction map $r\\colon {\\rm Gal}(K((t))) \\to {\\rm Gal}(K)$ of the absolute Galois groups is surjective and split. If the same would have hold for $K$ of positive characteristic, we would in particular have that $K((t))$ has infinitely many extensions of degree $p$ (not necessarily Galois) and hence ${\\rm Gal}(K((t)))$ is not finitely generated. \n\nHowever, I think that $r$ may not split in positive …",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] (p : ℕ) [Fact p.Prime] [CharP K p],\n      let F := LaurentSeries K\n      let A := SeparableClosure F\n      Infinite {E : IntermediateField F A // IsGalois F E ∧ Module.finrank F E = p} ∧\n        ¬ ∃ S : Finset (A ≃ₐ[F] A), Dense (Subgroup.closure (S : Set (A ≃ₐ[F] A)) : Set (A ≃ₐ[F] A))",
+  "solution": {
+    "problem_id": "mo-99407",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143813",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T21:48:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:54:39Z"
+}

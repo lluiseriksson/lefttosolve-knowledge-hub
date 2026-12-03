@@ -1,0 +1,36 @@
+{
+  "id": "mo-131324",
+  "title": "Probability $k$ bins are non-empty.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/131324",
+  "module": "OMAStatements.S_mo_131324",
+  "file": "statements/mo-131324.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-131324.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following problem arises in the analysis of Bloom filters.\n\nConsider $m$ bins and $N=nk$ balls placed uniformly at random into the bins. A query chooses $k$ bins uniformly at random and asks if they are all non-empty. \n\nThe main questions asked are \"What is the probability that all $k$ bins in the query are non-empty?\" and from there \"For what $k$ is this probability minimized?\". It is assumed that $k$ should be a function of $m$ and $n$.\n\nThe standard version of the analysis taught the world over and reproduced in the wikipedia page linked above contains a \"now the magic occurs\" step which ignores the non-independence of the bins. \n\nIs there a clean and rigorous way of doing this analysis correctly?",
+  "lean": "theorem main :\n    (∀ (m N : ℕ), 0 < m → ∀ (S : Finset (Fin m)),\n      ((Finset.univ.filter (fun X : Fin N → Fin m => ∀ b ∈ S, ∃ i, X i = b)).card : ℝ) /\n          (m : ℝ) ^ N =\n        ∑ j ∈ Finset.range (S.card + 1),\n          (-1 : ℝ) ^ j * (S.card.choose j : ℝ) * (1 - (j : ℝ) / m) ^ N) ∧\n    (∀ (m N : ℕ), 0 < m → ∀ (S : Finset (Fin m)),\n      ((Finset.univ.filter (fun X : Fin N → Fin m => ∀ b ∈ S, ∃ i, X i = b)).card : ℝ) /\n          (m : ℝ) ^ N ≤\n        (1 - (1 - 1 / (m : ℝ)) ^ N) ^ S.card) ∧\n    (∀ (m N k : ℕ), 0 < m →\n      ((Finset.univ.filter\n          (fun p : (Fin N → Fin m) × (Fin k → Fin m) => ∀ j, ∃ i, p.1 i = p.2 j)).card : ℝ) /\n          (m : ℝ) ^ (N + k) =\n        ∑ r ∈ Finset.range (m + 1),\n          (m.choose r : ℝ) *\n            (∑ j ∈ Finset.range (r + 1),\n              (-1 : ℝ) ^ j * (r.choose j : ℝ) * (((r : ℝ) - j) / m) ^ N) *\n            ((r : ℝ) / m) ^ k) ∧\n    (∀ (c k : ℝ), 0 < c → 0 < k →\n      (1 / 2 : ℝ) ^ (Real.log 2 / c) ≤ (1 - Real.exp (-c * k)) ^ k ∧\n      ((1 - Real.exp (-c * k)) ^ k = (1 / 2 : ℝ) ^ (Real.log 2 / c) ↔ k = Real.log 2 / c))",
+  "solution": {
+    "problem_id": "mo-131324",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-131324.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:22:40.301954+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:54:50Z"
+}

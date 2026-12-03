@@ -1,0 +1,36 @@
+{
+  "id": "mo-238486",
+  "title": "Concentration of U-statistics for exchangable distributions (and the unbounded case)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/238486",
+  "module": "OMAStatements.S_mo_238486",
+  "file": "statements/mo-238486.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238486.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following so-called $U$-statistic of order 2: $$U = \\frac1{\\binom{m}{2}} \\sum_{i < j} h(w_i,w_j)$$ where $w_1,\\dots,w_m$ are IID from some distribution and $h$ is symmetric. If $|h(w_1,w_2)| \\le B$ a.s., then a classical result gives the following concentration inequality:\n\\begin{align}\n \\mathbb P( | U - \\mathbb E U| \\ge t) \\le 2 \\exp(- m t^2 /(8B^2)).\n\\end{align}\n(Maybe there are better constants known here.)\n\nI have the following two questions:\n\n• It seems to me that this immediately generalizes to the case where $(w_1,\\dots,w_n)$ has an exchangeable distribution, due to de Finetti's theorem saying that any such distribution is a result of a mixture of IID ones. More precisely, there is a random measure $G$, such that conditional on $G$, $w_1,\\dots,w_n$ are IID draws from $G$. By conditioning on $G$, using the inequality above for the IID case, and then taking expectations, we get the result for the exchangeable case. Is this argument correct?\n\n• What is the state of the art in terms of concentration bounds for such $U$-statistics, esp in the case where $h$ is not bounded? Are there clear generalization known, esp. for the exchangable case? The above argument seems …",
+  "lean": "theorem main :\n    (∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)\n        (w : ℕ → Ω → ℝ) (h : ℝ → ℝ → ℝ),\n      (∀ i, Measurable (w i)) ∧\n      ExchangeableSeq P w ∧\n      Measurable (Function.uncurry h) ∧\n      (∀ x y, h x y = h y x) ∧\n      (∀ x y, |h x y| ≤ 1) ∧\n      (∀ m ≥ 2,\n        let U := uStat m h (fun i : Fin m => w i.val)\n        (∫ ω, U ω ∂P) = 0 ∧\n        P.real {ω | (1 : ℝ) ≤ |U ω - ∫ ω', U ω' ∂P|} = 1) ∧\n      (∀ m ≥ 6,\n        let U := uStat m h (fun i : Fin m => w i.val)\n        2 * Real.exp (-(m : ℝ) * (1 : ℝ) ^ 2 / (8 * (1 : ℝ) ^ 2)) <\n          P.real {ω | (1 : ℝ) ≤ |U ω - ∫ ω', U ω' ∂P|})) ∧\n    (∀ {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]\n        (P : Measure Ω) [IsProbabilityMeasure P] (m : ℕ) (hm : 2 ≤ m) (B : ℝ) (hB : 0 < B)\n        (w : Fin m → Ω → α) (hw_meas : ∀ i, Measurable (w i))\n        (hw_indep : iIndepFun w P)\n        (hw_ident : ∀ i, IdentDistrib (w i) (w ⟨0, by omega⟩) P P)\n        (h : α → α → ℝ) (hh_meas : Measurable (Function.uncurry h))\n        (hh_symm : ∀ x y, h x y = h y x) (hh_bdd : ∀ x y, |h x y| ≤ B)\n        (t : ℝ) (ht : 0 ≤ t),\n      P.real {ω | t ≤ |uStat m h w ω - ∫ ω', uStat m h w ω' ∂P|} ≤\n        2 * Real.exp (-((m / 2 : ℕ) : ℝ) * t ^ 2 / (2 * B ^ 2)) ∧\n      P.real {ω | t ≤ |uStat m h w ω - ∫ ω', uStat m h w ω' ∂P|} ≤\n        2 * Real.exp (-(m : ℝ) * t ^ 2 / (8 * B ^ 2)))",
+  "solution": {
+    "problem_id": "mo-238486",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-238486.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:27:55.844103+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:54:47Z"
+}

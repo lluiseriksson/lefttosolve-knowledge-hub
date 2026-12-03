@@ -1,0 +1,36 @@
+{
+  "id": "mo-230383",
+  "title": "Structure theorem for non connected graded Hopf algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/230383",
+  "module": "OMAStatements.S_mo_230383",
+  "file": "statements/mo-230383.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-230383.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V^{\\bullet}$ be a graded vector space over a field of char $0$. Assume that $V^{i}=0$ for $i<1$. Then the tensor algebra has the structure of a connected cocommutative Hopf algebra and in particular its Lie algebra of primitive $P(T(V))$ is naturally ismorphic to the free Lie algebra. This result is a consequence of the structure theorem for connected Hopf algebras: given a connected Hopf algebra $H$ then\n$$ H\\cong U(P(H)), $$\nwhere $U$ is the universal enveloping algebra. Here my questions\n\n1) Is the connectess of $H$ a necessary requirement for the structure theorem? Do you know some counter examples?\n\n2) Assume $V^{i}=0$ for $i<0$, then the tensor algebra $T(V)$ is again a graded cocommutative Hopf algebra but it is no longer connected. Let $L(V)$ be the graded free Lie algebra on $V^{\\bullet}$, are $P(T(V))$ and $L(V)$ isomorphic?",
+  "lean": "theorem main :\n    (∀ (k : Type) [Field k] [CharZero k],\n      IsCocommutative k (AddMonoidAlgebra k (ZMod 2)) ∧\n      Module.finrank k (AddMonoidAlgebra k (ZMod 2)) = 2 ∧\n      Subsingleton (PrimitiveLie k (AddMonoidAlgebra k (ZMod 2))) ∧\n      IsEmpty (AddMonoidAlgebra k (ZMod 2) ≃ₐ[k]\n        UniversalEnvelopingAlgebra k (PrimitiveLie k (AddMonoidAlgebra k (ZMod 2))))) ∧\n    (∀ (k : Type) [Field k] [CharZero k] (I : Type) (d : I → ℕ),\n      ∃ e : GradedFreeLieAlgebra k I d ≃ₗ[k] GradedPrimitives k I d,\n        (∀ a : I, (e (freeLieOf k I d a) : GradedTensor k I) =\n          MonoidAlgebra.single (FreeMonoid.of a) (1 : k)) ∧\n        (∀ x y : GradedFreeLieAlgebra k I d,\n          (e (freeLieBracket k I d x y) : GradedTensor k I) =\n            gradedBracket k I d (e x) (e y)) ∧\n        (∀ (n : ℕ) (x : GradedFreeLieAlgebra k I d),\n          x ∈ freeLieDegPiece k I d n ↔\n            (e x : GradedTensor k I) ∈ tensorDegPiece k I d n))",
+  "solution": {
+    "problem_id": "mo-230383",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-230383.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T17:54:26.28134+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:54:51Z"
+}

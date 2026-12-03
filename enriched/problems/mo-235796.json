@@ -1,0 +1,37 @@
+{
+  "id": "mo-235796",
+  "title": "condition for $f \\in H^{1/2} \\cap C^0$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/235796",
+  "module": "OMAStatements.S_mo_235796",
+  "file": "statements/mo-235796.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235796.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I need to show that for $f \\in H^{1/2}(S^1) \\cap C^0(S^1)$ we have :\n$$ \\iint\\limits_{S^1 \\times S^1}{ \\frac{|f(x)-f(y)|^2}{\\sin^2(\\pi(x-y))}dx dy}< + \\infty $$\n\nand that, conversely, if $f$ is a function in $C^0(S^1)$ verifying this equation, then $f \\in H^{1/2}(S^1) \\cap C^0(S^1)$.\n\n[EDIT : the first part is done] For the first part I want to take advantage of the fact that $f \\in H^{1/2}(S^1) \\cap C^0(S^1)$ implies that the partial Fourier sums of $f$ converge uniformly towards $f$ (from a previous exercise...). Therefore I need to show that this integral, replacing $f$ by $S_nf$, is bounded by a constant not depending of $n$. With the uniform convergence, the bound on $S_nf$ then gives the bound on $f$.\n\nEverything looks good then, but I need to have a $O(n)$ bound on the following integral : $\\int\\limits_{0}^{\\pi}{ \\frac{\\sin^2(nx)}{\\sin^2(x)}dx}$ which I am having trouble getting...\n\nFor the other question, I tried to use the fact that the Cesaro partial Fourier sums converge uniformly towards a continuous function, but then I get lost in the calculations...\n\nSo two questions :\n\n• is there a good way of bounding $\\int_0^\\pi \\frac{\\sin^2(nx)}{\\sin^2(x)}dx$ by $n$ (I tried to …",
+  "lean": "theorem main :\n    (∀ n : ℕ,\n      ∫ x in Set.Ioo (0 : ℝ) Real.pi, (Real.sin ((n : ℝ) * x)) ^ 2 / (Real.sin x) ^ 2 =\n        Real.pi * (n : ℝ)) ∧\n    (∀ f : ℝ → ℂ, Continuous f → Function.Periodic f 1 →\n      douglasIntegral f =\n        4 * ∑' k : ℤ, ENNReal.ofReal (|(k : ℝ)| * ‖fourierHat f k‖ ^ 2)) ∧\n    (∀ f : ℝ → ℂ, Continuous f → Function.Periodic f 1 →\n      (InH12 f ↔ douglasIntegral f < ⊤))",
+  "solution": {
+    "problem_id": "mo-235796",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-235796.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:27:49.957754+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:54:48Z"
+}
