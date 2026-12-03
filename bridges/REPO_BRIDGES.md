@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-03T15:34:49Z` (Cycle #11). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-03T15:55:52Z` (Cycle #12). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (75 enriched items)
+## Domain: `algebra_complexity_coding_info` (80 enriched items)
 
 - **`mo-342233`** (`pending` / `proof`, 2026-12-03) — Counting special metrics on finite fields
   - Repos: `coding-theory-delsarte-ml-geometry`, `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry`, `coding-krawtchouk-chi2-geometry` | Detail: `enriched/problems/mo-342233.json`
@@ -66,7 +66,7 @@ Updated `2026-12-03T15:34:49Z` (Cycle #11). Each entry includes the Lean 4 theor
   - Repos: `det-matrix-product-verification-certificates`, `ac0-not-in-bqac0-qpoly-certificates`, `cartan-symmetric-space-synchronization`, `nfce-extensive-form-sharp-gap-and-support` | Detail: `enriched/problems/arxiv-1911.03942.json`
   - Lean: `theorem main : ∀ n m l k : ℕ,     let p := physicistsHermite n * physicistsHermite m *       physicistsHermite l * physicistsHermite k     Real.sqrt (2 / Real.pi) * (∫ x : ℝ, p.eva`
 
-## Domain: `analytic_number_theory_arithmetic` (52 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (57 enriched items)
 
 - **`mo-342233`** (`pending` / `proof`, 2026-12-03) — Counting special metrics on finite fields
   - Repos: `coding-theory-delsarte-ml-geometry`, `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry`, `coding-krawtchouk-chi2-geometry` | Detail: `enriched/problems/mo-342233.json`
@@ -132,7 +132,7 @@ Updated `2026-12-03T15:34:49Z` (Cycle #11). Each entry includes the Lean 4 theor
   - Lean: `theorem main :     ∃ C : ℕ, 0 < C ∧ ∀ (m n : ℕ) (word : Fin m → Fin n), ¬ HasAlternation word →       ∃ color : Fin n → Fin C, ∀ i j : Fin m,         i.val + 1 = j.val → word i ≠ w`
   - **Open reduction steps remaining (2):** `mo-504646.R1.H1, mo-504646.R1.H2`
 
-## Domain: `erdos_combinatorics_graphs` (36 enriched items)
+## Domain: `erdos_combinatorics_graphs` (37 enriched items)
 
 - **`mo-475972`** (`pending` / `proof`, 2026-12-03) — A pre-Ramsey set that is not Ramsey
   - Repos: `offdiag-ramsey-multiplicity-k4-k5`, `ramsey-multiplicity-k4-k5`, `ramsey-multiplicity-k6`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/mo-475972.json`
@@ -183,6 +183,10 @@ Updated `2026-12-03T15:34:49Z` (Cycle #11). Each entry includes the Lean 4 theor
 - **`mo-442448`** (`pending` / `disproof`, 2026-12-02) — Closed graph correspondence which never contains the whole support
   - Repos: `graph-slepian-area-laws`, `psd-graph-positivity-clifford-chasm`, `spectral-graph-extremal-geometry`, `extremal-spectral-graph-envelopes` | Detail: `enriched/problems/mo-442448.json`
   - Lean: `theorem main : ∀ a b : ℝ, a < b →     let I := ↥(Set.Icc a b)     ∃ φ : ProbabilityMeasure I → Set I,       (∀ μ, (φ μ).Nonempty ∧ ¬ (μ : Measure I).support ⊆ φ μ) ∧       IsClosed`
+- **`oeis-a182084`** (`pending` / `proof`, 2026-12-02) — A182084: a(n) = 3*n - n/p, where p is the smallest prime dividing n.
+  - Repos: `spectral-graph-extremal-geometry`, `erdos-1033-triangle-degree-sum`, `graph-slepian-area-laws`, `psd-graph-positivity-clifford-chasm` | Detail: `enriched/problems/oeis-a182084.json`
+  - Lean: `theorem main : ∀ n : ℕ, 3 ≤ n → IsLeast {N : ℕ | Admissible n N} (a n)`
+  - **Open reduction steps remaining (2):** `oeis-a182084.R1.H1, oeis-a182084.R1.H2`
 - **`mo-186663`** (`pending` / `proof`, 2026-12-02) — A conjecture of Erdos on consecutive differences of primes
   - Repos: `erdos-1033-triangle-degree-sum`, `erdos-36-minimum-overlap`, `erdos-128-sparse-halves`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/mo-186663.json`
   - Lean: `theorem main :     ∃ x : ℝ, Irrational x ∧       HasSum (fun n : ℕ =>         if primeGap n < primeGap (n + 1) then (1 : ℝ) / 2 ^ (n + 1) else 0) x`
@@ -195,9 +199,6 @@ Updated `2026-12-03T15:34:49Z` (Cycle #11). Each entry includes the Lean 4 theor
 - **`mo-504524`** (`pending` / `disproof`, 2026-12-02) — Polynomial conditions on cycle space of simple graph
   - Repos: `det-matrix-product-verification-certificates`, `erdos-36-minimum-overlap`, `psd-graph-positivity-clifford-chasm`, `spectral-graph-extremal-geometry` | Detail: `enriched/problems/mo-504524.json`
   - Lean: `theorem main :     ∀ (V : Type) [DecidableEq V] (G : SimpleGraph V),       (∀ v, (G.neighborSet v).ncard = 3) →       ∀ Φ : Set (EdgeFamily V),         (∀ C ∈ Φ, IsCycle G C) →    `
-- **`mo-212368`** (`open` / `disproof`, 2026-12-02) — An algebraic strengthening of the Saturation Conjecture
-  - Repos: `ternary-cap-set-growth-certificates`, `border-vp-vnp-residue-certificates`, `coding-discrete-information-geometry`, `gaussian-steering-analytic-saturation-and-chsh` | Detail: `enriched/problems/mo-212368.json`
-  - Lean: `theorem main :     ∀ (R : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]       [Finite (ResidueField R)]       (M : Type) [AddCommGroup M] [Module R M] [Finite M]     `
 
 ## Domain: `general` (6 enriched items)
 
@@ -222,7 +223,7 @@ Updated `2026-12-03T15:34:49Z` (Cycle #11). Each entry includes the Lean 4 theor
   - Lean: `theorem main : ∀ n : ℕ, a (n + 1) - a n =     (Module.finrank ℂ (CuspForm (Gamma0 96) (2 * ((n : ℤ) + 2))) : ℤ)`
   - **Open reduction steps remaining (4):** `oeis-a003185.R2.H2.R1.H1, oeis-a003185.R2.H2.R1.H2, oeis-a003185.R2.H1, oeis-a003185.R1.H1`
 
-## Domain: `spectral_matrix_operator_pde` (47 enriched items)
+## Domain: `spectral_matrix_operator_pde` (52 enriched items)
 
 - **`mo-443843`** (`pending` / `disproof`, 2026-12-03) — Modules over the unipotent subalgebra as direct summands of modules over a semisimple Lie algebra
   - Repos: `lie-algebra-trainability-certificates`, `positive-grassmannian-plucker-chasm`, `grh-lean-linear-window-sharp-bounds`, `radical-turnpike-galois-barriers-and-sdp` | Detail: `enriched/problems/mo-443843.json`

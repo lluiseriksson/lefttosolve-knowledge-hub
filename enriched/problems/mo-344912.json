@@ -1,0 +1,37 @@
+{
+  "id": "mo-344912",
+  "title": "Factoring a topological universal cover",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/344912",
+  "module": "OMAStatements.S_mo_344912",
+  "file": "statements/mo-344912.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344912.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a compact, connected, locally path-connected, and semilocally simply connected topological group with $\\pi_1(X) \\cong \\mathbb{Z}$. \n\nLet $u\\colon \\widetilde{X}\\to X$ be its topological universal cover, which also has the structure of a topological group.\n\nLet $Y$ be a locally path-connected topological space. \n\nSuppose there exists a surjective, local homeomorphism $f\\colon \\widetilde{X}\\to Y$ and a (surjective) morphism $a\\colon Y \\to X$ of topological spaces with connected fibers such that $u = a\\circ f$. \n\nThus, one could say that the universal cover $u$ ''factors'' through $f$ and $a$. \n\nQuestion. With these above conditions, can one deduce that $Y$ is a topological group? \n\nThanks in advance for the help!",
+  "lean": "theorem main : ∀ (X : Type*) (E : Type*) (Y : Type*)\n    [TopologicalSpace X] [Group X] [IsTopologicalGroup X] [CompactSpace X]\n    [ConnectedSpace X] [LocallyPathConnectedSpace X],\n    SemilocallySimplyConnected X →\n    Nonempty (FundamentalGroup X (1 : X) ≃* Multiplicative ℤ) →\n    ∀ [TopologicalSpace E] [Group E] [IsTopologicalGroup E] [SimplyConnectedSpace E]\n      [TopologicalSpace Y] [LocallyPathConnectedSpace Y]\n      (u : E → X) (f : E → Y) (a : C(Y, X)),\n      IsCoveringMap u → IsLocalHomeomorph f → Surjective f → Surjective a →\n      u = a ∘ f → (∀ x : X, IsConnected (a ⁻¹' {x})) →\n      ∃ g : Group Y, @IsTopologicalGroup Y _ g ∧\n        ∀ y z : Y, a (@HMul.hMul Y Y Y (@instHMul Y g.toMul) y z) = a y * a z",
+  "solution": {
+    "problem_id": "mo-344912",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133623",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T09:47:55.024107+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:55:51Z"
+}

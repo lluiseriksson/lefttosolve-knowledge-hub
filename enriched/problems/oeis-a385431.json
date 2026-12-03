@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a385431",
+  "title": "A385431: Leading digit of the decimal expansion of the prime zeta function at n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 22,
+  "points": 24,
+  "ref": "https://oeis.org/A385431",
+  "module": "OMAStatements.S_oeis_a385431",
+  "file": "statements/oeis-a385431.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a385431.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is conjectured that a(n) = A111395(n) for all n >= 10 (see \"Is the leading digit of the decimal expansion of the prime zeta function at n equal to the first digit of 5^n, for all integers n >= 10?\" in Links). · For all n > 9, a(n) = most significant (nonzero) digit of 5^n (conjectured).",
+  "lean": "theorem main : ∀ n : ℕ, 10 ≤ n → a n = leadDigit5 n",
+  "solution": {
+    "problem_id": "oeis-a385431",
+    "handle": "perturbedmuffin",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133693",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-02T09:51:55.010088+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:55:50Z"
+}

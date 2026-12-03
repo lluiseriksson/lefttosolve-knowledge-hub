@@ -1,0 +1,36 @@
+{
+  "id": "mo-412631",
+  "title": "Non-emptiness of spectrum $\\sigma(a)$ in non-Archimedean Banach algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/412631",
+  "module": "OMAStatements.S_mo_412631",
+  "file": "statements/mo-412631.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412631.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to determine whether or not the standard proof that the spectrum of a point in a unital Banach algebra is non-empty can be adapted to prove the same thing over certain non-Archimedean fields, in particular the field $\\hat{\\mathbb{C}}$ of complex Hahn series.\n\nThe standard proof involves showing that if $\\sigma(a)$ is empty, then for each $\\psi\\in A^*$, the map $\\lambda\\mapsto\\psi((\\lambda1_A-a)^{-1}):\\mathbb{C}\\to\\mathbb{C}$ is bounded, entire and vanishes at infinity, so vanishes on the whole of $\\mathbb{C}$ by Liouville's Theorem, which leads to a contradiction.\n\nThere are some analogues of Liouville's Theorem that work over non-Archimedean fields e.g. Theorem 1.4.5 here and one in Schikhof's Ultrametric Calculus, although these may not be strong enough to apply to $f$.\n\nFor example, even if $f$ vanishes at infinity, we still need to show that it is bounded on a closed ball centred at the origin. But in this non-Archimedean case, closed balls are non-compact, so it might be the case that $f$ is unbounded and a stronger form of Liouville's Theorem would be required.\n\nAlternatively, I am looking for counterexamples to disprove this. Any advice as to how I might resolve …",
+  "lean": "theorem main :\n    (∀ (K : Type) [NormedField K] [IsUltrametricDist K] [CompleteSpace K],\n      HasEmptySpectrumCounterexample K) ∧\n    (CompleteSpace ComplexHahn ∧\n      IsUltrametricDist ComplexHahn ∧\n      (∃ x : ComplexHahn, 1 < ‖x‖) ∧\n      HasEmptySpectrumCounterexample ComplexHahn)",
+  "solution": {
+    "problem_id": "mo-412631",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133468",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T11:57:22.645194+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:55:47Z"
+}

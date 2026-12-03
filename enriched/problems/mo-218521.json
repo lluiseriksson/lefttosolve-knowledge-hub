@@ -1,0 +1,53 @@
+{
+  "id": "mo-218521",
+  "title": "Nilpotent Groups of Generalized Prime Exponent",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/218521",
+  "module": "OMAStatements.S_mo_218521",
+  "file": "statements/mo-218521.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218521.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A group $G$ is called of generalized exponent $n$ if there exists elements $a_1,\\dots,a_n \\in G$ such that $x^{a_1}\\cdots x^{a_n}=1$ for all $x\\in G$, where $x^a=a^{-1}xa$.\nSee the following question \nGeneralized identities of (soluble) groups\n\nEvery nilpotent group $G$ of generalized exponent $m$ has finite exponent dividing $m^c$, where $c$ is the nilpotent class of $G$. If $m=p$ is prime, is it true that the nilpotent group $G$ has exponent dividing $p^2$. I have proved it for $p\\in \\{2,3,5,7\\}$.",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Group.IsNilpotent G] (p : ℕ) (hp : p.Prime)\n    (a : Fin p → G), (∀ x : G, (List.ofFn fun i => (a i)⁻¹ * x * a i).prod = 1) →\n    ∀ x : G, x ^ (p ^ 2) = 1",
+  "solution": {
+    "problem_id": "mo-218521",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171353#proofs/mo-218521.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T02:21:14.674855+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-218521.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ (G : Type) [Group G] [Group.IsNilpotent G],\n    (∀ x y z : G, x⁻¹ * y⁻¹ * x * y * z = z * (x⁻¹ * y⁻¹ * x * y)) →\n    ∀ (p : ℕ) (hp : p.Prime) (a : Fin p → G),\n      (∀ x : G, (List.ofFn fun i => (a i)⁻¹ * x * a i).prod = 1) → ∀ x : G, x ^"
+    },
+    {
+      "id": "mo-218521.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ (G : Type) [Group G] [Group.IsNilpotent G],\n    (¬ ∀ x y z : G, x⁻¹ * y⁻¹ * x * y * z = z * (x⁻¹ * y⁻¹ * x * y)) →\n    ∀ (p : ℕ) (hp : p.Prime) (a : Fin p → G),\n      (∀ x : G, (List.ofFn fun i => (a i)⁻¹ * x * a i).prod = 1) → ∀ x : G, x"
+    }
+  ],
+  "enriched_utc": "2026-12-03T15:55:46Z"
+}

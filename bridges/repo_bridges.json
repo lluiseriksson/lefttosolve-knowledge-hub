@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-03T15:34:49Z",
-  "cycle": 11,
-  "count": 133,
+  "updated_utc": "2026-12-03T15:55:52Z",
+  "cycle": 12,
+  "count": 143,
   "items": [
     {
       "problem_id": "mo-89807",
@@ -2427,6 +2427,43 @@
       "priority_score": 117
     },
     {
+      "problem_id": "mo-223219",
+      "title": "Spectral theory of Bochner integral operators",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T13:19:39.388802+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135486",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_223219",
+      "proofFile": "proofs/mo-223219.lean",
+      "lean_preview": "theorem main :\n    ¬ ∀ (J : ℝ → (H →L[ℂ] H)) (a b : ℝ → ℝ),\n      Continuous J →\n      (∀ t ∈ Set.Icc (0 : ℝ) 1, IsSelfAdjoint (J t)) →\n      (∀ t ∈ Set.Icc (0 : ℝ) 1, a t ≤ b t ∧ essSpectrum (J t) = Set.Icc (a t) (b t)) →\n      BddBelow (a '' Set.Icc 0 1) → BddAbove (b '' Set.Icc 0 1) →\n      essSp",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "hilbert",
+        "information",
+        "operator",
+        "spectral"
+      ],
+      "matched_repos": [
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "coding-discrete-information-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "extremal-spectral-graph-envelopes",
+        "finite-sample-spectral-certificates",
+        "functional-numradius-mercer-banach-lp"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "mo-261624",
       "title": "Uniform Artin-Rees bound for annihilators in Noetherian local rings",
       "outcome": "pending",
@@ -2528,6 +2565,38 @@
       "priority_score": 109
     },
     {
+      "problem_id": "oeis-a384669",
+      "title": "A384669: Positive integers setting a new record for the sum of the square roots of the prime exponents.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T12:06:55.894779+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135043",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a384669",
+      "proofFile": "proofs/oeis-a384669.lean",
+      "lean_preview": "theorem main :\n    (∀ x y : ℝ, 0 ≤ x → x < y → y ≤ 1 → (A x ∩ A y).Finite) ∧\n    (∀ n : ℕ, 1 ≤ n →\n      ∀ᶠ x in nhdsWithin (0 : ℝ) (Set.Ioi 0), term x n = Nat.nth (· ∈ B168264) (n - 1)) ∧\n    (∀ n : ℕ, 1 ≤ n →\n      ∀ᶠ x in nhdsWithin (1 : ℝ) (Set.Iio 1), term x n = Nat.nth (· ∈ B029744') (n - 1)) ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "abundant-factoring-sharp-exponents-and-endpoint",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "nearly-optimal-integer-roots-certificates",
+        "phase-retrieval-stability-exponents",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
       "problem_id": "mo-293239",
       "title": "Convergence of integral formula for Fourier inversion (and Hilbert transform) for integrable piecewise-smooth functions",
       "outcome": "pending",
@@ -2561,6 +2630,39 @@
       ],
       "top_repo_score": 9,
       "priority_score": 120
+    },
+    {
+      "problem_id": "mo-412631",
+      "title": "Non-emptiness of spectrum $\\sigma(a)$ in non-Archimedean Banach algebras",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T11:57:22.645194+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133468",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_412631",
+      "proofFile": "proofs/mo-412631.lean",
+      "lean_preview": "theorem main :\n    (∀ (K : Type) [NormedField K] [IsUltrametricDist K] [CompleteSpace K],\n      HasEmptySpectrumCounterexample K) ∧\n    (CompleteSpace ComplexHahn ∧\n      IsUltrametricDist ComplexHahn ∧\n      (∃ x : ComplexHahn, 1 < ‖x‖) ∧\n      HasEmptySpectrumCounterexample ComplexHahn)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "banach",
+        "operator"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "functional-numradius-mercer-banach-lp",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 108
     },
     {
       "problem_id": "mo-265468",
@@ -2635,6 +2737,41 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-498931",
+      "title": "Explicit inversion of operator",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T10:17:07.964508+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132215",
+      "fields": [
+        "Operator Theory",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_498931",
+      "proofFile": "proofs/mo-498931.lean",
+      "lean_preview": "theorem main :\n    ∀ (β : Measure ℝ) [IsProbabilityMeasure β] (K : Kernel ℝ ℝ) [IsMarkovKernel K],\n    let α := K ∘ₘ β\n    ∀ (S : Lp ℝ 1 β →L[ℝ] Lp ℝ 1 α) (T : Lp ℝ ∞ α →L[ℝ] Lp ℝ ∞ β),\n    (∀ f : Lp ℝ ∞ α, ⇑(T f) =ᵐ[β] fun y => ∫ x, f x ∂K y) →\n    (∀ (f : Lp ℝ ∞ α) (g : Lp ℝ 1 β),\n      (∫ x, f x ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "openai-simple-polytope-diameter-certificates",
+        "quantum-entropic-metric-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry",
+        "number-theory-explicit-envelopes",
+        "openai-tape-int-mult-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "mo-182326",
       "title": "Is $\\mathbb{Z}^{\\omega}$ ever the union of a chain of proper subgroups each isomorphic to $\\mathbb{Z}^{\\omega}$?",
       "outcome": "open",
@@ -2667,6 +2804,178 @@
       ],
       "top_repo_score": 7,
       "priority_score": 114
+    },
+    {
+      "problem_id": "oeis-a182084",
+      "title": "A182084: a(n) = 3*n - n/p, where p is the smallest prime dividing n.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T09:55:12.766089+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133795",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a182084",
+      "proofFile": "proofs/oeis-a182084.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 3 ≤ n → IsLeast {N : ℕ | Admissible n N} (a n)",
+      "open_steps_remaining": [
+        "oeis-a182084.R1.H1",
+        "oeis-a182084.R1.H2"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "bipartite",
+        "graph",
+        "prime"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "graph-slepian-area-laws",
+        "psd-graph-positivity-clifford-chasm",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 115
+    },
+    {
+      "problem_id": "oeis-a385431",
+      "title": "A385431: Leading digit of the decimal expansion of the prime zeta function at n.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T09:51:55.010088+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133693",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a385431",
+      "proofFile": "proofs/oeis-a385431.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 10 ≤ n → a n = leadDigit5 n",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime",
+        "zeta"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 95
+    },
+    {
+      "problem_id": "mo-344912",
+      "title": "Factoring a topological universal cover",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T09:47:55.024107+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133623",
+      "fields": [
+        "General Topology",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_344912",
+      "proofFile": "proofs/mo-344912.lean",
+      "lean_preview": "theorem main : ∀ (X : Type*) (E : Type*) (Y : Type*)\n    [TopologicalSpace X] [Group X] [IsTopologicalGroup X] [CompactSpace X]\n    [ConnectedSpace X] [LocallyPathConnectedSpace X],\n    SemilocallySimplyConnected X →\n    Nonempty (FundamentalGroup X (1 : X) ≃* Multiplicative ℤ) →\n    ∀ [TopologicalS",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "abundant-factoring-sharp-exponents-and-endpoint",
+        "cogentic-deterministic-factoring-certificates",
+        "unitary-multiplicative-finite-free-info",
+        "local-certification-phase-boundary",
+        "universal-extraction-sharp-constants",
+        "analytic-multiplicative-sieve-diophantine-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-347732",
+      "title": "Smooth derivations of a Banach space",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T09:44:16.060464+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133580",
+      "fields": [
+        "Differential Geometry",
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_347732",
+      "proofFile": "proofs/mo-347732.lean",
+      "lean_preview": "theorem main : ExistsNonVectorFieldDerivation ℝ ∧ ExistsNonVectorFieldDerivation ℂ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "banach",
+        "operator"
+      ],
+      "matched_repos": [
+        "functional-operator-fredholm-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "curve-isoperimetric-csf-geometry",
+        "frame-erasure-grassmannian-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-291619",
+      "title": "Specifying cokernels of all powers of $p$-adic matrix",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T09:44:07.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133563",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_291619",
+      "proofFile": "proofs/mo-291619.lean",
+      "lean_preview": "theorem main : ∀ (p d : ℕ) [Fact p.Prime] (A : Matrix (Fin d) (Fin d) ℤ_[p]),\n    A.det ≠ 0 → ∀ k ≤ d, ∃ (N T : ℕ) (initial : Fin (N + T) → ℚ) (ratio : ℚ),\n      0 < T ∧ (∀ i : Fin (N + T), minorNorm k (A ^ (i : ℕ)) = (initial i : ℝ)) ∧\n      ∀ n ≥ N, minorNorm k (A ^ (n + T)) = (ratio : ℝ) * minorN",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "information",
+        "matrix",
+        "prime"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "coding-discrete-information-geometry",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "respaldo-lean-transfer-matrix",
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 138
     },
     {
       "problem_id": "mo-352834",
@@ -3690,6 +3999,40 @@
       ],
       "top_repo_score": 8,
       "priority_score": 102
+    },
+    {
+      "problem_id": "mo-218521",
+      "title": "Nilpotent Groups of Generalized Prime Exponent",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T02:21:14.674855+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171353#proofs/mo-218521.lean",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_218521",
+      "proofFile": "proofs/mo-218521.lean",
+      "lean_preview": "theorem main : ∀ (G : Type) [Group G] [Group.IsNilpotent G] (p : ℕ) (hp : p.Prime)\n    (a : Fin p → G), (∀ x : G, (List.ofFn fun i => (a i)⁻¹ * x * a i).prod = 1) →\n    ∀ x : G, x ^ (p ^ 2) = 1",
+      "open_steps_remaining": [
+        "mo-218521.R1.H1",
+        "mo-218521.R1.H2"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "openai-fft-logarithmic-exponent-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
     },
     {
       "problem_id": "mo-173446",

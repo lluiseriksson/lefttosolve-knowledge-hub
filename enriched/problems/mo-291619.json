@@ -1,0 +1,36 @@
+{
+  "id": "mo-291619",
+  "title": "Specifying cokernels of all powers of $p$-adic matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/291619",
+  "module": "OMAStatements.S_mo_291619",
+  "file": "statements/mo-291619.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291619.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a matrix $A \\in M_d(\\mathbb{Z}_p)$ (with nonzero determinant), viewed as a map $\\mathbb{Z}_p^d \\to \\mathbb{Z}_p^d$, I am interested in the sequence of abelian $p$-groups $\\{coker(A^n)\\}_{n \\geq 1}$ (equivalently, invariant factors/Smith normal forms of all powers). For certain matrices, it is quite clear that this sequence of groups follows a pattern, e.g. if $A$ is diagonal we only need to know the cokernel of $A$ and this determines all the others. In general, I am hoping there is some nice, finite combinatorial object that packages all of the information of this sequence, but any way to specify any such sequence via, say, a finite number of integers would be a very good start.\n\nNote: Someone asking more or less the same question but over any PID made a stronger conjecture which people in the comments were optimistic could be proven, but this proof never appeared. Such a proof would immediately solve my problem.",
+  "lean": "theorem main : ∀ (p d : ℕ) [Fact p.Prime] (A : Matrix (Fin d) (Fin d) ℤ_[p]),\n    A.det ≠ 0 → ∀ k ≤ d, ∃ (N T : ℕ) (initial : Fin (N + T) → ℚ) (ratio : ℚ),\n      0 < T ∧ (∀ i : Fin (N + T), minorNorm k (A ^ (i : ℕ)) = (initial i : ℝ)) ∧\n      ∀ n ≥ N, minorNorm k (A ^ (n + T)) = (ratio : ℝ) * minorNorm k (A ^ n)",
+  "solution": {
+    "problem_id": "mo-291619",
+    "handle": "unbowedgod",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133563",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T09:44:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:55:52Z"
+}

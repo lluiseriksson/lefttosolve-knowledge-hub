@@ -1,0 +1,37 @@
+{
+  "id": "mo-347732",
+  "title": "Smooth derivations of a Banach space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/347732",
+  "module": "OMAStatements.S_mo_347732",
+  "file": "statements/mo-347732.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347732.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be a real (or complex) Banach space. By $C^\\infty(E) $ we mean the space of all functions $f:E\\to \\mathbb{R}(f:E\\to \\mathbb{C})$ which are smooth in the sense of Frechet diffetentiability. A derivation is a linear map $D:C^\\infty (E)\\to C^\\infty(E)$ which satisfies $D(fg)=D(f)g+fD(g)$.\nAs an example of a derivation we assume that $H:E\\to E$ is a smooth map then we consider vector field $Z'=H(z)$ on $E$. So we have a derivation $D$ with $D(f)(x)=df(x).H(x)$ where $df$ is the Frechet differential of $f$.\n\nIs there a Banach space $E$ with a derivation $D$ which does not arrive from a vector field as in the above example?",
+  "lean": "theorem main : ExistsNonVectorFieldDerivation ℝ ∧ ExistsNonVectorFieldDerivation ℂ",
+  "solution": {
+    "problem_id": "mo-347732",
+    "handle": "sobrien032",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133580",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T09:44:16.060464+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:55:51Z"
+}
