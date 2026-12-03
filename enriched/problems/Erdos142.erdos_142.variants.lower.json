@@ -1,0 +1,347 @@
+{
+  "id": "Erdos142.erdos_142.variants.lower",
+  "title": "Erdős Problem 142 — lower",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 71,
+  "fame": 70,
+  "points": 62,
+  "ref": "https://www.erdosproblems.com/142",
+  "module": "FormalConjectures.ErdosProblems.«142»",
+  "file": "FormalConjectures/ErdosProblems/142.lean",
+  "line": 50,
+  "proofFile": "proofs/Erdos142.erdos_142.variants.lower.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Show that $r_k(N) = o_k(N / \\log N)$, where $r_k(N)$ the largest possible size of a subset\nof $\\{1, \\dots, N\\}$ that does not contain any non-trivial $k$-term arithmetic progression.",
+  "lean": "theorem erdos_142.variants.lower (k : ℕ) (hk : 1 < k) :\n    (fun N => (r k N : ℝ)) =o[atTop] (fun N : ℕ => N / (N : ℝ).log)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R3.H1.R1.H2.R3.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ C c η : ℝ, 0 < C ∧ 0 < c ∧ 0 < η ∧\n  ∀ (N : ℕ) (S : Finset ℕ), 3 ≤ N → S ⊆ Finset.Icc 1 N →\n    (¬ ∃ a d : ℕ, 0 < d ∧ ∀ i < 6, a + i * d ∈ S) →\n    (S.card : ℝ) ≤ C * N * Real.exp (-c * (Real.log (Real.log N)) ^ (1 + η))"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R3.H1.R1.H2.R3.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k : ℕ, (k = 5 ∨ 7 ≤ k) → ∃ C c η : ℝ, 0 < C ∧ 0 < c ∧ 0 < η ∧\n    ∀ (N : ℕ) (S : Finset ℕ), 3 ≤ N → S ⊆ Finset.Icc 1 N →\n      (¬ ∃ a d : ℕ, 0 < d ∧ ∀ i < k, a + i * d ∈ S) →\n      (S.card : ℝ) ≤ C * N * Real.exp (-c * (Real.log (Real.log"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R3.H2.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {N q L : ℕ} {S T : Finset ℕ} {c : ℝ}, 0<q → 0<L → L≤(N-(q-1))/q →\n    0≤c → T⊆S → (∀ x∈T, q≤x ∧ x≤N) →\n    (1+c)*((S.card:ℝ)/N)*(T.card:ℝ)*(L:ℝ)^2 <\n      ((L*T.card+2*(∑ h ∈ Finset.Icc 1 L,\n        (L-h)*(T.filter (fun x => x+q*h∈T)).car"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R3.H2.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ A B c0 η : ℝ, 1 ≤ A ∧ 1 ≤ B ∧ 0 < c0 ∧ 0 < η ∧ η ≤ 1 ∧\n    ∀ (N : ℕ) (S : Finset ℕ), 16 ≤ N → S ⊆ Finset.Icc 1 N →\n      (S : Set ℕ).IsAPOfLengthFree 4 → 0 < S.card → 10 * S.card ≤ 9 * N →\n      let F := Real.exp (A * Real.log (4 * (N : ℝ"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R2.H1.R2.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ) (x : ℝ), x ≤ (n : ℝ) ↔ ⌈x⌉₊ ≤ n"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R2.H1.R2.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ A B c0 : ℝ, 3 ≤ A ∧ 1 ≤ B ∧ 0 < c0 ∧\r\n    ∀ (N : ℕ) (S : Finset ℕ), 16 ≤ N → S ⊆ Finset.Icc 1 N →\r\n      (S : Set ℕ).IsAPOfLengthFree 4 → 0 < S.card → N ≤ S.card ^ 2 →\r\n      Real.exp (A * Real.log (4 * (N : ℝ) / (S.card : ℝ)) ^ B) ≤ (N :"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R1.H1.R2.H2.R3.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k N p : ℕ, 2 ≤ k → 2 * N < p → ∀ S : Finset ℕ, S ⊆ Finset.Icc 1 N →\n    (¬ ∃ a d : ℕ, 0 < d ∧ ∀ i < k, a + i * d ∈ S) →\n    ∃ E : Finset (ZMod p), E.card = S.card ∧\n      ¬ ∃ a d : ZMod p, d ≠ 0 ∧ ∀ i : ℕ, i < k → a + (i : ZMod p) * d ∈ E"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R1.H1.R2.H2.R3.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ C c ε : ℝ, 0 < C ∧ 0 < c ∧ 0 < ε ∧ ∀ᶠ p : ℕ in atTop, p.Prime →\n    ∀ E : Finset (ZMod p),\n      (¬ ∃ a d : ZMod p, d ≠ 0 ∧ ∀ i : ℕ, i < 4 → a + (i : ZMod p) * d ∈ E) →\n      (E.card : ℝ) ≤ C * (p : ℝ) * Real.exp (-c * Real.log (p : ℝ) ^ "
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R3.H2.R2.H2.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k N p : ℕ, 2 ≤ k → 2 * N < p → ∀ S : Finset ℕ, S ⊆ Finset.Icc 1 N →\n    (¬ ∃ a d : ℕ, 0 < d ∧ ∀ i < k, a + i * d ∈ S) →\n    ∃ E : Finset (ZMod p), E.card = S.card ∧\n      ¬ ∃ a d : ZMod p, d ≠ 0 ∧ ∀ i : ℕ, i < k → a + (i : ZMod p) * d ∈ E"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R3.H2.R2.H2.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k : ℕ, 5 ≤ k → ∃ C c ε : ℝ, 0 < C ∧ 0 < c ∧ 0 < ε ∧ ∀ᶠ p : ℕ in atTop, p.Prime →\n    ∀ E : Finset (ZMod p),\n      (¬ ∃ a d : ZMod p, d ≠ 0 ∧ ∀ i : ℕ, i < k → a + (i : ZMod p) * d ∈ E) →\n      (E.card : ℝ) ≤ C * (p : ℝ) * Real.exp (-c * Re"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H2.R2.H2.R2.H2.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ) (x : ℝ), x ≤ (n : ℝ) ↔ ⌈x⌉₊ ≤ n"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H2.R2.H2.R2.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ K : ℕ, ∃ k : ℕ, K ≤ k ∧ 5 ≤ k ∧\r\n    ∃ A B c0 : ℝ, 1 ≤ A ∧ 1 ≤ B ∧ 0 < c0 ∧\r\n      ∀ (N : ℕ) (S : Finset ℕ), 2 * k ^ 2 ≤ N → S ⊆ Finset.Icc 1 N →\r\n        (S : Set ℕ).IsAPOfLengthFree k → 0 < S.card →\r\n        2 * k * S.card ≤ (2 * k - 1)"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H1.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (N s : ℕ) (C : ℝ) (B : ℕ), 3 ≤ C → 0 < B → 0 < s → s ≤ N →\n    C * (2 + Real.log ((N : ℝ) / (s : ℝ))) ^ B ≤ Real.log (N : ℝ) →\n    128 ≤ N ∧ Real.log (N : ℝ) - C * (2 + Real.log ((N : ℝ) / (s : ℝ))) ^ B ≤ Real.log ((N / 4 : ℕ) : ℝ)"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H1.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (N : ℕ) (A : Finset ℕ), 16 ≤ N → A ⊆ Finset.range N →\n    (∀ t < 4, t * (N / 4) + (N / 4 - 1) * 1 < N) ∧\n    A.card ≤ (∑ t ∈ Finset.range 4, ((Finset.range (N / 4)).filter (fun i => t * (N / 4) + i * 1 ∈ A)).card) + 3"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H1.R3.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (A : Finset ℕ) (a d N' : ℕ), 0 < d →\n    ((Finset.range N').filter (fun i => a + i * d ∈ A)).card =\n      (((Finset.range N').image (fun i => a + i * d)) ∩ A).card"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H1.R3.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ (C c : ℝ) (B q : ℕ), 3 ≤ C ∧ 0 < c ∧ c ≤ 1 ∧ 0 < B ∧\n    ∀ (N p : ℕ) [NeZero p] (A : Finset ℕ), 128 ≤ N →\n      A ⊆ Finset.range N → 0 < A.card → 8 * A.card ≤ 7 * N →\n      Nat.Prime p → 4 * N < p → p ≤ 8 * N →\n      A.card ≤ (∑ t ∈ Finse"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H1.R3.H1.R1.H1.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (N : ℕ) (S : Finset ℕ),\n    4 * S.card < ((S ×ˢ Finset.Icc 1 N).filter (fun p => p.1 + p.2 ∈ S ∧ p.1 + 2 * p.2 ∈ S)).card →\n    ∃ a ∈ S, 5 ≤ ((Finset.Icc 1 N).filter (fun d => a + d ∈ S ∧ a + 2 * d ∈ S)).card"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H1.R3.H1.R1.H1.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ K : ℕ, ∀ (N : ℕ) (A : Finset ℕ) (t : ℕ), 0 < N → A ⊆ Finset.Icc 1 N →\n    (A : Set ℕ).IsAPOfLengthFree 4 →\n    (∀ u M : ℕ, 0 < M → M < N →\n      N * (A ∩ Finset.Icc (u + 1) (u + M)).card ^ 3 < M * A.card ^ 3) →\n    10 * N < ((A ×ˢ Finset."
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R3.H1.R3.H2.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let Grid := fun F : Finset (Finset ℕ) => ∃ (Q : Finset ℕ) (e : ℕ), 0 < e ∧\n      F = {Q, Q.image (fun x => x+e), Q.image (fun x => x+2*e)}\n  ∃ K : ℕ, ∀ (N : ℕ) (P : Finset (Finset ℕ)),\n    (∀ Q ∈ P, (Q : Set ℕ).IsAPOfLength 3) →\n    (P : Se"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R3.H1.R3.H2.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let Grid := fun F : Finset (Finset ℕ) => ∃ (Q : Finset ℕ) (e : ℕ), 0 < e ∧\n      F = {Q, Q.image (fun x => x+e), Q.image (fun x => x+2*e)}\n  ∃ K : ℕ, ∀ (N : ℕ) (P : Finset (Finset ℕ)),\n    (∀ Q ∈ P, (Q : Set ℕ).IsAPOfLength 3) →\n    (P : Se"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R3.H1.R2.H2.R1.H1.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 2 ≤ N → ∀ S : Finset ℕ, S ⊆ Finset.Icc 1 N →\n    (S : Set ℕ).IsAPOfLengthFree 4 →\n    4 * S.card ≤ 3 * (N + 3) ∧\n    ∃ p : ℕ, p.Prime ∧ 2 * N < p ∧ p ≤ 4 * N ∧\n      (S.image (fun x : ℕ => (x : ZMod p))).card = S.card ∧\n      ¬ ∃ a"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R3.H1.R2.H2.R1.H1.R3.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (p : ℕ) [Fact p.Prime], 5 ≤ p → ∀ E : Finset (ZMod p),\n    (¬ ∃ a d : ZMod p, d ≠ 0 ∧ ∀ i : ℕ, i < 4 → a + (i : ZMod p) * d ∈ E) →\n    let α : ℝ := (E.card : ℝ) / (p : ℝ)\n    let f : ZMod p → ℝ := fun x => (if x ∈ E then (1 : ℝ) else 0) -"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R3.H1.R2.H2.R1.H1.R3.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (p : ℕ) [NeZero p] (f : ZMod p → ℝ), (∀ x, |f x| ≤ 1) →\n    ∃ ξ : ZMod p → ZMod p,\n      (∑ x : ZMod p, ∑ h₁ : ZMod p, ∑ h₂ : ZMod p, ∑ h₃ : ZMod p,\n        f x * f (x + h₁) * f (x + h₂) * f (x + h₁ + h₂) *\n        f (x + h₃) * f (x + h₁ "
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R3.H1.R2.H2.R1.H1.R3.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ δ D : ℝ, 0 < δ ∧ 1 ≤ D ∧ ∀ m n : ℕ, 2000000 ≤ n →\n    2 ^ m * r 3 n = n → (∀ j, 0 < j → j < n → j < 2 ^ m * r 3 j) →\n    ∀ A : Finset ℕ, A ⊆ Icc 1 n → (A : Set ℕ).IsAPOfLengthFree 4 → n ^ 2 ≤ 4 * A.card ^ 3 →\n      4 * ((n / 1000000 : ℕ) "
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ) (x : ℝ), x ≤ (n : ℝ) ↔ ⌈x⌉₊ ≤ n"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k : ℕ, 4 ≤ k → ∃ n > 0, ∀ τ : ℝ, 0 < τ → τ ≤ 1 / 2 → ∃ E : ℕ, 2 ≤ E ∧\r\n  let B := fun (m : ℕ) (N : Fin m → ℕ) => Fintype.piFinset fun i => Ico (0 : ℤ) (N i)\r\n  let T := fun m d : ℕ => (i : Fin d) → MvPolynomial (Fin m ⊕ Fin i) ℝ\r\n  let V "
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2.R1.H2.R2.H2.R2.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 2 ≤ N → ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 N →\n    (A : Set ℕ).IsAPOfLengthFree 4 →\n    A.card ^ 4 ≤ ((A ×ˢ A).image (fun p => p.1 + p.2)).card *\n      (((A ×ˢ A) ×ˢ (A ×ˢ A)).filter (fun q => q.1.1 + q.1.2 = q.2.1 + q.2.2)).card ∧\n "
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2.R1.H2.R2.H2.R2.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (p : ℕ) [Fact p.Prime], 5 ≤ p → ∀ E : Finset (ZMod p),\n    (¬ ∃ a d : ZMod p, d ≠ 0 ∧ ∀ i : ℕ, i < 4 → a + (i : ZMod p) * d ∈ E) →\n    let α : ℝ := (E.card : ℝ) / (p : ℝ)\n    let f : ZMod p → ℝ := fun x => (if x ∈ E then (1 : ℝ) else 0) -"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2.R1.H2.R2.H2.R2.H2.R2.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (p : ℕ) [NeZero p] (f : ZMod p → ℝ), (∀ x, |f x| ≤ 1) →\n    ∃ ξ : ZMod p → ZMod p,\n      (∑ x : ZMod p, ∑ h₁ : ZMod p, ∑ h₂ : ZMod p, ∑ h₃ : ZMod p,\n        f x * f (x + h₁) * f (x + h₂) * f (x + h₁ + h₂) *\n        f (x + h₃) * f (x + h₁ "
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2.R1.H2.R2.H2.R2.H2.R2.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ L : ℕ, ∀ (N : ℕ) (A : Finset ℕ), 0 < N → A ⊆ Icc 1 N → (A : Set ℕ).IsAPOfLengthFree 4 →\n    (∀ t M : ℕ, 0 < M → M < N → N * (A ∩ Icc (t + 1) (t + M)).card ^ 3 < M * A.card ^ 3) →\n    N < ((A ×ˢ Icc 1 N).filter (fun p => p.1 + p.2 ∈ A ∧ p."
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R2.H2.R3.H3.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (p : ℕ) [Fact p.Prime], 7 ≤ p → ∀ E : Finset (ZMod p),\n    (¬ ∃ a d : ZMod p, d ≠ 0 ∧ ∀ i : ℕ, i < 5 → a + (i : ZMod p) * d ∈ E) →\n    let α : ℝ := (E.card : ℝ) / (p : ℝ)\n    let f : ZMod p → ℝ := fun x => (if x ∈ E then (1 : ℝ) else 0) -"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R2.H2.R3.H3.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (q : ℕ) [NeZero q] (f : ZMod q → ℝ), (∀ x, |f x| ≤ 1) →\n    ∃ ξ : ZMod q → ZMod q → ZMod q,\n      (∑ h₁ : ZMod q, ∑ h₂ : ZMod q, ∑ h₃ : ZMod q, ∑ h₄ : ZMod q, ∑ x : ZMod q,\n        (f x * f (x + h₁) * f (x + h₂) * f (x + h₁ + h₂)) *\n     "
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R2.H2.R3.H3.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (q : ℕ) [NeZero q] (f : ZMod q → ℝ) (ξ : ZMod q → ZMod q → ZMod q),\n    (∀ x, |f x| ≤ 1) →\n    (∑ h₁ : ZMod q, ∑ h₂ : ZMod q,\n      ‖∑ x : ZMod q, ((f x * f (x + h₁) * f (x + h₂) * f (x + h₁ + h₂) : ℝ) : ℂ) *\n        Complex.exp (2 * Real"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R2.H2.R3.H3.R2.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(∃ c ε : ℝ, 0 < c ∧ 0 < ε ∧ ε < 1 ∧ ∀ᶠ q : ℕ in atTop, ∀ [Fact q.Prime], ∀ E : Finset (ZMod q),\n    let α : ℝ := (E.card : ℝ) / (q : ℝ)\n    let f : ZMod q → ℝ := fun x => (if x ∈ E then (1 : ℝ) else 0) - α\n    let g1 := fun h₁ x => f x * f "
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R3.H2.R1.H2.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ) (x : ℝ), x ≤ (n : ℝ) ↔ ⌈x⌉₊ ≤ n"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R3.H2.R1.H2.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ A B c0 η : ℝ, 1 ≤ A ∧ 1 ≤ B ∧ 0 < c0 ∧ 0 < η ∧ η ≤ 1 ∧\r\n    ∀ (N : ℕ) (S : Finset ℕ), 16 ≤ N → S ⊆ Finset.Icc 1 N →\r\n      (S : Set ℕ).IsAPOfLengthFree 4 → 0 < S.card → 10 * S.card ≤ 9 * N →\r\n      let F := Real.exp (A * Real.log (4 * (N "
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R1.H1.R1.H2.R1.H1.R3.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ) (x : ℝ), x ≤ (n : ℝ) ↔ ⌈x⌉₊ ≤ n"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R1.H1.R1.H2.R1.H1.R3.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k : ℕ, 5 ≤ k → ∃ (β C B : ℝ) (J : ℕ), 0 < β ∧ β < 1 ∧ 0 < C ∧\r\n    ∀ j : ℕ, J ≤ j → ∀ (N : ℕ) (S : Finset ℕ), S ⊆ Finset.Icc 1 N →\r\n      (¬ ∃ a d : ℕ, 0 < d ∧ ∀ i < k, a + i*d ∈ S) →\r\n      (N : ℝ) * exp (-((j+1 : ℕ) : ℝ)) ≤ S.card →\r\n  "
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R3.H2.R3.H1.R2.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ) (x : ℝ), x ≤ (n : ℝ) ↔ ⌈x⌉₊ ≤ n"
+    },
+    {
+      "id": "Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R3.H2.R3.H1.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k : ℕ, 5 ≤ k → ∃ C₁ C₂ : ℝ, 0 < C₁ ∧ 0 < C₂ ∧\r\n    ∀ (p : ℕ) [Fact p.Prime], k ≤ p →\r\n      ∀ f : ZMod p → ℝ, (∀ x, |f x| ≤ 1) →\r\n      ∀ δ : ℝ, 0 < δ → δ ≤ 1 →\r\n        δ ^ 2 ^ (k - 1) ≤\r\n          𝔼 x : ZMod p, 𝔼 h : Fin (k - 1) → ZMod "
+    }
+  ],
+  "enriched_utc": "2026-12-03T14:12:42Z"
+}

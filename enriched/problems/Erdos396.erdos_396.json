@@ -1,0 +1,347 @@
+{
+  "id": "Erdos396.erdos_396",
+  "title": "Erdős Problem 396",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 62,
+  "fame": 68,
+  "points": 60,
+  "ref": "https://www.erdosproblems.com/396",
+  "module": "FormalConjectures.ErdosProblems.«396»",
+  "file": "FormalConjectures/ErdosProblems/396.lean",
+  "line": 37,
+  "proofFile": "proofs/Erdos396.erdos_396.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it true that for every $k$ there exists $n$ such that\n$$\\prod_{0\\leq i\\leq k}(n-i) \\mid \\binom{2n}{n}?$$",
+  "lean": "theorem erdos_396 : ∀ k : ℕ, ∃ n : ℕ, descFactorial n (k + 1) ∣ centralBinom n",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R2.H2.R2.H3.R1.H2.R3.H3.R2.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p k n : ℕ, p.Prime → p ≤ 2 * (k + 1) → k < n → (2 * (k + 1)).factorial ^ (k + 1) ∣ n + 1 →\n    ∀ i ≤ k, (n - i).factorization p ≤\n      ((Finset.Ico 1 (2 * n + 1)).filter fun j => p ^ j ≤ 2 * (n % p ^ j)).card"
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R2.H2.R2.H3.R1.H2.R3.H3.R2.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k : ℕ, ∃ n : ℕ, k < n ∧ (2 * (k + 1)).factorial ^ (k + 1) ∣ n + 1 ∧\n    (∀ p : ℕ, p.Prime → 2 * (k + 1) < p → p ≤ n → ∀ i ≤ k,\n      (n - i).factorization p ≤\n        ((Finset.Ico 1 (2 * n + 1)).filter fun j => p ^ j ≤ 2 * (n % p ^ j)).ca"
+    },
+    {
+      "id": "Erdos396.erdos_396.R1.H2.R3.H2.R2.H2.R3.H3.R1.H2.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p k n : ℕ, p.Prime → p ≤ 2 * k → k < n → (2 * k).factorial ^ 2 ∣ n + 1 →\n    ∑ i ∈ Finset.range (k + 1), padicValNat p (n - i) ≤\n      ((Finset.Ico 1 (2 * n + 1)).filter fun j => p ^ j ≤ 2 * (n % p ^ j)).card"
+    },
+    {
+      "id": "Erdos396.erdos_396.R1.H2.R3.H2.R2.H2.R3.H3.R1.H2.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k : ℕ, 5 ≤ k → ∃ n : ℕ, k < n ∧ (2 * k).factorial ^ 2 ∣ n + 1 ∧\n    (∀ p : ℕ, p.Prime → 2 * k < p → ∀ i : ℕ, i ≤ k → p ∣ n - i →\n      padicValNat p (n - i) ≤\n        ((Finset.Ico 1 (2 * ((n - i) / p ^ padicValNat p (n - i)) + 1)).filter "
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R3.H2.R2.H2.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p k n : ℕ, p.Prime → p ≤ k + 1 → k < n → (k + 1).factorial ^ 2 ∣ n + 1 →\n    (Nat.descFactorial n (k + 1)).factorization p ≤\n      ((Finset.Ico 1 (2 * n + 1)).filter fun j => p ^ j ≤ 2 * (n % p ^ j)).card"
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R3.H2.R2.H2.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ K : ℕ, ∃ k : ℕ, K ≤ k ∧ ∃ n : ℕ, k < n ∧ (k + 1).factorial ^ 2 ∣ n + 1 ∧\n    ∀ p : ℕ, p.Prime → k + 1 < p → ∀ i ≤ k, p ∣ n - i →\n      padicValNat p (n - i) ≤\n        ((Finset.Ico 1 (2 * n + 1)).filter fun j => p ^ j ≤ 2 * (n % p ^ j)).ca"
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R3.H2.R1.H2.R2.H2.R1.H2.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p k n : ℕ, p.Prime → p ≤ k + 1 → k < n → (k + 1).factorial ^ 2 ∣ n + 1 →\n    (Nat.descFactorial n (k + 1)).factorization p ≤\n      ((Finset.Ico 1 (2 * n + 1)).filter fun r => p ^ r ≤ 2 * (n % p ^ r)).card"
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R3.H2.R1.H2.R2.H2.R1.H2.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k : ℕ, ∃ n : ℕ, k < n ∧ (k + 1).factorial ^ 2 ∣ n + 1 ∧ ∀ p : ℕ, p.Prime → k + 1 < p → p ≤ n →\n    (Nat.descFactorial n (k + 1)).factorization p ≤\n      ((Finset.Ico 1 (2 * n + 1)).filter fun r => p ^ r ≤ 2 * (n % p ^ r)).card"
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R1.H2.R1.H2.R1.H2.R4.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k B : ℕ, 2 ≤ B → k < B →\n    let M := (k + 1).factorial * (∏ q ∈ (range (B + 1)).filter Nat.Prime, q)\n    k + 1 < M ∧ (∀ p : ℕ, p.Prime → p ∣ M → p ≤ B) ∧\n    ∀ t : ℕ, let n := M * (t + 1) - 1\n      k < n ∧ ∀ p : ℕ, p.Prime → p ≤ B →\n    "
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R1.H2.R1.H2.R1.H2.R4.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k B M T : ℕ, 2 ≤ B → k < B → k + 1 < M → (∀ p : ℕ, p.Prime → p ∣ M → p ≤ B) →\n    ∃ E : Finset ℕ, E ⊆ range T ∧ E.card ≤ (k + 1) * (T / B + Nat.sqrt (M * T) + 1) ∧\n      ∀ t < T, t ∉ E → let n := M * (t + 1) - 1\n        ∀ p : ℕ, p.Prime →"
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R1.H2.R1.H2.R1.H2.R4.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p n : ℕ, p.Prime → (Nat.digits p (2 * n)).sum < 2 * (Nat.digits p n).sum →\n    1 ≤ ((Ico 1 (2 * n + 1)).filter fun j => p ^ j ≤ 2 * (n % p ^ j)).card"
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R1.H2.R1.H2.R1.H2.R4.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ K : ℕ, ∃ k : ℕ, K ≤ k ∧ ∃ B : ℕ, 2 ≤ B ∧ k < B ∧\n    ∀ M : ℕ, k + 1 < M → (∀ p : ℕ, p.Prime → p ∣ M → p ≤ B) →\n      ∃ T : ℕ, ∃ S : Finset ℕ, S ⊆ range T ∧\n        (k + 1) * (T / B + Nat.sqrt (M * T) + 1) < S.card ∧\n        ∀ t ∈ S, let n"
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R3.H2.R3.H3.R3.H3.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k n p : ℕ, p.Prime → k < n → p ≤ k + 1 → p ^ (k + 1) ∣ n + 1 →\n    ∑ i ∈ Finset.range (k + 1), padicValNat p (n - i) ≤ k + 1"
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R3.H2.R3.H3.R3.H3.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n p L : ℕ, p.Prime → 0 < n → p ^ L ∣ n + 1 →\n    L ≤ ∑ j ∈ Finset.Ico 1 (2 * n + 1), ((2 * n) / p ^ j - 2 * (n / p ^ j))"
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R3.H2.R3.H3.R3.H3.R3.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k n p m : ℕ, p.Prime → k < n → k + 1 < p →\n    (∀ i ≤ k, p ∣ n - i → padicValNat p (n - i) ≤ m) →\n    ∑ i ∈ Finset.range (k + 1), padicValNat p (n - i) ≤ m"
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R3.H2.R3.H3.R3.H3.R3.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k : ℕ, ∃ t : ℕ, 0 < t ∧\n    let n := t * (k + 1).factorial ^ (k + 1) - 1\n    k < n ∧ ∀ p : ℕ, p.Prime → k + 1 < p → ∀ i ≤ k, p ∣ n - i →\n      padicValNat p (n - i) ≤ ∑ j ∈ Finset.Ico 1 (2 * n + 1), ((2 * n) / p ^ j - 2 * (n / p ^ j))"
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R3.H2.R3.H3.R1.H2.R3.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m p : ℕ, p.Prime → p ∣ m → m ≠ 0 → padicValNat p m = padicValNat p (m / p) + 1"
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R3.H2.R3.H3.R1.H2.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ K : ℕ, ∃ k : ℕ, K ≤ k ∧ ∃ t n : ℕ, n + 1 = t * Nat.factorial (k + 1) ^ (k + 1) ∧ k < n ∧\n    (∀ p : ℕ, p.Prime → k + 1 < p → ∀ i ≤ k, p ∣ n - i →\n      padicValNat p ((n - i) / p) + 1 ≤\n        ((Icc 1 (Nat.log p (2 * n))).filter fun j =>"
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R3.H2.R3.H3.R2.H3.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k B T : ℕ, 2 * k + 2 ≤ B →\n    let M := B.factorial ^ (k + 1)\n    ((Finset.range T).filter (fun t =>\n      ∃ p : ℕ, p.Prime ∧ B < p ∧ ∃ i ≤ k, p ^ 2 ∣ (M * (t + 1) - 1) - i)).card ≤\n      (k + 1) * (T / B + Nat.sqrt (M * T) + 1)"
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R3.H2.R3.H3.R2.H3.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k : ℕ, ∃ B T : ℕ, 2 * k + 2 ≤ B ∧\n    (k + 1) * (T / B + Nat.sqrt (B.factorial ^ (k + 1) * T) + 1) <\n      ((Finset.range T).filter (fun t =>\n        ∀ p : ℕ, p.Prime → B < p → ∀ i ≤ k,\n          p ∣ (B.factorial ^ (k + 1) * (t + 1) - 1) "
+    },
+    {
+      "id": "Erdos396.erdos_396.R1.H2.R2.H2.R2.H2.R3.H3.R2.H2.R2.H2.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m p : ℕ, p.Prime → p ∣ m → m ≠ 0 → m.factorization p = (m / p).factorization p + 1"
+    },
+    {
+      "id": "Erdos396.erdos_396.R1.H2.R2.H2.R2.H2.R3.H3.R2.H2.R2.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k : ℕ, 5 ≤ k → ∃ n : ℕ, k + 1 ≤ n ∧\n    (∃ L : ℕ → ℕ, ∀ p : ℕ, p.Prime → p ≤ k + 1 →\n      p ^ L p ∣ n + 1 ∧\n      (Nat.factorial (k + 1)).factorization p + (Nat.choose n (k + 1)).factorization p ≤ L p) ∧\n    (∀ p : ℕ, p.Prime → k + 1 < p"
+    },
+    {
+      "id": "Erdos396.erdos_396.R2.H2.R2.H2.R2.H2.R2.H2.R1.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n p i : ℕ, n % p = i → (n - i) / p = n / p"
+    },
+    {
+      "id": "Erdos396.erdos_396.R2.H2.R2.H2.R2.H2.R2.H2.R1.H2.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p c r : ℕ, p.Prime → p ≤ 2 * ((c / p ^ r) % p) → p ^ (r + 1) ≤ 2 * (c % p ^ (r + 1))"
+    },
+    {
+      "id": "Erdos396.erdos_396.R2.H2.R2.H2.R2.H2.R2.H2.R1.H2.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A B : Finset ℕ, A ⊆ B → B.card ≤ 2 * (B \\ A).card → A.card ≤ B.card / 2"
+    },
+    {
+      "id": "Erdos396.erdos_396.R2.H2.R2.H2.R2.H2.R2.H2.R1.H2.R2.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k B : ℕ, 2 ≤ B → 2 * k ≤ B → ∀ M : ℕ, k + 1 < M →\n    (∀ p : ℕ, p.Prime → p ∣ M → p ≤ B) →\n    ∀ T : ℕ,\n      let S := (Finset.range T).filter (fun t =>\n        ∀ p : ℕ, p.Prime → B < p → ∀ i : ℕ, i ≤ k →\n          (M * (t + 1) - 1) % p ="
+    },
+    {
+      "id": "Erdos396.erdos_396.R1.H2.R1.H2.R3.H2.R1.H2.R1.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let modulus (N p : ℕ) := p^(Nat.log p (2*N))\n  let forbidden (N p n : ℕ) : Prop := n%p<18 ∧\n    ∀ a∈Icc 2 (Nat.log p (2*N)), 2*(n%p^a)<p^a\n  let bases (N h : ℕ) := (range (N+1)).filter fun p => p.Prime ∧ 34<p ∧ N<p^h\n  let residues (N p : ℕ"
+    },
+    {
+      "id": "Erdos396.erdos_396.R1.H2.R1.H2.R3.H2.R1.H2.R1.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let top (N : ℕ) := (range N).filter fun n => 18≤n ∧ ∀ i<18,\n    ∀ p∈(n-i).primeFactors, 34<p → 2*(n-i)<p^3 → p≤2*((n-i)/p%p)\n  let modulus (N p : ℕ) := p^(Nat.log p (2*N))\n  let forbidden (N p n : ℕ) : Prop := n%p<18 ∧\n    ∀ a∈Icc 2 (Nat.lo"
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R2.H2.R2.H3.R1.H2.R3.H3.R2.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p n i e q j : ℕ, 2 ≤ p → i < p → 0 < e → n = p ^ e * q + i → 1 ≤ j →\n    (p ^ j ≤ 2 * (n % p ^ j) ↔\n      (j = 1 ∧ p ≤ 2 * i) ∨\n        (e < j ∧ p ^ (j - e) ≤ 2 * (q % p ^ (j - e)) + (if p ^ e ≤ 2 * i then 1 else 0)))"
+    },
+    {
+      "id": "Erdos396.erdos_396.R3.H2.R2.H2.R2.H3.R1.H2.R3.H3.R2.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k : ℕ, ∃ n : ℕ, k < n ∧\n    (∀ p : ℕ, p.Prime → p ≤ k + 1 → p ^ (k + 1) ∣ n + 1) ∧\n    ∀ p : ℕ, p.Prime → k + 1 < p → ∀ i ≤ k, p ∣ n - i →\n      let e := (n - i).factorization p\n      let q := (n - i) / p ^ e\n      (2 * n < p ^ 3 → ¬ p ^ "
+    },
+    {
+      "id": "Erdos396.erdos_396.R1.H2.R2.H2.R3.H2.R3.H3.R3.H4.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ L : ℕ, 6 ≤ L → ∀ M N : ℕ,\n  ∃ r ≥ N, ∃ X ≥ N, 2^(32*L*(2*r)^3) ≤ X ∧\n    X < 2^r * ((Ico M X).filter (fun m => ∀ i < L, ∀ p : ℕ, p.Prime → 2 * L < p →\n    (m + L - i).factorization p = 1 → p ∣ (m + L - i).centralBinom)).card"
+    },
+    {
+      "id": "Erdos396.erdos_396.R1.H2.R2.H2.R3.H2.R3.H3.R3.H4.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ L : ℕ, 6 ≤ L → ∀ X r : ℕ,\n  L ≤ X → L+4 ≤ r → 2^(32*L*r^3) ≤ X →\n  ∃ E : Finset ℕ, 2^r * E.card ≤ (4*L*L + 4*L)*X ∧\n    ∀ m < X, (∃ p : ℕ, p.Prime ∧ p ≤ 2 * L ∧\n    (m + L).centralBinom.factorization p < ((m + L).descFactorial L).factoriz"
+    },
+    {
+      "id": "Erdos396.erdos_396.R2.H2.R2.H2.R2.H2.R2.H2.R1.H1.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n p i : ℕ, i < p → i ≤ n → n % p = i → p ∣ n - i"
+    },
+    {
+      "id": "Erdos396.erdos_396.R2.H2.R2.H2.R2.H2.R2.H2.R1.H1.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n p i : ℕ, i ≤ n → p ∣ n - i → p ≤ 2 * ((n - i) / p) → p ^ 2 ≤ 2 * n"
+    },
+    {
+      "id": "Erdos396.erdos_396.R2.H2.R2.H2.R2.H2.R2.H2.R1.H1.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k D M B T : ℕ, 0 < D → 8 * D * (k + 1) ≤ B →\n    64 * D ^ 2 * (k + 1) ^ 2 * M ≤ T → 8 * D * (k + 1) < T →\n    D * (2 * (k + 1) * (T / B + Nat.sqrt (M * T) + 1)) < T"
+    },
+    {
+      "id": "Erdos396.erdos_396.R2.H2.R2.H2.R2.H2.R2.H2.R1.H1.R2.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k : ℕ, ∃ D : ℕ, 0 < D ∧ ∀ B : ℕ, 8 * D * (k + 1) ≤ B → ∀ M : ℕ, k + 1 < M →\n    (∀ p : ℕ, p.Prime → p ∣ M → p ≤ B) →\n    ∃ T : ℕ, 64 * D ^ 2 * (k + 1) ^ 2 * M ≤ T ∧ 8 * D * (k + 1) < T ∧\n      T ≤ D * ((Finset.range T).filter (fun t =>\n  "
+    },
+    {
+      "id": "Erdos396.erdos_396.R1.H2.R2.H2.R2.H2.R3.H3.R2.H2.R2.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p m : ℕ, p.Prime → padicValNat p m = m.factorization p"
+    },
+    {
+      "id": "Erdos396.erdos_396.R1.H2.R2.H2.R2.H2.R3.H3.R2.H2.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k : ℕ, 5 ≤ k → ∃ n : ℕ, k + 1 ≤ n ∧\r\n    (∃ L : ℕ → ℕ, ∀ p : ℕ, p.Prime → p ≤ k + 1 →\r\n      p ^ L p ∣ n + 1 ∧\r\n      (Nat.factorial (k + 1)).factorization p + (Nat.choose n (k + 1)).factorization p ≤ L p) ∧\r\n    (∀ p : ℕ, p.Prime → k + 1"
+    },
+    {
+      "id": "Erdos396.erdos_396.R2.H2.R2.H2.R1.H2.R1.H2.R1.H2.R4.H1.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let failures (X D n : ℕ) : ℕ := (n.primeFactors.filter fun p => X < p ^ D ∧\n    ¬ ∃ j : ℕ, 1 ≤ j ∧ p ^ j ≤ 2 * (n / p % p ^ j)).card\n  let referenceMoment (k D T j : ℕ) : ℚ :=\n    (∑ u ∈ Fintype.piFinset (fun _ : Fin (k+1) => range T),\n    "
+    },
+    {
+      "id": "Erdos396.erdos_396.R2.H2.R2.H2.R1.H2.R1.H2.R1.H2.R4.H1.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let failures (X D n : ℕ) : ℕ := (n.primeFactors.filter fun p => X < p ^ D ∧\n    ¬ ∃ j : ℕ, 1 ≤ j ∧ p ^ j ≤ 2 * (n / p % p ^ j)).card\n  let window (k M D T t : ℕ) : ℕ :=\n    ∑ i ∈ range (k+1), failures (M*T) D (M*(t+1)-1-i)\n  let actualMomen"
+    }
+  ],
+  "enriched_utc": "2026-12-03T14:12:43Z"
+}

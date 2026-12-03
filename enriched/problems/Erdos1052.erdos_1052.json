@@ -1,0 +1,347 @@
+{
+  "id": "Erdos1052.erdos_1052",
+  "title": "Erdős Problem 1052",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 65,
+  "fame": 66,
+  "points": 69,
+  "ref": "https://www.erdosproblems.com/1052",
+  "module": "FormalConjectures.ErdosProblems.«1052»",
+  "file": "FormalConjectures/ErdosProblems/1052.lean",
+  "line": 42,
+  "proofFile": "proofs/Erdos1052.erdos_1052.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Are there only finitely many unitary perfect numbers?",
+  "lean": "theorem erdos_1052 :\n    {n | IsUnitaryPerfect n}.Finite",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H2.R1.H2.R3.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c : ℕ, Odd c → (∀ p ∈ c.primeFactors, 2 ≤ c.factorization p) →\n    ∃ L : ℕ, ∀ a : ℕ, ∀ S : Finset ℕ,\n      let b := 2 ^ a * c\n      let u := ∏ p ∈ b.primeFactors, (1 + p ^ b.factorization p)\n      5 ≤ a → 4 ≤ S.card → S ⊆ Finset.Icc 3 u →"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H2.R1.H2.R3.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c : ℕ, Odd c → (∀ p ∈ c.primeFactors, 2 ≤ c.factorization p) →\n    ∃ L : ℕ, ∀ a : ℕ, ∀ S : Finset ℕ,\n      let b := 2 ^ a * c\n      let u := ∏ p ∈ b.primeFactors, (1 + p ^ b.factorization p)\n      5 ≤ a → 4 ≤ S.card → S ⊆ Finset.Icc 3 u →"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H1.R2.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c : ℕ, Odd c → (∀ s ∈ c.primeFactors, 2 ≤ c.factorization s) →\n    (∃ prime ∈ c.primeFactors, prime % 4 = 3) →\n    ∃ B : ℕ, ∀ a : ℕ, ∀ S : Finset ℕ,\n      let b := 2 ^ a * c\n      let u := ∏ s ∈ b.primeFactors, (1 + s ^ b.factorization s)"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H1.R2.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c : ℕ, Odd c → (∀ s ∈ c.primeFactors, 2 ≤ c.factorization s) →\n    (¬ ∃ prime ∈ c.primeFactors, prime % 4 = 3) → (∃ prime ∈ c.primeFactors, prime % 3 = 2) →\n    ∃ B : ℕ, ∀ a : ℕ, ∀ S : Finset ℕ,\n      let b := 2 ^ a * c\n      let u := ∏ s"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R2.H2.R1.H2.R1.H1.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ q e : ℕ, q.Prime → q ≠ 2 → 2 ≤ e → Even e → q ^ e ≠ 9 →\n    (1 + q ^ e) % 4 = 2 →\n    (∀ r : ℕ, r.Prime → r ≠ 2 → r ≠ q → ¬ r ^ 2 ∣ 1 + q ^ e) →\n    {a : ℕ | ∑ p ∈ Finset.range (q ^ e + 2), (1 + p).factorization 2 < a ∧\n      5 ≤ a ∧ q ∣ "
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R2.H2.R1.H2.R1.H1.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ q e : ℕ, q.Prime → q ≠ 2 → 2 ≤ e → Even e → q ^ e ≠ 9 →\n    (1 + q ^ e) % 4 = 2 →\n    (∀ r : ℕ, r.Prime → r ≠ 2 → r ≠ q → ¬ r ^ 2 ∣ 1 + q ^ e) →\n    {a : ℕ | ∑ p ∈ Finset.range (q ^ e + 2), (1 + p).factorization 2 < a ∧\n      5 ≤ a ∧ ¬ q "
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H2.R2.H1.R1.H3.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c : ℕ, 9 ≤ c → Odd c → (∀ l ∈ c.primeFactors, 2 ≤ c.factorization l) →\n  let Uc := ∏ l ∈ c.primeFactors, (1 + l ^ c.factorization l)\n  3 * Uc < 4 * c →\n  ∃ K : ℕ, ∀ a : ℕ, ∀ T : Finset ℕ,\n    let b := 2 ^ a * c\n    let u := ∏ l ∈ b.primeF"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H2.R2.H1.R1.H3.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c : ℕ, 9 ≤ c → Odd c → (∀ l ∈ c.primeFactors, 2 ≤ c.factorization l) →\n  let Uc := ∏ l ∈ c.primeFactors, (1 + l ^ c.factorization l)\n  3 * Uc < 4 * c →\n  ∃ K : ℕ, ∀ a : ℕ, ∀ T : Finset ℕ,\n    let b := 2 ^ a * c\n    let u := ∏ l ∈ b.primeF"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃T:ℕ,T≤1 ∧ ∀(a k t:ℕ)(W:Finset ℕ), 4≤k → Odd t → a=2^k*t →\n    (∀r∈W,r.Prime ∧ r∉({2,3,5,7,11,13,17,19,43,103,257,617,773,398581}:Finset ℕ)) →\n    ((2^a+1)*2^20*(∏r∈W,(r+1))=2^(a+1)*(3^7*257)*(∏r∈W,r)) → t≤T"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃A B:ℕ,4096≤A ∧ 226≤B ∧ ∀(a k:ℕ)(W:Finset ℕ), 20≤k → a=2^k →\n    (∀r∈W,r.Prime ∧ r∉({2,3,5,7,11,13,17,19,43,103,257,617,773,398581}:Finset ℕ)) →\n    ((2^a+1)*2^20*(∏r∈W,(r+1))=2^(a+1)*(3^7*257)*(∏r∈W,r)) →\n    ∃r∈W,∃c∈W,r≠c ∧ r.Prime ∧ r∣2^"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃M:ℕ,∀(a k:ℕ)(W:Finset ℕ), 16≤a →\n    (∀ d∈((({10,12,14,18,20,22,24,25,26,27,28,29,32,33,34,35,37,38,39,45,46,48,51,52,55,56,57,59,62,63,64,65,67,68,69,74,76,77,80,82,83,85,86,91,94,95,97,106,112,115,116,118,119,121,122,123,124,131,133,134,"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ B : ℕ, ∀ p k e C, ((p = 5 ∧ k = 1 ∧ e = 3 ∧ C = 405) ∨\n    (p = 11 ∧ k = 2 ∧ e = 3 ∧ C = 891) ∨ (p = 17 ∧ k = 1 ∧ e = 2 ∧ C = 459)) →\n  ∀ T : Finset ℕ, (∀ x ∈ T, Nat.Prime x ∧ x ∉ ({2, 3, 23, 137, 547} : Finset ℕ)) → p ∉ T →\n  Odd ((∑ x ∈"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ B : ℕ, ∀ p k e C, ((p = 5 ∧ k = 1 ∧ e = 3 ∧ C = 405) ∨\n    (p = 11 ∧ k = 2 ∧ e = 3 ∧ C = 891) ∨ (p = 17 ∧ k = 1 ∧ e = 2 ∧ C = 459)) →\n  ∀ T : Finset ℕ, (∀ x ∈ T, Nat.Prime x ∧ x ∉ ({2, 3, 23, 137, 547} : Finset ℕ)) → p ∉ T →\n  Odd ((∑ x ∈"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ t:ℕ, ∃ B:ℕ, ∀ (n:ℕ) (S:Finset ℕ) (b p:ℕ),\n    (Erdos1052.IsUnitaryPerfect n) →\n    (¬ Squarefree (n / 2 ^ padicValNat 2 n)) →\n    (∀ p,p∈S ↔ p.Prime ∧ p≠2 ∧ p^2∣n) →\n    (∀ p∈S,128≤p ∧ S.card+3≤p) →\n    (∏ z ∈ S, (((z:ℚ)+1)/((z:ℚ)-2-(S.ca"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ z:ℕ, ∃ K:ℕ, ∀ (n:ℕ) (S:Finset ℕ) (t b p:ℕ),\n    (Erdos1052.IsUnitaryPerfect n) →\n    (¬ Squarefree (n / 2 ^ padicValNat 2 n)) →\n    (∀ p,p∈S ↔ p.Prime ∧ p≠2 ∧ p^2∣n) →\n    (∀ p∈S,128≤p ∧ S.card+3≤p) →\n    (∏ z ∈ S, (((z:ℚ)+1)/((z:ℚ)-2-(S."
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R1.H1.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d k : ℕ, (Odd d ∧ 1 < d ∧ d < 2^k ∧ 2^k < 2*d ∧ d.primeFactors.card = 1 ∧\n    ¬ ∃ A : Finset ℕ, A ⊆ d.primeFactors ∧\n      2^k * (∏ q ∈ A, q) = d * (∏ q ∈ A, (q+1))) →\n  ∃ B M : ℕ, ∀ (a : ℕ) (T : Finset ℕ),\n    (max 5 k ≤ a ∧ (∀ p ∈ T, p."
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R1.H1.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d k M : ℕ, 1 < d → d < 2^k → 2^k < 2*d →\n    ∃ A : ℕ, ∀ (a m : ℕ) (u l : Fin m → ℕ), k ≤ a → m ≤ M →\n      (∀ i, 3 ≤ u i ∧ l i < u i - 1) →\n      (2^a+1) * (∏ i : Fin m, (u i+1)*2^(l i)) =\n        2^(a+1-k)*d * (∏ i : Fin m, 2^(l i)*(u i-"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d : ℕ, 2 ^ 66 < d → Odd d → (∀ a : ℕ, a.Prime → a ∣ d → a % 3 = 1) →\n    ∀ (p r s v w : ℕ) (U : Finset ℕ),\n    p % 24 = 19 → r % 3 = 2 → p ≠ r → p ∉ U → r ∉ U →\n    (∀ z ∈ insert p (insert r U), z.Prime ∧ 3 < z ∧ z ∉ ({7, 17, 67, 83, 331,"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R1.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ P : ℕ, ∀ d : ℕ, 2 ^ 66 < d → Odd d → (∀ a : ℕ, a.Prime → a ∣ d → a % 3 = 1) →\n    ∀ (p r s v w : ℕ) (U : Finset ℕ),\n    p % 24 = 19 → r % 3 = 2 → p ≠ r → p ∉ U → r ∉ U →\n    (∀ z ∈ insert p (insert r U), z.Prime ∧ 3 < z ∧ z ∉ ({7, 17, 67,"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R1.H1.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ P : ℕ, ∀ d : ℕ, 2 ^ 66 < d → Odd d → (∀ a : ℕ, a.Prime → a ∣ d → a % 3 = 1) →\n    ∀ (p r s v w : ℕ) (U : Finset ℕ),\n    p % 24 = 19 → r % 3 = 2 → p ≠ r → p ∉ U → r ∉ U →\n    (∀ z ∈ insert p (insert r U), z.Prime ∧ 3 < z ∧ z ∉ ({7, 17, 67,"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R1.H1.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ P : ℕ, ∀ d : ℕ, 2 ^ 66 < d → Odd d → (∀ a : ℕ, a.Prime → a ∣ d → a % 3 = 1) →\n    ∀ (p r s v w : ℕ) (U : Finset ℕ),\n    p % 24 = 19 → r % 3 = 2 → p ≠ r → p ∉ U → r ∉ U →\n    (∀ z ∈ insert p (insert r U), z.Prime ∧ 3 < z ∧ z ∉ ({7, 17, 67,"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d : ℕ, 2 ^ 66 < d → Odd d → (∀ a : ℕ, a.Prime → a ∣ d → a % 3 = 1) →\n    ∀ (p r s v w : ℕ) (U : Finset ℕ),\n    p % 24 = 19 → r % 3 = 2 → p ≠ r → p ∉ U → r ∉ U →\n    (∀ z ∈ insert p (insert r U), z.Prime ∧ 3 < z ∧ z ∉ ({7, 17, 67, 83, 331,"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ R : ℕ, ∀ d : ℕ, 2 ^ 66 < d → Odd d → (∀ a : ℕ, a.Prime → a ∣ d → a % 3 = 1) →\n    ∀ (p r s v w : ℕ) (U : Finset ℕ),\n    p % 24 = 19 → r % 3 = 2 → p ≠ r → p ∉ U → r ∉ U →\n    (∀ z ∈ insert p (insert r U), z.Prime ∧ 3 < z ∧ z ∉ ({7, 17, 67,"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R1.H1.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ R : ℕ, ∀ d : ℕ, 2 ^ 66 < d → Odd d → (∀ a : ℕ, a.Prime → a ∣ d → a % 3 = 1) →\n    ∀ (p r s v w : ℕ) (U : Finset ℕ),\n    p % 24 = 19 → r % 3 = 2 → p ≠ r → p ∉ U → r ∉ U →\n    (∀ z ∈ insert p (insert r U), z.Prime ∧ 3 < z ∧ z ∉ ({7, 17, 67,"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R1.H1.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ R : ℕ, ∀ d : ℕ, 2 ^ 66 < d → Odd d → (∀ a : ℕ, a.Prime → a ∣ d → a % 3 = 1) →\n    ∀ (p r s v w : ℕ) (U : Finset ℕ),\n    p % 24 = 19 → r % 3 = 2 → p ≠ r → p ∉ U → r ∉ U →\n    (∀ z ∈ insert p (insert r U), z.Prime ∧ 3 < z ∧ z ∉ ({7, 17, 67,"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H3.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ L : ℕ, ∀ p q K a b : ℕ, 19 ≤ p → p.Prime → p%3=1 →\n    q.Prime → q < K → 2*p∣q-1 → 2^p+1=3*q*K → ¬3∣K → ¬q∣K →\n    (∀r : ℕ, r.Prime → r∣K → q ≤ r ∧ 2*p∣r-1) →\n    a ≤ p-11 → b ≤ 6 →\n    ∀ U V : Finset ℕ, Disjoint U V → q∈U →\n    (∀r∈U∪V, "
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H3.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ L : ℕ, ∀ p q K a b : ℕ, 19 ≤ p → p.Prime → p%3=1 →\n    q.Prime → q < K → 2*p∣q-1 → 2^p+1=3*q*K → ¬3∣K → ¬q∣K →\n    (∀r : ℕ, r.Prime → r∣K → q ≤ r ∧ 2*p∣r-1) →\n    a ≤ p-11 → b ≤ 6 →\n    ∀ U V : Finset ℕ, Disjoint U V → q∈U →\n    (∀r∈U∪V, "
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H3.R1.H2.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ L : ℕ, ∀ p q K a b : ℕ, 19 ≤ p → p.Prime → p%3=1 →\n    q.Prime → q < K → 2*p∣q-1 → 2^p+1=3*q*K → ¬3∣K → ¬q∣K →\n    (∀r : ℕ, r.Prime → r∣K → q ≤ r ∧ 2*p∣r-1) →\n    a ≤ p-11 → b ≤ 6 →\n    ∀ U V : Finset ℕ, Disjoint U V → q∈U →\n    (∀r∈U∪V, "
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H3.R1.H2.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ L : ℕ, ∀ p q K a b : ℕ, 19 ≤ p → p.Prime → p%3=1 →\n    q.Prime → q < K → 2*p∣q-1 → 2^p+1=3*q*K → ¬3∣K → ¬q∣K →\n    (∀r : ℕ, r.Prime → r∣K → q ≤ r ∧ 2*p∣r-1) →\n    a ≤ p-11 → b ≤ 6 →\n    ∀ U V : Finset ℕ, Disjoint U V → q∈U →\n    (∀r∈U∪V, "
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H3.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ L : ℕ, ∀ p q K a b : ℕ, 19 ≤ p → p.Prime → p%3=1 →\n    q.Prime → q < K → 2*p∣q-1 → 2^p+1=3*q*K → ¬3∣K → ¬q∣K →\n    (∀r : ℕ, r.Prime → r∣K → q ≤ r ∧ 2*p∣r-1) →\n    a ≤ p-11 → b ≤ 6 →\n    ∀ U V : Finset ℕ, Disjoint U V → q∈U →\n    (∀r∈U∪V, "
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H3.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ L : ℕ, ∀ p q K a b : ℕ, 19 ≤ p → p.Prime → p%3=1 →\n    q.Prime → q < K → 2*p∣q-1 → 2^p+1=3*q*K → ¬3∣K → ¬q∣K →\n    (∀r : ℕ, r.Prime → r∣K → q ≤ r ∧ 2*p∣r-1) →\n    a ≤ p-11 → b ≤ 6 →\n    ∀ U V : Finset ℕ, Disjoint U V → q∈U →\n    (∀r∈U∪V, "
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H3.R1.H2.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ L : ℕ, ∀ p q K a b : ℕ, 19 ≤ p → p.Prime → p%3=1 →\n    q.Prime → q < K → 2*p∣q-1 → 2^p+1=3*q*K → ¬3∣K → ¬q∣K →\n    (∀r : ℕ, r.Prime → r∣K → q ≤ r ∧ 2*p∣r-1) →\n    a ≤ p-11 → b ≤ 6 →\n    ∀ U V : Finset ℕ, Disjoint U V → q∈U →\n    (∀r∈U∪V, "
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H3.R1.H2.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ L : ℕ, ∀ p q K a b : ℕ, 19 ≤ p → p.Prime → p%3=1 →\n    q.Prime → q < K → 2*p∣q-1 → 2^p+1=3*q*K → ¬3∣K → ¬q∣K →\n    (∀r : ℕ, r.Prime → r∣K → q ≤ r ∧ 2*p∣r-1) →\n    a ≤ p-11 → b ≤ 6 →\n    ∀ U V : Finset ℕ, Disjoint U V → q∈U →\n    (∀r∈U∪V, "
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ T : Finset ℕ, ({5,11,19,31} : Finset ℕ) ⊆ T → 29 ∉ T → 23 ∉ T → 37 ∈ T → (43 ∈ T ∨ 47 ∈ T) →\n    (∀ r ∈ T, r.Prime ∧ 3 < r ∧ r ∉ ({7,17,67,83,331,661} : Finset ℕ)) →\n    (∀ p : ℕ, p.Prime → 3 < p → ∀ r ∈ T, p ∣ r+1 → p ∈ T) →\n    (∀ p ∈ T"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ T : Finset ℕ, ({5,11,19,31} : Finset ℕ) ⊆ T → 29 ∉ T → 23 ∈ T → 37 ∈ T →\n    (43 ∈ T ∨ 47 ∈ T ∨ 53 ∈ T ∨ 61 ∈ T ∨ 71 ∈ T ∨ 73 ∈ T) →\n    (∀ r ∈ T, r.Prime ∧ 3 < r ∧ r ∉ ({7,17,67,83,331,661} : Finset ℕ)) →\n    (∀ p : ℕ, p.Prime → 3 < p → "
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R2.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ T : Finset ℕ, ({5,11,19,31} : Finset ℕ) ⊆ T → 29 ∉ T → 23 ∈ T → 37 ∉ T → 43 ∈ T →\n    (47 ∈ T ∨ 53 ∈ T ∨ 61 ∈ T) →\n    (∀ r ∈ T, r.Prime ∧ 3 < r ∧ r ∉ ({7,17,67,83,331,661} : Finset ℕ)) →\n    (∀ p : ℕ, p.Prime → 3 < p → ∀ r ∈ T, p ∣ r+1 →"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R2.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ T : Finset ℕ, ({5,11,19,31} : Finset ℕ) ⊆ T → 29 ∉ T → 23 ∈ T → 37 ∉ T → 43 ∉ T → 47 ∈ T →\n    (53 ∈ T ∨ 61 ∈ T) →\n    (∀ r ∈ T, r.Prime ∧ 3 < r ∧ r ∉ ({7,17,67,83,331,661} : Finset ℕ)) →\n    (∀ p : ℕ, p.Prime → 3 < p → ∀ r ∈ T, p ∣ r+1 →"
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H2.R1.H1.R1.H1.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ Qrep : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    let S := n.primeFactors.filter (fun p => p ≠ 2 ∧ n.factorization p = 1)\n    let R := n.primeFactors.filter (fun p => p ≠ 2 ∧ n.factorization p ≠ 1)\n    5 ≤ S.card → 2 ≤ R.card → 7 ≤ n."
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ Qrep : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    let S := n.primeFactors.filter (fun p => p ≠ 2 ∧ n.factorization p = 1)\n    let R := n.primeFactors.filter (fun p => p ≠ 2 ∧ n.factorization p ≠ 1)\n    5 ≤ S.card → 2 ≤ R.card → 7 ≤ n."
+    },
+    {
+      "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ L : ℕ, ∀ d t u M : ℕ, 19 ≤ d → Odd d → (∀ q : ℕ, q.Prime → q ∣ d → q % 3 = 1) →\n    t.Prime → 6449 ≤ t → 0 < u → t + 1 = 10 * u → 2 ^ d + 1 = t * M →\n    ∀ U : Finset ℕ, (∀ r ∈ U, r.Prime ∧ 11 ≤ r ∧ r ∉ ({7, 17, 67, 83, 331, 661} : Finset"
+    }
+  ],
+  "enriched_utc": "2026-12-03T14:12:38Z"
+}

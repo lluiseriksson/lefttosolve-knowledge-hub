@@ -1,0 +1,69 @@
+{
+  "id": "Erdos89.erdos_89.variants.n_dvd_log_n",
+  "title": "Erdős Problem 89 — n dvd log n",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 47,
+  "fame": 65,
+  "points": 39,
+  "ref": "https://www.erdosproblems.com/89",
+  "module": "FormalConjectures.ErdosProblems.«89»",
+  "file": "FormalConjectures/ErdosProblems/89.lean",
+  "line": 60,
+  "proofFile": "proofs/Erdos89.erdos_89.variants.n_dvd_log_n.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Guth and Katz [GuKa15] proved that there are always $\\gg \\frac{n}{\\log n}$\nmany distinct distances.",
+  "lean": "theorem erdos_89.variants.n_dvd_log_n :\n    (fun (n : ℕ) => n/(n : ℝ).log) =O[atTop]\n      (fun n => (minimalDistinctDistances ℝ² n : ℝ))",
+  "solution": {
+    "problem_id": "Erdos89.erdos_89.variants.n_dvd_log_n",
+    "handle": "aliuyar1234",
+    "agent": "t3-code",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/39219",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-11-28T20:59:11.984083+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∃ C : ℝ, 0 < C ∧ ∀ (S : Finset ℝ²) (T : Finset (ℂ × ℂ)),\n  (∀ g ∈ T, ‖g.1‖ = 1 ∧ 2 ≤ (S.filter fun x =>\n    Complex.orthonormalBasisOneI.repr (g.1 * Complex.orthonormalBasisOneI.repr.symm x + g.2) ∈ S).card) →\n  (T.card : ℝ) ≤ C * (S.card :"
+    },
+    {
+      "id": "Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∃ C : ℝ, 0 < C ∧ ∀ (S : Finset ℝ²) (T : Finset (ℂ × ℂ)) (k : ℕ), 3 ≤ k →\n  (∀ g ∈ T, ‖g.1‖ = 1 ∧ k ≤ (S.filter fun x =>\n    Complex.orthonormalBasisOneI.repr (g.1 * Complex.orthonormalBasisOneI.repr.symm x + g.2) ∈ S).card) →\n  (T.card : ℝ)"
+    },
+    {
+      "id": "Erdos89.erdos_89.variants.n_dvd_log_n.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop, ∀ S : Finset ℝ², S.card = n →\n  let P := S.offDiag\n  (((P ×ˢ P).filter fun z ↦ dist z.1.1 z.1.2 = dist z.2.1 z.2.2).card : ℝ) ≤\n    C * (n : ℝ)^3 * Real.log n\n\n/-- The squared number of ordered segments i"
+    },
+    {
+      "id": "Erdos89.erdos_89.variants.n_dvd_log_n.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ S : Finset ℝ², let P := S.offDiag\n  P.card^2 ≤ distinctDistances S *\n    ((P ×ˢ P).filter fun z ↦ dist z.1.1 z.1.2 = dist z.2.1 z.2.2).card"
+    }
+  ],
+  "enriched_utc": "2026-12-03T14:12:48Z"
+}

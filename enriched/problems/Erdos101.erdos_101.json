@@ -1,0 +1,347 @@
+{
+  "id": "Erdos101.erdos_101",
+  "title": "Erdős Problem 101",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 71,
+  "fame": 70,
+  "points": 81,
+  "ref": "https://www.erdosproblems.com/101",
+  "module": "FormalConjectures.ErdosProblems.«101»",
+  "file": "FormalConjectures/ErdosProblems/101.lean",
+  "line": 47,
+  "proofFile": "proofs/Erdos101.erdos_101.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given $n$ points in $\\mathbb{R}^2$, no five of which are on a line, the number of\nlines containing four points is $o(n^2)$.",
+  "lean": "theorem erdos_101 : (fun n => (numLinesWithFourPointMax n : ℝ)) =o[atTop] (fun n => (n : ℝ)^2)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos101.erdos_101.R1.H1.R2.H2.R1.H2.R4.H2.R3.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S B : Finset ℝ²) (N : ℝ² → Fin 3 → Finset ℝ²) (k d : ℕ)\n    (_hk : 0 < k) (_hS : S.Nonempty) (_hB : B.Nonempty)\n    (_sub : ∀ p ∈ B, ∀ j, N p j ⊆ S)\n    (_dense : ∀ p ∈ B, ∀ j, S.card ≤ k*(N p j).card),\n    (∃ F : MvPolynomial (Fin 2) ℝ,"
+    },
+    {
+      "id": "Erdos101.erdos_101.R1.H1.R2.H2.R1.H2.R4.H2.R3.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ τ : ℝ, 0 < τ → ∀ k : ℕ, 0 < k →\n  ∃ d e : ℕ, 2 ≤ d ∧ ∃ c : ℝ, 0 < c ∧ ∃ L : ℕ,\n  let C := (2*k^3)*(4*k^3)^(Module.finrank ℝ (restrictTotalDegree (Fin 2) ℝ d))\n  ∀ (S A : Finset ℝ²) (D : Fin 4 → Finset ℝ²), L ≤ S.card →\n    NonCollinearFor"
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ s C : ℕ, 6 ≤ s → 1 ≤ C → ∃ N : ℕ, ∀ T B : Finset ℝ², N ≤ T.card →\n    ¬ ∃ (U : Finset ℝ²) (L L' : Finset (AffineSubspace ℝ ℝ²)),\n      BaseSetup s C T B U L ∧ L' ⊆ L ∧ 3 * T.card ^ 2 ≤ 96 * s * L'.card ∧\n      ∀ l ∈ L', (∀ p ∈ l, ∀ q ∈ l,"
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ s C : ℕ, 6 ≤ s → 1 ≤ C → ∃ N : ℕ, ∀ T B : Finset ℝ², N ≤ T.card →\n    ¬ ∃ (U : Finset ℝ²) (L L' : Finset (AffineSubspace ℝ ℝ²)),\n      BaseSetup s C T B U L ∧ L' ⊆ L ∧ 3 * T.card ^ 2 ≤ 96 * s * L'.card ∧\n      ∀ l ∈ L', (∀ p ∈ l, ∀ q ∈ l,"
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ s C : ℕ, 6 ≤ s → 1 ≤ C → ∃ N : ℕ, ∀ T B : Finset ℝ², N ≤ T.card →\n    ¬ ∃ (U : Finset ℝ²) (L L' : Finset (AffineSubspace ℝ ℝ²)),\n      BaseSetup s C T B U L ∧ L' ⊆ L ∧ 3 * T.card ^ 2 ≤ 96 * s * L'.card ∧\n      ∀ l ∈ L', (∀ p ∈ l, ∀ q ∈ l,"
+    },
+    {
+      "id": "Erdos101.erdos_101.R1.H1.R3.H2.R2.H4.R2.H1.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S W : Finset ℝ²) (q : ℝ²), W ⊆ S → q ∈ S →\n    q ∉ W → NonCollinearFor 5 (S : Set ℝ²) →\n    (∀ p ∈ W, line[ℝ,q,p] ∈ linesWithPointsFor 4 (S : Set ℝ²)) →\n    ∀ a ∈ W, (W.filter (fun b => line[ℝ,q,a] = line[ℝ,q,b])).card ≤ 3"
+    },
+    {
+      "id": "Erdos101.erdos_101.R1.H1.R3.H2.R2.H4.R2.H1.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(∀ (S : Finset ℝ²) (D : Finset (AffineSubspace ℝ ℝ²)),\n      (∀ L ∈ D, L ∈ linesWithPointsFor 4 (S : Set ℝ²)) →\n      12 * D.card ≤ S.card * (S.card - 1)) →\n  ∀ η : ℝ, 0 < η → η < 1 / 3 → ∃ d : ℕ, ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ,\n    ∀ S W : Finse"
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R1.H2.R3.H2.R1.H3.R2.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ V B : Finset ℝ²,\n    (∀ a ∈ B, ∀ b ∈ B, a ≠ b → (V.filter (fun p => p ∈ line[ℝ, a, b])).card ≤ 2) →\n    (∀ p ∈ V, ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B, a ≠ b ∧ c ≠ d ∧\n      line[ℝ, a, b] ≠ line[ℝ, c, d] ∧ p ∈ line[ℝ, a, b] ∧ p ∈ line[ℝ, c,"
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R1.H2.R3.H2.R1.H3.R2.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ η : ℝ, 0 < η → 7 * η < 1 → ∃ N : ℕ, ∀ V B : Finset ℝ²,\n    N ≤ V.card → Disjoint V B → NonCollinearFor 5 ((V ∪ B : Finset ℝ²) : Set ℝ²) →\n    B.card ^ 2 ≤ 4 * V.card →\n    (η / 2) * (V.card : ℝ) ^ 2 ≤ (linesWithPointsFor 2 (V : Set ℝ²)).n"
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R3.H2.R3.H3.R1.H2.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c C : ℕ, 0 < c → c ≤ 6 →\n    ∃ K N : ℕ, ∀ T B : Finset ℝ², N ≤ T.card →\n      NonCollinearFor 5 (T : Set ℝ²) →\n      (5 ≤ T.card → (linesWithPointsFor 4 (T : Set ℝ²)).ncard ≤\n        (linesWithPointsFor 2 (T : Set ℝ²)).ncard) →\n      B ⊆ "
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R3.H2.R3.H3.R1.H2.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c C : ℕ, 0 < c → 7 ≤ c →\n    ∃ K N : ℕ, ∀ T B : Finset ℝ², N ≤ T.card →\n      NonCollinearFor 5 (T : Set ℝ²) →\n      (5 ≤ T.card → (linesWithPointsFor 4 (T : Set ℝ²)).ncard ≤\n        (linesWithPointsFor 2 (T : Set ℝ²)).ncard) →\n      B ⊆ "
+    },
+    {
+      "id": "Erdos101.erdos_101.R2.H1.R3.H2.R1.H2.R5.H2.R3.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ η₀ : ℝ, 0 < η₀ → ∃ N₁ : ℕ,\n    ∀ (S : Finset ℝ²) (T₁ : Finset (S × S × S)),\n      N₁ ≤ S.card → ExplicitDisjoint T₁ → (η₀ / 54) * (S.card : ℝ) ^ 2 ≤ T₁.card →\n      (∃ c : S → Fin 3, ∀ e ∈ T₁, c e.1 = 0 ∧ c e.2.1 = 1 ∧ c e.2.2 = 2) →\n    "
+    },
+    {
+      "id": "Erdos101.erdos_101.R2.H1.R3.H2.R1.H2.R5.H2.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ η₀ : ℝ, 0 < η₀ → ∃ k : ℕ, ∃ η : ℝ, 0 < η ∧ ∃ N : ℕ,\n    ∀ (S : Finset ℝ²) (T₁ : Finset (S × S × S)) (x₁ x₂ : S),\n      let col3 (p q r : ℝ²) : Prop := (q 0 - p 0) * (r 1 - p 1) = (q 1 - p 1) * (r 0 - p 0)\n      N ≤ S.card →\n      (∀ p ∈ S"
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R2.H2.R3.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Finset ℝ²) (A : Finset (AffineSubspace ℝ ℝ²)),\n    (∀ L ∈ A, L ∈ linesWithPointsFor 4 (S : Set ℝ²)) →\n    4 * (A.filter (fun L => ∃ p ∈ S, ∃ q ∈ S, p ∈ L ∧ q ∈ L ∧ p ≠ q ∧ p 1 - (2 : ℝ) * p 0 = q 1 - (2 : ℝ) * q 0)).card ≤ S.card ∧\n "
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R2.H2.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Finset ℝ²) (A : Finset (AffineSubspace ℝ ℝ²)),\n    (∀ L ∈ A, L ∈ linesWithPointsFor 4 (S : Set ℝ²)) →\n    12 * A.card ≤ S.card * (S.card - 1)"
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R2.H2.R3.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (c : ℝ), 0 < c → ∀ (V : Finset ℝ²) (G : Finset (AffineSubspace ℝ ℝ²)),\n    (∀ L ∈ G, L ∈ linesWithPointsFor 4 (V : Set ℝ²)) →\n    ∃ (V' : Finset ℝ²) (G' : Finset (AffineSubspace ℝ ℝ²)),\n      V' ⊆ V ∧ G' ⊆ G ∧\n      (G.card : ℝ) - (G'.car"
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R2.H2.R3.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ s C : ℕ, 4 ≤ s → ∃ N : ℕ, ∀ T B : Finset ℝ², N ≤ T.card →\n    NonCollinearFor 5 (T : Set ℝ²) → B ⊆ T → B.card ^ 2 ≤ C * T.card →\n    (∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,\n        a ≠ b ∧ c ≠ d ∧ line[ℝ, a, b] ≠ line[ℝ, c, "
+    },
+    {
+      "id": "Erdos101.erdos_101.R1.H1.R3.H2.R1.H2.R2.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (d : ℕ) (U : Finset ℝ²) (δ : ℝ), 0 < δ → U.Nonempty →\n    let m := (d+2).choose 2\n    let V := restrictTotalDegree (Fin 2) ℝ d\n    let row (p : ℝ²) : V →ₗ[ℝ] ℝ :=\n      (aeval (R := ℝ) (fun i => p i)).toLinearMap.comp V.subtype\n    δ*(U.c"
+    },
+    {
+      "id": "Erdos101.erdos_101.R1.H1.R3.H2.R1.H2.R2.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ η : ℝ, 0 < η → ∃ d : ℕ, ∃ δ : ℝ, 0 < δ ∧ ∃ N : ℕ,\n    ∀ (S U : Finset ℝ²) (q : Fin 3 → ℝ²), N ≤ S.card → U ⊆ S →\n    NonCollinearFor 5 (S:Set ℝ²) → η*S.card ≤ U.card →\n    (5 ≤ S.card → (linesWithPointsFor 4 (S:Set ℝ²)).ncard ≤\n      (lin"
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R2.H2.R1.H2.R1.H1.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Finset ℝ²) (A : Finset (AffineSubspace ℝ ℝ²)),\n    (∀ L ∈ A, L ∈ linesWithPointsFor 4 (S : Set ℝ²)) →\n    4 * (A.filter (fun L => ∃ p ∈ S, ∃ q ∈ S, p ∈ L ∧ q ∈ L ∧ p ≠ q ∧ p 1 - (1 : ℝ) * p 0 = q 1 - (1 : ℝ) * q 0)).card ≤ S.card ∧\n "
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R2.H2.R1.H2.R1.H1.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Finset ℝ²) (A : Finset (AffineSubspace ℝ ℝ²)),\n    (∀ L ∈ A, L ∈ linesWithPointsFor 4 (S : Set ℝ²)) →\n    (∑ p ∈ S, (A.filter (fun L => p ∈ L)).card = 4 * A.card) ∧\n    (∀ p ∈ S, 3 * (A.filter (fun L => p ∈ L)).card ≤ S.card - 1)"
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R2.H2.R1.H2.R1.H1.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (δ : ℝ), 0 < δ → ∀ (n : ℕ) (S : Finset ℝ²) (A : Finset (AffineSubspace ℝ ℝ²)),\n    S.card ≤ n →\n    (∑ p ∈ S, (A.filter (fun L => p ∈ L)).card = 4 * A.card) →\n    (∀ p ∈ S, (A.filter (fun L => p ∈ L)).card ≤ S.card) →\n    δ * (n : ℝ) ^ 2 "
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R2.H2.R1.H2.R1.H1.R2.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ s C : ℕ, 8 ≤ s → s ≤ 12 → 1 ≤ C → ∃ N : ℕ, ∀ T B : Finset ℝ², N ≤ T.card →\n    NonCollinearFor 5 (T : Set ℝ²) → B ⊆ T → B.card ^ 2 ≤ C * T.card →\n    (∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,\n        a ≠ b ∧ c ≠ d ∧ line[ℝ, a,"
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R3.H2.R3.H3.R2.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ T : Finset ℝ², NonCollinearFor 5 (T : Set ℝ²) →\n    ∀ x ∈ T, ∀ y ∈ T, x ≠ y →\n      line[ℝ, x, y] ∈ linesWithPointsFor 4 (T : Set ℝ²) →\n      (T.filter (fun p => p ∈ line[ℝ, x, y])).card = 4"
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R3.H2.R3.H3.R2.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c C : ℕ, 6 ≤ c →\n    ∃ N : ℕ, ∀ T B : Finset ℝ², N ≤ T.card →\n      NonCollinearFor 5 (T : Set ℝ²) →\n      B ⊆ T → B.card ^ 2 ≤ C * T.card →\n      ∀ W : ℝ² → Finset ℝ²,\n        (∀ p ∈ T \\ B, (W p).card = 4 ∧ ∃ a ∈ B, ∃ b ∈ B, ∃ c₁ ∈ B, ∃ "
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R1.H3.R2.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ s : ℕ, 4 ≤ s → ∃ N : ℕ, ∀ T B : Finset ℝ², N ≤ T.card →\n    NonCollinearFor 5 (T : Set ℝ²) → B ⊆ T → B.card ^ 2 ≤ 4 * T.card →\n    (∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,\n        a ≠ b ∧ c ≠ d ∧ line[ℝ, a, b] ≠ line[ℝ, c, d]"
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R1.H3.R2.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ s : ℕ, 4 ≤ s → ∃ N : ℕ, ∀ T B : Finset ℝ², N ≤ T.card →\n    NonCollinearFor 5 (T : Set ℝ²) → B ⊆ T → B.card ^ 2 ≤ 4 * T.card →\n    (∀ p ∈ T, p ∈ B ∨ ∃ a ∈ B, ∃ b ∈ B, ∃ c ∈ B, ∃ d ∈ B,\n        a ≠ b ∧ c ≠ d ∧ line[ℝ, a, b] ≠ line[ℝ, c, d]"
+    },
+    {
+      "id": "Erdos101.erdos_101.R1.H1.R1.H2.R1.H2.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ m₁ m₂ : ℕ, ∀ W : Finset (ℝ² × ℝ²), m₁ + m₂ ≤ W.card →\n    (∃ W' ⊆ W, W'.card = m₁ ∧ ∀ v ∈ W', (v.1 1 : ℝ) = v.2 1) ∨\n    (∃ W' ⊆ W, W'.card = m₂ ∧ ∀ v ∈ W', (v.1 1 : ℝ) ≠ v.2 1)"
+    },
+    {
+      "id": "Erdos101.erdos_101.R1.H1.R1.H2.R1.H2.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ d : ℕ, ∀ F : MvPolynomial (Fin 2) ℝ, F ≠ 0 → F.totalDegree ≤ d →\n    ∃ C : Finset (MvPolynomial (Fin 2) ℝ), C.card ≤ d ∧\n      (∀ g ∈ C, Irreducible g ∧ g.totalDegree ≤ d ∧ g ∣ F) ∧\n      ∀ p : ℝ², eval (fun i => p i) F = 0 → ∃ g ∈ C, eva"
+    },
+    {
+      "id": "Erdos101.erdos_101.R1.H1.R1.H2.R1.H2.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ d : ℕ, ∃ m : ℕ, 25 ≤ m ∧ ∀ C₀ : ℕ, 0 < C₀ → ∃ e : ℕ, ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ,\n    ∀ S T U : Finset ℝ², N ≤ S.card → T ⊆ S → U ⊆ T → NonCollinearFor 5 (S : Set ℝ²) →\n    ∀ F : MvPolynomial (Fin 2) ℝ, F ≠ 0 → F.totalDegree ≤ d →\n    ∀ C : "
+    },
+    {
+      "id": "Erdos101.erdos_101.R1.H2.R1.H2.R1.H1.R3.H3.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ ρ : ℝ, 0 < ρ → ∀ n : ℕ, ∀ S V1 V2 V3 : Finset ℝ², S.card ≤ n →\n    V1 ⊆ S → V2 ⊆ S → V3 ⊆ S →\n    ∀ T : Finset (S × S × S), ρ * (n : ℝ) ^ 2 ≤ (T.card : ℝ) →\n      (T : Set (S × S × S)).InjOn (fun t => line[ℝ, (t.1 : ℝ²), (t.2.1 : ℝ²)]) →\n"
+    },
+    {
+      "id": "Erdos101.erdos_101.R1.H2.R1.H2.R1.H1.R3.H3.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (m : ℝ) (S : Finset ℝ²) (T : Finset (S × S × S)),\n    (T : Set (S × S × S)).InjOn (fun t => line[ℝ, (t.1 : ℝ²), (t.2.1 : ℝ²)]) →\n    (∀ t ∈ T, (t.1 : ℝ²) 0 ≠ (t.2.1 : ℝ²) 0) →\n    (T.filter (fun t =>\n      (t.1 : ℝ²) 1 - m * (t.1 : ℝ²) 0 "
+    },
+    {
+      "id": "Erdos101.erdos_101.R1.H2.R1.H2.R1.H1.R3.H3.R3.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ η : ℝ, 0 < η → ∀ n : ℕ, ∀ S : Finset ℝ², S.card ≤ n →\n    ∀ T : Finset (S × S × S), η * (n : ℝ) ^ 2 ≤ (T.card : ℝ) →\n      ∃ T' ⊆ T, (η / 2) * (n : ℝ) ^ 2 ≤ (T'.card : ℝ) ∧\n        ∀ t ∈ T',\n          (η / 6) * (n : ℝ) ≤ ((T'.filter (fun "
+    },
+    {
+      "id": "Erdos101.erdos_101.R1.H2.R1.H2.R1.H1.R3.H3.R3.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let ev (p : ℝ²) (P : MvPolynomial (Fin 2) ℝ) := eval (fun i => p i) P\n  let g (f : ℝ → ℝ) (x : ℝ) : ℝ² := !₂[x, f x]\n  ∀ d : ℕ, ∀ ρ : ℝ, 0 < ρ → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ S V1 V2 V3 : Finset ℝ², S.card ≤ n →\n  V1 ⊆ S → V2 ⊆ S → V3 ⊆ S → D"
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R1.H2.R3.H2.R3.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Finset ℝ²) (A : Finset (AffineSubspace ℝ ℝ²)),\n    (∀ L ∈ A, L ∈ linesWithPointsFor 4 (S : Set ℝ²)) →\n    4 * (A.filter (fun L => ∃ p ∈ S, ∃ q ∈ S, p ∈ L ∧ q ∈ L ∧ p ≠ q ∧ p 1 - (1 : ℝ) * p 0 = q 1 - (1 : ℝ) * q 0)).card ≤ S.card ∧\n "
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R1.H2.R3.H2.R3.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (V X Y : Finset ℝ²) (G : Finset (AffineSubspace ℝ ℝ²)),\n    Disjoint X Y →\n    (∀ L ∈ G, L ∈ linesWithPointsFor 4 (V : Set ℝ²) ∧ (∃ x ∈ X, x ∈ L) ∧ (∃ y ∈ Y, y ∈ L)) →\n    G.card ≤ ((X ×ˢ Y).filter (fun z => line[ℝ, z.1, z.2] ∈ G)).card"
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R1.H2.R3.H2.R3.H3.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ η : ℝ, 0 < η → ∃ κ : ℝ, 0 < κ ∧ ∃ N : ℕ,\n    ∀ (n : ℕ) (X Y : Finset ℝ²) (E : Finset (ℝ² × ℝ²)),\n      N ≤ n → X.card ≤ n → Y.card ≤ n → E ⊆ X ×ˢ Y →\n      η * (n : ℝ) ^ 2 ≤ (E.card : ℝ) →\n      κ * (n : ℝ) ^ 2 ≤ (((X ×ˢ X).filter (fun c "
+    },
+    {
+      "id": "Erdos101.erdos_101.R3.H2.R1.H2.R3.H2.R3.H3.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ K : ℕ, ∀ κ : ℝ, 0 < κ → ∃ N : ℕ, ∀ V B : Finset ℝ²,\n    N ≤ V.card → Disjoint V B → NonCollinearFor 5 ((V ∪ B : Finset ℝ²) : Set ℝ²) →\n    B.card ^ 2 ≤ K * V.card →\n    (∀ a ∈ B, ∀ b ∈ B, a ≠ b → (V.filter (fun p => p ∈ line[ℝ, a, b])).ca"
+    },
+    {
+      "id": "Erdos101.erdos_101.R1.H1.R3.H2.R2.H4.R2.H1.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S W : Finset ℝ²) (q : ℝ²),\n    W ⊆ S → q ∈ S → q ∉ W →\n    (∀ p ∈ W, line[ℝ, q, p] ∈ linesWithPointsFor 4 (S : Set ℝ²)) →\n    let P := W.image (fun p => line[ℝ, q, p])\n    let X := (S \\ W).filter (fun s => s ≠ q ∧ line[ℝ, q, s] ∈ P)\n    "
+    },
+    {
+      "id": "Erdos101.erdos_101.R1.H1.R3.H2.R2.H4.R2.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ η : ℝ, 0 < η → η < 1 / 3 → ∃ d : ℕ, ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ,\n  ∀ S W : Finset ℝ², N ≤ S.card → W ⊆ S → NonCollinearFor 5 (S : Set ℝ²) →\n  η * S.card ≤ W.card → 3 * W.card ≤ 2 * (S.card - 1) →\n  ∀ q1 q2 q3 : ℝ², q1 ∈ S → q2 ∈ S → q3 ∈ S →"
+    }
+  ],
+  "enriched_utc": "2026-12-03T14:12:40Z"
+}

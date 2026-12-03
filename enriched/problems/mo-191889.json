@@ -1,0 +1,91 @@
+{
+  "id": "mo-191889",
+  "title": "$x^4+y^4$ powerful for relatively prime $x,y$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 57,
+  "fame": 43,
+  "points": 57,
+  "ref": "https://mathoverflow.net/questions/191889",
+  "module": "OMAStatements.S_mo_191889",
+  "file": "statements/mo-191889.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-191889.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked this question on the NMBRTHRY mailing list on\n17 February 2014, but it remains unsolved as far as I know.\n\nRecall that a \"powerful\nnumber\" is a positive integer whose prime factorizations\n$m = \\prod_i p_i^{e_i}$ has each exponent $e_i \\geq 2$.\n(Equivalently $-$ though generally of little use $-$ a positive integer is\npowerful if and only if it can be written as $m^2 n^3$ for some integers $m,n$.)\nPondering this\nMathoverflow question led me to ask:\n\nWhat's the smallest powerful number that can be written as $x^4+y^4$ with $\\gcd(x,y) = 1$?\n\nIn particular, is it $3088257489493360278725196965477359217 = 427511122^4 + 1322049209^4$?\n\nThe gcd condition is needed for the usual reason:\nif $x^4+y^4$ is powerful then so is $(cx)^4+(cy)^4$,\nbut the converse fails, and indeed any number $m$ can be made\npowerful by multiplying it by some $c^4$ (say $c=m$ itself);\nwe are not interested in examples such as $17^4 + 34^4 = 17^5$.\n\nThere are only about twice as many powerful numbers $m \\leq x$\nas there are squares [the actual ratio is\n$A = \\zeta(\\frac32)/\\zeta(3) = 2.17325+$,\nand if I did this right then the count is given\nmore precisely by $A x^{1/2} - B x^{1/3} + o(x^{1/6})$, where\n$B = …",
+  "lean": "theorem main :\n    IsLeast {n : ℕ | IsPowerful n ∧\n      ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x.Coprime y ∧ n = x ^ 4 + y ^ 4}\n      3088257489493360278725196965477359217",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "mo-191889.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ b x y : ℕ, 10000 < b → b ≤ 31589416817 → Squarefree b →\n    (∀ p ∈ b.primeFactors, p % 8 = 1) →\n    (b%16=1 ∧ (b^3*313^2)%5 ∈ [1,2] ∧ (b^3*313^2)%13 ∈ [1,2,3,4,5,6,9,10,12] ∧\n      (b^3*313^2)%29 ∈ [1,2,3,7,8,10,11,12,14,15,16,17,18,19,20"
+    },
+    {
+      "id": "mo-191889.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ b k x y : ℕ, 10000 < b → b ≤ 30071232849 → Squarefree b →\n    (∀ p ∈ b.primeFactors, p % 8 = 1) → 337 ≤ k →\n    (∀ p ∈ k.primeFactors, p % 8 = 1) → (29155558369 < b → k=337) →\n    (b%16=1 ∧ (b^3*k^2)%5 ∈ [1,2] ∧ (b^3*k^2)%13 ∈ [1,2,3,4,5,"
+    },
+    {
+      "id": "mo-191889.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "let row := fun c L : ℕ => (List.range (2*L+1)).map fun i => c*(i.dist L)^2\n  let reps := fun c L : ℕ => (row 4 50).flatMap fun x =>\n    (row 1 100).flatMap fun y => (row c L).map fun z => x+y+z\n  ∀ b : ℕ, 1<b → b ≤ 10000 → Squarefree b → (∀"
+    },
+    {
+      "id": "mo-191889.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ b ∈ ([17,97,113,193,257,337,433,577,593,641,673,881,929,1153,\n      1217,1297,1409,1777,1873,1889,2129,2417,2657,2753,2801,2833,2897,3121,\n      3137,3329,3457,3697,4001,4129,4177,4289,4481,4561,4817,4993,5281,6353,\n      6449,6481,6673,7"
+    },
+    {
+      "id": "mo-191889.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ b ∈ ([1921,3649,4097,5617,5729,6817,7633,9553]:List ℕ), ∀ B W : GaussianInt, B.norm=b →\n    (∀ p ∈ b.primeFactors, ∃ t u : ZMod p, t^2=(B.re:ZMod p) ∧ u^2=(B.im:ZMod p)) →\n    let a := B^3*W^2\n    0<a.re → a.re ≤ a.im → IsSquare a.re → Is"
+    },
+    {
+      "id": "mo-191889.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 21,
+      "statement_preview": "∀ b z x y : ℕ, 1 < b → b ≤ 10000 → b ∉ ({4721, 4777, 6497, 6577, 9881} : Finset ℕ) →\n    Squarefree b → (∀ p ∈ b.primeFactors, p % 8 = 1) → b ∣ z →\n    0 < x → x ≤ y → y ≤ 1325648472 → x.Coprime y →\n    x^4 + y^4 = b*z^2 → b*z^2 < 308825748"
+    },
+    {
+      "id": "mo-191889.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 21,
+      "statement_preview": "∀ b z x y : ℕ, b ∈ ({4721, 4777, 6497, 6577, 9881} : Finset ℕ) →\n    Squarefree b → (∀ p ∈ b.primeFactors, p % 8 = 1) → b ∣ z →\n    0 < x → x ≤ y → y ≤ 1325648472 → x.Coprime y →\n    x^4 + y^4 = b*z^2 → b*z^2 < 30882574894933602787251969654"
+    },
+    {
+      "id": "mo-191889.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 21,
+      "statement_preview": "∀ b z x y : ℕ, 10000 < b → b ≤ 1456256357804 →\n    Squarefree b → (∀ p ∈ b.primeFactors, p % 8 = 1) → b ∣ z →\n    0 < x → x ≤ y → y ≤ 1325648472 → x.Coprime y →\n    x^4 + y^4 = b*z^2 → b*z^2 < 3088257489493360278725196965477359217 → False"
+    }
+  ],
+  "enriched_utc": "2026-12-03T14:12:48Z"
+}

@@ -1,0 +1,347 @@
+{
+  "id": "Erdos19.erdos_19",
+  "title": "Erdős Problem 19",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 66,
+  "fame": 74,
+  "points": 92,
+  "ref": "https://www.erdosproblems.com/19",
+  "module": "FormalConjectures.ErdosProblems.«19»",
+  "file": "FormalConjectures/ErdosProblems/19.lean",
+  "line": 195,
+  "proofFile": "proofs/Erdos19.erdos_19.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $G$ is an edge-disjoint union of $n$ copies of $K_n$, then is $\\chi(G) = n$?",
+  "lean": "theorem erdos_19 :\n    ∀ (V : Type) (n : ℕ) (C : EFLConfig V n), C.graph.chromaticNumber = n",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (n m : ℕ) (K : Finset (Finset (Fin n))) (L R : Fin m → Finset (Fin n)),\n    (∀ A∈K,∀ B∈K,A≠ B → (A∩B).card≤1) →\n    (∀ i,L i∈K) → (∀ i,R i∈K) → Function.Injective L → Function.Injective R →\n    (∀ i j,L i≠ R j) → (∀ i,Disjoint (L i) (R i)"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (n r : ℕ) (K : Finset (Finset (Fin n))), 3≤ r → r*r+r-1≤ n → n≤ r*((n-r)/(r-1)) →\n    (∃ T∈K,T.card=r) → (∀ A∈K,r≤ A.card) → (∀ A∈K,∀ B∈K,A≠ B → (A∩B).card≤1) →\n    (∀ T∈K,n≤((K.erase T).filter fun A => (T∩A).Nonempty).card) → 3≤(K.filter"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (n r m d : ℕ) (K : Finset (Finset (Fin n))),\n    3 ≤ r → 1 ≤ d → (∀ A ∈ K, r ≤ A.card) →\n    (∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1) →\n    (¬ ∃ T ⊆ K, T.card = 3 ∧ ∀ A ∈ T, ∀ B ∈ T, A ≠ B → Disjoint A B) →\n    K.card = n + m + d →\n  "
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (n r m d : ℕ) (K U : Finset (Finset (Fin n))) (L R : Fin m → Finset (Fin n)),\n    3 ≤ r → r*r+r-1 ≤ n → n ≤ r*((n-r)/(r-1)) → (∃ T∈K,T.card=r) → (∀ A∈K,r ≤ A.card) →\n    (∀ A∈K,∀ B∈K,A≠B → (A∩B).card ≤ 1) → (∀ T∈K,n ≤ ((K.erase T).filter "
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n s : ℕ) (K F : Finset (Finset (Fin n))) (A B C D E : Finset (Fin n)),\n    2 ≤ s → (∀ X∈K,∀ Y∈K,X≠Y → (X∩Y).card≤1) → F⊆K →\n    A∈K → B∈K → C∈K → D∈K → E∈K →\n    A≠B → A≠C → A≠D → A≠E → B≠C → B≠D → B≠E → C≠D → C≠E → D≠E →\n    A.card ≤ s "
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n r m s : ℕ) (K U F : Finset (Finset (Fin n))) (L R : Fin m → Finset (Fin n)) (i j : Fin m)\n    (x : Finset (Fin n)), (3≤r ∧ r*r+r-1≤n ∧ n≤r*((n-r)/(r-1)) ∧ (∃ T∈K,T.card=r) ∧ (∀ A∈K,r≤A.card) ∧\n    (∀ A∈K,∀ B∈K,A≠B → (A∩B).card≤1) ∧ (∀ "
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ) (K W : Finset (Finset (Fin n))),\n    (∀ A ∈ K, 2 ≤ A.card) →\n    (∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1) →\n    (¬ ∃ T ⊆ K, T.card = 3 ∧ ∀ A ∈ T, ∀ B ∈ T, A ≠ B → Disjoint A B) →\n    W ⊆ K → (∀ A ∈ W, ∀ B ∈ W, ¬ Disjoint A B) "
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n r m : ℕ) (K U : Finset (Finset (Fin n))) (L R : Fin m → Finset (Fin n)) (i j : Fin m) (y :\n  Finset (Fin n)), (3 ≤ r ∧ r*r+r-1 ≤ n ∧ n ≤ r*((n-r)/(r-1)) ∧ (∃ T∈K,T.card=r) ∧ (∀ A∈K,r≤A.card) ∧\n  (∀ A∈K,∀ B∈K,A≠B → (A∩B).card≤1) ∧ (∀ T∈"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (n : ℕ) (L : Finset (Finset (Fin n))),\n  13 ≤ n →\n  (∀ a ∈ L, 2 ≤ a.card) →\n  (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n  (∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n  (∃ S ⊆ L, n + 1 ≤ S.card ∧ (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧\n"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (n : ℕ) (L : Finset (Finset (Fin n))),\n  13 ≤ n →\n  (∀ a ∈ L, 2 ≤ a.card) →\n  (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n  (∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n  (∃ S ⊆ L, n + 1 ≤ S.card ∧ (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧\n"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (n : ℕ) (L : Finset (Finset (Fin n))),\n    14 ≤ n →\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∃ S ⊆ L, n + 1 ≤ S.card ∧ (∀ a ∈ L, 3 ≤ a.card →"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (n : ℕ) (L : Finset (Finset (Fin n))),\n    14 ≤ n →\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∃ S ⊆ L, n + 1 ≤ S.card ∧ (∀ a ∈ L, 3 ≤ a.card →"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ) (L : Finset (Finset (Fin n))),\n    ((n = 11 ∧ (∀ b ∈ L, b.card ≤ 5) ∧ ∃ b ∈ L, b.card = 5) ∨\n     (n = 12 ∧ (∀ b ∈ L, b.card ≤ 6) ∧ ∃ b ∈ L, b.card = 6)) →\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ "
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (L : Finset (Finset (Fin 11))),\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin 11, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∃ S ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧\n      (∀ a ∈ S, 11 ≤ ((S.e"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (L : Finset (Finset (Fin 11))),\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin 11, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∃ S ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧\n      (∀ a ∈ S, 11 ≤ ((S.e"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (L : Finset (Finset (Fin 12))),\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin 12, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∃ S ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧\n      (∀ a ∈ S, 12 ≤ ((S.e"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ) (L : Finset (Finset (Fin n))),\n    (n = 8 ∨ n = 9) →\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∃ S ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S) "
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (L : Finset (Finset (Fin 10))),\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin 10, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∃ S ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧\n      ∀ a ∈ S, 10 ≤ ((S.er"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (L : Finset (Finset (Fin 10))),\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin 10, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∃ S ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧\n      ∀ a ∈ S, 10 ≤ ((S.er"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (L : Finset (Finset (Fin 10))),\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin 10, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∃ S ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧\n      ∀ a ∈ S, 10 ≤ ((S.er"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n r m : ℕ) (K : Finset (Finset (Fin n))),\n    3 ≤ r → (∀ A ∈ K, r ≤ A.card) →\n    (∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1) →\n    (∀ T ∈ K, n ≤ ((K.erase T).filter fun A => (T ∩ A).Nonempty).card) →\n    (¬ ∃ T ⊆ K, T.card = 3 ∧ ∀ A ∈ "
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n r m : ℕ) (K U : Finset (Finset (Fin n)))\n    (L R : Fin m → Finset (Fin n)),\n    (3 ≤ r ∧ r * r + r - 1 ≤ n ∧ n ≤ r * ((n - r) / (r - 1)) ∧ (∃ T ∈ K, T.card = r) ∧ (∀ A ∈ K, r ≤ A.card) ∧\n    (∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ) (L : Finset (Finset (Fin n))),\n    (n = 7 ∨ n = 8 ∨ n = 9) →\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    ∃ c : L → Fin n, ∀ A B : L, A ≠ "
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (L : Finset (Finset (Fin 10))),\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin 10, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∀ b ∈ L, b.card ≤ 4) →\n    (L.filter fun b => b.card = 4).card = 1 "
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H2.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (L : Finset (Finset (Fin 10))),\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin 10, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∀ b ∈ L, b.card ≤ 6) →\n    (((∀ b ∈ L, b.card ≤ 4) ∧ 2 ≤ (L.filter "
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H2.R1.H1.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ) (L : Finset (Finset (Fin n))),\n    ((n = 11 ∧ ∃ b ∈ L, (∀ a ∈ L, a.card ≤ b.card) ∧ b.card = 5) ∨\n     (n = 12 ∧ ∃ b ∈ L, (∀ a ∈ L, a.card ≤ b.card) ∧ b.card = 6)) →\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ "
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (n r : ℕ) (K : Finset (Finset (Fin n))), 3 ≤ r → r * r + r - 1 ≤ n →\n    n ≤ r * ((n - r) / (r - 1)) → (∃ T ∈ K, T.card = r) → (∀ A ∈ K, r ≤ A.card) →\n    (∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1) →\n    (∀ T ∈ K, n ≤ ((K.erase T).filte"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (n r : ℕ) (K : Finset (Finset (Fin n))), 3 ≤ r → r * r + r - 1 ≤ n →\n    n ≤ r * ((n - r) / (r - 1)) → (∃ T ∈ K, T.card = r) → (∀ A ∈ K, r ≤ A.card) →\n    (∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1) →\n    (∀ T ∈ K, n ≤ ((K.erase T).filte"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ (n : ℕ) (L : Finset (Finset (Fin n))),\n    14 ≤ n →\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∃ S ⊆ L, n + 1 ≤ S.card ∧ (∀ a ∈ L, 3 ≤ a.card →"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ (n : ℕ) (L : Finset (Finset (Fin n))),\n    13 ≤ n →\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∃ S ⊆ L, n + 1 ≤ S.card ∧ (∀ a ∈ L, 3 ≤ a.card →"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n r : ℕ) (K : Finset (Finset (Fin n))), 3 ≤ r → 2 * r * r - r ≤ n →\n    n + r ≤ r * ((n - r) / (r - 1)) →\n    (∃ T ∈ K, T.card = r) → (∀ A ∈ K, r ≤ A.card) →\n    (∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1) →\n    (∀ T ∈ K, n ≤ ((K.erase "
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n r : ℕ) (K : Finset (Finset (Fin n))), 3 ≤ r → r * r + r - 1 ≤ n →\n    n ≤ r * ((n - r) / (r - 1)) → (∃ T ∈ K, T.card = r) → (∀ A ∈ K, r ≤ A.card) →\n    (∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1) →\n    (∀ T ∈ K, n ≤ ((K.erase T).filte"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n r : ℕ) (K : Finset (Finset (Fin n))), 3 ≤ r → r * r + r - 1 ≤ n →\n    n ≤ r * ((n - r) / (r - 1)) → (∃ T ∈ K, T.card = r) → (∀ A ∈ K, r ≤ A.card) →\n    (∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1) →\n    (∀ T ∈ K, n ≤ ((K.erase T).filte"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ (n : ℕ) (L : Finset (Finset (Fin n))),\n    n ≤ 12 →\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∃ S ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧\n      ∀"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ (n : ℕ) (L : Finset (Finset (Fin n))),\n    13 ≤ n → n ≤ 17 →\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∃ S ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S) "
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (n r : ℕ) (K : Finset (Finset (Fin n))), 3 ≤ r → 2 * r * r - r ≤ n →\n    n + r ≤ r * ((n - r) / (r - 1)) →\n    (∃ T ∈ K, T.card = r) → (∀ A ∈ K, r ≤ A.card) →\n    (∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1) →\n    (∀ T ∈ K, n ≤ ((K.erase "
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (n r : ℕ) (K : Finset (Finset (Fin n))), 3 ≤ r → r * r + r - 1 ≤ n →\n    n ≤ r * ((n - r) / (r - 1)) → (∃ T ∈ K, T.card = r) → (∀ A ∈ K, r ≤ A.card) →\n    (∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1) →\n    (∀ T ∈ K, n ≤ ((K.erase T).filte"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (n : ℕ) (L : Finset (Finset (Fin n))),\n    8 ≤ n → n ≤ 10 →\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∃ S ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧"
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (n : ℕ) (L : Finset (Finset (Fin n))),\n    11 ≤ n → n ≤ 12 →\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∃ S ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S) "
+    },
+    {
+      "id": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (L : Finset (Finset (Fin 13))),\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin 13, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∃ S ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧\n      ∀ a ∈ S, 13 ≤ ((S.er"
+    }
+  ],
+  "enriched_utc": "2026-12-03T14:12:47Z"
+}

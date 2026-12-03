@@ -1,8 +1,81 @@
 {
-  "updated_utc": "2026-12-03T14:10:36Z",
-  "cycle": 1,
-  "count": 35,
+  "updated_utc": "2026-12-03T14:12:49Z",
+  "cycle": 2,
+  "count": 47,
   "items": [
+    {
+      "problem_id": "Erdos1.erdos_1.variants.least_N_9",
+      "title": "Erdős Problem 1 — least N 9",
+      "outcome": "known",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-03T13:43:44.849359+00:00",
+      "pr_url": "",
+      "fields": [
+        "Combinatorics",
+        "Number Theory"
+      ],
+      "difficulty": 48,
+      "module": "FormalConjectures.ErdosProblems.«1»",
+      "proofFile": "proofs/Erdos1.erdos_1.variants.least_N_9.lean",
+      "lean_preview": "theorem erdos_1.variants.least_N_9 :\n    IsLeast { N | ∃ A, IsSumDistinctSet A N ∧ A.card = 9 } 161",
+      "open_steps_remaining": [
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H1",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H2",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H3",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H4",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H4.R1.H1",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H4.R1.H2",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H4.R1.H3",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H4.R1.H4",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H4.R1.H2.R1.H2",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H4.R1.H2.R1.H4",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.H2",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.H3",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.H4",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H2.R1.H2.R1.H3",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H2.R1.H2.R1.H4",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H2.R1.H1",
+        "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2",
+        "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H4.R1.H2.R1.H1.R1.H2.R1.H1",
+        "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H4.R1.H2.R1.H1.R1.H2.R1.H2",
+        "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H4.R1.H2.R1.H1.R1.H1.R1.H1",
+        "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H4.R1.H2.R1.H1.R1.H1.R1.H2",
+        "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H3.R1.H3.R1.H1",
+        "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H3.R1.H3.R1.H2",
+        "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H1",
+        "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2",
+        "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1.R1.H1",
+        "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1.R1.H2",
+        "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3.R1.H1",
+        "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3.R1.H2",
+        "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1.R1.H1",
+        "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1.R1.H2",
+        "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3.R1.H1",
+        "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3.R1.H2",
+        "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R1.H1",
+        "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 92
+    },
     {
       "problem_id": "mo-443843",
       "title": "Modules over the unipotent subalgebra as direct summands of modules over a semisimple Lie algebra",
@@ -348,6 +421,80 @@
       "priority_score": 99
     },
     {
+      "problem_id": "Erdos1052.erdos_1052",
+      "title": "Erdős Problem 1052",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-03T12:54:28.663375+00:00",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 65,
+      "module": "FormalConjectures.ErdosProblems.«1052»",
+      "proofFile": "proofs/Erdos1052.erdos_1052.lean",
+      "lean_preview": "theorem erdos_1052 :\n    {n | IsUnitaryPerfect n}.Finite",
+      "open_steps_remaining": [
+        "Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H2.R1.H2.R3.H2.R1.H1",
+        "Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H2.R1.H2.R3.H2.R1.H2",
+        "Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H1.R2.H2.R1.H2.R1.H1",
+        "Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H1.R2.H2.R1.H2.R1.H2",
+        "Erdos1052.erdos_1052.R2.H2.R1.H2.R1.H1.R2.H1",
+        "Erdos1052.erdos_1052.R2.H2.R1.H2.R1.H1.R2.H2",
+        "Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H2.R2.H1.R1.H3.R2.H1",
+        "Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H2.R2.H1.R1.H3.R2.H2",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.H4.R1.H1",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.H4.R1.H2",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.H4.R1.H3",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.R3.H1",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.R3.H2",
+        "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R2.H2.R1.H1",
+        "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R2.H2.R1.H2",
+        "Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R1.H1.R2.H2.R1.H1",
+        "Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R1.H1.R2.H2.R1.H2",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R1.H1.R1.H1.R1.H1",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R1.H1.R1.H1.R1.H2",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R1.H1.R1.H1.R1.H3",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R1.H1.R1.H1.R1.H4",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R1.H1.R1.H2.R1.H1",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R1.H1.R1.H2.R1.H2",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R1.H1.R1.H2.R1.H3",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R1.H1.R1.H2.R1.H4",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H3.R1.H2.R1.H2.R1.H1",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H3.R1.H2.R1.H2.R1.H2",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H3.R1.H2.R1.H2.R1.H3",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H3.R1.H2.R1.H2.R1.H4",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H3.R1.H2.R1.H1.R1.H1",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H3.R1.H2.R1.H1.R1.H2",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H3.R1.H2.R1.H1.R1.H3",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H3.R1.H2.R1.H1.R1.H4",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R2.H2.R1.H1",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R2.H2.R1.H2",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R2.H2.R1.H3",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H4.R2.H2.R1.H4",
+        "Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H2.R1.H1.R1.H1.R1.H3.R1.H1",
+        "Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H2.R1.H1.R1.H1.R1.H3.R1.H2",
+        "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R2.H2.R1.H1.R1.H1"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 117
+    },
+    {
       "problem_id": "mo-224192",
       "title": "Integrating a series expansion of $\\mbox{frac}(x)\\lfloor x\\rfloor$ coming from Fourier series of sawtooth function",
       "outcome": "pending",
@@ -411,6 +558,76 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "Erdos396.erdos_396",
+      "title": "Erdős Problem 396",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-03T12:54:23.097752+00:00",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 62,
+      "module": "FormalConjectures.ErdosProblems.«396»",
+      "proofFile": "proofs/Erdos396.erdos_396.lean",
+      "lean_preview": "theorem erdos_396 : ∀ k : ℕ, ∃ n : ℕ, descFactorial n (k + 1) ∣ centralBinom n",
+      "open_steps_remaining": [
+        "Erdos396.erdos_396.R3.H2.R2.H2.R2.H3.R1.H2.R3.H3.R2.H2.R1.H2.R1.H1",
+        "Erdos396.erdos_396.R3.H2.R2.H2.R2.H3.R1.H2.R3.H3.R2.H2.R1.H2.R1.H2",
+        "Erdos396.erdos_396.R1.H2.R3.H2.R2.H2.R3.H3.R1.H2.R2.H2.R1.H1",
+        "Erdos396.erdos_396.R1.H2.R3.H2.R2.H2.R3.H3.R1.H2.R2.H2.R1.H2",
+        "Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R3.H2.R2.H2.R2.H2.R1.H1",
+        "Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R3.H2.R2.H2.R2.H2.R1.H2",
+        "Erdos396.erdos_396.R3.H2.R3.H2.R1.H2.R2.H2.R1.H2.R2.H2.R1.H1",
+        "Erdos396.erdos_396.R3.H2.R3.H2.R1.H2.R2.H2.R1.H2.R2.H2.R1.H2",
+        "Erdos396.erdos_396.R3.H2.R1.H2.R1.H2.R1.H2.R4.H1",
+        "Erdos396.erdos_396.R3.H2.R1.H2.R1.H2.R1.H2.R4.H2",
+        "Erdos396.erdos_396.R3.H2.R1.H2.R1.H2.R1.H2.R4.H3",
+        "Erdos396.erdos_396.R3.H2.R1.H2.R1.H2.R1.H2.R4.H4",
+        "Erdos396.erdos_396.R3.H2.R3.H2.R3.H3.R3.H3.R3.H1",
+        "Erdos396.erdos_396.R3.H2.R3.H2.R3.H3.R3.H3.R3.H2",
+        "Erdos396.erdos_396.R3.H2.R3.H2.R3.H3.R3.H3.R3.H3",
+        "Erdos396.erdos_396.R3.H2.R3.H2.R3.H3.R3.H3.R3.H4",
+        "Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R3.H2.R3.H3.R1.H2.R3.H2",
+        "Erdos396.erdos_396.R3.H2.R3.H2.R3.H3.R2.H3.R2.H1",
+        "Erdos396.erdos_396.R3.H2.R3.H2.R3.H3.R2.H3.R2.H2",
+        "Erdos396.erdos_396.R1.H2.R2.H2.R2.H2.R3.H3.R2.H2.R2.H2.R2.H2",
+        "Erdos396.erdos_396.R2.H2.R2.H2.R2.H2.R2.H2.R1.H2.R2.H1",
+        "Erdos396.erdos_396.R2.H2.R2.H2.R2.H2.R2.H2.R1.H2.R2.H3",
+        "Erdos396.erdos_396.R2.H2.R2.H2.R2.H2.R2.H2.R1.H2.R2.H4",
+        "Erdos396.erdos_396.R1.H2.R1.H2.R3.H2.R1.H2.R1.H2.R2.H1",
+        "Erdos396.erdos_396.R1.H2.R1.H2.R3.H2.R1.H2.R1.H2.R2.H2",
+        "Erdos396.erdos_396.R3.H2.R2.H2.R2.H3.R1.H2.R3.H3.R2.H2.R2.H1",
+        "Erdos396.erdos_396.R3.H2.R2.H2.R2.H3.R1.H2.R3.H3.R2.H2.R2.H2",
+        "Erdos396.erdos_396.R1.H2.R2.H2.R3.H2.R3.H3.R3.H4.R2.H2.R1.H1",
+        "Erdos396.erdos_396.R1.H2.R2.H2.R3.H2.R3.H3.R3.H4.R2.H2.R1.H2",
+        "Erdos396.erdos_396.R2.H2.R2.H2.R2.H2.R2.H2.R1.H1.R2.H1",
+        "Erdos396.erdos_396.R2.H2.R2.H2.R2.H2.R2.H2.R1.H1.R2.H2",
+        "Erdos396.erdos_396.R2.H2.R2.H2.R2.H2.R2.H2.R1.H1.R2.H3",
+        "Erdos396.erdos_396.R2.H2.R2.H2.R2.H2.R2.H2.R1.H1.R2.H4",
+        "Erdos396.erdos_396.R1.H2.R2.H2.R2.H2.R3.H3.R2.H2.R2.H2.R1.H2",
+        "Erdos396.erdos_396.R2.H2.R2.H2.R1.H2.R1.H2.R1.H2.R4.H1.R2.H1",
+        "Erdos396.erdos_396.R2.H2.R2.H2.R1.H2.R1.H2.R1.H2.R4.H1.R2.H2"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
     },
     {
       "problem_id": "mo-64821",
@@ -568,6 +785,398 @@
       ],
       "top_repo_score": 10,
       "priority_score": 108
+    },
+    {
+      "problem_id": "Erdos101.erdos_101",
+      "title": "Erdős Problem 101",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-03T09:40:14.359904+00:00",
+      "pr_url": "",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 71,
+      "module": "FormalConjectures.ErdosProblems.«101»",
+      "proofFile": "proofs/Erdos101.erdos_101.lean",
+      "lean_preview": "theorem erdos_101 : (fun n => (numLinesWithFourPointMax n : ℝ)) =o[atTop] (fun n => (n : ℝ)^2)",
+      "open_steps_remaining": [
+        "Erdos101.erdos_101.R1.H1.R2.H2.R1.H2.R4.H2.R3.H2.R1.H1",
+        "Erdos101.erdos_101.R1.H1.R2.H2.R1.H2.R4.H2.R3.H2.R1.H2",
+        "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1",
+        "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2",
+        "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3",
+        "Erdos101.erdos_101.R1.H1.R3.H2.R2.H4.R2.H1.R2.H2.R1.H1",
+        "Erdos101.erdos_101.R1.H1.R3.H2.R2.H4.R2.H1.R2.H2.R1.H2",
+        "Erdos101.erdos_101.R3.H2.R1.H2.R3.H2.R1.H3.R2.H2.R1.H1.R1.H1",
+        "Erdos101.erdos_101.R3.H2.R1.H2.R3.H2.R1.H3.R2.H2.R1.H1.R1.H2",
+        "Erdos101.erdos_101.R3.H2.R3.H2.R3.H3.R1.H2.R2.H2.R1.H1",
+        "Erdos101.erdos_101.R3.H2.R3.H2.R3.H3.R1.H2.R2.H2.R1.H2",
+        "Erdos101.erdos_101.R2.H1.R3.H2.R1.H2.R5.H2.R3.H2",
+        "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R2.H2.R3.H2",
+        "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R2.H2.R3.H3",
+        "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R2.H2.R3.H4",
+        "Erdos101.erdos_101.R1.H1.R3.H2.R1.H2.R2.H3.R1.H2.R1.H1",
+        "Erdos101.erdos_101.R1.H1.R3.H2.R1.H2.R2.H3.R1.H2.R1.H2",
+        "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R2.H2.R1.H2.R1.H1.R2.H1",
+        "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R2.H2.R1.H2.R1.H1.R2.H3",
+        "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R2.H2.R1.H2.R1.H1.R2.H4",
+        "Erdos101.erdos_101.R3.H2.R3.H2.R3.H3.R2.H2.R1.H2.R1.H1",
+        "Erdos101.erdos_101.R3.H2.R3.H2.R3.H3.R2.H2.R1.H2.R1.H2",
+        "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R1.H3.R2.H2.R1.H1.R1.H1",
+        "Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R1.H3.R2.H2.R1.H1.R1.H2",
+        "Erdos101.erdos_101.R1.H1.R1.H2.R1.H2.R2.H3",
+        "Erdos101.erdos_101.R1.H2.R1.H2.R1.H1.R3.H3.R3.H1",
+        "Erdos101.erdos_101.R1.H2.R1.H2.R1.H1.R3.H3.R3.H2",
+        "Erdos101.erdos_101.R1.H2.R1.H2.R1.H1.R3.H3.R3.H3",
+        "Erdos101.erdos_101.R1.H2.R1.H2.R1.H1.R3.H3.R3.H4",
+        "Erdos101.erdos_101.R3.H2.R1.H2.R3.H2.R3.H3.R1.H2.R1.H1",
+        "Erdos101.erdos_101.R3.H2.R1.H2.R3.H2.R3.H3.R1.H2.R1.H2",
+        "Erdos101.erdos_101.R3.H2.R1.H2.R3.H2.R3.H3.R1.H2.R1.H3",
+        "Erdos101.erdos_101.R3.H2.R1.H2.R3.H2.R3.H3.R1.H2.R1.H4",
+        "Erdos101.erdos_101.R1.H1.R3.H2.R2.H4.R2.H1.R1.H1.R1.H2"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "boolean-fourier-arrow-geometry",
+        "envy-free-five-agent-certificates",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 127
+    },
+    {
+      "problem_id": "arxiv-2509.07792",
+      "title": "Integer moments of the derivatives of the Riemann zeta function",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-03T09:40:12.000Z",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2509_07792",
+      "proofFile": "proofs/arxiv-2509.07792.lean",
+      "lean_preview": "theorem main : RiemannHypothesis →\n    ∀ (k : ℕ) (n : Fin k → ℕ), (∀ j, 1 ≤ n j) → mixedMoment n ~[atTop] mainTerm n",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "riemann",
+        "zeta"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "riemann-prime-resolvent",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "respaldo-lean-transfer-matrix"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 142
+    },
+    {
+      "problem_id": "Erdos142.erdos_142.variants.lower",
+      "title": "Erdős Problem 142 — lower",
+      "outcome": "known",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-03T08:10:08.078305+00:00",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 71,
+      "module": "FormalConjectures.ErdosProblems.«142»",
+      "proofFile": "proofs/Erdos142.erdos_142.variants.lower.lean",
+      "lean_preview": "theorem erdos_142.variants.lower (k : ℕ) (hk : 1 < k) :\n    (fun N => (r k N : ℝ)) =o[atTop] (fun N : ℕ => N / (N : ℝ).log)",
+      "open_steps_remaining": [
+        "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R3.H1.R1.H2.R3.H3.R1.H2.R1.H1",
+        "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R3.H1.R1.H2.R3.H3.R1.H2.R1.H2",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R3.H2.R1.H2.R1.H2.R1.H1",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R3.H2.R1.H2.R1.H2.R1.H2",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R2.H1.R2.H2.R2.H1",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R2.H1.R2.H2.R2.H2",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R1.H1.R2.H2.R3.H1.R1.H1",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R1.H1.R2.H2.R3.H1.R1.H2",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R3.H2.R2.H2.R2.H2.R1.H1",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R3.H2.R2.H2.R2.H2.R1.H2",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H2.R2.H2.R2.H2.R2.H2",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H1.R3.H1",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H1.R3.H2",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H1.R3.H3",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H1.R3.H4",
+        "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H1.R3.H1.R1.H1.R2.H1",
+        "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H1.R3.H1.R1.H1.R2.H2",
+        "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R3.H1.R3.H2.R1.H1.R1.H2.R1.H1",
+        "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R3.H1.R3.H2.R1.H1.R1.H2.R1.H2",
+        "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R3.H1.R2.H2.R1.H1.R3.H1",
+        "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R3.H1.R2.H2.R1.H1.R3.H4",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H2.R2.H1",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H2.R2.H2",
+        "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2.R1.H2.R2.H2.R2.H2.R2.H1",
+        "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2.R1.H2.R2.H2.R2.H2.R2.H2",
+        "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2.R1.H2.R2.H2.R2.H2.R2.H4",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R2.H2.R3.H3.R2.H1",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R2.H2.R3.H3.R2.H2",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R2.H2.R3.H3.R2.H3",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R2.H2.R3.H3.R2.H4",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R3.H2.R1.H2.R3.H1",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R3.H2.R1.H2.R3.H2",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R1.H1.R1.H2.R1.H1.R3.H2.R1.H2",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R3.H2.R3.H1.R2.H2.R1.H2"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "arithmetic progression",
+        "erdos",
+        "erdős"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 91
+    },
+    {
+      "problem_id": "RiemannHypothesis.lagarias_criterion",
+      "title": "Lagarias' Criterion",
+      "outcome": "known",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-03T04:31:03.000Z",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 43,
+      "module": "FormalConjectures.Paper.RiemannHypothesisEquivalents",
+      "proofFile": "proofs/RiemannHypothesis.lagarias_criterion.lean",
+      "lean_preview": "theorem lagarias_criterion : RiemannHypothesis ↔\n    ∀ n > 1, σ 1 n < harmonic n + exp (harmonic n) * log (harmonic n)",
+      "open_steps_remaining": [
+        "RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2",
+        "RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2",
+        "RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H1",
+        "RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1",
+        "RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1",
+        "RiemannHypothesis.lagarias_criterion.R1.H1.R1.H1",
+        "RiemannHypothesis.lagarias_criterion.R1.H1",
+        "RiemannHypothesis.lagarias_criterion.R1.H2"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "riemann"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "respaldo-riemann-prime-resolvent",
+        "respaldo-riemann-resolvent-programme",
+        "riemann-prime-resolvent",
+        "riemann-resolvent-programme",
+        "pde-semigroup-robin-blowup-timestepping"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 84
+    },
+    {
+      "problem_id": "Erdos19.erdos_19",
+      "title": "Erdős Problem 19",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-03T03:36:54.208796+00:00",
+      "pr_url": "",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 66,
+      "module": "FormalConjectures.ErdosProblems.«19»",
+      "proofFile": "proofs/Erdos19.erdos_19.lean",
+      "lean_preview": "theorem erdos_19 :\n    ∀ (V : Type) (n : ℕ) (C : EFLConfig V n), C.graph.chromaticNumber = n",
+      "open_steps_remaining": [
+        "Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+        "Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+        "Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1",
+        "Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
+        "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1",
+        "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2",
+        "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1",
+        "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2",
+        "Erdos19.erdos_19.R1.H1.R1.H3.R1.H2.R1.H1",
+        "Erdos19.erdos_19.R1.H1.R1.H3.R1.H2.R1.H2",
+        "Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.H1",
+        "Erdos19.erdos_19.R1.H1.R1.H3.R1.H1.R1.H2",
+        "Erdos19.erdos_19.R1.H1.R1.H1.R1.H2.R1.H1",
+        "Erdos19.erdos_19.R1.H1.R1.H1.R1.H2.R1.H2",
+        "Erdos19.erdos_19.R1.H1.R1.H1.R1.H2.R1.H3",
+        "Erdos19.erdos_19.R1.H1.R1.H1.R1.H2.R1.H4",
+        "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H1",
+        "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H2",
+        "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H3",
+        "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H4",
+        "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1",
+        "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2",
+        "Erdos19.erdos_19.R1.H1.R1.H2.R1.H1.R1.H1",
+        "Erdos19.erdos_19.R1.H1.R1.H2.R1.H1.R1.H2",
+        "Erdos19.erdos_19.R1.H1.R1.H2.R1.H1.R1.H3",
+        "Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H1",
+        "Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H2",
+        "Erdos19.erdos_19.R1.H1.R1.H3.R1.H1",
+        "Erdos19.erdos_19.R1.H1.R1.H3.R1.H2",
+        "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2",
+        "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3",
+        "Erdos19.erdos_19.R1.H1.R1.H2.R1.H1",
+        "Erdos19.erdos_19.R1.H1.R1.H2.R1.H2",
+        "Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2",
+        "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1",
+        "Erdos19.erdos_19.R1.H1.R1.H1.R1.H2",
+        "Erdos19.erdos_19.R1.H1.R1.H1.R1.H3"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "chromatic",
+        "erdos",
+        "erdős",
+        "graph"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers",
+        "erdos-36-minimum-overlap"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "Erdos470.erdos_470.variants.odd_weird_10_pow_21",
+      "title": "Erdős Problem 470 — odd weird 10 pow 21",
+      "outcome": "known",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-03T01:36:47.579329+00:00",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "FormalConjectures.ErdosProblems.«470»",
+      "proofFile": "proofs/Erdos470.erdos_470.variants.odd_weird_10_pow_21.lean",
+      "lean_preview": "theorem erdos_470.variants.odd_weird_10_pow_21 : ∀ n < 10 ^ 21, Odd n → ¬n.Weird",
+      "open_steps_remaining": [
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H2.R1.H1",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H2.R1.H2",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H2.R1.H3",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H1.R1.H1",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H1.R1.H2",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H1.R1.H3",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H1.R1.H4",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R1.H1",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R1.H2",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R1.H3",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R1.H4",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H2.R1.H1",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H2.R1.H2",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H2.R1.H3",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H2.R1.H4",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R1.H1",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R1.H2",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R1.H3",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R1.H4",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R1.H1",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R1.H2",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R1.H3",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R1.H1.R1.H2.R1.H1",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R1.H1.R1.H2.R1.H2",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R1.H1.R1.H2.R1.H3",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R1.H1.R1.H2.R1.H4",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H2",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R1.H1.R1.H2",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H2",
+        "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H3"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 80
+    },
+    {
+      "problem_id": "mo-191889",
+      "title": "$x^4+y^4$ powerful for relatively prime $x,y$",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-02T22:17:03.452657+00:00",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 57,
+      "module": "OMAStatements.S_mo_191889",
+      "proofFile": "proofs/mo-191889.lean",
+      "lean_preview": "theorem main :\n    IsLeast {n : ℕ | IsPowerful n ∧\n      ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x.Coprime y ∧ n = x ^ 4 + y ^ 4}\n      3088257489493360278725196965477359217",
+      "open_steps_remaining": [
+        "mo-191889.R1.H3.R1.H1",
+        "mo-191889.R1.H3.R1.H2",
+        "mo-191889.R1.H1.R1.H1",
+        "mo-191889.R1.H2",
+        "mo-191889.R1.H3"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "prime",
+        "ring",
+        "zeta"
+      ],
+      "matched_repos": [
+        "openai-fft-logarithmic-exponent-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "unary-tracker-t-count-lower-bounds",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 130
     },
     {
       "problem_id": "Homogeneous.monolithicSpace_exists_nhds_generated_countable",
@@ -1201,6 +1810,68 @@
       ],
       "top_repo_score": 8,
       "priority_score": 147
+    },
+    {
+      "problem_id": "Green14.W_3_13",
+      "title": "Ben Green's Open Problem 14 — W 3 13",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-11-28T23:04:30.586483+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/42842",
+      "fields": [
+        "Combinatorics",
+        "Number Theory"
+      ],
+      "difficulty": 42,
+      "module": "FormalConjectures.GreensOpenProblems.«14»",
+      "proofFile": "proofs/Green14.W_3_13.lean",
+      "lean_preview": "theorem W_3_13 : W 3 13 = 160",
+      "open_steps_remaining": [
+        "Green14.W_3_13.R1.H1.R1.H2.R1.H2",
+        "Green14.W_3_13.R1.H1.R2.H2"
+      ],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 60
+    },
+    {
+      "problem_id": "Erdos89.erdos_89.variants.n_dvd_log_n",
+      "title": "Erdős Problem 89 — n dvd log n",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-11-28T20:59:11.984083+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/39219",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 47,
+      "module": "FormalConjectures.ErdosProblems.«89»",
+      "proofFile": "proofs/Erdos89.erdos_89.variants.n_dvd_log_n.lean",
+      "lean_preview": "theorem erdos_89.variants.n_dvd_log_n :\n    (fun (n : ℕ) => n/(n : ℝ).log) =O[atTop]\n      (fun n => (minimalDistinctDistances ℝ² n : ℝ))",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "cogentic-discrete-log-certificates",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 91
     }
   ]
 }

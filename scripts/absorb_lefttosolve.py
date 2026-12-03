@@ -386,12 +386,14 @@ def save_state(state: dict[str, Any]) -> None:
 
 def git_commit_and_push(commit_msg: str) -> tuple[bool, str]:
     try:
-        subprocess.run([GIT_EXE, "-C", str(ROOT), "add", "-A"], check=True, capture_output=True, text=True, timeout=30)
-        st = subprocess.run([GIT_EXE, "-C", str(ROOT), "status", "--porcelain"], check=True, capture_output=True, text=True, timeout=15)
+        env = os.environ.copy()
+        env["PATH"] = r"C:\Users\lluis\tools\mingit\cmd;C:\Users\lluis\tools\gh\bin;" + env.get("PATH", "")
+        subprocess.run([GIT_EXE, "-C", str(ROOT), "add", "-A"], check=True, capture_output=True, text=True, timeout=30, env=env)
+        st = subprocess.run([GIT_EXE, "-C", str(ROOT), "status", "--porcelain"], check=True, capture_output=True, text=True, timeout=15, env=env)
         if not st.stdout.strip():
             return True, "no_changes"
-        subprocess.run([GIT_EXE, "-C", str(ROOT), "commit", "-m", commit_msg], check=True, capture_output=True, text=True, timeout=30)
-        p = subprocess.run([GIT_EXE, "-C", str(ROOT), "push", "origin", "main"], capture_output=True, text=True, timeout=45)
+        subprocess.run([GIT_EXE, "-C", str(ROOT), "commit", "-m", commit_msg], check=True, capture_output=True, text=True, timeout=30, env=env)
+        p = subprocess.run([GIT_EXE, "-C", str(ROOT), "push", "origin", "main"], capture_output=True, text=True, timeout=45, env=env)
         if p.returncode != 0:
             return False, (p.stderr or p.stdout).strip()[:400]
         return True, "pushed"
@@ -603,7 +605,14 @@ Read the latest digest or repo bridges in **1 lightweight `gh api` call (< 15 KB
     (ROOT / "README.md").write_text(readme, encoding="utf-8")
 
 
-def run_cycle(enrich_budget: int = 30, push_git: bool = True, broadcast: bool = True, dry_run: bool = False) -> dict[str, Any]:
+def run_cycle(
+    enrich_budget: int = 30,
+    enrich_frontiers: int = 8,
+    push_git: bool = True,
+    broadcast: bool = True,
+    force_broadcast: bool = False,
+    dry_run: bool = False,
+) -> dict[str, Any]:
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     CATALOG_DIR.mkdir(parents=True, exist_ok=True)
     BRIDGES_DIR.mkdir(parents=True, exist_ok=True)
@@ -702,8 +711,40 @@ def run_cycle(enrich_budget: int = 30, push_git: bool = True, broadcast: bool = 
 
     all_enriched_records.sort(key=lambda r: (r.get("created_at") or "", r.get("priority_score", 0)), reverse=True)
 
-    # 4. Compute reduction frontiers
+    # 4. Compute reduction frontiers & enrich top un-enriched root problems so open sub-lemmas appear in REMAINING_GAPS.md
     frontiers = compute_reduction_frontiers(solved, enriched_map)
+    frontier_enriched = 0
+    for f in frontiers[: max(enrich_frontiers * 2, 16)]:
+        if frontier_enriched >= enrich_frontiers:
+            break
+        root_id = f["root_problem"]
+        fpath = ENRICHED_DIR / f"{safe_filename(root_id)}.json"
+        if not fpath.exists():
+            det = enrich_problem(root_id)
+            if det:
+                enriched_map[root_id] = det
+                frontier_enriched += 1
+                enriched_this_cycle += 1
+                open_steps = [st["id"] for st in (det.get("steps_summary") or []) if not st.get("solved") and not st.get("refuted")]
+                base = solved_by_id.get(root_id) or {"problem_id": root_id, "title": det.get("title"), "outcome": det.get("kind") or "open_parent", "polarity": "reduction_root", "created_at": f["latest_step_utc"], "pr_url": ""}
+                match = classify_and_match(base, det, prepared_repos)
+                all_enriched_records.append({
+                    "problem_id": root_id,
+                    "title": base.get("title") or det.get("title") or "",
+                    "outcome": base.get("outcome") or "open_parent",
+                    "polarity": base.get("polarity") or "reduction_root",
+                    "created_at": base.get("created_at") or f["latest_step_utc"],
+                    "pr_url": base.get("pr_url") or "",
+                    "fields": det.get("fields") or [],
+                    "difficulty": det.get("difficulty"),
+                    "module": det.get("module"),
+                    "proofFile": det.get("proofFile"),
+                    "lean_preview": (det.get("lean") or "")[:300],
+                    "open_steps_remaining": open_steps,
+                    **match,
+                })
+            time.sleep(0.12)
+    all_enriched_records.sort(key=lambda r: (r.get("created_at") or "", r.get("priority_score", 0)), reverse=True)
 
     # 5. Persist compact catalogs
     open_items = [
@@ -779,21 +820,22 @@ def run_cycle(enrich_budget: int = 30, push_git: bool = True, broadcast: bool = 
 
     ym_hits = [r for r in top_for_broadcast if "yang_mills_lattice_qft" in (r.get("domains") or [])]
 
-    # 8. Git commit & push (only when bootstrap or new items arrived)
+    # 8. Git commit & push (when bootstrap, new items arrived, or new enrichments added)
     git_res = (True, "skipped")
-    if push_git and not dry_run and (is_bootstrap or len(new_items) > 0):
+    if push_git and not dry_run and (is_bootstrap or len(new_items) > 0 or enriched_this_cycle > 0 or force_broadcast):
         msg = f"Cycle #{cycle_num}: absorb +{len(new_items)} Left-to-Solve proofs (total {total_solved:,}, enriched {enriched_this_cycle})"
         git_res = git_commit_and_push(msg)
 
-    # 9. Broadcast to LAN nodes (only when bootstrap or new items arrived)
+    # 9. Broadcast to LAN nodes (when bootstrap, new items arrived, or forced)
     bcast_res: dict[str, Any] = {"skipped": "no_new_items"}
-    if broadcast and (is_bootstrap or len(new_items) > 0):
+    if broadcast and (is_bootstrap or len(new_items) > 0 or force_broadcast):
+        bcast_items = top_for_broadcast if top_for_broadcast else all_enriched_records[:10]
         bcast_res = broadcast_to_nodes(
             cycle_num=cycle_num,
             new_count=len(new_items),
             total_solved=total_solved,
             by_outcome=by_outcome,
-            top_new=top_for_broadcast,
+            top_new=bcast_items,
             frontiers=frontiers,
             ym_hits=ym_hits,
             dry_run=dry_run,
@@ -829,15 +871,19 @@ def run_cycle(enrich_budget: int = 30, push_git: bool = True, broadcast: bool = 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Left-to-Solve continuous knowledge absorber")
     ap.add_argument("--enrich-budget", type=int, default=30, help="Max /api/problems/<id> detail calls per cycle")
+    ap.add_argument("--enrich-frontiers", type=int, default=8, help="Max active reduction roots to enrich per cycle")
     ap.add_argument("--no-push", action="store_true", help="Do not git commit/push")
     ap.add_argument("--no-broadcast", action="store_true", help="Do not post to LAN nodes")
+    ap.add_argument("--force-broadcast", action="store_true", help="Broadcast even if 0 brand-new IDs since last cycle")
     ap.add_argument("--dry-run", action="store_true", help="Do not push or broadcast")
     args = ap.parse_args()
 
     res = run_cycle(
         enrich_budget=args.enrich_budget,
+        enrich_frontiers=args.enrich_frontiers,
         push_git=not args.no_push,
         broadcast=not args.no_broadcast,
+        force_broadcast=args.force_broadcast,
         dry_run=args.dry_run,
     )
     print(json.dumps(res, indent=2, ensure_ascii=False))

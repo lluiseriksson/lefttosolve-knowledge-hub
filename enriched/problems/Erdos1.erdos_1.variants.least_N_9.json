@@ -1,0 +1,348 @@
+{
+  "id": "Erdos1.erdos_1.variants.least_N_9",
+  "title": "Erdős Problem 1 — least N 9",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 48,
+  "fame": 66,
+  "points": 44,
+  "ref": "https://www.erdosproblems.com/1",
+  "module": "FormalConjectures.ErdosProblems.«1»",
+  "file": "FormalConjectures/ErdosProblems/1.lean",
+  "line": 303,
+  "proofFile": "proofs/Erdos1.erdos_1.variants.least_N_9.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The minimal value of $N$ such that there exists a sum-distinct set with nine\nelements is $161$.\n\nhttps://oeis.org/A276661",
+  "lean": "theorem erdos_1.variants.least_N_9 :\n    IsLeast { N | ∃ A, IsSumDistinctSet A N ∧ A.card = 9 } 161",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : Finset ℕ, A ⊆ Icc 1 159 → 159 ∈ A → (∀ y ∈ A.erase 159, y ≤ 145) → A.card = 9 →\n    87381 ≤ (∑ x ∈ A, x ^ 2) → 511 ≤ A.sum id → 2 ≤ (A.filter (96 ≤ ·)).card →\n    ∃ S ⊆ A, ∃ T ⊆ A, S ≠ T ∧ S.sum id = T.sum id"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : Finset ℕ, A ⊆ Icc 1 159 → 159 ∈ A → (∃ y ∈ A.erase 159, 146 ≤ y) →\n    (∀ y ∈ A.erase 159, y ≤ 147) → A.card = 9 →\n    87381 ≤ (∑ x ∈ A, x ^ 2) → 511 ≤ A.sum id → 2 ≤ (A.filter (96 ≤ ·)).card →\n    ∃ S ⊆ A, ∃ T ⊆ A, S ≠ T ∧ S.sum id ="
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : Finset ℕ, A ⊆ Icc 1 159 → 159 ∈ A → (∃ y ∈ A.erase 159, 148 ≤ y) →\n    (∀ y ∈ A.erase 159, y ≤ 149) → A.card = 9 →\n    87381 ≤ (∑ x ∈ A, x ^ 2) → 511 ≤ A.sum id → 2 ≤ (A.filter (96 ≤ ·)).card →\n    ∃ S ⊆ A, ∃ T ⊆ A, S ≠ T ∧ S.sum id ="
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : Finset ℕ, A ⊆ Icc 1 159 → 159 ∈ A → (∃ y ∈ A.erase 159, 150 ≤ y) →\n    (∀ y ∈ A.erase 159, y ≤ 151) → A.card = 9 →\n    87381 ≤ (∑ x ∈ A, x ^ 2) → 511 ≤ A.sum id → 2 ≤ (A.filter (96 ≤ ·)).card →\n    ∃ S ⊆ A, ∃ T ⊆ A, S ≠ T ∧ S.sum id ="
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ tail : Finset ℕ, tail.card = 7 → tail ⊆ Ico 1 156 → (∀ value ∈ tail, value ≤ 153) →\n    let candidate := insert 159 (insert 156 tail)\n    87381 ≤ (∑ value ∈ candidate, value ^ 2) → 511 ≤ candidate.sum id →\n    2 ≤ (candidate.filter (96 ≤ "
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (second : ℕ) (tail : Finset ℕ), tail.card = 7 → tail ⊆ Ico 1 second →\n    ((second = 156 ∧ (∃ value ∈ tail, 154 ≤ value)) ∨\n      (second = 157 ∧ (∀ value ∈ tail, value ≤ 153))) →\n    let candidate := insert 159 (insert second tail)\n    8"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (second : ℕ) (tail : Finset ℕ), tail.card = 7 → tail ⊆ Ico 1 second →\n    ((second = 157 ∧ (∃ value ∈ tail, 154 ≤ value)) ∨\n      (second = 158 ∧ (∀ value ∈ tail, value ≤ 145))) →\n    let candidate := insert 159 (insert second tail)\n    8"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H4.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ tail : Finset ℕ, tail.card = 7 → tail ⊆ Ico 1 158 → (∃ value ∈ tail, 146 ≤ value) →\n    let candidate := insert 159 (insert 158 tail)\n    87381 ≤ (∑ value ∈ candidate, value ^ 2) → 511 ≤ candidate.sum id →\n    2 ≤ (candidate.filter (96 ≤ "
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H4.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : Finset ℕ, A ⊆ Icc 1 160 → 160 ∈ A → 152 ∈ A →\n    (∀ y ∈ A.erase 160, y ≤ 152) →\n    (∀ x ∈ A, 143 < x → x = 160 ∨ x = 152) → A.card = 9 →\n    87381 ≤ (∑ x ∈ A, x ^ 2) → 511 ≤ A.sum id → 2 ≤ (A.filter (96 ≤ ·)).card →\n    ∃ S ⊆ A, ∃ T"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H4.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : Finset ℕ, A ⊆ Icc 1 160 → 160 ∈ A → 152 ∈ A →\n    (∀ y ∈ A.erase 160, y ≤ 152) →\n    (∃ x ∈ A, 144 ≤ x ∧ x ≤ 151) → A.card = 9 →\n    87381 ≤ (∑ x ∈ A, x ^ 2) → 511 ≤ A.sum id → 2 ≤ (A.filter (96 ≤ ·)).card →\n    ∃ S ⊆ A, ∃ T ⊆ A, S ≠ "
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H4.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : Finset ℕ, A ⊆ Icc 1 160 → 160 ∈ A → 153 ∈ A →\n    (∀ y ∈ A.erase 160, y ≤ 153) →\n    (∀ x ∈ A, 145 < x → x = 160 ∨ x = 153) → A.card = 9 →\n    87381 ≤ (∑ x ∈ A, x ^ 2) → 511 ≤ A.sum id → 2 ≤ (A.filter (96 ≤ ·)).card →\n    ∃ S ⊆ A, ∃ T"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H4.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : Finset ℕ, A ⊆ Icc 1 160 → 160 ∈ A → 153 ∈ A →\n    (∀ y ∈ A.erase 160, y ≤ 153) →\n    (∃ x ∈ A, 146 ≤ x ∧ x ≤ 152) → A.card = 9 →\n    87381 ≤ (∑ x ∈ A, x ^ 2) → 511 ≤ A.sum id → 2 ≤ (A.filter (96 ≤ ·)).card →\n    ∃ S ⊆ A, ∃ T ⊆ A, S ≠ "
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : Finset ℕ, A ⊆ Icc 1 154 → 154 ∈ A → 151 ∈ A → (∀ x ∈ A, 151 < x → x = 154) →\n    (∃ x ∈ A, 149 ≤ x ∧ x ≤ 150) →\n    (∀ x ∈ A, 150 < x → x = 154 ∨ x = 151) → A.card = 9 →\n    87381 ≤ (∑ x ∈ A, x ^ 2) → 511 ≤ A.sum id → 2 ≤ (A.filter (9"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : Finset ℕ, A ⊆ Icc 1 154 → 154 ∈ A → 151 ∈ A → (∀ x ∈ A, 151 < x → x = 154) →\n    (∃ x ∈ A, 147 ≤ x ∧ x ≤ 148) →\n    (∀ x ∈ A, 148 < x → x = 154 ∨ x = 151) → A.card = 9 →\n    87381 ≤ (∑ x ∈ A, x ^ 2) → 511 ≤ A.sum id → 2 ≤ (A.filter (9"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : Finset ℕ, A ⊆ Icc 1 154 → 154 ∈ A → 151 ∈ A → (∀ x ∈ A, 151 < x → x = 154) →\n    (∃ x ∈ A, 144 ≤ x ∧ x ≤ 146) →\n    (∀ x ∈ A, 146 < x → x = 154 ∨ x = 151) → A.card = 9 →\n    87381 ≤ (∑ x ∈ A, x ^ 2) → 511 ≤ A.sum id → 2 ≤ (A.filter (9"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H3.R1.H2.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : Finset ℕ, A ⊆ Icc 1 154 → 154 ∈ A → 151 ∈ A → (∀ x ∈ A, 151 < x → x = 154) →\n    (∀ x ∈ A, 143 < x → x = 154 ∨ x = 151) → A.card = 9 →\n    87381 ≤ (∑ x ∈ A, x ^ 2) → 511 ≤ A.sum id → 2 ≤ (A.filter (96 ≤ ·)).card →\n    ∃ S ⊆ A, ∃ T ⊆ A"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : Finset ℕ, A ⊆ Icc 1 158 → 158 ∈ A → 152 ∈ A → (∀ y ∈ A.erase 158, y ≤ 152) →\n    (∀ y ∈ (A.erase 158).erase 152, y ≤ 145) → A.card = 9 →\n    ∃ S ⊆ A, ∃ T ⊆ A, S ≠ T ∧ S.sum id = T.sum id"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : Finset ℕ, A ⊆ Icc 1 158 → 158 ∈ A → 152 ∈ A → (∀ y ∈ A.erase 158, y ≤ 152) →\n    (∃ y ∈ (A.erase 158).erase 152, 146 ≤ y) → A.card = 9 →\n    ∃ S ⊆ A, ∃ T ⊆ A, S ≠ T ∧ S.sum id = T.sum id"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H2.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : Finset ℕ, A ⊆ Icc 1 158 → 158 ∈ A → 153 ∈ A → (∀ y ∈ A.erase 158, y ≤ 153) →\n    (∀ y ∈ (A.erase 158).erase 153, y ≤ 145) → A.card = 9 →\n    ∃ S ⊆ A, ∃ T ⊆ A, S ≠ T ∧ S.sum id = T.sum id"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H2.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : Finset ℕ, A ⊆ Icc 1 158 → 158 ∈ A → 153 ∈ A → (∀ y ∈ A.erase 158, y ≤ 153) →\n    (∃ y ∈ (A.erase 158).erase 153, 146 ≤ y) → A.card = 9 →\n    ∃ S ⊆ A, ∃ T ⊆ A, S ≠ T ∧ S.sum id = T.sum id"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : Finset ℕ, A ⊆ Icc 1 159 → 159 ∈ A → (∃ y ∈ A.erase 159, 152 ≤ y) →\n    (∀ y ∈ A.erase 159, y ≤ 152) → A.card = 9 →\n    87381 ≤ (∑ x ∈ A, x ^ 2) → 511 ≤ A.sum id → 2 ≤ (A.filter (96 ≤ ·)).card →\n    ∃ S ⊆ A, ∃ T ⊆ A, S ≠ T ∧ S.sum id ="
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A : Finset ℕ, A ⊆ Icc 1 159 → 159 ∈ A → (∃ y ∈ A.erase 159, 153 ≤ y) →\n    (∀ y ∈ A.erase 159, y ≤ 153) → A.card = 9 →\n    87381 ≤ (∑ x ∈ A, x ^ 2) → 511 ≤ A.sum id → 2 ≤ (A.filter (96 ≤ ·)).card →\n    ∃ S ⊆ A, ∃ T ⊆ A, S ≠ T ∧ S.sum id ="
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H4.R1.H2.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a b : ℕ) (C : Finset ℕ), 160 ≤ a → a ≤ 160 → 151 ≤ b → b ≤ 151 → b < a →\n    C.card = 7 → C ⊆ Finset.Ico 1 b → (∃ x ∈ C, 128 ≤ x) → (∀ x ∈ C, x ≤ 143) →\n    87381 ≤ (∑ x ∈ insert a (insert b C), x^2) → 511 ≤ (insert a (insert b C)).sum i"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H4.R1.H2.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a b : ℕ) (C : Finset ℕ), 160 ≤ a → a ≤ 160 → 151 ≤ b → b ≤ 151 → b < a →\n    C.card = 7 → C ⊆ Finset.Ico 1 b → (∃ x ∈ C, 144 ≤ x) → (∀ x ∈ C, x ≤ 150) →\n    87381 ≤ (∑ x ∈ insert a (insert b C), x^2) → 511 ≤ (insert a (insert b C)).sum i"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H4.R1.H2.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a b : ℕ) (C : Finset ℕ), 160 ≤ a → a ≤ 160 → 150 ≤ b → b ≤ 150 → b < a →\n    C.card = 7 → C ⊆ Finset.Ico 1 b → (∃ x ∈ C, 128 ≤ x) → (∀ x ∈ C, x ≤ 143) →\n    87381 ≤ (∑ x ∈ insert a (insert b C), x^2) → 511 ≤ (insert a (insert b C)).sum i"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H4.R1.H2.R1.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a b : ℕ) (C : Finset ℕ), 160 ≤ a → a ≤ 160 → 150 ≤ b → b ≤ 150 → b < a →\n    C.card = 7 → C ⊆ Finset.Ico 1 b → (∃ x ∈ C, 144 ≤ x) → (∀ x ∈ C, x ≤ 149) →\n    87381 ≤ (∑ x ∈ insert a (insert b C), x^2) → 511 ≤ (insert a (insert b C)).sum i"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H3.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a b : ℕ) (C : Finset ℕ), 158 ≤ a → a ≤ 158 → 156 ≤ b → b ≤ 156 → b < a →\n    C.card = 7 → C ⊆ Finset.Ico 1 b → (∃ x ∈ C, 128 ≤ x) → (∀ x ∈ C, x ≤ 147) →\n    87381 ≤ (∑ x ∈ insert a (insert b C), x^2) → 511 ≤ (insert a (insert b C)).sum i"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H3.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a b : ℕ) (C : Finset ℕ), 158 ≤ a → a ≤ 158 → 156 ≤ b → b ≤ 156 → b < a →\n    C.card = 7 → C ⊆ Finset.Ico 1 b → (∃ x ∈ C, 148 ≤ x) → (∀ x ∈ C, x ≤ 155) →\n    87381 ≤ (∑ x ∈ insert a (insert b C), x^2) → 511 ≤ (insert a (insert b C)).sum i"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a b : ℕ) (C : Finset ℕ), 158 ≤ a → a ≤ 158 → 155 ≤ b → b ≤ 155 → b < a →\n    C.card = 7 → C ⊆ Finset.Ico 1 b → (∃ x ∈ C, 128 ≤ x) → (∀ x ∈ C, x ≤ 147) →\n    87381 ≤ (∑ x ∈ insert a (insert b C), x^2) → 511 ≤ (insert a (insert b C)).sum i"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a b : ℕ) (C : Finset ℕ), 158 ≤ a → a ≤ 158 → 155 ≤ b → b ≤ 155 → b < a →\n    C.card = 7 → C ⊆ Finset.Ico 1 b → (∃ x ∈ C, 148 ≤ x) → (∀ x ∈ C, x ≤ 154) →\n    87381 ≤ (∑ x ∈ insert a (insert b C), x^2) → 511 ≤ (insert a (insert b C)).sum i"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a b : ℕ) (C : Finset ℕ), 158 ≤ a → a ≤ 158 → 154 ≤ b → b ≤ 154 → b < a →\n    C.card = 7 → C ⊆ Finset.Ico 1 b → (∃ x ∈ C, 128 ≤ x) → (∀ x ∈ C, x ≤ 147) →\n    87381 ≤ (∑ x ∈ insert a (insert b C), x^2) → 511 ≤ (insert a (insert b C)).sum i"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a b : ℕ) (C : Finset ℕ), 158 ≤ a → a ≤ 158 → 154 ≤ b → b ≤ 154 → b < a →\n    C.card = 7 → C ⊆ Finset.Ico 1 b → (∃ x ∈ C, 148 ≤ x) → (∀ x ∈ C, x ≤ 153) →\n    87381 ≤ (∑ x ∈ insert a (insert b C), x^2) → 511 ≤ (insert a (insert b C)).sum i"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a b : ℕ) (C : Finset ℕ), 158 ≤ a → a ≤ 158 → 152 ≤ b → b ≤ 152 → b < a →\n    C.card = 7 → C ⊆ Finset.Ico 1 b → (∃ x ∈ C, 128 ≤ x) → (∀ x ∈ C, x ≤ 146) →\n    87381 ≤ (∑ x ∈ insert a (insert b C), x^2) → 511 ≤ (insert a (insert b C)).sum i"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a b : ℕ) (C : Finset ℕ), 158 ≤ a → a ≤ 158 → 152 ≤ b → b ≤ 152 → b < a →\n    C.card = 7 → C ⊆ Finset.Ico 1 b → (∃ x ∈ C, 147 ≤ x) → (∀ x ∈ C, x ≤ 151) →\n    87381 ≤ (∑ x ∈ insert a (insert b C), x^2) → 511 ≤ (insert a (insert b C)).sum i"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a b : ℕ) (C : Finset ℕ), 158 ≤ a → a ≤ 158 → 150 ≤ b → b ≤ 150 → b < a →\n    C.card = 7 → C ⊆ Finset.Ico 1 b → (∃ x ∈ C, 128 ≤ x) → (∀ x ∈ C, x ≤ 146) →\n    87381 ≤ (∑ x ∈ insert a (insert b C), x^2) → 511 ≤ (insert a (insert b C)).sum i"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a b : ℕ) (C : Finset ℕ), 158 ≤ a → a ≤ 158 → 150 ≤ b → b ≤ 150 → b < a →\n    C.card = 7 → C ⊆ Finset.Ico 1 b → (∃ x ∈ C, 147 ≤ x) → (∀ x ∈ C, x ≤ 149) →\n    87381 ≤ (∑ x ∈ insert a (insert b C), x^2) → 511 ≤ (insert a (insert b C)).sum i"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a b : ℕ) (C : Finset ℕ), 158 ≤ a → a ≤ 158 → 148 ≤ b → b ≤ 148 → b < a →\n    C.card = 7 → C ⊆ Finset.Ico 1 b → (∃ x ∈ C, 128 ≤ x) → (∀ x ∈ C, x ≤ 146) →\n    87381 ≤ (∑ x ∈ insert a (insert b C), x^2) → 511 ≤ (insert a (insert b C)).sum i"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a b : ℕ) (C : Finset ℕ), 158 ≤ a → a ≤ 158 → 148 ≤ b → b ≤ 148 → b < a →\n    C.card = 7 → C ⊆ Finset.Ico 1 b → (∃ x ∈ C, 147 ≤ x) → (∀ x ∈ C, x ≤ 147) →\n    87381 ≤ (∑ x ∈ insert a (insert b C), x^2) → 511 ≤ (insert a (insert b C)).sum i"
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a b : ℕ) (C : Finset ℕ), 158 ≤ a → a ≤ 158 → 146 ≤ b → b ≤ 146 → b < a →\n    C.card = 7 → C ⊆ Finset.Ico 1 b → (∃ x ∈ C, 128 ≤ x) →\n    87381 ≤ (∑ x ∈ insert a (insert b C), x^2) → 511 ≤ (insert a (insert b C)).sum id →\n    ∃ S ⊆ insert "
+    },
+    {
+      "id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a b : ℕ) (C : Finset ℕ), 158 ≤ a → a ≤ 158 → 147 ≤ b → b ≤ 147 → b < a →\n    C.card = 7 → C ⊆ Finset.Ico 1 b → (∃ x ∈ C, 128 ≤ x) →\n    87381 ≤ (∑ x ∈ insert a (insert b C), x^2) → 511 ≤ (insert a (insert b C)).sum id →\n    ∃ S ⊆ insert "
+    }
+  ],
+  "enriched_utc": "2026-12-03T14:12:44Z"
+}

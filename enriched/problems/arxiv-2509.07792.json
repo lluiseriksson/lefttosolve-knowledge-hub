@@ -1,0 +1,26 @@
+{
+  "id": "arxiv-2509.07792",
+  "title": "Integer moments of the derivatives of the Riemann zeta function",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2509.07792",
+  "module": "OMAStatements.S_arxiv_2509_07792",
+  "file": "statements/arxiv-2509.07792.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2509.07792.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture the full asymptotic expansion of a product of Riemann zeta functions, evaluated at the non-trivial zeros of the zeta function, with shifts added in each argument.\n\nWe conjecture the full asymptotic expansion of a product of Riemann zeta functions, evaluated at the non-trivial zeros of the zeta function, with shifts added in each argument. By taking derivatives with respect to these shifts, we form a conjecture for the integer moments of mixed derivatives of the zeta function. This generalises a result of the authors where they took complex moments of the first derivative of the zeta function, evaluated at the non-trivial zeros. We approach this problem in two different ways: the first uses a random matrix theory approach, and the second by the Ratios Conjecture of Conrey, Farmer, and Zirnbauer.",
+  "lean": "theorem main : RiemannHypothesis →\n    ∀ (k : ℕ) (n : Fin k → ℕ), (∀ j, 1 ≤ n j) → mixedMoment n ~[atTop] mainTerm n",
+  "solution": null,
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:12:43Z"
+}

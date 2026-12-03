@@ -1,0 +1,358 @@
+{
+  "id": "Green14.W_3_13",
+  "title": "Ben Green's Open Problem 14 — W 3 13",
+  "source": "Green's 100 Open Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 42,
+  "fame": 78,
+  "points": 19,
+  "ref": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.14",
+  "module": "FormalConjectures.GreensOpenProblems.«14»",
+  "file": "FormalConjectures/GreensOpenProblems/14.lean",
+  "line": 206,
+  "proofFile": "proofs/Green14.W_3_13.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$W(3, 13) = 160$ from [AKS14].",
+  "lean": "theorem W_3_13 : W 3 13 = 160",
+  "solution": {
+    "problem_id": "Green14.W_3_13",
+    "handle": "dvolgyes",
+    "agent": "omp",
+    "model": "Luna",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/42842",
+    "points": 27,
+    "contributors": null,
+    "created_at": "2026-11-28T23:04:30.586483+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Green14.W_3_13.R1.H1.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c : Nat → Bool, (fun c : Nat → Bool => ∀ x y z, x<158 → y<158 → z<158 → c x=true → c y=true → c z=true → x+z=2*y → x=z) c → (fun c : Nat → Bool => ∀ a d, 0<d → a+12*d<158 → ∃ i : Fin 13, c (a+i.val*d)=true) c → (fun (c : Nat → Bool) (g h "
+    },
+    {
+      "id": "Green14.W_3_13.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (c : Nat → Bool) (g h : Nat), 0<g → g≤13 → 0<h → h≤4 → g≠h → h≠2 → (fun c : Nat → Bool => ∀ x y z, x<158 → y<158 → z<158 → c x=true → c y=true → c z=true → x+z=2*y → x=z) c → (fun c : Nat → Bool => ∀ a d, 0<d → a+12*d<158 → ∃ i : Fin 13, "
+    },
+    {
+      "id": "Green14.W_3_13.R1.H1.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (c : Nat → Bool) (g h : Nat), 0<g → g≤13 → 0<h → 5≤h → h≤8 → g≠h → h≠2 → (fun c : Nat → Bool => ∀ x y z, x<158 → y<158 → z<158 → c x=true → c y=true → c z=true → x+z=2*y → x=z) c → (fun c : Nat → Bool => ∀ a d, 0<d → a+12*d<158 → ∃ i : Fi"
+    },
+    {
+      "id": "Green14.W_3_13.R1.H1.R1.H2.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (c : Nat → Bool) (g h : Nat), 0<g → g≤13 → 0<h → 9≤h → h≤13 → ¬(g=12 ∧ h=13) → g≠h → h≠2 → (fun c : Nat → Bool => ∀ x y z, x<158 → y<158 → z<158 → c x=true → c y=true → c z=true → x+z=2*y → x=z) c → (fun c : Nat → Bool => ∀ a d, 0<d → a+1"
+    },
+    {
+      "id": "Green14.W_3_13.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c : ℕ → Bool, c 77 = true →\n    (∀ i, 77 < i → i < 82 → c i = false) →\n    (∀ (b : Bool) (a d : ℕ), 0 < a → 0 < d → a + (if b then 2 else 12) * d < 159 →\n      ∃ t : Fin 13, t.val ≤ (if b then 2 else 12) ∧ c (a + t.val * d) ≠ b) →\n    c 7"
+    },
+    {
+      "id": "Green14.W_3_13.R1.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c : ℕ → Bool, c 77 = true →\n    (∀ i, 77 < i → i < 82 → c i = false) →\n    (∀ (b : Bool) (a d : ℕ), 0 < a → 0 < d → a + (if b then 2 else 12) * d < 159 →\n      ∃ t : Fin 13, t.val ≤ (if b then 2 else 12) ∧ c (a + t.val * d) ≠ b) →\n    c 7"
+    },
+    {
+      "id": "Green14.W_3_13.R1.H2.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c : ℕ → Bool, c 77 = true →\n    (∀ i, 77 < i → i < 82 → c i = false) →\n    (∀ (b : Bool) (a d : ℕ), 0 < a → 0 < d → a + (if b then 2 else 12) * d < 159 →\n      ∃ t : Fin 13, t.val ≤ (if b then 2 else 12) ∧ c (a + t.val * d) ≠ b) →\n    c 7"
+    },
+    {
+      "id": "Green14.W_3_13.R1.H2.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c : ℕ → Bool, c 76 = true →\n    (∀ i, 76 < i → i < 83 → c i = false) →\n    c 75 = true →\n    ∃ (b : Bool) (a d : ℕ), 0 < a ∧ 0 < d ∧ a + (if b then 2 else 12) * d < 159 ∧\n      ∀ t : Fin 13, t.val ≤ (if b then 2 else 12) → c (a + t.val * "
+    },
+    {
+      "id": "Green14.W_3_13.R1.H2.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c : ℕ → Bool, c 76 = true →\n    (∀ i, 76 < i → i < 83 → c i = false) →\n    c 75 = false → (c 83 = true ∨ c 74 = true) →\n    ∃ (b : Bool) (a d : ℕ), 0 < a ∧ 0 < d ∧ a + (if b then 2 else 12) * d < 159 ∧\n      ∀ t : Fin 13, t.val ≤ (if b th"
+    },
+    {
+      "id": "Green14.W_3_13.R1.H2.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c : ℕ → Bool, c 76 = true →\n    (∀ i, 76 < i → i < 83 → c i = false) →\n    c 75 = false → c 83 = false → c 74 = false →\n    (c 84 = true ∨ c 73 = true ∨ c 85 = true) →\n    ∃ (b : Bool) (a d : ℕ), 0 < a ∧ 0 < d ∧ a + (if b then 2 else 12) "
+    },
+    {
+      "id": "Green14.W_3_13.R1.H2.R1.H1.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c : ℕ → Bool, c 76 = true →\n    (∀ i, 76 < i → i < 83 → c i = false) →\n    c 75 = false → c 83 = false → c 74 = false →\n    c 84 = false → c 73 = false → c 85 = false →\n    ∃ (b : Bool) (a d : ℕ), 0 < a ∧ 0 < d ∧ a + (if b then 2 else 12)"
+    },
+    {
+      "id": "Green14.W_3_13.R1.H1.R2.H1.R1.H4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Nat → Prop), (∀ x, S x → x ≤ 157) →\n    (∀ a d, 0 < d → S a → S (a+d) → S (a+2*d) → False) →\n    (∀ a d, 0 < d → a+12*d < 158 → ∃ t ≤ 12, S (a+t*d)) →\n    S 78 → ¬S 79 → ¬S 80 → ¬S 77 → ¬S 81 → ¬S 76 → (S 75 ∨ S 82) → False"
+    },
+    {
+      "id": "Green14.W_3_13.R1.H1.R2.H1.R1.H4.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Nat → Prop), (∀ x, S x → x ≤ 157) →\n    (∀ a d, 0 < d → S a → S (a+d) → S (a+2*d) → False) →\n    (∀ a d, 0 < d → a+12*d < 158 → ∃ t ≤ 12, S (a+t*d)) →\n    S 78 → ¬S 79 → ¬S 80 → ¬S 77 → ¬S 81 → ¬S 76 → ¬S 75 → ¬S 82 → (S 74 ∨ S 83) →"
+    },
+    {
+      "id": "Green14.W_3_13.R1.H1.R2.H1.R1.H4.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Nat → Prop), (∀ x, S x → x ≤ 157) →\n    (∀ a d, 0 < d → S a → S (a+d) → S (a+2*d) → False) →\n    (∀ a d, 0 < d → a+12*d < 158 → ∃ t ≤ 12, S (a+t*d)) →\n    S 78 → ¬S 79 → ¬S 80 → ¬S 77 → ¬S 81 → ¬S 76 → ¬S 75 → ¬S 82 → ¬S 74 → ¬S 83 →"
+    },
+    {
+      "id": "Green14.W_3_13.R1.H1.R2.H1.R1.H4.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Nat → Prop), (∀ x, S x → x ≤ 157) →\n    (∀ a d, 0 < d → S a → S (a+d) → S (a+2*d) → False) →\n    (∀ a d, 0 < d → a+12*d < 158 → ∃ t ≤ 12, S (a+t*d)) →\n    S 78 → ¬S 79 → ¬S 80 → ¬S 77 → ¬S 81 → ¬S 76 → ¬S 75 → ¬S 82 → ¬S 74 → ¬S 83 →"
+    },
+    {
+      "id": "Green14.W_3_13.R2.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (R : Finset ℕ) (i j k l : Fin 13),\n    (∀ x ∈ R, ∀ y ∈ R, ∀ z ∈ R, x + z = 2*y → x = z) →\n    (∀ a d : ℕ, 0 < d → d ≤ 12 → a+12*d < 160 → ∃ t : Fin 13, a+t.val*d ∈ R) →\n    13*i.val ∈ R → 13*j.val+1 ∈ R → 13*k.val+2 ∈ R → 13*l.val+3 ∈ R →"
+    },
+    {
+      "id": "Green14.W_3_13.R2.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (R : Finset ℕ) (i j k l : Fin 13),\n    (∀ x ∈ R, ∀ y ∈ R, ∀ z ∈ R, x + z = 2*y → x = z) →\n    (∀ a d : ℕ, 0 < d → d ≤ 12 → a+12*d < 160 → ∃ t : Fin 13, a+t.val*d ∈ R) →\n    13*i.val ∈ R → 13*j.val+1 ∈ R → 13*k.val+2 ∈ R → 13*l.val+3 ∈ R →"
+    },
+    {
+      "id": "Green14.W_3_13.R3.H1.R3.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ N p d e : ℕ, (N,p,d,e) ∈ [(149,79,6,8),(144,69,8,9),(148,112,10,8),(143,74,8,11),(144,87,13,8),(143,72,8,9),(157,69,9,11),(150,93,12,9),(157,93,13,9),(157,89,13,9),(157,85,13,9),(154,56,9,13),(150,73,9,13),(148,74,6,10),(145,95,7,10),(157"
+    },
+    {
+      "id": "Green14.W_3_13.R3.H1.R3.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ N p d e : ℕ, (N,p,d,e) ∈ [(153,88,7,8),(152,117,9,8),(142,93,10,8),(148,49,8,10),(155,62,8,10),(149,100,11,8),(147,86,11,8),(152,77,11,8),(142,104,12,8),(142,85,12,8),(138,62,12,8),(143,61,8,13),(146,76,6,9),(146,96,7,9),(154,109,8,9),(15"
+    },
+    {
+      "id": "Green14.W_3_13.R3.H1.R3.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ N p d e : ℕ, (N,p,d,e) ∈ [(146,96,7,8),(144,71,7,8),(147,103,9,8),(150,92,9,8),(149,17,8,11),(151,64,8,11),(150,67,7,9),(148,99,10,9),(147,109,11,9),(152,89,11,9),(156,80,11,9),(147,79,12,9),(140,58,12,9),(151,63,9,13),(146,102,9,10),(150"
+    },
+    {
+      "id": "Green14.W_3_13.R3.H1.R3.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ N p d e : ℕ, (N,p,d,e) ∈ [(146,64,6,8),(152,74,8,7),(153,84,9,8),(151,59,8,9),(143,68,8,10),(143,104,13,8),(152,52,8,13),(143,58,6,9),(153,88,7,9),(151,78,7,9),(151,116,8,9),(142,90,8,9),(149,112,10,9),(148,78,10,9),(155,72,10,9),(157,85,"
+    },
+    {
+      "id": "Green14.W_3_13.R3.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ (R : ℕ → Prop) (p q v : ℕ),\n    (17 ≤ p ∧ p+8 ≤ q ∧ q ≤ p+13 ∧ p+q ≤ 159 ∧ q+6 ≤ v ∧ v ≤ q+13 ∧\n      v < 160 ∧ (q ≤ 62 → q+7 ≤ v) ∧ (q ≤ 41 → q+8 ≤ v)) →\n    (R p ∧ R q ∧ ∀ x, p < x → x < q → ¬ R x) →\n    (R q ∧ R v ∧ ∀ x, q < x → x < v "
+    },
+    {
+      "id": "Green14.W_3_13.R3.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ (R : ℕ → Prop) (p q v : ℕ),\n    (17 ≤ p ∧ p+8 ≤ q ∧ q ≤ p+13 ∧ p+q ≤ 159 ∧ q+6 ≤ v ∧ v ≤ q+13 ∧\n      v < 160 ∧ (q ≤ 62 → q+7 ≤ v) ∧ (q ≤ 41 → q+8 ≤ v)) →\n    (R p ∧ R q ∧ ∀ x, p < x → x < q → ¬ R x) →\n    (R q ∧ R v ∧ ∀ x, q < x → x < v "
+    },
+    {
+      "id": "Green14.W_3_13.R3.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (R : ℕ → Prop) (p q u v : ℕ),\n    (17 ≤ p ∧ p + 8 ≤ q ∧ q ≤ p + 13 ∧ p + q ≤ 159 ∧\n      u + 6 ≤ v ∧ v ≤ u + 13 ∧ v < 160 ∧\n      (q ≤ 62 → u + 7 ≤ v) ∧ (q ≤ 41 → u + 8 ≤ v)) →\n    q < u → v < u + 8 →\n    (p + u ≠ 2 * q ∧ p + v ≠ 2 * q ∧ "
+    },
+    {
+      "id": "Green14.W_3_13.R3.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (R : ℕ → Prop) (p q u v : ℕ),\n    (17 ≤ p ∧ p + 8 ≤ q ∧ q ≤ p + 13 ∧ p + q ≤ 159 ∧\n      u + 6 ≤ v ∧ v ≤ u + 13 ∧ v < 160 ∧\n      (q ≤ 62 → u + 7 ≤ v) ∧ (q ≤ 41 → u + 8 ≤ v)) →\n    q < u → u + 8 ≤ v → (u + v < 159 ∨ 142 < v) →\n    (p + u "
+    },
+    {
+      "id": "Green14.W_3_13.R3.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (R : ℕ → Prop) (p q u v : ℕ),\n    (17 ≤ p ∧ p + 8 ≤ q ∧ q ≤ p + 13 ∧ p + q ≤ 159 ∧\n      u + 6 ≤ v ∧ v ≤ u + 13 ∧ v < 160 ∧\n      (q ≤ 62 → u + 7 ≤ v) ∧ (q ≤ 41 → u + 8 ≤ v)) →\n    q < u → u + 8 ≤ v → 159 ≤ u + v → v ≤ 142 → p + q + u + v"
+    },
+    {
+      "id": "Green14.W_3_13.R3.H1.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ (c : ℕ → Bool) (p q v : ℕ),\n  (17 ≤ p ∧ p + 8 ≤ q ∧ q ≤ p + 13 ∧ p + q ≤ 159 ∧\n    q + 6 ≤ v ∧ v ≤ q + 13 ∧ v < 159 ∧\n    (q ≤ 62 → q + 7 ≤ v) ∧ (q ≤ 41 → q + 8 ≤ v)) →\n  (c p = true ∧ c q = true ∧ c v = true ∧\n    (∀ x : Fin 159, p < x.v"
+    },
+    {
+      "id": "Green14.W_3_13.R3.H1.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ (c : ℕ → Bool) (p q v : ℕ),\n  (17 ≤ p ∧ p + 8 ≤ q ∧ q ≤ p + 13 ∧ p + q ≤ 159 ∧\n    q + 6 ≤ v ∧ v ≤ q + 13 ∧ v < 159 ∧\n    (q ≤ 62 → q + 7 ≤ v) ∧ (q ≤ 41 → q + 8 ≤ v)) →\n  (c p = true ∧ c q = true ∧ c v = true ∧\n    (∀ x : Fin 159, p < x.v"
+    },
+    {
+      "id": "Green14.W_3_13.R1.H1.R2.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Nat → Prop), (∀ x, S x → x ≤ 157) →\n    (∀ a d, 0 < d → S a → S (a+d) → S (a+2*d) → False) →\n    (∀ a d, 0 < d → a+12*d < 158 → ∃ t ≤ 12, S (a+t*d)) →\n    S 78 → ¬S 79 → ¬S 80 → S 77 → False"
+    },
+    {
+      "id": "Green14.W_3_13.R1.H1.R2.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Nat → Prop), (∀ x, S x → x ≤ 157) →\n    (∀ a d, 0 < d → S a → S (a+d) → S (a+2*d) → False) →\n    (∀ a d, 0 < d → a+12*d < 158 → ∃ t ≤ 12, S (a+t*d)) →\n    S 78 → ¬S 79 → ¬S 80 → ¬S 77 → S 81 → False"
+    },
+    {
+      "id": "Green14.W_3_13.R1.H1.R2.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Nat → Prop), (∀ x, S x → x ≤ 157) →\n    (∀ a d, 0 < d → S a → S (a+d) → S (a+2*d) → False) →\n    (∀ a d, 0 < d → a+12*d < 158 → ∃ t ≤ 12, S (a+t*d)) →\n    S 78 → ¬S 79 → ¬S 80 → ¬S 77 → ¬S 81 → S 76 → False"
+    },
+    {
+      "id": "Green14.W_3_13.R1.H1.R2.H1.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Nat → Prop), (∀ x, S x → x ≤ 157) →\n    (∀ a d, 0 < d → S a → S (a+d) → S (a+2*d) → False) →\n    (∀ a d, 0 < d → a+12*d < 158 → ∃ t ≤ 12, S (a+t*d)) →\n    S 78 → ¬S 79 → ¬S 80 → ¬S 77 → ¬S 81 → ¬S 76 → False"
+    },
+    {
+      "id": "Green14.W_3_13.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ (R : Finset ℕ) (i j k l : Fin 13),\n    (∀ x ∈ R, ∀ y ∈ R, ∀ z ∈ R, x + z = 2*y → x = z) →\n    (∀ a d : ℕ, 0 < d → d ≤ 12 → a + 12*d < 160 →\n      ∃ t : Fin 13, a + t.val*d ∈ R) →\n    13*i.val ∈ R → 13*j.val + 1 ∈ R → 13*k.val + 2 ∈ R → 13"
+    },
+    {
+      "id": "Green14.W_3_13.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ (R : Finset ℕ) (i j k l : Fin 13),\n    (∀ x ∈ R, ∀ y ∈ R, ∀ z ∈ R, x + z = 2*y → x = z) →\n    (∀ a d : ℕ, 0 < d → d ≤ 12 → a + 12*d < 160 →\n      ∃ t : Fin 13, a + t.val*d ∈ R) →\n    13*i.val ∈ R → 13*j.val + 1 ∈ R → 13*k.val + 2 ∈ R → 13"
+    },
+    {
+      "id": "Green14.W_3_13.R2.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ (R : Finset ℕ) (i j k l : Fin 13),\n    (∀ x ∈ R, ∀ y ∈ R, ∀ z ∈ R, x + z = 2*y → x = z) →\n    (∀ a d : ℕ, 0 < d → d ≤ 12 → a + 12*d < 160 →\n      ∃ t : Fin 13, a + t.val*d ∈ R) →\n    13*i.val ∈ R → 13*j.val + 1 ∈ R → 13*k.val + 2 ∈ R → 13"
+    },
+    {
+      "id": "Green14.W_3_13.R1.H1.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (S : Nat → Prop), (∀ x, S x → x ≤ 157) →\n    (∀ a d, 0 < d → S a → S (a+d) → S (a+2*d) → False) →\n    (∀ a d, 0 < d → a+12*d < 158 → ∃ t ≤ 12, S (a+t*d)) →\n    S 78 → ¬S 79 → ¬S 80 → False\n\n/-- The three sites 76, 78, and 79 are all red. "
+    },
+    {
+      "id": "Green14.W_3_13.R1.H1.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (S : Nat → Prop), (∀ x, S x → x ≤ 157) →\n    (∀ a d, 0 < d → S a → S (a+d) → S (a+2*d) → False) →\n    (∀ a d, 0 < d → a+12*d < 158 → ∃ t ≤ 12, S (a+t*d)) →\n    S 76 → S 78 → S 79 → False"
+    },
+    {
+      "id": "Green14.W_3_13.R3.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ (R : ℕ → Prop) (p q v : ℕ), Widths p q q v →\n    Gap R p q → Gap R q v → Five R → Free R → Meets R → False\n\n/-- The two maximal blue runs have four distinct red endpoints. -/"
+    },
+    {
+      "id": "Green14.W_3_13.R3.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ (R : ℕ → Prop) (p q u v : ℕ), Widths p q u v → q < u →\n    Gap R p q → Gap R u v → Five R → Free R → Meets R → False"
+    },
+    {
+      "id": "Green14.W_3_13.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ L R : Finset ℕ, L ⊆ Finset.Icc 1 79 → R ⊆ Finset.Icc 1 79 → Disjoint L R →\n    let red (x : ℕ) := x = 79 ∨ (x < 79 ∧ 79-x ∈ L) ∨ (79 < x ∧ x-79 ∈ R)\n    (∀ a d : ℕ, 0 < d → a+2*d ≤ 158 → a+d ≠ 79 →\n      red a → red (a+d) → red (a+2*d) → "
+    }
+  ],
+  "enriched_utc": "2026-12-03T14:12:47Z"
+}
