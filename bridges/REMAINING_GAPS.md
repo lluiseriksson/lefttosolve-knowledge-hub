@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T22:25:15Z` (Cycle #50).
+Updated `2026-12-03T22:34:50Z` (Cycle #51).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -18,10 +18,10 @@ Updated `2026-12-03T22:25:15Z` (Cycle #50).
   - Open step: `oeis-a374613.R1.H1`
 - **`oeis-a217564`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `oeis-a217564.R1.H1`
-- **`oeis-a377236`** (1 open steps remaining; repos: paper144-pythagorean-hl-pairs)
-  - Open step: `oeis-a377236.R1.H2`
 - **`oeis-a272084`** (1 open steps remaining; repos: openai-tape-int-mult-certificates)
   - Open step: `oeis-a272084.R1.H2`
+- **`oeis-a377236`** (1 open steps remaining; repos: paper144-pythagorean-hl-pairs)
+  - Open step: `oeis-a377236.R1.H2`
 - **`oeis-a343268`** (1 open steps remaining; repos: ac0-not-in-bqac0-qpoly-certificates)
   - Open step: `oeis-a343268.R1.H2`
 - **`oeis-a088508`** (1 open steps remaining; repos: general)

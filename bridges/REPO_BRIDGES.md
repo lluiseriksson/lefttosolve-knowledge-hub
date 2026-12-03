@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-03T22:25:15Z` (Cycle #50). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-03T22:34:50Z` (Cycle #51). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (403 enriched items)
+## Domain: `algebra_complexity_coding_info` (411 enriched items)
 
+- **`mo-43552`** (`pending` / `proof`, 2026-12-03) — Anuloid (Torus) x line intersection
+  - Repos: `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry`, `quantum-entropic-metric-geometry` | Detail: `enriched/problems/mo-43552.json`
+  - Lean: `theorem main : ∀ (R r : ℝ), 0 < r → r < R → ∀ (p d : Vec), 0 < dot d d →     ∀ (ray : Bool), hits R r p d ray =       {t | onTorus R r (atParam p d t) ∧ (ray = true → 0 ≤ t)}`
 - **`mo-415557`** (`pending` / `proof`, 2026-12-03) — Full reflective subcategories of CAT
   - Repos: `boolean-fourier-arrow-geometry`, `coding-discrete-information-geometry`, `q-deformed-discrete-ricci-curvature`, `non-tracial-kms-ancilla-collapse-ricci` | Detail: `enriched/problems/mo-415557.json`
   - Lean: `theorem main :     ∃ (P : ObjectProperty Cat.{u, u}) (L : Cat.{u, u} ⥤ P.FullSubcategory)       (adj : L ⊣ P.ι) (C : Cat.{u, u}),       Nonempty C ∧ ¬ Function.Surjective (adj.unit`
@@ -61,11 +64,8 @@ Updated `2026-12-03T22:25:15Z` (Cycle #50). Each entry includes the Lean 4 theor
 - **`mo-459760`** (`pending` / `proof`, 2026-12-03) — G-modules vs. $\Delta(NG)$-modules
   - Repos: `paper144-pythagorean-hl-pairs`, `non-tracial-kms-ancilla-collapse-ricci` | Detail: `enriched/problems/mo-459760.json`
   - Lean: `theorem main : ∀ (G : Type) [Group G],     ∃ M : Simplices G ⥤ ModuleCat.{0} ℤ,       ∀ A : SingleObj G ⥤ ModuleCat.{0} ℤ, ¬ Nonempty (M ≅ lastVertex G ⋙ A)`
-- **`mo-334030`** (`pending` / `disproof`, 2026-12-03) — Arithmetic structure of non-zero cumulants
-  - Repos: `free-prob-sparse-hamiltonian-certificates`, `gaussian-steering-analytic-saturation-and-chsh`, `unary-tracker-t-count-lower-bounds`, `sparse-monge-optimal-dp-and-rectangle-rank` | Detail: `enriched/problems/mo-334030.json`
-  - Lean: `theorem main : ∃ c : ℝ, 0 < c ∧ ∀ μ : Measure ℝ, IsProbabilityMeasure μ →     (∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ) →     (∀ (m : ℝ) (v : NNReal), μ ≠ ProbabilityTheory.gaus`
 
-## Domain: `analytic_number_theory_arithmetic` (234 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (238 enriched items)
 
 - **`mo-203799`** (`pending` / `proof`, 2026-12-03) — Algebraic closedness in field of fractions
   - Repos: `coding-theory-delsarte-ml-geometry`, `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-203799.json`
@@ -76,10 +76,6 @@ Updated `2026-12-03T22:25:15Z` (Cycle #50). Each entry includes the Lean 4 theor
 - **`mo-239804`** (`pending` / `disproof`, 2026-12-03) — Multivariable Weighted shift and subnormality
   - Repos: `quantum-entropic-metric-geometry`, `extensive-form-nfce-sharp-gap-and-hardness`, `quantum-hedetniemi-operator-calculus`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-239804.json`
   - Lean: `theorem main : ∃ m : ℕ, 2 ≤ m ∧ ∃ μ : Measure (E m), IsFiniteMeasure μ ∧     μ (Metric.sphere (0 : E m) 1)ᶜ = 0 ∧ IsReinhardt μ ∧     ∃ K : E m → E m → ℂ, IsKernel μ K ∧ K 0 0 = 1 `
-- **`Erdos1135.erdos_1135`** (`open` / `reduction_root`, 2026-12-03) — Erdős Problem 1135
-  - Repos: `dynamical-contraction-symplectic-geometry`, `erdos-36-minimum-overlap`, `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves` | Detail: `enriched/problems/Erdos1135.erdos_1135.json`
-  - Lean: `theorem erdos_1135 : type_of% CollatzConjecture.collatz_conjecture`
-  - **Open reduction steps remaining (33):** `Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H4.R1.H4.R1.H1, Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H4.R1.H4.R1.H2, Erdos1135.erdos_1135.R2.H1.R2.H4.R1.H1, Erdos1135.erdos_1135.R2.H1.R2.H4.R1.H2, Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H3.R2.H1`
 - **`oeis-a217499.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of A217499: Primes of the form 2*n^2 + 70*n + 33.
   - Repos: `extensive-form-nfce-sharp-gap-and-hardness`, `nfce-extensive-form-sharp-gap-and-support` | Detail: `enriched/problems/oeis-a217499.R1.H1.json`
 - **`mo-99407`** (`pending` / `proof`, 2026-12-03) — Is the absolute Galois group of the field of Laurent series in positive characteristic finitely generated?
@@ -125,15 +121,17 @@ Updated `2026-12-03T22:25:15Z` (Cycle #50). Each entry includes the Lean 4 theor
 - **`mo-450820`** (`pending` / `proof`, 2026-12-03) — What do the Carnot groups act on?
   - Repos: `coding-discrete-information-geometry`, `quantum-entropic-metric-geometry`, `convex-variational-ball-geometry`, `quantum-modular-divergence-geometry` | Detail: `enriched/problems/mo-450820.json`
   - Lean: `theorem main :  ∀ (A : Type) [Ring A] [Algebra ℝ A]  (J : Submodule ℝ A) (hJ : ∀ a : A, ∀ x ∈ J, a * x ∈ J)  (G : Subgroup Aˣ) (hG : ∀ g : G, (g.val : A) - 1 ∈ J),  ∃ F : G → (J →ᵃ`
+- **`mo-449350`** (`pending` / `proof`, 2026-12-03) — Are general surface of high degree in $P^3$ dominated by subvarieties of abelian varieties
+  - Repos: `coding-theory-delsarte-ml-geometry`, `coding-discrete-information-geometry`, `curve-isoperimetric-csf-geometry`, `harmonic-uncertainty-frame-geometry` | Detail: `enriched/problems/mo-449350.json`
+  - Lean: `theorem main :     ∀ I : Ideal TargetCoordinates, I.IsPrime →       ∃ J : Ideal ProductCoordinates, J.IsPrime ∧         (∀ i, weierstrass i ∈ J) ∧ J.comap xPullback.toRingHom = I`
 
-## Domain: `erdos_combinatorics_graphs` (178 enriched items)
+## Domain: `erdos_combinatorics_graphs` (181 enriched items)
 
+- **`mo-43552`** (`pending` / `proof`, 2026-12-03) — Anuloid (Torus) x line intersection
+  - Repos: `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry`, `quantum-entropic-metric-geometry` | Detail: `enriched/problems/mo-43552.json`
+  - Lean: `theorem main : ∀ (R r : ℝ), 0 < r → r < R → ∀ (p d : Vec), 0 < dot d d →     ∀ (ray : Bool), hits R r p d ray =       {t | onTorus R r (atParam p d t) ∧ (ray = true → 0 ≤ t)}`
 - **`Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H1.R2.H2`** (`step` / `proof`, 2026-12-03) — Step H2 of Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H1
   - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H1.R2.H2.json`
-- **`Erdos1135.erdos_1135`** (`open` / `reduction_root`, 2026-12-03) — Erdős Problem 1135
-  - Repos: `dynamical-contraction-symplectic-geometry`, `erdos-36-minimum-overlap`, `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves` | Detail: `enriched/problems/Erdos1135.erdos_1135.json`
-  - Lean: `theorem erdos_1135 : type_of% CollatzConjecture.collatz_conjecture`
-  - **Open reduction steps remaining (33):** `Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H4.R1.H4.R1.H1, Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H4.R1.H4.R1.H2, Erdos1135.erdos_1135.R2.H1.R2.H4.R1.H1, Erdos1135.erdos_1135.R2.H1.R2.H4.R1.H2, Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H3.R2.H1`
 - **`Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H1
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.json`
 - **`Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H3.R1.H2`** (`step` / `proof`, 2026-12-03) — Step H2 of Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H3
@@ -178,12 +176,8 @@ Updated `2026-12-03T22:25:15Z` (Cycle #50). Each entry includes the Lean 4 theor
   - Repos: `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `non-tracial-kms-ancilla-collapse-ricci`, `magnetic-laplacian-frustration-geometry` | Detail: `enriched/problems/mo-309912.json`
   - Lean: `theorem main :     ∃ n : ℕ, 4 ≤ n ∧       ∃ (v : Fin (n + 1) → EuclideanSpace ℝ (Fin n)) (d : ℝ), 0 < d ∧         (∀ i j, i ≠ j → dist (v i) (v j) = d) ∧         ∃ V W : Submodule `
 
-## Domain: `general` (114 enriched items)
+## Domain: `general` (116 enriched items)
 
-- **`oeis-a377236`** (`open` / `reduction_root`, 2026-12-03) — A377236: The mod value of the consecutive pairs of terms in A377182.
-  - Repos: `paper144-pythagorean-hl-pairs` | Detail: `enriched/problems/oeis-a377236.json`
-  - Lean: `theorem main :     ∃ a : ℕ → ℕ, Valid a ∧ (∀ b, Valid b → a = b ∨ Earlier a b) ∧       ∀ m : ℕ, 1 < m → ∃ i : ℕ, remainder a i = m`
-  - **Open reduction steps remaining (1):** `oeis-a377236.R1.H2`
 - **`mo-207274`** (`pending` / `proof`, 2026-12-03) — Writing a function as a sum of functions of bounded diameter
   - Repos: `harmonic-uncertainty-frame-geometry`, `euclidean-diameter-streaming-certificates`, `nfce-extensive-form-sharp-gap-and-support`, `openai-simple-polytope-diameter-certificates` | Detail: `enriched/problems/mo-207274.json`
   - Lean: `theorem main : ∀ (m n : ℕ) (x y f g : ℕ → ℝ)     (_hx : ∀ i, x i < 0) (_hy : ∀ j, 0 < y j)     (_hf : ∀ i, 0 ≤ f i) (_hg : ∀ j, 0 ≤ g j)     (_hxmono : ∀ i < m, ∀ k < m, i ≤ k → x `
@@ -239,8 +233,11 @@ Updated `2026-12-03T22:25:15Z` (Cycle #50). Each entry includes the Lean 4 theor
 - **`mo-90912`** (`pending` / `proof`, 2026-12-03) — Every curve is a Hurwitz space in infinitely many ways
   - Repos: `curve-isoperimetric-csf-geometry`, `coding-theory-delsarte-ml-geometry`, `asymptotic-spectrum-geometry-certificates`, `coding-discrete-information-geometry` | Detail: `enriched/problems/mo-90912.json`
   - Lean: `theorem main : ∀ {H C : Type*} (curve : H → C) (degree : H → ℕ),     Function.Surjective curve → (∀ n, Set.Finite {h | degree h = n}) →     (∀ c, ∃ h ∈ leastDegreeSet curve degree,`
+- **`mo-512095`** (`pending` / `proof`, 2026-12-03) — Neat Embeddings of Manifolds with faces
+  - Repos: `ternary-cap-set-growth-certificates`, `coadjoint-flag-manifold-synchronization`, `local-certification-phase-boundary`, `mito-polariton-resource-boundary-certificates` | Detail: `enriched/problems/mo-512095.json`
+  - Lean: `theorem main : ∃ (F : ℝ → ℝ × ℝ) (f : I → I × ℝ),     ContDiff ℝ ∞ F ∧ (∀ t : I, F t = ((f t).1.val, (f t).2)) ∧     Topology.IsEmbedding f ∧     (∀ t : I, ((f t).1 = 0 ↔ t = 0) ∧ `
 
-## Domain: `spectral_matrix_operator_pde` (278 enriched items)
+## Domain: `spectral_matrix_operator_pde` (280 enriched items)
 
 - **`mo-347673`** (`pending` / `proof`, 2026-12-03) — On weak compactness of the unit ball in a reflexive Banach space
   - Repos: `functional-numradius-mercer-banach-lp`, `functional-operator-fredholm-geometry`, `quantum-entropic-metric-geometry`, `ym-d4-strip-banach-1e5-hk014485-symchair-2loop` | Detail: `enriched/problems/mo-347673.json`

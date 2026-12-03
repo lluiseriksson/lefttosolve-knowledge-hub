@@ -1,0 +1,37 @@
+{
+  "id": "mo-43552",
+  "title": "Anuloid (Torus) x line intersection",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/43552",
+  "module": "OMAStatements.S_mo_43552",
+  "file": "statements/mo-43552.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-43552.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi,\n\nI need calculate ray (line) intersection with torus for my ray-tracing program (I know, its to graphics, but i need math behind it).\n\nI can solve equation of order x^4, but thats too way slow (Cardano's method). So is there better way, how to calculate this ?\n\nThanks",
+  "lean": "theorem main : ∀ (R r : ℝ), 0 < r → r < R → ∀ (p d : Vec), 0 < dot d d →\n    ∀ (ray : Bool), hits R r p d ray =\n      {t | onTorus R r (atParam p d t) ∧ (ray = true → 0 ≤ t)}",
+  "solution": {
+    "problem_id": "mo-43552",
+    "handle": "scott-cmd11",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144189",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T22:28:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:34:44Z"
+}

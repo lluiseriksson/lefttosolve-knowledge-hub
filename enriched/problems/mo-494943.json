@@ -1,0 +1,36 @@
+{
+  "id": "mo-494943",
+  "title": "A graph partitioning question",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/494943",
+  "module": "OMAStatements.S_mo_494943",
+  "file": "statements/mo-494943.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-494943.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was recently given the following problem inspired by something that happens in high schools. I have translated it into a graph partitioning question.\n\nConsider directed simple graphs with 30 nodes and outdegree 5. Can you always partition the nodes of such a graph into three non-overlapping sets of the same size so that in each set all the nodes have at least one of their out-neighbors in the same set?\n\nPreviously asked on math.se and puzzling.se.\n\nThe numbers for this problem derive from a specific case in a high school. Tim Seifert has previously shown that if the outdegree is 4 or fewer then the answer is no and if the outdegree is 8 or more then the answer is yes. I am not aware of answers for 5, 6 or 7.\n\nA potentially simpler version for which I also don't know the answer is to take directed simple graphs with 20 nodes, outdegree 3 and ask if you can always partition them into two non-overlapping sets of the same size so that in each set all the nodes have at least one of their out-neighbors in the same set.",
+  "lean": "theorem main : ∀ out : Fin 30 → Finset (Fin 30), IsOutRegular5 out →\n    ∃ f : Fin 30 → Fin 3, IsGoodPartition out f",
+  "solution": {
+    "problem_id": "mo-494943",
+    "handle": "parker-spec",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121379",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T22:16:04.843865+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:34:40Z"
+}

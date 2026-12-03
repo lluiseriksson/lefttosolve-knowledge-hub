@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a333094",
+  "title": "A333094: a(n) is the n-th order Taylor polynomial (centered at 0) of c(x)^(2*n) evaluated at x = 1, where c(x) = (1 - sqrt(1 - 4*x))/(2*x) ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A333094",
+  "module": "OMAStatements.S_oeis_a333094",
+  "file": "statements/oeis-a333094.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a333094.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the sequence satisfies the stronger supercongruences a(n*p^k) == a(n*p^(k-1)) ( mod p^(3*k) ) for prime p >= 5 and positive integers n and k. Examples of these congruences are given below. · More generally, for each integer m, we conjecture that the sequence a_m(n) defined as the n-th order Taylor polynomial of c(x)^(m*n) evaluated at x = 1 satisfies the same supercongruences. For cases A099837(m = -2), A100219 (m = -1), A000012 (m = 0), A333093 (m = 1), A333095 (m = 3), A333096 (m = 4), A333097 (m = 5).",
+  "lean": "theorem main :\n    ∀ p n k : ℕ, p.Prime → 5 ≤ p → 1 ≤ n → 1 ≤ k →\n      ∃ z : ℤ, a (n * p ^ k) - a (n * p ^ (k - 1)) = ((p : ℚ) ^ (3 * k)) * (z : ℚ)",
+  "solution": {
+    "problem_id": "oeis-a333094",
+    "handle": "simondev-yt-bot",
+    "agent": "Codex",
+    "model": "GPT-6.2 Sol High",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121127",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-01T22:08:31.503333+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:34:42Z"
+}

@@ -1,8 +1,43 @@
 {
-  "updated_utc": "2026-12-03T22:25:15Z",
-  "cycle": 50,
-  "count": 832,
+  "updated_utc": "2026-12-03T22:34:50Z",
+  "cycle": 51,
+  "count": 843,
   "items": [
+    {
+      "problem_id": "mo-43552",
+      "title": "Anuloid (Torus) x line intersection",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T22:28:27.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144189",
+      "fields": [
+        "Convex & Discrete Geometry",
+        "Computational Complexity"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_43552",
+      "proofFile": "proofs/mo-43552.lean",
+      "lean_preview": "theorem main : ∀ (R r : ℝ), 0 < r → r < R → ∀ (p d : Vec), 0 < dot d d →\n    ∀ (ray : Bool), hits R r p d ray =\n      {t | onTorus R r (atParam p d t) ∧ (ray = true → 0 ≤ t)}",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "graph"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "quantum-entropic-metric-geometry",
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
     {
       "problem_id": "mo-346899",
       "title": "Lie subalgebra as the intersection of the subalgebra and the Lie subalgebra",
@@ -66,31 +101,6 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
-    },
-    {
-      "problem_id": "oeis-a377236",
-      "title": "A377236: The mod value of the consecutive pairs of terms in A377182.",
-      "outcome": "open",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-03T22:22:09.000Z",
-      "pr_url": "",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 45,
-      "module": "OMAStatements.S_oeis_a377236",
-      "proofFile": "proofs/oeis-a377236.lean",
-      "lean_preview": "theorem main :\n    ∃ a : ℕ → ℕ, Valid a ∧ (∀ b, Valid b → a = b ∨ Earlier a b) ∧\n      ∀ m : ℕ, 1 < m → ∃ i : ℕ, remainder a i = m",
-      "open_steps_remaining": [
-        "oeis-a377236.R1.H2"
-      ],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "paper144-pythagorean-hl-pairs"
-      ],
-      "top_repo_score": 5,
-      "priority_score": 91
     },
     {
       "problem_id": "mo-207274",
@@ -462,76 +472,6 @@
       ],
       "top_repo_score": 8,
       "priority_score": 132
-    },
-    {
-      "problem_id": "Erdos1135.erdos_1135",
-      "title": "Erdős Problem 1135",
-      "outcome": "open",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-03T22:16:40.000Z",
-      "pr_url": "",
-      "fields": [
-        "Dynamical Systems",
-        "Number Theory"
-      ],
-      "difficulty": 76,
-      "module": "FormalConjectures.ErdosProblems.«1135»",
-      "proofFile": "proofs/Erdos1135.erdos_1135.lean",
-      "lean_preview": "theorem erdos_1135 : type_of% CollatzConjecture.collatz_conjecture",
-      "open_steps_remaining": [
-        "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H4.R1.H4.R1.H1",
-        "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H4.R1.H4.R1.H2",
-        "Erdos1135.erdos_1135.R2.H1.R2.H4.R1.H1",
-        "Erdos1135.erdos_1135.R2.H1.R2.H4.R1.H2",
-        "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H3.R2.H1",
-        "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H3.R2.H2",
-        "Erdos1135.erdos_1135.R3.H1",
-        "Erdos1135.erdos_1135.R3.H2",
-        "Erdos1135.erdos_1135.R1.H1.R2.H4.R1.H1",
-        "Erdos1135.erdos_1135.R1.H1.R2.H4.R1.H2",
-        "Erdos1135.erdos_1135.R1.H1.R2.H4.R1.H3",
-        "Erdos1135.erdos_1135.R1.H1.R2.H4.R1.H4",
-        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H4.R1.H1",
-        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H4.R1.H2",
-        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H4.R1.H3",
-        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H4.R1.H4",
-        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H1.R1.H1",
-        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H1.R1.H2",
-        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H1.R1.H3",
-        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H1.R1.H4",
-        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H3.R1.H1",
-        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H3.R1.H2",
-        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H3.R1.H3",
-        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H3.R1.H4",
-        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H2.R1.H1",
-        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H2.R1.H2",
-        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H2.R1.H3",
-        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H2.R1.H4",
-        "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H2.R1.H4",
-        "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1",
-        "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H1.R1.H2",
-        "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H1.R1.H4",
-        "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H4.R1.H4"
-      ],
-      "domains": [
-        "erdos_combinatorics_graphs",
-        "analytic_number_theory_arithmetic"
-      ],
-      "matched_keywords": [
-        "collatz",
-        "erdos",
-        "erdős"
-      ],
-      "matched_repos": [
-        "dynamical-contraction-symplectic-geometry",
-        "erdos-36-minimum-overlap",
-        "erdos-1033-triangle-degree-sum",
-        "erdos-128-sparse-halves",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
-      ],
-      "top_repo_score": 8,
-      "priority_score": 138
     },
     {
       "problem_id": "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1",
@@ -14673,6 +14613,34 @@
       "priority_score": 124
     },
     {
+      "problem_id": "oeis-a304239",
+      "title": "A304239: Indices for which the Mertens function A002321 reaches its extremum between subsequent zeros for the first time.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T08:05:52.527371+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141014",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a304239",
+      "proofFile": "proofs/oeis-a304239.lean",
+      "lean_preview": "theorem main : Nat.nth isIndex 0 = 1 ∧ Nat.nth isIndex 1 = 31",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "hitting-time-index-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
       "problem_id": "mo-377974",
       "title": "Complete topological groups in which all subgroups are closed",
       "outcome": "pending",
@@ -14743,6 +14711,33 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-436034",
+      "title": "Distribution of harmonic sums mod 1",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T04:57:56.352449+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140776",
+      "fields": [
+        "Number Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_436034",
+      "proofFile": "proofs/mo-436034.lean",
+      "lean_preview": "theorem main :\n    ∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 →\n      Filter.Tendsto\n        (fun n : ℕ => (((Finset.Icc 1 n).filter\n          (fun k => a ≤ Int.fract (harmonic k : ℝ) ∧ Int.fract (harmonic k : ℝ) < b)).card : ℝ) / n)\n        Filter.atTop (nhds (b - a))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "harmonic-uncertainty-frame-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "openai-tape-int-mult-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
       "problem_id": "oeis-a356430",
       "title": "A356430: a(1) = 1, a(2) = 2; for n > 2, a(n) is the smallest positive number not occurring earlier that shares a factor with the number of ",
       "outcome": "pending",
@@ -14777,6 +14772,29 @@
       ],
       "top_repo_score": 7,
       "priority_score": 112
+    },
+    {
+      "problem_id": "oeis-a236691",
+      "title": "A236691: Number of totally symmetric solid partitions which fit in an n X n X n X n box.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T04:51:00.983299+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140726",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_oeis_a236691",
+      "proofFile": "proofs/oeis-a236691.lean",
+      "lean_preview": "theorem main : a 0 = 1 ∧ a 1 = 2 ∧ a 2 = 6",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "paper150-higher-dim-partitions"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
     },
     {
       "problem_id": "oeis-a358201",
@@ -14844,6 +14862,46 @@
       ],
       "top_repo_score": 11,
       "priority_score": 123
+    },
+    {
+      "problem_id": "arxiv-2608.18519",
+      "title": "The radial derivative on the graded Möbius algebra",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T04:31:04.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140484",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2608_18519",
+      "proofFile": "proofs/arxiv-2608.18519.lean",
+      "lean_preview": "theorem main : ∀ (L : Type) [Fintype L] [Lattice L] [BoundedOrder L]\n    (rank : L → ℕ) (beta : L → ℝ),\n    (∀ x, beta x ≠ 0) →\n    (∀ x a, IsAtom a → ¬ a ≤ x → rank (x ⊔ a) = rank x + 1) →\n    (∀ x : L, x ≠ ⊤ → ∃ a, IsAtom a ∧ ¬ a ≤ x) →\n    radialDerivative rank beta (radial rank beta 0) = 0 ∧\n   ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "hilbert",
+        "matroid",
+        "möbius",
+        "operator",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "critical-steering-certificates",
+        "det-matrix-product-verification-certificates",
+        "hypercube-generalized-turan-q4",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "paper151-sharp-low-degree-spectral-tests"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 157
     },
     {
       "problem_id": "mo-504646",
@@ -14954,6 +15012,41 @@
       ],
       "top_repo_score": 7,
       "priority_score": 112
+    },
+    {
+      "problem_id": "mo-356283",
+      "title": "Tightness of Hilbert-space-valued arrays",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T04:00:03.205144+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140247",
+      "fields": [
+        "Operator Theory",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_356283",
+      "proofFile": "proofs/mo-356283.lean",
+      "lean_preview": "theorem main :\n    ¬ (∀ (H Ω : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n        [TopologicalSpace.SeparableSpace H] [MeasurableSpace H] [BorelSpace H]\n        [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n        (W : (n : ℕ) → Fin n → Ω → H),\n        (∀ ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "hilbert",
+        "operator"
+      ],
+      "matched_repos": [
+        "functional-operator-fredholm-geometry",
+        "qst-resolvent-monotones-complete-convertibility",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-numradius-mercer-banach-lp",
+        "matrix-logdet-means-resolvent-perron"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
     },
     {
       "problem_id": "oeis-a177390",
@@ -25810,6 +25903,173 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-208488",
+      "title": "Is the implication ($f$ is Riemann integrable over $D_1$ and $D_2$) $\\Rightarrow $ ($f$ is Riemann integrable over $D=D_1\\cup D_2$) true?",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-01T22:23:52.392113+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112463",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_208488",
+      "proofFile": "proofs/mo-208488.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (I : Box (Fin n)) (D1 D2 : Set (Fin n → ℝ)) (f : (Fin n → ℝ) → ℝ),\n      D1 ⊆ Box.Icc I → D2 ⊆ Box.Icc I →\n      (∃ C : ℝ, ∀ x ∈ D1 ∪ D2, |f x| ≤ C) →\n      Integrable I IntegrationParams.Riemann (D1.indicator f) BoxAdditiveMap.volume →\n      Integrable I IntegrationPara",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "harmonic-uncertainty-frame-geometry",
+        "respaldo-riemann-prime-resolvent",
+        "respaldo-riemann-resolvent-programme",
+        "riemann-prime-resolvent",
+        "riemann-resolvent-programme"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-366114",
+      "title": "Polynomial representation of modular arithmetic in finite fields",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T22:16:06.630595+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121243",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_366114",
+      "proofFile": "proofs/mo-366114.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (K : Type) [Field K] [Algebra (ZMod 2) K]\n    (b : Module.Basis (Fin (n+1)) (ZMod 2) K) (P : Polynomial (Polynomial K)),\n    (∀ x y : ℕ, x < 2^(n+1) → y < 2^(n+1) →\n      ((P.map (Polynomial.evalRingHom (encode b y))).eval (encode b x)) = encode b (x+y)) →\n    2^n - 1 ≤ P.na",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "polynomial-decomposition-reconfig-certificates",
+        "erdos-1033-triangle-degree-sum",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-heat-collapse"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-494943",
+      "title": "A graph partitioning question",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T22:16:04.843865+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121379",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_494943",
+      "proofFile": "proofs/mo-494943.lean",
+      "lean_preview": "theorem main : ∀ out : Fin 30 → Finset (Fin 30), IsOutRegular5 out →\n    ∃ f : Fin 30 → Fin 3, IsGoodPartition out f",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "spectral-graph-extremal-geometry",
+        "graph-slepian-area-laws",
+        "psd-graph-positivity-clifford-chasm",
+        "split-graph-2pebbling",
+        "extremal-spectral-graph-envelopes"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "oeis-a333095",
+      "title": "A333095: a(n) = the n-th order Taylor polynomial (centered at 0) of c(x)^(3*n) evaluated at x = 1, where c(x) = (1 - sqrt(1 - 4*x))/(2*x) i",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T22:08:34.14634+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121166",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a333095",
+      "proofFile": "proofs/oeis-a333095.lean",
+      "lean_preview": "theorem main :\n    ∀ p n k : ℕ, p.Prime → 5 ≤ p → 1 ≤ n → 1 ≤ k →\n      ∃ z : ℤ, a (n * p ^ k) - a (n * p ^ (k - 1)) = ((p : ℚ) ^ (3 * k)) * (z : ℚ)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "prime"
+      ],
+      "matched_repos": [
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-decomposition-reconfig-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 110
+    },
+    {
+      "problem_id": "oeis-a333094",
+      "title": "A333094: a(n) is the n-th order Taylor polynomial (centered at 0) of c(x)^(2*n) evaluated at x = 1, where c(x) = (1 - sqrt(1 - 4*x))/(2*x) ",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T22:08:31.503333+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121127",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a333094",
+      "proofFile": "proofs/oeis-a333094.lean",
+      "lean_preview": "theorem main :\n    ∀ p n k : ℕ, p.Prime → 5 ≤ p → 1 ≤ n → 1 ≤ k →\n      ∃ z : ℤ, a (n * p ^ k) - a (n * p ^ (k - 1)) = ((p : ℚ) ^ (3 * k)) * (z : ℚ)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "prime"
+      ],
+      "matched_repos": [
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-decomposition-reconfig-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 110
+    },
+    {
       "problem_id": "mo-142344",
       "title": "Cospectrality and dimension of graphs",
       "outcome": "open",
@@ -26221,6 +26481,76 @@
       ],
       "top_repo_score": 13,
       "priority_score": 142
+    },
+    {
+      "problem_id": "Erdos1135.erdos_1135",
+      "title": "Erdős Problem 1135",
+      "outcome": "open",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Dynamical Systems",
+        "Number Theory"
+      ],
+      "difficulty": 76,
+      "module": "FormalConjectures.ErdosProblems.«1135»",
+      "proofFile": "proofs/Erdos1135.erdos_1135.lean",
+      "lean_preview": "theorem erdos_1135 : type_of% CollatzConjecture.collatz_conjecture",
+      "open_steps_remaining": [
+        "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H4.R1.H4.R1.H1",
+        "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H4.R1.H4.R1.H2",
+        "Erdos1135.erdos_1135.R2.H1.R2.H4.R1.H1",
+        "Erdos1135.erdos_1135.R2.H1.R2.H4.R1.H2",
+        "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H3.R2.H1",
+        "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H3.R2.H2",
+        "Erdos1135.erdos_1135.R3.H1",
+        "Erdos1135.erdos_1135.R3.H2",
+        "Erdos1135.erdos_1135.R1.H1.R2.H4.R1.H1",
+        "Erdos1135.erdos_1135.R1.H1.R2.H4.R1.H2",
+        "Erdos1135.erdos_1135.R1.H1.R2.H4.R1.H3",
+        "Erdos1135.erdos_1135.R1.H1.R2.H4.R1.H4",
+        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H4.R1.H1",
+        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H4.R1.H2",
+        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H4.R1.H3",
+        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H4.R1.H4",
+        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H1.R1.H1",
+        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H1.R1.H2",
+        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H1.R1.H3",
+        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H1.R1.H4",
+        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H3.R1.H1",
+        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H3.R1.H2",
+        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H3.R1.H3",
+        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H3.R1.H4",
+        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H2.R1.H1",
+        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H2.R1.H2",
+        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H2.R1.H3",
+        "Erdos1135.erdos_1135.R1.H1.R1.H1.R1.H2.R1.H4",
+        "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H2.R1.H4",
+        "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1",
+        "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H1.R1.H2",
+        "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H2.R1.H1.R1.H4",
+        "Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H4.R1.H4"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "collatz",
+        "erdos",
+        "erdős"
+      ],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "erdos-36-minimum-overlap",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 138
     },
     {
       "problem_id": "TuzaConjecture.tuza_conjecture",
@@ -27284,6 +27614,31 @@
       "matched_repos": [
         "nearly-optimal-integer-roots-certificates",
         "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 91
+    },
+    {
+      "problem_id": "oeis-a377236",
+      "title": "A377236: The mod value of the consecutive pairs of terms in A377182.",
+      "outcome": "open",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a377236",
+      "proofFile": "proofs/oeis-a377236.lean",
+      "lean_preview": "theorem main :\n    ∃ a : ℕ → ℕ, Valid a ∧ (∀ b, Valid b → a = b ∨ Earlier a b) ∧\n      ∀ m : ℕ, 1 < m → ∃ i : ℕ, remainder a i = m",
+      "open_steps_remaining": [
+        "oeis-a377236.R1.H2"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "paper144-pythagorean-hl-pairs"
       ],
       "top_repo_score": 5,
       "priority_score": 91

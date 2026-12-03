@@ -1,0 +1,36 @@
+{
+  "id": "mo-208488",
+  "title": "Is the implication ($f$ is Riemann integrable over $D_1$ and $D_2$) $\\Rightarrow $ ($f$ is Riemann integrable over $D=D_1\\cup D_2$) true?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/208488",
+  "module": "OMAStatements.S_mo_208488",
+  "file": "statements/mo-208488.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208488.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $D_1,D_2$ be a bounded subset of $\\mathbb{R}^n$ and $\\partial D_1,\\partial D_2$ are both of Lebesgue measure zero (that is to say: $D_1,D_2$ are Jordan measurable).\nAlso, let $f:D_1\\cup D_2=D\\rightarrow \\mathbb{R}$ be a bounded function. Then ($f$ is Riemann integrable over $D_{1}$ and over $D_{2}$) $\\Leftrightarrow$ ($f$ is Riemann integrable over $D=D_1\\cup D_2$).\n\nThe proof of above result is not difficult. The following is my question:\n\n• If we remove the condition \"$\\partial D_1,\\partial D_2$ are both of Lebesgue measure zero\" from the above statement, then the result ($f$ is Riemann integrable over $D=D_1\\cup D_2$) $\\Rightarrow$ ($f$ is Riemann integrable over $D_{1}$ and over $D_{2}$) will be not correct. There is a counterexample to illustrate:\n\nLet $D=[0,1]^2$ and $D_1=\\mathbb{Q}^2\\cap [0,1]^2$, $D_2=[0,1]^2\\setminus D_1$. $f\\equiv1:D\\rightarrow \\mathbb{R}$.\n\nObviously, $f$ is Riemann integrable over $D$. But\n$$\nf\\cdot \\chi _{\\small{D_{1}}}(x,y)=\\begin{cases}\n1 ,& \\text{ as }\\quad (x,y)\\in D_{1} ,\\\\\n0,& \\text{ as }\\quad (x,y)\\in D_{2}.\n\\end{cases}\n$$\nis not Riemann integrable over $[0,1]^2$,so $f$ is not Riemann integrable over $D_1$.\n\n• If we remove the condition: …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (I : Box (Fin n)) (D1 D2 : Set (Fin n → ℝ)) (f : (Fin n → ℝ) → ℝ),\n      D1 ⊆ Box.Icc I → D2 ⊆ Box.Icc I →\n      (∃ C : ℝ, ∀ x ∈ D1 ∪ D2, |f x| ≤ C) →\n      Integrable I IntegrationParams.Riemann (D1.indicator f) BoxAdditiveMap.volume →\n      Integrable I IntegrationParams.Riemann (D2.indicator f) BoxAdditiveMap.volume →\n      Integrable I IntegrationParams.Riemann ((D1 ∪ D2).indicator f) BoxAdditiveMap.volume",
+  "solution": {
+    "problem_id": "mo-208488",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112463",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-01T22:23:52.392113+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:34:44Z"
+}

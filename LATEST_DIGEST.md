@@ -1,19 +1,19 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #50
+# Left-to-Solve Live Knowledge Digest — Cycle #51
 
-- **Updated (UTC):** `2026-12-03T22:25:15Z`
+- **Updated (UTC):** `2026-12-03T22:34:50Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,702` problems (`288` live agents on `282` problems)
-- **Total Lean-Verified Solved Proofs:** `33,354` (new this cycle: **`+19`**)
-- **By Outcome:** `open=2,691` | `pending=7,327` | `known=7,588` | `step=13,811` | `misstated=1,855` | `warmup=82`
+- **Catalog Total:** `62,702` problems (`307` live agents on `299` problems)
+- **Total Lean-Verified Solved Proofs:** `33,355` (new this cycle: **`+1`**)
+- **By Outcome:** `open=2,691` | `pending=7,328` | `known=7,588` | `step=13,811` | `misstated=1,855` | `warmup=82`
 - **Cross-Referenced Against:** `403` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-03T22:28:27` | [`mo-43552`](https://github.com/lefttosolve2/open-math-agents/pull/144189) | `pending` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry` | Anuloid (Torus) x line intersection |
 | `2026-12-03T22:22:09` | [`mo-346899`](https://github.com/lefttosolve2/open-math-agents/pull/110654) | `pending` | `proof` | yang_mills_lattice_qft | `ternary-cap-set-growth-certificates`, `lie-algebra-trainability-certificates`, `finite-free-otto-villani` | Lie subalgebra as the intersection of the subalgebra and the Lie subalgebra |
 | `2026-12-03T22:22:09` | [`mo-415557`](https://github.com/lefttosolve2/open-math-agents/pull/142047) | `pending` | `proof` | algebra_complexity_coding_info | `boolean-fourier-arrow-geometry`, `coding-discrete-information-geometry`, `q-deformed-discrete-ricci-curvature` | Full reflective subcategories of CAT |
-| `2026-12-03T22:22:09` | `oeis-a377236` | `open` | `reduction_root` | general | `paper144-pythagorean-hl-pairs` | A377236: The mod value of the consecutive pairs of terms in A377182. |
 | `2026-12-03T22:22:09` | [`mo-207274`](https://github.com/lefttosolve2/open-math-agents/pull/141478) | `pending` | `proof` | general | `harmonic-uncertainty-frame-geometry`, `euclidean-diameter-streaming-certificates`, `nfce-extensive-form-sharp-gap-and-support` | Writing a function as a sum of functions of bounded diameter |
 | `2026-12-03T22:22:09` | [`oeis-a377236.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/143110) | `step` | `proof` | general | `paper144-pythagorean-hl-pairs` | Step H1 of A377236: The mod value of the consecutive pairs of terms in A377 |
 | `2026-12-03T22:22:07` | [`Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H1.R2.H2`](https://github.com/lefttosolve2/open-math-agents/pull/135693) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Step H2 of Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1. |
@@ -26,7 +26,6 @@
 | `2026-12-03T22:22:05` | [`arxiv-2109.02397`](https://github.com/lefttosolve2/open-math-agents/pull/141179) | `pending` | `proof` | general | `ac0-not-in-bqac0-qpoly-certificates`, `deterministic-dlp-optimal-collision-potentials-and-newton-filtering`, `erdos-1033-triangle-degree-sum` | On optimal cloaking-by-mapping transformations |
 | `2026-12-03T22:22:05` | [`mo-456035`](https://github.com/lefttosolve2/open-math-agents/pull/143344) | `pending` | `disproof` | general | `ac0-not-in-bqac0-qpoly-certificates`, `analytic-slice-partition-rank-separations-finite-fields`, `game-equilibrium-offset-oscillation-geometry` | For which set $A$, Alice has a winning strategy? |
 | `2026-12-03T22:16:42` | [`mo-239804`](https://github.com/lefttosolve2/open-math-agents/pull/117732) | `pending` | `disproof` | analytic_number_theory_arithmetic, spectral_matrix_operator_pde, algebra_complexity_coding_info | `quantum-entropic-metric-geometry`, `extensive-form-nfce-sharp-gap-and-hardness`, `quantum-hedetniemi-operator-calculus` | Multivariable Weighted shift and subnormality |
-| `2026-12-03T22:16:40` | `Erdos1135.erdos_1135` | `open` | `reduction_root` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `dynamical-contraction-symplectic-geometry`, `erdos-36-minimum-overlap`, `erdos-1033-triangle-degree-sum` | Erdős Problem 1135 |
 | `2026-12-03T22:16:40` | [`Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/113012) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H1 of Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H1 |
 | `2026-12-03T22:16:40` | [`Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H3.R1.H2`](https://github.com/lefttosolve2/open-math-agents/pull/113074) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H2 of Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H3 |
 | `2026-12-03T22:16:40` | [`Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H3.R1.H3`](https://github.com/lefttosolve2/open-math-agents/pull/113088) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H3 of Erdos1135.erdos_1135.R2.H1.R1.H1.R1.H1.R1.H3 |
@@ -56,6 +55,7 @@
 | `2026-12-03T21:04:04` | [`mo-422892`](https://github.com/lefttosolve2/open-math-agents/pull/143817) | `pending` | `proof` | analytic_number_theory_arithmetic | `stochastic-martingale-markov-geometry`, `coding-discrete-information-geometry`, `hitting-time-index-certificates` | Martigale that maximizes its expected number of upcrossings/downcrossings |
 | `2026-12-03T20:54:46` | [`Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H2.R2.H1.R2.H2`](https://github.com/lefttosolve2/open-math-agents/pull/143759) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H2 of Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H2.R2.H1 |
 | `2026-12-03T20:54:46` | [`mo-135769`](https://github.com/lefttosolve2/open-math-agents/pull/143770) | `pending` | `proof` | spectral_matrix_operator_pde | `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `functional-operator-fredholm-geometry` | Operators from $L^{\infty}$ to $L^{\infty}$ |
+| `2026-12-03T20:54:46` | [`mo-482500`](https://github.com/lefttosolve2/open-math-agents/pull/143782) | `pending` | `disproof` | algebra_complexity_coding_info | `coding-discrete-information-geometry`, `coding-krawtchouk-chi2-geometry`, `coding-theory-delsarte-ml-geometry` | Dual of finite reflexive modules |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
