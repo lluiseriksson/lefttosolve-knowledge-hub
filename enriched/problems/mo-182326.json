@@ -1,0 +1,37 @@
+{
+  "id": "mo-182326",
+  "title": "Is $\\mathbb{Z}^{\\omega}$ ever the union of a chain of proper subgroups each isomorphic to $\\mathbb{Z}^{\\omega}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/182326",
+  "module": "OMAStatements.S_mo_182326",
+  "file": "statements/mo-182326.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-182326.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that the covering number $cov(B)$ is the least cardinal $\\kappa$ such that $\\kappa$ meagre sets cover the real line. Andreas Blass and John Irwin http://www.math.lsa.umich.edu/~ablass/bb.pdf prove, among many other results, that $\\mathbb{Z}^{\\omega}$ (the infinite abelian group of integer-valued sequences under addition) is never the union of a chain of proper subgroups each isomorphic to $\\mathbb{Z}^{\\omega}$, if the chain has length less than $cov(B)$. They note it might be possible to remove the hypothesis on the length of the chain. However, they raise the question whether e.g. under $CH$, $\\mathbb{Z}^{\\omega}$ could be the union of a chain of proper subgroups each isomorphic to $\\mathbb{Z}^{\\omega}$. If the chain $\\lbrace A_{\\alpha} : \\alpha < \\delta \\rbrace$ has the additional property that $\\mathbb{Z}^{\\omega}/A_{\\alpha}$ is cotorsion-free for all $\\alpha < \\delta$, the answer is negative.\n\nHas there been any further progress on this question?\n\nOne could replace $\\omega$ by any countable infinite index set $A$, for example $\\mathbb{Q}$, if this might help. Section 6 of George Bergman's paper exploits this possibility to define unusual subgroups of …",
+  "lean": "theorem main :\n    ∃ C : Set (AddSubgroup (ℕ → ℤ)),\n      IsChain (· ≤ ·) C ∧\n      (∀ H ∈ C, H ≠ ⊤ ∧ Nonempty (H ≃+ (ℕ → ℤ))) ∧\n      ∀ x : ℕ → ℤ, ∃ H ∈ C, x ∈ H",
+  "solution": {
+    "problem_id": "mo-182326",
+    "handle": "unbowedgod",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133906",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T10:04:29.033094+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:10:20Z"
+}

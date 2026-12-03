@@ -1,0 +1,36 @@
+{
+  "id": "mo-252263",
+  "title": "Is a central simple algebra necessarily cyclic if it splits after a cyclic Galois extension?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/252263",
+  "module": "OMAStatements.S_mo_252263",
+  "file": "statements/mo-252263.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-252263.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a central simple algebra of degree $n$ over $k$, $\\dim_kA=n^2$, let $K/k$ be a cyclic galois extension of degree $n$. Suppose $A\\times_kK\\cong M_n(K)$, does this imply that $A$ is a cyclic algebra?\n\nSo the question is in the definition, $A$ is cyclic if it splits after some cyclic extension $K$ contained in $A$, I am not sure if one can drop this?",
+  "lean": "theorem main : ∀ {k : Type u} {A : Type v} {K : Type w} [Field k] [Ring A]\n    [Algebra k A] [FiniteDimensional k A] [IsSimpleRing A] [Algebra.IsCentral k A]\n    [Field K] [Algebra k K] [FiniteDimensional k K] [IsGalois k K]\n    [IsCyclic (K ≃ₐ[k] K)] (n : ℕ) (hA : Module.finrank k A = n ^ 2)\n    (hK : Module.finrank k K = n)\n    (hsplit : Nonempty ((K ⊗[k] A) ≃ₐ[K] Matrix (Fin n) (Fin n) K)),\n    ∃ (L : Type w) (fld : Field L),\n      letI : Field L := fld\n      ∃ alg : Algebra k L,\n        letI : Algebra k L := alg\n        FiniteDimensional k L ∧ Module.finrank k L = n ∧ IsGalois k L ∧\n          IsCyclic (L ≃ₐ[k] L) ∧ Nonempty (L →ₐ[k] A) ∧\n          Nonempty ((L ⊗[k] A) ≃ₐ[L] Matrix (Fin n) (Fin n) L)",
+  "solution": {
+    "problem_id": "mo-252263",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142836",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T13:15:02.294405+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:10:15Z"
+}

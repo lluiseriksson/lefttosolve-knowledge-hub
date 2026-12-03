@@ -1,0 +1,37 @@
+{
+  "id": "mo-133777",
+  "title": "Is the equidissection spectrum closed under addition?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/133777",
+  "module": "OMAStatements.S_mo_133777",
+  "file": "statements/mo-133777.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133777.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If a polygon can be cut into $m$ as well as into $n$ triangular pieces of equal area, can it also be cut into $m+n$ triangles of equal area?\n\n(I'm editing after realizing that my conjecture that a convex equidissectable polygon must have an equidissection with all triangles meeting in a common vertex is very wrong.)\n\nSome background: An equidissection of a polygon is a dissection into triangles of equal area. The equidissection spectrum of a polygon is the set of all $n$ such that there exists an equidissection into $n$ pieces. A famous theorem of Paul Monsky states that the spectrum of the square is the set of all even positive numbers (the nontrivial part being that an equidissection into an odd number of pieces is impossible). Most quadrilaterals do not admit any equidissection, and there are quadrilaterals for which the existence of an equidissection is an open question. The wikipedia article on Equidissection describes more of the background.\n\nIf a polygon can be equidissected into $n$ pieces, then it can obviously be equidissected into any multiple of $n$ by subdividing the pieces. So the spectrum is closed under multiplication by a positive integer. On the wikipedia page …",
+  "lean": "theorem main :\n    ∀ P : Set Plane, Nonempty (P ≃ₜ Metric.closedBall (0 : Plane) 1) →\n      ∀ (m n : ℕ), 0 < m → 0 < n →\n        HasEquidissection P m → HasEquidissection P n → HasEquidissection P (m + n)",
+  "solution": {
+    "problem_id": "mo-133777",
+    "handle": "dtcrb",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123710",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T00:38:53.026108+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:10:31Z"
+}

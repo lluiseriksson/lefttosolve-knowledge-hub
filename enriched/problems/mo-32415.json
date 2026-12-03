@@ -1,0 +1,36 @@
+{
+  "id": "mo-32415",
+  "title": "Maximal ideal that annihilates entire ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/32415",
+  "module": "OMAStatements.S_mo_32415",
+  "file": "statements/mo-32415.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-32415.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does there exist a ring $R$ with a nonzero maximal ideal $M$ such that $R^2=R$ and $MR = RM = 0$?\n\nHere $R$ is associative but does not have an identity (obviously). It seems a simple enough question but I'm not even sure of the answer if I insist that $M$ be the only proper ideal. I know $R$ can't be commutative and that the conditions can't be relaxed (much); for example, there is a commutative ring satisfying these conditions if $M$ need not be maximal.",
+  "lean": "theorem main :\n    ∃ (R : Type) (_ : NonUnitalRing R) (M : TwoSidedIdeal R),\n      M ≠ ⊥ ∧\n      IsCoatom M ∧\n      AddSubgroup.closure { z : R | ∃ a b : R, z = a * b } = ⊤ ∧\n      (∀ m ∈ M, ∀ r : R, m * r = 0 ∧ r * m = 0)",
+  "solution": {
+    "problem_id": "mo-32415",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132916",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-02T09:05:34.472221+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:10:30Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-224192",
+  "title": "Integrating a series expansion of $\\mbox{frac}(x)\\lfloor x\\rfloor$ coming from Fourier series of sawtooth function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/224192",
+  "module": "OMAStatements.S_mo_224192",
+  "file": "statements/mo-224192.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-224192.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let me preface this question by saying that I am not exactly sure it counts as research level. It is crossposted on mathstackexchange: https://math.stackexchange.com/questions/1519724/integrating-a-series-expansion-of-x-lfloor-x-rfloor-coming-from-fourier-se\n\nReceiving very little traffic, I decided to post here because I would really like to know the answer. \n\nOriginally, I ran into this problem on some basic math puzzle site (where it was asked to find the definite integral for some specific integer values), but I decided to try and find the indefinite integral. \n\nLet $f(x)= \\mbox{frac}(x)$ be the fractional part of $x$. The question is essentially about finding the integral $\\int_{0}^{t}f(x)\\lfloor x \\rfloor dx$ for any $t\\in \\mathbb{R}$. Note that the curve $f(x)\\lfloor x\\rfloor$ looks like teeth of a saw whose height increases by one at each step. The fractional part function (or saw tooth function) $f(x)$ has a Fourier series expansion given by \n\n$$f(x) = \\frac{1}{2} - \\sum_{k=1}^{\\infty} \\frac{\\sin(2k\\pi x)}{k}, $$\n\nwhich will give a series expansion (not a Fourier series of course) of $f(x)\\lfloor x\\rfloor$ by\n\n$$f(x)\\lfloor x \\rfloor = \\frac{x}{2} - \\frac{1}{4} - …",
+  "lean": "theorem main : ¬ (∀ t : ℝ, (∀ n : ℤ, t ≠ (n:ℝ)) →\n    displayed t = ∫ x in (0:ℝ)..t, Int.fract x * (⌊x⌋ : ℝ))",
+  "solution": {
+    "problem_id": "mo-224192",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142659",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T12:54:28.205664+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:10:26Z"
+}

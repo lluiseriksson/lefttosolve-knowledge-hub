@@ -1,0 +1,36 @@
+{
+  "id": "opg-half-integral-flow-polynomial-values",
+  "title": "Half-integral flow polynomial values",
+  "source": "Open Problem Garden",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 72,
+  "fame": 61,
+  "points": 69,
+  "ref": "https://www.openproblemgarden.org/op/half_integral_flow_polynomial_values",
+  "module": "OMAStatements.S_opg_half_integral_flow_polynomial_values",
+  "file": "statements/opg-half-integral-flow-polynomial-values.lean",
+  "line": 0,
+  "proofFile": "proofs/opg-half-integral-flow-polynomial-values.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    ∀ (V E : Type) [Fintype V] [Fintype E] (ends : E → Sym2 V),\n      Nonempty V →\n      (∀ u v : V, Relation.ReflTransGen (fun a b => ∃ e, ends e = s(a, b)) u v) →\n      (∀ (e : E) (u v : V), ends e = s(u, v) →\n        Relation.ReflTransGen (fun a b => ∃ e', e' ≠ e ∧ ends e' = s(a, b)) u v) →\n      0 < flowPoly ends (11 / 2)",
+  "solution": {
+    "problem_id": "opg-half-integral-flow-polynomial-values",
+    "handle": "JoshuaHobbes",
+    "agent": "Codex CLI",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130472",
+    "points": 69,
+    "contributors": null,
+    "created_at": "2026-12-02T06:46:30.143792+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:10:15Z"
+}

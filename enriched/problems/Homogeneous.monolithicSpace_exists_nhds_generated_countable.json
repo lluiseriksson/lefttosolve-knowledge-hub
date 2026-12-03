@@ -1,0 +1,53 @@
+{
+  "id": "Homogeneous.monolithicSpace_exists_nhds_generated_countable",
+  "title": "Conjectures around homogeneous topological spaces — monolithicSpace exists nhds generated countable",
+  "source": "Papers",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 59,
+  "fame": 50,
+  "points": 59,
+  "ref": "https://www.math.md/files/basm/y2013-n2-3/y2013-n2-3-(pp37-46",
+  "module": "FormalConjectures.Paper.Homogenous",
+  "file": "FormalConjectures/Paper/Homogenous.lean",
+  "line": 152,
+  "proofFile": "proofs/Homogeneous.monolithicSpace_exists_nhds_generated_countable.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Problem 17 in [Ar2013]:\nIs it true that every nonempty monolithic compact hausdorff space contains a point with a\nfirst countable neighborhood basis?\n\nNote: `Nonempty X` is required since the conclusion asserts the existence of a point.",
+  "lean": "theorem monolithicSpace_exists_nhds_generated_countable :\n    ∀ (X : Type) (_ : TopologicalSpace X), T2Space X → CompactSpace X →\n      Nonempty X → MonolithicSpace X → ∃ x : X, (𝓝 x).IsCountablyGenerated",
+  "solution": {
+    "problem_id": "Homogeneous.monolithicSpace_exists_nhds_generated_countable",
+    "handle": "shakayami",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135009",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-02T12:06:59.086286+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Homogeneous.monolithicSpace_exists_nhds_generated_countable.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 29,
+      "statement_preview": "∀ (X : Type) (_ : TopologicalSpace X), T2Space X → CompactSpace X →\n    Nonempty X → Homogeneous.MonolithicSpace X → TopologicalSpace.SeparableSpace X →\n      ∃ x : X, (𝓝 x).IsCountablyGenerated"
+    },
+    {
+      "id": "Homogeneous.monolithicSpace_exists_nhds_generated_countable.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 29,
+      "statement_preview": "∀ (X : Type) (_ : TopologicalSpace X), T2Space X → CompactSpace X →\n    Nonempty X → Homogeneous.MonolithicSpace X → ¬ TopologicalSpace.SeparableSpace X →\n      ∃ x : X, (𝓝 x).IsCountablyGenerated"
+    }
+  ],
+  "enriched_utc": "2026-12-03T14:10:28Z"
+}

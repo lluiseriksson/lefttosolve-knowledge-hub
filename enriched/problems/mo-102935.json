@@ -1,0 +1,37 @@
+{
+  "id": "mo-102935",
+  "title": "A Weak Form of Borsuk's Conjecture",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/102935",
+  "module": "OMAStatements.S_mo_102935",
+  "file": "statements/mo-102935.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-102935.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Problem: Let P be a d-dimensional polytope with n facets. Is it always true that P can be covered by n sets of smaller diameter?\n\nBackground and motivation\n\nThe Borsuk conjecture (disproved in 1993) asserted that every set of diameter 1 in $R^d$ can be covered by $d+1$ sets of smaller diameter. Since every $d$-polyope has at least $d+1$ facets our proposal is indeed a weaker statement. \n\nMy motivation for this question comes from the paper Semidefinite Extended Formulations: Exponential Separation and Strong Lower Bounds by Samuel Fiorini, Serge Massar, Sebastian Pokutta, Hans Raj Tiwary and Ronald de Wolf. The paper solves an old conjecture of Yannakakis about projections of polytopes and shows, in particular, that the $n$-dimensional cut polytope cannot be described as a projection of a polytope with only a polynomial number (in $n$) of facets.\n\nAnother proof of this result of Fioroni et als. (regarding cuts polytopes) will follow from an affirmative answer of a slight strengthening of the proposed problem:\n\nProblem: If $P$ is a $d$-polytope of diameter 1 with $n$ facets then $P$ can be covered by $n$ sets of diameter $1-\\epsilon$ wher $\\epsilon$ may depend on $n$ (but not on …",
+  "lean": "theorem main :\n    ∀ d : ℕ, 0 < d → ∀ vertices : Finset (Space d),\n      let P := convexHull ℝ (vertices : Set (Space d))\n      affineSpan ℝ P = ⊤ →\n        ∃ cover : Fin (facets P).ncard → Set (Space d),\n          P ⊆ ⋃ i, cover i ∧ ∀ i, Metric.ediam (cover i) < Metric.ediam P",
+  "solution": {
+    "problem_id": "mo-102935",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172986#proofs/mo-102935.lean",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-02T08:57:06.75357+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:10:30Z"
+}

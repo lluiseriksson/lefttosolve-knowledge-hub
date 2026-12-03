@@ -1,0 +1,36 @@
+{
+  "id": "mo-142344",
+  "title": "Cospectrality and dimension of graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/142344",
+  "module": "OMAStatements.S_mo_142344",
+  "file": "statements/mo-142344.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-142344.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Firstly, I apologize if the question is long. I appreciate any helpful answers and ideas.\n\nIn the following all graphs are simple and connected.\n\nLet $G$ be graph with vertex set $V=\\left\\{v_1,v_2,\\ldots,v_n\\right\\}$ and $W=\\left\\{w_1,w_2,\\ldots,w_k\\right\\}$ be a ordered subset of $V$. For a vertex $v\\in V$, define $r(v,W)=(d(v,w_1),d(v,w_2),\\ldots,d(v,w_k))$, where $d(x,y)$ represents the distance between the vertex $x$ and $y$. The set $W$ is a resolving set for $G$ if for every two vertices $v_i,v_j\\in V$, we have $r(v_i,W)\\neq r(v_j,W).$\n\nA resolving set containing a minimum number of vertices is called a basis for $G$ and the number of vertices in a basis is its dimension, $dim(G).$ A graph $G$ is $D$-dimensional , if and only if $dim(G)=D.$\n\nWe say two graphs $G_1$ and $G_2$ are cospectral with respect to adjacency (laplacian) matrix if the spectrum of these two matrices be identical, and we write it by $spec(G_1)=spec(G_2).$\n\nAfter long definitions, my questions are:\n\n$1)$ What are the smallest (with respect to the number of vertices) cospectral graphs that have same dimension?\n\n$2)$ What are the smallest (with respect to the number of vertices) cospectral graphs that have …",
+  "lean": "theorem main : ∀ k : ℕ,\n    ∃ (G H : SimpleGraph (Option (Fin (k+1) × Fin 8)))\n      (dg : DecidableRel G.Adj) (dh : DecidableRel H.Adj),\n        G.Connected ∧ H.Connected ∧\n        (letI := dg; (G.adjMatrix ℚ).charpoly) =\n          (letI := dh; (H.adjMatrix ℚ).charpoly) ∧\n        (∀ S, Resolves G S → 4*(k+1) ≤ S.card) ∧\n        ∃ T, Resolves H T ∧ T.card = 3*(k+1)+1",
+  "solution": {
+    "problem_id": "mo-142344",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119833",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T21:15:21.945147+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:10:13Z"
+}

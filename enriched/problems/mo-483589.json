@@ -1,0 +1,37 @@
+{
+  "id": "mo-483589",
+  "title": "Does every finite group have a small projective representation (over some ring)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/483589",
+  "module": "OMAStatements.S_mo_483589",
+  "file": "statements/mo-483589.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483589.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question. Let $G$ be a finite group. Can we find some (commutative) ring $R$ and some positive integer $d=O(\\log\\lvert G\\rvert)$ such that $G$ can be found as a subgroup of $\\operatorname{PGL}_d(R)$?\n\nMotivation. There are a handful of results of the form \"every finite group is a subgroup of some group of 'X type'.\" For example, Cayley's theorem says that every finite group is a subgroup of some symmetric group $S_d$. This also implies that every finite group is a subgroup of $\\operatorname{GL}_d(\\mathbb F)$ for some $n$ and any field $\\mathbb F$; the study of such representations forms, well, representation theory.\n\nOne may hope for something stronger: namely, one may hope for decent quantitative control on $d$ in the above in terms of the order $N=\\lvert G\\rvert$. In Cayley's theorem, we have $d=N$, and this can't generally be improved (e.g. take $G=\\mathbb Z/N\\mathbb Z$). One encounters a similar issue for representation theory over a fixed base field. In characteristic zero, one example is the affine group $G:=\\operatorname{Aff}(\\mathbb F_q)$, which only has faithful irreducible representations in dimensions at least $p-1\\sim N^{1/2}$. However, $\\operatorname{Aff}(\\mathbb …",
+  "lean": "theorem main :\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (G : Type u) [Group G] [Finite G], 2 ≤ Nat.card G →\n        ∃ (R : Type u) (_ : CommRing R) (d : ℕ),\n          0 < d ∧ (d : ℝ) ≤ C * Real.log (Nat.card G : ℝ) ∧\n            ∃ ρ : G →* Matrix.ProjGenLinGroup (Fin d) R, Function.Injective ρ",
+  "solution": {
+    "problem_id": "mo-483589",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142774",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T13:14:58.500165+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:10:34Z"
+}

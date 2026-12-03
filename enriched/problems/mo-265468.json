@@ -1,0 +1,37 @@
+{
+  "id": "mo-265468",
+  "title": "Pointwise (Hadamard) matrix product and the rank",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/265468",
+  "module": "OMAStatements.S_mo_265468",
+  "file": "statements/mo-265468.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265468.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator{\\rk}{rk}$\n\nSuppose that $A$ is a square matrix of order $n$. If, for any polynomials $P$ and $Q$ with $\\deg P+\\deg Q\\le 2$, we have\n $$ P(A)\\circ Q(A^t) = P(1)Q(1)\\, I_n \\tag{$\\ast$} $$\n(pointwise / Hadamard / Schur product in the left-hand side), then the basic inequality $\\rk(B\\circ C)\\le\\rk(B)\\rk(C)$ readily gives $\\rk(A)\\ge\\sqrt{n}$.\n\nNotice that the present assumption \"($\\ast$) holds whenever $\\deg P+\\deg Q\\le 2$\" simply means that $A_{ii}=1$ and $A_{ij}A_{ji}=0$ for all $i,j\\in[1,n],\\ i\\ne j$.\n\n Assuming now that ($\\ast$) actually holds true for any polynomials $P$ and $Q$ with $\\deg P+\\deg Q\\le 3$, does it follow that $\\rk(A)\\ge n^{2/3}$?\n\nA down-to-earth form of this question is as follows:\n\n Suppose that $A$ is a square matrix of order $n$ with each element on the main diagonal equal to $1$. Given that for any $1\\le i,j\\le n$ with $i\\ne j$ and $A_{ij}\\ne 0$ we have $A_{ji}=0$ and also $(A^2)_{ji}=0$, does it follow that $\\rk(A)\\ge n^{2/3}$?\n\nIf $\\rk(A)\\ge n^{2/3}$ fails to hold, what is the smallest possible rank of $A$ under the stated condition?\n\nFor an upper bound, observe that if $A$ is a tensor power of the matrix\n $$ \\begin{pmatrix}\n 1 & 0 & 0 …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ), Admissible A → n ^ 2 ≤ A.rank ^ 3",
+  "solution": {
+    "problem_id": "mo-265468",
+    "handle": "masmt555",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134059",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T10:24:44.887203+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:10:13Z"
+}

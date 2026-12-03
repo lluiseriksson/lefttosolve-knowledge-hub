@@ -1,0 +1,36 @@
+{
+  "id": "mo-64821",
+  "title": "Expectation of Gowers norm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/64821",
+  "module": "OMAStatements.S_mo_64821",
+  "file": "statements/mo-64821.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-64821.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This was a problem that came up during a course on Analytic Combinatorics that I had taken this semester. Here's the problem:\n\nLet $\\mathbf{F}$ be the set of boolean functions, $f: \\mathbb{F}_2^n \\rightarrow \\mathbb{F}_2$, and let $U_k(f)$ denote the $k^{th}$ Gowers norm of $f$, which is defined as \n$U_k(f) = (\\mathbb{E}_{x,y_1,y_2 \\ldots y_k} (-1)^{\\Delta_{y_1,\\ldots,y_k} f(x)})^{\\frac{1}{2^k}}$\n\nHere $\\Delta$ is the discrete derivative : $\\Delta_{y} {f(x)} = f(x) + f(x+y)$.\nGive an estimate of the quantity $\\mathbb{E}_{f \\in \\mathbf{F}} U_k(f)$, for $1 \\le k \\le 3$.\n\nIntuitively, to me, it seems that this quantity should be vanishingly small (not lower-bounded by a constant which is independent of $n$) since the above expression is the Gowers norm of a random function, which cannot have a good correlation with low-degree polynomials.\nIs my line of thought correct, and can someone give a quantitative estimate of the above expression for $k = 1,2,3$?.",
+  "lean": "theorem main :\n    ∀ k : ℕ, 1 ≤ k → k ≤ 3 →\n      Filter.Tendsto (fun n : ℕ => expectedGowers n k) Filter.atTop (nhds 0)",
+  "solution": {
+    "problem_id": "mo-64821",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142669",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T12:54:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:10:35Z"
+}

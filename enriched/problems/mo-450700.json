@@ -1,0 +1,36 @@
+{
+  "id": "mo-450700",
+  "title": "An open problem of Hardy and Littlewood on $p$-integral means",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/450700/an-open-problem-of-hardy-and-littlewood-on-p-integral-means",
+  "module": "OMAStatements.S_mo_450700",
+  "file": "statements/mo-450700.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450700.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    ∀ p : ℝ, 0 < p → p ≤ 1 →\n      ∃ f : ℂ → ℂ, DifferentiableOn ℂ f (Metric.ball 0 1) ∧ (f 0).im = 0 ∧\n        BddAbove (Set.range fun r : Set.Ico (0 : ℝ) 1 => meanPow p r (fun z => (f z).re)) ∧\n        ¬ ((fun r : ℝ => meanPow p r (fun z => (f z).im)) =o[nhdsWithin 1 (Set.Iio 1)]\n            (fun r : ℝ => Real.log (1 / (1 - r))))",
+  "solution": {
+    "problem_id": "mo-450700",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142763",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T13:14:58.444652+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:10:34Z"
+}

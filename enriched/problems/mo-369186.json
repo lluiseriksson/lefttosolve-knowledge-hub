@@ -1,0 +1,36 @@
+{
+  "id": "mo-369186",
+  "title": "Zeroes of the Euler series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/369186",
+  "module": "OMAStatements.S_mo_369186",
+  "file": "statements/mo-369186.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369186.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a prime $p$. Let $f$ be the Euler series defined by $f(z)=\\sum_{n\\ge0}n!z^n\\}$. It is defined and analytic over $\\mathcal D=\\{z\\in\\mathbb C_p\\mid v_p(z)>-\\frac1{p-1}\\}$. I try to check if this function admits zeroes on $\\mathcal D$. I tried to compute the Newton polygon of $f$ in order to apply Proposition 1 of Chapter 5 Section 2 of Bruhat lectures (here: http://www.math.tifr.res.in/~publ/ln/tifr27.pdf). But no luck. I did not manage.\n\nMy question: Does $f$ admit zeroes in $\\mathcal D$?",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime], ∃ z : PadicComplex p, ‖z‖ ^ (p - 1) < (p : ℝ) ∧\n      Filter.Tendsto (fun N : ℕ => ∑ n ∈ Finset.range N,\n          (n.factorial : PadicComplex p) * z ^ n) Filter.atTop (nhds 0)",
+  "solution": {
+    "problem_id": "mo-369186",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142746",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T12:54:28.684197+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:10:27Z"
+}

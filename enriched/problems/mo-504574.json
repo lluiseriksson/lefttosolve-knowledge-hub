@@ -1,0 +1,37 @@
+{
+  "id": "mo-504574",
+  "title": "Minimal number of variables needed to parametrize $\\operatorname{SL}_2(\\mathbb{Z})$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/504574",
+  "module": "OMAStatements.S_mo_504574",
+  "file": "statements/mo-504574.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504574.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently I am studying the paper\n\n• Leonid Vaserstein, Polynomial parametrization for the solutions of Diophantine equations and arithmetic groups, Annals of Mathematics 171 issue 2 (2010) pp. 979–1009, doi:10.4007/annals.2010.171.979,\n\nwhere Vaserstein obtained what I consider to be a phenomenal theorem demonstrating that $\\operatorname{SL}_2(\\mathbb{Z})$ admits a polynomial parametrization, with polynomials in 46 variables.\n\nHis argument seems to me a bit ad hoc, and I cannot very easily deduce from the argument (which to be fair is quite straightforward, at least locally) how close to the truth 46 variables really is. In a separate paper, Zannier showed that 4 variables are not enough.\n\nI have not been able to find any papers since (Vaserstein's paper was published in 2010 but it seems to have been well-circulated even before that) that has improved on this bound. Has this situation changed, just not published?",
+  "lean": "theorem main :\n    ∃ (k : ℕ) (f : Fin 2 → Fin 2 → MvPolynomial (Fin k) ℤ),\n      k < 46 ∧ Parametrizes k f",
+  "solution": {
+    "problem_id": "mo-504574",
+    "handle": "samuelkahessay",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119750",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T07:21:55.747256+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:10:31Z"
+}

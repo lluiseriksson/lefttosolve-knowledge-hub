@@ -1,0 +1,37 @@
+{
+  "id": "mo-261481",
+  "title": "Matrix with small elements and prescribed determinant",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/261481",
+  "module": "OMAStatements.S_mo_261481",
+  "file": "statements/mo-261481.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-261481.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be a large prime number. I want a $k\\times k$ matrix with determinant $p$ and bounded integer elements (say, from -100 to 100). For which minimal $k$ such a matrix does always exist? We can not hope for anything better than $k=O(\\log p/\\log\\log p)$, which corresponds to $p\\sim k^{Ck}$, and we may always achieve $k=O(\\log p)$ if I understood correctly the answers to this question (determinant of (0,1) $k\\times k$ matrices achieve all values between 0 and something exponential in $k$.)",
+  "lean": "theorem main : ∃ C : ℝ, 0 < C ∧ ∀ p : ℕ, p.Prime → 3 ≤ p →\n    ∃ k : ℕ, (k : ℝ) ≤ C * Real.log p / Real.log (Real.log p) ∧\n      ∃ M : Matrix (Fin k) (Fin k) ℤ, (∀ i j, |M i j| ≤ 100) ∧ M.det = p",
+  "solution": {
+    "problem_id": "mo-261481",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/109298",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-01T23:56:07.507048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:10:16Z"
+}

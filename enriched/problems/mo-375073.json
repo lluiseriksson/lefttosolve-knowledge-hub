@@ -1,0 +1,36 @@
+{
+  "id": "mo-375073",
+  "title": "Prove that the trace of $\\alpha$ is symmetric relative to the normal line of $\\alpha$ at $0$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/375073",
+  "module": "OMAStatements.S_mo_375073",
+  "file": "statements/mo-375073.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375073.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First, apologize for using $ \\alpha $ and $ a $ together, then\n\nLet $a \\in \\mathbb{R}^+$, and let $\\alpha : (-a, a) \\rightarrow \\mathbb{R}^2$ be a curve parameterized by arc length (p.b.a.l.) with $k_{\\alpha}(s) = k_{\\alpha}(-s)$ for each $s \\in (-a, a)$. Prove that the trace of $\\alpha$ is symmetric relative to the normal line of $\\alpha$ at $0$.\n\nWe have defined the curvature of $ \\alpha $ as $ k_{\\alpha}(s) = \\langle T '(s), N (s) \\rangle $, where $ T (s) = \\alpha' (s) $ and $N (s) = J T (s) $. Here $ J: \\mathbb {R}^2 \\rightarrow \\mathbb {R}^2 $ is the ninety degree counterclockwise rotation. We also have $ T'(s) = k_{\\alpha}(s)N(s) $ and $ N'(s) = -k_{\\alpha} (s) T(s) $, which are the Frenet equations of the curve $ \\alpha $.\n\nI have the following suggestion, but I don't know how to use this in the proof of this statement. I have not really been able to understand how to get to the result using the two mentioned exercises and the fundamental theorem. How can I do this?\n\nHint: Let $\\phi : \\mathbb{R}^2 \\rightarrow \\mathbb{R}^2$ be the plane symmetry whose axis is the normal line of $\\alpha$ at $\\alpha(0)$. Define another curve $\\beta : (-a,a) \\rightarrow \\mathbb{R}^2$ by …",
+  "lean": "theorem main :\n    ∀ (a : ℝ), 0 < a → ∀ α : ℝ → ℂ,\n      (∀ s ∈ Set.Ioo (-a) a, DifferentiableAt ℝ α s ∧ DifferentiableAt ℝ (deriv α) s) →\n      (∀ s ∈ Set.Ioo (-a) a, ‖deriv α s‖ = 1) →\n      (∀ s ∈ Set.Ioo (-a) a, signedCurvature α s = signedCurvature α (-s)) →\n      normalReflection α '' (α '' Set.Ioo (-a) a) = α '' Set.Ioo (-a) a",
+  "solution": {
+    "problem_id": "mo-375073",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142762",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T13:15:05.691317+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:10:25Z"
+}

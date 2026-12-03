@@ -1,0 +1,36 @@
+{
+  "id": "mo-196390",
+  "title": "P-depletion of Siegel modular forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/196390",
+  "module": "OMAStatements.S_mo_196390",
+  "file": "statements/mo-196390.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-196390.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a cuspidal Siegel modular form of genus 2 (of parallel weight $(k, k)$, and level some congruence subgroup $\\Gamma \\subseteq Sp_4(\\mathbf{Z})$ of level $N$).\n\nThen $F$ has a series expansion\n$$ F(Z) = \\sum_{T} a_T(F) \\exp(2 \\pi i \\operatorname{tr}(T Z) ) $$\n\nindexed by matrices $T$ of the form $\\begin{pmatrix} a & b/2 \\\\ b/2 & c \\end{pmatrix}$ with $a,b,c \\in \\mathbf{Z}$ and $\\det(T) > 0$.\n\nLet $p$ be a prime not dividing $N$ and let \n$$ F^{[p]}(Z) = \\sum_{\\substack{T \\\\ p \\nmid \\det(T)}} a_T(F) \\exp(2 \\pi i \\operatorname{tr}(T Z) ). $$\n\nIs $F^{[p]}$ also a Siegel modular form? What is its level?",
+  "lean": "theorem main :\n    ∀ (N : ℕ) (hN : 0 < N) (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) (hpN : ¬ p ∣ N) (k : ℤ) (Γ : Set Sp4Z) (hΓ : ∀ γ : Sp4Z, InPrincipal N γ → γ ∈ Γ) (F : Matrix (Fin 2) (Fin 2) ℂ → ℂ) (hF_hol : DifferentiableOn ℂ (fun x => F (symm x)) {x | symm x ∈ SiegelH2}) (hF_mod : ∀ γ ∈ Γ, ∀ Z ∈ SiegelH2, F (act γ Z) = jfac γ Z ^ k * F Z) (a : Idx → ℂ) (hF_exp : ∀ Z ∈ SiegelH2, HasSum (fun t : Idx => a t * fourierTerm t.1 Z) (F Z)),\n     \n    DifferentiableOn ℂ (fun x => depletion p a (symm x)) {x | symm x ∈ SiegelH2} ∧\n    ∀ γ : Sp4Z, InPrincipal (N * p ^ 2) γ → ∀ Z ∈ SiegelH2,\n      depletion p a (act γ Z) = jfac γ Z ^ k * depletion p a Z",
+  "solution": {
+    "problem_id": "mo-196390",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126059",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T02:59:56.136787+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:10:22Z"
+}

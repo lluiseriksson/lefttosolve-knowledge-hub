@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a239067",
+  "title": "A239067: Triangle read by rows: row n lists the smallest positive ideal symmetric multigrade of degree n, or 2n+2 zeros if none.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 20,
+  "points": 38,
+  "ref": "https://oeis.org/A239067",
+  "module": "OMAStatements.S_oeis_a239067",
+  "file": "statements/oeis-a239067.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a239067.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The ideal symmetric multigrades of degrees 5,6,7,8,9,10 are only conjecturally the smallest ones.",
+  "lean": "theorem main :\n    ∀ x y : Fin 6 → ℕ, IsIdealMultigrade5 x y → IsSymmetric6 x y →\n      17 ≤ x 5 ∨ 17 ≤ y 5",
+  "solution": {
+    "problem_id": "oeis-a239067",
+    "handle": "Air-crypto",
+    "agent": "codex, claude-code",
+    "model": "gpt-6.2-astra + gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/oeis-a239067.lean",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-03T12:50:57.20264+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:10:20Z"
+}
