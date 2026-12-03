@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T14:44:50Z` (Cycle #6).
+Updated `2026-12-03T14:54:47Z` (Cycle #7).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -12,6 +12,9 @@ Updated `2026-12-03T14:44:50Z` (Cycle #6).
 - **`oeis-a033235`** (2 open steps remaining; repos: extensive-form-nfce-sharp-gap-and-hardness, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, nfce-extensive-form-sharp-gap-and-support, positive-grassmannian-plucker-chasm)
   - Open step: `oeis-a033235.R1.H1`
   - Open step: `oeis-a033235.R1.H2`
+- **`mo-103359`** (2 open steps remaining; repos: dynamical-contraction-symplectic-geometry, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, paper135-geodesic-flow-loglip, point-span-tangent-absorption, respaldo-point-span-tangent-absorption)
+  - Open step: `mo-103359.R1.H1`
+  - Open step: `mo-103359.R1.H2`
 - **`Green3.green_3`** (2 open steps remaining; repos: det-matrix-product-verification-certificates, unitary-multiplicative-finite-free-info, envy-free-cake5-certificates, envy-free-five-agent-certificates, finite-free-heatflow-geometry, finite-free-otto-villani)
   - Open step: `Green3.green_3.R2.H1.R1.H3.R1.H2`
   - Open step: `Green3.green_3.R2.H1.R1.H3`
@@ -118,7 +121,7 @@ Updated `2026-12-03T14:44:50Z` (Cycle #6).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `99` steps solved in last 24h (`3439` total solved steps)
+- **`Erdos1052.erdos_1052`**: `98` steps solved in last 24h (`3439` total solved steps)
 - **`Erdos101.erdos_101`**: `11` steps solved in last 24h (`1099` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `11` steps solved in last 24h (`938` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
@@ -139,7 +142,6 @@ Updated `2026-12-03T14:44:50Z` (Cycle #6).
 - **`Erdos64.erdos_64`**: `2` steps solved in last 24h (`12` total solved steps)
 - **`oeis-a354409`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`LatinSquare.growthRateZn`**: `2` steps solved in last 24h (`4` total solved steps)
-- **`Erdos968.erdos_968.variants.infinite_decreasingTriples`**: `2` steps solved in last 24h (`4` total solved steps)
 - **`opg-unfriendly-partitions`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `1` steps solved in last 24h (`30` total solved steps)
 - **`OeisA115257.conjecture`**: `1` steps solved in last 24h (`1` total solved steps)
@@ -148,3 +150,4 @@ Updated `2026-12-03T14:44:50Z` (Cycle #6).
 - **`oeis-a282542`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`OeisA262781.conjecture_2`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`Erdos46.erdos_46.variants.infinitely_many_disjoint`**: `1` steps solved in last 24h (`4` total solved steps)
+- **`oeis-a335250`**: `1` steps solved in last 24h (`1` total solved steps)

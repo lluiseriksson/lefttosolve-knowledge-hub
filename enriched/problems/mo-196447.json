@@ -1,0 +1,36 @@
+{
+  "id": "mo-196447",
+  "title": "Local section of Lie Groupoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/196447",
+  "module": "OMAStatements.S_mo_196447",
+  "file": "statements/mo-196447.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-196447.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have the pair groupoid $G:\\mathbb{R}^2\\rightrightarrows \\mathbb{R}$ which is a Lie groupoid with source $s$ and target $t$ maps given by the first and second projection, respectively. Recall that a local bisection $\\sigma=(s,U)$ of $G$ is a section $\\gamma: U\\subset \\mathbb{R}\\to \\mathbb{R}^2$ of $\\pi_1$ such that $\\pi_2\\circ \\gamma: U\\to U$ is a diffeomorphism and $U$ is an open subset of $\\mathbb{R}$. Define the following relation in the set of local sections of $G$.\n$(\\gamma,\\delta)\\in R$ if and only if there is a $y\\in dom(\\delta)$ such that $\\gamma(y)=\\delta(y)$. Clearly $R$ is not transitive. So, consider its transitive closure $R^+$. My question is:\n\nIs $\\bigcup_{(\\gamma,\\delta)\\in R^+} \\gamma(dom(\\delta))$ an open set of $\\Omega(\\mathbb{R}^2)$ (the usual topology of $\\mathbb{R}^2$)?\nMy good feeling says yes, but don't find a good proof to explain this yet. Helps are appreciated.",
+  "lean": "theorem main : IsOpen {p : ℝ × ℝ | ∃ g d : Bisection,\n    Relation.TransGen Meets g d ∧\n    p ∈ (fun x : ℝ => (x, g.1 x)) '' (d.1.source ∩ g.1.source)}",
+  "solution": {
+    "problem_id": "mo-196447",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130734",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T07:34:31.090514+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:54:39Z"
+}

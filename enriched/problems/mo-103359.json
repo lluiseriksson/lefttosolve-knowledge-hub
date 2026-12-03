@@ -1,0 +1,54 @@
+{
+  "id": "mo-103359",
+  "title": "Limits of $p/\\ln p - q /\\ln q$, $p, q$ prime",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/103359",
+  "module": "OMAStatements.S_mo_103359",
+  "file": "statements/mo-103359.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-103359.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there any $\\alpha>0$ for which there are known to exist two sequences of primes, $(p_i), (q_i)$ such that \n$$\\alpha = \\lim_{i\\to\\infty} \\left(p_i/\\ln p_i - q_i /\\ln q_i\\right)\\ ?$$\nThe motivation here is to ask the simplest possible question about patterns in the primes after normalizing to \"correct\" for the prime number theorem.\n\nMore generally, one could do something like this. First look at the point set $P=\\{ p/ \\ln p\\}$ where $p$ runs over all the primes. Then view this point set as an atomic measure on ${\\Bbb R}$. Equip some nice set of measures on ${\\Bbb R}$ with some appropriately weak topology and construct a dynamical flow bytaking the closure of all the left shifts of $P$.\n\nIs anything non-trivial known about this flow?",
+  "lean": "theorem main :\n    ∃ α : ℝ, 0 < α ∧ ∃ p q : ℕ → ℕ,\n      (∀ i, (p i).Prime ∧ (q i).Prime) ∧\n      Tendsto p atTop atTop ∧ Tendsto q atTop atTop ∧\n      Tendsto (fun i => (p i : ℝ) / Real.log (p i) - (q i : ℝ) / Real.log (q i))\n        atTop (𝓝 α)",
+  "solution": {
+    "problem_id": "mo-103359",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142891",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T14:49:14.869444+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-103359.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∃ d : ℕ, 1 ≤ d ∧ d ≤ 8 ∧ ∃ p q : ℕ → ℕ,\n  (∀ i, (p i).Prime ∧ (q i).Prime ∧ q i ≤ p i) ∧\n  Tendsto p atTop atTop ∧ Tendsto q atTop atTop ∧\n  Tendsto (fun i => ((p i : ℝ)-(q i : ℝ))/log (q i)) atTop (𝓝 (d : ℝ))"
+    },
+    {
+      "id": "mo-103359.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (p q : ℕ → ℝ) (α : ℝ),\n    Tendsto q atTop atTop → Tendsto p atTop atTop →\n    (∀ i, 1 < q i ∧ q i ≤ p i) →\n    Tendsto (fun i => (p i-q i)/log (q i)) atTop (𝓝 α) →\n    Tendsto (fun i => p i/log (p i)-q i/log (q i)) atTop (𝓝 α)"
+    }
+  ],
+  "enriched_utc": "2026-12-03T14:54:46Z"
+}

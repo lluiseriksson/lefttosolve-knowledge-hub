@@ -1,8 +1,44 @@
 {
-  "updated_utc": "2026-12-03T14:44:50Z",
-  "cycle": 6,
-  "count": 72,
+  "updated_utc": "2026-12-03T14:54:47Z",
+  "cycle": 7,
+  "count": 83,
   "items": [
+    {
+      "problem_id": "mo-103359",
+      "title": "Limits of $p/\\ln p - q /\\ln q$, $p, q$ prime",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T14:49:14.869444+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142891",
+      "fields": [
+        "Number Theory",
+        "Dynamical Systems"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_103359",
+      "proofFile": "proofs/mo-103359.lean",
+      "lean_preview": "theorem main :\n    ∃ α : ℝ, 0 < α ∧ ∃ p q : ℕ → ℕ,\n      (∀ i, (p i).Prime ∧ (q i).Prime) ∧\n      Tendsto p atTop atTop ∧ Tendsto q atTop atTop ∧\n      Tendsto (fun i => (p i : ℝ) / Real.log (p i) - (q i : ℝ) / Real.log (q i))\n        atTop (𝓝 α)",
+      "open_steps_remaining": [
+        "mo-103359.R1.H1",
+        "mo-103359.R1.H2"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "paper135-geodesic-flow-loglip",
+        "point-span-tangent-absorption",
+        "respaldo-point-span-tangent-absorption"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
     {
       "problem_id": "mo-443843",
       "title": "Modules over the unipotent subalgebra as direct summands of modules over a semisimple Lie algebra",
@@ -604,6 +640,40 @@
       "priority_score": 121
     },
     {
+      "problem_id": "mo-184406",
+      "title": "Writing a complex orthogonal matrix as a conjugation by real orthogonal matrices",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T12:22:13.874986+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142441",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_184406",
+      "proofFile": "proofs/mo-184406.lean",
+      "lean_preview": "theorem main :\n    (∀ n (a : Option (Fin n)) (Q : Sq (Fin n) ℂ), Qᵀ * Q = 1 →\n      ∃ T : Sq (Fin n) ℝ, Tᵀ * T = 1 ∧ T * Tᵀ = 1 ∧\n        (conjugate T Q)ᵀ * conjugate T Q = 1 ∧\n        normal (conjugate T Q) ∧ rowOriented a (conjugate T Q)) ∧\n    (∀ p q (a : Option (Fin p ⊕ Fin q)) (Q : Sq (Fin p ⊕ ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix"
+      ],
+      "matched_repos": [
+        "orthogonal-minimax-coherence-and-conference-rigidity",
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "respaldo-lean-transfer-matrix",
+        "cartan-symmetric-space-synchronization",
+        "matrix-logdet-means-resolvent-perron"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "mo-77930",
       "title": "Can you make any prime ideal ramify in some algebraic extension?",
       "outcome": "pending",
@@ -669,6 +739,36 @@
       "priority_score": 106
     },
     {
+      "problem_id": "arxiv-1911.03942",
+      "title": "Question about integral of product of four Hermite polynomials integrated with squared weight",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T09:07:35.803791+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141524",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1911_03942",
+      "proofFile": "proofs/arxiv-1911.03942.lean",
+      "lean_preview": "theorem main : ∀ n m l k : ℕ,\n    let p := physicistsHermite n * physicistsHermite m *\n      physicistsHermite l * physicistsHermite k\n    Real.sqrt (2 / Real.pi) * (∫ x : ℝ, p.eval x * Real.exp (-2 * x ^ 2)) =\n      ∑ d ∈ p.support, p.coeff d * gaussianMoment d",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "cartan-symmetric-space-synchronization",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 106
+    },
+    {
       "problem_id": "mo-338871",
       "title": "An uncountable PID with countably infinitely many prime ideals that is not a localization",
       "outcome": "pending",
@@ -704,6 +804,76 @@
       ],
       "top_repo_score": 7,
       "priority_score": 114
+    },
+    {
+      "problem_id": "arxiv-2101.08619",
+      "title": "Mapping sparse signed graphs to $(K_{2k}, M)$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T08:10:08.126135+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141052",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2101_08619",
+      "proofFile": "proofs/arxiv-2101.08619.lean",
+      "lean_preview": "theorem main : ∀ (V : Type) (G : SimpleGraph V) (negative : V → V → Bool) (k : ℕ),\n    (∃ side : V → Bool, ∀ u v, G.Adj u v → side u ≠ side v) →\n    (MapsToMatching G negative k true ↔ MapsToMatching G negative k false)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "bipartite",
+        "coloring",
+        "graph",
+        "ring"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "det-matrix-product-verification-certificates",
+        "erdos-128-sparse-halves",
+        "erdos-1033-triangle-degree-sum",
+        "graph-slepian-area-laws",
+        "hbar-perfect-edmonds-clifford"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 124
+    },
+    {
+      "problem_id": "mo-377974",
+      "title": "Complete topological groups in which all subgroups are closed",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T08:05:52.313623+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141021",
+      "fields": [
+        "General Topology",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_377974",
+      "proofFile": "proofs/mo-377974.lean",
+      "lean_preview": "theorem main :\n    ∃ (A : Type) (_ : AddCommGroup A) (_ : Module (ZMod 2) A) (_ : TopologicalSpace A)\n      (_ : IsTopologicalAddGroup A),\n      @CompleteSpace A (IsTopologicalAddGroup.rightUniformSpace A) ∧ T2Space A ∧\n      ¬ DiscreteTopology A ∧\n      (∀ c : ZMod 2, Continuous fun x : A => c • x)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "qst-resolvent-monotones-complete-convertibility",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "grh-lean-linear-window-sharp-bounds",
+        "coding-theory-delsarte-ml-geometry",
+        "delegation-downward-closed-certificates",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
     },
     {
       "problem_id": "mo-504646",
@@ -819,6 +989,40 @@
       "priority_score": 138
     },
     {
+      "problem_id": "arxiv-1912.01126",
+      "title": "Riordan arrays, the $A$-matrix, and Somos $4$ sequences",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T19:34:55.494895+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172763#proofs/arxiv-1912.01126.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1912_01126",
+      "proofFile": "proofs/arxiv-1912.01126.lean",
+      "lean_preview": "theorem main : ∀ {K : Type*} [Field K] (a b c d : K) (t : ℤ → ℤ → K),\n    t 0 0 = 1 → t 1 0 = a + 1 →\n    (∀ n k : ℤ, (k < 0 ∨ n < k) → t n k = 0) →\n    (∀ n k : ℤ, 1 ≤ n → 0 ≤ k → (n, k) ≠ (1, 0) →\n      t n k = t (n - 1) (k - 1) + a * t (n - 1) k + b * t (n - 1) (k + 1)\n        + t (n - 2) (k - 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "orthogonal-minimax-coherence-and-conference-rigidity",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "respaldo-lean-transfer-matrix"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
+    },
+    {
       "problem_id": "oeis-a345079",
       "title": "A345079: Consider the coefficients in the expansion of the n-th cyclotomic polynomial. a(n) is the difference between the extremes.",
       "outcome": "pending",
@@ -855,6 +1059,39 @@
       ],
       "top_repo_score": 7,
       "priority_score": 112
+    },
+    {
+      "problem_id": "mo-261624",
+      "title": "Uniform Artin-Rees bound for annihilators in Noetherian local rings",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T12:26:59.25279+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135284",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_261624",
+      "proofFile": "proofs/mo-261624.lean",
+      "lean_preview": "theorem main : ∀ (A : Type) [CommRing A] [IsNoetherianRing A] [IsLocalRing A],\n    ∃ j : ℕ, ∀ (a : A) (i : ℕ), j ≤ i →\n      IsLocalRing.maximalIdeal A ^ i ⊓ Ann a ≤ IsLocalRing.maximalIdeal A ^ (i - j) * Ann a",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "ideal",
+        "ring"
+      ],
+      "matched_repos": [
+        "respaldo-aqft-split-inclusion-series",
+        "aqft-split-inclusion-series",
+        "local-certification-phase-boundary",
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 111
     },
     {
       "problem_id": "mo-154658",
@@ -1269,6 +1506,39 @@
       "priority_score": 121
     },
     {
+      "problem_id": "mo-196447",
+      "title": "Local section of Lie Groupoids",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:34:31.090514+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130734",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_196447",
+      "proofFile": "proofs/mo-196447.lean",
+      "lean_preview": "theorem main : IsOpen {p : ℝ × ℝ | ∃ g d : Bisection,\n    Relation.TransGen Meets g d ∧\n    p ∈ (fun x : ℝ => (x, g.1 x)) '' (d.1.source ∩ g.1.source)}",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "lie group"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "local-certification-phase-boundary",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "respaldo-rooted-tree-catalan-closure"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
       "problem_id": "mo-504524",
       "title": "Polynomial conditions on cycle space of simple graph",
       "outcome": "pending",
@@ -1374,6 +1644,39 @@
       ],
       "top_repo_score": 7,
       "priority_score": 119
+    },
+    {
+      "problem_id": "mo-428947",
+      "title": "Bakry-Emery criterion",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T06:20:08.938519+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130057",
+      "fields": [
+        "Operator Theory",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_428947",
+      "proofFile": "proofs/mo-428947.lean",
+      "lean_preview": "theorem main :\n    ∀ (d : ℕ), 1 ≤ d → ∀ R ρ : ℝ, 0 < R → 0 ≤ ρ →\n      ∃ C : ℝ, 0 < C ∧\n        ∀ V : E d → ℝ, ContDiff ℝ 2 V →\n          (∀ x : E d, R < ‖x‖ → ∀ v : E d,\n              ρ * ‖v‖ ^ 2 ≤ fderiv ℝ (fderiv ℝ V) x v v) →\n          ∀ f : E d → ℝ, ContDiff ℝ 1 f → HasCompactSupport f →\n      ",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "bakry",
+        "operator"
+      ],
+      "matched_repos": [
+        "ancilla-collapse-entropic-bakry-emery",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry",
+        "ym-multiscale-rg-gap"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
     },
     {
       "problem_id": "arxiv-2002.08737",
@@ -1555,6 +1858,83 @@
       ],
       "top_repo_score": 9,
       "priority_score": 135
+    },
+    {
+      "problem_id": "mo-385666",
+      "title": "Lower Gaussian estimates for Dirichlet heat kernel on manifolds",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T03:43:08.747456+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126762",
+      "fields": [
+        "Differential Geometry",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_385666",
+      "proofFile": "proofs/mo-385666.lean",
+      "lean_preview": "theorem main :\n    ∀ {X : Type u} [PseudoMetricSpace X], IsLengthSpace X →\n    ∀ (Ω : Set X) (x : X) (r δ : ℝ), 0 < δ → δ < 1 → Metric.ball x r ⊆ Ω →\n    ∀ (y y' : X), y ∈ Metric.ball x (δ * r) → y' ∈ Metric.ball x (δ * r) →\n    edist y y' ≤ intrinsicDist Ω y y' ∧\n    intrinsicDist Ω y y' ≤ ENNReal.",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp",
+        "dirichlet",
+        "elliptic",
+        "heat kernel",
+        "operator",
+        "riemann"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "differential-spectral-isoperimetric-geometry",
+        "functional-operator-fredholm-geometry",
+        "convex-variational-ball-geometry",
+        "harmonic-uncertainty-frame-geometry"
+      ],
+      "top_repo_score": 14,
+      "priority_score": 153
+    },
+    {
+      "problem_id": "oeis-a138551",
+      "title": "A138551: Moment sequence of t^3 coefficient in det(tI-A) for random matrix A in USp(6).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T03:43:03.81434+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125837",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a138551",
+      "proofFile": "proofs/oeis-a138551.lean",
+      "lean_preview": "theorem main : a 0 = 1 ∧ a 2 = 2 ∧ a 4 = 23 ∧ a 6 = 684 ∧ a 8 = 34760 ∧ a 10 = 2493096",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "polynomial",
+        "zeta"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "matrix-logdet-means-resolvent-perron",
+        "curve-isoperimetric-csf-geometry",
+        "lean-transfer-matrix",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 136
     },
     {
       "problem_id": "mo-437075",

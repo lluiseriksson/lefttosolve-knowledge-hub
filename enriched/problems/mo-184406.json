@@ -1,0 +1,36 @@
+{
+  "id": "mo-184406",
+  "title": "Writing a complex orthogonal matrix as a conjugation by real orthogonal matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/184406",
+  "module": "OMAStatements.S_mo_184406",
+  "file": "statements/mo-184406.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-184406.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Q\\in O(n,\\mathbb C)$ be a complex orthogonal matrix. I would like to know if $Q$ can always be written as $Q = T^{-1}ST$, where $T\\in O(n,\\mathbb R)\\subset O(n,\\mathbb C)$ and $S$ belongs to some particular class of matrices, which is considerably smaller than the space $O(n,\\mathbb C)$. (So a bit similar to, for example, the fact that any symmetric matrix $Q$ can be written as $T^{-1}ST$, where $T\\in O(n,\\mathbb R)$ and $S$ is a diagonal matrix.)\n\nMore generally, I would be helped to know the answer to the same question for the case that $T$ belongs to the indefinite orthogonal group $O(p,q,\\mathbb R)\\subset O(p+q,\\mathbb C)$. \n\nThanks for any help or references.",
+  "lean": "theorem main :\n    (∀ n (a : Option (Fin n)) (Q : Sq (Fin n) ℂ), Qᵀ * Q = 1 →\n      ∃ T : Sq (Fin n) ℝ, Tᵀ * T = 1 ∧ T * Tᵀ = 1 ∧\n        (conjugate T Q)ᵀ * conjugate T Q = 1 ∧\n        normal (conjugate T Q) ∧ rowOriented a (conjugate T Q)) ∧\n    (∀ p q (a : Option (Fin p ⊕ Fin q)) (Q : Sq (Fin p ⊕ Fin q) ℂ), Qᵀ * Q = 1 →\n      ∃ T : Sq (Fin p ⊕ Fin q) ℝ, Tᵀ * T = 1 ∧ T * Tᵀ = 1 ∧\n        Tᵀ * signature p q * T = signature p q ∧\n        (conjugate T Q)ᵀ * conjugate T Q = 1 ∧\n        normalBlocks (conjugate T Q) ∧ rowOriented a (conjugate T Q)) ∧\n    (∀ r : ℕ, ∃ Q : Sq (Fin 3 ⊕ Fin r) ℂ, Qᵀ * Q = 1 ∧ ¬ normal Q)",
+  "solution": {
+    "problem_id": "mo-184406",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142441",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T12:22:13.874986+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:54:41Z"
+}

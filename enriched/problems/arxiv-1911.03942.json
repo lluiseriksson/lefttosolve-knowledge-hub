@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1911.03942",
+  "title": "Question about integral of product of four Hermite polynomials integrated with squared weight",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1911.03942",
+  "module": "OMAStatements.S_arxiv_1911_03942",
+  "file": "statements/arxiv-1911.03942.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1911.03942.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We pose a question whether that integral admit an explicit formula or not.\n\nWe found that the integral of four Hermite polynomials integrated with squared weight over the real line generates symmetric polynomials with a beautiful recursive property. We pose a question whether that integral admit an explicit formula or not. The question has a certain interpretation in terms of Hermitian matrices.",
+  "lean": "theorem main : ∀ n m l k : ℕ,\n    let p := physicistsHermite n * physicistsHermite m *\n      physicistsHermite l * physicistsHermite k\n    Real.sqrt (2 / Real.pi) * (∫ x : ℝ, p.eval x * Real.exp (-2 * x ^ 2)) =\n      ∑ d ∈ p.support, p.coeff d * gaussianMoment d",
+  "solution": {
+    "problem_id": "arxiv-1911.03942",
+    "handle": "tomo3141592653",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141524",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-03T09:07:35.803791+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:54:42Z"
+}

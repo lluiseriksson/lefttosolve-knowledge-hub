@@ -1,0 +1,37 @@
+{
+  "id": "mo-377974",
+  "title": "Complete topological groups in which all subgroups are closed",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/377974",
+  "module": "OMAStatements.S_mo_377974",
+  "file": "statements/mo-377974.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377974.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My previous question has been answered by YCor; so I am asking a new one with a reasonable additional assumption. See the previous question for the background and motivation.\n\nGeneral question: does there exist a complete, nondiscrete topological group $G$ such that all subgroups of $G$ are closed? Or, does there exist a complete, nondiscrete topological vector space $V$ such that all vector subspaces of $V$ are closed?\n\nMore specific question: does there exist a complete, nondiscrete topological abelian group $A$ with linear topology such that all subgroups of $A$ are closed? Or, does there exist a complete, nondiscrete topological vector space $V$ with linear topology such that all vector subspaces of $V$ are closed?\n\nLet me collect here the less obvious definitions appearing in the questions above. A topological abelian group $A$ is said to have linear topology if the open subgroups form a base of neighborhoods of zero in $A$. A topological vector space $V$ is said to have linear topology if open vector subspaces form a base of neighborhoods of zero in $V$. The notion of a topological vector space with linear topology presumes that the topology on the ground field $k$ is …",
+  "lean": "theorem main :\n    ∃ (A : Type) (_ : AddCommGroup A) (_ : Module (ZMod 2) A) (_ : TopologicalSpace A)\n      (_ : IsTopologicalAddGroup A),\n      @CompleteSpace A (IsTopologicalAddGroup.rightUniformSpace A) ∧ T2Space A ∧\n      ¬ DiscreteTopology A ∧\n      (∀ c : ZMod 2, Continuous fun x : A => c • x) ∧\n      (∀ s ∈ 𝓝 (0 : A), ∃ H : AddSubgroup A, IsOpen (H : Set A) ∧ (H : Set A) ⊆ s) ∧\n      (∀ H : AddSubgroup A, IsClosed (H : Set A)) ∧\n      (∀ s ∈ 𝓝 (0 : A), ∃ W : Submodule (ZMod 2) A, IsOpen (W : Set A) ∧ (W : Set A) ⊆ s) ∧\n      (∀ W : Submodule (ZMod 2) A, IsClosed (W : Set A))",
+  "solution": {
+    "problem_id": "mo-377974",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141021",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T08:05:52.313623+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:54:43Z"
+}

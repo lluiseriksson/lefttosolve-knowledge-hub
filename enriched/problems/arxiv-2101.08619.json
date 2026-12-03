@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2101.08619",
+  "title": "Mapping sparse signed graphs to $(K_{2k}, M)$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2101.08619",
+  "module": "OMAStatements.S_arxiv_2101_08619",
+  "file": "statements/arxiv-2101.08619.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2101.08619.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We discuss applications of our work to signed planar graphs and, among others, we propose questions similar to Steinberg's conjecture for the class of signed bipartite planar graphs.\n\nA homomorphism of a signed graph $(G, σ)$ to $(H, π)$ is a mapping of vertices and edges of $G$ to (respectively) vertices and edges of $H$ such that adjacencies, incidences and the product of signs of closed walks are preserved. Motivated by reformulations of the $k$-coloring problem in this language, and specially in connection with results on $3$-coloring of planar graphs, such as Grötzsch's theorem, in this work we consider bounds on maximum average degree which are sufficient for mapping to the signed graph $(K_{2k}, σ_m)$ ($k\\geq 3$) where $σ_m$ assigns to edges of a perfect matching the negative sign. For $k=3$, we show that the maximum average degree strictly less than $\\frac{14}{5}$ is sufficient and that this bound is tight. For all values of $k\\geq 4$, we find the best maximum average degree bound to be 3. While the homomorphisms of signed graphs is relatively new subject, through the connection with the homomorphisms of $2$-edge-colored graphs, which are largely studied, some earlier bounds are already given. In particular, it is implied from Theorem 2.5 of \"Borodin, O. V., Kim, S.-J., Kostochka, A. V., and West, D. B., Homomorphisms …",
+  "lean": "theorem main : ∀ (V : Type) (G : SimpleGraph V) (negative : V → V → Bool) (k : ℕ),\n    (∃ side : V → Bool, ∀ u v, G.Adj u v → side u ≠ side v) →\n    (MapsToMatching G negative k true ↔ MapsToMatching G negative k false)",
+  "solution": {
+    "problem_id": "arxiv-2101.08619",
+    "handle": "tomo3141592653",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141052",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-03T08:10:08.126135+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:54:43Z"
+}

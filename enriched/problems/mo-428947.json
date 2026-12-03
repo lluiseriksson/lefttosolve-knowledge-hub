@@ -1,0 +1,37 @@
+{
+  "id": "mo-428947",
+  "title": "Bakry-Emery criterion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/428947",
+  "module": "OMAStatements.S_mo_428947",
+  "file": "statements/mo-428947.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-428947.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The most common use of the Bakry-Emery criterion is for the measure $\\mu(x)=e^{-u(x)} /Z$ where $u \\in \\mathcal{C}^2$. I would like to ask for an application to a smaller class.\nConsider $u(x)=|x|^2 + V(x){1}_{|x|\\geq R}$ where $V\\in \\mathcal{C}^2$ and $\\mathrm{Hess}(V)\\geq \\rho$ for every $|x|>R$.However, the Hessian of $u$ doesn't exist on $|x|=R$. Could I still claim an LSI on $\\mathbb{R}^d$ via Bakry-Emery?\nIf yes, could you provide a reference for Bakry-Emery with weaker than $\\mathcal{C}^2$ assumption?",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 1 ≤ d → ∀ R ρ : ℝ, 0 < R → 0 ≤ ρ →\n      ∃ C : ℝ, 0 < C ∧\n        ∀ V : E d → ℝ, ContDiff ℝ 2 V →\n          (∀ x : E d, R < ‖x‖ → ∀ v : E d,\n              ρ * ‖v‖ ^ 2 ≤ fderiv ℝ (fderiv ℝ V) x v v) →\n          ∀ f : E d → ℝ, ContDiff ℝ 1 f → HasCompactSupport f →\n            (∫ x : E d, f x ^ 2 * Real.log (f x ^ 2) * dens R V x)\n              - (∫ x : E d, f x ^ 2 * dens R V x) *\n                  Real.log (∫ x : E d, f x ^ 2 * dens R V x)\n            ≤ 2 * C * ∫ x : E d, ‖fderiv ℝ f x‖ ^ 2 * dens R V x",
+  "solution": {
+    "problem_id": "mo-428947",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130057",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T06:20:08.938519+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:54:40Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a138551",
+  "title": "A138551: Moment sequence of t^3 coefficient in det(tI-A) for random matrix A in USp(6).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A138551",
+  "module": "OMAStatements.S_oeis_a138551",
+  "file": "statements/oeis-a138551.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a138551.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let Lp(T) be the L-polynomial (numerator of the zeta function) of a genus 3 curve C. Under a generalized Sato-Tate conjecture, for almost all C, a(n) is the n-th moment of the coefficient of t^3 in Lp(t/sqrt(p)), as p varies.",
+  "lean": "theorem main : a 0 = 1 ∧ a 2 = 2 ∧ a 4 = 23 ∧ a 6 = 684 ∧ a 8 = 34760 ∧ a 10 = 2493096",
+  "solution": {
+    "problem_id": "oeis-a138551",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125837",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-02T03:43:03.81434+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:54:41Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1912.01126",
+  "title": "Riordan arrays, the $A$-matrix, and Somos $4$ sequences",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1912.01126",
+  "module": "OMAStatements.S_arxiv_1912_01126",
+  "file": "statements/arxiv-1912.01126.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1912.01126.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture the form of a generic $A$-matrix which leads to Somos $4$ sequences.\n\nWe characterize certain Riordan arrays by their $A$-matrices and $ρ$ sequences. We conjecture the form of a generic $A$-matrix which leads to Somos $4$ sequences. We find an $A$-matrix that produces a Riordan quasi-involution, and we study the $A$-matrices and $ρ$ sequences of the moment matrices of certain perturbed orthogonal polynomials.",
+  "lean": "theorem main : ∀ {K : Type*} [Field K] (a b c d : K) (t : ℤ → ℤ → K),\n    t 0 0 = 1 → t 1 0 = a + 1 →\n    (∀ n k : ℤ, (k < 0 ∨ n < k) → t n k = 0) →\n    (∀ n k : ℤ, 1 ≤ n → 0 ≤ k → (n, k) ≠ (1, 0) →\n      t n k = t (n - 1) (k - 1) + a * t (n - 1) k + b * t (n - 1) (k + 1)\n        + t (n - 2) (k - 1) + c * t (n - 2) k + d * t (n - 2) (k + 1)) →\n    ∀ n k : ℕ, t n k = PowerSeries.coeff n (rG a b c d * rF a b c d ^ k)",
+  "solution": {
+    "problem_id": "arxiv-1912.01126",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172763#proofs/arxiv-1912.01126.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-02T19:34:55.494895+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:54:44Z"
+}

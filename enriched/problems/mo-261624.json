@@ -1,0 +1,36 @@
+{
+  "id": "mo-261624",
+  "title": "Uniform Artin-Rees bound for annihilators in Noetherian local rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/261624",
+  "module": "OMAStatements.S_mo_261624",
+  "file": "statements/mo-261624.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-261624.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(A,\\mathfrak{m})$ be a Noetherian local ring. If $I$ is an ideal of $A$, then by (a weak version of) the Artin-Rees lemma, there exists $j \\geq 0$ such that for all $i \\geq j$,\n$$\\mathfrak{m}^i \\cap I \\subseteq \\mathfrak{m}^{i-j} I.$$\n\nQuestion: Can we choose $j$ such that the above inclusion holds with $I = \\mathrm{Ann}_A(a)$ for all $a \\in A$?",
+  "lean": "theorem main : ∀ (A : Type) [CommRing A] [IsNoetherianRing A] [IsLocalRing A],\n    ∃ j : ℕ, ∀ (a : A) (i : ℕ), j ≤ i →\n      IsLocalRing.maximalIdeal A ^ i ⊓ Ann a ≤ IsLocalRing.maximalIdeal A ^ (i - j) * Ann a",
+  "solution": {
+    "problem_id": "mo-261624",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135284",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T12:26:59.25279+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:54:39Z"
+}
