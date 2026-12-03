@@ -1,0 +1,36 @@
+{
+  "id": "mo-171439",
+  "title": "Light inside a polyhedron",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/171439",
+  "module": "OMAStatements.S_mo_171439",
+  "file": "statements/mo-171439.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-171439.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have two questions the same as Mostafa's Question:\nVisibility of vertices in polyhedra\n\nSuppose $P$ is a closed polyhedron in space (i.e. a union of polygons which is homeomorphic to $S^2$) and $X$ is an interior point of $P$.\nWe know that maybe $X$ can't see any entire face or edge of $P$, because in O'Rourke or Khezeli's examples $X$ can't see any vertex of $P$. But how about just part of faces or edges in $X$'s view. At least how many faces or edges can $X$ see, even part of them?\n\nSo let $X$ is a light point inside a simple polyhedron $P$:\n\n• Is it true that $X$ can see part of at least four different faces of $P$?\n\n• Is it true that $X$ can see part of at least six different edges of $P$?\n\nWe proved Q1, I think the answer of Q2 is Yes too, but I have no simple idea yet.",
+  "lean": "theorem main :\n    (∀ faces : Finset (Set E3), (∀ F ∈ faces, IsPlanarFace F) →\n      Nonempty (surface faces ≃ₜ Metric.sphere (0 : E3) 1) →\n      ∀ X : E3, IsInteriorPoint (surface faces) X →\n        4 ≤ Set.ncard {F | F ∈ faces ∧ 0 < μH[2] (litPart (surface faces) F X)}) ∧\n    (∀ (faces : Finset (Set E3)) (edges : Finset (E3 × E3)), IsPolyhedralSurface faces edges →\n      Nonempty (surface faces ≃ₜ Metric.sphere (0 : E3) 1) →\n      ∀ X : E3, IsInteriorPoint (surface faces) X →\n        6 ≤ Set.ncard {e | e ∈ edges ∧ 0 < μH[1] (litPart (surface faces) (edgeSeg e) X)})",
+  "solution": {
+    "problem_id": "mo-171439",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170344#proofs/mo-171439.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T15:50:59.694358+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:05:04Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-471134",
+  "title": "Deck transformation group of the basic polynomial map on a $G$-space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/471134",
+  "module": "OMAStatements.S_mo_471134",
+  "file": "statements/mo-471134.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471134.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G \\subseteq GL_d (\\mathbb C)$ be a finite pseudoreflection group (see here and here) acting on a domain $\\Omega \\subseteq \\mathbb C^d$ by the right action $\\sigma \\cdot z = \\sigma^{-1} z$ where $\\sigma \\in G$ and $z \\in \\mathbb \\Omega.$ This gives rise to a left group action of $G$ on the space of all $\\mathbb C^n$-valued functions defined on $\\Omega$ given by $\\sigma (f) (z) = f(\\sigma^{-1} z).$ A function $f : \\Omega \\longrightarrow \\mathbb C^n$ is said to be $G$-invariant if $\\sigma (f) = f$ for all $\\sigma \\in G$; while a function $f : \\Omega \\longrightarrow \\mathbb C^n$ is said to be precisely $G$-invariant if it is $G$-invariant and $f(x) = f(y)$ if and only if $x$ and $y$ are in the same $G$-orbit i.e. there exists some $\\sigma \\in G$ such that $y = \\sigma^{-1} x.$ Now by Chevalley-Shephard-Todd Theorem we know that the ring of $G$-invariant polynomials is again a polynomial ring i.e. there exist algebraically independent homogeneous $G$-invariant polynomials $\\theta_1, \\cdots, \\theta_d$ (not necessarily unique) such that $\\mathbb C[z]^G = \\mathbb C[\\theta_1, \\cdots, \\theta_d].$ Then $\\theta = (\\theta_1, \\cdots, \\theta_d) : \\mathbb C^d \\longrightarrow \\mathbb C^d$ is …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (G : Subgroup (ComplexGL d)) [Finite G],\n      Subgroup.closure {g : ComplexGL d | g ∈ G ∧ IsPseudoreflection g} = G →\n      ∀ (Ω : Set (Point d)), IsOpen Ω → IsConnected Ω →\n      (∀ (g : G) ⦃z : Point d⦄, z ∈ Ω → matrixAction (g⁻¹ : G).val z ∈ Ω) →\n      ∀ (θ : Fin d → MvPolynomial (Fin d) ℂ),\n        (∀ i, ∃ n : ℕ, (θ i).IsHomogeneous n) →\n        AlgebraicIndependent ℂ θ →\n        Algebra.adjoin ℂ (Set.range θ) = invariantPolynomials G →\n        IsProperMap (basicMap θ) →\n        (∀ x y : Point d, basicMap θ x = basicMap θ y ↔\n          ∃ g : G, y = matrixAction (g⁻¹ : G).val x) →\n        ∃ ρ : G →* Equiv.Perm Ω,\n          Function.Injective ρ ∧\n          (∀ (g : G) (z : Ω), (ρ g⁻¹ z : Point d) = matrixAction (g⁻¹ : G).val z) ∧\n          ∀ f : Equiv.Perm Ω,\n            IsDeckTransformation (basicMap θ) f ↔ ∃ g : G, f = ρ g⁻¹",
+  "solution": {
+    "problem_id": "mo-471134",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132540",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T08:44:07.830862+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:04:59Z"
+}

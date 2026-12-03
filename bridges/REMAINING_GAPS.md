@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T15:55:52Z` (Cycle #12).
+Updated `2026-12-03T16:05:06Z` (Cycle #13).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -8,6 +8,8 @@ Updated `2026-12-03T15:55:52Z` (Cycle #12).
   - Open step: `Homogeneous.monolithicSpace_exists_nhds_generated_countable.R1.H2`
 - **`oeis-a374613`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `oeis-a374613.R1.H1`
+- **`oeis-a217564`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
+  - Open step: `oeis-a217564.R1.H1`
 - **`mo-504646`** (2 open steps remaining; repos: spectral-graph-extremal-geometry, coding-discrete-information-geometry, convex-variational-ball-geometry, curve-isoperimetric-csf-geometry, hypercube-edge-c6-q4, magnetic-laplacian-frustration-geometry)
   - Open step: `mo-504646.R1.H1`
   - Open step: `mo-504646.R1.H2`
@@ -139,27 +141,19 @@ Updated `2026-12-03T15:55:52Z` (Cycle #12).
   - Open step: `Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H4`
   - Open step: `Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H4.R1.H1`
   - Open step: `Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H4.R1.H2`
-- **`WeierstrassCurve.Affine.NumberField.weakBSD`** (39 open steps remaining; repos: harmonic-uncertainty-frame-geometry, stochastic-martingale-markov-geometry, analytic-multiplicative-sieve-diophantine-geometry, dynamical-contraction-symplectic-geometry, coding-discrete-information-geometry, coding-theory-delsarte-ml-geometry)
-  - Open step: `WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H1.R1.H2.R2.H1`
-  - Open step: `WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H1.R1.H2.R2.H2`
-  - Open step: `WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H1.R1.H2.R2.H3`
-  - Open step: `WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R4.H3.R1.H2.R1.H1`
-  - Open step: `WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R4.H3.R1.H2.R1.H2`
-  - Open step: `WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R4.H3.R1.H2.R1.H3`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
 - **`Erdos1052.erdos_1052`**: `95` steps solved in last 24h (`3440` total solved steps)
-- **`Erdos101.erdos_101`**: `11` steps solved in last 24h (`1099` total solved steps)
+- **`Erdos101.erdos_101`**: `10` steps solved in last 24h (`1099` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `10` steps solved in last 24h (`938` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
-- **`Erdos1.erdos_1.variants.least_N_9`**: `5` steps solved in last 24h (`320` total solved steps)
+- **`Erdos1.erdos_1.variants.least_N_9`**: `6` steps solved in last 24h (`321` total solved steps)
 - **`Erdos396.erdos_396`**: `5` steps solved in last 24h (`903` total solved steps)
 - **`RiemannHypothesis.lagarias_criterion`**: `5` steps solved in last 24h (`11` total solved steps)
 - **`Green14.W_3_13`**: `3` steps solved in last 24h (`47` total solved steps)
 - **`Erdos19.erdos_19`**: `3` steps solved in last 24h (`5` total solved steps)
 - **`Erdos89.erdos_89.variants.n_dvd_log_n`**: `3` steps solved in last 24h (`4` total solved steps)
-- **`Green3.green_3`**: `3` steps solved in last 24h (`20` total solved steps)
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a003185`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`Erdos1160.erdos_1160.variants.sum`**: `2` steps solved in last 24h (`212` total solved steps)
@@ -179,3 +173,4 @@ Updated `2026-12-03T15:55:52Z` (Cycle #12).
 - **`oeis-a201251`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`Erdos699.erdos_szekeres_strengthening`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a065713`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`Erdos504.erdos_504.variants.sendov`**: `1` steps solved in last 24h (`1` total solved steps)

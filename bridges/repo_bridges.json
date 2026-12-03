@@ -1,8 +1,192 @@
 {
-  "updated_utc": "2026-12-03T15:55:52Z",
-  "cycle": 12,
-  "count": 143,
+  "updated_utc": "2026-12-03T16:05:06Z",
+  "cycle": 13,
+  "count": 160,
   "items": [
+    {
+      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H1.R1.H1",
+      "title": "Step H1 of Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-03T15:57:09.899876+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122493#proofs/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H1.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1_erdos_1_variants_least_N_9_R2_H2_R1_H2_R1_H1_R1",
+      "proofFile": "proofs/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 55
+    },
+    {
+      "problem_id": "mo-500956",
+      "title": "Geometric ray optics: Is it possible to derive the the ray equation (\"continuous law of refraction\") from discrete Snell's law?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T15:52:29.693191+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170344#proofs/mo-500956.lean",
+      "fields": [
+        "Differential Geometry",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_500956",
+      "proofFile": "proofs/mo-500956.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : E3 → ℝ), ContDiff ℝ ∞ n → (∀ x, 0 < n x) → (∃ C, ∀ x, n x ≤ C) →\n    ∀ (cells : ℕ → Set (Set E3)) (N : ℕ → E3 → ℝ) (h : ℕ → ℝ),\n      (∀ k, IsStepMedium (cells k) (N k) (h k)) → (∀ k x, 0 < N k x) →\n      (∀ k, ∀ C ∈ cells (k + 1), ∃ D ∈ cells k, C ⊆ D) →\n      Tendsto h at",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-459412",
+      "title": "What is the range of connectivity for maximal IC-planar graphs?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T15:52:21.722225+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170344#proofs/mo-459412.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_459412",
+      "proofFile": "proofs/mo-459412.lean",
+      "lean_preview": "theorem main : ∃ (n : ℕ) (G : SimpleGraph (Fin n)), IsMaximalICPlanar G ∧ IsKConnected G 6",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "hypercube-vertex-turan-q5",
+        "graph-slepian-area-laws",
+        "hypercube-edge-c6-q4",
+        "paper152-monotone-crossing-extremality-rydberg",
+        "psd-graph-positivity-clifford-chasm"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-35017",
+      "title": "Differential equation of line tangent to caustics",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T15:51:13.279059+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170344#proofs/mo-35017.lean",
+      "fields": [
+        "Algebraic Geometry",
+        "Dynamical Systems"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_35017",
+      "proofFile": "proofs/mo-35017.lean",
+      "lean_preview": "theorem main : JacobiForward ∧ JacobiConverse",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "elliptic"
+      ],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "stochastic-martingale-markov-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "coding-theory-delsarte-ml-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-171439",
+      "title": "Light inside a polyhedron",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T15:50:59.694358+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170344#proofs/mo-171439.lean",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_171439",
+      "proofFile": "proofs/mo-171439.lean",
+      "lean_preview": "theorem main :\n    (∀ faces : Finset (Set E3), (∀ F ∈ faces, IsPlanarFace F) →\n      Nonempty (surface faces ≃ₜ Metric.sphere (0 : E3) 1) →\n      ∀ X : E3, IsInteriorPoint (surface faces) X →\n        4 ≤ Set.ncard {F | F ∈ faces ∧ 0 < μH[2] (litPart (surface faces) F X)}) ∧\n    (∀ (faces : Finset (S",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "hypercube-vertex-turan-q5",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-127364",
+      "title": "Chernoff bound in the not-quite-sub-exponential case",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T15:50:34.856853+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170344#proofs/mo-127364.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_127364",
+      "proofFile": "proofs/mo-127364.lean",
+      "lean_preview": "theorem main : ∀ p C c A : ℝ, 0 < p → p ≤ 1 → 0 < C → 0 < c → 0 < A →\n    ∃ CA cA : ℝ, 0 < CA ∧ 0 < cA ∧\n      ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n        (n : ℕ) (X : Fin n → Ω → ℝ),\n        (∀ i, Measurable (X i)) → iIndepFun X μ →\n        (∀ i, ∀ t : ℝ, 0 < t",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "statistical-learning-concentration-geometry",
+        "openai-fft-logarithmic-exponent-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "hodge-conjecture-research-front",
+        "respaldo-bsd-research-front",
+        "respaldo-hodge-conjecture-research-front"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
     {
       "problem_id": "mo-89807",
       "title": "Minimum solid angle and aspect ratio of an $n$-simplex",
@@ -2058,6 +2242,34 @@
       "priority_score": 97
     },
     {
+      "problem_id": "oeis-a354409",
+      "title": "A354409: Maximum value in the n-th row of A354408.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T16:34:34.159684+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/93560",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a354409",
+      "proofFile": "proofs/oeis-a354409.lean",
+      "lean_preview": "theorem main :\n    (∀ n : ℕ, 2 ≤ n → (a n = menage n ↔ n.Prime)) ∧\n      (∀ n : ℕ, 2 ≤ n → n ≠ 6 → a n = T n (n / n.minFac))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
       "problem_id": "mo-442448",
       "title": "Closed graph correspondence which never contains the whole support",
       "outcome": "pending",
@@ -2978,6 +3190,40 @@
       "priority_score": 138
     },
     {
+      "problem_id": "mo-383336",
+      "title": "Concatenation of two radical ideals is radical",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T09:36:22.714006+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133473",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_383336",
+      "proofFile": "proofs/mo-383336.lean",
+      "lean_preview": "theorem main :\n    ∃ (m n k r : ℕ)\n      (f : Fin k → MvPolynomial (Fin m) ℂ) (g : Fin r → MvPolynomial (Fin n) ℂ),\n      (Ideal.span (Set.range f)).IsRadical ∧\n      (Ideal.span (Set.range g)).IsRadical ∧\n      ¬ (Ideal.span\n        (Set.range (fun i =>\n          MvPolynomial.rename (Sum.inl : Fin ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-entropic-metric-geometry",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "mo-352834",
       "title": "Simultaneous Hahn-Banach theorem",
       "outcome": "pending",
@@ -3043,6 +3289,140 @@
       ],
       "top_repo_score": 7,
       "priority_score": 114
+    },
+    {
+      "problem_id": "mo-418239",
+      "title": "Inequalities involving traces of products of hermitian positive semidefinite matrices",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T09:01:33.37452+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128929",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_418239",
+      "proofFile": "proofs/mo-418239.lean",
+      "lean_preview": "theorem main :\n    ∀ (n m : ℕ) (A : Fin n → Matrix (Fin m) (Fin m) ℂ), 2 ≤ n → (∀ i, (A i).PosSemidef) →\n      0 ≤ (∑ σ ∈ Finset.univ.erase (1 : Equiv.Perm (Fin n)), E A σ).re ∧\n      (∑ σ ∈ Finset.univ.erase (1 : Equiv.Perm (Fin n)), E A σ).im = 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix",
+        "operator",
+        "positive semidefinite",
+        "trace"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "cartan-symmetric-space-synchronization",
+        "lean-transfer-matrix",
+        "positive-grassmannian-plucker-chasm",
+        "respaldo-lean-transfer-matrix"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-483207",
+      "title": "Can one explicitly define a right inverse for a convolution operator on the space of entire functions?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T09:01:32.576137+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131568",
+      "fields": [
+        "Real Functions",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_483207",
+      "proofFile": "proofs/mo-483207.lean",
+      "lean_preview": "theorem main :\n    ∃ R : entire →L[ℂ] entire, ∀ (f : entire) (z : ℂ),\n      ((R f).1 z = Complex.exp (-z) *\n        (∫ t in (0 : ℝ)..1, z * (Complex.exp ((t : ℂ) * z) * f.1 ((t : ℂ) * z)))) ∧\n      (R f).1 z + deriv (fun w : ℂ => (R f).1 w) z = f.1 z",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "universal-extraction-sharp-constants",
+        "quantum-hedetniemi-operator-calculus",
+        "positive-grassmannian-plucker-chasm",
+        "functional-operator-fredholm-geometry",
+        "grh-lean-linear-window-sharp-bounds"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-308881",
+      "title": "Localizations of group algebras of free groups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T09:01:31.79212+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131090",
+      "fields": [
+        "General Topology",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_308881",
+      "proofFile": "proofs/mo-308881.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ,\n    Function.Injective (dMap n) ∧ Function.Exact (dMap n) (aug n) ∧\n      Function.Surjective (aug n)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "unitary-multiplicative-finite-free-info",
+        "grh-lean-linear-window-sharp-bounds",
+        "quantum-hedetniemi-operator-calculus",
+        "envy-free-cake5-certificates",
+        "universal-extraction-sharp-constants",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "oeis-a217564",
+      "title": "A217564: Number of primes between prime(n)/2 and prime(n+1)/2.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:57:14.700658+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172986#proofs/oeis-a217564.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a217564",
+      "proofFile": "proofs/oeis-a217564.lean",
+      "lean_preview": "theorem main :\n    (∀ B : ℕ, ∃ n, 1 ≤ n ∧ B < a n) ∧ (∀ N : ℕ, ∃ n, N ≤ n ∧ 1 ≤ n ∧ a n = 0)",
+      "open_steps_remaining": [
+        "oeis-a217564.R1.H1"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
     },
     {
       "problem_id": "mo-186663",
@@ -3112,6 +3492,138 @@
       "priority_score": 124
     },
     {
+      "problem_id": "mo-380771",
+      "title": "Graph of the optimal spanning trees of a complete weighted graph",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T08:49:06.097511+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132648",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_380771",
+      "proofFile": "proofs/mo-380771.lean",
+      "lean_preview": "theorem main : ∀ (V : Type) [Fintype V] (w : Sym2 V → ℝ), (optimalGraph w).Preconnected",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph",
+        "hall"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "psd-graph-positivity-clifford-chasm",
+        "extremal-spectral-graph-envelopes",
+        "graph-slepian-area-laws",
+        "hypercube-edge-c6-q4",
+        "split-graph-2pebbling"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-285284",
+      "title": "What is the difference between a monosemiring and a semigroup?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:49:04.932045+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132667",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_285284",
+      "proofFile": "proofs/mo-285284.lean",
+      "lean_preview": "theorem main :\n    (∀ (S : Type) [Semigroup S], ExtendsToMonosemiring S ↔\n      ((∀ x y z : S, x * (y * z) = x * y * (x * z)) ∧\n        (∀ x y z : S, x * y * z = x * z * (y * z)))) ∧\n    ∃ (S : Type) (_ : Semigroup S), ¬ ExtendsToMonosemiring S",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "pde-semigroup-robin-blowup-timestepping",
+        "matrix-logdet-means-resolvent-perron",
+        "respaldo-rooted-tree-catalan-closure"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-471134",
+      "title": "Deck transformation group of the basic polynomial map on a $G$-space",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:44:07.830862+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132540",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_471134",
+      "proofFile": "proofs/mo-471134.lean",
+      "lean_preview": "theorem main :\n    ∀ (d : ℕ) (G : Subgroup (ComplexGL d)) [Finite G],\n      Subgroup.closure {g : ComplexGL d | g ∈ G ∧ IsPseudoreflection g} = G →\n      ∀ (Ω : Set (Point d)), IsOpen Ω → IsConnected Ω →\n      (∀ (g : G) ⦃z : Point d⦄, z ∈ Ω → matrixAction (g⁻¹ : G).val z ∈ Ω) →\n      ∀ (θ : Fin d →",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix",
+        "operator",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "complex-polynomial-szego-mahler-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-384776",
+      "title": "Filtration over tensor product",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T08:44:05.698412+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132568",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_384776",
+      "proofFile": "proofs/mo-384776.lean",
+      "lean_preview": "theorem main :\n    ∀ (R : Type) [CommRing R] [IsDomain R]\n      (M : Type) [AddCommGroup M] [Module R M]\n      (N : Type) [AddCommGroup N] [Module R N]\n      (FM : ℕ → Submodule R M) (FN : ℕ → Submodule R N),\n      Antitone FM → Antitone FN → FM 0 = ⊤ → FN 0 = ⊤ →\n      ∃ FT : ℕ → Submodule R (M ⊗[R",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "openai-tensor-asymptotic-spectrum-certificates",
+        "tensor-perron-frobenius-scaling"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
       "problem_id": "oeis-a269905",
       "title": "A269905: Smallest of n^2 primes in an arithmetic progression that form an n X n magic square with the least magic sum, or 0 if no such magi",
       "outcome": "pending",
@@ -3144,6 +3656,42 @@
       ],
       "top_repo_score": 7,
       "priority_score": 114
+    },
+    {
+      "problem_id": "mo-344326",
+      "title": "Flat algebra over polynomial ring",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T08:16:32.652959+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132124",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_344326",
+      "proofFile": "proofs/mo-344326.lean",
+      "lean_preview": "theorem main :\n    localPolynomialFlat ∧ localSubalgebraFlat ∧ laurentPolynomialFlat ∧ laurentSubalgebraFlat ∧\n      polynomialLocalizationFlat",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "polynomial",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "riemann-prime-resolvent",
+        "complex-polynomial-szego-mahler-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
     },
     {
       "problem_id": "arxiv-2206.10115",

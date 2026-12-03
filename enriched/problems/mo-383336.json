@@ -1,0 +1,36 @@
+{
+  "id": "mo-383336",
+  "title": "Concatenation of two radical ideals is radical",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/383336",
+  "module": "OMAStatements.S_mo_383336",
+  "file": "statements/mo-383336.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383336.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $I = (f_1,f_2,\\cdots, f_k) \\subseteq \\mathbb{C}[x_1,x_2,\\cdots, x_m]$ and $J = (g_1,g_2,\\cdots, g_r) \\subseteq \\mathbb{C}[y_1,y_2,\\cdots, y_n]$ be radical ideals (we know that the $f_i$ and $g_j$ exist because $\\mathbb{C}$ ring-adjoin any number of variables is Noetherian). Their concatenation is defined to be the ideal $$(f_1,f_2,\\cdots, f_k, g_1,g_2,\\cdots, g_r) \\subseteq \\mathbb{C}[x_1,x_2,\\cdots, x_m, y_1,y_2,\\cdots, y_n].$$ Is it possible that this concatenated ideal is not radical in $\\mathbb{C}[x_1,x_2,\\cdots, x_m, y_1,y_2,\\cdots, y_n]$?",
+  "lean": "theorem main :\n    ∃ (m n k r : ℕ)\n      (f : Fin k → MvPolynomial (Fin m) ℂ) (g : Fin r → MvPolynomial (Fin n) ℂ),\n      (Ideal.span (Set.range f)).IsRadical ∧\n      (Ideal.span (Set.range g)).IsRadical ∧\n      ¬ (Ideal.span\n        (Set.range (fun i =>\n          MvPolynomial.rename (Sum.inl : Fin m → Fin m ⊕ Fin n) (f i)) ∪\n         Set.range (fun j =>\n          MvPolynomial.rename (Sum.inr : Fin n → Fin m ⊕ Fin n) (g j)))).IsRadical",
+  "solution": {
+    "problem_id": "mo-383336",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133473",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T09:36:22.714006+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:04:55Z"
+}

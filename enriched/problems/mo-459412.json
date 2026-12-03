@@ -1,0 +1,36 @@
+{
+  "id": "mo-459412",
+  "title": "What is the range of connectivity for maximal IC-planar graphs?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/459412",
+  "module": "OMAStatements.S_mo_459412",
+  "file": "statements/mo-459412.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459412.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A graph is IC-planar if it admits a drawing in the plane with\nat most one crossing per edge and such that two pairs of crossing edges\nshare no common end vertex. A graph $G$ is maximal in a graph class $G$ if no edge can be added to G without\nviolating the defining class.\n\nWe can appropriately add edges to a triangulated graph so that the final graph becomes a maximal IC-planar graph. Therefore, constructing a 3-connected, 4-connected, and 5-connected maximal IC-planar graph is always achievable.\n\nMy question is whether there exist maximal IC-planar graphs with cut vertices, whether there are maximal IC-planar graphs with connectivity 2, and whether there exist 6-connected maximal IC-planar graphs.",
+  "lean": "theorem main : ∃ (n : ℕ) (G : SimpleGraph (Fin n)), IsMaximalICPlanar G ∧ IsKConnected G 6",
+  "solution": {
+    "problem_id": "mo-459412",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170344#proofs/mo-459412.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T15:52:21.722225+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:05:02Z"
+}

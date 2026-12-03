@@ -1,0 +1,37 @@
+{
+  "id": "mo-35017",
+  "title": "Differential equation of line tangent to caustics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/35017",
+  "module": "OMAStatements.S_mo_35017",
+  "file": "statements/mo-35017.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-35017.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This problem (or rather, statement that I cannot understand) has arisen in a paper I have been reading \"Geometry of Integrable Billiards and Pencils of Quadrics\" by Dragovic and Radnovic. I'd be most grateful for any explanations of it (it may be a simple fact, but I'm not sure).\n\nLet $\\Omega \\subset \\mathbb{R}^d$ be a bounded domain such that its boundary $\\partial \\Omega $ lies in the union of several quadrics from the (confocal) family $ \\mathcal{Q}_{\\lambda}: Q_{\\lambda}(x)=1 $ where $$Q_{\\lambda}(x)=\\sum_{i=1}^{d}\\frac{x_{i}^2}{a_{i}-\\lambda}.$$ Then in elliptic coordinates, $\\Omega$ is given by: $$\\beta_{1}'\\leq\\lambda_{1}\\leq\\beta_{1}'', \\ldots, \\beta_{d}'\\leq\\lambda_{d}\\leq\\beta_{d}'' $$ where $a_{s+1}\\leq \\beta_{s}'\\leq\\beta_{s}''\\leq a_{s}$ for $1\\leq s \\leq d-1$ and $- \\infty < \\beta_{d}'<\\beta_{d}''\\leq a_{d}.$\n\nDefine $P(x):= (a_1 -x)\\ldots(a_d -x)(\\alpha_{1} -x)\\ldots(\\alpha_{d} - x).$\n\nNow, we consider a billiard system inside $\\Omega$ with caustics $\\mathcal{Q}_{\\alpha_1}, \\ldots, \\mathcal{Q}_{\\alpha_d-1}.$ \n\nWhy does the system of equations:\n$$ \\sum_{s=1}^{d}\\frac{d\\lambda_s}{\\sqrt{P(\\lambda_s)}}=0, …",
+  "lean": "theorem main : JacobiForward ∧ JacobiConverse",
+  "solution": {
+    "problem_id": "mo-35017",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170344#proofs/mo-35017.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T15:51:13.279059+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:05:02Z"
+}

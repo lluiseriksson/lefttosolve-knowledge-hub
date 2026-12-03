@@ -1,0 +1,37 @@
+{
+  "id": "mo-483207",
+  "title": "Can one explicitly define a right inverse for a convolution operator on the space of entire functions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483207",
+  "module": "OMAStatements.S_mo_483207",
+  "file": "statements/mo-483207.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483207.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A result of Meise and Taylor in 1988 shows that every non-zero convolution operator on the Frechet space $H(\\mathbb{C})$ of all entire functions on $\\mathbb{C}$ has a continuous linear right inverse $R$. Upon skimming that paper, it seems that no explicit formulation of $R$ is given - the existence of $R$ is implied by some algebraic results in the paper.\n\nEach convolution operator can be represented as a function $\\varphi(D)$ of the derivative operator $D$, where $\\varphi(z)$ is an entire function for which there exist positive constants $a,b$ such that $|\\varphi(z)|\\leq ae^{b|z|}$. In a simple case like $\\varphi(D)=I+D$, where $I$ is the identity operator, is there an explicit formulation for its continuous linear right inverse $R$? What I want to do is study $R$ in a basic way, by say computing the image of functions like $z^2$ or $e^z$ under $R$.",
+  "lean": "theorem main :\n    ∃ R : entire →L[ℂ] entire, ∀ (f : entire) (z : ℂ),\n      ((R f).1 z = Complex.exp (-z) *\n        (∫ t in (0 : ℝ)..1, z * (Complex.exp ((t : ℂ) * z) * f.1 ((t : ℂ) * z)))) ∧\n      (R f).1 z + deriv (fun w : ℂ => (R f).1 w) z = f.1 z",
+  "solution": {
+    "problem_id": "mo-483207",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131568",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T09:01:32.576137+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:04:56Z"
+}

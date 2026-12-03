@@ -1,0 +1,36 @@
+{
+  "id": "mo-380771",
+  "title": "Graph of the optimal spanning trees of a complete weighted graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/380771",
+  "module": "OMAStatements.S_mo_380771",
+  "file": "statements/mo-380771.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-380771.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a complete weighted graph $G(V,E);\\ E=\\lbrace\\lbrace u,v\\rbrace\\,|\\,u,v\\in V\\rbrace$, the set $\\mathbb{T}$ of the spanning trees of $G$ is the disjoint union of sets of spanning trees, whose underlying unlabeled topological graphs are isomorphic; these sets shall be denoted by $\\mathcal{T_i}$ where the index refers to some enumeration of the set of non-isomorphic unlabeled spanning trees of $G$.\n\nQuestion:\n\nwhat is known about the connectivity of graph $H$, whose vertices are the optimal elements of $\\lbrace\\mathcal{T}_i\\rbrace$, i.e. the optimal elements from the sets of isomorphic spanning trees of $G$, if the edges of $H$ resemble pairs of these optimal spanning trees, whose union of edges contains exactly one cycle.\n\nThe question boils down to as to whether these optimal spanning trees are mutually reachable by a series of edge-swaps that resemble transitons between non-isomorphic optimal spanning trees of $G$ or put the opposite way, whether there are pairs of these optimal spanning trees that are only reachable via sequences of edge-swaps that also contain non-optimal spanning trees with an \"intermediate\" topology.",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] (w : Sym2 V → ℝ), (optimalGraph w).Preconnected",
+  "solution": {
+    "problem_id": "mo-380771",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132648",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T08:49:06.097511+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:04:57Z"
+}
