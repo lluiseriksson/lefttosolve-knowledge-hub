@@ -1,0 +1,37 @@
+{
+  "id": "mo-306404",
+  "title": "Does this formula for caliper diameter hold for concave polyhedra?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/306404",
+  "module": "OMAStatements.S_mo_306404",
+  "file": "statements/mo-306404.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306404.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I recently asked on MathOverflow and also asked several people I know to prove the following:\n\n How do I prove that the average caliper diameter of the polyhedron across all possible rotations is given by this formula:\n $$\\sum_{e\\in E} L_e(\\pi - \\delta_e)/(4\\pi)$$\n\n(see here for more information). Several people gave me proofs for which I'm grateful but there seemed to be some conflict on whether or not this equation is true for both convex and concave polyhedra.\n\nI thought I'd start a new question for this as I don't want to confuse the purpose of the old thread... is anyone able to tell me is this equation true for concave polyhedra?/provide a counterexample if not?",
+  "lean": "theorem main :\n    ∃ P : Polyhedron3D, ¬ Convex ℝ P.solid ∧ avgCaliperDiameter P.solid ≠ P.edgeFormula",
+  "solution": {
+    "problem_id": "mo-306404",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-306404.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:29:43.73896+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:44:45Z"
+}

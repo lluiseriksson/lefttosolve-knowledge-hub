@@ -1,0 +1,36 @@
+{
+  "id": "mo-2754",
+  "title": "Asymptotics for Christoffel number",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/2754",
+  "module": "OMAStatements.S_mo_2754",
+  "file": "statements/mo-2754.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-2754.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the order for the following sum $\\sum\\limits_{i=1}^{n} \\frac{\\lambda _i}{1-x _ i}$ where $\\lambda _i$-i-th Christoffel number and $x _i$- i-th zero of n-th Legendre polynomial.\n\nP.S\nChristoffel number $\\lambda_ k =\\int\\limits_ {-1}^{1}(\\frac{p_ n(x)}{p'_ n(x)(x-x_k)})^2 dx$. The problem came from the following one: we want to find maximum value of $\\frac{(\\int g(x)dx)^2}{\\int (1-x)g^2(x)dx}$ over the set of nonnegative on $[-1,1]$ polynomials of degree $n$(not exact value but the order, after using cradrature formula the problem reduced to this one).",
+  "lean": "theorem main :\n    (∀ n : ℕ, 1 ≤ n →\n      (∃ x : Fin n → ℝ, StrictMono x ∧\n        ∀ i : Fin n, x i ∈ Set.Ioo (-1 : ℝ) 1 ∧ (legendrePoly n).IsRoot (x i)) ∧\n      (∀ x : Fin n → ℝ, StrictMono x → (∀ i : Fin n, (legendrePoly n).IsRoot (x i)) →\n        (∀ i : Fin n, x i ∈ Set.Ioo (-1 : ℝ) 1) ∧\n        ∑ i : Fin n, christoffelWeight n (x i) / (1 - x i) = twoHarmonic n ∧\n        2 * Real.log (n + 1 : ℝ) ≤ ∑ i : Fin n, christoffelWeight n (x i) / (1 - x i) ∧\n        ∑ i : Fin n, christoffelWeight n (x i) / (1 - x i) ≤ 2 * (1 + Real.log (n : ℝ)))) ∧\n    (∀ n : ℕ,\n      (∀ g : ℝ[X], g.natDegree ≤ n →\n        (∫ x in (-1 : ℝ)..1, g.eval x) ^ 2 ≤\n          twoHarmonic (n + 1) * ∫ x in (-1 : ℝ)..1, (1 - x) * g.eval x ^ 2) ∧\n      ∃ g : ℝ[X], g.natDegree = n ∧ (∀ x ∈ Set.Icc (-1 : ℝ) 1, 0 ≤ g.eval x) ∧\n        0 < (∫ x in (-1 : ℝ)..1, (1 - x) * g.eval x ^ 2) ∧\n        (∫ x in (-1 : ℝ)..1, g.eval x) ^ 2 =\n          twoHarmonic (n + 1) * ∫ x in (-1 : ℝ)..1, (1 - x) * g.eval x ^ 2)",
+  "solution": {
+    "problem_id": "mo-2754",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-2754.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:29:24.33985+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:44:47Z"
+}

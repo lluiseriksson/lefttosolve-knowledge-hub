@@ -1,0 +1,36 @@
+{
+  "id": "mo-269548",
+  "title": "Has this kind of design been studied before?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/269548",
+  "module": "OMAStatements.S_mo_269548",
+  "file": "statements/mo-269548.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269548.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a design $(X,\\mathcal{B})$, satisfying:\n\n• Each block in $\\mathcal{B}$ has the same size\n\n• The intersection of every two blocks has the same size\n\nOf course, it is easy to find many examples of such design. For instance, each symmetric balanced incomplete block design (BIBD) satisfies the above two conditions.\n\nI am interested in the following question:\n\nGiven the number of points and the size of blocks, find the maximum number of blocks and construct the design achieving this maximum number.\n\nI tried my best to check the 'Handbook of Combinatorial Designs' and found nothing. I am not sure if this kind of design has been studied before.\n\nThank you in advance!",
+  "lean": "theorem main :\n    (∀ (v k lam : ℕ), lam < k → k ≤ v →\n        ∀ (B : Finset (Finset (Fin v))),\n          (∀ A ∈ B, A.card = k) →\n          (∀ A ∈ B, ∀ C ∈ B, A ≠ C → (A ∩ C).card = lam) →\n          B.card ≤ v) ∧\n    (∀ (v k : ℕ), 2 ≤ k → k ≤ v →\n        ∀ (B : Finset (Finset (Fin v))),\n          (∀ A ∈ B, A.card = k) →\n          (∀ A ∈ B, ∀ C ∈ B, A ≠ C → (A ∩ C).card = 1) →\n          ((∃ x : Fin v, ∀ A ∈ B, x ∈ A) ∧ B.card ≤ (v - 1) / (k - 1)) ∨\n            B.card ≤ k ^ 2 - k + 1) ∧\n    (∀ (v : ℕ), 1 ≤ v →\n        ∃ (B : Finset (Finset (Fin v))),\n          B.card = v ∧ (∀ A ∈ B, A.card = 1) ∧\n          (∀ A ∈ B, ∀ C ∈ B, A ≠ C → (A ∩ C).card = 0)) ∧\n    (∀ (v : ℕ), 2 ≤ v →\n        ∃ (B : Finset (Finset (Fin v))),\n          B.card = v ∧ (∀ A ∈ B, A.card = v - 1) ∧\n          (∀ A ∈ B, ∀ C ∈ B, A ≠ C → (A ∩ C).card = v - 2))",
+  "solution": {
+    "problem_id": "mo-269548",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-269548.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:29:20.488034+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:44:49Z"
+}

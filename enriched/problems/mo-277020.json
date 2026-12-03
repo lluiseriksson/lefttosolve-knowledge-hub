@@ -1,0 +1,37 @@
+{
+  "id": "mo-277020",
+  "title": "Expectation involving maximum of Gaussian variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/277020",
+  "module": "OMAStatements.S_mo_277020",
+  "file": "statements/mo-277020.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277020.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X\\sim N(0, I_d)$ be a $d$-dimensional Gaussian random vector. Let $W_1, \\ldots, W_k \\in \\mathbb{R}^d$ be $k$ fixed vectors in general positions. It is clear that $w_i^\\top X, \\ldots, w_k^\\top X$ are jointly Gaussian random variables. Let $$ Y = \\max _{i \\in [k]} W_i^\\top x ,$$ my question is how to compute $\\mathbb{E} [ Y\\cdot X]$. \n\nMy idea is to use a smooth approximation of the max function and the Stein's identity. Let $$\nf(y, \\alpha ) = \\alpha^{-1} \\log \\left [ \\exp(\\alpha y_1) + \\ldots + \\exp( \\alpha y_k ) \\right ],$$\nit is known that $ \\left | \\max_i y_i - f(y, \\alpha) \\right | \\leq \\log k / \\alpha$. Then by Stein's identity, we consider \n\\begin{align}\n\\mathbb{E} \\left [ f(WX , \\alpha) \\cdot X \\right ] = \\mathbb{E} [ \\nabla_{X} f(W X , \\alpha) ] = \\mathbb{E} \\left [ \\frac{ \\sum_{i \\in [k]} \\exp ( \\alpha \\cdot W_i ^\\top X ) \\cdot W_i }{ \\sum_{i \\in [k]} \\exp(\\alpha \\cdot W_i ^\\top X )} \\right ].\n\\end{align}\nIf I naively take $\\alpha \\rightarrow +\\infty$, I would get \n\\begin{align}\n&\\lim_{\\alpha\\rightarrow +\\infty} \\mathbb{E} \\left [ f(WX , \\alpha) \\cdot X \\right ] = \\mathbb{E} \\left[ \\sum_{j\\in[k]} I\\left\\{ j =\\arg\\max _{i\\in[k]} W_i^\\top X \\right \\} \\cdot W_j \\right ] …",
+  "lean": "theorem main :\n    ∀ (d k : ℕ) (hk : 1 ≤ k) (W : Fin k → EuclideanSpace ℝ (Fin d)),\n      Pairwise (fun i j => W i ≠ W j) →\n      ∫ x, (Finset.univ.sup' ⟨⟨0, hk⟩, Finset.mem_univ _⟩\n          (fun i => inner ℝ (W i) x)) • x\n          ∂(ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin d))) =\n        ∑ j : Fin k,\n          ((ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin d))).real\n            {x | ∀ i : Fin k, i ≠ j → inner ℝ (W i) x < inner ℝ (W j) x}) • W j",
+  "solution": {
+    "problem_id": "mo-277020",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-277020.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:29:26.864662+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:44:47Z"
+}

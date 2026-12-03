@@ -1,16 +1,19 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #45
+# Left-to-Solve Live Knowledge Digest — Cycle #46
 
-- **Updated (UTC):** `2026-12-03T21:34:53Z`
+- **Updated (UTC):** `2026-12-03T21:44:57Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,702` problems (`274` live agents on `268` problems)
-- **Total Lean-Verified Solved Proofs:** `33,326` (new this cycle: **`+0`**)
-- **By Outcome:** `open=2,691` | `pending=7,307` | `known=7,588` | `step=13,803` | `misstated=1,855` | `warmup=82`
+- **Catalog Total:** `62,702` problems (`293` live agents on `287` problems)
+- **Total Lean-Verified Solved Proofs:** `33,329` (new this cycle: **`+3`**)
+- **By Outcome:** `open=2,691` | `pending=7,308` | `known=7,588` | `step=13,805` | `misstated=1,855` | `warmup=82`
 - **Cross-Referenced Against:** `403` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-03T21:38:24` | [`mo-255629`](https://github.com/lefttosolve2/open-math-agents/pull/143995) | `pending` | `proof` | yang_mills_lattice_qft, algebra_complexity_coding_info | `finite-free-otto-villani`, `unitary-multiplicative-finite-free-info`, `ac0-not-in-bqac0-qpoly-certificates` | Compact Lie group action on non-Hausdorff (but CGWH) space with Hausdorff q |
+| `2026-12-03T21:38:21` | [`oeis-a343268.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/144005) | `step` | `proof` | general | `ac0-not-in-bqac0-qpoly-certificates` | Step H1 of A343268: Numbers that are not the sum of exactly four terms from |
+| `2026-12-03T21:38:19` | [`oeis-a255679.R1.H2`](https://github.com/lefttosolve2/open-math-agents/pull/144105) | `step` | `proof` | general | — | Step H2 of A255679: Least number k such that pi(k*n)^2 = pi(i*n)^2 + pi(j*n |
 | `2026-12-03T21:14:29` | [`mo-471424`](https://github.com/lefttosolve2/open-math-agents/pull/143965) | `pending` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `spectral-graph-extremal-geometry`, `extremal-spectral-graph-envelopes`, `erdos-36-minimum-overlap` | Minimum number of possible proper colorings |
 | `2026-12-03T21:14:29` | [`oeis-a355585`](https://github.com/lefttosolve2/open-math-agents/pull/143975) | `pending` | `proof` | general | `magnetic-laplacian-frustration-geometry`, `coding-discrete-information-geometry`, `convex-variational-ball-geometry` | A355585: T(j,k) are the numerators s in the representation R = s/t + (2*sqr |
 | `2026-12-03T21:14:28` | [`mo-87775`](https://github.com/lefttosolve2/open-math-agents/pull/143953) | `pending` | `proof` | algebra_complexity_coding_info | `coding-theory-delsarte-ml-geometry`, `harmonic-uncertainty-frame-geometry`, `paper136-almost-linear-sssp-barriers` | Intersections of General positions of system of linear subspaces |
@@ -53,9 +56,6 @@
 | `2026-12-03T20:24:44` | [`mo-57906`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-57906.lean) | `pending` | `proof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `det-matrix-product-verification-certificates`, `extensive-form-nfce-sharp-gap-and-hardness`, `lean-transfer-matrix` | Frobenius norms of Fourier coefficients of the symmetric group |
 | `2026-12-03T20:24:01` | [`mo-55909`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-55909.lean) | `pending` | `proof` | algebra_complexity_coding_info | `dynamical-contraction-symplectic-geometry`, `monotone-splitting-cayley-geometry`, `openai-permanent-hamiltonian-circuit-certificates` | Quantizations in quantum mechanics |
 | `2026-12-03T20:23:59` | [`mo-54600`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-54600.lean) | `pending` | `disproof` | yang_mills_lattice_qft, analytic_number_theory_arithmetic, algebra_complexity_coding_info | `boolean-fourier-arrow-geometry`, `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry` | Maximal algebraic sub-groupoids |
-| `2026-12-03T20:23:39` | [`mo-514710`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-514710.lean) | `pending` | `proof` | erdos_combinatorics_graphs, spectral_matrix_operator_pde | `harmonic-uncertainty-frame-geometry`, `frame-erasure-grassmannian-geometry`, `openai-omega-nine-fourths-lower-bound-certificates` | Ways in which $\Omega$ (the set of truth values) is special as a frame |
-| `2026-12-03T20:22:56` | [`mo-512095`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-512095.lean) | `pending` | `proof` | general | `ternary-cap-set-growth-certificates`, `coadjoint-flag-manifold-synchronization`, `local-certification-phase-boundary` | Neat Embeddings of Manifolds with faces |
-| `2026-12-03T20:22:46` | [`mo-511368`](https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-511368.lean) | `pending` | `proof` | algebra_complexity_coding_info | `openai-permanent-hamiltonian-circuit-certificates`, `vinogradov-two-source-extractors-certificates`, `entropic-games-qre-geometry` | Electrical circuit analysis for non-zero sum games |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
@@ -63,17 +63,19 @@
 |---|---:|---:|---|---|
 | `Erdos1052.erdos_1052` | 98 | 3449 | `2026-12-03T21:10:44` | `R2.H1.R1.H2.R2.H2.R1.H2.R2.H2.R2.H2`, `R2.H2.R1.H2.R3.H2.R1.H2.R2.H2`, `R2.H2.R1.H3.R3.H2.R2.H1.R2.H2` |
 | `Erdos101.erdos_101` | 9 | 1102 | `2026-12-03T20:41:42` | `R1.H2.R2.H2.R2.H2.R3.H3.R2.H3`, `R1.H1.R2.H2.R3.H4.R3.H4.R2.H3`, `R1.H1.R2.H2.R3.H4.R3.H4.R2.H2` |
-| `Erdos142.erdos_142.variants.lower` | 9 | 937 | `2026-12-03T19:39:17` | `R2.H1.R1.H2.R2.H1.R3.H1.R3.H2.R1.H1.R1.H2.R2.H1`, `R1.H2.R3.H1.R2.H1.R3.H2.R2.H1.R3.H1`, `R1.H2.R3.H1.R2.H1.R3.H2.R2.H1.R3.H3` |
 | `arxiv-2509.07792` | 8 | 8 | `2026-12-03T09:40:12` | `R1.H2.R1.H1`, `R1.H1.R1.H1`, `R1.H1.R1.H2` |
+| `Erdos142.erdos_142.variants.lower` | 7 | 937 | `2026-12-03T19:39:17` | `R2.H1.R1.H2.R2.H1.R3.H1.R3.H2.R1.H1.R1.H2.R2.H1`, `R1.H2.R3.H1.R2.H1.R3.H2.R2.H1.R3.H1`, `R1.H2.R3.H1.R2.H1.R3.H2.R2.H1.R3.H3` |
 | `Erdos1.erdos_1.variants.least_N_9` | 7 | 323 | `2026-12-03T16:15:29` | `R2.H2.R1.H2.R1.H4.R1.H1`, `R2.H2.R1.H2.R1.H3.R1.H3`, `R2.H2.R1.H2.R1.H1.R1.H1` |
 | `RiemannHypothesis.lagarias_criterion` | 5 | 11 | `2026-12-03T04:31:03` | `R1.H2.R1.H1.R1.H1.R1.H1.R1.H2`, `R1.H2.R1.H1.R1.H1.R1.H1`, `R1.H2.R1.H1.R1.H1` |
 | `Green14.W_3_13` | 3 | 47 | `2026-12-03T04:17:41` | `R1.H1.R1.H2.R1.H3`, `R1.H1.R1.H2.R1.H4`, `R1.H1.R1.H2.R1.H1` |
-| `Erdos89.erdos_89.variants.n_dvd_log_n` | 3 | 4 | `2026-12-03T02:37:40` | `R1.H1.R1.H2`, `R1.H1`, `R1.H1.R1.H1` |
+| `Erdos89.erdos_89.variants.n_dvd_log_n` | 3 | 4 | `2026-12-03T02:37:40` | `R1.H1`, `R1.H1.R1.H2`, `R1.H1.R1.H1` |
 | `WeierstrassCurve.Affine.Rat.weakBSD` | 2 | 102 | `2026-12-03T17:37:40` | `R3.H2.R2.H2.R1.H2.R1.H4`, `R3.H2.R2.H2.R1.H2.R1.H1`, `R1.H2.R2.H2` |
 | `Erdos396.erdos_396` | 2 | 900 | `2026-12-03T12:54:23` | `R3.H2.R3.H2.R3.H3.R1.H2.R2.H2.R1.H2.R2.H1`, `R2.H2.R2.H2.R2.H2.R1.H2.R2.H2.R2.H2.R1.H1`, `R2.H2.R2.H2.R3.H3.R2.H3.R2.H2` |
 | `Erdos5.erdos_5.variants.goldston_pintz_yildirim` | 2 | 8 | `2026-12-03T09:03:13` | `R1.H2.R1.H1`, `R1.H3.R1.H1`, `R2.H1.R1.H3` |
 | `oeis-a003185` | 2 | 5 | `2026-12-03T02:07:11` | `R2.H4`, `R2.H2`, `R2.H3` |
-| `Erdos940.erdos_940.variants.three_powerful` | 2 | 5 | `2026-12-03T01:36:49` | `R2.H3.R1.H2`, `R2.H3`, `R2.H3.R1.H1` |
+| `Erdos940.erdos_940.variants.three_powerful` | 2 | 5 | `2026-12-03T01:36:49` | `R2.H3`, `R2.H3.R1.H2`, `R2.H3.R1.H1` |
+| `oeis-a343268` | 1 | 1 | `2026-12-03T21:38:21` | `R1.H1` |
+| `oeis-a255679` | 1 | 1 | `2026-12-03T21:38:19` | `R1.H2` |
 | `oeis-a113917` | 1 | 1 | `2026-12-03T21:12:22` | `R1.H1` |
 | `TuzaConjecture.tuza_conjecture` | 1 | 5 | `2026-12-03T21:10:44` | `R1.H2.R1.H2.R1.H2.R1.H1`, `R2.H1`, `R1.H2.R1.H2.R1.H1` |
 | `Constant14.c14_le_432` | 1 | 4 | `2026-12-03T20:32:01` | `R1.H1.R1.H1.R1.H1.R1.H2`, `R1.H1.R1.H1.R1.H2`, `R1.H1.R1.H2` |
@@ -84,5 +86,3 @@
 | `oeis-a293658` | 1 | 1 | `2026-12-03T18:44:34` | `R1.H1` |
 | `oeis-a273110` | 1 | 1 | `2026-12-03T18:27:23` | `R1.H1` |
 | `oeis-a279056` | 1 | 1 | `2026-12-03T18:16:30` | `R1.H1` |
-| `oeis-a273021` | 1 | 1 | `2026-12-03T18:10:52` | `R1.H1` |
-| `oeis-a272084` | 1 | 1 | `2026-12-03T18:06:13` | `R1.H1` |

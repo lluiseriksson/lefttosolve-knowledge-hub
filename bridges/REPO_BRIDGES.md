@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-03T21:34:53Z` (Cycle #45). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-03T21:44:57Z` (Cycle #46). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (371 enriched items)
+## Domain: `algebra_complexity_coding_info` (378 enriched items)
 
+- **`mo-255629`** (`pending` / `proof`, 2026-12-03) — Compact Lie group action on non-Hausdorff (but CGWH) space with Hausdorff quotient
+  - Repos: `finite-free-otto-villani`, `unitary-multiplicative-finite-free-info`, `ac0-not-in-bqac0-qpoly-certificates`, `envy-free-cake5-certificates` | Detail: `enriched/problems/mo-255629.json`
+  - Lean: `theorem main : ¬ (∀ (n : ℕ) (G : Type) [Group G] [TopologicalSpace G]     [T2Space G] [CompactSpace G] [ChartedSpace (EuclideanSpace ℝ (Fin n)) G]     [IsManifold 𝓘(ℝ, EuclideanSpa`
 - **`mo-471424`** (`pending` / `proof`, 2026-12-03) — Minimum number of possible proper colorings
   - Repos: `spectral-graph-extremal-geometry`, `extremal-spectral-graph-envelopes`, `erdos-36-minimum-overlap`, `graph-slepian-area-laws` | Detail: `enriched/problems/mo-471424.json`
   - Lean: `theorem main :     ∀ k s : ℕ, 0 < s → s ≤ k - 2 → ∀ (V : Type) [Finite V] (G : SimpleGraph V),       G.edgeSet.ncard = k + s → G.lineGraph.Colorable k →         k.factorial * (k - `
@@ -61,11 +64,8 @@ Updated `2026-12-03T21:34:53Z` (Cycle #45). Each entry includes the Lean 4 theor
 - **`mo-73858`** (`pending` / `disproof`, 2026-12-03) — Is tensor product flat with respect to the Hitchin connection?
   - Repos: `dynamical-contraction-symplectic-geometry`, `symplectic-shadow-energy-geometry`, `differential-spectral-isoperimetric-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-73858.json`
   - Lean: `theorem main : ∀ (a b : ℕ), 0 < a → 0 < b → ∀ f g : Family,     Theta a f → Horizontal a f → Theta b g → Horizontal b g →     Horizontal (a + b) (multiply f g)`
-- **`mo-57906`** (`pending` / `proof`, 2026-12-03) — Frobenius norms of Fourier coefficients of the symmetric group
-  - Repos: `det-matrix-product-verification-certificates`, `extensive-form-nfce-sharp-gap-and-hardness`, `lean-transfer-matrix`, `respaldo-lean-transfer-matrix` | Detail: `enriched/problems/mo-57906.json`
-  - Lean: `theorem main :     ∀ (n : ℕ), 2 ≤ n →     ∀ (f : Equiv.Perm (Fin n) → ℝ) (c : ℝ)       (U : Matrix (Fin n) (Fin (n - 1)) ℝ),     let P : Matrix (Fin n) (Fin n) ℝ := 1 - Matrix.of (`
 
-## Domain: `analytic_number_theory_arithmetic` (216 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (220 enriched items)
 
 - **`mo-476248`** (`pending` / `proof`, 2026-12-03) — Generalized Rademacher theorem for fractional derivatives
   - Repos: `harmonic-uncertainty-frame-geometry`, `hypercube-generalized-turan-q4`, `openai-tape-int-mult-certificates` | Detail: `enriched/problems/mo-476248.json`
@@ -126,7 +126,7 @@ Updated `2026-12-03T21:34:53Z` (Cycle #45). Each entry includes the Lean 4 theor
   - Repos: `immanant-hurwitz-stability`, `paper135-geodesic-flow-loglip`, `pde-spectral-energy-cfl-geometry`, `phase-retrieval-stability-exponents` | Detail: `enriched/problems/mo-295120.json`
   - Lean: `theorem main :     (∀ (m dm : Vec) (r dr g z : ℝ), 0 < r →       HasDerivAt (fun s : ℝ => energy (fun i => m i + s * dm i) (r+s*dr) g z)         ((∑ i, (m i / r) * dm i) + (g*z - (`
 
-## Domain: `erdos_combinatorics_graphs` (162 enriched items)
+## Domain: `erdos_combinatorics_graphs` (163 enriched items)
 
 - **`mo-471424`** (`pending` / `proof`, 2026-12-03) — Minimum number of possible proper colorings
   - Repos: `spectral-graph-extremal-geometry`, `extremal-spectral-graph-envelopes`, `erdos-36-minimum-overlap`, `graph-slepian-area-laws` | Detail: `enriched/problems/mo-471424.json`
@@ -183,8 +183,12 @@ Updated `2026-12-03T21:34:53Z` (Cycle #45). Each entry includes the Lean 4 theor
   - Repos: `harmonic-uncertainty-frame-geometry`, `tensor-perron-frobenius-scaling`, `ternary-cap-set-growth-certificates`, `boolean-fourier-arrow-geometry` | Detail: `enriched/problems/mo-328019.json`
   - Lean: `theorem main :     ∀ d : ℕ, 3 ≤ d →       (∀ n : ℤ, Multipliable (fun k : ℕ => Real.cos (Real.pi * (n : ℝ) / (d : ℝ) ^ (k + 1)))) ∧       (∀ n : ℤ,         |cantorFourier d n| ≤   `
 
-## Domain: `general` (89 enriched items)
+## Domain: `general` (93 enriched items)
 
+- **`oeis-a343268.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of A343268: Numbers that are not the sum of exactly four terms from A020330 (not necessarily distinct).
+  - Repos: `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/oeis-a343268.R1.H1.json`
+- **`oeis-a255679.R1.H2`** (`step` / `proof`, 2026-12-03) — Step H2 of A255679: Least number k such that pi(k*n)^2 = pi(i*n)^2 + pi(j*n)^2 for some 0 < i < j < k.
+  - Repos: none | Detail: `enriched/problems/oeis-a255679.R1.H2.json`
 - **`oeis-a355585`** (`pending` / `proof`, 2026-12-03) — A355585: T(j,k) are the numerators s in the representation R = s/t + (2*sqrt(3)/Pi)*u/v of the resistance between two nodes separated by th
   - Repos: `magnetic-laplacian-frustration-geometry`, `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/oeis-a355585.json`
   - Lean: `theorem main :     ∃ s u : ℕ → ℚ,       (∀ n : ℕ, R n 0 = (s n : ℝ) + 2 * Real.sqrt 3 / Real.pi * (u n : ℝ)) ∧       s 0 = 0 ∧       ∀ n : ℕ, 1 ≤ n → s n = s (n - 1) + (legendre7 (`
@@ -240,14 +244,8 @@ Updated `2026-12-03T21:34:53Z` (Cycle #45). Each entry includes the Lean 4 theor
 - **`mo-238296`** (`pending` / `proof`, 2026-12-03) — E-infinity operads explicit examples
   - Repos: none | Detail: `enriched/problems/mo-238296.json`
   - Lean: `theorem main :   (∀ (I : Type) [Fintype I], ∃ c : Op I, ∀ (n : ℕ) (x : X I n),     H c x (fun _ => 0) = x ∧ H c x (fun _ => 1) = (fun _ => c) ∧     ∀ (m : ℕ) (f : Fin m → Fin n) (p`
-- **`mo-236825`** (`pending` / `proof`, 2026-12-03) — Rational normal curves on quadrics
-  - Repos: `curve-isoperimetric-csf-geometry`, `jordan-spin-factor-and-lie-border-rank`, `normal-cone-sos-hierarchy`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/mo-236825.json`
-  - Lean: `theorem main : ∀ {K : Type*} [Field K] [Infinite K] {r : ℕ}, 3 ≤ r → ∀ (b : I r → I r → K), (∀ i, b i i = 0) → quad b (fun _ => 1) = 0 → ∀ (a : I r → K), Function.Injective a → (∀ `
-- **`mo-143924`** (`pending` / `proof`, 2026-12-03) — is this a known method for solving PDEs
-  - Repos: `pde-semigroup-robin-blowup-timestepping`, `pde-spectral-energy-cfl-geometry` | Detail: `enriched/problems/mo-143924.json`
-  - Lean: `theorem main :     (∀ z w, diagonal (hmul z w) =       ((diagonal z).1 * (diagonal w).1, (diagonal z).2 * (diagonal w).2)) ∧     (Function.LeftInverse undiagonal diagonal ∧ Functio`
 
-## Domain: `spectral_matrix_operator_pde` (260 enriched items)
+## Domain: `spectral_matrix_operator_pde` (261 enriched items)
 
 - **`mo-135769`** (`pending` / `proof`, 2026-12-03) — Operators from $L^{\infty}$ to $L^{\infty}$
   - Repos: `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `functional-operator-fredholm-geometry`, `harmonic-uncertainty-legendre-toeplitz` | Detail: `enriched/problems/mo-135769.json`
@@ -310,8 +308,11 @@ Updated `2026-12-03T21:34:53Z` (Cycle #45). Each entry includes the Lean 4 theor
   - Repos: `delegation-downward-closed-certificates`, `downward-closed-delegation-certificates`, `frame-erasure-grassmannian-geometry`, `harmonic-uncertainty-frame-geometry` | Detail: `enriched/problems/mo-443065.json`
   - Lean: `theorem main : ∀ (T : SetLang.Theory) (ν : ℕ → SetLang.Sentence),     (∀ a, Derivable a → ∀ s : World.{u} T, Holds ν a s) ∧     (∀ s : World.{u} T, Holds ν (box bot) s ↔       ¬ ∃ `
 
-## Domain: `yang_mills_lattice_qft` (33 enriched items)
+## Domain: `yang_mills_lattice_qft` (34 enriched items)
 
+- **`mo-255629`** (`pending` / `proof`, 2026-12-03) — Compact Lie group action on non-Hausdorff (but CGWH) space with Hausdorff quotient
+  - Repos: `finite-free-otto-villani`, `unitary-multiplicative-finite-free-info`, `ac0-not-in-bqac0-qpoly-certificates`, `envy-free-cake5-certificates` | Detail: `enriched/problems/mo-255629.json`
+  - Lean: `theorem main : ¬ (∀ (n : ℕ) (G : Type) [Group G] [TopologicalSpace G]     [T2Space G] [CompactSpace G] [ChartedSpace (EuclideanSpace ℝ (Fin n)) G]     [IsManifold 𝓘(ℝ, EuclideanSpa`
 - **`mo-98508`** (`pending` / `proof`, 2026-12-03) — Counter example in Tannaka reconstruction?
   - Repos: `lie-algebra-trainability-certificates`, `vinogradov-two-source-extractors-certificates`, `choi-tensor-power-positivity-and-indecomposability`, `openai-simple-polytope-diameter-certificates` | Detail: `enriched/problems/mo-98508.json`
   - Lean: `theorem main : ∃ H : ℤ → ℤ → Submodule ℚ ℚ,     (∀ i, (1 : ℚ) ∈ H i i) ∧     (∀ i j k (f g : ℚ), f ∈ H i j → g ∈ H j k → g*f ∈ H i k) ∧     (∀ i j k l (f g : ℚ), f ∈ H i j → g ∈ H `
@@ -369,7 +370,4 @@ Updated `2026-12-03T21:34:53Z` (Cycle #45). Each entry includes the Lean 4 theor
 - **`mo-443843`** (`pending` / `disproof`, 2026-12-03) — Modules over the unipotent subalgebra as direct summands of modules over a semisimple Lie algebra
   - Repos: `lie-algebra-trainability-certificates`, `positive-grassmannian-plucker-chasm`, `grh-lean-linear-window-sharp-bounds`, `radical-turnpike-galois-barriers-and-sdp` | Detail: `enriched/problems/mo-443843.json`
   - Lean: `theorem main : ∀ (g : Type) [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g],     LieAlgebra.radical ℂ g = ⊥ → ∀ n : LieSubalgebra ℂ g, Maximal Unipotent n →     ∀ (N : Type) [`
-- **`mo-158415`** (`pending` / `proof`, 2026-12-03) — On Eigenvalues of the symmetric linear transformation related to a lie algebra's representation?
-  - Repos: `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `lie-algebra-trainability-certificates`, `det-matrix-product-verification-certificates`, `cartan-symmetric-space-synchronization` | Detail: `enriched/problems/mo-158415.json`
-  - Lean: `theorem main :     ∀ {L W ι : Type} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]     [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] [Fintype ι],    `
 

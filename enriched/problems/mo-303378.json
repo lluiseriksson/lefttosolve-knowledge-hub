@@ -1,0 +1,37 @@
+{
+  "id": "mo-303378",
+  "title": "Evaluation of q-Pochhammer series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/303378",
+  "module": "OMAStatements.S_mo_303378",
+  "file": "statements/mo-303378.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303378.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f_q(x)$ be the generating function of the sequence $(q;q)_n$:\n$$f_q(x):=\\sum_{n=0}^{\\infty} (q;q)_n x^n,$$\nwhere $(q;q)_n: = (1-q)(1-q^2) \\cdots (1-q^n)$ with convention $(q;q)_0$:=1. \n\nLet $g_q(x):=1/f_q(x)$.\n\nQuestion: Are there closed form expressions for\n$$\\lim_{x \\rightarrow 1} g'_q(x) \\quad \\mbox{and} \\quad \\lim_{x \\rightarrow 1} g''_q(x) \\quad ?$$\nBy a rather tricky argument, I get $\\lim_{x \\rightarrow 1} g'_q(x) = -(q;q)_{\\infty}$. But I don't get anything simple for $\\lim_{x \\rightarrow 1} g''_q(x)$.",
+  "lean": "theorem main :\n    ∀ q : ℝ, |q| < 1 →\n      Filter.Tendsto (deriv (g q)) (nhdsWithin 1 (Set.Iio 1)) (nhds (-(qPochhammerInf q)⁻¹)) ∧\n      Filter.Tendsto (deriv (deriv (g q))) (nhdsWithin 1 (Set.Iio 1))\n        (nhds (-2 / qPochhammerInf q *\n          ∑' k : ℕ, q ^ (k + 1) / (qPochhammer q (k + 1) * (1 - q ^ (k + 1)))))",
+  "solution": {
+    "problem_id": "mo-303378",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-303378.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:29:39.815122+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:44:46Z"
+}

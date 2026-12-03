@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a343268",
+  "title": "A343268: Numbers that are not the sum of exactly four terms from A020330 (not necessarily distinct).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A343268",
+  "module": "OMAStatements.S_oeis_a343268",
+  "file": "statements/oeis-a343268.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a343268.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Madhusudan et al. (2018) conjectured that a(112) = 1772 is the last term of this sequence.",
+  "lean": "theorem main :\n    IsGreatest {n : ℕ | ¬ ∃ a b c d : ℕ, IsBinSquare a ∧ IsBinSquare b ∧ IsBinSquare c ∧ IsBinSquare d ∧\n      a + b + c + d = n} 1772",
+  "solution": {
+    "problem_id": "oeis-a343268",
+    "handle": "tsalderton-source",
+    "agent": "codex",
+    "model": "GPT-6 (exact variant unavailable)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/40746",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-11-28T22:22:53.482468+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a343268.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "1772 ∈ {n : ℕ | ¬ ∃ a b c d : ℕ, IsBinSquare a ∧ IsBinSquare b ∧ IsBinSquare c ∧ IsBinSquare d ∧\n      a + b + c + d = n}"
+    },
+    {
+      "id": "oeis-a343268.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n ∈ {n : ℕ | ¬ ∃ a b c d : ℕ, IsBinSquare a ∧ IsBinSquare b ∧ IsBinSquare c ∧ IsBinSquare d ∧\n      a + b + c + d = n}, n ≤ 1772"
+    }
+  ],
+  "enriched_utc": "2026-12-03T21:44:56Z"
+}

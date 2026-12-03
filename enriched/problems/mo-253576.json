@@ -1,0 +1,36 @@
+{
+  "id": "mo-253576",
+  "title": "Expected number of substring in random string",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/253576",
+  "module": "OMAStatements.S_mo_253576",
+  "file": "statements/mo-253576.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253576.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider random string of length $n$ over alphabet of size $|\\mathcal{A}|=a$ ($a^n$ strings in total). What's expected number of distinct substrings of this string? What's expected number of distinct substrings of length $k$?\n\nIn other words, find size of the set $$\\left\\{(s, t)| s \\in \\mathcal{A}^n, t \\in \\mathcal{A} ^ k, t\\ \\text{is substring of}\\ s \\right\\}.$$\nDoes it possible to calculate this number in polynomial time (i.e. $poly(n,k,a)$)?\n\nI am looking for exact formula or alogirthm to calculate this number, but asymptotics results are also welcome.",
+  "lean": "theorem main :\n    (∀ n a : ℕ, 1 ≤ a → N n 1 a = a * (a ^ n - (a - 1) ^ n)) ∧\n    (∀ n a : ℕ, 1 ≤ n → 1 ≤ a → N n n a = a ^ n) ∧\n    (∀ n k a : ℕ, 1 ≤ k → k ≤ n → 1 ≤ a →\n      N n k a ≤ a ^ n * min (a ^ k) (n - k + 1)) ∧\n    (∀ n k a : ℕ, 1 ≤ k → k ≤ n → 1 ≤ a →\n      a ^ (n + k) - a ^ (k + n % k) * (a ^ k - 1) ^ (n / k) ≤ N n k a) ∧\n    (∀ k a : ℕ, 1 ≤ k → 1 ≤ a →\n      Tendsto (fun n : ℕ => (N n k a : ℝ) / (a : ℝ) ^ n) atTop (nhds ((a : ℝ) ^ k)))",
+  "solution": {
+    "problem_id": "mo-253576",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-253576.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:29:12.811027+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:44:49Z"
+}

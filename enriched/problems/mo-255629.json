@@ -1,0 +1,36 @@
+{
+  "id": "mo-255629",
+  "title": "Compact Lie group action on non-Hausdorff (but CGWH) space with Hausdorff quotient",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/255629",
+  "module": "OMAStatements.S_mo_255629",
+  "file": "statements/mo-255629.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-255629.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that we are in the following situation: a compact Lie group $G$ acts on a compact space $X$ which is not necessarily Hausdorff. $X$ is assumed to be compactly generated and weakly Hausdorff, though. The quotient space $X/G$ is Hausdorff.\n\nDoes this imply that $X$ is Hausdorff? I do not think this is true but I'm also unable to find a counterexample since I cannot come up with a non-Hausdorff space that admits a non-trivial $G$-action in the first place.\n\nThe reason I'm thinking about this is the following: If the $G$-action on $X$ was additionally free (and $X$ was Hausdorff), then $X$, being compact and Hausdorff, would be completely regular, and hence the quotient map $X \\to X/G$ would be a fiber bundle by a result of Bredon. I'm also interested in whether $X \\to X/G$ is a fiber bundle if $X,G,X/G$ are as above and the $G$-action is free.",
+  "lean": "theorem main : ¬ (∀ (n : ℕ) (G : Type) [Group G] [TopologicalSpace G]\n    [T2Space G] [CompactSpace G] [ChartedSpace (EuclideanSpace ℝ (Fin n)) G]\n    [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ G]\n    [LieGroup 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ G]\n    (X : Type) [TopologicalSpace X] [CompactSpace X] [MulAction G X]\n    [ContinuousSMul G X], CompactlyGeneratedSpace X → compactImagesClosed X →\n    T2Space (Quotient (MulAction.orbitRel G X)) → T2Space X)",
+  "solution": {
+    "problem_id": "mo-255629",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143995",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T21:38:24.216787+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:44:41Z"
+}

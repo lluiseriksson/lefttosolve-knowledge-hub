@@ -1,8 +1,82 @@
 {
-  "updated_utc": "2026-12-03T21:34:53Z",
-  "cycle": 45,
-  "count": 748,
+  "updated_utc": "2026-12-03T21:44:57Z",
+  "cycle": 46,
+  "count": 763,
   "items": [
+    {
+      "problem_id": "mo-255629",
+      "title": "Compact Lie group action on non-Hausdorff (but CGWH) space with Hausdorff quotient",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T21:38:24.216787+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143995",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_255629",
+      "proofFile": "proofs/mo-255629.lean",
+      "lean_preview": "theorem main : ¬ (∀ (n : ℕ) (G : Type) [Group G] [TopologicalSpace G]\n    [T2Space G] [CompactSpace G] [ChartedSpace (EuclideanSpace ℝ (Fin n)) G]\n    [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ G]\n    [LieGroup 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ G]\n    (X : Type) [TopologicalSpace X] [CompactSpace X",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "lie group"
+      ],
+      "matched_repos": [
+        "finite-free-otto-villani",
+        "unitary-multiplicative-finite-free-info",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "envy-free-cake5-certificates",
+        "envy-free-five-agent-certificates",
+        "finite-free-heatflow-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "oeis-a343268.R1.H1",
+      "title": "Step H1 of A343268: Numbers that are not the sum of exactly four terms from A020330 (not necessarily distinct).",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-03T21:38:21.953134+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144005",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a343268_R1",
+      "proofFile": "proofs/oeis-a343268.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "oeis-a255679.R1.H2",
+      "title": "Step H2 of A255679: Least number k such that pi(k*n)^2 = pi(i*n)^2 + pi(j*n)^2 for some 0 < i < j < k.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-03T21:38:19.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144105",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a255679_R1",
+      "proofFile": "proofs/oeis-a255679.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
     {
       "problem_id": "mo-471424",
       "title": "Minimum number of possible proper colorings",
@@ -6552,6 +6626,40 @@
       "priority_score": 87
     },
     {
+      "problem_id": "mo-355150",
+      "title": "Is every generator of $Z({\\rm Spin}_n^{\\epsilon}(q))$ a square element in ${\\rm Spin}_n^{\\epsilon}(q)$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:29:58.297147+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-355150.lean",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_355150",
+      "proofFile": "proofs/mo-355150.lean",
+      "lean_preview": "theorem main :\n    ∀ (F : Type*) [Field F] [Fintype F]\n      (m : ℕ) (hm : 3 ≤ m) (ε : ℤ) (hε : ε = 1 ∨ ε = -1)\n      (hqm : ((Fintype.card F : ℤ) ^ m) ≡ ε [ZMOD 4])\n      [Invertible (2 : F)]\n      (V : Type*) [AddCommGroup V] [Module F V] [FiniteDimensional F V]\n      (hdim : Module.finrank F V = ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "openai-simple-polytope-diameter-certificates",
+        "orthogonal-minimax-coherence-and-conference-rigidity",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "choi-tensor-power-positivity-and-indecomposability"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "mo-346702",
       "title": "Dual space of the completion of the space of Lipschitz functions",
       "outcome": "pending",
@@ -6653,6 +6761,39 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-306404",
+      "title": "Does this formula for caliper diameter hold for concave polyhedra?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:29:43.73896+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-306404.lean",
+      "fields": [
+        "Convex & Discrete Geometry",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_306404",
+      "proofFile": "proofs/mo-306404.lean",
+      "lean_preview": "theorem main :\n    ∃ P : Polyhedron3D, ¬ Convex ℝ P.solid ∧ avgCaliperDiameter P.solid ≠ P.edgeFormula",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "information"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "quantum-entropic-metric-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "openai-simple-polytope-diameter-certificates"
+      ],
+      "top_repo_score": 17,
+      "priority_score": 108
+    },
+    {
       "problem_id": "mo-306069",
       "title": "On effective constructions in the functional analysis of Volterra's integration operator",
       "outcome": "pending",
@@ -6683,6 +6824,35 @@
       ],
       "top_repo_score": 10,
       "priority_score": 108
+    },
+    {
+      "problem_id": "mo-303378",
+      "title": "Evaluation of q-Pochhammer series",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:29:39.815122+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-303378.lean",
+      "fields": [
+        "Number Theory",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_303378",
+      "proofFile": "proofs/mo-303378.lean",
+      "lean_preview": "theorem main :\n    ∀ q : ℝ, |q| < 1 →\n      Filter.Tendsto (deriv (g q)) (nhdsWithin 1 (Set.Iio 1)) (nhds (-(qPochhammerInf q)⁻¹)) ∧\n      Filter.Tendsto (deriv (deriv (g q))) (nhdsWithin 1 (Set.Iio 1))\n        (nhds (-2 / qPochhammerInf q *\n          ∑' k : ℕ, q ^ (k + 1) / (qPochhammer q (k + 1) *",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "aqft-split-inclusion-series",
+        "delegation-downward-closed-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "openai-simple-polytope-diameter-certificates",
+        "respaldo-aqft-split-inclusion-series"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
     },
     {
       "problem_id": "mo-281878",
@@ -6716,6 +6886,168 @@
       ],
       "top_repo_score": 12,
       "priority_score": 108
+    },
+    {
+      "problem_id": "mo-277020",
+      "title": "Expectation involving maximum of Gaussian variables",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:29:26.864662+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-277020.lean",
+      "fields": [
+        "Operator Theory",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_277020",
+      "proofFile": "proofs/mo-277020.lean",
+      "lean_preview": "theorem main :\n    ∀ (d k : ℕ) (hk : 1 ≤ k) (W : Fin k → EuclideanSpace ℝ (Fin d)),\n      Pairwise (fun i j => W i ≠ W j) →\n      ∫ x, (Finset.univ.sup' ⟨⟨0, hk⟩, Finset.mem_univ _⟩\n          (fun i => inner ℝ (W i) x)) • x\n          ∂(ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin d))) =\n    ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "quantum-hedetniemi-operator-calculus",
+        "constructive-approximation-extremals",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "functional-operator-fredholm-geometry",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-2754",
+      "title": "Asymptotics for Christoffel number",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:29:24.33985+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-2754.lean",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_2754",
+      "proofFile": "proofs/mo-2754.lean",
+      "lean_preview": "theorem main :\n    (∀ n : ℕ, 1 ≤ n →\n      (∃ x : Fin n → ℝ, StrictMono x ∧\n        ∀ i : Fin n, x i ∈ Set.Ioo (-1 : ℝ) 1 ∧ (legendrePoly n).IsRoot (x i)) ∧\n      (∀ x : Fin n → ℝ, StrictMono x → (∀ i : Fin n, (legendrePoly n).IsRoot (x i)) →\n        (∀ i : Fin n, x i ∈ Set.Ioo (-1 : ℝ) 1) ∧\n       ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "harmonic-uncertainty-frame-geometry",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "complex-polynomial-szego-mahler-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-271710",
+      "title": "Zero digits of a p-adic algebraic number",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:29:22.3291+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-271710.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_271710",
+      "proofFile": "proofs/mo-271710.lean",
+      "lean_preview": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (α : ℤ_[p]),\n      (∃ a : ℕ → ℕ, (∀ i, a i < p) ∧\n        ∀ k : ℕ, (p : ℤ_[p]) ^ k ∣\n          α - ∑ i ∈ Finset.range k, (a i : ℤ_[p]) * (p : ℤ_[p]) ^ i) ∧\n      (∀ (P : ℤ[X]) (a : ℕ → ℕ),\n        Irreducible P → 2 ≤ P.natDegree → Polynomial.aeval α P = 0 ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "p-adic",
+        "polynomial",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "heisenberg-large-davenport",
+        "openai-simple-polytope-diameter-certificates",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "mo-269548",
+      "title": "Has this kind of design been studied before?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:29:20.488034+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-269548.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_269548",
+      "proofFile": "proofs/mo-269548.lean",
+      "lean_preview": "theorem main :\n    (∀ (v k lam : ℕ), lam < k → k ≤ v →\n        ∀ (B : Finset (Finset (Fin v))),\n          (∀ A ∈ B, A.card = k) →\n          (∀ A ∈ B, ∀ C ∈ B, A ≠ C → (A ∩ C).card = lam) →\n          B.card ≤ v) ∧\n    (∀ (v k : ℕ), 2 ≤ k → k ≤ v →\n        ∀ (B : Finset (Finset (Fin v))),\n          (∀",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "design"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-253576",
+      "title": "Expected number of substring in random string",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:29:12.811027+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-253576.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_253576",
+      "proofFile": "proofs/mo-253576.lean",
+      "lean_preview": "theorem main :\n    (∀ n a : ℕ, 1 ≤ a → N n 1 a = a * (a ^ n - (a - 1) ^ n)) ∧\n    (∀ n a : ℕ, 1 ≤ n → 1 ≤ a → N n n a = a ^ n) ∧\n    (∀ n k a : ℕ, 1 ≤ k → k ≤ n → 1 ≤ a →\n      N n k a ≤ a ^ n * min (a ^ k) (n - k + 1)) ∧\n    (∀ n k a : ℕ, 1 ≤ k → k ≤ n → 1 ≤ a →\n      a ^ (n + k) - a ^ (k + n % k) ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "polynomial-master-equations-certificates",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "openai-strongly-polynomial-lp-certificates",
+        "strongly-poly-lp-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-decomposition-reconfig-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
     },
     {
       "problem_id": "mo-229230",
@@ -21462,6 +21794,33 @@
       "priority_score": 123
     },
     {
+      "problem_id": "oeis-a255679",
+      "title": "A255679: Least number k such that pi(k*n)^2 = pi(i*n)^2 + pi(j*n)^2 for some 0 < i < j < k.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:51:31.29386+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124700",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a255679",
+      "proofFile": "proofs/oeis-a255679.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 0 < n → ∃ i j k : ℕ, 0 < i ∧ i < j ∧ j < k ∧\n    Nat.primeCounting (k * n) ^ 2 = Nat.primeCounting (i * n) ^ 2 + Nat.primeCounting (j * n) ^ 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "paper144-pythagorean-hl-pairs"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 94
+    },
+    {
       "problem_id": "mo-334984",
       "title": "Elliptic curve model of the finite field extension",
       "outcome": "pending",
@@ -23213,6 +23572,69 @@
       "priority_score": 97
     },
     {
+      "problem_id": "mo-428347",
+      "title": "Does there exist a finitely generated, torsion group $G$ with a residually finite ascending HNN extension?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T23:05:54.502136+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122346",
+      "fields": [
+        "Group Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_428347",
+      "proofFile": "proofs/mo-428347.lean",
+      "lean_preview": "theorem main : ∃ (G : Type) (_ : Group G) (φ : G →* G) (hφ : Function.Injective φ),\n    Group.FG G ∧ IsMulTorsion G ∧ ¬ Function.Surjective φ ∧\n    ResiduallyFinite\n      (HNNExtension G ⊤ φ.range (Subgroup.topEquiv.trans (MonoidHom.ofInjective hφ)))",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "monoid",
+        "ring"
+      ],
+      "matched_repos": [
+        "extension-complexity-nonadditivity-certificates",
+        "extension-complexity-cartesian-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "oeis-a073652",
+      "title": "A073652: Primes which occur as the difference of consecutive prime powers >1 as and when they occur.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T23:05:54.415648+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122352",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a073652",
+      "proofFile": "proofs/oeis-a073652.lean",
+      "lean_preview": "theorem main : ∀ p : ℕ, p.Prime →\n    ∃ lower upper : ℕ, ConsecutiveCompositePrimePowers lower upper ∧ upper - lower = p",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "unary-tracker-t-count-lower-bounds"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
       "problem_id": "mo-142344",
       "title": "Cospectrality and dimension of graphs",
       "outcome": "open",
@@ -23460,6 +23882,31 @@
       "matched_repos": [],
       "top_repo_score": 0,
       "priority_score": 60
+    },
+    {
+      "problem_id": "oeis-a343268",
+      "title": "A343268: Numbers that are not the sum of exactly four terms from A020330 (not necessarily distinct).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-11-28T22:22:53.482468+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/40746",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a343268",
+      "proofFile": "proofs/oeis-a343268.lean",
+      "lean_preview": "theorem main :\n    IsGreatest {n : ℕ | ¬ ∃ a b c d : ℕ, IsBinSquare a ∧ IsBinSquare b ∧ IsBinSquare c ∧ IsBinSquare d ∧\n      a + b + c + d = n} 1772",
+      "open_steps_remaining": [
+        "oeis-a343268.R1.H2"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
     },
     {
       "problem_id": "Erdos89.erdos_89.variants.n_dvd_log_n",

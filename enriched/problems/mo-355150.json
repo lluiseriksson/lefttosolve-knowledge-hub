@@ -1,0 +1,36 @@
+{
+  "id": "mo-355150",
+  "title": "Is every generator of $Z({\\rm Spin}_n^{\\epsilon}(q))$ a square element in ${\\rm Spin}_n^{\\epsilon}(q)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/355150",
+  "module": "OMAStatements.S_mo_355150",
+  "file": "statements/mo-355150.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355150.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A. I wonder if every generator of $Z({\\rm Spin}_n^{\\epsilon}(q))$ is a square element in ${\\rm Spin}_n^{\\epsilon}(q)$?\n\nB. When $Z(\\Omega_{2m}^{\\epsilon}(q))\\cong C_2$, is the unique element of order two in $Z(\\Omega_{2m}^{\\epsilon}(q))$ a square element in $\\Omega_{2m}^{\\epsilon}(q)$？\n\nNotes： \n\n• Here the ground field is a finite field $F_q$ with $q$ a power of some prime $p$.\n\n• We always set $n=2m\\geq 6$ and $q^m\\equiv \\epsilon~({\\rm mod}~4)$.\n\nSome quoted results:\n\nIf $m\\geq 3$, then $P\\Omega^{\\epsilon}(2m,q)$ is a finite simple group.\n\nIt is easy to find elements of the spin group which square to $-1$, and hence the spin group is a proper double cover of the orthogonal group. We write ${\\rm Spin}_n^\\epsilon(q)$ for this group of shape $2.\\Omega_n^\\epsilon(q)$.\n\nIf $n$ is odd, or if $n=2m$ and $q^m\\equiv -\\epsilon~{\\rm mod}~4$, then $\\Omega_n^\\epsilon(q)$ is already simple and the spin group has the structure $2.\\Omega_n^\\epsilon(q)$.\n\nIf $n=2m$ and $q^m\\equiv \\epsilon~({\\rm mod}~4)$, then $\\Omega_n^\\epsilon(q)$ has a centre of order 2, and the spin group has the structure $4.{\\rm P\\Omega}_n^\\epsilon (q)$ if $m$ is odd, and the structure $2^2.{\\rm P\\Omega}_n^\\epsilon (q)$ …",
+  "lean": "theorem main :\n    ∀ (F : Type*) [Field F] [Fintype F]\n      (m : ℕ) (hm : 3 ≤ m) (ε : ℤ) (hε : ε = 1 ∨ ε = -1)\n      (hqm : ((Fintype.card F : ℤ) ^ m) ≡ ε [ZMOD 4])\n      [Invertible (2 : F)]\n      (V : Type*) [AddCommGroup V] [Module F V] [FiniteDimensional F V]\n      (hdim : Module.finrank F V = 2 * m)\n      (Q : QuadraticForm F V)\n      (hQ : (QuadraticMap.associated (R := F) Q).SeparatingLeft)\n      (htype : (∃ S : Submodule F V, Module.finrank F S = m ∧ ∀ v ∈ S, Q v = 0) ↔ ε = 1),\n      (Nat.card (Subgroup.center (spinGroup Q)) = 4 ∧\n        ((∃ z : spinGroup Q,\n            Subgroup.zpowers z = Subgroup.center (spinGroup Q)) ↔ Odd m) ∧\n        (∀ z : spinGroup Q,\n          Subgroup.zpowers z = Subgroup.center (spinGroup Q) →\n          ((∃ g : spinGroup Q, g * g = z) ↔\n            ((Fintype.card F : ℤ) ^ m) ≡ ε [ZMOD 8])) ∧\n        (∀ z ∈ Subgroup.center (spinGroup Q),\n          (∃ g : spinGroup Q, g * g = z) ↔\n            (spinHom Q hQ z = 1 ∨ ((Fintype.card F : ℤ) ^ m) ≡ ε [ZMOD 8]))) ∧\n      (∃ z₀ : omegaGroup Q hQ,\n        z₀ ∈ Subgroup.center (omegaGroup Q hQ) ∧\n        orderOf z₀ = 2 ∧\n        (∀ z ∈ Subgroup.center (omegaGroup Q hQ), z = 1 ∨ z = z₀) ∧\n        ((∃ g : omegaGroup Q hQ, g * g = z₀) ↔\n          ((Fintype.card F : ℤ) ^ m) ≡ ε [ZMOD 8]))",
+  "solution": {
+    "problem_id": "mo-355150",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-355150.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:29:58.297147+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:44:45Z"
+}
