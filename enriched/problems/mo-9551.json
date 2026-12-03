@@ -1,0 +1,36 @@
+{
+  "id": "mo-9551",
+  "title": "Concentration of measure for gaussian inner products",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/9551",
+  "module": "OMAStatements.S_mo_9551",
+  "file": "statements/mo-9551.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-9551.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There exists extensive theory for the concentration of Gaussian measure. Through that, it can be easily proved that the square of the $\\ell_2$ norm of a length $n$ zero mean Gaussian vector ${\\bf x}$ with covariance matrix ${\\bf I}_n$ is concentrated around $n$ with overwhelming probability. Such a result also follows immediately from the Restricted Isometry Property that holds for Gaussian matrices. I was wondering if any concentration results could be inferred for inner products of Gaussian i.i.d random variables. Namely, if $\\Pr(|{\\bf x}{\\bf y}|<\\alpha)$ is overwhelming (or exponentially vanishing in $n$) for some meaningful $\\alpha$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 1 ≤ n →\n    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (X Y : Fin n → Ω → ℝ),\n      (∀ i, Measurable (X i)) →\n      (∀ i, Measurable (Y i)) →\n      iIndepFun (Sum.elim X Y) P →\n      (∀ i, P.map (X i) = gaussianReal 0 1) →\n      (∀ i, P.map (Y i) = gaussianReal 0 1) →\n      ∀ t : ℝ, 0 ≤ t →\n        (P {ω | t ≤ |∑ i : Fin n, X i ω * Y i ω|}).toReal ≤\n          2 * Real.exp (-min (t ^ 2 / (4 * (n : ℝ))) (t / (2 * Real.sqrt 2)))",
+  "solution": {
+    "problem_id": "mo-9551",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-9551.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:42:56.051219+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:55:02Z"
+}

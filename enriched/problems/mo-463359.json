@@ -1,0 +1,37 @@
+{
+  "id": "mo-463359",
+  "title": "Splitting natural numbers into subsets with sums equal to A066258",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/463359",
+  "module": "OMAStatements.S_mo_463359",
+  "file": "statements/mo-463359.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463359.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "• Let $F(n)$ be A000045 i.e. Fibonacci numbers. Here\n$$\nF(n) = F(n-1) + F(n-2), \\\\\nF(0) = 0, F(1) = 1\n$$\n\n• Let $a(n)$ be A066258 i.e.\n$$\na(n) = F(n)^2F(n+1)\n$$\n\n• Let $b(n)$ be A345253 i.e. maximal Fibonacci tree: Arrangement of the positive integers as labels of a complete binary tree.\n\n• Let $c(n)$ be an integer sequence such that\n$$\nc(2n+1) = b(2^{n+1} - 1) + \\sum\\limits_{i=1}^{n}\\sum\\limits_{j=1}^{\\frac{4^i}{2}} b(2^{n + i + 1} - 4^i + j - 1), \\\\\nc(2n) = b(2^{n+1} - 2) + \\sum\\limits_{i=1}^{n-1}\\sum\\limits_{j=1}^{4^i} b(2^{n + i + 1} - 2\\cdot4^i + j - 1)\n$$\n\nI conjecture that $$c(n)=a(n).$$\n\nI also conjecture that each $b(k)$ is used in the summation of $c(m)$ no more than once.\n\nHere is the PARI/GP program to check it numerically:\n\n [code] \nIs there a way to prove it?",
+  "lean": "theorem main :\n    (∀ m : ℕ, c m = a m) ∧\n    (∀ M : ℕ, ((List.range M).flatMap indices).Nodup)",
+  "solution": {
+    "problem_id": "mo-463359",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-463359.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:41:40.914792+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:55:05Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-468398",
+  "title": "Monotonicity of the rank of finitely generated closed sublattices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/468398",
+  "module": "OMAStatements.S_mo_468398",
+  "file": "statements/mo-468398.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468398.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be a Banach lattice. We consider finitely generated elements in the class of all closed sublattices of $E$. Let $F$ be a closed sublattice $E$. Then a subset $G \\subseteq F$ is called generator of $F$ if\n$$\nF = \\bigcap \\{ \\hat F \\subseteq E : \\hat G \\subseteq \\hat F, \\, \\hat F \\text{ is a closed sublattice of } E \\}.\n$$\nWe call a closed sublattice $F$ of $E$ finitely generated if $F$ has a generator $G$ with finite cardinality. The minimum cardinality of a generator of $F$ is called the rank of $F$.\n\nQuestion: Is the rank operator monotone? More precisely, let $F_1$ and $F_2$ be finitely generated closed sublattices of $E$ with $F_1 \\subseteq F_2$. Does $\\operatorname{rank}(F_1) \\leq \\operatorname{rank}(F_2)$ always hold?\n\nThis seems to be the case in the Banach lattice of continuous functions from some compact Hausdorff space $K$ into the reals or the complex numbers. However, the only known proof that I know relies heavily on the Gelfand-Kakutani representation theorem for AM-spaces. I am not sure how this can proof can be generalised.",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [Lattice E]\n      [IsOrderedAddMonoid E] [PosSMulMono ℝ E],\n      (∀ x y : E, x ⊔ (-x) ≤ y ⊔ (-y) → ‖x‖ ≤ ‖y‖) →\n      ∀ (F₁ F₂ : ClosedSublattice E),\n        IsFinitelyGenerated F₁ → IsFinitelyGenerated F₂ → F₁.carrier ⊆ F₂.carrier →\n        rank F₁ ≤ rank F₂",
+  "solution": {
+    "problem_id": "mo-468398",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-468398.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:41:44.419134+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:55:04Z"
+}

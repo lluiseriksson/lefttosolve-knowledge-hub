@@ -1,0 +1,37 @@
+{
+  "id": "mo-373616",
+  "title": "Perturbation bound for SVD (denoising for a low-rank matrix)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/373616",
+  "module": "OMAStatements.S_mo_373616",
+  "file": "statements/mo-373616.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373616.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $A$ is a $m\\times n$ matrix with rank $r$, and we observe the matrix $\\hat A = A + E$. Let $\\hat A_r$ be the $r$-SVD of $\\hat A$. That is, if $A=U\\Sigma V^\\top$ is the singular value decomposition of $A$, then $\\hat A_r = U\\Sigma_r V^\\top$, where $\\Sigma_r$ keeps only the top $r$ entries.\n\nWhat is the best possible bound for $||A-\\hat A_r||_F$ in terms of $||E||$?\n\nMy guess is that there is a bound of the form $||A-\\hat A_r||_F\\le C\\sqrt r||E||$ (and this is what I am hoping for for my application), as this says that doing a SVD can \"denoise\" a noisy observation of a low-rank matrix---compare with the error in $\\hat A$, which is only bounded as $||\\hat A - A||_F\\le \\sqrt{\\min\\{m,n\\}}||E||$). I would also be OK with a high-probability bound when E is a random matrix satisfying some general conditions (that are less restrictive than e.g., having iid entries).\n\nI feel this is a standard result but I am having trouble finding bounds for $||A-\\hat A_r||_F$ in the literature. Wedin's Theorem give bounds for the perturbation to the singular values and singular vectors, but this is not what I am interested in. Naive application of Wedin's Theorem gives a factor of …",
+  "lean": "theorem main :\n    ∀ (m n r : ℕ) (A E : Matrix (Fin m) (Fin n) ℝ)\n      (U : Matrix (Fin m) (Fin m) ℝ) (V : Matrix (Fin n) (Fin n) ℝ)\n      (σ : Fin (min m n) → ℝ),\n      A.rank ≤ r →\n      U.transpose * U = 1 →\n      V.transpose * V = 1 →\n      (∀ i, 0 ≤ σ i) →\n      Antitone σ →\n      A + E = U * diagRect m n σ * V.transpose →\n      frobeniusNorm (A - U * truncDiag m n r σ * V.transpose) ≤\n        2 * Real.sqrt (2 * (r : ℝ)) * spectralNorm E",
+  "solution": {
+    "problem_id": "mo-373616",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-373616.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:40:37.187886+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:54:52Z"
+}

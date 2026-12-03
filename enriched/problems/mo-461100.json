@@ -1,0 +1,37 @@
+{
+  "id": "mo-461100",
+  "title": "Is the Leray projection continuous with respect to the Frechet topology of smooth periodic vector fields in $3$ dimensions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/461100",
+  "module": "OMAStatements.S_mo_461100",
+  "file": "statements/mo-461100.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461100.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{T}^3:=(\\mathbb{R}/\\mathbb{Z})^3$ be the $3$-torus and $C^\\infty(\\mathbb{T}^3,\\mathbb{R}^3)$ be the Frechet space of smooth periodic vector fields on $\\mathbb{T}^3$.\n\nBy Helmholtz decomposition (or Hodge's Theorem), each $f \\in C^\\infty(\\mathbb{T}^3,\\mathbb{R}^3)$ is uniquely written as\n\\begin{equation}\nf(x)=a+g(x)+h(x)\n\\end{equation}\nwhere $a \\in \\mathbb{R}^3$ is a constant vector while $g, h \\in C^\\infty(\\mathbb{T}^3,\\mathbb{R}^3)$ satisfy\n\n• $\\int_{\\mathbb{T}^3}g=\\int_{\\mathbb{T}^3}h=0$\n\n• $\\nabla \\times g = 0$, that is $g$ is curl-free\n\n• $\\nabla \\cdot h=0$, that is $h$ is divergence-free\n\nNow, the Leray projection $\\mathbb{P}$ is a linear map on $C^\\infty(\\mathbb{T}^3,\\mathbb{R}^3)$ defined by\n\\begin{equation}\n\\mathbb{P}f= h\n\\end{equation}\n\nNow, I wonder if this $\\mathbb{P}$ is continuous with respect to the Frechet topology of $C^\\infty(\\mathbb{T}^3,\\mathbb{R}^3)$. I am concerned with this issue because the seminorms on $C^\\infty(\\mathbb{T}^3,\\mathbb{R}^3)$ contain supremums, and usual Fourier expansion is not (equi-)continuous with respect to $L^\\infty$-norm..\n\nCould anyone pleaes clarify for me?",
+  "lean": "theorem main :\n    (∀ f : SmoothField, ∃! p : Vec3 × SmoothField × SmoothField,\n      IsHelmholtzDecomp f p.1 p.2.1 p.2.2) ∧\n    (∀ P : SmoothField → SmoothField,\n      (∀ f : SmoothField, ∃ a g, IsHelmholtzDecomp f a g (P f)) → Continuous P)",
+  "solution": {
+    "problem_id": "mo-461100",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-461100.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:41:33.637325+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:55:07Z"
+}

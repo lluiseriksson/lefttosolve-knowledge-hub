@@ -1,0 +1,36 @@
+{
+  "id": "mo-479629",
+  "title": "Analytic function with values in $L^1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/479629",
+  "module": "OMAStatements.S_mo_479629",
+  "file": "statements/mo-479629.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-479629.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $(\\Omega, \\Sigma, \\mu)$ is a measure space.\nLet $D$ be the unit open disk and $F : D \\rightarrow L^1(\\mu)$ be an analytic function. Is it true that for a.e. $w \\in \\Omega$ the function $F(\\cdot)(w) \\rightarrow \\mathbb{C}$ is analytic? Do we need to impose some condition on the measure space to obtain that?",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω)\n      (F : ℂ → Lp ℂ 1 μ),\n      AnalyticOnNhd ℂ F (Metric.ball 0 1) →\n      ∃ g : ℂ → Ω → ℂ,\n        (∀ z ∈ Metric.ball (0 : ℂ) 1, g z =ᵐ[μ] F z) ∧\n        (∀ᵐ ω ∂μ, AnalyticOnNhd ℂ (fun z => g z ω) (Metric.ball 0 1))",
+  "solution": {
+    "problem_id": "mo-479629",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-479629.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:41:54.542418+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:55:04Z"
+}

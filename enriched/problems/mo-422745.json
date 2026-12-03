@@ -1,0 +1,37 @@
+{
+  "id": "mo-422745",
+  "title": "Tauberian theorem with flatness condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/422745",
+  "module": "OMAStatements.S_mo_422745",
+  "file": "statements/mo-422745.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422745.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $f(z)=\\sum_{n=0}^{\\infty}a_nz^n$ is a series with $a_n\\in \\mathbb{R}$ and radius of convergence $1$ and such that $f$ restricted to $[0,1[$ admits a smooth extension to $[0,1]$ with $f^{(n)}(1)=0$ for all $n=0,1,\\cdots$. Does it follow that $\\sum_{n=0}^\\infty a_n$ converge? (by Abel necessarily to $0$)\n\nThanks in advance.\n\nEdit: By the original Tauberian theorem, the question is equivalent to asking is $|a_n|$ is bounded?\n\nI might be overcomplicating things, but I just need this in my research for $f(z)=e^{-\\frac{1}{1-z}}$ but the Taylor series didn't seem too helpful.",
+  "lean": "theorem main :\n    ¬ (∀ (a : ℕ → ℝ) (F : ℝ → ℝ),\n      (∀ r : ℝ, 0 ≤ r → r < 1 → Summable (fun n : ℕ => |a n| * r ^ n)) →\n      (∀ r : ℝ, 1 < r → ¬ Summable (fun n : ℕ => |a n| * r ^ n)) →\n      (∀ x ∈ Set.Ico (0 : ℝ) 1, HasSum (fun n : ℕ => a n * x ^ n) (F x)) →\n      (∀ k : ℕ, ContDiffOn ℝ k F (Set.Icc 0 1)) →\n      (∀ k : ℕ, iteratedDerivWithin k F (Set.Icc 0 1) 1 = 0) →\n      ∃ L : ℝ, Filter.Tendsto (fun N : ℕ => ∑ n ∈ Finset.range N, a n)\n        Filter.atTop (nhds L))",
+  "solution": {
+    "problem_id": "mo-422745",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143479",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:45:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:55:00Z"
+}

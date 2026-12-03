@@ -1,0 +1,36 @@
+{
+  "id": "mo-463130",
+  "title": "Can we control the Wasserstein metric between $\\mu$ and $\\nu$ by their moment difference?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/463130",
+  "module": "OMAStatements.S_mo_463130",
+  "file": "statements/mo-463130.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463130.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix $p \\in [1, \\infty)$. Let $(\\mathcal P_p(\\mathbb R^d), W_p)$ be the Wasserstein space of all Borel probability measures on $\\mathbb R^d$ with finite $p$-th moment. Let $D_p$ be the collection of all Borel measurable functions $f:\\mathbb R^d \\to \\mathbb R_{\\ge 0}$ such that $\\int_{\\mathbb R^d} f (x) \\, \\mathrm d x = 1$ and $\\int_{\\mathbb R^d} f (x) |x|^p \\, \\mathrm d x < \\infty$. So $f \\in D_p$ if and only if $f$ is a density of some $\\mu \\in \\mathcal P_p(\\mathbb R^d)$.\n\nLet $\\Psi : D_p \\to \\mathcal P_p(\\mathbb R^d)$ be the map that sends a density to its measure. For $\\alpha \\in (0, 1]$, we define\n$$\n[f-g]_p^\\alpha := \\left ( \\int_{\\mathbb R^d} |f(x)-g(x)| \\, |x|^p \\, \\mathrm d x \\right ) ^\\alpha,\n\\quad \\forall f,g \\in D_p.\n$$\n\nAre there constants $\\alpha, C>0$ (possibly depending on $d, p$) such that\n$$\nW_p (\\Psi(f), \\Psi(g)) \\le C [f-g]_p^\\alpha,\n\\quad \\forall f,g \\in D_p.\n$$\n?\n\nThank you so much for your elaboration?",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (p : ℝ), 1 ≤ p →\n      ∃ α C : ℝ, 0 < α ∧ α ≤ 1 ∧ 0 < C ∧\n        ∀ f g : EuclideanSpace ℝ (Fin d) → ℝ,\n          IsDensityP d p f → IsDensityP d p g →\n          wassersteinDist d p (densityMeasure d f) (densityMeasure d g) ≤\n            C * (∫ x, |f x - g x| * ‖x‖ ^ p) ^ α",
+  "solution": {
+    "problem_id": "mo-463130",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-463130.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:41:37.62447+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:54:58Z"
+}

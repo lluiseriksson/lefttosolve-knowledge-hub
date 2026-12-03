@@ -1,0 +1,36 @@
+{
+  "id": "mo-397133",
+  "title": "Canonical form of complex skew symmetric matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/397133",
+  "module": "OMAStatements.S_mo_397133",
+  "file": "statements/mo-397133.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-397133.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am a graduate student working on geometric analysis. Recently I am doing some problem concerning complex skew symmetric matrix. I want some properties about complex skew symmetric matrix which are invariant under similarity transformation. I have found the canonical Jordan form and canonical form of unitary congruent in Horn and Johnson's matrix analysis.\n\nSo do there exists canonical form of unitary similarity transformation for complex skew symmetric matrix?",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Mat n),\n    (∃ S : Mat n, S.transpose = -S ∧ A ∈ orbit S) →\n    ∃! N : Mat n, N ∈ orbit A ∧ ∀ B ∈ orbit A, N ∈ minima (coords n) (orbit B)",
+  "solution": {
+    "problem_id": "mo-397133",
+    "handle": "scott-cmd11",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143425",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:39:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:54:54Z"
+}

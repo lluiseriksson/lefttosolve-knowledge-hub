@@ -1,0 +1,36 @@
+{
+  "id": "mo-235100",
+  "title": "Carlitz factorials and Euler-like series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/235100",
+  "module": "OMAStatements.S_mo_235100",
+  "file": "statements/mo-235100.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235100.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $q$ be a power of a prime $p$. For every $i\\in\\mathbb N$, one denotes $D_i=\\prod_{\\substack{h\\in\\mathbb F_q[T]\\text{ monic}\\\\\\deg h=i}}\\limits h$. For $n\\in\\mathbb N$, write $$n=n_0+n_1q+\\cdots+n_sq^s$$\nbe its decomposition in basis $q$. Then, Carlitz puts for the $n$-th factorial of $\\mathbb F_q[T]$\n$$g_n=\\prod_{i=0}^sD_i^{n_i}.$$\nFor a prime $P$ of $\\mathbb F_q[T]$, denote by $\\mathbb Fq(T)_P$ be the completion of $\\mathbb F_q(T)$ for the $P$-adic valuation. The fact that $\\lim_{n\\to+\\infty}\\limits v_P(g_n)=+\\infty$ implies that for for every $z\\in\\mathbb F_q[T]_P$, the series $g(z)=\\sum_{n\\ge0}g_nz^n$ converges. But I did not manage to prove that the series converges for any $z\\in\\mathbb F_q(T)_P$.\nDoes anyone have an idea to show that?",
+  "lean": "theorem main : ∀ (F : Type) [Field F] [Fintype F]\n    (P : HeightOneSpectrum (Polynomial F))\n    (z : P.adicCompletion (RatFunc F)),\n    Summable (fun n : ℕ =>\n      algebraMap (Polynomial F) (P.adicCompletion (RatFunc F)) (carlitzFactorial F n) * z ^ n)",
+  "solution": {
+    "problem_id": "mo-235100",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-235100.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:38:06.516271+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:54:59Z"
+}

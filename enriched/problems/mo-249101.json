@@ -1,0 +1,37 @@
+{
+  "id": "mo-249101",
+  "title": "Fourier series and regular distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/249101",
+  "module": "OMAStatements.S_mo_249101",
+  "file": "statements/mo-249101.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249101.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume you have a distribution $K$ on $\\mathbb{T}$, the torus, such that $\\sum_{n=-\\infty}^{\\infty} |K(e_n)|^2$ is finite, where $e_n := e^{in\\cdot}$ are the Fourier basis. Does this imply that the distribution is regular, i.e. $K(g)= \\int_{\\mathbb{T}} fg$ for some $f \\in L^2$?\n\nIntuitively, something like this should hold as many examples do indicate, but I currently just can't find a way to show this.",
+  "lean": "theorem main :\n    letI : Fact (0 < 2 * Real.pi) := ⟨Real.two_pi_pos⟩\n    ∀ K : TorusDistribution,\n      Summable (fun n : ℤ => ‖K (fourier (T := 2 * Real.pi) n)‖ ^ 2) →\n        ∃ f : Lp ℂ 2 (haarAddCircle : Measure Torus),\n          ∀ g : Torus → ℂ, SmoothOnTorus g →\n            K g = ∫ t : Torus, f t * g t ∂haarAddCircle",
+  "solution": {
+    "problem_id": "mo-249101",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-249101.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:38:15.415587+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:54:58Z"
+}

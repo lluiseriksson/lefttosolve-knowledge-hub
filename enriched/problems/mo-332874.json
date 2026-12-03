@@ -1,0 +1,36 @@
+{
+  "id": "mo-332874",
+  "title": "Quantum scattering experiments: C-modules, N-modules and their monads",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/332874",
+  "module": "OMAStatements.S_mo_332874",
+  "file": "statements/mo-332874.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332874.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working on a theory of particle physics where we use monads. I have a few conjectures that I need to check.\n\n• The category of $\\mathbb{C}$-modules is monadic over set\n\n• The category of $\\mathbb{N}$-modules is monadic over Set\n\n• Since the monad, $\\mathcal{M}_C$, which factors through the category of $\\mathbb{C}$-modules is seated on Set and likewise for the monad, $\\mathcal{M}_N$, that factors through the category of $\\mathbb{N}$-modules, these monads compose according to functor composition. Their composition, $\\mathcal{M}_P = \\mathcal{M}_C \\cdot \\mathcal{M}_N$, is also a monad on SET.\n\nThe physical interpretation:\nThe monad, $\\mathcal{M}_P$, can be interpreted as complex combinations of collections of particle types. Thus, this monad can be used to represent quantum states for the input/output of a particle scattering experiment.\n\nEdit:\n\nSomeone has pointed out a very important fact, which is that I have to specify a distributive law for the functor composition to become a monad. Unfortunately, I don't know how to define this. Perhaps the question can be phrased better as follows. Can we define a distributive law to make the composition into a monad? What is the …",
+  "lean": "theorem main : Nonempty (MonadicRightAdjoint (forget (ModuleCat.{0} ℂ)))",
+  "solution": {
+    "problem_id": "mo-332874",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143361",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:39:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:54:53Z"
+}

@@ -1,0 +1,107 @@
+{
+  "id": "Erdos835.johnson_chromaticNumber",
+  "title": "Erdős Problem 835 — johnson chromaticNumber",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 50,
+  "fame": 64,
+  "points": 48,
+  "ref": "https://www.erdosproblems.com/835",
+  "module": "FormalConjectures.ErdosProblems.«835»",
+  "file": "FormalConjectures/ErdosProblems/835.lean",
+  "line": 171,
+  "proofFile": "proofs/Erdos835.johnson_chromaticNumber.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is the chromatic number of `J(2 * k, k)` always at least `k + 2`?",
+  "lean": "theorem johnson_chromaticNumber :\n    ∀ k ≥ 3, k + 2 ≤ J(2 * k, k).chromaticNumber",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos835.johnson_chromaticNumber.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "¬ (johnson 20 10).Colorable 11"
+    },
+    {
+      "id": "Erdos835.johnson_chromaticNumber.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ k : ℕ, 12 ≤ k → (k + 1).Prime → ¬ (johnson (2 * k) k).Colorable (k + 1)"
+    },
+    {
+      "id": "Erdos835.johnson_chromaticNumber.R2.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "¬ (johnson 10 4).Colorable 7 ∧ ¬ (johnson 15 5).Colorable 11 ∧\n    ¬ (johnson 17 5).Colorable 13"
+    },
+    {
+      "id": "Erdos835.johnson_chromaticNumber.R2.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ k : ℕ, 16 ≤ k → (k + 1).Prime →\n    ¬ ∃ (c d : Finset (Fin (2*k - 2)) → Fin (k+1)),\n      (∀ S T, S.card = k-1 → T.card = k-1 → (S ∩ T).card + 1 = k-1 → c S ≠ c T) ∧\n      (∀ S, S.card = k-1 → c S ≠ c Sᶜ) ∧\n      (∀ T S : Finset (Fin (2*k"
+    },
+    {
+      "id": "Erdos835.johnson_chromaticNumber.R2.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ k : ℕ, 6 ≤ k → (k+1).Prime → ∀ A : Finset (Fin (2*k)), A.card = k →\n    ¬ ∃ F : Fin (k+1) → Finset (Finset (Fin (2*k))),\n      A ∈ F 0 ∧\n      (∀ i B, B ∈ F i → B.card = k ∧ k ≤ 2*(A ∩ B).card) ∧\n      (∀ B : Finset (Fin (2*k)), B.card = "
+    },
+    {
+      "id": "Erdos835.johnson_chromaticNumber.R2.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ k : ℕ, 3 ≤ k → Even k →\n    (∀ t : ℕ, 2*t ≤ k → (k.choose t : ZMod (k+1)) = (-1) ^ t) →\n    (k+1).Prime"
+    },
+    {
+      "id": "Erdos835.johnson_chromaticNumber.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 26,
+      "statement_preview": "∀ k : ℕ, 3 ≤ k → Even k → ∀ A : Finset (Fin (2*k)), A.card = k →\n    ¬ ∃ (F : Fin (k+1) → Finset (Finset (Fin (2*k)))) (a : Fin (k+1)),\n      A ∈ F a ∧\n      (∀ i B, B ∈ F i → B.card = k ∧ k ≤ 2*(A ∩ B).card) ∧\n      (∀ B : Finset (Fin (2*k"
+    },
+    {
+      "id": "Erdos835.johnson_chromaticNumber.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 26,
+      "statement_preview": "∀ (n k : ℕ) (F G : Finset (Finset (Fin n))),\n    (∀ B ∈ F, B.card = k) → (∀ B ∈ G, B.card = k) →\n    (∀ T : Finset (Fin n), T.card = k-1 →\n      (F.filter (fun B => T ⊆ B)).card = 1 ∧ (G.filter (fun B => T ⊆ B)).card = 1) →\n    ∀ A I : Fins"
+    },
+    {
+      "id": "Erdos835.johnson_chromaticNumber.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 26,
+      "statement_preview": "∀ k : ℕ, 3 ≤ k → (k + 1).Composite → k + 2 ≤ χ(J(2 * k, k))\n\n/-- The remaining case: if `k + 1` is prime, so `k = p - 1`, then `χ(J(2k, k)) > k + 1`. -/"
+    },
+    {
+      "id": "Erdos835.johnson_chromaticNumber.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 26,
+      "statement_preview": "∀ k : ℕ, 3 ≤ k → (k + 1).Prime → k + 2 ≤ χ(J(2 * k, k))"
+    }
+  ],
+  "enriched_utc": "2026-12-03T19:55:09Z"
+}

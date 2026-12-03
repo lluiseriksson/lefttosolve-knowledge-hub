@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T19:44:53Z` (Cycle #34).
+Updated `2026-12-03T19:55:09Z` (Cycle #35).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -97,11 +97,11 @@ Updated `2026-12-03T19:44:53Z` (Cycle #34).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `100` steps solved in last 24h (`3442` total solved steps)
-- **`Erdos101.erdos_101`**: `11` steps solved in last 24h (`1101` total solved steps)
+- **`Erdos1052.erdos_1052`**: `101` steps solved in last 24h (`3445` total solved steps)
+- **`Erdos101.erdos_101`**: `10` steps solved in last 24h (`1101` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `9` steps solved in last 24h (`937` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `8` steps solved in last 24h (`323` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `8` steps solved in last 24h (`936` total solved steps)
 - **`RiemannHypothesis.lagarias_criterion`**: `5` steps solved in last 24h (`11` total solved steps)
 - **`Erdos396.erdos_396`**: `4` steps solved in last 24h (`902` total solved steps)
 - **`Green14.W_3_13`**: `3` steps solved in last 24h (`47` total solved steps)
@@ -111,6 +111,7 @@ Updated `2026-12-03T19:44:53Z` (Cycle #34).
 - **`oeis-a003185`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`Erdos940.erdos_940.variants.three_powerful`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`mo-191889`**: `2` steps solved in last 24h (`5` total solved steps)
+- **`Erdos835.johnson_chromaticNumber`**: `1` steps solved in last 24h (`4` total solved steps)
 - **`oeis-a307542`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a293658`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a273110`**: `1` steps solved in last 24h (`1` total solved steps)
@@ -126,4 +127,3 @@ Updated `2026-12-03T19:44:53Z` (Cycle #34).
 - **`ComplexityTheory.P_ne_NP`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a375215`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a271778`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`Erdos1086.erdos_1086.variants.raz_sharir`**: `1` steps solved in last 24h (`2` total solved steps)

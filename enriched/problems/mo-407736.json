@@ -1,0 +1,37 @@
+{
+  "id": "mo-407736",
+  "title": "Coercivity of an integral operator in control theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/407736",
+  "module": "OMAStatements.S_mo_407736",
+  "file": "statements/mo-407736.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407736.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider the integral operator $T:\\mathbb{R}^{n\\times d}\\to [0,\\infty)$ such that for all $K\\in \\mathbb{R}^{n\\times d}$,\n$$\nT(K)=\\int_0^1 \\operatorname{tr}(KK^\\top \\Sigma_t) \\,d t,\n$$\nwhere $\\Sigma$ satisfies the following matrix ​differential equation:\n$$\\frac{d\\Sigma^K_t}{d t}=(A_t K)\\Sigma^K_t+\\Sigma^K_t(A_t K)^\\top,\n\\quad t\\in [0,1];\\quad \\Sigma^K_0=I_d,\n$$\nwith $A\\in C([0,T];\\mathbb{R}^{d\\times n})$.\n\nIs it possible to show $T(K)$ is coercive, i.e.,\n$\\lim_{\\|K\\|\\to \\infty}T(K)=\\infty$?\n\nIf $n=d=1$ and $A$ is time-independent, then\na direct computation shows that $T(K)=\\int_0^1 K^2e^{2AKt}dt$. By discussing the cases with $A=0$ or not, one can show $T(K)$ tends to infinity if $|K|\\to \\infty$.\n\nHowever, I am not sure whether this argument can be extended to a general setting.\n\nThe operator arises from the optimal control of a linear ODE. Roughly speaking, you can view $K$ as the control policy and $\\Sigma^K$ as the square of the state process.",
+  "lean": "theorem main :\n    ∀ (n d : ℕ) (A : ℝ → Matrix (Fin d) (Fin n) ℝ),\n      ContinuousOn A (Set.Icc 0 1) →\n      (∀ K : Matrix (Fin n) (Fin d) ℝ, ∃ Sigma, SolvesLyapunov A K Sigma) ∧\n      (∀ Sigma : Matrix (Fin n) (Fin d) ℝ → ℝ → Matrix (Fin d) (Fin d) ℝ,\n        (∀ K, SolvesLyapunov A K (Sigma K)) →\n        Filter.Tendsto\n          (fun K => ∫ t in (0 : ℝ)..1, Matrix.trace (Kᵀ * K * Sigma K t))\n          (Filter.cocompact (Matrix (Fin n) (Fin d) ℝ)) Filter.atTop)",
+  "solution": {
+    "problem_id": "mo-407736",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-407736.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:40:43.864349+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:54:50Z"
+}

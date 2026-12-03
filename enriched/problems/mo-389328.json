@@ -1,0 +1,36 @@
+{
+  "id": "mo-389328",
+  "title": "Sufficient conditions for invertibility of a block tridiagonal matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/389328",
+  "module": "OMAStatements.S_mo_389328",
+  "file": "statements/mo-389328.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-389328.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M_n \\in \\mathbb{R}^{N \\times N}$ be a block-tridiagonal matrix:\n\n$$M_n = \\begin{bmatrix} B_1 & C_1 & 0 & 0 & \\cdots & 0 \\\\ A_1 & B_2 & C_2 & 0 & \\cdots & 0 \\\\ 0 & A_2 & B_3 & C_3 & \\cdots & 0 \\\\ 0 & 0 & A_3 & B_4 & \\ddots & \\vdots \\\\ \\vdots & \\vdots & \\vdots & \\ddots & \\ddots & C_{n - 1} \\\\ 0 & 0 & \\cdots & 0 & A_{n - 1} & B_n \\end{bmatrix} $$\n\nwhere each $B_i \\in \\mathbb{R}^{m_i \\times m_i}$ is square and invertible, with varying sizes; $A_i$ and $C_i$ may not be square.\n\nProblem\n\nWhat are sufficient conditions on $A_i$, $B_i$ and $C_i$ for showing that $M_n$ is invertible?\n\nStrategies\n\nThe following is a list of strategies for approaching the problem; i.e. starting points. They are not answers to the problem, because they depend on $D_i$.\n\nSimplifying blocks\n\nWithout loss of generality, we may assume $B_i = I$; $M_n$ is invertible if and only if $\\lceil B_1^{-1}, \\dots, B_n^{-1} \\rfloor M_n$ is invertible.\n\nBlock-LDU-decomposition\n\nLet\n\n$$\n\\begin{aligned}\nD_1 & = I, \\\\\nD_{i + 1} & = I - A_i D_i^{-1} C_i, \\\\\nL_i & = A_i D_i^{-1}, \\\\\nU_i & = D_i^{-1} C_i.\n\\end{aligned}\n$$\n\nSupposing each $D_i$ is invertible, $M_n$ has the block-LDU-decomposition $M_n = LDU$, where:\n\n$$L = …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (m : Fin n → ℕ)\n      (B : ∀ i, Matrix (Fin (m i)) (Fin (m i)) ℝ)\n      (A C : ∀ i j, Matrix (Fin (m i)) (Fin (m j)) ℝ),\n      (∀ i, IsUnit (B i).det) →\n      (∀ i,\n        (∑ j : Fin n, if i.val = j.val + 1 then ‖(B i)⁻¹ * A i j‖ else 0) +\n        (∑ k : Fin n, if k.val = i.val + 1 then ‖(B i)⁻¹ * C i k‖ else 0) < 1) →\n      IsUnit (blockTridiag m B A C).det",
+  "solution": {
+    "problem_id": "mo-389328",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-389328.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:40:41.425409+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:54:51Z"
+}

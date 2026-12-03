@@ -1,0 +1,37 @@
+{
+  "id": "mo-471273",
+  "title": "Injectivity of a convolution operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/471273",
+  "module": "OMAStatements.S_mo_471273",
+  "file": "statements/mo-471273.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471273.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p,\\mu,\\nu$ be probability density functions on\n$\\mathbb{R}$ such that\n$$\n\\int_{\\mathbb{R}}p(y-x) \\nu(y) \\, dy=\\mu(x).\n$$ Now, consider the operator $T:L^2(\\mu)\\to L^2(\\nu)$ such that $$ Tf=f*p.$$ Note that $f*p(x)$ is well defined for almost every $x$ as using the Jensen inequality one gets\n$$\n\\int_{\\mathbb{R}} (|f|*p)^2(x)\\nu(x) \\, dx \\le \\int_{\\mathbb{R}}f^2(y)\\int_{\\mathbb{R}}p(x-y)\\nu(x) \\, dx \\, dy =\\int_{\\mathbb{R}} f^2(y)\\mu(y)<\\infty.\n$$\n\nEdit\n\nLet us assume that $p,\\mu,\\nu$ has non-vanishing (everywhere) Fourier transforms. Let us also assume that $p,\\mu,\\nu$ are infinitely divisible densities.\n\nQuestion: Can we prove that $T$ is injective?",
+  "lean": "theorem main :\n    ∀ (p μ ν : ℝ → ℝ),\n      IsInfDivPDF p → IsInfDivPDF μ → IsInfDivPDF ν →\n      (∀ x : ℝ, ∫ y : ℝ, p (y - x) * ν y = μ x) →\n      (∀ ξ : ℝ, fourierTransform p ξ ≠ 0) →\n      (∀ ξ : ℝ, fourierTransform μ ξ ≠ 0) →\n      (∀ ξ : ℝ, fourierTransform ν ξ ≠ 0) →\n      ∀ (f : ℝ → ℝ), Measurable f → Integrable (fun x => f x ^ 2 * μ x) →\n        (∫ y : ℝ, (∫ t : ℝ, f t * p (y - t)) ^ 2 * ν y = 0) →\n        (∫ x : ℝ, f x ^ 2 * μ x = 0)",
+  "solution": {
+    "problem_id": "mo-471273",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-471273.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:41:51.282998+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:54:49Z"
+}
