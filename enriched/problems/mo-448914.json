@@ -1,0 +1,36 @@
+{
+  "id": "mo-448914",
+  "title": "Gaussian approximation of the characteristic function of Rademacher sum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/448914",
+  "module": "OMAStatements.S_mo_448914",
+  "file": "statements/mo-448914.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448914.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am searching an uniform bound for the characteristic function of some Rademacher sum.\nSpecificaly I want to estimate how much the characteristic function is close to a Gaussian.\n\nWe have in general the sum $\\sum_{i=1}^{+\\infty}a_i \\epsilon_i$ where the ${\\epsilon_i}$ are independent Rademacher random variable and $\\sum_{i=1}^{+\\infty}a_i^2 <+\\infty$.\n\nThe characteristic function will be $\\phi(t) =\\prod_{i=1}^{+\\infty}\\cos(a_i t)$.\n\nSo I want to find a $K$ depending of $\\{a_i\\}_{i\\in \\mathbb{N}}$ so that $\\sup_{t\\in \\mathbb{R}}\\left|\\prod_{i=1}^{+\\infty}\\cos(a_i t)-\\mathrm{e}^{-\\frac{||a||_2^2t^2}{2}}\\right|<K$.\n\nThe goal is to find a criteria determining for which sequence $\\{a_i\\}_{i\\in \\mathbb{N}}$ the characteristic function is close to a gaussian. Obviously in the case $a_i=\\frac{1}{2^i}$ we have $\\phi(t)=\\mathrm{sinc}(t)$ which is far to be a Gaussian. I think it have to do with the speed of decay of the $a_i$.\n\nI looked throught the different concentration inequalities such as the Hoeffding's inequality or the Berry–Esseen inequality but most of these inequalities concern the cumulative distribution function.\n\nSo I am wondering if there is not a way to translate these …",
+  "lean": "theorem main :\n    ∀ (a : ℕ → ℝ) (t : ℝ),\n      Summable (fun i => a i ^ 2) →\n      (∀ i, |a i * t| ≤ 1) →\n      |∏' i, Real.cos (a i * t) - Real.exp (-(∑' i, a i ^ 2) * t ^ 2 / 2)| ≤\n        (∑' i, a i ^ 4) / (∑' i, a i ^ 2) ^ 2",
+  "solution": {
+    "problem_id": "mo-448914",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-448914.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-03T19:41:29.270204+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:54:44Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-428775",
+  "title": "Number of square-free polynomials over a finite field - a combinatorial interpretation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/428775",
+  "module": "OMAStatements.S_mo_428775",
+  "file": "statements/mo-428775.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-428775.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Cross-posted from MSE. The question has remained unanswered for six years but I still like it!\n\nOne can show using zeta functions that the number of (monic)square-free polynomials of degree $n$ over a finite field $\\Bbb F_q$ is $q^n-q^{n-1}$. For instance, this is done here.\n\nThe answer is simple enough to suggest a very nice combinatorial interpretation - the number of all monic polynomials is $q^n$ and the number of monic square-full polynomials is $q^{n-1}$.\n\nIs there a combinatorial way to show the second statement about the number of monic squarefull polynomials is $q^{n-1}$? This is equivalent to the statement that there are q^{n-1} solutions to the discriminant being zero but the discriminant is not linear.\n\nUpdate: A little calculation seems to show that the number of monic polynomials of degree $n$ that have no $k$-powers dividing them is $q^n - q^{n-k+1}$. For example, $k=2$ corresponds to the original square-free case.\n\nOne can generalize the condition that a polynomial $p(x)$ has a square factor if and only if $\\gcd(p(x),p'(x)) \\neq 1$ so that it is $k-$free if and only if $\\gcd(p(x),p^{(1)}(x),\\dots,p^{(k-1)}(x))\\neq 1$.\n\nI guess an optimal answer would explain all of …",
+  "lean": "theorem main : ∀ (F : Type) [Field F] [Fintype F] (k n : ℕ), 2 ≤ k →\n    Nat.card {p : F[X] // p.Monic ∧ p.natDegree = n ∧ KFree k p} =\n      if n < k then Fintype.card F ^ n else\n        Fintype.card F ^ n - Fintype.card F ^ (n-k+1)",
+  "solution": {
+    "problem_id": "mo-428775",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118436",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-02T00:03:21.606374+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:54:38Z"
+}

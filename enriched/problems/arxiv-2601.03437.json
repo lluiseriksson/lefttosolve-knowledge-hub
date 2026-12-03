@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2601.03437",
+  "title": "The quantum k-Bruhat order",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2601.03437",
+  "module": "OMAStatements.S_arxiv_2601_03437",
+  "file": "statements/arxiv-2601.03437.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2601.03437.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In fact, we conjecture that our list of equivalences is complete.\n\nIn this paper, we extend the study of the quantum $k$-Bruhat order initiated in the work of Benedetti, Bergeron, Colmenarejo, Saliola, and Sottile concerning the quantum Murnaghan-Nakayama rule. Specifically, identifying maximal chains in intervals of the quantum $k$-Bruhat order with sequences of transpositions, we investigate a naturally associated free monoid $F_n^{\\mathbf{q}}$ with an action on a $q$-extension of $S_n$, denoted $S_n[\\mathbf{q}]$, which encodes the chain structure of the quantum $k$-Bruhat order. Aside from numerous structural results, our main contribution is an identification of a large family of equivalences satisfied by the elements of $F_n^{\\mathbf{q}}$ as operators on $S_n[\\mathbf{q}]$. In fact, we conjecture that our list of equivalences is complete. As a consequence of the quantum Monk's rule, a complete understanding of such equivalences can be used to gain information about the multiplicative structure of quantum Schubert polynomials.",
+  "lean": "theorem main : ∀ (n : ℕ), 2 ≤ n → ∀ (u v : Operator), u.Valid n → v.Valid n →\n    (Equivalent n u v ↔ Generated n u v)",
+  "solution": {
+    "problem_id": "arxiv-2601.03437",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116726",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T02:37:15.954634+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:54:39Z"
+}

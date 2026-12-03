@@ -1,0 +1,36 @@
+{
+  "id": "mo-437639",
+  "title": "A technical question concerning convolution product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/437639",
+  "module": "OMAStatements.S_mo_437639",
+  "file": "statements/mo-437639.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437639.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $v\\in L^p(\\Bbb R^d)$, $1\\leq p<\\infty$ be nonzero function, i.e., $v\\not\\equiv 0$.\nDefine $$u(x)= |v|*\\phi(x)= \\int_{\\Bbb R^d} |v(y)|\\phi(x-y)d y$$ with $\\phi(x)= ce^{-|x|^2}$ and $c>0$ so that $\\|\\phi\\|_{L^1(\\Bbb R^d)}=1.$\n\nClearly we have $u\\in L^p(\\Bbb R^d)\\cap L^\\infty(\\Bbb R^d)\\cap C^\\infty(\\Bbb R^d)$, $u(x)>0$ for all $x\\in \\Bbb R^d$ and $u(x)\\to 0$ as $|x|\\to\\infty$.\n\nQuestion:\n\n• Is it possible that $u$ is nowhere locally constant, that is,\nthe following does not hold:\n\n$$\\exists a\\in \\Bbb R^d, r>0 \\quad \\text{such that $u(x)= u(a)$ for all $x\\in B(a,r)$?}$$\n\n• If not, can we find $\\phi\\in L^1(\\Bbb R^d)$ such that\n$ |v|*\\phi$ or $(|v|*e^{-|x|^2})*\\phi$ is nowhere locally constant?\n\nNote that we have the advantage that $|v|*e^{-|x|^2}\\in L^p(\\Bbb R^d)\\cap L^\\infty(\\Bbb R^d)\\cap C^\\infty(\\Bbb R^d)$",
+  "lean": "theorem main :\n    ∀ (d : ℕ) [NeZero d] (p : ℝ≥0∞), 1 ≤ p → p ≠ ⊤ →\n      ∀ (v : EuclideanSpace ℝ (Fin d) → ℝ), MemLp v p volume → ¬ v =ᵐ[volume] 0 →\n      ∀ (c : ℝ), 0 < c → (∫ x : EuclideanSpace ℝ (Fin d), gaussianKernel c x) = 1 →\n      ¬ ∃ (a : EuclideanSpace ℝ (Fin d)) (r : ℝ), 0 < r ∧\n        ∀ x ∈ Metric.ball a r, convAbsGaussian v c x = convAbsGaussian v c a",
+  "solution": {
+    "problem_id": "mo-437639",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-437639.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:41:24.49969+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:54:44Z"
+}

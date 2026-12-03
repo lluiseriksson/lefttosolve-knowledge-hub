@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a253233",
+  "title": "A253233: Smallest even pseudoprime (>2n+1) in base 2n+1.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A253233",
+  "module": "OMAStatements.S_oeis_a253233",
+  "file": "statements/oeis-a253233.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a253233.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: There are infinitely many even pseudoprimes in every odd base.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → Set.Infinite (EvenPseudoprimes (2 * n + 1))",
+  "solution": {
+    "problem_id": "oeis-a253233",
+    "handle": "asieke",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122879",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T23:59:42.741785+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:54:36Z"
+}

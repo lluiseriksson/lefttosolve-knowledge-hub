@@ -1,0 +1,36 @@
+{
+  "id": "mo-291569",
+  "title": "Total Variation distance of polynomials of Bernoulli R.V.s",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/291569",
+  "module": "OMAStatements.S_mo_291569",
+  "file": "statements/mo-291569.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291569.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_i, Y_i$ be i.i.d Bernoulli $0/1$ random variables with \n$\\mathbb{E}[X_i] = p$ and $\\mathbb{E}[Y_i] = q$.\n\nLet \n\n\\begin{align*}\nX &= X_1 X_2 + Χ_2 Χ_3 + \\ldots +X_{n-2} X_{n-1}+ X_{n-1} X_n\\\\\nY &= Y_1 Y_2 + Y_2 Y_3 + \\ldots +Y_{n-2} Y_{n-1}+ Y_{n-1} Y_n\n\\end{align*}\n\nI would like to get an upper bound on the total variation distance of $X$ and $Y$.\n\nRight now I have the following bound using data processing, and Pinsker's\ninequalities.\n\n\\begin{align*}\n d_{tv}(X,Y)\n &\\leq\n d_{tv}((X_1,\\ldots,X_n),(Y_1, \\ldots, Y_n))\n \\\\\n &\\leq\n \\sqrt{\\frac12 D((X_1,\\ldots,X_n)\\|(Y_1, \\ldots, Y_n))}\n \\\\\n &=\n \\sqrt{\\frac{n}{2} D(X_1\\|Y_1)}\n \\\\\n &=\n \\sqrt{\\frac{n}{2} \\left(p \\log \\frac{p}{q} + (1-p) \\log \\frac{1-p}{1-q} \\right)}\\\\\n&\\leq 4 \\sqrt{\\frac{n}{(1-p)p}} | p-q| \n\\end{align*}\n\nI would like to get a better upper bound, since I suspect that the correct\nbound should be $4 \\sqrt{\\frac{n}{(1-p)}} | p-q|$.\n\nThe following plot shows the exact total variation distance (blue line) for $p \\in (0,1)$, $q = p+0.01$,$n=100$ and the upper bound \n$4 \\sqrt{\\frac{n}{(1-p)}} | p-q|$ (green line).",
+  "lean": "theorem main : ∀ (n : ℕ) (p q : ℝ), p ∈ Set.Ico 0 1 → q ∈ Set.Icc 0 1 →\n    (∑ k ∈ Finset.range (n+1), |countMass n p k - countMass n q k|) / 2 ≤\n      4 * Real.sqrt ((n : ℝ) / (1-p)) * |p-q|",
+  "solution": {
+    "problem_id": "mo-291569",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143672",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:47:31.887742+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:54:35Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-301163",
+  "title": "Is Quantum Mechanics (norm)-consistent?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/301163",
+  "module": "OMAStatements.S_mo_301163",
+  "file": "statements/mo-301163.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301163.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I edited a few small comments to the question in order to make it perhaps more comprehensible.\n\nToday I came across the following question in quantum mechanics.\n\nIn Quantum mechanics it is common to use different so-called pictures, which I thought were obviously equivalent, but I am not so sure anymore. So please let me introduce the framework:\nLet $X$ be a Hilbert space. \n\nThe Schrödinger dynamics teaches that in the Hilbert space norm $\\left\\lVert e^{itH}\\psi-\\psi \\right\\rVert_{X} \\rightarrow 0$ as $t$ goes to zero.\n\nFor density operators one uses the nuclear norm (positive trace-class operators with unit trace) and has $$\\left\\lVert e^{itH}\\rho e^{-itH}-\\rho \\right\\rVert_{\\text{nuclear}} \\rightarrow 0.$$ \n\nI would like to understand whether these two converges agree in certain situations, i.e. assume that $\\rho(\\psi)=\\langle \\bullet, \\psi \\rangle \\psi$ is the projection onto $\\psi.$\n\nThen one can ask whether uniform convergence is still equivalent:\n\n$$\\sup_{\\left\\lVert \\psi \\right\\rVert=1} \\left\\lVert e^{itH}\\psi-\\psi \\right\\rVert_{X} \\rightarrow 0 \\Leftrightarrow \\sup_{\\left\\lVert \\psi \\right\\rVert=1} \\left\\lVert e^{itH}\\rho e^{-itH}-\\rho …",
+  "lean": "theorem main : ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℂ E]\n    (U : Family E) (a : E), ‖a‖ = 1 → pointDisp U a →\n    (schrodinger U ↔ heisenberg U)",
+  "solution": {
+    "problem_id": "mo-301163",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122994",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T01:36:39.304876+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:54:41Z"
+}

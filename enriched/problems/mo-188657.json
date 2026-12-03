@@ -1,0 +1,53 @@
+{
+  "id": "mo-188657",
+  "title": "Fixed points of finite order isometries of metric spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/188657",
+  "module": "OMAStatements.S_mo_188657",
+  "file": "statements/mo-188657.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-188657.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to show the following:\nLet $X$ be a complete metric space that is uniquely geodesic (i.e. each two distinct points are connected by a unique geodesic segment) and $\\phi\\colon X\\to X$ an isometry of finite order $k$. Then $\\phi$ has a fixed point.\n\nMy ideas so far:\n\n• Pretty elementary: The statement is obvious if $k\\leq 2$. So take an orbit $x_1,...,x_k$. It's fairly easy that the whole orbit can't lie on one geodesic (otherwise it would contradict uniquely geodesic). Take the midpoints of the geodesic segments $[x_i,x_{i+1}]$ (mod $k$) and call them $x_i^{(1)}$. Do this inductively. Again by unique geodesic we have $d_j:=d(x_1^j,x_2^{j})>d_{j+1}$. From that follows easily by triangle inequality that $d(x_1^j, x_1^{j+1})$ is strictly decreasing. If this sequence converges to $0$, the $x_1^j$'s converge to a point which is $\\phi$ invariant. But I have no idea why it should.\n\n• $X$ is contractible. If $\\phi$ acts fixed point free, then $X\\to X/\\phi$ is a covering (is that even true?) that induces a metric on the quotient, which is a $K(\\mathbb{Z}_k,1)$. Is it a contradiction that a $K(G,1)$ of a group having torsion is metrizable (e.g. because it's too complicated as a …",
+  "lean": "theorem main :\n    ∀ (X : Type*) [MetricSpace X] [CompleteSpace X] [Nonempty X],\n      UniquelyGeodesic X → ∀ φ : X → X, Isometry φ →\n        (∃ k : ℕ, 0 < k ∧ φ^[k] = id) → ∃ x : X, φ x = x",
+  "solution": {
+    "problem_id": "mo-188657",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143687",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T20:47:31.015654+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-188657.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 24,
+      "statement_preview": "∀ (X : Type) [MetricSpace X] [CompleteSpace X] [Nonempty X],\n  UniquelyGeodesic X → ∀ f : X → X, Isometry f → ∀ p : ℕ, p.Prime → Odd p →\n    f^[p] = id → ∃ x, f x = x"
+    },
+    {
+      "id": "mo-188657.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 24,
+      "statement_preview": "∀ (X : Type) [MetricSpace X] [Nonempty X],\n  UniquelyGeodesic X → ∀ f : X → X, Isometry f → f^[2] = id → ∃ x, f x = x"
+    }
+  ],
+  "enriched_utc": "2026-12-03T20:54:42Z"
+}

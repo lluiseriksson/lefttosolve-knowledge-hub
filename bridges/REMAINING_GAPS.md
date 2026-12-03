@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T20:45:02Z` (Cycle #40).
+Updated `2026-12-03T20:54:49Z` (Cycle #41).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -44,6 +44,9 @@ Updated `2026-12-03T20:45:02Z` (Cycle #40).
 - **`Erdos876.erdos_876.parts.i`** (2 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, envy-free-five-agent-certificates, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap)
   - Open step: `Erdos876.erdos_876.parts.i.R1.H1`
   - Open step: `Erdos876.erdos_876.parts.i.R1.H2`
+- **`mo-188657`** (2 open steps remaining; repos: coding-discrete-information-geometry, quantum-entropic-metric-geometry, convex-variational-ball-geometry, finite-free-heatflow-geometry, curve-isoperimetric-csf-geometry, harmonic-uncertainty-frame-geometry)
+  - Open step: `mo-188657.R1.H1`
+  - Open step: `mo-188657.R1.H2`
 - **`mo-103359`** (2 open steps remaining; repos: dynamical-contraction-symplectic-geometry, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, non-tracial-kms-ancilla-collapse-ricci, paper135-geodesic-flow-loglip, point-span-tangent-absorption)
   - Open step: `mo-103359.R1.H1`
   - Open step: `mo-103359.R1.H2`
@@ -85,15 +88,11 @@ Updated `2026-12-03T20:45:02Z` (Cycle #40).
   - Open step: `Erdos813.erdos_813.variants.upper.R2.H2`
   - Open step: `Erdos813.erdos_813.variants.upper.R1.H1`
   - Open step: `Erdos813.erdos_813.variants.upper.R1.H2`
-- **`oeis-a307542`** (3 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, ac0-not-in-bqac0-qpoly-certificates, extension-complexity-nonadditivity-certificates)
-  - Open step: `oeis-a307542.R1.H2.R1.H1`
-  - Open step: `oeis-a307542.R1.H2.R1.H2`
-  - Open step: `oeis-a307542.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `97` steps solved in last 24h (`3445` total solved steps)
-- **`Erdos101.erdos_101`**: `10` steps solved in last 24h (`1101` total solved steps)
+- **`Erdos1052.erdos_1052`**: `96` steps solved in last 24h (`3445` total solved steps)
+- **`Erdos101.erdos_101`**: `11` steps solved in last 24h (`1102` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `9` steps solved in last 24h (`937` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `7` steps solved in last 24h (`323` total solved steps)
@@ -105,7 +104,6 @@ Updated `2026-12-03T20:45:02Z` (Cycle #40).
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a003185`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`Erdos940.erdos_940.variants.three_powerful`**: `2` steps solved in last 24h (`5` total solved steps)
-- **`mo-191889`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`Constant14.c14_le_432`**: `1` steps solved in last 24h (`4` total solved steps)
 - **`oeis-a271665`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`wpc-illumination-conjecture`**: `1` steps solved in last 24h (`1` total solved steps)
@@ -122,3 +120,4 @@ Updated `2026-12-03T20:45:02Z` (Cycle #40).
 - **`oeis-a339602`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a292389`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`BergeFulkersonConjecture.berge_fulkerson_conjecture`**: `1` steps solved in last 24h (`2` total solved steps)
+- **`ComplexityTheory.P_ne_NP`**: `1` steps solved in last 24h (`1` total solved steps)

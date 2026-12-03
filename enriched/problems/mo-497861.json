@@ -1,0 +1,36 @@
+{
+  "id": "mo-497861",
+  "title": "Basic sequences in biduals of normed spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/497861",
+  "module": "OMAStatements.S_mo_497861",
+  "file": "statements/mo-497861.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-497861.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This may be actually easy but can't figure it out with basic tools from functional analysis.\n\nLet $X$ be a Banach space and let $(x_n)$ be a basic sequence (Schauder basis for the closed linear span). Now consider this a sequence in $X^{**}$. Is it a weak*-basic sequence therein?\n\nFor the canonical basis of $c_0$ this is so, but in general?",
+  "lean": "theorem main : ∀ (𝕜 : Type) [RCLike 𝕜] (X : Type) [NormedAddCommGroup X] [NormedSpace 𝕜 X]\n    [CompleteSpace X] (x : ℕ → X), IsBasicSeq 𝕜 x →\n    IsWeakStarBasicSeq 𝕜\n      (fun n => StrongDual.toWeakDual (NormedSpace.inclusionInDoubleDual 𝕜 X (x n)))",
+  "solution": {
+    "problem_id": "mo-497861",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143528",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:47:30.464324+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:54:46Z"
+}

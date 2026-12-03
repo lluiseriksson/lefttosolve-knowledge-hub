@@ -1,0 +1,37 @@
+{
+  "id": "mo-420421",
+  "title": "A dimension problem related to an abelian simple extension of a field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/420421",
+  "module": "OMAStatements.S_mo_420421",
+  "file": "statements/mo-420421.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420421.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Imm{Im}$Let $K=F(\\alpha)$ be an abelian extension of $F$ and let $\\sigma$ be a map (could be any map) from $K^\\times$ (the multiplicative group of $K$) to itself. Define an $F$-vector space $V$ to be $F$-span of the set of pairs\n$$\\{(k\\sigma(k),\\sigma(k)):k\\in K^\\times\\}.$$\nIs it always true that $\\dim_F(V)\\geq \\dim_F(K)$?\n\nSome examples:\n\nIf $\\Imm(\\sigma)$ is finite, say $\\Imm(\\sigma)=\\{\\sigma(k_i):1\\leq i\\leq n\\}$ for some integer $n$, then\n$$K=\\langle K_1\\rangle\\cup\\cdots\\cup \\langle K_n\\rangle$$\nwhere $\\langle K_i \\rangle$ is the $F$-span of $\\{k\\in K:\\sigma(k)=\\sigma(k_i)\\}$,\nand so $K$ as an $F$-space must equals some $K_{i_0}$ for $1\\leq i_0\\leq n$. Therefore $K=K_{i_0}\\sigma(k_{i_0})$ and so $\\dim_F(V)\\geq \\dim_F(K)$.\n\nLet $\\tau:K^\\times\\rightarrow K^\\times$ be a map such that $\\tau(k)=k\\sigma(k)$.\nSimilarly, if $\\Imm(\\tau)$ is finite, then $\\dim_F(V)\\geq \\dim_F(K)$.\nFor instance, if $\\sigma(k)=k^{-1}$, then $\\Imm(\\tau)=\\{1\\}$.\n\nHere is what I tried:\n\nLet $L$ be an intermediate field.\nSince $K=F(\\alpha)$ is an abelian simple extension of $F$, $L$ is an abelian simple extension of $F$ and meanwhile $K$ is also an abelian simple extension of $L$.\nSo I …",
+  "lean": "theorem main :\n    ∀ (F K : Type) [Field F] [Field K] [Algebra F K] [FiniteDimensional F K]\n      [IsGalois F K] [IsMulCommutative (K ≃ₐ[F] K)]\n      (α : K) (hgen : Algebra.adjoin F {α} = ⊤) (σ : Kˣ → Kˣ),\n      Module.finrank F K ≤\n        Module.finrank F (Submodule.span F (Set.range fun k : Kˣ => (((k * σ k : Kˣ) : K), (σ k : K))))",
+  "solution": {
+    "problem_id": "mo-420421",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-420421.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:41:07.319751+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:54:46Z"
+}

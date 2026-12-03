@@ -1,8 +1,139 @@
 {
-  "updated_utc": "2026-12-03T20:45:02Z",
-  "cycle": 40,
-  "count": 676,
+  "updated_utc": "2026-12-03T20:54:49Z",
+  "cycle": 41,
+  "count": 690,
   "items": [
+    {
+      "problem_id": "mo-291569",
+      "title": "Total Variation distance of polynomials of Bernoulli R.V.s",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T20:47:31.887742+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143672",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_291569",
+      "proofFile": "proofs/mo-291569.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (p q : ℝ), p ∈ Set.Ico 0 1 → q ∈ Set.Icc 0 1 →\n    (∑ k ∈ Finset.range (n+1), |countMass n p k - countMass n q k|) / 2 ≤\n      4 * Real.sqrt ((n : ℝ) / (1-p)) * |p-q|",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "bernoulli",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "paper148-huffman-distance-barriers"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 111
+    },
+    {
+      "problem_id": "mo-188657",
+      "title": "Fixed points of finite order isometries of metric spaces",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T20:47:31.015654+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143687",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_188657",
+      "proofFile": "proofs/mo-188657.lean",
+      "lean_preview": "theorem main :\n    ∀ (X : Type*) [MetricSpace X] [CompleteSpace X] [Nonempty X],\n      UniquelyGeodesic X → ∀ φ : X → X, Isometry φ →\n        (∃ k : ℕ, 0 < k ∧ φ^[k] = id) → ∃ x : X, φ x = x",
+      "open_steps_remaining": [
+        "mo-188657.R1.H1",
+        "mo-188657.R1.H2"
+      ],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp",
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "quantum-entropic-metric-geometry",
+        "convex-variational-ball-geometry",
+        "finite-free-heatflow-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-497861",
+      "title": "Basic sequences in biduals of normed spaces",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T20:47:30.464324+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143528",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_497861",
+      "proofFile": "proofs/mo-497861.lean",
+      "lean_preview": "theorem main : ∀ (𝕜 : Type) [RCLike 𝕜] (X : Type) [NormedAddCommGroup X] [NormedSpace 𝕜 X]\n    [CompleteSpace X] (x : ℕ → X), IsBasicSeq 𝕜 x →\n    IsWeakStarBasicSeq 𝕜\n      (fun n => StrongDual.toWeakDual (NormedSpace.inclusionInDoubleDual 𝕜 X (x n)))",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "group",
+        "operator"
+      ],
+      "matched_repos": [
+        "functional-numradius-mercer-banach-lp",
+        "functional-operator-fredholm-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "grh-lean-linear-window-sharp-bounds"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "Erdos101.erdos_101.R1.H2.R2.H2.R2.H2.R3.H3.R2.H3",
+      "title": "Step H3 of Erdos101.erdos_101.R1.H2.R2.H2.R2.H2.R3.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-03T20:41:42.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143563",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos101_erdos_101_R1_H2_R2_H2_R2_H2_R3_H3_R2",
+      "proofFile": "proofs/Erdos101.erdos_101.R1.H2.R2.H2.R2.H2.R3.H3.R2.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
     {
       "problem_id": "mo-459760",
       "title": "G-modules vs. $\\Delta(NG)$-modules",
@@ -86,34 +217,6 @@
       ],
       "top_repo_score": 6,
       "priority_score": 81
-    },
-    {
-      "problem_id": "Constant14.c14_le_432",
-      "title": "Tao's Optimization Constant 14 / Smallest $n$ for which the value of $BB(n)$ is undecidable — c14 le 432",
-      "outcome": "known",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-03T20:32:01.281173+00:00",
-      "pr_url": "",
-      "fields": [
-        "Computer Science",
-        "Logic & Foundations"
-      ],
-      "difficulty": 42,
-      "module": "FormalConjectures.OptimizationConstants.«14»",
-      "proofFile": "proofs/Constant14.c14_le_432.lean",
-      "lean_preview": "theorem c14_le_432 : C14 ≤ 432",
-      "open_steps_remaining": [
-        "Constant14.c14_le_432.R1.H1.R1.H1.R1.H1.R1.H1",
-        "Constant14.c14_le_432.R1.H1.R1.H1.R1.H1",
-        "Constant14.c14_le_432.R1.H1.R1.H1",
-        "Constant14.c14_le_432.R1.H1",
-        "Constant14.c14_le_432.R1.H3"
-      ],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [],
-      "top_repo_score": 0,
-      "priority_score": 45
     },
     {
       "problem_id": "mo-382305",
@@ -392,31 +495,6 @@
       ],
       "top_repo_score": 8,
       "priority_score": 102
-    },
-    {
-      "problem_id": "oeis-a271665",
-      "title": "A271665: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such that w^2 + 4*x*y + 8*y*z + 32*z*x is a square, where w is a positi",
-      "outcome": "open",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-03T20:27:32.654568+00:00",
-      "pr_url": "",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 45,
-      "module": "OMAStatements.S_oeis_a271665",
-      "proofFile": "proofs/oeis-a271665.lean",
-      "lean_preview": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ w x y z : ℕ, 0 < w ∧ n = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 ∧\n      IsSquare (w ^ 2 + 4 * x * y + 8 * y * z + 32 * z * x)",
-      "open_steps_remaining": [
-        "oeis-a271665.R1.H2.R1.H1",
-        "oeis-a271665.R1.H2.R1.H2",
-        "oeis-a271665.R1.H2"
-      ],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [],
-      "top_repo_score": 0,
-      "priority_score": 76
     },
     {
       "problem_id": "mo-90160",
@@ -3454,6 +3532,38 @@
       "priority_score": 117
     },
     {
+      "problem_id": "mo-499727",
+      "title": "Can $\\mathrm{Ext}^2(M,R)$ be non-zero projective?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T19:42:09.768203+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-499727.lean",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_499727",
+      "proofFile": "proofs/mo-499727.lean",
+      "lean_preview": "theorem main :\n    ∀ (R : Type) [Ring R], IsNoetherianRing R → IsNoetherianRing Rᵐᵒᵖ →\n    ∀ (M : Type) [AddCommGroup M] [Module R M], Module.Finite R M →\n    ∃ P : ProjectiveResolution (ModuleCat.of R M),\n      ¬ (Nontrivial (Ext2 P) ∧ Module.Projective Rᵐᵒᵖ (Ext2 P))",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
       "problem_id": "mo-492157",
       "title": "Zeros of trigonometric polynomials",
       "outcome": "pending",
@@ -3754,6 +3864,38 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-448914",
+      "title": "Gaussian approximation of the characteristic function of Rademacher sum",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:41:29.270204+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-448914.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_448914",
+      "proofFile": "proofs/mo-448914.lean",
+      "lean_preview": "theorem main :\n    ∀ (a : ℕ → ℝ) (t : ℝ),\n      Summable (fun i => a i ^ 2) →\n      (∀ i, |a i * t| ≤ 1) →\n      |∏' i, Real.cos (a i * t) - Real.exp (-(∑' i, a i ^ 2) * t ^ 2 / 2)| ≤\n        (∑' i, a i ^ 4) / (∑' i, a i ^ 2) ^ 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "constructive-approximation-extremals",
+        "statistical-learning-concentration-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "lean-gaussian-field",
+        "respaldo-lean-gaussian-field"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "mo-448066",
       "title": "Matrix Bernstein's inequality: from tail probability to expectation",
       "outcome": "pending",
@@ -3784,6 +3926,69 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "mo-437639",
+      "title": "A technical question concerning convolution product",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:41:24.49969+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-437639.lean",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_437639",
+      "proofFile": "proofs/mo-437639.lean",
+      "lean_preview": "theorem main :\n    ∀ (d : ℕ) [NeZero d] (p : ℝ≥0∞), 1 ≤ p → p ≠ ⊤ →\n      ∀ (v : EuclideanSpace ℝ (Fin d) → ℝ), MemLp v p volume → ¬ v =ᵐ[volume] 0 →\n      ∀ (c : ℝ), 0 < c → (∫ x : EuclideanSpace ℝ (Fin d), gaussianKernel c x) = 1 →\n      ¬ ∃ (a : EuclideanSpace ℝ (Fin d)) (r : ℝ), 0 < r ∧\n        ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "det-matrix-product-verification-certificates",
+        "openai-tape-int-mult-certificates",
+        "quantum-entropic-metric-geometry",
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-429558",
+      "title": "Approximation of a convex shape in the $d$-dimensional Euclidean space for $d\\gg 1$",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T19:41:17.521549+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-429558.lean",
+      "fields": [
+        "Combinatorics",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_429558",
+      "proofFile": "proofs/mo-429558.lean",
+      "lean_preview": "theorem main :\n    ∃ (A k : ℕ) (δ : ℝ), 0 < δ ∧\n      ∀ (d : ℕ) [NeZero d] (K : Set (EuclideanSpace ℝ (Fin d))),\n        IsCompact K → Convex ℝ K →\n        K ⊆ {x | ∀ i, x i ∈ Set.Icc (0 : ℝ) 1} →\n        MeasureTheory.volume K = (1 / 2 : ENNReal) →\n        ∃ S : Finset (EuclideanSpace ℝ (Fin d)),\n ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "hypercube",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "hypercube-edge-c6-q4",
+        "hypercube-generalized-turan-q4",
+        "hypercube-vertex-q4-q5",
+        "nonabelian-su2-ade-ricci-curvature-chasms"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
     },
     {
       "problem_id": "mo-426184",
@@ -3818,6 +4023,43 @@
       ],
       "top_repo_score": 13,
       "priority_score": 108
+    },
+    {
+      "problem_id": "mo-420421",
+      "title": "A dimension problem related to an abelian simple extension of a field",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:41:07.319751+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-420421.lean",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_420421",
+      "proofFile": "proofs/mo-420421.lean",
+      "lean_preview": "theorem main :\n    ∀ (F K : Type) [Field F] [Field K] [Algebra F K] [FiniteDimensional F K]\n      [IsGalois F K] [IsMulCommutative (K ≃ₐ[F] K)]\n      (α : K) (hgen : Algebra.adjoin F {α} = ⊤) (σ : Kˣ → Kˣ),\n      Module.finrank F K ≤\n        Module.finrank F (Submodule.span F (Set.range fun k : Kˣ =",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "galois",
+        "group",
+        "operator"
+      ],
+      "matched_repos": [
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "extension-complexity-nonadditivity-certificates",
+        "frame-erasure-grassmannian-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 138
     },
     {
       "problem_id": "mo-407736",
@@ -19035,6 +19277,42 @@
       "priority_score": 132
     },
     {
+      "problem_id": "arxiv-2601.03437",
+      "title": "The quantum k-Bruhat order",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T02:37:15.954634+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116726",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2601_03437",
+      "proofFile": "proofs/arxiv-2601.03437.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ), 2 ≤ n → ∀ (u v : Operator), u.Valid n → v.Valid n →\n    (Equivalent n u v ↔ Generated n u v)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "information",
+        "monoid",
+        "operator",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "unitary-multiplicative-finite-free-info",
+        "pauli-weyl-quantum-ricci-curvature",
+        "extension-complexity-nonadditivity-certificates",
+        "paper146-quantum-texture-barriers",
+        "qst-resolvent-monotones-complete-convertibility"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 127
+    },
+    {
       "problem_id": "mo-302028",
       "title": "Positivity of certain polynomial coefficients",
       "outcome": "pending",
@@ -19624,6 +19902,34 @@
       "priority_score": 112
     },
     {
+      "problem_id": "mo-116687",
+      "title": "Number of matrices of a given rank satisfying this condition",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:55:45.529073+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/102851",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_116687",
+      "proofFile": "proofs/mo-116687.lean",
+      "lean_preview": "theorem main : ∀ (p : ℕ) [NeZero p] (a b : ZMod p),\n    (Finset.univ.filter fun x : ZMod p => a-x=0 ∧ b-x=0).card =\n      if a=b then 1 else 0",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "sparse-monge-optimal-dp-and-rectangle-rank",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "jordan-spin-factor-and-lie-border-rank",
+        "pascal-repeated-entries-sharp-density",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
       "problem_id": "mo-266031",
       "title": "Number of distinguishable sequences in a graph-coloring game",
       "outcome": "pending",
@@ -19925,6 +20231,44 @@
       ],
       "top_repo_score": 8,
       "priority_score": 100
+    },
+    {
+      "problem_id": "mo-301163",
+      "title": "Is Quantum Mechanics (norm)-consistent?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:36:39.304876+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122994",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_301163",
+      "proofFile": "proofs/mo-301163.lean",
+      "lean_preview": "theorem main : ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℂ E]\n    (U : Family E) (a : E), ‖a‖ = 1 → pointDisp U a →\n    (schrodinger U ↔ heisenberg U)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "frame",
+        "group",
+        "hilbert",
+        "operator",
+        "trace"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "harmonic-uncertainty-frame-geometry",
+        "paper146-quantum-texture-barriers",
+        "pauli-weyl-quantum-ricci-curvature",
+        "heisenberg-large-davenport",
+        "npt-bound-entanglement-sharp-dimension-family"
+      ],
+      "top_repo_score": 14,
+      "priority_score": 123
     },
     {
       "problem_id": "mo-462661",
@@ -20657,6 +21001,41 @@
       "priority_score": 110
     },
     {
+      "problem_id": "mo-428775",
+      "title": "Number of square-free polynomials over a finite field - a combinatorial interpretation?",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-02T00:03:21.606374+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118436",
+      "fields": [
+        "Algebraic Geometry",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_428775",
+      "proofFile": "proofs/mo-428775.lean",
+      "lean_preview": "theorem main : ∀ (F : Type) [Field F] [Fintype F] (k n : ℕ), 2 ≤ k →\n    Nat.card {p : F[X] // p.Monic ∧ p.natDegree = n ∧ KFree k p} =\n      if n < k then Fintype.card F ^ n else\n        Fintype.card F ^ n - Fintype.card F ^ (n-k+1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "zeta"
+      ],
+      "matched_repos": [
+        "coding-theory-delsarte-ml-geometry",
+        "complex-polynomial-szego-mahler-geometry",
+        "finite-free-heatflow-geometry",
+        "optimal-transport-sinkhorn-geometry",
+        "coding-discrete-information-geometry",
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
       "problem_id": "mo-359592",
       "title": "Double Diophantine approximation",
       "outcome": "pending",
@@ -20725,6 +21104,36 @@
       ],
       "top_repo_score": 7,
       "priority_score": 110
+    },
+    {
+      "problem_id": "oeis-a253233",
+      "title": "A253233: Smallest even pseudoprime (>2n+1) in base 2n+1.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T23:59:42.741785+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122879",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a253233",
+      "proofFile": "proofs/oeis-a253233.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 1 ≤ n → Set.Infinite (EvenPseudoprimes (2 * n + 1))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "prime"
+      ],
+      "matched_repos": [
+        "submodular-base-polytope-geometry",
+        "sunflower-base-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 106
     },
     {
       "problem_id": "mo-388801",
@@ -22564,6 +22973,31 @@
       "priority_score": 80
     },
     {
+      "problem_id": "oeis-a271665",
+      "title": "A271665: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such that w^2 + 4*x*y + 8*y*z + 32*z*x is a square, where w is a positi",
+      "outcome": "open",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a271665",
+      "proofFile": "proofs/oeis-a271665.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ w x y z : ℕ, 0 < w ∧ n = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 ∧\n      IsSquare (w ^ 2 + 4 * x * y + 8 * y * z + 32 * z * x)",
+      "open_steps_remaining": [
+        "oeis-a271665.R1.H2.R1.H1",
+        "oeis-a271665.R1.H2.R1.H2",
+        "oeis-a271665.R1.H2"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 76
+    },
+    {
       "problem_id": "oeis-a271714",
       "title": "A271714: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such that (10*w+5*x)^2 + (12*y+36*z)^2 is a square, where w is a positi",
       "outcome": "open",
@@ -22661,6 +23095,34 @@
       "matched_repos": [],
       "top_repo_score": 0,
       "priority_score": 74
+    },
+    {
+      "problem_id": "Constant14.c14_le_432",
+      "title": "Tao's Optimization Constant 14 / Smallest $n$ for which the value of $BB(n)$ is undecidable — c14 le 432",
+      "outcome": "known",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Computer Science",
+        "Logic & Foundations"
+      ],
+      "difficulty": 42,
+      "module": "FormalConjectures.OptimizationConstants.«14»",
+      "proofFile": "proofs/Constant14.c14_le_432.lean",
+      "lean_preview": "theorem c14_le_432 : C14 ≤ 432",
+      "open_steps_remaining": [
+        "Constant14.c14_le_432.R1.H1.R1.H1.R1.H1.R1.H1",
+        "Constant14.c14_le_432.R1.H1.R1.H1.R1.H1",
+        "Constant14.c14_le_432.R1.H1.R1.H1",
+        "Constant14.c14_le_432.R1.H1",
+        "Constant14.c14_le_432.R1.H3"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 45
     },
     {
       "problem_id": "oeis-a003185",

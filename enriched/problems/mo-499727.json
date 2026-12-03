@@ -1,0 +1,37 @@
+{
+  "id": "mo-499727",
+  "title": "Can $\\mathrm{Ext}^2(M,R)$ be non-zero projective?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/499727",
+  "module": "OMAStatements.S_mo_499727",
+  "file": "statements/mo-499727.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499727.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the book by Auslander and Bridger \"Stable module theory\", they pose on page 145 the following question:\n\nQuestion: For a two-sided noetherian ring $R$ and a finitely generated module $M$, can we have that $\\operatorname{Ext}_R^2(M,R)$ is non-zero projective?\n\nThey show that this cant happen in the commutative case.\n\nIs this question still open?",
+  "lean": "theorem main :\n    ∀ (R : Type) [Ring R], IsNoetherianRing R → IsNoetherianRing Rᵐᵒᵖ →\n    ∀ (M : Type) [AddCommGroup M] [Module R M], Module.Finite R M →\n    ∃ P : ProjectiveResolution (ModuleCat.of R M),\n      ¬ (Nontrivial (Ext2 P) ∧ Module.Projective Rᵐᵒᵖ (Ext2 P))",
+  "solution": {
+    "problem_id": "mo-499727",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-499727.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:42:09.768203+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:54:43Z"
+}
