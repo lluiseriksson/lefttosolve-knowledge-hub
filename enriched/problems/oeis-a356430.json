@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a356430",
+  "title": "A356430: a(1) = 1, a(2) = 2; for n > 2, a(n) is the smallest positive number not occurring earlier that shares a factor with the number of ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A356430",
+  "module": "OMAStatements.S_oeis_a356430",
+  "file": "statements/oeis-a356430.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a356430.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The sequence is conjectured to be a permutation of the positive integers although it may take a large number of terms for the primes to appear, e.g., 19 has not occurred after 100000 terms. In the same range the only fixed points are 1, 2, and 9, and it is likely no more exist.",
+  "lean": "theorem main :\n    Set.BijOn a {n | 1 ≤ n} {m | 1 ≤ m} ∧\n      {n | 1 ≤ n ∧ a n = n} = ({1, 2, 9} : Set ℕ)",
+  "solution": {
+    "problem_id": "oeis-a356430",
+    "handle": "vaedprasad",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140703",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-03T04:51:01.657578+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a356430.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "Set.BijOn a {n | 1 ≤ n} {m | 1 ≤ m}"
+    },
+    {
+      "id": "oeis-a356430.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "{n | 1 ≤ n ∧ a n = n} = ({1, 2, 9} : Set ℕ)"
+    }
+  ],
+  "enriched_utc": "2026-12-03T18:24:57Z"
+}

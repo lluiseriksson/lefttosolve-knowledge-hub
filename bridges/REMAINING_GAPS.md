@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T18:15:02Z` (Cycle #26).
+Updated `2026-12-03T18:25:21Z` (Cycle #27).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -30,6 +30,9 @@ Updated `2026-12-03T18:15:02Z` (Cycle #26).
 - **`mo-218521`** (2 open steps remaining; repos: openai-fft-logarithmic-exponent-certificates, respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `mo-218521.R1.H1`
   - Open step: `mo-218521.R1.H2`
+- **`oeis-a356430`** (2 open steps remaining; repos: heisenberg-large-davenport, ac0-not-in-bqac0-qpoly-certificates, equiangular-lines-sharp-fixed-angle-families, jordan-spin-factor-and-lie-border-rank, positive-grassmannian-plucker-chasm)
+  - Open step: `oeis-a356430.R1.H1`
+  - Open step: `oeis-a356430.R1.H2`
 - **`oeis-a033235`** (2 open steps remaining; repos: extensive-form-nfce-sharp-gap-and-hardness, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, nfce-extensive-form-sharp-gap-and-support, positive-grassmannian-plucker-chasm)
   - Open step: `oeis-a033235.R1.H1`
   - Open step: `oeis-a033235.R1.H2`
@@ -92,11 +95,6 @@ Updated `2026-12-03T18:15:02Z` (Cycle #26).
   - Open step: `Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H2.R1.H2`
   - Open step: `Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H2`
   - Open step: `Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H3`
-- **`oeis-a271778`** (4 open steps remaining; repos: general)
-  - Open step: `oeis-a271778.R1.H2.R1.H1`
-  - Open step: `oeis-a271778.R1.H2.R1.H2`
-  - Open step: `oeis-a271778.R1.H1`
-  - Open step: `oeis-a271778.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
@@ -114,6 +112,7 @@ Updated `2026-12-03T18:15:02Z` (Cycle #26).
 - **`oeis-a003185`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`Erdos940.erdos_940.variants.three_powerful`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`mo-191889`**: `2` steps solved in last 24h (`5` total solved steps)
+- **`oeis-a279056`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a273021`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a272084`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`arxiv-2107.05744`**: `1` steps solved in last 24h (`1` total solved steps)
@@ -129,4 +128,3 @@ Updated `2026-12-03T18:15:02Z` (Cycle #26).
 - **`oeis-a088508`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a271714`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a271644`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`opg-unfriendly-partitions`**: `1` steps solved in last 24h (`2` total solved steps)

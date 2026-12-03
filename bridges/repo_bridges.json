@@ -1,8 +1,117 @@
 {
-  "updated_utc": "2026-12-03T18:15:02Z",
-  "cycle": 26,
-  "count": 365,
+  "updated_utc": "2026-12-03T18:25:21Z",
+  "cycle": 27,
+  "count": 379,
   "items": [
+    {
+      "problem_id": "oeis-a279056",
+      "title": "A279056: Number of ways to write n as w^2 + x^2 + y^2 + z^2 with w a positive integer and x,y,z nonnegative integers such that x^3 + 4*y*z*",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-03T18:16:30.000Z",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a279056",
+      "proofFile": "proofs/oeis-a279056.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ w x y z : ℕ, 0 < w ∧ n = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 ∧\n      IsSquare (x ^ 3 + 4 * y * z * (y - z) : ℤ)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "nearly-optimal-integer-roots-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 91
+    },
+    {
+      "problem_id": "oeis-a279056.R1.H1",
+      "title": "Step H1 of A279056: Number of ways to write n as w^2 + x^2 + y^2 + z^2 with w a positive integer and x,y,z nonnegative integers such that x^3 + 4*y*z*",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-03T18:16:30.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143186",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a279056_R1",
+      "proofFile": "proofs/oeis-a279056.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "nearly-optimal-integer-roots-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "arxiv-2207.01448",
+      "title": "The Binary Enots Wolley Sequence",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T18:16:27.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143192",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2207_01448",
+      "proofFile": "proofs/arxiv-2207.01448.lean",
+      "lean_preview": "theorem main : ∀ (a : ℕ → ℕ), IsBinaryEnotsWolley a →\n    ∀ (k : ℕ), 0 < k → ∀ S : Finset ℕ, k ≤ S.card →\n      (∀ i ∈ S, Candidate a i k) → ∃ i, a i = k",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "cogentic-l13-factorization-certificates",
+        "positive-curvature-clique-exclusion-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 103
+    },
+    {
+      "problem_id": "mo-299629",
+      "title": "Pure complex isomorphic to complex of free modules in derived category",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T18:16:27.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143202",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_299629",
+      "proofFile": "proofs/mo-299629.lean",
+      "lean_preview": "theorem main : ¬ ∀ (R : Type) [Ring R],\n    letI := HasDerivedCategory.standard (ModuleCat.{0} R);\n    ∀ (M : ModuleCat.{0} R) (F : CochainComplex (ModuleCat.{0} R) ℤ),\n      (∀ n : ℤ, Module.Free R (F.X n)) →\n      Nonempty (DerivedCategory.Q.obj F ≅ DerivedCategory.Q.obj\n        ((HomologicalCompl",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "unitary-multiplicative-finite-free-info",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "envy-free-cake5-certificates",
+        "envy-free-five-agent-certificates",
+        "erdos-1033-triangle-degree-sum",
+        "finite-free-heatflow-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
     {
       "problem_id": "mo-363116",
       "title": "Subspaces of $L_p([0,1])$ whose unit ball is compact for the topology of convergence in measure",
@@ -129,58 +238,6 @@
       ],
       "top_repo_score": 12,
       "priority_score": 127
-    },
-    {
-      "problem_id": "oeis-a273021",
-      "title": "A273021: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with 2*x*y + y*z - z*w - w*x a square, where w is a positive integer an",
-      "outcome": "open",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-03T18:10:52.000Z",
-      "pr_url": "",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 45,
-      "module": "OMAStatements.S_oeis_a273021",
-      "proofFile": "proofs/oeis-a273021.lean",
-      "lean_preview": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ x y z w : ℕ, 0 < w ∧ x ≤ y ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n      IsSquare (2 * x * y + y * z - z * w - w * x : ℤ)",
-      "open_steps_remaining": [
-        "oeis-a273021.R1.H1",
-        "oeis-a273021.R1.H2"
-      ],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "nearly-optimal-integer-roots-certificates",
-        "positive-grassmannian-plucker-chasm"
-      ],
-      "top_repo_score": 5,
-      "priority_score": 91
-    },
-    {
-      "problem_id": "oeis-a272084",
-      "title": "A272084: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with 4*x^2 + 5*y^2 + 20*z*w a square, where x,y,z,w are nonnegative int",
-      "outcome": "open",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-03T18:06:11.000Z",
-      "pr_url": "",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 45,
-      "module": "OMAStatements.S_oeis_a272084",
-      "proofFile": "proofs/oeis-a272084.lean",
-      "lean_preview": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ x y z w : ℕ, z < w ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n      IsSquare (4 * x ^ 2 + 5 * y ^ 2 + 20 * z * w)",
-      "open_steps_remaining": [
-        "oeis-a272084.R1.H2"
-      ],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "openai-tape-int-mult-certificates"
-      ],
-      "top_repo_score": 5,
-      "priority_score": 91
     },
     {
       "problem_id": "mo-370461",
@@ -3429,6 +3486,39 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-24066",
+      "title": "monomorphisms and epimorphisms of local rings",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T12:28:18.731633+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142612",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_24066",
+      "proofFile": "proofs/mo-24066.lean",
+      "lean_preview": "theorem main :\n    ∀ (R S : CommRingCat.{0}), IsLocalRing R → IsLocalRing S →\n      ∀ i : R →+* S, IsLocalHom i →\n        (∀ (T : CommRingCat.{0}), IsLocalRing T →\n          ∀ a b : T →+* R, IsLocalHom a → IsLocalHom b →\n            i.comp a = i.comp b → a = b) →\n        ∃ (U : CommRingCat.{0}) (f g",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "extremal",
+        "ideal",
+        "ring"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "extremal-spectral-graph-envelopes",
+        "local-certification-phase-boundary"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
       "problem_id": "arxiv-1801.10607",
       "title": "Hypercube Packings and Coverings with Higher Dimensional Rooks",
       "outcome": "pending",
@@ -3806,6 +3896,39 @@
       "priority_score": 102
     },
     {
+      "problem_id": "mo-504791",
+      "title": "On iterated adic completions. Does $(M^{\\wedge I})^{\\wedge J}\\cong M^{\\wedge I+J}$ hold for finite ideals $I$, $J$ over a non-Noetherian base ring?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T09:24:04.302256+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141681",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_504791",
+      "proofFile": "proofs/mo-504791.lean",
+      "lean_preview": "theorem main : ClaimC ∨ ClaimP",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "ring"
+      ],
+      "matched_repos": [
+        "qst-resolvent-monotones-complete-convertibility",
+        "pauli-weyl-quantum-ricci-curvature",
+        "quantum-cmlsi-reverse-kl",
+        "submodular-base-polytope-geometry",
+        "sunflower-base-certificates",
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "arxiv-1911.03942",
       "title": "Question about integral of product of four Hermite polynomials integrated with squared weight",
       "outcome": "pending",
@@ -4082,6 +4205,108 @@
       ],
       "top_repo_score": 9,
       "priority_score": 105
+    },
+    {
+      "problem_id": "mo-511864",
+      "title": "Picard group of semi-local or finite semirings",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T06:46:01.552788+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175427#proofs/mo-511864.lean",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_511864",
+      "proofFile": "proofs/mo-511864.lean",
+      "lean_preview": "theorem main : ∀ (R : Type) [CommSemiring R], Finite (MaximalSpectrum R) →\n    Subsingleton (CommRing.Pic R)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "group",
+        "ideal",
+        "ring"
+      ],
+      "matched_repos": [
+        "extension-complexity-nonadditivity-certificates",
+        "unitary-multiplicative-finite-free-info",
+        "extension-complexity-cartesian-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "envy-free-cake5-certificates",
+        "envy-free-five-agent-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "oeis-a356430",
+      "title": "A356430: a(1) = 1, a(2) = 2; for n > 2, a(n) is the smallest positive number not occurring earlier that shares a factor with the number of ",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T04:51:01.657578+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140703",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a356430",
+      "proofFile": "proofs/oeis-a356430.lean",
+      "lean_preview": "theorem main :\n    Set.BijOn a {n | 1 ≤ n} {m | 1 ≤ m} ∧\n      {n | 1 ≤ n ∧ a n = n} = ({1, 2, 9} : Set ℕ)",
+      "open_steps_remaining": [
+        "oeis-a356430.R1.H1",
+        "oeis-a356430.R1.H2"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "heisenberg-large-davenport",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "jordan-spin-factor-and-lie-border-rank",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 112
+    },
+    {
+      "problem_id": "oeis-a358201",
+      "title": "A358201: a(1) = 1, a(2) = 2; for n > 2, a(n) is the smallest positive number not occurring earlier that shares a factor with sigma(max_{k=1",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T04:50:59.919276+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140712",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a358201",
+      "proofFile": "proofs/oeis-a358201.lean",
+      "lean_preview": "theorem main : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m}",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "jordan-spin-factor-and-lie-border-rank",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 91
     },
     {
       "problem_id": "mo-191964",
@@ -4369,6 +4594,40 @@
       "priority_score": 117
     },
     {
+      "problem_id": "mo-141895",
+      "title": "Elliptic curves and quasi-self-reciprocal polynomials",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T01:15:43.274249+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134232",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_141895",
+      "proofFile": "proofs/mo-141895.lean",
+      "lean_preview": "theorem main :\n    (∀ m : ℚ, m ≠ 0 → ∃ a b c : ℚ[X], IsNewExample m a b c) ∧\n    (∃ m : ℚ, m ≠ 0 ∧ m ≠ 14 / 3 ∧ ∃ a b c : ℚ[X], IsNewExample m a b c ∧\n      (∀ t : ℚ, t ≠ 0 → ∀ i : Fin 6, ∃ y : ℚ,\n        y ^ 2 = xCoordinates m a b c t i ^ 3 + (curveCoefficient a b c).eval t) ∧\n      ∃ t : ℚ, t ≠ 0 ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "elliptic",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "curve-isoperimetric-csf-geometry",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-master-equations-certificates",
+        "quantum-entropic-metric-geometry",
+        "boolean-fourier-arrow-geometry",
+        "coding-discrete-information-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
       "problem_id": "mo-158415",
       "title": "On Eigenvalues of the symmetric linear transformation related to a lie algebra's representation?",
       "outcome": "pending",
@@ -4473,6 +4732,33 @@
       ],
       "top_repo_score": 7,
       "priority_score": 97
+    },
+    {
+      "problem_id": "mo-460672",
+      "title": "Can all modular forms be written as Eta Quotients?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T20:03:37.398917+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137809",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_460672",
+      "proofFile": "proofs/mo-460672.lean",
+      "lean_preview": "theorem main : E₆ ≠ 0 ∧ ¬ ∃ (N : ℕ) (r : ℕ → ℤ) (c : ℂ), 0 < N ∧ c ≠ 0 ∧\n    ∀ τ : UpperHalfPlane, E₆ τ = c * ∏ d ∈ N.divisors, (eta ((d : ℂ) * (τ : ℂ))) ^ (r d)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "modular form"
+      ],
+      "matched_repos": [
+        "quantum-modular-divergence-geometry"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
     },
     {
       "problem_id": "mo-339849",
@@ -10777,6 +11063,39 @@
       "priority_score": 108
     },
     {
+      "problem_id": "arxiv-2310.09184",
+      "title": "Associativity conditions for linear quasigroups and equivalence relations on binary trees",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T00:47:08.142197+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123789",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2310_09184",
+      "proofFile": "proofs/arxiv-2310.09184.lean",
+      "lean_preview": "theorem main : ∀ (p : ℝ), 0 < p → p < 1 → ∀ T U : Tree,\n    weights p T = weights p U ↔ T = U",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "rack"
+      ],
+      "matched_repos": [
+        "mathlib-plane-tree-catalan",
+        "respaldo-rooted-tree-catalan-closure",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "rooted-tree-catalan-closure",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 112
+    },
+    {
       "problem_id": "mo-133777",
       "title": "Is the equidissection spectrum closed under addition?",
       "outcome": "open",
@@ -10909,6 +11228,38 @@
       "priority_score": 147
     },
     {
+      "problem_id": "mo-316812",
+      "title": "trivial solutions for Diophantine equations",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T00:06:55.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122887",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_316812",
+      "proofFile": "proofs/mo-316812.lean",
+      "lean_preview": "theorem main : ∀ x y z : ℤ, x ≠ 0 → y ≠ 0 → x ^ 4 + y ^ 4 ≠ z ^ 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "diophantine"
+      ],
+      "matched_repos": [
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "polynomial-master-equations-certificates",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "erdos-1033-triangle-degree-sum",
+        "nearly-optimal-integer-roots-certificates",
+        "paper151-sharp-low-degree-spectral-tests"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 96
+    },
+    {
       "problem_id": "oeis-a333090",
       "title": "A333090: a(n) is equal to the n-th order Taylor polynomial (centered at 0) of S(x)^n evaluated at x = 1, where S(x) = (1 - x - sqrt(1 - 6*x",
       "outcome": "pending",
@@ -10975,6 +11326,42 @@
       ],
       "top_repo_score": 7,
       "priority_score": 110
+    },
+    {
+      "problem_id": "mo-359592",
+      "title": "Double Diophantine approximation",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T23:59:44.718809+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122854",
+      "fields": [
+        "Number Theory",
+        "Computational Complexity"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_359592",
+      "proofFile": "proofs/mo-359592.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 0 < n →\n    (∀ a : ℝ, 0 < a → a < 1 → ∃ z : ℝ,\n      IsGreatest {x | ProductAt n x ∧ x ≤ a} z) ∧\n    IsLUB (Errors n) (1 - (((n : ℝ) - 1) / n)^2)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "diophantine",
+        "ring"
+      ],
+      "matched_repos": [
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "unary-tracker-t-count-lower-bounds",
+        "vinogradov-two-source-extractors-certificates",
+        "analytic-multiplicative-sieve-diophantine-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
     },
     {
       "problem_id": "oeis-a333091",
@@ -12210,6 +12597,58 @@
       "domains": [],
       "matched_keywords": [],
       "matched_repos": [
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 91
+    },
+    {
+      "problem_id": "oeis-a272084",
+      "title": "A272084: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with 4*x^2 + 5*y^2 + 20*z*w a square, where x,y,z,w are nonnegative int",
+      "outcome": "open",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a272084",
+      "proofFile": "proofs/oeis-a272084.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ x y z w : ℕ, z < w ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n      IsSquare (4 * x ^ 2 + 5 * y ^ 2 + 20 * z * w)",
+      "open_steps_remaining": [
+        "oeis-a272084.R1.H2"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "openai-tape-int-mult-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 91
+    },
+    {
+      "problem_id": "oeis-a273021",
+      "title": "A273021: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with 2*x*y + y*z - z*w - w*x a square, where w is a positive integer an",
+      "outcome": "open",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a273021",
+      "proofFile": "proofs/oeis-a273021.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ x y z w : ℕ, 0 < w ∧ x ≤ y ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n      IsSquare (2 * x * y + y * z - z * w - w * x : ℤ)",
+      "open_steps_remaining": [
+        "oeis-a273021.R1.H1",
+        "oeis-a273021.R1.H2"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "nearly-optimal-integer-roots-certificates",
         "positive-grassmannian-plucker-chasm"
       ],
       "top_repo_score": 5,

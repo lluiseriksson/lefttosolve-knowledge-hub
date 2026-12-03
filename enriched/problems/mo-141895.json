@@ -1,0 +1,36 @@
+{
+  "id": "mo-141895",
+  "title": "Elliptic curves and quasi-self-reciprocal polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/141895",
+  "module": "OMAStatements.S_mo_141895",
+  "file": "statements/mo-141895.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-141895.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading Shoichi Kihara's On the rank of the elliptic curve $y^2=x^3+k$, II [Proc. Japan Acad. Ser. A Math. Sci. Volume 72, Number 10 (1996), 228-229].\n\nIn his paper Kihara considers the $1$-parameter family of elliptic curves or elliptic surface, $y^2=x^3+k(t)\\;$ with \n\n$k(t) = \\frac{1}{4}(a(t)^6+b(t)^6+c(t)^6-2a(t)^3b(t)^3-2b(t)^3c(t)^3-2c(t)^3a(t)^3)\\;$ and \n\n$a(t), b(t), c(t) \\in \\mathbb{Q}(t).$\n\nKihara chooses $a(t) = 3t^3-49, b(t)=3t^3+16$ and $c(t)=39.$\n\nNow he seems to exploit that this triple of $a,b$ and $c$ gives $k(t)$ with the property that \n\n$k(t) = k(\\frac{m}{t})\\frac{t^{12}}{m^6}$ with $m=\\frac{14}{3}$ \n\nwhereby a new triple\n\n$a'(t)=a(\\frac{m}{t})\\frac{t^2}{m}, b'(t)=b(\\frac{m}{t})\\frac{t^2}{m}$ and $c'(t)=c(\\frac{m}{t})\\frac{t^2}{m}$\n\nresulting in the same $k(t)$ and the curve has six solutions with $x$-coordinates $ab$, $bc$, $ca$, $a'b'$, $b'c'$ and $c'a'$. Kihara uses $d,e$ and $f$ for $a',b'$ and $c'$\n\nIf it wasn't for the constant $m=\\frac{14}{3}$ then $k(t)$ would be a self-reciprocal polynomial, hence the title of my question. The terminology quasi-self-reciprocal polynomial is mine.\n\nNow, my questions are.\n\n1) How could one anticipate the existence of …",
+  "lean": "theorem main :\n    (∀ m : ℚ, m ≠ 0 → ∃ a b c : ℚ[X], IsNewExample m a b c) ∧\n    (∃ m : ℚ, m ≠ 0 ∧ m ≠ 14 / 3 ∧ ∃ a b c : ℚ[X], IsNewExample m a b c ∧\n      (∀ t : ℚ, t ≠ 0 → ∀ i : Fin 6, ∃ y : ℚ,\n        y ^ 2 = xCoordinates m a b c t i ^ 3 + (curveCoefficient a b c).eval t) ∧\n      ∃ t : ℚ, t ≠ 0 ∧ (curveCoefficient a b c).eval t ≠ 0 ∧\n        Function.Injective (xCoordinates m a b c t))",
+  "solution": {
+    "problem_id": "mo-141895",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134232",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T01:15:43.274249+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:25:06Z"
+}

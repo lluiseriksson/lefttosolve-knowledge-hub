@@ -1,0 +1,26 @@
+{
+  "id": "oeis-a279056",
+  "title": "A279056: Number of ways to write n as w^2 + x^2 + y^2 + z^2 with w a positive integer and x,y,z nonnegative integers such that x^3 + 4*y*z*",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A279056",
+  "module": "OMAStatements.S_oeis_a279056",
+  "file": "statements/oeis-a279056.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a279056.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: (i) a(n) > 0 for all n > 0, and a(n) = 1 only for n = 16^k*q (k = 0,1,2,... and q = 1, 79, 143, 184, 575). · We have verified a(n) > 0 and part (ii) of the conjecture for n up to 3*10^5.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ w x y z : ℕ, 0 < w ∧ n = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 ∧\n      IsSquare (x ^ 3 + 4 * y * z * (y - z) : ℤ)",
+  "solution": null,
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:25:20Z"
+}

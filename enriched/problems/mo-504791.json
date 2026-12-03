@@ -1,0 +1,36 @@
+{
+  "id": "mo-504791",
+  "title": "On iterated adic completions. Does $(M^{\\wedge I})^{\\wedge J}\\cong M^{\\wedge I+J}$ hold for finite ideals $I$, $J$ over a non-Noetherian base ring?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/504791",
+  "module": "OMAStatements.S_mo_504791",
+  "file": "statements/mo-504791.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504791.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\def\\C{\\mathrm{C}}\n\\def\\P{\\mathrm{P}}\n\\def\\AR{\\mathrm{AR}}$(All rings are commutative and unital.) I am trying to prove or disprove the following:\n\n($\\C$). Iterated adic completion amounts to joint adic completion. More precisely: Let $R$ be a ring and $a_1,\\dots,a_n\\in R$. Suppose $M$ is an $R$-module. Define $M_0=M$ and $M_i=M^{\\wedge a_i}_{i-1}$, $i=1,\\dots,n$. Then $M_n\\cong M^{\\wedge\\mathfrak{a}}$, where $\\mathfrak{a}=(a_1,\\dots,a_n)$.\n\nMore generally, one could try to prove or disprove:\n\n($\\P$). Let $R$ be a ring. Suppose $I,J$ are finite ideals of $R$ and $M$ is an $R$-module. Then $(M^{\\wedge I})^{\\wedge J}\\cong M^{\\wedge I+J}$ as $R^{\\wedge J}$-modules.\n\nNote that by [SP, 05GG], $M^{\\wedge I+J}$ is $(I+J)$-adically complete and by [SP, 090T], $M^{\\wedge I+J}$ is $J$-adically complete. Hence $M^{\\wedge I+J}$ is an $R^{\\wedge J}$-module. I proved that ($\\P$) holds (and hence also ($\\C$)) if $R,M$ are Noetherian, see [MSE].\n\nI also know ($\\P$) holds under the following additional assumption:\n\n($\\AR$). For each $m\\geq 1$, the filtrations $\\{I^nJ^mM\\}_n$ and $\\{ I^nM\\cap J^mM\\}_n$ of submodules of $J^mM$ induce the same topology on $J^mM$ (i.e., the $I$-adic topology on …",
+  "lean": "theorem main : ClaimC ∨ ClaimP",
+  "solution": {
+    "problem_id": "mo-504791",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141681",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T09:24:04.302256+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:24:53Z"
+}

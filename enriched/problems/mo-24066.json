@@ -1,0 +1,36 @@
+{
+  "id": "mo-24066",
+  "title": "monomorphisms and epimorphisms of local rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/24066",
+  "module": "OMAStatements.S_mo_24066",
+  "file": "statements/mo-24066.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-24066.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to understand the structure of monomorphisms/epimorphisms in the category of local rings (with local homomorphisms), or dually in the category of local schemes. Let $LR$ denote this category.\n\n• Every monomorphism is injective.\n\nProof: Let $R \\to S$ be a monomorphism and $a,b \\in R$ mapped to the same element. Regard $a,b$ as ring maps $R[t] \\to R$. Let $\\mathfrak{p},\\mathfrak{q}$ the preimages of the maximal ideal $\\mathfrak{m}$. Then we get two morphisms of local rings $R[t]_{\\mathfrak{p}} \\times_S R[t]_{\\mathfrak{q}} \\to R$ which agree when composed with $R \\to S$, thus they are equal. Evaluating at $(t,t)$ gives $a=b$. There is a shorter proof which uses $R[t]_{(t)+\\mathfrak{m}}$.\n\n• Is every monomorpism regular? (i.e. the equalizer of some morphism pair)\n\n• Is every monomorphism extremal? (i.e. $i=ep$ with $p$ epi implies $p$ iso)\n\n• Is every epimorphism, which is also injective, and isomorphism?\n\n• Is every epimorphism surjective?\n\nClearly we have 4 => 3 <=> 2 and 1 => 2. Since in $LR$ every morphism can be factorized as $ep$ where $p$ is surjective and $e$ is injective, we also have 3 => 4.\n\nIn the category of rings, 1,2,3,4 are false (see this discussion). However, …",
+  "lean": "theorem main :\n    ∀ (R S : CommRingCat.{0}), IsLocalRing R → IsLocalRing S →\n      ∀ i : R →+* S, IsLocalHom i →\n        (∀ (T : CommRingCat.{0}), IsLocalRing T →\n          ∀ a b : T →+* R, IsLocalHom a → IsLocalHom b →\n            i.comp a = i.comp b → a = b) →\n        ∃ (U : CommRingCat.{0}) (f g : S →+* U),\n          IsLocalRing U ∧ IsLocalHom f ∧ IsLocalHom g ∧\n          f.comp i = g.comp i ∧\n          ∀ (T : CommRingCat.{0}), IsLocalRing T →\n            ∀ h : T →+* S, IsLocalHom h → f.comp h = g.comp h →\n              ∃! k : T →+* R, IsLocalHom k ∧ i.comp k = h",
+  "solution": {
+    "problem_id": "mo-24066",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142612",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T12:28:18.731633+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:24:51Z"
+}

@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-03T18:15:02Z` (Cycle #26). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-03T18:25:21Z` (Cycle #27). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (185 enriched items)
+## Domain: `algebra_complexity_coding_info` (194 enriched items)
 
+- **`mo-299629`** (`pending` / `proof`, 2026-12-03) — Pure complex isomorphic to complex of free modules in derived category
+  - Repos: `unitary-multiplicative-finite-free-info`, `ac0-not-in-bqac0-qpoly-certificates`, `envy-free-cake5-certificates`, `envy-free-five-agent-certificates` | Detail: `enriched/problems/mo-299629.json`
+  - Lean: `theorem main : ¬ ∀ (R : Type) [Ring R],     letI := HasDerivedCategory.standard (ModuleCat.{0} R);     ∀ (M : ModuleCat.{0} R) (F : CochainComplex (ModuleCat.{0} R) ℤ),       (∀ n `
 - **`mo-363116`** (`pending` / `proof`, 2026-12-03) — Subspaces of $L_p([0,1])$ whose unit ball is compact for the topology of convergence in measure
   - Repos: `convex-variational-ball-geometry`, `coding-discrete-information-geometry`, `quantum-hedetniemi-operator-calculus`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/mo-363116.json`
   - Lean: `theorem main : ∀ (p : ENNReal) [Fact (1 ≤ p)], 1 < p → p ≠ ⊤ →     ∃ V : Submodule ℝ (Lp ℝ p ((volume : Measure ℝ).restrict (Set.Icc (0 : ℝ) 1))),       IsClosed (V : Set (Lp ℝ p (`
@@ -61,12 +64,12 @@ Updated `2026-12-03T18:15:02Z` (Cycle #26). Each entry includes the Lean 4 theor
 - **`mo-163438`** (`pending` / `proof`, 2026-12-03) — $f, \hat{f} \in L^{p}\cap L^{\infty} \implies f\in B(\mathbb R)$ (algebra of Fourier- Stieltjes transforms )?
   - Repos: `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `boolean-fourier-arrow-geometry`, `fourier-sqrtlog-certificates` | Detail: `enriched/problems/mo-163438.json`
   - Lean: `theorem main :     ∀ p : ℝ≥0∞, 1 < p →       ∃ f : ℝ → ℂ,         MemLp f p volume ∧         MemLp f ⊤ volume ∧         MemLp (𝓕 f) p volume ∧         MemLp (𝓕 f) ⊤ volume ∧       `
-- **`mo-161693`** (`pending` / `proof`, 2026-12-03) — Feynman-Kac theorem: probabilistic proof of existence of solution to parabolic PDE
-  - Repos: `ternary-cap-set-growth-certificates`, `npt-bound-entanglement-sharp-fidelity-and-threshold`, `gaussian-steering-analytic-saturation-and-chsh`, `openai-strongly-polynomial-lp-certificates` | Detail: `enriched/problems/mo-161693.json`
-  - Lean: `theorem main :     -- 1. Exact Gaussian Feynman–Kac smoothing, classical C^{1,2} PDE, and α-Hölder initial convergence     ((∀ (b σ : ℝ) (f : ℝ → ℝ) (M : ℝ),         0 < σ → Measur`
 
-## Domain: `analytic_number_theory_arithmetic` (121 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (128 enriched items)
 
+- **`arxiv-2207.01448`** (`pending` / `proof`, 2026-12-03) — The Binary Enots Wolley Sequence
+  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `cogentic-l13-factorization-certificates`, `positive-curvature-clique-exclusion-certificates` | Detail: `enriched/problems/arxiv-2207.01448.json`
+  - Lean: `theorem main : ∀ (a : ℕ → ℕ), IsBinaryEnotsWolley a →     ∀ (k : ℕ), 0 < k → ∀ S : Finset ℕ, k ≤ S.card →       (∀ i ∈ S, Candidate a i k) → ∃ i, a i = k`
 - **`mo-330798`** (`pending` / `proof`, 2026-12-03) — source of argument about relative primeness of simple closed curves on tori
   - Repos: `vinogradov-two-source-extractors-certificates`, `ac0-not-in-bqac0-qpoly-certificates`, `continuum-edge-certificates`, `delegation-downward-closed-certificates` | Detail: `enriched/problems/mo-330798.json`
   - Lean: `theorem main :     ∀ (K : Set (ℝ × ℝ)) (r s : ℝ),       IsCompact K → IsConnected K → 0 < r → 0 < s →       Disjoint K ((fun p : ℝ × ℝ => (p.1 + r, p.2)) '' K) →       Disjoint K (`
@@ -118,12 +121,8 @@ Updated `2026-12-03T18:15:02Z` (Cycle #26). Each entry includes the Lean 4 theor
 - **`oeis-a214797`** (`pending` / `proof`, 2026-12-03) — A214797: Numbers n such that n+10=A214795(n).
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a214797.json`
   - Lean: `theorem main : ∀ n : ℕ, IsLeast (S n) (n + 10) → n.Prime`
-- **`mo-103359`** (`pending` / `proof`, 2026-12-03) — Limits of $p/\ln p - q /\ln q$, $p, q$ prime
-  - Repos: `dynamical-contraction-symplectic-geometry`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `paper135-geodesic-flow-loglip` | Detail: `enriched/problems/mo-103359.json`
-  - Lean: `theorem main :     ∃ α : ℝ, 0 < α ∧ ∃ p q : ℕ → ℕ,       (∀ i, (p i).Prime ∧ (q i).Prime) ∧       Tendsto p atTop atTop ∧ Tendsto q atTop atTop ∧       Tendsto (fun i => (p i : ℝ) `
-  - **Open reduction steps remaining (2):** `mo-103359.R1.H1, mo-103359.R1.H2`
 
-## Domain: `erdos_combinatorics_graphs` (94 enriched items)
+## Domain: `erdos_combinatorics_graphs` (95 enriched items)
 
 - **`mo-366734`** (`pending` / `proof`, 2026-12-03) — On a generalization of the Borsuk-Ulam theorem / Tucker's lemma for a map from simplex to its boundary
   - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `extension-complexity-nonadditivity-certificates`, `local-certification-phase-boundary`, `mito-polariton-resource-boundary-certificates` | Detail: `enriched/problems/mo-366734.json`
@@ -168,27 +167,23 @@ Updated `2026-12-03T18:15:02Z` (Cycle #26). Each entry includes the Lean 4 theor
 - **`mo-64821`** (`pending` / `proof`, 2026-12-03) — Expectation of Gowers norm
   - Repos: `paper151-sharp-low-degree-spectral-tests`, `erdos-1033-triangle-degree-sum`, `boolean-fourier-arrow-geometry`, `coding-discrete-information-geometry` | Detail: `enriched/problems/mo-64821.json`
   - Lean: `theorem main :     ∀ k : ℕ, 1 ≤ k → k ≤ 3 →       Filter.Tendsto (fun n : ℕ => expectedGowers n k) Filter.atTop (nhds 0)`
+- **`mo-24066`** (`pending` / `disproof`, 2026-12-03) — monomorphisms and epimorphisms of local rings
+  - Repos: `spectral-graph-extremal-geometry`, `vinogradov-two-source-extractors-certificates`, `extremal-spectral-graph-envelopes`, `local-certification-phase-boundary` | Detail: `enriched/problems/mo-24066.json`
+  - Lean: `theorem main :     ∀ (R S : CommRingCat.{0}), IsLocalRing R → IsLocalRing S →       ∀ i : R →+* S, IsLocalHom i →         (∀ (T : CommRingCat.{0}), IsLocalRing T →           ∀ a b `
 - **`arxiv-1801.10607`** (`pending` / `proof`, 2026-12-03) — Hypercube Packings and Coverings with Higher Dimensional Rooks
   - Repos: `optimal-cnot-hardness-certificates`, `paper150-higher-dim-partitions`, `deterministic-dlp-optimal-collision-potentials-and-newton-filtering`, `hypercube-edge-c6-q4` | Detail: `enriched/problems/arxiv-1801.10607.json`
   - Lean: `theorem main :     ∀ n k l : ℕ, 0 < n → 0 < l → l ≤ k + 1 →       ∃ m : ℕ, IsLeast {m | ∃ S directions, Covers (n := n) (k := k + 1) l S directions ∧         S.card = m} m ∧       `
-- **`Erdos75.erdos_75`** (`pending` / `proof`, 2026-12-03) — Erdős Problem 75
-  - Repos: `spectral-graph-extremal-geometry`, `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation` | Detail: `enriched/problems/Erdos75.erdos_75.json`
-  - Lean: `theorem erdos_75 :     ∃ (V : Type) (G : SimpleGraph V),       G.chromaticCardinal = ℵ_ 1 ∧       #V = ℵ_ 1 ∧       ∀ ε > (0 : ℝ),         ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (H : G.Subg`
-  - **Open reduction steps remaining (6):** `Erdos75.erdos_75.R1.H2.R1.H1, Erdos75.erdos_75.R1.H2.R1.H2, Erdos75.erdos_75.R2.H1, Erdos75.erdos_75.R2.H2, Erdos75.erdos_75.R1.H1`
 
-## Domain: `general` (33 enriched items)
+## Domain: `general` (35 enriched items)
 
+- **`oeis-a279056`** (`open` / `reduction_root`, 2026-12-03) — A279056: Number of ways to write n as w^2 + x^2 + y^2 + z^2 with w a positive integer and x,y,z nonnegative integers such that x^3 + 4*y*z*
+  - Repos: `nearly-optimal-integer-roots-certificates`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a279056.json`
+  - Lean: `theorem main :     ∀ n : ℕ, 0 < n → ∃ w x y z : ℕ, 0 < w ∧ n = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 ∧       IsSquare (x ^ 3 + 4 * y * z * (y - z) : ℤ)`
+- **`oeis-a279056.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of A279056: Number of ways to write n as w^2 + x^2 + y^2 + z^2 with w a positive integer and x,y,z nonnegative integers such that x^3 + 4*y*z*
+  - Repos: `nearly-optimal-integer-roots-certificates`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a279056.R1.H1.json`
 - **`oeis-a328982`** (`pending` / `proof`, 2026-12-03) — A328982: Sorted list of the numbers of the form 5m+2 (m>=0) together with numbers of the form 5m-2+eps (m>=1), where eps = 1 if the binary 
   - Repos: `extensive-form-nfce-sharp-gap-and-hardness`, `nfce-extensive-form-sharp-gap-and-support` | Detail: `enriched/problems/oeis-a328982.json`
   - Lean: `theorem main :     ∃ s : ℕ → ℕ, admissible s ∧       (∀ t : ℕ → ℕ, admissible t → t = s ∨ Pi.Lex (· < ·) (· < ·) s t) ∧       ∀ k : ℕ, occursInA328982 k ↔ ∃ i : ℕ, difference s i =`
-- **`oeis-a273021`** (`open` / `reduction_root`, 2026-12-03) — A273021: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with 2*x*y + y*z - z*w - w*x a square, where w is a positive integer an
-  - Repos: `nearly-optimal-integer-roots-certificates`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a273021.json`
-  - Lean: `theorem main :     ∀ n : ℕ, 0 < n → ∃ x y z w : ℕ, 0 < w ∧ x ≤ y ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧       IsSquare (2 * x * y + y * z - z * w - w * x : ℤ)`
-  - **Open reduction steps remaining (2):** `oeis-a273021.R1.H1, oeis-a273021.R1.H2`
-- **`oeis-a272084`** (`open` / `reduction_root`, 2026-12-03) — A272084: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with 4*x^2 + 5*y^2 + 20*z*w a square, where x,y,z,w are nonnegative int
-  - Repos: `openai-tape-int-mult-certificates` | Detail: `enriched/problems/oeis-a272084.json`
-  - Lean: `theorem main :     ∀ n : ℕ, 0 < n → ∃ x y z w : ℕ, z < w ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧       IsSquare (4 * x ^ 2 + 5 * y ^ 2 + 20 * z * w)`
-  - **Open reduction steps remaining (1):** `oeis-a272084.R1.H2`
 - **`mo-34671`** (`pending` / `proof`, 2026-12-03) — A calculus question related to quantization dimension
   - Repos: `point-span-tangent-absorption`, `quantum-entropic-metric-geometry`, `ac0-not-in-bqac0-qpoly-certificates`, `control-papers` | Detail: `enriched/problems/mo-34671.json`
   - Lean: `theorem main :     ∀ (s₁ s₂ p₁ p₂ : ℝ),       0 < s₁ → s₁ < 1 →       0 < s₂ → s₂ < 1 →       0 < p₁ → 0 < p₂ → p₁ + p₂ = 1 →       ∃ D : ℝ → ℝ,         (∀ r > 0, 0 < D r ∧        `
