@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1809.10088",
+  "title": "Non-monochromatic Triangles in a 2-Edge-Coloured Graph",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1809.10088",
+  "module": "OMAStatements.S_arxiv_1809_10088",
+  "file": "statements/arxiv-1809.10088.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1809.10088.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture a natural generalization to partitions with more blocks.\n\nLet $G = (V,E)$ be a simple graph and let $\\{R,B\\}$ be a partition of $E$. We prove that whenever $|E| + \\min\\{ |R|, |B| \\} > { |V| \\choose 2 }$, there exists a subgraph of $G$ isomorphic to $K_3$ which contains edges from both $R$ and $B$. We conjecture a natural generalization to partitions with more blocks.",
+  "lean": "theorem main :\n    (∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ)\n      (c : Sym2 V → Fin k),\n      Fintype.card V ^ 2 + 2 * Finset.univ.sup (classSize G c) < 4 * G.edgeFinset.card →\n      HasNonMonoTriangle G c) ∧\n    (∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ)\n      (c : Sym2 V → Fin k), 1 ≤ k →\n      (∀ i, Fintype.card V ^ 2 < (4 * k - 2) * classSize G c i) →\n      HasNonMonoTriangle G c)",
+  "solution": {
+    "problem_id": "arxiv-1809.10088",
+    "handle": "LewisCrabtree",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon (Extra High)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121406",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-01T22:37:51.655247+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:04:43Z"
+}

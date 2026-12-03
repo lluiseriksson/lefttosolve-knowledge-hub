@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-03T21:54:54Z` (Cycle #47). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-03T22:04:52Z` (Cycle #48). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (384 enriched items)
+## Domain: `algebra_complexity_coding_info` (386 enriched items)
 
 - **`mo-99407`** (`pending` / `proof`, 2026-12-03) — Is the absolute Galois group of the field of Laurent series in positive characteristic finitely generated?
   - Repos: `aqft-split-inclusion-series`, `respaldo-aqft-split-inclusion-series`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates` | Detail: `enriched/problems/mo-99407.json`
@@ -65,7 +65,7 @@ Updated `2026-12-03T21:54:54Z` (Cycle #47). Each entry includes the Lean 4 theor
   - Repos: `coding-theory-delsarte-ml-geometry`, `boolean-fourier-arrow-geometry`, `coding-discrete-information-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-74195.json`
   - Lean: `theorem main : ∀ {k A B C : Type} [CommRing k] [CommRing A]     [CommRing B] [CommRing C] [Algebra k A] [Algebra k B] [Algebra k C]     [Module.Flat k A]     (i : B →ₐ[k] C) (hi : `
 
-## Domain: `analytic_number_theory_arithmetic` (222 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (225 enriched items)
 
 - **`mo-99407`** (`pending` / `proof`, 2026-12-03) — Is the absolute Galois group of the field of Laurent series in positive characteristic finitely generated?
   - Repos: `aqft-split-inclusion-series`, `respaldo-aqft-split-inclusion-series`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates` | Detail: `enriched/problems/mo-99407.json`
@@ -126,7 +126,7 @@ Updated `2026-12-03T21:54:54Z` (Cycle #47). Each entry includes the Lean 4 theor
   - Repos: `finite-free-heatflow-geometry`, `coding-theory-delsarte-ml-geometry`, `harmonic-uncertainty-frame-geometry`, `coding-discrete-information-geometry` | Detail: `enriched/problems/mo-330111.json`
   - Lean: `theorem main :     (∀ (R A : Type*) [CommRing R] [CommRing A] [Algebra R A]       [Module.Flat R A] [Algebra.FinitePresentation R A],       IsOpenMap (PrimeSpectrum.comap (algebraM`
 
-## Domain: `erdos_combinatorics_graphs` (166 enriched items)
+## Domain: `erdos_combinatorics_graphs` (170 enriched items)
 
 - **`TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H3`** (`step` / `proof`, 2026-12-03) — Step H3 of TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2
   - Repos: `ternary-cap-set-growth-certificates` | Detail: `enriched/problems/TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H3.json`
@@ -182,7 +182,7 @@ Updated `2026-12-03T21:54:54Z` (Cycle #47). Each entry includes the Lean 4 theor
   - Repos: `erdos-36-minimum-overlap`, `ac0-not-in-bqac0-qpoly-certificates`, `gaussian-steering-analytic-saturation-and-chsh`, `lean-gaussian-field` | Detail: `enriched/problems/mo-381493.json`
   - Lean: `theorem main :     ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]       (Y V : Ω → ℝ) (vy vv vx : ℝ≥0),       0 < vy → 0 < vv → 0 < vx →       HasLaw Y `
 
-## Domain: `general` (98 enriched items)
+## Domain: `general` (102 enriched items)
 
 - **`mo-223492`** (`pending` / `proof`, 2026-12-03) — Non-existence for a sort of probability measures
   - Repos: `harmonic-uncertainty-frame-geometry`, `free-prob-sparse-hamiltonian-certificates`, `non-tracial-kms-ancilla-collapse-ricci`, `openai-omega-nine-fourths-lower-bound-certificates` | Detail: `enriched/problems/mo-223492.json`

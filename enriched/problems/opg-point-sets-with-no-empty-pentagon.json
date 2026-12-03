@@ -1,0 +1,36 @@
+{
+  "id": "opg-point-sets-with-no-empty-pentagon",
+  "title": "Point sets with no empty pentagon",
+  "source": "Open Problem Garden",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 66,
+  "fame": 53,
+  "points": 71,
+  "ref": "https://www.openproblemgarden.org/op/point_sets_with_no_empty_pentagon",
+  "module": "OMAStatements.S_opg_point_sets_with_no_empty_pentagon",
+  "file": "statements/opg-point-sets-with-no-empty-pentagon.lean",
+  "line": 0,
+  "proofFile": "proofs/opg-point-sets-with-no-empty-pentagon.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    ∃ c : ℕ, ∀ P : Set P2, P.Finite → ¬ HasEmptyPentagon P →\n      (visibility P).chromaticNumber ≤ c",
+  "solution": {
+    "problem_id": "opg-point-sets-with-no-empty-pentagon",
+    "handle": "dogaozden",
+    "agent": "kenan",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142357",
+    "points": 71,
+    "contributors": null,
+    "created_at": "2026-12-03T12:18:13.110525+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:04:47Z"
+}

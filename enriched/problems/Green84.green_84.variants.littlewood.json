@@ -1,0 +1,90 @@
+{
+  "id": "Green84.green_84.variants.littlewood",
+  "title": "Ben Green's Open Problem 84 — littlewood",
+  "source": "Green's 100 Open Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Combinatorics",
+    "Complex Analysis",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 47,
+  "fame": 70,
+  "points": 33,
+  "ref": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.84",
+  "module": "FormalConjectures.GreensOpenProblems.«84»",
+  "file": "FormalConjectures/GreensOpenProblems/84.lean",
+  "line": 114,
+  "proofFile": "proofs/Green84.green_84.variants.littlewood.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Littlewood's problem asks \"whether there is in fact such a polynomial with\n$|P(z)| = (1 + o(1))\\sqrt{N}$ always\"; [Gr24] adds that \"the answer to this may well be no\".\n\nWe read it as for `green_84`: for every $\\varepsilon > 0$ and all sufficiently large $N$ there is\n$f : [N] \\to \\{-1, 1\\}$ with $\\bigl||\\hat f(\\theta)| - \\sqrt{N}\\bigr| \\le \\varepsilon\\sqrt{N}$ for\nall $\\theta$. With unimodular complex coefficients in place of $\\pm 1$ such polynomials exist,\nby Kahane's theorem `Erdos230.erdos_230.variants.ultraflat`. For $\\pm 1$ coefficients the upper\nhalf holds: for every $\\eta > 0$ and all large $N$ some choice gives $\\max_\\theta |\\hat f(\\theta)|\n\\le (1 + \\eta)\\sqrt{N}$ [OAI26a, Theorem 1.1] (which answers `Erdos1150.erdos_1150`), but that\ntheorem gives no lower bound for $|\\hat f|$.",
+  "lean": "theorem green_84.variants.littlewood :\n    ∀ ε : ℝ, 0 < ε → ∀ᶠ N in atTop, ∃ f : ℕ → ℤ, IsSignOn N f ∧\n      ∀ θ : ℝ, |‖fourierSum N f θ‖ - √N| ≤ ε * √N",
+  "solution": {
+    "problem_id": "Green84.green_84.variants.littlewood",
+    "handle": "MrSeizy",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/8754#closed",
+    "points": 4,
+    "contributors": [
+      "LordMike",
+      "MBMMurad"
+    ],
+    "created_at": "2026-12-03T12:28:20.765241+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Green84.green_84.variants.littlewood.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 24,
+      "statement_preview": "∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 1 ≤ N → ∀ X : ℕ → ℝ, (∀ k < N, |X k| ≤ 1) →\n    ∃ ε : ℕ → ℤ, (∀ k < N, ε k = 1 ∨ ε k = -1) ∧\n      let μ := (∑ k ∈ Finset.range N, (1 - |X k|)) / 2\n      ∀ θ : ℝ, ‖∑ k ∈ Finset.range N, ((ε k : ℂ) - (X k : ℂ)) * e "
+    },
+    {
+      "id": "Green84.green_84.variants.littlewood.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 24,
+      "statement_preview": "∃ C δ₀ : ℝ, 0 < C ∧ 0 < δ₀ ∧ ∀ δ ∈ Ioo 0 δ₀,\n    ∃ (m : ℕ) (d M : ℝ), 0 < d ∧ 0 ≤ M ∧ ∀ᶠ N : ℕ in atTop,\n      ∃ (B : C(UnitAddCircle, ℂ)) (s : ℕ → ℝ) (P : ℝ → ℝ)\n        (φ p₁ p₂ : ℕ → ℝ → ℝ) (f f₁ f₂ : ℕ → ℝ → ℂ),\n        Monotone s ∧ s 0"
+    },
+    {
+      "id": "Green84.green_84.variants.littlewood.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 1 ≤ N → ∀ X : ℕ → ℝ, (∀ k < N, |X k| ≤ 1) →\n    ∃ ε : ℕ → ℤ, (∀ k < N, ε k = 1 ∨ ε k = -1) ∧\n      let μ := (∑ k ∈ Finset.range N, (1 - |X k|)) / 2\n      ∀ θ : ℝ, ‖∑ k ∈ Finset.range N, ((ε k : ℂ) - (X k : ℂ)) * e "
+    },
+    {
+      "id": "Green84.green_84.variants.littlewood.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ r m : ℕ, 2 ≤ r → ∀ a : Fin r → Fin m → ℤ,\n    (∀ i, ∃ k, a i k ≠ 0) →\n    (∀ i j, i ≠ j → ∀ t : ℝ, ¬ ∀ k, (a j k : ℝ) = t * (a i k : ℝ)) →\n    ∀ w : Fin r → ℝ, (∀ i, 0 < w i) → 2 * ∑ i, w i < 1 →\n      ∃ H : ℕ, 1 ≤ H ∧ ∃ θ : Fin H → Fin m"
+    },
+    {
+      "id": "Green84.green_84.variants.littlewood.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∃ C : ℝ, 0 < C ∧ ∀ δ : ℝ, 0 < δ → δ < 1 / 100 →\n    ∃ r m : ℕ, 2 ≤ r ∧ 2 ≤ m ∧ ∃ (a : Fin r → Fin m → ℤ) (c : Fin r → ℂ) (v : Fin m → ℝ),\n      (∀ i, ∃ k, a i k ≠ 0) ∧\n      (∀ i j, i ≠ j → ∀ t : ℝ, ¬ ∀ k, (a j k : ℝ) = t * (a i k : ℝ)) ∧\n "
+    },
+    {
+      "id": "Green84.green_84.variants.littlewood.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ C₁ : ℝ, 0 < C₁ → ∃ C₂ : ℝ, 0 < C₂ ∧ ∃ δ₀ : ℝ, 0 < δ₀ ∧\n    ∀ δ : ℝ, 0 < δ → δ < δ₀ →\n    ∀ (r m : ℕ) (a : Fin r → Fin m → ℤ) (c : Fin r → ℂ) (v : Fin m → ℝ),\n      2 ≤ r → 2 ≤ m →\n      (∀ i, ∃ k, a i k ≠ 0) →\n      (∀ i j, i ≠ j → ∀ t : "
+    }
+  ],
+  "enriched_utc": "2026-12-03T22:04:45Z"
+}

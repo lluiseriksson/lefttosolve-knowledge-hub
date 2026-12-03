@@ -1,0 +1,37 @@
+{
+  "id": "mse-3070332",
+  "title": "Can Erdős-Turán $\\frac{5}{8}$ theorem be generalised that way?",
+  "source": "Mathematics Stack Exchange (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 58,
+  "fame": 52,
+  "points": 63,
+  "ref": "https://math.stackexchange.com/questions/3070332/can-erd%c5%91s-tur%c3%a1n-frac58-theorem-be-generalised-that-way",
+  "module": "OMAStatements.S_mse_3070332",
+  "file": "statements/mse-3070332.lean",
+  "line": 0,
+  "proofFile": "proofs/mse-3070332.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose for an arbitrary group word $w$ ower the alphabet of $n$ symbols $\\mathfrak{U_w}$ is a variety of all groups $G$, that satisfy an identity $\\forall a_1, … , a_n \\in G$ $w(a_1, … , a_n) = e$. Is it true, that for any group word $w$ there exists a positive real number $\\epsilon (w) > 0$, such that any finite group $G$ is in $\\mathfrak{U_w}$ iff $$\\frac{\\lvert\\{(a_1, … , a_n) \\in G^n : w(a_1, … , a_n) = e\\}\\rvert}{{|G|}^n} > 1 - \\epsilon(w)?$$\n\nHow did this question arise? There is a widely known theorem proved by P. Erdős and P. Turán that states:\n\n A finite group $G$ is abelian iff $$\\frac{|\\{(a, b) \\in G^2 : [a, b] = e\\}|}{{|G|}^2} > \\frac{5}{8}.$$\n\nThis theorem can be rephrased using aforementioned terminology as $\\epsilon([a, b]) = \\frac{3}{8}$.\n\nThere also is a generalisation of this theorem, stating that a finite group $G$ is nilpotent of class $n$ iff $$\\frac{|\\{(a_0, a_1, … , a_n) \\in G^{n + 1} : [ … [[a_0, a_1], a_2]… a_n] = e\\}|}{{|G|}^{n + 1}} > 1 - \\frac{3}{2^{n + 2}},$$ thus making $\\epsilon([ … [[a_0, a_1], a_2]… a_n]) = \\frac{3}{2^{n + 2}}$.\n\nHowever, I have never seen similar statements about other one-word varieties being proved or disproved, despite such …",
+  "lean": "theorem main : ∀ (n : ℕ) (w : FreeGroup (Fin n)), ∃ ε : ℝ, 0 < ε ∧\n    ∀ (G : Type) [Group G] [Fintype G], SatisfiesLaw w G ↔ 1 - ε < lawProb w G",
+  "solution": {
+    "problem_id": "mse-3070332",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177139#proofs/mse-3070332.lean",
+    "points": 63,
+    "contributors": null,
+    "created_at": "2026-12-03T11:42:05.098795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:04:49Z"
+}

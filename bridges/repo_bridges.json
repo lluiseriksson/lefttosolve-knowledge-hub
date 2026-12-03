@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-03T21:54:54Z",
-  "cycle": 47,
-  "count": 776,
+  "updated_utc": "2026-12-03T22:04:52Z",
+  "cycle": 48,
+  "count": 786,
   "items": [
     {
       "problem_id": "mo-223492",
@@ -12419,6 +12419,78 @@
       "priority_score": 108
     },
     {
+      "problem_id": "Green84.green_84.variants.littlewood",
+      "title": "Ben Green's Open Problem 84 — littlewood",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T12:28:20.765241+00:00",
+      "pr_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/8754",
+      "fields": [
+        "Combinatorics",
+        "Complex Analysis",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 47,
+      "module": "FormalConjectures.GreensOpenProblems.«84»",
+      "proofFile": "proofs/Green84.green_84.variants.littlewood.lean",
+      "lean_preview": "theorem green_84.variants.littlewood :\n    ∀ ε : ℝ, 0 < ε → ∀ᶠ N in atTop, ∃ f : ℕ → ℤ, IsSignOn N f ∧\n      ∀ θ : ℝ, |‖fourierSum N f θ‖ - √N| ≤ ε * √N",
+      "open_steps_remaining": [
+        "Green84.green_84.variants.littlewood.R1.H1",
+        "Green84.green_84.variants.littlewood.R1.H3",
+        "Green84.green_84.variants.littlewood.R1.H4"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "fourier",
+        "littlewood",
+        "np",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "heisenberg-large-davenport"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 130
+    },
+    {
+      "problem_id": "mo-156106",
+      "title": "Asymptotics of partitions in at most n parts, bounded by r",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T12:28:19.24361+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142588",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_156106",
+      "proofFile": "proofs/mo-156106.lean",
+      "lean_preview": "theorem main : ∀ s : ℕ, 0 < s →\n    Filter.Tendsto\n      (fun n : ℕ => (∑ w ∈ Finset.range (2 * n * s + 1), (p w n (2 * s) : ℝ)) /\n        (p (n * s) n (2 * s) : ℝ))\n      Filter.atTop Filter.atTop",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "paper150-higher-dim-partitions",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "hitting-time-index-certificates",
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
       "problem_id": "mo-24066",
       "title": "monomorphisms and epimorphisms of local rings",
       "outcome": "pending",
@@ -12520,6 +12592,188 @@
       "priority_score": 117
     },
     {
+      "problem_id": "mo-486518",
+      "title": "A series for $\\pi^{10}$ with converging rate $1/64$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T12:18:14.290767+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142325",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_486518",
+      "proofFile": "proofs/mo-486518.lean",
+      "lean_preview": "theorem main : HasSum (fun k : ℕ => term (k + 1)) (31 * Real.pi ^ 10 / 3780)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "aqft-split-inclusion-series",
+        "nearly-optimal-integer-roots-certificates",
+        "positive-curvature-clique-exclusion-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "opg-point-sets-with-no-empty-pentagon",
+      "title": "Point sets with no empty pentagon",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T12:18:13.110525+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142357",
+      "fields": [
+        "Geometry"
+      ],
+      "difficulty": 66,
+      "module": "OMAStatements.S_opg_point_sets_with_no_empty_pentagon",
+      "proofFile": "proofs/opg-point-sets-with-no-empty-pentagon.lean",
+      "lean_preview": "theorem main :\n    ∃ c : ℕ, ∀ P : Set P2, P.Finite → ¬ HasEmptyPentagon P →\n      (visibility P).chromaticNumber ≤ c",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "chromatic"
+      ],
+      "matched_repos": [
+        "magnetic-laplacian-frustration-geometry",
+        "quantum-entropic-metric-geometry",
+        "boolean-fourier-arrow-geometry",
+        "spectral-graph-extremal-geometry",
+        "ternary-cap-set-growth-certificates",
+        "zonotope-intrinsic-spectral-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "oeis-a208277",
+      "title": "A208277: Smallest number of multiplicative persistence n in factorial base.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T11:42:29.356341+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142253",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a208277",
+      "proofFile": "proofs/oeis-a208277.lean",
+      "lean_preview": "theorem main :\n    (∀ n : ℕ, ∃ m : ℕ, persistence m = n) ∧\n    (∀ n : ℕ, 1 < n → a n ≤ classicalBound (a (n - 1)) ∧\n      classicalBound (a (n - 1)) < (a (n - 1) + 1).factorial) ∧\n    ∃ U : ℕ → ℕ, (∀ n : ℕ, 1 < n →\n        a n ≤ U (a (n - 1)) ∧ U (a (n - 1)) ≤ classicalBound (a (n - 1))) ∧\n      ∃ n",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "submodular-base-polytope-geometry",
+        "sunflower-base-certificates",
+        "unitary-multiplicative-finite-free-info"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "oeis-a088910",
+      "title": "A088910: Conjectured minimal required number k of terms in a representation n = Sum{i=1..k} ei*(pi)^2 by distinct primes pi, where e_i is 1",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T11:42:08.771856+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177139#proofs/oeis-a088910.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a088910",
+      "proofFile": "proofs/oeis-a088910.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, ∃ k : ℕ, 1 ≤ k ∧ k ≤ 5 ∧ Rep n k",
+      "open_steps_remaining": [
+        "oeis-a088910.R1.H1",
+        "oeis-a088910.R1.H2"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "mse-3070332",
+      "title": "Can Erdős-Turán $\\frac{5}{8}$ theorem be generalised that way?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T11:42:05.098795+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177139#proofs/mse-3070332.lean",
+      "fields": [
+        "Combinatorics",
+        "Group Theory"
+      ],
+      "difficulty": 58,
+      "module": "OMAStatements.S_mse_3070332",
+      "proofFile": "proofs/mse-3070332.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (w : FreeGroup (Fin n)), ∃ ε : ℝ, 0 < ε ∧\n    ∀ (G : Type) [Group G] [Fintype G], SatisfiesLaw w G ↔ 1 - ε < lawProb w G",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "erdős",
+        "group",
+        "turán"
+      ],
+      "matched_repos": [
+        "alphabet-lens-lab",
+        "positive-curvature-clique-exclusion-certificates",
+        "alphabet-lens",
+        "alphabet-lens-lab-registry",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 112
+    },
+    {
+      "problem_id": "mo-432145",
+      "title": "Logarithmic speed walks on trees",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T11:42:04.002245+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177139#proofs/mo-432145.lean",
+      "fields": [
+        "Combinatorics",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_432145",
+      "proofFile": "proofs/mo-432145.lean",
+      "lean_preview": "theorem main :\n    ∃ f : ℕ → Vtx,\n      (∀ a : ℕ, tree.dist (f a) (f (a + 1)) ≤ 1) ∧\n      (∃ C : ℝ, ∀ a b : ℕ,\n        (tree.dist (f a) (f b) : ℝ) ≤ C * (1 + Real.log (1 + |(a : ℝ) - b|))) ∧\n      ∃ M : ℕ, ∀ v : Vtx, (f ⁻¹' {v}).encard ≤ M",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "grh-lean-linear-window-sharp-bounds",
+        "heisenberg-large-davenport",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "hypercube-vertex-q4-q5"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 93
+    },
+    {
       "problem_id": "Erdos75.erdos_75",
       "title": "Erdős Problem 75",
       "outcome": "pending",
@@ -12560,6 +12814,29 @@
       ],
       "top_repo_score": 8,
       "priority_score": 104
+    },
+    {
+      "problem_id": "oeis-a347637",
+      "title": "A347637: Table read by ascending antidiagonals. T(n, k) is the minimum number of pebbles such that any assignment of those pebbles on a com",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T11:31:47.412582+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176405#proofs/oeis-a347637.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a347637",
+      "proofFile": "proofs/oeis-a347637.lean",
+      "lean_preview": "theorem main :\n    ∀ k : ℕ, Odd k → 3 ≤ k → ∀ m : ℕ, 0 < m →\n      ∃ c : Position, (∑ i, c i) = m ∧ nextWins k c = false",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "erdos-36-minimum-overlap"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
     },
     {
       "problem_id": "arxiv-2605.04214",
@@ -24039,6 +24316,39 @@
       ],
       "top_repo_score": 9,
       "priority_score": 120
+    },
+    {
+      "problem_id": "arxiv-1809.10088",
+      "title": "Non-monochromatic Triangles in a 2-Edge-Coloured Graph",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T22:37:51.655247+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121406",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1809_10088",
+      "proofFile": "proofs/arxiv-1809.10088.lean",
+      "lean_preview": "theorem main :\n    (∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ)\n      (c : Sym2 V → Fin k),\n      Fintype.card V ^ 2 + 2 * Finset.univ.sup (classSize G c) < 4 * G.edgeFinset.card →\n      HasNonMonoTriangle G c) ∧\n    (∀ (V : Type) [Fintype V] (G : SimpleGraph V) [Decida",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "chromatic",
+        "graph"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "graph-slepian-area-laws",
+        "hypercube-edge-c6-q4",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "psd-graph-positivity-clifford-chasm",
+        "extremal-spectral-graph-envelopes"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 112
     },
     {
       "problem_id": "mo-142344",

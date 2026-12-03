@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a347637",
+  "title": "A347637: Table read by ascending antidiagonals. T(n, k) is the minimum number of pebbles such that any assignment of those pebbles on a com",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A347637",
+  "module": "OMAStatements.S_oeis_a347637",
+  "file": "statements/oeis-a347637.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a347637.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is conjectured that T(4, k) for odd k>=3 is infinite, so we start with n = 5.",
+  "lean": "theorem main :\n    ∀ k : ℕ, Odd k → 3 ≤ k → ∀ m : ℕ, 0 < m →\n      ∃ c : Position, (∑ i, c i) = m ∧ nextWins k c = false",
+  "solution": {
+    "problem_id": "oeis-a347637",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176405#proofs/oeis-a347637.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-03T11:31:47.412582+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:04:51Z"
+}

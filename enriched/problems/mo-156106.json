@@ -1,0 +1,36 @@
+{
+  "id": "mo-156106",
+  "title": "Asymptotics of partitions in at most n parts, bounded by r",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/156106",
+  "module": "OMAStatements.S_mo_156106",
+  "file": "statements/mo-156106.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-156106.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I posted this question on MathStackexchange (https://math.stackexchange.com/questions/639878/asymptotics-of-partitions-in-at-most-n-parts-bounded-by-r) some time ago, but it did not receive any answer, so that I thought of reposting it here. \n\nFor every positive integers $n,r,w$ define\n$$ p_w(n,r)=\\#\\{ (i_1,...,i_r) | \\, 0\\leq i_1 \\leq \\dots \\leq i_r\\leq n, \\, i_1+\\dots+i_r=w\\} $$\nas the number of partitions of $w$ in at most $r$ piece bounded by $r$. Equivalently, this is the number of Young tableaux for $w$ that can be inscribed into an $r\\times n$ rectangle.\n\nSuppose now that $r=2s$ for a certain positive integer $s$. Then, for every fixed $s$ and $n$, I think that the the biggest of the numbers $p_w(n,2s)$ is $p_{ns}(n,2s)$, even if I have not proven this. \n\nWhat I would like to know, then, would be the limit\n\n$$ \\lim_{n\\to +\\infty} \\frac{\\sum_{w=0}^{2ns}p_w(n,2s)}{p_{ns}(n,2s)} $$ \n\ni.e. the ratio between the total numbers of partitions and the biggest number of partitions.\n\nEven better would be to know the asymptotic behaviour of\n$$ \\sum_{w=0}^{2ns}p_w(n,2s) \\qquad p_{ns}(n,2s) $$\nas $n\\to +\\infty$.\n\nWhat I have tried:\n\nI know that the generating function for the numbers …",
+  "lean": "theorem main : ∀ s : ℕ, 0 < s →\n    Filter.Tendsto\n      (fun n : ℕ => (∑ w ∈ Finset.range (2 * n * s + 1), (p w n (2 * s) : ℝ)) /\n        (p (n * s) n (2 * s) : ℝ))\n      Filter.atTop Filter.atTop",
+  "solution": {
+    "problem_id": "mo-156106",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142588",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T12:28:19.24361+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:04:45Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-432145",
+  "title": "Logarithmic speed walks on trees",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/432145",
+  "module": "OMAStatements.S_mo_432145",
+  "file": "statements/mo-432145.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432145.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T$ be the infinite $3$-regular tree, equipped with the shortest path metric $d_T$. An infinite walk on $T$ is a map $f:\\mathbb{N}\\to T$ such that $d_T(f(a),f(a+1))\\leq 1$ for all $a$.\n\nAn infinite walk $f$ has logarithmic speed if there is a constant $C$ such that\n$$\n d_T(f(a),f(b))\\leq C(1+\\ln(1+|a-b|))\n$$\nfor all $a,b\\in\\mathbb{N}$. (Note that this prevents depth-first searches, as they typically have linear speed on large subsets.)\n\nIs there an infinite walk $f$ with logarithmic speed which only meets each vertex a bounded number of times, i.e.\n$$\n \\max_{v\\in V(T)} |f^{-1}(v)| <+\\infty?\n$$\nIf not, what can one say about the growth of the function\n$$\n g(R) = \\max_{v\\in V(T)} |f^{-1}(v)\\cap \\{0,\\ldots,R-1\\}|?\n$$",
+  "lean": "theorem main :\n    ∃ f : ℕ → Vtx,\n      (∀ a : ℕ, tree.dist (f a) (f (a + 1)) ≤ 1) ∧\n      (∃ C : ℝ, ∀ a b : ℕ,\n        (tree.dist (f a) (f b) : ℝ) ≤ C * (1 + Real.log (1 + |(a : ℝ) - b|))) ∧\n      ∃ M : ℕ, ∀ v : Vtx, (f ⁻¹' {v}).encard ≤ M",
+  "solution": {
+    "problem_id": "mo-432145",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177139#proofs/mo-432145.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T11:42:04.002245+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:04:50Z"
+}
