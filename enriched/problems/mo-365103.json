@@ -1,0 +1,36 @@
+{
+  "id": "mo-365103",
+  "title": "$\\|(A_n-z)^{-1} - (A-z)^{-1}\\|\\to 0\\;\\Rightarrow\\; \\|e^{-tA_n}-e^{-tA}\\|\\to 0$ for general $C_0$ semigroups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/365103",
+  "module": "OMAStatements.S_mo_365103",
+  "file": "statements/mo-365103.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365103.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In short, the question is whether norm-resolvent convergence implies operator-norm convergence of the assocoated semigroups. More specifically, assume the following:\n\n• The $A_n$ generate contraction semigroups for all $n$,\n\n• $A$ generates a contraction semigroup,\n\n• One has $\\|(A_n+1)^{-1} - (A+1)^{-1}\\|\\to 0$ in operator norm.\n\nThen, can one get anything better than strong convergence for the associated semigroups (preferably operator norm convergence for some fixed t>0)?\n\nThe answer is relatively simple for analytic semigroups, since in that case one has an integral formula that expresses the semigroup in terms of the resolvent. For general $C_0$ semigroups, it's much less obvious...",
+  "lean": "theorem main :\n    ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      (Tseq : ℕ → NNReal → H →L[ℂ] H) (T : NNReal → H →L[ℂ] H)\n      (Rseq : ℕ → H →L[ℂ] H) (R : H →L[ℂ] H),\n      (∀ n, IsContractionSemigroup H (Tseq n)) →\n      IsContractionSemigroup H T →\n      (∀ n x, Rseq n x = resolvent (Tseq n) x) →\n      (∀ x, R x = resolvent T x) →\n      Filter.Tendsto (fun n => ‖Rseq n - R‖) Filter.atTop (nhds 0) →\n      ∃ t : ℝ, 0 < t ∧\n        Filter.Tendsto (fun n => ‖Tseq n t.toNNReal - T t.toNNReal‖) Filter.atTop (nhds 0)",
+  "solution": {
+    "problem_id": "mo-365103",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-365103.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:40:33.254455+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:04:41Z"
+}

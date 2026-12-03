@@ -1,0 +1,36 @@
+{
+  "id": "mo-408513",
+  "title": "Maximum number of subsets of the same size intersecting in at most one point",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/408513",
+  "module": "OMAStatements.S_mo_408513",
+  "file": "statements/mo-408513.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408513.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let 1 < m < n. What is the maximum size of a family F of subsets of [n], all having size m, for which any two distinct sets A e B in F intersect in at most one point? If there is no exact formula, is there any known lower bound to this maximum size?",
+  "lean": "theorem main :\n    (∀ m n : ℕ, 1 < m → m < n →\n      ∀ F : Finset (Finset (Fin n)), IsLinearUniformFamily n m F →\n        F.card * (m * (m - 1)) ≤ n * (n - 1)) ∧\n    (∀ m n q : ℕ, 1 < m → Nat.Prime q → m ≤ q → m * q ≤ n →\n      ∃ F : Finset (Finset (Fin n)), IsLinearUniformFamily n m F ∧ F.card = q ^ 2) ∧\n    (∀ m n : ℕ, 1 < m → 2 * m ^ 2 ≤ n →\n      ∃ F : Finset (Finset (Fin n)), IsLinearUniformFamily n m F ∧ n ^ 2 < 4 * m ^ 2 * F.card)",
+  "solution": {
+    "problem_id": "mo-408513",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-408513.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:41:00.344946+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:04:40Z"
+}

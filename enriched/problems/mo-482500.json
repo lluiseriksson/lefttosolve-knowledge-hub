@@ -1,0 +1,37 @@
+{
+  "id": "mo-482500",
+  "title": "Dual of finite reflexive modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/482500",
+  "module": "OMAStatements.S_mo_482500",
+  "file": "statements/mo-482500.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482500.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a commutative ring and $M$ be a finite reflexive $A$-module, i.e. the natural map $M\\to (M^{\\vee})^{\\vee}$ is an isomorphism. Can we deduce that the dual $M^{\\vee}$ is also finite?",
+  "lean": "theorem main : ∀ (A : Type) [CommRing A] (M : Type) [AddCommGroup M] [Module A M],\n    Module.Finite A M → Function.Bijective (Module.Dual.eval A M) →\n    Module.Finite A (Module.Dual A M)",
+  "solution": {
+    "problem_id": "mo-482500",
+    "handle": "Ajaypal260",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143782",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:54:46.810002+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:04:39Z"
+}

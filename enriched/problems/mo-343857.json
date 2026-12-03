@@ -1,0 +1,36 @@
+{
+  "id": "mo-343857",
+  "title": "Concentration inequalities for beta random variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/343857",
+  "module": "OMAStatements.S_mo_343857",
+  "file": "statements/mo-343857.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343857.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a random variable having a beta distribution $$f(x)=\\frac{\\Gamma(\\alpha)\\Gamma(\\beta)}{\\Gamma(\\alpha+\\beta)}x^{\\alpha-1}(1-x)^{\\beta-1}$$with mean $\\mu=\\frac{\\alpha}{\\alpha+\\beta}$, and assume that $\\beta\\geq 100$ and $1\\leq\\alpha\\leq\\beta/2$. I am trying to find a good upper bound for $\\Pr(X\\geq c\\mu)$ for positive $c$. Is there any work on concentration inequalities of this type? Both the Markov and Chebyshev inequalities were a little too loose for my intended purpose, and I'm hoping to exploit the properties of this particular distribution somehow.",
+  "lean": "theorem main :\n    ∀ (α β t : ℝ), 0 < α → 0 < β → α / (α + β) ≤ t → t < 1 →\n      (∫ x in t..1, x ^ (α - 1) * (1 - x) ^ (β - 1)) /\n        (∫ x in (0 : ℝ)..1, x ^ (α - 1) * (1 - x) ^ (β - 1)) ≤\n        ((α + β) * t / α) ^ α * ((α + β) * (1 - t) / β) ^ β",
+  "solution": {
+    "problem_id": "mo-343857",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-343857.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:39:34.251384+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:04:43Z"
+}

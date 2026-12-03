@@ -1,0 +1,37 @@
+{
+  "id": "mo-281596",
+  "title": "First order linear ODE with some decay condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/281596",
+  "module": "OMAStatements.S_mo_281596",
+  "file": "statements/mo-281596.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281596.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Kronheimer [1, p.183], a certain statement is made of which I extract the following special case.\n\n Let $\\alpha:\\mathbb{R}\\to \\mathrm{Mat}(n\\times n,\\mathbb{C})$ be smooth and suppose that there exist $C,a>0$ and a diagonal matrix $H$ such that\n $$\\|\\alpha(t)-H\\|<Ce^{-at}$$\n for all $t\\in\\mathbb{R}$. Then, there is a solution to the differential equation\n $$g(t)\\alpha(t)g(t)^{-1}-\\dot{g}(t)g(t)^{-1}=H,\\quad(g(t)\\in\\mathrm{GL}(n,\\mathbb{C})),$$\n such that\n $$\\lim_{t\\to\\infty}g(t)=1.$$\n\nI see that this is just a first-order linear ODE and hence solutions exist globally, but I don't see why there must be a solution converging to $1$. There is no justification in the paper. How do we prove this?\n\nReference.\n\n[1] Kronheimer, P., Instantons and the geometry of the nilpotent variety, J. Differential Geometry 32 (1990) 473-490.",
+  "lean": "theorem main : ∀ (n : ℕ) (α : ℝ → Matrix (Fin n) (Fin n) ℂ) (H : Matrix (Fin n) (Fin n) ℂ)\n    (C a : ℝ),\n    (∀ i j, ContDiff ℝ (⊤ : ℕ∞) (fun t => α t i j)) → H.IsDiag → 0 < C → 0 < a →\n    (∀ t : ℝ, ∀ i j, ‖α t i j - H i j‖ < C * Real.exp (-a * t)) →\n    ∃ g g' : ℝ → Matrix (Fin n) (Fin n) ℂ,\n      (∀ t : ℝ, ∀ i j, HasDerivAt (fun s => g s i j) (g' t i j) t) ∧\n      (∀ t : ℝ, IsUnit (g t).det) ∧\n      (∀ t : ℝ, g t * α t * (g t)⁻¹ - g' t * (g t)⁻¹ = H) ∧\n      Tendsto g atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-281596",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143423",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:39:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:04:44Z"
+}

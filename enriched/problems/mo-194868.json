@@ -1,0 +1,36 @@
+{
+  "id": "mo-194868",
+  "title": "On subset of Deterministic games",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/194868",
+  "module": "OMAStatements.S_mo_194868",
+  "file": "statements/mo-194868.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194868.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote strings $u,v$ from $\\{0,1\\}^n$.\n\nDenote concatenated pair $[uv]$.\n\nDenote\n$$[uv]_{1}=\\{[uv]\\oplus e_i\\}_{i=1}^{2n}$$\ncollection of pairs with Hamming distance $1$ from $[uv]$ string concatenation.\n\n$e_i\\in\\{0,1\\}^{2n}$ is almost $0$ vector with $1$ at $i$th position.\n\nDenote $\\mathsf{G_{2n}}$ to be universe of deterministic games played by Alice, Bob where Alice gets a random string $u$ from $\\{0,1\\}^n$, Bob gets a random string $v$ from $\\{0,1\\}^n$ where games in universe either ends in win by one side or draw (games containing drawing a possibility).\n\nTake values $c\\geq1$, $r>2$ fixed.\n\nIs is true that $\\forall n\\in\\Bbb N$, there is no game $G\\in\\mathsf{G_{2n}}$ such that following conditions will be satisfied?\n\n$1.$ If at every string pair $u,v$ that results in a win, number of pairs from collection $[uv]_1$ that results in a draw is atmost $n^{\\frac{1}{rc}}$.\n\n$2.$ If at every string pair $u,v$ that results in a draw, number of pairs from collection $[uv]_1$ that results in a win is atmost $n^{\\frac{1}{rc}}$.\n\n$3.$ There is a pair $u,v$ that results in a win (or draw) such that balls of vectors with hamming distance atleast $n^{\\frac{1}{c}}$ from $u,v$ respectively …",
+  "lean": "theorem main : ∀ (c r : ℝ), 1 ≤ c → 2 < r → ∀ (n : ℕ), ¬ ∃ g : Game n, satisfies g c r",
+  "solution": {
+    "problem_id": "mo-194868",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121851",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T23:59:40.937491+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:04:38Z"
+}

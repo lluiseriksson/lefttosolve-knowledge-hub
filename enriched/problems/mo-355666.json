@@ -1,0 +1,36 @@
+{
+  "id": "mo-355666",
+  "title": "Does the generalised directional derivative satisfy any version of the chain rule?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/355666",
+  "module": "OMAStatements.S_mo_355666",
+  "file": "statements/mo-355666.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355666.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a chain rule of any kind for the generalised directional derivative (of the Clarke type)? There is certainly a chain rule for the generalised gradient.\n\nThe generalised directional derivative is: $$f^\\circ(x;v)=\\limsup_{y \\to x, t \\downarrow 0} \\frac{f(y+tv) - f(y)}{t},$$\nwhere $x,v \\in \\mathbb R^n$ for some $n$, and $f:\\mathbb R^n \\to \\mathbb R^m$. Albeit, the definition is valid over any Banach space (but I'd like to keep things to finite dimensions for simplicity's sake).\n\nSome information about it can be found here: https://www.encyclopediaofmath.org/index.php/Clarke_generalized_derivative\n\n[edit]\n\nThe naive version of the chain rule is false: Consider $f(x) = |x|, g(x) = -x$. We have that $(f\\circ g)^\\circ(0;1) = 1$ while $f^\\circ(g(0); g^\\circ(0;1)) = f^\\circ(0;-1) = -1$. What I'm looking for must therefore be an inequality.",
+  "lean": "theorem main :\n    (∀ {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]\n        [NormedAddCommGroup F] [NormedSpace ℝ F]\n        (f : E → F) (f' : E →L[ℝ] F) (g : F → ℝ) (x v : E),\n        HasStrictFDerivAt f f' x →\n        (∃ K : NNReal, ∃ s ∈ nhds (f x), LipschitzOnWith K g s) →\n        -clarkeDeriv g (f x) (-(f' v)) ≤ clarkeDeriv (g ∘ f) x v ∧\n        clarkeDeriv (g ∘ f) x v ≤ clarkeDeriv g (f x) (f' v) ∧\n        (Filter.Tendsto (fun t : ℝ => (g (f x + t • f' v) - g (f x)) / t)\n            (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (nhds (clarkeDeriv g (f x) (f' v))) →\n          clarkeDeriv (g ∘ f) x v = clarkeDeriv g (f x) (f' v))) ∧\n    (∃ (f : ℝ → ℝ × ℝ) (f' : ℝ →L[ℝ] ℝ × ℝ) (g : ℝ × ℝ → ℝ) (x v : ℝ) (K : NNReal),\n        HasStrictFDerivAt f f' x ∧ LipschitzWith K g ∧\n        clarkeDeriv (g ∘ f) x v < clarkeDeriv g (f x) (f' v))",
+  "solution": {
+    "problem_id": "mo-355666",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-355666.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-03T19:40:26.522919+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:04:42Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-354257",
+  "title": "If $u_n \\to u$ in $H^1_0(\\Omega)$, does $\\chi_{\\{u_n = 0\\}} \\to g$ for some $g$ in some space, for a subsequence?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/354257",
+  "module": "OMAStatements.S_mo_354257",
+  "file": "statements/mo-354257.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354257.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega$ be a bounded and smooth domain. \n\nSuppose we have $u_n \\to u$ in $H^1_0(\\Omega)$. We know that for a subsequence, $\\chi_{\\{u_n = 0\\}} \\rightharpoonup f$ to some $f$, weak-* in $L^\\infty(\\Omega)$. In general we cannot say that $f=\\chi_{\\{u=0\\}}$. \n\nBut my question is, is it possible to have a strongly convergent subsequence of $\\chi_{\\{u_n = 0\\}}$? I.e. can we obtain\n$$\\chi_{\\{u_n = 0\\}} \\to g$$ for some $g$ in some (probably $L^p$) space, for a subsequence?\n\nMotivation: If I cannot identify the weak limit as something nice (the desired indicator function), then the next best thing is to show that a strong limit exists. You might expect a strong limit because the $u_n$ are nicely convergent.",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 1 ≤ d → ∀ (Ω : Set (Fin d → ℝ)), IsSmoothBoundedDomain Ω →\n      ∀ (u : ℕ → (Fin d → ℝ) → ℝ) (Du : ℕ → (Fin d → ℝ) → ((Fin d → ℝ) →L[ℝ] ℝ))\n        (u₀ : (Fin d → ℝ) → ℝ) (Du₀ : (Fin d → ℝ) → ((Fin d → ℝ) →L[ℝ] ℝ)),\n        TendstoH1Zero Ω u Du u₀ Du₀ →\n        ∃ (p : ℝ), 1 ≤ p ∧\n          ∃ (g : (Fin d → ℝ) → ℝ) (φ : ℕ → ℕ),\n            StrictMono φ ∧\n            AEStronglyMeasurable g (volume.restrict Ω) ∧\n            Tendsto\n              (fun k => eLpNorm\n                (fun x => zeroIndicator (u (φ k)) x - g x)\n                (ENNReal.ofReal p) (volume.restrict Ω))\n              atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-354257",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-354257.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:40:00.986015+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:04:42Z"
+}

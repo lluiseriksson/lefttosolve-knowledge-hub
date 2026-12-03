@@ -1,0 +1,36 @@
+{
+  "id": "mo-440632",
+  "title": "(When) can you embed a closed map with finite discrete fibers into a (branched) cover?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/440632",
+  "module": "OMAStatements.S_mo_440632",
+  "file": "statements/mo-440632.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-440632.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume all spaces are topological manifolds. A branched cover is a continuous open map with discrete fibers. A finite branched cover is one with finite fibers.\n\nQuestions. Given closed map $X\\to S$ with finite discrete fibers to a compact base, does it admit an open embedding $X\\hookrightarrow Y$ into a finite branched cover $Y\\to S$? If so, why? If not, what are some simple examples and obstructions?",
+  "lean": "theorem main : ¬ ∀ (n k : ℕ) (X S : Type) [TopologicalSpace X] [T2Space X]\n    [SecondCountableTopology X] [ChartedSpace (EuclideanSpace ℝ (Fin n)) X]\n    [TopologicalSpace S] [T2Space S] [SecondCountableTopology S]\n    [ChartedSpace (EuclideanSpace ℝ (Fin k)) S] [CompactSpace S]\n    (f : X → S), Continuous f → Function.Surjective f → IsClosedMap f → (∀ s : S, (f ⁻¹' {s}).Finite) →\n    ∃ (m : ℕ) (Y : Type) (_ : TopologicalSpace Y) (_ : T2Space Y)\n      (_ : SecondCountableTopology Y) (_ : ChartedSpace (EuclideanSpace ℝ (Fin m)) Y)\n      (g : Y → S) (e : X → Y), Continuous g ∧ IsOpenMap g ∧\n        (∀ s : S, (g ⁻¹' {s}).Finite) ∧ Topology.IsOpenEmbedding e ∧ g ∘ e = f",
+  "solution": {
+    "problem_id": "mo-440632",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143448",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:39:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:04:43Z"
+}

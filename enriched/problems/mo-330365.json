@@ -1,0 +1,37 @@
+{
+  "id": "mo-330365",
+  "title": "Rank and frequency of permutations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/330365",
+  "module": "OMAStatements.S_mo_330365",
+  "file": "statements/mo-330365.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330365.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(a) Let $[n] = \\{1,\\dotsc,n\\}$, and let $\\pi:[n]\\to [n]$ be a permutation. Define an $n$-by-$n$ matrix $A=A(\\pi)$ as follows: $A_{i,j}=1$ if $j>i$ and $\\pi(j)>\\pi(i)$, $A_{i,j}=-1$ If $j<i$ and $\\pi(j)<\\pi(i)$, $A_{i,j}=0$ otherwise.\n\nFor $\\pi$ generic, we expect the rank of $A(\\pi)$ to be $n$ or close to $n$. At the same time, the rank of $A(\\pi)$ can be $0$: it is $0$ if (and only if) $\\pi$ is the reflection $\\pi(k) = n+1-k$.\n\nWhat sort of upper bound can one give on the number of permutations $\\pi$ such that the rank of $A(\\pi)$ is small (say, at most $\\delta n$, where $0<\\delta<1$)?\n\n(b) More generally (in a way), we may consider words $w$ of length $2n$ containing exactly one instance each of $x_i$ and $x_i^{-1}$ for each $1\\leq i\\leq n$. Define an $n$-by-$n$ matrix $A=A(w)$ as follows: $A_{i,j}=s$ if exactly one power $x_j^s$, $s=\\pm 1$, appears between $x_i$ and $x_i^{-1}$ (or $A_{i,j}=-s$ for $x_j^s$ appearing between $x_i^{-1}$ and $x_i$, if they are in that order); $A_{i,j}=0$ otherwise.\n\nThe number of words $w$ such that the rank of $A(w)$ is $0$ is relatively small (roughly $8^n$): the rank of $A(w)$ can be $0$ only if $w$ reduces to the trivial word. (Here \"relatively …",
+  "lean": "theorem main :\n    ∀ (n r : ℕ), 1 ≤ n →\n      (Finset.univ.filter fun π : Equiv.Perm (Fin n) => (permMatrix π).rank ≤ r).card ≤\n        ∑ b ∈ Finset.Icc 1 (min n (2 * r + 1)), (n - 1).choose (b - 1) * b.factorial",
+  "solution": {
+    "problem_id": "mo-330365",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-330365.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:39:18.033616+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:04:44Z"
+}

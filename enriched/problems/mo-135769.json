@@ -1,0 +1,37 @@
+{
+  "id": "mo-135769",
+  "title": "Operators from $L^{\\infty}$ to $L^{\\infty}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/135769",
+  "module": "OMAStatements.S_mo_135769",
+  "file": "statements/mo-135769.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-135769.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $T$ defined as $T(f)(x)=\\int K(x,y)f(y)dy$, where $K(x,y)$ is locally integrable, is bounded from $L^{\\infty}$ to $L^{\\infty}$, how can we show that $\\|\\int|K(\\cdot,y)|dy\\|_{L^{\\infty}}\\le \\|T\\|_{L^{\\infty}\\rightarrow L^{\\infty}}$? \n\nThis problem comes from Page 13 of Meyer and Coifman's Wavelets: Calderón-Zygmund and Multilinear Operators.\n\nI asked this question on StackExchange Mathematics before but nobody answered me. https://math.stackexchange.com/questions/428449/operators-from-l-infty-to-l-infty-below-bound-of-the-norm",
+  "lean": "theorem main : ∀ (d : ℕ) (𝕜 : Type*) [RCLike 𝕜]\n    (K : ((Fin d → ℝ) × (Fin d → ℝ)) → 𝕜)\n    (T : Lp 𝕜 ∞ (volume : Measure (Fin d → ℝ)) →L[𝕜]\n      Lp 𝕜 ∞ (volume : Measure (Fin d → ℝ)))\n    (hK : ∀ s : Set ((Fin d → ℝ) × (Fin d → ℝ)), IsCompact s →\n      IntegrableOn K s (volume.prod volume))\n    (hT : ∀ f : Lp 𝕜 ∞ (volume : Measure (Fin d → ℝ)),\n      ∀ᵐ x ∂(volume : Measure (Fin d → ℝ)),\n        Integrable (fun y => K (x, y) * f y) volume ∧\n        (T f) x = ∫ y, K (x, y) * f y),\n    ∀ᵐ x ∂(volume : Measure (Fin d → ℝ)),\n      (∫⁻ y, ‖K (x, y)‖ₑ) ≤ ENNReal.ofReal ‖T‖",
+  "solution": {
+    "problem_id": "mo-135769",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143770",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T20:54:46.823264+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:04:38Z"
+}

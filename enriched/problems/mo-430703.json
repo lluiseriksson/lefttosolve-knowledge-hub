@@ -1,0 +1,36 @@
+{
+  "id": "mo-430703",
+  "title": "Is (the generalised) Sard's theorem optimal?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/430703",
+  "module": "OMAStatements.S_mo_430703",
+  "file": "statements/mo-430703.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430703.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As mentioned in this question (https://math.stackexchange.com/questions/416607/show-that-fc-has-hausdorff-dimension-at-most-zero/446049#446049), in 1965 Sard proved the following result (paraphrased slightly here):\n\nDefine the function $c : \\mathbb{N}^{\\geq 0} \\times \\mathbb{R}^{>0} \\rightarrow \\mathbb{R}$ via:\n$$c(k,\\rho ) := \\begin{cases} 1 &\\text{ if }\\ k<\\rho \\\\ 2+\\frac{k(k-\\rho)}{\\rho} &\\text{ if }\\ 0<\\rho\\leq k \\end{cases}$$\nFurther, whenever $f : \\mathbb{R}^d \\rightarrow \\mathbb{R}^d$ is a $C^q$ map, define:\n\n$A_r := \\{x \\in \\mathbb{R}^d : \\text{rank}(Df(x)) \\leq r\\}$ for each $r \\in \\{0,...,d\\}$.\n\nTheorem. If $\\rho \\in \\mathbb{R}^{>0}$ and $q \\geq c(d-r, \\rho)$. Then:\n$$\\mathcal{H}^{r + \\rho}(f[A_r]) = 0$$\n\nBy setting $r = 0$ and $\\rho = d - \\varepsilon$, this tells us that $\\mathcal{H}^{d - \\varepsilon}(f[A_0]) = 0$ as long as $q \\geq 2 + \\frac{d \\varepsilon}{d - \\varepsilon}$.\n\nNow as long as $\\varepsilon \\leq \\frac{1}{2}$, the above inequality will always be satisfied for $C^3$ functions. But what about $C^1$ and $C^2$ functions? Is it possible for a $C^1$ or $C^2$ function to have $f[A_0]$ be Hausdorff $d$-dimensional for example?\n\nAlso Sard's theorem is additive, …",
+  "lean": "theorem main : ∀ d : ℕ,\n    (∃ f : E d → E d, ContDiff ℝ 1 f ∧\n      dimH (f '' {x | fderiv ℝ f x = 0}) = d) ∧\n    (0 < d → ¬ ∃ f : E d → E d, ContDiff ℝ 2 f ∧\n      dimH (f '' {x | fderiv ℝ f x = 0}) = d)",
+  "solution": {
+    "problem_id": "mo-430703",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143773",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:54:45.42435+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:04:40Z"
+}
