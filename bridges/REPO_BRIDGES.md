@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-03T14:12:49Z` (Cycle #2). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-03T14:14:55Z` (Cycle #3). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (26 enriched items)
+## Domain: `algebra_complexity_coding_info` (27 enriched items)
 
 - **`mo-443843`** (`pending` / `disproof`, 2026-12-03) — Modules over the unipotent subalgebra as direct summands of modules over a semisimple Lie algebra
   - Repos: `lie-algebra-trainability-certificates`, `positive-grassmannian-plucker-chasm`, `grh-lean-linear-window-sharp-bounds`, `radical-turnpike-galois-barriers-and-sdp` | Detail: `enriched/problems/mo-443843.json`
@@ -35,10 +35,6 @@ Updated `2026-12-03T14:12:49Z` (Cycle #2). Each entry includes the Lean 4 theore
 - **`oeis-a239067`** (`pending` / `proof`, 2026-12-03) — A239067: Triangle read by rows: row n lists the smallest positive ideal symmetric multigrade of degree n, or 2n+2 zeros if none.
   - Repos: `erdos-1033-triangle-degree-sum`, `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/oeis-a239067.json`
   - Lean: `theorem main :     ∀ x y : Fin 6 → ℕ, IsIdealMultigrade5 x y → IsSymmetric6 x y →       17 ≤ x 5 ∨ 17 ≤ y 5`
-- **`mo-191889`** (`open` / `reduction_root`, 2026-12-02) — $x^4+y^4$ powerful for relatively prime $x,y$
-  - Repos: `openai-fft-logarithmic-exponent-certificates`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `unary-tracker-t-count-lower-bounds` | Detail: `enriched/problems/mo-191889.json`
-  - Lean: `theorem main :     IsLeast {n : ℕ | IsPowerful n ∧       ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x.Coprime y ∧ n = x ^ 4 + y ^ 4}       3088257489493360278725196965477359217`
-  - **Open reduction steps remaining (5):** `mo-191889.R1.H3.R1.H1, mo-191889.R1.H3.R1.H2, mo-191889.R1.H1.R1.H1, mo-191889.R1.H2, mo-191889.R1.H3`
 - **`Homogeneous.monolithicSpace_exists_nhds_generated_countable`** (`open` / `disproof`, 2026-12-02) — Conjectures around homogeneous topological spaces — monolithicSpace exists nhds generated countable
   - Repos: `hausdorff-certificates`, `point-span-tangent-absorption`, `respaldo-hausdorff-certificates`, `respaldo-point-span-tangent-absorption` | Detail: `enriched/problems/Homogeneous.monolithicSpace_exists_nhds_generated_countable.json`
   - Lean: `theorem monolithicSpace_exists_nhds_generated_countable :     ∀ (X : Type) (_ : TopologicalSpace X), T2Space X → CompactSpace X →       Nonempty X → MonolithicSpace X → ∃ x : X, (𝓝`
@@ -67,8 +63,11 @@ Updated `2026-12-03T14:12:49Z` (Cycle #2). Each entry includes the Lean 4 theore
 - **`mo-136929`** (`open` / `proof`, 2026-12-02) — Maximum automorphism group for a 3-connected cubic graph
   - Repos: `spectral-graph-extremal-geometry`, `graph-slepian-area-laws`, `hypercube-vertex-turan-q5`, `psd-graph-positivity-clifford-chasm` | Detail: `enriched/problems/mo-136929.json`
   - Lean: `theorem main : ∀ n : ℕ, 16 ≤ n → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],     G.IsRegularOfDegree 3 → ThreeConnected G →       (Nat.card (G ≃g G) : ℝ) < n * (2 : ℝ) ^ ((n `
+- **`mo-196390`** (`open` / `proof`, 2026-12-02) — P-depletion of Siegel modular forms
+  - Repos: `det-matrix-product-verification-certificates`, `extensive-form-nfce-sharp-gap-and-hardness`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/mo-196390.json`
+  - Lean: `theorem main :     ∀ (N : ℕ) (hN : 0 < N) (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) (hpN : ¬ p ∣ N) (k : ℤ) (Γ : Set Sp4Z) (hΓ : ∀ γ : Sp4Z, InPrincipal N γ → γ ∈ Γ) (F : Matrix (Fin 2)`
 
-## Domain: `analytic_number_theory_arithmetic` (18 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (20 enriched items)
 
 - **`mo-230406`** (`pending` / `proof`, 2026-12-03) — Computing abelianizations of some explict finite subgroups of $GL_2(\mathbb{Z}/p^n \mathbb{Z})$
   - Repos: `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `respaldo-lean-transfer-matrix`, `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/mo-230406.json`
@@ -90,6 +89,10 @@ Updated `2026-12-03T14:12:49Z` (Cycle #2). Each entry includes the Lean 4 theore
 - **`mo-369186`** (`pending` / `proof`, 2026-12-03) — Zeroes of the Euler series
   - Repos: `analytic-multiplicative-sieve-diophantine-geometry`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/mo-369186.json`
   - Lean: `theorem main :     ∀ (p : ℕ) [Fact p.Prime], ∃ z : PadicComplex p, ‖z‖ ^ (p - 1) < (p : ℝ) ∧       Filter.Tendsto (fun N : ℕ => ∑ n ∈ Finset.range N,           (n.factorial : Padic`
+- **`WeierstrassCurve.Affine.NumberField.weakBSD`** (`open` / `reduction_root`, 2026-12-03) — The Birch and Swinnerton-Dyer (BSD) Conjecture — weakBSD
+  - Repos: `harmonic-uncertainty-frame-geometry`, `stochastic-martingale-markov-geometry`, `analytic-multiplicative-sieve-diophantine-geometry`, `dynamical-contraction-symplectic-geometry` | Detail: `enriched/problems/WeierstrassCurve.Affine.NumberField.weakBSD.json`
+  - Lean: `theorem weakBSD [E.IsElliptic] : WeakBSD E`
+  - **Open reduction steps remaining (39):** `WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H1.R1.H2.R2.H1, WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H1.R1.H2.R2.H2, WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H1.R1.H2.R2.H3, WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R4.H3.R1.H2.R1.H1, WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R4.H3.R1.H2.R1.H2`
 - **`oeis-a373390`** (`pending` / `proof`, 2026-12-03) — A373390: a(n) = n for n <= 3; for n > 3, a(n) is the smallest unused positive number that is coprime to a(n-1) but has a common factor with
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `jordan-spin-factor-and-lie-border-rank`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a373390.json`
   - Lean: `theorem main :     (∀ p : ℕ, p.Prime → 3 < p →       (∃ j, 0 < j ∧ a j = p) ∧       ∀ j, 0 < j → a j = p → ∃! i, 0 < i ∧ i < j ∧ p ∣ a i) ∧     (∀ p q : ℕ, p.Prime → q.Prime → p < `
@@ -99,17 +102,6 @@ Updated `2026-12-03T14:12:49Z` (Cycle #2). Each entry includes the Lean 4 theore
 - **`oeis-a307977`** (`pending` / `proof`, 2026-12-03) — A307977: Expansion of g.f.: f'(t)/f(t), where f(t) = Sum_{p prime} t^p.
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a307977.json`
   - Lean: `theorem main : ∃ x ∈ Set.Ioo (-1 : ℝ) 0, primeSeries x = 0 ∧     (∀ y ∈ Set.Ioo (-1 : ℝ) 0, primeSeries y = 0 → y = x) ∧     Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (a (n + 1) : ℝ`
-- **`arxiv-2509.07792`** (`open` / `reduction_root`, 2026-12-03) — Integer moments of the derivatives of the Riemann zeta function
-  - Repos: `det-matrix-product-verification-certificates`, `riemann-prime-resolvent`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/arxiv-2509.07792.json`
-  - Lean: `theorem main : RiemannHypothesis →     ∀ (k : ℕ) (n : Fin k → ℕ), (∀ j, 1 ≤ n j) → mixedMoment n ~[atTop] mainTerm n`
-- **`RiemannHypothesis.lagarias_criterion`** (`known` / `reduction_root`, 2026-12-03) — Lagarias' Criterion
-  - Repos: `harmonic-uncertainty-frame-geometry`, `respaldo-riemann-prime-resolvent`, `respaldo-riemann-resolvent-programme`, `riemann-prime-resolvent` | Detail: `enriched/problems/RiemannHypothesis.lagarias_criterion.json`
-  - Lean: `theorem lagarias_criterion : RiemannHypothesis ↔     ∀ n > 1, σ 1 n < harmonic n + exp (harmonic n) * log (harmonic n)`
-  - **Open reduction steps remaining (8):** `RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2, RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2, RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H1, RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1, RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1`
-- **`mo-191889`** (`open` / `reduction_root`, 2026-12-02) — $x^4+y^4$ powerful for relatively prime $x,y$
-  - Repos: `openai-fft-logarithmic-exponent-certificates`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `unary-tracker-t-count-lower-bounds` | Detail: `enriched/problems/mo-191889.json`
-  - Lean: `theorem main :     IsLeast {n : ℕ | IsPowerful n ∧       ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x.Coprime y ∧ n = x ^ 4 + y ^ 4}       3088257489493360278725196965477359217`
-  - **Open reduction steps remaining (5):** `mo-191889.R1.H3.R1.H1, mo-191889.R1.H3.R1.H2, mo-191889.R1.H1.R1.H1, mo-191889.R1.H2, mo-191889.R1.H3`
 - **`mo-212368`** (`open` / `disproof`, 2026-12-02) — An algebraic strengthening of the Saturation Conjecture
   - Repos: `ternary-cap-set-growth-certificates`, `border-vp-vnp-residue-certificates`, `coding-discrete-information-geometry`, `gaussian-steering-analytic-saturation-and-chsh` | Detail: `enriched/problems/mo-212368.json`
   - Lean: `theorem main :     ∀ (R : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]       [Finite (ResidueField R)]       (M : Type) [AddCommGroup M] [Module R M] [Finite M]     `
@@ -128,40 +120,27 @@ Updated `2026-12-03T14:12:49Z` (Cycle #2). Each entry includes the Lean 4 theore
 - **`mo-257733`** (`open` / `disproof`, 2026-12-01) — Elements of finite fields with many powers of trace zero
   - Repos: `vinogradov-two-source-extractors-certificates`, `det-matrix-product-verification-certificates`, `extension-complexity-nonadditivity-certificates`, `extensive-form-nfce-sharp-gap-and-hardness` | Detail: `enriched/problems/mo-257733.json`
   - Lean: `theorem main :     ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → ∀ n : ℕ, 1 < n →       ((∃ x : GaloisField p (2 * n), x ^ (2 * (1 + p ^ n)) = 1 ∧           ∀ j < n, Algebra.trace (ZMod p) (Ga`
+- **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`** (`known` / `proof`, 2026-11-30) — Erdős Problem 5 — goldston pintz yildirim
+  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation`, `erdos-170-sparse-rulers` | Detail: `enriched/problems/Erdos5.erdos_5.variants.goldston_pintz_yildirim.json`
+  - Lean: `theorem erdos_5.variants.goldston_pintz_yildirim : (0 : ℝ) ∈ limitPointSet`
+  - **Open reduction steps remaining (4):** `Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H3.R1.H2, Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H2.R1.H2, Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H2, Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H3`
+- **`arxiv-2509.07792`** (`open` / ``, ) — Integer moments of the derivatives of the Riemann zeta function
+  - Repos: `det-matrix-product-verification-certificates`, `riemann-prime-resolvent`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/arxiv-2509.07792.json`
+  - Lean: `theorem main : RiemannHypothesis →     ∀ (k : ℕ) (n : Fin k → ℕ), (∀ j, 1 ≤ n j) → mixedMoment n ~[atTop] mainTerm n`
+- **`mo-191889`** (`open` / ``, ) — $x^4+y^4$ powerful for relatively prime $x,y$
+  - Repos: `openai-fft-logarithmic-exponent-certificates`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `unary-tracker-t-count-lower-bounds` | Detail: `enriched/problems/mo-191889.json`
+  - Lean: `theorem main :     IsLeast {n : ℕ | IsPowerful n ∧       ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x.Coprime y ∧ n = x ^ 4 + y ^ 4}       3088257489493360278725196965477359217`
+  - **Open reduction steps remaining (5):** `mo-191889.R1.H3.R1.H1, mo-191889.R1.H3.R1.H2, mo-191889.R1.H1.R1.H1, mo-191889.R1.H2, mo-191889.R1.H3`
+- **`RiemannHypothesis.lagarias_criterion`** (`known` / ``, ) — Lagarias' Criterion
+  - Repos: `harmonic-uncertainty-frame-geometry`, `respaldo-riemann-prime-resolvent`, `respaldo-riemann-resolvent-programme`, `riemann-prime-resolvent` | Detail: `enriched/problems/RiemannHypothesis.lagarias_criterion.json`
+  - Lean: `theorem lagarias_criterion : RiemannHypothesis ↔     ∀ n > 1, σ 1 n < harmonic n + exp (harmonic n) * log (harmonic n)`
+  - **Open reduction steps remaining (8):** `RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2, RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2, RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H1, RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1, RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1`
 
-## Domain: `erdos_combinatorics_graphs` (14 enriched items)
+## Domain: `erdos_combinatorics_graphs` (15 enriched items)
 
-- **`Erdos1.erdos_1.variants.least_N_9`** (`known` / `reduction_root`, 2026-12-03) — Erdős Problem 1 — least N 9
-  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation`, `erdos-170-sparse-rulers` | Detail: `enriched/problems/Erdos1.erdos_1.variants.least_N_9.json`
-  - Lean: `theorem erdos_1.variants.least_N_9 :     IsLeast { N | ∃ A, IsSumDistinctSet A N ∧ A.card = 9 } 161`
-  - **Open reduction steps remaining (38):** `Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H1, Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H2, Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H3, Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H4, Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H4.R1.H1`
-- **`Erdos1052.erdos_1052`** (`open` / `reduction_root`, 2026-12-03) — Erdős Problem 1052
-  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation`, `erdos-170-sparse-rulers` | Detail: `enriched/problems/Erdos1052.erdos_1052.json`
-  - Lean: `theorem erdos_1052 :     {n | IsUnitaryPerfect n}.Finite`
-  - **Open reduction steps remaining (40):** `Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H2.R1.H2.R3.H2.R1.H1, Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H2.R1.H2.R3.H2.R1.H2, Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H1.R2.H2.R1.H2.R1.H1, Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H1.R2.H2.R1.H2.R1.H2, Erdos1052.erdos_1052.R2.H2.R1.H2.R1.H1.R2.H1`
-- **`Erdos396.erdos_396`** (`open` / `reduction_root`, 2026-12-03) — Erdős Problem 396
-  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation`, `erdos-170-sparse-rulers` | Detail: `enriched/problems/Erdos396.erdos_396.json`
-  - Lean: `theorem erdos_396 : ∀ k : ℕ, ∃ n : ℕ, descFactorial n (k + 1) ∣ centralBinom n`
-  - **Open reduction steps remaining (36):** `Erdos396.erdos_396.R3.H2.R2.H2.R2.H3.R1.H2.R3.H3.R2.H2.R1.H2.R1.H1, Erdos396.erdos_396.R3.H2.R2.H2.R2.H3.R1.H2.R3.H3.R2.H2.R1.H2.R1.H2, Erdos396.erdos_396.R1.H2.R3.H2.R2.H2.R3.H3.R1.H2.R2.H2.R1.H1, Erdos396.erdos_396.R1.H2.R3.H2.R2.H2.R3.H3.R1.H2.R2.H2.R1.H2, Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R3.H2.R2.H2.R2.H2.R1.H1`
 - **`mo-64821`** (`pending` / `proof`, 2026-12-03) — Expectation of Gowers norm
   - Repos: `paper151-sharp-low-degree-spectral-tests`, `erdos-1033-triangle-degree-sum`, `boolean-fourier-arrow-geometry`, `coding-discrete-information-geometry` | Detail: `enriched/problems/mo-64821.json`
   - Lean: `theorem main :     ∀ k : ℕ, 1 ≤ k → k ≤ 3 →       Filter.Tendsto (fun n : ℕ => expectedGowers n k) Filter.atTop (nhds 0)`
-- **`Erdos101.erdos_101`** (`open` / `reduction_root`, 2026-12-03) — Erdős Problem 101
-  - Repos: `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `boolean-fourier-arrow-geometry`, `envy-free-five-agent-certificates` | Detail: `enriched/problems/Erdos101.erdos_101.json`
-  - Lean: `theorem erdos_101 : (fun n => (numLinesWithFourPointMax n : ℝ)) =o[atTop] (fun n => (n : ℝ)^2)`
-  - **Open reduction steps remaining (34):** `Erdos101.erdos_101.R1.H1.R2.H2.R1.H2.R4.H2.R3.H2.R1.H1, Erdos101.erdos_101.R1.H1.R2.H2.R1.H2.R4.H2.R3.H2.R1.H2, Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1, Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2, Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3`
-- **`Erdos142.erdos_142.variants.lower`** (`known` / `reduction_root`, 2026-12-03) — Erdős Problem 142 — lower
-  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation`, `erdos-170-sparse-rulers` | Detail: `enriched/problems/Erdos142.erdos_142.variants.lower.json`
-  - Lean: `theorem erdos_142.variants.lower (k : ℕ) (hk : 1 < k) :     (fun N => (r k N : ℝ)) =o[atTop] (fun N : ℕ => N / (N : ℝ).log)`
-  - **Open reduction steps remaining (34):** `Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R3.H1.R1.H2.R3.H3.R1.H2.R1.H1, Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R3.H1.R1.H2.R3.H3.R1.H2.R1.H2, Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R3.H2.R1.H2.R1.H2.R1.H1, Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R3.H2.R1.H2.R1.H2.R1.H2, Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R2.H1.R2.H2.R2.H1`
-- **`Erdos19.erdos_19`** (`open` / `reduction_root`, 2026-12-03) — Erdős Problem 19
-  - Repos: `spectral-graph-extremal-geometry`, `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation` | Detail: `enriched/problems/Erdos19.erdos_19.json`
-  - Lean: `theorem erdos_19 :     ∀ (V : Type) (n : ℕ) (C : EFLConfig V n), C.graph.chromaticNumber = n`
-  - **Open reduction steps remaining (37):** `Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1, Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2, Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1, Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2, Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1`
-- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`** (`known` / `reduction_root`, 2026-12-03) — Erdős Problem 470 — odd weird 10 pow 21
-  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation`, `erdos-170-sparse-rulers` | Detail: `enriched/problems/Erdos470.erdos_470.variants.odd_weird_10_pow_21.json`
-  - Lean: `theorem erdos_470.variants.odd_weird_10_pow_21 : ∀ n < 10 ^ 21, Odd n → ¬n.Weird`
-  - **Open reduction steps remaining (31):** `Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H2.R1.H1, Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H2.R1.H2, Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H2.R1.H3, Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H1.R1.H1, Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H1.R1.H2`
 - **`mo-212368`** (`open` / `disproof`, 2026-12-02) — An algebraic strengthening of the Saturation Conjecture
   - Repos: `ternary-cap-set-growth-certificates`, `border-vp-vnp-residue-certificates`, `coding-discrete-information-geometry`, `gaussian-steering-analytic-saturation-and-chsh` | Detail: `enriched/problems/mo-212368.json`
   - Lean: `theorem main :     ∀ (R : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]       [Finite (ResidueField R)]       (M : Type) [AddCommGroup M] [Module R M] [Finite M]     `
@@ -177,16 +156,52 @@ Updated `2026-12-03T14:12:49Z` (Cycle #2). Each entry includes the Lean 4 theore
 - **`mo-202861`** (`open` / `proof`, 2026-12-01) — 3-colorings of the unit distance graph of $\Bbb R^3$
   - Repos: `spectral-graph-extremal-geometry`, `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-202861.json`
   - Lean: `theorem main :     ∀ α β : ℝ, 0 < α → 0 < β → α ^ 2 + β ^ 2 = 1 → Transcendental ℚ α →       ∃ color : Point → Fin 3,         color (WithLp.toLp 2 ![α, 0, 0]) = 0 ∧         color (`
+- **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`** (`known` / `proof`, 2026-11-30) — Erdős Problem 5 — goldston pintz yildirim
+  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation`, `erdos-170-sparse-rulers` | Detail: `enriched/problems/Erdos5.erdos_5.variants.goldston_pintz_yildirim.json`
+  - Lean: `theorem erdos_5.variants.goldston_pintz_yildirim : (0 : ℝ) ∈ limitPointSet`
+  - **Open reduction steps remaining (4):** `Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H3.R1.H2, Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H2.R1.H2, Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H2, Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H3`
 - **`Erdos89.erdos_89.variants.n_dvd_log_n`** (`known` / `proof`, 2026-11-28) — Erdős Problem 89 — n dvd log n
   - Repos: `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `cogentic-discrete-log-certificates`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos89.erdos_89.variants.n_dvd_log_n.json`
   - Lean: `theorem erdos_89.variants.n_dvd_log_n :     (fun (n : ℕ) => n/(n : ℝ).log) =O[atTop]       (fun n => (minimalDistinctDistances ℝ² n : ℝ))`
+- **`Erdos101.erdos_101`** (`open` / ``, ) — Erdős Problem 101
+  - Repos: `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `boolean-fourier-arrow-geometry`, `envy-free-five-agent-certificates` | Detail: `enriched/problems/Erdos101.erdos_101.json`
+  - Lean: `theorem erdos_101 : (fun n => (numLinesWithFourPointMax n : ℝ)) =o[atTop] (fun n => (n : ℝ)^2)`
+  - **Open reduction steps remaining (34):** `Erdos101.erdos_101.R1.H1.R2.H2.R1.H2.R4.H2.R3.H2.R1.H1, Erdos101.erdos_101.R1.H1.R2.H2.R1.H2.R4.H2.R3.H2.R1.H2, Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1, Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2, Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3`
+- **`Erdos19.erdos_19`** (`open` / ``, ) — Erdős Problem 19
+  - Repos: `spectral-graph-extremal-geometry`, `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation` | Detail: `enriched/problems/Erdos19.erdos_19.json`
+  - Lean: `theorem erdos_19 :     ∀ (V : Type) (n : ℕ) (C : EFLConfig V n), C.graph.chromaticNumber = n`
+  - **Open reduction steps remaining (37):** `Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1, Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2, Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1, Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2, Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1`
+- **`Erdos1052.erdos_1052`** (`open` / ``, ) — Erdős Problem 1052
+  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation`, `erdos-170-sparse-rulers` | Detail: `enriched/problems/Erdos1052.erdos_1052.json`
+  - Lean: `theorem erdos_1052 :     {n | IsUnitaryPerfect n}.Finite`
+  - **Open reduction steps remaining (40):** `Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H2.R1.H2.R3.H2.R1.H1, Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H2.R1.H2.R3.H2.R1.H2, Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H1.R2.H2.R1.H2.R1.H1, Erdos1052.erdos_1052.R2.H2.R2.H2.R1.H1.R2.H2.R1.H2.R1.H2, Erdos1052.erdos_1052.R2.H2.R1.H2.R1.H1.R2.H1`
+- **`Erdos396.erdos_396`** (`open` / ``, ) — Erdős Problem 396
+  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation`, `erdos-170-sparse-rulers` | Detail: `enriched/problems/Erdos396.erdos_396.json`
+  - Lean: `theorem erdos_396 : ∀ k : ℕ, ∃ n : ℕ, descFactorial n (k + 1) ∣ centralBinom n`
+  - **Open reduction steps remaining (36):** `Erdos396.erdos_396.R3.H2.R2.H2.R2.H3.R1.H2.R3.H3.R2.H2.R1.H2.R1.H1, Erdos396.erdos_396.R3.H2.R2.H2.R2.H3.R1.H2.R3.H3.R2.H2.R1.H2.R1.H2, Erdos396.erdos_396.R1.H2.R3.H2.R2.H2.R3.H3.R1.H2.R2.H2.R1.H1, Erdos396.erdos_396.R1.H2.R3.H2.R2.H2.R3.H3.R1.H2.R2.H2.R1.H2, Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R3.H2.R2.H2.R2.H2.R1.H1`
+- **`Erdos1.erdos_1.variants.least_N_9`** (`known` / ``, ) — Erdős Problem 1 — least N 9
+  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation`, `erdos-170-sparse-rulers` | Detail: `enriched/problems/Erdos1.erdos_1.variants.least_N_9.json`
+  - Lean: `theorem erdos_1.variants.least_N_9 :     IsLeast { N | ∃ A, IsSumDistinctSet A N ∧ A.card = 9 } 161`
+  - **Open reduction steps remaining (38):** `Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H1, Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H2, Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H3, Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H4, Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H4.R1.H1`
+- **`Erdos142.erdos_142.variants.lower`** (`known` / ``, ) — Erdős Problem 142 — lower
+  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation`, `erdos-170-sparse-rulers` | Detail: `enriched/problems/Erdos142.erdos_142.variants.lower.json`
+  - Lean: `theorem erdos_142.variants.lower (k : ℕ) (hk : 1 < k) :     (fun N => (r k N : ℝ)) =o[atTop] (fun N : ℕ => N / (N : ℝ).log)`
+  - **Open reduction steps remaining (34):** `Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R3.H1.R1.H2.R3.H3.R1.H2.R1.H1, Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R3.H1.R1.H2.R3.H3.R1.H2.R1.H2, Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R3.H2.R1.H2.R1.H2.R1.H1, Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R3.H2.R1.H2.R1.H2.R1.H2, Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R2.H1.R2.H2.R2.H1`
+- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`** (`known` / ``, ) — Erdős Problem 470 — odd weird 10 pow 21
+  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation`, `erdos-170-sparse-rulers` | Detail: `enriched/problems/Erdos470.erdos_470.variants.odd_weird_10_pow_21.json`
+  - Lean: `theorem erdos_470.variants.odd_weird_10_pow_21 : ∀ n < 10 ^ 21, Odd n → ¬n.Weird`
+  - **Open reduction steps remaining (31):** `Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H2.R1.H1, Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H2.R1.H2, Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H2.R1.H3, Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H1.R1.H1, Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H1.R1.H2`
 
-## Domain: `general` (2 enriched items)
+## Domain: `general` (3 enriched items)
 
 - **`oeis-a282984`** (`pending` / `proof`, 2026-12-03) — A282984: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular
   - Repos: `hypercube-edge-c6-q4`, `ternary-cap-set-growth-certificates`, `vinogradov-two-source-extractors-certificates` | Detail: `enriched/problems/oeis-a282984.json`
   - Lean: `theorem main :     (∀ n : ℕ, 34 ≤ n → (a n : ℚ) = 10001 * a (n - 4) - 10000 * a (n - 8)) ∧     (PowerSeries.mk (fun n => (a n : ℚ)) * (10000 * X ^ 8 - 10001 * X ^ 4 + 1 : PowerSeri`
   - **Open reduction steps remaining (2):** `oeis-a282984.R1.H1, oeis-a282984.R1.H2`
+- **`oeis-a003185`** (`known` / `reduction_root`, 2026-12-03) — A003185: a(n) = (4*n+1)*(4*n+5).
+  - Repos: none | Detail: `enriched/problems/oeis-a003185.json`
+  - Lean: `theorem main : ∀ n : ℕ, a (n + 1) - a n =     (Module.finrank ℂ (CuspForm (Gamma0 96) (2 * ((n : ℤ) + 2))) : ℤ)`
+  - **Open reduction steps remaining (4):** `oeis-a003185.R2.H2.R1.H1, oeis-a003185.R2.H2.R1.H2, oeis-a003185.R2.H1, oeis-a003185.R1.H1`
 - **`mo-133777`** (`open` / `disproof`, 2026-12-02) — Is the equidissection spectrum closed under addition?
   - Repos: `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `quantum-entropic-metric-geometry`, `asymptotic-spectrum-geometry-certificates` | Detail: `enriched/problems/mo-133777.json`
   - Lean: `theorem main :     ∀ P : Set Plane, Nonempty (P ≃ₜ Metric.closedBall (0 : Plane) 1) →       ∀ (m n : ℕ), 0 < m → 0 < n →         HasEquidissection P m → HasEquidissection P n → Has`
@@ -211,9 +226,6 @@ Updated `2026-12-03T14:12:49Z` (Cycle #2). Each entry includes the Lean 4 theore
 - **`mo-339353`** (`pending` / `disproof`, 2026-12-03) — Minimal localization need it to "diagonalize" a matrix
   - Repos: `det-matrix-product-verification-certificates`, `finite-free-otto-villani`, `free-prob-sparse-hamiltonian-certificates`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-339353.json`
   - Lean: `theorem main : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℤ[T;T⁻¹]), (Tmin A).Finite`
-- **`arxiv-2509.07792`** (`open` / `reduction_root`, 2026-12-03) — Integer moments of the derivatives of the Riemann zeta function
-  - Repos: `det-matrix-product-verification-certificates`, `riemann-prime-resolvent`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/arxiv-2509.07792.json`
-  - Lean: `theorem main : RiemannHypothesis →     ∀ (k : ℕ) (n : Fin k → ℕ), (∀ j, 1 ≤ n j) → mixedMoment n ~[atTop] mainTerm n`
 - **`mo-265468`** (`open` / `disproof`, 2026-12-02) — Pointwise (Hadamard) matrix product and the rank
   - Repos: `choi-tensor-power-positivity-and-indecomposability`, `det-matrix-product-verification-certificates`, `matrix-logdet-means-resolvent-perron`, `extensive-form-nfce-sharp-gap-and-hardness` | Detail: `enriched/problems/mo-265468.json`
   - Lean: `theorem main :     ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ), Admissible A → n ^ 2 ≤ A.rank ^ 3`
@@ -238,6 +250,9 @@ Updated `2026-12-03T14:12:49Z` (Cycle #2). Each entry includes the Lean 4 theore
 - **`mo-257733`** (`open` / `disproof`, 2026-12-01) — Elements of finite fields with many powers of trace zero
   - Repos: `vinogradov-two-source-extractors-certificates`, `det-matrix-product-verification-certificates`, `extension-complexity-nonadditivity-certificates`, `extensive-form-nfce-sharp-gap-and-hardness` | Detail: `enriched/problems/mo-257733.json`
   - Lean: `theorem main :     ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → ∀ n : ℕ, 1 < n →       ((∃ x : GaloisField p (2 * n), x ^ (2 * (1 + p ^ n)) = 1 ∧           ∀ j < n, Algebra.trace (ZMod p) (Ga`
+- **`arxiv-2509.07792`** (`open` / ``, ) — Integer moments of the derivatives of the Riemann zeta function
+  - Repos: `det-matrix-product-verification-certificates`, `riemann-prime-resolvent`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/arxiv-2509.07792.json`
+  - Lean: `theorem main : RiemannHypothesis →     ∀ (k : ℕ) (n : Fin k → ℕ), (∀ j, 1 ≤ n j) → mixedMoment n ~[atTop] mainTerm n`
 
 ## Domain: `yang_mills_lattice_qft` (2 enriched items)
 

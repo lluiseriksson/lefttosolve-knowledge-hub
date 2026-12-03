@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T14:12:49Z` (Cycle #2).
+Updated `2026-12-03T14:14:55Z` (Cycle #3).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -9,6 +9,9 @@ Updated `2026-12-03T14:12:49Z` (Cycle #2).
 - **`oeis-a033235`** (2 open steps remaining; repos: extensive-form-nfce-sharp-gap-and-hardness, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, nfce-extensive-form-sharp-gap-and-support, positive-grassmannian-plucker-chasm)
   - Open step: `oeis-a033235.R1.H1`
   - Open step: `oeis-a033235.R1.H2`
+- **`Green3.green_3`** (2 open steps remaining; repos: det-matrix-product-verification-certificates, unitary-multiplicative-finite-free-info, envy-free-cake5-certificates, envy-free-five-agent-certificates, finite-free-heatflow-geometry, finite-free-otto-villani)
+  - Open step: `Green3.green_3.R2.H1.R1.H3.R1.H2`
+  - Open step: `Green3.green_3.R2.H1.R1.H3`
 - **`oeis-a282984`** (2 open steps remaining; repos: hypercube-edge-c6-q4, ternary-cap-set-growth-certificates, vinogradov-two-source-extractors-certificates)
   - Open step: `oeis-a282984.R1.H1`
   - Open step: `oeis-a282984.R1.H2`
@@ -19,6 +22,16 @@ Updated `2026-12-03T14:12:49Z` (Cycle #2).
   - Open step: `oeis-a070548.R2.H1`
   - Open step: `oeis-a070548.R2.H2`
   - Open step: `oeis-a070548.R1.H2`
+- **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`** (4 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap, erdos-86-hypercube-c4)
+  - Open step: `Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H3.R1.H2`
+  - Open step: `Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H2.R1.H2`
+  - Open step: `Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H2`
+  - Open step: `Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H3`
+- **`oeis-a003185`** (4 open steps remaining; repos: general)
+  - Open step: `oeis-a003185.R2.H2.R1.H1`
+  - Open step: `oeis-a003185.R2.H2.R1.H2`
+  - Open step: `oeis-a003185.R2.H1`
+  - Open step: `oeis-a003185.R1.H1`
 - **`mo-191889`** (5 open steps remaining; repos: openai-fft-logarithmic-exponent-certificates, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, unary-tracker-t-count-lower-bounds, ac0-not-in-bqac0-qpoly-certificates, nearly-optimal-integer-roots-certificates)
   - Open step: `mo-191889.R1.H3.R1.H1`
   - Open step: `mo-191889.R1.H3.R1.H2`
@@ -74,6 +87,13 @@ Updated `2026-12-03T14:12:49Z` (Cycle #2).
   - Open step: `Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H4`
   - Open step: `Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H4.R1.H1`
   - Open step: `Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H4.R1.H2`
+- **`WeierstrassCurve.Affine.NumberField.weakBSD`** (39 open steps remaining; repos: harmonic-uncertainty-frame-geometry, stochastic-martingale-markov-geometry, analytic-multiplicative-sieve-diophantine-geometry, dynamical-contraction-symplectic-geometry, coding-discrete-information-geometry, coding-theory-delsarte-ml-geometry)
+  - Open step: `WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H1.R1.H2.R2.H1`
+  - Open step: `WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H1.R1.H2.R2.H2`
+  - Open step: `WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H1.R1.H2.R2.H3`
+  - Open step: `WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R4.H3.R1.H2.R1.H1`
+  - Open step: `WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R4.H3.R1.H2.R1.H2`
+  - Open step: `WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R4.H3.R1.H2.R1.H3`
 - **`Erdos1052.erdos_1052`** (40 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap, erdos-86-hypercube-c4)
   - Open step: `Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H2.R1.H2.R3.H2.R1.H1`
   - Open step: `Erdos1052.erdos_1052.R2.H2.R3.H2.R3.H2.R1.H2.R3.H2.R1.H2`

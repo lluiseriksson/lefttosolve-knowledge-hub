@@ -1,0 +1,197 @@
+{
+  "id": "Green3.green_3",
+  "title": "Ben Green's Open Problem 3",
+  "source": "Green's 100 Open Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 43,
+  "fame": 78,
+  "points": 33,
+  "ref": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#section.3",
+  "module": "FormalConjectures.GreensOpenProblems.«3»",
+  "file": "FormalConjectures/GreensOpenProblems/3.lean",
+  "line": 41,
+  "proofFile": "proofs/Green3.green_3.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $A \\subset [0,1]$ is open and has measure greater than $\\frac{1}{3}$. Is there a\nsolution to $xy = z$ with $x, y, z \\in A$?\n\nThe answer is yes. [FGY26] prove that an open product-free subset of $(0,1)$ has measure strictly\nless than $\\frac{1}{3}$.",
+  "lean": "theorem green_3 :\n    ∀ A : Set ℝ,\n      IsOpen A → A ⊆ Icc 0 1 → volume A > 1/3 →\n        ∃ x y z, x ∈ A ∧ y ∈ A ∧ z ∈ A ∧ x * y = z",
+  "solution": {
+    "problem_id": "Green3.green_3",
+    "handle": "Deldor14",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5869",
+    "points": 28,
+    "contributors": null,
+    "created_at": "2026-11-27T12:34:22.524355+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Green3.green_3.R2.H1.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (A : Set ℝ), (∃ s : Finset (ℝ×ℝ), A=⋃p∈s,Icc p.1 p.2) → IsLeast A 1 →\n    (∀ a∈A,∀ b∈A,a+b∉A) → ∀ x ε : ℝ, 1≤x → 0<ε →\n    let F (z : ℝ):=volume.real (A∩Icc 0 z)\n    let d (S : Set ℝ):=sSup {t | ∃ a b : ℝ, a≤b ∧ t=2*volume.real (S∩Icc a b"
+    },
+    {
+      "id": "Green3.green_3.R2.H1.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (A : Set ℝ), (∃ s : Finset (ℝ×ℝ), A=⋃p∈s,Icc p.1 p.2) → IsLeast A 1 →\n    (∀ a∈A,∀ b∈A,a+b∉A) → ∀ x ε : ℝ, 1≤x → 0<ε →\n    let F (z : ℝ):=volume.real (A∩Icc 0 z)\n    let d (S : Set ℝ):=sSup {t | ∃ a b : ℝ, a≤b ∧ t=2*volume.real (S∩Icc a b"
+    },
+    {
+      "id": "Green3.green_3.R2.H1.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "let disc (S : Set ℝ) := sSup {t | ∃ a b : ℝ, a≤b ∧ t=2*volume.real (S∩Icc a b)-(b-a)}\n  ∀ (A B : Set ℝ), (∃ s : Finset (ℝ×ℝ), A=⋃p∈s,Icc p.1 p.2) →\n    (∃ t : Finset (ℝ×ℝ), B=⋃p∈t,Icc p.1 p.2) → disc A=disc B →\n    ∀ a b c d : ℝ, IsLeast A "
+    },
+    {
+      "id": "Green3.green_3.R2.H1.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "let body (s : Finset (ℝ×ℝ)) := ⋃p∈s,Icc p.1 p.2\n  let disc (S : Set ℝ) := sSup {t | ∃ a b : ℝ, a≤b ∧ t=2*volume.real (S∩Icc a b)-(b-a)}\n  ∀ s t : Finset (ℝ×ℝ), let A:=body s; let B:=body t\n    A.Nonempty → B.Nonempty → disc A=disc B →\n    ("
+    },
+    {
+      "id": "Green3.green_3.R1.H2.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (T : Finset ℕ) (a u d e : ℕ), (∀ x ∈ T, a ≤ x) → u ∈ T →\n    e ≤ a → d+e < 2*a → (∀ x ∈ T, x ≤ u → x+d ∉ T) →\n    (∀ x ∈ T, x < u+a → x+e ∉ T) → (∀ x ∈ T, x ≤ u → x+(d+e) ∉ T) →\n    (T.filter (· < u)).card + (T.filter (· < u+a)).card +\n  "
+    },
+    {
+      "id": "Green3.green_3.R1.H2.R1.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (T : Finset ℕ) (a u : ℕ), a ∈ T → u ∈ T → u+2*a ∈ T →\n    (∀ i ∈ T, a ≤ i ∧ i ≤ u+2*a) →\n    (∀ i ∈ T, ∀ j ∈ T, ∀ l ∈ T, l+1 < i+j ∨ i+j+2 < l) →\n    5 ≤ a → u+a+1 < 3*T.card → (∀ x ∈ T, x+4 < 2*a ∨ 2*a+2 < x) →\n    (∀ d e : ℕ, e ≤ a → d+"
+    },
+    {
+      "id": "Green3.green_3.R2.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ A B : Set ℝ, (∃ s : Finset (ℝ × ℝ), A = ⋃ p ∈ s, Icc p.1 p.2) →\n    (∃ s : Finset (ℝ × ℝ), B = ⋃ p ∈ s, Icc p.1 p.2) → A.Nonempty → B.Nonempty →\n    sSup {t | ∃ a b : ℝ, a ≤ b ∧ t = 2 * volume.real (A ∩ Icc a b) - (b - a)} =\n      sSup {t"
+    },
+    {
+      "id": "Green3.green_3.R2.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ A : Set ℝ, (∃ s : Finset (ℝ × ℝ), A = ⋃ p ∈ s, Icc p.1 p.2) →\n    IsLeast A 1 → (∀ a ∈ A, ∀ b ∈ A, a + b ∉ A) → ∀ z : ℝ, 1 ≤ z →\n    z < volume.real (A ∩ Icc 0 (z - 1)) + volume.real (A ∩ Icc 0 z) +\n      volume.real (A ∩ Icc 0 (z + 1)) →"
+    },
+    {
+      "id": "Green3.green_3.R2.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "(∀ A B : Set ℝ, (∃ s : Finset (ℝ × ℝ), A = ⋃ p ∈ s, Icc p.1 p.2) →\n      (∃ s : Finset (ℝ × ℝ), B = ⋃ p ∈ s, Icc p.1 p.2) → A.Nonempty → B.Nonempty →\n      sSup {t | ∃ a b : ℝ, a ≤ b ∧ t = 2 * volume.real (A ∩ Icc a b) - (b - a)} =\n        "
+    },
+    {
+      "id": "Green3.green_3.R1.H2.R1.H2.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (S : Finset ℕ) (a b : ℕ → ℝ) (d : ℝ), 0<d →\n  (∀ i∈S, d≤a i ∧ a i<b i) → (∃ i∈S, a i=d) →\n  (∀ i∈S, ∀ j∈S, i≠j → b i≤a j ∨ b j≤a i) →\n  (∀ i∈S, ∀ j∈S, ∀ l∈S, b i+b j≤a l ∨ b l≤a i+a j) →\n  let F (x:ℝ) := ∑ i ∈ S, (max (x-a i) 0 - max (x-b"
+    },
+    {
+      "id": "Green3.green_3.R1.H2.R1.H2.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ a : ℝ, 0≤a →\n    IntegrableOn (fun u : ℝ => exp (-u)*max (u-a) 0) (Set.Ioi 0) ∧\n    (∫ u in Set.Ioi (0:ℝ), exp (-u)*max (u-a) 0) = exp (-a)"
+    },
+    {
+      "id": "Green3.green_3.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (B : Set ℝ) (δ : ℝ), (∃ s : Finset (ℝ × ℝ), B = ⋃ p ∈ s, Icc p.1 p.2) →\n    IsLeast B δ → 0 < δ →\n    (∀ a ∈ B, ∀ b ∈ B, a + b ∉ B) →\n    ∀ u : ℝ, 0 ≤ u → volume.real (B ∩ Icc 0 (u - δ)) + volume.real (B ∩ Icc 0 u) +\n      volume.real (B "
+    },
+    {
+      "id": "Green3.green_3.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (B : Set ℝ) (δ : ℝ), (∃ s : Finset (ℝ × ℝ), B = ⋃ p ∈ s, Icc p.1 p.2) →\n    IsLeast B δ → 0 < δ →\n    (∀ u : ℝ, 0 ≤ u → volume.real (B ∩ Icc 0 (u - δ)) + volume.real (B ∩ Icc 0 u) +\n      volume.real (B ∩ Icc 0 (u + δ)) ≤ u) →\n    volume."
+    },
+    {
+      "id": "Green3.green_3.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ U : Set ℝ, IsOpen U → U ⊆ Set.Icc 0 1 → 1/3 < volume U →\n    (∀ x ∈ U, ∀ y ∈ U, x*y ∉ U) →\n    ∃ q : ℝ, 0 < q ∧ q < 1 ∧ ∃ T : Finset ℕ, T.Nonempty ∧\n      (∀ i ∈ T, ∀ j ∈ T, ∀ l ∈ T, l+1 < i+j ∨ i+j+2 < l) ∧\n      1/3 < (1-q)*(∑ i ∈ T, q^"
+    },
+    {
+      "id": "Green3.green_3.R1.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (T : Finset ℕ) (a : ℕ), a ∈ T → (∀ i ∈ T, a ≤ i) →\n    (∀ i ∈ T, ∀ j ∈ T, ∀ l ∈ T, l+1 < i+j ∨ i+j+2 < l) →\n    ∀ u ∈ T, u+2*a ∈ T → u+a+1 < 3*T.card →\n      (T.filter (· < u)).card + (T.filter (· < u+a)).card +\n      (T.filter (· < u+2*a"
+    },
+    {
+      "id": "Green3.green_3.R1.H2.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (T : Finset ℕ) (a : ℕ), (∀ i ∈ T, a ≤ i) →\n    (∀ n : ℕ, (T.filter (· < n-a)).card + (T.filter (· < n)).card +\n      (T.filter (· < n+a)).card ≤ n) →\n    ∀ q : ℝ, 0 < q → q < 1 → (1-q)*(∑ i ∈ T, q^i) ≤ 1/3"
+    },
+    {
+      "id": "Green3.green_3.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (N m M : ℕ) (S : Finset ℕ), 0 < M → M ≤ N →\n    M-1 ∈ S → (∀ i ∈ S, m ≤ i ∧ i < M) →\n    (∀ i ∈ S, ∀ j ∈ S, ∀ l ∈ S, ¬(i*j < (l+1)*N ∧ l*N < (i+1)*(j+1))) →\n    (N+M)*S.card ≤ M*(N-m)\n\n/-- The remaining integer configurations after accoun"
+    },
+    {
+      "id": "Green3.green_3.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (k m M : ℕ) (S : Finset ℕ), 0 < M → M ≤ 2^k →\n    m ∈ S → M-1 ∈ S → (∀ i ∈ S, m ≤ i ∧ i < M) →\n    (2^k)^2 + 3*m*M < 2*M*(2^k) → 2^k < 3*S.card →\n    ∃ i ∈ S, ∃ j ∈ S, ∃ l ∈ S, i*j < (l+1)*2^k ∧ l*2^k < (i+1)*(j+1)"
+    },
+    {
+      "id": "Green3.green_3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ A : Set ℝ, IsOpen A → A ⊆ Set.Icc 0 1 → 1/3 < volume A →\n    ∃ k : ℕ, ∃ S : Finset ℕ, S ⊆ range (2^k) ∧ 2^k < 3*S.card ∧\n      ∀ i ∈ S, Set.Ioo ((i:ℝ)/((2^k:ℕ):ℝ)) (((i:ℝ)+1)/((2^k:ℕ):ℝ)) ⊆ A\n\n/-- A finite extremal problem on the integer "
+    },
+    {
+      "id": "Green3.green_3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ k : ℕ, ∀ S : Finset ℕ, S ⊆ range (2^k) → 2^k < 3*S.card →\n    ∃ i ∈ S, ∃ j ∈ S, ∃ l ∈ S, i*j < (l+1)*2^k ∧ l*2^k < (i+1)*(j+1)"
+    }
+  ],
+  "enriched_utc": "2026-12-03T14:14:50Z"
+}

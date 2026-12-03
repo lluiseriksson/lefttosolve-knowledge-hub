@@ -1,0 +1,348 @@
+{
+  "id": "WeierstrassCurve.Affine.NumberField.weakBSD",
+  "title": "The Birch and Swinnerton-Dyer (BSD) Conjecture — weakBSD",
+  "source": "Millennium Prize",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 100,
+  "fame": 100,
+  "points": 183,
+  "ref": "https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/",
+  "module": "FormalConjectures.Millennium.BSD",
+  "file": "FormalConjectures/Millennium/BSD.lean",
+  "line": 91,
+  "proofFile": "proofs/WeierstrassCurve.Affine.NumberField.weakBSD.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The **weak Birch and Swinnerton-Dyer conjecture** ([DD2010], Conjecture 2.1 (1); the order\nstatement on its own is [Tate1966], Conjecture (A)).",
+  "lean": "theorem weakBSD [E.IsElliptic] : WeakBSD E",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H1.R1.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (A : WeierstrassCurve.Affine ℚ) [A.IsElliptic],\n    ∃ (N : ℕ) (_ : NeZero N)\n      (f : CuspForm ((CongruenceSubgroup.Gamma0 N).map (Matrix.SpecialLinearGroup.mapGL ℝ)) 2),\n      ∀ n : ℕ, 0 < n → (UpperHalfPlane.qExpansion 1 f).coeff n = "
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H1.R1.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic],\n    Module.finrank ℚ K = 2 →\n    let K₀ := fun t : ℝ ↦ ∫ u : ℝ, Real.exp (-(t * Real.exp (-u) + Real.exp u))\n    ∀ ε : ℝ, 0 < ε →\n   "
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H1.R1.H2.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic],\n    3 ≤ Module.finrank ℚ K →\n    let d := Module.finrank ℚ K\n    let W := fun t : ℝ ↦ ∫ u : Fin (d - 1) → ℝ,\n      Real.exp (-(t * Re"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R4.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (A B : 𝓞 K),\n    let W : WeierstrassCurve.Affine K :=\n      (WeierstrassCurve.mk 0 0 0 (A : K) (B : K)).toAffine\n    ∀ [W.IsElliptic],\n      Module.Finite ℤ W.Point"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R4.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (A B : ℤ) (L : ℂ → ℂ),\n    let W : WeierstrassCurve.Affine ℚ :=\n      (WeierstrassCurve.mk 0 0 0 (A : ℚ) (B : ℚ)).toAffine\n    ∀ [W.IsElliptic],\n      HasseWeil.HasMeromorphicContinuation W L →\n      meromorphicOrderAt L 1 = 1 →\n      ∃ ("
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R4.H3.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (A B : ℤ) (L : ℂ → ℂ),\n    let W : WeierstrassCurve.Affine ℚ :=\n      (WeierstrassCurve.mk 0 0 0 (A : ℚ) (B : ℚ)).toAffine\n    ∀ [W.IsElliptic],\n      HasseWeil.HasMeromorphicContinuation W L →\n      ∀ m : ℕ, 2 ≤ m → meromorphicOrderAt L "
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R4.H3.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (_hdeg : 2 ≤ Module.finrank ℚ K)\n    (A B : 𝓞 K) (L : ℂ → ℂ),\n    let W : WeierstrassCurve.Affine K :=\n      (WeierstrassCurve.mk 0 0 0 (A : K) (B : K)).toAffine\n    ∀ [W.IsElliptic"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R4.H2.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (A B : ℤ) (L : ℂ → ℂ),\n    let W : WeierstrassCurve.Affine ℚ :=\n      (WeierstrassCurve.mk 0 0 0 (A : ℚ) (B : ℚ)).toAffine\n    ∀ [W.IsElliptic],\n      HasseWeil.HasMeromorphicContinuation W L →\n      0 ≤ meromorphicOrderAt L 1 ∧\n        ("
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R4.H2.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (A B : ℤ) (L : ℂ → ℂ),\n    let W : WeierstrassCurve.Affine ℚ :=\n      (WeierstrassCurve.mk 0 0 0 (A : ℚ) (B : ℚ)).toAffine\n    ∀ [W.IsElliptic],\n      HasseWeil.HasMeromorphicContinuation W L →\n      2 ≤ meromorphicOrderAt L 1 →\n      3 ≤"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R4.H2.R3.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [NumberField.IsTotallyReal K]\n    (_hdeg : 2 ≤ Module.finrank ℚ K ∧ Module.finrank ℚ K ≤ 3)\n    (A B : 𝓞 K) (L : ℂ → ℂ),\n    let W : WeierstrassCurve.Affine K :=\n      (WeierstrassCurve.mk 0 0 0 (A : K"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R4.H2.R3.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (_hdeg : 2 ≤ Module.finrank ℚ K)\n    (A B : 𝓞 K) (L : ℂ → ℂ),\n    let W : WeierstrassCurve.Affine K :=\n      (WeierstrassCurve.mk 0 0 0 (A : K) (B : K)).toAffine\n    ∀ [W.IsElliptic"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R2.H2.R2.H2.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic],\n    3 ≤ Module.finrank ℚ K →\n    ∃ (L : ℂ → ℂ) (ρ B : ℝ),\n      HasseWeil.HasAnalyticContinuation E L ∧ 0 < ρ ∧ 0 ≤ B ∧\n      ∀ s : ℂ"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R2.H2.R2.H2.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic],\n    3 ≤ Module.finrank ℚ K →\n    let d := Module.finrank ℚ K\n    ∃ (L : ℂ → ℂ) (D : ℝ) (ε : ℂ),\n      HasseWeil.HasAnalyticContinuati"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic] (L : ℂ → ℂ),\n    HasseWeil.HasMeromorphicContinuation E L →\n    ∃ u : ℂ → ℂ, ContinuousAt u 1 ∧ u 1 = (-1 : ℂ) ^ Module.finrank ℤ E.Po"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic] (L : ℂ → ℂ),\n    HasseWeil.HasMeromorphicContinuation E L →\n    ∃ C : ℝ, ∃ᶠ n : ℕ in atTop,\n      let t := 1 / ((n : ℂ) + 1)\n      ‖t "
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H2.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic],\n    Finite {x : E.tateShafarevich // (3 : ℕ) • x = 0}"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H2.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic], ∀ N : ℕ, ∃ n ≥ N,\n    IsSquare (Nat.card {x : E.tateShafarevich // (3^(n+1) : ℕ) • x = 0} /\n              Nat.card {x : E.tateShafare"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H2.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic] (F : ℂ → ℂ),\n    AnalyticOnNhd ℂ F {s | 1/2 < s.re} →\n    (∀ s : ℂ, 3/2 < s.re → F s * ((Complex.Gammaℂ s)⁻¹)^Module.finrank ℚ K = E.L"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H2.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic],\n    let b : ℕ → ℂ := (↑) ∘ E.LFunction\n    LSeries.abscissaOfAbsConv b < (2 : ℂ).re →\n    ∃ (a : ℝ) (p : Fin 2),\n    let g := fun s :"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic],\n    1 < Module.finrank ℚ K →\n    LSeries.abscissaOfAbsConv (fun n ↦ (E.LFunction n : ℂ)) ≤ ((3 : ℝ) : EReal)"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic],\n    1 < Module.finrank ℚ K →\n    let a : ℕ → ℂ := fun n ↦ (E.LFunction n : ℂ)\n    let c : ℕ → ℂ := fun m ↦\n      let v := (-1 : ℂ)^m "
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R4.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : Affine K) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L →\n    let z := fun n : ℕ => 1 + (2 : ℂ)⁻¹ ^ n\n    ∃ᶠ n in atTop, (1 / 3 : ℝ) ≤ (2 : ℝ) ^ Module.f"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R4.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : Affine K) [E.IsElliptic] (L : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L →\n    let z := fun n : ℕ => 1 + (2 : ℂ)⁻¹ ^ n\n    ∃ᶠ n in atTop, (2 : ℝ) ^ Module.finrank ℤ E.Poi"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R5.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic] (L : ℂ → ℂ),\n    HasseWeil.HasMeromorphicContinuation E L →\n    Module.finrank ℤ E.Point = 0 →\n    ∃ᶠ x : ℝ in 𝓝[>] 1, L (x : ℂ) ≠ 0 ∧"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R5.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic] (L : ℂ → ℂ),\n    HasseWeil.HasMeromorphicContinuation E L →\n    Module.finrank ℤ E.Point = 1 →\n    ∃ᶠ x : ℝ in 𝓝[>] 1, L (x : ℂ) ≠ 0 ∧"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R5.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic] (L : ℂ → ℂ),\n    HasseWeil.HasMeromorphicContinuation E L →\n    2 ≤ Module.finrank ℤ E.Point →\n    ∃ᶠ x : ℝ in 𝓝[>] 1, L (x : ℂ) ≠ 0 ∧"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R1.H2.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic],\n    let d := Module.finrank ℚ K\n    let W := fun t : ℝ ↦ ∫ u : Fin (d - 1) → ℝ,\n      Real.exp (-(t * Real.exp (-(∑ i, u i)) + ∑ i, R"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R1.H2.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic],\n    let d := Module.finrank ℚ K\n    let W := fun t : ℝ ↦ ∫ u : Fin (d - 1) → ℝ,\n      Real.exp (-(t * Real.exp (-(∑ i, u i)) + ∑ i, R"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic],\n    Module.Finite ℤ E.Point"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic] (L : ℂ → ℂ),\n    HasseWeil.HasMeromorphicContinuation E L →\n    meromorphicOrderAt L 1 ≠ ⊤"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic] (L : ℂ → ℂ),\n    HasseWeil.HasMeromorphicContinuation E L →\n    (2 : WithTop ℤ) ≤ meromorphicOrderAt L 1 →\n    let D (n : ℕ) := Nat.ca"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R3.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic],\n    ∃ L : ℂ → ℂ, HasseWeil.HasAnalyticContinuation E L"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R3.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic],\n    LSeries.abscissaOfAbsConv (fun n : ℕ ↦ (E.LFunction n : ℂ)) ≤ ((3 / 2 : ℝ) : EReal)"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R3.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic],\n    Module.Finite ℤ E.Point"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R3.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic] (L : ℂ → ℂ),\n    HasseWeil.HasMeromorphicContinuation E L →\n    let D (n : ℕ) := Nat.card (E.Point ⧸ (nsmulAddMonoidHom (2 ^ n) : E.Po"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R2.H2.R2.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic],\n    Module.finrank ℚ K = 2 →\n    let W := fun t : ℝ ↦ ∫ y : ℝ, Real.«exp» (-(t * Real.«exp» (-y) + Real.«exp» y))\n    let θ := fun x "
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R2.H2.R2.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic],\n    3 ≤ Module.finrank ℚ K →\n    let d := Module.finrank ℚ K\n    let W := fun t : ℝ ↦ ∫ u : Fin (d - 1) → ℝ,\n      Real.«exp» (-(t * "
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R2.H2.R2.H1.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ (N : ℕ) [NeZero N],\n  12 ≤ (CongruenceSubgroup.Gamma0 N : Subgroup (GL (Fin 2) ℝ)).relIndex 𝒮ℒ →\n  Submodule.span ℂ {f : CuspForm (CongruenceSubgroup.Gamma0 N) 2 |\n    ∀ i : ℕ, ∃ q : ℚ, (qExpansion 1 f).coeff (i+1) = (q : ℂ)} = ⊤"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R2.H2.R2.H1.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic], Module.finrank ℚ K = 1 →\n    ∃ N : ℕ, ∃ _ : NeZero N, ∀ T : Finset ℕ,\n      (∀ i ∈ T, i < (CongruenceSubgroup.Gamma0 N : Subgroup (GL"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R2.H2.R1.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [DecidableEq K]\n    (E : WeierstrassCurve.Affine K) [E.IsElliptic],\n    let W := fun t : ℝ ↦ ∫ u : Fin (Module.finrank ℚ K - 1) → ℝ,\n      Real.«exp» (-(t * Real.«exp» (-(∑ i, u i)) + ∑ i, Real.«exp» ("
+    }
+  ],
+  "enriched_utc": "2026-12-03T14:14:52Z"
+}

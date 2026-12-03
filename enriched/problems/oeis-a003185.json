@@ -1,0 +1,99 @@
+{
+  "id": "oeis-a003185",
+  "title": "A003185: a(n) = (4*n+1)*(4*n+5).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 16,
+  "points": 14,
+  "ref": "https://oeis.org/A003185",
+  "module": "OMAStatements.S_oeis_a003185",
+  "file": "statements/oeis-a003185.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a003185.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From R. J. Mathar, Apr 04 2008: O.g.f.: (-5-30*x+3*x^2)/(-1+x)^3. a(3*n) = A001513(2*n). Conjecture: a(n+1)-a(n) = A063164(n+2).",
+  "lean": "theorem main : ∀ n : ℕ, a (n + 1) - a n =\n    (Module.finrank ℂ (CuspForm (Gamma0 96) (2 * ((n : ℤ) + 2))) : ℤ)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a003185.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ v : List (ℕ × ℤ),\n  let w := fun (t : ℕ → ℕ) => (v.map (fun (d,r) => (t d : ℤ) * r)).sum\n  let F : ℍ → ℂ := fun z => (v.map (fun (d,r) => ModularForm.eta (d * (z:ℂ)) ^ r)).prod\n  (∀ e ∈ v, e.1 ∣ 96) → w (fun _ => 1) = 12 →\n  w id % 24 = 0"
+    },
+    {
+      "id": "oeis-a003185.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ v : List (ℕ × ℤ),\n  let w := fun (t : ℕ → ℕ) => (v.map (fun (d,r) => (t d : ℤ) * r)).sum\n  let F : ℍ → ℂ := fun z => (v.map (fun (d,r) => ModularForm.eta (d * (z:ℂ)) ^ r)).prod\n  (∀ e ∈ v, e.1 ∣ 96) → w (fun _ => 1) = 12 →\n  (∀ c : Fin 97"
+    },
+    {
+      "id": "oeis-a003185.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "Module.finrank ℂ (CuspForm (Gamma0 96) 4) = 40\n\n-- At weight six the level-96 cusp eta products already give a coefficient matrix of rank 32\n-- modulo 101 when truncated to exponents 1 through 32."
+    },
+    {
+      "id": "oeis-a003185.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "Function.Surjective (fun (f : CuspForm (Gamma0 96) 6) (i : Fin 32) =>\n    (qExpansion 1 f).coeff (i.val + 1))\n\n-- The oldform 2 E₂(96z) - E₂(48z) has constant term one and its\n-- first possible nonconstant term has exponent 48."
+    },
+    {
+      "id": "oeis-a003185.R2.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∃ E : ModularForm (Gamma0 96) 2, 33 ≤ (1 - qExpansion 1 E).order\n\n-- The eta quotient with exponents 2, -4, -6, 12 at divisors 16, 32, 48, 96\n-- has weight two and divisor 32 times the cusp at infinity. Division therefore\n-- preserves cuspi"
+    },
+    {
+      "id": "oeis-a003185.R2.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∃ D : ModularForm (Gamma0 96) 2, (∀ z, D z ≠ 0) ∧\n    ∀ (k : ℤ) (f : CuspForm (Gamma0 96) (k + 2)),\n      (∀ i : Fin 32, (qExpansion 1 f).coeff (i.val + 1) = 0) ↔\n        ∃ g : CuspForm (Gamma0 96) k, g.mulModularForm D = f"
+    },
+    {
+      "id": "oeis-a003185.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ N : ℕ, 0 < N →\n    (∀ A : SL(2, ℤ), A ∈ Gamma0 N → ∀ z : UpperHalfPlane,\n      mapGL ℝ A • z = z → mapGL ℝ A ∈ Subgroup.center (GL (Fin 2) ℝ)) →\n    ∀ w : ℕ, 4 ≤ w → Even w →\n      12 * Module.finrank ℂ (CuspForm (Gamma0 N) (w : ℤ)) +\n   "
+    },
+    {
+      "id": "oeis-a003185.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "(Gamma0 96).index = 192"
+    },
+    {
+      "id": "oeis-a003185.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "Nat.card (CuspOrbits (Gamma0 96 : Subgroup (GL (Fin 2) ℝ))) = 16"
+    }
+  ],
+  "enriched_utc": "2026-12-03T14:14:55Z"
+}

@@ -1,0 +1,135 @@
+{
+  "id": "Erdos5.erdos_5.variants.goldston_pintz_yildirim",
+  "title": "Erdős Problem 5 — goldston pintz yildirim",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 31,
+  "fame": 55,
+  "points": 15,
+  "ref": "https://www.erdosproblems.com/5",
+  "module": "FormalConjectures.ErdosProblems.«5»",
+  "file": "FormalConjectures/ErdosProblems/5.lean",
+  "line": 111,
+  "proofFile": "proofs/Erdos5.erdos_5.variants.goldston_pintz_yildirim.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$0\\in S$ by the work of Goldston, Pintz, and Yildirim [GPY09] on small prime gaps.",
+  "lean": "theorem erdos_5.variants.goldston_pintz_yildirim : (0 : ℝ) ∈ limitPointSet",
+  "solution": {
+    "problem_id": "Erdos5.erdos_5.variants.goldston_pintz_yildirim",
+    "handle": "mucoucah",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/44487#closed",
+    "points": 1,
+    "contributors": [
+      "bluesky314"
+    ],
+    "created_at": "2026-11-30T01:54:18.115447+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "(Tendsto (fun N : ℕ => (Chebyshev.theta (2 * (N : ℝ)) - Chebyshev.theta (N : ℝ)) / (N : ℝ))\n    atTop (𝓝 1)) ∧\n  ∀ θ : ℝ, θ < 1 / 2 → ∀ A : ℝ, 0 < A → ∃ B > (0 : ℝ), ∀ N : ℕ, 2 < N →\n    ∃ E : ℕ → ℝ, (∀ q ∈ Icc 1 ⌊(N : ℝ) ^ θ⌋₊, 0 ≤ E q ∧\n "
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (η r : ℝ), 0 < η → η ≤ 1 → 0 < r → r < 1 / 4 →\n  ∀ k l : ℕ, 0 < k → 0 < l →\n  let h (N : ℕ) : ℕ := ⌊η * log (N : ℝ)⌋₊\n  let R (N : ℕ) : ℝ := (N : ℝ) ^ r\n  let T (N : ℕ) := (Icc 1 (h N)).powersetCard k\n  let M (N : ℕ) (S : Finset ℕ) (a : ℕ"
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "(Tendsto (fun N : ℕ => (Chebyshev.theta (2 * (N : ℝ)) - Chebyshev.theta (N : ℝ)) / (N : ℝ))\n    atTop (𝓝 1)) ∧\n  ∀ θ : ℝ, θ < 1 / 2 → ∀ A : ℝ, 0 < A → ∃ B > (0 : ℝ), ∀ N : ℕ, 2 < N →\n    ∃ E : ℕ → ℝ, (∀ q ∈ Icc 1 ⌊(N : ℝ) ^ θ⌋₊, 0 ≤ E q ∧\n "
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (η r : ℝ), 0 < η → η ≤ 1 → 0 < r → r < 1 / 4 →\n  ∀ k l : ℕ, 0 < k → 0 < l →\n  let h (N : ℕ) : ℕ := ⌊η * log (N : ℝ)⌋₊\n  let R (N : ℕ) : ℝ := (N : ℝ) ^ r\n  let T (N : ℕ) := (Icc 1 (h N)).powersetCard k\n  let M (N : ℕ) (S : Finset ℕ) (a : ℕ"
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.goldston_pintz_yildirim.R2.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "let P (x d : ℕ) := (∑ χ ∈ ((Finset.univ.filter\n    (fun χ : DirichletCharacter ℂ d => χ.IsPrimitive)).erase 1),\n      (Finset.range (x + 1)).sup' (by simp) (fun y => ‖∑ n ∈ Icc 1 y,\n        (Λ n : ℂ) * χ (n : ZMod d)‖)) / (d.totient : ℝ)\n  "
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.goldston_pintz_yildirim.R2.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ A B : ℝ, 0 < A → 0 < B → ∃ C > (0 : ℝ), ∀ᶠ x : ℕ in atTop,\n    ∀ d : ℕ, 1 ≤ d → (d : ℝ) ≤ (Real.log x) ^ B →\n    ∀ χ : DirichletCharacter ℂ d, χ.IsPrimitive → χ ≠ 1 → ∀ y ≤ x,\n      ‖∑ n ∈ Icc 1 y, (Λ n : ℂ) * χ (n : ZMod d)‖ ≤ C * x / (R"
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.goldston_pintz_yildirim.R2.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "let P (x d : ℕ) := (∑ χ ∈ ((Finset.univ.filter\n    (fun χ : DirichletCharacter ℂ d => χ.IsPrimitive)).erase 1),\n      (Finset.range (x + 1)).sup' (by simp) (fun y => ‖∑ n ∈ Icc 1 y,\n        (Λ n : ℂ) * χ (n : ZMod d)‖)) / (d.totient : ℝ)\n  "
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.goldston_pintz_yildirim.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∃ θ : ℝ, 0 < θ ∧ ∀ C : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → ∀ a : ℕ → ℕ, (∀ q, Nat.Coprime (a q) q) →\n    ∑ q ∈ Finset.Icc 1 ⌊x ^ θ⌋₊,\n      |(∑ p ∈ (Finset.Iic ⌊x⌋₊).filter (fun p => p.Prime ∧ p % q = a q % q), Real.log p)\n        - Chebyshev.th"
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.goldston_pintz_yildirim.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ θ : ℝ, 0 < θ → (∀ C : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → ∀ a : ℕ → ℕ, (∀ q, Nat.Coprime (a q) q) →\n    ∑ q ∈ Finset.Icc 1 ⌊x ^ θ⌋₊,\n      |(∑ p ∈ (Finset.Iic ⌊x⌋₊).filter (fun p => p.Prime ∧ p % q = a q % q), Real.log p)\n        - Chebyshev.t"
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (η r : ℝ), 0 < η → η ≤ 1 → 0 < r → r < 1 / 4 →\n  ∀ k l : ℕ, 0 < k → 0 < l →\n  let h (N : ℕ) : ℕ := ⌊η * log (N : ℝ)⌋₊\n  let R (N : ℕ) : ℝ := (N : ℝ) ^ r\n  let T (N : ℕ) := (Icc 1 (h N)).powersetCard k\n  let w (N n : ℕ) (S : Finset ℕ) : ℝ "
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (η r : ℝ), 0 < η → η ≤ 1 → 0 < r → r < 1 / 4 →\n  ∀ k l : ℕ, 0 < k → 0 < l →\n  let h (N : ℕ) : ℕ := ⌊η * log (N : ℝ)⌋₊\n  let R (N : ℕ) : ℝ := (N : ℝ) ^ r\n  let T (N : ℕ) := (Icc 1 (h N)).powersetCard k\n  let w (N n : ℕ) (S : Finset ℕ) : ℝ "
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (η r : ℝ), 0 < η → η ≤ 1 → 0 < r → r < 1 / 4 →\n  ∀ k l : ℕ, 0 < k → 0 < l →\n  let h (N : ℕ) : ℕ := ⌊η * log (N : ℝ)⌋₊\n  let R (N : ℕ) : ℝ := (N : ℝ) ^ r\n  let T (N : ℕ) := (Icc 1 (h N)).powersetCard k\n  let w (N n : ℕ) (S : Finset ℕ) : ℝ "
+    }
+  ],
+  "enriched_utc": "2026-12-03T14:14:54Z"
+}
