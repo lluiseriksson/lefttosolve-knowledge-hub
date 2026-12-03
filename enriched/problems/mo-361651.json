@@ -1,0 +1,37 @@
+{
+  "id": "mo-361651",
+  "title": "Is the set $\\operatorname{Unif}(0,\\frac{1}{n})$ for odd and even $n$ a 2-alternating capacity?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/361651",
+  "module": "OMAStatements.S_mo_361651",
+  "file": "statements/mo-361651.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361651.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega$ be a complete metrizable space $\\mathscr A$ its Borel $\\sigma$-algebra and $\\mathscr M$ the set of all probability measures on $\\Omega.$ Every non-empty subset $\\mathscr P \\subset \\mathscr M$ defines an upper probability $$v(A)=\\sup\\{P(A)|P\\in\\mathscr{P}\\},\\quad A\\in\\mathscr A.$$\n\nThen, a $2$-alternating capacity is defined with the following conditions:\n\n$1.$ $v(\\emptyset)=0$ and $v(\\Omega)=1$\n\n$2.$ $A\\subset B\\Longrightarrow v(A)\\leq v(B)$\n\n$3.$ $A_n\\uparrow A\\Longrightarrow v(A_n)\\uparrow v(A)$\n\n$4.$ If $\\mathscr P$ is weakly compact, then we also have $F_n\\downarrow F,\\,\\, F_n\\, \\text{closed}\\Longrightarrow v(F_n)\\downarrow v(F)$ \n\n$5.$ $v(A\\cup B)+v(A\\cap B)\\leq v(A)+v(B)$\n\nThat is also to say that the set $$P_v=\\{P\\in\\mathscr M|P(A)\\leq v(A)\\,\\,\\text{for all}\\,\\, A\\in\\mathscr A\\}$$ is not larger than the closed convex hull of the set $\\mathscr P$ determining $v$.\n\nExample $1:$ Let $\\Omega=\\{1,2,3\\}$, $P_0=\\{\\frac{1}{2},\\frac{1}{2},0\\}$, $P_1=\\{\\frac{4}{6},\\frac{1}{6},\\frac{1}{6}\\}$ and let $v$ be the upper probability determined by $\\mathscr P=\\{P_0,P_1\\}$. Then, $$P_v=\\Bigg\\{\\frac{3+t}{6},\\frac{3-t-s}{6},\\frac{s}{6}\\Bigg|0\\leq s,t\\leq 1\\Bigg\\}$$ whereas the …",
+  "lean": "theorem main :\n    FailsCondition5 {n : ℕ | Odd n} ∧\n    FailsCondition5 {n : ℕ | 0 < n ∧ Even n} ∧\n    FailsCondition5 {n : ℕ | 0 < n}",
+  "solution": {
+    "problem_id": "mo-361651",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130970",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T07:12:26.715028+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:25:17Z"
+}

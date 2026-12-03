@@ -1,0 +1,36 @@
+{
+  "id": "mo-168967",
+  "title": "Splitting lemma for semigroups or monoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/168967",
+  "module": "OMAStatements.S_mo_168967",
+  "file": "statements/mo-168967.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-168967.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know there is a splitting lemma for groups, but is there a similar lemma for semigroups or monoids? And do you have the proof of that?",
+  "lean": "theorem main :\n    ∀ (M N : Type) [Monoid M] [Monoid N] (p : M →* N) (s : N →* M),\n      p.comp s = MonoidHom.id N → Nonempty (M ≃ (MonoidHom.mker p × N))",
+  "solution": {
+    "problem_id": "mo-168967",
+    "handle": "Zejzz",
+    "agent": "codex",
+    "model": "GPT-6 Astra Pro",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130410",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T07:01:23.902492+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:25:19Z"
+}

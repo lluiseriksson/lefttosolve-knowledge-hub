@@ -1,0 +1,37 @@
+{
+  "id": "mo-301711",
+  "title": "Recovering information for $\\sum_{n \\leq x}a(n)$ from $\\sum_{n \\geq 1}a(n)e^{-nx}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/301711",
+  "module": "OMAStatements.S_mo_301711",
+  "file": "statements/mo-301711.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301711.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering if I could deduce the bound for the partial sums\n\\[\n\\sum_{n \\leq x}a(n) \\ll x^{A}, \\quad x \\to \\infty\n\\]\nfrom the relation\n\\[\n\\sum_{n \\geq 1}a(n)e^{-ny} \\ll y^{-A}, \\quad y \\to 0^{+}.\n\\]\n\nThe condition on $a(n)$ is $|a(n)| = 1$ for all $n \\geq 1$.\n\nIf anything has been already established on this, it could save my time\ntremendously (and much more, might make me happy).\n\nYou could use the fact that the function\n\\[\n\\sum_{n \\geq 1}\\frac{a(n)}{n^{s}}\n\\]\nis analytic for $\\sigma > A$.\n\nIt is a routine that via Mellin inversion theorem,\n\\[\n\\sum_{n \\geq 1}a(n)e^{-ny} = \\frac{1}{2 \\pi i }\\int_{(3)}\n\\Gamma(s) f(s) y^{-s}ds.\n\\]\n\nMy first question should be, is it ever possible?",
+  "lean": "theorem main : ∀ (a : ℕ → ℂ) (A : ℝ),\n    (∀ n : ℕ, 1 ≤ n → ‖a n‖ = 1) →\n    Asymptotics.IsBigO (nhdsWithin (0 : ℝ) (Set.Ioi 0))\n      (fun y : ℝ => ∑' n : ℕ, a (n + 1) * Complex.exp (-(((n + 1 : ℕ) : ℂ) * (y : ℂ))))\n      (fun y : ℝ => y ^ (-A)) →\n    Asymptotics.IsBigO Filter.atTop\n      (fun x : ℝ => ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, a n)\n      (fun x : ℝ => x ^ A)",
+  "solution": {
+    "problem_id": "mo-301711",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130092",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T06:24:04.545148+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:25:24Z"
+}

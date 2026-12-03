@@ -1,0 +1,37 @@
+{
+  "id": "mo-460281",
+  "title": "Convex combination of cyclically monotone sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/460281",
+  "module": "OMAStatements.S_mo_460281",
+  "file": "statements/mo-460281.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460281.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to show the following statement, but I am not sure how.\n\nProposition(?):\nLet $C \\in \\mathbb{R}^d$ be a compact convex set, and let $u, v : C \\to \\mathbb{R}$ be smooth convex functions.\nSuppose\n$$\n\\{\\nabla u (x) \\mid x \\in C\\}\n=\n\\{\\nabla v (x) \\mid x \\in C\\}\n=:\nD\n\\subset \\mathbb{R}^d\n,\n$$\nand $D$ is convex.\nThen, for $\\lambda \\in (0, 1),$\n$$\n\\{(1 - \\lambda) \\nabla u (x) + \\lambda \\nabla v (x) \\mid x \\in C\\}\n=\nD\n$$\nholds.\n\nI know:\n\n• Since $u, v$ are convex, each of $\\nabla u, \\nabla v$ is a homeomorphism between $C$ and $D.$\n\n• Since $(1 - \\lambda) u + \\lambda v$ is convex, its gradient is also a homeomorphism onto its image.\n\n• Since $D$ is convex, $\\{(1 - \\lambda) \\nabla u (x) + \\lambda \\nabla v (x) \\mid x \\in C\\} \\subset D$ is clear.\n\n• The claim for $d = 1$ is not hard to show because $\\nabla u, \\nabla v$ are increasing functions on a bounded closed interval $C$ in this case.\n\nIs this statement true in general? If so, how can I prove it? In particular, I am not sure how I should use the cyclical monotonicity. (Without it, the statement fails even when $d = 1.$)",
+  "lean": "theorem main : ∀ (d : ℕ) (C D : Set (Space d)) (u v : Space d → ℝ),\n    IsCompact C → Convex ℝ C → ContDiff ℝ ∞ u → ContDiff ℝ ∞ v →\n    ConvexOn ℝ C u → ConvexOn ℝ C v → grad u '' C = D → grad v '' C = D →\n    Convex ℝ D → ∀ weight ∈ Ioo (0:ℝ) 1,\n      (fun x => (1-weight) • grad u x + weight • grad v x) '' C = D",
+  "solution": {
+    "problem_id": "mo-460281",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130277",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T06:35:39.772098+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:25:22Z"
+}

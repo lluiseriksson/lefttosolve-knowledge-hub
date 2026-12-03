@@ -1,0 +1,37 @@
+{
+  "id": "mo-69419",
+  "title": "Spectrum of a symmetric Toeplitz operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/69419",
+  "module": "OMAStatements.S_mo_69419",
+  "file": "statements/mo-69419.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-69419.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a physics application, I would like to be able to compute the eigenvalues of the linear operator (acting on the Hilbert space $\\ell^2$) given by an infinite matrix of the form\n\n$$\\begin{bmatrix}\na_0 & a_1 & a_2 & a_3 & \\dots\\cr\na_1 & a_0 & a_1 & a_2 & \\dots\\cr\na_2 & a_1 & a_0 & a_1 & \\dots\\cr\na_3 & a_2 & a_1 & a_0 & \\dots\\cr\n\\vdots & \\vdots & \\vdots &\\vdots & \\ddots \\end{bmatrix}$$\n\n(where the $a_i \\in \\mathbb{R}$). Some Googling tells me these (or at least, the finite dimensional analogue) are known as symmetric Toeplitz matrices, but I'm having trouble finding answers to the following questions:\n\n• What conditions must there be on the $a_i$ for the above operator to be compact (so we can apply the spectral theorem). Is it enough for $\\sum_{i=0}^{\\infty} a_i^2$ to be finite? (This question might be easy, it's just been a long time since I've done any functional analysis).\n\n• In the case that the above operator is compact (and so the spectral theorem applies), is there any good way to approximate its eigenvalues/eigenvectors? In particular, do the eigenvalues and eigenvectors of the upper-leftmost $N$ by $N$ finite submatrix (which is also symmetric Toeplitz) \"approach\" the …",
+  "lean": "theorem main :\n    (∀ (a : ℕ → ℝ) (T : lp (fun _ : ℕ => ℝ) 2 →L[ℝ] lp (fun _ : ℕ => ℝ) 2),\n      (∀ i j : ℕ, T (lp.single 2 j 1) i = a (Int.natAbs ((i : ℤ) - (j : ℤ)))) →\n      (IsCompactOperator T ↔ ∀ k, a k = 0)) ∧\n    ¬ (∀ a : ℕ → ℝ, Summable (fun i => a i ^ 2) →\n      ∀ T : lp (fun _ : ℕ => ℝ) 2 →L[ℝ] lp (fun _ : ℕ => ℝ) 2,\n        (∀ i j : ℕ, T (lp.single 2 j 1) i = a (Int.natAbs ((i : ℤ) - (j : ℤ)))) →\n        IsCompactOperator T)",
+  "solution": {
+    "problem_id": "mo-69419",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130760",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T07:01:26.549965+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:25:18Z"
+}

@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T16:15:12Z` (Cycle #14).
+Updated `2026-12-03T16:25:31Z` (Cycle #15).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -37,6 +37,9 @@ Updated `2026-12-03T16:15:12Z` (Cycle #14).
 - **`Green3.green_3`** (2 open steps remaining; repos: det-matrix-product-verification-certificates, unitary-multiplicative-finite-free-info, envy-free-cake5-certificates, envy-free-five-agent-certificates, finite-free-heatflow-geometry, finite-free-otto-villani)
   - Open step: `Green3.green_3.R2.H1.R1.H3.R1.H2`
   - Open step: `Green3.green_3.R2.H1.R1.H3`
+- **`oeis-a271714`** (2 open steps remaining; repos: general)
+  - Open step: `oeis-a271714.R1.H1`
+  - Open step: `oeis-a271714.R1.H2`
 - **`oeis-a282984`** (2 open steps remaining; repos: hypercube-edge-c6-q4, ternary-cap-set-growth-certificates, vinogradov-two-source-extractors-certificates)
   - Open step: `oeis-a282984.R1.H1`
   - Open step: `oeis-a282984.R1.H2`
@@ -134,21 +137,14 @@ Updated `2026-12-03T16:15:12Z` (Cycle #14).
   - Open step: `Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2`
   - Open step: `Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1`
   - Open step: `Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2`
-- **`Erdos1.erdos_1.variants.least_N_9`** (38 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap, erdos-86-hypercube-c4)
-  - Open step: `Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H1`
-  - Open step: `Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H2`
-  - Open step: `Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H3`
-  - Open step: `Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H1.R1.H4`
-  - Open step: `Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H4.R1.H1`
-  - Open step: `Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H4.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `95` steps solved in last 24h (`3440` total solved steps)
-- **`Erdos101.erdos_101`**: `10` steps solved in last 24h (`1099` total solved steps)
+- **`Erdos1052.erdos_1052`**: `96` steps solved in last 24h (`3441` total solved steps)
+- **`Erdos101.erdos_101`**: `11` steps solved in last 24h (`1100` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `10` steps solved in last 24h (`938` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
-- **`Erdos1.erdos_1.variants.least_N_9`**: `6` steps solved in last 24h (`321` total solved steps)
+- **`Erdos1.erdos_1.variants.least_N_9`**: `7` steps solved in last 24h (`322` total solved steps)
 - **`Erdos396.erdos_396`**: `5` steps solved in last 24h (`903` total solved steps)
 - **`RiemannHypothesis.lagarias_criterion`**: `5` steps solved in last 24h (`11` total solved steps)
 - **`Green14.W_3_13`**: `3` steps solved in last 24h (`47` total solved steps)
@@ -156,11 +152,11 @@ Updated `2026-12-03T16:15:12Z` (Cycle #14).
 - **`Erdos89.erdos_89.variants.n_dvd_log_n`**: `3` steps solved in last 24h (`4` total solved steps)
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a003185`**: `2` steps solved in last 24h (`5` total solved steps)
-- **`Erdos1160.erdos_1160.variants.sum`**: `2` steps solved in last 24h (`212` total solved steps)
 - **`Erdos940.erdos_940.variants.three_powerful`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`mo-191889`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`oeis-a354409`**: `2` steps solved in last 24h (`2` total solved steps)
-- **`LatinSquare.growthRateZn`**: `2` steps solved in last 24h (`4` total solved steps)
+- **`oeis-a271714`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`oeis-a271644`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`opg-unfriendly-partitions`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `1` steps solved in last 24h (`30` total solved steps)
 - **`OeisA115257.conjecture`**: `1` steps solved in last 24h (`1` total solved steps)

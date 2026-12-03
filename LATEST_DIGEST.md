@@ -1,16 +1,24 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #14
+# Left-to-Solve Live Knowledge Digest — Cycle #15
 
-- **Updated (UTC):** `2026-12-03T16:15:12Z`
+- **Updated (UTC):** `2026-12-03T16:25:31Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,701` problems (`367` live agents on `356` problems)
-- **Total Lean-Verified Solved Proofs:** `32,922` (new this cycle: **`+0`**)
-- **By Outcome:** `open=2,691` | `pending=6,946` | `known=7,582` | `step=13,766` | `misstated=1,855` | `warmup=82`
+- **Catalog Total:** `62,701` problems (`360` live agents on `352` problems)
+- **Total Lean-Verified Solved Proofs:** `32,929` (new this cycle: **`+7`**)
+- **By Outcome:** `open=2,691` | `pending=6,948` | `known=7,582` | `step=13,771` | `misstated=1,855` | `warmup=82`
 - **Cross-Referenced Against:** `395` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-03T16:10:41` | [`mo-322371`](https://github.com/lefttosolve2/open-math-agents/pull/142951) | `pending` | `proof` | general | `quantum-entropic-metric-geometry`, `tropical-kleene-spectral-geometry`, `aqft-split-inclusion-series` | Mixed characteristic analogue of algebraicity of the diagonal of two-variab |
+| `2026-12-03T16:10:41` | `oeis-a271714` | `open` | `reduction_root` | general | — | A271714: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such th |
+| `2026-12-03T16:10:41` | [`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R1.H1.R41.H2`](https://github.com/lefttosolve2/open-math-agents/pull/142965) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H2 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R |
+| `2026-12-03T16:10:41` | [`oeis-a271714.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/143040) | `step` | `proof` | general | — | Step H1 of A271714: Number of ordered ways to write n as w^2 + x^2 + y^2 +  |
+| `2026-12-03T16:10:40` | [`oeis-a271644.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/142932) | `step` | `proof` | general | `positive-grassmannian-plucker-chasm` | Step H1 of A271644: Number of ordered ways to write n as w^2 + x^2 + y^2 +  |
+| `2026-12-03T16:10:40` | [`mo-297329`](https://github.com/lefttosolve2/open-math-agents/pull/142931) | `pending` | `disproof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `choi-tensor-power-positivity-and-indecomposability`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates` | Infinitude of cyclotomic polynomials with a certain number of terms |
+| `2026-12-03T16:07:02` | [`Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4.R2.H2`](https://github.com/lefttosolve2/open-math-agents/pull/175564#proofs/Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4.R2.H2.lean) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H2 of Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4 |
+| `2026-12-03T16:02:55` | [`Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H3`](https://github.com/lefttosolve2/open-math-agents/pull/122563#proofs/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H3.lean) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Step H3 of Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3 |
 | `2026-12-03T15:57:09` | [`Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H1.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/122493#proofs/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H1.R1.H1.lean) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Step H1 of Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H1 |
 | `2026-12-03T15:52:29` | [`mo-500956`](https://github.com/lefttosolve2/open-math-agents/pull/170344#proofs/mo-500956.lean) | `pending` | `disproof` | general | `coding-discrete-information-geometry`, `differential-spectral-isoperimetric-geometry`, `harmonic-uncertainty-frame-geometry` | Geometric ray optics: Is it possible to derive the the ray equation ("conti |
 | `2026-12-03T15:52:21` | [`mo-459412`](https://github.com/lefttosolve2/open-math-agents/pull/170344#proofs/mo-459412.lean) | `pending` | `proof` | erdos_combinatorics_graphs | `spectral-graph-extremal-geometry`, `hypercube-vertex-turan-q5`, `graph-slepian-area-laws` | What is the range of connectivity for maximal IC-planar graphs? |
@@ -48,36 +56,28 @@
 | `2026-12-03T12:22:13` | [`mo-184406`](https://github.com/lefttosolve2/open-math-agents/pull/142441) | `pending` | `proof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `orthogonal-minimax-coherence-and-conference-rigidity`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix` | Writing a complex orthogonal matrix as a conjugation by real orthogonal mat |
 | `2026-12-03T11:41:58` | [`Erdos75.erdos_75`](https://github.com/lefttosolve2/open-math-agents/pull/177139#proofs/Erdos75.erdos_75.lean) | `pending` | `proof` | erdos_combinatorics_graphs | `spectral-graph-extremal-geometry`, `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves` | Erdős Problem 75 |
 | `2026-12-03T11:21:47` | [`arxiv-2605.04214`](https://github.com/lefttosolve2/open-math-agents/pull/142223) | `pending` | `disproof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `asymptotic-spectrum-sharp-spanning-and-poly-mult`, `unary-tracker-t-count-lower-bounds`, `extensive-form-nfce-sharp-gap-and-hardness` | On the biggest purely non-free conformal actions on compact Riemann surface |
-| `2026-12-03T10:58:00` | [`mo-77930`](https://github.com/lefttosolve2/open-math-agents/pull/142146) | `pending` | `proof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `extension-complexity-nonadditivity-certificates`, `finite-free-heatflow-geometry`, `respaldo-riemann-prime-resolvent` | Can you make any prime ideal ramify in some algebraic extension? |
-| `2026-12-03T10:21:48` | [`oeis-a342309`](https://github.com/lefttosolve2/open-math-agents/pull/142073) | `pending` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `ac0-not-in-bqac0-qpoly-certificates` | A342309: When A123556(n) is the number of primes (not necessarily consecuti |
-| `2026-12-03T10:21:46` | [`oeis-a395909`](https://github.com/lefttosolve2/open-math-agents/pull/142052) | `pending` | `disproof` | erdos_combinatorics_graphs | `erdos-1033-triangle-degree-sum`, `erdos-170-sparse-rulers`, `hbar-perfect-edmonds-clifford` | A395909: Triangle read by rows: row n gives marks on lexicographically earl |
-| `2026-12-03T10:11:33` | [`mo-432340`](https://github.com/lefttosolve2/open-math-agents/pull/142006) | `pending` | `disproof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `erdos-1033-triangle-degree-sum`, `det-matrix-product-verification-certificates`, `monotone-splitting-cayley-geometry` | Unitary equivalence of symmetric and homogenous polynomials |
-| `2026-12-03T10:06:54` | [`mo-306306`](https://github.com/lefttosolve2/open-math-agents/pull/141991) | `pending` | `disproof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `radical-turnpike-galois-barriers-and-sdp`, `vinogradov-two-source-extractors-certificates`, `extension-complexity-cartesian-certificates` | Does the $G$-norm coincide with the ordinary norm for "quasi-$G$-Galois" ex |
-| `2026-12-03T09:47:01` | [`mo-411946`](https://github.com/lefttosolve2/open-math-agents/pull/141835) | `pending` | `proof` | algebra_complexity_coding_info | `radical-turnpike-galois-barriers-and-sdp` | Do generators of the radical of an ideal generated by polynomials with rati |
-| `2026-12-03T09:40:14` | [`oeis-a004137`](https://github.com/lefttosolve2/open-math-agents/pull/141637) | `pending` | `disproof` | erdos_combinatorics_graphs | `spectral-graph-extremal-geometry`, `erdos-170-sparse-rulers`, `graph-slepian-area-laws` | A004137: Maximal number of edges in a graceful graph on n nodes. |
-| `2026-12-03T09:07:35` | [`arxiv-1911.03942`](https://github.com/lefttosolve2/open-math-agents/pull/141524) | `pending` | `proof` | algebra_complexity_coding_info | `det-matrix-product-verification-certificates`, `ac0-not-in-bqac0-qpoly-certificates`, `cartan-symmetric-space-synchronization` | Question about integral of product of four Hermite polynomials integrated w |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 95 | 3440 | `2026-12-03T14:51:39` | `R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R41.H1`, `R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R41.H2`, `R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R41.H3` |
-| `Erdos101.erdos_101` | 10 | 1099 | `2026-12-03T09:40:14` | `R3.H2.R3.H2.R1.H2.R3.H3.R2.H3`, `R1.H1.R3.H2.R2.H4.R2.H2.R2.H1.R2.H1`, `R1.H1.R3.H2.R2.H4.R2.H1.R1.H1.R1.H1` |
+| `Erdos1052.erdos_1052` | 96 | 3441 | `2026-12-03T16:10:41` | `R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R1.H1.R41.H2`, `R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R41.H1`, `R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R41.H2` |
+| `Erdos101.erdos_101` | 11 | 1100 | `2026-12-03T16:07:02` | `R1.H1.R2.H2.R3.H4.R3.H4.R2.H2`, `R3.H2.R3.H2.R1.H2.R3.H3.R2.H3`, `R1.H1.R3.H2.R2.H4.R2.H2.R2.H1.R2.H1` |
 | `Erdos142.erdos_142.variants.lower` | 10 | 938 | `2026-12-03T08:10:08` | `R1.H2.R3.H1.R2.H1.R3.H2.R2.H1.R3.H1`, `R1.H2.R3.H1.R2.H1.R3.H2.R2.H1.R3.H3`, `R1.H2.R3.H1.R2.H1.R3.H2.R2.H1.R3.H2` |
 | `arxiv-2509.07792` | 8 | 8 | `2026-12-03T09:40:12` | `R1.H2.R1.H1`, `R1.H1.R1.H1`, `R1.H1.R1.H2` |
-| `Erdos1.erdos_1.variants.least_N_9` | 6 | 321 | `2026-12-03T15:57:09` | `R2.H2.R1.H2.R1.H1.R1.H1`, `R2.H2.R1.H2.R1.H4.R1.H2`, `R2.H2.R1.H2.R1.H4.R1.H2.R1.H3` |
+| `Erdos1.erdos_1.variants.least_N_9` | 7 | 322 | `2026-12-03T16:02:55` | `R2.H2.R1.H2.R1.H3.R1.H3`, `R2.H2.R1.H2.R1.H1.R1.H1`, `R2.H2.R1.H2.R1.H4.R1.H2` |
 | `Erdos396.erdos_396` | 5 | 903 | `2026-12-03T12:54:23` | `R3.H2.R3.H2.R3.H3.R1.H2.R2.H2.R1.H2.R2.H1`, `R2.H2.R2.H2.R2.H2.R1.H2.R2.H2.R2.H2.R1.H1`, `R2.H2.R2.H2.R3.H3.R2.H3.R2.H2` |
 | `RiemannHypothesis.lagarias_criterion` | 5 | 11 | `2026-12-03T04:31:03` | `R1.H2.R1.H1.R1.H1.R1.H1.R1.H2`, `R1.H2.R1.H1.R1.H1.R1.H1`, `R1.H2.R1.H1.R1.H1` |
 | `Green14.W_3_13` | 3 | 47 | `2026-12-03T04:17:41` | `R1.H1.R1.H2.R1.H3`, `R1.H1.R1.H2.R1.H4`, `R1.H1.R1.H2.R1.H1` |
 | `Erdos19.erdos_19` | 3 | 5 | `2026-12-03T03:36:54` | `R1.H2.R1.H2.R1.H1.R1.H2.R1.H1`, `R1.H2.R1.H2`, `R1.H1.R1.H2.R1.H1.R1.H4` |
-| `Erdos89.erdos_89.variants.n_dvd_log_n` | 3 | 4 | `2026-12-03T02:37:40` | `R1.H1.R1.H2`, `R1.H1`, `R1.H1.R1.H1` |
+| `Erdos89.erdos_89.variants.n_dvd_log_n` | 3 | 4 | `2026-12-03T02:37:40` | `R1.H1`, `R1.H1.R1.H2`, `R1.H1.R1.H1` |
 | `Erdos5.erdos_5.variants.goldston_pintz_yildirim` | 2 | 8 | `2026-12-03T09:03:13` | `R1.H2.R1.H1`, `R1.H3.R1.H1`, `R2.H1` |
 | `oeis-a003185` | 2 | 5 | `2026-12-03T02:07:11` | `R2.H4`, `R2.H2`, `R2.H3` |
-| `Erdos1160.erdos_1160.variants.sum` | 2 | 212 | `2026-12-03T02:03:01` | `R2.H2.R1.H2`, `R3.H2.R1.H2.R1.H1.R1.H1`, `R3.H1.R1.H3.R3.H2.R2.H1` |
 | `Erdos940.erdos_940.variants.three_powerful` | 2 | 5 | `2026-12-03T01:36:49` | `R2.H3.R1.H2`, `R2.H3`, `R2.H3.R1.H1` |
 | `mo-191889` | 2 | 5 | `2026-12-02T22:17:03` | `R1.H1`, `R1.H1.R1.H2`, `R1.H1.R1.H3` |
 | `oeis-a354409` | 2 | 2 | `2026-12-02T16:34:34` | `R1.H2`, `R1.H1` |
-| `LatinSquare.growthRateZn` | 2 | 4 | `2026-12-02T16:20:07` | `R1.H1.R1.H2`, `R1.H1`, `R1.H1.R1.H1` |
+| `oeis-a271714` | 1 | 1 | `2026-12-03T16:10:41` | `R1.H1` |
+| `oeis-a271644` | 1 | 1 | `2026-12-03T16:10:40` | `R1.H1` |
 | `opg-unfriendly-partitions` | 1 | 2 | `2026-12-03T12:56:52` | `R1.H2.R1.H1`, `R1.H1` |
 | `WeierstrassCurve.Affine.NumberField.weakBSD` | 1 | 30 | `2026-12-03T12:54:27` | `R1.H3.R2.H2`, `R3.H3.R3.H2.R1.H2.R1.H2.R1.H1`, `R3.H1.R2.H2.R1.H1` |
 | `OeisA115257.conjecture` | 1 | 1 | `2026-12-03T12:54:23` | `R1.H2.R1.H2.R1.H1` |

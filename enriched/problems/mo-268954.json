@@ -1,0 +1,36 @@
+{
+  "id": "mo-268954",
+  "title": "Integral estimate in the Levitan's paper \"On expansion in eigenfunctions of the Laplace operator\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/268954",
+  "module": "OMAStatements.S_mo_268954",
+  "file": "statements/mo-268954.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-268954.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $D \\subset R^m$ be a domain in a $m$-dimensional Euclidean space, $P \\in intD$, and $t > 0$ so small that the sphere of radius $t$ centered at the point $P$ sits in $intD$. Let $\\phi : D \\rightarrow R$ be a smooth function. Let $v(P,t) = \\frac{1}{(m-2)!}\\int_0^t(t^2-r^2)^{\\frac{m-3}{2}}rQ(P,r)dr$, where $Q(P,r) = \\frac{1}{\\omega_m}\\int...\\int\\phi(x_1 + \\beta_1r, ..., x_m + \\beta_mr)d\\omega_m$, integral being over the unit sphere in $R^m$ centered at the point $P \\in intD$, $x_1, ..., x_m$ coordinates of the point $P$, $\\omega_m = \\frac{2\\pi^\\frac{m}{2}}{\\Gamma(\\frac{m}{2})}$ the area of the unit sphere, $d\\omega_m$ the surface element of the unit sphere. Levitan B.M. in the paper [\"On expansion in eigenfunctions of the Laplace operator\", Mat. Sb. (N.S.), 35(77):2 (1954), 267–316] claims (see his formula (2.1.5)) that $v(P,t) = O(\\int_0^t(t^2-r^2)^{\\frac{m-3}{2}}rdr)$. Can somebody prove this claim or explain why it is true? Thank you in advance.",
+  "lean": "theorem main :\n    ∀ (m : ℕ), 2 ≤ m → ∀ D : Set (EuclideanSpace ℝ (Fin m)), IsOpen D → IsConnected D →\n      ∀ P ∈ D, ∀ φ : EuclideanSpace ℝ (Fin m) → ℝ, (∀ k : ℕ, ContDiffOn ℝ k φ D) →\n        (fun t : ℝ => v φ P t) =O[nhdsWithin 0 (Set.Ioi 0)]\n          (fun t : ℝ => ∫ r in (0 : ℝ)..t, (t ^ 2 - r ^ 2) ^ (((m : ℝ) - 3) / 2) * r)",
+  "solution": {
+    "problem_id": "mo-268954",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131093",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T07:22:02.164219+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:25:17Z"
+}

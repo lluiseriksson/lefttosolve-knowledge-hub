@@ -1,0 +1,43 @@
+{
+  "id": "oeis-a271714",
+  "title": "A271714: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such that (10*w+5*x)^2 + (12*y+36*z)^2 is a square, where w is a positi",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A271714",
+  "module": "OMAStatements.S_oeis_a271714",
+  "file": "statements/oeis-a271714.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a271714.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: (i) a(n) > 0 for all n > 0, and a(n) = 1 only for n = 7, 9, 19, 49, 133, 589, 2^k, 2^k*3, 4^k*q (k = 0,1,2,... and q = 14, 67, 71, 199).",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ w x y z : ℕ, 0 < w ∧ n = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 ∧\n      IsSquare ((10 * w + 5 * x) ^ 2 + (12 * y + 36 * z) ^ 2)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a271714.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, n ≤ 300 →\n    (0 < n → ∃ w x y z : ℕ, 0 < w ∧ n = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 ∧\n    IsSquare ((10 * w + 5 * x) ^ 2 + (12 * y + 36 * z) ^ 2))"
+    },
+    {
+      "id": "oeis-a271714.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 300 < n →\n    (0 < n → ∃ w x y z : ℕ, 0 < w ∧ n = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 ∧\n    IsSquare ((10 * w + 5 * x) ^ 2 + (12 * y + 36 * z) ^ 2))"
+    }
+  ],
+  "enriched_utc": "2026-12-03T16:25:31Z"
+}
