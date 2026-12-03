@@ -1,9 +1,15 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-03T18:25:21Z` (Cycle #27). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-03T18:35:08Z` (Cycle #28). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (194 enriched items)
+## Domain: `algebra_complexity_coding_info` (203 enriched items)
 
+- **`mo-360654`** (`pending` / `proof`, 2026-12-03) — Elementary relationships between finite-dimensional subspaces and finite-codimensional subspaces
+  - Repos: `functional-numradius-mercer-banach-lp`, `quantum-hedetniemi-operator-calculus`, `ym-d4-strip-banach-1e5-hk014485-symchair-2loop`, `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ` | Detail: `enriched/problems/mo-360654.json`
+  - Lean: `theorem main :     ∀ (𝕜 : Type) [RCLike 𝕜] (X : Type) [NormedAddCommGroup X] [NormedSpace 𝕜 X]       [CompleteSpace X], ¬ FiniteDimensional 𝕜 X →       ∀ (U : Submodule 𝕜 X), Finit`
+- **`mo-206296`** (`pending` / `proof`, 2026-12-03) — Regularity in PDE theory
+  - Repos: `ternary-cap-set-growth-certificates`, `harmonic-uncertainty-frame-geometry`, `coding-discrete-information-geometry`, `pde-semigroup-robin-blowup-timestepping` | Detail: `enriched/problems/mo-206296.json`
+  - Lean: `theorem main :     ¬ (∀ (n : ℕ) (U : Set (Fin n → ℝ)) (u L : (Fin n → ℝ) → ℝ),       IsPreconnected U → IsOpen U → Bornology.IsBounded U →       ContinuousOn u (closure U) → ContDi`
 - **`mo-299629`** (`pending` / `proof`, 2026-12-03) — Pure complex isomorphic to complex of free modules in derived category
   - Repos: `unitary-multiplicative-finite-free-info`, `ac0-not-in-bqac0-qpoly-certificates`, `envy-free-cake5-certificates`, `envy-free-five-agent-certificates` | Detail: `enriched/problems/mo-299629.json`
   - Lean: `theorem main : ¬ ∀ (R : Type) [Ring R],     letI := HasDerivedCategory.standard (ModuleCat.{0} R);     ∀ (M : ModuleCat.{0} R) (F : CochainComplex (ModuleCat.{0} R) ℤ),       (∀ n `
@@ -58,15 +64,11 @@ Updated `2026-12-03T18:25:21Z` (Cycle #27). Each entry includes the Lean 4 theor
 - **`mo-179206`** (`known` / `proof`, 2026-12-03) — reduction to np hard ordering problem
   - Repos: none | Detail: `enriched/problems/mo-179206.json`
   - Lean: `theorem main :     ∀ (N M : ℕ) (v : Fin N → Fin M → ℝ),       (∀ i j, 0 ≤ v i j) →       ∃ X : Finset (Fin N × Fin M), IsMaxMatching v X ∧         (∀ (σ : Equiv.Perm (Fin M)) (winn`
-- **`mo-178397`** (`pending` / `proof`, 2026-12-03) — connections and curvature
-  - Repos: `quantum-entropic-metric-geometry`, `differential-spectral-isoperimetric-geometry`, `curve-isoperimetric-csf-geometry`, `choi-tensor-power-positivity-and-indecomposability` | Detail: `enriched/problems/mo-178397.json`
-  - Lean: `theorem main :     (∃ conn₁ conn₂ : AffineConnection,       IsMetricCompatible conn₁ ∧ IsTorsionFree conn₁ ∧       IsMetricCompatible conn₂ ∧ conn₁ ≠ conn₂ ∧ SameCurvature conn₁ co`
-- **`mo-163438`** (`pending` / `proof`, 2026-12-03) — $f, \hat{f} \in L^{p}\cap L^{\infty} \implies f\in B(\mathbb R)$ (algebra of Fourier- Stieltjes transforms )?
-  - Repos: `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `boolean-fourier-arrow-geometry`, `fourier-sqrtlog-certificates` | Detail: `enriched/problems/mo-163438.json`
-  - Lean: `theorem main :     ∀ p : ℝ≥0∞, 1 < p →       ∃ f : ℝ → ℂ,         MemLp f p volume ∧         MemLp f ⊤ volume ∧         MemLp (𝓕 f) p volume ∧         MemLp (𝓕 f) ⊤ volume ∧       `
 
-## Domain: `analytic_number_theory_arithmetic` (128 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (131 enriched items)
 
+- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H3.R2.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H3
+  - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H3.R2.H1.json`
 - **`arxiv-2207.01448`** (`pending` / `proof`, 2026-12-03) — The Binary Enots Wolley Sequence
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `cogentic-l13-factorization-certificates`, `positive-curvature-clique-exclusion-certificates` | Detail: `enriched/problems/arxiv-2207.01448.json`
   - Lean: `theorem main : ∀ (a : ℕ → ℕ), IsBinaryEnotsWolley a →     ∀ (k : ℕ), 0 < k → ∀ S : Finset ℕ, k ≤ S.card →       (∀ i ∈ S, Candidate a i k) → ∃ i, a i = k`
@@ -118,12 +120,11 @@ Updated `2026-12-03T18:25:21Z` (Cycle #27). Each entry includes the Lean 4 theor
   - Lean: `theorem main :     ¬ (∀ (n : ℕ), 0 < n →       ∀ (F : Type) [Field F] [Fintype F] [Algebra (ZMod 2) F],         Module.finrank (ZMod 2) F = n →         ∀ w : F → ℤ,           (∃ (m`
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R41.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R41.H1.json`
-- **`oeis-a214797`** (`pending` / `proof`, 2026-12-03) — A214797: Numbers n such that n+10=A214795(n).
-  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a214797.json`
-  - Lean: `theorem main : ∀ n : ℕ, IsLeast (S n) (n + 10) → n.Prime`
 
-## Domain: `erdos_combinatorics_graphs` (95 enriched items)
+## Domain: `erdos_combinatorics_graphs` (99 enriched items)
 
+- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H3.R2.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H3
+  - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H3.R2.H1.json`
 - **`mo-366734`** (`pending` / `proof`, 2026-12-03) — On a generalization of the Borsuk-Ulam theorem / Tucker's lemma for a map from simplex to its boundary
   - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `extension-complexity-nonadditivity-certificates`, `local-certification-phase-boundary`, `mito-polariton-resource-boundary-certificates` | Detail: `enriched/problems/mo-366734.json`
   - Lean: `theorem main :     ∀ n : ℕ, ¬ ∃ f : C(stdSimplex ℝ (Fin (n + 1)), stdSimplex ℝ (Fin (n + 1))),       (∀ x, f x ∈ boundary n) ∧       (∀ (s : Finset (Fin (n + 1))) (x : stdSimplex ℝ`
@@ -170,15 +171,15 @@ Updated `2026-12-03T18:25:21Z` (Cycle #27). Each entry includes the Lean 4 theor
 - **`mo-24066`** (`pending` / `disproof`, 2026-12-03) — monomorphisms and epimorphisms of local rings
   - Repos: `spectral-graph-extremal-geometry`, `vinogradov-two-source-extractors-certificates`, `extremal-spectral-graph-envelopes`, `local-certification-phase-boundary` | Detail: `enriched/problems/mo-24066.json`
   - Lean: `theorem main :     ∀ (R S : CommRingCat.{0}), IsLocalRing R → IsLocalRing S →       ∀ i : R →+* S, IsLocalHom i →         (∀ (T : CommRingCat.{0}), IsLocalRing T →           ∀ a b `
-- **`arxiv-1801.10607`** (`pending` / `proof`, 2026-12-03) — Hypercube Packings and Coverings with Higher Dimensional Rooks
-  - Repos: `optimal-cnot-hardness-certificates`, `paper150-higher-dim-partitions`, `deterministic-dlp-optimal-collision-potentials-and-newton-filtering`, `hypercube-edge-c6-q4` | Detail: `enriched/problems/arxiv-1801.10607.json`
-  - Lean: `theorem main :     ∀ n k l : ℕ, 0 < n → 0 < l → l ≤ k + 1 →       ∃ m : ℕ, IsLeast {m | ∃ S directions, Covers (n := n) (k := k + 1) l S directions ∧         S.card = m} m ∧       `
 
-## Domain: `general` (35 enriched items)
+## Domain: `general` (37 enriched items)
 
-- **`oeis-a279056`** (`open` / `reduction_root`, 2026-12-03) — A279056: Number of ways to write n as w^2 + x^2 + y^2 + z^2 with w a positive integer and x,y,z nonnegative integers such that x^3 + 4*y*z*
-  - Repos: `nearly-optimal-integer-roots-certificates`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a279056.json`
-  - Lean: `theorem main :     ∀ n : ℕ, 0 < n → ∃ w x y z : ℕ, 0 < w ∧ n = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 ∧       IsSquare (x ^ 3 + 4 * y * z * (y - z) : ℤ)`
+- **`oeis-a273110`** (`open` / `reduction_root`, 2026-12-03) — A273110: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with (x+4*y+4*z)^2 + (9*x+3*y+3*z)^2 a square, where x,y,z,w are nonneg
+  - Repos: none | Detail: `enriched/problems/oeis-a273110.json`
+  - Lean: `theorem main :     ∀ n : ℕ, 0 < n → ∃ x y z w : ℕ, 0 < y ∧ z ≤ y ∧ z ≤ w ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧       IsSquare ((x + 4 * y + 4 * z) ^ 2 + (9 * x + 3 * y + 3 * z) ^ 2`
+  - **Open reduction steps remaining (4):** `oeis-a273110.R1.H2.R1.H1, oeis-a273110.R1.H2.R1.H2, oeis-a273110.R1.H1, oeis-a273110.R1.H2`
+- **`oeis-a273110.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of A273110: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with (x+4*y+4*z)^2 + (9*x+3*y+3*z)^2 a square, where x,y,z,w are nonneg
+  - Repos: none | Detail: `enriched/problems/oeis-a273110.R1.H1.json`
 - **`oeis-a279056.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of A279056: Number of ways to write n as w^2 + x^2 + y^2 + z^2 with w a positive integer and x,y,z nonnegative integers such that x^3 + 4*y*z*
   - Repos: `nearly-optimal-integer-roots-certificates`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a279056.R1.H1.json`
 - **`oeis-a328982`** (`pending` / `proof`, 2026-12-03) — A328982: Sorted list of the numbers of the form 5m+2 (m>=0) together with numbers of the form 5m-2+eps (m>=1), where eps = 1 if the binary 
@@ -229,11 +230,18 @@ Updated `2026-12-03T18:25:21Z` (Cycle #27). Each entry includes the Lean 4 theor
   - Lean: `theorem main : ∃ (a : ℕ → ℕ → Bool) (f : PowerSeries ℤ_[2]) (c : ℤ_[2]),     (∀ m, HasSum (fun n => if a n m then (2:ℤ_[2])^n else 0) (PowerSeries.coeff m f)) ∧     (1 - PowerSerie`
 - **`oeis-a271714.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of A271714: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such that (10*w+5*x)^2 + (12*y+36*z)^2 is a square, where w is a positi
   - Repos: none | Detail: `enriched/problems/oeis-a271714.R1.H1.json`
-- **`oeis-a271644.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of A271644: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such that w*x + 2*x*y + 2*y*z is a square, where w is a positive intege
-  - Repos: `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a271644.R1.H1.json`
 
-## Domain: `spectral_matrix_operator_pde` (122 enriched items)
+## Domain: `spectral_matrix_operator_pde` (130 enriched items)
 
+- **`mo-360654`** (`pending` / `proof`, 2026-12-03) — Elementary relationships between finite-dimensional subspaces and finite-codimensional subspaces
+  - Repos: `functional-numradius-mercer-banach-lp`, `quantum-hedetniemi-operator-calculus`, `ym-d4-strip-banach-1e5-hk014485-symchair-2loop`, `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ` | Detail: `enriched/problems/mo-360654.json`
+  - Lean: `theorem main :     ∀ (𝕜 : Type) [RCLike 𝕜] (X : Type) [NormedAddCommGroup X] [NormedSpace 𝕜 X]       [CompleteSpace X], ¬ FiniteDimensional 𝕜 X →       ∀ (U : Submodule 𝕜 X), Finit`
+- **`mo-208316`** (`pending` / `proof`, 2026-12-03) — When the Lie algebra of matrices with zero last rows is Frobenius?
+  - Repos: `lie-algebra-trainability-certificates`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `respaldo-lean-transfer-matrix` | Detail: `enriched/problems/mo-208316.json`
+  - Lean: `theorem main : ∀ (n k : ℕ), k ≤ n → ¬ k ∣ n →     let A := Matrix (Fin (n - k)) (Fin (n - k)) ℂ × Matrix (Fin (n - k)) (Fin k) ℂ     ∀ l : A →ₗ[ℂ] ℂ, ∃ a : A, a ≠ 0 ∧       ∀ b : A`
+- **`mo-207566`** (`pending` / `proof`, 2026-12-03) — Simultaneous approximation of arbitrary functions in Hölder space and in $L^2(\mu)$ by a smooth function and its derivative
+  - Repos: `harmonic-uncertainty-frame-geometry`, `constructive-approximation-extremals`, `quantum-hedetniemi-operator-calculus`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-207566.json`
+  - Lean: `theorem main :     ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ], μ (Set.Ico 0 1)ᶜ = 0 → μ ⟂ₘ volume →       ∀ (α β : ℝ), 0 < β → β < α → α ≤ 1 →       ∀ (f g : ℝ → ℝ), MemLp f 2 μ → `
 - **`mo-363116`** (`pending` / `proof`, 2026-12-03) — Subspaces of $L_p([0,1])$ whose unit ball is compact for the topology of convergence in measure
   - Repos: `convex-variational-ball-geometry`, `coding-discrete-information-geometry`, `quantum-hedetniemi-operator-calculus`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/mo-363116.json`
   - Lean: `theorem main : ∀ (p : ENNReal) [Fact (1 ≤ p)], 1 < p → p ≠ ⊤ →     ∃ V : Submodule ℝ (Lp ℝ p ((volume : Measure ℝ).restrict (Set.Icc (0 : ℝ) 1))),       IsClosed (V : Set (Lp ℝ p (`
@@ -285,18 +293,12 @@ Updated `2026-12-03T18:25:21Z` (Cycle #27). Each entry includes the Lean 4 theor
 - **`mo-497485`** (`pending` / `proof`, 2026-12-03) — Can one avoid using Brouwer's fixed point theorem in this approach to Hartman-Grobman theorem?
   - Repos: `dynamical-contraction-symplectic-geometry`, `harmonic-uncertainty-frame-geometry`, `coding-discrete-information-geometry`, `green52-cubelike-subspaces` | Detail: `enriched/problems/mo-497485.json`
   - Lean: `theorem main :     ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]       (A : X ≃L[ℝ] X) (Ps Pu : X →L[ℝ] X) (c : ℝ),       0 ≤ c → c < 1 →       (∀ x, Ps x`
-- **`mo-61342`** (`pending` / `disproof`, 2026-12-03) — Does Induction Work Well with Augmentation Ideals?
-  - Repos: `npt-bound-entanglement-sharp-dimension-family`, `cartan-symmetric-space-synchronization`, `choi-tensor-power-positivity-and-indecomposability` | Detail: `enriched/problems/mo-61342.json`
-  - Lean: `theorem main :     ∀ (n m k l : ℕ), 0 < n → 0 < m → 0 < k → 0 < l →       ∀ M ∈ (augIdeal (Equiv.Perm (Fin n))) ^ k,       ∀ N ∈ (augIdeal (Equiv.Perm (Fin m))) ^ l,         ∃ z : `
-- **`mo-185925`** (`pending` / `proof`, 2026-12-03) — An upper bound for a average of a function in $L_{p}([0,1))$
-  - Repos: `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `functional-operator-fredholm-geometry`, `harmonic-uncertainty-legendre-toeplitz` | Detail: `enriched/problems/mo-185925.json`
-  - Lean: `theorem main :     ¬ (∀ (p : ℝ) (f : ℝ → ℂ) (q : ℝ) (b : ℕ → ℕ → ℝ),       1 < p → Function.Periodic f 1 →       MemLp f (ENNReal.ofReal p) (volume.restrict (Set.Ico (0 : ℝ) 1)) → `
-- **`mo-177165`** (`pending` / `proof`, 2026-12-03) — Is a continuous map between smoothable manifolds of the same dimension always smoothable?
-  - Repos: `npt-bound-entanglement-sharp-dimension-family`, `differential-spectral-isoperimetric-geometry` | Detail: `enriched/problems/mo-177165.json`
-  - Lean: `theorem main :     ¬ (∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]         (M N : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M`
 
-## Domain: `yang_mills_lattice_qft` (15 enriched items)
+## Domain: `yang_mills_lattice_qft` (17 enriched items)
 
+- **`mo-208316`** (`pending` / `proof`, 2026-12-03) — When the Lie algebra of matrices with zero last rows is Frobenius?
+  - Repos: `lie-algebra-trainability-certificates`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `respaldo-lean-transfer-matrix` | Detail: `enriched/problems/mo-208316.json`
+  - Lean: `theorem main : ∀ (n k : ℕ), k ≤ n → ¬ k ∣ n →     let A := Matrix (Fin (n - k)) (Fin (n - k)) ℂ × Matrix (Fin (n - k)) (Fin k) ℂ     ∀ l : A →ₗ[ℂ] ℂ, ∃ a : A, a ≠ 0 ∧       ∀ b : A`
 - **`mo-366734`** (`pending` / `proof`, 2026-12-03) — On a generalization of the Borsuk-Ulam theorem / Tucker's lemma for a map from simplex to its boundary
   - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `extension-complexity-nonadditivity-certificates`, `local-certification-phase-boundary`, `mito-polariton-resource-boundary-certificates` | Detail: `enriched/problems/mo-366734.json`
   - Lean: `theorem main :     ∀ n : ℕ, ¬ ∃ f : C(stdSimplex ℝ (Fin (n + 1)), stdSimplex ℝ (Fin (n + 1))),       (∀ x, f x ∈ boundary n) ∧       (∀ (s : Finset (Fin (n + 1))) (x : stdSimplex ℝ`
@@ -312,6 +314,9 @@ Updated `2026-12-03T18:25:21Z` (Cycle #27). Each entry includes the Lean 4 theor
 - **`mo-158415`** (`pending` / `proof`, 2026-12-03) — On Eigenvalues of the symmetric linear transformation related to a lie algebra's representation?
   - Repos: `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `lie-algebra-trainability-certificates`, `det-matrix-product-verification-certificates`, `cartan-symmetric-space-synchronization` | Detail: `enriched/problems/mo-158415.json`
   - Lean: `theorem main :     ∀ {L W ι : Type} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]     [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] [Fintype ι],    `
+- **`arxiv-2506.11562`** (`pending` / `proof`, 2026-12-02) — Relative modality of elements in generalized Takiff Lie algebras
+  - Repos: `lie-algebra-trainability-certificates`, `npt-bound-entanglement-sharp-dimension-family`, `unary-tracker-t-count-lower-bounds`, `hitting-time-index-certificates` | Detail: `enriched/problems/arxiv-2506.11562.json`
+  - Lean: `theorem main : ∀ {g : Type} [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]     (x : ℕ → g) (m : ℕ), centralizerDim x (m + 2) + centralizerDim x m ≤       2 * centralizerDim x`
 - **`mo-284015`** (`pending` / `proof`, 2026-12-02) — A bounded operator associated with a principal bundle
   - Repos: `quantum-hedetniemi-operator-calculus`, `unitary-multiplicative-finite-free-info`, `functional-operator-fredholm-geometry`, `grh-lean-linear-window-sharp-bounds` | Detail: `enriched/problems/mo-284015.json`
   - Lean: `theorem main :     ∀     {G X B : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]     [MeasurableSpace G] [BorelSpace G] (μ : MeasureTheory.Measure G)`

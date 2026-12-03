@@ -1,0 +1,36 @@
+{
+  "id": "mo-208316",
+  "title": "When the Lie algebra of matrices with zero last rows is Frobenius?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/208316",
+  "module": "OMAStatements.S_mo_208316",
+  "file": "statements/mo-208316.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208316.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{A}_{n,k}$ be the Lie algebra of $n \\times n$ matrices over $\\mathbb{C}$ for which the last $k$ rows are equal to zero. Suppose that $k$ does not divide $n$. How to prove that $\\mathcal{A}_{n,k}$ is not a Frobenius Lie algebra, i.e., that for every form $l \\in \\mathcal{A}_{n,k}^*$ the bilinear form $\\langle a, b\\rangle = l([a, b])$ is degenerate?\n\n(For the case when $k$ divides $n$ I know the proof that it is Frobenius.)",
+  "lean": "theorem main : ∀ (n k : ℕ), k ≤ n → ¬ k ∣ n →\n    let A := Matrix (Fin (n - k)) (Fin (n - k)) ℂ × Matrix (Fin (n - k)) (Fin k) ℂ\n    ∀ l : A →ₗ[ℂ] ℂ, ∃ a : A, a ≠ 0 ∧\n      ∀ b : A, l (a.1 * b.1 - b.1 * a.1, a.1 * b.2 - b.1 * a.2) = 0",
+  "solution": {
+    "problem_id": "mo-208316",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143218",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T18:27:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:34:43Z"
+}

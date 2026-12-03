@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2506.11562",
+  "title": "Relative modality of elements in generalized Takiff Lie algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Associative Rings"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2506.11562",
+  "module": "OMAStatements.S_arxiv_2506_11562",
+  "file": "statements/arxiv-2506.11562.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2506.11562.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that equality holds for all m when g is reductive.\n\nGiven a natural number m and a Lie algebra g, the m th generalized Takiff Lie algebra of g is the Lie algebra gm\\,:= g $\\otimes$ C[T ]/T m+1 . For n $\\ge$ m, we define the (m, n)-modality of an adjoint orbit $Ω$m in gm to be the minimum codimension of an adjoint orbit in the pullback of $Ω$m in gn. In this paper, we study this family of invariants in generalized Takiff Lie algebras associated to a quadratic Lie algebra g. We show that this family of invariants satisfies some concavity and hereditary properties. From which we deduce that (n -m)$χ$(g) is a lower bound, where $χ$(g) is the index of g. We prove that this lower bound is in fact an equality for a dense set of orbits, and that if g is reductive, it is always an equality when m = 0 (and also some special orbits). We conjecture that equality holds for all m when g is reductive.",
+  "lean": "theorem main : ∀ {g : Type} [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]\n    (x : ℕ → g) (m : ℕ), centralizerDim x (m + 2) + centralizerDim x m ≤\n      2 * centralizerDim x (m + 1)",
+  "solution": {
+    "problem_id": "arxiv-2506.11562",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137202",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T15:52:40.487971+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:34:51Z"
+}

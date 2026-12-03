@@ -1,0 +1,37 @@
+{
+  "id": "mo-206296",
+  "title": "Regularity in PDE theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/206296",
+  "module": "OMAStatements.S_mo_206296",
+  "file": "statements/mo-206296.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-206296.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I stumbled over this question in the context of PDE theory and thought that maybe somebody here knows whether the following is true or not? \n\nLet $U$ be connected,open and bounded in $\\mathbb{R}^n$ and $u \\in C^0(\\overline{U}) \\cap C^2(U)$ and $\\Delta u \\in C^0(\\overline{U})$ with $u|_{\\partial U} = \\Delta u|_{\\partial U} = 0.$ Does this imply that $u \\in C^1(\\overline{U})$?\n\nIf you feel that any information is missing, please let me know.",
+  "lean": "theorem main :\n    ¬ (∀ (n : ℕ) (U : Set (Fin n → ℝ)) (u L : (Fin n → ℝ) → ℝ),\n      IsPreconnected U → IsOpen U → Bornology.IsBounded U →\n      ContinuousOn u (closure U) → ContDiffOn ℝ 2 u U →\n      ContinuousOn L (closure U) →\n      (∀ x ∈ U, L x = ∑ i : Fin n,\n        (fderiv ℝ (fun y : Fin n → ℝ => (fderiv ℝ u y) (Pi.single i (1 : ℝ))) x)\n          (Pi.single i (1 : ℝ))) →\n      (∀ x ∈ frontier U, u x = 0 ∧ L x = 0) →\n      ∃ D : (Fin n → ℝ) → ((Fin n → ℝ) →L[ℝ] ℝ),\n        ContinuousOn D (closure U) ∧ ∀ x ∈ U, D x = fderiv ℝ u x)",
+  "solution": {
+    "problem_id": "mo-206296",
+    "handle": "scott-cmd11",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143212",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T18:27:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:34:59Z"
+}

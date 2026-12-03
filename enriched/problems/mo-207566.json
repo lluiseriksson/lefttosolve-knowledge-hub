@@ -1,0 +1,37 @@
+{
+  "id": "mo-207566",
+  "title": "Simultaneous approximation of arbitrary functions in Hölder space and in $L^2(\\mu)$ by a smooth function and its derivative",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/207566",
+  "module": "OMAStatements.S_mo_207566",
+  "file": "statements/mo-207566.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207566.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mu$ be a probability measure on the circle $S^1=\\mathbb{R}/\\mathbb{Z}$ which is singular with respect to the Lebesgue measure $\\lambda$. Consider the functions spaces $L^2(\\mu)$ on the one hand, and $\\mathrm{Hol}_\\beta(S^1)$ on the other hand (space of Hölder functions of some exponent $\\beta<1$ with the usual Hölder norm).\n\nGiven a pair of functions $(f,g)\\in L^2(\\mu)\\times \\mathrm{Hol}_\\beta(S^1)$, consider the following property:\n$$(*) \\qquad \\exists (\\varphi_n) \\mbox{ a sequence of smooth functions on the circle such that }\\\\ \\varphi_n' \\to f \\mbox{ in } L^2(\\mu) \\quad\\mbox{and}\\quad \\varphi_n\\to g \\mbox{ in } \\mathrm{Hol}_\\beta(S^1).$$\nEdit: the first convergence is about the derivative of $\\varphi_n$, the ' was forgotten in the first version of the question.\n\nMy question is about the following general question:\n\n Which pairs $(f,g)$ satisfy property $(*)$?\n\nUnder the above assumptions ($\\mu$ singular and $\\beta<1$), I think that many pairs satisfy $(*)$ (e.g. all pairs $(f,g)$ where $g$ is $\\alpha$-Hölder for some $\\alpha>\\beta$) but the way I expect to be able to prove it would be somewhat tedious. It happens that I need such a result for some pairs, e.g. restricting …",
+  "lean": "theorem main :\n    ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ], μ (Set.Ico 0 1)ᶜ = 0 → μ ⟂ₘ volume →\n      ∀ (α β : ℝ), 0 < β → β < α → α ≤ 1 →\n      ∀ (f g : ℝ → ℝ), MemLp f 2 μ → IsPeriodic1 g → IsHolder α g →\n        PropStar μ β f g",
+  "solution": {
+    "problem_id": "mo-207566",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143214",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T18:27:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:35:00Z"
+}

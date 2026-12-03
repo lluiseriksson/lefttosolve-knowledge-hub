@@ -1,0 +1,37 @@
+{
+  "id": "mo-380373",
+  "title": "Groups whose exponential growth is never pinched",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/380373",
+  "module": "OMAStatements.S_mo_380373",
+  "file": "statements/mo-380373.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-380373.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is motivated by a partial answer to another question on MO.\n\nGiven an infinite finitely generated group $G$ and a finite generating set $S$, let $b_n^S$ be the cardinality of the ball of radius $n$ [around the identity].\n\nSay a pair $G$ has pinched exponential growth w.r.t. $S$ if there are constants $K<L \\in \\mathbb{R}_{> 0}$ and $M \\in \\mathbb{R}_{>0}$ so that $K \n\\cdot \\mathrm{exp}(Mn) \\leq b_n^S \\leq L \\cdot \\mathrm{exp}(Mn).$\n\nQuestion: What are examples of amenable groups $G$ which have exponential growth, but there is no choice of generating set $S$, so that the group has pinched exponential growth (w.r.t. $S$)?\n\nRemarks:\n\n• the question could be strengthened to require that the group does not have a rational growth series. (If there are more than one pole on the radius of convergence of the growth series, then the group does not have pinched exponential growth.)\n\n• the question could also be strengthened to require that the group be finitely presented.\n\n• an equivalent formulation of the question is: let $g(S) =\\displaystyle \\lim_{n \\to \\infty} \\sqrt[n]{b_n^S}$. Is there an $S$ so that $\\limsup_n \\dfrac{ b_n^S}{g(S)^n} < \\infty$?\n\n[EDIT: Further remarks:\n\n• …",
+  "lean": "theorem main : ∃ (G : Type) (_ : Group G), (∃ S : Finset G, Generates S) ∧ Folner G ∧\n    (∃ S : Finset G, Generates S ∧ ∃ c : ℝ, 1 < c ∧ ∀ n : ℕ, c ^ n ≤ b S n) ∧\n    ∀ S : Finset G, Generates S → ¬ Pinched S",
+  "solution": {
+    "problem_id": "mo-380373",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172986#proofs/mo-380373.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T19:37:39.625159+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:34:48Z"
+}

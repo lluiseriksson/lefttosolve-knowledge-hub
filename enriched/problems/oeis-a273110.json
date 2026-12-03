@@ -1,0 +1,59 @@
+{
+  "id": "oeis-a273110",
+  "title": "A273110: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with (x+4*y+4*z)^2 + (9*x+3*y+3*z)^2 a square, where x,y,z,w are nonneg",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A273110",
+  "module": "OMAStatements.S_oeis_a273110",
+  "file": "statements/oeis-a273110.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a273110.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: (i) a(n) > 0 for all n > 0, and a(n) = 1 only for n = 4^k*m (k = 0,1,2,... and m = 1, 7, 23, 31, 39, 47, 55, 71, 79, 119, 151, 191, 311, 671).",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ x y z w : ℕ, 0 < y ∧ z ≤ y ∧ z ≤ w ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n      IsSquare ((x + 4 * y + 4 * z) ^ 2 + (9 * x + 3 * y + 3 * z) ^ 2)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a273110.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ n : ℕ, Squarefree n → 4096 ≤ n → n % 24 = 7 →\n  (∀ a b c : ℕ, 3*n = a^2+b^2+c^2 → 2*b ≤ a → 2*c ≤ a → False) →\n  ∃ u v w : ℕ, n = w^2+6*(u^2+u*v+v^2) ∧ n ≤ 7*w^2"
+    },
+    {
+      "id": "oeis-a273110.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ n : ℕ, Squarefree n → 4096 ≤ n → n % 24 = 23 →\n  (∀ a b c : ℕ, 3*n = a^2+b^2+c^2 → 2*b ≤ a → 2*c ≤ a → False) →\n  ∃ u v t : ℕ, n = 9*t^2+2*(u^2+u*v+v^2) ∧ n ≤ 63*t^2"
+    },
+    {
+      "id": "oeis-a273110.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, n ≤ 300 →\n    (0 < n → ∃ x y z w : ℕ, 0 < y ∧ z ≤ y ∧ z ≤ w ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n    IsSquare ((x + 4 * y + 4 * z) ^ 2 + (9 * x + 3 * y + 3 * z) ^ 2))"
+    },
+    {
+      "id": "oeis-a273110.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 300 < n →\n    (0 < n → ∃ x y z w : ℕ, 0 < y ∧ z ≤ y ∧ z ≤ w ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n    IsSquare ((x + 4 * y + 4 * z) ^ 2 + (9 * x + 3 * y + 3 * z) ^ 2))"
+    }
+  ],
+  "enriched_utc": "2026-12-03T18:35:08Z"
+}

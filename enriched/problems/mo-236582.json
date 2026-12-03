@@ -1,0 +1,36 @@
+{
+  "id": "mo-236582",
+  "title": "Total variation, Wasserstein, and Prokhorov metrics on countably infinite discrete spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/236582",
+  "module": "OMAStatements.S_mo_236582",
+  "file": "statements/mo-236582.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236582.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Total variation, Wasserstein, and Prokhorov generate the same topology on the space of probability measures on a finite and discrete space. \n\nI'm curious about a countably infinite space. When do they generate the same topology in this case? It would seem that a sufficient condition is the metric taking only the values 0 and 1, i.e., the space is discrete. Is there a nice necessary and sufficient condition?",
+  "lean": "theorem main : ∀ (X : Type*) [MetricSpace X] [Countable X] [Infinite X]\n    [MeasurableSpace X] [BorelSpace X] (p : ℝ), 1 ≤ p →\n    (((∃ M : ℝ, ∀ x y : X, dist x y ≤ M) ∧ DiscreteTopology X) ↔\n      ∀ (μ : ℕ → ProbabilityMeasure X) (ν : ProbabilityMeasure X),\n        (Tendsto (fun n => totalVariation (μ n).toMeasure ν.toMeasure) atTop (𝓝 0) ↔\n          Tendsto (fun n => levyProkhorovEDist (μ n).toMeasure ν.toMeasure) atTop (𝓝 0)) ∧\n        (Tendsto (fun n => wassersteinCost p (μ n).toMeasure ν.toMeasure) atTop (𝓝 0) ↔\n          Tendsto (fun n => levyProkhorovEDist (μ n).toMeasure ν.toMeasure) atTop (𝓝 0)))",
+  "solution": {
+    "problem_id": "mo-236582",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134079",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T12:21:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:34:55Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-254168",
+  "title": "Factorially closed subrings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/254168",
+  "module": "OMAStatements.S_mo_254168",
+  "file": "statements/mo-254168.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254168.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Lemma 3.2 says: Let $A$ be a UFD. Let $R \\subseteq A$ be a subring of $A$ such that \n$R^* = A^*$.\nThe following conditions are equivalent:\n(i) Every irreducible element of $R$ remains irreducible in $A$.\n(ii) $R$ is factorially closed in $A$, namely, if $x,y \\in A$ satisfy \n$xy \\in R - {0}$, then $x,y \\in R$.\n\nMy question:\n\nDo we have a similar result to the above if we replace the assumption that $A$ is a UFD by a weaker assumption? \n\nFor example, by the assumption that $A$ is atomic (=every non-zero non-unit element of $A$ has a factorization into irreducible elements) and every non-zero non-unit element of $A$ has only a finite number of nonassociate irreducible divisors. See also this paper.\n\nPerhaps we should add to the weaker assumption an additional assumption in order to get a similar result to the above? For example, $A=R[a]$, where $a \\in A$ is algebraic over $R$ (and also an irreducible element of $A$?) , or $R \\subseteq A$ is an integral extension.\n\nI would appreciate any relevant idea.",
+  "lean": "theorem main : ∀ (A : Type) [CommRing A] [IsDomain A] (R : Subring A),\n    (∀ x : A, IsUnit x ↔ ∃ u : Rˣ, ((u : R) : A) = x) →\n    IsAtomicDomain A → FinitelyManyIrreducibleDivisors A →\n    ∀ a : A, Subring.closure (insert a (R : Set A)) = ⊤ →\n    (∃ p : Polynomial R, p.Monic ∧ p.eval₂ R.subtype a = 0) →\n    Irreducible a →\n    ((∀ r : R, Irreducible r → Irreducible (r : A)) ↔\n      (∀ x y : A, x * y ∈ R → x * y ≠ 0 → x ∈ R ∧ y ∈ R))",
+  "solution": {
+    "problem_id": "mo-254168",
+    "handle": "thomasfredrickson",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121503",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T12:06:57.72579+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:34:56Z"
+}

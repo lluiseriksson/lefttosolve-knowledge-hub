@@ -1,0 +1,36 @@
+{
+  "id": "mo-388801",
+  "title": "Spectral norm and \"operator norm\" for hypergraphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/388801",
+  "module": "OMAStatements.S_mo_388801",
+  "file": "statements/mo-388801.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-388801.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a $d$-regular, $k$-uniform hypergraph: the elements $S$ of its set $E$ of edges are subsets of $V$ of size $k$, and each vertex $v\\in V$ is in $d$ edges. We can then define its adjacency tensor $\\mathscr{A} = (a_{i_1\\dotsb i_k})$ by $a_{i_1\\dotsb i_k}=1$ for $\\{i_1,\\dotsc,i_k\\}\\in E$ and\n$a_{i_1\\dotsb i_k}=1$ otherwise.\n\nThere is a standard definition of the spectral radius $\\rho(\\mathscr{A})$ of a tensor $\\mathscr{A}$ (see, e.g., https://www.degruyter.com/document/doi/10.1515/math-2020-0143/html).\nMy question is whether one can define an operator norm of $\\mathscr{A}$ so that (a) it makes intuitive sense, (b) it is bounded by $\\rho(\\mathscr{A})$.\n\nLet me ask this question in a precise form. Is it the case that, for any $f_1,\\dotsc,f_k:V\\to \\mathbb{C}$,\n$$|\\sum_{S\\in E} \\prod_{v\\in S} f_i(v)| \\leq \\frac{\\rho(\\mathscr{A})}{(k-1)!} |V| \\prod_{i=1}^k |f_i|_2,$$\n\nwhere $|\\cdot|_2$ is the $\\ell^2$ norm on functions $V\\to \\mathbb{C}$ with respect to the uniform probability measure on $V$? (Rationale for the factor $(k-1)!$: the example of constant functions gives us $\\rho(\\mathscr{A})\\geq d (k-1)!$, and would also make the inequality tight as stated, if in fact …",
+  "lean": "theorem main : ∀ (n k d : ℕ), 0 < n → 2 ≤ k →\n    ∀ E : Finset (Fin k → Fin n), (∀ e ∈ E, StrictMono e) →\n    (∀ v, (E.filter (fun e => v ∈ Finset.univ.image e)).card = d) →\n    ∀ r, IsRadius E r → ∀ f : Fin k → Fin n → ℂ,\n      ‖∑ e ∈ E, ∏ j, f j (e j)‖ ≤ r * n * ∏ j, UniformL2 (f j)",
+  "solution": {
+    "problem_id": "mo-388801",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120667",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T23:56:07.65087+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:34:44Z"
+}

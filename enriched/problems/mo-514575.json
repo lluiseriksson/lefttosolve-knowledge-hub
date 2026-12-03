@@ -1,0 +1,37 @@
+{
+  "id": "mo-514575",
+  "title": "Is this rational function a Hilbert series?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/514575",
+  "module": "OMAStatements.S_mo_514575",
+  "file": "statements/mo-514575.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-514575.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This old MO question deserves renewed attention in my opinion. The original question defined\n$$F_n(X) := \\sum_{k=0}^n (-1)^k \\binom{n}{k} X^{k(n-k)}$$\nwhere $n=2m$ is an even integer, and asked for a proof that $F_n(X)$ is divisible by $2(1-X)^m$, and that the quotient has nonnegative integer coefficients.\n\nProofs of the divisibility property quickly appeared on MO, yielding the following formula for the coefficients of the quotient when $k\\le m^2 - m$:\n$$a_{m,k} = \\sum_{j = 0}^{m}(-1)^j\\binom{2m}{j}\\binom{m-1+k-2mj+j^2}{m-1}.$$\nHowever, the nonnegativity of the $a_{m,k}$ was not proved until seven months later by David Wang. (Probably because of the delay, Wang's nice argument seems to have gone largely unnoticed; it had only one upvote until I added a second upvote recently.) Now that the nonnegativity has been proved, it is natural to revisit Zach Teitler's question, which is whether something stronger is true:\n\nIs it true that for every $m$, $(a_{m,k})_{k\\ge 0}$ is the Hilbert function of a standard graded algebra? Equivalently, by Macaulay's theorem, is it an $O$-sequence?\n\nNumerical computations for small $m$ suggest that the answer is yes. What would be even nicer is an …",
+  "lean": "theorem main :\n    ∀ m : ℕ, 1 ≤ m → (∀ k, 0 ≤ a m k) ∧ IsOSequence fun k => (a m k).toNat",
+  "solution": {
+    "problem_id": "mo-514575",
+    "handle": "dtcrb",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110288",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T12:01:52.218829+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:34:58Z"
+}

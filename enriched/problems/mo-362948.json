@@ -1,0 +1,37 @@
+{
+  "id": "mo-362948",
+  "title": "Projective group of Plucker quadric over the reals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/362948",
+  "module": "OMAStatements.S_mo_362948",
+  "file": "statements/mo-362948.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362948.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A somewhat elementary question but seemingly difficult to find a suitable reference: \n\nConsider the six-dimensional real space $\\wedge^2(\\mathbb R^4)$ with basis $e_i \\wedge e_j \\ (i < j)$ where $e_i, \\ i = 1, \\cdots, 4$ denotes the standard basis of $\\mathbb R^4$ \n(Thus each vector $v \\in \\wedge^2(\\mathbb R^4)$ is given as\n$v = \\sum_{1 \\le i < j \\le 4} \\xi_{ij}e_i \\wedge e_j$).\nThe Plucker quadric is defined as the zero locus of the quadratic function $$ q(v): = \\xi_{12}\\xi_{34} \n- \\xi_{13}\\xi_{24} + \\xi_{14}\\xi_{23}. $$\nWith respect to the given basis the polarization of $q$ is given by the matrix\n$$ P:= \\begin{pmatrix} 0 & 0 & 0 \n& 0 & 0 & 1 \\\\ 0 & 0 & 0 & 0 & -1 & 0 \\\\ 0 & 0 & 0 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 0 & 0 & 0 \\\\ 0 & -1 & 0 & 0 & 0 & 0 \\\\ 1 & 0 & 0 & 0 & 0 & 0 \\end{pmatrix}. $$\nLet $G$ be the isometry group of the quadratic form $q$, that is,\n$$ G = \\{ X \\in GL(6, \\mathbb R) \\mid X^TPX = P \\}. $$\nConsider the Plucker quadric as a projective variety $\\mathcal G$ in $\\mathbf P(\\wedge^2(\\mathbb R^4))$. Let $\\mathscr G$ be the group of projective transformations in $PGL(6, \\mathbb R)$ that preserve\n\n$\\mathcal G$ as a set. Is it true that $\\mathscr G = G/Z$ where\n\n$Z$ denotes …",
+  "lean": "theorem main : Matrix.ProjGenLinGroup.mk '' preserves = Matrix.ProjGenLinGroup.mk '' G",
+  "solution": {
+    "problem_id": "mo-362948",
+    "handle": "pramakaisar",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137056",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T15:41:53.711432+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:34:52Z"
+}
