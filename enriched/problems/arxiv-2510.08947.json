@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2510.08947",
+  "title": "On positive solutions of Lane-Emden equations on the integer lattice graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2510.08947",
+  "module": "OMAStatements.S_arxiv_2510_08947",
+  "file": "statements/arxiv-2510.08947.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2510.08947.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Notably, in the full-space and half-space domains, there exists an intermediate regions between the Sobolev critical line and the Serrin critical line where the existence of positive solutions remains an open question.\n\nIn this paper, we investigate the existence and nonexistence of positive solutions to the Lane-Emden equations $$ -Δu = Q |u|^{p-2}u $$ on the $d$-dimensional integer lattice graph $\\mathbb{Z}^d$, as well as in the half-space and quadrant domains, under the zero Dirichlet boundary condition in the latter two cases. Here, $d \\geq 2$, $p > 0$, and $Q$ denotes a Hardy-type positive potential satisfying $Q(x) \\sim (1+|x|)^{-α}$ with $α\\in [0, +\\infty]$. \\smallskip We identify the Sobolev super-critical regions of the parameter pair $(α, p)$ for which the existence of positive solutions is established via variational methods. In contrast, within the Serrin sub-critical regions of $(α, p)$, we demonstrate nonexistence by iteratively analyzing the decay behavior at infinity, ultimately leading to a contradiction. Notably, in the full-space and half-space domains, there exists an intermediate regions between the Sobolev critical line and the Serrin critical line where the existence of positive solutions remains an open question. Such an intermediate region does not exist in the quadrant domain.",
+  "lean": "theorem main : ∀ (d : ℕ) (α q : ℝ) (τ : ℕ → ℝ), 3 ≤ d → α < 2 → 0 < q →\n    q < ((d : ℝ) - α) / ((d : ℝ) - 2) →\n    τ 0 = 2 - (d : ℝ) → (∀ j : ℕ, τ (j + 1) = τ j * q + 2 - α) →\n    StrictMono τ ∧\n      ∀ t : ℝ, τ 0 < t → (q < 1 → t < (2 - α) / (1 - q)) →\n        ∃ j₀ : ℕ, 1 ≤ j₀ ∧ t ≤ τ j₀ ∧ τ (j₀ - 1) < t",
+  "solution": {
+    "problem_id": "arxiv-2510.08947",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128303",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T04:38:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:44:53Z"
+}

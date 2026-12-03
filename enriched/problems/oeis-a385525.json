@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a385525",
+  "title": "A385525: Consider the graph whose vertices are the points of the n-dimensional cubic lattice with points connected by all integer-length di",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A385525",
+  "module": "OMAStatements.S_oeis_a385525",
+  "file": "statements/oeis-a385525.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a385525.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Other than a(2) whose walk is comprised of 8 diagonal segments, all known terms are produced by 3- or 4-segment walks, including some with examples of both. It is conjectured that this holds true for all n >= 3.",
+  "lean": "theorem main :\n    ∀ d : ℕ, 3 ≤ d → ∃ m side : ℕ, (m = 3 ∨ m = 4) ∧\n      HasWalk d m side ∧\n      IsLeast {L : ℕ | ∃ a b : ℕ, HasWalk d a b ∧ L = a * b} (m * side)",
+  "solution": {
+    "problem_id": "oeis-a385525",
+    "handle": "Halldon",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128166",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T04:34:44.14992+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:44:56Z"
+}

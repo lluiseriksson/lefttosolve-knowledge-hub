@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T16:35:15Z` (Cycle #16).
+Updated `2026-12-03T16:44:58Z` (Cycle #17).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -138,7 +138,7 @@ Updated `2026-12-03T16:35:15Z` (Cycle #16).
 ## Top Active Reduction Trees (Last 24h Surge)
 
 - **`Erdos1052.erdos_1052`**: `97` steps solved in last 24h (`3442` total solved steps)
-- **`Erdos101.erdos_101`**: `10` steps solved in last 24h (`1100` total solved steps)
+- **`Erdos101.erdos_101`**: `11` steps solved in last 24h (`1101` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `9` steps solved in last 24h (`938` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `8` steps solved in last 24h (`323` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)

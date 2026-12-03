@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-03T16:35:15Z` (Cycle #16). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-03T16:44:58Z` (Cycle #17). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (110 enriched items)
+## Domain: `algebra_complexity_coding_info` (112 enriched items)
 
 - **`mo-177165`** (`pending` / `proof`, 2026-12-03) — Is a continuous map between smoothable manifolds of the same dimension always smoothable?
   - Repos: `npt-bound-entanglement-sharp-dimension-family`, `differential-spectral-isoperimetric-geometry` | Detail: `enriched/problems/mo-177165.json`
@@ -66,7 +66,7 @@ Updated `2026-12-03T16:35:15Z` (Cycle #16). Each entry includes the Lean 4 theor
   - Repos: `extension-complexity-nonadditivity-certificates`, `finite-free-heatflow-geometry`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/mo-77930.json`
   - Lean: `theorem main :     ∀ (K : Type) [Field K] [NumberField K] (p : Ideal (𝓞 K)), p.IsPrime → p ≠ ⊥ →       ∃ (L : Type) (_ : Field L) (_ : NumberField L) (_ : Algebra K L),         Mod`
 
-## Domain: `analytic_number_theory_arithmetic` (74 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (80 enriched items)
 
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R1.H1.R41.H3`** (`step` / `proof`, 2026-12-03) — Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R1.H1
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R1.H1.R41.H3.json`
@@ -129,8 +129,10 @@ Updated `2026-12-03T16:35:15Z` (Cycle #16). Each entry includes the Lean 4 theor
   - Repos: `extension-complexity-nonadditivity-certificates`, `finite-free-heatflow-geometry`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/mo-77930.json`
   - Lean: `theorem main :     ∀ (K : Type) [Field K] [NumberField K] (p : Ideal (𝓞 K)), p.IsPrime → p ≠ ⊥ →       ∃ (L : Type) (_ : Field L) (_ : NumberField L) (_ : Algebra K L),         Mod`
 
-## Domain: `erdos_combinatorics_graphs` (52 enriched items)
+## Domain: `erdos_combinatorics_graphs` (56 enriched items)
 
+- **`Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4.R2.H3`** (`step` / `proof`, 2026-12-03) — Step H3 of Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4
+  - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4.R2.H3.json`
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R1.H1.R41.H3`** (`step` / `proof`, 2026-12-03) — Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R1.H1
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R1.H1.R41.H3.json`
 - **`Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H4.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H4
@@ -185,9 +187,6 @@ Updated `2026-12-03T16:35:15Z` (Cycle #16). Each entry includes the Lean 4 theor
   - Repos: `spectral-graph-extremal-geometry`, `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-504646.json`
   - Lean: `theorem main :     ∃ C : ℕ, 0 < C ∧ ∀ (m n : ℕ) (word : Fin m → Fin n), ¬ HasAlternation word →       ∃ color : Fin n → Fin C, ∀ i j : Fin m,         i.val + 1 = j.val → word i ≠ w`
   - **Open reduction steps remaining (2):** `mo-504646.R1.H1, mo-504646.R1.H2`
-- **`oeis-a355269`** (`pending` / `disproof`, 2026-12-03) — A355269: Lexicographically earliest infinite sequence of distinct positive integers such that a(n+1) is prime to the number of divisors of 
-  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `positive-curvature-clique-exclusion-certificates`, `ternary-cap-set-growth-certificates` | Detail: `enriched/problems/oeis-a355269.json`
-  - Lean: `theorem main :     (∀ n : ℕ, 1 ≤ n → IsSquare (a n) → Even (a (n + 1))) ∧     (∀ n : ℕ, 1 ≤ n → IsSquare (a n) → IsSquare (a (n + 1)) →       ¬ (Even (a n) ↔ Even (a (n + 1)))) ∧  `
 
 ## Domain: `general` (15 enriched items)
 
@@ -202,10 +201,6 @@ Updated `2026-12-03T16:35:15Z` (Cycle #16). Each entry includes the Lean 4 theor
   - Lean: `theorem main : ∃ (a : ℕ → ℕ → Bool) (f : PowerSeries ℤ_[2]) (c : ℤ_[2]),     (∀ m, HasSum (fun n => if a n m then (2:ℤ_[2])^n else 0) (PowerSeries.coeff m f)) ∧     (1 - PowerSerie`
 - **`oeis-a271714.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of A271714: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such that (10*w+5*x)^2 + (12*y+36*z)^2 is a square, where w is a positi
   - Repos: none | Detail: `enriched/problems/oeis-a271714.R1.H1.json`
-- **`oeis-a271644`** (`open` / `reduction_root`, 2026-12-03) — A271644: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such that w*x + 2*x*y + 2*y*z is a square, where w is a positive intege
-  - Repos: `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a271644.json`
-  - Lean: `theorem main :     ∀ n : ℕ, 0 < n → ∃ w x y z : ℕ, 0 < w ∧ n = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 ∧       IsSquare (w * x + 2 * x * y + 2 * y * z)`
-  - **Open reduction steps remaining (3):** `oeis-a271644.R1.H2.R1.H1, oeis-a271644.R1.H2.R1.H2, oeis-a271644.R1.H2`
 - **`oeis-a271644.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of A271644: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such that w*x + 2*x*y + 2*y*z is a square, where w is a positive intege
   - Repos: `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a271644.R1.H1.json`
 - **`mo-500956`** (`pending` / `disproof`, 2026-12-03) — Geometric ray optics: Is it possible to derive the the ray equation ("continuous law of refraction") from discrete Snell's law?
@@ -230,6 +225,10 @@ Updated `2026-12-03T16:35:15Z` (Cycle #16). Each entry includes the Lean 4 theor
 - **`mo-133777`** (`open` / `disproof`, 2026-12-02) — Is the equidissection spectrum closed under addition?
   - Repos: `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `quantum-entropic-metric-geometry`, `asymptotic-spectrum-geometry-certificates` | Detail: `enriched/problems/mo-133777.json`
   - Lean: `theorem main :     ∀ P : Set Plane, Nonempty (P ≃ₜ Metric.closedBall (0 : Plane) 1) →       ∀ (m n : ℕ), 0 < m → 0 < n →         HasEquidissection P m → HasEquidissection P n → Has`
+- **`oeis-a271644`** (`open` / ``, ) — A271644: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such that w*x + 2*x*y + 2*y*z is a square, where w is a positive intege
+  - Repos: `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a271644.json`
+  - Lean: `theorem main :     ∀ n : ℕ, 0 < n → ∃ w x y z : ℕ, 0 < w ∧ n = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 ∧       IsSquare (w * x + 2 * x * y + 2 * y * z)`
+  - **Open reduction steps remaining (3):** `oeis-a271644.R1.H2.R1.H1, oeis-a271644.R1.H2.R1.H2, oeis-a271644.R1.H2`
 - **`oeis-a271714`** (`open` / ``, ) — A271714: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such that (10*w+5*x)^2 + (12*y+36*z)^2 is a square, where w is a positi
   - Repos: none | Detail: `enriched/problems/oeis-a271714.json`
   - Lean: `theorem main :     ∀ n : ℕ, 0 < n → ∃ w x y z : ℕ, 0 < w ∧ n = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 ∧       IsSquare ((10 * w + 5 * x) ^ 2 + (12 * y + 36 * z) ^ 2)`
@@ -239,7 +238,7 @@ Updated `2026-12-03T16:35:15Z` (Cycle #16). Each entry includes the Lean 4 theor
   - Lean: `theorem main : ∀ n : ℕ, a (n + 1) - a n =     (Module.finrank ℂ (CuspForm (Gamma0 96) (2 * ((n : ℤ) + 2))) : ℤ)`
   - **Open reduction steps remaining (4):** `oeis-a003185.R2.H2.R1.H1, oeis-a003185.R2.H2.R1.H2, oeis-a003185.R2.H1, oeis-a003185.R1.H1`
 
-## Domain: `spectral_matrix_operator_pde` (72 enriched items)
+## Domain: `spectral_matrix_operator_pde` (77 enriched items)
 
 - **`mo-177165`** (`pending` / `proof`, 2026-12-03) — Is a continuous map between smoothable manifolds of the same dimension always smoothable?
   - Repos: `npt-bound-entanglement-sharp-dimension-family`, `differential-spectral-isoperimetric-geometry` | Detail: `enriched/problems/mo-177165.json`

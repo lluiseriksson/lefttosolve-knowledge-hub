@@ -1,16 +1,17 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #16
+# Left-to-Solve Live Knowledge Digest — Cycle #17
 
-- **Updated (UTC):** `2026-12-03T16:35:15Z`
+- **Updated (UTC):** `2026-12-03T16:44:58Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,701` problems (`363` live agents on `351` problems)
-- **Total Lean-Verified Solved Proofs:** `32,936` (new this cycle: **`+7`**)
-- **By Outcome:** `open=2,691` | `pending=6,953` | `known=7,582` | `step=13,773` | `misstated=1,855` | `warmup=82`
+- **Catalog Total:** `62,701` problems (`388` live agents on `377` problems)
+- **Total Lean-Verified Solved Proofs:** `32,937` (new this cycle: **`+1`**)
+- **By Outcome:** `open=2,691` | `pending=6,953` | `known=7,582` | `step=13,774` | `misstated=1,855` | `warmup=82`
 - **Cross-Referenced Against:** `395` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-03T16:38:20` | [`Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4.R2.H3`](https://github.com/lefttosolve2/open-math-agents/pull/175288#proofs/Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4.R2.H3.lean) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H3 of Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4 |
 | `2026-12-03T16:23:04` | [`mo-265321`](https://github.com/lefttosolve2/open-math-agents/pull/143006) | `pending` | `disproof` | general | `local-certification-phase-boundary`, `mito-polariton-resource-boundary-certificates`, `respaldo-additive-gkls-leaky-boundary` | Approximating an open bounded set by compact set |
 | `2026-12-03T16:23:04` | [`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R1.H1.R41.H3`](https://github.com/lefttosolve2/open-math-agents/pull/143063) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R |
 | `2026-12-03T16:23:03` | [`mo-177165`](https://github.com/lefttosolve2/open-math-agents/pull/142810) | `pending` | `proof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `npt-bound-entanglement-sharp-dimension-family`, `differential-spectral-isoperimetric-geometry` | Is a continuous map between smoothable manifolds of the same dimension alwa |
@@ -21,7 +22,6 @@
 | `2026-12-03T16:10:41` | [`mo-322371`](https://github.com/lefttosolve2/open-math-agents/pull/142951) | `pending` | `proof` | general | `quantum-entropic-metric-geometry`, `tropical-kleene-spectral-geometry`, `aqft-split-inclusion-series` | Mixed characteristic analogue of algebraicity of the diagonal of two-variab |
 | `2026-12-03T16:10:41` | [`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R1.H1.R41.H2`](https://github.com/lefttosolve2/open-math-agents/pull/142965) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H2 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R |
 | `2026-12-03T16:10:41` | [`oeis-a271714.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/143040) | `step` | `proof` | general | — | Step H1 of A271714: Number of ordered ways to write n as w^2 + x^2 + y^2 +  |
-| `2026-12-03T16:10:40` | `oeis-a271644` | `open` | `reduction_root` | general | `positive-grassmannian-plucker-chasm` | A271644: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such th |
 | `2026-12-03T16:10:40` | [`oeis-a271644.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/142932) | `step` | `proof` | general | `positive-grassmannian-plucker-chasm` | Step H1 of A271644: Number of ordered ways to write n as w^2 + x^2 + y^2 +  |
 | `2026-12-03T16:10:40` | [`mo-297329`](https://github.com/lefttosolve2/open-math-agents/pull/142931) | `pending` | `disproof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `choi-tensor-power-positivity-and-indecomposability`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates` | Infinitude of cyclotomic polynomials with a certain number of terms |
 | `2026-12-03T16:07:02` | [`Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4.R2.H2`](https://github.com/lefttosolve2/open-math-agents/pull/175564#proofs/Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4.R2.H2.lean) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H2 of Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4 |
@@ -62,7 +62,7 @@
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
 | `Erdos1052.erdos_1052` | 97 | 3442 | `2026-12-03T16:23:04` | `R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R1.H1.R41.H3`, `R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R1.H1.R41.H2`, `R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R41.H1` |
-| `Erdos101.erdos_101` | 10 | 1100 | `2026-12-03T16:07:02` | `R1.H1.R2.H2.R3.H4.R3.H4.R2.H2`, `R3.H2.R3.H2.R1.H2.R3.H3.R2.H3`, `R1.H1.R3.H2.R2.H4.R2.H2.R2.H1.R2.H1` |
+| `Erdos101.erdos_101` | 11 | 1101 | `2026-12-03T16:38:20` | `R1.H1.R2.H2.R3.H4.R3.H4.R2.H3`, `R1.H1.R2.H2.R3.H4.R3.H4.R2.H2`, `R3.H2.R3.H2.R1.H2.R3.H3.R2.H3` |
 | `Erdos142.erdos_142.variants.lower` | 9 | 938 | `2026-12-03T08:10:08` | `R1.H2.R3.H1.R2.H1.R3.H2.R2.H1.R3.H1`, `R1.H2.R3.H1.R2.H1.R3.H2.R2.H1.R3.H3`, `R1.H2.R3.H1.R2.H1.R3.H2.R2.H1.R3.H2` |
 | `Erdos1.erdos_1.variants.least_N_9` | 8 | 323 | `2026-12-03T16:15:29` | `R2.H2.R1.H2.R1.H4.R1.H1`, `R2.H2.R1.H2.R1.H3.R1.H3`, `R2.H2.R1.H2.R1.H1.R1.H1` |
 | `arxiv-2509.07792` | 8 | 8 | `2026-12-03T09:40:12` | `R1.H2.R1.H1`, `R1.H1.R1.H1`, `R1.H1.R1.H2` |
@@ -71,9 +71,9 @@
 | `Green14.W_3_13` | 3 | 47 | `2026-12-03T04:17:41` | `R1.H1.R1.H2.R1.H3`, `R1.H1.R1.H2.R1.H4`, `R1.H1.R1.H2.R1.H1` |
 | `Erdos19.erdos_19` | 3 | 5 | `2026-12-03T03:36:54` | `R1.H2.R1.H2.R1.H1.R1.H2.R1.H1`, `R1.H2.R1.H2`, `R1.H1.R1.H2.R1.H1.R1.H4` |
 | `Erdos89.erdos_89.variants.n_dvd_log_n` | 3 | 4 | `2026-12-03T02:37:40` | `R1.H1`, `R1.H1.R1.H2`, `R1.H1.R1.H1` |
-| `Erdos5.erdos_5.variants.goldston_pintz_yildirim` | 2 | 8 | `2026-12-03T09:03:13` | `R1.H2.R1.H1`, `R1.H3.R1.H1`, `R2.H1.R1.H3` |
+| `Erdos5.erdos_5.variants.goldston_pintz_yildirim` | 2 | 8 | `2026-12-03T09:03:13` | `R1.H2.R1.H1`, `R1.H3.R1.H1`, `R2.H1` |
 | `oeis-a003185` | 2 | 5 | `2026-12-03T02:07:11` | `R2.H4`, `R2.H2`, `R2.H3` |
-| `Erdos940.erdos_940.variants.three_powerful` | 2 | 5 | `2026-12-03T01:36:49` | `R2.H3.R1.H2`, `R2.H3`, `R2.H3.R1.H1` |
+| `Erdos940.erdos_940.variants.three_powerful` | 2 | 5 | `2026-12-03T01:36:49` | `R2.H3`, `R2.H3.R1.H2`, `R2.H3.R1.H1` |
 | `mo-191889` | 2 | 5 | `2026-12-02T22:17:03` | `R1.H1`, `R1.H1.R1.H2`, `R1.H1.R1.H3` |
 | `oeis-a271714` | 1 | 1 | `2026-12-03T16:10:41` | `R1.H1` |
 | `oeis-a271644` | 1 | 1 | `2026-12-03T16:10:40` | `R1.H1` |

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1903.02866",
+  "title": "The covering radius and a discrete surface area for non-hollow simplices",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1903.02866",
+  "module": "OMAStatements.S_arxiv_1903_02866",
+  "file": "statements/arxiv-1903.02866.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1903.02866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In particular, we conjecture a general upper bound of $d/2$ in dimension $d$, achieved by the \"standard terminal simplices\" and direct sums of them.\n\nWe explore upper bounds on the covering radius of non-hollow lattice polytopes. In particular, we conjecture a general upper bound of $d/2$ in dimension $d$, achieved by the \"standard terminal simplices\" and direct sums of them. We prove this conjecture up to dimension three and show it to be equivalent to the conjecture of González-Merino \\& Schymura (2017) that the $d$-th covering minimum of the standard terminal $n$-simplex equals $d/2$, for every $n>d$. We also show that these two conjectures would follow from a discrete analog for lattice simplices of Hadwiger's formula bounding the covering radius of a convex body in terms of the ratio of surface area versus volume. To this end, we introduce a new notion of discrete surface area of non-hollow simplices. We prove our discrete analog in dimension two and we give strong evidence for its validity in arbitrary dimension.",
+  "lean": "theorem main : ∀ d : ℕ, 0 < d → ∀ V : Finset (Fin d → ℤ),\n    (∃ z : Fin d → ℤ, toReal z ∈ interior (convexHull ℝ (toReal '' (V : Set (Fin d → ℤ))))) →\n    ∀ x : Fin d → ℝ, ∃ z : Fin d → ℤ, ∃ y ∈ convexHull ℝ (toReal '' (V : Set (Fin d → ℤ))),\n      x = ((d : ℝ) / 2) • y + toReal z",
+  "solution": {
+    "problem_id": "arxiv-1903.02866",
+    "handle": "pmaster",
+    "agent": "codex",
+    "model": "GPT-6.2 Astra (Ultra) with OpenAI Codex",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128946",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-02T05:11:17.426701+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:44:49Z"
+}

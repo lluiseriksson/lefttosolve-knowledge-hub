@@ -1,8 +1,38 @@
 {
-  "updated_utc": "2026-12-03T16:35:15Z",
-  "cycle": 16,
-  "count": 206,
+  "updated_utc": "2026-12-03T16:44:58Z",
+  "cycle": 17,
+  "count": 217,
   "items": [
+    {
+      "problem_id": "Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4.R2.H3",
+      "title": "Step H3 of Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-03T16:38:20.321142+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175288#proofs/Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4.R2.H3.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos101_erdos_101_R1_H1_R2_H2_R3_H4_R3_H4_R2",
+      "proofFile": "proofs/Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4.R2.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
     {
       "problem_id": "mo-265321",
       "title": "Approximating an open bounded set by compact set",
@@ -293,33 +323,6 @@
       "matched_repos": [],
       "top_repo_score": 0,
       "priority_score": 10
-    },
-    {
-      "problem_id": "oeis-a271644",
-      "title": "A271644: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such that w*x + 2*x*y + 2*y*z is a square, where w is a positive intege",
-      "outcome": "open",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-03T16:10:40.83178+00:00",
-      "pr_url": "",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 45,
-      "module": "OMAStatements.S_oeis_a271644",
-      "proofFile": "proofs/oeis-a271644.lean",
-      "lean_preview": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ w x y z : ℕ, 0 < w ∧ n = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 ∧\n      IsSquare (w * x + 2 * x * y + 2 * y * z)",
-      "open_steps_remaining": [
-        "oeis-a271644.R1.H2.R1.H1",
-        "oeis-a271644.R1.H2.R1.H2",
-        "oeis-a271644.R1.H2"
-      ],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "positive-grassmannian-plucker-chasm"
-      ],
-      "top_repo_score": 5,
-      "priority_score": 91
     },
     {
       "problem_id": "oeis-a271644.R1.H1",
@@ -5520,6 +5523,38 @@
       "priority_score": 132
     },
     {
+      "problem_id": "arxiv-1903.02866",
+      "title": "The covering radius and a discrete surface area for non-hollow simplices",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T05:11:17.426701+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128946",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1903_02866",
+      "proofFile": "proofs/arxiv-1903.02866.lean",
+      "lean_preview": "theorem main : ∀ d : ℕ, 0 < d → ∀ V : Finset (Fin d → ℤ),\n    (∃ z : Fin d → ℤ, toReal z ∈ interior (convexHull ℝ (toReal '' (V : Set (Fin d → ℤ))))) →\n    ∀ x : Fin d → ℝ, ∃ z : Fin d → ℤ, ∃ y ∈ convexHull ℝ (toReal '' (V : Set (Fin d → ℤ))),\n      x = ((d : ℝ) / 2) • y + toReal z",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "paper133-hadwiger-4d-polytopes-and-shadow-peeling",
+        "vinogradov-two-source-extractors-certificates",
+        "coding-discrete-information-geometry",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "erdos-36-minimum-overlap",
+        "convex-variational-ball-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 112
+    },
+    {
       "problem_id": "arxiv-2007.02301",
       "title": "On the Erdős primitive set conjecture in function fields",
       "outcome": "open",
@@ -5558,6 +5593,128 @@
       "priority_score": 148
     },
     {
+      "problem_id": "mo-165616",
+      "title": "Numbers expressible as sums of prime powers larger than n",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:52:41.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128387",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_165616",
+      "proofFile": "proofs/mo-165616.lean",
+      "lean_preview": "theorem main : ∀ m n : ℕ, Nat.Coprime m n → 1 < m → 1 < n →\n    (¬ ∃ x y : ℕ, x * m + y * n = m * n - m - n) ∧\n      ∀ k : ℕ, m * n - m - n < k → ∃ x y : ℕ, x * m + y * n = k",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "euler",
+        "frobenius",
+        "prime",
+        "ramanujan"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "sunflower-base-certificates",
+        "tensor-perron-frobenius-scaling"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "oeis-a082300",
+      "title": "A082300: Numbers relatively prime to the sum of their prime factors (with repetition).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:52:39.288921+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128608",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a082300",
+      "proofFile": "proofs/oeis-a082300.lean",
+      "lean_preview": "theorem main :\n    (fun n : ℕ => (Nat.nth P n : ℝ)) ~[atTop] fun n : ℕ => π ^ 2 / 6 * n",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "oeis-a105414",
+      "title": "A105414: Primes p = prime(k) such that p+2 and prime(k+7)-2 are both prime numbers.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T04:52:39.098184+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128580",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a105414",
+      "proofFile": "proofs/oeis-a105414.lean",
+      "lean_preview": "theorem main : ∀ m : ℕ, 1 < m → (goodIndices m).Infinite",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "oeis-a391721",
+      "title": "A391721: Restricted size Ramsey numbers r*(P3, Cn).",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T04:52:38.406861+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128569",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_oeis_a391721",
+      "proofFile": "proofs/oeis-a391721.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 10 ≤ n → a n = 2 * n - 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "ramsey"
+      ],
+      "matched_repos": [
+        "offdiag-ramsey-multiplicity-k4-k5",
+        "ramsey-multiplicity-k4-k5",
+        "ramsey-multiplicity-k6",
+        "ramsey-multiplicity-k7"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "mo-418349",
       "title": "What does Hilbert's 90 theorem tell us about Galois fixed points in projective space?",
       "outcome": "pending",
@@ -5593,6 +5750,181 @@
       ],
       "top_repo_score": 9,
       "priority_score": 135
+    },
+    {
+      "problem_id": "arxiv-2603.19824",
+      "title": "A dynamical system framework yielding quantitative inverse spectral results for Sturm-Liouville operators",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:49:53.025359+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172165#proofs/arxiv-2603.19824.lean",
+      "fields": [
+        "Real Functions"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2603_19824",
+      "proofFile": "proofs/arxiv-2603.19824.lean",
+      "lean_preview": "theorem main :\n    ∀ (p : ℝ≥0∞) (m : ℕ) (q₀ : ℝ → ℝ) (eigenvalue : ℝ),\n      1 < p → 0 < m → MemLp q₀ p unitMeasure →\n      ∃ q : ℝ → ℝ, MemLp q p unitMeasure ∧ IsNthDirichletEigenvalue q m eigenvalue ∧\n        ∀ r : ℝ → ℝ, MemLp r p unitMeasure → IsNthDirichletEigenvalue r m eigenvalue →\n          ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "eigenvalue",
+        "frame",
+        "operator",
+        "spectral"
+      ],
+      "matched_repos": [
+        "pde-spectral-energy-cfl-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "dynamical-contraction-symplectic-geometry",
+        "extremal-spectral-graph-envelopes",
+        "finite-sample-spectral-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
+    },
+    {
+      "problem_id": "arxiv-2510.08947",
+      "title": "On positive solutions of Lane-Emden equations on the integer lattice graphs",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:38:19.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128303",
+      "fields": [
+        "PDEs"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2510_08947",
+      "proofFile": "proofs/arxiv-2510.08947.lean",
+      "lean_preview": "theorem main : ∀ (d : ℕ) (α q : ℝ) (τ : ℕ → ℝ), 3 ≤ d → α < 2 → 0 < q →\n    q < ((d : ℝ) - α) / ((d : ℝ) - 2) →\n    τ 0 = 2 - (d : ℝ) → (∀ j : ℕ, τ (j + 1) = τ j * q + 2 - α) →\n    StrictMono τ ∧\n      ∀ t : ℝ, τ 0 < t → (q < 1 → t < (2 - α) / (1 - q)) →\n        ∃ j₀ : ℕ, 1 ≤ j₀ ∧ t ≤ τ j₀ ∧ τ (j₀ -",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "graph",
+        "hardy",
+        "sobolev"
+      ],
+      "matched_repos": [
+        "graph-slepian-area-laws",
+        "positive-grassmannian-plucker-chasm",
+        "psd-graph-positivity-clifford-chasm",
+        "erdos86-c4-full-q4",
+        "polynomial-master-equations-certificates",
+        "positive-curvature-clique-exclusion-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 136
+    },
+    {
+      "problem_id": "mo-368030",
+      "title": "Regarding subspace generated by the polynomial multiples of outer functions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:38:18.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127863",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_368030",
+      "proofFile": "proofs/mo-368030.lean",
+      "lean_preview": "theorem main :\n    (∀ p : ℝ, 0 < p → ∀ ε : ℝ, 0 < ε →\n      ∃ h : ℂ → ℂ, IsInHInfty h ∧ ¬ IsOuter h ∧\n        hardyNorm p (fun z => 1 - h z) < ε) ∧\n    (∀ h : ℂ → ℂ, IsInHInfty h → ¬ IsOuter h →\n      ∀ P : Polynomial ℂ, 1 ≤ hInftyNorm (fun z => 1 - P.eval z * h z))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "hardy",
+        "operator",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "complex-polynomial-szego-mahler-geometry",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 132
+    },
+    {
+      "problem_id": "mo-203357",
+      "title": "Parity-check matrix for code with variable block size and minimum distance",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:34:44.729224+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91372",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_203357",
+      "proofFile": "proofs/mo-203357.lean",
+      "lean_preview": "theorem main : ∀ (K : Type*) [Field K] [Fintype K] (n : ℕ),\n    (∃ H : Matrix (Fin 20) (Fin n) K, prefixNonsingular H) ↔ n ≤ Fintype.card K",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "lean-transfer-matrix",
+        "respaldo-lean-transfer-matrix",
+        "erdos-36-minimum-overlap",
+        "grh-lean-linear-window-sharp-bounds"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "oeis-a385525",
+      "title": "A385525: Consider the graph whose vertices are the points of the n-dimensional cubic lattice with points connected by all integer-length di",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:34:44.14992+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128166",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a385525",
+      "proofFile": "proofs/oeis-a385525.lean",
+      "lean_preview": "theorem main :\n    ∀ d : ℕ, 3 ≤ d → ∃ m side : ℕ, (m = 3 ∨ m = 4) ∧\n      HasWalk d m side ∧\n      IsLeast {L : ℕ | ∃ a b : ℕ, HasWalk d a b ∧ L = a * b} (m * side)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "graph-slepian-area-laws",
+        "psd-graph-positivity-clifford-chasm",
+        "spectral-graph-extremal-geometry",
+        "extremal-spectral-graph-envelopes",
+        "quantum-graph-braess",
+        "split-graph-2pebbling"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
     },
     {
       "problem_id": "mo-136929",
@@ -7053,6 +7385,33 @@
         "erdos-86-hypercube-c4"
       ],
       "top_repo_score": 8,
+      "priority_score": 91
+    },
+    {
+      "problem_id": "oeis-a271644",
+      "title": "A271644: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such that w*x + 2*x*y + 2*y*z is a square, where w is a positive intege",
+      "outcome": "open",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a271644",
+      "proofFile": "proofs/oeis-a271644.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ w x y z : ℕ, 0 < w ∧ n = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 ∧\n      IsSquare (w * x + 2 * x * y + 2 * y * z)",
+      "open_steps_remaining": [
+        "oeis-a271644.R1.H2.R1.H1",
+        "oeis-a271644.R1.H2.R1.H2",
+        "oeis-a271644.R1.H2"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 5,
       "priority_score": 91
     },
     {

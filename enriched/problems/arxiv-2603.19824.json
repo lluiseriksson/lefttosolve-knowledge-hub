@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2603.19824",
+  "title": "A dynamical system framework yielding quantitative inverse spectral results for Sturm-Liouville operators",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2603.19824",
+  "module": "OMAStatements.S_arxiv_2603_19824",
+  "file": "statements/arxiv-2603.19824.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2603.19824.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Previous efforts relying on convex analysis have been confined solely to {\\em qualitative} analysis due to the inherent limitations of convex-analytic techniques for inverse problems, while the {\\bf quantitative} counterpart has remained an open problem.\n\nThis paper establishes a dynamical-system framework that yields quantitative results for the inverse optimal spectral problem of reconstructing a potential $\\hat{q}$ from finite observed eigenvalues to achieve an optimal approximation of the target potential $q_0$. Previous efforts relying on convex analysis have been confined solely to {\\em qualitative} analysis due to the inherent limitations of convex-analytic techniques for inverse problems, while the {\\bf quantitative} counterpart has remained an open problem. Based on our dynamical-system framework, we provide a quantitative characterization of the relationship between the reconstructed potential $\\hat{q}$, its target potential $q_0$, and the observed eigenvalue $λ_*$. In particular, for ${q} \\in \\mathcal{L}^2$, our framework yields a substantially stronger conclusion. Remarkably, our dynamical-system framework secures the uniqueness of $\\hat{q}$ over the full parameter space $(λ_*, q_0)$, liberating the theory from the prevailing constraint $λ_* > λ_1(q_0)$ (where $λ_*$ is the observed eigenvalue and $λ_1$ is the …",
+  "lean": "theorem main :\n    ∀ (p : ℝ≥0∞) (m : ℕ) (q₀ : ℝ → ℝ) (eigenvalue : ℝ),\n      1 < p → 0 < m → MemLp q₀ p unitMeasure →\n      ∃ q : ℝ → ℝ, MemLp q p unitMeasure ∧ IsNthDirichletEigenvalue q m eigenvalue ∧\n        ∀ r : ℝ → ℝ, MemLp r p unitMeasure → IsNthDirichletEigenvalue r m eigenvalue →\n          eLpNorm (q - q₀) p unitMeasure ≤ eLpNorm (r - q₀) p unitMeasure",
+  "solution": {
+    "problem_id": "arxiv-2603.19824",
+    "handle": "alireza-karimi",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172165#proofs/arxiv-2603.19824.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T04:49:53.025359+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:44:53Z"
+}
