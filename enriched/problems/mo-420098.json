@@ -1,0 +1,36 @@
+{
+  "id": "mo-420098",
+  "title": "Minimal number of generators of kernel of a matrix of polynomials over $\\mathbb Q$ and $\\mathbb Z$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/420098",
+  "module": "OMAStatements.S_mo_420098",
+  "file": "statements/mo-420098.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420098.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\im{im}$I have asked some related questions before on math.SE here and on MathOverflow here (answered here). This post is self-contained.\n\nLet $R' = \\mathbb Q[x_1,\\dotsc,x_n]$, and let $M'$ be a submodule of a free $R'$-module, $R'^k$. Since $R'$ is Noetherian, $M'$ is finitely generated. Choose a minimal generating set of $M'$ with least cardinality, say $l$, and let $A$ be the $k\\times l$ matrix whose columns are these generators of $M'$. Without loss of generality, we can choose these generators to have polynomials with only integer coefficients. Let $\\varphi':R'^l \\rightarrow R'^k$ be the map associated with the matrix $A$.\n\nLet $R = \\mathbb Z[x_1,\\dotsc,x_n]$, and consider the map $\\varphi:R^l \\rightarrow R^k$ associated with the same matrix $A$.\n\nQuestion: Is $\\mu_R(\\ker \\varphi) = \\mu_{R'}(\\ker \\varphi')$?\n\nHere $\\mu_S(N)$ denotes the minimal number of generators of $N$, an $S$-module. Since both $R$ and $R'$ are Noetherian, the above numbers are finite.\n\nAttempt: When $n\\le 1$, $R'$ is a PID, so $M'$ is free, which means $\\ker \\varphi' = 0$. Then $\\ker \\varphi = 0$ because both $\\varphi$ and $\\varphi'$ are associated with the same matrix $A$. Hence, …",
+  "lean": "theorem main :\n    ∀ (n k l : ℕ) (A : Matrix (Fin k) (Fin l) (MvPolynomial (Fin n) ℤ)),\n      let R := MvPolynomial (Fin n) ℤ\n      let R' := MvPolynomial (Fin n) ℚ\n      let A' : Matrix (Fin k) (Fin l) R' := A.map (MvPolynomial.map (Int.castRingHom ℚ))\n      let φ : (Fin l → R) →ₗ[R] (Fin k → R) := Matrix.mulVecLin A\n      let φ' : (Fin l → R') →ₗ[R'] (Fin k → R') := Matrix.mulVecLin A'\n      (∀ (m : ℕ) (g : Fin m → ↥(LinearMap.range φ')),\n        Submodule.span R' (Set.range g) = ⊤ → l ≤ m) →\n      sInf { m : ℕ | ∃ g : Fin m → ↥(LinearMap.ker φ), Submodule.span R (Set.range g) = ⊤ } =\n        sInf { m : ℕ | ∃ g : Fin m → ↥(LinearMap.ker φ'),\n          Submodule.span R' (Set.range g) = ⊤ }",
+  "solution": {
+    "problem_id": "mo-420098",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-420098.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:16:45.159458+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:22:47Z"
+}

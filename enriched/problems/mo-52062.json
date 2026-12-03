@@ -1,0 +1,36 @@
+{
+  "id": "mo-52062",
+  "title": "Existence of partitions of $S^{n-1}$ with hypercubes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/52062",
+  "module": "OMAStatements.S_mo_52062",
+  "file": "statements/mo-52062.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-52062.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For which value of the integer $n$ does there exist a partition of $S^{n-1}$, the unit sphere of $\\mathbb{R}^n$ for the euclidean norm, by a family of images of the standard hypercube $C=\\{ (e_1, ..., e_n)|\\forall i, e_i = \\pm 1/\\sqrt{n}\\}$ by isometries of $\\mathbb{R}^n$ ? \n\n$n=1, 2,4,8$ can be shown to work with the help of complex numbers/quaternions/octonions (for instance, for $n=2$, the set of cubes $\\{C_{\\theta}, 0<\\theta\\leq \\pi/2\\}$ for $C_{\\theta}=e^{i\\theta}\\{1,i,-1,-i\\}$ is a solution to the problem); I am interested in the general behavior, and in computable solutions if they exist.",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n →\n    ∃ parts : Set (Set (EuclideanSpace ℝ (Fin n))),\n      Set.PairwiseDisjoint parts id ∧\n      ⋃₀ parts = Metric.sphere 0 1 ∧\n      ∀ s ∈ parts, ∃ f : EuclideanSpace ℝ (Fin n) ≃ᵢ EuclideanSpace ℝ (Fin n),\n        s = f '' cube n",
+  "solution": {
+    "problem_id": "mo-52062",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126911",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T04:12:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:22:59Z"
+}

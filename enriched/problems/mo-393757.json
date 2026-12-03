@@ -1,0 +1,36 @@
+{
+  "id": "mo-393757",
+  "title": "Tensor product of associated vector bundles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/393757",
+  "module": "OMAStatements.S_mo_393757",
+  "file": "statements/mo-393757.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393757.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(P, X, \\pi, G)$ and $(P', X, \\pi', G')$ be two principal bundles (with Lie groups $G$, $G'$ respectively). Given a vector space $V$ and representations $\\rho, \\rho'$ of the Lie groups in this vector space that they satisfy $\\rho(g) \\rho'(g') = \\rho'(g') \\rho(g)$ for $(g, g') \\in G\\times G'$ , consider the associated bundles $\\xi = (P \\times_{\\rho} V, X, V)$ and $\\xi' = (P' \\times_{\\rho'} V, X, V)$.\nIf I make the \"product bundle\" (David Bleecker Gauge theory and variational principles page 90-91)\n\n$$P \\circ P' := \\{(p, p') \\in P \\times P'| \\pi(p) = \\pi'(p')\\},$$\nwill be the associated vector bundle\n\n$$P \\circ P' \\times_{\\rho \\times \\rho'} V$$\nrelated to the tensor bundle $\\xi \\otimes \\xi'$ in some way? If they are related, what is this relation?\n\nI have this doubt because, in gauge theory, some authors use tensor product of vector bundles to get a final vector bundle and others using the \"product bundle\" mentioned above, and I want know if this things are equivalent, but I don't find this in none place.\n\nAppreciate.",
+  "lean": "theorem main :\n    (∀ (k X G G' V W : Type) [Field k] [Group G] [Group G']\n        [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]\n        (P : PrincipalBundle X G) (P' : PrincipalBundle X G')\n        (ρ : Representation k G V) (ρ' : Representation k G' W),\n      ∃ ψ : ∀ x : X,\n          TensorProduct k (AssocFiber P x ρ) (AssocFiber P' x ρ') ≃ₗ[k]\n            AssocFiber (fiberProduct P P') x (extTensorRep ρ ρ'),\n        ∀ (x : X) (p : P.total) (hp : P.proj p = x)\n          (p' : P'.total) (hp' : P'.proj p' = x) (v : V) (w : W),\n          ψ x (TensorProduct.tmul k (assocMk P x ρ p hp v) (assocMk P' x ρ' p' hp' w)) =\n            assocMk (fiberProduct P P') x (extTensorRep ρ ρ') ⟨(p, p'), hp.trans hp'.symm⟩\n              hp (TensorProduct.tmul k v w)) ∧\n    (∀ (k X G G' V : Type) [Field k] [Group G] [Group G']\n        [AddCommGroup V] [Module k V] [Module.Finite k V]\n        (P : PrincipalBundle X G) (P' : PrincipalBundle X G')\n        (ρ : Representation k G V) (ρ' : Representation k G' V)\n        (hcomm : ∀ (g : G) (g' : G') (v : V), ρ g (ρ' g' v) = ρ' g' (ρ g v)),\n      1 < Module.finrank k V →\n      ∀ x : X,\n        IsEmpty\n          (AssocFiber (fiberProduct P P') x (commutingMulRep ρ ρ' hcomm) ≃ₗ[k]\n            TensorProduct k (AssocFiber P x ρ) (AssocFiber P' x ρ'))) ∧\n    (∀ (k X G G' V : Type) [Field k] [Group G] [Group G']\n        [AddCommGroup V] [Module k V]\n        (P : PrincipalBundle X G) (P' : PrincipalBundle X G')\n        (ρ : Representation k G V) (ρ' : Representation k G' V)\n        (hcomm : ∀ (g : G) (g' : G') (v : V), ρ g (ρ' g' v) = ρ' g' (ρ g v)),\n      Module.finrank k V = 1 →\n      ∀ e : V, e ≠ 0 →\n      ∃ φ : ∀ x : X,\n          TensorProduct k (AssocFiber P x ρ) (AssocFiber P' x ρ') ≃ₗ[k]\n            AssocFiber (fiberProduct P P') x (commutingMulRep ρ ρ' hcomm),\n        ∀ (x : X) (p : P.total) (hp : P.proj p = x)\n          (p' : P'.total) (hp' : P'.proj p' = x) (a b : k),\n          φ x (TensorProduct.tmul k (assocMk P x ρ p hp (a • e))\n              (assocMk P' x ρ' p' hp' (b • e))) =\n            assocMk (fiberProduct P P') x (commutingMulRep ρ ρ' hcomm)\n              ⟨(p, p'), hp.trans hp'.symm⟩ hp ((a * b) • e))",
+  "solution": {
+    "problem_id": "mo-393757",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-393757.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:13:14.393763+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:22:50Z"
+}

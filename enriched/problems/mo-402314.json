@@ -1,0 +1,36 @@
+{
+  "id": "mo-402314",
+  "title": "Extending Ky Fan's eigenvalues inequality to kernel operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/402314",
+  "module": "OMAStatements.S_mo_402314",
+  "file": "statements/mo-402314.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402314.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "--Migrating from MSE since it might fit better here--\n\nBase result\n\nThe following result in Terry Tao's book, 'p. 47, Ky Fan inequality' reads as:\n\n$$\\sum_i\\lambda_i(A+B) \\leq \\sum_i \\lambda_i(A) + \\lambda_i(B)$$\n\nwhere $A, B$ are Hermitian matrices and $\\lambda_i(X)$ with $X$ Hermitian denotes the $i$'th eigenvalue of $X$, such that w.l.o.g. $\\lambda_1(X) \\geq \\dots \\geq \\lambda_n(X).$\n\nGoing from Hermitian matrices to kernel operators\n\nConsider the operator induced by a stationary positive semi-definite kernel $k(x, y) := k(\\Vert x - y \\Vert)$\n\n$$Tf(x) = \\int_0^1 k(x,y) f(y) d\\mu$$ with $T \\in L^2([0, 1], \\mu)$ where $\\mu$ is some arbitrary measure. I'm interested in Mercer kernels, i.e. kernels which have an eigenfunction expansion of the form\n\n$$k(x, y) := \\sum_i \\lambda_i \\phi_i(x) \\phi_i(y)$$\n\nwhere $\\big \\langle \\phi_i, \\phi_j \\big\\rangle_{L^2(\\mu)} = \\delta_{ij}$, and $\\big\\langle k(x, \\cdot), \\phi_i \\big\\rangle_{L^2(\\mu)} = \\lambda_i \\phi_i(x)$, and the eigenvalues $\\lambda_i$ decay very fast (i.e. polynomial and exponential decay).\n\nActual Question\n\nI feel that Ky Fan's inequality should apply directly to kernel operators as well, i.e. considering $k_1(\\cdot, \\cdot), …",
+  "lean": "theorem main :\n    (∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n      (T : H →L[ℝ] H), IsCompactOperator T → T.IsPositive →\n        ∃! lam : ℕ → ℝ, IsOrderedPosEigenvalues T lam) ∧\n    (∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n      (T : H →L[ℝ] H), IsCompactOperator T → T.IsPositive →\n        ∀ k : ℕ, (∃ e : Fin k → H, Orthonormal ℝ e) →\n          kyFanTopEigSum T k =\n            ⨆ e : {e : Fin k → H // Orthonormal ℝ e}, ∑ i : Fin k, inner ℝ (T (e.1 i)) (e.1 i)) ∧\n    (∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n      (A B : H →L[ℝ] H), IsCompactOperator A → A.IsPositive →\n        IsCompactOperator B → B.IsPositive →\n        IsCompactOperator (A + B) ∧ (A + B).IsPositive ∧\n          ∀ k : ℕ, kyFanTopEigSum (A + B) k ≤ kyFanTopEigSum A k + kyFanTopEigSum B k) ∧\n    (∀ (X : Type*) [MeasurableSpace X] (μ : MeasureTheory.Measure X)\n      [MeasureTheory.IsFiniteMeasure μ] (K₁ K₂ : MercerKernel μ),\n        ∃! T₁ : (MeasureTheory.Lp ℝ 2 μ) →L[ℝ] (MeasureTheory.Lp ℝ 2 μ),\n          IsCompactOperator T₁ ∧ T₁.IsPositive ∧ IsKernelOperator μ K₁.k T₁ ∧\n            ∃! T₂ : (MeasureTheory.Lp ℝ 2 μ) →L[ℝ] (MeasureTheory.Lp ℝ 2 μ),\n              IsCompactOperator T₂ ∧ T₂.IsPositive ∧ IsKernelOperator μ K₂.k T₂ ∧\n              IsCompactOperator (T₁ + T₂) ∧ (T₁ + T₂).IsPositive ∧\n              IsKernelOperator μ (fun x y => K₁.k x y + K₂.k x y) (T₁ + T₂) ∧\n              ∀ k : ℕ, kyFanTopEigSum (T₁ + T₂) k ≤ kyFanTopEigSum T₁ k + kyFanTopEigSum T₂ k)",
+  "solution": {
+    "problem_id": "mo-402314",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-402314.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:14:16.389763+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:23:04Z"
+}

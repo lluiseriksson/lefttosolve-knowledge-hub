@@ -1,0 +1,37 @@
+{
+  "id": "mo-287282",
+  "title": "Coarsely Lipschitz retractions onto cyclic subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/287282",
+  "module": "OMAStatements.S_mo_287282",
+  "file": "statements/mo-287282.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287282.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A good way to show that a subspace is undistorted is to give a coarse Lipschitz retraction of the whole space onto that subspace. This question is about a failure of the converse.\n\nLet $G$ be a finitely generated group, and fix a word-metric $d$ on\n$G$. Say that $G$ has the \"cyclic coarse retracts property (CCRP)\" if\nfor every $g\\in G$, either:\n\n(1) there is a coarsely Lipschitz coarse retraction $f:G\\to\\langle\ng\\rangle$, or\n\n(2) $\\langle g\\rangle$ is distorted.\n\n(In (1), I just mean a map $f$ so that there is a constant $C$ such that\n$d(f(g^n),g^n)\\leq C$ for all $n$ and $d(f(h),f(k))\\leq Cd(h,k)+C$ for\nall $h,k\\in G$. I don't ask that $f$ is a homomorphism.)\n\nNote that whether or not $G$ has the CCRP is independent of the choice\nof finite generating set. Examples of groups with CCRP include: torsion\ngroups (trivially), hyperbolic groups, CAT(0) groups, Baumslag-Solitar\ngroups, the Heisenberg group (I think), etc.\n\nWhat are some examples of finitely presented groups $G$ that do not have\nthe CCRP? I'd like to have a list of a few examples to see how this property fails. A characterization of groups which have this property would be even better!\n\n(Note: one can construct finitely …",
+  "lean": "theorem main :\n    ¬ (∃ (n : ℕ) (rels : Finset (FreeGroup (Fin n))),\n      let G := FreeGroup (Fin n) ⧸ Subgroup.normalClosure (rels : Set (FreeGroup (Fin n)))\n      ∃ (s : Finset G) (Γ : SimpleGraph G), Γ.Connected ∧\n        (∀ x y : G, Γ.Adj x y ↔ x ≠ y ∧ (x⁻¹ * y ∈ s ∨ y⁻¹ * x ∈ s)) ∧\n        ¬ (∀ g : G, coarseRetract Γ g ∨ ¬ undistorted Γ g))",
+  "solution": {
+    "problem_id": "mo-287282",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118826",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T02:37:19.188133+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:23:02Z"
+}

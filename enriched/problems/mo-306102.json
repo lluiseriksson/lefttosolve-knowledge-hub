@@ -1,0 +1,37 @@
+{
+  "id": "mo-306102",
+  "title": "Does a spectral gap lift to covering spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/306102",
+  "module": "OMAStatements.S_mo_306102",
+  "file": "statements/mo-306102.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306102.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a complete Riemannian manifold. Denote $\\Delta_M\\ge0$ the unique self-adjoint extension of the Laplace-Beltrami operator in $L^2(M)$ and $\\sigma(\\Delta_M)\\subset [0,\\infty)$ its spectrum. Further define:\n\n$$\\lambda(M):=\\inf\\{\\mu\\in\\sigma(\\Delta_M)\\vert~\\mu\\neq 0\\}$$\nQuestion: Let $N$ be a complete Riemannian manifold with $\\lambda(N)>0$. If $p\\colon \\hat N\\rightarrow N$ is a finite sheeted Riemannian covering, do we also have $\\lambda(\\hat N)>0$?\n\nI have asked the same question on math.stackexchange without receiving an answer. Please see there for some examples and my attempts to answer the question.",
+  "lean": "theorem main :\n    -- 1. Universal Bottom-of-Spectrum Lifting Theorem (any covering, finite or infinite)\n    (∀ (Vh V : Type) (Gh : SimpleGraph Vh) (G : SimpleGraph V)\n      [∀ u, Fintype (Gh.neighborSet u)] [∀ v, Fintype (G.neighborSet v)] (p : Vh → V),\n      IsGraphCovering Gh G p →\n        (∀ f : Vh →₀ ℝ, ∃ g : V →₀ ℝ,\n          l2NormSq g = l2NormSq f ∧ dirichletEnergy G g ≤ dirichletEnergy Gh f) ∧\n        (∀ c : ℝ,\n          (∀ h : V →₀ ℝ, c * l2NormSq h ≤ dirichletEnergy G h) →\n          (∀ f : Vh →₀ ℝ, c * l2NormSq f ≤ dirichletEnergy Gh f))) ∧\n    -- 2a. Finite-sheeted covering of finite graphs: pullback, eigenvalue inclusion, λ₁(Gh) ≤ λ₁(G)\n    (∀ (Vh V : Type) [Fintype Vh] [Fintype V] [DecidableEq Vh] [DecidableEq V]\n      (Gh : SimpleGraph Vh) (G : SimpleGraph V) [DecidableRel Gh.Adj] [DecidableRel G.Adj]\n      (p : Vh → V) (k : ℕ),\n      0 < k → IsGraphCovering Gh G p → HasConstantFiberCard p k →\n        (∀ h : V → ℝ,\n          finDirichletEnergy Gh (h ∘ p) = (k : ℝ) * finDirichletEnergy G h ∧\n          (∑ u : Vh, (h (p u)) ^ 2) = (k : ℝ) * ∑ x : V, (h x) ^ 2 ∧\n          ∀ u : Vh, finLaplacian Gh (h ∘ p) u = finLaplacian G h (p u)) ∧\n        (∀ μ : ℝ,\n          (∃ h : V → ℝ, h ≠ 0 ∧ finLaplacian G h = μ • h) →\n          (∃ f : Vh → ℝ, f ≠ 0 ∧ finLaplacian Gh f = μ • f)) ∧\n        (2 ≤ Fintype.card V → spectralGap Gh ≤ spectralGap G)) ∧\n    -- 2b. Positive gap on every finite connected graph with explicit diameter lower bound\n    (∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (D : ℕ),\n      G.Connected → 2 ≤ Fintype.card V → 1 ≤ D → (∀ u v : V, G.dist u v ≤ D) →\n        1 / ((Fintype.card V : ℝ) * (D : ℝ)) ≤ spectralGap G ∧ 0 < spectralGap G) ∧\n    -- 2c. Exact cycle spectral gap and unbounded shrinkage along k-fold cyclic covers C_{km} → C_m\n    (∀ n : ℕ, 3 ≤ n →\n      spectralGap (cycleGraph n) = 2 * (1 - Real.cos (2 * Real.pi / (n : ℝ))) ∧\n      0 < spectralGap (cycleGraph n)) ∧\n    (∀ m : ℕ, (hm : 3 ≤ m) →\n      (∀ k : ℕ, 1 ≤ k →\n        IsGraphCovering (cycleGraph (k * m)) (cycleGraph m) (cycleProj k m (by omega)) ∧\n        HasConstantFiberCard (cycleProj k m (by omega)) k ∧\n        0 < spectralGap (cycleGraph (k * m))) ∧\n      Filter.Tendsto (fun k : ℕ => spectralGap (cycleGraph (k * m))) Filter.atTop (nhds 0)) ∧\n    -- 3a. Exact cyclic-cover block diagonalization into twisted Hermitian Laplacians\n    (∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n      (k : ℕ) [NeZero k] (α : V → V → ZMod k) (hskew : ∀ u v, α v u = -α u v),\n      IsGraphCovering (voltageCover G α hskew) G Prod.fst ∧\n      HasConstantFiberCard (Prod.fst : V × ZMod k → V) k ∧\n      (∀ μ : ℂ,\n        (∃ f : V × ZMod k → ℂ, f ≠ 0 ∧ complexLaplacian (voltageCover G α hskew) f = μ • f) ↔\n        (∃ r : ZMod k, ∃ ψ : V → ℂ, ψ ≠ 0 ∧ twistedLaplacian G α r ψ = μ • ψ)) ∧\n      (∀ c : ℝ,\n        (∀ f : V × ZMod k → ℝ, (∑ x, f x = 0) →\n          c * (∑ x, (f x) ^ 2) ≤ finDirichletEnergy (voltageCover G ",
+  "solution": {
+    "problem_id": "mo-306102",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-306102.lean",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-03T19:10:02.909928+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:22:45Z"
+}

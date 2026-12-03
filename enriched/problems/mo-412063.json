@@ -1,0 +1,37 @@
+{
+  "id": "mo-412063",
+  "title": "Pushforward of a Cohen-Macaulay module",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/412063",
+  "module": "OMAStatements.S_mo_412063",
+  "file": "statements/mo-412063.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412063.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f \\colon R \\to S$ be a homomorphism between (local Noetherian) rings which turns $S$ into a finitely generated $R-$module and let $M$ be a finitely generated over $S$.\n\nIs $M$ is Cohen-Macaulay over $S$ if and only if $M$ is Cohen-Macaulay over $R$? Is $\\text{depth}_R(M) = \\text{depth}_S(M)$?",
+  "lean": "theorem main :\n    ∀ {R S M : Type*}\n      [CommRing R] [IsLocalRing R] [IsNoetherianRing R]\n      [CommRing S] [IsLocalRing S] [IsNoetherianRing S]\n      (f : R →+* S),\n      (letI : Algebra R S := f.toAlgebra; Module.Finite R S) →\n      ∀ [AddCommGroup M] [Module S M] [Module.Finite S M],\n        letI : Module R M := Module.compHom M f\n        (moduleDepth R M = moduleDepth S M) ∧\n          (IsCohenMacaulayModule R M ↔ IsCohenMacaulayModule S M)",
+  "solution": {
+    "problem_id": "mo-412063",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-412063.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:15:04.030317+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:23:06Z"
+}

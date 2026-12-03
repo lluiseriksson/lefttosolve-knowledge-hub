@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T18:54:58Z` (Cycle #30).
+Updated `2026-12-03T19:23:08Z` (Cycle #31).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -66,10 +66,6 @@ Updated `2026-12-03T18:54:58Z` (Cycle #30).
 - **`Green14.W_3_13`** (2 open steps remaining; repos: general)
   - Open step: `Green14.W_3_13.R1.H1.R1.H2.R1.H2`
   - Open step: `Green14.W_3_13.R1.H1.R2.H2`
-- **`oeis-a307542`** (3 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, ac0-not-in-bqac0-qpoly-certificates, extension-complexity-nonadditivity-certificates)
-  - Open step: `oeis-a307542.R1.H2.R1.H1`
-  - Open step: `oeis-a307542.R1.H2.R1.H2`
-  - Open step: `oeis-a307542.R1.H2`
 - **`oeis-a345079`** (3 open steps remaining; repos: openai-strongly-polynomial-lp-certificates, polynomial-master-equations-certificates, complex-polynomial-szego-mahler-geometry, polynomial-decomposition-reconfig-certificates, polynomial-heat-collapse, nearly-optimal-integer-roots-certificates)
   - Open step: `oeis-a345079.R1.H1`
   - Open step: `oeis-a345079.R1.H2`
@@ -78,6 +74,10 @@ Updated `2026-12-03T18:54:58Z` (Cycle #30).
   - Open step: `Erdos813.erdos_813.variants.upper.R2.H2`
   - Open step: `Erdos813.erdos_813.variants.upper.R1.H1`
   - Open step: `Erdos813.erdos_813.variants.upper.R1.H2`
+- **`oeis-a307542`** (3 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, ac0-not-in-bqac0-qpoly-certificates, extension-complexity-nonadditivity-certificates)
+  - Open step: `oeis-a307542.R1.H2.R1.H1`
+  - Open step: `oeis-a307542.R1.H2.R1.H2`
+  - Open step: `oeis-a307542.R1.H2`
 - **`oeis-a293658`** (3 open steps remaining; repos: ac0-not-in-bqac0-qpoly-certificates, submodular-base-polytope-geometry, sunflower-base-certificates)
   - Open step: `oeis-a293658.R1.H2.R1.H1`
   - Open step: `oeis-a293658.R1.H2.R1.H2`
@@ -97,7 +97,7 @@ Updated `2026-12-03T18:54:58Z` (Cycle #30).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `99` steps solved in last 24h (`3444` total solved steps)
+- **`Erdos1052.erdos_1052`**: `99` steps solved in last 24h (`3441` total solved steps)
 - **`Erdos101.erdos_101`**: `11` steps solved in last 24h (`1101` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `8` steps solved in last 24h (`323` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)

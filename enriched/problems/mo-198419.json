@@ -1,0 +1,36 @@
+{
+  "id": "mo-198419",
+  "title": "Euler series with milder divergence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/198419",
+  "module": "OMAStatements.S_mo_198419",
+  "file": "statements/mo-198419.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-198419.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Theorema 19 in Euler's memoir \"Variae observationes circa series inﬁnitas\" says \n\n The sum of the reciprocals of the prime numbers is inﬁnitely great but is inﬁnitely times less than the sum of the harmonic series. And the sum of the former is as the logarithm of the sum of the latter.\n\nIn modern terms ($p$ denotes a prime number) \n$$\\lim_{n\\to \\infty}\\left(\\sum_{k\\le n}\\frac{1}{k}-\\ln{n}\\right )=\\gamma_1,$$ \nand\n$$\\lim_{n\\to \\infty}\\left(\\sum_{p\\le n}\\frac{1}{p}-\\ln{\\ln{{n}}}\\right )=\\gamma_2,$$\nwhere $\\gamma_1\\approx 0.5772156649$ is the Euler–Mascheroni constant and $\\gamma_2\\approx 0.2614972128$ is the Mertens Constant.\n\nCan we extend this further? That is can we indicate a subseries of the harmonic series whose sum is \"inﬁnitely times less\" than the sum of the Euler series and \"equals\" the logarithm of the sum of the latter:\n$$\\lim_{n\\to \\infty}\\left(\\sum_{k(with\\,some\\,condition\\,on\\,it)\\le n}\\frac{1}{k}-\\ln{\\ln{{\\ln{n}}}}\\right )=\\gamma_3?$$",
+  "lean": "theorem main : ¬ Summable (fun n : ℕ => (n : ℝ)⁻¹)",
+  "solution": {
+    "problem_id": "mo-198419",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127873",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T04:31:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:22:55Z"
+}

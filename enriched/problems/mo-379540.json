@@ -1,0 +1,37 @@
+{
+  "id": "mo-379540",
+  "title": "$L^2$ uniform integrability in terms of Fourier coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/379540",
+  "module": "OMAStatements.S_mo_379540",
+  "file": "statements/mo-379540.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379540.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a bounded sequence $(f_n)_n$ in $L^2(\\mathbf{T})$ where $\\mathbf{T}:=\\mathbf{R}/\\mathbf{Z}$, the strong compactness of $(f_n)_n$ is equivalent to $$\\lim_N \\sup_n \\sum_{|k|\\geq N} |c_k(f_n)|^2=0,$$ where $(c_k(f_n))_{k\\in \\mathbf{Z}}$ are the Fourier coefficients of $f_n$. This criteria expresses a condition of (uniform) decay on those coefficients in order to get compactness.\n\nNow, let's assume furthermore that the sequence $(f_n)_n$ converges a.e. (to $0$, w.l.o.g.). In that case, compactness for $(f_n)_n$ is equivalent to its $L^2$-uniform integrability (that is : uniform integrability of $(f_n^2)_n$).\n\nIs there any (refined) criteria on the Fourier coefficients in this situation ? I chose the $L^2(\\mathbf{T})$ framework to exemplify the criteria above, but obviously the question can be stated directly in $L^1(\\mathbf{T})$ : is it possible to quantify the uniform integrability of a bounded sequence $(f_n)_n$ of integrable functions in term of Fourier coefficients ?",
+  "lean": "theorem main :\n    let h1 : Fact ((0 : ℝ) < 1) := ⟨one_pos⟩\n    let μ : Measure (AddCircle (1 : ℝ)) := @AddCircle.haarAddCircle 1 h1\n    ∀ (f : ℕ → Lp ℂ 2 μ), (∃ C : ℝ, ∀ n : ℕ, ‖f n‖ ≤ C) →\n      (IsCompact (closure (Set.range f)) ↔\n        Tendsto (fun N : ℕ => ⨆ n : ℕ,\n          ∑' k : ℤ, if N ≤ k.natAbs then ‖@fourierCoeff 1 h1 ℂ _ _ (f n) k‖ ^ 2 else 0)\n          atTop (𝓝 0)) ∧\n      (∀ g : AddCircle (1 : ℝ) → ℂ,\n        (∀ᵐ t ∂μ, Tendsto (fun n : ℕ => (f n : AddCircle (1 : ℝ) → ℂ) t) atTop (𝓝 (g t))) →\n        (UniformIntegrable (fun n : ℕ => (f n : AddCircle (1 : ℝ) → ℂ)) 2 μ ↔\n          Tendsto (fun N : ℕ => ⨆ n : ℕ,\n            ∑' k : ℤ, if N ≤ k.natAbs then ‖@fourierCoeff 1 h1 ℂ _ _ (f n) k‖ ^ 2 else 0)\n            atTop (𝓝 0)))",
+  "solution": {
+    "problem_id": "mo-379540",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-379540.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:12:48.818232+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:22:55Z"
+}

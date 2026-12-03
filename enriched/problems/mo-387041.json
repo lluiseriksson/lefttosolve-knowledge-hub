@@ -1,0 +1,36 @@
+{
+  "id": "mo-387041",
+  "title": "Alternate proof of easiest special case of PBW theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/387041",
+  "module": "OMAStatements.S_mo_387041",
+  "file": "statements/mo-387041.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387041.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L$ be a Lie algebra over a field $k$ of characteristic $0$ (I'm happy for that field to be $\\mathbb{C}$) and let $U(L)$ be its universal enveloping algebra. One of the standard consequences of the PBW theorem is that the natural map $L \\rightarrow U(L)$ is injective. I was wondering if there are any alternate proofs of this that are easier than just proving the PBW theorem.\n\nOne trivial observation is that by the universal property of $U(L)$, this is true if there is an injective map from $L$ to any associative algebra. This already covers a lot of the Lie algebras that appear in nature; for instance, Lie subalgebras of $\\mathfrak{gl}_n(k)$ lie in the associative algebra of $n \\times n$ matrices.",
+  "lean": "theorem main :\n    ∀ (k : Type*) [Field k] [CharZero k] (L : Type*) [LieRing L] [LieAlgebra k L],\n      Function.Injective (UniversalEnvelopingAlgebra.ι k : L → UniversalEnvelopingAlgebra k L)",
+  "solution": {
+    "problem_id": "mo-387041",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-387041.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:12:52.370913+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:23:07Z"
+}

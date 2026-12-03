@@ -1,0 +1,36 @@
+{
+  "id": "mo-391284",
+  "title": "The dual of $\\mathrm{BV}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 40,
+  "points": 53,
+  "ref": "https://mathoverflow.net/questions/391284",
+  "module": "OMAStatements.S_mo_391284",
+  "file": "statements/mo-391284.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-391284.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\BV{BV}\\DeclareMathOperator\\SBV{SBV}$I'm going to let $\\BV := \\BV(\\mathbb{R}^d)$ denote the space of functions of bounded variation on $\\mathbb{R}^d$. My question concerns the problem of characterizing $\\BV^*$, the dual of $\\BV$, which is still an open problem.\n\nHere are a few of the partial results that are out there:\n\n• Williams and Ziemer: A positive measure $\\mu$ is in $\\BV^*$ if and only if, for any open ball $B \\subset \\mathbb{R}^d$ of radius $r$,\n$$\\mu(B) \\lesssim_d r^{d-1}.$$\n\n• Phuc and Torres: A signed measure $\\nu$ belongs to $\\BV^*$ if and only if there exists a bounded vector field $\\mathbf{F} \\in L^\\infty(\\mathbb{R}^d;\\mathbb{R}^d)$ such that\n$$\\mathrm{div} \\ \\mathbf{F} = \\nu.$$\nAdditionally, they showed that $\\nu \\in \\BV^*$ if and only if, for any open or closed $X \\subset \\mathbb{R}^d$ with smooth boundary,\n$$|\\nu(X)| \\lesssim \\mathcal{H}^{d-1}(\\partial X).$$\nNote that this is $|\\nu(X)|$ as opposed to $|\\nu|(X)$.\n\n• There are a smattering of results regarding $\\BV_{\\frac{d}{d-1}}^*$, where $\\BV_{\\frac{d}{d-1}}$ denotes the space of all $u \\in L^\\frac{d}{d-1}$ whose distributional gradient $\\nabla u$ is a vector-valued measure on $\\mathbb{R}^d$ …",
+  "lean": "theorem main :\n    -- Part 1: Exact 1D Phuc–Torres & Williams–Ziemer characterizations + oscillatory witness\n    ((∀ (ν : ℝ → ℝ) (M : ℝ), Continuous ν → 0 ≤ M →\n        ((∀ u : ℝ → ℝ, IsC1Compact1D u →\n            |∫ x : ℝ, u x * ν x| ≤ M * ∫ x : ℝ, |deriv u x|) ↔\n          (∃ c : ℝ, ∀ x : ℝ, |prim1D ν x - c| ≤ M)) ∧\n        ((∃ c : ℝ, ∀ x : ℝ, |prim1D ν x - c| ≤ M) ↔\n          (∀ a b : ℝ, a ≤ b → |∫ x in a..b, ν x| ≤ 2 * M))) ∧\n     (∀ (μ : ℝ → ℝ) (M : ℝ), Continuous μ → (∀ x, 0 ≤ μ x) → 0 ≤ M →\n        ((∀ u : ℝ → ℝ, IsC1Compact1D u →\n            |∫ x : ℝ, u x * μ x| ≤ M * ∫ x : ℝ, |deriv u x|) ↔\n          (Integrable μ ∧ ∫ x : ℝ, μ x ≤ 2 * M))) ∧\n     (ContDiff ℝ 1 oscDensity ∧\n      ¬ Integrable (fun x : ℝ => |oscDensity x|) ∧\n      (∀ B : ℝ, ∃ R : ℝ, 0 < R ∧ B < ∫ x in (0 : ℝ)..R, |oscDensity x|) ∧\n      (∀ x : ℝ, |prim1D oscDensity x| ≤ 2) ∧\n      (∀ u : ℝ → ℝ, IsC1Compact1D u →\n        |∫ x : ℝ, u x * oscDensity x| ≤ 2 * ∫ x : ℝ, |deriv u x|) ∧\n      (∀ a b : ℝ, a ≤ b → |∫ x in a..b, oscDensity x| ≤ 4))) ∧\n    -- Part 2: General d-dimensional Phuc–Torres sufficiency & box-perimeter bound\n    (∀ (d : ℕ) (F : (Fin d → ℝ) → (Fin d → ℝ)) (M : ℝ),\n        ContDiff ℝ 1 F → 0 ≤ M → (∀ x, euclidNorm (F x) ≤ M) →\n        (∀ u : (Fin d → ℝ) → ℝ, IsC1Compact d u →\n          |∫ x : Fin d → ℝ, u x * divergence F x| ≤\n            M * ∫ x : Fin d → ℝ, euclidNorm (grad u x)) ∧\n        (∀ a b : Fin d → ℝ, (∀ i, a i ≤ b i) →\n          |∫ x in axisBox a b, divergence F x| ≤ M * boxPerimeter a b)) ∧\n    -- Part 3: General d-dimensional Williams–Ziemer necessity & product cutoffs\n    (∀ (d : ℕ), 1 ≤ d →\n        (∀ (x : Fin d → ℝ) (r : ℝ), 0 < r →\n          ∃ φ : (Fin d → ℝ) → ℝ,\n            IsC1Compact d φ ∧\n            (∀ y, 0 ≤ φ y ∧ φ y ≤ 1) ∧\n            (∀ y ∈ axisBox (fun i => x i - r) (fun i => x i + r), φ y = 1) ∧\n            (∀ y, (∃ i, 2 * r ≤ |y i - x i|) → φ y = 0) ∧\n            ∫ y : Fin d → ℝ, euclidNorm (grad φ y) ≤\n              2 * (d : ℝ) * (4 : ℝ) ^ (d - 1) * r ^ (d - 1)) ∧\n        (∀ (μ : Measure (Fin d → ℝ)) (K : ℝ), 0 ≤ K →\n          (∀ φ : (Fin d → ℝ) → ℝ, IsC1Compact d φ → (∀ y, 0 ≤ φ y) →\n            ∫⁻ y, ENNReal.ofReal (φ y) ∂μ ≤\n              ENNReal.ofReal (K * ∫ y : Fin d → ℝ, euclidNorm (grad φ y))) →\n          ∀ (x : Fin d → ℝ) (r : ℝ), 0 < r →\n            μ {y | euclidNorm (y - x) ≤ r} ≤\n              μ (axisBox (fun i => x i - r) (fun i => x i + r)) ∧\n            μ (axisBox (fun i => x i - r) (fun i => x i + r)) ≤\n              ENNReal.ofReal (2 * (d : ℝ) * (4 : ℝ) ^ (d - 1) * K * r ^ (d - 1)))) ∧\n    -- Part 4: Exact discrete coarea formula & three-way discrete Phuc–Torres equivalence\n    (∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n        (∀ u : V → ℝ,\n          let vals := (Finset.univ.image u).sort (· ≤ ·)\n          graphTV G u =\n            ∑ m ∈ Finset.range (vals.length - 1),\n              (vals.getD (m + 1) 0 - vals.getD m 0) *\n                graphPerim G (Finset.univ.filter (fu",
+  "solution": {
+    "problem_id": "mo-391284",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-391284.lean",
+    "points": 53,
+    "contributors": null,
+    "created_at": "2026-12-03T19:13:11.204107+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:23:05Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-427559",
+  "title": "Hochschild cohomology and outer automorphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/427559",
+  "module": "OMAStatements.S_mo_427559",
+  "file": "statements/mo-427559.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427559.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given an algebra $A$, I believe that the \"conjugation\" action of $\\mathrm{Aut}(A)$ on $\\mathrm{HH}^*(A)$ factors through $\\mathrm{Out}(A)$. I’m looking for a reference.",
+  "lean": "theorem main :\n    ∀ (k A : Type*) [CommRing k] [Ring A] [Algebra k A],\n      (∀ (n : ℕ) (f : Cochain k A n),\n        hochschildDiff k A (n + 1) (hochschildDiff k A n f) = 0) ∧\n      (∀ (n : ℕ) (φ : A ≃ₐ[k] A) (f : Cochain k A n),\n        actCochain k A φ (hochschildDiff k A n f) =\n          hochschildDiff k A n (actCochain k A φ f)) ∧\n      (∀ (n : ℕ) (u : Aˣ) (f : Cochain k A n),\n        hochschildDiff k A n f = 0 →\n        match n with\n        | 0 => actCochain k A (innerAlgEquiv k A u) f = f\n        | m + 1 =>\n          ∃ g : Cochain k A m,\n            hochschildDiff k A m g = actCochain k A (innerAlgEquiv k A u) f - f)",
+  "solution": {
+    "problem_id": "mo-427559",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-427559.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:16:56.71129+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:23:06Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-480241",
+  "title": "Fredholm index of degenerate elliptic PDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/480241",
+  "module": "OMAStatements.S_mo_480241",
+  "file": "statements/mo-480241.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480241.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We consider the following degenerate elliptic PDE on the unit ball $B\\subset \\mathbb{R}^n$:\n$$\nL(u):= -\\operatorname{div}(a \\, \\nabla u) = 0, \n$$\nwhere $a\\in C^\\infty(B;[0,+\\infty))$ satisfies $a(0)=0$ and $a(x)>0$ for $x\\neq 0$.\n\nIf $a$ was positive everywhere, then the operator $T:u\\mapsto (L(u),\\operatorname{tr}_{\\partial B}(u))$ would be a Fredholm operator from $W^{2,2}(B) \\to L^2(B)\\times L^2(\\partial B)$. In the case where $a$ vanishes at the origin, can we still say something on $T$? How far is it from a Fredholm operator?\n\nIf yes, can we generalize this to the following operators? I am interested in elliptic operators of order $2m$ of the form\n$$\nAu = \\sum_{|\\alpha|,|\\beta|\\leq m} D^{\\alpha}(a_{\\alpha\\beta} D^{\\beta}u),\n$$\nwhere the coefficients $a_{\\alpha \\beta}$, for $|\\alpha|=|\\beta|=m$, vanishes only at a given point $x_0$ (or more generally on some \"small\" set), and define a strongly elliptic operator $A$ for functions supported outside of $x_0$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (hn : 0 < n) (a : E n → ℝ) (ha : ContDiffOn ℝ (⊤ : ℕ∞) a (Metric.ball 0 1)) (ha_nonneg : ∀ x ∈ Metric.ball (0 : E n) 1, 0 ≤ a x) (ha0 : a 0 = 0) (ha_pos : ∀ x ∈ Metric.ball (0 : E n) 1, x ≠ 0 → 0 < a x),\n     \n    ¬ ∃ C : ℝ, ∀ u : E n → ℝ, ContDiff ℝ (⊤ : ℕ∞) u → HasCompactSupport u →\n        tsupport u ⊆ Metric.ball 0 1 →\n        sobolevSq u ≤ C * ((∫ x, L a u x ^ 2) + ∫ x, u x ^ 2)",
+  "solution": {
+    "problem_id": "mo-480241",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126795",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T03:43:04.829641+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:23:01Z"
+}
