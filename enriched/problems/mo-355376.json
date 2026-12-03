@@ -1,0 +1,36 @@
+{
+  "id": "mo-355376",
+  "title": "Estimates on norm Hessian Matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/355376",
+  "module": "OMAStatements.S_mo_355376",
+  "file": "statements/mo-355376.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355376.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $u:\\Omega \\rightarrow \\mathbb{R}$ a twice differential function, with $\\Omega$ a subset of $\\mathbb{R}^n$.\n\nSuppose that we have the following:\n$$D^2u\\geq - \\dfrac{(1+K^2)^{1/2}}{\\epsilon}I$$\n\nwhere the inequality is in the sense of quadratic form, so it means \n$$ \nD^2u+\\dfrac{(1+K^2)^{1/2}}{\\epsilon}I\\text{ is positive semidefinite.}\n$$ \n\nNow if $A$ is a matrix, let's define its norm of as\n$$\n|A|=\\sqrt{\\sum a_{ij}^2}.\n$$\nI want to show that $$\\epsilon|D^2u|\\geq 1.$$\n\nMy attempts:\n\n• First, I thought I could considerate different definitions of the \"norm\" of a matrix, since all norms on the space of matrices are equivalent.\n\n• Then I tried to use the fact that all the eigenvalues of $D^2u$ belong to the set $\\big[-\\epsilon^{-1}{(1+K^2)^{1/2}},+\\infty\\big)$.\n\n• Last, I tried with fact that the sum of the elements of the Hessian is greater than $n{\\epsilon^{-1}}{(1+K^2)^{1/2}}$. \n\nNothing useful arose.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (Ω : Set (Coordinates n)) (u : Coordinates n → ℝ)\n      (Du : Coordinates n → Coordinates n →L[ℝ] ℝ)\n      (D₂u : Coordinates n → Coordinates n →L[ℝ] Coordinates n →L[ℝ] ℝ)\n      (K ε : ℝ), ε ≠ 0 →\n      (∀ x ∈ Ω, HasFDerivWithinAt u (Du x) Ω x) →\n      (∀ x ∈ Ω, HasFDerivWithinAt Du (D₂u x) Ω x) →\n      (∀ x ∈ Ω, (hessianMatrix (D₂u x) + (Real.sqrt (1 + K ^ 2) / ε) • 1).PosSemidef) →\n      ∀ x ∈ Ω, 1 ≤ ε * ‖hessianMatrix (D₂u x)‖",
+  "solution": {
+    "problem_id": "mo-355376",
+    "handle": "kenja-b",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (high)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123311",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T00:54:41.177311+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:35:15Z"
+}

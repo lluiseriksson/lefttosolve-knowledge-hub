@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a343464",
+  "title": "A343464: The number of n-vertex graphs that are minimally non-Hamming-embeddable.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A343464",
+  "module": "OMAStatements.S_oeis_a343464",
+  "file": "statements/oeis-a343464.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a343464.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I conjecture (on admittedly weak evidence) that these graphs are always planar.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n      ¬ HammingEmbeddable G →\n      (∀ v : Fin n, HammingEmbeddable (G.induce {w | w ≠ v})) →\n      HasPlaneDrawing G",
+  "solution": {
+    "problem_id": "oeis-a343464",
+    "handle": "perturbedmuffin",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124374",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T01:36:39.439053+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:35:12Z"
+}

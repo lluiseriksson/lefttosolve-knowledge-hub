@@ -1,0 +1,37 @@
+{
+  "id": "mo-407316",
+  "title": "Is homomorphism density of partially labeled graph continuous with respect to cut metric",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/407316",
+  "module": "OMAStatements.S_mo_407316",
+  "file": "statements/mo-407316.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407316.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F=(V, E)$ be a finite simple graph on $n$ vertices with two labelled vertices, say $x, y$. Let $W:[0, 1]^2\\to [-1, 1]$ be symmetric function. Lov'asz's book (Large Networks and Graph Limits) defines the homomorphism density for the partially labelled graphs as\n$$t_{x, y}(F, W):=\\int_{[0, 1]^{n-2}}\\prod_{ij\\in E}W(x_i, x_j) \\prod d x_i.$$\n\nWe know that $\\int dx\\;dy t_{x, y}(F, W)=\\varphi(F, W)$ that is homomorphism density of $F$ into $W$. On the space of graphons $\\varphi(F, W)$ is Lipschitz continuous with respect to so-called 'cut metric'. I am trying to prove that the homomorphism density for the partially labelled graphs is also continuous with respect to the cut metric. I am not able to.\n\nAny reference or hint would be highly appreciated!",
+  "lean": "theorem main :\n    ∀ (V : Type) [Fintype V] [DecidableEq V] (F : SimpleGraph V) [Fintype F.edgeSet]\n      (R : Finset V), R.card = 2 → ∀ (U W : Kernel) (c : ℝ),\n      rectBound (fun z => U.value z - W.value z) c →\n      ∀ (B : {v // v ∈ R} → Set ℝ), (∀ r, MeasurableSet (B r)) →\n        |∫ x in Set.pi Set.univ B,\n          rootedDensity F R U x - rootedDensity F R W x\n          ∂Measure.pi (fun _ => intervalMeasure)| ≤ 4 * F.edgeFinset.card * c",
+  "solution": {
+    "problem_id": "mo-407316",
+    "handle": "mattk7",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123954",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T01:02:28.053098+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:35:14Z"
+}

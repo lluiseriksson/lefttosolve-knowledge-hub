@@ -1,0 +1,36 @@
+{
+  "id": "mo-44466",
+  "title": "Effective upper bound on large prime gaps; or, what is the first prime after a googolplex?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/44466",
+  "module": "OMAStatements.S_mo_44466",
+  "file": "statements/mo-44466.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-44466.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question\n\nWhat is the best known effective upper bound on the prime gap following x?\n\nMotivation\n\nSuppose you needed to show a good bound for the gap between a fixed large constant, say $G=10^{10^{100}}$, and the following prime. Bertrand's postulate gives $G$, but we know unconditionally that the prime gap is $O(G^\\theta)$ for $\\theta$ near 1/2, so $G^\\theta$ seems more reasonable. But it seems that the best that can be proved at present is much larger: $G/k\\log^2G$.\n\nBackground\n\nBounds on large prime gaps seem to fall into three categories. We expect that the maximal prime gap below x is polylogarithmic: Cramér conjectured that it is $O(\\log^2 x)$. (Maier suggests that the constant should be about $2e^{-\\gamma}$.)\n\nWith the Riemann hypothesis, the gap falls to $O(\\sqrt x\\log x)$ thanks to Cramér. The unconditional result, due to Baker, Harman, & Pintz (extending Ingham's method), is nearly as good: $O(n^{21/40})$.\n\nSchoenfeld's result allows an effective version of Cramér's conditional result with a constant near $1/4\\pi$. But for an unconditional effective result, I know of nothing better than Dusart's $x/25\\log^2x$.\n\nThat is, the results fall into three categories: those with …",
+  "lean": "theorem main : ∃ p : ℕ, p.Prime ∧ 10 ^ 10 ^ 100 < p ∧ p ≤ 2 * 10 ^ 10 ^ 100",
+  "solution": {
+    "problem_id": "mo-44466",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123951",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T01:09:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:35:13Z"
+}

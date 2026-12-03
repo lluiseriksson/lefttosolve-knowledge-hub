@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2407.16000",
+  "title": "Rings for which general linear forms are exact zero divisors",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2407.16000",
+  "module": "OMAStatements.S_arxiv_2407_16000",
+  "file": "statements/arxiv-2407.16000.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2407.16000.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We formulate a conjecture regarding the Hilbert function of such rings.\n\nWe investigate the standard graded $k$-algebras over a field $k$ of characteristic zero for which general linear forms are exact zero divisors. We formulate a conjecture regarding the Hilbert function of such rings. We prove our conjecture in the case when the ring is a quotient of a polynomial ring by a monomial idea, and also in the case when the ideal is generated in degree 2 and all but one of the generators are monomials.",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] [Nontrivial R], ∀ (a : R) (d : ℕ),\n    2 ≤ d → a ^ d = 0 →\n    let q := Ideal.Quotient.mk (Ideal.span ({(X : Polynomial R) ^ d} : Set (Polynomial R)))\n    let L := q (X + C a)\n    let Q := q (geometricFactor a d)\n    L ≠ 0 ∧ Q ≠ 0 ∧ (∀ u, L * u = 0 ↔ Q ∣ u) ∧ (∀ u, Q * u = 0 ↔ L ∣ u)",
+  "solution": {
+    "problem_id": "arxiv-2407.16000",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141257",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-03T08:32:47.730016+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:35:17Z"
+}

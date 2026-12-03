@@ -1,0 +1,36 @@
+{
+  "id": "mo-422505",
+  "title": "Strongly minimal covers for clique hypergraphs of graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/422505",
+  "module": "OMAStatements.S_mo_422505",
+  "file": "statements/mo-422505.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422505.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Cliq{Cliq}$A hypergraph $H$ is a pair consisting of a set $V$ of vertices and a family of subsets of $V$ called edges.\nOne class of examples is obtained by taking a graph $G=(V,E)$ with set of vertices $V$ and set of edges $E$ where $H=(V,\\Cliq (G) )$. Here $e\\in \\Cliq(G)$ if and only if for all $v,w\\in e$ such that $v\\ne w$ we have $\\{v,w\\}\\in E$.\n\nIf $H=(V,F)$ is a hypergraph, a cover is a subset $C$ of $F$ such that $\\bigcup C=V$. The cover is strongly minimal if for any cover $D$, $|C\\setminus D|\\le|D\\setminus C|$.\n\nPlease give an example of a hypergraph stemming from the cliques of a graph as above that has no strongly minimal cover.\n\nA related post with a nice example by domotorp is here.\n\nEdit: I had an incorrect definition of \"cover\" before. Thanks to Mikhail Tikhomirov for leading me to look at it again.",
+  "lean": "theorem main :\n    ∃ (V : Type) (G : SimpleGraph V), ¬ ∃ C : Set (Set V), IsStronglyMinimal G C",
+  "solution": {
+    "problem_id": "mo-422505",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/mo-422505.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T01:44:25.414975+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:35:10Z"
+}

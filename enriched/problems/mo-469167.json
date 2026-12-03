@@ -1,0 +1,36 @@
+{
+  "id": "mo-469167",
+  "title": "How many cap sets are there?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/469167",
+  "module": "OMAStatements.S_mo_469167",
+  "file": "statements/mo-469167.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-469167.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Most research on cap sets that I'm aware of focuses on the size of a cap set. Are there any results about the number of maximum-cardinality cap sets?\n\nFor example, it is known that in the game of SET, the maximum cardinality of a cap set (i.e., a SET-free collection) is 20. According to Wikipedia, Donald Knuth found in 2001 that there are 682344 cap sets of cardinality 20[citation needed]. Are there any nontrivial upper and lower bounds known in general? Typing 682344 into OEIS does not yield any relevant hits.",
+  "lean": "theorem main :\n    (∀ S : Finset (ZMod 3 × ZMod 3), IsCap S → S.card ≤ 4) ∧\n    ((Finset.univ : Finset (Finset (ZMod 3 × ZMod 3))).filter\n      (fun S => IsCap S ∧ S.card = 4)).card = 54",
+  "solution": {
+    "problem_id": "mo-469167",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123609",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T00:47:09.563957+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:35:15Z"
+}

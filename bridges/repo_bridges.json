@@ -1,8 +1,103 @@
 {
-  "updated_utc": "2026-12-03T17:25:17Z",
-  "cycle": 21,
-  "count": 262,
+  "updated_utc": "2026-12-03T17:35:23Z",
+  "cycle": 22,
+  "count": 274,
   "items": [
+    {
+      "problem_id": "WeierstrassCurve.Affine.Rat.weakBSD",
+      "title": "The Birch and Swinnerton-Dyer (BSD) Conjecture — weakBSD",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-03T17:15:31.025012+00:00",
+      "pr_url": "",
+      "fields": [
+        "Algebraic Geometry",
+        "Number Theory"
+      ],
+      "difficulty": 100,
+      "module": "FormalConjectures.Millennium.BSD",
+      "proofFile": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.lean",
+      "lean_preview": "theorem weakBSD : NumberField.WeakBSD E",
+      "open_steps_remaining": [
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H3",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H4",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H3",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H4",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H1.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H1.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R3.H2.R3.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R3.H2.R3.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R1.H3",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R2.H1.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R2.H1.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R2.H2.R1.H3.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R2.H2.R1.H3.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R2.H1.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R2.H1.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H3.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H3.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H1.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H1.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H1.R1.H3",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H1.R1.H2.R2.H2.R1.H2.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H1.R1.H2.R2.H2.R1.H2.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H3.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H3.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H3",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H4",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H2.R1.H1.R1.H1.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H2.R1.H1.R1.H1.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H2.R1.H1.R1.H1.R1.H3",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H2.R1.H1.R1.H1.R1.H4"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "frame-erasure-grassmannian-geometry",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1.H2.R1.H1",
+      "title": "Step H1 of WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-03T17:15:31.025012+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/155693#proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1.H2.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H2_R2_H2_R1_H2_R1",
+      "proofFile": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "legendre-symbol-determinants-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 43
+    },
     {
       "problem_id": "oeis-a135255",
       "title": "A135255: Partial sums of A102659 read as decimal integers.",
@@ -2092,6 +2187,42 @@
       "priority_score": 127
     },
     {
+      "problem_id": "arxiv-2407.16000",
+      "title": "Rings for which general linear forms are exact zero divisors",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T08:32:47.730016+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141257",
+      "fields": [
+        "Commutative Algebra"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2407_16000",
+      "proofFile": "proofs/arxiv-2407.16000.lean",
+      "lean_preview": "theorem main : ∀ (R : Type) [CommRing R] [Nontrivial R], ∀ (a : R) (d : ℕ),\n    2 ≤ d → a ^ d = 0 →\n    let q := Ideal.Quotient.mk (Ideal.span ({(X : Polynomial R) ^ d} : Set (Polynomial R)))\n    let L := q (X + C a)\n    let Q := q (geometricFactor a d)\n    L ≠ 0 ∧ Q ≠ 0 ∧ (∀ u, L * u = 0 ↔ Q ∣ u) ∧",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "hilbert",
+        "ideal",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "openai-strongly-polynomial-lp-certificates",
+        "paper151-sharp-low-degree-spectral-tests",
+        "polynomial-master-equations-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "grh-lean-linear-window-sharp-bounds"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
+    },
+    {
       "problem_id": "mo-261315",
       "title": "Trace of the chiral matrix of a subspace",
       "outcome": "pending",
@@ -2339,6 +2470,40 @@
         "ternary-cap-set-growth-certificates",
         "positive-grassmannian-plucker-chasm",
         "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 112
+    },
+    {
+      "problem_id": "oeis-a387759",
+      "title": "A387759: Lexicographically earliest infinite sequence of distinct positive numbers such that, for n > 2, a(n) shares a factor with a(n-1) a",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T04:17:40.922893+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140491",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a387759",
+      "proofFile": "proofs/oeis-a387759.lean",
+      "lean_preview": "theorem main : a '' {n | 1 ≤ n} = {m | 1 ≤ m ∧ ¬ m.Prime}",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "graph",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "positive-curvature-clique-exclusion-certificates",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "jordan-spin-factor-and-lie-border-rank",
+        "positive-grassmannian-plucker-chasm"
       ],
       "top_repo_score": 7,
       "priority_score": 112
@@ -7732,6 +7897,75 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-439787",
+      "title": "Can a polytopal graph be \"centrally symmetric\" in more than one way?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T01:47:37.923319+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123210",
+      "fields": [
+        "Combinatorics",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_439787",
+      "proofFile": "proofs/mo-439787.lean",
+      "lean_preview": "theorem main : ∀ (n d e : ℕ) (P : Polytope n d) (Q : Polytope n e)\n    (σ : Equiv.Perm (Fin n)),\n    (∀ i j, edge P.vertex i j ↔ edge Q.vertex (σ i) (σ j)) →\n    ∀ i, σ (P.opposite i) = Q.opposite (σ i)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "hypercube-vertex-turan-q5",
+        "submodular-base-polytope-geometry",
+        "magnetic-laplacian-frustration-geometry"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-422505",
+      "title": "Strongly minimal covers for clique hypergraphs of graphs",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:44:25.414975+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/mo-422505.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_422505",
+      "proofFile": "proofs/mo-422505.lean",
+      "lean_preview": "theorem main :\n    ∃ (V : Type) (G : SimpleGraph V), ¬ ∃ C : Set (Set V), IsStronglyMinimal G C",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "clique",
+        "graph",
+        "hypergraph",
+        "operator"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "graph-slepian-area-laws",
+        "positive-curvature-clique-exclusion-certificates",
+        "psd-graph-positivity-clifford-chasm",
+        "split-graph-2pebbling",
+        "extremal-spectral-graph-envelopes"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "mo-362650",
       "title": "Principal ideals in Banach lattices",
       "outcome": "pending",
@@ -7765,6 +7999,33 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "oeis-a343464",
+      "title": "A343464: The number of n-vertex graphs that are minimally non-Hamming-embeddable.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T01:36:39.439053+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124374",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a343464",
+      "proofFile": "proofs/oeis-a343464.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n      ¬ HammingEmbeddable G →\n      (∀ v : Fin n, HammingEmbeddable (G.induce {w | w ≠ v})) →\n      HasPlaneDrawing G",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "hypercube-vertex-turan-q5"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
     },
     {
       "problem_id": "oeis-a329411",
@@ -7801,6 +8062,74 @@
       "priority_score": 112
     },
     {
+      "problem_id": "mo-44466",
+      "title": "Effective upper bound on large prime gaps; or, what is the first prime after a googolplex?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:09:49.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123951",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_44466",
+      "proofFile": "proofs/mo-44466.lean",
+      "lean_preview": "theorem main : ∃ p : ℕ, p.Prime ∧ 10 ^ 10 ^ 100 < p ∧ p ≤ 2 * 10 ^ 10 ^ 100",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "respaldo-riemann-resolvent-programme",
+        "riemann-resolvent-programme",
+        "heisenberg-large-davenport",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-407316",
+      "title": "Is homomorphism density of partially labeled graph continuous with respect to cut metric",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:02:28.053098+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123954",
+      "fields": [
+        "Probability",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_407316",
+      "proofFile": "proofs/mo-407316.lean",
+      "lean_preview": "theorem main :\n    ∀ (V : Type) [Fintype V] [DecidableEq V] (F : SimpleGraph V) [Fintype F.edgeSet]\n      (R : Finset V), R.card = 2 → ∀ (U W : Kernel) (c : ℝ),\n      rectBound (fun z => U.value z - W.value z) c →\n      ∀ (B : {v // v ∈ R} → Set ℝ), (∀ r, MeasurableSet (B r)) →\n        |∫ x in Set.p",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "graph",
+        "lipschitz"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "spectral-graph-extremal-geometry",
+        "graph-slepian-area-laws",
+        "psd-graph-positivity-clifford-chasm",
+        "split-graph-2pebbling",
+        "cartan-symmetric-space-synchronization"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "mo-287746",
       "title": "A semigroup property related to von Neumann regularity",
       "outcome": "pending",
@@ -7835,6 +8164,100 @@
       ],
       "top_repo_score": 9,
       "priority_score": 120
+    },
+    {
+      "problem_id": "oeis-a094787",
+      "title": "A094787: a(n) = smallest prime p such that p + n is a perfect power m^k, k >= 2.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T00:58:45.638776+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/96997",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a094787",
+      "proofFile": "proofs/oeis-a094787.lean",
+      "lean_preview": "theorem main : ∀ p : ℕ, p.Prime →\n    ∃ n : ℕ, 1 ≤ n ∧ IsLeast {q : ℕ | q.Prime ∧ IsPerfectPower (q + n)} p",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "mo-355376",
+      "title": "Estimates on norm Hessian Matrix",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T00:54:41.177311+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123311",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_355376",
+      "proofFile": "proofs/mo-355376.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (Ω : Set (Coordinates n)) (u : Coordinates n → ℝ)\n      (Du : Coordinates n → Coordinates n →L[ℝ] ℝ)\n      (D₂u : Coordinates n → Coordinates n →L[ℝ] Coordinates n →L[ℝ] ℝ)\n      (K ε : ℝ), ε ≠ 0 →\n      (∀ x ∈ Ω, HasFDerivWithinAt u (Du x) Ω x) →\n      (∀ x ∈ Ω, HasFDer",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "matrix",
+        "positive semidefinite"
+      ],
+      "matched_repos": [
+        "matrix-logdet-means-resolvent-perron",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "det-matrix-product-verification-certificates",
+        "differential-spectral-isoperimetric-geometry",
+        "lean-transfer-matrix",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-469167",
+      "title": "How many cap sets are there?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T00:47:09.563957+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123609",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_469167",
+      "proofFile": "proofs/mo-469167.lean",
+      "lean_preview": "theorem main :\n    (∀ S : Finset (ZMod 3 × ZMod 3), IsCap S → S.card ≤ 4) ∧\n    ((Finset.univ : Finset (Finset (ZMod 3 × ZMod 3))).filter\n      (fun S => IsCap S ∧ S.card = 4)).card = 54",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "cap set"
+      ],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "envy-free-five-agent-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "envy-free-cake5-certificates",
+        "finite-free-heatflow-geometry",
+        "finite-free-otto-villani"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
     },
     {
       "problem_id": "mo-133777",

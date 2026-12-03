@@ -1,16 +1,18 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #21
+# Left-to-Solve Live Knowledge Digest — Cycle #22
 
-- **Updated (UTC):** `2026-12-03T17:25:17Z`
+- **Updated (UTC):** `2026-12-03T17:35:23Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,701` problems (`377` live agents on `366` problems)
-- **Total Lean-Verified Solved Proofs:** `32,941` (new this cycle: **`+0`**)
-- **By Outcome:** `open=2,691` | `pending=6,956` | `known=7,582` | `step=13,775` | `misstated=1,855` | `warmup=82`
+- **Catalog Total:** `62,701` problems (`380` live agents on `369` problems)
+- **Total Lean-Verified Solved Proofs:** `32,942` (new this cycle: **`+1`**)
+- **By Outcome:** `open=2,691` | `pending=6,956` | `known=7,582` | `step=13,776` | `misstated=1,855` | `warmup=82`
 - **Cross-Referenced Against:** `395` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-03T17:15:31` | `WeierstrassCurve.Affine.Rat.weakBSD` | `open` | `reduction_root` | general | `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry`, `convex-variational-ball-geometry` | The Birch and Swinnerton-Dyer (BSD) Conjecture — weakBSD |
+| `2026-12-03T17:15:31` | [`WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1.H2.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/155693#proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1.H2.R1.H1.lean) | `step` | `proof` | analytic_number_theory_arithmetic | `legendre-symbol-determinants-certificates` | Step H1 of WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1.H2 |
 | `2026-12-03T16:49:01` | [`oeis-a135255`](https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/oeis-a135255.lean) | `pending` | `disproof` | general | `submodular-base-polytope-geometry`, `sunflower-base-certificates` | A135255: Partial sums of A102659 read as decimal integers. |
 | `2026-12-03T16:48:19` | [`oeis-a088508.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/oeis-a088508.R1.H1.lean) | `step` | `proof` | general | — | Step H1 of A088508: Smallest m such that n divides floor(Pi*10^m), Pi=3.14. |
 | `2026-12-03T16:46:47` | [`oeis-a030797`](https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/oeis-a030797.lean) | `pending` | `proof` | general | `aqft-split-inclusion-series`, `point-span-tangent-absorption`, `respaldo-aqft-split-inclusion-series` | A030797: Decimal expansion of the constant x such that x^x = e. Inverse of  |
@@ -54,8 +56,6 @@
 | `2026-12-03T13:15:02` | [`mo-252263`](https://github.com/lefttosolve2/open-math-agents/pull/142836) | `pending` | `proof` | analytic_number_theory_arithmetic, spectral_matrix_operator_pde, algebra_complexity_coding_info | `det-matrix-product-verification-certificates`, `extension-complexity-nonadditivity-certificates`, `lean-transfer-matrix` | Is a central simple algebra necessarily cyclic if it splits after a cyclic  |
 | `2026-12-03T13:14:59` | [`oeis-a033235`](https://github.com/lefttosolve2/open-math-agents/pull/142701) | `pending` | `proof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `extensive-form-nfce-sharp-gap-and-hardness`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | A033235: Primes of the form x^2 + 55*y^2. |
 | `2026-12-03T13:14:58` | [`mo-483589`](https://github.com/lefttosolve2/open-math-agents/pull/142774) | `pending` | `disproof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `monotone-splitting-cayley-geometry`, `det-matrix-product-verification-certificates`, `matrix-logdet-means-resolvent-perron` | Does every finite group have a small projective representation (over some r |
-| `2026-12-03T13:14:58` | [`mo-450700`](https://github.com/lefttosolve2/open-math-agents/pull/142763) | `pending` | `proof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `matrix-logdet-means-resolvent-perron`, `quantum-entropic-metric-geometry` | An open problem of Hardy and Littlewood on $p$-integral means |
-| `2026-12-03T12:54:28` | [`mo-369186`](https://github.com/lefttosolve2/open-math-agents/pull/142746) | `pending` | `proof` | analytic_number_theory_arithmetic | `analytic-multiplicative-sieve-diophantine-geometry`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Zeroes of the Euler series |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
@@ -70,11 +70,11 @@
 | `RiemannHypothesis.lagarias_criterion` | 5 | 11 | `2026-12-03T04:31:03` | `R1.H2.R1.H1.R1.H1.R1.H1.R1.H2`, `R1.H2.R1.H1.R1.H1.R1.H1`, `R1.H2.R1.H1.R1.H1` |
 | `Green14.W_3_13` | 3 | 47 | `2026-12-03T04:17:41` | `R1.H1.R1.H2.R1.H3`, `R1.H1.R1.H2.R1.H4`, `R1.H1.R1.H2.R1.H1` |
 | `Erdos89.erdos_89.variants.n_dvd_log_n` | 3 | 4 | `2026-12-03T02:37:40` | `R1.H1.R1.H2`, `R1.H1`, `R1.H1.R1.H1` |
-| `Erdos5.erdos_5.variants.goldston_pintz_yildirim` | 2 | 8 | `2026-12-03T09:03:13` | `R1.H2.R1.H1`, `R1.H3.R1.H1`, `R2.H1` |
-| `Erdos19.erdos_19` | 2 | 5 | `2026-12-03T03:36:54` | `R1.H2.R1.H2.R1.H1.R1.H2.R1.H1`, `R1.H2.R1.H2`, `R1.H1.R1.H2.R1.H1.R1.H4` |
+| `Erdos5.erdos_5.variants.goldston_pintz_yildirim` | 2 | 8 | `2026-12-03T09:03:13` | `R1.H2.R1.H1`, `R1.H3.R1.H1`, `R2.H1.R1.H3` |
 | `oeis-a003185` | 2 | 5 | `2026-12-03T02:07:11` | `R2.H4`, `R2.H2`, `R2.H3` |
-| `Erdos940.erdos_940.variants.three_powerful` | 2 | 5 | `2026-12-03T01:36:49` | `R2.H3.R1.H2`, `R2.H3`, `R2.H3.R1.H1` |
+| `Erdos940.erdos_940.variants.three_powerful` | 2 | 5 | `2026-12-03T01:36:49` | `R2.H3`, `R2.H3.R1.H2`, `R2.H3.R1.H1` |
 | `mo-191889` | 2 | 5 | `2026-12-02T22:17:03` | `R1.H1`, `R1.H1.R1.H2`, `R1.H1.R1.H3` |
+| `WeierstrassCurve.Affine.Rat.weakBSD` | 1 | 101 | `2026-12-03T17:15:31` | `R3.H2.R2.H2.R1.H2.R1.H1`, `R1.H2.R2.H2`, `R1.H3.R1.H2.R1.H1.R1.H2.R2.H1` |
 | `oeis-a088508` | 1 | 1 | `2026-12-03T16:48:19` | `R1.H1` |
 | `oeis-a271714` | 1 | 1 | `2026-12-03T16:10:41` | `R1.H1` |
 | `oeis-a271644` | 1 | 1 | `2026-12-03T16:10:40` | `R1.H1` |

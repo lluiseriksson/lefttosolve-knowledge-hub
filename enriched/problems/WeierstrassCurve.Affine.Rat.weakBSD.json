@@ -1,0 +1,348 @@
+{
+  "id": "WeierstrassCurve.Affine.Rat.weakBSD",
+  "title": "The Birch and Swinnerton-Dyer (BSD) Conjecture — weakBSD",
+  "source": "Millennium Prize",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 100,
+  "fame": 100,
+  "points": 185,
+  "ref": "https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/",
+  "module": "FormalConjectures.Millennium.BSD",
+  "file": "FormalConjectures/Millennium/BSD.lean",
+  "line": 113,
+  "proofFile": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The **weak Birch and Swinnerton-Dyer conjecture** over `ℚ`, a Clay Millennium Prize Problem.",
+  "lean": "theorem weakBSD : NumberField.WeakBSD E",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (A B : ℤ),\n    (∀ m : ℕ, 2 ≤ m → ¬ ((m : ℤ) ^ 4 ∣ A ∧ (m : ℤ) ^ 6 ∣ B)) →\n    let W : WeierstrassCurve.Affine ℚ :=\n      (WeierstrassCurve.mk 0 0 0 (A : ℚ) (B : ℚ)).toAffine\n    ∀ [W.IsElliptic],\n      Module.Finite ℤ W.Point ∧ Finite {x "
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (A B : ℤ),\n    (∀ m : ℕ, 2 ≤ m → ¬ ((m : ℤ) ^ 4 ∣ A ∧ (m : ℤ) ^ 6 ∣ B)) →\n    let W : WeierstrassCurve.Affine ℚ :=\n      (WeierstrassCurve.mk 0 0 0 (A : ℚ) (B : ℚ)).toAffine\n    ∀ [W.IsElliptic] (L : ℂ → ℂ),\n      HasseWeil.HasAnalyticCon"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (A B : ℤ),\n    (∀ m : ℕ, 2 ≤ m → ¬ ((m : ℤ) ^ 4 ∣ A ∧ (m : ℤ) ^ 6 ∣ B)) →\n    let W : WeierstrassCurve.Affine ℚ :=\n      (WeierstrassCurve.mk 0 0 0 (A : ℚ) (B : ℚ)).toAffine\n    ∀ [W.IsElliptic] (L : ℂ → ℂ),\n      HasseWeil.HasAnalyticCon"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (A B : ℤ),\n    (∀ m : ℕ, 2 ≤ m → ¬ ((m : ℤ) ^ 4 ∣ A ∧ (m : ℤ) ^ 6 ∣ B)) →\n    let W : WeierstrassCurve.Affine ℚ :=\n      (WeierstrassCurve.mk 0 0 0 (A : ℚ) (B : ℚ)).toAffine\n    ∀ [W.IsElliptic] (L : ℂ → ℂ),\n      HasseWeil.HasAnalyticCon"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ X Y : ℚ, Y ^ 2 + X * Y + Y = X ^ 3 + X ^ 2 - 10 * X - 10 →\n    X = -2 ∨ X = 3 ∨ X = -1 ∨ X = 8 ∨ X = -13 / 4"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (A B : ℤ),\n    let W : WeierstrassCurve.Affine ℚ :=\n      (WeierstrassCurve.mk 0 0 0 (A : ℚ) (B : ℚ)).toAffine\n    ∀ [W.IsElliptic],\n      ((∃ H : AddSubgroup W.galoisRepresentation.V, Nat.card H = 3 ∧\n          ∀ σ : Field.absoluteGalois"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (A B : ℤ),\n    let W : WeierstrassCurve.Affine ℚ :=\n      (WeierstrassCurve.mk 0 0 0 (A : ℚ) (B : ℚ)).toAffine\n    ∀ [W.IsElliptic],\n      (∃ H : AddSubgroup W.galoisRepresentation.V, Nat.card H = 5 ∧\n        ∀ σ : Field.absoluteGaloisGro"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (A₁ B₁ m : ℤ),\n    (A₁, B₁) ∈ [(-18075, -935350), (-435, 4210), (-75, -2950),\n      (3165, -31070), (-46371, 3907618), (429, -10478)] →\n    m ≠ 0 → Squarefree m →\n    let W : WeierstrassCurve.Affine ℚ :=\n      (WeierstrassCurve.mk 0 0 0 ("
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic],\n    Finite (E.Point ⧸ (nsmulAddMonoidHom (α := E.Point) 2).range)"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic],\n    ∃ h : E.Point → ℝ,\n      (∀ P : E.Point, 0 ≤ h P) ∧\n      (∀ B : ℝ, {P : E.Point | h P ≤ B}.Finite) ∧\n      (∀ Q : E.Point, ∃ C₁ : ℝ, ∀ P : E.Point, h (P + Q) ≤ 2 * h P + C₁) ∧\n      (∃ "
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R3.H2.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic],\n    (∀ (p : ℕ), p.Prime → p % 8 = 3 → ∀ v : WeierstrassCurve.VariableChange ℚ,\n      E ≠ v • (⟨0, 0, 0, -(p : ℚ), 0⟩ : WeierstrassCurve.Affine ℚ) ∧\n      E ≠ v • (⟨0, 0, 0, 4 * (p : ℚ), 0⟩ :"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R3.H2.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic], Module.finrank ℤ E.Point = 0 →\n    ∃ x : ℕ → continuousCohomology 1 E.galoisRepresentation,\n      (2 : ℕ) • x 0 = 0 ∧ (∀ j, (2 : ℕ) • x (j + 1) = x j) ∧\n      ∃ n, x n ∉ E.tateShafarevich"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "(∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic],\n    (∃ (L g : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L ∧\n      AnalyticAt ℂ g 1 ∧ (∀ᶠ z in 𝓝[≠] (1 : ℂ), L z = g z) ∧\n      (g 1 ≠ 0 ∨ (g 1 = 0 ∧ deriv g 1 ≠ 0))) →\n    Finite E.tat"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic],\n    (∃ (L g : ℂ → ℂ), HasseWeil.HasMeromorphicContinuation E L ∧\n      AnalyticAt ℂ g 1 ∧ (∀ᶠ z in 𝓝[≠] (1 : ℂ), L z = g z) ∧\n      (g 1 ≠ 0 ∨ (g 1 = 0 ∧ deriv g 1 ≠ 0))) →\n    Finite E.tate"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ),\n    HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 0 →\n    ∃ d : ℤ, d < 0 ∧\n      (∀ p : ℕ, p.Prime →\n        p ∣ 2 * E.Δ.num.natAbs * E.a₁.den * E.a₂.den * "
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ),\n    HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 1 →\n    ∃ P : E.Point, ∀ n : ℕ, n ≠ 0 → n • P ≠ 0"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (d : ℤ) (L L₁ : ℂ → ℂ), d < 0 →\n    (∀ p : ℕ, p.Prime →\n      p ∣ 2 * E.Δ.num.natAbs * E.a₁.den * E.a₂.den * E.a₃.den * E.a₄.den * E.a₆.den →\n      ¬ (p : ℤ) ∣ d ∧ ∃ x : ℤ, (p : ℤ) ^ 3 ∣ x ^ "
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R2.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ),\n  HasseWeil.HasMeromorphicContinuation E L → meromorphicOrderAt L 1 = 1 →\n  Module.finrank ℤ E.Point = 1\n\n-- A positive integral rank forces an element of infinite order."
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R2.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (A : Type) [AddCommGroup A], Module.finrank ℤ A ≠ 0 →\n  ∃ a : A, ∀ n : ℕ, n ≠ 0 → n • a ≠ 0"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R2.H2.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A B : ℤ, A ≠ 0 → B ≠ 0 → (⟨0, 0, 0, A, B⟩ : WeierstrassCurve ℤ).Δ ≠ 0 →\n    (∀ (V : WeierstrassCurve ℤ) (D : WeierstrassCurve.VariableChange ℚ),\n      D • (⟨0, 0, 0, A, B⟩ : WeierstrassCurve ℤ).map (Int.castRingHom ℚ) = V.map (Int.castRin"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R2.H2.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (a : ℕ → ℂ) (N : ℕ), a 1 = 1 →\n    (∀ m n : ℕ, a m * a n = ∑ d ∈ (m.gcd n).divisors,\n      if d.Coprime N then (d : ℂ) * a (m * n / d ^ 2) else 0) →\n    (∀ m n : ℕ, m.Coprime n → a (m * n) = a m * a n) ∧\n    (∀ p r : ℕ, p.Prime → ¬ p ∣ N "
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R2.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ W : WeierstrassCurve ℤ, W.Δ ≠ 0 →\n    (∀ p : ℕ, p.Prime → (p : ℤ) ∣ W.Δ → ¬ (p : ℤ) ∣ W.c₄) →\n    ∃ W' : WeierstrassCurve ℤ,\n      (∃ C : WeierstrassCurve.VariableChange ℚ,\n        C • W.map (Int.castRingHom ℚ) = W'.map (Int.castRingHom ℚ"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R2.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (a : ℕ → ℂ) (N : ℕ), a 1 = 1 →\n    (∀ m n : ℕ, a m * a n = ∑ d ∈ (m.gcd n).divisors,\n      if d.Coprime N then (d : ℂ) * a (m * n / d ^ 2) else 0) →\n    (∀ m n : ℕ, m.Coprime n → a (m * n) = a m * a n) ∧\n    (∀ p r : ℕ, p.Prime → ¬ p ∣ N "
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic],\n    ∃ E' : WeierstrassCurve.Affine ℚ, ∃ _ : E'.IsElliptic,\n      ((¬∃ H : AddSubgroup E'.galoisRepresentation.V, Nat.card H = 3 ∧\n        ∀ σ : Field.absoluteGaloisGroup ℚ, ∀ x ∈ H, E'.galoi"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (E E' : WeierstrassCurve.Affine ℚ) [E.IsElliptic] [E'.IsElliptic],\n  (∃ e : (nsmulAddMonoidHom (α := E.galoisRepresentation.V) 5).ker ≃+ (nsmulAddMonoidHom (α := E'.galoisRepresentation.V) 5).ker, ∀ (σ : Field.absoluteGaloisGroup ℚ) (x y "
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic],\n    ∃ N : ℕ, 0 < N ∧\n      ∃ f : CuspForm ((CongruenceSubgroup.Gamma0 N).map (Matrix.SpecialLinearGroup.mapGL ℝ)) 2,\n        ∀ n : ℕ, 1 ≤ n → (UpperHalfPlane.qExpansion 1 f).coeff n = (E.LFu"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (s : ℂ), 3 / 2 < s.re →\n    LSeriesSummable (fun n : ℕ ↦ (E.LFunction n : ℂ)) s\n\n-- standard: Hecke Mellin transform; identity theorem for analytic functions"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (N : ℕ) [NeZero N]\n    (f : CuspForm ((CongruenceSubgroup.Gamma0 N).map (Matrix.SpecialLinearGroup.mapGL ℝ)) 2),\n    (∀ n : ℕ, 1 ≤ n → (UpperHalfPlane.qExpansion 1 f).coeff n = (E.LFunction n"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H1.R1.H2.R2.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (a c : ℕ),\n    0 < c → a < c → Nat.Coprime a c →\n    ∃ (β : ℝ) (b : ℕ → ℂ), 0 < β ∧ b 0 = 0 ∧\n      Summable (fun n : ℕ => ‖b n‖ * Real.exp (-(β * (n : ℝ)))) ∧\n      ∀ y : ℝ, 0 < y → y < 1 →\n"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H1.R1.H2.R2.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (β : ℝ) (b : ℕ → ℂ), 0 < β → b 0 = 0 →\n    Summable (fun n : ℕ => ‖b n‖ * Real.exp (-(β * (n : ℝ)))) →\n    ∃ D : ℝ, 0 ≤ D ∧ ∀ y : ℝ, 0 < y → y < 1 →\n      ‖∑' n : ℕ, b n * (Real.exp (-(β * (n : ℝ)) / y) : ℂ)‖ ≤ D * Real.exp (-β / y)"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic],\n    Finite {x : E.tateShafarevich // (2 : ℕ) • x = 0}"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic],\n    ¬ ∃ x : E.tateShafarevich, x ≠ 0 ∧ (2 : ℕ) • x = 0 ∧\n      ∀ k : ℕ, ∃ y : E.tateShafarevich, (2 ^ k : ℕ) • y = x"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ A B : ℤ, 4*A^3+27*B^2 ≠ 0 →\n    (∀ m : ℕ, 2 ≤ m → ¬ ((m:ℤ)^4 ∣ A ∧ (m:ℤ)^6 ∣ B)) →\n    (∀ r : ℤ, r^3+A*r+B ≠ 0) →\n    let W : WeierstrassCurve.Affine ℚ := ⟨0,0,0,(A:ℚ),(B:ℚ)⟩\n    let S := W.tateShafarevich\n    Finite (W.Point ⧸ (nsmulAddM"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ A B : ℤ, 4*A^3+27*B^2 ≠ 0 →\n    (∀ m : ℕ, 2 ≤ m → ¬ ((m:ℤ)^4 ∣ A ∧ (m:ℤ)^6 ∣ B)) →\n    (∀ r : ℤ, r^3+A*r+B ≠ 0) →\n    let W : WeierstrassCurve.Affine ℚ := ⟨0,0,0,(A:ℚ),(B:ℚ)⟩\n    let S := W.tateShafarevich\n    let q := Nat.card (W.Point ⧸"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ A B : ℤ, 4*A^3+27*B^2 ≠ 0 →\n    (∀ m : ℕ, 2 ≤ m → ¬ ((m:ℤ)^4 ∣ A ∧ (m:ℤ)^6 ∣ B)) →\n    (∀ r : ℤ, r^3+A*r+B ≠ 0) →\n    let W : WeierstrassCurve.Affine ℚ := ⟨0,0,0,(A:ℚ),(B:ℚ)⟩\n    let S := W.tateShafarevich\n    let q := Nat.card (W.Point ⧸"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ A B : ℤ, 4*A^3+27*B^2 ≠ 0 →\n    (∀ m : ℕ, 2 ≤ m → ¬ ((m:ℤ)^4 ∣ A ∧ (m:ℤ)^6 ∣ B)) →\n    (∀ r : ℤ, r^3+A*r+B ≠ 0) →\n    let W : WeierstrassCurve.Affine ℚ := ⟨0,0,0,(A:ℚ),(B:ℚ)⟩\n    let S := W.tateShafarevich\n    let q := Nat.card (W.Point ⧸"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H2.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (E : Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ),\n    HasseWeil.HasMeromorphicContinuation E L →\n    ∃ A : ℂ → ℂ, AnalyticAt ℂ A 1 ∧ A =ᶠ[𝓝[≠] (1 : ℂ)] L"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H2.R1.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (E : Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ),\n    HasseWeil.HasMeromorphicContinuation E L →\n    (∃ P : E.Point, P ≠ 0 ∧ (2 : ℕ) • P = 0) →\n    let V := {x : E.tateShafarevich // (2 : ℕ) • x = 0 ∧\n      ∀ j : ℕ, ∃ y : E.tateShafarevich, (2 ^"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H2.R1.H1.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (E : Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ),\n    HasseWeil.HasMeromorphicContinuation E L →\n    (∃ P : E.Point, P ≠ 0 ∧ (2 : ℕ) • P = 0) →\n    let V := {x : E.tateShafarevich // (2 : ℕ) • x = 0 ∧\n      ∀ j : ℕ, ∃ y : E.tateShafarevich, (2 ^"
+    },
+    {
+      "id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H2.R1.H1.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (E : Affine ℚ) [E.IsElliptic] (L : ℂ → ℂ),\n    HasseWeil.HasMeromorphicContinuation E L →\n    (∃ P : E.Point, P ≠ 0 ∧ (2 : ℕ) • P = 0) →\n    let V := {x : E.tateShafarevich // (2 : ℕ) • x = 0 ∧\n      ∀ j : ℕ, ∃ y : E.tateShafarevich, (2 ^"
+    }
+  ],
+  "enriched_utc": "2026-12-03T17:35:23Z"
+}

@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-03T17:25:17Z` (Cycle #21). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-03T17:35:23Z` (Cycle #22). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (134 enriched items)
+## Domain: `algebra_complexity_coding_info` (135 enriched items)
 
 - **`mo-177165`** (`pending` / `proof`, 2026-12-03) — Is a continuous map between smoothable manifolds of the same dimension always smoothable?
   - Repos: `npt-bound-entanglement-sharp-dimension-family`, `differential-spectral-isoperimetric-geometry` | Detail: `enriched/problems/mo-177165.json`
@@ -66,8 +66,10 @@ Updated `2026-12-03T17:25:17Z` (Cycle #21). Each entry includes the Lean 4 theor
   - Repos: `extension-complexity-nonadditivity-certificates`, `finite-free-heatflow-geometry`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/mo-77930.json`
   - Lean: `theorem main :     ∀ (K : Type) [Field K] [NumberField K] (p : Ideal (𝓞 K)), p.IsPrime → p ≠ ⊥ →       ∃ (L : Type) (_ : Field L) (_ : NumberField L) (_ : Algebra K L),         Mod`
 
-## Domain: `analytic_number_theory_arithmetic` (93 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (97 enriched items)
 
+- **`WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1.H2
+  - Repos: `legendre-symbol-determinants-certificates` | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1.H2.R1.H1.json`
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R1.H1.R41.H3`** (`step` / `proof`, 2026-12-03) — Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R1.H1
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R1.H1.R41.H3.json`
 - **`mo-195653`** (`pending` / `proof`, 2026-12-03) — ramified principal prime ideals in Artin-Schreier extension
@@ -125,11 +127,8 @@ Updated `2026-12-03T17:25:17Z` (Cycle #21). Each entry includes the Lean 4 theor
 - **`arxiv-2605.04214`** (`pending` / `disproof`, 2026-12-03) — On the biggest purely non-free conformal actions on compact Riemann surfaces and their asymptotic properties
   - Repos: `asymptotic-spectrum-sharp-spanning-and-poly-mult`, `unary-tracker-t-count-lower-bounds`, `extensive-form-nfce-sharp-gap-and-hardness`, `openai-tensor-asymptotic-spectrum-certificates` | Detail: `enriched/problems/arxiv-2605.04214.json`
   - Lean: `theorem main :     Set.Infinite {g : ℕ | 3 ≤ g ∧ Odd g ∧       IsGreatest {n : ℕ | admitsPurelyNonFreeAction g n} (4 * g)}`
-- **`mo-77930`** (`pending` / `proof`, 2026-12-03) — Can you make any prime ideal ramify in some algebraic extension?
-  - Repos: `extension-complexity-nonadditivity-certificates`, `finite-free-heatflow-geometry`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/mo-77930.json`
-  - Lean: `theorem main :     ∀ (K : Type) [Field K] [NumberField K] (p : Ideal (𝓞 K)), p.IsPrime → p ≠ ⊥ →       ∃ (L : Type) (_ : Field L) (_ : NumberField L) (_ : Algebra K L),         Mod`
 
-## Domain: `erdos_combinatorics_graphs` (68 enriched items)
+## Domain: `erdos_combinatorics_graphs` (74 enriched items)
 
 - **`Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4.R2.H3`** (`step` / `proof`, 2026-12-03) — Step H3 of Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4.R2.H3.json`
@@ -188,8 +187,12 @@ Updated `2026-12-03T17:25:17Z` (Cycle #21). Each entry includes the Lean 4 theor
   - Lean: `theorem main :     ∃ C : ℕ, 0 < C ∧ ∀ (m n : ℕ) (word : Fin m → Fin n), ¬ HasAlternation word →       ∃ color : Fin n → Fin C, ∀ i j : Fin m,         i.val + 1 = j.val → word i ≠ w`
   - **Open reduction steps remaining (2):** `mo-504646.R1.H1, mo-504646.R1.H2`
 
-## Domain: `general` (19 enriched items)
+## Domain: `general` (20 enriched items)
 
+- **`WeierstrassCurve.Affine.Rat.weakBSD`** (`open` / `reduction_root`, 2026-12-03) — The Birch and Swinnerton-Dyer (BSD) Conjecture — weakBSD
+  - Repos: `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.json`
+  - Lean: `theorem weakBSD : NumberField.WeakBSD E`
+  - **Open reduction steps remaining (40):** `WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H1, WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H2, WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H3, WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H4, WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H1`
 - **`oeis-a135255`** (`pending` / `disproof`, 2026-12-03) — A135255: Partial sums of A102659 read as decimal integers.
   - Repos: `submodular-base-polytope-geometry`, `sunflower-base-certificates` | Detail: `enriched/problems/oeis-a135255.json`
   - Lean: `theorem main :     (∃ lastWord, 1 < lastWord ∧ isLyndonNumber lastWord ∧       usesOnlyOneAndTwo (partialSum lastWord)) ∧     (∃ lastWord, 1 < lastWord ∧ isLyndonNumber lastWord ∧ `
@@ -250,7 +253,7 @@ Updated `2026-12-03T17:25:17Z` (Cycle #21). Each entry includes the Lean 4 theor
   - Lean: `theorem main : ∀ n : ℕ, a (n + 1) - a n =     (Module.finrank ℂ (CuspForm (Gamma0 96) (2 * ((n : ℤ) + 2))) : ℤ)`
   - **Open reduction steps remaining (4):** `oeis-a003185.R2.H2.R1.H1, oeis-a003185.R2.H2.R1.H2, oeis-a003185.R2.H1, oeis-a003185.R1.H1`
 
-## Domain: `spectral_matrix_operator_pde` (91 enriched items)
+## Domain: `spectral_matrix_operator_pde` (95 enriched items)
 
 - **`mo-185925`** (`pending` / `proof`, 2026-12-03) — An upper bound for a average of a function in $L_{p}([0,1))$
   - Repos: `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `functional-operator-fredholm-geometry`, `harmonic-uncertainty-legendre-toeplitz` | Detail: `enriched/problems/mo-185925.json`
@@ -291,6 +294,9 @@ Updated `2026-12-03T17:25:17Z` (Cycle #21). Each entry includes the Lean 4 theor
 - **`arxiv-1804.03438`** (`pending` / `proof`, 2026-12-03) — Frame Properties of Operator Orbits
   - Repos: `functional-operator-fredholm-geometry`, `harmonic-uncertainty-frame-geometry`, `vinogradov-two-source-extractors-certificates`, `extensive-form-nfce-sharp-gap-and-hardness` | Detail: `enriched/problems/arxiv-1804.03438.json`
   - Lean: `theorem main : ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]     (T : (H →L[ℂ] H)ˣ) (f : H) (A B : ℝ), 0 < A → 0 < B →     HasOrbitFrameBounds T f A`
+- **`arxiv-2407.16000`** (`pending` / `proof`, 2026-12-03) — Rings for which general linear forms are exact zero divisors
+  - Repos: `openai-strongly-polynomial-lp-certificates`, `paper151-sharp-low-degree-spectral-tests`, `polynomial-master-equations-certificates`, `complex-polynomial-szego-mahler-geometry` | Detail: `enriched/problems/arxiv-2407.16000.json`
+  - Lean: `theorem main : ∀ (R : Type) [CommRing R] [Nontrivial R], ∀ (a : R) (d : ℕ),     2 ≤ d → a ^ d = 0 →     let q := Ideal.Quotient.mk (Ideal.span ({(X : Polynomial R) ^ d} : Set (Poly`
 - **`mo-261315`** (`pending` / `proof`, 2026-12-03) — Trace of the chiral matrix of a subspace
   - Repos: `det-matrix-product-verification-certificates`, `quantum-hedetniemi-operator-calculus`, `extensive-form-nfce-sharp-gap-and-hardness`, `grh-lean-linear-window-sharp-bounds` | Detail: `enriched/problems/mo-261315.json`
   - Lean: `theorem main :     ∀ (n : ℕ) (S : Type) [AddCommGroup S] [Module ℂ S] [FiniteDimensional ℂ S] [Nontrivial S]       (E : Fin n → Module.End ℂ S),       (∀ i, E i * E i = 1) →       `
@@ -309,9 +315,6 @@ Updated `2026-12-03T17:25:17Z` (Cycle #21). Each entry includes the Lean 4 theor
 - **`mo-149352`** (`pending` / `proof`, 2026-12-03) — How to check a function belongs to a Banach space
   - Repos: `quantum-hedetniemi-operator-calculus`, `functional-numradius-mercer-banach-lp`, `openai-omega-nine-fourths-lower-bound-certificates`, `ym-d4-strip-banach-1e5-hk014485-symchair-2loop` | Detail: `enriched/problems/mo-149352.json`
   - Lean: `theorem main : ∀ n : ℕ, 1 ≤ n → ∀ p : ℝ, 1 < p →     ∃ f : (Fin n → ℝ) → ℝ, LocallyIntegrable f volume ∧       (∫⁻ x, sharpMaximal f x ^ p) < ⊤ ∧ ¬ MemLp f (ENNReal.ofReal p) volum`
-- **`mo-158415`** (`pending` / `proof`, 2026-12-03) — On Eigenvalues of the symmetric linear transformation related to a lie algebra's representation?
-  - Repos: `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `lie-algebra-trainability-certificates`, `det-matrix-product-verification-certificates`, `cartan-symmetric-space-synchronization` | Detail: `enriched/problems/mo-158415.json`
-  - Lean: `theorem main :     ∀ {L W ι : Type} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]     [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] [Fintype ι],    `
 
 ## Domain: `yang_mills_lattice_qft` (11 enriched items)
 
