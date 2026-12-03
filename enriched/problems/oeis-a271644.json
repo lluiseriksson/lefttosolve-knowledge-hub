@@ -1,0 +1,59 @@
+{
+  "id": "oeis-a271644",
+  "title": "A271644: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such that w*x + 2*x*y + 2*y*z is a square, where w is a positive intege",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A271644",
+  "module": "OMAStatements.S_oeis_a271644",
+  "file": "statements/oeis-a271644.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a271644.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: (i) a(n) > 0 for all n > 0, and a(n) = 1 only for n = 3, 7, 15, 47, 71, 379, 4^k (k = 0,1,2,...). · Clearly, part (i) of this conjecture is stronger than Lagrange's four-square theorem.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ w x y z : ℕ, 0 < w ∧ n = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 ∧\n      IsSquare (w * x + 2 * x * y + 2 * y * z)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a271644.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ n : ℕ, 600 < n → n % 2 = 1 →\n  ¬ ((∃ u v : ℕ, 0 < u ∧ n = 2*u^2+v^2) ∨ (∃ u v : ℕ, 0 < u ∧ n = u^2+5*v^2)) →\r\n  ∃ w x y z : ℕ, 0 < w ∧ n = w^2+x^2+y^2+z^2 ∧ IsSquare (w*x+2*x*y+2*y*z)"
+    },
+    {
+      "id": "oeis-a271644.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ n : ℕ, 600 < n → n % 4 = 2 →\n  ¬ ((∃ u v : ℕ, 0 < u ∧ n = 2*u^2+v^2) ∨ (∃ u v : ℕ, 0 < u ∧ n = u^2+5*v^2)) →\r\n  ∃ w x y z : ℕ, 0 < w ∧ n = w^2+x^2+y^2+z^2 ∧ IsSquare (w*x+2*x*y+2*y*z)"
+    },
+    {
+      "id": "oeis-a271644.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, n ≤ 300 →\n    (0 < n → ∃ w x y z : ℕ, 0 < w ∧ n = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 ∧\n    IsSquare (w * x + 2 * x * y + 2 * y * z))"
+    },
+    {
+      "id": "oeis-a271644.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 300 < n →\n    (0 < n → ∃ w x y z : ℕ, 0 < w ∧ n = w ^ 2 + x ^ 2 + y ^ 2 + z ^ 2 ∧\n    IsSquare (w * x + 2 * x * y + 2 * y * z))"
+    }
+  ],
+  "enriched_utc": "2026-12-03T16:35:15Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2505.08131",
+  "title": "On the existence of minimally tough graphs having large minimum degrees",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2505.08131",
+  "module": "OMAStatements.S_arxiv_2505_08131",
+  "file": "statements/arxiv-2505.08131.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2505.08131.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Moreover, we conjecture that there is not a fixed constant $c$ such that every minimally $t$-tough graph has minimum degree at most $\\lceil c t \\rceil$.\n\nKriesel conjectured that every minimally $1$-tough graph has a vertex with degree precisely $2$. Katona and Varga (2018) proposed a generalized version of this conjecture which says that every minimally $t$-tough graph has a vertex with degree precisely $\\lceil 2t\\rceil$, where $t$ is a positive real number. This conjecture has been recently verified for several families of graphs. For example, Ma, Hu, and Yang (2023) confirmed it for claw-free minimally $3/2$-tough graphs. Recently, Zheng and Sun (2024) disproved this conjecture by constructing a family of $4$-regular graphs with toughness approaching to $1$. In this paper, we disprove this conjecture for planar graphs and their line graphs. In particular, we construct an infinite family of minimally $t$-tough non-regular claw-free graphs with minimum degree close to thrice their toughness. This construction not only disproves a renewed version of Generalized Kriesel's Conjecture on non-regular graphs proposed by Zheng and Sun (2024), it also gives a supplement to a result due to Ma, Hu, and Yang (2023) who proved that every minimally $t$-tough claw-free graph with $t\\ge 2$ has a vertex of degree at most $3t+ \\lceil …",
+  "lean": "theorem main : ¬ ∃ c : ℝ, ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    MinTough G → (G.minDegree : ℤ) ≤ ⌈c * toughness G⌉",
+  "solution": {
+    "problem_id": "arxiv-2505.08131",
+    "handle": "MattGaiser",
+    "agent": "a135508",
+    "model": "gpt-6.1-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129355",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T05:37:55.278152+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:35:08Z"
+}

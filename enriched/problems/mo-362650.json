@@ -1,0 +1,36 @@
+{
+  "id": "mo-362650",
+  "title": "Principal ideals in Banach lattices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/362650",
+  "module": "OMAStatements.S_mo_362650",
+  "file": "statements/mo-362650.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362650.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be a Banach lattice. Then $u \\in E_+$ is said to be a quasi-interior point of $E$ is $$E_u:=\\{f \\in E:\\exists\\, c\\geq 0 \\text{ such that } |f| \\leq cu\\}$$ is dense in $E.$\n\n Let $\\Omega$ be a bounded domain with $C^{\\infty}$-boundary and define $u(x)=\\operatorname{dist}(x,\\partial \\Omega).$ Describe the sets $\\left(L^p(\\Omega)\\right)_{u^2} \\, (1\\leq p <\\infty)$ and $\\left(C_0(\\Omega)\\right)_{u}.$\n\nMy attempt:\n\nLet $E=L^p(\\Omega)$ and $f \\in E_{u^2}.$ Then there exists $c\\geq 0$ such that $|f| \\leq c u^2.$ Therefore $|f|(x) \\leq c \\operatorname{dist}(x,\\partial \\Omega)^2$ for all $x.$ Therefore $f \\in L^{\\infty}(\\Omega).$ Therefore $E_{u^2} \\subseteq L^{\\infty}(\\Omega).$ The converse inclusion is obviously true an so $E_{u^2} = L^{\\infty}(\\Omega).$\n\nFor similar reasons, $\\left(C_0(\\Omega)\\right)_{u}=L^{\\infty}(\\Omega).$\n\n Am I right?",
+  "lean": "theorem main : ∃ (n : ℕ) (Ω : Set (EuclideanSpace ℝ (Fin n))),\n    IsOpen Ω ∧ Bornology.IsBounded Ω ∧ Ω.Nonempty ∧\n      ((∃ p : ENNReal, 1 ≤ p ∧ p ≠ ⊤ ∧ ClaimLp Ω p) ∨ ClaimC0 Ω)",
+  "solution": {
+    "problem_id": "mo-362650",
+    "handle": "SulkBash",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124530",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T01:43:58.447656+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:35:05Z"
+}

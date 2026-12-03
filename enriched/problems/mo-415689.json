@@ -1,0 +1,36 @@
+{
+  "id": "mo-415689",
+  "title": "Extended adjoint of Volterra operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/415689",
+  "module": "OMAStatements.S_mo_415689",
+  "file": "statements/mo-415689.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415689.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a Volterra operator on $L^2 [0,1]$.\n\nDoes there exist a nonzero operator $X $ satisfying the following system\n\n$VX=XV^∗$, where $V^∗$ is the adjoint of the Volterra operator?\n\n$$ V(f) (x) =\\int_0^x f(t) dt$$\n\n$$ V^*(f) (x) =\\int_x^1 f(t) dt$$.\n\nWe know that $V$ not (self-adjoint, normal, quasi normal).",
+  "lean": "theorem main :\n    (∃ V : L2Unit →L[ℂ] L2Unit, IsVolterra V) ∧\n    ∀ V : L2Unit →L[ℂ] L2Unit, IsVolterra V →\n      ∃ X : L2Unit →L[ℂ] L2Unit,\n        X ≠ 0 ∧ V.comp X = X.comp V.adjoint",
+  "solution": {
+    "problem_id": "mo-415689",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/102432",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T05:26:56.605134+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:35:10Z"
+}

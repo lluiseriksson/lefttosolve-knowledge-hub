@@ -1,0 +1,36 @@
+{
+  "id": "mo-265321",
+  "title": "Approximating an open bounded set by compact set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/265321",
+  "module": "OMAStatements.S_mo_265321",
+  "file": "statements/mo-265321.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265321.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $U$ be an open bounded subset of $\\mathbb{R}^n$, and $K$ a compact subset of $U$. Does there always exist a compact subset $L$ of $U$ that contains $K$, and such that $L$ is a retract of $U$.\n\nLooks to me true as I can get as close as I wish with $L$ to the to the limit boundary of $U$ and contain any compact $K$. As $L$ is close enough it will have all the connectivity properties of $U$ and will be a retract... but how do I prove it?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (U K : Set (EuclideanSpace ℝ (Fin n))),\n      IsOpen U → Bornology.IsBounded U → IsCompact K → K ⊆ U →\n      ∃ (L : Set (EuclideanSpace ℝ (Fin n))) (hLU : L ⊆ U),\n        IsCompact L ∧ K ⊆ L ∧\n        ∃ r : U → L, Continuous r ∧ ∀ x : L, r ⟨x, hLU x.property⟩ = x",
+  "solution": {
+    "problem_id": "mo-265321",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143006",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T16:23:04.872725+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:35:13Z"
+}

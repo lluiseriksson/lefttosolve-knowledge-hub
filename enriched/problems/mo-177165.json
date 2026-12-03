@@ -1,0 +1,36 @@
+{
+  "id": "mo-177165",
+  "title": "Is a continuous map between smoothable manifolds of the same dimension always smoothable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/177165",
+  "module": "OMAStatements.S_mo_177165",
+  "file": "statements/mo-177165.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-177165.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(My question is inspired by this math.SE question, whose\n\nnegative answer I showed by a dimension-increasing map.)\n\nIs it the case that for all smoothable manifolds $M_0$ and $M_1$ with the same dimension,\n\nfor all continuous maps $\\: \\hspace{.04 in}f : M_0 \\to M_1 \\:$, $\\:$ there exists a smooth\n\nstructure on $M_0$ and a smooth structure on $M_1$ that make $\\hspace{.04 in}f$ smooth?\n\nIf no, what if \"smoothable\" and \"smooth\" are replaced with \"differentiable\" and \"differential\" respectively?\n\nIf yes, what if $\\: \\operatorname{dim}(M_1) < \\operatorname{dim}(M_0) \\;$?",
+  "lean": "theorem main :\n    ¬ (∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n        (M N : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n        [TopologicalSpace N] [T2Space N] [SecondCountableTopology N],\n      (∃ _c : ChartedSpace E M, IsManifold 𝓘(ℝ, E) ∞ M) →\n      (∃ _c : ChartedSpace E N, IsManifold 𝓘(ℝ, E) ∞ N) →\n      ∀ f : M → N, Continuous f →\n        ∃ (_c : ChartedSpace E M) (_d : ChartedSpace E N),\n          IsManifold 𝓘(ℝ, E) ∞ M ∧ IsManifold 𝓘(ℝ, E) ∞ N ∧\n          ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ f)",
+  "solution": {
+    "problem_id": "mo-177165",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142810",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T16:23:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:35:12Z"
+}

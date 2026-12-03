@@ -1,0 +1,36 @@
+{
+  "id": "mo-133973",
+  "title": "centralizer of p-subgroups in almost simple groups of characteristic p",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/133973",
+  "module": "OMAStatements.S_mo_133973",
+  "file": "statements/mo-133973.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133973.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $G$ is an almost simple group with normal simple group $S$. Suppose also that $S$ is\nof Lie type of characteristic $p$. If $P$ is a sylow $p$-subgroup $S$, we know that $C_S(P)\\subseteq P$. My question is: Under which condition $C_G(P)\\subseteq P$, where $P$ is a sylow $p$-subgroup $S$?",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Finite G] (p : ℕ) [Fact p.Prime] (P Q : Sylow p G),\n    ∃ g : G, g • P = Q",
+  "solution": {
+    "problem_id": "mo-133973",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129294",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T06:16:20.784993+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:35:07Z"
+}

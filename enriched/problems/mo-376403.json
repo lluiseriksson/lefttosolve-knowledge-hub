@@ -1,0 +1,36 @@
+{
+  "id": "mo-376403",
+  "title": "Countable Fodor's Lemma?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/376403",
+  "module": "OMAStatements.S_mo_376403",
+  "file": "statements/mo-376403.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376403.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does Fodor's lemma fail for countable ordinals?\n\nFor the usual statement of Fodor's lemma to make sense, one needs well-behaved notions of club and stationary sets, which fail for countable ordinals, so let me be more precise.\n\nQuestion: Let $\\alpha$ be a countable limit ordinal. Does there exist a weakly increasing, regressive function $f: \\alpha \\to \\alpha$ such that the image of $f$ is cofinal in $\\alpha$?\n\nHere \"regressive\" means \"$f(\\beta) < \\beta$ for all $0 < \\beta < \\alpha$\", and \"weakly increasing\" means \"$f(\\beta) \\leq f(\\gamma)$ for all $\\beta \\leq \\gamma <\\alpha$\". I'm also interested in the version of the question where $f$ is defined only on limit ordinals $<\\alpha$.\n\nMotivation: For me, the biggest significance of Fodor's lemma is the following. Whenever I'm trying to construct something by transfinite induction, and I find myself saying \"well, I can't do the construction at this step directly, but if I just go back at this stage and modify the results of a few of the previous steps a little bit, then ...\" I immediately stop, because if I keep doing this, then by Fodor's lemma my construction will never \"settle down\": there will be necessarily be stages of the …",
+  "lean": "theorem main :\n    ∀ α : Ordinal.{0}, Order.IsSuccLimit α → α.card ≤ ℵ₀ →\n      ∃ f : Ordinal.{0} → Ordinal.{0},\n        (∀ β < α, f β < α) ∧\n        (∀ β, 0 < β → β < α → f β < β) ∧\n        (∀ β γ, β ≤ γ → γ < α → f β ≤ f γ) ∧\n        (∀ δ < α, ∃ β < α, δ ≤ f β)",
+  "solution": {
+    "problem_id": "mo-376403",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143018",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T16:23:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:35:13Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-160497",
+  "title": "Automorphisms with an orbit \"transversal\" to a subgroup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/160497",
+  "module": "OMAStatements.S_mo_160497",
+  "file": "statements/mo-160497.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-160497.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group, $H$ be a subgroup of index $2$, $\\phi\\colon G\\to G$ an automorphism. For $d\\in \\mathbb N$ let us say that $\\phi$ is $d$-transversal to $H$ iff there is $h\\in H$ such that\n$$\n|\\{g\\in G\\colon\\, g=\\phi^j(h) \\text{ for some $j\\in\\mathbb N$}\\}|\\ge d\n$$\nand\n$$\n\\{g\\in G\\colon\\, g=\\phi^j(h) \\text{ for some $j\\in\\mathbb N$}\\}\\cap H = \\{h\\}.\n$$\n\nQuestion: For given $a\\in \\mathbb N$ what is the maximal $d$ such that there is a group $G$ with $a$ elements, a subgroup $H$ of index $2$ and a $d$-transversal automorphism to $H$?\n\nExample: If $G=(\\mathbb Z/2\\mathbb Z)^k$, for any subgroup $H$ of index $2$ one can easilly construct an automorphism which is $k$-transersal to it, by taking a $\\mathbb Z/2\\mathbb Z$-basis of $G$ such that the first basis vector is in $H$, all the other are outside of $H$, and taking an automorphism which cyclically permutes the basis vectors. This shows that $d\\ge log(a)$ for infinitely many $a$'s.\n\nMy motivation is to understand whether the example from proposition 7.4. in H. Cohn, C. Umans, A group-theoretic approach to fast matrix multiplication (arxiv) could be improved. In fact the proof of it shows that for $G=(\\mathbb Z/2\\mathbb Z)^4$ …",
+  "lean": "theorem main : ∀ a : ℕ, if 0 < a ∧ 2 ∣ a then\n    IsGreatest {d | attainable a d} (2 * (a.factorization 2 / 2) + 1)\n  else {d | attainable a d} = ∅",
+  "solution": {
+    "problem_id": "mo-160497",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143058",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T16:23:02.340488+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:35:12Z"
+}

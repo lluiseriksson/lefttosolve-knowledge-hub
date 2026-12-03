@@ -1,0 +1,37 @@
+{
+  "id": "mo-224877",
+  "title": "Integral representation of the complex homogeneous polynomial $z_1\\cdots z_n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/224877",
+  "module": "OMAStatements.S_mo_224877",
+  "file": "statements/mo-224877.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-224877.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the transform (see e.g., (5.1) in this paper): \n\\begin{equation*}\n\\Lambda_\\mu(q)(z) := \\int_{\\Delta_n} q(\\zeta)\\,\\Re\\left(\\frac{1+\\langle\\zeta,z\\rangle}{1-\\langle\\zeta,z\\rangle}\\right)d\\mu(\\zeta),\n\\end{equation*}\nwhere $\\Delta_n := \\{ z \\in \\mathbb{C}^n \\mid \\sum_{i=1}^n |z_i|\\le 1 \\}$, $q$ has a convergent power series (in $\\zeta, \\bar{\\zeta}$) on $\\Delta_n$, and $\\mu$ is a probability measure supported on $\\Delta_n$.\n\n Question. Does there exist a choice of $\\mu$ and $q$ such that $\\Lambda_\\mu(q)(z) = z_1z_2\\cdots z_n$ at least on the set $\\{z : \\max_{1\\le i \\le n}|z_i|\\le 1\\}$?\n\n$$\\phantom{abc}$$\n\nNote: This question is outside my area, so feel free to assume any amount of ignorance on my part!",
+  "lean": "theorem main : ∀ n : ℕ, ∃ μ : Measure (Fin n → ℂ), IsProbabilityMeasure μ ∧\n    μ (lOneBall n)ᶜ = 0 ∧ ∃ q : (Fin n → ℂ) → ℂ, IsPowerSeriesOn n q ∧\n      ∀ z ∈ polydisc n, (∀ᵐ ζ ∂μ, herm n ζ z ≠ 1) ∧ Integrable (integrand n q z) μ ∧\n        transform n μ q z = ∏ i, z i",
+  "solution": {
+    "problem_id": "mo-224877",
+    "handle": "kenja-b",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128073",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T05:15:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:35:11Z"
+}

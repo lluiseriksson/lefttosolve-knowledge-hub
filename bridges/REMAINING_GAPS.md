@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T16:25:31Z` (Cycle #15).
+Updated `2026-12-03T16:35:15Z` (Cycle #16).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -58,6 +58,10 @@ Updated `2026-12-03T16:25:31Z` (Cycle #15).
   - Open step: `oeis-a070548.R2.H1`
   - Open step: `oeis-a070548.R2.H2`
   - Open step: `oeis-a070548.R1.H2`
+- **`oeis-a271644`** (3 open steps remaining; repos: positive-grassmannian-plucker-chasm)
+  - Open step: `oeis-a271644.R1.H2.R1.H1`
+  - Open step: `oeis-a271644.R1.H2.R1.H2`
+  - Open step: `oeis-a271644.R1.H2`
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`** (4 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap, erdos-86-hypercube-c4)
   - Open step: `Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H3.R1.H2`
   - Open step: `Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H2.R1.H2`
@@ -130,21 +134,14 @@ Updated `2026-12-03T16:25:31Z` (Cycle #15).
   - Open step: `Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H3.R3.H2.R1.H1.R1.H1.R1.H2`
   - Open step: `Erdos1160.erdos_1160.variants.sum.R2.H3.R2.H2.R1.H2.R1.H3.R1.H2.R1.H1`
   - Open step: `Erdos1160.erdos_1160.variants.sum.R2.H3.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2`
-- **`Erdos19.erdos_19`** (37 open steps remaining; repos: spectral-graph-extremal-geometry, erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap)
-  - Open step: `Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1`
-  - Open step: `Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2`
-  - Open step: `Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1`
-  - Open step: `Erdos19.erdos_19.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2`
-  - Open step: `Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1`
-  - Open step: `Erdos19.erdos_19.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `96` steps solved in last 24h (`3441` total solved steps)
-- **`Erdos101.erdos_101`**: `11` steps solved in last 24h (`1100` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `10` steps solved in last 24h (`938` total solved steps)
+- **`Erdos1052.erdos_1052`**: `97` steps solved in last 24h (`3442` total solved steps)
+- **`Erdos101.erdos_101`**: `10` steps solved in last 24h (`1100` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `9` steps solved in last 24h (`938` total solved steps)
+- **`Erdos1.erdos_1.variants.least_N_9`**: `8` steps solved in last 24h (`323` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
-- **`Erdos1.erdos_1.variants.least_N_9`**: `7` steps solved in last 24h (`322` total solved steps)
 - **`Erdos396.erdos_396`**: `5` steps solved in last 24h (`903` total solved steps)
 - **`RiemannHypothesis.lagarias_criterion`**: `5` steps solved in last 24h (`11` total solved steps)
 - **`Green14.W_3_13`**: `3` steps solved in last 24h (`47` total solved steps)
@@ -154,7 +151,6 @@ Updated `2026-12-03T16:25:31Z` (Cycle #15).
 - **`oeis-a003185`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`Erdos940.erdos_940.variants.three_powerful`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`mo-191889`**: `2` steps solved in last 24h (`5` total solved steps)
-- **`oeis-a354409`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a271714`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a271644`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`opg-unfriendly-partitions`**: `1` steps solved in last 24h (`2` total solved steps)
@@ -170,3 +166,4 @@ Updated `2026-12-03T16:25:31Z` (Cycle #15).
 - **`Erdos699.erdos_szekeres_strengthening`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a065713`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`Erdos504.erdos_504.variants.sendov`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`oeis-a317688`**: `1` steps solved in last 24h (`1` total solved steps)

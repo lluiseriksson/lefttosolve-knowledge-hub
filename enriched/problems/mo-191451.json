@@ -1,0 +1,36 @@
+{
+  "id": "mo-191451",
+  "title": "Nearly injective Banach spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/191451",
+  "module": "OMAStatements.S_mo_191451",
+  "file": "statements/mo-191451.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-191451.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There was a problem about nearly injective metric spaces posed by Aronszajn and Panitchpakdi which I actually solved in the past but it still remains open (as long as I know) for the Banach spaces--so this is the QUESTION for this thread. I feel that the Banach version is still more interesting.\n\nTerm injective in the context of the metric spaces and of the Banach spaces is equivalent to the A&P's term hyperconvex.\n\nLet $\\ m\\ $ be a cardinal number. A metric space $\\ (X\\ d)\\ $ is said to be $m$-hyperconvex $\\ \\Leftarrow:\\Rightarrow\\ $ for every $\\ A\\subseteq X\\ $ such that $\\ |A|<m,\\ $ and for each $\\ f:A\\rightarrow \\mathbb R\\ $ satisfying\n\n$$\\forall_{x\\ y\\in A}\\ \\ f(x)+f(y) \\ge d(x\\ y)$$\n\nthere exists $\\ a\\in A\\ $ for which $\\ d(a\\ x)\\le f(x)\\ $ for all $\\ x\\in A$.\n\nThus, to answer Aronszajn & Panitchpakdi's question in positive, for each inequality $\\ 4\\le m <\\aleph_0\\ $ there exits an $m$-hyperconvex space which is not an $(m+1)$-hyperconvex (also, $\\ m=2\\ $ is trivial, and $\\ m=3\\ $ is a mood improver). But\n\n are there $m$-hyperconvex Banach spaces which are not $(m+1)$-hyperconvex? (Can they be finitely dimensional?).",
+  "lean": "theorem main : ∃ m : ℕ, 4 ≤ m ∧\n    ∃ (E : Type) (_ : NormedAddCommGroup E) (_ : NormedSpace ℝ E),\n      CompleteSpace E ∧ FiniteDimensional ℝ E ∧\n      IsHyperconvex (m : Cardinal) E ∧ ¬ IsHyperconvex ((m + 1 : ℕ) : Cardinal) E",
+  "solution": {
+    "problem_id": "mo-191451",
+    "handle": "kenja-b",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5 (high)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129550",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T06:16:21.30434+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:35:07Z"
+}
