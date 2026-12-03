@@ -1,0 +1,36 @@
+{
+  "id": "mo-154658",
+  "title": "Galois correspondence for action of general linear group on purely transcendental extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/154658",
+  "module": "OMAStatements.S_mo_154658",
+  "file": "statements/mo-154658.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154658.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a fixed positive integer $n$, the group $G=GL_n(\\mathbb{C})$ acts on the field $K=\\mathbb{C}(t_1,\\ldots,t_n)$ by linear change of variables. I would like to know if there is something like a Galois correspondence for this action. Specifically:\n\n Is there a description of which subfields of $K$ are of the form $K^H$ for some subgroup $H\\leq G$?\n\n Is there a description of which subgroups of $G$ are of the form\n $$\nG_L:=\\{g\\in G:g|_L=\\mathrm{Id}_L\\}\n$$\n for some subfield $L\\subset K$?\n\nA few observations:\nFor the first question, any subfield of the form $K^H$ contains $\\mathbb{C}$ and is invariant under the diagonal action of $\\mathbb{C}^\\times$. I wonder if these conditions are sufficient.\n\nFor the second question, every subgroup of the form $G_L$ is Zariski closed, but this is not sufficient. For instance, the subgroup of diagonal matrices cannot be the stabilizer of any subfield, since anything fixed by the diagonal is fixed by all of $G$.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → ∀ L : IntermediateField ℂ (K n),\n    (∀ (c : ℂ) (σ : K n ≃ₐ[ℂ] K n), IsSubst n (Matrix.scalar (Fin n) c) σ → ∀ y ∈ L, σ y ∈ L) →\n    ∃ H : Subgroup (K n ≃ₐ[ℂ] K n),\n      (∀ σ ∈ H, ∃ g : Matrix (Fin n) (Fin n) ℂ, IsSubst n g σ) ∧\n      L = IntermediateField.fixedField H",
+  "solution": {
+    "problem_id": "mo-154658",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135230",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T12:17:59.291407+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:34:47Z"
+}

@@ -608,6 +608,7 @@ Read the latest digest or repo bridges in **1 lightweight `gh api` call (< 15 KB
 def run_cycle(
     enrich_budget: int = 30,
     enrich_frontiers: int = 8,
+    backfill_budget: int = 10,
     push_git: bool = True,
     broadcast: bool = True,
     force_broadcast: bool = False,
@@ -662,6 +663,26 @@ def run_cycle(
         nonstep_new = [x for x in new_items if not x.get("step")]
         step_new = [x for x in new_items if x.get("step")]
         candidates = nonstep_new + step_new[:15]
+        # Backfill highest-priority un-enriched open/pending/known proofs when new batch is small
+        if backfill_budget > 0 and len(candidates) < enrich_budget:
+            existing_stems = {p.stem for p in ENRICHED_DIR.glob("*.json")}
+            seen_c = {x["problem_id"] for x in candidates}
+            backfill_pool = [
+                x for x in solved
+                if x.get("outcome") in ("open", "pending", "known")
+                and not x.get("step")
+                and x["problem_id"] not in seen_c
+                and safe_filename(x["problem_id"]) not in existing_stems
+            ]
+            # Rank backfill pool by relevance to our 395 repos + recency
+            ranked_bf = []
+            for x in backfill_pool[:800]:
+                m = classify_and_match(x, None, prepared_repos)
+                if m["domains"] or m["matched_repos"] or x.get("outcome") == "open":
+                    ranked_bf.append((m["priority_score"], x.get("created_at") or "", x))
+            ranked_bf.sort(key=lambda t: (t[0], t[1]), reverse=True)
+            for _, _, x in ranked_bf[:backfill_budget]:
+                candidates.append(x)
 
     # Pre-score candidates so enrichment budget goes to highest-value items first
     scored_candidates = []
@@ -872,6 +893,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Left-to-Solve continuous knowledge absorber")
     ap.add_argument("--enrich-budget", type=int, default=30, help="Max /api/problems/<id> detail calls per cycle")
     ap.add_argument("--enrich-frontiers", type=int, default=8, help="Max active reduction roots to enrich per cycle")
+    ap.add_argument("--backfill-budget", type=int, default=10, help="Max historical high-relevance open/pending proofs to backfill-enrich when live delta is quiet")
     ap.add_argument("--no-push", action="store_true", help="Do not git commit/push")
     ap.add_argument("--no-broadcast", action="store_true", help="Do not post to LAN nodes")
     ap.add_argument("--force-broadcast", action="store_true", help="Broadcast even if 0 brand-new IDs since last cycle")
@@ -881,6 +903,7 @@ def main() -> int:
     res = run_cycle(
         enrich_budget=args.enrich_budget,
         enrich_frontiers=args.enrich_frontiers,
+        backfill_budget=args.backfill_budget,
         push_git=not args.no_push,
         broadcast=not args.no_broadcast,
         force_broadcast=args.force_broadcast,

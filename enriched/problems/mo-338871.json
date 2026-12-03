@@ -1,0 +1,36 @@
+{
+  "id": "mo-338871",
+  "title": "An uncountable PID with countably infinitely many prime ideals that is not a localization",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/338871",
+  "module": "OMAStatements.S_mo_338871",
+  "file": "statements/mo-338871.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338871.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was thinking of different ways of constructing a PID and found out that I don't know that many:\n\n• a field (there are a few tricks for constructing fields e.g. https://math.stackexchange.com/a/1794245/693936)\n\n• a DVR (take the power series over a field or take Witt vectors of a perfect field)\n\n• the ring of polynomials over a field.\n\n• the ring of integers in some number fields.\n\nMoreover one can localize any of the above at a multiplicative set. Only the third one and the fourth one can have infinitely many prime ideals and in characteristic $0$ the cardinality of the third one is equal to the cardinality of the set of its prime ideals. My knowledge is not sufficient to answer the following question\n\n Does there exist a characteristic $0$ uncountable principal ideal domain that has countably infinitely many prime ideals and that is not a localization of a PID with uncountably many prime ideals at a multiplicative set?\n\nIf one is allowed to use localization one can localize $\\mathbb{C}[x]$ at the multiplicative set of elements that are not multiples of $(x-n)$ for any positive integer $n$.",
+  "lean": "theorem main :\n    ∃ (R : Type u) (_ : CommRing R) (_ : IsDomain R) (_ : IsPrincipalIdealRing R)\n      (_ : CharZero R),\n      ¬ Countable R ∧ Countable (PrimeSpectrum R) ∧ Infinite (PrimeSpectrum R) ∧\n        ¬ ∃ (A : Type u) (_ : CommRing A) (_ : IsDomain A) (_ : IsPrincipalIdealRing A)\n          (S : Submonoid A),\n          ¬ Countable (PrimeSpectrum A) ∧ Nonempty (Localization S ≃+* R)",
+  "solution": {
+    "problem_id": "mo-338871",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141352",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T09:03:12.4502+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:34:44Z"
+}

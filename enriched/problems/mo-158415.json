@@ -1,0 +1,36 @@
+{
+  "id": "mo-158415",
+  "title": "On Eigenvalues of the symmetric linear transformation related to a lie algebra's representation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/158415",
+  "module": "OMAStatements.S_mo_158415",
+  "file": "statements/mo-158415.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158415.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g}$ be a quadratic (finite dimensional) lie algebra and $\\rho:\\mathfrak{g}\\rightarrow \\mathfrak{gl}(W)$ be an anti-symmetric representation of $\\mathfrak{g}$ on a finite dimensional inner product space $W$. Moreover we have:\n$$\\forall \\xi \\in \\mathfrak{g}, \\forall u,v\\in W\\qquad <\\rho(\\xi).u,v>=-<\\rho(\\xi).v),u>.$$\nFor any arbitrary basis $\\{\\xi_i\\}_{i=1}^{n}$ of $\\mathfrak{g}$, define a linear map $H:W\\rightarrow W$, with $H(u)=\\sum_{i=1}^{n}\\rho(\\xi_i).(\\rho(\\xi_i).u))$.\nThen $H$ is a well-defined symmetric linear transformation on $W$.\n\nI need to know that:\n\n What can we say about eigenvalues of $H$ and their relation with the properties of representation $\\rho$? \n Are there some geometric interpretations for the eigenvalues?",
+  "lean": "theorem main :\n    ∀ {L W ι : Type} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]\n    [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] [Fintype ι],\n    letI : LieRing (Module.End ℝ W) := LieRing.ofAssociativeRing\n    ∀ (B : LinearMap.BilinForm ℝ L) (_hB : B.IsSymm ∧ B.Nondegenerate)\n    (_hInv : ∀ x y z : L, B ⁅x, y⁆ z = B x ⁅y, z⁆)\n    (b : Module.Basis ι ℝ L) (ρ : L →ₗ⁅ℝ⁆ Module.End ℝ W)\n    (hρ : ∀ (x : L) (u v : W), ⟪ρ x u, v⟫ = -⟪ρ x v, u⟫),\n    let H : Module.End ℝ W := ∑ i, (ρ (b i)).comp (ρ (b i))\n    H.IsSymmetric ∧\n      (∀ (μ : ℝ) (w : W), w ≠ 0 → H w = μ • w →\n        μ = -(∑ i, ‖ρ (b i) w‖ ^ 2) / ‖w‖ ^ 2 ∧ μ ≤ 0) ∧\n      (∀ w : W, H w = 0 ↔ ∀ x : L, ρ x w = 0)",
+  "solution": {
+    "problem_id": "mo-158415",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134650",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T01:15:43.210603+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:34:41Z"
+}

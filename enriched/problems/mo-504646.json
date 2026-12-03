@@ -1,0 +1,54 @@
+{
+  "id": "mo-504646",
+  "title": "Chromatic number of Davenport-Schinzel graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/504646",
+  "module": "OMAStatements.S_mo_504646",
+  "file": "statements/mo-504646.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504646.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a finite collection of planar segments, define a graph whose vertices are the segments and $uv$ is an edge if segments $u$ and $v$ intersect on the lower envelope, i.e., such that there is no segment directly under their intersection point, i.e., the vertical downward halfline starting at $u\\cap v$ doesn't intersect any other segment.\n\n• Is the chromatic number of such graphs bounded?\n\nIt is known that such a graph, whose edges correspond to the complexity of the lower envelope, can have a slightly superlinear number of edges, so such graphs are not degenerate.\n\nThe connection to Davenport-Schinzel sequences gives the below, almost equivalent problem.\n\nGiven a sequence of symbols, with no A..B..A..B..A pattern for any symbols A and B, define a graph whose vertices are the symbols and AB is an edge if the symbols A and B are somewhere adjacent.\n\n• Is the chromatic number of such graphs bounded?\n\nI already asked a couple of people about this problem, so it can be considered to have been open for more than a year.",
+  "lean": "theorem main :\n    ∃ C : ℕ, 0 < C ∧ ∀ (m n : ℕ) (word : Fin m → Fin n), ¬ HasAlternation word →\n      ∃ color : Fin n → Fin C, ∀ i j : Fin m,\n        i.val + 1 = j.val → word i ≠ word j → color (word i) ≠ color (word j)",
+  "solution": {
+    "problem_id": "mo-504646",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140527",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T04:21:24.395666+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-504646.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (m n : ℕ) (word : Fin m → Fin n),\n      ∃ color : Fin n → Fin 4, ∀ i j : Fin m,\n        i.val + 1 = j.val → word i ≠ word j →\n        ((∀ k : Fin m, k < j → word k ≠ word j) ∨\n          (∀ k : Fin m, i < k → word k ≠ word i)) →\n        co"
+    },
+    {
+      "id": "mo-504646.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∃ C : ℕ, 0 < C ∧ ∀ (m n : ℕ) (word : Fin m → Fin n), ¬ HasAlternation word →\n      ∃ color : Fin n → Fin C, ∀ i j : Fin m,\n        i.val + 1 = j.val → word i ≠ word j →\n        (∃ k : Fin m, k < j ∧ word k = word j) →\n        (∃ k : Fin m, "
+    }
+  ],
+  "enriched_utc": "2026-12-03T14:34:45Z"
+}

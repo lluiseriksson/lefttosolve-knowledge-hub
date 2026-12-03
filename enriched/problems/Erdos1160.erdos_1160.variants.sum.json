@@ -1,0 +1,347 @@
+{
+  "id": "Erdos1160.erdos_1160.variants.sum",
+  "title": "Erdős Problem 1160 — sum",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 55,
+  "points": 24,
+  "ref": "https://www.erdosproblems.com/1160",
+  "module": "FormalConjectures.ErdosProblems.«1160»",
+  "file": "FormalConjectures/ErdosProblems/1160.lean",
+  "line": 81,
+  "proofFile": "proofs/Erdos1160.erdos_1160.variants.sum.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question 22.18 of [BNV07] suggests the even stronger conjecture\n$$\\sum_{n<2^m}g(n) \\leq g(2^m)$$\nfor all sufficiently large $m$ (perhaps even as soon as $m\\geq 7$).\n\nThe sum is over $1\\leq n<2^m$.",
+  "lean": "theorem erdos_1160.variants.sum :\n    ∀ᶠ m : ℕ in atTop, ∑ n ∈ Finset.Ico 1 (2 ^ m), g n ≤ g (2 ^ m)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : Type) [Group G] [Finite G],\n  (Nat.card G).primeFactors.card ≤ 2 → Group.IsSolvable G"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ᶠ m : ℕ in atTop, ∀ n ∈ Finset.Ico 1 (2 ^ m),\n  3 ≤ n.primeFactors.card →\n  (Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''\n    {G : FiniteGrp.{0} | Nat.card G = n ∧ ¬ Group.IsSolvable G}).ncard ≤\n    2 ^ (m - 3) * g (2 ^ (m - 2))"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H3.R3.H2.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Type) [Group S] [Finite S] [IsSimpleGroup S], ¬ IsMulCommutative S → Even (Nat.card S)"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H3.R3.H2.R1.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Type) [Group S] [Finite S] [IsSimpleGroup S], ¬ IsMulCommutative S → Even (Nat.card S) →\n    (∀ n : ℕ, 5 ≤ n → IsEmpty (S ≃* alternatingGroup (Fin n))) →\n    ∃ u v : S, Subgroup.closure ({u, v} : Set S) = ⊤"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H3.R2.H2.R1.H2.R1.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ᶠ m : ℕ in atTop,\n  let X₁ := Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) '' {G : FiniteGrp.{0} |\n    Nat.card G = 2 ^ m ∧ ¬ ((⊤ : Subgroup G).lowerCentralSeries 2) ≤ Subgroup.center G ∧\n    2 < Nat.card ((⊤ : Subgroup G).lowerCentralSe"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H3.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ᶠ m : ℕ in atTop,\n  let X₂ := Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) '' {G : FiniteGrp.{0} |\n    Nat.card G = 2 ^ m ∧ ¬ commutator G ≤ Subgroup.center G ∧\n    ((⊤ : Subgroup G).lowerCentralSeries 2) ≤ Subgroup.center G ∧\n    ∃ k : "
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ᶠ m : ℕ in atTop,\n  let X₁ := Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) '' {G : FiniteGrp.{0} |\n    Nat.card G = 2 ^ m ∧ ¬ ((⊤ : Subgroup G).lowerCentralSeries 2) ≤ Subgroup.center G ∧\n    2 < Nat.card ((⊤ : Subgroup G).lowerCentralSe"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ᶠ m : ℕ in atTop,\n  let X₂ := Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) '' {G : FiniteGrp.{0} |\n    Nat.card G = 2 ^ m ∧ ¬ commutator G ≤ Subgroup.center G ∧\n    ((⊤ : Subgroup G).lowerCentralSeries 2) ≤ Subgroup.center G ∧\n    ∃ k : "
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H4.R2.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Type) [Group S] [Finite S] [IsSimpleGroup S], ¬ IsMulCommutative S → Even (Nat.card S)"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H4.R2.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Type) [Group S] [Finite S] [IsSimpleGroup S], ¬ IsMulCommutative S → Even (Nat.card S) →\n    (∀ n : ℕ, 5 ≤ n → IsEmpty (S ≃* alternatingGroup (Fin n))) →\n    (MulAut.conj : S →* MulAut S).range.index ≤ Nat.card S"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Type) [Group S] [Finite S] [IsSimpleGroup S], ¬ IsMulCommutative S → Even (Nat.card S)"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Type) [Group S] [Finite S] [IsSimpleGroup S], ¬ IsMulCommutative S → Even (Nat.card S) →\n    (∀ n : ℕ, 5 ≤ n → IsEmpty (S ≃* alternatingGroup (Fin n))) →\n    ∃ u v : S, Subgroup.closure ({u, v} : Set S) = ⊤"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : Type) [Group G] [Finite G] [IsSimpleGroup G], ¬ IsMulCommutative G → Even (Nat.card G)"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (s : ℕ), Even s → (∀ k : ℕ, s ≠ 2 ^ k) →\n    ∀ (G₁ G₂ G₃ : Type) [Group G₁] [Group G₂] [Group G₃]\n      [Finite G₁] [Finite G₂] [Finite G₃]\n      [IsSimpleGroup G₁] [IsSimpleGroup G₂] [IsSimpleGroup G₃],\n      Nat.card G₁ = s → Nat.card G"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : Type) [Group G] [Finite G] [IsSimpleGroup G], ¬ IsMulCommutative G → Even (Nat.card G)"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (s : ℕ), Even s → (∀ k : ℕ, s ≠ 2 ^ k) →\n    ∀ (G₁ G₂ G₃ : Type) [Group G₁] [Group G₂] [Group G₃]\n      [Finite G₁] [Finite G₂] [Finite G₃]\n      [IsSimpleGroup G₁] [IsSimpleGroup G₂] [IsSimpleGroup G₃],\n      Nat.card G₁ = s → Nat.card G"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R2.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Type) [Group S] [Finite S] [IsSimpleGroup S], ¬ IsMulCommutative S → Even (Nat.card S)"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R2.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Type) [Group S] [Finite S] [IsSimpleGroup S], ¬ IsMulCommutative S → Even (Nat.card S) →\n    (∀ n : ℕ, 5 ≤ n → IsEmpty (S ≃* alternatingGroup (Fin n))) →\n    (MulAut.conj : S →* MulAut S).range.index ≤ Nat.card S"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : Type) [Group G] [Finite G] [IsSimpleGroup G], ¬ IsMulCommutative G → Even (Nat.card G)"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (s : ℕ), Even s → (∀ k : ℕ, s ≠ 2 ^ k) →\n    ∀ (G₁ G₂ G₃ : Type) [Group G₁] [Group G₂] [Group G₃]\n      [Finite G₁] [Finite G₂] [Finite G₃]\n      [IsSimpleGroup G₁] [IsSimpleGroup G₂] [IsSimpleGroup G₃],\n      Nat.card G₁ = s → Nat.card G"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Type) [Group S] [Finite S] [IsSimpleGroup S], ¬ IsMulCommutative S → Even (Nat.card S)"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Type) [Group S] [Finite S] [IsSimpleGroup S], ¬ IsMulCommutative S → Even (Nat.card S) →\n    (∀ n : ℕ, 5 ≤ n → IsEmpty (S ≃* alternatingGroup (Fin n))) →\n    ∃ u v : S, Subgroup.closure ({u, v} : Set S) = ⊤"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ᶠ m : ℕ in atTop,\n  let X₁ := Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) '' {G : FiniteGrp.{0} |\n    Nat.card G = 2 ^ m ∧ ¬ ((⊤ : Subgroup G).lowerCentralSeries 2) ≤ Subgroup.center G ∧\n    2 < Nat.card ((⊤ : Subgroup G).lowerCentralSe"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ᶠ m : ℕ in atTop,\n  let X₂ := Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) '' {G : FiniteGrp.{0} |\n    Nat.card G = 2 ^ m ∧ ¬ commutator G ≤ Subgroup.center G ∧\n    ((⊤ : Subgroup G).lowerCentralSeries 2) ≤ Subgroup.center G ∧\n    ∃ k : "
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ t : ℕ, ∃ C : ℕ, ∀ b : ℕ,\n  Nat.card (Σ x : (Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''\n      {G : FiniteGrp.{0} | Nat.card G = 2 ^ b}),\n      (Fin t → MulAut (Quotient.out x.1 : FiniteGrp.{0}))) ^ 27 * 2 ^ (8 * b ^ 2) ≤\n    2 ^ (2 "
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ t : ℕ, ∃ C : ℕ, ∀ b : ℕ,\n  Nat.card (Σ x : (Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''\n      {G : FiniteGrp.{0} | Nat.card G = 2 ^ b}),\n      {c : ConjClasses (MulAut (Quotient.out x.1 : FiniteGrp.{0})) //\n        ∃ α : MulAut (Quo"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ᶠ m : ℕ in atTop, 2 ^ (2 * m ^ 3) ≤ g (2 ^ m) ^ 27 * 2 ^ (13 * m ^ 2)"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R3.H2.R1.H2.R1.H1.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ t : ℕ, ∃ C : ℕ, ∀ b : ℕ,\n  let X := Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''\n    {G : FiniteGrp.{0} | Nat.card G = 2^b}\n  let U := (x : X) × (Fin t → MulAut (x.property.choose : FiniteGrp.{0}))\n  Nat.card {u : U // \n    let G : F"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R3.H2.R1.H2.R1.H1.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ t : ℕ, ∃ C : ℕ, ∀ b : ℕ,\n  let X := Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''\n    {G : FiniteGrp.{0} | Nat.card G = 2^b}\n  let U := (x : X) × (Fin t → MulAut (x.property.choose : FiniteGrp.{0}))\n  Nat.card {u : U // \n    let G : F"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R3.H2.R1.H2.R1.H1.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ t : ℕ, ∃ C : ℕ, ∀ b : ℕ,\n  let X := Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''\n    {G : FiniteGrp.{0} | Nat.card G = 2^b}\n  let U := (x : X) × (Fin t → MulAut (x.property.choose : FiniteGrp.{0}))\n  Nat.card {u : U // \n    let G : F"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H3.R3.H2.R1.H1.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (S : Type) [Group S] [Finite S] [IsSimpleGroup S], ¬ IsMulCommutative S →\n    ∃ u v : S, Subgroup.closure ({u, v} : Set S) = ⊤"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H3.R3.H2.R1.H1.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ s : ℕ, Nat.card ({z : Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''\n      {G : FiniteGrp.{0} | Nat.card G = s} //\n      IsSimpleGroup z.property.choose ∧ ¬ IsMulCommutative z.property.choose}) ≤ 2"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H3.R3.H2.R1.H1.R2.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let simples := fun s : ℕ =>\n    {z : Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) '' {G : FiniteGrp.{0} | Nat.card G = s} //\n      IsSimpleGroup z.property.choose ∧ ¬ IsMulCommutative z.property.choose}\n  (∀ s : ℕ, Nat.card (simples s) ≤ "
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R1.H1.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ᶠ m : ℕ in atTop,\n    4 * (∑ n ∈ (Finset.Ico (2 ^ (m - 1) + 1) (2 ^ m)).filter (fun n => 2 ^ (m - 3) ∣ n), g n)\n      ≤ ∑ k ∈ Finset.range m, g (2 ^ k)"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R1.H1.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ᶠ m : ℕ in atTop,\n    4 * (∑ n ∈ (Finset.Ico (2 ^ (m - 1) + 1) (2 ^ m)).filter (fun n => ¬ (2 ^ (m - 3) ∣ n)), g n)\n      ≤ ∑ k ∈ Finset.range m, g (2 ^ k)"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r q : ℕ, 0 < r → q < 2 ^ r → (∀ j : ℕ, q ≠ 2 ^ j) → ∀ᶠ k : ℕ in atTop,\n    2 ^ (r + 2) * g (2 ^ k * q) ≤ g (2 ^ (k + r - 1))"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ t : ℕ, ∃ C : ℕ, ∀ b : ℕ,\n  Nat.card (Σ x : (Quotient.mk (isIsomorphicSetoid FiniteGrp.{0}) ''\n      {G : FiniteGrp.{0} | Nat.card G = 2 ^ b}),\n      (Fin t → MulAut (Quotient.out x.1 : FiniteGrp.{0}))) ^ 27 * 2 ^ (9 * b ^ 2) ≤\n    2 ^ (2 "
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ᶠ m : ℕ in atTop, 2 ^ (2 * m ^ 3) ≤ g (2 ^ m) ^ 27 * 2 ^ (12 * m ^ 2)"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, (p = 3 ∨ p = 5 ∨ p = 7) → ∀ (G : FiniteGrp.{0}) (b : ℕ),\n  Nat.card G = 2 ^ b →\n  Nat.card {c : ConjClasses (MulAut G) //\n    ∃ α : MulAut G, ConjClasses.mk α = c ∧ α ≠ 1 ∧ α ^ p = 1} ≤ 2 ^ (3 * b)"
+    },
+    {
+      "id": "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ C : ℕ, ∀ (S : Type) [Group S] [Finite S] [IsSimpleGroup S],\n  ¬ IsMulCommutative S → (MulAut.conj : S →* MulAut S).range.index ≤ Nat.card S ^ C"
+    }
+  ],
+  "enriched_utc": "2026-12-03T14:34:49Z"
+}
