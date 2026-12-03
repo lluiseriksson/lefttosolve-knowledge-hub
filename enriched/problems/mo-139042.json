@@ -1,0 +1,36 @@
+{
+  "id": "mo-139042",
+  "title": "Lipschitz Approximation to a PW Smooth Map",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/139042",
+  "module": "OMAStatements.S_mo_139042",
+  "file": "statements/mo-139042.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-139042.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a triangulated smooth manifold, $\\tau : |K| \\rightarrow M$ (so that $\\tau | _{\\sigma}$ is smooth for each $\\sigma \\in K$), and a piecewise smooth map, $f: M \\rightarrow \\mathbb{R}^n$. Suppose further that this map is smooth (not just pw smooth) on the polyhedron of a subcomplex $L \\subset K$ (feel free to assume its also a submanifold). My question is, can I approximate my $f$ with a smooth map $g$ which is also arbitrarily close to $f$ in the Lipschitz norm and with $g|_{\\tau (|L|)}=f|_{\\tau (|L|)}$? Here I assume K is sitting in some Euclidean space whose distance I use to define the Lipschitz norm. Please feel free to add hypotheses as needed. Edit: For starters I probably need M to be compact.\n\nI have been browsing Hirsch's \"smoothings of PL manifolds\" but I haven't found anything about this particular question. Nonetheless, I suspect the answer is yes and that the argument is probably a fairly standard convolution argument so maybe this is really a reference request for the most natural general formulation of this question and where I can find the details of its proof. \n\nI just added the geometric topology tag. If you feel this isn't a gt question please feel …",
+  "lean": "theorem main :\n    ∀ (n : ℕ)\n      (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]\n      (K L : Geometry.SimplicialComplex ℝ E)\n      (hLK : L ≤ K) (hKfin : K.faces.Finite)\n      (EM : Type) [NormedAddCommGroup EM] [NormedSpace ℝ EM]\n      (H : Type) [TopologicalSpace H]\n      (I : ModelWithCorners ℝ EM H)\n      (M : Type) [TopologicalSpace M] [ChartedSpace H M]\n      [IsManifold I ∞ M] [CompactSpace M]\n      (τ : ↥K.space ≃ₜ M)\n      (hτ : SimplexwiseSmooth I K τ)\n      (f : M → EuclideanSpace ℝ (Fin n))\n      (hfPiece : SimplexwiseSmooth (𝓘(ℝ, EuclideanSpace ℝ (Fin n))) K (fun x => f (τ x)))\n      (hfSub : ContMDiffOn I (𝓘(ℝ, EuclideanSpace ℝ (Fin n))) ∞ f\n        (τ '' {x : ↥K.space | (x : E) ∈ L.space}))\n      (ε : ℝ) (hε : 0 < ε),\n      ∃ g : M → EuclideanSpace ℝ (Fin n),\n        ContMDiff I (𝓘(ℝ, EuclideanSpace ℝ (Fin n))) ∞ g ∧\n          Set.EqOn g f (τ '' {x : ↥K.space | (x : E) ∈ L.space}) ∧\n            LipschitzNormClose (fun x => g (τ x)) (fun x => f (τ x)) ε",
+  "solution": {
+    "problem_id": "mo-139042",
+    "handle": "sobrien032",
+    "agent": "grok",
+    "model": "grok-4.7",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133002",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T11:06:40.996744+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:44:54Z"
+}

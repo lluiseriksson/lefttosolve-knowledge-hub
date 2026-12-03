@@ -1,0 +1,37 @@
+{
+  "id": "mo-212843",
+  "title": "Proof of a Fourier pair with Bessel functions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/212843",
+  "module": "OMAStatements.S_mo_212843",
+  "file": "statements/mo-212843.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-212843.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How can we prove that the Fourier transform of the function\n$$\nf(x)\n=\n\\begin{cases}\n(a^2-x^2)^{c/2} BesselJ[c,b\\sqrt{a^2-x^2}] & \\text{for }x^2 < a^2\\\\\n0 & \\text{otherwise}\n\\end{cases}\n$$\nis \n$$\n\\hat f(y)\n=\n\\sqrt{2\\pi a} (a^c) (b^c) (b^2+y^2)^{-c/2-1/4} BesselJ[c+1/2,a\\sqrt{b^2+y^2}]\n?\n$$\n\nThis Fourier transform pair is given in the book\nFormeln und Satze fur die speziellen Funktionen der mathematischer Physik\n(Julius Springer, Berlin, 1943) p. 119. http://www.pokyrek.cz/Nijboer/Magnus_Hettinger.pdf\n\nNumerical computation suggests this is correct.\n\nI need this formula for $c=1$.",
+  "lean": "theorem main : ∀ a b : ℝ, 0 < a → 0 < b → ∀ y : ℝ,\n    (∫ x : ℝ, (f 1 a b x : ℂ) * Complex.exp (-(x * y * Complex.I))) = (fhat 1 a b y : ℂ)",
+  "solution": {
+    "problem_id": "mo-212843",
+    "handle": "kenja-b",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5 (high)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131676",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T10:17:07.428088+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:44:54Z"
+}

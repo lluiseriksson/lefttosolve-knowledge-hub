@@ -1,0 +1,36 @@
+{
+  "id": "mo-152719",
+  "title": "Is the Fourier transform of $\\frac{1}{\\mu+|\\xi|^{2\\alpha}}$($\\mu>0$) a bounded function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/152719",
+  "module": "OMAStatements.S_mo_152719",
+  "file": "statements/mo-152719.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-152719.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $m(\\xi)=\\frac{1}{\\mu+|\\xi|^{2\\alpha}}$, where $\\xi\\in\\mathbb{R}^n$, $\\mu, \\alpha>0$, I want to know that if $m(\\xi)$ is a multiplier of $\\mathcal{M_{1}^{\\infty}}$,i.e., whether the associated convolution operator $Tf=\\mathcal{F^{-1}}(m)*f$ is bounded from $L^1$ to $L^\\infty$.\n\nWhen $2\\alpha>n$, $m(\\xi)\\in L^{1}$,so the Fourier transform is bounded (actually $C_{0}$) simply by Riemman-Lebesgue lemma. I want to know whether this is true for all $\\alpha>0$. Since the function is radius, so I think there are some way to analyze it.",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ (μ α : ℝ), 0 < μ → 0 < α →\n      ∃ C : ℝ, ∀ f : EuclideanSpace ℝ (Fin n) → ℂ,\n        MeasureTheory.Integrable f →\n        MeasureTheory.Integrable (fun ξ => multiplier n μ α ξ * 𝓕 f ξ) →\n        ∀ x : EuclideanSpace ℝ (Fin n),\n          ‖𝓕⁻ (fun ξ => multiplier n μ α ξ * 𝓕 f ξ) x‖ ≤\n            C * ∫ t : EuclideanSpace ℝ (Fin n), ‖f t‖",
+  "solution": {
+    "problem_id": "mo-152719",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131211",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T09:01:31.833911+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:44:55Z"
+}

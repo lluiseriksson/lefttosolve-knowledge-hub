@@ -1,0 +1,36 @@
+{
+  "id": "mo-355252",
+  "title": "An inequality in harmonic analysis with the BMO flavour",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/355252",
+  "module": "OMAStatements.S_mo_355252",
+  "file": "statements/mo-355252.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355252.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am asking myself this question (which seems to be a natural generalization of Remark 4.4 of these lecture notes).\n\nQuestion. Let $I_s, s \\in \\mathcal{S}$ be a collection of intervals included in\n$[0,1]$ such that there exists $K>0$ such that for every\ninterval $J$ there holds $$\\frac{1}{|J|} \\sum_{I_s\\subset J} |I_s|\\leqslant K\\,,$$ then is it true that the function $f:=\\sum_{s\\in\\mathcal{S}} \\mathbf1_{I_s}$ is in $\\bigcap_{p \\geqslant 1}L^p$? Is it also true that $|\\{x \\in [0,1]\\,, f(x)\\geqslant n\\}| \\lesssim e^{-cn}$ for some $c>0$?\n\nI have the strong intuition that the assumption on the intervals implies that the function $f$ is not big on large measure sets.\n\nA first guess would be that $f$ lies in $\\mathit{BMO}$ (i.e., has bounded mean oscillation) but as pointed out by fedja it is not the case. If we take the family of intervals $[1/2,1/2+2^{-j}]$ we see that it defines a function which is roughly $x \\mapsto \\log (x-1/2) \\mathbf{1}_{x>1/2}$ which is not in $\\mathit{BMO}$ (see the averages on $[1/2-\\delta, 1/2+\\delta]$).\n\nHowever, if we define $\\alpha_n$ as the measure of the $x\\in [0,1]$ such that $f(x)=n$ (i.e. $x$ lies in $n$ intervals $I_s$), I thing that we can prove …",
+  "lean": "theorem main :\n    ∀ (ι : Type) (I : ι → Set ℝ),\n      (∀ i, (I i).OrdConnected ∧ I i ⊆ unitInterval ∧ 0 < volume (I i)) →\n      boundedPacking I →\n      (∀ᵐ x ∂(volume.restrict unitInterval), overlap I x < ⊤) ∧\n      (∀ p : ℝ≥0∞, 1 ≤ p → p < ⊤ →\n        MemLp (fun x => (overlap I x).toReal) p (volume.restrict unitInterval)) ∧\n      ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ n : ℕ,\n        volume {x ∈ unitInterval | (n : ℝ≥0∞) ≤ overlap I x} ≤\n          ENNReal.ofReal (C * Real.exp (-c * (n : ℝ)))",
+  "solution": {
+    "problem_id": "mo-355252",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143134",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T17:40:46.939408+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:44:58Z"
+}

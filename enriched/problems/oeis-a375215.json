@@ -1,0 +1,43 @@
+{
+  "id": "oeis-a375215",
+  "title": "A375215: Primes of the form p^16 + 2^16, where p is prime (see also A157764).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A375215",
+  "module": "OMAStatements.S_oeis_a375215",
+  "file": "statements/oeis-a375215.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a375215.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is conjectured that solutions for p1^n + p2^n = p3 (where p1, p2, and p3 are all primes and n is a natural number) exist only when n is itself a power of two (when n is a number in A000079); and would have infinitely many solutions.",
+  "lean": "theorem main : (∀ n : ℕ, 1 ≤ n → (solutions n).Nonempty → ∃ k : ℕ, n = 2 ^ k) ∧\n    (∀ k : ℕ, (solutions (2 ^ k)).Infinite)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a375215.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "(∀ n : ℕ, 1 ≤ n → (solutions n).Nonempty → ∃ k : ℕ, n = 2 ^ k)"
+    },
+    {
+      "id": "oeis-a375215.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "(∀ k : ℕ, (solutions (2 ^ k)).Infinite)"
+    }
+  ],
+  "enriched_utc": "2026-12-03T17:45:04Z"
+}

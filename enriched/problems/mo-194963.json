@@ -1,0 +1,36 @@
+{
+  "id": "mo-194963",
+  "title": "Signatures of latin squares: what about the extremal cases?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/194963",
+  "module": "OMAStatements.S_mo_194963",
+  "file": "statements/mo-194963.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194963.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a latin square (LS) of order $n$, we will define a cut (or maybe general transversal, I don't know whether there is an entrenched name for this) as a collection of $n$ cells such that no two share the same row or column.\n\nCall the number of different symbols of such a cut its rank. Thus a $n$-cut, i.e. a cut of rank $n$, is the same thing as a transversal, and a $(n-1)$-cut yields two partial transversals of length $n-1$.\n\nDefine the signature of a LS as the vector $(c_1,\\dots,c_n)$ of the numbers of its $k$-cuts for $k=1,\\dots,n$. \n\nI am wondering how much the signature can tell us about a latin square.\n\nSo I have taken some of the lists given here. \n\nFor $n=4$, the cyclic square $\\mathbb Z_4$ (i. e. the addition table of $\\mathbb Z/4\\mathbb Z$) has signature $(4,4, 16, 0)$ and the one of the Klein four-group has $(4,12, 0, 8)$. \n\nFor $n=5$, we have $(5,0, 100, 0, 15)$ for $\\mathbb Z_5$ and $(5,8, 72, 32, 3)$ for the only other (isotopy class of) LS. \n\nFor $n=6$, the 22 isotopy classes of latin squares have 15 different signatures. The complete list follows:\n\\begin{array}{cccccccc}\nentries&c_1&c_2&c_3&c_4&c_5&c_6\\\\\n012345153024245130324501401253530412&6&12& 270& 270& 162& 0\\\\ …",
+  "lean": "theorem main :\n    [cuts (ZMod 4) 1, cuts (ZMod 4) 2, cuts (ZMod 4) 3, cuts (ZMod 4) 4] = [4, 4, 16, 0] ∧\n    [cuts (ZMod 2 × ZMod 2) 1, cuts (ZMod 2 × ZMod 2) 2, cuts (ZMod 2 × ZMod 2) 3,\n      cuts (ZMod 2 × ZMod 2) 4] = [4, 12, 0, 8] ∧\n    [cuts (ZMod 5) 1, cuts (ZMod 5) 2, cuts (ZMod 5) 3, cuts (ZMod 5) 4, cuts (ZMod 5) 5] =\n      [5, 0, 100, 0, 15]",
+  "solution": {
+    "problem_id": "mo-194963",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123466",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T00:35:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:44:48Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-488809",
+  "title": "A Seven Circles Problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/488809",
+  "module": "OMAStatements.S_mo_488809",
+  "file": "statements/mo-488809.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488809.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for a proof of the problem as follows:\n\nLet $A_1, A_2,\\cdots, A_6$ lie on a circle with center $O$. Let the circle $(A_1OA_2)$ meets the circles $(A_3OA_4)$ again at $A_{23}$; the circle $(A_3OA_4)$ meets the circles $(A_5OA_6)$ again at $A_{45}$; the circle $(A_5OA_6)$ meets the circles $(A_1OA_2)$ again at $A_{61}$. Let $O_{1}$, $O_{2}$, $O_{3}$, $O_{4}$, $O_{5}$, $O_{6}$ are the center of circles $(A_1OA_2)$, $(A_2A_{23}A_3)$, $(A_3OA_4)$, $(A_4A_{45}A_5)$, $(A_5OA_6)$, $(A_6A_{61}A_1)$ respectively, then three lines $O_1O_4$, $O_2O_5$, $O_3O_6$ are concurrent.\n\nWhen $A_6 \\equiv A_1, A_2 \\equiv A_3, A_4\\equiv A_5$ the problem a bove become the Kosnita's theorem\n\nSee also:\n\n• Seven circles theorem\n\n• Dao's theorem on six circumcenter\n\n• Eight circles theorem\n\nUpdate:\n\nToday, a friend let me know that, this is Theorem 1.4 in here https://www.journal-1.eu/2018/Giang-An-Kosnita.pdf",
+  "lean": "theorem main :\n    ∀ (A : Fin 6 → ℂ) (r : ℝ) (x₂₃ x₄₅ x₆₁ o₁ o₂ o₃ o₄ o₅ o₆ : ℂ),\n    Function.Injective A → 0 < r → (∀ i, ‖A i‖ = r) →\n    IsCircumcenter o₁ 0 (A 0) (A 1) →\n    IsCircumcenter o₃ 0 (A 2) (A 3) →\n    IsCircumcenter o₅ 0 (A 4) (A 5) →\n    IsSecondIntersection x₂₃ o₁ o₃ →\n    IsSecondIntersection x₄₅ o₃ o₅ →\n    IsSecondIntersection x₆₁ o₅ o₁ →\n    IsCircumcenter o₂ (A 1) (A 2) x₂₃ →\n    IsCircumcenter o₄ (A 3) (A 4) x₄₅ →\n    IsCircumcenter o₆ (A 5) (A 0) x₆₁ →\n    o₁ ≠ o₄ → o₂ ≠ o₅ → o₃ ≠ o₆ →\n    (cross (o₄ - o₁) (o₅ - o₂) ≠ 0 ∨ cross (o₅ - o₂) (o₆ - o₃) ≠ 0 ∨\n      cross (o₆ - o₃) (o₄ - o₁) ≠ 0) →\n    ∃ p : ℂ, p ∈ line[ℝ, o₁, o₄] ∧ p ∈ line[ℝ, o₂, o₅] ∧ p ∈ line[ℝ, o₃, o₆]",
+  "solution": {
+    "problem_id": "mo-488809",
+    "handle": "kenja-b",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (high)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131720",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T17:40:44.208856+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:44:59Z"
+}

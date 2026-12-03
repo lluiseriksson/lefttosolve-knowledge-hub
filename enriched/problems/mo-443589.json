@@ -1,0 +1,36 @@
+{
+  "id": "mo-443589",
+  "title": "Symmetric algebra of monomial ideal modulo a binomial ideal isomorphic to a quotient of a polynomial ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/443589",
+  "module": "OMAStatements.S_mo_443589",
+  "file": "statements/mo-443589.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-443589.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Note: I posted this question on MSE but haven't received any response.\n\nI’m trying to understand the proof of Corollary 1.9 in “Binomial ideals” by David Eisenbud and Bernd Sturmfels.\n\nNotation: Let $S= k[x_1, \\ldots, x_n]$ where $k$ is a field and the $x_i$ are indeterminants, $M = (m_1, \\ldots, m_t)$ a monomial ideal in $S$, and $B$ a binomial ideal in $S$. Set $R=S/B$ and $I = (B+M)/B \\subseteq R$.\n\nThe authors say that we may represent the symmetric algebra of $I$ over $R$, denoted $Sym_R I$, as a quotient of a polynomial ring $R[y_1, \\ldots, y_t]$,\n\nI’m trying to understand this isomorphism. Define the map $\\phi: R[y_1, \\ldots, y_t] \\rightarrow Sym_RI$ with $y_i \\mapsto m_i$. Obviously the relations $\\sum_j f_{i,j}y_j$ are in the kernel of $\\phi$ since they represent syzygies of $I$. But how do we know that the kernel consists only of these relations?\n\nFor example, suppose that $g_1y_1^2 + g_2y_1y_2 + g_3y_2y_3 \\mapsto g_1(m_1 \\odot m_1) + g_2(m_1 \\odot m_2) + g_3(m_2 \\odot m_3) = 0$, where $\\odot$ repserents the product in the symmetric algebra. Then $g_1y_1^2 + g_2y_1y_2 + g_3y_2y_3$ is in the kernel but I can’t see any way to express it in the form $\\sum_j f_{i,j}y_j$",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] (n t : ℕ) (B : Ideal (MvPolynomial (Fin n) k)),\n    (∃ generators : Set (MvPolynomial (Fin n) k),\n      B = Ideal.span generators ∧ ∀ p ∈ generators, p.support.card ≤ 2) →\n    ∀ d : Fin t → (Fin n →₀ ℕ),\n    let R := MvPolynomial (Fin n) k ⧸ B\n    let m : Fin t → R := fun i => Ideal.Quotient.mk B (monomial (d i) (1 : k))\n    let I := Ideal.span (Set.range m)\n    let v := fun i => (⟨m i, Ideal.subset_span (Set.mem_range_self i)⟩ : I)\n    ∀ G : Set (Fin t → R),\n      Submodule.span R G = LinearMap.ker (Fintype.linearCombination R v) →\n      let φ := MvPolynomial.aeval (fun i => SymmetricAlgebra.ι R I (v i))\n      RingHom.ker φ.toRingHom =\n        Ideal.span ((Fintype.linearCombination R (fun i : Fin t => (X i : MvPolynomial (Fin t) R))) '' G)",
+  "solution": {
+    "problem_id": "mo-443589",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143104",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T17:40:48.162455+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:44:47Z"
+}

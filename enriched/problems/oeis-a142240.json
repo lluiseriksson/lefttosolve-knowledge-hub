@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a142240",
+  "title": "A142240: A triangular sequence from the pattern in row sums of Pascal's triangle A007318, Eulerian numbers A008292 and A060187: Delta_diago",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A142240",
+  "module": "OMAStatements.S_oeis_a142240",
+  "file": "statements/oeis-a142240.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a142240.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The conjecture that goes with this triangular sequence is that there on n levels like these for Pascal combinatorial quantum levels.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → a n = 1 ∨ 2 ≤ a n",
+  "solution": {
+    "problem_id": "oeis-a142240",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130236",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-02T07:53:16.093741+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:44:56Z"
+}

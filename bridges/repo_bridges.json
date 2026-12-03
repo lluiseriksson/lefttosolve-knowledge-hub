@@ -1,77 +1,392 @@
 {
-  "updated_utc": "2026-12-03T17:35:23Z",
-  "cycle": 22,
-  "count": 274,
+  "updated_utc": "2026-12-03T17:45:06Z",
+  "cycle": 23,
+  "count": 298,
   "items": [
     {
-      "problem_id": "WeierstrassCurve.Affine.Rat.weakBSD",
-      "title": "The Birch and Swinnerton-Dyer (BSD) Conjecture — weakBSD",
-      "outcome": "open",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-03T17:15:31.025012+00:00",
-      "pr_url": "",
+      "problem_id": "mo-443589",
+      "title": "Symmetric algebra of monomial ideal modulo a binomial ideal isomorphic to a quotient of a polynomial ring",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T17:40:48.162455+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143104",
       "fields": [
-        "Algebraic Geometry",
-        "Number Theory"
+        "General Algebra"
       ],
-      "difficulty": 100,
-      "module": "FormalConjectures.Millennium.BSD",
-      "proofFile": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.lean",
-      "lean_preview": "theorem weakBSD : NumberField.WeakBSD E",
-      "open_steps_remaining": [
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H1",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H2",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H3",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H4",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H1",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H2",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H3",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H4",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H1.R1.H1",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H1.R1.H2",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R3.H2.R3.H1",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R3.H2.R3.H2",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R1.H1",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R1.H2",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R1.H1",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R1.H2",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R1.H3",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R2.H1.R1.H1",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R2.H1.R1.H2",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R2.H2.R1.H3.R1.H1",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R2.H2.R1.H3.R1.H2",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R2.H1.R1.H1",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R2.H1.R1.H2",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H3.R1.H1",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H3.R1.H2",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H1.R1.H1",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H1.R1.H2",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H1.R1.H3",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H1.R1.H2.R2.H2.R1.H2.R1.H1",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H1.R1.H2.R2.H2.R1.H2.R1.H2",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H3.R1.H1",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H3.R1.H2",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H1",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H2",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H3",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H4",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H2.R1.H1.R1.H1.R1.H1",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H2.R1.H1.R1.H1.R1.H2",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H2.R1.H1.R1.H1.R1.H3",
-        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H2.R1.H1.R1.H1.R1.H4"
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_443589",
+      "proofFile": "proofs/mo-443589.lean",
+      "lean_preview": "theorem main : ∀ (k : Type*) [Field k] (n t : ℕ) (B : Ideal (MvPolynomial (Fin n) k)),\n    (∃ generators : Set (MvPolynomial (Fin n) k),\n      B = Ideal.span generators ∧ ∀ p ∈ generators, p.support.card ≤ 2) →\n    ∀ d : Fin t → (Fin n →₀ ℕ),\n    let R := MvPolynomial (Fin n) k ⧸ B\n    let m : Fin t",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
       ],
+      "matched_keywords": [
+        "ideal",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "nfce-extensive-form-sharp-gap-and-support",
+        "det-matrix-product-verification-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "complex-polynomial-szego-mahler-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-497485",
+      "title": "Can one avoid using Brouwer's fixed point theorem in this approach to Hartman-Grobman theorem?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T17:40:47.830174+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134218",
+      "fields": [
+        "General Topology",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_497485",
+      "proofFile": "proofs/mo-497485.lean",
+      "lean_preview": "theorem main :\n    ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]\n      (A : X ≃L[ℝ] X) (Ps Pu : X →L[ℝ] X) (c : ℝ),\n      0 ≤ c → c < 1 →\n      (∀ x, Ps x + Pu x = x) →\n      (∀ x, Ps (Ps x) = Ps x) →\n      (∀ x, Ps (A x) = A (Ps x)) →\n      (∀ x, ‖A (Ps x)‖ ≤ c * ‖Ps x‖) →",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "group",
+        "lipschitz"
+      ],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "coding-discrete-information-geometry",
+        "green52-cubelike-subspaces",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "equiangular-lines-sharp-fixed-angle-families"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "mo-355252",
+      "title": "An inequality in harmonic analysis with the BMO flavour",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T17:40:46.939408+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143134",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_355252",
+      "proofFile": "proofs/mo-355252.lean",
+      "lean_preview": "theorem main :\n    ∀ (ι : Type) (I : ι → Set ℝ),\n      (∀ i, (I i).OrdConnected ∧ I i ⊆ unitInterval ∧ 0 < volume (I i)) →\n      boundedPacking I →\n      (∀ᵐ x ∂(volume.restrict unitInterval), overlap I x < ⊤) ∧\n      (∀ p : ℝ≥0∞, 1 ≤ p → p < ⊤ →\n        MemLp (fun x => (overlap I x).toReal) p (volu",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "erdos-36-minimum-overlap",
+        "heisenberg-large-davenport",
+        "npt-bound-entanglement-sharp-dimension-family"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-481931",
+      "title": "Tilings in finite (not necessarily Abelian) groups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T17:40:46.558304+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143095",
+      "fields": [
+        "Combinatorics",
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_481931",
+      "proofFile": "proofs/mo-481931.lean",
+      "lean_preview": "theorem main : ∀ (ι : Type u) (G : ι → Type v) [∀ i, Group (G i)] [∀ i, Finite (G i)],\n    (∀ i, 3 ≤ Nat.card (G i)) → HasApproxTilings G",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-61342",
+      "title": "Does Induction Work Well with Augmentation Ideals?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T17:40:45.419385+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134383",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_61342",
+      "proofFile": "proofs/mo-61342.lean",
+      "lean_preview": "theorem main :\n    ∀ (n m k l : ℕ), 0 < n → 0 < m → 0 < k → 0 < l →\n      ∀ M ∈ (augIdeal (Equiv.Perm (Fin n))) ^ k,\n      ∀ N ∈ (augIdeal (Equiv.Perm (Fin m))) ^ l,\n        ∃ z : repRing (Equiv.Perm (Fin (n + m))),\n          z.1 = indExtTensor M.1 N.1 ∧\n          z ∈ (augIdeal (Equiv.Perm (Fin (n +",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ideal",
+        "operator",
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "npt-bound-entanglement-sharp-dimension-family",
+        "cartan-symmetric-space-synchronization",
+        "choi-tensor-power-positivity-and-indecomposability"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-488809",
+      "title": "A Seven Circles Problem",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T17:40:44.208856+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131720",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_488809",
+      "proofFile": "proofs/mo-488809.lean",
+      "lean_preview": "theorem main :\n    ∀ (A : Fin 6 → ℂ) (r : ℝ) (x₂₃ x₄₅ x₆₁ o₁ o₂ o₃ o₄ o₅ o₆ : ℂ),\n    Function.Injective A → 0 < r → (∀ i, ‖A i‖ = r) →\n    IsCircumcenter o₁ 0 (A 0) (A 1) →\n    IsCircumcenter o₃ 0 (A 2) (A 3) →\n    IsCircumcenter o₅ 0 (A 4) (A 5) →\n    IsSecondIntersection x₂₃ o₁ o₃ →\n    IsSecondI",
+      "open_steps_remaining": [],
       "domains": [],
       "matched_keywords": [],
       "matched_repos": [
         "coding-discrete-information-geometry",
-        "coding-theory-delsarte-ml-geometry",
         "convex-variational-ball-geometry",
         "curve-isoperimetric-csf-geometry",
-        "frame-erasure-grassmannian-geometry",
-        "functional-operator-fredholm-geometry"
+        "equiangular-lines-sharp-fixed-angle-families",
+        "canonical-stiefel-lie-synchronization-dichotomy",
+        "entropic-games-qre-geometry"
       ],
-      "top_repo_score": 5,
-      "priority_score": 105
+      "top_repo_score": 10,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-304199",
+      "title": "Index of subgroup generated by characters induced from $p$-elementary subgroups in the ring of virtual characters",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T17:40:42.852058+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134771",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_304199",
+      "proofFile": "proofs/mo-304199.lean",
+      "lean_preview": "theorem main : ∀ (R : Type*) [CommRing R] [Module.Finite ℤ R] (V : Ideal R) (p ℓ : ℕ),\n    p.Prime → p.Coprime ℓ → (ℓ : R) ∈ V →\n    V.toAddSubgroup.index ≠ 0 ∧ (V.toAddSubgroup.index).Coprime p",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "brauer",
+        "group",
+        "ideal",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "paper134-walled-brauer-classification-npt-bound-entanglement",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "grh-lean-linear-window-sharp-bounds",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "oeis-a375215",
+      "title": "A375215: Primes of the form p^16 + 2^16, where p is prime (see also A157764).",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-03T17:40:41.776772+00:00",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a375215",
+      "proofFile": "proofs/oeis-a375215.lean",
+      "lean_preview": "theorem main : (∀ n : ℕ, 1 ≤ n → (solutions n).Nonempty → ∃ k : ℕ, n = 2 ^ k) ∧\n    (∀ k : ℕ, (solutions (2 ^ k)).Infinite)",
+      "open_steps_remaining": [
+        "oeis-a375215.R1.H2"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 112
+    },
+    {
+      "problem_id": "oeis-a375215.R1.H1",
+      "title": "Step H1 of A375215: Primes of the form p^16 + 2^16, where p is prime (see also A157764).",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-03T17:40:41.776772+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141578",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a375215_R1",
+      "proofFile": "proofs/oeis-a375215.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1.H2.R1.H4",
+      "title": "Step H4 of WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-03T17:37:40.63669+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/155726#proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1.H2.R1.H4.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H2_R2_H2_R1_H2_R1",
+      "proofFile": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1.H2.R1.H4.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "oeis-a271778",
+      "title": "A271778: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with x,y,z,w nonnegative integers and x^2 + 3*y^2 + 5*z^2 - 8*w^2 a squ",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-03T17:35:34.000Z",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a271778",
+      "proofFile": "proofs/oeis-a271778.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, ∃ x y z w : ℕ, n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n      IsSquare (x ^ 2 + 3 * y ^ 2 + 5 * z ^ 2 - 8 * w ^ 2 : ℤ)",
+      "open_steps_remaining": [
+        "oeis-a271778.R1.H2.R1.H1",
+        "oeis-a271778.R1.H2.R1.H2",
+        "oeis-a271778.R1.H1",
+        "oeis-a271778.R1.H2"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "oeis-a271778.R1.H1",
+      "title": "Step H1 of A271778: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with x,y,z,w nonnegative integers and x^2 + 3*y^2 + 5*z^2 - 8*w^2 a squ",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-03T17:35:34.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143083",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a271778_R1",
+      "proofFile": "proofs/oeis-a271778.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "Erdos1086.erdos_1086.variants.raz_sharir.R1.H2",
+      "title": "Step H2 of Erdős Problem 1086 — raz sharir",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-03T17:34:05.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143079",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1086_erdos_1086_variants_raz_sharir_R1",
+      "proofFile": "proofs/Erdos1086.erdos_1086.variants.raz_sharir.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 55
     },
     {
       "problem_id": "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R1.H2.R1.H1",
@@ -3174,6 +3489,34 @@
       "priority_score": 99
     },
     {
+      "problem_id": "oeis-a284917",
+      "title": "A284917: Lexicographically earliest infinite sequence of positive integers such that the Taxicab distance is unique to each pair of distinc",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T14:41:05.922625+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136445",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a284917",
+      "proofFile": "proofs/oeis-a284917.lean",
+      "lean_preview": "theorem main : ∀ a : ℕ → ℕ,\n    (∀ n, 1 ≤ n → 0 < a n) →\n    (∀ n, 1 ≤ n → Good a n ∧\n      ∀ m, 0 < m → m < a n → ¬ Good (Function.update a n m) n) →\n    ∀ n, 2 ≤ n → a n < a (n + 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "positive-curvature-clique-exclusion-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 94
+    },
+    {
       "problem_id": "oeis-a287581",
       "title": "A287581: Largest squarefree odd primitive abundant number with n prime factors.",
       "outcome": "pending",
@@ -3341,6 +3684,34 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "oeis-a337226",
+      "title": "A337226: Lexicographically earliest sequence of positive integers with the property that, for all k > 0, there is at most one j such that a",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T13:31:14.038195+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135609",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a337226",
+      "proofFile": "proofs/oeis-a337226.lean",
+      "lean_preview": "theorem main : ∀ a : ℕ → ℕ, IsA337226 a →\n    ∀ k, 0 < k → ∃! j, 1 ≤ j ∧ a j = a (j + k)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "positive-curvature-clique-exclusion-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 94
     },
     {
       "problem_id": "mo-223219",
@@ -3581,6 +3952,40 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-139042",
+      "title": "Lipschitz Approximation to a PW Smooth Map",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T11:06:40.996744+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133002",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_139042",
+      "proofFile": "proofs/mo-139042.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ)\n      (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]\n      (K L : Geometry.SimplicialComplex ℝ E)\n      (hLK : L ≤ K) (hKfin : K.faces.Finite)\n      (EM : Type) [NormedAddCommGroup EM] [NormedSpace ℝ EM]\n      (H : Type) [TopologicalSpace H]\n      (I : ModelWithCorn",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "lipschitz"
+      ],
+      "matched_repos": [
+        "finite-free-heatflow-geometry",
+        "quantum-entropic-metric-geometry",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "dynamical-contraction-symplectic-geometry",
+        "finite-free-otto-villani"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
       "problem_id": "mo-265468",
       "title": "Pointwise (Hadamard) matrix product and the rank",
       "outcome": "open",
@@ -3686,6 +4091,42 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "mo-212843",
+      "title": "Proof of a Fourier pair with Bessel functions?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T10:17:07.428088+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131676",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_212843",
+      "proofFile": "proofs/mo-212843.lean",
+      "lean_preview": "theorem main : ∀ a b : ℝ, 0 < a → 0 < b → ∀ y : ℝ,\n    (∫ x : ℝ, (f 1 a b x : ℂ) * Complex.exp (-(x * y * Complex.I))) = (fhat 1 a b y : ℂ)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier",
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "boolean-fourier-arrow-geometry",
+        "fourier-sqrtlog-certificates",
+        "functional-operator-fredholm-geometry",
+        "harmonic-uncertainty-legendre-toeplitz"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
     },
     {
       "problem_id": "mo-182326",
@@ -4063,6 +4504,40 @@
       ],
       "top_repo_score": 11,
       "priority_score": 108
+    },
+    {
+      "problem_id": "mo-152719",
+      "title": "Is the Fourier transform of $\\frac{1}{\\mu+|\\xi|^{2\\alpha}}$($\\mu>0$) a bounded function?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T09:01:31.833911+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131211",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_152719",
+      "proofFile": "proofs/mo-152719.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ (μ α : ℝ), 0 < μ → 0 < α →\n      ∃ C : ℝ, ∀ f : EuclideanSpace ℝ (Fin n) → ℂ,\n        MeasureTheory.Integrable f →\n        MeasureTheory.Integrable (fun ξ => multiplier n μ α ξ * 𝓕 f ξ) →\n        ∀ x : EuclideanSpace ℝ (Fin n),\n          ‖𝓕⁻ (fun ξ => multipli",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier",
+        "operator"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "boolean-fourier-arrow-geometry",
+        "fourier-sqrtlog-certificates",
+        "functional-operator-fredholm-geometry",
+        "harmonic-uncertainty-legendre-toeplitz"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
     },
     {
       "problem_id": "mo-308881",
@@ -4541,6 +5016,67 @@
       ],
       "top_repo_score": 8,
       "priority_score": 132
+    },
+    {
+      "problem_id": "oeis-a308727",
+      "title": "A308727: Lexicographically earliest sequence of distinct terms such that the digits of two contiguous terms sum up to a square.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:00:47.494556+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131756",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a308727",
+      "proofFile": "proofs/oeis-a308727.lean",
+      "lean_preview": "theorem main : Set.BijOn a {n | 1 ≤ n} {m | 1 ≤ m}",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "ternary-cap-set-growth-certificates",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 94
+    },
+    {
+      "problem_id": "oeis-a142240",
+      "title": "A142240: A triangular sequence from the pattern in row sums of Pascal's triangle A007318, Eulerian numbers A008292 and A060187: Delta_diago",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:53:16.093741+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130236",
+      "fields": [
+        "Geometry"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a142240",
+      "proofFile": "proofs/oeis-a142240.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 1 ≤ n → a n = 1 ∨ 2 ≤ a n",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "euler"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "quantum-modular-divergence-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "stochastic-martingale-markov-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "coding-discrete-information-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 106
     },
     {
       "problem_id": "mo-366559",
@@ -8289,6 +8825,109 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-194963",
+      "title": "Signatures of latin squares: what about the extremal cases?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T00:35:08.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123466",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_194963",
+      "proofFile": "proofs/mo-194963.lean",
+      "lean_preview": "theorem main :\n    [cuts (ZMod 4) 1, cuts (ZMod 4) 2, cuts (ZMod 4) 3, cuts (ZMod 4) 4] = [4, 4, 16, 0] ∧\n    [cuts (ZMod 2 × ZMod 2) 1, cuts (ZMod 2 × ZMod 2) 2, cuts (ZMod 2 × ZMod 2) 3,\n      cuts (ZMod 2 × ZMod 2) 4] = [4, 12, 0, 8] ∧\n    [cuts (ZMod 5) 1, cuts (ZMod 5) 2, cuts (ZMod 5) 3, cuts ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "extremal",
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "qst-resolvent-monotones-complete-convertibility",
+        "vinogradov-two-source-extractors-certificates",
+        "extremal-spectral-graph-envelopes",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "jordan-spin-factor-and-lie-border-rank"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "oeis-a378980",
+      "title": "A378980: Numbers k such that (A003961(k)-2*k) divides (A003961(k)-sigma(k)), where A003961 is fully multiplicative with a(prime(i)) = prime",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T00:31:40.482424+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123462",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a378980",
+      "proofFile": "proofs/oeis-a378980.lean",
+      "lean_preview": "theorem main : ∀ k : ℕ, IsTerm k → k ≠ 6 → Nat.gcd k (A003961 k) = 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "unitary-multiplicative-finite-free-info"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "mo-351439",
+      "title": "Lyndon basis of free Lie algebras",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T00:23:08.958754+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123275",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_351439",
+      "proofFile": "proofs/mo-351439.lean",
+      "lean_preview": "theorem main : ∀ (K : Type*) [Field K],\n    let g : Fin 4 → FreeLieAlgebra K (Fin 4) := FreeLieAlgebra.of K\n    LinearIndependent K\n      ![⁅g 0, ⁅g 1, ⁅g 2, ⁅g 0, g 3⁆⁆⁆⁆, ⁅g 0, ⁅g 3, ⁅g 0, ⁅g 1, g 2⁆⁆⁆⁆]",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "abc",
+        "graph",
+        "lie algebra",
+        "monoid"
+      ],
+      "matched_repos": [
+        "lie-algebra-trainability-certificates",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "envy-free-five-agent-certificates",
+        "erdos-36-minimum-overlap",
+        "finite-free-otto-villani",
+        "unitary-multiplicative-finite-free-info"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 147
+    },
+    {
       "problem_id": "mo-261481",
       "title": "Matrix with small elements and prescribed determinant",
       "outcome": "open",
@@ -8433,6 +9072,36 @@
       ],
       "top_repo_score": 13,
       "priority_score": 153
+    },
+    {
+      "problem_id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R3.H2.R3.H2.R4.H1",
+      "title": "Step H1 of Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R3.H2.R3.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-01T04:48:10.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83600",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R3_H2_R3_H2_R4",
+      "proofFile": "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R3.H2.R3.H2.R4.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
     },
     {
       "problem_id": "mo-257733",
@@ -9116,6 +9785,76 @@
       ],
       "top_repo_score": 7,
       "priority_score": 116
+    },
+    {
+      "problem_id": "WeierstrassCurve.Affine.Rat.weakBSD",
+      "title": "The Birch and Swinnerton-Dyer (BSD) Conjecture — weakBSD",
+      "outcome": "open",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Algebraic Geometry",
+        "Number Theory"
+      ],
+      "difficulty": 100,
+      "module": "FormalConjectures.Millennium.BSD",
+      "proofFile": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.lean",
+      "lean_preview": "theorem weakBSD : NumberField.WeakBSD E",
+      "open_steps_remaining": [
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H3",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R1.H2.R2.H4",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H3",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H4",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H1.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H1.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R3.H2.R3.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R3.H2.R3.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R1.H3",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R2.H1.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R2.H1.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R2.H2.R1.H3.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R2.H2.R1.H3.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R2.H1.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R2.H1.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H3.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H3.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H1.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H1.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H1.R1.H3",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H1.R1.H2.R2.H2.R1.H2.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H1.R1.H2.R2.H2.R1.H2.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H3.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H3.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H3",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H4",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H2.R1.H1.R1.H1.R1.H1",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H2.R1.H1.R1.H1.R1.H2",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H2.R1.H1.R1.H1.R1.H3",
+        "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R2.H3.R3.H2.R1.H1.R1.H1.R1.H4"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "frame-erasure-grassmannian-geometry",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 105
     },
     {
       "problem_id": "Erdos1.erdos_1.variants.least_N_9",

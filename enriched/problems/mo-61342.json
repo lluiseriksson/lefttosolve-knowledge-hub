@@ -1,0 +1,36 @@
+{
+  "id": "mo-61342",
+  "title": "Does Induction Work Well with Augmentation Ideals?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/61342",
+  "module": "OMAStatements.S_mo_61342",
+  "file": "statements/mo-61342.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-61342.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Sigma_n$ be the $n$th symmetric group. Then the complex representation ring $R\\Sigma_n$ has the augmentation ideal $I_n$, with the $k$th power ideal $I_n^k$. Since $\\Sigma_n\\times\\Sigma_m\\leq \\Sigma_{n+m}$ we have an induction map \n\n$$\n\\operatorname{Ind}: R[\\Sigma_n\\times\\Sigma_m]\\longrightarrow R\\Sigma_{n+m}\n$$\n\ngiven by taking $M\\in R\\Sigma_n$ and $N\\in R\\Sigma_m$ and inducing up $M\\otimes N$. Suppose $M\\in I_n^k$ and $N\\in I_m^l$. Then the induced module is isomorphic to a direct sum of copies of $M\\otimes N$ with an induced action. Therefore the induced module still has virtual dimension 0. My question is whether $\\operatorname{Ind}(M\\otimes N)\\in I_{n+m}^{k+l}$.",
+  "lean": "theorem main :\n    ∀ (n m k l : ℕ), 0 < n → 0 < m → 0 < k → 0 < l →\n      ∀ M ∈ (augIdeal (Equiv.Perm (Fin n))) ^ k,\n      ∀ N ∈ (augIdeal (Equiv.Perm (Fin m))) ^ l,\n        ∃ z : repRing (Equiv.Perm (Fin (n + m))),\n          z.1 = indExtTensor M.1 N.1 ∧\n          z ∈ (augIdeal (Equiv.Perm (Fin (n + m)))) ^ (k + l)",
+  "solution": {
+    "problem_id": "mo-61342",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134383",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T17:40:45.419385+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:44:59Z"
+}

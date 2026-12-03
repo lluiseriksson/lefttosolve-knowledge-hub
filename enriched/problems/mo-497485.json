@@ -1,0 +1,37 @@
+{
+  "id": "mo-497485",
+  "title": "Can one avoid using Brouwer's fixed point theorem in this approach to Hartman-Grobman theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/497485",
+  "module": "OMAStatements.S_mo_497485",
+  "file": "statements/mo-497485.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-497485.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Hartman-Grobman theorem for discrete dynamical systems says that if $A$ is a hyperbolic (no eigenvalues of absolute value $1$) invertible linear map on a finite dimensional linear space $X$ and $\\psi:X\\to X$ is a bounded Lipschitz function with $\\psi(0)=0$ and sufficiently small Lipschitz constant, then the maps $F=A+\\psi$ and $A$ are conjugate (there exists a homeomorphism $h:X\\to X$ such that $Ah=h\\circ F$) and the conjugator $h$ and its inverse are Holder continuous. (Usually it is stated locally and for $C^1$ maps, but the reduction of the latter case to this one is trivial and this version looks much cleaner to me).\n\nI tried to present it in class using the following approach (I haven't seen it in the standard textbooks, BTW; if somebody knows a reference to something similar, please tell me):\n\n• Note that $F$ is invertible and $F^{-1}=A^{-1}+\\eta$ where $\\eta$ is also bounded and Lipschitz with small constant (and $\\eta(0)=0$, of course).\n\n• Decompose $X=E_s\\oplus E_u$ (stable and unstable $A$-invariant subspaces for the linear dynamics) and choose an appropriate vector norm on each one so that $A$ expands on $E_u$ and contracts on $E_s$, after which define the norm on …",
+  "lean": "theorem main :\n    ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]\n      (A : X ≃L[ℝ] X) (Ps Pu : X →L[ℝ] X) (c : ℝ),\n      0 ≤ c → c < 1 →\n      (∀ x, Ps x + Pu x = x) →\n      (∀ x, Ps (Ps x) = Ps x) →\n      (∀ x, Ps (A x) = A (Ps x)) →\n      (∀ x, ‖A (Ps x)‖ ≤ c * ‖Ps x‖) →\n      (∀ x, ‖A.symm (Pu x)‖ ≤ c * ‖Pu x‖) →\n      ∃ δ : NNReal, 0 < δ ∧\n        ∀ (ψ : X → X),\n          ψ 0 = 0 →\n          Bornology.IsBounded (Set.range ψ) →\n          LipschitzWith δ ψ →\n          let F : X → X := fun x => A x + ψ x\n          (∃ Φ : X → X, Continuous Φ ∧ Φ 0 = 0 ∧ Bornology.IsBounded (Set.range Φ) ∧\n            ∀ x, A (x + Φ x) = F x + Φ (F x)) ∧\n          (∀ Φ : X → X, Bornology.IsBounded (Set.range Φ) →\n            (∀ x, A (x + Φ x) = F x + Φ (F x)) →\n            Function.Surjective (fun x => x + Φ x) ∧\n            ∃ h : X ≃ₜ X, ∀ x, h x = x + Φ x)",
+  "solution": {
+    "problem_id": "mo-497485",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134218",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T17:40:47.830174+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:44:58Z"
+}

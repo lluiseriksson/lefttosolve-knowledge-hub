@@ -1,0 +1,36 @@
+{
+  "id": "mo-351439",
+  "title": "Lyndon basis of free Lie algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/351439",
+  "module": "OMAStatements.S_mo_351439",
+  "file": "statements/mo-351439.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351439.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A = \\{a,b,c,d\\}$ be a set of totally ordered alphabets, a Lyndon word over $A$ is a word $w$ in $A^*$ such that if $w=uv$ is a factorization of $w$ into non-empty subwords, then $u<v$ in lexicographic order. This is equivalent to being the unique minimum word (in lexicographic order) among all its rotations.\n\nLet $\\mathcal{L}(A)$ be the free Lie algebra on the set $A$. It is well known that Lyndon words in $A$ indexes a basis for $\\mathcal(L)(A)$.\n\nAssume $a$ is the least alphabet and let $w=a_1a_2\\cdots a_k \\in A^*$ (free monoid over $A$) define $L(w) = [a_1,[a_2,[\\cdots[a_{k-1},a_k]\\cdots]$ to be the right associative Lie monomial associated to $w$ in $\\mathcal{L}(A)$. \n By rotation, I always mean another word $w^{'}$ which is obtained from $w$ by rotating the alphabets cyclically and further we also want this word to start with $a$.\n\nLet $w = abcad$ and let $w^{'}=adabc$ be a rotation of $w$.\nMy question is $L(w)$ and $L(w^{'})$ are linearly dependent as Lyndon words indexes a basis and $w$ and $w^{'}$ are rotationally equivalent. \n\nMore generally, I want to understand the linear dependence relation between the Lie monomials $L(w),L(w_1),\\dots,L(w_k)$ where …",
+  "lean": "theorem main : ∀ (K : Type*) [Field K],\n    let g : Fin 4 → FreeLieAlgebra K (Fin 4) := FreeLieAlgebra.of K\n    LinearIndependent K\n      ![⁅g 0, ⁅g 1, ⁅g 2, ⁅g 0, g 3⁆⁆⁆⁆, ⁅g 0, ⁅g 3, ⁅g 0, ⁅g 1, g 2⁆⁆⁆⁆]",
+  "solution": {
+    "problem_id": "mo-351439",
+    "handle": "dogaozden",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123275",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T00:23:08.958754+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:44:52Z"
+}
