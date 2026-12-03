@@ -1,0 +1,36 @@
+{
+  "id": "mo-330926",
+  "title": "Reduced Noetherian ring is the intersection of its localizations at primes associated to a nonzero-divisor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/330926",
+  "module": "OMAStatements.S_mo_330926",
+  "file": "statements/mo-330926.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330926.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I shall quote proposition 11.3 of Eisenbud: Commutative algebra\n\n If $R$ is a reduced noetherian ring then an element $x\\in K(R)$ belongs to $R$ if and only if the image of $x$ in $K(R)_P$ belongs to $R_P$ for every prime $P$ associated to a nonzero-divisor in $R$. \n Proof. Suppose that $\\frac{a}{u}\\in K(R)$, with $a,u\\in R$ and $u$ is a nonzero-divisor. If $\\frac{a}{u}$ is not contained in $R$, then $a\\notin (u)$. And there is an associated prime $P$ of $(u)$ such that $a\\notin (u)_P\\subset R_P$. Thus, $\\frac{a}{u}\\notin R_P$.\n\nI understand this proof but cannot figure out why $R$ must be reduced and first thought $R$ does not need to be reduced. Is there any reason $R$ must be reduced?\n\nThanks.",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] [IsNoetherianRing R] (x : FractionRing R),\n      x ∈ Set.range (algebraMap R (FractionRing R)) ↔\n        ∀ d ∈ nonZeroDivisors R, ∀ (P : Ideal R) [P.IsPrime],\n          P ∈ associatedPrimes R (R ⧸ Ideal.span {d}) →\n            LocalizedModule.mkLinearMap P.primeCompl (FractionRing R) x ∈\n              LinearMap.range (IsLocalizedModule.map P.primeCompl\n                (LocalizedModule.mkLinearMap P.primeCompl R)\n                (LocalizedModule.mkLinearMap P.primeCompl (FractionRing R))\n                (Algebra.linearMap R (FractionRing R)))",
+  "solution": {
+    "problem_id": "mo-330926",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134121",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T11:00:24.511198+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:44:45Z"
+}

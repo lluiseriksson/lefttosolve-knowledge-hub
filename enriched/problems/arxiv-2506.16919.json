@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2506.16919",
+  "title": "Counter-example to Conjectures on Complemented Zero-Divisor Graphs of Semigroups",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2506.16919",
+  "module": "OMAStatements.S_arxiv_2506_16919",
+  "file": "statements/arxiv-2506.16919.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2506.16919.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Bender et al.\\ in 2024, which have remained open questions.\n\nIn this paper, we are motivated by two conjectures proposed by C. Bender et al.\\ in 2024, which have remained open questions. The first conjecture states that if the complemented zero-divisor graph \\( G(S) \\) of a commutative semigroup \\( S \\) with a zero element has the clique number three or greater, then the reduced graph \\( G_r(S) \\) is isomorphic to the graph \\( G(\\mathcal{P}(n)) \\). The second conjecture asserts that if \\( G(S) \\) is a complemented zero-divisor graph with the clique number three or greater, then \\( G(S) \\) is uniquely complemented. In this work, we construct a commutative semigroup \\( S \\) with a zero element that serves as a counter-example to both conjectures.",
+  "lean": "theorem main : ∀ (S : Type) [SemigroupWithZero S] [Finite S], (∀ a b : S, a * b = b * a) →\n    Complemented (zeroDivisorGraph S) → 3 ≤ (zeroDivisorGraph S).cliqueNum →\n    UniquelyComplemented (zeroDivisorGraph S)",
+  "solution": {
+    "problem_id": "arxiv-2506.16919",
+    "handle": "BYhwang-code",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134309",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T11:13:22.367589+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:44:44Z"
+}

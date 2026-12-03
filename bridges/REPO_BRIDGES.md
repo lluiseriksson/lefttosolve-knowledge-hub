@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-03T18:35:08Z` (Cycle #28). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-03T18:44:51Z` (Cycle #29). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (203 enriched items)
+## Domain: `algebra_complexity_coding_info` (211 enriched items)
 
+- **`mo-366626`** (`pending` / `proof`, 2026-12-03) — With Khinchine's inequality, prove Fourier basis is unconditional in $L^{p}[0,1]$ only for $p=2$
+  - Repos: `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `boolean-fourier-arrow-geometry`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/mo-366626.json`
+  - Lean: `theorem main : ∀ p : ℝ, 1 ≤ p →     (∃ C : ℝ, 0 ≤ C ∧ ∀ f : AddCircle (1 : ℝ) → ℂ,       MemLp f (ENNReal.ofReal p) haarAddCircle →       ∀ N : ℕ, 1 ≤ N → ∀ s : ℤ → ℂ, (∀ n, s n = `
 - **`mo-360654`** (`pending` / `proof`, 2026-12-03) — Elementary relationships between finite-dimensional subspaces and finite-codimensional subspaces
   - Repos: `functional-numradius-mercer-banach-lp`, `quantum-hedetniemi-operator-calculus`, `ym-d4-strip-banach-1e5-hk014485-symchair-2loop`, `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ` | Detail: `enriched/problems/mo-360654.json`
   - Lean: `theorem main :     ∀ (𝕜 : Type) [RCLike 𝕜] (X : Type) [NormedAddCommGroup X] [NormedSpace 𝕜 X]       [CompleteSpace X], ¬ FiniteDimensional 𝕜 X →       ∀ (U : Submodule 𝕜 X), Finit`
@@ -61,11 +64,8 @@ Updated `2026-12-03T18:35:08Z` (Cycle #28). Each entry includes the Lean 4 theor
 - **`mo-18722`** (`pending` / `disproof`, 2026-12-03) — Linear disjointness of subfields of a centrally finite division algbera
   - Repos: `vinogradov-two-source-extractors-certificates`, `choi-tensor-power-positivity-and-indecomposability`, `det-matrix-product-verification-certificates`, `grh-lean-linear-window-sharp-bounds` | Detail: `enriched/problems/mo-18722.json`
   - Lean: `theorem main :     ∀ (D : Type) [DivisionRing D] (Z : Type) [Field Z] [Algebra Z D],       (∀ x : D, x ∈ Subring.center D → x ∈ (⊥ : Subalgebra Z D)) →       Module.Finite Z D →   `
-- **`mo-179206`** (`known` / `proof`, 2026-12-03) — reduction to np hard ordering problem
-  - Repos: none | Detail: `enriched/problems/mo-179206.json`
-  - Lean: `theorem main :     ∀ (N M : ℕ) (v : Fin N → Fin M → ℝ),       (∀ i j, 0 ≤ v i j) →       ∃ X : Finset (Fin N × Fin M), IsMaxMatching v X ∧         (∀ (σ : Equiv.Perm (Fin M)) (winn`
 
-## Domain: `analytic_number_theory_arithmetic` (131 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (137 enriched items)
 
 - **`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H3.R2.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H3
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H3.R2.H1.json`
@@ -121,8 +121,11 @@ Updated `2026-12-03T18:35:08Z` (Cycle #28). Each entry includes the Lean 4 theor
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R41.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R41.H1.json`
 
-## Domain: `erdos_combinatorics_graphs` (99 enriched items)
+## Domain: `erdos_combinatorics_graphs` (103 enriched items)
 
+- **`mo-366626`** (`pending` / `proof`, 2026-12-03) — With Khinchine's inequality, prove Fourier basis is unconditional in $L^{p}[0,1]$ only for $p=2$
+  - Repos: `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `boolean-fourier-arrow-geometry`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/mo-366626.json`
+  - Lean: `theorem main : ∀ p : ℝ, 1 ≤ p →     (∃ C : ℝ, 0 ≤ C ∧ ∀ f : AddCircle (1 : ℝ) → ℂ,       MemLp f (ENNReal.ofReal p) haarAddCircle →       ∀ N : ℕ, 1 ≤ N → ∀ s : ℤ → ℂ, (∀ n, s n = `
 - **`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H3.R2.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H3
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H3.R2.H1.json`
 - **`mo-366734`** (`pending` / `proof`, 2026-12-03) — On a generalization of the Borsuk-Ulam theorem / Tucker's lemma for a map from simplex to its boundary
@@ -168,16 +171,9 @@ Updated `2026-12-03T18:35:08Z` (Cycle #28). Each entry includes the Lean 4 theor
 - **`mo-64821`** (`pending` / `proof`, 2026-12-03) — Expectation of Gowers norm
   - Repos: `paper151-sharp-low-degree-spectral-tests`, `erdos-1033-triangle-degree-sum`, `boolean-fourier-arrow-geometry`, `coding-discrete-information-geometry` | Detail: `enriched/problems/mo-64821.json`
   - Lean: `theorem main :     ∀ k : ℕ, 1 ≤ k → k ≤ 3 →       Filter.Tendsto (fun n : ℕ => expectedGowers n k) Filter.atTop (nhds 0)`
-- **`mo-24066`** (`pending` / `disproof`, 2026-12-03) — monomorphisms and epimorphisms of local rings
-  - Repos: `spectral-graph-extremal-geometry`, `vinogradov-two-source-extractors-certificates`, `extremal-spectral-graph-envelopes`, `local-certification-phase-boundary` | Detail: `enriched/problems/mo-24066.json`
-  - Lean: `theorem main :     ∀ (R S : CommRingCat.{0}), IsLocalRing R → IsLocalRing S →       ∀ i : R →+* S, IsLocalHom i →         (∀ (T : CommRingCat.{0}), IsLocalRing T →           ∀ a b `
 
 ## Domain: `general` (37 enriched items)
 
-- **`oeis-a273110`** (`open` / `reduction_root`, 2026-12-03) — A273110: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with (x+4*y+4*z)^2 + (9*x+3*y+3*z)^2 a square, where x,y,z,w are nonneg
-  - Repos: none | Detail: `enriched/problems/oeis-a273110.json`
-  - Lean: `theorem main :     ∀ n : ℕ, 0 < n → ∃ x y z w : ℕ, 0 < y ∧ z ≤ y ∧ z ≤ w ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧       IsSquare ((x + 4 * y + 4 * z) ^ 2 + (9 * x + 3 * y + 3 * z) ^ 2`
-  - **Open reduction steps remaining (4):** `oeis-a273110.R1.H2.R1.H1, oeis-a273110.R1.H2.R1.H2, oeis-a273110.R1.H1, oeis-a273110.R1.H2`
 - **`oeis-a273110.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of A273110: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with (x+4*y+4*z)^2 + (9*x+3*y+3*z)^2 a square, where x,y,z,w are nonneg
   - Repos: none | Detail: `enriched/problems/oeis-a273110.R1.H1.json`
 - **`oeis-a279056.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of A279056: Number of ways to write n as w^2 + x^2 + y^2 + z^2 with w a positive integer and x,y,z nonnegative integers such that x^3 + 4*y*z*
@@ -230,9 +226,14 @@ Updated `2026-12-03T18:35:08Z` (Cycle #28). Each entry includes the Lean 4 theor
   - Lean: `theorem main : ∃ (a : ℕ → ℕ → Bool) (f : PowerSeries ℤ_[2]) (c : ℤ_[2]),     (∀ m, HasSum (fun n => if a n m then (2:ℤ_[2])^n else 0) (PowerSeries.coeff m f)) ∧     (1 - PowerSerie`
 - **`oeis-a271714.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of A271714: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such that (10*w+5*x)^2 + (12*y+36*z)^2 is a square, where w is a positi
   - Repos: none | Detail: `enriched/problems/oeis-a271714.R1.H1.json`
+- **`oeis-a271644.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of A271644: Number of ordered ways to write n as w^2 + x^2 + y^2 + z^2 such that w*x + 2*x*y + 2*y*z is a square, where w is a positive intege
+  - Repos: `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a271644.R1.H1.json`
 
-## Domain: `spectral_matrix_operator_pde` (130 enriched items)
+## Domain: `spectral_matrix_operator_pde` (133 enriched items)
 
+- **`mo-366626`** (`pending` / `proof`, 2026-12-03) — With Khinchine's inequality, prove Fourier basis is unconditional in $L^{p}[0,1]$ only for $p=2$
+  - Repos: `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `boolean-fourier-arrow-geometry`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/mo-366626.json`
+  - Lean: `theorem main : ∀ p : ℝ, 1 ≤ p →     (∃ C : ℝ, 0 ≤ C ∧ ∀ f : AddCircle (1 : ℝ) → ℂ,       MemLp f (ENNReal.ofReal p) haarAddCircle →       ∀ N : ℕ, 1 ≤ N → ∀ s : ℤ → ℂ, (∀ n, s n = `
 - **`mo-360654`** (`pending` / `proof`, 2026-12-03) — Elementary relationships between finite-dimensional subspaces and finite-codimensional subspaces
   - Repos: `functional-numradius-mercer-banach-lp`, `quantum-hedetniemi-operator-calculus`, `ym-d4-strip-banach-1e5-hk014485-symchair-2loop`, `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ` | Detail: `enriched/problems/mo-360654.json`
   - Lean: `theorem main :     ∀ (𝕜 : Type) [RCLike 𝕜] (X : Type) [NormedAddCommGroup X] [NormedSpace 𝕜 X]       [CompleteSpace X], ¬ FiniteDimensional 𝕜 X →       ∀ (U : Submodule 𝕜 X), Finit`
@@ -290,9 +291,6 @@ Updated `2026-12-03T18:35:08Z` (Cycle #28). Each entry includes the Lean 4 theor
 - **`mo-409445`** (`pending` / `proof`, 2026-12-03) — Pointwise convergence of kernels of Hilbert-Schmidt operators
   - Repos: `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `quantum-divergence-synchronization-dichotomy`, `boolean-fourier-arrow-geometry` | Detail: `enriched/problems/mo-409445.json`
   - Lean: `theorem main :     ¬ ∀ (d : ℕ) (_ : 0 < d) (K : ℕ → Space d × Space d → ℂ)         (L : Space d × Space d → ℂ),       (∀ n, MemLp (K n) 2 volume) → MemLp L 2 volume →       (∃ C : `
-- **`mo-497485`** (`pending` / `proof`, 2026-12-03) — Can one avoid using Brouwer's fixed point theorem in this approach to Hartman-Grobman theorem?
-  - Repos: `dynamical-contraction-symplectic-geometry`, `harmonic-uncertainty-frame-geometry`, `coding-discrete-information-geometry`, `green52-cubelike-subspaces` | Detail: `enriched/problems/mo-497485.json`
-  - Lean: `theorem main :     ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]       (A : X ≃L[ℝ] X) (Ps Pu : X →L[ℝ] X) (c : ℝ),       0 ≤ c → c < 1 →       (∀ x, Ps x`
 
 ## Domain: `yang_mills_lattice_qft` (17 enriched items)
 

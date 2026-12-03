@@ -1,0 +1,37 @@
+{
+  "id": "mo-439821",
+  "title": "Reverse Sobolev inequality for holomorphic functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/439821",
+  "module": "OMAStatements.S_mo_439821",
+  "file": "statements/mo-439821.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-439821.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Problem. Let $U \\subset \\mathbb{C}$ be open and $[0,1] \\subset U$. Assume $f(z)$ is holomorphic on $U$. Is it possible to find a constant $C$ (that depends on $f$) such that, for all $0 \\leq a < b \\leq 1$,\n$$\n\\int_a^b |f'(z)| dz \\leq {C \\over b-a} \\int_a^b |f(z)| dz?\n$$\n\nMotivation. If $f(z)$ is a polynomial of degree $k$ then the conclusion holds as follows. Denote $P_k$ the space of polynomials of degree $k$. The map $Dp = p'$ is linear and hence continuous on $P_k$ because $P_k$ is finite-dimensional. Regarding $P_k$ as a normed space with ${L^1([0,1])}$ norm, we thus conclude that\n$$\n\\lVert p' \\rVert_{L^1(0,1)} \\leq C \\lVert p \\rVert_{L^1(0,1)} \\text{ for all } p \\in P_k,\n$$\nwhere $C$ is the norm of the linear operator $D$. But, setting $q(z) = p((z-a)/(b-a)) \\in P_k$, we have the scalings\n$$\n\\lVert p' \\rVert_{L^1(a,b)} = \\lVert q' \\rVert_{L^1(0,1)} \\leq C \\lVert q \\rVert_{L^1(0,1)} = {C \\over b-a} \\lVert p \\rVert_{L^1(a,b)}.\n$$\n\nA related problem. The above inequality is known as a \"reverse Sobolev inequality\" for obvious reasons. A related problem is that of \"reverse Hölder inequality\", which reads\n$$\n\\sup_{z \\in [a,b]} |f(z)| \\leq {C \\over b-a} \\int_a^b |f(z)| \\, dz.\n$$\nFor …",
+  "lean": "theorem main : ∀ (U : Set ℂ), IsOpen U → Complex.ofReal '' Set.Icc (0 : ℝ) 1 ⊆ U →\n    ∀ f : ℂ → ℂ, DifferentiableOn ℂ f U →\n    ∃ C : ℝ, ∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 →\n      (∫ x in a..b, ‖deriv f (x : ℂ)‖) ≤ C / (b - a) * ∫ x in a..b, ‖f (x : ℂ)‖",
+  "solution": {
+    "problem_id": "mo-439821",
+    "handle": "sobrien032",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132823",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T08:57:12.924798+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:44:49Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-366626",
+  "title": "With Khinchine's inequality, prove Fourier basis is unconditional in $L^{p}[0,1]$ only for $p=2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/366626",
+  "module": "OMAStatements.S_mo_366626",
+  "file": "statements/mo-366626.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-366626.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to prove Problem 6.10 in \"Classical and Multilinear Harmonic Analysis\" by by Camil Muscalu and Wilhelm Schlag.\n\nProblem\n\nProblem 6.10. Let $1\\le p < \\infty$ and suppose that there exists a constant $C(p)$ such that\n$$\\sup_{\\varepsilon_n=\\pm1} \\left\\lVert \\sum_{-N}^N \\varepsilon_n \\widehat f(n) e(n\\theta) \\right\\rVert \\le C(p) \\|f\\|_p \\qquad \\forall f\\in L^p([0,1]), \\forall N\\ge1. \\tag{6.33}$$\nShow that necessarily $p=2$. Next show that (6.33) is equivalent to the property that $\\sum_{-\\infty}^\\infty \\varepsilon_n \\widehat f(n) e(n\\cdot)$ converges in $L^p([0,1])$ for each choice of signs $\\varepsilon_n=\\pm1$ and $f\\in L^p([0,1])$. This latter property is called unconditional convergence, and this problem therefore amounts to proving that the exponential system is unconditional only for $p=2$. In Section 8.4 we shall see that Haar functions are unconditional on $L^p([0,1])$ for $1<p<\\infty$. Hint: Use Khinchine's inequality\n\nHere are some attempts,\n\\begin{align*}\n\\mathbb{E}\\Big\\|\\sum_{n=-N}^N\\epsilon_n\\hat f(n)e(n\\theta)\\Big\\|_p&=\\mathbb{E}\\Big(\\int_0^1|\\sum_{n=-N}^N\\epsilon_n\\hat …",
+  "lean": "theorem main : ∀ p : ℝ, 1 ≤ p →\n    (∃ C : ℝ, 0 ≤ C ∧ ∀ f : AddCircle (1 : ℝ) → ℂ,\n      MemLp f (ENNReal.ofReal p) haarAddCircle →\n      ∀ N : ℕ, 1 ≤ N → ∀ s : ℤ → ℂ, (∀ n, s n = 1 ∨ s n = -1) →\n        pNorm p (fun x ↦ ∑ n ∈ Finset.Icc (-(N : ℤ)) (N : ℤ),\n          s n * fourierCoeff f n * fourier n x) ≤ C * pNorm p f) → p = 2",
+  "solution": {
+    "problem_id": "mo-366626",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143179",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T18:37:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:44:40Z"
+}

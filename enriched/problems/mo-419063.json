@@ -1,0 +1,36 @@
+{
+  "id": "mo-419063",
+  "title": "Linear combinations of geometric series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/419063",
+  "module": "OMAStatements.S_mo_419063",
+  "file": "statements/mo-419063.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419063.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the uncountable-dimensional vector space $V$ consisting of finite linear combinations of infinite sequences of the form $(1,z,z^2,z^3,\\dots)$ with $z \\neq 1$ in $\\mathbb{C}$. Since the sequences $(1,z,z^2,z^3,\\dots)$ are linearly independent, there is a linear function $\\sigma$ from $V$ to $\\mathbb{C}$ that sends the sequence $(1,z,z^2,z^3,\\dots)$ to the number $1/(1-z)$; for example, it sends $(2^0+(\\frac12)^0,2^1+(\\frac12)^1,2^2+(\\frac12)^2,\\dots)$ to $(1/(1-2))+(1/(1-\\frac12)) = -1 + 2 = 1$; thus, in $V$, we could say that $2+\\frac{5}{2}+\\frac{17}{4}+\\dots=1$. (This example sequence was designed to thwart certain approaches to regularizing divergent series, by way of combining two series that converge with respect to different Ostrowski valuations.)\n\n$V$ would be a natural setting in which to do certain kinds of Euler-ish calculations with divergent series, but unfortunately $V$ lacks some desirable closure properties; for instance, it doesn't contain convolutions like $(1,w+z,w^2+wz+z^2,w^3+w^2z+wz^2+z^3,\\dots$) which arise when you multiply two geometric series.\n\nIs there an extension of $V$ to a larger space $V'$ that is closed under both addition and convolution, …",
+  "lean": "theorem main : ∃ (V' : Submodule ℂ (ℕ → ℂ)) (σ : V' →ₗ[ℂ] ℂ),\n    (∀ z : ℂ, z ≠ 1 → ∃ h : (fun n => z ^ n) ∈ V', σ ⟨fun n => z ^ n, h⟩ = 1 / (1 - z)) ∧\n    (∀ a ∈ V', ∀ b ∈ V', conv a b ∈ V') ∧\n    (∀ a b : V', ∀ h : conv (a : ℕ → ℂ) (b : ℕ → ℂ) ∈ V',\n      σ ⟨conv (a : ℕ → ℂ) (b : ℕ → ℂ), h⟩ = σ a * σ b)",
+  "solution": {
+    "problem_id": "mo-419063",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134559",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T11:45:32.282413+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:44:43Z"
+}

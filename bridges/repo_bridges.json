@@ -1,8 +1,45 @@
 {
-  "updated_utc": "2026-12-03T18:35:08Z",
-  "cycle": 28,
-  "count": 396,
+  "updated_utc": "2026-12-03T18:44:51Z",
+  "cycle": 29,
+  "count": 407,
   "items": [
+    {
+      "problem_id": "mo-366626",
+      "title": "With Khinchine's inequality, prove Fourier basis is unconditional in $L^{p}[0,1]$ only for $p=2$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T18:37:36.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143179",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_366626",
+      "proofFile": "proofs/mo-366626.lean",
+      "lean_preview": "theorem main : ∀ p : ℝ, 1 ≤ p →\n    (∃ C : ℝ, 0 ≤ C ∧ ∀ f : AddCircle (1 : ℝ) → ℂ,\n      MemLp f (ENNReal.ofReal p) haarAddCircle →\n      ∀ N : ℕ, 1 ≤ N → ∀ s : ℤ → ℂ, (∀ n, s n = 1 ∨ s n = -1) →\n        pNorm p (fun x ↦ ∑ n ∈ Finset.Icc (-(N : ℤ)) (N : ℤ),\n          s n * fourierCoeff f n * fourier",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier",
+        "hall",
+        "operator"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "boolean-fourier-arrow-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "fourier-sqrtlog-certificates",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 135
+    },
     {
       "problem_id": "Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H3.R2.H1",
       "title": "Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H3",
@@ -137,32 +174,6 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
-    },
-    {
-      "problem_id": "oeis-a273110",
-      "title": "A273110: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with (x+4*y+4*z)^2 + (9*x+3*y+3*z)^2 a square, where x,y,z,w are nonneg",
-      "outcome": "open",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-03T18:27:23.000Z",
-      "pr_url": "",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 45,
-      "module": "OMAStatements.S_oeis_a273110",
-      "proofFile": "proofs/oeis-a273110.lean",
-      "lean_preview": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ x y z w : ℕ, 0 < y ∧ z ≤ y ∧ z ≤ w ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n      IsSquare ((x + 4 * y + 4 * z) ^ 2 + (9 * x + 3 * y + 3 * z) ^ 2)",
-      "open_steps_remaining": [
-        "oeis-a273110.R1.H2.R1.H1",
-        "oeis-a273110.R1.H2.R1.H2",
-        "oeis-a273110.R1.H1",
-        "oeis-a273110.R1.H2"
-      ],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [],
-      "top_repo_score": 0,
-      "priority_score": 76
     },
     {
       "problem_id": "oeis-a273110.R1.H1",
@@ -6062,6 +6073,45 @@
       "priority_score": 120
     },
     {
+      "problem_id": "mo-285611",
+      "title": "A Riemannian metric on the plane such that the intersection of every two discs is a disc, again",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T12:01:49.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134056",
+      "fields": [
+        "Differential Geometry",
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_285611",
+      "proofFile": "proofs/mo-285611.lean",
+      "lean_preview": "theorem main : ∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E],\n    (∀ (x y : E) (r s : ℝ), 0 < r → 0 < s →\n      (Metric.ball x r ∩ Metric.ball y s = ∅ ∨\n        ∃ (z : E) (t : ℝ), 0 < t ∧ Metric.ball x r ∩ Metric.ball y s = Metric.ball z t)) ↔\n    Module.rank ℝ E ≤ 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "group",
+        "hilbert",
+        "operator",
+        "riemann"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "functional-operator-fredholm-geometry",
+        "convex-variational-ball-geometry",
+        "tropical-kleene-spectral-geometry",
+        "coding-discrete-information-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 138
+    },
+    {
       "problem_id": "mo-412631",
       "title": "Non-emptiness of spectrum $\\sigma(a)$ in non-Archimedean Banach algebras",
       "outcome": "pending",
@@ -6093,6 +6143,75 @@
       ],
       "top_repo_score": 13,
       "priority_score": 108
+    },
+    {
+      "problem_id": "mo-419063",
+      "title": "Linear combinations of geometric series",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T11:45:32.282413+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134559",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_419063",
+      "proofFile": "proofs/mo-419063.lean",
+      "lean_preview": "theorem main : ∃ (V' : Submodule ℂ (ℕ → ℂ)) (σ : V' →ₗ[ℂ] ℂ),\n    (∀ z : ℂ, z ≠ 1 → ∃ h : (fun n => z ^ n) ∈ V', σ ⟨fun n => z ^ n, h⟩ = 1 / (1 - z)) ∧\n    (∀ a ∈ V', ∀ b ∈ V', conv a b ∈ V') ∧\n    (∀ a b : V', ∀ h : conv (a : ℕ → ℂ) (b : ℕ → ℂ) ∈ V',\n      σ ⟨conv (a : ℕ → ℂ) (b : ℕ → ℂ), h⟩ = σ a ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "design",
+        "euler"
+      ],
+      "matched_repos": [
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "grh-lean-linear-window-sharp-bounds",
+        "aqft-split-inclusion-series",
+        "delegation-downward-closed-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "arxiv-2506.16919",
+      "title": "Counter-example to Conjectures on Complemented Zero-Divisor Graphs of Semigroups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T11:13:22.367589+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134309",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2506_16919",
+      "proofFile": "proofs/arxiv-2506.16919.lean",
+      "lean_preview": "theorem main : ∀ (S : Type) [SemigroupWithZero S] [Finite S], (∀ a b : S, a * b = b * a) →\n    Complemented (zeroDivisorGraph S) → 3 ≤ (zeroDivisorGraph S).cliqueNum →\n    UniquelyComplemented (zeroDivisorGraph S)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "clique",
+        "graph",
+        "group"
+      ],
+      "matched_repos": [
+        "pde-semigroup-robin-blowup-timestepping",
+        "positive-curvature-clique-exclusion-certificates",
+        "spectral-graph-extremal-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "graph-slepian-area-laws",
+        "psd-graph-positivity-clifford-chasm"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
     },
     {
       "problem_id": "mo-139042",
@@ -6127,6 +6246,43 @@
       ],
       "top_repo_score": 9,
       "priority_score": 120
+    },
+    {
+      "problem_id": "mo-330926",
+      "title": "Reduced Noetherian ring is the intersection of its localizations at primes associated to a nonzero-divisor",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T11:00:24.511198+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134121",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_330926",
+      "proofFile": "proofs/mo-330926.lean",
+      "lean_preview": "theorem main :\n    ∀ (R : Type) [CommRing R] [IsNoetherianRing R] (x : FractionRing R),\n      x ∈ Set.range (algebraMap R (FractionRing R)) ↔\n        ∀ d ∈ nonZeroDivisors R, ∀ (P : Ideal R) [P.IsPrime],\n          P ∈ associatedPrimes R (R ⧸ Ideal.span {d}) →\n            LocalizedModule.mkLinearMap ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "hall",
+        "ideal",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "ternary-cap-set-growth-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "point-span-tangent-absorption",
+        "respaldo-point-span-tangent-absorption"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 129
     },
     {
       "problem_id": "mo-265468",
@@ -6373,6 +6529,37 @@
       "priority_score": 95
     },
     {
+      "problem_id": "oeis-a354960",
+      "title": "A354960: a(1) = 1, a(2) = 2; for n > 2, a(n) is the smallest positive number not occurring earlier that is a multiple of the number of prop",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T09:51:54.437969+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133707",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a354960",
+      "proofFile": "proofs/oeis-a354960.lean",
+      "lean_preview": "theorem main : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m}",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "heisenberg-large-davenport",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 112
+    },
+    {
       "problem_id": "mo-344912",
       "title": "Factoring a topological universal cover",
       "outcome": "pending",
@@ -6478,6 +6665,34 @@
       "priority_score": 138
     },
     {
+      "problem_id": "oeis-a400985",
+      "title": "A400985: Length of the longest run of consecutive positive integers < 2^n that take the same number of Collatz steps to reach 1.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T09:40:17.424837+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133535",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a400985",
+      "proofFile": "proofs/oeis-a400985.lean",
+      "lean_preview": "theorem main : Filter.Tendsto a Filter.atTop Filter.atTop",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "artin",
+        "collatz"
+      ],
+      "matched_repos": [
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 91
+    },
+    {
       "problem_id": "mo-383336",
       "title": "Concatenation of two radical ideals is radical",
       "outcome": "pending",
@@ -6507,6 +6722,39 @@
         "harmonic-uncertainty-frame-geometry",
         "quantum-entropic-metric-geometry",
         "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-436661",
+      "title": "An identity among values of the logarithmic derivative of $\\zeta(s)$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T09:29:55.378057+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131253",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_436661",
+      "proofFile": "proofs/mo-436661.lean",
+      "lean_preview": "theorem main :\n    (Real.eulerMascheroniConstant : ℂ) =\n      1 + logDeriv riemannZeta 2 - logDeriv riemannZeta 0 + logDeriv riemannZeta (-1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "euler",
+        "riemann",
+        "zeta"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "respaldo-riemann-resolvent-programme",
+        "riemann-prime-resolvent",
+        "riemann-resolvent-programme",
+        "openai-fft-logarithmic-exponent-certificates"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -6747,6 +6995,42 @@
       "priority_score": 97
     },
     {
+      "problem_id": "mo-439821",
+      "title": "Reverse Sobolev inequality for holomorphic functions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:57:12.924798+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132823",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_439821",
+      "proofFile": "proofs/mo-439821.lean",
+      "lean_preview": "theorem main : ∀ (U : Set ℂ), IsOpen U → Complex.ofReal '' Set.Icc (0 : ℝ) 1 ⊆ U →\n    ∀ f : ℂ → ℂ, DifferentiableOn ℂ f U →\n    ∃ C : ℝ, ∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 →\n      (∫ x in a..b, ‖deriv f (x : ℂ)‖) ≤ C / (b - a) * ∫ x in a..b, ‖f (x : ℂ)‖",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "operator",
+        "polynomial",
+        "sobolev"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "openai-strongly-polynomial-lp-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "paper151-sharp-low-degree-spectral-tests",
+        "polynomial-master-equations-certificates",
+        "quantum-cmlsi-reverse-kl"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "mo-186663",
       "title": "A conjecture of Erdos on consecutive differences of primes",
       "outcome": "pending",
@@ -6978,6 +7262,38 @@
       ],
       "top_repo_score": 7,
       "priority_score": 114
+    },
+    {
+      "problem_id": "mo-501443",
+      "title": "What does the automorphism group of a norm cone look like in general?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T08:24:55.059758+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132290",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_501443",
+      "proofFile": "proofs/mo-501443.lean",
+      "lean_preview": "theorem main :\n    ∀ (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V],\n      ¬ InnerProductSpaceable V →\n        ∀ A : (ℝ × V) ≃ₗ[ℝ] (ℝ × V),\n          A '' (cone V) = cone V ↔\n            ∃ (c : ℝˣ) (U : V ≃ₗᵢ[ℝ] V),\n              ∀ p : ℝ × V, A p = ((c : ℝ) * p.1, (c : ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "openai-simple-polytope-diameter-certificates",
+        "tape-multiplication-certificates",
+        "grh-lean-linear-window-sharp-bounds",
+        "null-cone-gravity-sharp-resummation-tauberian",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "euclidean-diameter-streaming-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
     },
     {
       "problem_id": "mo-344326",
@@ -7324,6 +7640,38 @@
       ],
       "top_repo_score": 12,
       "priority_score": 123
+    },
+    {
+      "problem_id": "oeis-a375729",
+      "title": "A375729: Irregular triangular array read by rows. T(n,k) is the number of monic irreducible polynomials of degree n in F_2[x] that are k-no",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:42:25.414612+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131463",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a375729",
+      "proofFile": "proofs/oeis-a375729.lean",
+      "lean_preview": "theorem main :\n    ∀ {F E : Type} [Field F] [Fintype F] [DecidableEq F] [Field E] [Fintype E] [Algebra F E]\n      {n : ℕ} (hn : 0 < n), Module.finrank F E = n →\n      ∀ (θ : E) (b : Module.Basis (Fin n) F E),\n        (∀ i : Fin n, b i = θ ^ (Fintype.card F ^ (i : ℕ))) →\n      ∀ (w : Fin n → F) (k : ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "complex-polynomial-szego-mahler-geometry",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "paper151-sharp-low-degree-spectral-tests",
+        "polynomial-decomposition-reconfig-certificates",
+        "polynomial-heat-collapse"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
     },
     {
       "problem_id": "mo-299622",
@@ -13391,6 +13739,32 @@
         "oeis-a271778.R1.H2.R1.H2",
         "oeis-a271778.R1.H1",
         "oeis-a271778.R1.H2"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "oeis-a273110",
+      "title": "A273110: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with (x+4*y+4*z)^2 + (9*x+3*y+3*z)^2 a square, where x,y,z,w are nonneg",
+      "outcome": "open",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a273110",
+      "proofFile": "proofs/oeis-a273110.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ x y z w : ℕ, 0 < y ∧ z ≤ y ∧ z ≤ w ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n      IsSquare ((x + 4 * y + 4 * z) ^ 2 + (9 * x + 3 * y + 3 * z) ^ 2)",
+      "open_steps_remaining": [
+        "oeis-a273110.R1.H2.R1.H1",
+        "oeis-a273110.R1.H2.R1.H2",
+        "oeis-a273110.R1.H1",
+        "oeis-a273110.R1.H2"
       ],
       "domains": [],
       "matched_keywords": [],

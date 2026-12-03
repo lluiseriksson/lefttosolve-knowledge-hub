@@ -1,0 +1,36 @@
+{
+  "id": "mo-501443",
+  "title": "What does the automorphism group of a norm cone look like in general?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/501443",
+  "module": "OMAStatements.S_mo_501443",
+  "file": "statements/mo-501443.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-501443.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(V, \\lVert \\cdot \\rVert)$ be a finite-dimensional real normed space, and let $C \\subseteq \\mathbb R \\oplus V$ be the norm cone of $V$; that is, $C$ consists of all $(t, v)$ for which $\\lvert t \\rvert \\geq \\lVert v \\rVert$. Define $\\mathrm{Aut}(C)$, the automorphism group of $C$, to be the collection of all linear maps $A \\in \\mathrm{GL}(\\mathbb R \\oplus V)$ for which $A(C) = C$; for these purposes it is sufficient to consider the subset $L \\subseteq C$ consisting of $(t, v)$ for which $\\lvert t \\rvert = \\lVert v \\rVert$. I am interested in these groups for their physical interpretations when the norm on $V$ is Euclidean: in this case, $\\mathbb R \\oplus V$ is naturally interpreted as flat spacetime, $L$ is the light cone, $C \\backslash L$ is the collection of past and future events, and $\\mathrm{Aut}(C)$ is the Lorentz group (augmented with scalar multiplication).\n\nThe aim of this question is to understand the nature of these automorphism groups in general. A fairly simple observation is that every linear isometry of $V$ naturally corresponds to an automorphism of $C$; given some $B \\in \\mathrm{Iso}_0(V)$, the map $(\\mathrm{id}_{\\mathbb R} \\oplus B)$ clearly preserves $C$. The …",
+  "lean": "theorem main :\n    ∀ (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V],\n      ¬ InnerProductSpaceable V →\n        ∀ A : (ℝ × V) ≃ₗ[ℝ] (ℝ × V),\n          A '' (cone V) = cone V ↔\n            ∃ (c : ℝˣ) (U : V ≃ₗᵢ[ℝ] V),\n              ∀ p : ℝ × V, A p = ((c : ℝ) * p.1, (c : ℝ) • U p.2)",
+  "solution": {
+    "problem_id": "mo-501443",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132290",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T08:24:55.059758+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:44:49Z"
+}
