@@ -1,0 +1,37 @@
+{
+  "id": "mo-268574",
+  "title": "Shortest vector problem with a null vector constraint",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/268574",
+  "module": "OMAStatements.S_mo_268574",
+  "file": "statements/mo-268574.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-268574.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Take $\\mathbb{Z}^n$ equipped with two symmetric bilinear forms, one positive-definite $(\\cdot,\\cdot)_A : \\mathbb{Z}^n \\times \\mathbb{Z}^n \\to \\mathbb{R}$ and one indefinite $(\\cdot,\\cdot)_J : \\mathbb{Z}^n \\times \\mathbb{Z}^n \\to \\mathbb{Z}$. Let $A$ and $J$ denote the associated Gram matrices in the standard basis for $\\mathbb{Z}^n$. Assume that both $A$ and $J$ have determinant $1$. Take $J$ to be a $p,q$ signature matrix, with $n = p+q$.\n\nDefine the set of nonzero null vectors $N_J \\equiv \\{ v \\in \\mathbb{Z}^n \\setminus \\{0\\} : (v,v)_J =0\\}$ and let\n$$\n\\mu_0(A) = \\min_{v \\in N_J} \\ (v,v)_A\n$$\nQuestion: \nWhat can be said about this \"null SVP\". Are there algorithms I can use to compute $\\mu_0(A)$, and to find the associated shortest null vector $v_0$? Is there a decent upper bound on $\\mu_0(A)$ as a function of dimension $n$ (and probably the signature $p,q$)?\n\nIf we ignore $J$, then $A$ defines some positive definite lattice of dimension $n$. If $n$ is not too large, there are algorithms (LLL, etc) that I can use to find the shortest nonzero vectors of $A$, and to compute their norm $\\mu(A)$. Even without doing any computation, I have at my disposal decent upper bounds for …",
+  "lean": "theorem main :\n    ∃ B : ℕ → ℕ → ℝ, ∀ p q : ℕ, 1 ≤ p → 1 ≤ q → (signatureMatrix p q).det = 1 →\n      ∀ A : Matrix (Fin (p + q)) (Fin (p + q)) ℝ, A.PosDef → A.det = 1 →\n        ∃ v : Fin (p + q) → ℤ, v ≠ 0 ∧ qf (signatureMatrix p q) v = 0 ∧ qf A v ≤ B p q",
+  "solution": {
+    "problem_id": "mo-268574",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170462#proofs/mo-268574.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:50:22.328908+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:04:44Z"
+}

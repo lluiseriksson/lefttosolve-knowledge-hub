@@ -1,0 +1,36 @@
+{
+  "id": "mo-137608",
+  "title": "extending a vector bundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/137608",
+  "module": "OMAStatements.S_mo_137608",
+  "file": "statements/mo-137608.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-137608.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "given a vector bundle $V \\rightarrow N$ over a manifold $N$ and let's assume $N \\hookrightarrow M$ is embedded into a manifold $M$ is there a way to extend $V$ to a bundle over $M$, i.e. is there a bundle $\\tilde V \\rightarrow M$ such that $\\tilde V|N=V$. I hardly believe that this is true in general, e.g. if I look at $S^2 \\hookrightarrow \\mathbb{R}^3$ and its tangent bundle it seems to me, that there is no way how to extend $TS^2$ continously but are there criterions. Of course, if the bundle is trivial the answer is yes...",
+  "lean": "theorem main : ¬ ∃ (ι : Type) (W : ι → Set P) (a : ι → ι → P → ℝ) (u v : ι → P → ℝ),\n  (∀ i, IsOpen (W i)) ∧ (∀ p, ∃ i, p ∈ W i) ∧\n  (∀ i j, Frame (W i ∩ W j) (a i j)) ∧\n  (∀ i j k p, p ∈ W i → p ∈ W j → p ∈ W k → a i k p = a i j p * a j k p) ∧\n  (∀ i, Frame (W i ∩ U) (u i)) ∧ (∀ i, Frame (W i ∩ V) (v i)) ∧\n  (∀ i j p, p ∈ W i → p ∈ W j → p ∈ U → u i p = a i j p * u j p) ∧\n  (∀ i j p, p ∈ W i → p ∈ W j → p ∈ V → v i p = a i j p * v j p) ∧\n  (∀ i p, p ∈ W i → p ∈ U → p ∈ V → u i p = g p * v i p)",
+  "solution": {
+    "problem_id": "mo-137608",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-137608.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:58:02.073047+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:04:45Z"
+}

@@ -1,0 +1,197 @@
+{
+  "id": "Erdos338.erdos_338.variants.triangular",
+  "title": "Erdős Problem 338 — triangular",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 32,
+  "fame": 55,
+  "points": 12,
+  "ref": "https://www.erdosproblems.com/338",
+  "module": "FormalConjectures.ErdosProblems.«338»",
+  "file": "FormalConjectures/ErdosProblems/338.lean",
+  "line": 339,
+  "proofFile": "proofs/Erdos338.erdos_338.variants.triangular.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The set of triangular numbers has order $3$ and restricted order $3$ (see [Sc54]).\n\nHere $0$ is a triangular number.",
+  "lean": "theorem erdos_338.variants.triangular :\n    basisOrder (Set.range fun k : ℕ ↦ k * (k + 1) / 2) = 3 ∧\n      restrictedOrder (Set.range fun k : ℕ ↦ k * (k + 1) / 2) = 3",
+  "solution": {
+    "problem_id": "Erdos338.erdos_338.variants.triangular",
+    "handle": "PrimordialAA",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137987",
+    "points": 12,
+    "contributors": null,
+    "created_at": "2026-12-02T20:22:50.818297+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∃ K : ℕ, ∀ s : ℕ, K ≤ s → Squarefree s →\n  (s%120=3 ∨ s%120=27 ∨ s%120=43 ∨ s%120=67) →\n  (∃ a b : ℕ, 2*a^2+b^2=s) →\n  ∃ x y z : ℕ, x≠y ∧ x≠z ∧ y≠z ∧ x^2+y^2+z^2=s\n\n-- For any bounded squarefree part, eventually a square multiple has a dist"
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ K : ℕ, ∀ᶠ m : ℕ in atTop, ∀ s t : ℕ,\n  s ≤ K → Squarefree s → t^2*s=8*m+3 →\n  ∃ x y z : ℕ, x≠y ∧ x≠z ∧ y≠z ∧ x^2+y^2+z^2=8*m+3"
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ s : ℕ, ∀ hs : 0<s, Squarefree s → s%8=3 →\n  letI : Fact (Irreducible (X^2+C (s:ℚ))) := ⟨quad_irred hs⟩\n  let K := AdjoinRoot (X^2+C (s:ℚ))\n  ∀ n : ℕ, 0<n → (Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I=n}:ℤ) =\n    ∑ a∈n.divisors,jacobiSym"
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ s : ℕ, ∀ hs : 0<s, Squarefree s → s%8=3 →\n  letI : Fact (Irreducible (X^2+C (s:ℚ))) := ⟨quad_irred hs⟩\n  let K := AdjoinRoot (X^2+C (s:ℚ))\n  NumberField.discr K=-(s:ℤ)\n\n-- Averaging the divisor convolution recovers L(1) by Dirichlet's hyp"
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ s:ℕ, 0<s → s%8=3 → ∀ L:ℝ,\n  Tendsto (fun n:ℕ => ∑ a∈Icc 1 n,(jacobiSym a s:ℝ)/(a:ℝ)) atTop (𝓝 L) →\n  Tendsto (fun n:ℕ => (∑ k∈Icc 1 n,∑ a∈k.divisors,(jacobiSym a s:ℝ))/(n:ℝ)) atTop (𝓝 L)\n\n-- Gauss reduction counts ideal classes by reduced"
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ s : ℕ, ∀ hs : 0<s, Squarefree s → s%8=3 →\n  letI : Fact (Irreducible (X^2+C (s:ℚ))) := ⟨quad_irred hs⟩\n  let K := AdjoinRoot (X^2+C (s:ℚ))\n  classNumber K ≤ {v : ℤ×ℤ×ℤ | v.1>0 ∧ |v.2.1|≤v.1 ∧ v.1≤v.2.2 ∧ 4*v.1*v.2.2=(s:ℤ)+v.2.1^2}.ncard"
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ,\n  let E := ∏ i ∈ Icc 1 m, ((1+Polynomial.X^i)*(1-Polynomial.X^(2*i)) : Polynomial ℤ)\n  let U := (range (m+1)) ×ˢ ((range (m+1)) ×ˢ (range (m+1)))\n  let T := fun x : ℕ => ∑ j ∈ range x,(j+1)\n  (E^3).coeff m = ((U.filter (fun v => T "
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ,\n  let E := ∏ i ∈ Icc 1 m, ((1+Polynomial.X^i)*(1-Polynomial.X^(2*i)) : Polynomial ℤ)\n  let U := (range (m+1)) ×ˢ ((range (m+1)) ×ˢ (range (m+1)))\n  let A := fun v : ℕ×ℕ×ℕ => 2*(v.1*v.2.1+v.1*v.2.2+v.2.1*v.2.2)+v.1+v.2.1+v.2.2\n  let"
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ c : ℝ, 0<c ∧ ∀ s : ℕ, 0<s → Squarefree s → s%8=3 →\n  ∃ L:ℝ, Tendsto (fun N:ℕ => ∑ n∈Icc 1 N, (jacobiSym n s:ℝ)/(n:ℝ)) atTop (𝓝 L) ∧\n    c*(s:ℝ)^(-(1/8:ℝ)) ≤ L\n\n-- Dirichlet's class number formula followed by Gauss reduction. All\n-- primit"
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ s : ℕ, 0<s → Squarefree s → s%8=3 →\n  ∀ L:ℝ, Tendsto (fun N:ℕ => ∑ n∈Icc 1 N, (jacobiSym n s:ℝ)/(n:ℝ)) atTop (𝓝 L) →\n  sqrt s*L ≤\n    π*({v : ℤ×ℤ×ℤ | v.1>0 ∧ |v.2.1|≤v.1 ∧ v.1≤v.2.2 ∧ 4*v.1*v.2.2=(s:ℤ)+v.2.1^2}.ncard:ℝ)"
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R1.H1.R1.H1.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let B := fun s : ℕ => (((range (s+1)) ×ˢ ((range (s+1)) ×ˢ (range (s+1)))).filter (fun v : ℕ × ℕ × ℕ => 0 < v.1 ∧ v.2.1 ≤ v.1 ∧ v.1 ≤ v.2.2 ∧ 4*v.1*v.2.2 = s+v.2.1^2)).card\n  ∃ C : ℝ, 0 < C ∧ ∀ s : ℕ, 0 < s → Squarefree s → s % 8 = 3 →\n    "
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R1.H1.R1.H1.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let B := fun s : ℕ => (((range (s+1)) ×ˢ ((range (s+1)) ×ˢ (range (s+1)))).filter (fun v : ℕ × ℕ × ℕ => 0 < v.1 ∧ v.2.1 ≤ v.1 ∧ v.1 ≤ v.2.2 ∧ 4*v.1*v.2.2 = s+v.2.1^2)).card\n  let R := fun n : ℕ => (((range (n+1)) ×ˢ ((range (n+1)) ×ˢ (range"
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R1.H1.R1.H1.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let R := fun n : ℕ => (((range (n+1)) ×ˢ ((range (n+1)) ×ˢ (range (n+1)))).filter (fun v : ℕ × ℕ × ℕ => v.1^2 + v.2.1^2 + v.2.2^2 = n)).card\n  ∀ p n : ℕ, p.Prime → p % 2 = 1 → n % 8 = 3 → ¬ p^2 ∣ n →\n    p * R n ≤ R (p^2*n)"
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R1.H1.R1.H1.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let R := fun n : ℕ => (((range (n+1)) ×ˢ ((range (n+1)) ×ˢ (range (n+1)))).filter (fun v : ℕ × ℕ × ℕ => v.1^2 + v.2.1^2 + v.2.2^2 = n)).card\n  ∀ p n : ℕ, p.Prime → p % 2 = 1 → n % 8 = 3 →\n    (p+1)*R (p^2*n) ≤ R (p^4*n)+p*R n"
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ᶠ m : ℕ in atTop,\n  let N := 8*m+3\n  ((N : ℝ) ^ (3 / 10 : ℝ)) < ((((range (N+1)) ×ˢ ((range (N+1)) ×ˢ (range (N+1)))).filter (fun v : ℕ × ℕ × ℕ => v.1^2 + v.2.1^2 + v.2.2^2 = N)).card : ℝ)"
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R1.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ᶠ m : ℕ in atTop,\n  let N := 8*m+3\n  (3 * N.sqrt.sqrt : ℝ) < (N : ℝ) ^ (3 / 10 : ℝ)"
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ᶠ m : ℕ in atTop,\n  let N := 8*m+3\n  3 * N.sqrt.sqrt < (((range (N+1)) ×ˢ ((range (N+1)) ×ˢ (range (N+1)))).filter (fun v : ℕ × ℕ × ℕ => v.1^2 + v.2.1^2 + v.2.2^2 = N)).card\n\n/-- Divisor-type bound for the positive definite binary form x²+"
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ᶠ m : ℕ in atTop,\n  let N := 8*m+3\n  (((range (N+1)) ×ˢ (range (N+1))).filter (fun v : ℕ × ℕ => v.1^2 + 2*v.2^2 = N)).card ≤ N.sqrt.sqrt"
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "HasRestrictedOrder (Set.range fun k : ℕ ↦ k * (k + 1) / 2) 3\n\n/-- The triangular numbers are not a basis of order `2`. -/"
+    },
+    {
+      "id": "Erdos338.erdos_338.variants.triangular.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "¬ HasOrder (Set.range fun k : ℕ ↦ k * (k + 1) / 2) 2"
+    }
+  ],
+  "enriched_utc": "2026-12-03T20:04:39Z"
+}

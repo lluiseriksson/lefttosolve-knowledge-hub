@@ -1,0 +1,36 @@
+{
+  "id": "mo-157115",
+  "title": "What can be said about a function given its asymptotic expansion?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/157115",
+  "module": "OMAStatements.S_mo_157115",
+  "file": "statements/mo-157115.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-157115.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is probably not a research level question but I honestly don't know how/where to look for techniques to reconstruct a function from its asymptotic expansion.\n\nThe expansion I want to know about occurred in connection with another question I asked before (this one); it is\n$$\n\\sum_{n\\geqslant1}\\frac{B_{2n}}{2n!}(-z)^{1-n}=\\frac1{12}+\\frac{z^{-1}}{120}+\\frac{z^{-2}}{504}+\\frac{z^{-3}}{1440}+\\frac{z^{-4}}{3168}+\\frac{691z^{-5}}{3931200}+...\n$$\n\nMy question is whether this expansion is familiar to anybody (it looks so \"classical\"!) or if not, whether there are general methods to obtain some representations (series, integrals) of a function from its asymptotic expansion.\n\n(NB) Everything would be clear to me with (2n)! instead of 2n!\n\nA later update:\n\nInspired by the comment of @IgorKhavkine I applied a slight modification of the Borel summation trick to the original asymptotic expansion and obtained\n\\begin{multline*}\n\\sum_{n\\geqslant1}\\frac{B_{2n}}{2n!}(-z)^{1-n}=\\sum_{n\\geqslant1}\\frac{B_{2n}}{2n!}(-z)^{1-n}\\frac{\\int\\limits_0^\\infty t^{n-\\frac12}e^{-t}dt}{\\Gamma\\left(n+\\frac12\\right)}\\\\=\\sum_{n\\geqslant1}\\frac{B_{2n}4^n}{2(2n)!\\sqrt\\pi}(-z)^{1-n}\\int\\limits_0^\\infty …",
+  "lean": "theorem main :\n    (∀ (a : ℕ → ℝ) (N : ℕ),\n      (fun z => reconstruct a z - ∑ k ∈ Finset.range (N + 1), a k * (z⁻¹)^k)\n        =o[atTop] (fun z => (z⁻¹)^N)) ∧\n    (∀ N : ℕ,\n      (fun z => reconstruct coefficient z - ∑ k ∈ Finset.range (N + 1),\n        ((bernoulli (2 * (k + 1)) : ℝ) / (2 * ((k + 1).factorial : ℝ))) * ((-z)^k)⁻¹)\n        =o[atTop] (fun z => (z⁻¹)^N))",
+  "solution": {
+    "problem_id": "mo-157115",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-157115.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:58:12.909725+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:04:42Z"
+}

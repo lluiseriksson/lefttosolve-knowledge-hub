@@ -1,0 +1,37 @@
+{
+  "id": "mo-371803",
+  "title": "Rubber-band graph embedding under gravity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/371803",
+  "module": "OMAStatements.S_mo_371803",
+  "file": "statements/mo-371803.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371803.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a simple $3$-connected plane graph with the vertices of\nits outer face pinned to the $xy$-plane.\nView each edge as an ideal rubber band, and each internal\nnode given a weight proportional to its vertex-degree.\nThe weights pull down the nodes vertically under gravity,\nso that the network sags into the halfspace $z \\le 0$.\n\nSo this is a\nTutte embedding\nwith the addition of degree-weights\npulling in the $-z$ direction.\nFor example, here is the graph of a cube:\n\nThis is not so interesting because the four internal nodes\neach have the same degree, $3$.\nHere is an example where $u_1$ has degree-$3$\nand $u_2$ has degree-$4$.\nDespite $u_2$'s heavier weight, $u_1$ is slightly lower\nin equilibrium. \n\nTwo questions:\n\nQ1. Has this degree-weighted representation been studied\nbefore? If so, does it possess any \"nice\" properties?\n\nQ2. (This is too much to hope for, but...)\nIs every node of $G$ on the convex hull of the network in equilibrium?\n\nI expect the answer to Q2 to be No because one can\narrange, say, a high-degree node surrounded by low-degree nodes.\nBut the balance of the rubber band forces complicates matters,\nas hinted in the example with a lighter node below a heavier node.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n      (q : Fin n → EuclideanSpace ℝ (Fin 2)) (c : ℝ) (p : Fin n → EuclideanSpace ℝ (Fin 3)),\n      IsThreeConnected G → IsPlaneDrawing G q → OuterFaceConvex G q → 0 < c →\n      (∀ v, IsOuter q v → p v = lift (q v)) →\n      (∀ v, ¬ IsOuter q v → ∑ w ∈ G.neighborFinset v, (p w - p v) = (c * G.degree v) • up) →\n      ∀ v, p v ∈ frontier (convexHull ℝ (range p))",
+  "solution": {
+    "problem_id": "mo-371803",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170462#proofs/mo-371803.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:50:44.913855+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:04:33Z"
+}

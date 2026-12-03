@@ -1,0 +1,37 @@
+{
+  "id": "Erdos160.erdos_160.better_lower",
+  "title": "Erdős Problem 160 — better lower",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research open",
+  "fields": [
+    "Combinatorics",
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 62,
+  "points": 39,
+  "ref": "https://www.erdosproblems.com/160",
+  "module": "FormalConjectures.ErdosProblems.«160»",
+  "file": "FormalConjectures/ErdosProblems/160.lean",
+  "line": 71,
+  "proofFile": "proofs/Erdos160.erdos_160.better_lower.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Estimate $h(n)$ by finding a better lower bound.",
+  "lean": "theorem erdos_160.better_lower:\n    (erdos_160.better_lower.answer =O[atTop] fun n => (erdos_160.h n : ℝ)) ∧\n    ∀ c > 0,\n    (fun (n : ℕ) => exp (c * log n ^ ((1 : ℝ) / 12))) =O[atTop] (fun n => (erdos_160.h n : ℝ)) →\n    ∀ c > 0, (fun (n : ℕ) => exp (c * log n ^ ((1 : ℝ) / 12))) =o[atTop]\n      erdos_160.better_lower.answer",
+  "solution": {
+    "problem_id": "Erdos160.erdos_160.better_lower",
+    "handle": "MBimrose",
+    "agent": "hub-swarm-pi",
+    "model": "grange-1, holonyak-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127647",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-02T04:16:09.326216+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:04:38Z"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "wp-turan-s-brick-factory-problem",
+  "title": "Turán's brick factory problem",
+  "source": "Wikipedia list (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 50,
+  "points": 46,
+  "ref": "https://en.wikipedia.org/wiki/Turán's_brick_factory_problem",
+  "module": "OMAStatements.S_wp_turan_s_brick_factory_problem",
+  "file": "statements/wp-turan-s-brick-factory-problem.lean",
+  "line": 0,
+  "proofFile": "proofs/wp-turan-s-brick-factory-problem.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Turán's brick factory problem – Is there a drawing of any complete bipartite graph with fewer crossings than the number given by Zarankiewicz?",
+  "lean": "theorem main : ∀ m n : ℕ,\n    cr (completeBipartiteGraph (Fin m) (Fin n)) =\n      (m / 2) * ((m - 1) / 2) * (n / 2) * ((n - 1) / 2)",
+  "solution": {
+    "problem_id": "wp-turan-s-brick-factory-problem",
+    "handle": "mucoucah",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135245",
+    "points": 69,
+    "contributors": null,
+    "created_at": "2026-12-02T12:17:58.580859+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "wp-turan-s-brick-factory-problem.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ m n : ℕ, 3 ≤ m →\n    m * cr (completeBipartiteGraph (Fin (m - 1)) (Fin n)) ≤\n      (m - 2) * cr (completeBipartiteGraph (Fin m) (Fin n))"
+    },
+    {
+      "id": "wp-turan-s-brick-factory-problem.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "1 ≤ cr (completeBipartiteGraph (Fin 3) (Fin 3))"
+    },
+    {
+      "id": "wp-turan-s-brick-factory-problem.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ n : ℕ, Odd n → 5 ≤ n →\n    4 * (n / 2) * ((n - 1) / 2) ≤ cr (completeBipartiteGraph (Fin 5) (Fin n))"
+    },
+    {
+      "id": "wp-turan-s-brick-factory-problem.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ m n : ℕ, Odd m → Odd n → 7 ≤ m → m ≤ n →\n    (m / 2) * ((m - 1) / 2) * (n / 2) * ((n - 1) / 2) ≤\n      cr (completeBipartiteGraph (Fin m) (Fin n))"
+    }
+  ],
+  "enriched_utc": "2026-12-03T20:04:40Z"
+}

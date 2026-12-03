@@ -1,0 +1,36 @@
+{
+  "id": "erdos-1117",
+  "title": "Erdős Problem 1117",
+  "source": "Erdős Problems (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 28,
+  "points": 39,
+  "ref": "https://www.erdosproblems.com/1117",
+  "module": "OMAStatements.S_erdos_1117",
+  "file": "statements/erdos-1117.lean",
+  "line": 0,
+  "proofFile": "proofs/erdos-1117.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ (¬ ∃ (c : ℂ) (n : ℕ), f = fun z => c * z ^ n) ∧\n      Tendsto (nu f) atTop atTop",
+  "solution": {
+    "problem_id": "erdos-1117",
+    "handle": "DavidZag",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135312",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-02T12:26:59.943407+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:04:39Z"
+}

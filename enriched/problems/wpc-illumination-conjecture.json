@@ -1,0 +1,43 @@
+{
+  "id": "wpc-illumination-conjecture",
+  "title": "Illumination (Levi–Hadwiger–Gohberg–Markus) conjecture",
+  "source": "Wikipedia (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 85,
+  "fame": 74,
+  "points": 125,
+  "ref": "https://en.wikipedia.org/wiki/Levi%E2%80%93Hadwiger_conjecture",
+  "module": "OMAStatements.S_wpc_illumination_conjecture",
+  "file": "statements/wpc-illumination-conjecture.lean",
+  "line": 0,
+  "proofFile": "proofs/wpc-illumination-conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Every convex body K in ℝⁿ can be covered by 2ⁿ smaller homothetic copies of itself (homothets λK + t with 0 < λ < 1); equivalently K can be illuminated by 2ⁿ directions, and 2ⁿ are needed only when K is a parallelepiped. Proved in the plane (Levi, 1955) and for several classes (centrally symmetric bodies with symmetries, bodies of constant width in some dimensions); verified for some classes in ℝ³ and ℝ⁴ (e.g. centrally symmetric bodies in ℝ³, 1-unconditional bodies in ℝ³ and ℝ⁴), but open for general convex bodies in every dimension n ≥ 3.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (K : Set (EuclideanSpace ℝ (Fin n))),\n      Convex ℝ K → IsCompact K → (interior K).Nonempty →\n        CoveredBy K (2 ^ n) ∧ (¬ CoveredBy K (2 ^ n - 1) ↔ IsParallelepiped K)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "wpc-illumination-conjecture.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 62,
+      "statement_preview": "∀ K : Set (EuclideanSpace ℝ (Fin 2)), Convex ℝ K → IsCompact K → (interior K).Nonempty →\n    ¬ IsParallelepiped K → CoveredBy K 3"
+    },
+    {
+      "id": "wpc-illumination-conjecture.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 62,
+      "statement_preview": "∀ n : ℕ, 3 ≤ n → ∀ K : Set (EuclideanSpace ℝ (Fin n)), Convex ℝ K → IsCompact K →\n    (interior K).Nonempty → ¬ IsParallelepiped K → CoveredBy K (2 ^ n - 1)"
+    }
+  ],
+  "enriched_utc": "2026-12-03T20:04:52Z"
+}

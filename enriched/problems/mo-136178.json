@@ -1,0 +1,37 @@
+{
+  "id": "mo-136178",
+  "title": "Rejects and injectives",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/136178",
+  "module": "OMAStatements.S_mo_136178",
+  "file": "statements/mo-136178.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-136178.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be any ring and consider modules on the left. For $M$ $A$-module, the trace $Tr(M,A)$ is a two-sided ideal of $A$. If $A$ is a unitary ring then:\n\n• $Tr(P,A)P=P$, for $P$ projective;\n\n• $Tr(P,A)^2=Tr(P,A)$.\n\nFurther, if $A$ is semiprimary then $I$ is an idempotent ideal of $A$ if and only if $I=Tr(P,A)$, for some finitely generated projective $P$, if and only if $I=AeA$, for some idempotent $e∈A$.\n\nIn parallel, it is easy to check that if $A$ is unitary then the reject $Rej(A,M)$ is the (left) annihilator of the module $M$.\n\nIs there a characterisation of the reject of injective modules that is \"somehow\" dual to the one above?\n\nI know that in sufficiently good contexts there is a connection between annihilators of simple modules and prime ideals... It would be nice to have something for the reject of injectives that would hold for A semiprimary (or artinian or, in the worst case scenario, an Artin algebra).\n\nJust one more thing. In the paper \"Homological Theory of Idempotent Ideals\" (Auslander, Platzeck, Todorov) we can find different characterisations of $k$-idempotent ideals using $\\operatorname{Ext}$. If the base ring has a self-duality, $k$-idempotent ideals may also …",
+  "lean": "theorem main : ∀ (R : Type u) [Ring R] (I : Ideal R) [I.IsTwoSided]\n    (H : Type u) [AddCommGroup H] [Module R H] [Module.Injective R H]\n    (j : (R ⧸ I) →ₗ[R] H), Function.Injective j →\n    (∀ x : H, x ≠ 0 → ∃ (r : R) (q : R ⧸ I),\n      r • x = j q ∧ j q ≠ 0) →\n    ((∃ (E : Type u) (_ : AddCommGroup E) (_ : Module R E),\n      Module.Injective R E ∧ ∀ a : R, a ∈ I ↔ ∀ f : R →ₗ[R] E, f a = 0) ↔\n    (∀ a : R, a ∈ I → ∀ x : H, a • x = 0))",
+  "solution": {
+    "problem_id": "mo-136178",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-136178.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:57:17.55652+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:04:45Z"
+}

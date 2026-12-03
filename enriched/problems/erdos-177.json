@@ -1,0 +1,36 @@
+{
+  "id": "erdos-177",
+  "title": "Erdős Problem 177",
+  "source": "Erdős Problems (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 58,
+  "points": 47,
+  "ref": "https://www.erdosproblems.com/177",
+  "module": "OMAStatements.S_erdos_177",
+  "file": "statements/erdos-177.lean",
+  "line": 0,
+  "proofFile": "proofs/erdos-177.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    (∀ ε : ℝ, 0 < ε → ∃ f : ℕ → ℤ, IsSign f ∧ ∃ C : ℝ, 0 < C ∧\n      ∀ d : ℕ, 1 ≤ d → DiscBound f d (C * (d : ℝ) ^ (8 + ε))) ∧\n    (∃ c : ℝ, 0 < c ∧ ∀ f : ℕ → ℤ, IsSign f → ∀ M : ℕ, 1 ≤ M →\n      ∃ d : ℕ, 1 ≤ d ∧ d ≤ M ∧ ¬ DiscBound f d (c * Real.sqrt M))",
+  "solution": {
+    "problem_id": "erdos-177",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133350",
+    "points": 71,
+    "contributors": null,
+    "created_at": "2026-12-02T09:29:56.675973+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:04:41Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-230671",
+  "title": "A generalized ellipse",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/230671",
+  "module": "OMAStatements.S_mo_230671",
+  "file": "statements/mo-230671.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-230671.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We know that an ellipse is the locus of all point $z$ in the plane with $$|z-a|+|z-b|=\\lambda$$\n\nwhere $a,b$ are two given points in the plane and $\\lambda$ is a constant.\n\nNow we consider the following generalization:\n\nFor three given points $a,b,c \\in \\mathbb{R}^{2}$ define $$A_{\\lambda}=\\{z\\in \\mathbb{R}^{2} \\;\\text{with}\\;\\; |z-a|+|z-b|+|z-c|=\\lambda\\}$$\n\n How is the geometric description of $A_{\\lambda}$? Is it a closed curve, at least when $\\lambda$ is very large?\n\nMore generally, assume that $G$ is a compact topological group with Haar measure $\\mu$. Assume that $G$ is topologically embedded in the plane. Define:\n\n$$A_{\\lambda}=\\{z\\in \\mathbb{R}^{2} \\;\\text{with}\\;\\; \\int_{G} |z-g|d\\mu=\\lambda\\}$$\n\n Is the topology of $A_{\\lambda}$ independent of choosing sufficiently large $\\lambda$?",
+  "lean": "theorem main :\n    (∀ a b c : EuclideanSpace ℝ (Fin 2), ∃ T : ℝ, ∀ t ≥ T,\n      Nonempty (levelThree a b c t ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1)) ∧\n    (∀ (G : Type) [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G]\n      [MeasurableSpace G] [BorelSpace G] (μ : Measure G) [μ.IsHaarMeasure]\n      (e : G → EuclideanSpace ℝ (Fin 2)), Topology.IsEmbedding e →\n      ∃ T : ℝ, ∀ t ≥ T,\n        Nonempty (levelGroup μ e t ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1))",
+  "solution": {
+    "problem_id": "mo-230671",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170462#proofs/mo-230671.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:50:15.571302+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:04:49Z"
+}

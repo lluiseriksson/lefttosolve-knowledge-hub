@@ -1,0 +1,36 @@
+{
+  "id": "mo-162629",
+  "title": "Decomposition of a representation of SU(N) into representations of SU(N-1)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/162629",
+  "module": "OMAStatements.S_mo_162629",
+  "file": "statements/mo-162629.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-162629.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\omega_k$ be the highest weight of the $k$-th antisymmetric representation of $\\mathfrak{su}(N)$. Consider an irreducible representation of $\\mathfrak{su}(N)$, characterized by its highest weight $\\omega = \\sum_{j=1}^{N-1} n_j \\omega_j$ for some integers $n_j\\geq 0$.\n\nWhat is the decomposition of this representation into irreducible representations of $\\mathfrak{su}(N-1)$? I suspect that there will be $\\prod_{j=1}^{N-1} (n_j+1)$ pieces labelled by integers $0\\leq k_j\\leq n_j$, with highest weights\n$$\n\\sum_{j=1}^{N-1} \\bigl(k_j \\omega_j + (n_j - k_j) \\omega_{j-1}\\bigr)\n$$\nAm I right?\n\nI've obviously failed to find the answer by looking online, and will be very grateful if someone finds a reference for me to read.",
+  "lean": "theorem main : ∀ (d : ℕ) (a : Row (d+2)) (n : Fin (d+1) → ℕ) (h : ∀ i, gaps a i = n i),\n  let K := (i : Fin (d+1)) → Fin (n i + 1)\n  Fintype.card K = ∏ i, (n i + 1) ∧\n  ∃ b : K → Row (d+1), (∀ k i, gaps (b k) i = (k i.castSucc).val + ((n i.succ : ℤ) - (k i.succ).val)) ∧\n    ∃ e : Pat (d+2) a ≃ Σ k : K, Pat (d+1) (b k), ∀ p,\n      gaps (fun i => diag p i.castSucc) = gaps (diag (e p).2)",
+  "solution": {
+    "problem_id": "mo-162629",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-162629.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:58:14.935712+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:04:41Z"
+}

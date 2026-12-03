@@ -1,0 +1,36 @@
+{
+  "id": "mo-469474",
+  "title": "A possible variant of Zagier's one-sentence proof for Fermat's sum of two squares theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/469474",
+  "module": "OMAStatements.S_mo_469474",
+  "file": "statements/mo-469474.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-469474.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it possible to modify Zagier's one-sentence proof of Fermat's sum of two squares theorem (see here) to prove certain non-trivial cases of Jacobi's four-square theorem (see here)?\n\nLet $p$ be a prime number with $p\\equiv1\\pmod4$ and define the set\n\n$$S=\\{(x,y,z)\\in\\mathbb{N}^3\\mid x^2+4yz=p\\}$$\n\nZagier gave a very short proof of the fact $p$ is a sum of two squares of integers by constructing two involutions $\\sigma$ and $\\mu$ on this set $S$. The involution $\\mu$ is a quite obvious one, sending $(x,y,z)$ to $(x,z,y)$; while $\\sigma$ is less obvious: if $x<y-z$, $\\sigma(x,y,z)=(x+2z,z,y-x-z)$; if $y-z<x<2y$, $\\sigma(x,y,z)=(2y-x,y,x-y+z)$; if $x>2y$, $\\sigma(x,y,z)=(x-2y,x-y+z,y)$.\n\nYet there is still a geometric interpretation of $\\sigma$ (see here).\n\nThere have been some generalizations of this proof to the case $p\\equiv3\\pmod8$ expressed as $x^2+2y^2$(see for example here). Maybe there are other cases that I am not aware of.\n\nMy question is mainly about possible generalization of Zagier's proof to Jacobi's four-squares theorem. Let $p$ be an odd prime, then this theorem states that the number of solutions $(x,y,z,w)\\in\\mathbb{N}^4$ such that $x^2+y^2+z^2+w^2=p$ is exactly …",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → p % 4 = 1 → ∃ a b : ℕ, a ^ 2 + b ^ 2 = p",
+  "solution": {
+    "problem_id": "mo-469474",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123936",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T01:09:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:04:36Z"
+}

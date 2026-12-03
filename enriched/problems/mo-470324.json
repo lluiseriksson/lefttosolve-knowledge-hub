@@ -1,0 +1,37 @@
+{
+  "id": "mo-470324",
+  "title": "Conjectural values of some determinants involving Legendre symbols (I)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/470324",
+  "module": "OMAStatements.S_mo_470324",
+  "file": "statements/mo-470324.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470324.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand\\Legendre{\\genfrac(){}{}}$Let $p$ be an odd prime, and let $\\Legendre\\cdot p$ be the Legendre symbol. In 2003, Robin Chapman evaluated the determinants\n$$\\det\\left[\\Legendre{i+j}p\\right]_{0\\le i,j\\le (p-1)/2}\n\\ \\text{and}\\ \\ \\det\\left[\\Legendre{i+j}p\\right]_{1\\le i,j\\le (p-1)/2}$$\n(cf. his paper Determinants of Legendre symbol matrices [Acta Arith. 115 (2004), 231–244]). He also conjectured the exact value of his evil determinant\n$$\\det\\left[\\Legendre{i-j}p\\right]_{0\\le i,j\\le(p-1)/2},$$\nand the conjecture was finally confirmed by Maxim Vsemirnov in his papers On the evaluation of R. Chapman's \"evil determinant\" [Linear Algebra Appl. 436 (2012), 4101–4106] and On R. Chapman's \"evil determinant\": case $p\\equiv1\\pmod4$ [Acta Arith. 159 (2013), 331–344]. In 2003, Chapman also conjectured that for any prime $p>3$ with $p\\equiv3\\pmod4$ we have\n$$\\det\\left[\\Legendre{i-j}p\\right]_{1\\le i,j\\le(p-3)/2}=1.$$\nNote that\n$$\\det\\left[x+\\Legendre{i-j}p\\right]_{1\\le i,j\\le(p-3)/2}-\\det\\left[\\Legendre{i-j}p\\right]_{1\\le i,j\\le(p-3)/2}=x\\det B_p,$$\nwhere\n\\begin{align}B_p&=\\left[\\Legendre{i-j}p-\\Legendre{i-1}p-\\Legendre{1-j}p\\right]_{1<i,j\\le(p-3)/2}\\\\&=\\left[\\Legendre{i-j}p-\\Legendre i …",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime], 3 < p → p % 4 = 3 → (chapmanMatrix p).det = 1",
+  "solution": {
+    "problem_id": "mo-470324",
+    "handle": "julianibarz",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129027",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T05:15:20.40888+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:04:37Z"
+}

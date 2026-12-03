@@ -1,0 +1,36 @@
+{
+  "id": "mo-380035",
+  "title": "On cutting disks from planar regions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/380035",
+  "module": "OMAStatements.S_mo_380035",
+  "file": "statements/mo-380035.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-380035.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question: Given a planar region $R$ of unit area and an integer $n$, to cut $n$ circular disks (their sizes need not be equal) such that the highest fraction of $R$ is taken off.\n\nA simple greedy algorithm would be to repeatedly cut the biggest disk that can be cut at each stage from what remains of $R$. I don't know of any $R$ and $n$ where this algorithm clearly fails to give an optimal result. Ideally, one is looking for a convex $R$ and some $n$ such that the greedy algorithm clearly fails.\n\nRemarks: If from a given $R$, instead of disks, $n$ triangles or $n$ squares are to be cut such that max fraction of $R$ is to be removed, 'greedy' clearly fails in general. For simple examples, see R.Nandakumar's blog.\n\nOne can ask whether the problem of cutting say $n$ triangles off from a unit area $m$-gon is NP complete.\n\nNote (18th Jan, 2021): One can also ask about covering a given $R$ with a specified number of disks (which could be of different sizes) such that the least portion of the covering disks go waste - and with say, squares instead of disks.",
+  "lean": "theorem main :\n    ∃ R : Set (EuclideanSpace ℝ (Fin 2)), IsCompact R ∧ Convex ℝ R ∧ volume R = 1 ∧\n      ∃ n : ℕ, (∃ cs rs, IsGreedyRun R n cs rs) ∧\n        ∃ cs' rs', IsCutting R n cs' rs' ∧\n          ∀ cs rs, IsGreedyRun R n cs rs → takenOff n rs < takenOff n rs'",
+  "solution": {
+    "problem_id": "mo-380035",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170462#proofs/mo-380035.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:51:55.047655+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:04:47Z"
+}

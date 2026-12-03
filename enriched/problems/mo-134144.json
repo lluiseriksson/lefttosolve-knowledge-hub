@@ -1,0 +1,36 @@
+{
+  "id": "mo-134144",
+  "title": "functor of Artinian rings in Deformation theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/134144",
+  "module": "OMAStatements.S_mo_134144",
+  "file": "statements/mo-134144.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-134144.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$k$ : algebraically closed field\n\n$\\mathcal{C}$: category of local Artinian $k$-algebras with residue field $k$\n\n$\\hat{\\mathcal{C}}$: category of complete local $k$-algebras with residue field $k$\n\nCan you give an example to show that not every covariant functor $F:\\hat{\\mathcal{C}}\\rightarrow (Sets)$ is of the form $\\hat{G}$ for some $G:\\mathcal{C}\\rightarrow (Sets)$?",
+  "lean": "theorem main : ∀ (k : Type u) [Field k] [IsAlgClosed k], ∃ F : Obj k ⥤ Type u, ¬ ∃ G : Art k ⥤ Type u, ∀ A, Nonempty (F.obj A ≃ Hat G A)",
+  "solution": {
+    "problem_id": "mo-134144",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-134144.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:56:55.51916+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:04:34Z"
+}

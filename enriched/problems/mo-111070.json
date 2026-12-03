@@ -1,0 +1,36 @@
+{
+  "id": "mo-111070",
+  "title": "Differentiation of Logarithm Map in Riemannian Geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/111070",
+  "module": "OMAStatements.S_mo_111070",
+  "file": "statements/mo-111070.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-111070.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a simple question regarding the differentiation of the logarithm mapping in Riemannian manifolds:\n\nAssume that $M$ is a compact Riemannian manifold, isometrically embedded into $\\mathbb{R}^n$. \n\nLet $p(t), q(t): [0,1] \\to M$ be two curves. \n\nI am interested in bounding the quantity\n\n$$\n\\frac{d}{dt}\\log_{p(t)}(q(t)),\n$$\n\nmore precisely, does the estimate\n$$\n\\left|\\frac{d}{dt}\\log_{p(t)}(q(t))\\right|\\lesssim \\left|\\frac{d}{dt}p(t) - \\frac{d}{dt}q(t)\\right| \n+ \\left|p(t) - q(t)\\right|\n$$\nhold true, at least if $p(t)$ and $q(t)$ are close to each other??",
+  "lean": "theorem main :\n    ∃ C δ : ℝ, 0 ≤ C ∧ 0 < δ ∧\n      ∀ p q : ℝ → E, ContDiff ℝ ⊤ p → ContDiff ℝ ⊤ q →\n        (∀ s ∈ Set.Icc (0 : ℝ) 1, ‖p s‖ = 1 ∧ ‖q s‖ = 1 ∧ ‖p s - q s‖ < δ) →\n        ∀ t ∈ Set.Ioo (0 : ℝ) 1,\n          HasDerivAt (fun s => sphereLog (p s) (q s))\n            (deriv (fun s => sphereLog (p s) (q s)) t) t ∧\n          ‖deriv (fun s => sphereLog (p s) (q s)) t‖ ≤\n            C * (‖deriv p t - deriv q t‖ + ‖p t - q t‖)",
+  "solution": {
+    "problem_id": "mo-111070",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-111070.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:55:56.927519+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:04:33Z"
+}

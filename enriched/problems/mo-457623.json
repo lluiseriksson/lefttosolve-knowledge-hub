@@ -1,0 +1,36 @@
+{
+  "id": "mo-457623",
+  "title": "Are some numbers more equidistributed than others?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/457623",
+  "module": "OMAStatements.S_mo_457623",
+  "file": "statements/mo-457623.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457623.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Weyl's theorem says that $n\\alpha$ is equidistributed mod 1 for any irrational $\\alpha$. One corollary is that, if I consider the fractional part $\\{n\\alpha\\}$ for $n \\leq N$, and look at the indices $n_k$ where it's small ($\\{n_k \\alpha\\} \\leq \\epsilon$), the number of such indices $K$ will be approximately equal $N\\epsilon$ as $N \\to \\infty$. In other words, if I look at the spacings between the consecutive integers $n_k$ where $n_k \\cdot \\alpha$ is nearly an integer, the mean spacing will be close to $N\\epsilon$.\n\nCan anything interesting be said about the variance of the spacing? For example, if $\\alpha \\approx 1/N$, the numbers $n_k$ will be $1, 2, \\dotsc, N\\epsilon$, so the spacings are all 1 except for one enormous spacing of size $N-\\epsilon$, and the variance of the spacings will be $O(N)$. But this is cheating, since I picked $\\alpha$ to depend on $N$. Are there any results on the asymptotics of this for fixed irrational $\\alpha$? Are some values clumpier than others, or does it all wash out as you let $N \\to \\infty$?",
+  "lean": "theorem main :\n    (∀ α : ℝ, Irrational α → ∀ c ε : ℝ, 0 < ε → ε < 1 →\n      ∃ V : ℝ, Tendsto (fun N : ℕ => variance (spacings α c ε N)) atTop (𝓝 V)) ∧\n    (∀ c ε : ℝ, 0 < ε → ε < 1 → ∀ M : ℝ, ∃ α : ℝ, Irrational α ∧ ∃ V : ℝ, M < V ∧\n      Tendsto (fun N : ℕ => variance (spacings α c ε N)) atTop (𝓝 V))",
+  "solution": {
+    "problem_id": "mo-457623",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170462#proofs/mo-457623.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-03T19:51:59.835992+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:04:46Z"
+}

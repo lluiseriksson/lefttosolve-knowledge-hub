@@ -1,0 +1,64 @@
+{
+  "id": "Erdos768.erdos_768",
+  "title": "Erdős Problem 768",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 33,
+  "points": 36,
+  "ref": "https://www.erdosproblems.com/768",
+  "module": "FormalConjectures.ErdosProblems.«768»",
+  "file": "FormalConjectures/ErdosProblems/768.lean",
+  "line": 78,
+  "proofFile": "proofs/Erdos768.erdos_768.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A \\subset \\mathbb{N}$ be the set of $n$ such that for every prime $p \\mid n$ there is\nsome $d \\mid n$ with $d>1$ and $d \\equiv 1 \\pmod p$. Is there a constant $c>0$ such that,\nfor all large $N$,\n$$\\frac{\\lvert A\\cap[1,N]\\rvert}{N}=\n\\exp\\big(-(c+o(1))\\sqrt{\\log N}\\log\\log N\\big)?$$",
+  "lean": "theorem erdos_768 : ∃ c > 0, ∃ error : ℕ → ℝ,\n    error =o[atTop] (fun _ ↦ (1 : ℝ)) ∧ ∀ᶠ N in atTop,\n      erdos768Density N = Real.exp (-(c + error N) * erdos768Scale N)",
+  "solution": {
+    "problem_id": "Erdos768.erdos_768",
+    "handle": "senamakel",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/4207#closed",
+    "points": 6,
+    "contributors": [
+      "senamakel",
+      "tharunekam"
+    ],
+    "created_at": "2026-12-02T12:13:32.92395+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos768.erdos_768.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ u δ : ℕ → ℝ, Tendsto u atTop atTop → (∀ᶠ n in atTop, (u n)⁻¹ ^ 2 ≤ δ n ∧ δ n ≤ 1) →\n    Tendsto (fun n : ℕ =>\n      (((Finset.Icc 1 ⌊Real.exp (u n)⌋₊).filter\n        (fun p => Nat.Prime p ∧ Real.exp (u n - δ n) < (p : ℝ))).card : ℝ) /\n   "
+    },
+    {
+      "id": "Erdos768.erdos_768.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "(∀ u δ : ℕ → ℝ, Tendsto u atTop atTop → (∀ᶠ n in atTop, (u n)⁻¹ ^ 2 ≤ δ n ∧ δ n ≤ 1) →\n    Tendsto (fun n : ℕ =>\n      (((Finset.Icc 1 ⌊Real.exp (u n)⌋₊).filter\n        (fun p => Nat.Prime p ∧ Real.exp (u n - δ n) < (p : ℝ))).card : ℝ) /\n  "
+    },
+    {
+      "id": "Erdos768.erdos_768.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ ε : ℝ, 0 < ε → ∀ᶠ x : ℝ in atTop,\n    (((Finset.Icc 1 ⌊x⌋₊).filter (fun n : ℕ =>\n        ∀ p : ℕ, p.Prime → p ∣ n → ∃ d : ℕ, d ∣ n ∧ 1 < d ∧ d % p = 1)).card : ℝ) ≤\n      x * Real.exp (-(1 / (2 * Real.sqrt (Real.log 2)) - ε) *\n        (Re"
+    }
+  ],
+  "enriched_utc": "2026-12-03T20:04:40Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-309912",
+  "title": "Can projecting a simplex onto orthogonal subspaces exposes the same vertices and edges?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/309912",
+  "module": "OMAStatements.S_mo_309912",
+  "file": "statements/mo-309912.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309912.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given the regular $n$-dimensional simplex $S\\subset\\Bbb R^n$ with $n\\ge 4$, as well as two orthogonal subspaces $V,W\\subset\\Bbb R^n$ of dimension $\\ge2$ (not necessarily of same dimension, not necessarily $V\\oplus W=\\Bbb R^n$).\n\nWe consider orthogonal projections of $S$ onto these subspaces, denoted by $S_V$ (resp. $S_W$). A face of $S$ is said to be exposed in a projection, if it gets mapped onto the boundary of $S_V$ (resp. $S_W$).\n\n Question: Can it happen that $S_V$ and $S_W$ expose all 0-faces (vertices) of $S$, and expose the exact same 1-faces (edges) of $S$?\n\nEspecially interesting are examples in which the projections are not neighborly (i.e. not all edges are exposed).\n\nNotes\n\n• The question what sets of edges of $S$ can be exposed is equivalent to the question what graphs are the 1-skeletons of polytopes $-$ a famously unsolved problem. This question only asks if a set of edges, if exposable at all, can possibly be exposed by different projections to orthogonal subspaces.\n\n• If $V$ and $W$ are not required to be orthogonal, then this is obviously possible. We can even require the projections $S_V$ and $S_W$ to be not combinatorially equivalent: take two non-equivalent …",
+  "lean": "theorem main :\n    ∃ n : ℕ, 4 ≤ n ∧\n      ∃ (v : Fin (n + 1) → EuclideanSpace ℝ (Fin n)) (d : ℝ), 0 < d ∧\n        (∀ i j, i ≠ j → dist (v i) (v j) = d) ∧\n        ∃ V W : Submodule ℝ (EuclideanSpace ℝ (Fin n)),\n          V ⟂ W ∧ 2 ≤ Module.finrank ℝ V ∧ 2 ≤ Module.finrank ℝ W ∧\n          (∀ i, ExposedIn v V.starProjection {i}) ∧\n          (∀ i, ExposedIn v W.starProjection {i}) ∧\n          ∀ i j, i ≠ j →\n            (ExposedIn v V.starProjection {i, j} ↔ ExposedIn v W.starProjection {i, j})",
+  "solution": {
+    "problem_id": "mo-309912",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170462#proofs/mo-309912.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:50:39.408485+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:04:43Z"
+}
