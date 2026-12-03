@@ -1,0 +1,101 @@
+{
+  "id": "oeis-a348511",
+  "title": "A348511: Numbers k for which 2k+1 can be obtained with successive prime shifts towards larger primes (by iterating A003961, starting from k",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A348511",
+  "module": "OMAStatements.S_oeis_a348511",
+  "file": "statements/oeis-a348511.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a348511.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: Apart from 4 all other terms in this sequence are squarefree. No counterexamples <= 2^22.",
+  "lean": "theorem main : ∀ k : ℕ, 0 < k → k ≠ 4 →\n    (∃ r : ℕ, (primeShift^[r]) k = 2 * k + 1) → Squarefree k",
+  "solution": {
+    "problem_id": "oeis-a348511",
+    "handle": "chambersmason",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172076#proofs/oeis-a348511.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T02:07:26.472066+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a348511.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ p s e r : ℕ, p.Prime → 17 ≤ p → s.Prime → s ≠ p →\n    Odd s → Odd e → 0 < e → 2 ≤ r →\n    ((nextPrime^[r]) p)^2 * ((nextPrime^[r]) s)^e ≠ 2*(p^2 * s^e)+1"
+    },
+    {
+      "id": "oeis-a348511.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ p m r : ℕ, p.Prime → 17 ≤ p → 1 < m → Odd m →\n    ¬IsSquare m → ¬IsPrimePow m → 2 ≤ r →\n    ((nextPrime^[r]) p)^2 * (primeShift^[r]) m ≠ 2*(p^2*m)+1"
+    },
+    {
+      "id": "oeis-a348511.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ e x y : ℕ, 3 ≤ e → 0 < x → 0 < y → 49*y^e ≠ 50*x^e+1"
+    },
+    {
+      "id": "oeis-a348511.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ p : ℕ, 3275 ≤ p → p.Prime → ∃ q : ℕ, q.Prime ∧ p < q ∧ 49*q ≤ 50*p"
+    },
+    {
+      "id": "oeis-a348511.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ u : ℕ, 0 < u →\n    (∀ p : ℕ, p.Prime → p ≤ 97 → ¬p ∣ 98*u-1) →\n    ¬(98*u-1).Prime → (∀ b e : ℕ, 2 ≤ e → b^e ≠ 98*u-1) →\n    primeShift (98*u-1) ≠ 100*u-1"
+    },
+    {
+      "id": "oeis-a348511.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ u : ℕ, 0 < u → (∀ p : ℕ, p.Prime → p ≤ 97 → ¬ p ∣ 98 * u - 1) →\r\n    primeShift (98 * u - 1) ≠ 100 * u - 1"
+    },
+    {
+      "id": "oeis-a348511.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ p m : ℕ, p.Prime → 11 ≤ p → 0 < m →\r\n    let q := nextPrime p\r\n    q ^ 2 ≤ 2 * p ^ 2 + 1 → (1 < m → q ^ 2 ≤ 2 * p ^ 2) →\r\n    q ^ 2 ∣ 2 * (p ^ 2 * m) + 1 →\r\n    primeShift m ≠ (2 * (p ^ 2 * m) + 1) / q ^ 2"
+    },
+    {
+      "id": "oeis-a348511.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ p m r : ℕ, p.Prime → 17 ≤ p → 0 < m → 2 ≤ r →\r\n    let q := (nextPrime^[r]) p\r\n    q ^ 2 ≤ 2 * p ^ 2 + 1 → (1 < m → q ^ 2 ≤ 2 * p ^ 2) →\r\n    q ^ 2 ∣ 2 * (p ^ 2 * m) + 1 →\r\n    (primeShift^[r]) m ≠ (2 * (p ^ 2 * m) + 1) / q ^ 2"
+    }
+  ],
+  "enriched_utc": "2026-12-03T17:25:13Z"
+}

@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T17:15:50Z` (Cycle #20).
+Updated `2026-12-03T17:25:17Z` (Cycle #21).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -36,6 +36,9 @@ Updated `2026-12-03T17:15:50Z` (Cycle #20).
 - **`arxiv-2112.02854`** (2 open steps remaining; repos: abundant-factoring-sharp-exponents-and-endpoint, unary-tracker-t-count-lower-bounds, alphabet-lens, alphabet-lens-lab, alphabet-lens-lab-registry, bound-magic-exact-threshold-arf-dichotomy)
   - Open step: `arxiv-2112.02854.R1.H1`
   - Open step: `arxiv-2112.02854.R1.H2`
+- **`oeis-a348514`** (2 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, cogentic-l13-factorization-certificates)
+  - Open step: `oeis-a348514.R1.H1`
+  - Open step: `oeis-a348514.R1.H2`
 - **`oeis-a287945`** (2 open steps remaining; repos: paper138-pinwheel-pspace-density-gate-lifting, respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `oeis-a287945.R1.H1`
   - Open step: `oeis-a287945.R1.H2`
@@ -90,6 +93,13 @@ Updated `2026-12-03T17:15:50Z` (Cycle #20).
   - Open step: `Erdos75.erdos_75.R2.H2`
   - Open step: `Erdos75.erdos_75.R1.H1`
   - Open step: `Erdos75.erdos_75.R1.H2`
+- **`oeis-a348511`** (8 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
+  - Open step: `oeis-a348511.R1.H3.R1.H1`
+  - Open step: `oeis-a348511.R1.H3.R1.H2`
+  - Open step: `oeis-a348511.R1.H1.R1.H1`
+  - Open step: `oeis-a348511.R1.H1.R1.H2`
+  - Open step: `oeis-a348511.R1.H1.R1.H3`
+  - Open step: `oeis-a348511.R1.H1`
 - **`RiemannHypothesis.lagarias_criterion`** (8 open steps remaining; repos: harmonic-uncertainty-frame-geometry, respaldo-riemann-prime-resolvent, respaldo-riemann-resolvent-programme, riemann-prime-resolvent, riemann-resolvent-programme, pde-semigroup-robin-blowup-timestepping)
   - Open step: `RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2`
   - Open step: `RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2`
@@ -111,20 +121,6 @@ Updated `2026-12-03T17:15:50Z` (Cycle #20).
   - Open step: `Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H1.R1.H1`
   - Open step: `Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H1.R1.H2`
   - Open step: `Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H1.R1.H3`
-- **`Erdos101.erdos_101`** (34 open steps remaining; repos: coding-discrete-information-geometry, convex-variational-ball-geometry, boolean-fourier-arrow-geometry, envy-free-five-agent-certificates, erdos-1033-triangle-degree-sum, erdos-128-sparse-halves)
-  - Open step: `Erdos101.erdos_101.R1.H1.R2.H2.R1.H2.R4.H2.R3.H2.R1.H1`
-  - Open step: `Erdos101.erdos_101.R1.H1.R2.H2.R1.H2.R4.H2.R3.H2.R1.H2`
-  - Open step: `Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1`
-  - Open step: `Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2`
-  - Open step: `Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R3.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3`
-  - Open step: `Erdos101.erdos_101.R1.H1.R3.H2.R2.H4.R2.H1.R2.H2.R1.H1`
-- **`Erdos142.erdos_142.variants.lower`** (34 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap, erdos-86-hypercube-c4)
-  - Open step: `Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R3.H1.R1.H2.R3.H3.R1.H2.R1.H1`
-  - Open step: `Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R3.H1.R1.H2.R3.H3.R1.H2.R1.H2`
-  - Open step: `Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R3.H2.R1.H2.R1.H2.R1.H1`
-  - Open step: `Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R3.H2.R1.H2.R1.H2.R1.H2`
-  - Open step: `Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R2.H1.R2.H2.R2.H1`
-  - Open step: `Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R2.H1.R2.H2.R2.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 

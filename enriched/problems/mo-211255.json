@@ -1,0 +1,37 @@
+{
+  "id": "mo-211255",
+  "title": "Genus of $k(T)$ is $0$ without using Riemann-Roch",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/211255",
+  "module": "OMAStatements.S_mo_211255",
+  "file": "statements/mo-211255.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-211255.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a function field with one variable with total constant field $k$, and let $X$ be the set of all places of $F$. How do I show that the genus of $k(T)$ is $0$ without using Riemann-Roch? Is there a way to do it a la establishing the surjectivity of $k[T] \\to k((1/T))/k[[1/T]]$?\n\nEDIT: My definition of genus is as follows. Let $S$ be a nonempty finite subset of $X$. Then the genus of $F$ is equal to the dimension over $k$ of the cokernel of $$O_S \\to \\bigoplus_{v \\in S} F_v/O_v.$$",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] (S : Finset (Place k)), S.Nonempty →\n      Module.rank k\n        ((∀ v : S, CompletionAt v.1 ⧸ localIntegers v.1) ⧸\n          LinearMap.range (principalPartMap S)) = 0",
+  "solution": {
+    "problem_id": "mo-211255",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114350",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T02:33:13.82129+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:25:03Z"
+}

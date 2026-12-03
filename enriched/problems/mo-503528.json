@@ -1,0 +1,36 @@
+{
+  "id": "mo-503528",
+  "title": "Polynomial filter on symmetric tridiagonal matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/503528",
+  "module": "OMAStatements.S_mo_503528",
+  "file": "statements/mo-503528.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503528.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "During my research, I encountered a problem involving symmetric tridiagonal matrices and their eigenvectors, which I have been attempting to solve since then. So far, I have only managed to obtain a solution in a special case. The problem concerns two real-valued symmetric tridiagonal matrices $A$ and $M$ of size $(l+1) \\times (l+1)$.\n\nDefinitions:\n\nMatrix $A$ is hollow (zeros on its main diagonal) and is defined as follows:\n\n\\begin{equation}\n A := A^{m, l} := \n\\begin{bmatrix}\n 0 & a_1 & 0 & \\ldots & 0 & 0 \\\\\n a_1 & 0 & a_2 & \\ldots & 0 & 0 \\\\\n 0 & a_2 & 0 & \\ldots & 0 & 0 \\\\ \n\\vdots & \\vdots & \\vdots & \\ddots & \\vdots & \\vdots \\\\\n 0 & 0 & 0 & \\ldots & 0 & a_l \\\\\n 0 & 0 & 0 & \\ldots & a_l & 0\n\\end{bmatrix} \\label{eq:A_matrix}\n\\end{equation}\n\nwith $[a_1, \\dots, a_l]$ in the off-diagonal given as $a_k=\\sqrt{k(m-k+1)}$. The parameter $m$ is an integer and has to be larger or equal $l$, i.e., $l\\leq m$.\n\nMatrix $M$ shares the same off-diagonal elements as $A$ but includes additional nonzero diagonal components,\n\\begin{equation}\n M := A + D,\n\\end{equation}\nwhere $D$ is a diagonal matrix. The entries of $D$ are parameterized by a variable $0 < s \\leq \\tfrac{1}{2}$ and are given …",
+  "lean": "theorem main : ∀ (m l : ℕ) (s : ℝ), l ≤ m → 0 < s → s ≤ 1 / 2 →\n    ∀ (eigenvalues : Fin (l + 1) → ℝ)\n      (vectors : Module.Basis (Fin (l + 1)) ℝ (Fin (l + 1) → ℝ)),\n    StrictMono eigenvalues →\n    (∀ i, shifted m l s *ᵥ vectors i = eigenvalues i • vectors i) →\n    ∃ c : ℝ, c ≠ 0 ∧\n      correction m l s *ᵥ ((aeval (base m l) (filterPolynomial m l s eigenvalues)) *ᵥ\n        Pi.single 0 1) = c • vectors (Fin.last l)",
+  "solution": {
+    "problem_id": "mo-503528",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124339",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T02:01:16.968473+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:25:15Z"
+}

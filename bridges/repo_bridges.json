@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-03T17:15:50Z",
-  "cycle": 20,
-  "count": 252,
+  "updated_utc": "2026-12-03T17:25:17Z",
+  "cycle": 21,
+  "count": 262,
   "items": [
     {
       "problem_id": "oeis-a135255",
@@ -7302,6 +7302,104 @@
       "priority_score": 99
     },
     {
+      "problem_id": "mo-211255",
+      "title": "Genus of $k(T)$ is $0$ without using Riemann-Roch",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:33:13.82129+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114350",
+      "fields": [
+        "Algebraic Geometry",
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_211255",
+      "proofFile": "proofs/mo-211255.lean",
+      "lean_preview": "theorem main :\n    ∀ (k : Type) [Field k] (S : Finset (Place k)), S.Nonempty →\n      Module.rank k\n        ((∀ v : S, CompletionAt v.1 ⧸ localIntegers v.1) ⧸\n          LinearMap.range (principalPartMap S)) = 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "riemann"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "respaldo-riemann-prime-resolvent",
+        "respaldo-riemann-resolvent-programme",
+        "riemann-prime-resolvent",
+        "stochastic-martingale-markov-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "oeis-a358267",
+      "title": "A358267: a(1) = 1, a(2) = 2. Thereafter:(i). If no prime divisor of a(n-1) divides a(n-2), a(n) is the least novel multiple of the squarefr",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:21:46.338117+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105871",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a358267",
+      "proofFile": "proofs/oeis-a358267.lean",
+      "lean_preview": "theorem main : ∀ m : ℕ, 1 ≤ m → ∃! n : ℕ, 1 ≤ n ∧ a n = m",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 112
+    },
+    {
+      "problem_id": "opg-decomposing-an-eulerian-graph-into-cycles-with-no-two-consecutives-edges-on-a-pr",
+      "title": "Decomposing an eulerian graph into cycles with no two consecutives edges on a prescribed eulerian tour.",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:21:20.247981+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171353#proofs/opg-decomposing-an-eulerian-graph-into-cycles-with-no-two-consecutives-edges-on-a-pr.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 72,
+      "module": "OMAStatements.S_opg_decomposing_an_eulerian_graph_into_cycles_with_no_two_consecutives_edges_on_a_pr",
+      "proofFile": "proofs/opg-decomposing-an-eulerian-graph-into-cycles-with-no-two-consecutives-edges-on-a-pr.lean",
+      "lean_preview": "theorem main :\n    ∀ (V E : Type) [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] (ends : E → Sym2 V),\n      (∀ e, ¬ (ends e).IsDiag) →\n      (∀ v, 4 ≤ (Finset.univ.filter fun e => v ∈ ends e).card) →\n      ∀ (m : ℕ) (τ : Fin m ≃ E) (w : Fin m → V),\n        (∀ i, ends (τ i) = s(w i, w (finRo",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "euler",
+        "graph"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "graph-slepian-area-laws",
+        "psd-graph-positivity-clifford-chasm",
+        "extremal-spectral-graph-envelopes",
+        "quantum-graph-braess",
+        "split-graph-2pebbling"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 107
+    },
+    {
       "problem_id": "mo-218521",
       "title": "Nilpotent Groups of Generalized Prime Exponent",
       "outcome": "pending",
@@ -7336,6 +7434,35 @@
       "priority_score": 114
     },
     {
+      "problem_id": "oeis-a263107",
+      "title": "A263107: Number of ordered pairs (k, m) with k > 0 and m > 0 such that n = pi(k^2/2) + pi(3*m^2/2), where pi(x) denotes the number of prime",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T02:18:00.735219+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125363",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a263107",
+      "proofFile": "proofs/oeis-a263107.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 0 < n → 0 < a n",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "paper144-pythagorean-hl-pairs",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
       "problem_id": "mo-173446",
       "title": "Subspaces of $l_{1}$ are not Lipschitz complemented in $l_{1}$",
       "outcome": "open",
@@ -7362,6 +7489,210 @@
       ],
       "top_repo_score": 6,
       "priority_score": 111
+    },
+    {
+      "problem_id": "oeis-a349753",
+      "title": "A349753: Odd numbers k for which A003961(k)-2k divides A003961(k)-sigma(k), where A003961 shifts the prime factorization one step towards l",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T02:07:28.12378+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172076#proofs/oeis-a349753.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a349753",
+      "proofFile": "proofs/oeis-a349753.lean",
+      "lean_preview": "theorem main :\n    (∀ k : ℕ, IsTerm k → Nat.Coprime k (shift k)) ∧\n      (∀ k : ℕ, IsTerm k → IsA349169 k → k = 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "cogentic-l13-factorization-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "oeis-a348514",
+      "title": "A348514: Numbers k for which A003961(k) = 2k+1, where A003961 shifts the prime factorization of n one step towards larger primes.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T02:07:27.297796+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172076#proofs/oeis-a348514.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_oeis_a348514",
+      "proofFile": "proofs/oeis-a348514.lean",
+      "lean_preview": "theorem main : ∀ k : ℕ, primeShift k = 2 * k + 1 → 4 < k → Squarefree k",
+      "open_steps_remaining": [
+        "oeis-a348514.R1.H1",
+        "oeis-a348514.R1.H2"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "cogentic-l13-factorization-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "oeis-a348511",
+      "title": "A348511: Numbers k for which 2k+1 can be obtained with successive prime shifts towards larger primes (by iterating A003961, starting from k",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T02:07:26.472066+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172076#proofs/oeis-a348511.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a348511",
+      "proofFile": "proofs/oeis-a348511.lean",
+      "lean_preview": "theorem main : ∀ k : ℕ, 0 < k → k ≠ 4 →\n    (∃ r : ℕ, (primeShift^[r]) k = 2 * k + 1) → Squarefree k",
+      "open_steps_remaining": [
+        "oeis-a348511.R1.H3.R1.H1",
+        "oeis-a348511.R1.H3.R1.H2",
+        "oeis-a348511.R1.H1.R1.H1",
+        "oeis-a348511.R1.H1.R1.H2",
+        "oeis-a348511.R1.H1.R1.H3",
+        "oeis-a348511.R1.H1",
+        "oeis-a348511.R1.H2",
+        "oeis-a348511.R1.H3"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "artin",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "mo-349264",
+      "title": "What is the max number of the shortest path in a complete graph？",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:01:18.896011+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124372",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_349264",
+      "proofFile": "proofs/mo-349264.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, PositiveWeights (lineWeights n) ∧\n    ∀ w : EdgeWeights n, PositiveWeights w →\n      Cardinal.mk (ShortestPaths n w) ≤ Cardinal.mk (ShortestPaths n (lineWeights n))",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "ring"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "hypercube-vertex-turan-q5",
+        "psd-graph-positivity-clifford-chasm",
+        "graph-slepian-area-laws",
+        "hypercube-edge-c6-q4",
+        "paper144-pythagorean-hl-pairs"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "mo-503528",
+      "title": "Polynomial filter on symmetric tridiagonal matrices",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:01:16.968473+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124339",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_503528",
+      "proofFile": "proofs/mo-503528.lean",
+      "lean_preview": "theorem main : ∀ (m l : ℕ) (s : ℝ), l ≤ m → 0 < s → s ≤ 1 / 2 →\n    ∀ (eigenvalues : Fin (l + 1) → ℝ)\n      (vectors : Module.Basis (Fin (l + 1)) ℝ (Fin (l + 1) → ℝ)),\n    StrictMono eigenvalues →\n    (∀ i, shifted m l s *ᵥ vectors i = eigenvalues i • vectors i) →\n    ∃ c : ℝ, c ≠ 0 ∧\n      correcti",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "eigenvector",
+        "matrix",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "oeis-a213340",
+      "title": "A213340: Numbers which are the values of the quadratic polynomial 5+8t+12k+16kt on nonnegative integers.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:55:47.210784+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124248",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a213340",
+      "proofFile": "proofs/oeis-a213340.lean",
+      "lean_preview": "theorem main : ∀ k t : ℕ,\n    0 < esValue k t ∧\n    0 < middleFactor k t ∧\n    (4 / (esValue k t : ℚ)) =\n      1 / (2 * (2 * k + 1 : ℚ) * (middleFactor k t : ℚ)) +\n      1 / (middleFactor k t : ℚ) +\n      1 / (2 * (esValue k t : ℚ) * (2 * k + 1 : ℚ) * (middleFactor k t : ℚ))",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "erdős",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-decomposition-reconfig-certificates",
+        "polynomial-heat-collapse",
+        "positive-curvature-clique-exclusion-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 112
     },
     {
       "problem_id": "mo-266031",
