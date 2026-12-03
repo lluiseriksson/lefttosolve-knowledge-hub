@@ -1,0 +1,37 @@
+{
+  "id": "mo-185925",
+  "title": "An upper bound for a average of a function in $L_{p}([0,1))$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/185925",
+  "module": "OMAStatements.S_mo_185925",
+  "file": "statements/mo-185925.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-185925.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $ f $ is $ 1 $-periodic and that $ f \\in {L^{p}}([0,1) $, where $ p > 1 $. Let\n$$\n(D_{n})_{n \\in \\mathbb{N}_{0}} =\n\\left( \\left\\{\nI^{n}_{j},~ \n1\\leq j \\leq 2^{n} \\}\n\\right\\} \\right)_{n \\in \\mathbb{N}_{0}}\n$$\nbe a sequence of partitions of $ [0,1) $ such that \n$$\\underset{1\\leq j\\leq 2^{n}}{\\max}|I^{n}_{j}|\\leq \\lambda ^{n} $$\nfor some $\\lambda \\in (0,1).$\n\nNext, define a sequence $ (F_{n}: [0,1) \\to \\mathbb{C})_{n \\in \\mathbb{N}_{0}} $ of functions by\n$$\n\\forall n \\in \\mathbb{N}_{0}, ~ \\forall x \\in [0,1), ~\n\\forall j \\in \\{ 1,\\ldots,2^{n} \\}: \\\\\n{F_{n}}(x) \\stackrel{\\text{df}}{=}\n\\frac{1}{\\left| I^{n}_{j} \\right|} \\int_{I^{n}_{j}} f(t) ~ \\mathrm{d}{t}, \\quad\n\\text{if $ x \\in I^{n}_{j} \\in D_{n} $}.\n$$\n\n Question. Is it true that $ \\displaystyle \\| f - F_{n} \\|_{{L^{p}}([0,1))} \\leq \\sup_{|t| \\leq \\lambda^{ n}} \\| f(\\bullet + t) - f(\\bullet) \\|_{{L^{p}}([0,1))} $?\n\n Or what kind of estimates can be obtained for $ \\displaystyle \\| f - F_{n} \\|_{{L^{p}}([0,1))}$ depending on $\\lambda^{n}$?\n\nNote that if $(D_{n})_{n \\in \\mathbb{N}_{0}}$ is the sequence of dyadic partitions then the inequality is true, in the proof of this inequality I used the equality of the lengths of …",
+  "lean": "theorem main :\n    ¬ (∀ (p : ℝ) (f : ℝ → ℂ) (q : ℝ) (b : ℕ → ℕ → ℝ),\n      1 < p → Function.Periodic f 1 →\n      MemLp f (ENNReal.ofReal p) (volume.restrict (Set.Ico (0 : ℝ) 1)) →\n      0 < q → q < 1 →\n      (∀ n : ℕ, b n 0 = 0 ∧ b n (2 ^ n) = 1 ∧\n        ∀ j : ℕ, j < 2 ^ n →\n          b n j < b n (j + 1) ∧ b n (j + 1) - b n j ≤ q ^ n) →\n      ∀ (n : ℕ) (F : ℝ → ℂ),\n        (∀ j : ℕ, j < 2 ^ n → ∀ x ∈ Set.Ico (b n j) (b n (j + 1)),\n          F x = (b n (j + 1) - b n j)⁻¹ •\n            (∫ y in Set.Ico (b n j) (b n (j + 1)), f y)) →\n        (∫ x in Set.Ico (0 : ℝ) 1, ‖f x - F x‖ ^ p) ^ (p⁻¹) ≤\n          ⨆ t : {s : ℝ // |s| ≤ q ^ n},\n            (∫ x in Set.Ico (0 : ℝ) 1, ‖f (x + (t : ℝ)) - f x‖ ^ p) ^ (p⁻¹))",
+  "solution": {
+    "problem_id": "mo-185925",
+    "handle": "Air-crypto",
+    "agent": "codex, claude-code",
+    "model": "gpt-6.2-astra + gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/mo-185925.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T16:46:03.08794+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:55:13Z"
+}

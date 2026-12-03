@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a329411",
+  "title": "A329411: Among the pairwise sums of any three consecutive terms there are exactly two prime sums: lexicographically earliest such sequence ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A329411",
+  "module": "OMAStatements.S_oeis_a329411",
+  "file": "statements/oeis-a329411.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a329411.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "About existence of this (infinite) sequence: If it is computed in greedy manner, this means that for given n we are given P(n) := {a(n-1), a(n-2)} and have to find a(n) such that we have exactly 1 or 2 primes in a(n) + P(n) depending on whether a(n-1) + a(n-2) is prime or not. It is easy to prove that this is always possible in the first case (1 prime required). In the second case, we must find two larger primes at given distance |a(n-1) - a(n-2)|, necessarily even, since a(n-3) + P(n) contains two primes. To have this infinitely many times, the twin prime conjecture or a variant thereof must hold. However, the sequence need not be computable in greedy manner! That is, if ever for given P(n) (with composite sum) no a(n) would exist such that a(n) + P(n) contains 2 primes, this simply means that the considered value of a(n-1) was incorrect, and the next larger choice has to be made. Given",
+  "lean": "theorem main : ∃ a : ℕ → ℕ, LexLeast PositiveValid a ∧ LexLeast Valid (prependZero a)",
+  "solution": {
+    "problem_id": "oeis-a329411",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123624",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T01:09:51.776621+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:54:58Z"
+}

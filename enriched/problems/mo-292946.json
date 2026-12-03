@@ -1,0 +1,36 @@
+{
+  "id": "mo-292946",
+  "title": "Quadratic matrix equation for $X\\in \\mathbb{C}^{ n\\times p}$ with Hermitian parameters",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/292946",
+  "module": "OMAStatements.S_mo_292946",
+  "file": "statements/mo-292946.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292946.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A\\in \\mathbb{C}^{ n\\times n}$ and $B \\in \\mathbb{C}^{p \\times p}$ be Hermitian matrices with $p < n$. \n\nFind matrix $X$ such that $X^*AX=B.$\n\nSolution in the case of positive definite $A$ and $B$ was given here.",
+  "lean": "theorem main : ∀ (n p : ℕ), p < n → ∀ (A : Matrix (Fin n) (Fin n) ℂ)\n    (B : Matrix (Fin p) (Fin p) ℂ) (hA : A.IsHermitian) (hB : B.IsHermitian),\n    (∃ X : Matrix (Fin n) (Fin p) ℂ, X.conjTranspose * A * X = B) ↔\n      (Finset.univ.filter fun j => 0 < hB.eigenvalues j).card ≤\n          (Finset.univ.filter fun i => 0 < hA.eigenvalues i).card ∧\n        (Finset.univ.filter fun j => hB.eigenvalues j < 0).card ≤\n          (Finset.univ.filter fun i => hA.eigenvalues i < 0).card",
+  "solution": {
+    "problem_id": "mo-292946",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126749",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T04:12:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:55:05Z"
+}

@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-03T16:44:58Z` (Cycle #17). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-03T16:55:16Z` (Cycle #18). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (112 enriched items)
+## Domain: `algebra_complexity_coding_info` (116 enriched items)
 
 - **`mo-177165`** (`pending` / `proof`, 2026-12-03) — Is a continuous map between smoothable manifolds of the same dimension always smoothable?
   - Repos: `npt-bound-entanglement-sharp-dimension-family`, `differential-spectral-isoperimetric-geometry` | Detail: `enriched/problems/mo-177165.json`
@@ -66,7 +66,7 @@ Updated `2026-12-03T16:44:58Z` (Cycle #17). Each entry includes the Lean 4 theor
   - Repos: `extension-complexity-nonadditivity-certificates`, `finite-free-heatflow-geometry`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/mo-77930.json`
   - Lean: `theorem main :     ∀ (K : Type) [Field K] [NumberField K] (p : Ideal (𝓞 K)), p.IsPrime → p ≠ ⊥ →       ∃ (L : Type) (_ : Field L) (_ : NumberField L) (_ : Algebra K L),         Mod`
 
-## Domain: `analytic_number_theory_arithmetic` (80 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (83 enriched items)
 
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R1.H1.R41.H3`** (`step` / `proof`, 2026-12-03) — Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R1.H1
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R3.H1.R1.H1.R41.H3.json`
@@ -129,7 +129,7 @@ Updated `2026-12-03T16:44:58Z` (Cycle #17). Each entry includes the Lean 4 theor
   - Repos: `extension-complexity-nonadditivity-certificates`, `finite-free-heatflow-geometry`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/mo-77930.json`
   - Lean: `theorem main :     ∀ (K : Type) [Field K] [NumberField K] (p : Ideal (𝓞 K)), p.IsPrime → p ≠ ⊥ →       ∃ (L : Type) (_ : Field L) (_ : NumberField L) (_ : Algebra K L),         Mod`
 
-## Domain: `erdos_combinatorics_graphs` (56 enriched items)
+## Domain: `erdos_combinatorics_graphs` (61 enriched items)
 
 - **`Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4.R2.H3`** (`step` / `proof`, 2026-12-03) — Step H3 of Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4.R2.H3.json`
@@ -188,8 +188,20 @@ Updated `2026-12-03T16:44:58Z` (Cycle #17). Each entry includes the Lean 4 theor
   - Lean: `theorem main :     ∃ C : ℕ, 0 < C ∧ ∀ (m n : ℕ) (word : Fin m → Fin n), ¬ HasAlternation word →       ∃ color : Fin n → Fin C, ∀ i j : Fin m,         i.val + 1 = j.val → word i ≠ w`
   - **Open reduction steps remaining (2):** `mo-504646.R1.H1, mo-504646.R1.H2`
 
-## Domain: `general` (15 enriched items)
+## Domain: `general` (19 enriched items)
 
+- **`oeis-a135255`** (`pending` / `disproof`, 2026-12-03) — A135255: Partial sums of A102659 read as decimal integers.
+  - Repos: `submodular-base-polytope-geometry`, `sunflower-base-certificates` | Detail: `enriched/problems/oeis-a135255.json`
+  - Lean: `theorem main :     (∃ lastWord, 1 < lastWord ∧ isLyndonNumber lastWord ∧       usesOnlyOneAndTwo (partialSum lastWord)) ∧     (∃ lastWord, 1 < lastWord ∧ isLyndonNumber lastWord ∧ `
+- **`oeis-a088508`** (`open` / `reduction_root`, 2026-12-03) — A088508: Smallest m such that n divides floor(Pi*10^m), Pi=3.14...
+  - Repos: none | Detail: `enriched/problems/oeis-a088508.json`
+  - Lean: `theorem main : ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, n ∣ ⌊Real.pi * 10 ^ m⌋₊`
+  - **Open reduction steps remaining (1):** `oeis-a088508.R1.H2`
+- **`oeis-a088508.R1.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of A088508: Smallest m such that n divides floor(Pi*10^m), Pi=3.14...
+  - Repos: none | Detail: `enriched/problems/oeis-a088508.R1.H1.json`
+- **`oeis-a030797`** (`pending` / `proof`, 2026-12-03) — A030797: Decimal expansion of the constant x such that x^x = e. Inverse of W(1), where W is Lambert's function.
+  - Repos: `aqft-split-inclusion-series`, `point-span-tangent-absorption`, `respaldo-aqft-split-inclusion-series`, `respaldo-point-span-tangent-absorption` | Detail: `enriched/problems/oeis-a030797.json`
+  - Lean: `theorem main : ∀ x : ℝ, 0 < x → x ≠ 1 / Real.exp 1 →   ∃ L : ℝ, 1 < L ∧ L * Real.log L = 1 ∧ Tendsto (sequence x) atTop (𝓝 L)`
 - **`mo-265321`** (`pending` / `disproof`, 2026-12-03) — Approximating an open bounded set by compact set
   - Repos: `local-certification-phase-boundary`, `mito-polariton-resource-boundary-certificates`, `respaldo-additive-gkls-leaky-boundary` | Detail: `enriched/problems/mo-265321.json`
   - Lean: `theorem main :     ∀ (n : ℕ) (U K : Set (EuclideanSpace ℝ (Fin n))),       IsOpen U → Bornology.IsBounded U → IsCompact K → K ⊆ U →       ∃ (L : Set (EuclideanSpace ℝ (Fin n))) (hL`
@@ -238,8 +250,11 @@ Updated `2026-12-03T16:44:58Z` (Cycle #17). Each entry includes the Lean 4 theor
   - Lean: `theorem main : ∀ n : ℕ, a (n + 1) - a n =     (Module.finrank ℂ (CuspForm (Gamma0 96) (2 * ((n : ℤ) + 2))) : ℤ)`
   - **Open reduction steps remaining (4):** `oeis-a003185.R2.H2.R1.H1, oeis-a003185.R2.H2.R1.H2, oeis-a003185.R2.H1, oeis-a003185.R1.H1`
 
-## Domain: `spectral_matrix_operator_pde` (77 enriched items)
+## Domain: `spectral_matrix_operator_pde` (80 enriched items)
 
+- **`mo-185925`** (`pending` / `proof`, 2026-12-03) — An upper bound for a average of a function in $L_{p}([0,1))$
+  - Repos: `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `functional-operator-fredholm-geometry`, `harmonic-uncertainty-legendre-toeplitz` | Detail: `enriched/problems/mo-185925.json`
+  - Lean: `theorem main :     ¬ (∀ (p : ℝ) (f : ℝ → ℂ) (q : ℝ) (b : ℕ → ℕ → ℝ),       1 < p → Function.Periodic f 1 →       MemLp f (ENNReal.ofReal p) (volume.restrict (Set.Ico (0 : ℝ) 1)) → `
 - **`mo-177165`** (`pending` / `proof`, 2026-12-03) — Is a continuous map between smoothable manifolds of the same dimension always smoothable?
   - Repos: `npt-bound-entanglement-sharp-dimension-family`, `differential-spectral-isoperimetric-geometry` | Detail: `enriched/problems/mo-177165.json`
   - Lean: `theorem main :     ¬ (∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]         (M N : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M`
@@ -297,9 +312,6 @@ Updated `2026-12-03T16:44:58Z` (Cycle #17). Each entry includes the Lean 4 theor
 - **`mo-158415`** (`pending` / `proof`, 2026-12-03) — On Eigenvalues of the symmetric linear transformation related to a lie algebra's representation?
   - Repos: `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `lie-algebra-trainability-certificates`, `det-matrix-product-verification-certificates`, `cartan-symmetric-space-synchronization` | Detail: `enriched/problems/mo-158415.json`
   - Lean: `theorem main :     ∀ {L W ι : Type} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]     [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] [Fintype ι],    `
-- **`mo-339849`** (`pending` / `proof`, 2026-12-02) — Run-away Volterra operator
-  - Repos: `ternary-cap-set-growth-certificates`, `quantum-hedetniemi-operator-calculus`, `dynamical-contraction-symplectic-geometry`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-339849.json`
-  - Lean: `theorem main :     letI : MeasurableSpace C(UnitInterval, ℝ) := borel C(UnitInterval, ℝ)     ∀ (μ : Measure C(UnitInterval, ℝ)), IsFiniteMeasure μ → μ {0} = 0 →       ∃ k : C(UnitI`
 
 ## Domain: `yang_mills_lattice_qft` (10 enriched items)
 

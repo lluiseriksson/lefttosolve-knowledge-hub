@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2202.10607",
+  "title": "Stability of heteroclinic cycles in rings of coupled oscillators",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2202.10607",
+  "module": "OMAStatements.S_arxiv_2202_10607",
+  "file": "statements/arxiv-2202.10607.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2202.10607.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that much of this behaviour persists in less structured networks and as such, non-ergodic behaviour is somehow typical.\n\nNetworks of interacting nodes connected by edges arise in almost every branch of scientific enquiry. The connectivity structure of the network can force the existence of invariant subspaces, which would not arise in generic dynamical systems. These invariant subspaces can result in the appearance of robust heteroclinic cycles, which would otherwise be structurally unstable. Typically, the dynamics near a stable heteroclinic cycle is non-ergodic: mean residence times near the fixed points in the cycle are undefined, and there is a persistent slowing down. In this paper, we examine ring networks with nearest-neighbour or nearest-m-neighbour coupling, and show that there exist classes of heteroclinic cycles in the phase space of the dynamics. We show that there is always at least one heteroclinic cycle which can be asymptotically stable, and thus the attracting dynamics of the network are expected to be non-ergodic. We conjecture that much of this behaviour persists in less structured networks and as such, non-ergodic behaviour is somehow typical.",
+  "lean": "theorem main : ∀ (J q : ℕ) (δ : ℝ), J < q → Odd J → Even q → 0 < δ →\n    ∃ r : ℝ, r < 0 ∧ P J q δ (r : ℂ) = 0 ∧\n      (∀ z : ℂ, P J q δ z = 0 → ‖z‖ ≤ -r) ∧\n      (∀ ρ : ℝ, 0 < ρ → P J q δ (ρ : ℂ) = 0 → ρ < -r)",
+  "solution": {
+    "problem_id": "arxiv-2202.10607",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126635",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-02T04:16:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:55:01Z"
+}

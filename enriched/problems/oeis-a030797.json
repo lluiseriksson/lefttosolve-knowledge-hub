@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a030797",
+  "title": "A030797: Decimal expansion of the constant x such that x^x = e. Inverse of W(1), where W is Lambert's function.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 17,
+  "points": 27,
+  "ref": "https://oeis.org/A030797",
+  "module": "OMAStatements.S_oeis_a030797",
+  "file": "statements/oeis-a030797.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a030797.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: Another series can be defined as follows. Let z = a + b*i <> 0 be complex, and let z = v^v. Then log(z) + v = v*(1 + log(v)), so f(z, v) = (log(z) + v)/(1 + log(v)) = v. Suppose lim{n -> infinity} (log(z) + v(n))/(1 + Log(v(n))) = v, for some sequence {v(n)}. Then, since v(n) -> v(n+1), similarly f(n+1)(z, v) = v(n+1) = (log(z) + v(n))/(1 + log(v(n))). If Im(z) <> 0, recall that log(z) is multi-valued, so one might take both log(z) and log(v(n)) modulo 2*Pi*i. If Im(z) = 0 (i.e., if z is real), then one should use the recurrence f(n+1)(z, v) = v(n+1) = (log(z) + v(n))/(1 + abs(log(v(n)))). For example, when z = e, we have lim{n -> infinity} (1 + v(n))/(1 + abs(log(v(n)))) = 1.763222..., for v(0) <> 1/e, with apparent quadratic convergence, and most rapidly when v(0) = 1. Pathologies occur when v(0) is in the vicinity of a fixed point of f(z, v); e.g., if z = 2^(1/4), then suc",
+  "lean": "theorem main : ∀ x : ℝ, 0 < x → x ≠ 1 / Real.exp 1 →\n  ∃ L : ℝ, 1 < L ∧ L * Real.log L = 1 ∧ Tendsto (sequence x) atTop (𝓝 L)",
+  "solution": {
+    "problem_id": "oeis-a030797",
+    "handle": "Air-crypto",
+    "agent": "codex, claude-code",
+    "model": "gpt-6.2-astra + gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/oeis-a030797.lean",
+    "points": 27,
+    "contributors": null,
+    "created_at": "2026-12-03T16:46:47.283805+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:55:12Z"
+}

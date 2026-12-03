@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T16:44:58Z` (Cycle #17).
+Updated `2026-12-03T16:55:16Z` (Cycle #18).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -10,6 +10,8 @@ Updated `2026-12-03T16:44:58Z` (Cycle #17).
   - Open step: `oeis-a374613.R1.H1`
 - **`oeis-a217564`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `oeis-a217564.R1.H1`
+- **`oeis-a088508`** (1 open steps remaining; repos: general)
+  - Open step: `oeis-a088508.R1.H2`
 - **`mo-504646`** (2 open steps remaining; repos: spectral-graph-extremal-geometry, coding-discrete-information-geometry, convex-variational-ball-geometry, curve-isoperimetric-csf-geometry, hypercube-edge-c6-q4, magnetic-laplacian-frustration-geometry)
   - Open step: `mo-504646.R1.H1`
   - Open step: `mo-504646.R1.H2`
@@ -34,6 +36,9 @@ Updated `2026-12-03T16:44:58Z` (Cycle #17).
 - **`arxiv-2112.02854`** (2 open steps remaining; repos: abundant-factoring-sharp-exponents-and-endpoint, unary-tracker-t-count-lower-bounds, alphabet-lens, alphabet-lens-lab, alphabet-lens-lab-registry, bound-magic-exact-threshold-arf-dichotomy)
   - Open step: `arxiv-2112.02854.R1.H1`
   - Open step: `arxiv-2112.02854.R1.H2`
+- **`oeis-a287945`** (2 open steps remaining; repos: paper138-pinwheel-pspace-density-gate-lifting, respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
+  - Open step: `oeis-a287945.R1.H1`
+  - Open step: `oeis-a287945.R1.H2`
 - **`Green3.green_3`** (2 open steps remaining; repos: det-matrix-product-verification-certificates, unitary-multiplicative-finite-free-info, envy-free-cake5-certificates, envy-free-five-agent-certificates, finite-free-heatflow-geometry, finite-free-otto-villani)
   - Open step: `Green3.green_3.R2.H1.R1.H3.R1.H2`
   - Open step: `Green3.green_3.R2.H1.R1.H3`
@@ -120,20 +125,6 @@ Updated `2026-12-03T16:44:58Z` (Cycle #17).
   - Open step: `Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R3.H2.R1.H2.R1.H2.R1.H2`
   - Open step: `Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R2.H1.R2.H2.R2.H1`
   - Open step: `Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R2.H1.R2.H2.R2.H2`
-- **`Erdos396.erdos_396`** (36 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap, erdos-86-hypercube-c4)
-  - Open step: `Erdos396.erdos_396.R3.H2.R2.H2.R2.H3.R1.H2.R3.H3.R2.H2.R1.H2.R1.H1`
-  - Open step: `Erdos396.erdos_396.R3.H2.R2.H2.R2.H3.R1.H2.R3.H3.R2.H2.R1.H2.R1.H2`
-  - Open step: `Erdos396.erdos_396.R1.H2.R3.H2.R2.H2.R3.H3.R1.H2.R2.H2.R1.H1`
-  - Open step: `Erdos396.erdos_396.R1.H2.R3.H2.R2.H2.R3.H3.R1.H2.R2.H2.R1.H2`
-  - Open step: `Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R3.H2.R2.H2.R2.H2.R1.H1`
-  - Open step: `Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R3.H2.R2.H2.R2.H2.R1.H2`
-- **`Erdos1160.erdos_1160.variants.sum`** (37 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap, erdos-86-hypercube-c4)
-  - Open step: `Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R3.H1`
-  - Open step: `Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R3.H2`
-  - Open step: `Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H3.R3.H2.R1.H1.R1.H1.R1.H1`
-  - Open step: `Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H3.R3.H2.R1.H1.R1.H1.R1.H2`
-  - Open step: `Erdos1160.erdos_1160.variants.sum.R2.H3.R2.H2.R1.H2.R1.H3.R1.H2.R1.H1`
-  - Open step: `Erdos1160.erdos_1160.variants.sum.R2.H3.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
@@ -145,12 +136,13 @@ Updated `2026-12-03T16:44:58Z` (Cycle #17).
 - **`Erdos396.erdos_396`**: `5` steps solved in last 24h (`903` total solved steps)
 - **`RiemannHypothesis.lagarias_criterion`**: `5` steps solved in last 24h (`11` total solved steps)
 - **`Green14.W_3_13`**: `3` steps solved in last 24h (`47` total solved steps)
-- **`Erdos19.erdos_19`**: `3` steps solved in last 24h (`5` total solved steps)
 - **`Erdos89.erdos_89.variants.n_dvd_log_n`**: `3` steps solved in last 24h (`4` total solved steps)
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `2` steps solved in last 24h (`8` total solved steps)
+- **`Erdos19.erdos_19`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`oeis-a003185`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`Erdos940.erdos_940.variants.three_powerful`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`mo-191889`**: `2` steps solved in last 24h (`5` total solved steps)
+- **`oeis-a088508`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a271714`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a271644`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`opg-unfriendly-partitions`**: `1` steps solved in last 24h (`2` total solved steps)
@@ -166,4 +158,3 @@ Updated `2026-12-03T16:44:58Z` (Cycle #17).
 - **`Erdos699.erdos_szekeres_strengthening`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a065713`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`Erdos504.erdos_504.variants.sendov`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`oeis-a317688`**: `1` steps solved in last 24h (`1` total solved steps)

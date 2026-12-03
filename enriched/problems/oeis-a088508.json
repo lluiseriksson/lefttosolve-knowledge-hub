@@ -1,0 +1,43 @@
+{
+  "id": "oeis-a088508",
+  "title": "A088508: Smallest m such that n divides floor(Pi*10^m), Pi=3.14...",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 24,
+  "points": 24,
+  "ref": "https://oeis.org/A088508",
+  "module": "OMAStatements.S_oeis_a088508",
+  "file": "statements/oeis-a088508.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a088508.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) always exists.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, n ∣ ⌊Real.pi * 10 ^ m⌋₊",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a088508.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ n : ℕ, n ≤ 100 → 1 ≤ n → ∃ m : ℕ, n ∣ ⌊Real.pi * 10 ^ m⌋₊"
+    },
+    {
+      "id": "oeis-a088508.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ n : ℕ, 100 < n → 1 ≤ n → ∃ m : ℕ, n ∣ ⌊Real.pi * 10 ^ m⌋₊"
+    }
+  ],
+  "enriched_utc": "2026-12-03T16:55:16Z"
+}

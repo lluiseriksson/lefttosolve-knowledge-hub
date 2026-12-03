@@ -1,0 +1,36 @@
+{
+  "id": "mo-321498",
+  "title": "An two-norm estimate for symmetric $k$-tensors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/321498",
+  "module": "OMAStatements.S_mo_321498",
+  "file": "statements/mo-321498.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321498.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(V, \\langle, \\rangle)$ be an $n$ dimensional innerproduct space and let $S^k(V)$ denote the space of $k$-fold symmetric tensors. The inner product naturally extends to $S^k(V)$. Denote the associated norms by $\\Vert \\cdot \\Vert_2$.\n\nLet $S_1^k(V)=\\{v\\otimes\\cdots \\otimes v: v\\in V, \\}\\subset $ be the set of rank one symmetric $k$-tensors. One can show that $S^k(V)=\\mathrm{span}(S_1^k(V))$.\n\nFor $S\\in S^k(V)$, set\n$$\n\\Vert S \\Vert_*= \\inf\\{ \\Vert S_1\\Vert_2+\\ldots+\\Vert S_r \\Vert_2: S=\\sum_{i=1}^r S_i, S_i\\in S_1^k(V)\\}.\n$$\nClearly, $\\Vert \\cdot \\Vert_*$ is a norm on $S^k(V)$.\n\nIt's immediate that, when $k=1$, $\\Vert S\\Vert_2=\\Vert S\\Vert_*$. When $k=2$, you can use the spectral theorem to see that $\\Vert S\\Vert_*\\leq \\sqrt{rank(S)}\\Vert S\\Vert_2\\leq \\sqrt{n} \\Vert S\\Vert_2$.\n\nMy question is whether the bound $\\Vert S\\Vert_*\\leq C(n) \\Vert S\\Vert_2$ continues to hold for $k\\geq 3$. Or if there is at least a bound\n$$\n\\Vert S\\Vert_* \\leq C(n,k) \\Vert S\\Vert_2\n$$\nfor some reasonably explicit $C(n,k)\\geq 1$.",
+  "lean": "theorem main :\n    (∀ (n k : ℕ) (T : EuclideanSpace ℝ (Fin k → Fin n)),\n      (∀ (σ : Equiv.Perm (Fin k)) (I : Fin k → Fin n), T (I ∘ σ) = T I) →\n      ∃ s ∈ costs n k T, s ≤ (k : ℝ) ^ k / k.factorial * √((n : ℝ) ^ k) * ‖T‖) ∧\n    (∀ n : ℕ, 2 ≤ n → ¬ ∃ C : ℝ, ∀ k : ℕ, 3 ≤ k →\n      ∀ T : EuclideanSpace ℝ (Fin k → Fin n),\n        (∀ (σ : Equiv.Perm (Fin k)) (I : Fin k → Fin n), T (I ∘ σ) = T I) →\n        sInf (costs n k T) ≤ C * ‖T‖)",
+  "solution": {
+    "problem_id": "mo-321498",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126561",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T04:09:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:55:08Z"
+}

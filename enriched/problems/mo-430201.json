@@ -1,0 +1,36 @@
+{
+  "id": "mo-430201",
+  "title": "Optimal prefix-free code design with a complex objective function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/430201",
+  "module": "OMAStatements.S_mo_430201",
+  "file": "statements/mo-430201.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430201.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We have a long message $m$ to encode. The message is composed of a set of symbols $\\{s_i\\}$. Let $p_i$ denote the number of appearance of $s_i$ in $m$. We seek to find a prefix-free code for each $s_i$ so as to minimize $\\frac{N_0N_1}{N}$, where $N_0$ and $N_1$ denote the number of bits $0$ and $1$ in the coded message, respectively, $N=N_0+N_1$ denotes the length of the coded message. The prefix-free code system is a set of codes where any code is not a prefix of another. Our problem is to find such optimal coding system. Our problem resembles Huffman coding but with a more complex objective function.",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (p : Fin n → ℕ), (∀ i, 0 < p i) →\n    ∃ code : Fin n → List Bool, IsCode code ∧ (∀ i, (code i).length ≤ max 1 (n - 1)) ∧\n      ∀ other : Fin n → List Bool, IsCode other → cost p code ≤ cost p other",
+  "solution": {
+    "problem_id": "mo-430201",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126807",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T04:16:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:55:04Z"
+}

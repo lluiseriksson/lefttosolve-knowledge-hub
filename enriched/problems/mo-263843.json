@@ -1,0 +1,36 @@
+{
+  "id": "mo-263843",
+  "title": "Does a non-exchangeable empirical reverse-martingale exist?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/263843",
+  "module": "OMAStatements.S_mo_263843",
+  "file": "statements/mo-263843.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-263843.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a possible finite sequence $\\xi_1,\\xi_2,\\dots$ of random variables and consider the measure-valued empirical process\n$$\\eta_n=\\frac{\\sum_{i=1}^n\\delta_{\\xi_i}}{n},\\:\\:\\: n=1,2,\\dots$$\nAssume $\\eta_n$ is a reverse martingale, in the sense that $(\\int fd\\eta_n)$ is a reverse-martingale for every $f\\geq 0$. Does it automatically hold that $(\\eta_n)$ is exchangeable? I.e., does it hold that for any $f_1,\\dots,f_n$ and permutation $p$ of $\\{1,\\dots,n\\}$\n\n$$E\\left(\\int f_1\\eta_1\\cdots \\int f_n\\eta_n\\right )= E\\left(\\int f_1\\eta_{p(1)}\\cdots \\int f_n\\eta_{p(n)}\\right)?$$\n\nI've managed to prove that the last two terms commute, by an argument along \n\n\\begin{eqnarray*}\nE\\left(\\int f_1\\eta_1\\cdots \\int f_n\\eta_n\\right)&=&E\\left(E\\left(\\int f_1\\eta_1\\cdots \\int f_n\\eta_n|\\mathcal{F}_{n}\\right)\\right)\\\\\n&=&E\\left(\\int f_1\\eta_1\\cdots E\\left(\\int f_{n-1}\\eta_{n-1}\\int f_n\\eta_n|\\mathcal{F}_{n}\\right)\\right)\\\\\n&=&E\\left(\\int f_1\\eta_1\\cdots \\int f_{n-2}\\eta_{n-2}\\int f_{n-1}\\eta_{n}\\int f_n\\eta_n\\right),\n\\end{eqnarray*}\nwhere the reverse-martingale property was used. Here $\\mathcal{F}_n=\\sigma(\\eta_n,\\eta_{n+1},\\dots)$. However, this argument does not seem to extend to more indices. I'm …",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (α : Type) [MeasurableSpace α] (N : ℕ∞) (ξ : ℕ → Ω → α),\n      (∀ i, Measurable (ξ i)) → IsEmpiricalReverseMartingale μ N ξ →\n      ∀ n : ℕ, (n : ℕ∞) ≤ N →\n      ∀ f : Fin n → α → ℝ, (∀ k, Measurable (f k)) → (∀ k, ∃ C : ℝ, ∀ x, |f k x| ≤ C) →\n      ∀ p : Equiv.Perm (Fin n),\n        ∫ ω, (∏ k : Fin n, ∫ x, f k x ∂(empirical ξ ((k : ℕ) + 1) ω)) ∂μ\n          = ∫ ω, (∏ k : Fin n, ∫ x, f k x ∂(empirical ξ ((p k : ℕ) + 1) ω)) ∂μ",
+  "solution": {
+    "problem_id": "mo-263843",
+    "handle": "kenja-b",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127972",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T04:27:33.518229+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:54:59Z"
+}

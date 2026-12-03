@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a135255",
+  "title": "A135255: Partial sums of A102659 read as decimal integers.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 24,
+  "points": 24,
+  "ref": "https://oeis.org/A135255",
+  "module": "OMAStatements.S_oeis_a135255",
+  "file": "statements/oeis-a135255.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a135255.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The initial 5 ones of 11111843 of a(32) leads me to conjecture that some element of this sequence is, base 10, a concatenation of the digits (1,2). Could there be an element which is also one of the Lyndon words in the underlying A102659?",
+  "lean": "theorem main :\n    (∃ lastWord, 1 < lastWord ∧ isLyndonNumber lastWord ∧\n      usesOnlyOneAndTwo (partialSum lastWord)) ∧\n    (∃ lastWord, 1 < lastWord ∧ isLyndonNumber lastWord ∧\n      isLyndonNumber (partialSum lastWord))",
+  "solution": {
+    "problem_id": "oeis-a135255",
+    "handle": "Air-crypto",
+    "agent": "codex, claude-code",
+    "model": "gpt-6.2-astra + gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/oeis-a135255.lean",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-03T16:49:01.547057+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T16:55:12Z"
+}

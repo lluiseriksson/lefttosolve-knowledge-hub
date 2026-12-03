@@ -1,8 +1,133 @@
 {
-  "updated_utc": "2026-12-03T16:44:58Z",
-  "cycle": 17,
-  "count": 217,
+  "updated_utc": "2026-12-03T16:55:16Z",
+  "cycle": 18,
+  "count": 232,
   "items": [
+    {
+      "problem_id": "oeis-a135255",
+      "title": "A135255: Partial sums of A102659 read as decimal integers.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T16:49:01.547057+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/oeis-a135255.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a135255",
+      "proofFile": "proofs/oeis-a135255.lean",
+      "lean_preview": "theorem main :\n    (∃ lastWord, 1 < lastWord ∧ isLyndonNumber lastWord ∧\n      usesOnlyOneAndTwo (partialSum lastWord)) ∧\n    (∃ lastWord, 1 < lastWord ∧ isLyndonNumber lastWord ∧\n      isLyndonNumber (partialSum lastWord))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "submodular-base-polytope-geometry",
+        "sunflower-base-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 74
+    },
+    {
+      "problem_id": "oeis-a088508",
+      "title": "A088508: Smallest m such that n divides floor(Pi*10^m), Pi=3.14...",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-03T16:48:19.582896+00:00",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a088508",
+      "proofFile": "proofs/oeis-a088508.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, n ∣ ⌊Real.pi * 10 ^ m⌋₊",
+      "open_steps_remaining": [
+        "oeis-a088508.R1.H2"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 74
+    },
+    {
+      "problem_id": "oeis-a088508.R1.H1",
+      "title": "Step H1 of A088508: Smallest m such that n divides floor(Pi*10^m), Pi=3.14...",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-03T16:48:19.582896+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/oeis-a088508.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a088508_R1",
+      "proofFile": "proofs/oeis-a088508.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "oeis-a030797",
+      "title": "A030797: Decimal expansion of the constant x such that x^x = e. Inverse of W(1), where W is Lambert's function.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T16:46:47.283805+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/oeis-a030797.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a030797",
+      "proofFile": "proofs/oeis-a030797.lean",
+      "lean_preview": "theorem main : ∀ x : ℝ, 0 < x → x ≠ 1 / Real.exp 1 →\n  ∃ L : ℝ, 1 < L ∧ L * Real.log L = 1 ∧ Tendsto (sequence x) atTop (𝓝 L)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "aqft-split-inclusion-series",
+        "point-span-tangent-absorption",
+        "respaldo-aqft-split-inclusion-series",
+        "respaldo-point-span-tangent-absorption"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "mo-185925",
+      "title": "An upper bound for a average of a function in $L_{p}([0,1))$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T16:46:03.08794+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/mo-185925.lean",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_185925",
+      "proofFile": "proofs/mo-185925.lean",
+      "lean_preview": "theorem main :\n    ¬ (∀ (p : ℝ) (f : ℝ → ℂ) (q : ℝ) (b : ℕ → ℕ → ℝ),\n      1 < p → Function.Periodic f 1 →\n      MemLp f (ENNReal.ofReal p) (volume.restrict (Set.Ico (0 : ℝ) 1)) →\n      0 < q → q < 1 →\n      (∀ n : ℕ, b n 0 = 0 ∧ b n (2 ^ n) = 1 ∧\n        ∀ j : ℕ, j < 2 ^ n →\n          b n j < b n (",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "openai-tape-int-mult-certificates",
+        "paper150-higher-dim-partitions"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
     {
       "problem_id": "Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4.R2.H3",
       "title": "Step H3 of Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R3.H4",
@@ -5962,6 +6087,301 @@
       "priority_score": 135
     },
     {
+      "problem_id": "oeis-a287945",
+      "title": "A287945: a(n) = largest prime q such that q | 2^p - 2 and p - 1 | q - 1, where p = prime(n).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:27:33.937149+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127936",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a287945",
+      "proofFile": "proofs/oeis-a287945.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 6 < n → ∃ q : ℕ, q.Prime ∧ q ∣ 2 ^ pr n - 2 ∧ pr n - 1 ∣ q - 1 ∧\n    pr n < q",
+      "open_steps_remaining": [
+        "oeis-a287945.R1.H1",
+        "oeis-a287945.R1.H2"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "paper138-pinwheel-pspace-density-gate-lifting",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "mo-263843",
+      "title": "Does a non-exchangeable empirical reverse-martingale exist?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T04:27:33.518229+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127972",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_263843",
+      "proofFile": "proofs/mo-263843.lean",
+      "lean_preview": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (α : Type) [MeasurableSpace α] (N : ℕ∞) (ξ : ℕ → Ω → α),\n      (∀ i, Measurable (ξ i)) → IsEmpiricalReverseMartingale μ N ξ →\n      ∀ n : ℕ, (n : ℕ∞) ≤ N →\n      ∀ f : Fin n → α → ℝ, (∀ k, Measurable (",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "artin"
+      ],
+      "matched_repos": [
+        "stochastic-martingale-markov-geometry",
+        "quantum-cmlsi-reverse-kl",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "openai-tape-int-mult-certificates",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "arxiv-2401.02765",
+      "title": "An improved upper bound for the domination number of a graph",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:23:30.990819+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127881",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2401_02765",
+      "proofFile": "proofs/arxiv-2401.02765.lean",
+      "lean_preview": "theorem main :\n    (∀ (V : Type*) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      2 ≤ Fintype.card V →\n      (∃ D : Finset V, Dominates G D ∧ D.card ≤ (Fintype.card V).sqrt) →\n      ⌈Real.sqrt (Fintype.card V : ℝ)⌉ ≤ (G.maxDegree : ℤ) + 1) ∧\n    (∃ D : Finset (Fin 5), Dominates (SimpleGr",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "graph-slepian-area-laws",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "psd-graph-positivity-clifford-chasm",
+        "split-graph-2pebbling"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
+    },
+    {
+      "problem_id": "arxiv-2202.10607",
+      "title": "Stability of heteroclinic cycles in rings of coupled oscillators",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:16:09.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126635",
+      "fields": [
+        "Dynamical Systems"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2202_10607",
+      "proofFile": "proofs/arxiv-2202.10607.lean",
+      "lean_preview": "theorem main : ∀ (J q : ℕ) (δ : ℝ), J < q → Odd J → Even q → 0 < δ →\n    ∃ r : ℝ, r < 0 ∧ P J q δ (r : ℂ) = 0 ∧\n      (∀ z : ℂ, P J q δ z = 0 → ‖z‖ ≤ -r) ∧\n      (∀ ρ : ℝ, 0 < ρ → P J q δ (ρ : ℂ) = 0 → ρ < -r)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "phase-retrieval-stability-exponents",
+        "dynamical-contraction-symplectic-geometry",
+        "nine-fourths-phase-certificates",
+        "immanant-hurwitz-stability",
+        "local-certification-phase-boundary",
+        "reversible-branch-lab"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 112
+    },
+    {
+      "problem_id": "mo-430201",
+      "title": "Optimal prefix-free code design with a complex objective function",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:16:06.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126807",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_430201",
+      "proofFile": "proofs/mo-430201.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (p : Fin n → ℕ), (∀ i, 0 < p i) →\n    ∃ code : Fin n → List Bool, IsCode code ∧ (∀ i, (code i).length ≤ max 1 (n - 1)) ∧\n      ∀ other : Fin n → List Bool, IsCode other → cost p code ≤ cost p other",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "coding",
+        "design"
+      ],
+      "matched_repos": [
+        "coding-theory-delsarte-ml-geometry",
+        "coding-discrete-information-geometry",
+        "coding-krawtchouk-chi2-geometry",
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
+        "envy-free-five-agent-certificates",
+        "optimal-cnot-hardness-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-292946",
+      "title": "Quadratic matrix equation for $X\\in \\mathbb{C}^{ n\\times p}$ with Hermitian parameters",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:12:45.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126749",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_292946",
+      "proofFile": "proofs/mo-292946.lean",
+      "lean_preview": "theorem main : ∀ (n p : ℕ), p < n → ∀ (A : Matrix (Fin n) (Fin n) ℂ)\n    (B : Matrix (Fin p) (Fin p) ℂ) (hA : A.IsHermitian) (hB : B.IsHermitian),\n    (∃ X : Matrix (Fin n) (Fin p) ℂ, X.conjTranspose * A * X = B) ↔\n      (Finset.univ.filter fun j => 0 < hB.eigenvalues j).card ≤\n          (Finset.uni",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "positive-grassmannian-plucker-chasm",
+        "respaldo-lean-transfer-matrix",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "matrix-logdet-means-resolvent-perron"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "arxiv-2107.14713",
+      "title": "Crowns in linear $3$-graphs",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:12:41.88252+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127595",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2107_14713",
+      "proofFile": "proofs/arxiv-2107.14713.lean",
+      "lean_preview": "theorem main : Tendsto (fun n : ℕ => (ex n : ℝ) / n) atTop (𝓝 (3 / 2))",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph",
+        "turán"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "erdos-1033-triangle-degree-sum",
+        "hypercube-vertex-turan-q5",
+        "erdos-36-minimum-overlap",
+        "graph-slepian-area-laws"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 109
+    },
+    {
+      "problem_id": "mo-321498",
+      "title": "An two-norm estimate for symmetric $k$-tensors",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:09:06.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126561",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_321498",
+      "proofFile": "proofs/mo-321498.lean",
+      "lean_preview": "theorem main :\n    (∀ (n k : ℕ) (T : EuclideanSpace ℝ (Fin k → Fin n)),\n      (∀ (σ : Equiv.Perm (Fin k)) (I : Fin k → Fin n), T (I ∘ σ) = T I) →\n      ∃ s ∈ costs n k T, s ≤ (k : ℝ) ^ k / k.factorial * √((n : ℝ) ^ k) * ‖T‖) ∧\n    (∀ n : ℕ, 2 ≤ n → ¬ ∃ C : ℝ, ∀ k : ℕ, 3 ≤ k →\n      ∀ T : EuclideanSp",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "spectral",
+        "tensor"
+      ],
+      "matched_repos": [
+        "ising-hubbard-spectral-geometry",
+        "det-matrix-product-verification-certificates",
+        "differential-spectral-isoperimetric-geometry",
+        "extremal-spectral-graph-envelopes",
+        "finite-sample-spectral-certificates",
+        "paper151-sharp-low-degree-spectral-tests"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "oeis-a339987",
+      "title": "A339987: The number of labeled graphs on 2n vertices that share the same degree sequence as any unrooted binary tree on 2n vertices.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T03:57:39.88093+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127154",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a339987",
+      "proofFile": "proofs/oeis-a339987.lean",
+      "lean_preview": "theorem main : (∀ n : ℕ, 1 ≤ n → recurrence n) ∧\n    Tendsto (fun n : ℕ => (a n : ℝ)/estimate n) atTop (𝓝 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "physmath-knowledge-tree",
+        "lean-rooted-tree-polymer-expansion",
+        "paper151-sharp-low-degree-spectral-tests",
+        "respaldo-physmath-knowledge-tree",
+        "respaldo-rooted-tree-catalan-closure"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
       "problem_id": "mo-483713",
       "title": "Tensor product of two transcendental flat algebras is not a field?",
       "outcome": "pending",
@@ -6386,6 +6806,40 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "oeis-a329411",
+      "title": "A329411: Among the pairwise sums of any three consecutive terms there are exactly two prime sums: lexicographically earliest such sequence ",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:09:51.776621+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123624",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a329411",
+      "proofFile": "proofs/oeis-a329411.lean",
+      "lean_preview": "theorem main : ∃ a : ℕ → ℕ, LexLeast PositiveValid a ∧ LexLeast Valid (prependZero a)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "graph",
+        "prime"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "paper148-huffman-distance-barriers",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "matrix-logdet-means-resolvent-perron"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 112
     },
     {
       "problem_id": "mo-133777",
