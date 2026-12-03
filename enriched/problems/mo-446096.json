@@ -1,0 +1,37 @@
+{
+  "id": "mo-446096",
+  "title": "On the analogy between $p$-derivations and derivations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/446096",
+  "module": "OMAStatements.S_mo_446096",
+  "file": "statements/mo-446096.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446096.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Spec{Spec}$Let $p$ be a prime number, and $A$ a commutative ring. Recall that a $p$-derivation on $A$, or a $\\delta$-ring structure on $A$ is a set map $\\delta : A \\to A$ such that $\\phi(x) = x^p + p\\delta(x)$ is a ring homomorphism; if $p$ is a zero-divisor in $A$, it is additionally required that \"$\\delta$ satisfies all equations which this description would entail had $A$ been $p$-torsionfree\" (see the link for a precise definition). Thus $\\delta$ encodes a sort of \"rigid lift of Frobenius\" from $A/p$.\n\nThere is an analogy lurking in the term \"$p$-derivation\": the analogy says that $\\delta$ is something like a derivation. I would like to understand this analogy better.\n\nQuestion 1: In what ways is it useful to think of a $p$-derivation as being like a derivation?\n\nQuestion 2: Are there places where the analogy comes up short, and we should not really think that a $p$-derivation is like a derivation?\n\nNotes:\n\n• There are at least two books, both by Buium, which take this analogy and run with it. So I should probably start by reading the introductions to these books in detail.\n\n• There's also a theorem, again of Buium which says that in some weak \"up to …",
+  "lean": "theorem main : ∀ (p : ℕ), p.Prime →\n (∀ (A B : Type*) [CommRing A] [CommRing B] (q : A →+* B) (_ : (p : B) = 0)\n   (_ : Function.Injective (fun x : A => (p : A)*x))\n   (φ ψ : A →+* A) (d e : A → A)\n   (_ : ∀ x, φ x = x^p + p*d x) (_ : ∀ x, ψ x = x^p + p*e x),\n   let D := fun x => q (d x - e x)\n   (∀ x y, D (x+y) = D x + D y) ∧\n   (∀ x y, D (x*y) = q x ^ p * D y + q y ^ p * D x)) ∧\n (∀ δ : ℤ → ℤ, (∀ x, x = x^p + p*δ x) → ¬ ∀ x y, δ (x+y) = δ x + δ y)",
+  "solution": {
+    "problem_id": "mo-446096",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-446096.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:11:46.594975+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:25:14Z"
+}

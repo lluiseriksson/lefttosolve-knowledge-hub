@@ -1,0 +1,37 @@
+{
+  "id": "mo-453390",
+  "title": "The monoid of stably-free modules over integral group rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/453390",
+  "module": "OMAStatements.S_mo_453390",
+  "file": "statements/mo-453390.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453390.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix a torsion-free group G, let $M_G$ be the monoid of stably-free $\\mathbb{Z}G$-modules under operation $\\oplus$, the direct sum of modules.\n\nIn studying objects related to Wall’s D2 problem on CW-complexes I have encountered a situation in which a particular set of stably-free $\\mathbb{Z}G$-modules, those that are “geometrically realisable”, happens to also form a submonoid of $M_G$, let it be called $N_G$.\n\nFrom this result I would like to in some way understand the extent to which $M_G=N_G$ fails, noting that without the additional monoidal structure of $N_G$ I expect it is far harder to make this a well defined notion.\n\nAt first I naively hoped that the quotient of monoids $M_G/N_G$ could be a useful “measure” for the failure of this property and would contain some interesting information. However, soon after I noticed that my particular submonoid $N_G$ contains the free module $\\mathbb{Z}G$, and hence the above quotient is trivial as $M_G$ consists of only stably-free modules.\n\nAre there any methods I could employ to “measure” the extent to which $M_G=N_G$ fails, hopefully in the form of some algebraic object constructed from these two monoids as a sophisticated alternative …",
+  "lean": "theorem main : ∀ {M : Type u} [AddCommMonoid M] (N : AddSubmonoid M) (f : N),\n    (∀ x : M, ∃ k l : ℕ, x + k • (f : M) = l • (f : M)) →\n    ∃ act : N → Point N → Point N,\n      (∀ n x, act n (project x) = project ((n : M) + x)) ∧\n      (∀ q, act 0 q = q) ∧\n      (∀ n m q, act (n + m) q = act n (act m q)) ∧\n      (∀ n, act n (project (0 : M)) = project (0 : M)) ∧\n      (∀ x : M, project x = (project 0 : Point N) ↔ x ∈ N) ∧\n      (∀ x y : M, x ∉ N → (project x = (project y : Point N) ↔ x = y)) ∧\n      (∀ q, ∃ k : ℕ, act (k • f) q = project (0 : M)) ∧\n      (Subsingleton (Point N) ↔ N = ⊤) ∧\n      (∀ (A : Type u) (g : M → A), (∀ x ∈ N, g x = g 0) →\n        ∃! h : Point N → A, ∀ x, h (project x) = g x)",
+  "solution": {
+    "problem_id": "mo-453390",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-453390.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:13:45.787791+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:24:46Z"
+}

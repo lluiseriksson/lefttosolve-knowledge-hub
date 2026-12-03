@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2210.12251",
+  "title": "Markov Capacity for Factor Codes with an Unambiguous Symbol",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2210.12251",
+  "module": "OMAStatements.S_arxiv_2210_12251",
+  "file": "statements/arxiv-2210.12251.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2210.12251.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also conjecture that for such a code, this finite-to-one property is equivalent to the existence of a stationary Markov chain that achieves the capacity of the corresponding deterministic channel.\n\nIn this paper, we first give a necessary and sufficient condition for a factor code with an unambiguous symbol to admit a subshift of finite type restricted to which it is one-to-one and onto. We then give a necessary and sufficient condition for the standard factor code on a spoke graph to admit a subshift of finite type restricted to which it is finite-to-one and onto. We also conjecture that for such a code, this finite-to-one property is equivalent to the existence of a stationary Markov chain that achieves the capacity of the corresponding deterministic channel.",
+  "lean": "theorem main : ∀ (k : ℕ) (m d : Fin k → ℕ) (b : Fin k → ℚ),\n    (∀ i, 0 < m i ∧ 0 < d i ∧ 0 < b i) →\n    (∑ i, b i * half ^ (m i + 1) / (1 - half ^ d i)) = half →\n    (∀ n : ℕ, 0 < n →\n      (∑ i, if n % d i = m i % d i ∧ m i ≤ n then b i else 0) = 1) →\n    ∃ W : Finset (Fin k), ∀ n : ℕ,\n      (W.filter (fun i => n % d i = m i % d i)).card =\n        if ∃ i, n % d i = m i % d i then 1 else 0",
+  "solution": {
+    "problem_id": "arxiv-2210.12251",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172763#proofs/arxiv-2210.12251.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-02T19:34:57.3847+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:24:51Z"
+}

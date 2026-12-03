@@ -1,0 +1,36 @@
+{
+  "id": "mo-482014",
+  "title": "Full level structure Deligne-Rapoport v.s. Katz-Mazur",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/482014",
+  "module": "OMAStatements.S_mo_482014",
+  "file": "statements/mo-482014.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482014.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For modular curves over schemes there are two main references that I use, namely Deligne Rapoport [DR], and Katz-Mazur [KM]. However I recently noticed that there is a difference in conventions in these two articles.\n\nLet $E$ be an elliptic curve over a scheme $S$.\n\nIn [DR, page 68] a level $N$ structure is defined as an isomorphism $\\alpha: E[N] \\to (\\mathbb Z/N\\mathbb Z)^2$. Note that in [DR] the integer $N$ is assumed to be invertible on $S$.\n\nWhile in [KM, page 68], $N$ is not assumed to be invertible, and a level structure is defined as a homomorphism $\\phi: (\\mathbb Z/N\\mathbb Z)^2 \\to E[N]$ satisfying some extra conditions. These extra conditions are weaker then being an isomorphism, but are equivalent to being an isomorphism if $N$ is invertible on $S$.\n\nMain question: If $N$ is invertible on $S$ is there a mathematical reason why one might want to use the [DR] convention of having the map go from $E[N]$ to $(\\mathbb Z/N\\mathbb Z)^2$ instead of from $(\\mathbb Z/N\\mathbb Z)^2$ to $E[N]$ as in [KM]?\n\nNote that I do already have an answer the converse of the main question. As there is a reason to prefer the [KM] convention of having $(\\mathbb Z/N\\mathbb Z)^2$ as the source …",
+  "lean": "theorem main : ∀ {C : Type u} [Category.{v} C] (T A : C),\n    ∃ flip : (T ≅ A) ≃ (A ≅ T),\n      (∀ d, flip d = d.symm) ∧\n      (∀ (g h : A ≅ A) (d : T ≅ A), (d.trans h).trans g = d.trans (h.trans g)) ∧\n      (∀ (d e : T ≅ A), ∃! g : A ≅ A, d.trans g = e) ∧\n      (∀ (g : A ≅ A) (d : T ≅ A), flip (d.trans g) = g.symm.trans (flip d))",
+  "solution": {
+    "problem_id": "mo-482014",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-482014.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:16:57.296772+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:24:59Z"
+}

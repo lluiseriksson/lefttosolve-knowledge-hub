@@ -1,0 +1,37 @@
+{
+  "id": "mo-450820",
+  "title": "What do the Carnot groups act on?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/450820",
+  "module": "OMAStatements.S_mo_450820",
+  "file": "statements/mo-450820.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450820.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is in some sense a less ambitious version of the following MO question where the answer was inconclusive.\n\nA Carnot group of step $N$ can be identified within the tensor algebra, modulo tensors order $N$. The fact that this is a Lie group, and the fact that the Carnot groups are studied in sub-Riemannian geometry makes me curious if there should be a nice characterisation of what it \"does\" geometrically in the same way $SO(n)$ performs rotations of $n$ space.\n\nThe specific case of the Carnot group on 2 dimensional vector spaces gives the Heisenberg group. This has two representations, one being matrices acting on an extended plane $(x,y,1)^T$ and the other acting on $L^2(\\mathbb{R})$ functions relevant to quantum mechanics. Neither of these seem generalisable to other Carnot groups and seem to crucially depend on the fact that the \"step 2\" component is scalar.\n\nMy other hunch was inspired by the construction from Bourbaki's Algebra 1, (credit to this MSE this question I found) and to generalise the central extension structure of the Heisenberg group to exact sequence like:\n\n$$G^N/ \\, V \\subset G^N\\rightarrow G^N \\rightarrow V$$\n\nand then say that elements of $V$, …",
+  "lean": "theorem main :\n ∀ (A : Type) [Ring A] [Algebra ℝ A]\n (J : Submodule ℝ A) (hJ : ∀ a : A, ∀ x ∈ J, a * x ∈ J)\n (G : Subgroup Aˣ) (hG : ∀ g : G, (g.val : A) - 1 ∈ J),\n ∃ F : G → (J →ᵃ[ℝ] J),\n (∀ g x, (F g x : A) = (g.val : A) - 1 + (g.val : A) * (x : A)) ∧\n (∀ x, F 1 x = x) ∧\n (∀ g h x, F (g * h) x = F g (F h x)) ∧\n Function.Injective F ∧\n (∀ g, Function.Bijective (F g)) ∧\n (∀ g (k : ℕ) (x : J), (x : A) ∈ J ^ k →\n   ((F g).linear x : A) - (x : A) ∈ J ^ (k + 1))",
+  "solution": {
+    "problem_id": "mo-450820",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-450820.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:13:01.773184+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:25:04Z"
+}

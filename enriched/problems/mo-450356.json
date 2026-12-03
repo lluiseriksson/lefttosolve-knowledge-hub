@@ -1,0 +1,36 @@
+{
+  "id": "mo-450356",
+  "title": "Torsion in the spectral sequence for a stratified complex variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/450356",
+  "module": "OMAStatements.S_mo_450356",
+  "file": "statements/mo-450356.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450356.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a (possibly singular) complex projective algebraic variety, endowed with a stratification $\\{X_{\\Delta}\\}_{\\Delta\\in I}$ by smooth algebraic varieties.\n\nThen there is a spectral sequence\n$$E_1^{p,q}:=\\bigoplus_{dim(X_{\\Delta})=p}H_c^{p+q}(X_{\\Delta},\\mathbb Z)\\Rightarrow H^{p+q}_c(X, \\mathbb Z).$$\nAssume that $H_c^{i}(X_{\\Delta},\\mathbb Z)$ and $H^{i}_c(X, \\mathbb Z)$ have no torsion for every $i$.\n\nAre there assumptions guaranteeing either that\n\n1)$E^{p,q}_{2}$ has no torsion for every $p,q$ or\n\n2)The spectral sequence degenerates in $E_2$?\n\nFor 2), it is not hard no find (rather strong) Hodge-theoretic conditions guaranteeing the spectral sequence degenerates in $E_2$ with rational coefficients, but with integral coefficients, I couldn't find anything in the literature.\n\nThank you in advance!",
+  "lean": "theorem main :\n    ∀ (I : Type) (dim : I → ℕ) (Hc : I → ℤ → AddCommGrpCat.{0}) (S : Pages),\n    (∀ p q : ℤ, Nonempty (S.E 1 p q ≃+\n      DirectSum {i : I // (dim i : ℤ) = p} (fun i => Hc i.val (p + q)))) →\n    (∀ i k, Module.IsTorsionFree ℤ (Hc i k)) →\n    (∀ i k, k ≠ 2 * (dim i : ℤ) → Subsingleton (Hc i k)) →\n    (∀ p q, Module.IsTorsionFree ℤ (S.E 2 p q)) ∧\n    (∀ (r : ℕ), 2 ≤ r → ∀ p q, S.d r p q = 0)",
+  "solution": {
+    "problem_id": "mo-450356",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-450356.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:12:50.820544+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:24:48Z"
+}

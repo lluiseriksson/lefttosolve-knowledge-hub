@@ -1,0 +1,36 @@
+{
+  "id": "mo-482071",
+  "title": "Dual of blocking sets in finite geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/482071",
+  "module": "OMAStatements.S_mo_482071",
+  "file": "statements/mo-482071.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482071.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be an $n$-dimensional vector space over the finite field of cardinality $q$ and let $W_1,\\ldots,W_m$ be hyperplanes of $V$ such that\n$$V=\\bigcup_{i=1}^mW_i \\,\\,\\hbox{ and }\\,\\,0=\\bigcap_{i=1}^mW_i.$$\n\nI am interested in a lower bound for $m$ in terms of $n$ and $q$. For instance, when $n=2$, we have $m=q+1$.\n\nThe collection $\\{W_1,\\ldots,W_m\\}$ of hyperplanes with the conditions above seems to be the \"dual\" of a blocking set (for projective plane). A blocking set $S$ in a projective plane is a subset of points with the property that every line intersect non-trivially $S$, and $S$ does not contain a line. So, possibly my question has already an answer in the literature. But I was not able to find it, besides for planes.",
+  "lean": "theorem main : ∀ (F : Type u) (V : Type v) [Field F] [Fintype F] [AddCommGroup V] [Module F V]\n    [FiniteDimensional F V] (n q : ℕ), Module.finrank F V = n → Fintype.card F = q → 2 ≤ n →\n    IsLeast {m : ℕ | ∃ W : Fin m → Submodule F V,\n        (∀ i, Module.finrank F (W i) = n - 1) ∧\n        (⋃ i, (W i : Set V)) = Set.univ ∧\n        (⨅ i, W i) = ⊥}\n      (n + q - 1)",
+  "solution": {
+    "problem_id": "mo-482071",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131409",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T09:01:32.766139+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:24:56Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-470905",
+  "title": "How does one compute the group action of the automorphism group on integral cohomology?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/470905",
+  "module": "OMAStatements.S_mo_470905",
+  "file": "statements/mo-470905.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470905.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a curve $X$ (for concreteness, we can take $X$ to be a smooth, projective curve over a finite field $\\mathbb F_q$, and even more concretely consider the family of curves described by the equations $y^2 = f(x^n)$), and consider $H^1(X)$ using your favorite cohomology theory (etale, singular, de Rham, crystalline...) with integral coefficients ($\\mathbb Z_\\ell, \\mathbb Z...$). The group $G = \\mathrm{Aut}(X)$ acts on $H^1(X)$, and I am interested in it's structure as a $G$-rep.\n\nIf I were instead working with rational coefficients, I could use the Lefschetz fixed point theorem applied to $g \\in G$ to compute the trace of $g$ on $H^1(X) \\otimes \\mathbb Q$ in terms of the fixed points of $g$.This is one way to prove the Chevalley-Weil theorem. But character theory doesn't work for integral representations (or does it?)...\n\nI would be happy with any tools or ideas that work even in special cases. I would also be happy with a qualitative statement that, for instance, describes the integral $G$-action explicitly on a sublattice of bounded index.",
+  "lean": "theorem main : ∀ (r : ℕ) (s : L r ≃+ L r), (∀ x, s (s x) = x) →\n  Disjoint (plus s) (minus s) ∧ 0 < (plus s ⊔ minus s).index ∧ (plus s ⊔ minus s).index ≤ 2^r",
+  "solution": {
+    "problem_id": "mo-470905",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-470905.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:15:39.032518+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:25:01Z"
+}

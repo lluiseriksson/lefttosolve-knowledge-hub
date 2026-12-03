@@ -1,0 +1,36 @@
+{
+  "id": "mo-443065",
+  "title": "Do the transitive models of ZFC form a canonical Kripke model for the Gödel-Löb axioms?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/443065",
+  "module": "OMAStatements.S_mo_443065",
+  "file": "statements/mo-443065.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-443065.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{C}$ be the class of all transitive models of ZFC, i.e., sets $S$ such that $S$ is downward closed ($x \\in S \\to x \\subseteq S$) and $(S, \\in)$ is a model of ZFC (where $\\in$ is set membership). Define the Kripke relation $\\succ$ on $\\mathcal{C}$ by\n$$\nS_1 \\succ S_2 \\quad \\text{if} \\quad S_2 \\in S_1.\n$$\nAlso let $\\nu$ be an arbitrary mapping from propositional variables $p, q, \\ldots$ to formulas of set theory, and say that $p$ is true at $S$ if $(S, \\in) \\vDash \\nu(p)$.\n\nThen I claim $(\\mathcal{C}, \\succ, \\nu)$ is a Kripke model for Gödel-Löb provability logic (GL). This is trivially true because GL corresponds to the frame condition \"no infinite descending chains\", and $\\succ$ has no such chains $S_1 \\succ S_2 \\succ S_3 \\succ \\ldots$ because sets are well-founded. What's more interesting is that the provability modal $\\square$ seems to correspond to provability \"at $S$\" in some sense: $\\square A$ holds in the world $S$ iff $A$ holds in all models of ZFC that are elements of $S$. which by completeness of first-order-logic is another way of saying $A$ is provable according to $S$. For example, inconsistency $\\square \\bot$ holds exactly in models $S$ which contain no …",
+  "lean": "theorem main : ∀ (T : SetLang.Theory) (ν : ℕ → SetLang.Sentence),\n    (∀ a, Derivable a → ∀ s : World.{u} T, Holds ν a s) ∧\n    (∀ s : World.{u} T, Holds ν (box bot) s ↔\n      ¬ ∃ t : World.{u} T, t.val ∈ s.val) ∧\n    (Nonempty (World.{u} T) → ∃ s : World.{u} T, Holds ν (box bot) s ∧\n      ∃ (M : Type (u + 1)) (str : SetLang.Structure M),\n        Nonempty M ∧ @FirstOrder.Language.Theory.Model SetLang M str T)",
+  "solution": {
+    "problem_id": "mo-443065",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-443065.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:11:35.094105+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:25:09Z"
+}

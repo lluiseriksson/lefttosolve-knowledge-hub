@@ -1,0 +1,121 @@
+{
+  "id": "EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors",
+  "title": "Prime values and primitive divisors in elliptic divisibility sequences — silverman eds primitive prime divisors",
+  "source": "Wikipedia",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 43,
+  "fame": 85,
+  "points": 28,
+  "ref": "https://en.wikipedia.org/wiki/Elliptic_divisibility_sequence",
+  "module": "FormalConjectures.Wikipedia.EllipticDivisibilitySequence",
+  "file": "FormalConjectures/Wikipedia/EllipticDivisibilitySequence.lean",
+  "line": 124,
+  "proofFile": "proofs/EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Silverman's Primitive Divisor Theorem (1988): every non-periodic (`∀ n ≠ 0, W n ≠ 0`)\nnormalized nonsingular elliptic divisibility sequence has a primitive prime divisor for all\nsufficiently large $n$.",
+  "lean": "theorem silverman_eds_primitive_prime_divisors :\n    ∀ W : ℤ → ℤ,\n      IsNonsingularEDS W →\n      (∀ n : ℤ, n ≠ 0 → W n ≠ 0) →\n      ∀ᶠ n in Filter.atTop, HasPrimitivePrimeDivisor W n",
+  "solution": {
+    "problem_id": "EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors",
+    "handle": "steveDOTdigital",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/8524#closed",
+    "points": 2,
+    "contributors": [
+      "ovolee37",
+      "steveDOTdigital"
+    ],
+    "created_at": "2026-12-02T00:48:30.955768+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ W : ℤ → ℤ, IsNonsingularEDS W →\n    (∀ n : ℤ, n ≠ 0 → W n ≠ 0) → ∃ S : Finset ℕ,\n    ∀ p ∉ S, p.Prime → (∃ n : ℕ, 0 < n ∧ p ∣ (W n).natAbs) →\n    (∃ r : ℕ, 0 < r ∧ ∀ n : ℕ, 0 < n → (p ∣ (W n).natAbs ↔ r ∣ n)) ∧\n    ∀ m q : ℕ, 0 < m → p ∣ "
+    },
+    {
+      "id": "EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ W : ℤ → ℤ, IsNonsingularEDS W →\n    (∀ n : ℤ, n ≠ 0 → W n ≠ 0) → ∃ S₀ : Finset ℕ, ∀ S : Finset ℕ, S₀ ⊆ S →\n    let L (n : ℕ) := ∑ p ∈ (W n).natAbs.primeFactors \\ S,\n      ((W n).natAbs.factorization p:ℝ)*log p\n    ∃ C D : ℝ, 0 < C ∧ 0 ≤ D"
+    },
+    {
+      "id": "EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (E : WeierstrassCurve ℚ) (x y : ℚ),\n  E.Δ ≠ 0 → E.toAffine.Equation x y →\n  (∀ i : ℤ, i ≠ 0 → (E.ψ i).evalEval x y ≠ 0) →\n  let X (n : ℕ) := (E.φ (n : ℤ)).evalEval x y / ((E.ψ (n : ℤ)).evalEval x y)^2\n  ∃ c : ℝ, 0 < c ∧ Tendsto (fun n : ℕ"
+    },
+    {
+      "id": "EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R1.H2.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (x : ℚ) (X : ℕ → ℚ) (c : ℝ),\n  Tendsto (fun n : ℕ => log (X n).den / (n:ℝ)^2) atTop (nhds c) →\n  Tendsto (fun n : ℕ => log (x - X n).den / (n:ℝ)^2) atTop (nhds c)"
+    },
+    {
+      "id": "EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ W : ℤ → ℤ, IsNonsingularEDS W →\n  (∀ i : ℤ, i ≠ 0 → W i ≠ 0) →\n    let d (n : ℕ) := (W (n:ℤ)).natAbs^2 /\n      Nat.gcd ((W (↑(n+1):ℤ)).natAbs * (W (↑(n-1):ℤ)).natAbs) ((W (n:ℤ)).natAbs^2)\n    ∃ c : ℝ, 0<c ∧ Tendsto (fun n : ℕ ↦ log (d n)/"
+    },
+    {
+      "id": "EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ W : ℤ → ℤ, IsNonsingularEDS W →\n  (∀ i : ℤ, i ≠ 0 → W i ≠ 0) →\n    let d (n : ℕ) := (W (n:ℤ)).natAbs^2 /\n      Nat.gcd ((W (↑(n+1):ℤ)).natAbs * (W (↑(n-1):ℤ)).natAbs) ((W (n:ℤ)).natAbs^2)\n    ∀ p : ℕ, Tendsto (fun n : ℕ ↦ ((d n).factoriza"
+    },
+    {
+      "id": "EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ W : ℤ → ℤ, IsNonsingularEDS W →\n  (∀ i : ℤ, i ≠ 0 → W i ≠ 0) → ∃ S : Finset ℕ, ∀ p ∉ S, p.Prime →\n  ∀ n k : ℕ, 0 < n → 0 < k → p ∣ (W n).natAbs → p.Coprime k →\n    (W (↑(n*k):ℤ)).natAbs.factorization p = (W (n:ℤ)).natAbs.factorization p"
+    },
+    {
+      "id": "EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ W : ℤ → ℤ, IsNonsingularEDS W →\n  (∀ i : ℤ, i ≠ 0 → W i ≠ 0) → ∃ S : Finset ℕ, ∀ p ∉ S, p.Prime →\n  ∀ n : ℕ, 0 < n → p ∣ (W n).natAbs →\n    (W (↑(n*p):ℤ)).natAbs.factorization p = (W (n:ℤ)).natAbs.factorization p + 1"
+    },
+    {
+      "id": "EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ W : ℤ → ℤ, IsNonsingularEDS W →\n    (∀ n : ℤ, n ≠ 0 → W n ≠ 0) → ∃ S : Finset ℕ,\n    ∀ p ∉ S, p.Prime → (∃ n : ℕ, 0 < n ∧ p ∣ (W n).natAbs) →\n    ∃ r : ℕ, 0 < r ∧ (∀ n : ℕ, 0 < n → (p ∣ (W n).natAbs ↔ r ∣ n)) ∧\n      ∀ k : ℕ, 0 < k → (W ("
+    },
+    {
+      "id": "EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ W : ℤ → ℤ, IsNonsingularEDS W →\n    (∀ n : ℤ, n ≠ 0 → W n ≠ 0) → ∃ S₀ : Finset ℕ, ∀ S : Finset ℕ, S₀ ⊆ S →\n    ∃ c : ℝ, 0 < c ∧ Tendsto (fun n : ℕ =>\n      let z := (W n).natAbs\n      (∑ p ∈ z.primeFactors \\ S, (z.factorization p:ℝ)*log p"
+    }
+  ],
+  "enriched_utc": "2026-12-03T20:24:50Z"
+}

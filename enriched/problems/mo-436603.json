@@ -1,0 +1,36 @@
+{
+  "id": "mo-436603",
+  "title": "Training an energy-based model (EBM) using MCMC",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/436603",
+  "module": "OMAStatements.S_mo_436603",
+  "file": "statements/mo-436603.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436603.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading this paper about training energy-based models (EBMs) and don't understand the parameters that we are training for? The part that is relevant to the question is in pages 1-4. Here is the overview.\n\nEBM (Equation 1 in paper) refers to a model where the probability density has the form: $$p_\\theta(\\pmb{x})=\\frac{\\exp(-E_\\theta(\\pmb{x}))}{Z_\\theta}$$ where $\\pmb{x},\\theta\\in \\mathbb{R}^n$, $E_\\theta$ is an energy function, $Z_\\theta=\\int \\exp(-E_\\theta(\\pmb{x}))d\\pmb{x}$ is a normalizing constant. Ising model is an example of an EBM.\n\nIn equation 3, the gradient of log-probability of an EBM is given which is just \\begin{equation}\\triangledown_\\theta \\log p_\\theta(\\pmb{x})=-\\triangledown_\\theta E_\\theta(\\pmb{x})-\\triangledown_\\theta Z_\\theta \\label{eq:1}\\end{equation}\n\nThen the second term in the equation above ($\\triangledown_\\theta Z_\\theta$) is approximated by $-\\triangledown_\\theta E_\\theta(\\tilde{\\pmb{x}})$ in equation 4. Here $\\tilde{\\pmb{x}}$ is\na random sample from $p_\\theta(\\pmb{x})$ i.e. $\\tilde{\\pmb{x}} \\sim p_\\theta(\\pmb{x})$. Page 4 then talks about how to get $\\tilde{\\pmb{x}}$ using MCMC (Markov chains Monte Carlo) methods which I understand.\n\nSo I understand …",
+  "lean": "theorem main :\n    ∀ (n : ℕ),\n    let V := EuclideanSpace ℝ (Fin n)\n    ∀ (E : V → V → ℝ) (D : V → V → (V →L[ℝ] ℝ))\n      (θ x : V) (s : Set V) (bound : V → ℝ),\n    let w := fun t y => Real.exp (-E t y)\n    let Z := fun t => ∫ y, w t y ∂volume\n    let p := fun t y => w t y / Z t\n    s ∈ 𝓝 θ →\n    (∀ᶠ t in 𝓝 θ, AEStronglyMeasurable (w t) volume) →\n    Integrable (w θ) volume → 0 < Z θ →\n    AEStronglyMeasurable (fun y => w θ y • D θ y) volume →\n    (∀ᵐ y ∂volume, ∀ t ∈ s, ‖w t y • D t y‖ ≤ bound y) →\n    Integrable bound volume →\n    (∀ᵐ y ∂volume, ∀ t ∈ s, HasFDerivAt (fun u => E u y) (D t y) t) →\n    HasFDerivAt (fun t => E t x) (D θ x) θ →\n    HasFDerivAt (fun t => Real.log (Z t))\n        (-(∫ y, p θ y • D θ y ∂volume)) θ ∧\n    HasFDerivAt (fun t => Real.log (p t x))\n        (-D θ x + ∫ y, p θ y • D θ y ∂volume) θ",
+  "solution": {
+    "problem_id": "mo-436603",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-436603.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:11:25.162502+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:25:10Z"
+}

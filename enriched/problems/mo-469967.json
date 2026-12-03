@@ -1,0 +1,36 @@
+{
+  "id": "mo-469967",
+  "title": "Rankin-Selberg convolutions with mixed integral and half-integral weights",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/469967",
+  "module": "OMAStatements.S_mo_469967",
+  "file": "statements/mo-469967.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-469967.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f(z)$ denote a weight $0$ Hecke-Maass form of level $N$ and let $\\theta(z)$ denote the Jacobi theta function. Then $y^{1/4} f(z) \\overline{\\theta(z)}$ transforms as an automorphic form of weight $-\\frac{1}{2}$ and level $N'$, with $N' \\mid 4N$. Let $g(z)$ be a Maass form of weight $-\\frac{1}{2}$ and level $N'$, with the same multiplier system as $y^{1/4} f(z)\\overline{\\theta(z)}$.\n\nQuestion: Under what circumstances can we prove that the Petersson inner product $\\langle y^{1/4} f \\overline{\\theta}, g \\rangle$ vanishes?\n\nHeuristics: The fucntion $y^{1/4} \\theta(z)$ is, up to a constant, the residue at $w=\\frac{3}{4}$ of a weight $\\frac{1}{2}$ non-holomorphic Eisenstein series $E^{1/2}(z,w)$ on $\\Gamma_0(4)$. Thus\n\\begin{align*}\n \\langle y^{\\frac{1}{4}} f \\overline{\\theta}, g \\rangle\n & = c \\cdot \\mathrm{Res}_{w=\\frac{3}{4}} \\langle y^{\\frac{1}{4}} f \\overline{E^{1/2}(z,\\overline{w})}, g \\rangle \\\\\n & = c \\cdot \\mathrm{Res}_{w=\\frac{3}{4}} \\int_0^\\infty \\int_0^1\n y^{w+\\frac{1}{4}} f(z) \\overline{g(z)} \\frac{dxdy}{y^2} \\\\\n & = c \\cdot \\mathrm{Res}_{w=3/4} \\sum_{n \\neq 0}\n \\frac{a_f(n) \\overline{a_g(n)}}{(4\\pi \\vert n \\vert)^{w-\\frac{3}{4}}}\n \\int_0^\\infty y^{w-\\frac{3}{4}} W_{0 …",
+  "lean": "theorem main :\n    ∀ (ι : Type) [Fintype ι] (μ : Measure ℂ) (translate : ι → ℂ → ℂ)\n      (j : ι → ℂ → ℂ) (f g : ℂ → ℂ),\n      (∀ i, Measurable (translate i)) →\n      (∀ i, Integrable (fun z => thetaProduct f z * (starRingEnd ℂ) (g z))\n        (Measure.map (translate i) μ)) →\n      (∀ i, ∀ᵐ z ∂μ, j i z * (starRingEnd ℂ) (j i z) = 1) →\n      (∀ i, ∀ᵐ z ∂μ, thetaProduct f (translate i z) = j i z * thetaProduct f z) →\n      (∀ᵐ z ∂μ, ∑ i, (starRingEnd ℂ) (j i z) * g (translate i z) = 0) →\n      (∫ z, thetaProduct f z * (starRingEnd ℂ) (g z) ∂(∑ i, Measure.map (translate i) μ)) = 0",
+  "solution": {
+    "problem_id": "mo-469967",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-469967.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:15:33.541484+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:25:13Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-461948",
+  "title": "The spectra of Hodge-Laplace operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/461948",
+  "module": "OMAStatements.S_mo_461948",
+  "file": "statements/mo-461948.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461948.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If we have a sequence of linear maps and finite dimensional inner product spaces $$X\\xrightarrow{f} Y\\xrightarrow{g}Z$$ such that $g\\circ f=0$, then we can consider the Hodge-Laplace operator $$\\Delta:=f\\circ f^t+g^t\\circ g:Y\\to Y.$$ A classical observation is that $$\\ker g=\\operatorname{img}f\\oplus\\ker\\Delta,$$ so that the map $\\ker\\Delta\\to H:=\\ker g/\\operatorname{img}g$ induced by the inclusion $\\ker\\Delta\\hookrightarrow\\ker g$ is an isomoprhism. This is how this construction — or rather its infinitie dimensional, t.v.s. version — becomes useful, for example, in Hodge theory.\n\nNow the operator $\\Delta$ depends on the inner products on the three vector spaces $X$, $Y$ and $Z$, even though the dimension of its kernel does not.\n\nQuestion. Is it known how the spectrum of the operator varies when one changes those inner products?\n\nI am particularly interested in the finite dimensional situation. In the original context of differential forms and so on one studies the asymtotic growth of eigenvalues and so on, and it turns out one can control that, but in the finite dimensional situation there is not much growth to speak of.",
+  "lean": "theorem main : ∀ {a b c : ℕ} (F : M b a) (G : M c b), G * F = 0 → ∀ (A : M a a) (B : M b b) (C : M c c), A.PosDef → B.PosDef → C.PosDef → ∀ (P : M a b) (Q : M b c), A * P = F.transpose * B → B * Q = G.transpose * C → ∀ r : ℝ, r ≠ 0 → (Eig (F * P + Q * G) r ↔ Eig (P * F) r ∨ Eig (G * Q) r)",
+  "solution": {
+    "problem_id": "mo-461948",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-461948.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:13:57.700863+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:24:49Z"
+}

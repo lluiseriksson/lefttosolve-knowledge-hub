@@ -1,0 +1,37 @@
+{
+  "id": "mo-476793",
+  "title": "Differentials on free algebras over operads",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/476793",
+  "module": "OMAStatements.S_mo_476793",
+  "file": "statements/mo-476793.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476793.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently reading Cyclic Operads and Cyclic Homology by Getzler-Jones and have some confusions.\n\nI am under the impression that given an (associative, say) algebra $A$ that an almost-free resolution (think cofibrant replacement) of $A$, which we think of as a differential-graded vector space concentrated in degree $0$, is given by the free associative algebra $F(Ass, A)=\\bigoplus_{i\\geq 1} A^{\\otimes n}$. Explicitly, this is supposed to be a dg associative algebra which is weakly equivalent to $A$ and is free after forgetting the differential. This is implicitly used in the proof of Lemma 5.12 which allows for a conclusion of the proof that the complex denoted $CA_*(A)$ computes the cyclic homology of $A$.\n\nHowever, I have no idea why $F(Ass, A)$ should be such an almost-free resolution. I would naively expect the differential on $F(Ass, A)$ to correspond to the one coming from the bar construction, which would give the desired conclusion. However, following the construction of the differential on a free algebra from Loday-Vallette section 6.3.11 it seems to give $0$. Am I missing something obvious here?",
+  "lean": "theorem main : ∀ (K : Type) [Field K]\n    (d : (i : ℤ) → GradedWords K i →ₗ[K] GradedWords K (i - 1)),\n    (∀ i, (d (i - 1)).comp (d i) = 0) →\n    (∀ i, d i = 0) ∧\n    ¬ Nonempty (GradedWords K 0 ≃ₗ[K] K)",
+  "solution": {
+    "problem_id": "mo-476793",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-476793.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:16:54.141954+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:25:00Z"
+}

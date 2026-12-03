@@ -1,0 +1,36 @@
+{
+  "id": "mo-484029",
+  "title": "Given a metric space $X$, is there a natural way to view the quasi-isometry group $QI(X)$ as a topological group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/484029",
+  "module": "OMAStatements.S_mo_484029",
+  "file": "statements/mo-484029.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-484029.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a metric space $(X,d)$, we define $QI(X)$ as the set of quasi-isometries $f : X \\to X$, modulo the equivalence relation\n$$\nf \\sim g \\ \\ \\ \\ \\text{ if and only if } \\ \\ \\ \\sup_{x \\in X} \\ d(f(x),g(x)) < \\infty.\n$$\nThis set admits an obvious group structure via composition.\n\nThe group of isometries $Isom(X)$ is often viewed as a topological group. My question is then: is there ever a natural way to equip $QI(X)$ with a topology, perhaps for specific 'nice' $X$?\n\nThanks",
+  "lean": "theorem main :\n    (∀ (X : Type u) [MetricSpace X], @IsTopologicalGroup (QI X) (profinite (QI X)) inferInstance) ∧\n    (∀ (G H : Type u) [Group G] [Group H] (f : G →* H),\n      @Continuous G H (profinite G) (profinite H) f)",
+  "solution": {
+    "problem_id": "mo-484029",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-484029.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:18:12.443514+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:24:42Z"
+}

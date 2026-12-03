@@ -1,0 +1,36 @@
+{
+  "id": "mo-44807",
+  "title": "Invariant Subvarieties of Variety of Quiver Representations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/44807",
+  "module": "OMAStatements.S_mo_44807",
+  "file": "statements/mo-44807.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-44807.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'd like to understand a special case of the following rather general algebraic geometry question:\n\nGiven an algebraic group $G$ acting on a variety $V$, can we describe the $G$-invariant subvarieties of $V$?\n\nSince the zero sets of $G$-invariant polynomials are exactly the $G$-invariant hypersurfaces of V, the question seems closely enough related to invariant theory that I imagine that invariant theorists and algebraic geometers would have a sense of when and how this question can be answered. My literature search hasn't turned up anything of use, so I'd appreciate any references or pointers, either regarding the general problem or the specific case I describe below.\n\nThe case I'm interested in is this:\n\nLet F be a field. Given a quiver $Q=(\\Omega_0,\\Omega_1)$ (say, without oriented cycles) and a dimension vector ${\\vec d}:\\Omega_0\\to {\\mathbb N}$, let $V$ be the variety of representations of $Q$ with coefficients in F, having dimension vector $\\vec d$. That is, $V=\\Pi_{(h,t)\\in \\Omega_1} M_{{\\vec d(h)},{\\vec d(t)}}$, where $M_{a,b}$ denotes the variety of $a \\times b$ matrices with coefficients in F.\n\nLet $G=GL({\\vec d})\\equiv \\Pi_{x \\in \\Omega_0} GL({\\vec d}(x),F)$, and let …",
+  "lean": "theorem main :\n    ∀ S : Set ℂ,\n      (∃ q : Polynomial ℂ, q ≠ 0 ∧ ¬ IsUnit q ∧ S = {x | q.eval x = 0}) →\n      ((∀ (g h : ℂˣ) (x : ℂ), (x ∈ S ↔ (g : ℂ) * x * (↑(h⁻¹) : ℂ) ∈ S)) ↔\n      ∃ p : Polynomial ℂ,\n        (∀ (g h : ℂˣ) (x : ℂ), p.eval ((g : ℂ) * x * (↑(h⁻¹) : ℂ)) = p.eval x) ∧\n        S = {x | p.eval x = 0})",
+  "solution": {
+    "problem_id": "mo-44807",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-44807.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:11:52.932819+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:25:14Z"
+}

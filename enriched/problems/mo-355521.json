@@ -1,0 +1,36 @@
+{
+  "id": "mo-355521",
+  "title": "Explicit lifting characterization of complete lattices among posets?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/355521",
+  "module": "OMAStatements.S_mo_355521",
+  "file": "statements/mo-355521.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355521.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It's well-known that the complete lattices are characterized among all posets as the regular-injectives. That is, a poset $L$ is a complete lattice if and only if $L$ has the right lifting property with respect to the class $Emb$ of all embeddings of posets. This remarkable characterization would be even more useful if there were some smaller, more explicit class of embeddings $\\mathcal E \\subset Emb$ sufficient to check injectivity. That is,\n\nQuestions:\n\n• Is there a good sub-class $\\mathcal E \\subset Emb$ of all poset embeddings such that a poset $L$ is a complete lattice if and only if $L$ has the right lifting property with respect to all the embeddings in $\\mathcal E$?\n\n• What if we restrict attention to finite posets? That is: Is there a good subclass $\\mathcal E^{fin} \\subset Emb^{fin}$ of all embeddings of finite posets such that a finite poset $L$ is a lattice if and only if $L$ has the right lifting property with respect to all the embeddings in $\\mathcal E^{fin}$?\n\nWhat is meant by \"good\" is a bit subjective, but to start I'd be happy with anything non-tautological. Ultimately, it would be nice to have a class $\\mathcal E$ or $\\mathcal E^{fin}$ which is \"explicit\" in …",
+  "lean": "theorem main :\n    ∃ (k : ℕ) (A B : Fin k → Type) (_ : ∀ i, Finite (A i)) (_ : ∀ i, Finite (B i))\n      (_ : ∀ i, PartialOrder (A i)) (_ : ∀ i, PartialOrder (B i)) (e : ∀ i, A i ↪o B i),\n      ∀ (L : Type) [Finite L] [PartialOrder L],\n        IsLatticePoset L ↔ ∀ i, HasRightLifting L (e i)",
+  "solution": {
+    "problem_id": "mo-355521",
+    "handle": "unbowedgod",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130390",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T06:42:51.62525+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:24:58Z"
+}

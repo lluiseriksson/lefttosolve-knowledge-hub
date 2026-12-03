@@ -1,0 +1,37 @@
+{
+  "id": "mo-436143",
+  "title": "L_infinity norm of signed sums of Fourier characters and discrepancy of Fourier matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/436143",
+  "module": "OMAStatements.S_mo_436143",
+  "file": "statements/mo-436143.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436143.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider signed sums $\\displaystyle A_f(x) =\\sum_{\\chi} (-1)^{f(\\chi)} \\chi(x)$ for some set $S$ of characters of an abelian group $G$, and signing $f$ of the characters. For a fixed set $S$ what is the signed sum with minimum $\\ell_{\\infty}$ norm? That is what is the discrepancy\n\n$$ \\min_{f} \\max_{x \\in G} \\displaystyle |\\sum_{\\chi \\in S} (-1)^{f(\\chi)} \\chi(x)|$$\n\nin terms of the size of $S$? For instance, if $S$ is all non-zero elements in $G = \\mathbb Z/p$, then the signing given by Legendre symbol $\\left( \\frac{x}{p}\\right)$ gives a bound of $O(\\sqrt {|S|}) = O(\\sqrt p)$, and you cannot do better.\n\nWe can think of the quantity we want as the discrepancy of a submatrix of the Fourier matrix restricted to some columns. So the question is how the discrepancy varies with $S$. Does the discrepancy of a random set of characters $S$ look like $\\sqrt{|S| \\log |G|/|S| }$ (guaranteed by Spencer's theorem) or is it much smaller?\n\nRelated question: Growth rate of the infinity norm of Discrete Fourier Transform of +1,-1 vectors\nThey discuss the case of the full Fourier matrix, what do we know about the submatrices of Fourier matrix?",
+  "lean": "theorem main : ∀ (G : Type) [AddCommGroup G] [Fintype G], ∃ d : ℕ → ℝ,\n    ∀ k (c : Fin k → AddChar G ℂ), Function.Injective c → discrepancy c = d k",
+  "solution": {
+    "problem_id": "mo-436143",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-436143.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:10:38.177762+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:24:49Z"
+}

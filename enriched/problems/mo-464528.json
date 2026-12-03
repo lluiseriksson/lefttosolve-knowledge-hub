@@ -1,0 +1,37 @@
+{
+  "id": "mo-464528",
+  "title": "Bezout-type theorem for $p$-adic analytic plane curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/464528",
+  "module": "OMAStatements.S_mo_464528",
+  "file": "statements/mo-464528.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-464528.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be a prime, and let $f,g \\in \\mathbb{Z}_p[[x,y]]$ be power series convergent on all of $\\mathbb{Z}_p$. Suppose that the intersection of the analytic plane curves cut out by $f$ and $g$ is finite; i.e., suppose that $\\#V(f,g) < \\infty$, where we count points of intersection with multiplicity.\n\nQuestion: Let $f,g$ be as above. Is there an analogoue of Bezout's theorem that gives an upper bound on $\\#V(f,g)$ in terms of some natural invariants of $f,g$?\n\nProgress: A first step would be to define some notion of degree for power series. Here is my naive attempt to do so:\n\n• Define the degree of a single-variable power series $h(x)$ to be the number of its zeros (counted with multiplicity) if $h \\not\\equiv 0$, and to be $-\\infty$ if $h \\equiv 0$. Equivalently, define the degree of $h$ to be the degree of the Weierstrass polynomial of $h$, i.e., the polynomial occurring in the factorization of $h$ given by the Weierstrass preparation theorem. Equivalently still, define the degree of $h$ to be the $x$-coordinate of the bottom-right corner of the Newton polygon of $h$.\n\n• Define the max-degree of a two-variable power series $f(x,y)$, denoted $\\operatorname{maxdeg}(f)$, as …",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime],\n    ¬ ∃ B : ℕ → ℕ → ℕ,\n      ∀ (F G : MvPolynomial (Fin 2) ℤ_[p]) (d e : ℕ),\n        degreeAtUnitNorm p F d → degreeAtUnitNorm p G e →\n        ∀ s : Finset (Fin 2 → ℤ_[p]),\n          (∀ z : Fin 2 → ℤ_[p], z ∈ s ↔\n            MvPolynomial.eval z F = 0 ∧ MvPolynomial.eval z G = 0) →\n          s.card ≤ B d e",
+  "solution": {
+    "problem_id": "mo-464528",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-464528.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:15:06.466156+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:25:02Z"
+}

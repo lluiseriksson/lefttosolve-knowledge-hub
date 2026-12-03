@@ -1,0 +1,37 @@
+{
+  "id": "mo-462277",
+  "title": "Exponential map for tangent space of space of distributions $\\mathscr{P}_2(X)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/462277",
+  "module": "OMAStatements.S_mo_462277",
+  "file": "statements/mo-462277.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462277.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Chapter 8 of the book Gradient Flows In Metric Spaces and in the Space of Probability Measures by Ambrosio et al., the tangent space to the space of distributions on $X$ (let's say $X=\\mathbb{R}^d$) with finite second moment $\\mathscr{P}_2(X)$ is formally defined as\n$$\\text{Tan}_\\mu\\mathscr{P}_2(X):= \\overline{\\{\\nabla\\varphi: \\varphi\\in C_c^\\infty(X)\\}}^{L^2(\\mu,X)}$$\nthat is the $L^2$-closure of smooth gradient fields on $X$. I understand the equivalence between absolutely continuous curves on $\\mathscr{P}_2(X)$ and minimal norm vector fields, which tells us that the above definition generalizes the construction of the tangent space in finite-dimensional manifolds as classes of differentiable curves.\n\nHowever, I am curious about how well $\\text{Tan}_\\mu\\mathscr{P}_2(X)$ can serve as a local model for $\\mathscr{P}_2(X)$ near $\\mu$. In finite-dimensional manifolds, the exponential map gives a local diffeomorphism between the tangent space and the underlying space. Is there a similar construction for $\\mathscr{P}_2(X)$? I have read that $\\mathscr{P}_2(X)$ is not even a Banach manifold and the above association is merely formal, so the answer is probably no, but I am not sure how …",
+  "lean": "theorem main : ∀ r : ℝ, 0 < r → ∃ ν : Measure ℝ, IsProbabilityMeasure ν ∧\n    (∫⁻ y, ENNReal.ofReal (y^2) ∂ν) < ⊤ ∧\n    (∃ π : Measure (ℝ × ℝ), π.map Prod.fst = Measure.dirac 0 ∧ π.map Prod.snd = ν ∧\n      (∫⁻ p, ENNReal.ofReal ((p.1-p.2)^2) ∂π) < ENNReal.ofReal (r^2)) ∧\n    ∀ v : ℝ → ℝ, (Measure.dirac (0:ℝ)).map (fun x => x + v x) ≠ ν",
+  "solution": {
+    "problem_id": "mo-462277",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-462277.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:14:21.625763+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:25:04Z"
+}
