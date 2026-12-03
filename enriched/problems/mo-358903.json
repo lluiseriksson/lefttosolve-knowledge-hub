@@ -1,0 +1,36 @@
+{
+  "id": "mo-358903",
+  "title": "A stronger generalized Jordan curve theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/358903",
+  "module": "OMAStatements.S_mo_358903",
+  "file": "statements/mo-358903.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358903.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The generalized Jordan curve theorem is usually stated as such:\n\n Given $X\\subseteq S^n$ such that $X$ is homeomorphic to $S^k$, $$\\tilde{H}_i(S^n\\setminus X)\\cong\\begin{cases}\\mathbb{Z},\\quad i=n-k-1 \\\\ 0,\\quad \\text{otherwise}.\\end{cases}$$\n\nIf we relax the hypothesis that $X$ is homeomorphic to $S^k$ and instead only assume that $X$ is homotopy equivalent to $S^k$, does the theorem still hold true? I cannot visualize a counterexample, but I suspect a pathological example may exist. I attempted to prove it using the Mayer-Vietoris sequence like one would for the usual generalized Jordan curve theorem, but ran into an issue in the inductive step:\n\nLet $X\\subset S^n$ such that $X\\simeq S^k$ and let $f:X\\to S^k$ be a homotopy equivalence. Let $A,B\\subseteq S^k$ be closed subsets such that $A\\cup B=S^k$ and $A\\cap B$ is homeomorphic to $S^{k-1}$ (e.g. $A$ and $B$ can closed hemispheres). Then $S^n\\setminus f^{-1}(A)$ and $S^n\\setminus f^{-1}(B)$ are open subsets of $S^n$ such that $(S^n\\setminus f^{-1}(A))\\cap(S^n\\setminus f^{-1}(B))=S^n\\setminus X$. From here, we can use the Mayer-Vietoris sequence, but in order to use induction on $k$, we need to know that $f^{-1}(A\\cap B)$ is …",
+  "lean": "theorem main :\n    ¬ (∀ (n k : ℕ) (X : Set (sphereModel n)), Nonempty (↥X ≃ₕ sphereModel k) →\n      ∀ i : ℤ, predicted ↥(Xᶜ) ((n:ℤ)-k-1) i)",
+  "solution": {
+    "problem_id": "mo-358903",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142919",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T14:51:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:04:49Z"
+}

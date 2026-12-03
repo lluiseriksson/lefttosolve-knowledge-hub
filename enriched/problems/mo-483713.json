@@ -1,0 +1,36 @@
+{
+  "id": "mo-483713",
+  "title": "Tensor product of two transcendental flat algebras is not a field?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483713",
+  "module": "OMAStatements.S_mo_483713",
+  "file": "statements/mo-483713.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483713.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm considering the correctness of the following assertion, which is related to linear disjointness (I'm trying to generalize it to subalgebras), What does \"linearly disjoint\" mean for abstract field extensions? and When is the tensor product of two fields a field?.\n\nLet $A,B$ be flat $R$-algebras, both of them are transcendental over $R$ (which means that there are injective $R$-algebra homomorphisms $R[X]\\hookrightarrow A$ and $R[X]\\hookrightarrow B$). Is $A\\otimes_RB$ not a field?\n\nHere is my proof attempt. Suppose otherwise. Then $A,B,R$ are not trivial. The injections $R[X]\\hookrightarrow A$ and $R[X]\\hookrightarrow B$ making $A$ and $B$ to be $R[X]$-algebras. Write $a,b$ the image of $X$ in $A,B$ respectively.\n\nSince $R\\hookrightarrow A$, $R\\hookrightarrow B$ and $A,B$ flat over $R$, we have $A\\hookrightarrow A\\otimes_RB$, $B\\hookrightarrow A\\otimes_RB$, and their images are linearly disjoint in $A\\otimes_RB$, which means that, denote $A',B'$ be their images, then the map $A'\\otimes_RB'\\to A\\otimes_RB$, $x\\otimes y\\mapsto xy$ is injective (in fact bijective).\nThis implies that $\\operatorname{rank}_R(A'\\cap B')\\leq 1$, which means that if there is an injective $R$-linear map …",
+  "lean": "theorem main :\n    ∀ (R : Type*) [CommRing R] (A : Type*) [CommRing A] (B : Type*) [CommRing B]\n      [Algebra R A] [Algebra R B] [Module.Flat R A] [Module.Flat R B],\n      (∃ f : Polynomial R →ₐ[R] A, Function.Injective f) →\n      (∃ g : Polynomial R →ₐ[R] B, Function.Injective g) →\n      ¬ IsField (A ⊗[R] B)",
+  "solution": {
+    "problem_id": "mo-483713",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127200",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T03:57:38.725919+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:04:44Z"
+}

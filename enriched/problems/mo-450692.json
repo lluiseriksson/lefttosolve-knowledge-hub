@@ -1,0 +1,36 @@
+{
+  "id": "mo-450692",
+  "title": "What is the exponential map from the Lie algebra $\\mathfrak{sl}(2,\\mathbb{C})\\ltimes_\\textrm{ad}\\mathfrak{sl}(2,\\mathbb{C})$ to its Lie group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/450692",
+  "module": "OMAStatements.S_mo_450692",
+  "file": "statements/mo-450692.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450692.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\ad{ad}\\DeclareMathOperator\\Ad{Ad}\\DeclareMathOperator\\Exp{Exp}\\DeclareMathOperator\\SL{SL}\\DeclareMathOperator\\sl{\\mathfrak{sl}}$Let $G:=\\SL(2, C) \\ltimes_{\\Ad} \\SL(2,C)$, where $\\Ad_X(Y)=XYX^{-1}$ for all $X, Y \\in \\SL(2,C)$. It is known that $G$ is a Lie group and its Lie algebra is given by $g:=\\sl(2, C) \\ltimes_{\\ad} \\sl(2,C)$, where $\\ad_x(y)=[x,y]=xy-yx$ for all $x, y \\in \\sl(2,C)$. Its exponential map is given by $\\Exp: g \\rightarrow G$, by $\\Exp(x,y)=(e^x, \\phi(x,y))$, where $e$ is exponential map from $\\sl(2,C)$ to $\\SL(2,C)$ and $\\phi$ is map from $g$ to $\\SL(2,C)$. Is it possible to calculate the map $\\phi$ explicitly in this case?",
+  "lean": "theorem main : ∀ (x y : M), x.trace = 0 → y.trace = 0 →\n    {v : M | ∃ b : ℝ → M, b 0 = 1 ∧ (∀ t, (b t).det = 1) ∧\n      HasDerivAt b y 0 ∧\n      (∀ s t, b (s+t) = b s * E x s * b t * E x (-s)) ∧ b 1 = v} =\n      {exp (x+y) * exp (-x)}",
+  "solution": {
+    "problem_id": "mo-450692",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118088",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T02:37:16.099864+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:04:41Z"
+}

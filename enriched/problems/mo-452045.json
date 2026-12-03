@@ -1,0 +1,36 @@
+{
+  "id": "mo-452045",
+  "title": "Are there many self-complementary perfect graphs?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/452045",
+  "module": "OMAStatements.S_mo_452045",
+  "file": "statements/mo-452045.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452045.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A graph is perfect if it has no induced subgraph that is either an odd cycle (other than a triangle) or a complement thereof (note that the class of perfect graphs is closed under graph complement). A graph is self-complementary if it is isomorphic to its complement.\n\nQuestion: How many self-complementary graphs are perfect? More precisly, which of the following cases are we in?:\n\n• most self-complementary graphs are perfect in the sense that one can classify or concisely characterize the self-complementary graphs that are not perfect.\n\n• most self-complementary graphs are not perfect in the sense that one can classify or concisely characterize the self-complementary perfect graphs.\n\n• There is no significant relation between the self-complementary graphs and the perfect graphs.\n\nNote that the self-complementary perfect graphs are exactly the self-complementary graphs that do not contain odd induced cycles other than triangles.\n\nSome examples of self-complementary perfect graphs are: the single vertex graph, the path of length three, and (I believe) $C_3\\times C_3$. More examples can be found in this list of small self-complementary graphs.\n\nSo far I am not aware of a way to …",
+  "lean": "theorem main :\n    (∀ (V : Type) (G : SimpleGraph V),\n      IsSelfComplementary G →\n        (IsBerge G ↔ ∀ k : ℕ, 2 ≤ k → ¬ HasInducedCopy (oddCycleGraph k) G)) ∧\n    (∀ n : ℕ, ∃ S : Finset (SimpleGraph (Fin (4 * n))),\n      S.card = 2 ^ (n ^ 2) ∧ ∀ G ∈ S, IsSelfComplementary G ∧ IsBerge G ∧ IsPerfect G) ∧\n    (∀ n : ℕ, 2 ≤ n → ∃ G : SimpleGraph (Fin (4 * n + 1)),\n      IsSelfComplementary G ∧ ¬ IsBerge G ∧ ¬ IsPerfect G) ∧\n    ((∀ n : ℕ, ∀ G ∈ phiSelfCompGraphs n, IsSelfComplementary G) ∧\n     (∀ n : ℕ, (phiSelfCompGraphs n).card = 2 ^ (2 * n ^ 2)) ∧\n     (∀ n : ℕ, (((phiSelfCompGraphs n).filter IsBerge).card : ℝ) ≤\n       (1023 / 1024 : ℝ) ^ (n / 5) * ((phiSelfCompGraphs n).card : ℝ)) ∧\n     (∀ n : ℕ, (((phiSelfCompGraphs n).filter IsPerfect).card : ℝ) ≤\n       (1023 / 1024 : ℝ) ^ (n / 5) * ((phiSelfCompGraphs n).card : ℝ)) ∧\n     Filter.Tendsto\n       (fun n : ℕ =>\n         (((phiSelfCompGraphs n).filter IsBerge).card : ℝ) / ((phiSelfCompGraphs n).card : ℝ))\n       Filter.atTop (nhds 0) ∧\n     Filter.Tendsto\n       (fun n : ℕ =>\n         (((phiSelfCompGraphs n).filter IsPerfect).card : ℝ) / ((phiSelfCompGraphs n).card : ℝ))\n       Filter.atTop (nhds 0))",
+  "solution": {
+    "problem_id": "mo-452045",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130241",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T07:08:38.860164+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:04:42Z"
+}

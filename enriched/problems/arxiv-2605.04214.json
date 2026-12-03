@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2605.04214",
+  "title": "On the biggest purely non-free conformal actions on compact Riemann surfaces and their asymptotic properties",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2605.04214",
+  "module": "OMAStatements.S_arxiv_2605_04214",
+  "file": "statements/arxiv-2605.04214.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2605.04214.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that this lower bound is sharp for infinitely many odd $g$.\n\nA continuous action of a finite group $G$ on a closed orientable surface $X$ is said to be gpnf (Gilman purely non-free) if every element of $G$ has a fixed point on $X$. We prove that the biggest order {$μ(g)$}, of a gpnf-action on a surface of even genus $g \\geq 2$, is bounded below by $8g$ and that this bound is sharp for infinitely many even $g$ as well. This provides, for even genera, a gpnf-action analog of the celebrated Accola-Maclachlan bound $8g+8$ for arbitrary finite continuous actions. We also describe the asymptotic behavior of $μ$. We define $\\mathcal{M}$ as the set of values of the form $$\\widetildeμ(g)=\\frac{μ(g)}{g+1},$$ and its subsets $\\mathcal{M}_+$ and $\\mathcal{M}_-$ corresponding to even and odd genera $g$. We show that the set $\\mathcal{M}_+^d$, of accumulation points of $\\mathcal{M}_+$, consists of a single number $8$. If $g$ is odd, then we prove that $4g \\leq μ(g)<8g$. We conjecture that this lower bound is sharp for infinitely many odd $g$. Finally, we prove that this conjecture implies that $4$ is the only element of $\\mathcal{M}_-^d$, leading to $\\mathcal{M}^d=\\{4,8\\}.$",
+  "lean": "theorem main :\n    Set.Infinite {g : ℕ | 3 ≤ g ∧ Odd g ∧\n      IsGreatest {n : ℕ | admitsPurelyNonFreeAction g n} (4 * g)}",
+  "solution": {
+    "problem_id": "arxiv-2605.04214",
+    "handle": "asieke",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142223",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-03T11:21:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:04:46Z"
+}

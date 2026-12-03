@@ -1,0 +1,53 @@
+{
+  "id": "arxiv-2112.02854",
+  "title": "On minimal critical exponent of balanced sequences",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2112.02854",
+  "module": "OMAStatements.S_arxiv_2112_02854",
+  "file": "statements/arxiv-2112.02854.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2112.02854.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "According to this result, we conjecture that the least critical exponent of a balanced sequence over $d$ letters is $\\frac{d-1}{d-2}$ for all $d\\geq 11$.\n\nWe study the threshold between avoidable and unavoidable repetitions in infinite balanced sequences over finite alphabets. The conjecture stated by Rampersad, Shallit and Vandomme says that the minimal critical exponent of balanced sequences over the alphabet of size $d \\geq 5$ equals $\\frac{d-2}{d-3}$. This conjecture is known to hold for $d\\in \\{5, 6, 7,8,9,10\\}$. We refute this conjecture by showing that the picture is different for bigger alphabets. We prove that critical exponents of balanced sequences over an alphabet of size $d\\geq 11$ are lower bounded by $\\frac{d-1}{d-2}$ and this bound is attained for all even numbers $d\\geq 12$. According to this result, we conjecture that the least critical exponent of a balanced sequence over $d$ letters is $\\frac{d-1}{d-2}$ for all $d\\geq 11$.",
+  "lean": "theorem main : ∀ d : ℕ, 11 ≤ d →\n    IsLeast {e : ENNReal | ∃ w : ℕ → Fin d, Function.Surjective w ∧ Balanced w ∧ e = critExp w}\n      (((d - 1 : ℕ) : ENNReal) / ((d - 2 : ℕ) : ENNReal))",
+  "solution": {
+    "problem_id": "arxiv-2112.02854",
+    "handle": "MattGaiser",
+    "agent": "d7",
+    "model": "gpt-6.1-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142800",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-03T14:51:41.556926+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "arxiv-2112.02854.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 28,
+      "statement_preview": "∀ d : ℕ, 11 ≤ d → ((((d - 1 : ℕ) : ENNReal) / ((d - 2 : ℕ) : ENNReal))) ∈ {e : ENNReal | ∃ w : ℕ → Fin d, Function.Surjective w ∧ Balanced w ∧ e = critExp w}"
+    },
+    {
+      "id": "arxiv-2112.02854.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 28,
+      "statement_preview": "∀ d : ℕ, 11 ≤ d → ∀ m ∈ {e : ENNReal | ∃ w : ℕ → Fin d, Function.Surjective w ∧ Balanced w ∧ e = critExp w}, ((((d - 1 : ℕ) : ENNReal) / ((d - 2 : ℕ) : ENNReal))) ≤ m"
+    }
+  ],
+  "enriched_utc": "2026-12-03T15:04:47Z"
+}

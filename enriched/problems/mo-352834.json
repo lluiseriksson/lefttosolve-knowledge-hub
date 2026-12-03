@@ -1,0 +1,37 @@
+{
+  "id": "mo-352834",
+  "title": "Simultaneous Hahn-Banach theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/352834",
+  "module": "OMAStatements.S_mo_352834",
+  "file": "statements/mo-352834.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352834.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C(\\mathbb{T})$ be the Banach algebra of continuous functions on the unit circle. Let $n \\in \\mathbb{N}$ and let $P_n(\\mathbb{T})$ be the subspace of trigonometric polynomials of degree at most $n$.\n\nLet $N \\in \\mathbb{N}$ and let $\\ell_1,\\ldots,\\ell_N$ be positive linear functionals on $P_n(\\mathbb{T})$. Define \\begin{equation} A_{j,k} = \\sup_{0 < p \\in P_n(\\mathbb{T})} \\frac{\\ell_j(p)}{\\ell_k(p)}\\end{equation}\n\nDo there exist positive linear extensions $\\widetilde{\\ell}_1,\\ldots,\\widetilde{\\ell}_N$ of $\\ell_1,\\ldots,\\ell_N$ to all of $C(\\mathbb{T})$ such that $\\widetilde{\\ell}_j(f) \\leq A_{j,k} \\widetilde{\\ell}_k(f)$ for all nonnegative $f \\in C(\\mathbb{T})$ and all $j,k \\in \\{1,\\ldots,N\\}$?",
+  "lean": "theorem main : ∀ (n N : ℕ) (ℓ : Fin N → (trigPoly n →ₗ[ℂ] ℂ)),\n    (∀ j, IsPositiveFunctional (ℓ j)) →\n    ∃ L : Fin N → (C(Circle, ℂ) →ₗ[ℂ] ℂ),\n      (∀ j (f : C(Circle, ℂ)), (∀ z, 0 ≤ f z) → 0 ≤ L j f) ∧\n      (∀ j (p : trigPoly n), L j p = ℓ j p) ∧\n      (∀ j k, ratioSup (ℓ j) (ℓ k) ≠ ⊤ → ∀ f : C(Circle, ℂ), (∀ z, 0 ≤ f z) →\n        L j f ≤ ((ratioSup (ℓ j) (ℓ k)).toReal : ℂ) * L k f)",
+  "solution": {
+    "problem_id": "mo-352834",
+    "handle": "sobrien032",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133296",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T09:25:52.614699+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:04:41Z"
+}

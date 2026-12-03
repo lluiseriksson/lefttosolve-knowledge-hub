@@ -1,0 +1,147 @@
+{
+  "id": "Erdos940.erdos_940.variants.three_powerful",
+  "title": "Erdős Problem 940 — three powerful",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 32,
+  "fame": 56,
+  "points": 14,
+  "ref": "https://www.erdosproblems.com/940",
+  "module": "FormalConjectures.ErdosProblems.«940»",
+  "file": "FormalConjectures/ErdosProblems/940.lean",
+  "line": 88,
+  "proofFile": "proofs/Erdos940.erdos_940.variants.three_powerful.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Heath-Brown [He88] has proved that all large numbers are the sum of at most three\n$2$-powerful numbers.\n\nThis is the case $r = 2$ of `Erdos1107.erdos_1107`, which asks the same question with $r + 1$\nsummands, and it is stated there as `Erdos1107.erdos_1107.variants.two`.",
+  "lean": "theorem erdos_940.variants.three_powerful :\n    ∀ᶠ x in atTop, ∃ (S : Multiset ℕ), S.card ≤ 3 ∧ (∀ s ∈ S, (2).Full s) ∧ x = S.sum",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos940.erdos_940.variants.three_powerful.R2.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ n : ℕ, (∀ a b : ℕ, n ≠ 4 ^ a * (8 * b + 7)) →\n  ∃ x y z : ℕ, n = x ^ 2 + y ^ 2 + z ^ 2"
+    },
+    {
+      "id": "Erdos940.erdos_940.variants.three_powerful.R2.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "let R (x : ℕ) := ∃ S : Multiset ℕ, S.card ≤ 3 ∧ (∀ t ∈ S, Nat.Full 2 t) ∧ x = S.sum\n  ∀ s p : ℕ, Squarefree s → p.Prime → s % 8 = 7 → p % 8 = 1 → ¬ R (s*p^2) →\n    ∃ e : ℕ, R (s*(p^e)^2)"
+    },
+    {
+      "id": "Erdos940.erdos_940.variants.three_powerful.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ᶠ s : ℕ in atTop, Squarefree s →\n  ∃ S : Multiset ℕ, S.card ≤ 3 ∧ (∀ t ∈ S, Nat.Full 2 t) ∧ s = S.sum"
+    },
+    {
+      "id": "Erdos940.erdos_940.variants.three_powerful.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "let R (x : ℕ) := ∃ S : Multiset ℕ, S.card ≤ 3 ∧ (∀ t ∈ S, Nat.Full 2 t) ∧ x = S.sum\n  ∀ s : ℕ, Squarefree s → ¬ R s → ∀ᶠ p : ℕ in atTop, p.Prime → R (s*p^2)"
+    },
+    {
+      "id": "Erdos940.erdos_940.variants.three_powerful.R2.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "let R (x : ℕ) := ∃ S : Multiset ℕ, S.card ≤ 3 ∧ (∀ t ∈ S, Nat.Full 2 t) ∧ x = S.sum\n  ∀ s p : ℕ, Squarefree s → p.Prime → ¬ R (s*p^2) → ∃ e : ℕ, R (s*(p^e)^2)"
+    },
+    {
+      "id": "Erdos940.erdos_940.variants.three_powerful.R1.H2.R2.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ ε : ℝ, 0 < ε → ∃ c : ℝ, 0 < c ∧\n    ∀ᶠ n : ℕ in atTop, Odd n → n % 8 ≠ 7 →\n      c * (n : ℝ) ^ ((1 : ℝ) / 2 - ε) ≤\n        (Nat.card {v : ℤ × ℤ × ℤ // v.1 ^ 2 + v.2.1 ^ 2 + v.2.2 ^ 2 = (n : ℤ)} : ℝ)"
+    },
+    {
+      "id": "Erdos940.erdos_940.variants.three_powerful.R1.H2.R2.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∃ δ : ℝ, 0 < δ ∧ ∃ C : ℝ, 0 < C ∧\n    ∀ᶠ n : ℕ in atTop, Odd n → ¬ 5 ∣ n →\n      let rf : ℝ := Nat.card {v : ℤ × ℤ × ℤ //\n        v.1 ^ 2 + v.2.1 ^ 2 + 125 * v.2.2 ^ 2 = (n : ℤ)}\n      let rg : ℝ := (↑(∑ a : ZMod 5 × ZMod 5, Nat.card {v : ℤ"
+    },
+    {
+      "id": "Erdos940.erdos_940.variants.three_powerful.R1.H2.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ ε : ℝ, 0 < ε → ∃ c : ℝ, 0 < c ∧\n    ∀ᶠ n : ℕ in atTop, Odd n → n % 8 ≠ 7 →\n      c * (n : ℝ) ^ ((1 : ℝ) / 2 - ε) ≤\n        (Nat.card {v : ℤ × ℤ × ℤ // v.1 ^ 2 + v.2.1 ^ 2 + v.2.2 ^ 2 = (n : ℤ)} : ℝ)"
+    },
+    {
+      "id": "Erdos940.erdos_940.variants.three_powerful.R1.H2.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∃ δ : ℝ, 0 < δ ∧ ∃ C : ℝ, 0 < C ∧\n    ∀ᶠ n : ℕ in atTop, Odd n → ¬ 5 ∣ n →\n      let rf : ℝ := Nat.card {v : ℤ × ℤ × ℤ //\n        v.1 ^ 2 + v.2.1 ^ 2 + 25 * v.2.2 ^ 2 = (n : ℤ)}\n      let rg : ℝ := Nat.card {v : ℤ × ℤ × ℤ //\n        2 * v.1"
+    },
+    {
+      "id": "Erdos940.erdos_940.variants.three_powerful.R1.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ᶠ m : ℕ in atTop, Odd m → ¬ 5 ∣ m → m % 8 ≠ 3 →\n    ∃ x y z : ℤ, x ^ 2 + y ^ 2 + 5 ^ (3 : ℕ) * z ^ 2 = m"
+    },
+    {
+      "id": "Erdos940.erdos_940.variants.three_powerful.R1.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ᶠ m : ℕ in atTop, Odd m → ¬ 5 ∣ m → m % 8 ≠ 7 →\n    ∃ x y z : ℤ, x ^ 2 + y ^ 2 + 5 ^ (2 : ℕ) * z ^ 2 = m"
+    },
+    {
+      "id": "Erdos940.erdos_940.variants.three_powerful.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "let S := fun n:ℕ => ((range (5*n+1)) ×ˢ ((range (5*n+1)) ×ˢ (range (5*n+1)))).filter\n    (fun v:ℕ×ℕ×ℕ => 5*n=v.1^2+v.2.1^2+v.2.2^2)\n  ∀ᶠ n:ℕ in atTop,n%8=7 → (n:ℝ)^(49/100:ℝ)≤(S n).card\n\n-- A fixed-level congruence class occupies positive m"
+    },
+    {
+      "id": "Erdos940.erdos_940.variants.three_powerful.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "let S := fun n:ℕ => ((range (5*n+1)) ×ˢ ((range (5*n+1)) ×ˢ (range (5*n+1)))).filter\n    (fun v:ℕ×ℕ×ℕ => 5*n=v.1^2+v.2.1^2+v.2.2^2)\n  ∃ c C:ℝ, 0<c ∧ 0<C ∧ ∀ᶠ n:ℕ in atTop, n%8=7 → ¬25∣n →\n    c*((S n).card:ℝ) ≤ (((S n).filter (fun v => 25∣v"
+    },
+    {
+      "id": "Erdos940.erdos_940.variants.three_powerful.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ n : ℕ, (∀ a b : ℕ, n ≠ 4 ^ a * (8 * b + 7)) → ∃ x y z : ℕ, n = x ^ 2 + y ^ 2 + z ^ 2\n\n/-- Heath-Brown's theorem restricted to the residue class `7` modulo `8`. -/"
+    },
+    {
+      "id": "Erdos940.erdos_940.variants.three_powerful.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ᶠ n : ℕ in Filter.atTop, n % 8 = 7 →\n    ∃ x y z : ℕ, Nat.Full 2 x ∧ Nat.Full 2 y ∧ Nat.Full 2 z ∧ n = x + y + z"
+    }
+  ],
+  "enriched_utc": "2026-12-03T15:04:52Z"
+}

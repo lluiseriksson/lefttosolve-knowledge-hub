@@ -1,0 +1,37 @@
+{
+  "id": "mo-248192",
+  "title": "Maximum density of a double-node-colored graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/248192",
+  "module": "OMAStatements.S_mo_248192",
+  "file": "statements/mo-248192.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-248192.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a graph with the following properties. $C$ is a set of colors. The nodes of $G$ are $C \\choose 2$. For any node $v$, the neighborhood of $v$ is rainbow -- that is, for any two nodes $x, y$ adjacent to $v$, the two colors of $x$ are different from the two colors of $y$.\n\nWhat is the maximum number of edges $G$ might have (up to constant factors -- big O is fine)? Have these graphs been studied before?",
+  "lean": "theorem main :\n    ∃ C₁ C₂ : ℝ, 0 < C₁ ∧ 0 < C₂ ∧ ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c →\n      (∀ G : SimpleGraph (Node c), Rainbow G → (G.edgeSet.ncard : ℝ) ≤ C₂ * (c : ℝ) ^ 3) ∧\n      ∃ G : SimpleGraph (Node c), Rainbow G ∧ C₁ * (c : ℝ) ^ 3 ≤ G.edgeSet.ncard",
+  "solution": {
+    "problem_id": "mo-248192",
+    "handle": "unbowedgod",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130270",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T06:35:40.755795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:04:42Z"
+}

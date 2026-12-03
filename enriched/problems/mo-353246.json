@@ -1,0 +1,37 @@
+{
+  "id": "mo-353246",
+  "title": "Multilinear Morse functions on the n-torus",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/353246",
+  "module": "OMAStatements.S_mo_353246",
+  "file": "statements/mo-353246.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353246.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the $n$-dimensional Torus $T^n = \\prod_{i=1}^n S^1$ as a subset of $\\mathbb R^{2n} = \\prod_{i=1}^n \\mathbb R^2$ in the standard way.\n\nIs it true that a generic $n$-multilinear functional on $\\mathbb R^2$, i.e. a tensor in $T_0^n(\\mathbb R^2)$, defines a Morse function on $T^n$? If so, does a generic element have the minimal number of critical points $2^n$ (among Morse functions)?\n\nGeneric here refers to all but a Haar null set of exceptions (dense would also be fine). The statement is reasonable in my opinion since these multilinear functionals seem to be good \"height functions\" in this context and the statement is indeed true for $n=1,2$. For $n=1$ it is obviuously true for any nontrivial linear function on $\\mathbb R^2$. For $n=2$ we can write any $\\omega \\in T_0^n(\\mathbb R^2)$ as\n$$\n\\omega = a\\, e_1^* \\otimes e_1^* + b\\, e_1^* \\otimes e_2^* + c\\, e_2^* \\otimes e_1^* + d\\, e_2^* \\otimes e_2^*\n$$\nwith respect to the standard basis of $\\mathbb R^2$. Define the function $f : \\mathbb R \\times \\mathbb R \\to \\mathbb R$ by $f(s,t) = \\omega(e^{is},e^{it})$ and solve for critical points. For generic $a,b,c,d$ it follows rather quickly (modulo calculation errors) using the …",
+  "lean": "theorem main : ∀ n : ℕ, ∀ᵐ c : (Fin n → Fin 2) → ℝ, IsMorse (torusFun c)",
+  "solution": {
+    "problem_id": "mo-353246",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142920",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T14:51:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:04:49Z"
+}
