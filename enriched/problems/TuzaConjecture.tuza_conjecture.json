@@ -1,0 +1,107 @@
+{
+  "id": "TuzaConjecture.tuza_conjecture",
+  "title": "Tuza's conjecture",
+  "source": "Wikipedia",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 59,
+  "fame": 85,
+  "points": 83,
+  "ref": "https://en.wikipedia.org/wiki/Tuza%27s_conjecture",
+  "module": "FormalConjectures.Wikipedia.TuzaConjecture",
+  "file": "FormalConjectures/Wikipedia/TuzaConjecture.lean",
+  "line": 78,
+  "proofFile": "proofs/TuzaConjecture.tuza_conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Tuza's conjecture (1981): every finite graph $G$ satisfies $\\tau(G) \\le 2\\nu(G)$,\nwhere $\\tau(G)$ is its triangle covering number and $\\nu(G)$ is its triangle packing number.\nThe bound would be sharp, for example for $K_4$ and $K_5$.",
+  "lean": "theorem tuza_conjecture {V : Type} [Fintype V] (G : SimpleGraph V) :\n    triangleCoverNumber G ≤ 2 * trianglePackingNumber G",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (V : Type) [Fintype V] (G : SimpleGraph V), trianglePackingNumber G ≤ 3 →\n    triangleCoverNumber G ≤ 2 * trianglePackingNumber G"
+    },
+    {
+      "id": "TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (V : Type) [Fintype V] (G : SimpleGraph V), trianglePackingNumber G = 4 →\n    (∀ (k : ℕ) (F : Finset (Sym2 V)), 1 ≤ k → k < trianglePackingNumber G → F.card ≤ 2 * k →\n      trianglePackingNumber G < trianglePackingNumber (G.deleteEdges (F"
+    },
+    {
+      "id": "TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (V : Type) [Fintype V] (G : SimpleGraph V), trianglePackingNumber G = 4 →\n    (∀ (k : ℕ) (F : Finset (Sym2 V)), 1 ≤ k → k < trianglePackingNumber G → F.card ≤ 2 * k →\n      trianglePackingNumber G < trianglePackingNumber (G.deleteEdges (F"
+    },
+    {
+      "id": "TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (V : Type) [Fintype V] (G : SimpleGraph V), 5 ≤ trianglePackingNumber G →\n    (∀ (k : ℕ) (F : Finset (Sym2 V)), 1 ≤ k → k < trianglePackingNumber G → F.card ≤ 2 * k →\n      trianglePackingNumber G < trianglePackingNumber (G.deleteEdges (F"
+    },
+    {
+      "id": "TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ (V : Type) [Fintype V] (G : SimpleGraph V), trianglePackingNumber G = 3 →\n    ∃ T : Finset V, G.IsNClique 3 T ∧ ∃ e ∈ G.edgeSet, ∃ f ∈ G.edgeSet,\n      ∀ t : Finset V, G.IsNClique 3 t → 2 ≤ ((t : Set V) ∩ (T : Set V)).ncard →\n        (∀ x"
+    },
+    {
+      "id": "TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ (V : Type) [Fintype V] (G : SimpleGraph V), 4 ≤ trianglePackingNumber G →\n    (∀ T : Finset V, G.IsNClique 3 T → ∀ e ∈ G.edgeSet, ∀ f ∈ G.edgeSet,\n      ∃ t : Finset V, G.IsNClique 3 t ∧ 2 ≤ ((t : Set V) ∩ (T : Set V)).ncard ∧\n        ¬ ("
+    },
+    {
+      "id": "TuzaConjecture.tuza_conjecture.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ (V : Type) [Fintype V] (G : SimpleGraph V), trianglePackingNumber G ≤ 2 →\n    triangleCoverNumber G ≤ 2 * trianglePackingNumber G"
+    },
+    {
+      "id": "TuzaConjecture.tuza_conjecture.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ (V : Type) [Fintype V] (G : SimpleGraph V), 3 ≤ trianglePackingNumber G →\n    (∀ T : Finset V, G.IsNClique 3 T → ∀ e ∈ G.edgeSet, ∀ f ∈ G.edgeSet,\n      ∃ t : Finset V, G.IsNClique 3 t ∧ 2 ≤ ((t : Set V) ∩ (T : Set V)).ncard ∧\n        ¬ ("
+    },
+    {
+      "id": "TuzaConjecture.tuza_conjecture.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 34,
+      "statement_preview": "∀ (V : Type) [Fintype V] (G : SimpleGraph V), trianglePackingNumber G ≤ 1 →\n    triangleCoverNumber G ≤ 2 * trianglePackingNumber G"
+    },
+    {
+      "id": "TuzaConjecture.tuza_conjecture.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 34,
+      "statement_preview": "∀ (V : Type) [Fintype V] (G : SimpleGraph V), 2 ≤ trianglePackingNumber G →\n    triangleCoverNumber G ≤ 2 * trianglePackingNumber G"
+    }
+  ],
+  "enriched_utc": "2026-12-03T21:24:57Z"
+}

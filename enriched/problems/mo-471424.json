@@ -1,0 +1,37 @@
+{
+  "id": "mo-471424",
+  "title": "Minimum number of possible proper colorings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/471424",
+  "module": "OMAStatements.S_mo_471424",
+  "file": "statements/mo-471424.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471424.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Properly colored graph (edge has color) means that any two adjacent edges have distinct colors.\n\nFor any graph with $2k-2$ edges such that it can be properly colored using $k$ colors. What is the minimum number of $k$-colorings of a graph with $2k-2$ edges, over all graphs that admit such a coloring?\n\nFor example, If we construct the graph as a matching with $2k-2$ edges, then the number of possible properly colored matchings is $k^{2k-2}$. Thus, $k^{2k-2}$ is an upper bound.\n\nI guess the minimum number is more than $k!(k-2)!$; see an extremal graph as follows:\n\nBut how can I prove it?\n\nFurthermore, what is the minimum number of $k$-colorings of a graph with $k+s$ edges $(0< s \\le k-2)$, over all graphs that admit such a coloring? Is it more than $k!(k-2)_{s}$? (Write (k)_s for $k \\cdot (k-1) \\cdots (k-s+1)$)",
+  "lean": "theorem main :\n    ∀ k s : ℕ, 0 < s → s ≤ k - 2 → ∀ (V : Type) [Finite V] (G : SimpleGraph V),\n      G.edgeSet.ncard = k + s → G.lineGraph.Colorable k →\n        k.factorial * (k - 2).descFactorial s ≤ numEdgeColorings G k",
+  "solution": {
+    "problem_id": "mo-471424",
+    "handle": "nijv",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143965",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T21:14:29.38972+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:24:40Z"
+}

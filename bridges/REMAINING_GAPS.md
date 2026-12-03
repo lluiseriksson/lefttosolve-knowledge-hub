@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T21:14:44Z` (Cycle #43).
+Updated `2026-12-03T21:24:57Z` (Cycle #44).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -12,6 +12,8 @@ Updated `2026-12-03T21:14:44Z` (Cycle #43).
   - Open step: `oeis-a375215.R1.H2`
 - **`Homogeneous.monolithicSpace_exists_nhds_generated_countable`** (1 open steps remaining; repos: hausdorff-certificates, point-span-tangent-absorption, respaldo-hausdorff-certificates, respaldo-point-span-tangent-absorption)
   - Open step: `Homogeneous.monolithicSpace_exists_nhds_generated_countable.R1.H2`
+- **`oeis-a113917`** (1 open steps remaining; repos: aqft-split-inclusion-series, pascal-repeated-entries-sharp-density, respaldo-aqft-split-inclusion-series, split-graph-2pebbling, submodular-base-polytope-geometry, sunflower-base-certificates)
+  - Open step: `oeis-a113917.R1.H2`
 - **`oeis-a374613`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `oeis-a374613.R1.H1`
 - **`oeis-a217564`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
@@ -74,24 +76,20 @@ Updated `2026-12-03T21:14:44Z` (Cycle #43).
 - **`Green3.green_3`** (2 open steps remaining; repos: det-matrix-product-verification-certificates, unitary-multiplicative-finite-free-info, envy-free-cake5-certificates, envy-free-five-agent-certificates, finite-free-heatflow-geometry, finite-free-otto-villani)
   - Open step: `Green3.green_3.R2.H1.R1.H3.R1.H2`
   - Open step: `Green3.green_3.R2.H1.R1.H3`
+- **`oeis-a397047`** (2 open steps remaining; repos: unary-tracker-t-count-lower-bounds)
+  - Open step: `oeis-a397047.R1.H1`
+  - Open step: `oeis-a397047.R1.H2`
 - **`oeis-a271714`** (2 open steps remaining; repos: general)
   - Open step: `oeis-a271714.R1.H1`
   - Open step: `oeis-a271714.R1.H2`
 - **`oeis-a282984`** (2 open steps remaining; repos: hypercube-edge-c6-q4, ternary-cap-set-growth-certificates, vinogradov-two-source-extractors-certificates)
   - Open step: `oeis-a282984.R1.H1`
   - Open step: `oeis-a282984.R1.H2`
-- **`Green14.W_3_13`** (2 open steps remaining; repos: general)
-  - Open step: `Green14.W_3_13.R1.H1.R1.H2.R1.H2`
-  - Open step: `Green14.W_3_13.R1.H1.R2.H2`
-- **`oeis-a345079`** (3 open steps remaining; repos: openai-strongly-polynomial-lp-certificates, polynomial-master-equations-certificates, complex-polynomial-szego-mahler-geometry, polynomial-decomposition-reconfig-certificates, polynomial-heat-collapse, nearly-optimal-integer-roots-certificates)
-  - Open step: `oeis-a345079.R1.H1`
-  - Open step: `oeis-a345079.R1.H2`
-  - Open step: `oeis-a345079.R1.H3`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `97` steps solved in last 24h (`3447` total solved steps)
-- **`Erdos101.erdos_101`**: `10` steps solved in last 24h (`1102` total solved steps)
+- **`Erdos1052.erdos_1052`**: `98` steps solved in last 24h (`3449` total solved steps)
+- **`Erdos101.erdos_101`**: `9` steps solved in last 24h (`1102` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `9` steps solved in last 24h (`937` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `7` steps solved in last 24h (`323` total solved steps)
@@ -103,6 +101,8 @@ Updated `2026-12-03T21:14:44Z` (Cycle #43).
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a003185`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`Erdos940.erdos_940.variants.three_powerful`**: `2` steps solved in last 24h (`5` total solved steps)
+- **`oeis-a113917`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`TuzaConjecture.tuza_conjecture`**: `1` steps solved in last 24h (`5` total solved steps)
 - **`Constant14.c14_le_432`**: `1` steps solved in last 24h (`4` total solved steps)
 - **`oeis-a271665`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`wpc-illumination-conjecture`**: `1` steps solved in last 24h (`1` total solved steps)
@@ -118,5 +118,3 @@ Updated `2026-12-03T21:14:44Z` (Cycle #43).
 - **`Erdos1206.erdos_1206.parts.ii`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a339602`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a292389`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`BergeFulkersonConjecture.berge_fulkerson_conjecture`**: `1` steps solved in last 24h (`2` total solved steps)
-- **`ComplexityTheory.P_ne_NP`**: `1` steps solved in last 24h (`1` total solved steps)

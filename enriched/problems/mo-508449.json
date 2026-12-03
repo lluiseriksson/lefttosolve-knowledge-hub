@@ -1,0 +1,36 @@
+{
+  "id": "mo-508449",
+  "title": "Sufficient condition at infinity for uniqueness of a non-linear parabolic PDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/508449",
+  "module": "OMAStatements.S_mo_508449",
+  "file": "statements/mo-508449.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-508449.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let me consider the harmonic map heat flow from $\\mathbb R^2$ onto $S^2 \\subset \\mathbb R^3$, given by\n\\begin{equation}\n\\begin{cases}\n\\partial_t u = \\Delta u + |\\nabla u|^2 u & \\text{in } \\mathbb R^2 \\times (0, T)\\\\\nu(\\cdot, 0) = u_0 & \\text{in } \\mathbb R^2.\n\\end{cases}\n\\end{equation}\nwith $u_0 \\in C^2$ (say) such that $E(u_0) = \\frac{1}{2}\\int_{\\mathbb R^2} |\\nabla u_0|^2< +\\infty$ and the initial data satisfies\n$$\\lim_{|x| \\to \\infty} u_0(x) = e_3 = (0, 0, 1).$$\nTo guarantee uniqueness of solution for such problem, we need to prescribe the behaviour of our solution at $|x| \\to \\infty$. Otherwise, we can construct multiple solutions to this problem using Tychonoff counterexample for the heat equation.\n\nI would like to find a sufficient condition on the solution to get uniqueness. I can prove uniqueness of solution when the condition is\n\n$$\\lim_{|x| \\to \\infty} \\nabla u(x, t) = 0 \\quad \\text{uniformly in }t.$$\n\nby means of the heat kernel and Banach fixed point theorem (which gives me uniqueness).\n\nI would like to know if this can be relaxed to\n\n$$\\lim_{|x| \\to \\infty} u(x, t) = e_3 \\quad \\text{uniformly in }t.$$\n\nI tried several things but I can't get uniqueness. Any help would …",
+  "lean": "theorem main :\n    ∀ T : ℝ, 0 < T → ∀ u₀ : Plane → Ambient, ContDiff ℝ 2 u₀ →\n      (∀ x, ‖u₀ x‖ = 1) → Integrable (energyDensity u₀) →\n      (∀ ε : ℝ, 0 < ε → ∃ R : ℝ, 0 ≤ R ∧ ∀ x : Plane,\n        R ≤ ‖x‖ → ‖u₀ x - north‖ < ε) →\n      ∀ u v : ℝ → Plane → Ambient, classicalFlow T u₀ u → classicalFlow T u₀ v →\n        atNorthUniformly T u → atNorthUniformly T v → ∀ t ∈ Ico 0 T, u t = v t",
+  "solution": {
+    "problem_id": "mo-508449",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110630",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T23:37:19.710354+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:24:44Z"
+}

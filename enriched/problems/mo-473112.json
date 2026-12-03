@@ -1,0 +1,36 @@
+{
+  "id": "mo-473112",
+  "title": "Dispersion points of Lipschitz functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/473112",
+  "module": "OMAStatements.S_mo_473112",
+  "file": "statements/mo-473112.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473112.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a function $f: \\mathbb R^n \\to \\mathbb R^m$ with $m < n$, we say that $x \\in \\mathbb R^n$ is a dispersion point of $f$ if\n\n$$\\liminf_{y \\to x} \\frac{|f(y) - f(x)|}{|y - x|} > 0.$$\n\nQuestion: What is the supremal Hausdorff dimension of the set of dispersion points of a Lipschitz function from $\\mathbb R^n$ to $\\mathbb R^m$?\n\nRemark: As an example of a Lipschitz function to a lower dimensional Euclidean space with a dispersion point, the Euclidean norm function $|x|$ on $\\mathbb R^n$ has a dispersion point at the origin.",
+  "lean": "theorem main :\n    (∀ (n : ℕ), 2 ≤ n → ∀ (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin 1)),\n      (∃ K : NNReal, LipschitzWith K f) →\n      (dispersionPoints f).Countable ∧ dimH (dispersionPoints f) = 0) ∧\n    (∀ (m n : ℕ), 1 ≤ m → m < n →\n      (∀ (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)),\n        (∃ K : NNReal, LipschitzWith K f) →\n        dimH (dispersionPoints f) ≤ (m : ENNReal)) ∧\n      (∃ (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)) (K : NNReal),\n        LipschitzWith K f ∧ (dispersionPoints f).Nonempty ∧\n        dimH (dispersionPoints f) = ((m - 1 : ℕ) : ENNReal)))",
+  "solution": {
+    "problem_id": "mo-473112",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-473112.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:31:57.357282+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:24:51Z"
+}

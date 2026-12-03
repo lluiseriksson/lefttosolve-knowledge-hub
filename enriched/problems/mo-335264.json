@@ -1,0 +1,36 @@
+{
+  "id": "mo-335264",
+  "title": "On the the number of intersections of a knotted polygon with a plane.(Milnor's paper)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/335264",
+  "module": "OMAStatements.S_mo_335264",
+  "file": "statements/mo-335264.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-335264.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to understand the article \"on the total curvature of knots\" by John. W. Milnor. here is the free access to the article . \n\nthe last theorem in this paper indicates that for every knotted polygon in $\\mathbb{R}^{3}$ with $\\mu < \\infty$ there exists a plane that intersects the polygon in at least 6 points. Through the proof of the theorem, the author denotes the polygon by $P$ and then after some steps, he divides the polygon into two polygons $P_{1}$ and $P_{2}$ such that $P_{1}$ is knotted with fewer sides than $P$ and then proves the theorem. My question is how did the author claim that $P_{1}$ has fewer sides than $P$?\n\nthank you in advance for your helps.",
+  "lean": "theorem main : ∀ (h : Point →ₗ[ℝ] ℝ) (t : ℝ) (x y : Point) (lo hi : List Point),\n    knotted (lo ++ hi) → ((lo ++ hi).map h).Nodup →\n    x ≠ y → h x = t → h y = t →\n    x ∈ openSegment ℝ (hi.getLastD x) (lo.headD x) →\n    y ∈ openSegment ℝ (lo.getLastD y) (hi.headD y) →\n    (∀ z ∈ lo, h z < t) → (∀ z ∈ hi, t < h z) →\n    minima h (cut x y lo) = 2 →\n    minima (fun z => -h z) (cut x y lo) = 1 →\n    3 ≤ minima h (cut x y lo) + minima h (cut y x hi) →\n    ∀ piece : List Point, (piece = cut x y lo ∨ piece = cut y x hi) →\n      knotted piece → piece.length < (lo ++ hi).length",
+  "solution": {
+    "problem_id": "mo-335264",
+    "handle": "scott-cmd11",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143845",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T21:10:44.003723+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:24:46Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-503168",
+  "title": "Inequality for Cauchy surface area formula",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/503168",
+  "module": "OMAStatements.S_mo_503168",
+  "file": "statements/mo-503168.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503168.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following formula is known due to Cauchy. Suppose that $E \\subset \\mathbb R^n$ is a convex body. Then\n\\begin{align*}\n |\\partial E| = \\frac{1}{\\omega_{n-1}}\\int_{S^{n-1}} |\\pi_u(E)| \\mathrm d \\sigma(u)\n\\end{align*}\nwhere $\\pi_u$ is the projection of $E$ onto the plane orthogonal to $u$, $\\sigma(u)$ is the standard surface measure on $S^{n-1}$, and $\\omega_{n-1}$ is the volume of the unit ball in $\\mathbb R^{n-1}$. A short proof is available here.\n\nI am curious for what classes of non-convex sets we can claim that\n\\begin{align*}\n C_n|\\partial E| \\geq \\frac{1}{\\omega_{n-1}}\\int_{S^{n-1}} |\\pi_u(E)| \\mathrm d \\sigma(u)\n\\end{align*}\nfor some constant $C_n>0$, and how good can $C_n$ be. It seems trivially that I can pick $C_n$ to be $\\frac{\\kappa_{n-1}}{\\omega_{n-1}}$ where $\\kappa_{n-1}$ is the surface area of $S^{n-1} \\subset \\mathbb R^n$ where I use that $|\\pi_u(E)| \\leq |\\partial E|$. Is this the best we can do?",
+  "lean": "theorem main :\n    (∀ (k : ℕ) (a b c d : Fin k → ℝ),\n      (∀ i, a i < b i) → (∀ i, c i < d i) →\n      let E : Set (EuclideanSpace ℝ (Fin 2)) :=\n        ⋃ i : Fin k, {x | x 0 ∈ Set.Icc (a i) (b i) ∧ x 1 ∈ Set.Icc (c i) (d i)};\n      μH[1] (frontier E) < ⊤ ∧ cauchyArea2D E ≤ (μH[1] (frontier E)).toReal) ∧\n    (let Q : Set (EuclideanSpace ℝ (Fin 2)) :=\n        {x | x 0 ∈ Set.Icc (0 : ℝ) 1 ∧ x 1 ∈ Set.Icc (0 : ℝ) 1};\n      cauchyArea2D Q = 4 ∧ (μH[1] (frontier Q)).toReal = 4) ∧\n    (let L : Set (EuclideanSpace ℝ (Fin 2)) :=\n        {x | x 0 ∈ Set.Icc (0 : ℝ) 1 ∧ x 1 = 0};\n      cauchyArea2D L = 2 ∧ (μH[1] (frontier L)).toReal = 1)",
+  "solution": {
+    "problem_id": "mo-503168",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-503168.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:32:57.321535+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:24:47Z"
+}

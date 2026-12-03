@@ -1,0 +1,36 @@
+{
+  "id": "mo-476248",
+  "title": "Generalized Rademacher theorem for fractional derivatives",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/476248",
+  "module": "OMAStatements.S_mo_476248",
+  "file": "statements/mo-476248.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476248.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that if $f$ is $\\alpha$ Holder and $\\gamma<\\alpha$ then $f$ is $\\gamma$ fractional differentiable. See Theorem 14 in the paper by G. H. Hardy and J. E. Littlewood, \"Some properties of fractional integrals. I.\"\nMathematische Zeitschrift 27, 565-606 (1928), JFM 54.0275.05.\n\nRademacher's theorem says that if $f$ is $1$ Holder then $f$ is $1$ differentiable almost everywhere.\n\nSuppose that $f$ is $\\alpha$ Holder. Is $f$ $\\alpha$ differentiable almost everywhere?\n\nRecall that\n$$D^\\alpha f(x):=\\frac{1}{\\Gamma(1-\\alpha)}\\frac{d}{dx}\\int_0^x\\frac{f(t)}{(x-t)^\\alpha}dt.$$",
+  "lean": "theorem main :\n    ¬ (∀ (α : ℝ), 0 < α → α < 1 → ∀ f : ℝ → ℝ,\n      (∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ Set.Ici (0 : ℝ), ∀ y ∈ Set.Ici (0 : ℝ),\n        |f x - f y| ≤ C * |x - y| ^ α) →\n      ∀ᵐ x ∂(volume.restrict (Set.Ioi (0 : ℝ))),\n        DifferentiableAt ℝ\n          (fun y : ℝ => ∫ t in (0 : ℝ)..y, f t / (y - t) ^ α) x)",
+  "solution": {
+    "problem_id": "mo-476248",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143956",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T21:10:47.264463+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:24:45Z"
+}

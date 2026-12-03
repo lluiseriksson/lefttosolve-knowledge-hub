@@ -1,0 +1,36 @@
+{
+  "id": "mo-489985",
+  "title": "Lower bound estimation by moment generating function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/489985",
+  "module": "OMAStatements.S_mo_489985",
+  "file": "statements/mo-489985.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489985.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a sequence of random variables $Z_n$ such that $Z_n\\to 0$ a.s. And I know the moment generating function of $Z_n$ is $M_n(\\lambda)$. My goal is to show that\n\n$$n\\mathbb{P}[Z_n>M]\\to +\\infty$$\nfor some positive number M. So I need a lower bound estimation for the tail probability of $Z_n$. Are there any way to do it?\n\nTo be more precisely, the formula for $M_n(\\lambda)$ is\n\n$$\\log(M_n(\\lambda))=\\int_0^{\\frac{1}{n}}ds\\int_0^\\infty \\frac{e^{-\\frac{x^2}{2s}}(e^{\\lambda f(x)}-1)}{\\pi\\sqrt{s(1-s)}}dx,$$\nwhere $f(x)$ is a continue function such that $f(0)=0$. Find a such function that makes $n\\mathbb{P}[Z_n>M]\\to +\\infty$ would be good for me. But knowing some general way to do the lower bound estimation also means a lot to me.",
+  "lean": "theorem main :\n    ¬ ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)\n        (Z : ℕ → Ω → ℝ) (f : ℝ → ℝ) (M : ℝ),\n      Continuous f ∧\n      f 0 = 0 ∧\n      0 < M ∧\n      (∀ n, Measurable (Z n)) ∧\n      (∀ n ω, 0 ≤ Z n ω) ∧\n      (∀ᵐ ω ∂P, Tendsto (fun n => Z n ω) atTop (𝓝 0)) ∧\n      (∀ n ≥ 2, ∀ lam ≤ (0 : ℝ),\n        Integrable (fun ω => Real.exp (lam * Z n ω)) P ∧\n        (∀ s ∈ Set.Ioo (0 : ℝ) (1 / (n : ℝ)),\n          IntegrableOn (fun x => Real.exp (-x ^ 2 / (2 * s)) * (Real.exp (lam * f x) - 1) /\n            (Real.pi * Real.sqrt (s * (1 - s)))) (Set.Ioi 0)) ∧\n        IntervalIntegrable (fun s => ∫ x in Set.Ioi 0,\n          Real.exp (-x ^ 2 / (2 * s)) * (Real.exp (lam * f x) - 1) /\n            (Real.pi * Real.sqrt (s * (1 - s)))) volume 0 (1 / (n : ℝ)) ∧\n        Real.log (∫ ω, Real.exp (lam * Z n ω) ∂P) =\n          ∫ s in (0 : ℝ)..(1 / (n : ℝ)), ∫ x in Set.Ioi 0,\n            Real.exp (-x ^ 2 / (2 * s)) * (Real.exp (lam * f x) - 1) /\n              (Real.pi * Real.sqrt (s * (1 - s)))) ∧\n      Tendsto (fun n : ℕ => (n : ℝ) * P.real {ω | M < Z n ω}) atTop atTop",
+  "solution": {
+    "problem_id": "mo-489985",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-489985.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:32:17.190955+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:24:49Z"
+}

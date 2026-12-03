@@ -1,0 +1,36 @@
+{
+  "id": "mo-473556",
+  "title": "Show integral is positive",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/473556",
+  "module": "OMAStatements.S_mo_473556",
+  "file": "statements/mo-473556.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473556.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does anyone have any advice or help on how to analytically solve the following problem?\n\nProve that the function\n$$\n\\operatorname{f}\\left(r\\right) =\n\\int_{0}^{\\infty}\\operatorname{J}_{0}\\left(rx\\right)\\,\n\\mathrm e^{-ax^{2}}\\cos\\left(x\\right)x\\,\\mathrm dx\\,,\\quad r \\geq 0\n$$\nis positive beyond a certain value for $a$ positive, where the exact threshold for $a$ is the one needed to ensure that it is positive at the origin.\n\nSome notes:\n\n• It is easy to calculate the exact value of $a$ beyond which $\\operatorname{f}\\left(0\\right)$ is positive. Also,\n$\\operatorname{f}\\left(r\\right) \\to 0$ as $r \\to \\infty$.\n\n• So if I can prove that $\\operatorname{f}$ cannot have any zeros (or local minima) it would prevent it from becoming negative.\n\n• I am not sure though if looking at the critical points of $\\operatorname{f}$ is the right way to go.\n\nThanks in advance for any help :) Even help in gauging how easy/difficult this question is is welcome.",
+  "lean": "theorem main :\n    ∃ a₀ : ℝ, 0 < a₀ ∧\n      (∀ a : ℝ, 0 < a → (0 < f a 0 ↔ a₀ < a)) ∧\n      (∀ a : ℝ, a₀ < a → ∀ r : ℝ, 0 ≤ r → 0 < f a r)",
+  "solution": {
+    "problem_id": "mo-473556",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-473556.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:32:01.032788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:24:50Z"
+}

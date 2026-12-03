@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a065558",
+  "title": "A065558: Let Gn be the group of invertible 2 X 2 matrices mod n (sequence A000252). a(n) is the maximal degree of an irreducible representa",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A065558",
+  "module": "OMAStatements.S_oeis_a065558",
+  "file": "statements/oeis-a065558.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a065558.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(2n) = 2*A001615(n).",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → (a (2 * n) : ℚ) = 2 * psi n",
+  "solution": {
+    "problem_id": "oeis-a065558",
+    "handle": "Brean0",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122651",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-01T23:34:02.322523+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:24:41Z"
+}

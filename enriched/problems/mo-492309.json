@@ -1,0 +1,36 @@
+{
+  "id": "mo-492309",
+  "title": "Convergence of mollifiers of a Lipschitz function on a codimension 1 subspace",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/492309",
+  "module": "OMAStatements.S_mo_492309",
+  "file": "statements/mo-492309.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492309.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:\\mathbb{R}^2\\to \\mathbb{R}$ be $L$-Lipschitz. Let\n$f_\\varepsilon:=f*\\eta_\\varepsilon$ be its smooth $\\varepsilon$-mollification, where\n\n• $\\eta_\\varepsilon(x)=\\frac{1}{C\\varepsilon^2}\\eta(|x|/\\varepsilon)$ and\n\n• $\\eta:\\mathbb{R}\\to\\mathbb{R}$ is a standard smooth cut-off function taking values in $[0,1]$, integrating to $C$ and such that $\\eta=1$ on $(-1,1)$, $\\eta=0$ outside $(2,2)$, and $|\\eta'|\\leq 2$.\n\nIt is standard that $f_\\varepsilon$ is also $L$-Lipschitz and that, as $\\varepsilon\\to 0$, $f_\\varepsilon \\to f$ pointwise and $Df_\\varepsilon \\to Df$ $\\mathcal{L}^2$-a.e.\n\nClearly, $f$ restricted to $\\mathbb{R}\\times \\{0\\}$ is still Lipschitz, and hence (by Rademacher's theorem) for $\\mathcal{H}^1$-a.e. $X\\in P$ the derivative $\\frac{\\partial f}{\\partial x}$ exists at $X$. I am trying to figure out if it is true that, for $f_\\varepsilon$ defined as above (i.e. the mollification of $f$ on the whole $\\mathbb{R}^2$), there exists a sequence $\\varepsilon_j\\searrow 0$ such that the following holds:\n$$\n\\frac{\\partial f_{\\varepsilon_j}}{\\partial x}(X)\\to \\frac{\\partial f}{\\partial x}(X)\\quad\\quad\\text{for $\\mathcal{H}^{1}$-a.e. $X\\in \\mathbb{R}\\times …",
+  "lean": "theorem main :\n    ∃ f : ℝ × ℝ → ℝ,\n      (∀ p q : ℝ × ℝ, |f p - f q| ≤ eucNorm (p - q)) ∧\n      (∀ x : ℝ, f (x, 0) = 0) ∧\n      ∀ η : ℝ → ℝ, IsStandardRadialCutoff η →\n        ∀ ε : ℕ → ℝ, (∀ j, 0 < ε j) → Filter.Tendsto ε Filter.atTop (nhds 0) →\n          ¬ (∀ᵐ x : ℝ,\n              Filter.Tendsto (fun j => deriv (fun t => mollify η f (ε j) (t, 0)) x)\n                Filter.atTop (nhds (deriv (fun t => f (t, 0)) x)))",
+  "solution": {
+    "problem_id": "mo-492309",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-492309.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-03T19:32:28.540187+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T21:24:48Z"
+}

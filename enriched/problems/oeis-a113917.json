@@ -1,0 +1,43 @@
+{
+  "id": "oeis-a113917",
+  "title": "A113917: Maximal element of Image^inf({ 2 }) under repeated base-n zero-split squaring.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 24,
+  "points": 41,
+  "ref": "https://oeis.org/A113917",
+  "module": "OMAStatements.S_oeis_a113917",
+  "file": "statements/oeis-a113917.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a113917.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) is finite for all n.",
+  "lean": "theorem main :\n    ∀ b : ℕ, 2 ≤ b → ∃ m : ℕ,\n      IsGreatest {y | Relation.ReflTransGen (ZeroSplit b) 2 y} m",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a113917.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 20,
+      "statement_preview": "∀ k : ℕ, 0 < k → ∃ m : ℕ,\n    IsGreatest {y | Relation.ReflTransGen (ZeroSplit (2 ^ k)) 2 y} m"
+    },
+    {
+      "id": "oeis-a113917.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 20,
+      "statement_preview": "∀ b : ℕ, 2 ≤ b → (∀ k : ℕ, b ≠ 2 ^ k) → ∃ m : ℕ,\n    IsGreatest {y | Relation.ReflTransGen (ZeroSplit b) 2 y} m"
+    }
+  ],
+  "enriched_utc": "2026-12-03T21:24:56Z"
+}
