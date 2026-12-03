@@ -1,0 +1,36 @@
+{
+  "id": "mo-402547",
+  "title": "Differentiability/continuity of stabilizing solution to algebraic Riccati equation with respect to matrix parameters",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/402547",
+  "module": "OMAStatements.S_mo_402547",
+  "file": "statements/mo-402547.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402547.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When solving the LQR problem to find the optimal feedback matrix $K^*$, i.e. solving\n\\begin{align*}\n\\min_K &\\int_0^\\infty \\left(x^TQx + u^TRu\\right)dt,\\\\\n\\text{s.t. }&\\dot{x} = Ax+Bu,\\\\\n&u=-Kx,\n\\end{align*}\nwhere $x\\in\\mathbb{R}^n$, $u\\in\\mathbb{R}^q$, $A,B,Q,R,K$, are real and of appropriate dimension, it is well-known that to solve this problem, the solution the algebraic Riccati equation can be used:\n$$A^TP+PA-PBR^{-1}B^TP = -Q,$$\nwhere, for simplicity, say $R\\succ 0$, $Q\\succ 0$. Now, if $A,B$ are stabilizable, the unique, stabilizing, symmetric and positive-definite solution $P^*$ is unique (correct me if I'm wrong). Let's say that the set of possible stabilizing solutions for given $Q,R$ to the Riccati equation is denoted by $\\mathcal{P}^*(Q,R)$.\n\nUltimately, my goal is to check whether the gradient of the unique stabilizing solution with respect to $Q,R$ exists, and if so, compute it at a given $Q,R$. From what I've read about convex, parametric optimization problems (since, e.g., this paper shows that finding the unique, stabilizing solution $P^*$ can also be formulated as an SDP problem), this first requires that the solution set $\\mathcal{P}^*(Q,R)$ is a singleton, i.e., …",
+  "lean": "theorem main : ∀ {n q : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (B : Matrix (Fin n) (Fin q) ℝ)\n    (Q₀ : Matrix (Fin n) (Fin n) ℝ) (R₀ : Matrix (Fin q) (Fin q) ℝ)\n    (P₀ : Matrix (Fin n) (Fin n) ℝ),\n    Q₀.PosDef → R₀.PosDef → IsStabilizingSolution A B Q₀ R₀ P₀ →\n    ∃ F : Matrix (Fin n) (Fin n) ℝ × Matrix (Fin q) (Fin q) ℝ → Matrix (Fin n) (Fin n) ℝ,\n      F (Q₀, R₀) = P₀ ∧ DifferentiableAt ℝ F (Q₀, R₀) ∧\n      (∀ (dQ : Matrix (Fin n) (Fin n) ℝ) (dR : Matrix (Fin q) (Fin q) ℝ),\n        (A - B * (R₀⁻¹ * Bᵀ * P₀))ᵀ * fderiv ℝ F (Q₀, R₀) (dQ, dR) +\n          fderiv ℝ F (Q₀, R₀) (dQ, dR) * (A - B * (R₀⁻¹ * Bᵀ * P₀)) + dQ +\n          (R₀⁻¹ * Bᵀ * P₀)ᵀ * dR * (R₀⁻¹ * Bᵀ * P₀) = 0) ∧\n      ∀ᶠ QR in 𝓝 (Q₀, R₀), QR.1ᵀ = QR.1 → QR.2ᵀ = QR.2 →\n        ∀ P, IsStabilizingSolution A B QR.1 QR.2 P ↔ P = F QR",
+  "solution": {
+    "problem_id": "mo-402547",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126174",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T03:14:07.119604+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:05:07Z"
+}

@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-03T16:55:16Z",
-  "cycle": 18,
-  "count": 232,
+  "updated_utc": "2026-12-03T17:05:07Z",
+  "cycle": 19,
+  "count": 242,
   "items": [
     {
       "problem_id": "oeis-a135255",
@@ -25,29 +25,6 @@
         "sunflower-base-certificates"
       ],
       "top_repo_score": 5,
-      "priority_score": 74
-    },
-    {
-      "problem_id": "oeis-a088508",
-      "title": "A088508: Smallest m such that n divides floor(Pi*10^m), Pi=3.14...",
-      "outcome": "open",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-03T16:48:19.582896+00:00",
-      "pr_url": "",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 37,
-      "module": "OMAStatements.S_oeis_a088508",
-      "proofFile": "proofs/oeis-a088508.lean",
-      "lean_preview": "theorem main : ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, n ∣ ⌊Real.pi * 10 ^ m⌋₊",
-      "open_steps_remaining": [
-        "oeis-a088508.R1.H2"
-      ],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [],
-      "top_repo_score": 0,
       "priority_score": 74
     },
     {
@@ -6418,6 +6395,115 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-455276",
+      "title": "Is there a combinatorial interpretation for the change of basis matrix in the Frobenius normal form representation?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T03:57:38.402488+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127147",
+      "fields": [
+        "Combinatorics",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_455276",
+      "proofFile": "proofs/mo-455276.lean",
+      "lean_preview": "theorem main :\n    ∀ {K : Type*} [Field K] [CharZero K] {n : ℕ}\n      (G : SimpleGraph (Fin (n + 1))) [DecidableRel G.Adj]\n      (U : Matrix (Fin (n + 1)) (Fin (n + 1)) K),\n      let A := G.adjMatrix K\n      let C := companion (n := n) A.charpoly\n      U.det ≠ 0 → A = U * C * U⁻¹ →\n      let w := U.",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "frobenius",
+        "graph",
+        "matrix",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "spectral-graph-extremal-geometry",
+        "polynomial-master-equations-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "graph-slepian-area-laws",
+        "hypercube-edge-c6-q4"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 138
+    },
+    {
+      "problem_id": "arxiv-2410.04069",
+      "title": "Completely Li--Yorke chaotic homeomorphisms with positive entropy",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T03:54:11.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127098",
+      "fields": [
+        "Dynamical Systems"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2410_04069",
+      "proofFile": "proofs/arxiv-2410.04069.lean",
+      "lean_preview": "theorem main : ∀ (X : Type*) [MetricSpace X] [CompactSpace X] [Nonempty X] (T : X ≃ₜ X),\n    (∀ x y : X, PosProximal T x y ∨ PosProximal T.symm x y) →\n    ∃ p : X, T p = p ∧ (∀ q : X, T q = q → q = p) ∧\n      IsMinimalPoint T p ∧ ∀ x : X, IsMinimalPoint T x → x = p",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp",
+        "entropy"
+      ],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "openai-tensor-asymptotic-spectrum-certificates",
+        "positive-grassmannian-plucker-chasm",
+        "quantum-entropic-metric-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 124
+    },
+    {
+      "problem_id": "mo-124161",
+      "title": "Hilbert Matrix and Approximation Theory",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T03:50:37.829537+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127012",
+      "fields": [
+        "Combinatorics",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_124161",
+      "proofFile": "proofs/mo-124161.lean",
+      "lean_preview": "theorem main : ∀ a b : ℝ, a ≤ b → b - a < 4 → ∀ ε : ℝ, 0 < ε →\n    ∃ P : Polynomial ℤ, P ≠ 0 ∧\n      (∫ x in a..b, (P.eval₂ (Int.castRingHom ℝ) x) ^ 2) < ε",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "hilbert",
+        "matrix",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "legendre-symbol-determinants-certificates",
+        "constructive-approximation-extremals",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
+    },
+    {
       "problem_id": "mo-385666",
       "title": "Lower Gaussian estimates for Dirichlet heat kernel on manifolds",
       "outcome": "pending",
@@ -6493,6 +6579,238 @@
       ],
       "top_repo_score": 11,
       "priority_score": 136
+    },
+    {
+      "problem_id": "mo-394693",
+      "title": "How can I prove a randomly generated matrix has distinct non-zero eigenvalues?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T03:39:29.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126108",
+      "fields": [
+        "Probability",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_394693",
+      "proofFile": "proofs/mo-394693.lean",
+      "lean_preview": "theorem main : ∀ (M K : ℕ), K ≤ M → ∀ a : Fin K → ℝ, (∀ k, a k ≠ 0) →\n    ∀ μ : Measure (Fin M → Fin K → ℂ), μ ≪ volume →\n    ∀ᵐ H ∂μ, (A a H).rank = K ∧\n      ∃ s : Finset ℝ, s.card = K ∧ (0 : ℝ) ∉ s ∧\n        (A a H).charpoly = X ^ (M - K) * ∏ x ∈ s, (X - C (x : ℂ))",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "matrix",
+        "singular value"
+      ],
+      "matched_repos": [
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "det-matrix-product-verification-certificates",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "lean-transfer-matrix",
+        "respaldo-lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-408279",
+      "title": "Injectivity of certain homomorphisms on free groups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T03:36:01.771658+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126237",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_408279",
+      "proofFile": "proofs/mo-408279.lean",
+      "lean_preview": "theorem main :\n    ∀ {A₁ A₂ B₁ B₂ : Type} [Finite A₁] [Finite A₂] [Finite B₁] [Finite B₂]\n      (f : FreeGroup (A₁ ⊕ A₂) →* FreeGroup (B₁ ⊕ B₂)),\n      (∀ x : FreeGroup A₁, ∃ y : FreeGroup B₁,\n        f (FreeGroup.map Sum.inl x) = FreeGroup.map Sum.inl y) →\n      Function.Injective (f.comp (FreeGrou",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "openai-simple-polytope-diameter-certificates",
+        "unitary-multiplicative-finite-free-info",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "envy-free-cake5-certificates",
+        "envy-free-five-agent-certificates",
+        "finite-free-heatflow-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "arxiv-2012.01516",
+      "title": "Joint Realizability of Monotone Boolean functions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T03:36:00.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126567",
+      "fields": [
+        "Dynamical Systems"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2012_01516",
+      "proofFile": "proofs/arxiv-2012.01516.lean",
+      "lean_preview": "theorem main :\n    (∀ (n : ℕ) (i : Fin (n + 1)) (f : (Fin (n + 1) → Bool) → Bool), Monotone f →\n      col i (truthSet f ∩ floor i) ⊆ col i (truthSet f ∩ ceiling i)) ∧\n    (∀ (n : ℕ) (i : Fin (n + 1)) (f g : (Fin (n + 1) → Bool) → Bool), Monotone f → Monotone g →\n      truthSet f ⊆ truthSet g →\n     ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "boolean",
+        "complexity",
+        "graph",
+        "monotone"
+      ],
+      "matched_repos": [
+        "graph-slepian-area-laws",
+        "dynamical-contraction-symplectic-geometry",
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "monotone-splitting-cayley-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 127
+    },
+    {
+      "problem_id": "arxiv-2306.01537",
+      "title": "The radius of a self-repelling star polymer",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T03:24:50.874647+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126284",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2306_01537",
+      "proofFile": "proofs/arxiv-2306.01537.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (p α : ℝ), 0 < p → p < 1 → p < α → α < 1 →\n    ∑ k ∈ (Finset.range (n + 1)).filter (fun k : ℕ => α * (n : ℝ) < (k : ℝ)),\n        (n.choose k : ℝ) * p ^ k * (1 - p) ^ (n - k) ≤\n      ((1 - α) * p / (α * (1 - p))) ^ (α * (n : ℝ)) *\n        ((1 - p) + p * (α * (1 - p) / ((1 - α",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft"
+      ],
+      "matched_keywords": [
+        "polymer"
+      ],
+      "matched_repos": [
+        "lean-rooted-tree-polymer-expansion",
+        "hitting-time-index-certificates",
+        "vinogradov-two-source-extractors-certificates",
+        "openai-fft-logarithmic-exponent-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 103
+    },
+    {
+      "problem_id": "mo-407709",
+      "title": "Biharmonic operator and maximum principle (PPP)",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T03:17:48.731166+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126239",
+      "fields": [
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_407709",
+      "proofFile": "proofs/mo-407709.lean",
+      "lean_preview": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n      [FiniteDimensional ℝ E] [Nontrivial E] (Ω : Set E),\n      IsOpen Ω → Bornology.IsBounded Ω → IsConnected Ω → SmoothBoundary Ω →\n      ∀ p : ℝ, 1 < p → ∀ u : E → ℝ,\n      ContDiffOn ℝ 4 u Ω → ContDiffOn ℝ 1 u (closur",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "operator"
+      ],
+      "matched_repos": [
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "psd-graph-positivity-clifford-chasm",
+        "quantum-hedetniemi-operator-calculus",
+        "respaldo-p-vs-np-research-front",
+        "sinkhorn-positivity-trichotomy",
+        "tensor-perron-frobenius-scaling"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-120261",
+      "title": "characteristic polynomial of an endomorphism of on $\\mathcal{O}_X$-module",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T03:17:47.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125461",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_120261",
+      "proofFile": "proofs/mo-120261.lean",
+      "lean_preview": "theorem main :\n    (∀ (X : Scheme.{u}) (r : ℕ) (E : LocalEndo X r),\n      ∃! P : Polynomial Γ(X, ⊤), ∀ i, P.map (res (le_top : E.U i ≤ ⊤)) = (E.A i).charpoly) ∧\n    (∀ (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [IsIntegral X]\n      (π : X ⟶ Spec (CommRingCat.of k)) [IsProper π] (r : ℕ) ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "complex-polynomial-szego-mahler-geometry",
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "openai-strongly-polynomial-lp-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-402547",
+      "title": "Differentiability/continuity of stabilizing solution to algebraic Riccati equation with respect to matrix parameters",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T03:14:07.119604+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126174",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_402547",
+      "proofFile": "proofs/mo-402547.lean",
+      "lean_preview": "theorem main : ∀ {n q : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) (B : Matrix (Fin n) (Fin q) ℝ)\n    (Q₀ : Matrix (Fin n) (Fin n) ℝ) (R₀ : Matrix (Fin q) (Fin q) ℝ)\n    (P₀ : Matrix (Fin n) (Fin n) ℝ),\n    Q₀.PosDef → R₀.PosDef → IsStabilizingSolution A B Q₀ R₀ P₀ →\n    ∃ F : Matrix (Fin n) (Fin n) ℝ × Matr",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "lqr-riccati-loewner-geometry",
+        "convex-variational-ball-geometry",
+        "optimal-transport-sinkhorn-geometry",
+        "coding-discrete-information-geometry",
+        "optimization-splitting-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 14,
+      "priority_score": 108
     },
     {
       "problem_id": "mo-437075",
@@ -8041,6 +8359,29 @@
       "matched_repos": [],
       "top_repo_score": 0,
       "priority_score": 76
+    },
+    {
+      "problem_id": "oeis-a088508",
+      "title": "A088508: Smallest m such that n divides floor(Pi*10^m), Pi=3.14...",
+      "outcome": "open",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a088508",
+      "proofFile": "proofs/oeis-a088508.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, n ∣ ⌊Real.pi * 10 ^ m⌋₊",
+      "open_steps_remaining": [
+        "oeis-a088508.R1.H2"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 74
     },
     {
       "problem_id": "oeis-a003185",

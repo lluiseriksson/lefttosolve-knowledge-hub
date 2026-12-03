@@ -1,0 +1,36 @@
+{
+  "id": "mo-407709",
+  "title": "Biharmonic operator and maximum principle (PPP)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/407709",
+  "module": "OMAStatements.S_mo_407709",
+  "file": "statements/mo-407709.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407709.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question related to the Positivity Preserving Principle (PPP) for $ \\Delta^2$ and related topics. Recall if $u$ solves\n$$\\Delta^2 u = f(x) \\mbox{ in } \\Omega, \\quad u=\\partial_\\nu u =0 \\mbox{ on } \\partial \\Omega$$ we say it has (PPP) provided $ f \\ge 0 $ in $ \\Omega$ implies $ u \\ge 0$ in $ \\Omega$.\n\nFor $ \\Omega$ a the unit ball this is true and for domains close to the unit ball (in some sense) its true (I think). For general smooth domains it can be false.\n\nQUESTION. Take $ p>1$ (restrict if you like). I am interested if the only classical solution of $ \\Delta^2 u + | \\nabla u|^p=0 $ in $ \\Omega$ with $u=\\partial_\\nu u=0$ on $ \\partial \\Omega$ is $u=0$.\n\nOf course by scaling you can put a term $ \\lambda \\neq 0$ in front of the term $| \\nabla u|^p$ if one desires. Put whatever assumptions on $ \\Omega$ that one desired also. Sorry if this is a trivial problem.",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n      [FiniteDimensional ℝ E] [Nontrivial E] (Ω : Set E),\n      IsOpen Ω → Bornology.IsBounded Ω → IsConnected Ω → SmoothBoundary Ω →\n      ∀ p : ℝ, 1 < p → ∀ u : E → ℝ,\n      ContDiffOn ℝ 4 u Ω → ContDiffOn ℝ 1 u (closure Ω) →\n      (∀ x ∈ frontier Ω, u x = 0 ∧ fderivWithin ℝ u (closure Ω) x = 0) →\n      (∀ x ∈ Ω, (Δ (Δ u)) x + ‖fderiv ℝ u x‖ ^ p = 0) →\n      ∀ x ∈ Ω, u x = 0",
+  "solution": {
+    "problem_id": "mo-407709",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126239",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T03:17:48.731166+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:05:03Z"
+}

@@ -1,9 +1,9 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #18
+# Left-to-Solve Live Knowledge Digest — Cycle #19
 
-- **Updated (UTC):** `2026-12-03T16:55:16Z`
+- **Updated (UTC):** `2026-12-03T17:05:07Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,701` problems (`365` live agents on `356` problems)
-- **Total Lean-Verified Solved Proofs:** `32,941` (new this cycle: **`+4`**)
+- **Catalog Total:** `62,701` problems (`375` live agents on `365` problems)
+- **Total Lean-Verified Solved Proofs:** `32,941` (new this cycle: **`+0`**)
 - **By Outcome:** `open=2,691` | `pending=6,956` | `known=7,582` | `step=13,775` | `misstated=1,855` | `warmup=82`
 - **Cross-Referenced Against:** `395` `lluiseriksson` repositories
 
@@ -12,7 +12,6 @@
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
 | `2026-12-03T16:49:01` | [`oeis-a135255`](https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/oeis-a135255.lean) | `pending` | `disproof` | general | `submodular-base-polytope-geometry`, `sunflower-base-certificates` | A135255: Partial sums of A102659 read as decimal integers. |
-| `2026-12-03T16:48:19` | `oeis-a088508` | `open` | `reduction_root` | general | — | A088508: Smallest m such that n divides floor(Pi*10^m), Pi=3.14... |
 | `2026-12-03T16:48:19` | [`oeis-a088508.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/oeis-a088508.R1.H1.lean) | `step` | `proof` | general | — | Step H1 of A088508: Smallest m such that n divides floor(Pi*10^m), Pi=3.14. |
 | `2026-12-03T16:46:47` | [`oeis-a030797`](https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/oeis-a030797.lean) | `pending` | `proof` | general | `aqft-split-inclusion-series`, `point-span-tangent-absorption`, `respaldo-aqft-split-inclusion-series` | A030797: Decimal expansion of the constant x such that x^x = e. Inverse of  |
 | `2026-12-03T16:46:03` | [`mo-185925`](https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/mo-185925.lean) | `pending` | `proof` | spectral_matrix_operator_pde | `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `functional-operator-fredholm-geometry` | An upper bound for a average of a function in $L_{p}([0,1))$ |
@@ -56,6 +55,7 @@
 | `2026-12-03T13:14:59` | [`oeis-a033235`](https://github.com/lefttosolve2/open-math-agents/pull/142701) | `pending` | `proof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `extensive-form-nfce-sharp-gap-and-hardness`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | A033235: Primes of the form x^2 + 55*y^2. |
 | `2026-12-03T13:14:58` | [`mo-483589`](https://github.com/lefttosolve2/open-math-agents/pull/142774) | `pending` | `disproof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `monotone-splitting-cayley-geometry`, `det-matrix-product-verification-certificates`, `matrix-logdet-means-resolvent-perron` | Does every finite group have a small projective representation (over some r |
 | `2026-12-03T13:14:58` | [`mo-450700`](https://github.com/lefttosolve2/open-math-agents/pull/142763) | `pending` | `proof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `matrix-logdet-means-resolvent-perron`, `quantum-entropic-metric-geometry` | An open problem of Hardy and Littlewood on $p$-integral means |
+| `2026-12-03T12:54:28` | [`mo-369186`](https://github.com/lefttosolve2/open-math-agents/pull/142746) | `pending` | `proof` | analytic_number_theory_arithmetic | `analytic-multiplicative-sieve-diophantine-geometry`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Zeroes of the Euler series |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 

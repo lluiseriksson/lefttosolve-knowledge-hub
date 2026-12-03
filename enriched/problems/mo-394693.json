@@ -1,0 +1,37 @@
+{
+  "id": "mo-394693",
+  "title": "How can I prove a randomly generated matrix has distinct non-zero eigenvalues?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/394693",
+  "module": "OMAStatements.S_mo_394693",
+  "file": "statements/mo-394693.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394693.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following $M×M$ matrix\n$$\n\\mathbf A=\\sum_{k=1}^K =a_k \\mathbf h_k \\mathbf h_k^H,(M≥K)\n$$\nwhere $a_k$'s are real values and $h_k$'s are $M×1$ randomly generated vectors, e.g., complex Gaussian random vector. Intuitively, since each $\\mathbf H_k$ is a random matrix, it is expected that $\\mathbf A$ has rank $K$ and its $K$ non-zero eigenvalues are distinct, i.e., $λ_1(A)>⋯>λ_K(A)$ with probability one. I verified it experimentally by generating $\\mathbf A$ randomly several times. However, I cannot provide mathematical proof or reasonable explanation.\n\nIn fact, I can prove it for $a_k≥0$ for $∀k$. We first assume that $F=[\\sqrt{a_1} \\mathbf h_1,⋯, \\sqrt{a_K} \\mathbf h_K]$ has rank $K$ and $K$ distinct non-zero singular values $σ_1(F)>⋯>σ_K(F)$, which is reasonable because $\\mathbf h_k$'s are random vectors. Then, we have $\\mathbf A=\\mathbf F\\mathbf F^H$, which has K distinct eigenvalues $σ_1(\\mathbf F)>⋯>σ_K^2(\\mathbf F)$.\n\nHowever, I cannot use this approach for $a_k≱0$. Any additional reasonable assumptions can be made for this proof.\n\nThank you.",
+  "lean": "theorem main : ∀ (M K : ℕ), K ≤ M → ∀ a : Fin K → ℝ, (∀ k, a k ≠ 0) →\n    ∀ μ : Measure (Fin M → Fin K → ℂ), μ ≪ volume →\n    ∀ᵐ H ∂μ, (A a H).rank = K ∧\n      ∃ s : Finset ℝ, s.card = K ∧ (0 : ℝ) ∉ s ∧\n        (A a H).charpoly = X ^ (M - K) * ∏ x ∈ s, (X - C (x : ℂ))",
+  "solution": {
+    "problem_id": "mo-394693",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126108",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T03:39:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:05:00Z"
+}

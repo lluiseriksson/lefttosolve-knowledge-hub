@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2012.01516",
+  "title": "Joint Realizability of Monotone Boolean functions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2012.01516",
+  "module": "OMAStatements.S_arxiv_2012_01516",
+  "file": "statements/arxiv-2012.01516.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2012.01516.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We formulate a problem of joint realizability of finite collections of MBFs by establishing a connection between the parameterized dynamics of a class of ODEs and a collection of MBFs. We pose a question of what collections of MBFs can be realized by ODEs that belong to nested classes defined by increased algebraic complexity of their right-hand sides.\n\nThe study of monotone Boolean functions (MBFs) has a long history. We explore a connection between MBFs and ordinary differential equation (ODE) models of gene regulation, and, in particular, a problem of the realization of an MBF as a function describing the state transition graph of an ODE. We formulate a problem of joint realizability of finite collections of MBFs by establishing a connection between the parameterized dynamics of a class of ODEs and a collection of MBFs. We pose a question of what collections of MBFs can be realized by ODEs that belong to nested classes defined by increased algebraic complexity of their right-hand sides. As we progressively restrict the algebraic form of the ODE, we show by a combination of theory and explicit examples that the class of jointly realizable functions strictly decreases. Our results impact the study of regulatory network dynamics, as well as the classical area of MBFs. We conclude with a series of potential extensions and conjectures.",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (i : Fin (n + 1)) (f : (Fin (n + 1) → Bool) → Bool), Monotone f →\n      col i (truthSet f ∩ floor i) ⊆ col i (truthSet f ∩ ceiling i)) ∧\n    (∀ (n : ℕ) (i : Fin (n + 1)) (f g : (Fin (n + 1) → Bool) → Bool), Monotone f → Monotone g →\n      truthSet f ⊆ truthSet g →\n      col i (truthSet f ∩ floor i) ⊆ col i (truthSet g ∩ floor i) ∧\n        col i (truthSet f ∩ ceiling i) ⊆ col i (truthSet g ∩ ceiling i)) ∧\n    (∀ (n : ℕ) (i : Fin (n + 1)) (f g : (Fin (n + 1) → Bool) → Bool), Monotone f → Monotone g →\n      truthSet f ⊆ truthSet g →\n      col i (truthSet f ∩ floor i) ⊆ col i (truthSet g ∩ ceiling i)) ∧\n    (∀ (n : ℕ) (f g : (Fin n → Bool) → Bool), Monotone f → Monotone g →\n      truthSet f ⊆ truthSet g → Monotone (eta f g)) ∧\n    (∀ (n : ℕ) (h : (Fin (n + 1) → Bool) → Bool), Monotone h →\n      ∃! p : ((Fin n → Bool) → Bool) × ((Fin n → Bool) → Bool),\n        Monotone p.1 ∧ Monotone p.2 ∧ truthSet p.1 ⊆ truthSet p.2 ∧ eta p.1 p.2 = h)",
+  "solution": {
+    "problem_id": "arxiv-2012.01516",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126567",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-02T03:36:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:05:01Z"
+}

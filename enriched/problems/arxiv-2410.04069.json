@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2410.04069",
+  "title": "Completely Li--Yorke chaotic homeomorphisms with positive entropy",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2410.04069",
+  "module": "OMAStatements.S_arxiv_2410_04069",
+  "file": "statements/arxiv-2410.04069.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2410.04069.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is an open problem whether a homeomorphism on a compact metric space satisfying that each proper pair is either positively or negatively Li--Yorke, called completely Li--Yorke chaotic, can have positive entropy.\n\nIt is an open problem whether a homeomorphism on a compact metric space satisfying that each proper pair is either positively or negatively Li--Yorke, called completely Li--Yorke chaotic, can have positive entropy. In the present paper, an affirmative answer to this question is given. In fact, for each homeomorphism $T$ with positive entropy such that each proper pair is not two-sided asymptotic, a completely Li--Yorke chaotic homeomorphism with positive entropy associated with the given homeomorphism can be constructed.",
+  "lean": "theorem main : ∀ (X : Type*) [MetricSpace X] [CompactSpace X] [Nonempty X] (T : X ≃ₜ X),\n    (∀ x y : X, PosProximal T x y ∨ PosProximal T.symm x y) →\n    ∃ p : X, T p = p ∧ (∀ q : X, T q = q → q = p) ∧\n      IsMinimalPoint T p ∧ ∀ x : X, IsMinimalPoint T x → x = p",
+  "solution": {
+    "problem_id": "arxiv-2410.04069",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127098",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-02T03:54:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:04:58Z"
+}

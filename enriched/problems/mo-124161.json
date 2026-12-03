@@ -1,0 +1,37 @@
+{
+  "id": "mo-124161",
+  "title": "Hilbert Matrix and Approximation Theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/124161",
+  "module": "OMAStatements.S_mo_124161",
+  "file": "statements/mo-124161.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-124161.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was reading about the Hilbert matrix and Cauchy determinants:\n\n\\[ \\det \\left[ \\frac{1}{i+j-1} \\right]_{i,j} \\]\n\nBy guessing where this determinant is $0$ or $\\infty$ we can guess the right formula. In Wikipedia, I found this problem:\n\n \"Assume that $I = [a, b]$ is a real interval. Is it then possible to find a non-zero \n polynomial $P$ with integral coefficients, such that the integral $\\int_a^b P(x)^2\\, dx$\n is smaller than any given bound $\\varepsilon > 0$, taken arbitrarily small?\"\n\n To answer this question, Hilbert derives an exact formula for the determinant of the \n Hilbert matrices and investigates their asymptotics. He concludes that the answer to his \n question is positive if the length $b − a$ of the interval is smaller than $4$.\n\nI'm asking for a reference / proof to this exercise. I think you can expand $P$ in Legendre polynomials, or use the Gram determinant.\n\nIn general, why is this matrix related to approximation theory?",
+  "lean": "theorem main : ∀ a b : ℝ, a ≤ b → b - a < 4 → ∀ ε : ℝ, 0 < ε →\n    ∃ P : Polynomial ℤ, P ≠ 0 ∧\n      (∫ x in a..b, (P.eval₂ (Int.castRingHom ℝ) x) ^ 2) < ε",
+  "solution": {
+    "problem_id": "mo-124161",
+    "handle": "kenja-b",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127012",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T03:50:37.829537+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:04:59Z"
+}
