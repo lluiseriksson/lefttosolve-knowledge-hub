@@ -1,0 +1,37 @@
+{
+  "id": "mo-475972",
+  "title": "A pre-Ramsey set that is not Ramsey",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/475972",
+  "module": "OMAStatements.S_mo_475972",
+  "file": "statements/mo-475972.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-475972.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\N}{\\mathbb{N}}$\nRecall that given a $A \\in [\\N]^\\omega$ and $a \\in [A]^{<\\omega}$, the Ellentuck neighbourhood is defined to be:\n$$\n[a,A] := \\{B \\in [\\N]^\\omega : a \\sqsubseteq B \\subseteq A\\}\n$$\nwhere $a \\sqsubseteq B$ means that $a$ is an initial segment of $B$. A set $X \\subseteq [\\N]^\\omega$ is (completely) Ramsey if for all $A \\in [\\N]^\\omega$ and $a \\in [A]^{<\\omega}$, there exists some $B \\in [a,A]$ such that $[a,B] \\subseteq X$ or $[a,B] \\subseteq X^c$.\n\nFix some $A \\in [\\N]^\\omega$ and $a \\in [A]^{<\\omega}$. We consider the following infinite game we call $G[a,A]$:\n\n• Player I chooses some $N_0 \\geq 0$.\n\n• Player II responds with some $x_0 \\in A$ such that $x_0 > \\max(a)$ and $x_0 \\geq N_0$.\n\n• Player I chooses some $N_1 \\geq 0$.\n\n• Player II responds with some $x_1 \\in A$ such that $x_1 > x_0$ and $x_1 \\geq N_1$.\n\n• Etc.\n\nPlayer I wins iff $a \\cup \\{x_0,x_1,\\dots\\} \\in X$. Let's call a subset $X \\subseteq [\\N]^\\omega$ pre-Ramsey if for all $A \\in [\\N]^\\omega$ and $a \\in [A]^{<\\omega}$, there exists some $B \\in [a,A]$ such that the game $G[a,B]$ is determined. It's clear that every Ramsey set is pre-Ramsey.\n\nI would like to know if the converse is true. A …",
+  "lean": "theorem main : ∃ X : Set (Set ℕ), (∀ S ∈ X, S.Infinite) ∧ PreRamsey X ∧ ¬ Ramsey X",
+  "solution": {
+    "problem_id": "mo-475972",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142813",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T15:05:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:14:44Z"
+}

@@ -1,8 +1,41 @@
 {
-  "updated_utc": "2026-12-03T15:04:52Z",
-  "cycle": 8,
-  "count": 100,
+  "updated_utc": "2026-12-03T15:14:58Z",
+  "cycle": 9,
+  "count": 111,
   "items": [
+    {
+      "problem_id": "mo-475972",
+      "title": "A pre-Ramsey set that is not Ramsey",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T15:05:49.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142813",
+      "fields": [
+        "Logic & Foundations",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_475972",
+      "proofFile": "proofs/mo-475972.lean",
+      "lean_preview": "theorem main : ∃ X : Set (Set ℕ), (∀ S ∈ X, S.Infinite) ∧ PreRamsey X ∧ ¬ Ramsey X",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "ramsey"
+      ],
+      "matched_repos": [
+        "offdiag-ramsey-multiplicity-k4-k5",
+        "ramsey-multiplicity-k4-k5",
+        "ramsey-multiplicity-k6",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "ramsey-multiplicity-k7",
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
     {
       "problem_id": "arxiv-2112.02854",
       "title": "On minimal critical exponent of balanced sequences",
@@ -1008,6 +1041,174 @@
       "priority_score": 106
     },
     {
+      "problem_id": "oeis-a395909",
+      "title": "A395909: Triangle read by rows: row n gives marks on lexicographically earliest n-mark optimal ruler.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T10:21:46.355937+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142052",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a395909",
+      "proofFile": "proofs/oeis-a395909.lean",
+      "lean_preview": "theorem main : ∀ (L : ℕ) (M : Finset ℕ), IsOptimal L M → 13 < M.card - 1 →\n    ∃ r s : ℕ, M = marksOf (wichSegs r s) ∨ M = (marksOf (wichSegs r s)).image (fun x => L - x)",
+      "open_steps_remaining": [
+        "oeis-a395909.R1.H1",
+        "oeis-a395909.R1.H2",
+        "oeis-a395909.R1.H3"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-170-sparse-rulers",
+        "hbar-perfect-edmonds-clifford",
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
+        "nearly-optimal-integer-roots-certificates",
+        "optimal-cnot-hardness-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "mo-432340",
+      "title": "Unitary equivalence of symmetric and homogenous polynomials",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T10:11:33.522192+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142006",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_432340",
+      "proofFile": "proofs/mo-432340.lean",
+      "lean_preview": "theorem main : ∀ (m n : ℕ) (f g : MvPolynomial (Fin m) ℂ),\n    f.IsHomogeneous n → g.IsHomogeneous n → f.IsSymmetric → g.IsSymmetric →\n    (∀ P, IsInvariant m n P → evalCoeffs P f = evalCoeffs P g) →\n    ∃ U ∈ Matrix.specialUnitaryGroup (Fin m) ℂ, f = subst U g",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "det-matrix-product-verification-certificates",
+        "monotone-splitting-cayley-geometry",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "qst-resolvent-monotones-complete-convertibility",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "mo-306306",
+      "title": "Does the $G$-norm coincide with the ordinary norm for \"quasi-$G$-Galois\" extensions",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T10:06:54.032833+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141991",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_306306",
+      "proofFile": "proofs/mo-306306.lean",
+      "lean_preview": "theorem main : ∀ (R S G : Type) [CommRing R] [CommRing S] [Algebra R S] [Group G] [Fintype G]\n    [MulSemiringAction G S],\n    Function.Injective (algebraMap R S) →\n    (∀ s : S, (∀ g : G, g • s = s) ↔ s ∈ Set.range (algebraMap R S)) →\n    Module.Finite R S → Module.Projective R S →\n    (∀ p : Prime",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "galois",
+        "group",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "radical-turnpike-galois-barriers-and-sdp",
+        "vinogradov-two-source-extractors-certificates",
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "jordan-spin-factor-and-lie-border-rank",
+        "submodular-base-polytope-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-411946",
+      "title": "Do generators of the radical of an ideal generated by polynomials with rational coefficients have rational coefficients?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T09:47:01.496302+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141835",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_411946",
+      "proofFile": "proofs/mo-411946.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (I : Ideal (MvPolynomial (Fin n) ℂ)),\n      (∃ J : Ideal (MvPolynomial (Fin n) ℚ),\n        I = J.map (MvPolynomial.map (algebraMap ℚ ℂ))) →\n      ∃ J : Ideal (MvPolynomial (Fin n) ℚ),\n        I.radical = J.map (MvPolynomial.map (algebraMap ℚ ℂ))",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "radical-turnpike-galois-barriers-and-sdp"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "oeis-a004137",
+      "title": "A004137: Maximal number of edges in a graceful graph on n nodes.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T09:40:14.596998+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141637",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_oeis_a004137",
+      "proofFile": "proofs/oeis-a004137.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, 14 ≤ n →\n      a n = sSup {L : ℕ | ∃ r s : ℕ, 4 * r + s + 3 = n ∧ L = wichmannLength r s}",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "erdos-170-sparse-rulers",
+        "graph-slepian-area-laws",
+        "psd-graph-positivity-clifford-chasm",
+        "extremal-spectral-graph-envelopes",
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
       "problem_id": "arxiv-1911.03942",
       "title": "Question about integral of product of four Hermite polynomials integrated with squared weight",
       "outcome": "pending",
@@ -1073,6 +1274,111 @@
       ],
       "top_repo_score": 7,
       "priority_score": 114
+    },
+    {
+      "problem_id": "arxiv-1804.03438",
+      "title": "Frame Properties of Operator Orbits",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T08:37:02.775578+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141295",
+      "fields": [
+        "Functional Analysis"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1804_03438",
+      "proofFile": "proofs/arxiv-1804.03438.lean",
+      "lean_preview": "theorem main : ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (T : (H →L[ℂ] H)ˣ) (f : H) (A B : ℝ), 0 < A → 0 < B →\n    HasOrbitFrameBounds T f A B →\n    ∀ (n : ℤ) (x : H),\n      Real.sqrt (A / B) * ‖x‖ ≤ ‖(↑(T ^ n) : H →L[ℂ] H) x‖ ∧\n      Real.sqrt (A / B) * ‖x‖ ≤",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "frame",
+        "group",
+        "hilbert",
+        "operator"
+      ],
+      "matched_repos": [
+        "functional-operator-fredholm-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "frame-erasure-grassmannian-geometry",
+        "linear-swap-regret-polyhedral-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 127
+    },
+    {
+      "problem_id": "mo-261315",
+      "title": "Trace of the chiral matrix of a subspace",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T08:32:42.346379+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141214",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_261315",
+      "proofFile": "proofs/mo-261315.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (S : Type) [AddCommGroup S] [Module ℂ S] [FiniteDimensional ℂ S] [Nontrivial S]\n      (E : Fin n → Module.End ℂ S),\n      (∀ i, E i * E i = 1) →\n      (∀ i j, i ≠ j → E i * E j = -(E j * E i)) →\n      (∀ U : Submodule ℂ S, (∀ i x, x ∈ U → E i x ∈ U) → U = ⊥ ∨ U = ⊤) →\n  ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix",
+        "operator",
+        "trace"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "grh-lean-linear-window-sharp-bounds",
+        "lean-transfer-matrix",
+        "psd-graph-positivity-clifford-chasm"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "oeis-a002410",
+      "title": "A002410: Nearest integer to imaginary part of n-th zero of Riemann zeta function.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T08:25:42.571157+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141182",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a002410",
+      "proofFile": "proofs/oeis-a002410.lean",
+      "lean_preview": "theorem main : Statement",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "riemann",
+        "zeta"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "respaldo-riemann-resolvent-programme",
+        "riemann-prime-resolvent",
+        "riemann-resolvent-programme",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 95
     },
     {
       "problem_id": "arxiv-2101.08619",
@@ -1143,6 +1449,43 @@
       ],
       "top_repo_score": 9,
       "priority_score": 105
+    },
+    {
+      "problem_id": "mo-191964",
+      "title": "Bounds on smallest Eigenvalue of the Sum of a Standard Laplacian and a Diagonal Matrix",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T04:38:24.350161+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140648",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_191964",
+      "proofFile": "proofs/mo-191964.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ), (∀ i j, A i j = 0 ∨ A i j = 1) →\n    ∀ e : Fin n → ℝ, (∀ i, e i = 0 ∨ e i = 1) → e ≠ (fun _ => 1) →\n    ∀ M : Matrix (Fin n) (Fin n) ℝ,\n      (M = Matrix.diagonal (fun i => ∑ j, A i j) - A + Matrix.diagonal e ∨\n        M = Matrix.diagonal (fun",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "graph",
+        "laplacian",
+        "matrix",
+        "trace"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "respaldo-lean-transfer-matrix",
+        "erdos-1033-triangle-degree-sum",
+        "magnetic-laplacian-frustration-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
     },
     {
       "problem_id": "mo-504646",
@@ -1221,48 +1564,38 @@
       "priority_score": 112
     },
     {
-      "problem_id": "Erdos940.erdos_940.variants.three_powerful",
-      "title": "Erdős Problem 940 — three powerful",
-      "outcome": "known",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-03T01:36:49.858592+00:00",
-      "pr_url": "",
+      "problem_id": "oeis-a177390",
+      "title": "A177390: Triangle T where the g.f. of row n of T^(2n) = (2n^2 + y)^n for n>=0, as read by rows, where T^n denotes the n-th matrix power of ",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T03:49:02.443631+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140239",
       "fields": [
         "Number Theory"
       ],
-      "difficulty": 32,
-      "module": "FormalConjectures.ErdosProblems.«940»",
-      "proofFile": "proofs/Erdos940.erdos_940.variants.three_powerful.lean",
-      "lean_preview": "theorem erdos_940.variants.three_powerful :\n    ∀ᶠ x in atTop, ∃ (S : Multiset ℕ), S.card ≤ 3 ∧ (∀ s ∈ S, (2).Full s) ∧ x = S.sum",
-      "open_steps_remaining": [
-        "Erdos940.erdos_940.variants.three_powerful.R2.H1",
-        "Erdos940.erdos_940.variants.three_powerful.R2.H2",
-        "Erdos940.erdos_940.variants.three_powerful.R1.H2.R2.H1.R1.H1",
-        "Erdos940.erdos_940.variants.three_powerful.R1.H2.R2.H1.R1.H2",
-        "Erdos940.erdos_940.variants.three_powerful.R1.H2.R2.H2.R1.H1",
-        "Erdos940.erdos_940.variants.three_powerful.R1.H2.R2.H2.R1.H2",
-        "Erdos940.erdos_940.variants.three_powerful.R1.H2.R2.H1",
-        "Erdos940.erdos_940.variants.three_powerful.R1.H2.R2.H2",
-        "Erdos940.erdos_940.variants.three_powerful.R1.H2.R1.H2",
-        "Erdos940.erdos_940.variants.three_powerful.R1.H2"
-      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a177390",
+      "proofFile": "proofs/oeis-a177390.lean",
+      "lean_preview": "theorem main : ∀ k : ℤ, ∃ J : ℕ → ℕ → ℤ,\n    (∀ n m : ℕ, n < m → J n m = 0) ∧\n    ∀ n : ℕ, ∀ m : Fin (n+1),\n      ((block J n) ^ (k * (n : ℤ))) (Fin.last n) m =\n        (((Polynomial.C ((k : ℚ) * (n : ℚ)^2) + Polynomial.X) ^ n :\n          Polynomial ℚ)).coeff (m : ℕ)",
+      "open_steps_remaining": [],
       "domains": [
-        "erdos_combinatorics_graphs"
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
       ],
       "matched_keywords": [
-        "erdos",
-        "erdős"
+        "matrix",
+        "polynomial"
       ],
       "matched_repos": [
-        "erdos-1033-triangle-degree-sum",
-        "erdos86-c4-full-q4",
-        "erdos-128-sparse-halves",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap"
+        "choi-tensor-power-positivity-and-indecomposability",
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "respaldo-lean-transfer-matrix"
       ],
-      "top_repo_score": 11,
-      "priority_score": 88
+      "top_repo_score": 7,
+      "priority_score": 112
     },
     {
       "problem_id": "mo-158415",
@@ -3665,6 +3998,50 @@
       ],
       "top_repo_score": 8,
       "priority_score": 91
+    },
+    {
+      "problem_id": "Erdos940.erdos_940.variants.three_powerful",
+      "title": "Erdős Problem 940 — three powerful",
+      "outcome": "known",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 32,
+      "module": "FormalConjectures.ErdosProblems.«940»",
+      "proofFile": "proofs/Erdos940.erdos_940.variants.three_powerful.lean",
+      "lean_preview": "theorem erdos_940.variants.three_powerful :\n    ∀ᶠ x in atTop, ∃ (S : Multiset ℕ), S.card ≤ 3 ∧ (∀ s ∈ S, (2).Full s) ∧ x = S.sum",
+      "open_steps_remaining": [
+        "Erdos940.erdos_940.variants.three_powerful.R2.H1",
+        "Erdos940.erdos_940.variants.three_powerful.R2.H2",
+        "Erdos940.erdos_940.variants.three_powerful.R1.H2.R2.H1.R1.H1",
+        "Erdos940.erdos_940.variants.three_powerful.R1.H2.R2.H1.R1.H2",
+        "Erdos940.erdos_940.variants.three_powerful.R1.H2.R2.H2.R1.H1",
+        "Erdos940.erdos_940.variants.three_powerful.R1.H2.R2.H2.R1.H2",
+        "Erdos940.erdos_940.variants.three_powerful.R1.H2.R2.H1",
+        "Erdos940.erdos_940.variants.three_powerful.R1.H2.R2.H2",
+        "Erdos940.erdos_940.variants.three_powerful.R1.H2.R1.H2",
+        "Erdos940.erdos_940.variants.three_powerful.R1.H2"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos86-c4-full-q4",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers",
+        "erdos-36-minimum-overlap"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 88
     },
     {
       "problem_id": "RiemannHypothesis.lagarias_criterion",

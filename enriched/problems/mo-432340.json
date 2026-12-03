@@ -1,0 +1,36 @@
+{
+  "id": "mo-432340",
+  "title": "Unitary equivalence of symmetric and homogenous polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/432340",
+  "module": "OMAStatements.S_mo_432340",
+  "file": "statements/mo-432340.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432340.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given any two symmetric and homogenous polynomials with complex coefficients, I'm trying to determine if a unitary change of basis relates them. Specifically, assuming the polynomials are of degree $n$ in $m$ variables, I'm looking for a complete list of invariants to ascertain their equivalence under a SU($m$) change of basis.\n\nLet the general form of these polynomials be represented by $f(\\vec{x}) = \\sum\\limits_{i_{1}+...+i_{m}=n} \\alpha_{i_{1}...i_{m}}x_{1}^{i_{1}}x_{2}^{i_{2}}...x_{m}^{i_{m}} $ $= \\sum\\limits_{|\\vec{i}|=n} \\alpha_{\\vec{i}}\\vec{x}^{\\vec{i}}$ and the action of $\\text{U} \\in \\text{SU}(m)$ on these polynomials is given by the following change of basis: $\\vec{x'} = \\text{U}\\vec{x}$. I'm then looking to determine: given any two polynomials $f(\\vec{x})$ and $g(\\vec{x})$, does there exist any $\\text{U} \\in \\text{SU}(m)$ such that $f(\\vec{x}) = g(U\\vec{x})$.\n\nI understand that the polynomial ring of invariants $\\mathbf{C}[x_{1},x_{2},...,x_{m}]^{\\text{SU}(m)}$ is finitely generated and the generators can be computed using various methods including the Cayley's $\\Omega$-process [Algorithms in Invariant Theory - Bernd Sturmfels]. I am of the understanding that these …",
+  "lean": "theorem main : ∀ (m n : ℕ) (f g : MvPolynomial (Fin m) ℂ),\n    f.IsHomogeneous n → g.IsHomogeneous n → f.IsSymmetric → g.IsSymmetric →\n    (∀ P, IsInvariant m n P → evalCoeffs P f = evalCoeffs P g) →\n    ∃ U ∈ Matrix.specialUnitaryGroup (Fin m) ℂ, f = subst U g",
+  "solution": {
+    "problem_id": "mo-432340",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142006",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T10:11:33.522192+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:14:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-306306",
+  "title": "Does the $G$-norm coincide with the ordinary norm for \"quasi-$G$-Galois\" extensions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/306306",
+  "module": "OMAStatements.S_mo_306306",
+  "file": "statements/mo-306306.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306306.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a commutative ring, let $G$ be a finite group acting on $S$ via automorphisms (not necessarily faithfully), and\nlet $R$ be a subring of $S$ consisting of elements fixed $G$.\nThe extension $S/R$ is said to be $G$-Galois if there exists a faithfully flat commutative $R$-algebra $R'$ such that $S\\otimes_RR'\\cong \\prod_{g\\in G}R'$ as $R'$-algebras carrying a $G$-action.\nWeaking this requirement significantly, call $S/R$ a quasi-$G$-Galois extension if $R$ consists of all elements of $S$ fixed by $G$ and $S$ is a projective $R$-module of rank $|G|$. \n\nWhen $S/R$ is quasi-$G$-Galois, we can define two norms from $S$ to $R$.\nThe first is the ordinary norm, $N_{S/R}$, sending $a\\in S$ to the determinant of $[x\\mapsto ax]\\in \\mathrm{End}_R(S)$. The second is the $G$-norm, defined by $N_G(s)=\\prod_{g\\in G}g(s)$.\n\nIt is well-known that $N_G=N_{S/R}$ when $S/R$ is $G$-Galois (it is enough to check this after a faithfully flat base change, so one reduces to the case $S=\\prod_{g\\in G}R$).\nMy question is whether $N_G=N_{S/R}$ when $S/R$ is quasi-$G$-Galois.\n\nThis is nontrivial even when $R$ is a field. For instance, let $G=\\langle g|g^4=1\\rangle$ act on …",
+  "lean": "theorem main : ∀ (R S G : Type) [CommRing R] [CommRing S] [Algebra R S] [Group G] [Fintype G]\n    [MulSemiringAction G S],\n    Function.Injective (algebraMap R S) →\n    (∀ s : S, (∀ g : G, g • s = s) ↔ s ∈ Set.range (algebraMap R S)) →\n    Module.Finite R S → Module.Projective R S →\n    (∀ p : PrimeSpectrum R, Module.rankAtStalk (R := R) S p = Fintype.card G) →\n    ∀ (s : S) (n : R), IsOrdinaryNorm R S s n → algebraMap R S n = ∏ g : G, g • s",
+  "solution": {
+    "problem_id": "mo-306306",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141991",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T10:06:54.032833+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:14:46Z"
+}

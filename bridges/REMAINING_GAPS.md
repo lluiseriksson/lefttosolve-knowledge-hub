@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T15:04:52Z` (Cycle #8).
+Updated `2026-12-03T15:14:58Z` (Cycle #9).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -34,6 +34,10 @@ Updated `2026-12-03T15:04:52Z` (Cycle #8).
   - Open step: `oeis-a345079.R1.H1`
   - Open step: `oeis-a345079.R1.H2`
   - Open step: `oeis-a345079.R1.H3`
+- **`oeis-a395909`** (3 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-170-sparse-rulers, hbar-perfect-edmonds-clifford, deterministic-dlp-optimal-collision-potentials-and-newton-filtering, nearly-optimal-integer-roots-certificates, optimal-cnot-hardness-certificates)
+  - Open step: `oeis-a395909.R1.H1`
+  - Open step: `oeis-a395909.R1.H2`
+  - Open step: `oeis-a395909.R1.H3`
 - **`oeis-a070548`** (3 open steps remaining; repos: respaldo-riemann-prime-resolvent, respaldo-riemann-resolvent-programme, riemann-prime-resolvent, riemann-resolvent-programme)
   - Open step: `oeis-a070548.R2.H1`
   - Open step: `oeis-a070548.R2.H2`
@@ -141,7 +145,7 @@ Updated `2026-12-03T15:04:52Z` (Cycle #8).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `97` steps solved in last 24h (`3440` total solved steps)
+- **`Erdos1052.erdos_1052`**: `96` steps solved in last 24h (`3440` total solved steps)
 - **`Erdos101.erdos_101`**: `11` steps solved in last 24h (`1099` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `11` steps solved in last 24h (`938` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)

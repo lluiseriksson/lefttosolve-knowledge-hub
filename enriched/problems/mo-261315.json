@@ -1,0 +1,36 @@
+{
+  "id": "mo-261315",
+  "title": "Trace of the chiral matrix of a subspace",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/261315",
+  "module": "OMAStatements.S_mo_261315",
+  "file": "statements/mo-261315.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-261315.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(V,Q)$ be a pair consisting of a $\\mathbb{C}$-vector space $V$ together with a nondegenerate bilinear form $Q$ and let $V_0\\subseteq V$ be a linear subspace such that $Q\\vert_{V_0}$ is nondegenerate. The inclusion $V_0\\hookrightarrow V$ induces a morphism of algebras $Cl(V_0,Q) \\to Cl(V,Q)$, where $Cl$ is the Clifford algebra, so that if $M$ is a $Cl(V,Q)$-module, then $M$ is also automatically a $Cl(V_0,Q)$-module. This is in particular true in case $M=S_V$ is a irreducible spinor representation of $Cl(V,Q)$. Now let $\\Gamma_{chir,0}$ be the chiral matrix of $(V_0,Q)$, i.e., the product of the elements from a $Q$-othonormal basis of $V_0$ multiplied with a suitable power of $i$ so that $\\Gamma_{chir,0}^2=1$. By the above, the element $\\Gamma_{chir,0}$ acts on $S_V$. My question is: what is the trace of $\\Gamma_{chir,0}$ as an operator on $S_V$? A couple of cases are classical: if $V_0=V$ then this trace is $0$ or $\\dim S_V$ (with the correct normalization of the chiral matrix) depending whether $\\dim V$ is even or odd. Is there something that can be said in general for a subspace $V_0$ of $V$?\n\nThe motivation for this question is to try to understand whether it is possible …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (S : Type) [AddCommGroup S] [Module ℂ S] [FiniteDimensional ℂ S] [Nontrivial S]\n      (E : Fin n → Module.End ℂ S),\n      (∀ i, E i * E i = 1) →\n      (∀ i j, i ≠ j → E i * E j = -(E j * E i)) →\n      (∀ U : Submodule ℂ S, (∀ i x, x ∈ U → E i x ∈ U) → U = ⊥ ∨ U = ⊤) →\n      ∀ (l : List (Fin n)), l.Nodup → ∀ r : ℕ,\n      let Γ := Complex.I ^ r • (l.map E).prod\n      Γ ^ 2 = 1 →\n      let t := LinearMap.trace ℂ S Γ\n      let d : ℂ := Module.finrank ℂ S\n      if l = [] then t = Complex.I ^ r * d\n      else if (∃ i, i ∉ l) ∨ Even l.length then t = 0\n      else t = d ∨ t = -d",
+  "solution": {
+    "problem_id": "mo-261315",
+    "handle": "grivera82",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141214",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T08:32:42.346379+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:14:53Z"
+}

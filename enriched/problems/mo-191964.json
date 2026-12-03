@@ -1,0 +1,36 @@
+{
+  "id": "mo-191964",
+  "title": "Bounds on smallest Eigenvalue of the Sum of a Standard Laplacian and a Diagonal Matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/191964",
+  "module": "OMAStatements.S_mo_191964",
+  "file": "statements/mo-191964.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-191964.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to find upper boundaries on the smallest Eigenvalue $\\lambda_1$ of $L + E$, where $L$ is a standard Laplacian of an unweighted digraph, with $\\lambda_1(L) = 0$ and $E \\in \\{0,1\\}^{n \\times n}$ is a diagonal matrix, with zeroes and ones as diagonal elements. Furthermore, we can assume that $L+E$ is regular. For $E = I$, the Identity-Matrix, it is fairly easy to show, that the smallest eigenvalue is $\\lambda_1(L+I) = 1$, since\n\n$(L+I)x_i = Lx_i + x_i = (\\lambda_i+1)x_i$.\n\nThough, for $E \\neq I$, this is not as easy. I assume that $\\lambda_1(L+E) \\leq 1$ in this case. So my question is: How can I show this for $E \\neq I$ or alternatively, is there a counter example to show that my assumption is wrong, so that the smallest eigenvalue $\\lambda_1(L+E) > 1$? \n\nI've tried Gershgorin disc-theorem so far, but it didn't help. The only other condition I've come up so far, is that\n\n$\\sum_i{\\lambda_i(L+E)}=\\text{trace}(L+E) = \\text{trace}(L) + \\text{trace}(E) = \\sum_i{\\lambda_i(L)}+\\sum_i{\\lambda_i(E)}$,\n\nbut I couldn't find any way to use this. \n\nThe background of this question is, that I assume, that the smallest eigenvalue of a grounded Laplacian in a leader-follower-structure …",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ), (∀ i j, A i j = 0 ∨ A i j = 1) →\n    ∀ e : Fin n → ℝ, (∀ i, e i = 0 ∨ e i = 1) → e ≠ (fun _ => 1) →\n    ∀ M : Matrix (Fin n) (Fin n) ℝ,\n      (M = Matrix.diagonal (fun i => ∑ j, A i j) - A + Matrix.diagonal e ∨\n        M = Matrix.diagonal (fun j => ∑ i, A i j) - A + Matrix.diagonal e) →\n      M.det ≠ 0 →\n      ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ ∃ v : Fin n → ℝ, v ≠ 0 ∧ M.mulVec v = t • v",
+  "solution": {
+    "problem_id": "mo-191964",
+    "handle": "ekv24",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140648",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T04:38:24.350161+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:14:57Z"
+}
