@@ -1,0 +1,37 @@
+{
+  "id": "mo-82357",
+  "title": "A boundary-preserving map on the unit disk",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/82357",
+  "module": "OMAStatements.S_mo_82357",
+  "file": "statements/mo-82357.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-82357.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We are given a (closed) ball $D^n$ and a (continuous) map $f: D^n \\to D^n$, that is identity on the boundary of $D^n$. \n\nLet $C$ be a subset of $D^n$, and let $f^{-1}(C)$ be the inverse image of $C$ in $D^n$.\n\nThe claim is that there exists a map $g: C \\to f^{-1}(C)$ that is identity on the intersection of $C$ and the boundary of $D^n$.\n\nI actually suspect that the claim is wrong in general, but cannot find a counter-example. Also, if it is indeed wrong, what are the conditions on $C$ and $f$ so that it is correct?",
+  "lean": "theorem main :\n    ∀ (n : ℕ)\n      (f : Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1 →\n        Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1),\n      Continuous f →\n      (∀ x : Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1,\n        x.1 ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 → f x = x) →\n      ∀ C : Set (Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1),\n        ∃ g : C → ↥(f ⁻¹' C),\n          Continuous g ∧\n          ∀ x : C, x.1.1 ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 → (g x).1 = x.1",
+  "solution": {
+    "problem_id": "mo-82357",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-82357.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T22:52:16.104176+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:54:42Z"
+}

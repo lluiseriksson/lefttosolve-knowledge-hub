@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2012.02244",
+  "title": "On the open Toda chain with external forcing",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2012.02244",
+  "module": "OMAStatements.S_arxiv_2012_02244",
+  "file": "statements/arxiv-2012.02244.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2012.02244.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the case when the forcing compresses the system, the analysis of the flow remains open.\n\nWe consider the open Toda chain with external forcing, and in the case when the forcing stretches the system, we derive the longtime behavior of solutions of the chain. Using an observation of Jürgen Moser, we then show that the system is completely integrable, in the sense that the $2N$-dimensional system has $N$ functionally independent Poisson commuting integrals, and also has a Lax-Pair formulation. In addition, we construct action-angle variables for the flow. In the case when the forcing compresses the system, the analysis of the flow remains open.",
+  "lean": "theorem main : ∀ (N : ℕ) [NeZero N], 2 ≤ N → ∀ c : ℝ, 0 < c →\r\n    ∀ q p : ℝ → Fin N → ℝ,\r\n    (∀ t i, HasDerivAt (fun s => q s i) (p t i) t) →\r\n    (∀ t i, HasDerivAt (fun s => p s i) (force N c (q t) i) t) →\r\n    (∀ t, H N c (q t) (p t) = H N c (q 0) (p 0)) ∧\r\n    ∀ t, (deriv (fun s => q s 0 - q s (lastIdx N)) t) ^ 2 ≤\r\n      4 * (H N c (q 0) (p 0) - c * (q t 0 - q t (lastIdx N)))",
+  "solution": {
+    "problem_id": "arxiv-2012.02244",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141572",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-03T22:46:59.900699+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:54:43Z"
+}

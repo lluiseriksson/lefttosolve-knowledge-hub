@@ -1,0 +1,37 @@
+{
+  "id": "mo-499216",
+  "title": "Weakly locally compact paratopological group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/499216",
+  "module": "OMAStatements.S_mo_499216",
+  "file": "statements/mo-499216.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499216.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am curious about weakly locally compact paratopological groups.\n\nDefinition: A weakly locally compact space is a space where each point $x \\in X$ has a compact neighbourhood (i.e. P23 on $\\pi$-base).\n\nDefinition: A locally compact space is a space where each point has a closed compact neighbourhood (locally relative compact (P24) in $\\pi$-base).\n\nRecall that these definitions are equivalent when the space is Hausdorff, which we do not assume. In particular, Ravsky's proof that locally compact paratopological groups are topological groups doesn't apply to weakly locally compact paratopological groups. Indeed, the right ray topology on $\\mathbb{R}$ gives a weakly locally compact paratopological group that's not topological.\n\nSo I'm wondering what properties I can prove about them. For example, locally compact topological groups are normal (construct topologically normal open subgroup and partition $G$ with it).\n\nQuestion 1: Are weakly locally compact paratopological groups normal?\n\nIt feels like the answer should be no but I don't know how to construct counterexample. I don't even know of any non-\"easy\" weakly locally compact paratopological groups. This $\\pi$-base query gives …",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [TopologicalSpace G] [ContinuousMul G]\n    [WeaklyLocallyCompactSpace G], NormalSpace G",
+  "solution": {
+    "problem_id": "mo-499216",
+    "handle": "Laren-Hagen",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139493",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T02:02:58.826659+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:54:46Z"
+}

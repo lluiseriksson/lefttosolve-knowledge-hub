@@ -1,0 +1,37 @@
+{
+  "id": "mo-453712",
+  "title": "Computing Grothendieck group of coherent sheaves of affine toric 3-fold from a simplicial cone",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/453712",
+  "module": "OMAStatements.S_mo_453712",
+  "file": "statements/mo-453712.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453712.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be an algebraically closed field of characteristic zero. Let $\\sigma$ be a 3-dimensional simplicial cone in $\\mathbb{R}^3$. Let $X=\\operatorname{Spec}(k[\\sigma^{\\vee}\\cap\\mathbb{Z}^3])$ be the affine toric variety associated to the cone $\\sigma$. I am trying to compute $G_0(X)$, where $G_0$ is the Grothendieck group of coherent sheaves.\nSo far,I have shown that if the minimal generators of the simplicial cone $\\sigma$ are $e_1,e_2,(0,b,c)$, then we have $G_0(X)\\cong\\mathbb{Z}\\oplus\\mathbb{Z}/\\delta$, where $\\delta$ is the determinant of the the matrix $M$ taking the minimal generators of the cone $\\sigma$ as its columns.\nNow I am trying to compute the general case. I showed that there is a matrix $A$ in $GL(3,\\mathbb{Z})$ such that left multiplication by $A$ maps the first column of the matrix $M$ to $e_1\\in\\mathbb{Z}^3$.\nThis is where I am stuck.\nIs it always possible to reduce the general case to the case where the minimal generators of the simplicial cone $\\sigma$ are $e_1,e_2,(0,b,c)$ via left multiplication by a finite sequence of matrices in $GL(3,\\mathbb{Z})$?\nIn other words, is it always possible to construct a matrix $B\\in GL(3,\\mathbb{Z})$ such that the first two …",
+  "lean": "theorem main : ∀ v : Fin 3 → Fin 3 → ℤ, (Matrix.of fun r c => v c r).det ≠ 0 → (∀ i, Primitive (v i)) →\n    ∃ B : Matrix (Fin 3) (Fin 3) ℤ, IsUnit B.det ∧\n      ∃ i j : Fin 3, i ≠ j ∧ Matrix.mulVec B (v i) = Pi.single 0 1 ∧ Matrix.mulVec B (v j) = Pi.single 1 1",
+  "solution": {
+    "problem_id": "mo-453712",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117765",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T21:45:23.156877+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:54:41Z"
+}

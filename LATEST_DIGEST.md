@@ -1,16 +1,23 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #52
+# Left-to-Solve Live Knowledge Digest — Cycle #53
 
-- **Updated (UTC):** `2026-12-03T22:44:51Z`
+- **Updated (UTC):** `2026-12-03T22:54:53Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,702` problems (`320` live agents on `313` problems)
-- **Total Lean-Verified Solved Proofs:** `33,360` (new this cycle: **`+5`**)
-- **By Outcome:** `open=2,691` | `pending=7,332` | `known=7,588` | `step=13,812` | `misstated=1,855` | `warmup=82`
+- **Catalog Total:** `62,702` problems (`310` live agents on `306` problems)
+- **Total Lean-Verified Solved Proofs:** `33,366` (new this cycle: **`+6`**)
+- **By Outcome:** `open=2,691` | `pending=7,336` | `known=7,588` | `step=13,814` | `misstated=1,855` | `warmup=82`
 - **Cross-Referenced Against:** `403` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-03T22:53:31` | [`arxiv-2112.01976`](https://github.com/lefttosolve2/open-math-agents/pull/130640) | `pending` | `proof` | analytic_number_theory_arithmetic | `extension-complexity-nonadditivity-certificates`, `control-papers`, `extension-complexity-cartesian-certificates` | Estimating the Hardy constant of nonconcave Gini means |
+| `2026-12-03T22:52:16` | [`mo-82357`](https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-82357.lean) | `pending` | `disproof` | spectral_matrix_operator_pde | `quantum-hedetniemi-operator-calculus`, `functional-operator-fredholm-geometry`, `local-certification-phase-boundary` | A boundary-preserving map on the unit disk |
+| `2026-12-03T22:46:59` | [`arxiv-2012.02244`](https://github.com/lefttosolve2/open-math-agents/pull/141572) | `pending` | `proof` | general | `dynamical-contraction-symplectic-geometry`, `jacobi-christoffel-toda-geometry`, `paper135-geodesic-flow-loglip` | On the open Toda chain with external forcing |
+| `2026-12-03T22:46:34` | `oeis-a282562` | `open` | `reduction_root` | general | — | A282562: Number of ways to write n as x^2 + y^2 + z^2 + w^2 with x,y,z,w no |
+| `2026-12-03T22:46:34` | [`oeis-a282562.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/144326) | `step` | `proof` | general | — | Step H1 of A282562: Number of ways to write n as x^2 + y^2 + z^2 + w^2 with |
+| `2026-12-03T22:45:56` | [`Erdos1199.erdos_1199.R1.H2`](https://github.com/lefttosolve2/open-math-agents/pull/144325) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation` | Step H2 of Erdős Problem 1199 |
+| `2026-12-03T22:42:58` | [`mo-426390`](https://github.com/lefttosolve2/open-math-agents/pull/144324) | `pending` | `proof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `pde-semigroup-robin-blowup-timestepping`, `quantum-entropic-metric-geometry`, `quantum-hedetniemi-operator-calculus` | Is there a way to detect instantaneous states of a Feller Process from its  |
 | `2026-12-03T22:41:30` | [`mo-187605`](https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-187605.lean) | `pending` | `proof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `pde-semigroup-robin-blowup-timestepping`, `point-span-tangent-absorption`, `positive-grassmannian-plucker-chasm` | Proving that a space is Hilbert |
 | `2026-12-03T22:39:07` | [`mo-96487`](https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-96487.lean) | `pending` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `spectral-graph-extremal-geometry`, `erdos-1033-triangle-degree-sum`, `graph-slepian-area-laws` | Edge Colorings of Directed Graphs which Respect an Involution |
 | `2026-12-03T22:38:33` | [`mo-92873`](https://github.com/lefttosolve2/open-math-agents/pull/144278) | `pending` | `proof` | general | `grh-lean-linear-window-sharp-bounds`, `ac0-not-in-bqac0-qpoly-certificates`, `aqft-split-inclusion-series` | how to model a linear program with step-like cost function in the objective |
@@ -49,19 +56,12 @@
 | `2026-12-03T21:38:19` | [`oeis-a255679.R1.H2`](https://github.com/lefttosolve2/open-math-agents/pull/144105) | `step` | `proof` | general | — | Step H2 of A255679: Least number k such that pi(k*n)^2 = pi(i*n)^2 + pi(j*n |
 | `2026-12-03T21:14:29` | [`mo-471424`](https://github.com/lefttosolve2/open-math-agents/pull/143965) | `pending` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `spectral-graph-extremal-geometry`, `extremal-spectral-graph-envelopes`, `erdos-36-minimum-overlap` | Minimum number of possible proper colorings |
 | `2026-12-03T21:14:29` | [`oeis-a355585`](https://github.com/lefttosolve2/open-math-agents/pull/143975) | `pending` | `proof` | general | `magnetic-laplacian-frustration-geometry`, `coding-discrete-information-geometry`, `convex-variational-ball-geometry` | A355585: T(j,k) are the numerators s in the representation R = s/t + (2*sqr |
-| `2026-12-03T21:14:28` | [`mo-87775`](https://github.com/lefttosolve2/open-math-agents/pull/143953) | `pending` | `proof` | algebra_complexity_coding_info | `coding-theory-delsarte-ml-geometry`, `harmonic-uncertainty-frame-geometry`, `paper136-almost-linear-sssp-barriers` | Intersections of General positions of system of linear subspaces |
-| `2026-12-03T21:12:22` | [`oeis-a113917.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/169805#proofs/oeis-a113917.R1.H1.lean) | `step` | `proof` | algebra_complexity_coding_info | `aqft-split-inclusion-series`, `pascal-repeated-entries-sharp-density`, `respaldo-aqft-split-inclusion-series` | Step H1 of A113917: Maximal element of Image^inf({ 2 }) under repeated base |
-| `2026-12-03T21:10:47` | [`mo-476248`](https://github.com/lefttosolve2/open-math-agents/pull/143956) | `pending` | `proof` | analytic_number_theory_arithmetic | `harmonic-uncertainty-frame-geometry`, `hypercube-generalized-turan-q4`, `openai-tape-int-mult-certificates` | Generalized Rademacher theorem for fractional derivatives |
-| `2026-12-03T21:10:44` | [`TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/143907) | `step` | `proof` | erdos_combinatorics_graphs | — | Step H1 of TuzaConjecture.tuza_conjecture.R1.H2.R1.H2.R1.H2 |
-| `2026-12-03T21:10:44` | [`oeis-a397047`](https://github.com/lefttosolve2/open-math-agents/pull/143919) | `pending` | `proof` | general | `unary-tracker-t-count-lower-bounds` | A397047: a(n) is the number of n-digit terms in A397046. |
-| `2026-12-03T21:10:44` | [`mo-335264`](https://github.com/lefttosolve2/open-math-agents/pull/143845) | `pending` | `proof` | general | `differential-spectral-isoperimetric-geometry`, `finite-free-heatflow-geometry`, `curve-isoperimetric-csf-geometry` | On the the number of intersections of a knotted polygon with a plane.(Milno |
-| `2026-12-03T21:10:44` | [`Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H2.R1.H2.R2.H2.R2.H2`](https://github.com/lefttosolve2/open-math-agents/pull/143872) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H2 of Erdos1052.erdos_1052.R2.H1.R1.H2.R2.H2.R1.H2.R2.H2 |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 96 | 3450 | `2026-12-03T22:33:19` | `R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H4.R1.H2`, `R2.H2.R1.H2.R2.H1.R2.H1.R2.H1`, `R2.H1.R1.H2.R2.H2.R1.H2.R2.H2.R2.H2` |
+| `Erdos1052.erdos_1052` | 95 | 3450 | `2026-12-03T22:33:19` | `R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R1.H4.R1.H4.R1.H4.R1.H2`, `R2.H2.R1.H2.R2.H1.R2.H1.R2.H1`, `R2.H1.R1.H2.R2.H2.R1.H2.R2.H2.R2.H2` |
 | `Erdos101.erdos_101` | 9 | 1102 | `2026-12-03T20:41:42` | `R1.H2.R2.H2.R2.H2.R3.H3.R2.H3`, `R1.H1.R2.H2.R3.H4.R3.H4.R2.H3`, `R1.H1.R2.H2.R3.H4.R3.H4.R2.H2` |
 | `arxiv-2509.07792` | 8 | 8 | `2026-12-03T09:40:12` | `R1.H2.R1.H1`, `R1.H1.R1.H1`, `R1.H1.R1.H2` |
 | `Erdos1.erdos_1.variants.least_N_9` | 7 | 323 | `2026-12-03T16:15:29` | `R2.H2.R1.H2.R1.H4.R1.H1`, `R2.H2.R1.H2.R1.H3.R1.H3`, `R2.H2.R1.H2.R1.H1.R1.H1` |
@@ -75,7 +75,9 @@
 | `Erdos396.erdos_396` | 2 | 900 | `2026-12-03T12:54:23` | `R3.H2.R3.H2.R3.H3.R1.H2.R2.H2.R1.H2.R2.H1`, `R2.H2.R2.H2.R2.H2.R1.H2.R2.H2.R2.H2.R1.H1`, `R2.H2.R2.H2.R3.H3.R2.H3.R2.H2` |
 | `Erdos5.erdos_5.variants.goldston_pintz_yildirim` | 2 | 8 | `2026-12-03T09:03:13` | `R1.H2.R1.H1`, `R1.H3.R1.H1`, `R2.H1.R1.H3` |
 | `oeis-a003185` | 2 | 5 | `2026-12-03T02:07:11` | `R2.H4`, `R2.H2`, `R2.H3` |
-| `Erdos940.erdos_940.variants.three_powerful` | 2 | 5 | `2026-12-03T01:36:49` | `R2.H3.R1.H2`, `R2.H3`, `R2.H3.R1.H1` |
+| `Erdos940.erdos_940.variants.three_powerful` | 2 | 5 | `2026-12-03T01:36:49` | `R2.H3`, `R2.H3.R1.H2`, `R2.H3.R1.H1` |
+| `oeis-a282562` | 1 | 1 | `2026-12-03T22:46:34` | `R1.H1` |
+| `Erdos1199.erdos_1199` | 1 | 2 | `2026-12-03T22:45:56` | `R1.H2`, `R1.H1` |
 | `oeis-a377236` | 1 | 1 | `2026-12-03T22:22:12` | `R1.H1` |
 | `oeis-a217499` | 1 | 1 | `2026-12-03T22:16:40` | `R1.H1` |
 | `oeis-a343268` | 1 | 1 | `2026-12-03T21:38:21` | `R1.H1` |
@@ -84,5 +86,3 @@
 | `Constant14.c14_le_432` | 1 | 4 | `2026-12-03T20:32:01` | `R1.H1.R1.H1.R1.H1.R1.H2`, `R1.H1.R1.H1.R1.H2`, `R1.H1.R1.H2` |
 | `oeis-a271665` | 1 | 1 | `2026-12-03T20:27:32` | `R1.H1` |
 | `wpc-illumination-conjecture` | 1 | 1 | `2026-12-03T19:52:56` | `R1.H1` |
-| `Erdos835.johnson_chromaticNumber` | 1 | 4 | `2026-12-03T19:44:57` | `R2.H1.R1.H1.R1.H1.R1.H1`, `R2.H1.R1.H2`, `R2.H2` |
-| `oeis-a307542` | 1 | 1 | `2026-12-03T18:44:41` | `R1.H1` |

@@ -1,0 +1,37 @@
+{
+  "id": "mo-400738",
+  "title": "The number of orbits of a two-point stabilizer of the symplectic group $Sp(2m,2)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/400738",
+  "module": "OMAStatements.S_mo_400738",
+  "file": "statements/mo-400738.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-400738.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to figure out the number of orbits of a two-point stabilizer of the action of $Sp(2m,2)$ on its two orbits $\\Omega^+$ and $\\Omega^-$ as detailed in Dixon and Mortimer's \"Permutation Groups\", the paper https://doi.org/10.1016/S0021-8693(02)00551-3, as well as this question https://mathoverflow.net/a/85094/172098. In the last one, Derek Holt says that the two-point stabilizers will have four orbits, with the two nontrivial ones given by the vectors orthogonal and not orthogonal to the fixed isotropic point. However, I cannot seem to figure out how to show this.\n\nI am new to the area, but here is my (possibly mistaken) understanding so far. Let us fix a symplectic form $b$ on $V:=(GF(2))^{2m}$. The group $Sp(2m,2)\\leq GL(2m,2)$ which preserves $b$ acts on the set $\\Omega$ of quadratic forms on $V$ and has two orbits: $\\Omega^+$ and $\\Omega^-$. These are respectively the orbits of the forms $q^+=\\sum_i^m x_i y_i$ and $q^-=x_1^2 + y_1 ^2 + \\sum_i^m x_i y_i$. Take any quadratic form $q$ and for now assume that $q\\in \\Omega^+$. Then the subgroup $O(V,q)$ of $Sp(2m,2)$ which fixes $q$ can be shown (by Witt's Lemma) to act transitively on $\\Omega^+\\setminus\\lbrace{q\\rbrace}$. …",
+  "lean": "theorem main : ∀ (m : ℕ) (v w w' : V m),\n    v ≠ 0 → q m v = 0 →\n    q m w = 0 → w ≠ 0 → w ≠ v →\n    q m w' = 0 → w' ≠ 0 → w' ≠ v →\n    ((∃ g : V m ≃ₗ[ZMod 2] V m, (∀ x, q m (g x) = q m x) ∧ g v = v ∧ g w = w') ↔\n      b m v w = b m v w')",
+  "solution": {
+    "problem_id": "mo-400738",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111447",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T21:37:40.907074+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:54:40Z"
+}

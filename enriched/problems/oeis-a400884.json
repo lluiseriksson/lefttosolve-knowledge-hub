@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a400884",
+  "title": "A400884: a(n) is the number of distinct placements of two nonoverlapping similar Pythagorean triangles whose acute angles meet to form a ri",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A400884",
+  "module": "OMAStatements.S_oeis_a400884",
+  "file": "statements/oeis-a400884.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a400884.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "a(n) = K*n^2 + O(n*log(n)), where K = Sum_{(x,y,z)} (1/y + 1/z)^2 = 0.27803462637..., the sum being over the primitive Pythagorean triples (x,y,z) with x^2 + y^2 = z^2 and x < y. More precisely, |a(n) - K*n^2| <= (16/3)*n*log(n) + (32/3)*n for n >= 1. Conjecture: a(n) = K*n^2 - ((4*log(1+sqrt(2)) + Pi)/Pi^2)*n*log(n) + O(n).",
+  "lean": "theorem main : ∃ C : ℝ, 0 ≤ C ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    |(a n : ℝ) - (K * (n:ℝ)^2 - L * (n:ℝ) * Real.log n)| ≤ C * n",
+  "solution": {
+    "problem_id": "oeis-a400884",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139502",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-03T02:03:01.262407+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T22:54:45Z"
+}

@@ -1,8 +1,204 @@
 {
-  "updated_utc": "2026-12-03T22:44:51Z",
-  "cycle": 52,
-  "count": 858,
+  "updated_utc": "2026-12-03T22:54:53Z",
+  "cycle": 53,
+  "count": 875,
   "items": [
+    {
+      "problem_id": "arxiv-2112.01976",
+      "title": "Estimating the Hardy constant of nonconcave Gini means",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T22:53:31.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130640",
+      "fields": [
+        "Real Functions"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2112_01976",
+      "proofFile": "proofs/arxiv-2112.01976.lean",
+      "lean_preview": "theorem main : ∀ p q : ℝ, p < 0 → q < 0 →\n    (1 < τ p q ∧ IsMaxOn (g p q) (Set.Ioi 0) (τ p q)) ∧\n    (∀ t : ℝ, 0 < t → SignType.sign (g p q t) = SignType.sign (t - 1)) ∧\n    (StrictMonoOn (g p q) (Set.Ioo 0 (τ p q)) ∧ ConcaveOn ℝ (Set.Ioo 0 (τ p q)) (g p q))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "hardy"
+      ],
+      "matched_repos": [
+        "extension-complexity-nonadditivity-certificates",
+        "control-papers",
+        "extension-complexity-cartesian-certificates",
+        "matrix-verification-sharp-constant-and-nonscalar"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 100
+    },
+    {
+      "problem_id": "mo-82357",
+      "title": "A boundary-preserving map on the unit disk",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T22:52:16.104176+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/mo-82357.lean",
+      "fields": [
+        "General Topology",
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_82357",
+      "proofFile": "proofs/mo-82357.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ)\n      (f : Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1 →\n        Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1),\n      Continuous f →\n      (∀ x : Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1,\n        x.1 ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry",
+        "local-certification-phase-boundary",
+        "delegation-downward-closed-certificates",
+        "mito-polariton-resource-boundary-certificates",
+        "quantum-entropic-metric-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "arxiv-2012.02244",
+      "title": "On the open Toda chain with external forcing",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T22:46:59.900699+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141572",
+      "fields": [
+        "Dynamical Systems"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2012_02244",
+      "proofFile": "proofs/arxiv-2012.02244.lean",
+      "lean_preview": "theorem main : ∀ (N : ℕ) [NeZero N], 2 ≤ N → ∀ c : ℝ, 0 < c →\r\n    ∀ q p : ℝ → Fin N → ℝ,\r\n    (∀ t i, HasDerivAt (fun s => q s i) (p t i) t) →\r\n    (∀ t i, HasDerivAt (fun s => p s i) (force N c (q t) i) t) →\r\n    (∀ t, H N c (q t) (p t) = H N c (q 0) (p 0)) ∧\r\n    ∀ t, (deriv (fun s => q s 0 - q s",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "jacobi-christoffel-toda-geometry",
+        "paper135-geodesic-flow-loglip",
+        "xy-chain-cmc-neel-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 85
+    },
+    {
+      "problem_id": "oeis-a282562",
+      "title": "A282562: Number of ways to write n as x^2 + y^2 + z^2 + w^2 with x,y,z,w nonnegative integers such that both 2*x - y and 9*z^2 + 666*z*w + ",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-03T22:46:34.493568+00:00",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a282562",
+      "proofFile": "proofs/oeis-a282562.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, ∃ x y z w : ℕ, n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧ IsSquare (2 * x - y : ℤ) ∧\n      IsSquare (9 * z ^ 2 + 666 * z * w + w ^ 2)",
+      "open_steps_remaining": [
+        "oeis-a282562.R1.H2"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "oeis-a282562.R1.H1",
+      "title": "Step H1 of A282562: Number of ways to write n as x^2 + y^2 + z^2 + w^2 with x,y,z,w nonnegative integers such that both 2*x - y and 9*z^2 + 666*z*w + ",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-03T22:46:34.493568+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144326",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a282562_R1",
+      "proofFile": "proofs/oeis-a282562.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "Erdos1199.erdos_1199.R1.H2",
+      "title": "Step H2 of Erdős Problem 1199",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-03T22:45:56.96245+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144325",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1199_erdos_1199_R1",
+      "proofFile": "proofs/Erdos1199.erdos_1199.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-426390",
+      "title": "Is there a way to detect instantaneous states of a Feller Process from its infinitesimal generator?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T22:42:58.526821+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144324",
+      "fields": [
+        "Operator Theory",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_426390",
+      "proofFile": "proofs/mo-426390.lean",
+      "lean_preview": "theorem main :\n    ∃ detects : Set (C(E, ℝ) × ℝ) → Prop,\n      ∀ (Ω : Type*) [MeasurableSpace Ω] (P : FellerProcess Ω),\n        detects P.localGenerator ↔ P.instantaneousAtZero",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "operator"
+      ],
+      "matched_repos": [
+        "pde-semigroup-robin-blowup-timestepping",
+        "quantum-entropic-metric-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
     {
       "problem_id": "mo-187605",
       "title": "Proving that a space is Hilbert",
@@ -15393,6 +15589,133 @@
       "priority_score": 83
     },
     {
+      "problem_id": "arxiv-2209.12103",
+      "title": "Turán problems in pseudorandom graphs",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T02:07:55.839803+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139548",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2209_12103",
+      "proofFile": "proofs/arxiv-2209.12103.lean",
+      "lean_preview": "theorem main : ∀ (p : ℕ) [Fact p.Prime], p ≠ 3 →\n    (cubicCayley p).CliqueFree 3 ∧\n    (∀ u v : ZMod p × ZMod p, u ≠ v →\n      {w | (cubicCayley p).Adj u w ∧ (cubicCayley p).Adj v w}.ncard ≤ 2) ∧\n    (∀ u : ZMod p × ZMod p, {w | (cubicCayley p).Adj u w}.ncard = p - 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "clique",
+        "graph",
+        "prime",
+        "ring",
+        "turán"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "positive-curvature-clique-exclusion-certificates",
+        "envy-free-five-agent-certificates",
+        "erdos-1033-triangle-degree-sum",
+        "graph-slepian-area-laws",
+        "heisenberg-large-davenport"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 139
+    },
+    {
+      "problem_id": "oeis-a400884",
+      "title": "A400884: a(n) is the number of distinct placements of two nonoverlapping similar Pythagorean triangles whose acute angles meet to form a ri",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T02:03:01.262407+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139502",
+      "fields": [
+        "Geometry"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a400884",
+      "proofFile": "proofs/oeis-a400884.lean",
+      "lean_preview": "theorem main : ∃ C : ℝ, 0 ≤ C ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    |(a n : ℝ) - (K * (n:ℝ)^2 - L * (n:ℝ) * Real.log n)| ≤ C * n",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "entropic-games-qre-geometry"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "mo-499216",
+      "title": "Weakly locally compact paratopological group",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T02:02:58.826659+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139493",
+      "fields": [
+        "General Topology",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_499216",
+      "proofFile": "proofs/mo-499216.lean",
+      "lean_preview": "theorem main : ∀ (G : Type) [Group G] [TopologicalSpace G] [ContinuousMul G]\n    [WeaklyLocallyCompactSpace G], NormalSpace G",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "submodular-base-polytope-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "delegation-downward-closed-certificates",
+        "hausdorff-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 96
+    },
+    {
+      "problem_id": "oeis-a356678",
+      "title": "A356678: The lexicographically earliest infinite squarefree sequence of nonnegative integers that starts with 2.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T01:58:13.71294+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139457",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a356678",
+      "proofFile": "proofs/oeis-a356678.lean",
+      "lean_preview": "theorem main : ∀ k : ℕ, 2 < k → ∀ i : ℕ, s [k, 2] (i + 1) = s [2] i",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 91
+    },
+    {
       "problem_id": "mo-149352",
       "title": "How to check a function belongs to a Banach space",
       "outcome": "pending",
@@ -15426,6 +15749,72 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "oeis-a203484",
+      "title": "A203484: For n>=0, let n!^(3) = A202368(n+1) and, for 0<=m<=n, C^(3)(n,m) = n!^(3)/(m!^(3)*(n-m)!^(3)). The sequence gives triangle of numb",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T01:43:59.683853+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139247",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a203484",
+      "proofFile": "proofs/oeis-a203484.lean",
+      "lean_preview": "theorem main : ∀ Q : ℕ → Polynomial ℚ, IsQ 3 Q →\n    (∀ p k : ℕ, p.Prime → p = 3 * k + 1 →\n      ∀ m, 0 < m → m < k → ∃ z : ℤ, C Q k m = (p : ℚ) * z) ∧\n    (∀ p k : ℕ, p.Prime → p = 3 * k + 2 →\n      ∀ m, 0 < m → m < 2 * k + 1 → ∃ z : ℤ, C Q (2 * k + 1) m = (p : ℚ) * z) ∧\n    (∀ n m : ℕ, m ≤ n → pad",
+      "open_steps_remaining": [
+        "oeis-a203484.R1.H1",
+        "oeis-a203484.R1.H3"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "prime"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 115
+    },
+    {
+      "problem_id": "oeis-a282985",
+      "title": "A282985: Binary representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellula",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T01:43:59.368322+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139305",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a282985",
+      "proofFile": "proofs/oeis-a282985.lean",
+      "lean_preview": "theorem main :\n    (∀ n : ℕ, 34 ≤ n → (a n : ℚ) = 10001 * a (n - 4) - 10000 * a (n - 8)) ∧\n    (PowerSeries.mk (fun n => (a n : ℚ)) * (10000 * X ^ 8 - 10001 * X ^ 4 + 1 : PowerSeries ℚ) = -1000000000000000000000 * X ^ 33 - 910000000000000000000 * X ^ 32 + 899900091000000000000000000 * X ^ 31 + 89099",
+      "open_steps_remaining": [
+        "oeis-a282985.R1.H1",
+        "oeis-a282985.R1.H2",
+        "oeis-a282985.R1.H3"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "hypercube-edge-c6-q4",
+        "ternary-cap-set-growth-certificates",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 74
     },
     {
       "problem_id": "mo-141895",
@@ -26547,6 +26936,146 @@
       ],
       "top_repo_score": 9,
       "priority_score": 120
+    },
+    {
+      "problem_id": "mo-453712",
+      "title": "Computing Grothendieck group of coherent sheaves of affine toric 3-fold from a simplicial cone",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T21:45:23.156877+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117765",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_453712",
+      "proofFile": "proofs/mo-453712.lean",
+      "lean_preview": "theorem main : ∀ v : Fin 3 → Fin 3 → ℤ, (Matrix.of fun r c => v c r).det ≠ 0 → (∀ i, Primitive (v i)) →\n    ∃ B : Matrix (Fin 3) (Fin 3) ℤ, IsUnit B.det ∧\n      ∃ i j : Fin 3, i ≠ j ∧ Matrix.mulVec B (v i) = Pi.single 0 1 ∧ Matrix.mulVec B (v j) = Pi.single 1 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix",
+        "operator"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "coding-theory-delsarte-ml-geometry",
+        "matrix-logdet-means-resolvent-perron",
+        "vinogradov-two-source-extractors-certificates",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "oeis-a356850",
+      "title": "A356850: a(1) = 1, a(2) = 2; for n > 2, a(n) is the smallest positive number not occurring earlier such that a(n) is coprime to the previou",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T21:37:41.512075+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111477",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a356850",
+      "proofFile": "proofs/oeis-a356850.lean",
+      "lean_preview": "theorem main : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m}",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "equiangular-lines-sharp-fixed-angle-families",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "heisenberg-large-davenport",
+        "unary-tracker-t-count-lower-bounds",
+        "vinogradov-two-source-extractors-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 115
+    },
+    {
+      "problem_id": "mo-400738",
+      "title": "The number of orbits of a two-point stabilizer of the symplectic group $Sp(2m,2)$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T21:37:40.907074+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111447",
+      "fields": [
+        "Group Theory",
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_400738",
+      "proofFile": "proofs/mo-400738.lean",
+      "lean_preview": "theorem main : ∀ (m : ℕ) (v w w' : V m),\n    v ≠ 0 → q m v = 0 →\n    q m w = 0 → w ≠ 0 → w ≠ v →\n    q m w' = 0 → w' ≠ 0 → w' ≠ v →\n    ((∃ g : V m ≃ₗ[ZMod 2] V m, (∀ x, q m (g x) = q m x) ∧ g v = v ∧ g w = w') ↔\n      b m v w = b m v w')",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "symplectic-shadow-energy-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "quantum-entropic-metric-geometry",
+        "boolean-fourier-arrow-geometry",
+        "coding-discrete-information-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-92596",
+      "title": "Perfect matching in a vertex-transitive hypergraph",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T21:37:40.755099+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/115145",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_92596",
+      "proofFile": "proofs/mo-92596.lean",
+      "lean_preview": "theorem main :\n    ∀ (r : ℕ) (V : Type) [Fintype V] [DecidableEq V] (E : Set (Fin r → V)),\n      E.Nonempty → VertexTransitive E → HasPerfectMatching E",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "bipartite",
+        "graph",
+        "group",
+        "hall",
+        "hypergraph"
+      ],
+      "matched_repos": [
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "spectral-graph-extremal-geometry",
+        "graph-slepian-area-laws",
+        "hbar-perfect-edmonds-clifford",
+        "hypercube-edge-c6-q4",
+        "hypercube-vertex-q4-q5"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
     },
     {
       "problem_id": "mo-142344",

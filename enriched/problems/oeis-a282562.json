@@ -1,0 +1,43 @@
+{
+  "id": "oeis-a282562",
+  "title": "A282562: Number of ways to write n as x^2 + y^2 + z^2 + w^2 with x,y,z,w nonnegative integers such that both 2*x - y and 9*z^2 + 666*z*w + ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A282562",
+  "module": "OMAStatements.S_oeis_a282562",
+  "file": "statements/oeis-a282562.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a282562.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) > 0 for all n = 0,1,2,..., and a(n) = 1 only for n = 0, 16^k*m (k = 0,1,2,... and m = 12, 19, 23, 44, 60, 67, 139, 140, 248, 264, 347, 427, 499, 636, 1388, 1867, 1964, 4843).",
+  "lean": "theorem main :\n    ∀ n : ℕ, ∃ x y z w : ℕ, n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧ IsSquare (2 * x - y : ℤ) ∧\n      IsSquare (9 * z ^ 2 + 666 * z * w + w ^ 2)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a282562.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, n ≤ 300 →\n    (∃ x y z w : ℕ, n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧ IsSquare (2 * x - y : ℤ) ∧\n    IsSquare (9 * z ^ 2 + 666 * z * w + w ^ 2))"
+    },
+    {
+      "id": "oeis-a282562.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 300 < n →\n    (∃ x y z w : ℕ, n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧ IsSquare (2 * x - y : ℤ) ∧\n    IsSquare (9 * z ^ 2 + 666 * z * w + w ^ 2))"
+    }
+  ],
+  "enriched_utc": "2026-12-03T22:54:53Z"
+}
