@@ -1,0 +1,36 @@
+{
+  "id": "mo-91417",
+  "title": "Question about $\\omega$-regular languages",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/91417",
+  "module": "OMAStatements.S_mo_91417",
+  "file": "statements/mo-91417.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-91417.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As most of you already know, in model checking most linear-time properties are either safety properties or liveness properties. A linear time property is usually described with an $\\omega$-regular language that tells exactly which traces satisfy the property.\n\nTo check if a property is actually a safety property, one method would be to calculate the closure of the property and check whether its closure (as a set of infinite words) and the property itself (also as a set of infinite words) are equal. To calculate the closure it is important to calculate the set on finite prefixes of the $\\omega$-regular language that describes the property.\n\n I would like to know how to calculate the finite prefixes set of an $\\omega$-regular language. The language in question is described by an $\\omega$-regular expression.\n\nStated differently, what are the rules to calculate the finite prefixes set? I need it because I want to determine whether this language characterizes a safety property.",
+  "lean": "theorem main : ∀ {A : Type} {I : Type} [Fintype I] (U V : I → Language A),\n    Prefixes (⋃ i, dot (U i) (omega (V i))) =\n      {p | ∃ i, (positive (V i)).Nonempty ∧ p ∈ FinPrefixes (U i * KStar.kstar (positive (V i)))}",
+  "solution": {
+    "problem_id": "mo-91417",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-91417.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:28:09.183438+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:45Z"
+}

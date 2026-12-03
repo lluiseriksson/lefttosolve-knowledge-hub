@@ -1,0 +1,36 @@
+{
+  "id": "mo-77875",
+  "title": "Best Poincare constants on the surface of a ball",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/77875",
+  "module": "OMAStatements.S_mo_77875",
+  "file": "statements/mo-77875.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-77875.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm considering specifically functions $\\xi:\\partial B(0,1) \\to \\partial B(0,1)$ in $\\mathbb{R}^2$ and $\\mathbb{R}^3$ satisfying $\\int_{\\partial B(0,1)} \\xi(y) dS(y) = 0$. I would like to know first of all if there is a Poincare inequality of the form:\n\n$\\int_{\\partial B(0,1)} |\\nabla^{-1}\\xi(y)|^2dS(y) \\leq C_{B} \\int_{\\partial B(0,1)}|\\xi|^2 dS(y).$\n\nSecondly (and more importantly) I'd like to know if there are any resources I can be directed to regarding the optimal constant in such a case.",
+  "lean": "theorem main : ∀ n : ℕ, n = 2 ∨ n = 3 →\n    ∃ ξ : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 →\n          Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1,\n      Continuous ξ ∧\n      (∫ x, (ξ x : EuclideanSpace ℝ (Fin n))\n        ∂(Measure.hausdorffMeasure ((n : ℝ) - 1))) = 0 ∧\n      ¬ ∃ u : EuclideanSpace ℝ (Fin n) → ℝ,\n        (∀ x : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1,\n          surfaceGradient u x = (ξ x : EuclideanSpace ℝ (Fin n)))",
+  "solution": {
+    "problem_id": "mo-77875",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-77875.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:25:56.789156+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:48Z"
+}

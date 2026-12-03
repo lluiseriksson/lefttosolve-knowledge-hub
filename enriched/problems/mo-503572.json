@@ -1,0 +1,36 @@
+{
+  "id": "mo-503572",
+  "title": "Categorifying the order on the natural numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/503572",
+  "module": "OMAStatements.S_mo_503572",
+  "file": "statements/mo-503572.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503572.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Ways in which we may categorify the real numbers have considered before, as in e.g. MO 310004. There are a few ways in which we can go from $\\mathbb{N}$ to $\\mathbb{R}$; one of them would be the following:\n\n• Define the natural numbers via its induction principle and define addition, obtaining a monoid $(\\mathbb{N},+,0)$.\n\n• Take the free group on that monoid to get $(\\mathbb{Z},+,0)$.\n\n• Observe that $\\mathbb{Z}$ has multiplication, forming a ring $(\\mathbb{Z},0,1,+,\\cdot)$.\n\n• Add multiplicative inverses, obtaining $(\\mathbb{Q},0,1,+,\\cdot)$.\n\n• Classify valuations on $\\mathbb{Q}$ and use the Archimedean one to get $\\mathbb{R}$.\n\nOut of all these steps, it's perhaps the last one that's most complex. Indeed, while there are analogues of all the other constructions in the setting of categories, it seems like the picture for categorifying orders and valuations isn't as clear.\n\nSometime ago I had the following idea, but haven't had the chance to explore it too much:\n\nWe may view the order $\\leq_{\\mathbb{N}}$ on the natural numbers as a function\n$$\\leq_{\\mathbb{N}}\\colon\\mathbb{N}\\times\\mathbb{N}\\to\\{\\mathsf{true},\\mathsf{false}\\}$$\nthat satisfies $x\\leq_\\mathbb{N}x$ and …",
+  "lean": "theorem main :\n    ∀ (C : Type u) [AddMonoid C] [Preorder C] [AddLeftMono C] [AddRightMono C],\n      ∀ (X : C), 0 ≤ X → ∃! F : ℕ →+ C, Monotone F ∧ F 1 = X",
+  "solution": {
+    "problem_id": "mo-503572",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-503572.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:20:42.404644+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:59Z"
+}

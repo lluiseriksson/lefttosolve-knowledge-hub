@@ -1,0 +1,36 @@
+{
+  "id": "mo-507795",
+  "title": "Generalized antipode of bialgebras with respect to a given homomorphism",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/507795",
+  "module": "OMAStatements.S_mo_507795",
+  "file": "statements/mo-507795.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507795.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field, say $k=\\mathbb C$. If $(A,\\Delta_A,\\varepsilon_A)$ is a coalgebra and $(B,m_B,1_B)$ is an algebra, then $\\mathrm{Hom}_k(A,B)$ is an algebra under the convolution product\n$$\n(f*g)(a):= m_B\\bigl(f\\otimes g\\bigr)\\Delta_A(a),\n\\qquad f,g\\in \\mathrm{Hom}_k(A,B),\n$$\nwith unit $1_B\\circ \\varepsilon_A$.\n\nNow assume $A,B$ are bialgebras over $k$, and let\n$\\phi:A\\to B$ be a bialgebra homomorphism. A generalized antipode with\nrespect to $\\phi$ (or simply, a $\\phi$-antipode) is a linear map\n$S:A\\to B$ such that\n$$\n\\phi * S \\;=\\; S * \\phi \\;=\\; 1_B\\circ \\varepsilon_A\n\\qquad\\text{in }\\mathrm{Hom}_k(A,B).\n$$\nExplicitly, in Sweedler notation $\\Delta_A(a)=\\sum a_{(1)}\\otimes a_{(2)}$,\n$$\n\\sum \\phi(a_{(1)})\\,S(a_{(2)}) \\;=\\; \\varepsilon_A(a)\\,1_B\n\\;=\\;\n\\sum S(a_{(1)})\\,\\phi(a_{(2)}) \n$$\nThis definition is motivated by the familiar Hopf algebra case:\nwhen $A=B$ and $\\phi=\\mathrm{id}_A$, $S$ becomes the\nusual antipode, i.e. $A$ is a Hopf algebra. Note that if $S$ exists, it must be unique, and must be a bialgebra antihomomorphism (the proof is similar to the usual Hopf case).\n\nSimilarly, we call a linear map $T:A\\to B$ a $\\phi$-skew antipode if it is the convolution\ninverse of …",
+  "lean": "theorem main : ¬ ∃ S : A →ₗ[ℂ] A,\n    (∀ a, LinearMap.mul' ℂ A (TensorProduct.map (BialgHom.id ℂ A).toLinearMap S (Coalgebra.comul a)) = algebraMap ℂ A (Coalgebra.counit a)) ∧\n    (∀ a, LinearMap.mul' ℂ A (TensorProduct.map S (BialgHom.id ℂ A).toLinearMap (Coalgebra.comul a)) = algebraMap ℂ A (Coalgebra.counit a))",
+  "solution": {
+    "problem_id": "mo-507795",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-507795.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:20:48.037148+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:49Z"
+}

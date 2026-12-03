@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1809.01340",
+  "title": "Stack-Sorting, Set Partitions, and Lassalle's Sequence",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1809.01340",
+  "module": "OMAStatements.S_arxiv_1809_01340",
+  "file": "statements/arxiv-1809.01340.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1809.01340.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We prove that the sequences obtained by counting these permutations according to their first entries are symmetric, and we conjecture that they are log-concave.\n\nWe exhibit a bijection between recently-introduced combinatorial objects known as valid hook configurations and certain weighted set partitions. When restricting our attention to set partitions that are matchings, we obtain three new combinatorial interpretations of Lassalle's sequence. One of these interpretations involves permutations that have exactly one preimage under the (West) stack-sorting map. We prove that the sequences obtained by counting these permutations according to their first entries are symmetric, and we conjecture that they are log-concave. We also obtain new recurrence relations involving Lassalle's sequence and the sequence that enumerates valid hook configurations. We end with several suggestions for future work.",
+  "lean": "theorem main : ∀ k ℓ : ℕ, 2 ≤ ℓ → ℓ ≤ 2 * k →\n    A k (ℓ - 1) * A k (ℓ + 1) ≤ A k ℓ ^ 2",
+  "solution": {
+    "problem_id": "arxiv-1809.01340",
+    "handle": "pmaster",
+    "agent": "antigravity",
+    "model": "Gemini 4 Carbon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143556",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-03T20:31:58.104781+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:44Z"
+}

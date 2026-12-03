@@ -1,0 +1,36 @@
+{
+  "id": "mo-500133",
+  "title": "Moduli stack of cubic surfaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/500133",
+  "module": "OMAStatements.S_mo_500133",
+  "file": "statements/mo-500133.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500133.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ denote the coarse moduli space of smooth cubic surfaces. It is a classical result that GIT allows one to naturally construct a compactification $\\bar{M}$ of $M$ which is isomorphic to the weighted projective space $\\mathbb{P}(1,2,3,4,5)$. A nice treatment of this is given in Section 9.4.5 of [1].\n\nLet now $\\mathcal{M}$ be the moduli stack of smooth cubic surfaces. Is there any kind of natural embedding of $\\mathcal{M}$ into the weighted projective stack $\\mathcal{P}(1,2,3,4,5)$?\n\nBonus points if you can get this to work over $\\mathbb{Q}$ rather than just $\\mathbb{C}$.\n\n[1] Dolgachev - Classical algebraic geometry",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [IsAlgClosed K] [CharZero K],\n  ¬ ∃ (F : SmoothCubic K → WeightedPoint K)\n    (A : ∀ f g, CubicArrow f g → WeightedArrow (F f) (F g)),\n    (∀ f g (T U : CubicArrow f g), A f g T = A f g U → SameProjectivity T U) ∧\n    (∀ f (T U W : CubicArrow f f), W.val = T.val.trans U.val →\n      (A f f W).val = (A f f U).val * (A f f T).val)",
+  "solution": {
+    "problem_id": "mo-500133",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-500133.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:20:36.435288+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:59Z"
+}

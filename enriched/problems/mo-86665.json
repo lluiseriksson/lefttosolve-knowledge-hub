@@ -1,0 +1,36 @@
+{
+  "id": "mo-86665",
+  "title": "Can cofibrant replacements of k-linear categories in dg-cat be found k-linear?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/86665",
+  "module": "OMAStatements.S_mo_86665",
+  "file": "statements/mo-86665.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-86665.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello everybody, this is my first question in MathOverflow. I hope it will be of interest.\n\nLet me fix permanently a commutative ring $k$. Every dg-category will be considered to be over $k$.\n\nLet $\\mathcal A$ a (small) dg-category. It is known that the category $\\mathbf{dg\\text{-}cat}$ of small dg-categories has a model category structure; hence, we are able to find a cofibrant replacement of $\\mathcal A$, namely, a cofibrant dg-category $\\mathcal A_{cof}$ together with a quasi-equivalence $\\mathcal A_{cof} \\rightarrow \\mathcal A$. In particular, $\\mathcal A_{cof}$ is isomorphic to $\\mathcal A$ in the homotopy category $\\mathrm{Ho}(\\mathbf{dg\\text{-}cat})$.\n\nMy question is the following: suppose our $\\mathcal A$ has complexes of morphisms concentrated in degree 0, that is, $\\mathcal A$ is indeed just a $k$-linear category. Then, can I find a cofibrant replacement of $\\mathcal A$ in $\\mathbf{dg\\text{-}cat}$ which is too $k$-linear?\n\nMy \"stupid\" attempt was to consider the category $H^0(\\mathcal A_{cof})$ (where $\\mathcal A_{cof}$ is an arbitrary cofibrant replacement of $\\mathcal A$, as above), but it doesn't seem to work well.\n\nThank you in advance for any answer!",
+  "lean": "theorem main : ∃ (R S : Type) (_ : Ring R) (_ : Ring S) (p : S →+* R), Function.Surjective p ∧\n  ∀ (C : Type) [Category.{0} C] [Preadditive C] [Nonempty C] (F : ToRing C R),\n    (∀ X Y, Function.Bijective (F.map X Y)) →\n    ¬ ∃ G : ToRing C S, ∀ X Y f, p (G.map X Y f) = F.map X Y f",
+  "solution": {
+    "problem_id": "mo-86665",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-86665.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:26:55.944101+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:47Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-81729",
+  "title": "Mersenne quasi-primes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/81729",
+  "module": "OMAStatements.S_mo_81729",
+  "file": "statements/mo-81729.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-81729.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question comes out of this recent question (and is a comment to my answer to it, but should be of independent interest: What is known about \"Mersenne numbers\" (those of the form $2^n-1$) with few divisors (you can define few any way you want; I want it to be smaller than the expected number for a number of that size).",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → ((2^n - 1).divisors.card ≤ 3 ↔ Nat.Prime (2^n - 1))",
+  "solution": {
+    "problem_id": "mo-81729",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-81729.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:26:26.079219+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:47Z"
+}

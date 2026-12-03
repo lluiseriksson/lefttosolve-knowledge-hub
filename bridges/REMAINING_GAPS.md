@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T20:34:54Z` (Cycle #39).
+Updated `2026-12-03T20:45:02Z` (Cycle #40).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -92,7 +92,7 @@ Updated `2026-12-03T20:34:54Z` (Cycle #39).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `98` steps solved in last 24h (`3445` total solved steps)
+- **`Erdos1052.erdos_1052`**: `97` steps solved in last 24h (`3445` total solved steps)
 - **`Erdos101.erdos_101`**: `10` steps solved in last 24h (`1101` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `9` steps solved in last 24h (`937` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
@@ -106,6 +106,8 @@ Updated `2026-12-03T20:34:54Z` (Cycle #39).
 - **`oeis-a003185`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`Erdos940.erdos_940.variants.three_powerful`**: `2` steps solved in last 24h (`5` total solved steps)
 - **`mo-191889`**: `2` steps solved in last 24h (`5` total solved steps)
+- **`Constant14.c14_le_432`**: `1` steps solved in last 24h (`4` total solved steps)
+- **`oeis-a271665`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`wpc-illumination-conjecture`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`Erdos835.johnson_chromaticNumber`**: `1` steps solved in last 24h (`4` total solved steps)
 - **`oeis-a307542`**: `1` steps solved in last 24h (`1` total solved steps)
@@ -120,5 +122,3 @@ Updated `2026-12-03T20:34:54Z` (Cycle #39).
 - **`oeis-a339602`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a292389`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`BergeFulkersonConjecture.berge_fulkerson_conjecture`**: `1` steps solved in last 24h (`2` total solved steps)
-- **`ComplexityTheory.P_ne_NP`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`oeis-a375215`**: `1` steps solved in last 24h (`1` total solved steps)

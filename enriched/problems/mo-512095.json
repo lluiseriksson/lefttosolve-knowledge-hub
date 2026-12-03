@@ -1,0 +1,36 @@
+{
+  "id": "mo-512095",
+  "title": "Neat Embeddings of Manifolds with faces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/512095",
+  "module": "OMAStatements.S_mo_512095",
+  "file": "statements/mo-512095.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512095.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following problem that I would like to address. Let M be a manifold with faces, this is a manifold with a given decomposition of the boundary i.e. $(M,\\partial^{0,1}_iM)$ such that the intersection $\\partial_iM\\cap \\partial_jM$ are again faces. For example think of a cube $M = [0,1]^n$, where $\\partial^{0,1}_iM$ = faces parallel to the i-th direction in 0 or in 1. (I am following Calaque-Scheimbauer, a note on the bordism category, where this is the notion of bordism with faces)\n\nThe correct notion of embedding for manifolds with faces are neat embeddings: a neat embedding of a manifold with faces M is a map $M\\to \\mathbb{R}^m\\times [0,1]^n$ sending faces to faces.\n\nMy question now is, given a neat embedding $\\iota:M\\to [0,1]^n \\times \\mathbb{R}^m$ is this necessary cylindrical oround the faces of the cube? I spell out here what I mean by cylindrical: do there exists open $(U^{0,1}_i)_{i = 1}^n$ subset $[0,1]^{\\geq i}$ containing $\\iota(\\partial_i^{0,1}M)$ such that M is collared on such opens i.e. $\\iota(M)\\cap (U^{0,1}_i\\times [0,1]^{<i}\\times \\mathbb{R}^m) = \\partial_i^{0,1}M\\times W^{0,1}_i$ for $W_i^{0,1}$ is some submanifold of $\\mathbb{R}^m\\times [0,1]^{<i}$ of …",
+  "lean": "theorem main : ∃ (F : ℝ → ℝ × ℝ) (f : I → I × ℝ),\n    ContDiff ℝ ∞ F ∧ (∀ t : I, F t = ((f t).1.val, (f t).2)) ∧\n    Topology.IsEmbedding f ∧\n    (∀ t : I, ((f t).1 = 0 ↔ t = 0) ∧ ((f t).1 = 1 ↔ t = 1)) ∧\n    (∀ a ∈ ({0, 1} : Set ℝ), deriv (fun x => (F x).1) a ≠ 0) ∧\n    ¬ ∃ (U : Set I) (W : Set ℝ), IsOpen U ∧ 0 ∈ U ∧\n      Set.range f ∩ (U ×ˢ Set.univ) = U ×ˢ W",
+  "solution": {
+    "problem_id": "mo-512095",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-512095.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:22:56.459048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:54Z"
+}

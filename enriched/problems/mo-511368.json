@@ -1,0 +1,36 @@
+{
+  "id": "mo-511368",
+  "title": "Electrical circuit analysis for non-zero sum games",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/511368",
+  "module": "OMAStatements.S_mo_511368",
+  "file": "statements/mo-511368.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511368.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question: is there a connection between electrical circuits and nonzero-sum games?\n\n(I asked this on math.SE 11 days ago and got no answer ).\n\nThe reason I am asking is that I have very recently found out about such a connection for zero-sum games. It is presented in \"Game Theory, Alive\" by A.R. Karlin and Y. Peres. Very briefly (and I recommend reading the relevant material in the book): \"Given two zero-sum games G1 and G2, their series-sum game corresponds to playing G1 and then G2. In a parallel-sum game, each player chooses either G1 or G2 to play. If each picks the same game, then it is that game which is played. If they differ, then no game is played, and the payoff is zero.\" Then they show that the value of the composite game is obtained by a rule which is identical to the (series or parallel) composition of resistances in electrical circuits.\n\nSo, to repeat the question, is there some work which presents similar results for nonzero-sum games? Or any other connection between nonzero-sum games and electrical circuits (perhaps through potential games?).",
+  "lean": "theorem main : ∀ {A B C D : Type} [Fintype A] [Fintype B] [Fintype C] [Fintype D]\n    (g : Game A B) (h : Game C D) {a b c d : ℝ}, 0 < a → 0 < b → 0 < c → 0 < d →\n    NE g a b → NE h c d → NE (series g h) (a+c) (b+d) ∧\n    NE (parallel g h) (a*c/(a+c)) (b*d/(b+d))",
+  "solution": {
+    "problem_id": "mo-511368",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-511368.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:22:46.631674+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:40Z"
+}

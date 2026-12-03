@@ -1,0 +1,36 @@
+{
+  "id": "mo-73858",
+  "title": "Is tensor product flat with respect to the Hitchin connection?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/73858",
+  "module": "OMAStatements.S_mo_73858",
+  "file": "statements/mo-73858.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-73858.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a compact symplectic manifold equipped with a line bundle $\\mathcal L$ with curvature $\\omega$. Denote by $H^0(M,\\mathcal L)$ the space of smooth global sections of $\\mathcal L$ (this space is infinite-dimensional). Let $N$ parameterize complex structures on $M$ compatible with $\\omega$. For $J\\in N$, we may consider the space $\\mathcal H^0_J(M,\\mathcal L)\\subseteq H^0(M,\\mathcal L)$, the finite-dimensional subspace of $J$-holomorphic sections of $\\mathcal L$. The Hitchin connection is a natural flat connection on $\\mathcal H^0_J(M,\\mathcal L)$ considered as a bundle over $N$.\n\nThe same construction of course applies to $\\mathcal L^{\\otimes k}$ for any $k\\geq 1$.\n\nSuppose we have (over some small open set in $N$) two flat sections of $\\mathcal H^0_J(M,\\mathcal L^{\\otimes a})$ and $\\mathcal H^0_J(M,\\mathcal L^{\\otimes b})$. Clearly their tensor product is a section of $\\mathcal H^0_J(M,\\mathcal L^{\\otimes(a+b)})$. Is it flat?\n\nI am mainly interested in the case where $M$ is the character variety of a compact Riemann surface.",
+  "lean": "theorem main : ∀ (a b : ℕ), 0 < a → 0 < b → ∀ f g : Family,\n    Theta a f → Horizontal a f → Theta b g → Horizontal b g →\n    Horizontal (a + b) (multiply f g)",
+  "solution": {
+    "problem_id": "mo-73858",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-73858.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:25:10.409864+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:37Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-95183",
+  "title": "Find polynom p(z) with values in C[S_n] such that p'(z) = \\sum_i (Id+(1i))/(z-i) p(z).  [Knizhnik-Zamolodchikov equation for S_n]",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/95183",
+  "module": "OMAStatements.S_mo_95183",
+  "file": "statements/mo-95183.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-95183.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider group algebra $C[S_n]$. Take any of its representation $(\\pi, V)$ (for example regular). \nTake some complex numbers $z_i$ i=2...n. Denote as usually by $(1i)\\in S_n$\n the transpositions of (1) and (i).\n\nQuestion solve the following ODE (it is known that its solution will be polynom p(z) in $z$) :\n\n$ p'(z) = m\\sum_{i=2...n} \\frac{ Id + \\pi( (1i) )}{z-z_i} p (z) $\n\nHere \"m\" is integer, $p(z)$ is $V$-valued polynom. \n\nThe hope is of course for some \"nice\" formula, although I do not think it is easy question.\n\nWell, here should the background... [EDIT - see background below.]\nMay I kindly apologize and hide the background from you, at least for some hours, I will insert it later, I think that if I put the background you will say \"ah famous equation people studied it for many years and everything is known\", however I think only 5 people thought on this particular question, and I do not think these thoughts are exhaustive.\nSo I am afraid background will be demotivating...\n\nThere are two simple cases where it is easy to get the solution - trivial representation\nand sign representation.\n\nFor sign representation solution is constant and can be embeded in C[S_n] as p(z) = …",
+  "lean": "theorem main :\n    ∀ (n : ℕ)\n      (π : Representation ℂ (Equiv.Perm (Fin (n + 1))) ℂ)\n      (a : {i : Fin (n + 1) // i ≠ 0} → ℂ) (m : ℤ),\n      ∃ p : ℂ[X],\n        p ≠ 0 ∧\n        ∀ z : ℂ, (∀ i, z ≠ a i) →\n          p.derivative.eval z =\n            (m : ℂ) * ∑ i : {i : Fin (n + 1) // i ≠ 0},\n              (z - a i)⁻¹ *\n                (p.eval z + π (Equiv.swap 0 i.val) (p.eval z))",
+  "solution": {
+    "problem_id": "mo-95183",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-95183.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:28:13.504141+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:53Z"
+}

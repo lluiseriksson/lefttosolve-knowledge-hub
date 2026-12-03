@@ -1,0 +1,36 @@
+{
+  "id": "mo-90624",
+  "title": "Ring properties which can be checked on sufficiently many Ore localizations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/90624",
+  "module": "OMAStatements.S_mo_90624",
+  "file": "statements/mo-90624.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-90624.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a non-commutative Ore domain, and let $R[S_i^{-1}]$ be a finite set of Ore localizations. The absence of a geometric theory means there is no obvious candidate for when this set of localizations is a `cover' (correct me if I am wrong on this).\nA weaker requirement is that\n$$ \\bigcap_i R[S_i^{-1}] = R,$$\nwhere the intersection is in the skew-field of fractions of $R$. \n\nQuestion: Assume that $R$ is an intersection of finitely-many Ore localizations $R[S_i^{-1}]$. What ring-theoretic properties of $R$ can be checked on the $R[S_i^{-1}]$? \n\nThat is, I am looking for properties $P$ such that, if each $R[S_i^{-1}]$ has property $P$, then $R$ also has property $P$. \n\nExamples of properties I have in mind:\n\n• Finitely-generated\n\n• Noetherian\n\n• Cohen-Macaulay\n\nProperties I can show can be checked on the localizations:\n\n• There are no nontrivial module-finite extension rings contained in the skew-field of fractions. (I don't know the name of this, but in the commutative case, it is one definition of an integrally-closed domain).",
+  "lean": "theorem main :\n    ∀ {D : Type*} [DivisionRing D] {ι : Type*} (R : Subring D)\n      (L : ι → Subring D),\n      (⨅ i, L i) = R →\n      (∀ i (x : D),\n        (∃ n : ℕ, 0 < n ∧\n          ∃ a : Fin n → D,\n            (∀ k, a k ∈ L i) ∧\n            x ^ n = ∑ k, a k * x ^ (k : ℕ)) → x ∈ L i) →\n      ∀ (x : D),\n        (∃ n : ℕ, 0 < n ∧\n          ∃ a : Fin n → D,\n            (∀ k, a k ∈ R) ∧\n            x ^ n = ∑ k, a k * x ^ (k : ℕ)) →\n        x ∈ R",
+  "solution": {
+    "problem_id": "mo-90624",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-90624.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:27:48.128844+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-514710",
+  "title": "Ways in which $\\Omega$ (the set of truth values) is special as a frame",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/514710",
+  "module": "OMAStatements.S_mo_514710",
+  "file": "statements/mo-514710.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-514710.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Every so often I get confused by the following:\n\nIf we call $\\Omega$ the set of truth values in constructive math, then it is a frame: so certainly any constructively valid theorem about frames can be applied to $\\Omega$. But also, in a certain sense, “every frame can be $\\Omega$”, because if $L$ is any frame, we can consider the topos $\\mathrm{Sh}(L)$ of sheaves on (the locale whose frame of opens is) $L$, and the set of truth values in that topos “is” $L$. So it would seem that “anything” we can prove about $\\Omega$ can be applied to any frame. This, however, is not correct (what is correct is that $\\Omega$ of $\\mathrm{Sh}(L)$ is a sheaf that has $L$ as set of global sections, and only some kinds of properties are equivalent on $\\Omega_{\\mathrm{Sh}(L)}$ and $L$).\n\nTo give just one example (readers may skip this paragraph), today I got myself horribly confused about the question of whether a nucleus $j\\colon L\\to L$ on a frame is uniquely determined by the set $J := \\{v \\in L : j(v) = \\top\\}$ of $j$-dense opens. The correct analysis is as follows. There is a smallest nucleus $j^*$ such that $j^*(v) = \\top$ for all $v\\in J$, namely $\\bigvee_{v\\in J} \\mathfrak{o}_v$ where …",
+  "lean": "theorem main : TopJoinGenerated Prop ∧ ¬ TopJoinGenerated (Set Bool)",
+  "solution": {
+    "problem_id": "mo-514710",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-514710.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:23:39.631844+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:38Z"
+}

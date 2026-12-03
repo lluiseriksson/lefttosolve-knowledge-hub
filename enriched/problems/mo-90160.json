@@ -1,0 +1,37 @@
+{
+  "id": "mo-90160",
+  "title": "root system generalizations of Sekiguchi-Debiard (aka Laplace-Beltrami) operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/90160",
+  "module": "OMAStatements.S_mo_90160",
+  "file": "statements/mo-90160.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-90160.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the root system $A_n$, taking the limit $q = t^\\alpha$ and $t \\to 1$, and letting $Y = (t-1) X -1$ one obtains from the Macdonald operator the so-called Sekiguchi-Debiard operator:\n$$D_\\alpha(X) = a_\\delta(x)^{-1} \\sum_{w \\in S_n} \\epsilon(w) x^{w \\delta} \\prod_{j=1}^n (X + (w \\delta)_j + \\alpha x_j \\partial_j).$$\n\nThe eigenfunctions of this family of operators indexed by powers of $X$ are called symmetric Jack polynomials with parameter $\\alpha$.\nIt is well-known that Heckman-Opdam polynomials generalize Jack symmetric polynomials to other root systems. My question is, are there generalizations of the Laplace-Beltrami operators to root systems as well? The operator is defined in $A_{n+1}$ up to affine transformation as\n$$ D_\\alpha^2 f = \\frac{\\alpha}{2} \\sum_{i=1}^n (x_i \\partial_i)^2 + \\sum_{i < j} \\frac{x_i^2 \\partial_i - x_j^2 \\partial_j}{x_i - x_j}.$$\n\nApplying this operator to power sum polynomial $p_\\lambda$ has a natural random walk interpretation, see the paper \"a probabilistic interpretation of Macdonald polynomials\" for detail.\n\nEdit: I figured out that the notation $\\partial_\\alpha$ with respect to a weight $\\alpha$ is indeed the same as $x_i \\partial_i$ since the …",
+  "lean": "theorem main : ∀ (n : ℕ) (t g : Fin n → ℝ) (l α : ℝ), Function.Injective t →\n radial rootA (fun _ : P n => 1/2) (α/2) t g l + (∑ p : P n, (g p.val.1 + g p.val.2)/2) =\n α/2*l + ∑ p : P n, (Real.exp (t p.val.1)*g p.val.1 - Real.exp (t p.val.2)*g p.val.2)/(Real.exp (t p.val.1)-Real.exp (t p.val.2))",
+  "solution": {
+    "problem_id": "mo-90160",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-90160.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:27:05.199568+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:46Z"
+}

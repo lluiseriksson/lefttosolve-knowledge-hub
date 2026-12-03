@@ -1,0 +1,37 @@
+{
+  "id": "mo-510916",
+  "title": "Local branch-choice rigidity in Green $R$-classes of finite set-theoretic Yang–Baxter solutions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/510916",
+  "module": "OMAStatements.S_mo_510916",
+  "file": "statements/mo-510916.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510916.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a local obstruction that arises in an attempted reduction of the finite-rack-domination question for finite set-theoretic Yang–Baxter solutions. A positive answer to the question below would remove the remaining local obstruction in that reduction, and would therefore help prove the global finite-rack-domination statement.\n\nLet $X$ be finite and let $r:X^2\\to X^2$ be a bijective set-theoretic solution of the braid-form Yang–Baxter equation $r_{12}r_{23}r_{12}=r_{23}r_{12}r_{23}$. Write $r(x,y)=(u,v)$.\n\nAssume finite coordinate-action maps $\\tau_x$ satisfy\n\n$$\nr(x,y)=(u,v)\\quad\\Rightarrow\\quad \\tau_x\\tau_y=\\tau_u\\tau_v.\n$$\n\nLet $S=\\langle \\tau_x:x\\in X\\rangle^1$ be the finite transformation monoid. Fix a regular Green $J$-class $J\\subseteq S$, and let $C\\subseteq J$ be a full Green $R$-class, not a truncated subgraph.\n\nDefine retained edge-germs\n\n$$\nE_C=\\{(s,x):s\\in C,\\ s\\tau_x\\in C\\}.\n$$\n\nFor $e=(s,x)$, set $\\partial_0(e)=s$ and $\\partial_1(e)=s\\tau_x$. A pair $(q,a)\\in E_C^2$ is supported if $\\partial_1(a)=\\partial_0(q)$, so $a=(s,x)$ and $q=(s\\tau_x,y)$. If $r(x,y)=(u,v)$, define the completed row\n\n$$\nq^a=(s,u),\\qquad a^q=(s\\tau_u,v),\n$$\n\nwhenever both output edge-germs …",
+  "lean": "theorem main : ∀ (X S : Type) [Finite X] [Monoid S] [Finite S]\n    (r : X × X ≃ X × X) (τ : X → S),\n    (∀ x y, τ x * τ y = τ (r (x,y)).1 * τ (r (x,y)).2) →\n    ∀ (c s : S) (x y : X),\n      (∃ p q : S, c * p = s ∧ s * q = c) →\n      (∃ p q : S, c * p = (s * τ x) * τ y ∧ ((s * τ x) * τ y) * q = c) →\n      ∃ p q : S, c * p = s * τ (r (x,y)).1 ∧ (s * τ (r (x,y)).1) * q = c",
+  "solution": {
+    "problem_id": "mo-510916",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-510916.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:22:24.444395+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:42Z"
+}

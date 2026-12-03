@@ -1,0 +1,36 @@
+{
+  "id": "mo-54600",
+  "title": "Maximal algebraic sub-groupoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/54600",
+  "module": "OMAStatements.S_mo_54600",
+  "file": "statements/mo-54600.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-54600.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By a theorem of Ehresmann, topological and Lie categories (by which I mean categories internal to $Top$ and $Diff$ respectively, with the condition that the source and target in the latter case are submersions) have maximal topological and Lie groupoids respectively such that the arrow-component of the inclusion functor (the object component is the identity) is an open map. A priori one could forget the smooth/topological structure and there is a maximal groupoid, but this gives us that the structure maps are smooth/copntinuous (and the inversion map is a diffeo/homeomorphism).\n\nThis result is nice in that if an arrow in a topological/Lie category is invertible then so are 'nearby' arrows (in the precise sense there is an open neighbourhood of that arrow contained in the maximal groupoid.\n\nNow I'm wondering if there is an equivalent statement about schemes. By general results, there is a maximal algebraic groupoid for a category internal to $Sch$ (as $Sch$ is finitely complete). The inclusion map is the identity on objects, but is the arrow-component open? I don't think this is a standard fact, because I have not seen (in my admittedly limited experience) categories in $Sch$ used …",
+  "lean": "theorem main : ∀ (L : Type) [CommRing L] (j : A →+* L),\n    (∀ (B : Type) [CommRing B], Function.Injective (fun g : L →+* B => g.comp j) ∧\n      ∀ f : A →+* B, (∃ g : L →+* B, g.comp j = f) ↔ IsUnit (fun i : ℕ => f (MvPolynomial.X i))) →\n    IsOpenMap (PrimeSpectrum.comap j)",
+  "solution": {
+    "problem_id": "mo-54600",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-54600.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:23:59.233369+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:49Z"
+}

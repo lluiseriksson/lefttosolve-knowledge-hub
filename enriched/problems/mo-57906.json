@@ -1,0 +1,36 @@
+{
+  "id": "mo-57906",
+  "title": "Frobenius norms of Fourier coefficients of the symmetric group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/57906",
+  "module": "OMAStatements.S_mo_57906",
+  "file": "statements/mo-57906.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-57906.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $f \\colon S_n \\rightarrow \\mathbb{R}$ is some weighted collection of permutations. We want to understand how \"well-spread\" $f$ is. Our first test is its actions on singletons - are the statistics of how many permutations send $i$ to $j$ \"random\"?\n\nTo make this question more precise, define $|f| = \\sum_\\pi f(\\pi)$ to be the total number of permutations in $f$ (i.e. their total weight), $A_{ij}$ to be the number of permutations in $f$ sending $i$ to $j$, and $B_{ij} = A_{ij} - |f|/n$. The matrix $B$ is just a normalized form of $A$ - its row and column sums are zero. A measure of spread is the Frobenius norm of $B$, i.e. $\\sum_{i,j} B_{ij}^2$.\n\nConsider now the Fourier transform of $f$. For each partition $\\rho$, there is some Fourier coefficient $\\hat{f}(\\rho)$ which is some (square) matrix. We know that the coefficient of $(n)$ characterizes $|f|$, and the coefficients of $(n)$ and $(n-1,1)$ together characterize the action on singletons. Since we have erased the effects of $\\hat{f}((n))$ by moving from $A$ to $B$, it should not come as a surprise that the Frobenius norms of $B$ and of $\\hat{f}((n-1,1))$ are linearly related - that's what I seem to get.\n\nIs it correct that …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 2 ≤ n →\n    ∀ (f : Equiv.Perm (Fin n) → ℝ) (c : ℝ)\n      (U : Matrix (Fin n) (Fin (n - 1)) ℝ),\n    let P : Matrix (Fin n) (Fin n) ℝ := 1 - Matrix.of (fun _ _ => (1 : ℝ) / n)\n    Uᵀ * U = 1 → U * Uᵀ = P →\n    let ρperm (σ : Equiv.Perm (Fin n)) : Matrix (Fin n) (Fin n) ℝ :=\n      Matrix.of (fun i j => if σ i = j then 1 else 0)\n    let B : Matrix (Fin n) (Fin n) ℝ := Matrix.of (fun i j =>\n      (∑ σ, if σ i = j then f σ else 0) - (∑ σ, f σ) / n)\n    let fourier : Matrix (Fin (n - 1)) (Fin (n - 1)) ℝ :=\n      c • ∑ σ, f σ • (Uᵀ * ρperm σ * U)\n    (∑ a, ∑ b, (fourier a b)^2) = c^2 * ∑ i, ∑ j, (B i j)^2",
+  "solution": {
+    "problem_id": "mo-57906",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-57906.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:24:44.059078+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:35Z"
+}

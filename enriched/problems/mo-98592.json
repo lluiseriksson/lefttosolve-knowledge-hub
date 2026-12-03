@@ -1,0 +1,37 @@
+{
+  "id": "mo-98592",
+  "title": "Cohomology of a hypersurface in a projective bundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/98592",
+  "module": "OMAStatements.S_mo_98592",
+  "file": "statements/mo-98592.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-98592.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Y$ be a smooth hypersurface in the total space of a projective bundle $\\pi:\\mathbb{P}(\\mathscr{E})\\to B$ (here $\\mathbb{P}(\\mathscr{E})$ denotes the projective bundle of lines in the vector bundle $\\mathscr{E}\\to B$ and we are working over $\\mathbb{C}$). Then $[Y]=aH+D\\in A_*\\mathbb{P}(\\mathscr{E})$, where $H=c_1(\\mathscr{O}_{\\mathbb{P}(\\mathscr{E})}(1))$, $a\\in \\mathbb{N}$ and $D=\\pi^*D'$ for some divisor $D'$ in $B$. I would like to relate the cohomology of $Y$ to the cohomology of $\\mathbb{P}(\\mathscr{E})$ via the Lefschetz hyperplane theorem but the problem is that $Y$ is not an ample divisor as is required to apply Lefschetz. I have looked at cases where the cohomology of Y is known and in these cases only the middle cohomology differs from that of $\\mathbb{P}(\\mathscr{E})$ just as if $Y$ were in fact an ample divisor. And after going through the proof of the hyperplane theorem, if $V$ is a hypersurface in a complex manifold $M$ what's really needed is not necessarily the ampleness of the line bundle corresponding to $V$, but we need \n\n$$\\tag{$\\dagger$}\nH^q(M,\\Omega_{M}^p(-V))=H^q(V,\\Omega_{V}^{p-1}(-V))=0\n$$ \nfor $p+q<\\text{dim}(M)$ (which is implied by ampleness via …",
+  "lean": "theorem main : ¬ Function.Surjective (fun f : C(P × P, ℤ) => f.comp (⟨Subtype.val, continuous_subtype_val⟩ : C(Y, P × P)))",
+  "solution": {
+    "problem_id": "mo-98592",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-98592.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:28:19.959401+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:52Z"
+}

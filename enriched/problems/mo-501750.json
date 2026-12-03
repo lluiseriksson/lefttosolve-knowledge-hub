@@ -1,0 +1,36 @@
+{
+  "id": "mo-501750",
+  "title": "A question on the spectral large sieve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/501750",
+  "module": "OMAStatements.S_mo_501750",
+  "file": "statements/mo-501750.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-501750.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $q\\in \\mathbb{N}$. Denote by ${B}(q,\\chi)$ an orthogonal basis of $GL(2)$-Maass cusp forms of level $q$ with nebentypus $\\chi\\bmod q$. Does there exist a corresponding version for the following sum that\n$$ \\sum_ {q\\sim Q}\\sum_{\\chi \\bmod q} \\, \\sum_{f\\in B(q,\\chi)} \\left | \\sum_{n\\le X} \\alpha_n a_f(n)\\right|^2 \\ll (Q^3+X)\\, \\|\\alpha\\|_2,\\,\\, ? \\quad \\tag{1} $$where $\\{\\alpha_n\\}\\in \\mathbb{C}$ is any sequence, $\\|\\alpha\\|_2=\\sum_{n\\le X}|\\alpha_n|^2$ and $a_f(n)$ denotes the $n$-th normalized Hecek eigenvalue.\nAnother interesting question is that if we could expect an upper-bound of the spectral large sieve type for the sum\n$$\\sum_ {q\\sim Q}\\sum_{\\chi \\bmod q} \\,\\left | \\sum_{f\\in B(q,\\chi)} \\sum_{n\\le X} \\alpha_n a_f(n)\\right|^2 ? \\quad \\tag{2}$$ If not, what should be the best bound we can achieve?\n\nIf any expert here learns something on these type of sums, please share some comments or give some guides with references. Many thanks in advance.",
+  "lean": "theorem main :\n    ∀ (ι : Type) [Infinite ι] (a : ι → ℕ → ℂ),\n      (∀ i, a i 1 = 1) →\n      ∀ X : ℕ, 1 ≤ X →\n      ∃ α : ℕ → ℂ, (∀ n ≠ 1, α n = 0) ∧\n        (∑ n ∈ Finset.Icc 1 X, ‖α n‖ ^ 2) = 1 ∧\n        ¬ Summable (fun i => ‖∑ n ∈ Finset.Icc 1 X, α n * a i n‖ ^ 2) ∧\n        ¬ Summable (fun i => ∑ n ∈ Finset.Icc 1 X, α n * a i n) ∧\n        (∀ M : ℝ, ∃ s : Finset ι,\n          M < ∑ i ∈ s, ‖∑ n ∈ Finset.Icc 1 X, α n * a i n‖ ^ 2 ∧\n          M < ‖∑ i ∈ s, ∑ n ∈ Finset.Icc 1 X, α n * a i n‖ ^ 2)",
+  "solution": {
+    "problem_id": "mo-501750",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-501750.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:20:39.130716+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:34Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-361215",
+  "title": "Generalized partitions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/361215",
+  "module": "OMAStatements.S_mo_361215",
+  "file": "statements/mo-361215.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361215.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\kappa>0$ be a cardinal and $X$ be a set. We set $[X]^\\kappa = \\{A \\in {\\cal P}(X): |A| = \\kappa\\}$.\n\nIf ${\\cal A}\\subseteq {\\cal P}(X)$ we say that ${\\cal B} \\subseteq {\\cal P}(X)$ is an ${\\cal A}$-partition if for every $X \\in {\\cal A}$ there is a unique $Y\\in {\\cal B}$ with $X\\subseteq Y$. Note that ${\\cal A}$-partitions may not exist, for instance if ${\\cal A}$ has 2 distinct members such that one is a subset of the other. Trivially, if ${\\cal A} = \\{\\{x\\}: x\\in X\\}$ then an ${\\cal A}$-partition is just a partition in the conventional sense.\n\nIf $a \\in b \\in \\omega$ with $a > 1$, is there ${\\cal B}\\subseteq [\\omega]^b$ such that ${\\cal B}$ is an $[\\omega]^a$-partition?",
+  "lean": "theorem main :\n    ∀ a b : ℕ, 1 < a → a < b →\n      ∃ B : Set (Finset ℕ),\n        (∀ Y ∈ B, Y.card = b) ∧\n        ∀ A : Finset ℕ, A.card = a → ∃! Y, Y ∈ B ∧ A ⊆ Y",
+  "solution": {
+    "problem_id": "mo-361215",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142959",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T20:32:01.517069+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:43Z"
+}

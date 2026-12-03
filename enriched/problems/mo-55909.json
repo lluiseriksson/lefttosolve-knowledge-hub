@@ -1,0 +1,36 @@
+{
+  "id": "mo-55909",
+  "title": "Quantizations in quantum mechanics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/55909",
+  "module": "OMAStatements.S_mo_55909",
+  "file": "statements/mo-55909.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-55909.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Perhaps this is not an appropriate question for MO, but having just discovered this site I wanted to ask it.\n\nIs there a rigorous definition as to what \"a quantization\" of a Hamiltonian dynamical system actually is? I have never been satisfied with the answers my physicist friends have told me. The kind of answer I have in mind is something \"a right inverse to the map which sends a $\\Psi$DO to its principal symbol\".",
+  "lean": "theorem main : ∀ {A : Type u} [Ring A] [Algebra ℝ A]\n    (F : ℤ → Submodule ℝ A),\n    Monotone F → (∀ i j (a b : A), a ∈ F i → b ∈ F j → a * b ∈ F (i + j)) →\n    Nonempty (Quantization F)",
+  "solution": {
+    "problem_id": "mo-55909",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-55909.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:24:01.528794+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:49Z"
+}

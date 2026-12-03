@@ -1,0 +1,36 @@
+{
+  "id": "mo-74195",
+  "title": "Morphism lifting to the closure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/74195",
+  "module": "OMAStatements.S_mo_74195",
+  "file": "statements/mo-74195.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-74195.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X,Y,$ and $Z$ be schemes, $Y \\hookrightarrow Z$ an immersion so that $Y$ is locally closed in $Z$, and let $\\overline{Y}$ be the closure of $Y$ in $Z$. Under what conditions if any can a morphism $f:X \\times Y \\to Y$ extend to a morphism $X \\times \\overline{Y} \\to \\overline{Y}$? I'm looking for both conditions on the $X,Y$, and $Z$ or on $f$ itself, really anything that can be said about this type of situation. The type of thing I had in mind was a group action extending to the closure. The specific case I was looking at are if $X$ and $Y$ are both an algebraic torus $T$, when does the action $T \\times T \\to T$ extend to $T \\times \\overline{T} \\to \\overline{T}$ but really anything that can be said about this at any level of generality would be appreciated. \n\nThis question is inspired from my more specific question Are the closures of the tori in the decomposition of a torified variety toric varieties?",
+  "lean": "theorem main : ∀ {k A B C : Type} [CommRing k] [CommRing A]\n    [CommRing B] [CommRing C] [Algebra k A] [Algebra k B] [Algebra k C]\n    [Module.Flat k A]\n    (i : B →ₐ[k] C) (hi : Function.Injective i)\n    (f : C →ₐ[k] TensorProduct k A C),\n    (∀ b : B, f (i b) ∈\n      (Algebra.TensorProduct.map (AlgHom.id k A) i).range) ↔\n    ∃! g : B →ₐ[k] TensorProduct k A B,\n      (Algebra.TensorProduct.map (AlgHom.id k A) i).comp g = f.comp i",
+  "solution": {
+    "problem_id": "mo-74195",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-74195.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:25:52.998099+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:48Z"
+}

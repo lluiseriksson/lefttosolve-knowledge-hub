@@ -1,0 +1,37 @@
+{
+  "id": "mo-90912",
+  "title": "Every curve is a Hurwitz space in infinitely many ways",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/90912",
+  "module": "OMAStatements.S_mo_90912",
+  "file": "statements/mo-90912.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-90912.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Diaz, Donagi and Harbater proved that every curve over $\\overline{\\mathbf{Q}}$ is a Hurwitz space.\n\nA Hurwitz space is a connected component of the curve $H_n$. The curve $H_n$ is (the compactification of) the moduli space of covers of $\\mathbf{P}^1$ unramified over $\\mathbf{P}^1-\\{0,1,\\infty,\\lambda\\}$, where $\\lambda$ is allowed to vary.\n\nThe natural map from the set of Hurwitz spaces (up to isomorphism) to the set of smooth projective connected curves over $\\overline{\\mathbf{Q}}$ is surjective (by Diaz-Donagi-Harbater), but with infinite fibres.\n\nHere comes my question:\n\nDoes there exist a natural subset $S$ of the set of Hurwitz spaces which still surjects onto the set of curves over $\\overline{\\mathbf{Q}}$, but with finite fibres?\n\nOf course, the answer is yes if we leave out natural.\n\nBy natural I mean, for example, demanding that our Hurwitz spaces fulfill certain properties concerning the ramification type.",
+  "lean": "theorem main : ∀ {H C : Type*} (curve : H → C) (degree : H → ℕ),\n    Function.Surjective curve → (∀ n, Set.Finite {h | degree h = n}) →\n    (∀ c, ∃ h ∈ leastDegreeSet curve degree, curve h = c) ∧\n    ∀ c, Set.Finite {h | h ∈ leastDegreeSet curve degree ∧ curve h = c}",
+  "solution": {
+    "problem_id": "mo-90912",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-90912.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T20:27:59.229274+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:44:45Z"
+}
