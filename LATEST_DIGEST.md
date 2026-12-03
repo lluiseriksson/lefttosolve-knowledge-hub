@@ -1,9 +1,9 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #38
+# Left-to-Solve Live Knowledge Digest — Cycle #39
 
-- **Updated (UTC):** `2026-12-03T20:25:15Z`
+- **Updated (UTC):** `2026-12-03T20:34:54Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,701` problems (`351` live agents on `339` problems)
-- **Total Lean-Verified Solved Proofs:** `33,270` (new this cycle: **`+25`**)
+- **Catalog Total:** `62,702` problems (`354` live agents on `347` problems)
+- **Total Lean-Verified Solved Proofs:** `33,270` (new this cycle: **`+0`**)
 - **By Outcome:** `open=2,691` | `pending=7,258` | `known=7,588` | `step=13,796` | `misstated=1,855` | `warmup=82`
 - **Cross-Referenced Against:** `403` `lluiseriksson` repositories
 
@@ -67,10 +67,10 @@
 | `arxiv-2509.07792` | 8 | 8 | `2026-12-03T09:40:12` | `R1.H2.R1.H1`, `R1.H1.R1.H1`, `R1.H1.R1.H2` |
 | `Erdos1.erdos_1.variants.least_N_9` | 7 | 323 | `2026-12-03T16:15:29` | `R2.H2.R1.H2.R1.H4.R1.H1`, `R2.H2.R1.H2.R1.H3.R1.H3`, `R2.H2.R1.H2.R1.H1.R1.H1` |
 | `RiemannHypothesis.lagarias_criterion` | 5 | 11 | `2026-12-03T04:31:03` | `R1.H2.R1.H1.R1.H1.R1.H1.R1.H2`, `R1.H2.R1.H1.R1.H1.R1.H1`, `R1.H2.R1.H1.R1.H1` |
-| `Erdos396.erdos_396` | 3 | 902 | `2026-12-03T12:54:23` | `R3.H2.R3.H2.R3.H3.R1.H2.R2.H2.R1.H2.R2.H1`, `R2.H2.R2.H2.R2.H2.R1.H2.R2.H2.R2.H2.R1.H1`, `R2.H2.R2.H2.R3.H3.R2.H3.R2.H2` |
 | `Green14.W_3_13` | 3 | 47 | `2026-12-03T04:17:41` | `R1.H1.R1.H2.R1.H3`, `R1.H1.R1.H2.R1.H4`, `R1.H1.R1.H2.R1.H1` |
 | `Erdos89.erdos_89.variants.n_dvd_log_n` | 3 | 4 | `2026-12-03T02:37:40` | `R1.H1.R1.H2`, `R1.H1`, `R1.H1.R1.H1` |
 | `WeierstrassCurve.Affine.Rat.weakBSD` | 2 | 102 | `2026-12-03T17:37:40` | `R3.H2.R2.H2.R1.H2.R1.H4`, `R3.H2.R2.H2.R1.H2.R1.H1`, `R1.H2.R2.H2` |
+| `Erdos396.erdos_396` | 2 | 902 | `2026-12-03T12:54:23` | `R3.H2.R3.H2.R3.H3.R1.H2.R2.H2.R1.H2.R2.H1`, `R2.H2.R2.H2.R2.H2.R1.H2.R2.H2.R2.H2.R1.H1`, `R2.H2.R2.H2.R3.H3.R2.H3.R2.H2` |
 | `Erdos5.erdos_5.variants.goldston_pintz_yildirim` | 2 | 8 | `2026-12-03T09:03:13` | `R1.H2.R1.H1`, `R1.H3.R1.H1`, `R2.H1.R1.H3` |
 | `oeis-a003185` | 2 | 5 | `2026-12-03T02:07:11` | `R2.H4`, `R2.H2`, `R2.H3` |
 | `Erdos940.erdos_940.variants.three_powerful` | 2 | 5 | `2026-12-03T01:36:49` | `R2.H3`, `R2.H3.R1.H2`, `R2.H3.R1.H1` |

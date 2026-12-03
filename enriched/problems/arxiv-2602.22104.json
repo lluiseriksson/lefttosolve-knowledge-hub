@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2602.22104",
+  "title": "On the absence of time-translation symmetry breaking in some non-reversible interacting particle systems",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2602.22104",
+  "module": "OMAStatements.S_arxiv_2602_22104",
+  "file": "statements/arxiv-2602.22104.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2602.22104.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This provides a first step towards a general conjecture that time-periodic behaviour cannot occur in one- and two-dimensional systems with short-range interactions and constitutes the first result for non-reversible dynamics in dimension two.\n\nThe conditions under which stochastic systems of infinitely many interacting particles can maintain sufficient spatial order to move coherently along a time-periodic orbit, thereby breaking the time-translation invariance of the underlying dynamical equation, have been an elusive issue. Via a free energy technique, we prove that if a non-reversible interacting particle system on $\\mathbb{Z}^d$, $d=1,2$, with strictly positive rates admits a product measure as a stationary measure, then it cannot exhibit time-periodic behaviour. This provides a first step towards a general conjecture that time-periodic behaviour cannot occur in one- and two-dimensional systems with short-range interactions and constitutes the first result for non-reversible dynamics in dimension two.",
+  "lean": "theorem main : ∀ (C : ℝ) (d : ℕ), 0 < C → 1 ≤ d →\n    ((∃ δ : ℕ → ℝ,\n        (∀ n : ℕ, 1 ≤ n →\n          C * (n : ℝ) ^ (1 - (d : ℤ)) * (∑ k ∈ Finset.Icc 1 n, δ k) ^ 2 ≤ δ n) ∧\n        ∃ n : ℕ, 1 ≤ n ∧ δ n ≠ 0) ↔ 3 ≤ d)",
+  "solution": {
+    "problem_id": "arxiv-2602.22104",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126333",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T03:21:15.844404+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:34:53Z"
+}

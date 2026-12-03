@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2611.19322",
+  "title": "Structural latent dimension: deterministic geometry and local Fisher structure",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2611.19322",
+  "module": "OMAStatements.S_arxiv_2611_19322",
+  "file": "statements/arxiv-2611.19322.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2611.19322.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Joint low-rank/residual profiling and the sharp composite information boundaries remain open.\n\nWe study the structural dimension of a second-order object: the minimum latent dimension that remains necessary relative to a declared class of competing dependence. Building on minimum-rank factor analysis and low-rank-plus-sparse decomposition, we use distances to lower-dimensional classes to describe inference near structural ambiguity. General distance and tangent-cone facts yield confidence statements and local margins. For rank-zero competitors with bounded residual degree, we derive exact maximum-weight $b$-matching formulas, support-slack tangent cones and sparse-spike angles; a shared residual support across a field can produce separation absent pointwise. We give positive-semidefinite brackets, a dimension-free Gaussian likelihood expansion, an exact quotient by the tangent of a low-rank background, and a detection floor from the margin. Equal-angle configurations with different branch multiplicities motivate static and spectral detection conjectures. Joint low-rank/residual profiling and the sharp composite information boundaries remain open.",
+  "lean": "theorem main : ∀ (p d : ℕ) (Y : Matrix (Fin p) (Fin p) ℝ), Y.IsSymm →\n    (∀ E : Finset (Sym2 (Fin p)),\n      proj Y E ∈ Omega E ∧ frob (Y - proj Y E) = dF Y (Omega E) ∧\n      dF Y (Omega E) ^ 2 = 2 * ∑ i, ∑ j, if i < j ∧ s(i, j) ∉ E then Y i j ^ 2 else 0) ∧\n    IsGreatest {m | ∃ E ∈ B p d, m = wt Y E} (W Y - dF Y (Sd p d) ^ 2)",
+  "solution": {
+    "problem_id": "arxiv-2611.19322",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127737",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T04:27:31.554512+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:34:49Z"
+}

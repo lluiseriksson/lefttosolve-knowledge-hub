@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2411.01888",
+  "title": "The Long Time Limit of Diffusion Means",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2411.01888",
+  "module": "OMAStatements.S_arxiv_2411_01888",
+  "file": "statements/arxiv-2411.01888.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2411.01888.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the long time limit is always given by the extrinsic mean in the isometric embedding for connected compact symmetric spaces with unique isometric embedding.\n\nIn statistics on manifolds, the notion of the mean of a probability distribution becomes more involved than in a linear space. Several location statistics have been proposed, which reduce to the ordinary mean in Euclidean space. A relatively new family of contenders in this field are Diffusion Means, which are a one parameter family of location statistics modeled as initial points of isotropic diffusion with the diffusion time as parameter. It is natural to consider limit cases of the diffusion time parameter and it turns out that for short times the diffusion mean set approaches the intrinsic mean set. For long diffusion times, the limit is less obvious but for spheres of arbitrary dimension the diffusion mean set has been shown to converge to the extrinsic mean set. Here, we extend this result to the real projective spaces in their unique smooth isometric embedding into a linear space. We conjecture that the long time limit is always given by the extrinsic mean in the isometric embedding for connected compact symmetric spaces with unique isometric embedding.",
+  "lean": "theorem main :\n    (∀ n : ℕ, 1 ≤ n → ∀ k : ℝ, k = (n : ℝ) + 1 / 2 →\n      Real.Gamma k = Real.sqrt Real.pi * ∏ i ∈ Finset.Icc 1 ⌊k⌋₊, (k - (i : ℝ))) ∧\n    (∀ k : ℝ, ((∃ n : ℕ, 1 ≤ n ∧ k = (n : ℝ)) ∨ (∃ n : ℕ, 1 ≤ n ∧ k = (n : ℝ) + 1 / 2)) →\n      (1 / 4 : ℝ) * ((⌊k⌋₊ - 1).factorial : ℝ) ≤ Real.Gamma k ∧\n        Real.Gamma k ≤ 2 * ((⌈k⌉₊ - 1).factorial : ℝ))",
+  "solution": {
+    "problem_id": "arxiv-2411.01888",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127336",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-02T04:09:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:34:50Z"
+}

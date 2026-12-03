@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.38287",
+  "title": "A Characterization of Functions on the Integer Lattice That Are L-Extendable through Local Convex Extensions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.38287",
+  "module": "OMAStatements.S_arxiv_2610_38287",
+  "file": "statements/arxiv-2610.38287.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.38287.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A general characterization of L-extendability for functions on the integer lattice, however, remains open.\n\nL-extendable functions on the integer lattice are functions that admit a $\\frac12$UJ-convex relaxation; that is, values can be assigned to the additional half-integral points, while keeping the original values at integer points, so that the resulting function is $\\frac12$UJ-convex. Various examples of L-extendable functions and their applications are known. A general characterization of L-extendability for functions on the integer lattice, however, remains open. In this paper, we study the L-extendability of functions on the integer lattice. We first obtain a necessary condition: L-extendable functions are integrally convex. We then consider a special subclass of L-extendable functions, namely, those whose local convex extensions give L-convex relaxations. This subclass has a useful optimization property: the optimal value of the original function coincides with that of the $\\frac12$UJ-convex relaxation given by its local convex extension, a property not guaranteed for general $\\frac12$UJ-convex relaxations. We characterize this subclass by showing that a function is L-extendable through its local convex extension if and only if it is integrally convex and its restriction to every unit hypercube is D-convex, where …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (f : LatticePoint n → WithTop ℝ),\n      let localUJ := UJConvex (fun x : LatticePoint n =>\n        localExtension f (fun i => (x i : ℝ) / 2))\n      let allD := ∀ z : LatticePoint n, DConvexAt f z\n      (localUJ ↔ Extendable f ∧ allD) ∧\n        (localUJ ↔ IntegrallyConvex f ∧ allD)",
+  "solution": {
+    "problem_id": "arxiv-2610.38287",
+    "handle": "alireza-karimi",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172165#proofs/arxiv-2610.38287.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T04:49:57.486572+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:34:47Z"
+}

@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-03T20:25:15Z` (Cycle #38). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-03T20:34:54Z` (Cycle #39). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (315 enriched items)
+## Domain: `algebra_complexity_coding_info` (318 enriched items)
 
 - **`mo-484029`** (`pending` / `proof`, 2026-12-03) — Given a metric space $X$, is there a natural way to view the quasi-isometry group $QI(X)$ as a topological group?
   - Repos: `quantum-entropic-metric-geometry` | Detail: `enriched/problems/mo-484029.json`
@@ -65,7 +65,7 @@ Updated `2026-12-03T20:25:15Z` (Cycle #38). Each entry includes the Lean 4 theor
   - Repos: `frame-erasure-grassmannian-geometry`, `jacobi-christoffel-toda-geometry`, `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry` | Detail: `enriched/problems/mo-231753.json`
   - Lean: `theorem main :     ∀ (r a b c : ℤ), 1 < r → a + b + c = r →       IsCoprime r a → IsCoprime r b → IsCoprime r c →       Resolves r a b c (initial r) →       ∃ t : ℤ, 0 < t ∧ lat r `
 
-## Domain: `analytic_number_theory_arithmetic` (195 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (197 enriched items)
 
 - **`mo-482014`** (`pending` / `proof`, 2026-12-03) — Full level structure Deligne-Rapoport v.s. Katz-Mazur
   - Repos: `vinogradov-two-source-extractors-certificates`, `ac0-not-in-bqac0-qpoly-certificates`, `curve-isoperimetric-csf-geometry`, `erdos86-c4-full-q4` | Detail: `enriched/problems/mo-482014.json`
@@ -128,7 +128,7 @@ Updated `2026-12-03T20:25:15Z` (Cycle #38). Each entry includes the Lean 4 theor
   - Repos: `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron`, `respaldo-lean-transfer-matrix` | Detail: `enriched/problems/mo-389328.json`
   - Lean: `theorem main :     ∀ (n : ℕ) (m : Fin n → ℕ)       (B : ∀ i, Matrix (Fin (m i)) (Fin (m i)) ℝ)       (A C : ∀ i j, Matrix (Fin (m i)) (Fin (m j)) ℝ),       (∀ i, IsUnit (B i).det) `
 
-## Domain: `erdos_combinatorics_graphs` (145 enriched items)
+## Domain: `erdos_combinatorics_graphs` (147 enriched items)
 
 - **`mo-486033`** (`pending` / `proof`, 2026-12-03) — Toric varieties with smooth toric divisors
   - Repos: `spectral-graph-extremal-geometry`, `hypercube-vertex-turan-q5`, `quantum-entropic-metric-geometry`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds` | Detail: `enriched/problems/mo-486033.json`
@@ -190,7 +190,7 @@ Updated `2026-12-03T20:25:15Z` (Cycle #38). Each entry includes the Lean 4 theor
 - **`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H3.R2.H1`** (`step` / `proof`, 2026-12-03) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H3
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H3.R2.H1.json`
 
-## Domain: `general` (61 enriched items)
+## Domain: `general` (65 enriched items)
 
 - **`mo-476793`** (`pending` / `proof`, 2026-12-03) — Differentials on free algebras over operads
   - Repos: `erdos-1033-triangle-degree-sum`, `envy-free-cake5-certificates`, `envy-free-five-agent-certificates`, `finite-free-heatflow-geometry` | Detail: `enriched/problems/mo-476793.json`
@@ -252,7 +252,7 @@ Updated `2026-12-03T20:25:15Z` (Cycle #38). Each entry includes the Lean 4 theor
   - Repos: `harmonic-uncertainty-frame-geometry`, `respaldo-reversible-branch-lab`, `reversible-branch-lab` | Detail: `enriched/problems/mo-377012.json`
   - Lean: `theorem main :     ∀ x ∈ Set.Ioo (-Real.exp (-1)) 0,       Filter.Tendsto         (fun N : ℕ => ∑ k ∈ Finset.Icc (-(N : ℤ)) (N : ℤ), (1 : ℂ) / (1 + lambertW k x))         Filter.at`
 
-## Domain: `spectral_matrix_operator_pde` (226 enriched items)
+## Domain: `spectral_matrix_operator_pde` (228 enriched items)
 
 - **`mo-473269`** (`pending` / `disproof`, 2026-12-03) — The curse of dimensionality of the Kolmogorov–Arnold neural network
   - Repos: `harmonic-uncertainty-frame-geometry`, `positive-grassmannian-plucker-chasm`, `quantum-hedetniemi-operator-calculus`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-473269.json`

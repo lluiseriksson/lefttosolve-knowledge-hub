@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a371561",
+  "title": "A371561: Numbers with multiplicative digital root of 5 that are free of 1s and have their digits in ascending order.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A371561",
+  "module": "OMAStatements.S_oeis_a371561",
+  "file": "statements/oeis-a371561.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a371561.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectured to be complete.",
+  "lean": "theorem main :\n    {n : ℕ | IsTerm n} = ({5, 35, 57, 355, 359, 557, 579, 3335, 3357, 5579, 5777, 33557, 35559,\n      333555, 357799, 557779, 3335779, 3355777, 33333577} : Set ℕ)",
+  "solution": {
+    "problem_id": "oeis-a371561",
+    "handle": "asieke",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123277",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T00:23:09.714722+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:34:40Z"
+}

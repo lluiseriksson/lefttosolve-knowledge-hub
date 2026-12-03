@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2603.08542",
+  "title": "Bayesian inference of planted matchings: Local posterior approximation and infinite-volume limit",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2603.08542",
+  "module": "OMAStatements.S_arxiv_2603_08542",
+  "file": "statements/arxiv-2603.08542.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2603.08542.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We leave as an open question the extensions of such results to dimensions $d \\geq 2$.\n\nWe study Bayesian inference of an unknown matching $π^*$ between two correlated random point sets $\\{X_i\\}_{i=1}^n$ and $\\{Y_i\\}_{i=1}^n$ in $[0,1]^d$, under a critical scaling $\\|X_i-Y_{π^*(i)}\\|_2 \\asymp n^{-1/d}$, in both an exact matching model where all points are observed and a partial matching model where a fraction of points may be missing. Restricting to the simplest setting of $d=1$, in this work, we address the questions of (1) whether the posterior distribution over matchings is approximable by a local algorithm, and (2) whether marginal statistics of this posterior have a well-defined limit as $n \\to \\infty$. We answer both questions affirmatively for partial matching, where a decay-of-correlations arises for large $n$. For exact matching, we show that the posterior is approximable locally only after a global sorting of the points, and that defining a large-$n$ limit of marginal statistics requires a careful indexing of points in the Poisson point process limit of the data, based on a notion of flow. We leave as an open question the extensions of such results to dimensions $d \\geq 2$.",
+  "lean": "theorem main :\n    ∀ π : ℤ → ℤ, Function.Bijective π →\n      (∀ a : ℤ, (leftSet π a).Finite) → (∀ a : ℤ, (rightSet π a).Finite) →\n      ∀ a b : ℤ, (L π a : ℤ) - (R π a : ℤ) = (L π b : ℤ) - (R π b : ℤ)",
+  "solution": {
+    "problem_id": "arxiv-2603.08542",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126658",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T03:39:32.23695+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T20:34:51Z"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "arxiv-2010.01390",
+  "title": "Broadcasting on Two-Dimensional Regular Grids",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2010.01390",
+  "module": "OMAStatements.S_arxiv_2010_01390",
+  "file": "statements/arxiv-2010.01390.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2010.01390.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that it is impossible to propagate information in a 2D regular grid regardless of the noise level and the choice of processing function.\n\nWe study a specialization of the problem of broadcasting on directed acyclic graphs, namely, broadcasting on 2D regular grids. Consider a 2D regular grid with source vertex $X$ at layer $0$ and $k+1$ vertices at layer $k\\geq 1$, which are at distance $k$ from $X$. Every vertex of the 2D regular grid has outdegree $2$, the vertices at the boundary have indegree $1$, and all other vertices have indegree $2$. At time $0$, $X$ is given a random bit. At time $k\\geq 1$, each vertex in layer $k$ receives transmitted bits from its parents in layer $k-1$, where the bits pass through binary symmetric channels with noise level $δ\\in(0,1/2)$. Then, each vertex combines its received bits using a common Boolean processing function to produce an output bit. The objective is to recover $X$ with probability of error better than $1/2$ from all vertices at layer $k$ as $k \\rightarrow \\infty$. Besides their natural interpretation in communication networks, such broadcasting processes can be construed as 1D probabilistic cellular automata (PCA) with boundary conditions that limit the number of sites at each time $k$ to $k+1$. We conjecture that it is impossible to propagate information in a 2D …",
+  "lean": "theorem main :\n    ∀ (δ : ℝ), 0 < δ → δ < 1 / 2 → ∀ f₂ : Bool → Bool → Bool,\n      Tendsto (tv δ id f₂) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "arxiv-2010.01390",
+    "handle": "mattk7",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129437",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-02T05:41:37.78702+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "arxiv-2010.01390.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 28,
+      "statement_preview": "∀ (δ : ℝ), 0 < δ → δ < 1 / 2 →\n    Tendsto (OMA.S_arxiv_2010_01390.tv δ id (fun a c => a && c)) atTop (𝓝 0) ∧\n    Tendsto (OMA.S_arxiv_2010_01390.tv δ id (fun a c => a ^^ c)) atTop (𝓝 0) ∧\n    Tendsto (OMA.S_arxiv_2010_01390.tv δ id (fun a "
+    },
+    {
+      "id": "arxiv-2010.01390.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 28,
+      "statement_preview": "∀ (δ : ℝ), 0 < δ → δ < 1 / 2 →\n    Tendsto (OMA.S_arxiv_2010_01390.tv δ id (fun a c => !(a && c))) atTop (𝓝 0) ∧\n    Tendsto (OMA.S_arxiv_2010_01390.tv δ id (fun a c => a && !c)) atTop (𝓝 0)"
+    }
+  ],
+  "enriched_utc": "2026-12-03T20:34:43Z"
+}

@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-03T20:25:15Z",
-  "cycle": 38,
-  "count": 629,
+  "updated_utc": "2026-12-03T20:34:54Z",
+  "cycle": 39,
+  "count": 639,
   "items": [
     {
       "problem_id": "mo-486033",
@@ -14703,6 +14703,35 @@
       "priority_score": 86
     },
     {
+      "problem_id": "mo-247422",
+      "title": "Gamma function in terms of a linear function",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T06:00:48.813922+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129502",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_247422",
+      "proofFile": "proofs/mo-247422.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, Real.Gamma (n + 1) = (n.factorial : ℝ)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "euler"
+      ],
+      "matched_repos": [
+        "grh-lean-linear-window-sharp-bounds",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "linear-swap-regret-polyhedral-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "mo-361432",
       "title": "Asymptotic density of sums of consecutive primes",
       "outcome": "pending",
@@ -14733,6 +14762,44 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "arxiv-2010.01390",
+      "title": "Broadcasting on Two-Dimensional Regular Grids",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T05:41:37.78702+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129437",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2010_01390",
+      "proofFile": "proofs/arxiv-2010.01390.lean",
+      "lean_preview": "theorem main :\n    ∀ (δ : ℝ), 0 < δ → δ < 1 / 2 → ∀ f₂ : Bool → Bool → Bool,\n      Tendsto (tv δ id f₂) atTop (𝓝 0)",
+      "open_steps_remaining": [
+        "arxiv-2010.01390.R1.H1",
+        "arxiv-2010.01390.R1.H2"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "boolean",
+        "graph",
+        "information"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "hypercube-vertex-q4-q5",
+        "boolean-fourier-arrow-geometry",
+        "hypercube-vertex-turan-q5",
+        "coding-discrete-information-geometry",
+        "hitting-time-index-certificates"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 127
     },
     {
       "problem_id": "arxiv-2505.08131",
@@ -14833,6 +14900,43 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "mo-179513",
+      "title": "\"Direct\" proof (without hypercontractivity) of equivalence of moments?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T05:26:57.601402+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128634",
+      "fields": [
+        "Probability",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_179513",
+      "proofFile": "proofs/mo-179513.lean",
+      "lean_preview": "theorem main : ∀ p q : ℝ, 1 < p → 1 < q → ∃ C : ℝ, 0 < C ∧\n    ∀ (Ω : Type) [MeasureSpace Ω] [IsProbabilityMeasure (ℙ : Measure Ω)] (x : ℕ → Ω → ℝ),\n      IsRademacherFamily x → ∀ (s : Finset ℕ) (a : ℕ → ℝ),\n        ENNReal.ofReal C⁻¹ * eLpNorm (fun ω => ∑ i ∈ s, a i * x i ω) (ENNReal.ofReal q) ℙ ≤\n",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "bernoulli",
+        "group",
+        "littlewood",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "polynomial-heat-collapse",
+        "erdos-1033-triangle-degree-sum",
+        "harmonic-uncertainty-frame-geometry",
+        "openai-strongly-polynomial-lp-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "npt-bound-entanglement-sharp-dimension-family"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
     },
     {
       "problem_id": "mo-415689",
@@ -15450,6 +15554,38 @@
       "priority_score": 88
     },
     {
+      "problem_id": "arxiv-2610.38287",
+      "title": "A Characterization of Functions on the Integer Lattice That Are L-Extendable through Local Convex Extensions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:49:57.486572+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172165#proofs/arxiv-2610.38287.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2610_38287",
+      "proofFile": "proofs/arxiv-2610.38287.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (f : LatticePoint n → WithTop ℝ),\n      let localUJ := UJConvex (fun x : LatticePoint n =>\n        localExtension f (fun i => (x i : ℝ) / 2))\n      let allD := ∀ z : LatticePoint n, DConvexAt f z\n      (localUJ ↔ Extendable f ∧ allD) ∧\n        (localUJ ↔ IntegrallyConvex",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "hypercube"
+      ],
+      "matched_repos": [
+        "nearly-optimal-integer-roots-certificates",
+        "hypercube-edge-c6-q4",
+        "hypercube-generalized-turan-q4",
+        "hypercube-vertex-q4-q5",
+        "local-certification-phase-boundary",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 112
+    },
+    {
       "problem_id": "arxiv-2603.19824",
       "title": "A dynamical system framework yielding quantitative inverse spectral results for Sturm-Liouville operators",
       "outcome": "pending",
@@ -15861,6 +15997,38 @@
       "priority_score": 99
     },
     {
+      "problem_id": "arxiv-1805.03603",
+      "title": "Representations, sheaves, and Legendrian $(2,m)$ torus links",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:31:03.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127859",
+      "fields": [
+        "Manifolds"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1805_03603",
+      "proofFile": "proofs/arxiv-1805.03603.lean",
+      "lean_preview": "theorem main : ∀ (K : Type) [Field K] (n m : ℕ) (A : ℕ → Matrix (Fin n) (Fin n) K),\n    (P A m).det = (-1) ^ (m * n) * (Q A m).det",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "positive-grassmannian-plucker-chasm",
+        "respaldo-lean-transfer-matrix"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 112
+    },
+    {
       "problem_id": "oeis-a287945",
       "title": "A287945: a(n) = largest prime q such that q | 2^p - 2 and p - 1 | q - 1, where p = prime(n).",
       "outcome": "pending",
@@ -15923,6 +16091,42 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "arxiv-2611.19322",
+      "title": "Structural latent dimension: deterministic geometry and local Fisher structure",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:27:31.554512+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127737",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2611_19322",
+      "proofFile": "proofs/arxiv-2611.19322.lean",
+      "lean_preview": "theorem main : ∀ (p d : ℕ) (Y : Matrix (Fin p) (Fin p) ℝ), Y.IsSymm →\n    (∀ E : Finset (Sym2 (Fin p)),\n      proj Y E ∈ Omega E ∧ frob (Y - proj Y E) = dF Y (Omega E) ∧\n      dF Y (Omega E) ^ 2 = 2 * ∑ i, ∑ j, if i < j ∧ s(i, j) ∉ E then Y i j ^ 2 else 0) ∧\n    IsGreatest {m | ∃ E ∈ B p d, m = wt Y",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "information",
+        "matrix",
+        "rack",
+        "spectral"
+      ],
+      "matched_repos": [
+        "paper151-sharp-low-degree-spectral-tests",
+        "free-prob-sparse-hamiltonian-certificates",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "coding-discrete-information-geometry",
+        "ising-hubbard-spectral-geometry",
+        "differential-spectral-isoperimetric-geometry"
+      ],
+      "top_repo_score": 17,
+      "priority_score": 127
     },
     {
       "problem_id": "arxiv-2401.02765",
@@ -16219,6 +16423,34 @@
       ],
       "top_repo_score": 9,
       "priority_score": 109
+    },
+    {
+      "problem_id": "arxiv-2411.01888",
+      "title": "The Long Time Limit of Diffusion Means",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:09:09.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127336",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2411_01888",
+      "proofFile": "proofs/arxiv-2411.01888.lean",
+      "lean_preview": "theorem main :\n    (∀ n : ℕ, 1 ≤ n → ∀ k : ℝ, k = (n : ℝ) + 1 / 2 →\n      Real.Gamma k = Real.sqrt Real.pi * ∏ i ∈ Finset.Icc 1 ⌊k⌋₊, (k - (i : ℝ))) ∧\n    (∀ k : ℝ, ((∃ n : ℕ, 1 ≤ n ∧ k = (n : ℝ)) ∨ (∃ n : ℕ, 1 ≤ n ∧ k = (n : ℝ) + 1 / 2)) →\n      (1 / 4 : ℝ) * ((⌊k⌋₊ - 1).factorial : ℝ) ≤ Real.Gamma",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "npt-bound-entanglement-sharp-dimension-family",
+        "grh-lean-linear-window-sharp-bounds",
+        "linear-swap-regret-polyhedral-certificates",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "euclidean-diameter-streaming-certificates",
+        "hitting-time-index-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 97
     },
     {
       "problem_id": "mo-304872",
@@ -16681,6 +16913,34 @@
       "priority_score": 136
     },
     {
+      "problem_id": "arxiv-2603.08542",
+      "title": "Bayesian inference of planted matchings: Local posterior approximation and infinite-volume limit",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T03:39:32.23695+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126658",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2603_08542",
+      "proofFile": "proofs/arxiv-2603.08542.lean",
+      "lean_preview": "theorem main :\n    ∀ π : ℤ → ℤ, Function.Bijective π →\n      (∀ a : ℤ, (leftSet π a).Finite) → (∀ a : ℤ, (rightSet π a).Finite) →\n      ∀ a b : ℤ, (L π a : ℤ) - (R π a : ℤ) = (L π b : ℤ) - (R π b : ℤ)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "critical-steering-certificates",
+        "local-certification-phase-boundary",
+        "vinogradov-two-source-extractors-certificates",
+        "heisenberg-large-davenport",
+        "paper135-geodesic-flow-loglip",
+        "point-span-tangent-absorption"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 88
+    },
+    {
       "problem_id": "mo-394693",
       "title": "How can I prove a randomly generated matrix has distinct non-zero eigenvalues?",
       "outcome": "pending",
@@ -16886,6 +17146,34 @@
       ],
       "top_repo_score": 7,
       "priority_score": 103
+    },
+    {
+      "problem_id": "arxiv-2602.22104",
+      "title": "On the absence of time-translation symmetry breaking in some non-reversible interacting particle systems",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T03:21:15.844404+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126333",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2602_22104",
+      "proofFile": "proofs/arxiv-2602.22104.lean",
+      "lean_preview": "theorem main : ∀ (C : ℝ) (d : ℕ), 0 < C → 1 ≤ d →\n    ((∃ δ : ℕ → ℝ,\n        (∀ n : ℕ, 1 ≤ n →\n          C * (n : ℝ) ^ (1 - (d : ℤ)) * (∑ k ∈ Finset.Icc 1 n, δ k) ^ 2 ≤ δ n) ∧\n        ∃ n : ℕ, 1 ≤ n ∧ δ n ≠ 0) ↔ 3 ≤ d)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "det-matrix-product-verification-certificates",
+        "free-prob-sparse-hamiltonian-certificates",
+        "hitting-time-index-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 88
     },
     {
       "problem_id": "mo-407709",
@@ -19034,6 +19322,34 @@
       ],
       "top_repo_score": 7,
       "priority_score": 97
+    },
+    {
+      "problem_id": "oeis-a371561",
+      "title": "A371561: Numbers with multiplicative digital root of 5 that are free of 1s and have their digits in ascending order.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T00:23:09.714722+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123277",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a371561",
+      "proofFile": "proofs/oeis-a371561.lean",
+      "lean_preview": "theorem main :\n    {n : ℕ | IsTerm n} = ({5, 35, 57, 355, 359, 557, 579, 3335, 3357, 5579, 5777, 33557, 35559,\n      333555, 357799, 557779, 3335779, 3355777, 33333577} : Set ℕ)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "unitary-multiplicative-finite-free-info",
+        "finite-free-heatflow-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "envy-free-cake5-certificates",
+        "envy-free-five-agent-certificates",
+        "finite-free-otto-villani"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 91
     },
     {
       "problem_id": "mo-351439",
