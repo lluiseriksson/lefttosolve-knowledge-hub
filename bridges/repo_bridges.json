@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-03T17:05:07Z",
-  "cycle": 19,
-  "count": 242,
+  "updated_utc": "2026-12-03T17:15:50Z",
+  "cycle": 20,
+  "count": 252,
   "items": [
     {
       "problem_id": "oeis-a135255",
@@ -6847,6 +6847,43 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-177853",
+      "title": "Decreasing sequence of closed convex sets in a Banach space",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T03:06:54.659786+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124524",
+      "fields": [
+        "General Topology",
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_177853",
+      "proofFile": "proofs/mo-177853.lean",
+      "lean_preview": "theorem main : ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [CompleteSpace E], Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ E) →\n    ∀ (C : ℕ → Set E), Antitone C →\n      (∀ n, IsClosed (C n)) → (∀ n, Convex ℝ (C n)) →\n      (∃ R : ℝ, ∀ n, ∃ x ∈ C n, ‖x‖ ≤ R) →\n      (⋂ n, C",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "group",
+        "hilbert",
+        "operator"
+      ],
+      "matched_repos": [
+        "convex-variational-ball-geometry",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "functional-numradius-mercer-banach-lp",
+        "quantum-hedetniemi-operator-calculus"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
       "problem_id": "mo-196390",
       "title": "P-depletion of Siegel modular forms",
       "outcome": "open",
@@ -6888,6 +6925,38 @@
       "priority_score": 153
     },
     {
+      "problem_id": "mo-456311",
+      "title": "What are the name and inverse of an interesting integer matrix?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:52:26.19569+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125911",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_456311",
+      "proofFile": "proofs/mo-456311.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, ∀ i j : Fin (n + 1),\n      (M n)⁻¹ i j =\n        (-1 : ℚ) ^ (n - (j : ℕ)) / (((j : ℕ).factorial : ℚ) * ((n - (j : ℕ)).factorial : ℚ)) *\n          (∏ m ∈ (Finset.range (n + 1)).erase (j : ℕ), (X - C (m : ℚ))).coeff (i : ℕ)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "respaldo-lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "mo-506537",
       "title": "How does an automorphism of a free module scale Haar measure?",
       "outcome": "open",
@@ -6926,6 +6995,181 @@
       "priority_score": 148
     },
     {
+      "problem_id": "mo-332031",
+      "title": "Contractible Banach algebras",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:40:58.297236+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124774",
+      "fields": [
+        "General Algebra",
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_332031",
+      "proofFile": "proofs/mo-332031.lean",
+      "lean_preview": "theorem main : ∀ (𝕜 : Type) [RCLike 𝕜] (A : Type u) [NonUnitalNormedRing A] [NormedSpace 𝕜 A]\n    [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A]\n    (I : Submodule 𝕜 A) (hI : IsTwoSidedIdeal I), IsClosed (I : Set A) →\n    Contractible 𝕜 I (idealMul I hI) → Contractible 𝕜 (A ⧸ I) (quot",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "ideal",
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "functional-numradius-mercer-banach-lp",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry",
+        "delegation-downward-closed-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-483987",
+      "title": "Does there exist a multi-valued \"monotone\" and \"compact\" map from a Boolean algebra to the \"free\" part of $\\mathcal{P}(\\kappa)$?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T02:37:20.19547+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116807",
+      "fields": [
+        "Logic & Foundations",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_483987",
+      "proofFile": "proofs/mo-483987.lean",
+      "lean_preview": "theorem main :\n    ∃ (A : Type u) (_ : BooleanAlgebra A) (K : Type v) (_ : Infinite K)\n      (f : A → Set (Set K)),\n      f ⊥ = {∅} ∧ f ⊤ = {Set.univ} ∧\n      (∀ a : A, (f a).Nonempty) ∧\n      (∀ (a b : A) (Sa Sb : Set K), Sa ∈ f a → Sb ∈ f b →\n        ∃ S ∈ f (a ⊓ b), S ⊆ Sa ∩ Sb) ∧\n      (∀ (n : ℕ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "boolean",
+        "monotone"
+      ],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "monotone-splitting-cayley-geometry",
+        "paper152-monotone-crossing-extremality-rydberg",
+        "unitary-multiplicative-finite-free-info",
+        "boolean-fourier-arrow-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-338246",
+      "title": "Complexity of representations of sets using elementary functions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:37:19.149712+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116875",
+      "fields": [
+        "Number Theory",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_338246",
+      "proofFile": "proofs/mo-338246.lean",
+      "lean_preview": "theorem main :\n    ¬ ∃ e : Expr, ∃ extras : Set ℕ,\n      extras.Finite ∧ Set.range e.eval = {p : ℕ | p.Prime} ∪ extras",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "euler",
+        "fermat",
+        "polynomial",
+        "prime"
+      ],
+      "matched_repos": [
+        "extension-complexity-nonadditivity-certificates",
+        "extension-complexity-cartesian-certificates",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-488530",
+      "title": "Automorphism of a torsion-free abelian group",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T02:37:18.282789+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118198",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_488530",
+      "proofFile": "proofs/mo-488530.lean",
+      "lean_preview": "theorem main :\n    ∀ (p : ℕ), Nat.Prime p → Odd p →\n      ∀ (H : AddSubgroup (localizedIntegers p × localizedIntegers p)) (F : AddSubgroup H),\n        Nonempty (F ≃+ ℤ × ℤ) → Nonempty ((H ⧸ F) ≃+ pruferGroup p) →\n        (∀ J : AddSubgroup H, Module.rank ℤ J = 1 → IsAddCyclic J) →\n        ¬ ∃ α : H ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "choi-tensor-power-positivity-and-indecomposability",
+        "det-matrix-product-verification-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "unitary-multiplicative-finite-free-info",
+        "envy-free-cake5-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "oeis-a398270",
+      "title": "A398270: Array read by antidiagonals: T(n,k) is the feedback vertex set number of the grid graph Pn X Pk.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:37:16.226304+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125659",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a398270",
+      "proofFile": "proofs/oeis-a398270.lean",
+      "lean_preview": "theorem main : ∀ m n : ℕ, 0 < m → 0 < n →\n    ∃ t : Finset (Fin m × Fin n), ((grid m n).induce (↑t : Set (Fin m × Fin n))).IsTree ∧\n      ∀ u : Finset (Fin m × Fin n),\n        ((grid m n).induce (↑u : Set (Fin m × Fin n))).IsAcyclic → u.card ≤ t.card",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "graph-slepian-area-laws",
+        "hypercube-vertex-turan-q5",
+        "psd-graph-positivity-clifford-chasm",
+        "extremal-spectral-graph-envelopes",
+        "quantum-graph-braess"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 100
+    },
+    {
       "problem_id": "mo-450692",
       "title": "What is the exponential map from the Lie algebra $\\mathfrak{sl}(2,\\mathbb{C})\\ltimes_\\textrm{ad}\\mathfrak{sl}(2,\\mathbb{C})$ to its Lie group?",
       "outcome": "pending",
@@ -6960,6 +7204,40 @@
       "priority_score": 132
     },
     {
+      "problem_id": "mo-302028",
+      "title": "Positivity of certain polynomial coefficients",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:37:15.330742+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125649",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_302028",
+      "proofFile": "proofs/mo-302028.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, ∃ P : ℚ[X],\n    P * ((1 - X) ^ (2 * n) * (1 + X) ^ n) = num n ∧ ∀ i : ℕ, 0 ≤ P.coeff i",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "euler",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "polynomial-master-equations-certificates",
+        "openai-strongly-polynomial-lp-certificates",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "complex-polynomial-szego-mahler-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
       "problem_id": "mo-434929",
       "title": "Compressed sensing / compressive sensing: what is the lower bound on dimension of the measurement matrix?",
       "outcome": "pending",
@@ -6990,6 +7268,38 @@
       ],
       "top_repo_score": 8,
       "priority_score": 102
+    },
+    {
+      "problem_id": "mo-161692",
+      "title": "Does the \"free category on a reflexive graph\" monad preserve weak pullbacks, and \"why\"?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:37:14.90284+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117147",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_161692",
+      "proofFile": "proofs/mo-161692.lean",
+      "lean_preview": "theorem main :\n    ∀ (A B C D : RGraph) (p : RGraphHom A B) (q : RGraphHom A C)\n      (f : RGraphHom B D) (g : RGraphHom C D),\n      IsWeakPullback p q f g →\n      IsWeakPullback (freeCatMap p) (freeCatMap q) (freeCatMap f) (freeCatMap g)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "envy-free-five-agent-certificates",
+        "graph-slepian-area-laws",
+        "psd-graph-positivity-clifford-chasm",
+        "spectral-graph-extremal-geometry",
+        "split-graph-2pebbling",
+        "extremal-spectral-graph-envelopes"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
     },
     {
       "problem_id": "mo-218521",
@@ -7158,6 +7468,42 @@
       ],
       "top_repo_score": 7,
       "priority_score": 112
+    },
+    {
+      "problem_id": "mo-287746",
+      "title": "A semigroup property related to von Neumann regularity",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:02:26.69371+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120695",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_287746",
+      "proofFile": "proofs/mo-287746.lean",
+      "lean_preview": "theorem main :\n    (∀ (S : Type*) [Semigroup S] (a : S),\n      ((∃ b, MutualInverses a b ∧ StronglyRegular b) ↔\n        ∃ b, MutualInverses a b ∧ LocalUnit b) ∧\n      ((∃ b, MutualInverses a b ∧ b * b = b) →\n        ∃ b, MutualInverses a b ∧ StronglyRegular b)) ∧\n    (∃ (S : Type) (_ : Semigroup S) ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "information",
+        "ring",
+        "von neumann"
+      ],
+      "matched_repos": [
+        "unitary-multiplicative-finite-free-info",
+        "coding-discrete-information-geometry",
+        "openai-strongly-polynomial-lp-certificates",
+        "pde-semigroup-robin-blowup-timestepping",
+        "strongly-poly-lp-certificates",
+        "tape-multiplication-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
     },
     {
       "problem_id": "mo-133777",

@@ -1,0 +1,36 @@
+{
+  "id": "mo-287746",
+  "title": "A semigroup property related to von Neumann regularity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/287746",
+  "module": "OMAStatements.S_mo_287746",
+  "file": "statements/mo-287746.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287746.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A very common and useful notion in rings is that of von Neumann regular elements: those elements $a\\in R$ such that there exists $b\\in R$ satisfying $aba=a$. As this is a property defined solely using multiplication, it also makes sense in the context of semigroups, and von Neumann regularity does make an appearance in that context as well. See this link for more information on the basic concept. An element $a\\in R$ is strongly regular if $a\\in a^2R\\cap Ra^2$.\n\nIn recent joint work, I've been studying a property of elements in rings which is initially defined using addition, but has an equivalent completely multiplicative definition. Thus, I'm interested to know if it has been studied in the context of semigroups. It is defined, for an element $a$, by the property:\n\n$$\\exists b\\ :\\ aba=a,\\ bab=b,\\ \\text{ and }\\ b\\ \\text{ is strongly regular.}$$\n\nFor those semigroup-theorists out there, have you seen this condition (or anything like it) before? A related condition we also care about is the following:\n\n$$\\exists b\\, :\\ aba=a,\\ bab=b,\\ b^2=b.$$",
+  "lean": "theorem main :\n    (∀ (S : Type*) [Semigroup S] (a : S),\n      ((∃ b, MutualInverses a b ∧ StronglyRegular b) ↔\n        ∃ b, MutualInverses a b ∧ LocalUnit b) ∧\n      ((∃ b, MutualInverses a b ∧ b * b = b) →\n        ∃ b, MutualInverses a b ∧ StronglyRegular b)) ∧\n    (∃ (S : Type) (_ : Semigroup S) (a : S),\n      (∃ b, MutualInverses a b ∧ StronglyRegular b) ∧\n      ¬ ∃ b, MutualInverses a b ∧ b * b = b)",
+  "solution": {
+    "problem_id": "mo-287746",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120695",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T01:02:26.69371+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:15:20Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-161692",
+  "title": "Does the \"free category on a reflexive graph\" monad preserve weak pullbacks, and \"why\"?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/161692",
+  "module": "OMAStatements.S_mo_161692",
+  "file": "statements/mo-161692.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-161692.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the category of reflexive graphs, and the monad $M$ on it taking the free category: $M(G)$ has all vertices of $G$ as objects, and as edges $x \\to x'$ all identity-free paths $x \\to x'$ in $G$. \n\nThis monad does not preserve pullbacks (it preserves the terminal object but not the product of $2$ with itself, where $2$ is the two-element poset $0 \\leq 1$ viewed as a reflexive graph).\n\nDoes $M$ preserve weak pullbacks?\n\nIf so, since $M$ does not admit weak factorisations (in the sense of Mark Weber's \"Generic morphisms, parametric representations, and weakly cartesian monads\", TAC 13(14), 2004), is there a good explanation of what's going on?",
+  "lean": "theorem main :\n    ∀ (A B C D : RGraph) (p : RGraphHom A B) (q : RGraphHom A C)\n      (f : RGraphHom B D) (g : RGraphHom C D),\n      IsWeakPullback p q f g →\n      IsWeakPullback (freeCatMap p) (freeCatMap q) (freeCatMap f) (freeCatMap g)",
+  "solution": {
+    "problem_id": "mo-161692",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117147",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T02:37:14.90284+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:15:50Z"
+}

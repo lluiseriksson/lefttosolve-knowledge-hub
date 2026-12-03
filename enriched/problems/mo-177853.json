@@ -1,0 +1,37 @@
+{
+  "id": "mo-177853",
+  "title": "Decreasing sequence of closed convex sets in a Banach space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/177853",
+  "module": "OMAStatements.S_mo_177853",
+  "file": "statements/mo-177853.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-177853.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(C_n)$ be a decreasing sequence of closed convex subsets in a Banach space $(E,\\Vert \\cdot \\Vert)$. The question I have is about the content of $C=\\bigcap_{n=0}^\\infty C_n$.\n\nIf the $C_n$ are compacts then $C$ is nonempty. This is also the case when the $C_n$ are closed balls, even when $E$ is of infinite dimension. \n\n$C$ can be empty, see An empty intersection of nested closed convex subsets in a Banach space even when all the $C_n$ are included in a closed ball. $C$ is not empty when $E$ is uniformly convex (and therefore when $E$ is a Hilbert space) when $d = \\sup_n d(0,C_n)$ is finite.\n\nQuestion: what are other \"general assumptions\" that force $C$ to be nonempty?",
+  "lean": "theorem main : ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [CompleteSpace E], Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ E) →\n    ∀ (C : ℕ → Set E), Antitone C →\n      (∀ n, IsClosed (C n)) → (∀ n, Convex ℝ (C n)) →\n      (∃ R : ℝ, ∀ n, ∃ x ∈ C n, ‖x‖ ≤ R) →\n      (⋂ n, C n).Nonempty",
+  "solution": {
+    "problem_id": "mo-177853",
+    "handle": "marcusbuffett",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124524",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T03:06:54.659786+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:15:22Z"
+}

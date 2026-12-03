@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a398270",
+  "title": "A398270: Array read by antidiagonals: T(n,k) is the feedback vertex set number of the grid graph Pn X Pk.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A398270",
+  "module": "OMAStatements.S_oeis_a398270",
+  "file": "statements/oeis-a398270.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a398270.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: T(n,k) = n*k - A360920(n,k).",
+  "lean": "theorem main : ∀ m n : ℕ, 0 < m → 0 < n →\n    ∃ t : Finset (Fin m × Fin n), ((grid m n).induce (↑t : Set (Fin m × Fin n))).IsTree ∧\n      ∀ u : Finset (Fin m × Fin n),\n        ((grid m n).induce (↑u : Set (Fin m × Fin n))).IsAcyclic → u.card ≤ t.card",
+  "solution": {
+    "problem_id": "oeis-a398270",
+    "handle": "elviskam518",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125659",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T02:37:16.226304+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:15:42Z"
+}

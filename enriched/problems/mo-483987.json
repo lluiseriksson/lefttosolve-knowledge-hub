@@ -1,0 +1,37 @@
+{
+  "id": "mo-483987",
+  "title": "Does there exist a multi-valued \"monotone\" and \"compact\" map from a Boolean algebra to the \"free\" part of $\\mathcal{P}(\\kappa)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/483987",
+  "module": "OMAStatements.S_mo_483987",
+  "file": "statements/mo-483987.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483987.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow-up to my previous question, which has a negative answer. Here is the most general version that I'm interested:\n\nDoes there exist a Boolean algebra $A$, an infinite cardinal $\\kappa$, and a multi-valued map $f$ from $A$ to $\\mathcal{P}(\\kappa)$ (i.e., a map $f: A \\to \\mathcal{P}(\\mathcal{P}(\\kappa))$), s.t.,\n\n• $f(0) = \\{\\varnothing\\}$, $f(1) = \\{\\kappa\\}$;\n\n• $f(a)$ is nonempty for any $a \\in A$;\n\n• $f$ is \"weakly monotone\", i.e., for any $a,b \\in A$, any $S_a \\in f(a)$ and $S_b \\in f(b)$, there exists $S \\in f(a \\wedge b)$ s.t. $S \\subset S_a \\cap S_b$ (note that this is exactly saying $f$ is monotone if it happens to be single-valued);\n\n• $f$ is \"compact\", i.e., for any $a_1, \\cdots, a_n \\in A$ with $\\bigvee_{i=1}^n a_i = 1$, and for any $S_i \\in f(a_i)$, we have $\\bigcup_{i=1}^n S_i = \\kappa$;\n\n• $f$ is \"free\", i.e., for any ultrafilter $\\mathcal{U}$ on $A$, we have $\\bigcap_{a \\in \\mathcal{U}} \\bigcap_{S \\in f(a)} S = \\varnothing$.\n\nNote that condition $1$ is somewhat redundant: $f(1) = \\{\\kappa\\}$ follows from condition $4$. While $f(0) = \\{\\varnothing\\}$ does not seem to follow from other conditions, if one is given an $f$ satisfying all the other …",
+  "lean": "theorem main :\n    ∃ (A : Type u) (_ : BooleanAlgebra A) (K : Type v) (_ : Infinite K)\n      (f : A → Set (Set K)),\n      f ⊥ = {∅} ∧ f ⊤ = {Set.univ} ∧\n      (∀ a : A, (f a).Nonempty) ∧\n      (∀ (a b : A) (Sa Sb : Set K), Sa ∈ f a → Sb ∈ f b →\n        ∃ S ∈ f (a ⊓ b), S ⊆ Sa ∩ Sb) ∧\n      (∀ (n : ℕ) (a : Fin n → A) (S : Fin n → Set K),\n        Finset.univ.sup a = ⊤ → (∀ i, S i ∈ f (a i)) → (⋃ i, S i) = Set.univ) ∧\n      (∀ U : Order.PFilter A, IsCoatom U →\n        (⋂ a ∈ (U : Set A), ⋂ S ∈ f a, S) = ∅)",
+  "solution": {
+    "problem_id": "mo-483987",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116807",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T02:37:20.19547+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:15:32Z"
+}
