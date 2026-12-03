@@ -1,0 +1,36 @@
+{
+  "id": "mo-423682",
+  "title": "A not-quadratic sieve? (Or: Selberg and the like, without a square)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/423682",
+  "module": "OMAStatements.S_mo_423682",
+  "file": "statements/mo-423682.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423682.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mu$ be the Möbius function. Let $$\\lambda_d = \\begin{cases} \\frac{\\log D/d}{\\log D} \\mu(d)&\\text{for $d\\leq D$,}\\\\ 0 &\\text{otherwise.}\\end{cases}$$\n(Selberg's weights also work.) Then it is well-known that, for $N\\ggg D^2$,\n$$\\sum_{n\\leq N} \\left(\\sum_{d|n} \\lambda_d\\right)^2 = \\frac{N}{\\log D} + \\text{lower-order terms}.$$\n\nWhat is the order of\n$$S_1 = \\sum_{n\\leq N} \\left|\\sum_{d|n} \\lambda_d\\right|,$$ under the same assumptions? Of course we can give an upper bound $S_1\\leq N/\\sqrt{\\log D} + \\dots$ from the above by Cauchy-Schwarz, but can one do better? Is $S_1$ perhaps $O(N/\\log D)$? (It certainly is if we take away the absolute value.)",
+  "lean": "theorem main : ∀ (n : ℕ) (f g : Fin n → ℝ), (∑ i, f i * g i) ^ 2 ≤ (∑ i, f i ^ 2) * (∑ i, g i ^ 2)",
+  "solution": {
+    "problem_id": "mo-423682",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128420",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T05:19:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:54:46Z"
+}

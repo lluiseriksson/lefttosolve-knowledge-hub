@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2404.00479",
+  "title": "Sharp regularity estimates for $0$-order $p$-Laplacian evolution problems",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2404.00479",
+  "module": "OMAStatements.S_arxiv_2404_00479",
+  "file": "statements/arxiv-2404.00479.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2404.00479.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We finally show that solutions preserve the regularity of the initial datum up to certain order, that we conjecture to be optimal ($p$-derivatives in space).\n\nWe study regularity properties of solutions to nonlinear and nonlocal evolution problems driven by the so-called \\emph{$0$-order fractional $p-$Laplacian} type operators: $$ \\partial_t u(x,t)=\\mathcal{J}_p u(x,t):=\\int_{\\mathbb{R}^n} J(x-y)|u(y,t)-u(x,t)|^{p-2}(u(y,t)-u(x,t))\\,dy\\,, $$ where $n\\ge 1$, $p>1$, $J\\colon\\mathbb{R}^n\\to\\mathbb{R}$ is a bounded nonnegative function with compact support, $J(0)>0$ and normalized such that $\\|J\\|_{\\mathrm{L}^1(\\mathbb{R}^n)}=1$, but not necessarily smooth. We deal with Cauchy problems on the whole space, and with Dirichlet and Neumann problems on bounded domains. Beside complementing the existing results about existence and uniqueness theory, we focus on sharp regularity results in the whole range $p\\in (1,\\infty)$. When $p>2$, we find an unexpected $\\mathrm{L}^q-\\mathrm{L}^\\infty$ regularization: the surprise comes from the fact that this result is false in the linear case $p=2$. We show next that bounded solutions automatically gain higher time regularity, more precisely that $u(x,\\cdot)\\in C^p_t$. We finally show that solutions preserve the regularity of the initial datum up to certain order, that we conjecture to be optimal …",
+  "lean": "theorem main : ∀ p a b : ℝ, 2 ≤ p → 0 ≤ a → 0 ≤ b →\n    a ^ (p - 1) - |a - b| ^ (p - 2) * (a - b) ≤\n      (p - 1) * max (a ^ (p - 2)) (b ^ (p - 2)) * b",
+  "solution": {
+    "problem_id": "arxiv-2404.00479",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128280",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-02T04:38:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:54:49Z"
+}

@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T17:45:06Z` (Cycle #23).
+Updated `2026-12-03T17:54:53Z` (Cycle #24).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -72,6 +72,10 @@ Updated `2026-12-03T17:45:06Z` (Cycle #23).
   - Open step: `oeis-a271644.R1.H2.R1.H1`
   - Open step: `oeis-a271644.R1.H2.R1.H2`
   - Open step: `oeis-a271644.R1.H2`
+- **`oeis-a282986`** (3 open steps remaining; repos: hypercube-edge-c6-q4, ternary-cap-set-growth-certificates, vinogradov-two-source-extractors-certificates)
+  - Open step: `oeis-a282986.R1.H1.R1.H1`
+  - Open step: `oeis-a282986.R1.H1.R1.H2`
+  - Open step: `oeis-a282986.R1.H1`
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`** (4 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap, erdos-86-hypercube-c4)
   - Open step: `Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H3.R1.H2`
   - Open step: `Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H2.R1.H2`
@@ -107,13 +111,6 @@ Updated `2026-12-03T17:45:06Z` (Cycle #23).
   - Open step: `oeis-a348511.R1.H1.R1.H2`
   - Open step: `oeis-a348511.R1.H1.R1.H3`
   - Open step: `oeis-a348511.R1.H1`
-- **`RiemannHypothesis.lagarias_criterion`** (8 open steps remaining; repos: harmonic-uncertainty-frame-geometry, respaldo-riemann-prime-resolvent, respaldo-riemann-resolvent-programme, riemann-prime-resolvent, riemann-resolvent-programme, pde-semigroup-robin-blowup-timestepping)
-  - Open step: `RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2`
-  - Open step: `RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2`
-  - Open step: `RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1.R1.H1`
-  - Open step: `RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1.R1.H1`
-  - Open step: `RiemannHypothesis.lagarias_criterion.R1.H2.R1.H1`
-  - Open step: `RiemannHypothesis.lagarias_criterion.R1.H1.R1.H1`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 

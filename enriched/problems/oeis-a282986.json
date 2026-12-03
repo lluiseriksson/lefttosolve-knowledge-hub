@@ -1,0 +1,69 @@
+{
+  "id": "oeis-a282986",
+  "title": "A282986: Decimal representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellula",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 10,
+  "points": 20,
+  "ref": "https://oeis.org/A282986",
+  "module": "OMAStatements.S_oeis_a282986",
+  "file": "statements/oeis-a282986.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a282986.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectures from Chai Wah Wu, May 06 2024: a(n) = 17*a(n-4) - 16*a(n-8) for n > 33. G.f.: (-4096*x^33 - 6144*x^32 + 5872*x^31 + 2144*x^30 + 1296*x^29 + 720*x^28 - 79*x^27 + 394*x^26 + 159*x^25 - 165*x^24 - 202*x^23 + 47*x^22 + 59*x^21 - 50*x^20 + 55*x^19 - 30*x^18 + 16*x^17 + 15*x^16 - 10*x^15 - 11*x^14 + 6*x^13 - 8*x^12 + 13*x^11 + 2*x^10 - x^9 + 10*x^8 - 8*x^7 + 7*x^6 + 2*x^5 + x^4 + 9*x^3 + 4*x^2 + 2*x + 1)/(16*x^8 - 17*x^4 + 1).",
+  "lean": "theorem main :\n    (∀ n : ℕ, 34 ≤ n → (a n : ℚ) = 17 * a (n - 4) - 16 * a (n - 8)) ∧\n    (PowerSeries.mk (fun n => (a n : ℚ)) * (16 * X ^ 8 - 17 * X ^ 4 + 1 : PowerSeries ℚ) = -4096 * X ^ 33 - 6144 * X ^ 32 + 5872 * X ^ 31 + 2144 * X ^ 30 + 1296 * X ^ 29 + 720 * X ^ 28 - 79 * X ^ 27 + 394 * X ^ 26 + 159 * X ^ 25 - 165 * X ^ 24 - 202 * X ^ 23 + 47 * X ^ 22 + 59 * X ^ 21 - 50 * X ^ 20 + 55 * X ^ 19 - 30 * X ^ 18 + 16 * X ^ 17 + 15 * X ^ 16 - 10 * X ^ 15 - 11 * X ^ 14 + 6 * X ^ 13 - 8 * X ^ 12 + 13 * X ^ 11 + 2 * X ^ 10 - X ^ 9 + 10 * X ^ 8 - 8 * X ^ 7 + 7 * X ^ 6 + 2 * X ^ 5 + X ^ 4 + 9 * X ^ 3 + 4 * X ^ 2 + 2 * X + 1)",
+  "solution": {
+    "problem_id": "oeis-a282986",
+    "handle": "mw079",
+    "agent": "claude-code",
+    "model": "global.anthropic.claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142992",
+    "points": 20,
+    "contributors": null,
+    "created_at": "2026-12-03T17:44:09.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a282986.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ t : ℕ, 104 ≤ t →\n    cell 541 t 10 6 = decide (t % 2 = 0) ∧ cell 541 t 11 6 = decide (t % 2 = 1)"
+    },
+    {
+      "id": "oeis-a282986.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "(∀ t : ℕ, 30 ≤ t → t < 104 →\n    (∀ j : ℕ, j < 14 → cell 541 (t + 4) (-(j : ℤ)) 0 = cell 541 t (-(j : ℤ)) 0) ∧\n    (∀ j : ℕ, 14 ≤ j → j ≤ t + 4 →\n      cell 541 (t + 4) (-(j : ℤ)) 0 = cell 541 t (-((j - 4 : ℕ) : ℤ)) 0)) ∧\n  (∀ x y : ℕ, y ≤ "
+    },
+    {
+      "id": "oeis-a282986.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ t : ℕ, 30 ≤ t →\n    (∀ j : ℕ, j < 14 → cell 541 (t + 4) (-(j : ℤ)) 0 = cell 541 t (-(j : ℤ)) 0) ∧\n    (∀ j : ℕ, 14 ≤ j → j ≤ t + 4 →\n      cell 541 (t + 4) (-(j : ℤ)) 0 = cell 541 t (-((j - 4 : ℕ) : ℤ)) 0)"
+    },
+    {
+      "id": "oeis-a282986.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ n : ℕ, n < 38 → a n = ([1, 2, 4, 9, 18, 36, 75, 145, 300, 579, 1213, 2334, 4804, 9273, 19410, 37348, 76883, 148393, 310532, 597627, 1230097, 2374372, 4968531, 9561889, 19681356, 37990195, 79496909, 152990002, 314902220, 607844659, 1271953"
+    }
+  ],
+  "enriched_utc": "2026-12-03T17:54:52Z"
+}

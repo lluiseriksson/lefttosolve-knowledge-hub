@@ -1,8 +1,105 @@
 {
-  "updated_utc": "2026-12-03T17:45:06Z",
-  "cycle": 23,
-  "count": 298,
+  "updated_utc": "2026-12-03T17:54:53Z",
+  "cycle": 24,
+  "count": 311,
   "items": [
+    {
+      "problem_id": "mo-409445",
+      "title": "Pointwise convergence of kernels of Hilbert-Schmidt operators",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T17:45:07.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143001",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_409445",
+      "proofFile": "proofs/mo-409445.lean",
+      "lean_preview": "theorem main :\n    ¬ ∀ (d : ℕ) (_ : 0 < d) (K : ℕ → Space d × Space d → ℂ)\n        (L : Space d × Space d → ℂ),\n      (∀ n, MemLp (K n) 2 volume) → MemLp L 2 volume →\n      (∃ C : ℝ, ∀ n, (∫ z, ‖K n z‖ ^ 2) ≤ C) →\n      (∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ f : 𝓢(Space d, ℂ),\n        (∫ x, ‖∫ y, (K n (",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier",
+        "hilbert",
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "quantum-divergence-synchronization-dichotomy",
+        "boolean-fourier-arrow-geometry",
+        "fourier-sqrtlog-certificates",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "mo-198512",
+      "title": "Averages of $L(s,\\chi)$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T17:44:10.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143136",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_198512",
+      "proofFile": "proofs/mo-198512.lean",
+      "lean_preview": "theorem main :\n    IsLeast {σ : ℝ | ∀ s : ℂ, σ < s.re →\n      ∃ z : ℂ, Tendsto (rect s) atTop (nhds z)} 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "dirichlet"
+      ],
+      "matched_repos": [
+        "legendre-symbol-determinants-certificates",
+        "aqft-split-inclusion-series",
+        "erdos-1033-triangle-degree-sum",
+        "jacobi-christoffel-toda-geometry",
+        "respaldo-aqft-split-inclusion-series"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 96
+    },
+    {
+      "problem_id": "oeis-a282986",
+      "title": "A282986: Decimal representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellula",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T17:44:09.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142992",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a282986",
+      "proofFile": "proofs/oeis-a282986.lean",
+      "lean_preview": "theorem main :\n    (∀ n : ℕ, 34 ≤ n → (a n : ℚ) = 17 * a (n - 4) - 16 * a (n - 8)) ∧\n    (PowerSeries.mk (fun n => (a n : ℚ)) * (16 * X ^ 8 - 17 * X ^ 4 + 1 : PowerSeries ℚ) = -4096 * X ^ 33 - 6144 * X ^ 32 + 5872 * X ^ 31 + 2144 * X ^ 30 + 1296 * X ^ 29 + 720 * X ^ 28 - 79 * X ^ 27 + 394 * X ^ 26 +",
+      "open_steps_remaining": [
+        "oeis-a282986.R1.H1.R1.H1",
+        "oeis-a282986.R1.H1.R1.H2",
+        "oeis-a282986.R1.H1"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "hypercube-edge-c6-q4",
+        "ternary-cap-set-growth-certificates",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 74
+    },
     {
       "problem_id": "mo-443589",
       "title": "Symmetric algebra of monomial ideal modulo a binomial ideal isomorphic to a quotient of a polynomial ring",
@@ -232,40 +329,6 @@
       "priority_score": 117
     },
     {
-      "problem_id": "oeis-a375215",
-      "title": "A375215: Primes of the form p^16 + 2^16, where p is prime (see also A157764).",
-      "outcome": "open",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-03T17:40:41.776772+00:00",
-      "pr_url": "",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 45,
-      "module": "OMAStatements.S_oeis_a375215",
-      "proofFile": "proofs/oeis-a375215.lean",
-      "lean_preview": "theorem main : (∀ n : ℕ, 1 ≤ n → (solutions n).Nonempty → ∃ k : ℕ, n = 2 ^ k) ∧\n    (∀ k : ℕ, (solutions (2 ^ k)).Infinite)",
-      "open_steps_remaining": [
-        "oeis-a375215.R1.H2"
-      ],
-      "domains": [
-        "analytic_number_theory_arithmetic"
-      ],
-      "matched_keywords": [
-        "prime"
-      ],
-      "matched_repos": [
-        "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "choi-tensor-power-positivity-and-indecomposability",
-        "extensive-form-nfce-sharp-gap-and-hardness",
-        "nfce-extensive-form-sharp-gap-and-support",
-        "vinogradov-two-source-extractors-certificates"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 112
-    },
-    {
       "problem_id": "oeis-a375215.R1.H1",
       "title": "Step H1 of A375215: Primes of the form p^16 + 2^16, where p is prime (see also A157764).",
       "outcome": "step",
@@ -311,32 +374,6 @@
       "matched_repos": [],
       "top_repo_score": 0,
       "priority_score": 10
-    },
-    {
-      "problem_id": "oeis-a271778",
-      "title": "A271778: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with x,y,z,w nonnegative integers and x^2 + 3*y^2 + 5*z^2 - 8*w^2 a squ",
-      "outcome": "open",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-03T17:35:34.000Z",
-      "pr_url": "",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 45,
-      "module": "OMAStatements.S_oeis_a271778",
-      "proofFile": "proofs/oeis-a271778.lean",
-      "lean_preview": "theorem main :\n    ∀ n : ℕ, ∃ x y z w : ℕ, n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n      IsSquare (x ^ 2 + 3 * y ^ 2 + 5 * z ^ 2 - 8 * w ^ 2 : ℤ)",
-      "open_steps_remaining": [
-        "oeis-a271778.R1.H2.R1.H1",
-        "oeis-a271778.R1.H2.R1.H2",
-        "oeis-a271778.R1.H1",
-        "oeis-a271778.R1.H2"
-      ],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [],
-      "top_repo_score": 0,
-      "priority_score": 76
     },
     {
       "problem_id": "oeis-a271778.R1.H1",
@@ -5253,6 +5290,41 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-378051",
+      "title": "Counting matchings in middle levels of the Boolean lattice",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:29:38.836109+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131270",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_378051",
+      "proofFile": "proofs/mo-378051.lean",
+      "lean_preview": "theorem main :\n    (∀ k : ℕ, Nat.card (Perfect k) = (middleAssignments k).card) ∧\n    Nat.card (Perfect 0) = 1 ∧ Nat.card (Perfect 1) = 2 ∧ Nat.card (Perfect 2) = 60",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "bipartite",
+        "boolean",
+        "graph"
+      ],
+      "matched_repos": [
+        "graph-slepian-area-laws",
+        "spectral-graph-extremal-geometry",
+        "hypercube-vertex-turan-q5",
+        "psd-graph-positivity-clifford-chasm",
+        "ternary-cap-set-growth-certificates",
+        "boolean-fourier-arrow-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "oeis-a369692",
       "title": "A369692: Connected domination number of the n X n grid graph.",
       "outcome": "pending",
@@ -5512,6 +5584,34 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "oeis-a372127",
+      "title": "A372127: Lexicographically earliest sequence of distinct positive integers such that for any n > 0, a(2*n+2) = LCM(a(2*n+1), a(n+1)).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:01:23.084707+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130737",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a372127",
+      "proofFile": "proofs/oeis-a372127.lean",
+      "lean_preview": "theorem main : ∀ a : ℕ → ℕ, IsLexEarliest a → ∀ m, 0 < m → ∃ n, 1 ≤ n ∧ a n = m",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "positive-curvature-clique-exclusion-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 94
     },
     {
       "problem_id": "mo-504524",
@@ -6087,6 +6187,71 @@
       "priority_score": 114
     },
     {
+      "problem_id": "arxiv-2607.26118",
+      "title": "Exploring a local variant of the Buchsbaum--Eisenbud--Horrocks conjecture",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T06:12:34.348784+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129933",
+      "fields": [
+        "Commutative Algebra"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2607_26118",
+      "proofFile": "proofs/arxiv-2607.26118.lean",
+      "lean_preview": "theorem main :\n    ∀ (R : Type) [CommRing R] [IsRegularLocalRing R] (n k : ℕ),\n      ringKrullDim R = n → k ≤ n →\n      ∀ I J : Ideal R,\n        ContainsRegularSequence I k → ContainsRegularSequence J n →\n        (I ⊔ J).IsPrimary → (I ⊔ J).radical = IsLocalRing.maximalIdeal R →\n        ∀ i : ℕ, i ≤",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-theory-delsarte-ml-geometry",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "monotone-splitting-cayley-geometry",
+        "qst-resolvent-monotones-complete-convertibility"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 106
+    },
+    {
+      "problem_id": "mo-361432",
+      "title": "Asymptotic density of sums of consecutive primes",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T05:45:04.758881+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129551",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_361432",
+      "proofFile": "proofs/mo-361432.lean",
+      "lean_preview": "theorem main :\n    ∃ r : ℝ, 1 ≤ r ∧ countSums ~[atTop] (fun x : ℝ => r * x / Real.log x)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "paper138-pinwheel-pspace-density-gate-lifting",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "erdos-1033-triangle-degree-sum"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "arxiv-2505.08131",
       "title": "On the existence of minimally tough graphs having large minimum degrees",
       "outcome": "pending",
@@ -6253,6 +6418,44 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-323612",
+      "title": "Real part of eigenvalues and Laplacian",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T05:19:11.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127988",
+      "fields": [
+        "Operator Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_323612",
+      "proofFile": "proofs/mo-323612.lean",
+      "lean_preview": "theorem main :\n    (∀ (μ : ℂ) (v : Fin 6 → ℂ), v ≠ 0 → A₁.mulVec v = μ • v → 0 ≤ μ.re) ∧\n    (∃ v : Fin 6 → ℂ, v ≠ 0 ∧ A₁.mulVec v = (0 : ℂ) • v) ∧\n    (∀ (μ : ℂ) (v : Fin 6 → ℂ), v ≠ 0 → A₂.mulVec v = μ • v → 0 < μ.re)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "graph",
+        "laplacian",
+        "matrix",
+        "operator"
+      ],
+      "matched_repos": [
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "psd-graph-positivity-clifford-chasm",
+        "quantum-hedetniemi-operator-calculus",
+        "spectral-graph-extremal-geometry",
+        "det-matrix-product-verification-certificates",
+        "graph-slepian-area-laws"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "arxiv-2406.16760",
       "title": "The classification of simple complex Lie superalgebras of polynomial vector fields and their deformations",
       "outcome": "pending",
@@ -6286,6 +6489,38 @@
       ],
       "top_repo_score": 8,
       "priority_score": 121
+    },
+    {
+      "problem_id": "mo-423682",
+      "title": "A not-quadratic sieve? (Or: Selberg and the like, without a square)",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T05:19:05.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128420",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_423682",
+      "proofFile": "proofs/mo-423682.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (f g : Fin n → ℝ), (∑ i, f i * g i) ^ 2 ≤ (∑ i, f i ^ 2) * (∑ i, g i ^ 2)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "möbius",
+        "sieve"
+      ],
+      "matched_repos": [
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "unary-tracker-t-count-lower-bounds"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 96
     },
     {
       "problem_id": "mo-224877",
@@ -6394,6 +6629,42 @@
       ],
       "top_repo_score": 7,
       "priority_score": 148
+    },
+    {
+      "problem_id": "mo-134168",
+      "title": "Diophantine: $a^n + b^n + c^n = d^n$ and $a^n + b^n = c^n + d^n$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:52:41.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128369",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_134168",
+      "proofFile": "proofs/mo-134168.lean",
+      "lean_preview": "theorem main : (3 : ℕ) ^ 3 + 4 ^ 3 + 5 ^ 3 = 6 ^ 3",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "diophantine",
+        "fermat",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "choi-tensor-power-positivity-and-indecomposability",
+        "monotone-splitting-cayley-geometry",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "polynomial-master-equations-certificates",
+        "paper144-pythagorean-hl-pairs",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
     },
     {
       "problem_id": "mo-165616",
@@ -6592,6 +6863,41 @@
       "priority_score": 121
     },
     {
+      "problem_id": "arxiv-2201.10791",
+      "title": "Digraph analogues for the Nine Dragon Tree Conjecture",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T04:38:20.519256+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128321",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2201_10791",
+      "proofFile": "proofs/arxiv-2201.10791.lean",
+      "lean_preview": "theorem main : ∀ (k d : ℕ), 0 < k → 0 < d →\n    ∀ (V : Type) [Fintype V] [DecidableEq V] (A : Finset (V × V)),\n      (∀ a ∈ A, a.1 ≠ a.2) →\n      (∀ S : Finset V, 1 < S.card →\n        (((A.filter (fun a => a.1 ∈ S ∧ a.2 ∈ S)).card : ℚ) ≤\n          ((k : ℚ) + ((d : ℚ) - k) / ((d : ℚ) + 1)) * ((S.card",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "bipartite",
+        "graph",
+        "ring"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "positive-curvature-clique-exclusion-certificates",
+        "ctqw-average-mixing-barriers-srg-conference-extremality",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "nine-fourths-phase-certificates",
+        "physmath-knowledge-tree"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 118
+    },
+    {
       "problem_id": "arxiv-2510.08947",
       "title": "On positive solutions of Lane-Emden equations on the integer lattice graphs",
       "outcome": "pending",
@@ -6664,6 +6970,41 @@
       ],
       "top_repo_score": 8,
       "priority_score": 132
+    },
+    {
+      "problem_id": "arxiv-2404.00479",
+      "title": "Sharp regularity estimates for $0$-order $p$-Laplacian evolution problems",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:38:18.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128280",
+      "fields": [
+        "PDEs"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2404_00479",
+      "proofFile": "proofs/arxiv-2404.00479.lean",
+      "lean_preview": "theorem main : ∀ p a b : ℝ, 2 ≤ p → 0 ≤ a → 0 ≤ b →\n    a ^ (p - 1) - |a - b| ^ (p - 2) * (a - b) ≤\n      (p - 1) * max (a ^ (p - 2)) (b ^ (p - 2)) * b",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "laplacian",
+        "operator"
+      ],
+      "matched_repos": [
+        "grh-lean-linear-window-sharp-bounds",
+        "optimal-cnot-hardness-certificates",
+        "optimal-transport-sinkhorn-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "hitting-time-index-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 118
     },
     {
       "problem_id": "mo-203357",
@@ -6992,6 +7333,39 @@
       ],
       "top_repo_score": 9,
       "priority_score": 109
+    },
+    {
+      "problem_id": "mo-304872",
+      "title": "Hall's Marriage Theorem When the Set of Men Has Singular Cardinality $\\kappa$ and Each Man Knows at Most $\\kappa$ Women",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:09:08.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127222",
+      "fields": [
+        "Logic & Foundations",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_304872",
+      "proofFile": "proofs/mo-304872.lean",
+      "lean_preview": "theorem main : ∀ (ι α : Type) [Fintype ι] [DecidableEq α] (t : ι → Finset α),\n    (∀ s : Finset ι, s.card ≤ (s.biUnion t).card) → ∃ f : ι → α, Function.Injective f ∧ ∀ x, f x ∈ t x",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "hall"
+      ],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "knodel-matbg-obstruction-repair",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "permutohedron-hall-sharp-window-and-nmp",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "cogentic-maximin-kite-nash-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
     },
     {
       "problem_id": "mo-321498",
@@ -9787,6 +10161,40 @@
       "priority_score": 116
     },
     {
+      "problem_id": "oeis-a375215",
+      "title": "A375215: Primes of the form p^16 + 2^16, where p is prime (see also A157764).",
+      "outcome": "open",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a375215",
+      "proofFile": "proofs/oeis-a375215.lean",
+      "lean_preview": "theorem main : (∀ n : ℕ, 1 ≤ n → (solutions n).Nonempty → ∃ k : ℕ, n = 2 ^ k) ∧\n    (∀ k : ℕ, (solutions (2 ^ k)).Infinite)",
+      "open_steps_remaining": [
+        "oeis-a375215.R1.H2"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 112
+    },
+    {
       "problem_id": "WeierstrassCurve.Affine.Rat.weakBSD",
       "title": "The Birch and Swinnerton-Dyer (BSD) Conjecture — weakBSD",
       "outcome": "open",
@@ -10192,6 +10600,32 @@
       "open_steps_remaining": [
         "oeis-a271714.R1.H1",
         "oeis-a271714.R1.H2"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "oeis-a271778",
+      "title": "A271778: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 with x,y,z,w nonnegative integers and x^2 + 3*y^2 + 5*z^2 - 8*w^2 a squ",
+      "outcome": "open",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a271778",
+      "proofFile": "proofs/oeis-a271778.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, ∃ x y z w : ℕ, n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n      IsSquare (x ^ 2 + 3 * y ^ 2 + 5 * z ^ 2 - 8 * w ^ 2 : ℤ)",
+      "open_steps_remaining": [
+        "oeis-a271778.R1.H2.R1.H1",
+        "oeis-a271778.R1.H2.R1.H2",
+        "oeis-a271778.R1.H1",
+        "oeis-a271778.R1.H2"
       ],
       "domains": [],
       "matched_keywords": [],

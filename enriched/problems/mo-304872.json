@@ -1,0 +1,37 @@
+{
+  "id": "mo-304872",
+  "title": "Hall's Marriage Theorem When the Set of Men Has Singular Cardinality $\\kappa$ and Each Man Knows at Most $\\kappa$ Women",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/304872",
+  "module": "OMAStatements.S_mo_304872",
+  "file": "statements/mo-304872.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304872.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\cal F=(A_i)_{i\\in\\kappa} $ be a family of sets indexed by a set $\\kappa$. A $transversal$ is a one-to-one function $f$ from $\\kappa$ to $\\bigcup_{i\\in\\kappa} A_i$ such that for all $i\\in\\kappa$, $f(i)\\in A_i$.\n\nAssume that $\\kappa$ is a singular cardinal. Fix $\\lambda\\le\\kappa$ and assume that for every $i\\in\\kappa$, $|A_i|\\le\\lambda$. Assume further that, for every subset $J\\subset\\kappa$ such that $|J|<\\kappa$, the subfamily $(A_i)_{i\\in J}$ has a transversal.\n\nTheorem 6.4 of Aharoni, Nash-Williams, and Shelah, \"A General Criterion for the Existence of Transversals,\" Proceedings of the London Mathematical Society $\\bf 47$ (1983), 43-68 implies that if $\\lambda<\\kappa$, then $\\cal F$ has a transversal.\n\nWhat if $\\lambda=\\kappa$?\n\nNote: I am not simply asking for a counterexample (e.g., every man knows one woman except for one man who knows all the women, which I think is what Aharoni et al. call a $1-obstruction$), but for a useful modification of the result. (I realize this is vague.)",
+  "lean": "theorem main : ∀ (ι α : Type) [Fintype ι] [DecidableEq α] (t : ι → Finset α),\n    (∀ s : Finset ι, s.card ≤ (s.biUnion t).card) → ∃ f : ι → α, Function.Injective f ∧ ∀ x, f x ∈ t x",
+  "solution": {
+    "problem_id": "mo-304872",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127222",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T04:09:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:54:50Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-323612",
+  "title": "Real part of eigenvalues and Laplacian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/323612",
+  "module": "OMAStatements.S_mo_323612",
+  "file": "statements/mo-323612.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323612.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working on imaging and I am a bit puzzled by the behaviour of this matrix:\n\n$$A:=\\left(\n\\begin{array}{cccccc}\n 1 & 0 & 0 & -1 & 0 & 0 \\\\\n 0 & 0 & 0 & 0 & -1 & 0 \\\\\n 0 & 0 & 1 & 0 & 0 & -1 \\\\\n 2 & -2 & 0 & 0 & 0 & 0 \\\\\n -2 & 4 & -2 & 0 & 0 & 0 \\\\\n 0 & -2 & 2 & 0 & 0 & 0 \\\\\n\\end{array}\n\\right)$$\n\nMy matrix $A$ is a $2\\times2$ block matrix with an upper block $A_{11}:= \\operatorname{diag}(1,0,1)$, a second $A_{12}= -id$, a lower block which is the graph Laplacian $-\\Delta$ and then a block of zeros.\n\nIt is known that the lowest eigenvalue of the graph Laplacian is zero.\n\nNow my matrix has all eigenvalues on the right hand side of the complex plane (non-negative real part) and the one with smallest real part has real part zero.\n\nHowever, if I consider instead of the graph Laplacian in the $A_{21}$ block the matrix $-\\Delta+id$ then this block is bounded away from zero and\n\n$$A:=\\left(\n\\begin{array}{cccccc}\n 1 & 0 & 0 & -1 & 0 & 0 \\\\\n 0 & 0 & 0 & 0 & -1 & 0 \\\\\n 0 & 0 & 1 & 0 & 0 & -1 \\\\\n 2+1 & -2 & 0 & 0 & 0 & 0 \\\\\n -2 & 4+1 & -2 & 0 & 0 & 0 \\\\\n 0 & -2 & 2+1 & 0 & 0 & 0 \\\\\n\\end{array}\n\\right)$$\n\nhas only eigenvalues with strictly positive real part.\n\nI ask: Can anybody explain the …",
+  "lean": "theorem main :\n    (∀ (μ : ℂ) (v : Fin 6 → ℂ), v ≠ 0 → A₁.mulVec v = μ • v → 0 ≤ μ.re) ∧\n    (∃ v : Fin 6 → ℂ, v ≠ 0 ∧ A₁.mulVec v = (0 : ℂ) • v) ∧\n    (∀ (μ : ℂ) (v : Fin 6 → ℂ), v ≠ 0 → A₂.mulVec v = μ • v → 0 < μ.re)",
+  "solution": {
+    "problem_id": "mo-323612",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127988",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T05:19:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:54:45Z"
+}

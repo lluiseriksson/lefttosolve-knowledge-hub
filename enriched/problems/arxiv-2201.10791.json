@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2201.10791",
+  "title": "Digraph analogues for the Nine Dragon Tree Conjecture",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2201.10791",
+  "module": "OMAStatements.S_arxiv_2201_10791",
+  "file": "statements/arxiv-2201.10791.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2201.10791.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that, for positive integers $k$ and $d$, if $D$ is a digraph with $γ(D) \\leq k + \\frac{d-k}{d+1}$ and $Δ^{-}(D) \\leq k+1$, then $D$ decomposes into $k + 1$ branchings $B_{1}, \\ldots, B_{k}, B_{k+1}$ with $Δ^{+}(B_{k+1}) \\leq d$.\n\nThe fractional arboricity of a digraph $D$, denoted by $γ(D)$, is defined as $γ(D)= \\max_{H \\subseteq D, |V(H)| >1} \\frac {|A(H)|} {|V(H)|-1}$. Frank in [Covering branching, Acta Scientiarum Mathematicarum (Szeged) 41 (1979), 77-81] proved that a digraph $D$ decomposes into $k$ branchings, if and only if $Δ^{-}(D) \\leq k$ and $γ(D) \\leq k$. In this paper, we study digraph analogues for the Nine Dragon Tree Conjecture. We conjecture that, for positive integers $k$ and $d$, if $D$ is a digraph with $γ(D) \\leq k + \\frac{d-k}{d+1}$ and $Δ^{-}(D) \\leq k+1$, then $D$ decomposes into $k + 1$ branchings $B_{1}, \\ldots, B_{k}, B_{k+1}$ with $Δ^{+}(B_{k+1}) \\leq d$. This conjecture, if true, is a refinement of Frank's characterization. A series of acyclic bipartite digraphs is also presented to show the bound of $γ(D)$ given in the conjecture is best possible. We prove our conjecture for the cases $d \\leq k$. As more evidence to support our conjecture, we prove that if $D$ is a digraph with the maximum average degree $mad(D)$ $\\leq$ $2k + \\frac{2(d-k)}{d+1}$ and $Δ^{-}(D) \\leq k+1$, then $D$ …",
+  "lean": "theorem main : ∀ (k d : ℕ), 0 < k → 0 < d →\n    ∀ (V : Type) [Fintype V] [DecidableEq V] (A : Finset (V × V)),\n      (∀ a ∈ A, a.1 ≠ a.2) →\n      (∀ S : Finset V, 1 < S.card →\n        (((A.filter (fun a => a.1 ∈ S ∧ a.2 ∈ S)).card : ℚ) ≤\n          ((k : ℚ) + ((d : ℚ) - k) / ((d : ℚ) + 1)) * ((S.card : ℚ) - 1))) →\n      (∀ v, (A.filter (fun a => a.2 = v)).card ≤ k + 1) →\n      ∃ f : V × V → Fin (k + 1),\n        (∀ i, IsBranching (A.filter (fun a => f a = i))) ∧\n        ∀ v, (A.filter (fun a => f a = Fin.last k ∧ a.1 = v)).card ≤ d",
+  "solution": {
+    "problem_id": "arxiv-2201.10791",
+    "handle": "mattk7",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128321",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-02T04:38:20.519256+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T17:54:49Z"
+}
