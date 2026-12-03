@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a387387",
+  "title": "A387387: Least prime p such that p, p+x1, ..., p+x1+...+xk are consecutive primes, where (x1, ..., x_k) is the n-th composition correspondi",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A387387",
+  "module": "OMAStatements.S_oeis_a387387",
+  "file": "statements/oeis-a387387.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a387387.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The first Hardy-Littlewood conjecture (or the k-tuple conjecture) implies that such a prime exists for all n; otherwise a(n) = 0.",
+  "lean": "theorem main : QualitativePrimeTuples → ∀ n : ℕ, 1 ≤ n → a n ≠ 0",
+  "solution": {
+    "problem_id": "oeis-a387387",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172752#proofs/oeis-a387387.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T17:00:04.537104+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:24:50Z"
+}

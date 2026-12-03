@@ -1,0 +1,37 @@
+{
+  "id": "mo-339849",
+  "title": "Run-away Volterra operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/339849",
+  "module": "OMAStatements.S_mo_339849",
+  "file": "statements/mo-339849.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339849.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a continuous function $k:[0,1]^2\\to \\mathbb{R}$, let $A$ be the generalized Volterra integral operator on $C([0,1],\\mathbb{R})$ defined by\n$$\nA(f)(t)\\triangleq \\int_0^t k(s,t)f(s) ds, \\quad t \\in [0,1].\n$$\nGiven a finite Borel measure $\\mu$ on $C([0,1],\\mathbb{R})$ does there always exist a $k$ as above such that $A$ is injective and for every $\\epsilon>0$, there exists a Borel subset $B\\subseteq C([0,1],\\mathbb{R})$ such that\n\n• for some $n \\in \\mathbb{N}$ we have $B \\cap A^n(B)= \\emptyset$, \n\n• $\\mu(C([0,1],\\mathbb{R})\\setminus B)<\\epsilon$?",
+  "lean": "theorem main :\n    letI : MeasurableSpace C(UnitInterval, ℝ) := borel C(UnitInterval, ℝ)\n    ∀ (μ : Measure C(UnitInterval, ℝ)), IsFiniteMeasure μ → μ {0} = 0 →\n      ∃ k : C(UnitInterval × UnitInterval, ℝ),\n        Function.Injective (volterraOp k) ∧\n        ∀ ε : ℝ, 0 < ε →\n          ∃ B : Set C(UnitInterval, ℝ), MeasurableSet B ∧\n            (∃ n : ℕ, 0 < n ∧ Disjoint B ((volterraOp k)^[n] '' B)) ∧\n            μ Bᶜ < ENNReal.ofReal ε",
+  "solution": {
+    "problem_id": "mo-339849",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137654",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T19:47:34.002288+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:24:47Z"
+}

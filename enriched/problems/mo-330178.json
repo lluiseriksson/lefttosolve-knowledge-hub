@@ -1,0 +1,37 @@
+{
+  "id": "mo-330178",
+  "title": "A slightly canonical way to associate a scheme to a Noetherian spectral space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/330178",
+  "module": "OMAStatements.S_mo_330178",
+  "file": "statements/mo-330178.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330178.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be the category whose objects are Noetherian spectral topological spaces and whose morphisms are homeomorphisms. Let $\\mathrm{AffSch}$ be the category of Noetherian affine schemes (morphisms are morphisms of schemes). Let $\\mathrm{SpecSpc}$ be the category of Noetherian spectral topological spaces (morphisms are continuous maps). \n\nWe have an obvious functor $I:C\\rightarrow \\mathrm{SpecSpc}$ and the forgetful functor $F:\\mathrm{AffSch}\\rightarrow \\mathrm{SpecSpc}$. Does there exist a functor $G:C\\rightarrow \\mathrm{AffSch}$ such that $F\\circ G=I$? \n\nA slightly less functorial question: is every Noetherian spectral space the underlying space of a Noetherian scheme?",
+  "lean": "theorem main : ¬ ∃ G : SpectralObject.{u} ⥤ AffineObject.{u},\n    G ⋙ underlying = inclusion",
+  "solution": {
+    "problem_id": "mo-330178",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172763#proofs/mo-330178.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T19:34:58.790101+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:24:49Z"
+}

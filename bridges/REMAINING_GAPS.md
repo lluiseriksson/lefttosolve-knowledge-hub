@@ -1,11 +1,13 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-03T15:14:58Z` (Cycle #9).
+Updated `2026-12-03T15:24:52Z` (Cycle #10).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
 - **`Homogeneous.monolithicSpace_exists_nhds_generated_countable`** (1 open steps remaining; repos: hausdorff-certificates, point-span-tangent-absorption, respaldo-hausdorff-certificates, respaldo-point-span-tangent-absorption)
   - Open step: `Homogeneous.monolithicSpace_exists_nhds_generated_countable.R1.H2`
+- **`oeis-a374613`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
+  - Open step: `oeis-a374613.R1.H1`
 - **`mo-504646`** (2 open steps remaining; repos: spectral-graph-extremal-geometry, coding-discrete-information-geometry, convex-variational-ball-geometry, curve-isoperimetric-csf-geometry, hypercube-edge-c6-q4, magnetic-laplacian-frustration-geometry)
   - Open step: `mo-504646.R1.H1`
   - Open step: `mo-504646.R1.H2`
@@ -15,6 +17,9 @@ Updated `2026-12-03T15:14:58Z` (Cycle #9).
 - **`oeis-a033235`** (2 open steps remaining; repos: extensive-form-nfce-sharp-gap-and-hardness, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, nfce-extensive-form-sharp-gap-and-support, positive-grassmannian-plucker-chasm)
   - Open step: `oeis-a033235.R1.H1`
   - Open step: `oeis-a033235.R1.H2`
+- **`Erdos876.erdos_876.parts.i`** (2 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, envy-free-five-agent-certificates, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap)
+  - Open step: `Erdos876.erdos_876.parts.i.R1.H1`
+  - Open step: `Erdos876.erdos_876.parts.i.R1.H2`
 - **`mo-103359`** (2 open steps remaining; repos: dynamical-contraction-symplectic-geometry, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, paper135-geodesic-flow-loglip, point-span-tangent-absorption, respaldo-point-span-tangent-absorption)
   - Open step: `mo-103359.R1.H1`
   - Open step: `mo-103359.R1.H2`

@@ -1,0 +1,37 @@
+{
+  "id": "mo-257332",
+  "title": "Measurability / Integrability of a monotone transformation of random variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/257332",
+  "module": "OMAStatements.S_mo_257332",
+  "file": "statements/mo-257332.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-257332.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to wrap my head around the following statement, which involves a monotone transformation of random variables.\n\nLet $n\\in\\mathbb{N}$ be fix and $\\{A_{i}\\}_{i=1,\\ldots,n}$ a family of non-negative random variables with finite expectation, i.e. $A_{i}\\in\\mathcal{L}^{1}(\\Omega,\\mathcal{F},\\mathbb{P})$.\n\nThe statement comes from a working paper without proof and reads: If $T:[0,\\infty)^{n}\\rightarrow[0,\\infty)$ is a non-decreasing function, then\n\n• $T$ is measurable (and $T(A_{1},\\ldots,A_{n})$ therefore a \"proper\" random variable);\n\n• The expectation of $T(A_{1},\\ldots,A_{n})$ exists and is finite.\n\nAs far as claim 1 is concerned, (Borel-)measurability should be added as an additional requirement in the definition of the transformation $T$, don't you think? I believe the answers to the following post support my concerns: Monotone functions are measurable.\n\nNow, for claim 2. I think that integrability should be implied by monotonicity, although I failed to come up with a valid argument/reference. Finiteness of expectation on the other hand seems awefully far fetched - or am I missing something?\n\nMoreover, I don't think that measurability (claim 1) is really needed for …",
+  "lean": "theorem main : ¬ ∀ (n : ℕ) (T : (Fin n → NNReal) → NNReal), Monotone T → Measurable T",
+  "solution": {
+    "problem_id": "mo-257332",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139925",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T02:51:41.154461+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:24:40Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-264683",
+  "title": "Induced group action of the left regular representation strongly continuous",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/264683",
+  "module": "OMAStatements.S_mo_264683",
+  "file": "statements/mo-264683.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264683.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a compact group and let $\\lambda: G \\rightarrow \\mathcal{U}(L^2(G))$ be the left regular representation, i.e. $\\lambda_sf(t)=f(s^{-1}t)$. Why is the induced group action $\\overline{\\lambda}:G \\rightarrow \\mathrm{Aut}(\\mathcal{K}(L^2(G)))$, $\\overline{\\lambda}_s(T)= \\lambda_s T\\lambda_{s^{-1}}$ strongly continuous?\n\nThank you.",
+  "lean": "theorem main : ∀ (T : H G →L[ℂ] H G), IsCompactOperator T →\n    Continuous (fun s : G =>\n      ((regular G s : H G →L[ℂ] H G).comp T).comp\n        ((regular G s).symm : H G →L[ℂ] H G))",
+  "solution": {
+    "problem_id": "mo-264683",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172752#proofs/mo-264683.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T17:00:00.578863+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:24:51Z"
+}

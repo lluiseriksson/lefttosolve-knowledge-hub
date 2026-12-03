@@ -1,0 +1,36 @@
+{
+  "id": "mo-301969",
+  "title": "Integration of hypergeometric product for legendre polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/301969",
+  "module": "OMAStatements.S_mo_301969",
+  "file": "statements/mo-301969.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301969.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking for a general solution to the integral:\n\n$\\int_{0}^1 {_2}F_1(m-n,m+n+1,m+1;z){_2}F_1(m-k+1,m+k+2,m+2;z) dz$\n\nwhere $m,n,k\\in \\mathbb{N}$ and $m\\leqslant n$ and $m+1 \\leqslant k$.\n\nTo give a bit of background, I'm searching for way of evaluating:\n\n$\\int_{-1}^1 \\frac{d^m \\psi_n(x)}{dx^m}\\frac{d^{m+1}\\psi_k(x)}{dx^{m+1}} dx$, where $\\psi_i(x)$ are Legendre polynomials of the first kind.\n\nI thought that hypergeometrics might be the way to do this but it all got a bit tricky... any help would be appreciated.",
+  "lean": "theorem main : ∀ (m n k : ℕ), m ≤ n → m + 1 ≤ k →\n    (∫ z : ℝ in 0..1, ordinaryHypergeometric ((m : ℝ) - n) (m + n + 1 : ℝ) (m + 1 : ℝ) z *\n      ordinaryHypergeometric ((m : ℝ) - k + 1) (m + k + 2 : ℝ) (m + 2 : ℝ) z) =\n    ∑ i ∈ Finset.range (n - m + 1), ∑ j ∈ Finset.range (k - (m + 1) + 1),\n      ordinaryHypergeometricCoefficient ((m : ℝ) - n) (m + n + 1 : ℝ) (m + 1 : ℝ) i *\n      ordinaryHypergeometricCoefficient ((m : ℝ) - k + 1) (m + k + 2 : ℝ) (m + 2 : ℝ) j /\n      (i + j + 1 : ℝ)",
+  "solution": {
+    "problem_id": "mo-301969",
+    "handle": "scott-cmd11",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139878",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T02:51:41.822614+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T15:24:39Z"
+}

@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-03T15:14:58Z",
-  "cycle": 9,
-  "count": 111,
+  "updated_utc": "2026-12-03T15:24:52Z",
+  "cycle": 10,
+  "count": 121,
   "items": [
     {
       "problem_id": "mo-475972",
@@ -1598,6 +1598,110 @@
       "priority_score": 112
     },
     {
+      "problem_id": "mo-301969",
+      "title": "Integration of hypergeometric product for legendre polynomials",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T02:51:41.822614+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139878",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_301969",
+      "proofFile": "proofs/mo-301969.lean",
+      "lean_preview": "theorem main : ∀ (m n k : ℕ), m ≤ n → m + 1 ≤ k →\n    (∫ z : ℝ in 0..1, ordinaryHypergeometric ((m : ℝ) - n) (m + n + 1 : ℝ) (m + 1 : ℝ) z *\n      ordinaryHypergeometric ((m : ℝ) - k + 1) (m + k + 2 : ℝ) (m + 2 : ℝ) z) =\n    ∑ i ∈ Finset.range (n - m + 1), ∑ j ∈ Finset.range (k - (m + 1) + 1),\n     ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "operator",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry",
+        "legendre-symbol-determinants-certificates",
+        "openai-tape-int-mult-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-257332",
+      "title": "Measurability / Integrability of a monotone transformation of random variables",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T02:51:41.154461+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139925",
+      "fields": [
+        "Probability",
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_257332",
+      "proofFile": "proofs/mo-257332.lean",
+      "lean_preview": "theorem main : ¬ ∀ (n : ℕ) (T : (Fin n → NNReal) → NNReal), Monotone T → Measurable T",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "monotone",
+        "operator"
+      ],
+      "matched_repos": [
+        "monotone-splitting-cayley-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "paper152-monotone-crossing-extremality-rydberg",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-149352",
+      "title": "How to check a function belongs to a Banach space",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T01:49:47.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139360",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_149352",
+      "proofFile": "proofs/mo-149352.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 1 ≤ n → ∀ p : ℝ, 1 < p →\n    ∃ f : (Fin n → ℝ) → ℝ, LocallyIntegrable f volume ∧\n      (∫⁻ x, sharpMaximal f x ^ p) < ⊤ ∧ ¬ MemLp f (ENNReal.ofReal p) volume",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "functional-numradius-mercer-banach-lp",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "mo-158415",
       "title": "On Eigenvalues of the symmetric linear transformation related to a lie algebra's representation?",
       "outcome": "pending",
@@ -1635,6 +1739,142 @@
       "priority_score": 138
     },
     {
+      "problem_id": "Erdos876.erdos_876.parts.i",
+      "title": "Erdős Problem 876 — i",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T00:19:42.275673+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174677#proofs/Erdos876.erdos_876.parts.i.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 59,
+      "module": "FormalConjectures.ErdosProblems.«876»",
+      "proofFile": "proofs/Erdos876.erdos_876.parts.i.lean",
+      "lean_preview": "theorem erdos_876.parts.i :\n    ∃ A : Set ℕ, A.Infinite ∧ IsSubsetSumFree A ∧ ∀ᶠ n : ℕ in atTop, gap A n < n",
+      "open_steps_remaining": [
+        "Erdos876.erdos_876.parts.i.R1.H1",
+        "Erdos876.erdos_876.parts.i.R1.H2"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős",
+        "sum-free"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "envy-free-five-agent-certificates",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers",
+        "erdos-36-minimum-overlap"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 109
+    },
+    {
+      "problem_id": "oeis-a395605",
+      "title": "A395605: a(n) = ((Lucas(prime(n)) - 1) / prime(n)) mod prime(n).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T21:01:00.191827+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/138442",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a395605",
+      "proofFile": "proofs/oeis-a395605.lean",
+      "lean_preview": "theorem main : ¬ ∀ (n p : ℕ) [Fact p.Prime], 1 ≤ n → p = Nat.nth Nat.Prime (n - 1) → p ≠ 2 → p ≠ 5 →\n    ∃ z : ℤ_[p],\n      Filter.Tendsto (fun k : ℕ => (B (p ^ k) : ℚ_[p]) / (p : ℚ_[p]) ^ k) Filter.atTop\n        (nhds (z : ℚ_[p])) ∧\n      ‖(z : ℚ_[p]) - (a n : ℚ_[p])‖ < 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "p-adic",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "submodular-base-polytope-geometry",
+        "sunflower-base-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "mo-339849",
+      "title": "Run-away Volterra operator",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T19:47:34.002288+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137654",
+      "fields": [
+        "Operator Theory",
+        "Dynamical Systems"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_339849",
+      "proofFile": "proofs/mo-339849.lean",
+      "lean_preview": "theorem main :\n    letI : MeasurableSpace C(UnitInterval, ℝ) := borel C(UnitInterval, ℝ)\n    ∀ (μ : Measure C(UnitInterval, ℝ)), IsFiniteMeasure μ → μ {0} = 0 →\n      ∃ k : C(UnitInterval × UnitInterval, ℝ),\n        Function.Injective (volterraOp k) ∧\n        ∀ ε : ℝ, 0 < ε →\n          ∃ B : Set C(U",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "dynamical-contraction-symplectic-geometry",
+        "functional-operator-fredholm-geometry",
+        "openai-tape-int-mult-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-330178",
+      "title": "A slightly canonical way to associate a scheme to a Noetherian spectral space",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T19:34:58.790101+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172763#proofs/mo-330178.lean",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_330178",
+      "proofFile": "proofs/mo-330178.lean",
+      "lean_preview": "theorem main : ¬ ∃ G : SpectralObject.{u} ⥤ AffineObject.{u},\n    G ⋙ underlying = inclusion",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp",
+        "spectral"
+      ],
+      "matched_repos": [
+        "differential-spectral-isoperimetric-geometry",
+        "ising-hubbard-spectral-geometry",
+        "pde-spectral-energy-cfl-geometry",
+        "spectral-graph-extremal-geometry",
+        "tropical-kleene-spectral-geometry",
+        "zonotope-intrinsic-spectral-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
+    },
+    {
       "problem_id": "arxiv-1912.01126",
       "title": "Riordan arrays, the $A$-matrix, and Somos $4$ sequences",
       "outcome": "pending",
@@ -1667,6 +1907,98 @@
       ],
       "top_repo_score": 8,
       "priority_score": 121
+    },
+    {
+      "problem_id": "oeis-a387387",
+      "title": "A387387: Least prime p such that p, p+x1, ..., p+x1+...+xk are consecutive primes, where (x1, ..., x_k) is the n-th composition correspondi",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T17:00:04.537104+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172752#proofs/oeis-a387387.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a387387",
+      "proofFile": "proofs/oeis-a387387.lean",
+      "lean_preview": "theorem main : QualitativePrimeTuples → ∀ n : ℕ, 1 ≤ n → a n ≠ 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "hardy",
+        "littlewood",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "mo-264683",
+      "title": "Induced group action of the left regular representation strongly continuous",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T17:00:00.578863+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172752#proofs/mo-264683.lean",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_264683",
+      "proofFile": "proofs/mo-264683.lean",
+      "lean_preview": "theorem main : ∀ (T : H G →L[ℂ] H G), IsCompactOperator T →\n    Continuous (fun s : G =>\n      ((regular G s : H G →L[ℂ] H G).comp T).comp\n        ((regular G s).symm : H G →L[ℂ] H G))",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "operator"
+      ],
+      "matched_repos": [
+        "openai-strongly-polynomial-lp-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "strongly-poly-lp-certificates",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "oeis-a374613",
+      "title": "A374613: Prime numbers p with the property that neither of 2*(p+next prime to p)+/-1 is prime.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T16:54:25.690262+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172085#proofs/oeis-a374613.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a374613",
+      "proofFile": "proofs/oeis-a374613.lean",
+      "lean_preview": "theorem main :\n    Set.Infinite {p : ℕ | p.Prime ∧ ∃ q : ℕ,\n      q.Prime ∧ p < q ∧ (∀ r : ℕ, p < r → r < q → ¬ r.Prime) ∧\n      ¬ (2 * (p + q) - 1).Prime ∧ ¬ (2 * (p + q) + 1).Prime}",
+      "open_steps_remaining": [
+        "oeis-a374613.R1.H1"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
     },
     {
       "problem_id": "oeis-a345079",

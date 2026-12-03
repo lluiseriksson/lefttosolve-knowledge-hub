@@ -1,0 +1,53 @@
+{
+  "id": "Erdos876.erdos_876.parts.i",
+  "title": "Erdős Problem 876 — i",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 59,
+  "fame": 54,
+  "points": 57,
+  "ref": "https://www.erdosproblems.com/876",
+  "module": "FormalConjectures.ErdosProblems.«876»",
+  "file": "FormalConjectures/ErdosProblems/876.lean",
+  "line": 93,
+  "proofFile": "proofs/Erdos876.erdos_876.parts.i.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A=\\{a_1<a_2<\\cdots\\}\\subset \\mathbb{N}$ be an infinite sum-free set - that is, there are no\nsolutions to\n$$a=b_1+\\cdots+b_r$$\nwith $b_1<\\cdots<b_r<a\\in A$. How small can $a_{n+1}-a_n$ be? Is it possible that\n$a_{n+1}-a_n<n$?\n\nThe gap question is discussed by Erdős in [Er98]. We state the second question. The inequality\n$a_{n+1}-a_n<n$ is required for all large $n$, because it fails for $n=1$. The first question is\nvaguer and is not formalised.",
+  "lean": "theorem erdos_876.parts.i :\n    ∃ A : Set ℕ, A.Infinite ∧ IsSubsetSumFree A ∧ ∀ᶠ n : ℕ in atTop, gap A n < n",
+  "solution": {
+    "problem_id": "Erdos876.erdos_876.parts.i",
+    "handle": "ssmele",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174677#proofs/Erdos876.erdos_876.parts.i.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-03T00:19:42.275673+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos876.erdos_876.parts.i.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 28,
+      "statement_preview": "(∃ (a : ℕ → ℕ) (N : ℕ), 1 ≤ a 0 ∧ StrictMono a ∧\n      (∀ k : ℕ, ∀ s ⊆ Finset.range k, ∑ i ∈ s, a i ≠ a k) ∧\n      (∀ k ≥ N, a (k + 1) < a k + k + 1)) →\n  ∃ A : Set ℕ, A.Infinite ∧ Erdos876.IsSubsetSumFree A ∧ ∀ᶠ n : ℕ in atTop, Erdos876.ga"
+    },
+    {
+      "id": "Erdos876.erdos_876.parts.i.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 28,
+      "statement_preview": "∃ (a : ℕ → ℕ) (N : ℕ), 1 ≤ a 0 ∧ StrictMono a ∧\n    (∀ k : ℕ, ∀ s ⊆ Finset.range k, ∑ i ∈ s, a i ≠ a k) ∧\n    (∀ k ≥ N, a (k + 1) < a k + k + 1)"
+    }
+  ],
+  "enriched_utc": "2026-12-03T15:24:45Z"
+}
