@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-03T14:34:49Z",
-  "cycle": 5,
-  "count": 62,
+  "updated_utc": "2026-12-03T14:44:50Z",
+  "cycle": 6,
+  "count": 72,
   "items": [
     {
       "problem_id": "mo-443843",
@@ -639,6 +639,36 @@
       "priority_score": 114
     },
     {
+      "problem_id": "oeis-a342309",
+      "title": "A342309: When A123556(n) is the number of primes (not necessarily consecutive) in the longest arithmetic progression of primes with common ",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T10:21:48.378962+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142073",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a342309",
+      "proofFile": "proofs/oeis-a342309.lean",
+      "lean_preview": "theorem main :\n    (∀ n : ℕ, 1 ≤ n → n ≤ 21 → A342309 n = A053669 n) ∧\n      A342309 22 = 7 ∧ A053669 22 = 3",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "arithmetic progression",
+        "artin",
+        "prime"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 106
+    },
+    {
       "problem_id": "mo-338871",
       "title": "An uncountable PID with countably infinitely many prime ideals that is not a localization",
       "outcome": "pending",
@@ -750,79 +780,6 @@
       ],
       "top_repo_score": 7,
       "priority_score": 112
-    },
-    {
-      "problem_id": "Erdos1160.erdos_1160.variants.sum",
-      "title": "Erdős Problem 1160 — sum",
-      "outcome": "open",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-03T02:03:01.527179+00:00",
-      "pr_url": "",
-      "fields": [
-        "Group Theory"
-      ],
-      "difficulty": 37,
-      "module": "FormalConjectures.ErdosProblems.«1160»",
-      "proofFile": "proofs/Erdos1160.erdos_1160.variants.sum.lean",
-      "lean_preview": "theorem erdos_1160.variants.sum :\n    ∀ᶠ m : ℕ in atTop, ∑ n ∈ Finset.Ico 1 (2 ^ m), g n ≤ g (2 ^ m)",
-      "open_steps_remaining": [
-        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R3.H1",
-        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R3.H2",
-        "Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H3.R3.H2.R1.H1.R1.H1.R1.H1",
-        "Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H3.R3.H2.R1.H1.R1.H1.R1.H2",
-        "Erdos1160.erdos_1160.variants.sum.R2.H3.R2.H2.R1.H2.R1.H3.R1.H2.R1.H1",
-        "Erdos1160.erdos_1160.variants.sum.R2.H3.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2",
-        "Erdos1160.erdos_1160.variants.sum.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1",
-        "Erdos1160.erdos_1160.variants.sum.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2",
-        "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H4.R2.H1.R1.H1",
-        "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H4.R2.H1.R1.H2",
-        "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1",
-        "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H2",
-        "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1",
-        "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H2",
-        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R2.H2.R1.H1",
-        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R2.H2.R1.H2",
-        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R2.H1.R1.H1",
-        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R2.H1.R1.H2",
-        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1",
-        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2",
-        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1",
-        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2",
-        "Erdos1160.erdos_1160.variants.sum.R2.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1",
-        "Erdos1160.erdos_1160.variants.sum.R2.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2",
-        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1",
-        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2",
-        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H3",
-        "Erdos1160.erdos_1160.variants.sum.R3.H2.R1.H2.R1.H1.R2.H1",
-        "Erdos1160.erdos_1160.variants.sum.R3.H2.R1.H2.R1.H1.R2.H2",
-        "Erdos1160.erdos_1160.variants.sum.R3.H2.R1.H2.R1.H1.R2.H3",
-        "Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H3.R3.H2.R1.H1.R2.H1",
-        "Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H3.R3.H2.R1.H1.R2.H2",
-        "Erdos1160.erdos_1160.variants.sum.R1.H1.R2.H2.R1.H1",
-        "Erdos1160.erdos_1160.variants.sum.R1.H1.R2.H2.R1.H2",
-        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1",
-        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2",
-        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R2.H1"
-      ],
-      "domains": [
-        "erdos_combinatorics_graphs",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "erdos",
-        "erdős",
-        "group"
-      ],
-      "matched_repos": [
-        "erdos-1033-triangle-degree-sum",
-        "erdos-128-sparse-halves",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
-      ],
-      "top_repo_score": 11,
-      "priority_score": 134
     },
     {
       "problem_id": "mo-158415",
@@ -968,6 +925,41 @@
       "priority_score": 109
     },
     {
+      "problem_id": "mo-293239",
+      "title": "Convergence of integral formula for Fourier inversion (and Hilbert transform) for integrable piecewise-smooth functions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T12:01:50.699633+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132751",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_293239",
+      "proofFile": "proofs/mo-293239.lean",
+      "lean_preview": "theorem main : ∀ f : ℝ → ℝ, (∃ M : ℝ, ∀ x, |f x| ≤ M) → Integrable f → PiecewiseSmooth f →\n    ∀ᵐ t : ℝ, ∃ L : ℝ, Tendsto\n      (fun R : ℝ => ∫ ξ in (0 : ℝ)..R,\n        (𝓕 (fun x => (f x : ℂ)) ξ * Complex.exp (2 * Real.pi * ξ * t * Complex.I)).im)\n      atTop (𝓝 L)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier",
+        "hilbert",
+        "ring"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "boolean-fourier-arrow-geometry",
+        "fourier-sqrtlog-certificates",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
       "problem_id": "mo-265468",
       "title": "Pointwise (Hadamard) matrix product and the rank",
       "outcome": "open",
@@ -1105,6 +1097,40 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-186663",
+      "title": "A conjecture of Erdos on consecutive differences of primes",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:57:08.954436+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172986#proofs/mo-186663.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_186663",
+      "proofFile": "proofs/mo-186663.lean",
+      "lean_preview": "theorem main :\n    ∃ x : ℝ, Irrational x ∧\n      HasSum (fun n : ℕ =>\n        if primeGap n < primeGap (n + 1) then (1 : ℝ) / 2 ^ (n + 1) else 0) x",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "prime"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-36-minimum-overlap",
+        "erdos-128-sparse-halves",
+        "erdos-86-hypercube-c4",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
+    },
+    {
       "problem_id": "mo-102935",
       "title": "A Weak Form of Borsuk's Conjecture",
       "outcome": "open",
@@ -1136,6 +1162,111 @@
       ],
       "top_repo_score": 13,
       "priority_score": 124
+    },
+    {
+      "problem_id": "oeis-a269905",
+      "title": "A269905: Smallest of n^2 primes in an arithmetic progression that form an n X n magic square with the least magic sum, or 0 if no such magi",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:39:27.163905+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132504",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_oeis_a269905",
+      "proofFile": "proofs/oeis-a269905.lean",
+      "lean_preview": "theorem main : DicksonConjecture → ∀ n : ℕ, 3 ≤ n → 0 < a n",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "arithmetic progression",
+        "prime"
+      ],
+      "matched_repos": [
+        "symplectic-magic-certificates",
+        "erdos-1033-triangle-degree-sum",
+        "bound-magic-exact-threshold-arf-dichotomy",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "paper143-bound-magic-barriers"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "arxiv-2206.10115",
+      "title": "On noncommutative bounded factorization domains and prime rings",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:04:36.627645+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131876",
+      "fields": [
+        "Associative Rings"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2206_10115",
+      "proofFile": "proofs/arxiv-2206.10115.lean",
+      "lean_preview": "theorem main :\n    ∀ (R : Type*) [Ring R] [Nontrivial R] (F : ℕ → AddSubgroup R),\n      Monotone F → (∀ a : R, ∃ i : ℕ, a ∈ F i) →\n      (∀ (a : R), a ≠ 0 → a ∈ F 0 → IsUnit a) →\n      (∀ (a b : R) (i j : ℕ), HasDegree F a i → HasDegree F b j →\n        HasDegree F (a * b) (i + j)) →\n      (∀ a b : R",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ideal",
+        "monotone",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "monotone-splitting-cayley-geometry",
+        "paper152-monotone-crossing-extremality-rydberg",
+        "pde-semigroup-robin-blowup-timestepping",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 124
+    },
+    {
+      "problem_id": "oeis-a340874",
+      "title": "A340874: Square root of the determinant of the 3 X 3 matrix [prime(k), prime(k+1), prime(k+2); prime(k+3), prime(k+4), prime(k+5); prime(k+",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:45:57.834801+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131538",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a340874",
+      "proofFile": "proofs/oeis-a340874.lean",
+      "lean_preview": "theorem main :\n    (primeTuples →\n      ({k : ℕ | 0 < k ∧ ∃ x : ℕ, primeMatrix k = pattern x} : Set ℕ).Infinite) ∧\n      ∀ k x : ℕ, 0 < k → primeMatrix k = pattern x →\n        (primeMatrix k).det = (12 : ℤ) ^ 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "prime"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "respaldo-lean-transfer-matrix",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 121
     },
     {
       "problem_id": "mo-504524",
@@ -1245,6 +1376,77 @@
       "priority_score": 119
     },
     {
+      "problem_id": "arxiv-2002.08737",
+      "title": "On systems of commuting matrices, Frobenius Lie algebras and Gerstenhaber's Theorem",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T06:16:21.911911+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129969",
+      "fields": [
+        "Associative Rings"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2002_08737",
+      "proofFile": "proofs/arxiv-2002.08737.lean",
+      "lean_preview": "theorem main :\n    ∀ (K A B : Type*) [CommSemiring K] [Semiring A] [Semiring B]\n      [Algebra K A] [Algebra K B], (A ≃ₐ[K] B) →\n      generatingSizes K A = generatingSizes K B",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "frobenius",
+        "lie algebra",
+        "ring"
+      ],
+      "matched_repos": [
+        "qst-resolvent-monotones-complete-convertibility",
+        "vinogradov-two-source-extractors-certificates",
+        "lie-algebra-trainability-certificates",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "paper134-walled-brauer-classification-npt-bound-entanglement",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 139
+    },
+    {
+      "problem_id": "mo-202423",
+      "title": "Small polynomial roots modulo prime powers",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T05:22:51.501775+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128640",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_202423",
+      "proofFile": "proofs/mo-202423.lean",
+      "lean_preview": "theorem main : ∀ f : Polynomial ℤ,\n    (∀ x : ℚ, f.eval₂ (Int.castRingHom ℚ) x ≠ 0) →\n    ∀ C : ℝ, 2 < C →\n      {q : ℕ | (∃ p e : ℕ, p.Prime ∧ 1 < e ∧ q = p ^ e) ∧\n        ∃ r : ℕ, 1 < r ∧ IsLeastRootSize f q r ∧\n          C ≤ Real.log q / Real.log r}.Finite",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "polynomial-master-equations-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nearly-optimal-integer-roots-certificates",
+        "openai-strongly-polynomial-lp-certificates",
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "arxiv-2007.02301",
       "title": "On the Erdős primitive set conjecture in function fields",
       "outcome": "open",
@@ -1283,6 +1485,43 @@
       "priority_score": 148
     },
     {
+      "problem_id": "mo-418349",
+      "title": "What does Hilbert's 90 theorem tell us about Galois fixed points in projective space?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T04:52:37.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127866",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_418349",
+      "proofFile": "proofs/mo-418349.lean",
+      "lean_preview": "theorem main : ∀ (K L : Type*) [Field K] [Field L] [Algebra K L]\n    [FiniteDimensional K L] [IsGalois K L] (n : ℕ)\n    (x : Projectivization L (Fin (n + 1) → L)),\n    (∀ σ : L ≃ₐ[K] L, mapCoordinates σ.toRingHom x = x) →\n    ∃ y : Projectivization K (Fin (n + 1) → K), mapCoordinates (algebraMap K L",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "galois",
+        "group",
+        "hilbert",
+        "ring"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "radical-turnpike-galois-barriers-and-sdp",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "extension-complexity-cartesian-certificates",
+        "analytic-slice-partition-rank-separations-finite-fields"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 135
+    },
+    {
       "problem_id": "mo-136929",
       "title": "Maximum automorphism group for a 3-connected cubic graph",
       "outcome": "open",
@@ -1316,6 +1555,40 @@
       ],
       "top_repo_score": 9,
       "priority_score": 135
+    },
+    {
+      "problem_id": "mo-437075",
+      "title": "Lipschitzness of conditional law of a stochastic filtering problem wrt the Wasserstein distance",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T03:14:05.992319+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126210",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_437075",
+      "proofFile": "proofs/mo-437075.lean",
+      "lean_preview": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (W B : ℝ≥0 → Ω → ℝ) (hW : IsBrownianReal W P) (hB : IsBrownianReal B P) (hWB : IndepFun (fun ω t => W t ω) (fun ω t => B t ω) P) (x y : ℝ) (T : ℝ≥0) (hT : 0 < T),\n     \n    ¬ ∃ (f : ℝ≥0 → ℝ → Measure ℝ) (L ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "lipschitz",
+        "ring",
+        "wasserstein"
+      ],
+      "matched_repos": [
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "stochastic-martingale-markov-geometry",
+        "hitting-time-index-certificates",
+        "openai-tape-int-mult-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
     },
     {
       "problem_id": "mo-196390",
@@ -1809,6 +2082,79 @@
       ],
       "top_repo_score": 13,
       "priority_score": 142
+    },
+    {
+      "problem_id": "Erdos1160.erdos_1160.variants.sum",
+      "title": "Erdős Problem 1160 — sum",
+      "outcome": "open",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 37,
+      "module": "FormalConjectures.ErdosProblems.«1160»",
+      "proofFile": "proofs/Erdos1160.erdos_1160.variants.sum.lean",
+      "lean_preview": "theorem erdos_1160.variants.sum :\n    ∀ᶠ m : ℕ in atTop, ∑ n ∈ Finset.Ico 1 (2 ^ m), g n ≤ g (2 ^ m)",
+      "open_steps_remaining": [
+        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R3.H1",
+        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R3.H2",
+        "Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H3.R3.H2.R1.H1.R1.H1.R1.H1",
+        "Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H3.R3.H2.R1.H1.R1.H1.R1.H2",
+        "Erdos1160.erdos_1160.variants.sum.R2.H3.R2.H2.R1.H2.R1.H3.R1.H2.R1.H1",
+        "Erdos1160.erdos_1160.variants.sum.R2.H3.R2.H2.R1.H2.R1.H3.R1.H2.R1.H2",
+        "Erdos1160.erdos_1160.variants.sum.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1",
+        "Erdos1160.erdos_1160.variants.sum.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2",
+        "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H4.R2.H1.R1.H1",
+        "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H4.R2.H1.R1.H2",
+        "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1",
+        "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H4.R1.H1.R1.H2",
+        "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H1",
+        "Erdos1160.erdos_1160.variants.sum.R1.H1.R1.H2.R1.H1.R1.H4.R1.H2.R1.H2",
+        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R2.H2.R1.H1",
+        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R2.H2.R1.H2",
+        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R2.H1.R1.H1",
+        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R2.H1.R1.H2",
+        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1",
+        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2",
+        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1",
+        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2",
+        "Erdos1160.erdos_1160.variants.sum.R2.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1",
+        "Erdos1160.erdos_1160.variants.sum.R2.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2",
+        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1",
+        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2",
+        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1.R1.H3",
+        "Erdos1160.erdos_1160.variants.sum.R3.H2.R1.H2.R1.H1.R2.H1",
+        "Erdos1160.erdos_1160.variants.sum.R3.H2.R1.H2.R1.H1.R2.H2",
+        "Erdos1160.erdos_1160.variants.sum.R3.H2.R1.H2.R1.H1.R2.H3",
+        "Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H3.R3.H2.R1.H1.R2.H1",
+        "Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H3.R3.H2.R1.H1.R2.H2",
+        "Erdos1160.erdos_1160.variants.sum.R1.H1.R2.H2.R1.H1",
+        "Erdos1160.erdos_1160.variants.sum.R1.H1.R2.H2.R1.H2",
+        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H1",
+        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H2.R1.H2",
+        "Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H3.R1.H2.R1.H1.R1.H3.R2.H1"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős",
+        "group"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 134
     },
     {
       "problem_id": "mo-191889",

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a342309",
+  "title": "A342309: When A123556(n) is the number of primes (not necessarily consecutive) in the longest arithmetic progression of primes with common ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A342309",
+  "module": "OMAStatements.S_oeis_a342309",
+  "file": "statements/oeis-a342309.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a342309.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "About the k-tuples conjecture in A123556: let p = A053669(n), if the arithmetic progression of p elements starting at p with difference n consists of primes, then A123556(n) = p, otherwise A123556(n) = p-1. The first 21 terms of this sequence are precisely the same as A053669, then a(22) = 7 (corresponding to the arithmetic progression (7,29)) while A053669(22) = 3.",
+  "lean": "theorem main :\n    (∀ n : ℕ, 1 ≤ n → n ≤ 21 → A342309 n = A053669 n) ∧\n      A342309 22 = 7 ∧ A053669 22 = 3",
+  "solution": {
+    "problem_id": "oeis-a342309",
+    "handle": "grivera82",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142073",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-03T10:21:48.378962+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:44:50Z"
+}

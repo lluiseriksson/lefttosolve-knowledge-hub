@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a340874",
+  "title": "A340874: Square root of the determinant of the 3 X 3 matrix [prime(k), prime(k+1), prime(k+2); prime(k+3), prime(k+4), prime(k+5); prime(k+",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A340874",
+  "module": "OMAStatements.S_oeis_a340874",
+  "file": "statements/oeis-a340874.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a340874.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The prime k-tuples conjecture implies that, for example, there are infinitely many k for which the matrix is of the form [x, x+4, x+10; x+22, x+24, x+30; x+34, x+36, x+42], in which case the determinant is 12^2.",
+  "lean": "theorem main :\n    (primeTuples →\n      ({k : ℕ | 0 < k ∧ ∃ x : ℕ, primeMatrix k = pattern x} : Set ℕ).Infinite) ∧\n      ∀ k x : ℕ, 0 < k → primeMatrix k = pattern x →\n        (primeMatrix k).det = (12 : ℤ) ^ 2",
+  "solution": {
+    "problem_id": "oeis-a340874",
+    "handle": "DavidZag",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131538",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T07:45:57.834801+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:44:46Z"
+}

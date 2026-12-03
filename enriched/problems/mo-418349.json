@@ -1,0 +1,36 @@
+{
+  "id": "mo-418349",
+  "title": "What does Hilbert's 90 theorem tell us about Galois fixed points in projective space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/418349",
+  "module": "OMAStatements.S_mo_418349",
+  "file": "statements/mo-418349.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418349.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following statement:\n\nIf $K\\subseteq L$ is a Galois extension of fields with Galois group $G$ and $x \\in \\mathbb{P}^n(L)$ is such that $\\sigma(x)=x$ for all $\\sigma\\in G$, then $x \\in \\mathbb{P}^n(K)$.\n\nHere are two proofs of it (taking for granted the fundamental fact of Galois theory that if $z\\in L$ satisfies $\\sigma(z)=z$ for all $\\sigma\\in G$ then $z\\in K$):\n\n• Proof S (for “Sophisticated”): let $X \\in L^{n+1}$ lift $x$ (i.e., a system of homogeneous coordinates for $x$). Then $\\sigma(x)=x$ translates to $\\sigma(X) = c_\\sigma\\, X$ for some (uniquely defined) $c_\\sigma \\in L^\\times$, which satisfies $c_{\\tau\\sigma} = \\tau(c_\\sigma)\\,c_\\tau$, meaning $c \\colon G \\to L^\\times$ is a $1$-cocycle. So by Noether's generalization of Hilbert's theorem 90 (NH90), it is a coboundary, meaning there exists $b\\in L^\\times$ such that $c_\\sigma = \\sigma(b)/b$ for all $\\sigma$. But then $\\sigma(X/b) = X/b$ for all $\\sigma$, so $X/b \\in K^{n+1}$, which represents the same $x$, so $x \\in \\mathbb{P}^n(K)$ as claimed.\n\n• Proof T (for “Trivial”): write $x = (x_0:\\cdots:x_n)$ and let $i$ be the smallest index such that $x_i\\neq 0$. Then dividing by $x_i$ we can write $x = …",
+  "lean": "theorem main : ∀ (K L : Type*) [Field K] [Field L] [Algebra K L]\n    [FiniteDimensional K L] [IsGalois K L] (n : ℕ)\n    (x : Projectivization L (Fin (n + 1) → L)),\n    (∀ σ : L ≃ₐ[K] L, mapCoordinates σ.toRingHom x = x) →\n    ∃ y : Projectivization K (Fin (n + 1) → K), mapCoordinates (algebraMap K L) y = x",
+  "solution": {
+    "problem_id": "mo-418349",
+    "handle": "kenja-b",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127866",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T04:52:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:44:48Z"
+}

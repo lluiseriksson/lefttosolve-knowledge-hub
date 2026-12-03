@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a269905",
+  "title": "A269905: Smallest of n^2 primes in an arithmetic progression that form an n X n magic square with the least magic sum, or 0 if no such magi",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 20,
+  "points": 38,
+  "ref": "https://oeis.org/A269905",
+  "module": "OMAStatements.S_oeis_a269905",
+  "file": "statements/oeis-a269905.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a269905.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "a(n) > 0 for every n >= 3 under Dickson's conjecture.",
+  "lean": "theorem main : DicksonConjecture → ∀ n : ℕ, 3 ≤ n → 0 < a n",
+  "solution": {
+    "problem_id": "oeis-a269905",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132504",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-02T08:39:27.163905+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:44:44Z"
+}

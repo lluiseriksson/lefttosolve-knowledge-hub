@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2206.10115",
+  "title": "On noncommutative bounded factorization domains and prime rings",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Associative Rings"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2206.10115",
+  "module": "OMAStatements.S_arxiv_2206_10115",
+  "file": "statements/arxiv-2206.10115.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2206.10115.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Every commutative noetherian domain has bounded factorizations, but it is open whether such a result holds in the noncommutative setting.\n\nA ring has bounded factorizations if every cancellative nonunit $a \\in R$ can be written as a product of atoms and there is a bound $λ(a)$ on the lengths of such factorizations. The bounded factorization property is one of the most basic finiteness properties in the study of non-unique factorizations. Every commutative noetherian domain has bounded factorizations, but it is open whether such a result holds in the noncommutative setting. We provide sufficient conditions for a noncommutative noetherian prime ring to have bounded factorizations. Moreover, we construct a (noncommutative) finitely presented semigroup algebra that is an atomic domain but does not satisfy the ascending chain condition on principal right or left ideals (ACCP), whence it does not have bounded factorizations.",
+  "lean": "theorem main :\n    ∀ (R : Type*) [Ring R] [Nontrivial R] (F : ℕ → AddSubgroup R),\n      Monotone F → (∀ a : R, ∃ i : ℕ, a ∈ F i) →\n      (∀ (a : R), a ≠ 0 → a ∈ F 0 → IsUnit a) →\n      (∀ (a b : R) (i j : ℕ), HasDegree F a i → HasDegree F b j →\n        HasDegree F (a * b) (i + j)) →\n      (∀ a b : R, a * b = 0 → a = 0 ∨ b = 0) ∧\n      (∀ a : R, a ≠ 0 →\n        (¬ IsUnit a → ∃ xs : List R, (∀ x ∈ xs, Irreducible x) ∧ xs.prod = a) ∧\n        ∃ bound : ℕ, ∀ xs : List R, (∀ x ∈ xs, Irreducible x) → xs.prod = a →\n          xs.length ≤ bound)",
+  "solution": {
+    "problem_id": "arxiv-2206.10115",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131876",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-02T08:04:36.627645+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:44:46Z"
+}

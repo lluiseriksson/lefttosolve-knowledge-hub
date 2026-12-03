@@ -1,0 +1,36 @@
+{
+  "id": "mo-186663",
+  "title": "A conjecture of Erdos on consecutive differences of primes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/186663",
+  "module": "OMAStatements.S_mo_186663",
+  "file": "statements/mo-186663.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-186663.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $d_k = p_{k + 1} - p_k$ be the difference between consecutive primes and define\n\\begin{equation}\ne_k = \\left\\{\\begin{array}{c l} 1 &, d_{k + 1} > d_k \\\\ 0 &, \\text{otherwise} \\end{array}\\right. .\n\\end{equation}\nIn a paper of 1947 Erdos conjectured that\n\\begin{equation}\n\\sum_{k = 1} ^\\infty \\frac{e_k}{2^k}\n\\end{equation}\nwas irrational. What is the state of this conjecture and is there some hidden importance in that question or is it, as it appears to me, a random musing of little consequence?",
+  "lean": "theorem main :\n    ∃ x : ℝ, Irrational x ∧\n      HasSum (fun n : ℕ =>\n        if primeGap n < primeGap (n + 1) then (1 : ℝ) / 2 ^ (n + 1) else 0) x",
+  "solution": {
+    "problem_id": "mo-186663",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172986#proofs/mo-186663.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T08:57:08.954436+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:44:44Z"
+}

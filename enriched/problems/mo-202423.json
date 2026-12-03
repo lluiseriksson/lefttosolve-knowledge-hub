@@ -1,0 +1,36 @@
+{
+  "id": "mo-202423",
+  "title": "Small polynomial roots modulo prime powers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/202423",
+  "module": "OMAStatements.S_mo_202423",
+  "file": "statements/mo-202423.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-202423.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f(x) \\in \\mathbb{Z}[x]$ have no rational roots,\n$n>1,q=p^n$ for prime $p$.\n\nLet $r$ be the smallest root of $f(x)=0$ modulo $q$.\nSmallest mean smallest absolute value when lifted\nto the integers.\n\nFor fixed $f(x)$, I am interested how small $r$ can be\ninfinitely often.\n\nDefine $qu(q,r)=\\frac{\\log{q}}{\\log{|r|}}$.\n\n What is the largest $C$ for which $qu(q,r) \\ge C$ infinitely often?\n\nI believe it can't be larger than $2$ and $2-\\varepsilon$ might be possible.\n\nPartial result. Fix $k$ and $f(x)=x^{2^k}+1$.\nFor primes of the form $p=a^{2^k}+1$ $C$ experimentally appears to \ntend to $2$ as $k$ grows for $q=p^2$.\n\nFeel free to assume conjectures about infinitely primes of\ncertain form.\n\nSo far the best maximum of $qu(q,r)$ comes from Wieferich primes: primes p such that p^2 divides 2^(p-1) - 1.\n\n$qu(3511^2,2) = 23.5553\\ldots$ for $f(x)=x^{3511-1}-1$.",
+  "lean": "theorem main : ∀ f : Polynomial ℤ,\n    (∀ x : ℚ, f.eval₂ (Int.castRingHom ℚ) x ≠ 0) →\n    ∀ C : ℝ, 2 < C →\n      {q : ℕ | (∃ p e : ℕ, p.Prime ∧ 1 < e ∧ q = p ^ e) ∧\n        ∃ r : ℕ, 1 < r ∧ IsLeastRootSize f q r ∧\n          C ≤ Real.log q / Real.log r}.Finite",
+  "solution": {
+    "problem_id": "mo-202423",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128640",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T05:22:51.501775+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T14:44:47Z"
+}
