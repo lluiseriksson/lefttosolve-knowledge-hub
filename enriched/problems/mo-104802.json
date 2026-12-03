@@ -1,0 +1,36 @@
+{
+  "id": "mo-104802",
+  "title": "A question on variational derivatives?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/104802",
+  "module": "OMAStatements.S_mo_104802",
+  "file": "statements/mo-104802.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-104802.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $m=u-u_{xx}$, I would like to ask if the following formula is true?\n\n$\\frac{\\delta}{\\delta u}=(1-\\partial_{xx})\\frac{\\delta}{\\delta m}$,\nwhere $\\frac{\\delta}{\\delta u}$ and $\\frac{\\delta}{\\delta m}$ are the variational derivatives;\n\nIf not, is there some other relation between $\\frac{\\delta}{\\delta u}$ and $\\frac{\\delta}{\\delta m}$?\n\nThanks.",
+  "lean": "theorem main :\n    (∀ (a b : ℝ), a ≤ b → ∀ (g v : ℝ → ℝ),\n      ContDiff ℝ 2 g → ContDiff ℝ 2 v →\n      v a = 0 → v b = 0 → deriv v a = 0 → deriv v b = 0 →\n      (∫ x in a..b, g x * (v x - deriv (deriv v) x)) =\n        ∫ x in a..b, (g x - deriv (deriv g) x) * v x) ∧\n    (∀ (a b : ℝ), a ≤ b → ∀ (F : (ℝ → ℝ) → ℝ) (u g v : ℝ → ℝ),\n      ContDiff ℝ 2 u → ContDiff ℝ 2 g → ContDiff ℝ 2 v →\n      v a = 0 → v b = 0 → deriv v a = 0 → deriv v b = 0 →\n      (∀ w : ℝ → ℝ, Continuous w →\n        HasDerivAt (fun t : ℝ => F (fun x => (u x - deriv (deriv u) x) + t * w x))\n          (∫ x in a..b, g x * w x) 0) →\n      HasDerivAt (fun t : ℝ => F (fun x => (u x + t * v x) -\n        deriv (deriv (fun y => u y + t * v y)) x))\n        (∫ x in a..b, (g x - deriv (deriv g) x) * v x) 0) ∧\n    (∀ (g v : ℝ → ℝ),\n      ContDiff ℝ 2 g → ContDiff ℝ 2 v → HasCompactSupport v →\n      (∫ x : ℝ, g x * (v x - deriv (deriv v) x)) =\n        ∫ x : ℝ, (g x - deriv (deriv g) x) * v x) ∧\n    (∀ (F : (ℝ → ℝ) → ℝ) (u g v : ℝ → ℝ),\n      ContDiff ℝ 2 u → ContDiff ℝ 2 g → ContDiff ℝ 2 v → HasCompactSupport v →\n      (∀ w : ℝ → ℝ, Continuous w → HasCompactSupport w →\n        HasDerivAt (fun t : ℝ => F (fun x => (u x - deriv (deriv u) x) + t * w x))\n          (∫ x : ℝ, g x * w x) 0) →\n      HasDerivAt (fun t : ℝ => F (fun x => (u x + t * v x) -\n        deriv (deriv (fun y => u y + t * v y)) x))\n        (∫ x : ℝ, (g x - deriv (deriv g) x) * v x) 0)",
+  "solution": {
+    "problem_id": "mo-104802",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-104802.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:22:28.326172+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:34:59Z"
+}

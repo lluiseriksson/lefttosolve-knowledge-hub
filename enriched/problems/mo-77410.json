@@ -1,0 +1,36 @@
+{
+  "id": "mo-77410",
+  "title": "Image of the Hilbert space under a continuous bijection",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/77410",
+  "module": "OMAStatements.S_mo_77410",
+  "file": "statements/mo-77410.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-77410.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a continuous bijection $X\\to Y$ such that $X$ is homeomorphic to a separable infinite dimensional Hilbert space. I wonder what can be said about topological properties of $Y$.\n\nTo exclude silly pathologies (e.g. $Y$ is $X$ with trivial topology), let's suppose that $Y$ is separable and metrizable.\n\nMotivation. Suppose you study a space that appears naturally, and you manage to bijectively parametrize with a continuous parameter that takes values is a nice parameter space (such as $l^2$). If you discover that the parametrization isn't a homeomorphism, you may wonder if you have proved anything at all.\n\n Remarks (to the original question):\n\n• $Y$ is path-connected; in fact, no countable (or finite) subset can separate $Y$.\n(Here is why: the preimage of a countable subset of $Y$ is a countable subset of $X$.\nThen it is known that the complement in $l^2$ of a countable subset is homeomorphic to $l^2$, and hence the image of the complement in $Y$ is path-connected.)\n\n• $Y$ can be homeomorphic to $X$ even when the bijection is not a homeomorphism.\nIn fact, there is a result of Savkin [A criterion for Banach manifolds with a separable model to be finite-dimensional,Ukrainian …",
+  "lean": "theorem main :\n    ∀ (H X Y : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n      [TopologicalSpace.SeparableSpace H] [TopologicalSpace X] [MetricSpace Y]\n      [TopologicalSpace.SeparableSpace Y],\n      ¬ FiniteDimensional ℝ H →\n      (X ≃ₜ H) →\n      ∀ f : X → Y, Continuous f → Function.Bijective f →\n        IsPathConnected (Set.univ : Set Y) ∧\n          ∀ C : Set Y, C.Countable → IsPathConnected Cᶜ ∧ IsConnected Cᶜ",
+  "solution": {
+    "problem_id": "mo-77410",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-77410.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:21:29.596236+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:35:00Z"
+}

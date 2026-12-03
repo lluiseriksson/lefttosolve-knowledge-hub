@@ -1,0 +1,37 @@
+{
+  "id": "mo-95849",
+  "title": "Number of connected components in a graph from G(n,m)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/95849",
+  "module": "OMAStatements.S_mo_95849",
+  "file": "statements/mo-95849.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-95849.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello,\n\n$G(n,m)$ is the family of all graphs with $n$ vertices and $m$ edges (I consider $m < n$).\nEach graph in $G(n,m)$ is selected with uniform probability.\nWhat is the probability that the graph selected has exactly $c$ connected components?\n\nAn equivalent question is: what is the probability that exactly $k$ edges should be removed from the selected graph in order to make it a forest (graph without cycles)?\n\nThere is a solution for the case of $k = 0$ here.\n\nThank you.",
+  "lean": "theorem main :\n    (∀ n m c : ℕ, m < n → componentCountProb n m c = exactComponentFormula n m c) ∧\n    (∀ (n m c k : ℕ) (G : SimpleGraph (Fin n)),\n      G ∈ gnm n m → m + c = n + k →\n      (Fintype.card G.ConnectedComponent = c ↔ IsMinCycleDeletion G k))",
+  "solution": {
+    "problem_id": "mo-95849",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-95849.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:21:55.067613+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:34:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-153545",
+  "title": "The pdf of of the determinant of an interesting random matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/153545",
+  "module": "OMAStatements.S_mo_153545",
+  "file": "statements/mo-153545.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-153545.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a matrix of order $n$ whose elements are independently and uniformly chosen from the interval $[a,b]$ wher both $a$ and $b$ are positive .Let $X$ be the r.v. corresponding to the determinant of this matrix.I am interested in knowing the following about $X$\n\n(1).the mi. and the max. of $X$\n\n(2) the pdf of $X$",
+  "lean": "theorem main :\n    ∀ a b : ℝ, 0 < a → a < b →\n      (∀ n : ℕ, 1 ≤ n →\n        IsProbabilityMeasure (matrixLaw n a b) ∧\n        IsProbabilityMeasure (detLaw n a b) ∧\n        matrixLaw n a b (entryCube n a b) = 1 ∧\n        (∃ Mmin ∈ vertexCube n a b, ∃ Mmax ∈ vertexCube n a b,\n          ∀ M ∈ entryCube n a b,\n            Matrix.det (Matrix.of Mmin) ≤ Matrix.det (Matrix.of M) ∧\n            Matrix.det (Matrix.of M) ≤ Matrix.det (Matrix.of Mmax)) ∧\n        (∫ M : Fin n → Fin n → ℝ, (Matrix.det (Matrix.of M)) ^ 2 ∂(matrixLaw n a b) =\n          (Nat.factorial n : ℝ) * ((b - a) ^ 2 / 12) ^ (n - 1) *\n            ((b - a) ^ 2 / 12 + (n : ℝ) * ((a + b) / 2) ^ 2))) ∧\n      (∀ n : ℕ, 2 ≤ n →\n        detLaw n a b = (detLaw n a b).map Neg.neg ∧\n        (∫ M : Fin n → Fin n → ℝ, Matrix.det (Matrix.of M) ∂(matrixLaw n a b) = 0) ∧\n        (∀ Mmax ∈ entryCube n a b,\n          (∀ M ∈ entryCube n a b, Matrix.det (Matrix.of M) ≤ Matrix.det (Matrix.of Mmax)) →\n          ∃ Mmin ∈ vertexCube n a b,\n            Matrix.det (Matrix.of Mmin) = -Matrix.det (Matrix.of Mmax) ∧\n            ∀ M ∈ entryCube n a b, Matrix.det (Matrix.of Mmin) ≤ Matrix.det (Matrix.of M))) ∧\n      ((∀ M ∈ entryCube 2 a b,\n          -(b ^ 2 - a ^ 2) ≤ Matrix.det (Matrix.of M) ∧\n          Matrix.det (Matrix.of M) ≤ b ^ 2 - a ^ 2) ∧\n        (∃ Mmin ∈ vertexCube 2 a b, Matrix.det (Matrix.of Mmin) = -(b ^ 2 - a ^ 2)) ∧\n        (∃ Mmax ∈ vertexCube 2 a b, Matrix.det (Matrix.of Mmax) = b ^ 2 - a ^ 2) ∧\n        (∀ t : ℝ, 0 ≤ det2Pdf a b t) ∧\n        (∀ t : ℝ, det2Pdf a b (-t) = det2Pdf a b t) ∧\n        (∀ t : ℝ, b ^ 2 - a ^ 2 ≤ |t| → det2Pdf a b t = 0) ∧\n        detLaw 2 a b = volume.withDensity (fun t => ENNReal.ofReal (det2Pdf a b t)))",
+  "solution": {
+    "problem_id": "mo-153545",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-153545.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:22:47.942591+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:34:50Z"
+}

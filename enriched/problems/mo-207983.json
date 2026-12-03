@@ -1,0 +1,37 @@
+{
+  "id": "mo-207983",
+  "title": "Is there some quantitative version of interlacing of eigenvalues of a matrix under rank-1 update?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/207983",
+  "module": "OMAStatements.S_mo_207983",
+  "file": "statements/mo-207983.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207983.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a real symmetric matrix $A$ and a vector $v$ of the same dimension we know that the eigenvalues of $A + vv^T$ are left interlaced by the eigenvalues of $A$. \n\n• But do we have any quantitative estimates of the amount of interlacing produced? \n\nLike as a function of $A$ and $v$ if we can say how much will the $k^{th}$ eigenvalue of $A+vv^T$ be ahead of the $k^{th}$ eigenvalue of $A$? (at least under some restrictions about the nature of $A$ and $v$?)",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsHermitian) (v : Fin n → ℝ),\n      let B := A + Matrix.vecMulVec v v\n      let lam := hA.eigenvalues\n      let c := fun i => dotProduct (hA.eigenvectorBasis i).ofLp v\n      (∃ hB : B.IsHermitian,\n        ∑ i, hB.eigenvalues i - ∑ i, lam i = dotProduct v v) ∧\n      (B.charpoly = (∏ i, (Polynomial.X - Polynomial.C (lam i))) -\n          ∑ i, Polynomial.C (c i ^ 2) *\n            ∏ j ∈ Finset.univ.erase i, (Polynomial.X - Polynomial.C (lam j))) ∧\n      (∀ t : ℝ, (∀ i, t ≠ lam i) →\n        (t • (1 : Matrix (Fin n) (Fin n) ℝ) - B).det =\n          (∏ i, (t - lam i)) * (1 - ∑ i, c i ^ 2 / (t - lam i))) ∧\n      (∀ hB : B.IsHermitian, ∀ i : Fin n,\n        ∏ j, (hB.eigenvalues j - lam i) =\n          c i ^ 2 * ∏ j ∈ Finset.univ.erase i, (lam j - lam i)) ∧\n      (∀ (lam' μ' : Fin n → ℝ) (u : OrthonormalBasis (Fin n) ℝ (EuclideanSpace ℝ (Fin n))),\n        StrictMono lam' →\n        (∀ i, A.mulVec (u i).ofLp = lam' i • (u i).ofLp) →\n        (∀ i, dotProduct (u i).ofLp v ≠ 0) →\n        Monotone μ' →\n        B.charpoly = ∏ i, (Polynomial.X - Polynomial.C (μ' i)) →\n        let c' := fun i => dotProduct (u i).ofLp v\n        (∀ k : Fin n, lam' k < μ' k) ∧\n        (∀ (k : Fin n) (hk : k.1 + 1 < n), μ' k < lam' ⟨k.1 + 1, hk⟩) ∧\n        (∀ k : Fin n, ∑ j, c' j ^ 2 / (μ' k - lam' j) = 1) ∧\n        (∀ (k : Fin n) (hk : k.1 + 1 < n),\n          min ((lam' ⟨k.1 + 1, hk⟩ - lam' k) / 2)\n            (c' k ^ 2 / (1 + 2 * (∑ j ∈ Finset.Ioi k, c' j ^ 2) /\n              (lam' ⟨k.1 + 1, hk⟩ - lam' k))) ≤ μ' k - lam' k) ∧\n        (∀ k : Fin n, k.1 + 1 = n → c' k ^ 2 ≤ μ' k - lam' k))",
+  "solution": {
+    "problem_id": "mo-207983",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-207983.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:25:04.914713+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:34:48Z"
+}

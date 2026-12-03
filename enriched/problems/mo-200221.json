@@ -1,0 +1,36 @@
+{
+  "id": "mo-200221",
+  "title": "When does $\\overline{U(0,1)}=B(0,1)$ hold?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/200221",
+  "module": "OMAStatements.S_mo_200221",
+  "file": "statements/mo-200221.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200221.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given $R$ an absolute valued ring (with unit), sometimes $\\overline{U(0,1)}=B(0,1)$ (for example, $\\mathbb{Q},\\mathbb{R},\\mathbb{C},\\mathbb{H}$) and sometimes $\\overline{U(0,1)}\\neq B(0,1)$ (for example, $\\mathbb{Q}_p, \\mathbb{Z}$).\n\nWhich properties must we impose to $R$ to ensure the identity holds or not?\n\nSmells like the archimedean property has something to say here (p-adic example). But also $B(0,1)$ must be \"full\" in some sense (compare $\\mathbb{Z}$ with $\\mathbb{Z}[1/2]$, the latter satisfying the identity). Not sure if inverses really matter.\n\nAlso, all my counterexamples satisfy that the open ball is clopen. I wonder if there's a counterexample with a nonclosed open ball or if it is a necessary condition.\n\nEdit: I forgot to say that $U(0,1)=\\{x\\in R\\,:\\,|x|<1\\}$ and $B(0,1)=\\{x\\in R\\,:\\,|x|\\leq 1\\}$.",
+  "lean": "theorem main :\n    (∀ (R : Type) [NormedRing R] [NormOneClass R],\n      closure {x : R | ‖x‖ < 1} = {x : R | ‖x‖ ≤ 1} ↔ (1 : R) ∈ closure {x : R | ‖x‖ < 1}) ∧\n    (∀ (R : Type) [NormedRing R] [NormOneClass R] [IsUltrametricDist R],\n      IsClopen {x : R | ‖x‖ < 1} ∧ closure {x : R | ‖x‖ < 1} ≠ {x : R | ‖x‖ ≤ 1}) ∧\n    (∀ (R : Type) [NormedCommRing R] [NormMulClass R] [NormOneClass R],\n      ¬ IsClosed {x : R | ‖x‖ < 1} →\n        closure {x : R | ‖x‖ < 1} = {x : R | ‖x‖ ≤ 1})",
+  "solution": {
+    "problem_id": "mo-200221",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-200221.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:25:01.300697+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:35:03Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-138022",
+  "title": "Does a metric refine the weak-* topology on a dual space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/138022",
+  "module": "OMAStatements.S_mo_138022",
+  "file": "statements/mo-138022.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-138022.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a topological affine space over $\\mathbb C$, with no additional assumptions. Let $X^*$ denote its dual space of continuous affine functionals $X \\to \\mathbb C$, equipped with the weak-$*$ topology.\n\nLet $\\mathbb P$ be a finite-variance Radon measure on $X$, meaning that each functional is square-integrable with respect to $\\mathbb P$. Where $\\mathbb E$ denotes the expectation operator for $\\mathbb P$, define the variance by $\\operatorname{var}_{\\mathbb P}(\\psi) := \\mathbb E(|\\psi|^2) - |\\mathbb E(\\psi)|^2$. Let $d_{\\mathbb P}(\\psi, \\varphi) := \\sqrt{\\operatorname{var}_{\\mathbb P}(\\psi - \\varphi)}$ be the induced pseudo-metric on the dual space.\n\nIs the $d_{\\mathbb P}$-topology a refinement of the weak-$*$ topology on $X^*$? In particular, is every closed ball (with respect to $d_{\\mathbb P}$) a closed set in the weak-$*$ topology?",
+  "lean": "theorem main :\n    ∀ (V X : Type)\n      [AddCommGroup V] [Module ℂ V] [TopologicalSpace V] [IsTopologicalAddGroup V]\n      [ContinuousSMul ℂ V] [TopologicalSpace X] [AddTorsor V X] [IsTopologicalAddTorsor X]\n      [MeasurableSpace X] [BorelSpace X]\n      (P : Measure X) [IsProbabilityMeasure P] [P.InnerRegular],\n      (∀ ψ : X →ᴬ[ℂ] ℂ, Integrable (fun x => ‖ψ x‖ ^ 2) P) →\n      ∀ U : Set (X →ᴬ[ℂ] ℂ),\n        IsWeakStarOpen U →\n        ∀ ψ ∈ U, ∃ ε > 0, ∀ φ : X →ᴬ[ℂ] ℂ, dP P ψ φ < ε → φ ∈ U",
+  "solution": {
+    "problem_id": "mo-138022",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-138022.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:22:42.752451+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:34:57Z"
+}

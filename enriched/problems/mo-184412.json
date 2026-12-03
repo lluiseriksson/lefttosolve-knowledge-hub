@@ -1,0 +1,36 @@
+{
+  "id": "mo-184412",
+  "title": "The eigenvectors and eigenvalues of matrix geometric mean",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/184412",
+  "module": "OMAStatements.S_mo_184412",
+  "file": "statements/mo-184412.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-184412.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow up question on from How to solve a non-homogeneous quadratic matrix equation?.\n\nGiven the matrix $G = A(A^{-1}M)^{1/2}=A^{1/2}(A^{-1/2}MA^{-1/2})^{1/2}A^{1/2}$, where $A=-H^{-1}$, with $H$ symmetric negative definite and $M$ symmetric positive definite. \n\nIs it possible to establish a clear relationship between the eigenvectors and eigenvalues of $G$, and those of $H$ and $M$?\n\nAlso, I have read that $G$ is on the midpoint of the geodesic linking $A$ and $M$, in the space of symmetric positive definite matrices, with distance between two matrices $A$ and $M$ defined as\n$$ d(A,M) = \\| \\log(A^{-1/2}MA^{-1/2}) \\|_{\\mathrm{HS}},$$\nwhere $ \\| X \\|_{\\mathrm{HS}} = \\mathrm{Trace} (X^TX)^{1/2}$\n. Do you know if it would be possible to have a 3D graphic representation of this relationship for $2\\times 2$ matrices, and if so, how one would go about it? \n\nOnce again, many thanks.",
+  "lean": "theorem main :\n    (∀ (n : Type) [Fintype n] [DecidableEq n] (H M : Matrix n n ℝ),\n      (-H).PosDef → M.PosDef →\n      let A : Matrix n n ℝ := (-H)⁻¹\n      let G : Matrix n n ℝ := geomMean A M\n      G.PosDef ∧ G * A⁻¹ * G = M ∧\n      (∀ X : Matrix n n ℝ, X.PosDef → X * A⁻¹ * X = M → X = G) ∧\n      (∀ (v : n → ℝ) (lam : ℝ), v ≠ 0 → G *ᵥ v = lam • A *ᵥ v → 0 < lam) ∧\n      (∀ (v : n → ℝ) (lam : ℝ), 0 ≤ lam →\n        ((-H * G) *ᵥ v = lam • v ↔ (-H * M) *ᵥ v = (lam ^ 2) • v)) ∧\n      (H * M = M * H →\n        G * G = A * M ∧\n        ∀ (v : n → ℝ) (α μ : ℝ), A *ᵥ v = α • v → M *ᵥ v = μ • v →\n          G *ᵥ v = Real.sqrt (α * μ) • v)) ∧\n    (∀ (H M : Matrix (Fin 2) (Fin 2) ℝ),\n      (-H).PosDef → M.PosDef →\n      let A : Matrix (Fin 2) (Fin 2) ℝ := (-H)⁻¹\n      A.det = 1 → M.det = 1 →\n      geomMean A M = (Real.sqrt (A + M).det)⁻¹ • (A + M)) ∧\n    (∃ (H M : Matrix (Fin 2) (Fin 2) ℝ),\n      (-H).PosDef ∧ M.PosDef ∧\n      ∀ (v : Fin 2 → ℝ) (lam μ : ℝ), v ≠ 0 →\n        geomMean (-H)⁻¹ M *ᵥ v = lam • v → H *ᵥ v ≠ μ • v)",
+  "solution": {
+    "problem_id": "mo-184412",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-184412.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:24:51.892967+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:34:49Z"
+}

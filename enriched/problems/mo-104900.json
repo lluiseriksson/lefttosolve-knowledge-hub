@@ -1,0 +1,36 @@
+{
+  "id": "mo-104900",
+  "title": "Large deviations for sums of exponentially distributed random variables.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/104900",
+  "module": "OMAStatements.S_mo_104900",
+  "file": "statements/mo-104900.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-104900.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Take a large integer $R$, and let $(X_j)_{j\\geq R}$ be a sequence of exponentially distributed random variables with parameters $\\pi_j := j^{1+\\alpha}$ ($\\alpha>0$), so that $\\sum_{j\\geq R} \\frac{1}{\\pi_j} < +\\infty$. Set $X_R := \\sum_{j\\geq R} X_j$. Assume that $t>0$ is small enough that $\\mathbb{E}X_R \\ll t$.\n\nI am interested in good upper bounds for $\\mathbb{P}(X_R>t)$. By using $\\mathbb{P}(X_R>t) = \\mathbb{P}(e^{\\lambda X_r}> e^{\\lambda t})$, applying Markov's inequality, and optimizing over $\\lambda$, I think that I can get bounds like\n\n\\begin{equation*}\\mathbb{P}(X_R>t)\\leq C\\exp(-ctR^{1+\\varepsilon})\n\\end{equation*}\n\nfor $0<\\varepsilon<\\alpha$, but I am not sure if these are close to being optimal.",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (α : ℝ), 0 < α → ∀ (R : ℕ), 1 ≤ R →\n      ∀ (X : ℕ → Ω → ℝ), (∀ j, Measurable (X j)) → iIndepFun X μ →\n      (∀ j : ℕ, R ≤ j → HasLaw (X j) (expMeasure ((j : ℝ) ^ (1 + α))) μ) →\n    let S : Ω → ℝ := fun ω => ∑' k : ℕ, X (R + k) ω\n    Integrable S μ ∧\n    (∫ ω, S ω ∂μ = ∑' k : ℕ, (1 : ℝ) / ((R + k : ℕ) : ℝ) ^ (1 + α)) ∧\n    (0 < ∫ ω, S ω ∂μ) ∧\n    (∀ t : ℝ, ∫ ω, S ω ∂μ < t →\n      μ.real {ω | t < S ω} ≤\n        Real.exp (-((R : ℝ) ^ (1 + α)) * (Real.sqrt t - Real.sqrt (∫ ω, S ω ∂μ)) ^ 2)) ∧\n    (∀ δ ∈ Set.Ioo (0 : ℝ) 1, ∀ t : ℝ, 4 * (∫ ω, S ω ∂μ) ≤ δ ^ 2 * t →\n      μ.real {ω | t < S ω} ≤ Real.exp (-(1 - δ) * ((R : ℝ) ^ (1 + α)) * t)) ∧\n    (∀ t : ℝ, 0 ≤ t → Real.exp (-((R : ℝ) ^ (1 + α)) * t) ≤ μ.real {ω | t < S ω}) ∧\n    Filter.Tendsto (fun t : ℝ => (1 / t) * Real.log (μ.real {ω | t < S ω}))\n      Filter.atTop (nhds (-((R : ℝ) ^ (1 + α))))",
+  "solution": {
+    "problem_id": "mo-104900",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-104900.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:22:37.691224+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:34:58Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-476575",
+  "title": "Stem extensions and quotients of Schur covers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/476575",
+  "module": "OMAStatements.S_mo_476575",
+  "file": "statements/mo-476575.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476575.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $G$ is a finite group, and that $\\Gamma$ is a central extension of $G$ by $A$, that is\n$$ 1 \\rightarrow A \\rightarrow \\Gamma \\rightarrow G \\rightarrow 1$$\nwith the image of $A$ contained in $Z(\\Gamma)$. If $A$ is also contained in $[\\Gamma, \\Gamma]$ then this is a stem extension. For a stem extension, it is known that $A$ is isomorphic to a subgroup of the Schur multiplier of $G$, but I have not been able to find a result in the literature relating $\\Gamma$ to a Schur cover of $G$ unless $A$ is the full Schur multiplier. Here are some increasingly optimistic questions.\n\n• If $G$ is perfect and $\\Gamma$ is a stem extension, is it true that $\\Gamma$ is isomorphic to a quotient of the Schur cover of $G$?\n\n• If $\\Gamma$ is a stem extension, can we assume that $\\Gamma$ is isomorphic to a quotient of a Schur cover of $G$? (There might be multiple non-isomorphic Schur covers.)\n\n• If $\\Gamma$ is a central extension, can we relate it the Schur cover of $G$ in any meaningful way?\n\nThe last question is what I'm really interested in. The type of answer I'd like (if such a thing is true) is a proof or reference showing that $\\Gamma$ contains a subgroup which is non-split over $B = …",
+  "lean": "theorem main :\n    ∀ {G Γ : Type u} [Group G] [Finite G] [Group Γ] (π : Γ →* G),\n      (IsStemExtension π →\n        Finite Γ ∧\n          ∃ (C : Type u) (_ : Group C) (p : C →* G) (φ : C →* Γ),\n            IsSchurCover p ∧ Function.Surjective φ ∧ π.comp φ = p) ∧\n      (∀ (C : Type u) [Group C] (p : C →* G), IsSchurCover p →\n        ∀ (N : Subgroup C), N ≤ p.ker →\n          N.Normal ∧\n            ∀ [N.Normal] (q : C ⧸ N →* G),\n              q.comp (QuotientGroup.mk' N) = p → IsStemExtension q)",
+  "solution": {
+    "problem_id": "mo-476575",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-476575.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:19:09.731719+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:35:02Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-65529",
+  "title": "Two definitions of Čech cohomology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/65529",
+  "module": "OMAStatements.S_mo_65529",
+  "file": "statements/mo-65529.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-65529.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello,\n\nI have found different definitions of Čech complex for sheaf $F$ od abelian groups on topological space $X$ with respect to the cover $\\mathcal U$. One in Gelfand-Manin says to take product of $F(U_{i_0} \\cap \\ldots \\cap U_{i_n})$ for all $n$-tuples of indices $(i_0, \\ldots ,i_n)$, and one in Hartshorne says that one considers only stricly increasing indices $i_0 < \\ldots < i_n$.\n\nHow can I see that cohomologies of these \"two different\" Čech complexes coincide?",
+  "lean": "theorem main :\n    ∀ (X I : Type) [TopologicalSpace X] [LinearOrder I]\n      (U : I → Opens (TopCat.of X)) (F : (TopCat.of X).Presheaf AddCommGrpCat.{0})\n      (n : ℕ),\n      Function.Bijective (cechRestrictCohom X I U F n)",
+  "solution": {
+    "problem_id": "mo-65529",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-65529.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:21:04.324141+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:35:01Z"
+}

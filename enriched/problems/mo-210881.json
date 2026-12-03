@@ -1,0 +1,36 @@
+{
+  "id": "mo-210881",
+  "title": "Distribution of infinity-norm over the unit sphere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/210881",
+  "module": "OMAStatements.S_mo_210881",
+  "file": "statements/mo-210881.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-210881.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I need to compute probabilities of the form\n$P( \\Vert X \\Vert_\\infty < r ),$\nwhere $X$ is a random variable of dimension $n$, drawn with a uniform distribution on the unit sphere $\\mathcal{S}_{n-1}$. Clearly, the distribution of $Z = \\Vert X \\Vert_\\infty$ is supported by the interval $[\\frac{1}{\\sqrt{n}},1]$.\n\nAny hint to get a simple formula (ideally a closed-form expression or a one-dimensional integral) will be greatly appreciated !\n\nNote:\nUsing the fact that $X \\sim \\frac{Y}{\\Vert Y\\Vert_2}$ for $Y \\sim \\mathcal{N}(0,1)$, at first I thought I could first compute the probabilities\n$P_i:=P( |X_i| < r \\Vert X \\Vert_2)$, which can be expressed as a quantile of the F-distribution, but then I realized that those events are not independent, so \n$P( \\Vert X \\Vert_\\infty < r ) \\neq \\prod_{i=1}^n P_i$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (hn : 0 < n),\n      (∀ (y : Fin n → ℝ), y ≠ 0 →\n        1 / Real.sqrt n ≤ infNorm (sphereProj y) ∧ infNorm (sphereProj y) ≤ 1) ∧\n      (∀ (r : ℝ), r ≤ 1 / Real.sqrt n →\n        (stdNormalPi n).real {y | infNorm (sphereProj y) < r} = 0) ∧\n      (∀ (r : ℝ), 1 ≤ r →\n        (stdNormalPi n).real {y | infNorm (sphereProj y) ≤ r} = 1) ∧\n      (∀ (r : ℝ), 0 < r → ∀ (i : Fin n),\n        (stdNormalPi n).real {y | |sphereProj y i| < r} =\n          (stdNormalPi n).real {y | y i ^ 2 < r ^ 2 * ∑ j, y j ^ 2} ∧\n        (stdNormalPi n).real {y | |sphereProj y i| < r} =\n          (stdNormalPi n).real {y | |sphereProj y ⟨0, hn⟩| < r}) ∧\n      (2 ≤ n → ∀ (r : ℝ), 0 < r → r ≤ 1 / Real.sqrt n →\n        (stdNormalPi n).real {y | infNorm (sphereProj y) < r} <\n          ∏ i : Fin n, (stdNormalPi n).real {y | |sphereProj y i| < r}) ∧\n      (∀ (r : ℝ), 1 / Real.sqrt 2 ≤ r →\n        (stdNormalPi n).real {y | r < infNorm (sphereProj y)} =\n          (n : ℝ) * (stdNormalPi n).real {y | r < |sphereProj y ⟨0, hn⟩|} ∧\n        (stdNormalPi n).real {y | infNorm (sphereProj y) ≤ r} =\n          1 - (n : ℝ) * (stdNormalPi n).real {y | r < |sphereProj y ⟨0, hn⟩|}) ∧\n      (2 ≤ n → ∀ (r : ℝ), 0 < r → r < 1 →\n        (stdNormalPi n).real {y | r < |sphereProj y ⟨0, hn⟩|} =\n          (∫ θ in (0 : ℝ)..Real.arccos r, Real.sin θ ^ (n - 2)) /\n            (∫ θ in (0 : ℝ)..Real.pi / 2, Real.sin θ ^ (n - 2))) ∧\n      (2 ≤ n → ∀ (r : ℝ), 1 / Real.sqrt n < r → r < 1 →\n        (stdNormalPi n).real {y | r ≤ infNorm (sphereProj y)} ≤\n          (n : ℝ) * (r * Real.sqrt n *\n            ((1 - r ^ 2) / (1 - 1 / (n : ℝ))) ^ (((n : ℝ) - 1) / 2)))",
+  "solution": {
+    "problem_id": "mo-210881",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-210881.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-03T19:25:47.901342+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:35:03Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-427687",
+  "title": "Weyl sums in the arithmetic progressions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/427687",
+  "module": "OMAStatements.S_mo_427687",
+  "file": "statements/mo-427687.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427687.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For any $\\alpha \\in \\mathbb{R}$ which has the Diophantine\nApproximation that $$\\alpha=\\frac{l}{q}+\\frac{\\theta}{q^2},\\quad (l,q)=1, \\quad|\\theta|\\le 1.$$ It is known that\n$$\\sum_{m\\le M} \\min \\left(N,\\frac{1}{\\|m\\alpha\\|} \\right)\\ll \\left(1+\\frac{M}{q} \\right) \\left(N+q\\log N \\right)$$\nfor any $M,N\\ge 2$. I have a question which may be naive for the expects here; the puzzle is, for any $P\\in \\mathbb{N}^+$ such that $P\\le M$, does one have the analogous estimates for the sum\n$$\\sum_{\\substack{m\\le M\\\\m \\equiv 0 \\bmod P}} \\min \\left(N,\\frac{1}{\\|m\\alpha\\|} \\right) ，\\tag{1}$$ and, more generally, the sum\n$$\\sum_{\\substack{m\\le M\\\\m \\equiv a \\bmod P}} \\min \\left(N,\\frac{1}{\\|m\\alpha\\|} \\right)\\tag{2}$$ for any fixed $a\\in \\mathbb{N}$?\nI searched certain papers, but cannot find any references exactly discussing about this. So any ideas or references are welcome.\n\nThanks in advance.",
+  "lean": "theorem main :\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (α : ℝ) (l : ℤ) (q : ℕ), 0 < q → Nat.Coprime l.natAbs q →\n        |α - (l : ℝ) / (q : ℝ)| ≤ 1 / ((q : ℝ) ^ 2) →\n      ∀ (M N P a : ℕ), 2 ≤ M → 2 ≤ N → 1 ≤ P → P ≤ M →\n        (∑ m ∈ (Finset.Icc 1 M).filter (fun m => m ≡ a [MOD P]),\n          weylTerm N ((m : ℝ) * α)) ≤\n          C * (1 + (M : ℝ) / (q : ℝ)) * ((N : ℝ) + (q : ℝ) * Real.log (N : ℝ))",
+  "solution": {
+    "problem_id": "mo-427687",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-427687.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:17:21.283481+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:34:53Z"
+}

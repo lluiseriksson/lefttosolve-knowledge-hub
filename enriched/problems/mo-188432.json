@@ -1,0 +1,36 @@
+{
+  "id": "mo-188432",
+  "title": "perturbation of Invariant subspaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/188432",
+  "module": "OMAStatements.S_mo_188432",
+  "file": "statements/mo-188432.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-188432.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A,B$ be matrices in $GL(n,\\mathbb{R})$ sufficiently close in the usual metric on matrices. Suppose $A$, resp., $B$ stabilizes a $k$-dimensional subspace $U$, resp., $V$ of $\\mathbb{R}^n$, where $0 < k < $ dim $V$. Is there any topological relationship between $U$ and $V$? Is there any metric on the set of $k$-dimensional spaces, and if Yes can it be said that $U$ and $V$ are close in that metric?",
+  "lean": "theorem main :\n    ∀ (n k : ℕ), 0 < k → k < n →\n      ∃ (inst : MetricSpace (SubspaceK n k)),\n        ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧\n          ∀ (A B : Matrix.GeneralLinearGroup (Fin n) ℝ) (U V : SubspaceK n k),\n            dist (A : Matrix (Fin n) (Fin n) ℝ) (B : Matrix (Fin n) (Fin n) ℝ) < δ →\n            IsInvariant (A : Matrix (Fin n) (Fin n) ℝ) U.1 →\n            IsInvariant (B : Matrix (Fin n) (Fin n) ℝ) V.1 →\n            @dist (SubspaceK n k) inst.toDist U V < ε",
+  "solution": {
+    "problem_id": "mo-188432",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-188432.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:24:56.73652+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:34:55Z"
+}

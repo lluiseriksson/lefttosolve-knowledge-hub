@@ -1,0 +1,36 @@
+{
+  "id": "mo-229230",
+  "title": "Generalization of the Bollobas theorem in extremal set theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/229230",
+  "module": "OMAStatements.S_mo_229230",
+  "file": "statements/mo-229230.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-229230.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Bollobas'1965 theorem is the following:\n\nIf $A_1,...,A_n$ and $B_1,...,B_n$ are two sequences of subsets of $X=\\{1,...,r\\}$ such that $A_i\\cap B_j = \\emptyset$ if and only if $i=j$, then\n$$\\sum_{i=1}^n\\binom{|A_i|+|B_i|}{|A_i|}^{-1}\\leq 1.$$\n\nI am interested in a generalization of this theorem where for each set $A_i$, there are more than one set $B_j$ for which we have $A_i\\cap B_j = \\emptyset$.\n\nMore formally, the assumptions of my problem can be expressed as:\n\nLet $A_1,...,A_n$ and $B_1,...,B_n$ be two sequences of subsets of $X=\\{1,...,r\\}$. For each $i=1,...,n$, we have a subset $J_i=\\{i,i+1,...,i+t\\}$(mod n) with $|J_i|=t+1$. $A_i\\cap B_j = \\emptyset$ if and only if $j\\in J_i$.\n\nIf $t=0$, we obtain the basic version of the Bollobas theorem.\n\n How can I adapt the result of the Bollobas theorem taking into account these new assumptions for $t\\geq 1$?",
+  "lean": "theorem main :\n    ∀ (r n t : ℕ), t + 1 ≤ n →\n      ∀ (A B : Fin n → Finset (Fin r)),\n        (∀ i j : Fin n, Disjoint (A i) (B j) ↔\n          ∃ k : ℕ, k ≤ t ∧ j.1 = (i.1 + k) % n) →\n        ∑ i : Fin n, ((Nat.choose ((A i).card + (B i).card) (A i).card : ℝ)⁻¹) ≤\n          (t + 1 : ℝ)",
+  "solution": {
+    "problem_id": "mo-229230",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-229230.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T19:26:55.638285+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:34:46Z"
+}

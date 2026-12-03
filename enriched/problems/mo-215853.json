@@ -1,0 +1,36 @@
+{
+  "id": "mo-215853",
+  "title": "Improper integral $\\int_0^1 \\frac{\\exp(ctx)}{\\sqrt{(\\exp(bt)-1)(1-\\exp(atx))-(1-\\exp(at))(\\exp(btx)-1)}} dx$ with $-a$ and $b$ positive",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/215853",
+  "module": "OMAStatements.S_mo_215853",
+  "file": "statements/mo-215853.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-215853.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is the following function real analytic in $t>0$:\n\n$$F(t)=\\int_0^1\\frac{\\exp(ctx)}{\\sqrt{(\\exp(bt)-1)(1-\\exp(atx))-(1-\\exp(at))(\\exp(btx)-1)}} dx,$$\n\nwhere $-a$ and $b$ are positive, and $c\\not=a$?\n\nI have consulted a large table of integrals looking for a closed form (for $t=1$), but without success.\n\nMotivation:\n\nThis question arised during my efforts to show non-degeneracy of certain integrable systems. Real analyticity would make showing the non-degeneracy quite easy.",
+  "lean": "theorem main : ∀ a b c : ℝ, a < 0 → 0 < b → c ≠ a →\n    (∀ t : ℝ, 0 < t → IntervalIntegrable (integrand a b c t) MeasureTheory.volume 0 1) ∧\n      AnalyticOnNhd ℝ (F a b c) (Set.Ioi 0)",
+  "solution": {
+    "problem_id": "mo-215853",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-215853.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:26:19.134586+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:34:54Z"
+}

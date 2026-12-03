@@ -1,0 +1,36 @@
+{
+  "id": "mo-198338",
+  "title": "Rademacher average based Hoeffding Inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/198338",
+  "module": "OMAStatements.S_mo_198338",
+  "file": "statements/mo-198338.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-198338.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am following these lecture notes:\n\nGiven the i.i.d. $\\mathcal{Z}$-valued random variables $Z_1,\\dotsc,Z_m$ and $\\mathcal{G}$ is a set of bounded functions $g\\colon \\mathcal{Z}\\to[a,b]$.\n\nCorollary 2.3 says:\n\n With probability at least $1-\\delta$, \n $$ \\sup_{g\\in\\mathcal{G}} \\left(\n \\mathbb{E}[g(Z)]-\\frac{1}{m}\\sum_{i=1}^mg(Z_i) \\right) \\leq\n 2\\mathfrak{R}_m(\\mathcal{G})+(b-a)\\sqrt{\\frac{\\ln(1/\\delta)}{2m}} \n$$\n\nwhere $\\mathfrak{R}_m(\\mathcal{G})$ is the Rademacher average:\n\n Let $\\epsilon_1,\\dotsc,\\epsilon_m$ be i.i.d. $\\{\\pm\\}$-valued random\n variables with $\\mathbb{P}(\\epsilon_i = +1)=\\mathbb{P}(\\epsilon_i =\n -1)=1/2$. These are also independent of the sample $Z_1,\\dotsc,Z_m$. Define the empirical Rademacher average of $\\mathcal{G}$ as\n\n $$ \\hat{\\mathfrak{R}}_m(\\mathcal{G}) = \\mathbb{E}\\left[\n \\sup_{g\\in\\mathcal{G}} \\frac{1}{m} \\sum_{i=1}^m \\epsilon_i g(Z_i)\n \\Bigg\\vert Z_1^m \\right]. $$\n\n The Rademacher average of $\\mathcal{G}$ is defined as\n\n $$ \n\\mathfrak{R}_m(\\mathcal{G}) = \\mathbb{E}\\left[\n\\hat{\\mathfrak{R}}_m(\\mathcal{G}) \\right]. \n$$\n\nFrom Corollary 2.3 using $\\epsilon = 2 \\mathfrak{R}_m(\\mathcal{G})+(b-a)\\sqrt{\\frac{\\ln(1/\\delta)}{2m}}$ it …",
+  "lean": "theorem main :\n    ∀ (α Ω ι : Type) [MeasurableSpace α] [MeasurableSpace Ω] [Fintype ι] [Nonempty ι]\n      (P : Measure Ω) [IsProbabilityMeasure P] (μ : Measure α) [IsProbabilityMeasure μ]\n      (m : ℕ) (_hm : 0 < m) (Z : Fin m → Ω → α)\n      (_hZm : ∀ i, Measurable (Z i)) (_hZind : iIndepFun Z P)\n      (_hZlaw : ∀ i, Measure.map (Z i) P = μ)\n      (g : ι → α → ℝ) (a b : ℝ) (_hab : a < b)\n      (_hg : ∀ j, Measurable (g j) ∧ ∀ x, g j x ∈ Set.Icc a b),\n      (∀ ε : ℝ, 2 * rademacherAverage μ m g ≤ ε →\n        P.real {ω | ε ≤ Finset.univ.sup' Finset.univ_nonempty fun j : ι =>\n          (∫ x, g j x ∂μ) - (m : ℝ)⁻¹ * ∑ i : Fin m, g j (Z i ω)} ≤\n          Real.exp (-2 * (m : ℝ) * (ε - 2 * rademacherAverage μ m g) ^ 2 / (b - a) ^ 2)) ∧\n      (∀ δ : ℝ, 0 < δ → δ ≤ 1 →\n        1 - δ ≤ P.real {ω | (Finset.univ.sup' Finset.univ_nonempty fun j : ι =>\n          (∫ x, g j x ∂μ) - (m : ℝ)⁻¹ * ∑ i : Fin m, g j (Z i ω)) ≤\n          2 * rademacherAverage μ m g +\n            (b - a) * Real.sqrt (Real.log (1 / δ) / (2 * (m : ℝ)))})",
+  "solution": {
+    "problem_id": "mo-198338",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-198338.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:24:59.122688+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:35:04Z"
+}

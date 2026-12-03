@@ -1,0 +1,37 @@
+{
+  "id": "mo-484259",
+  "title": "Closed form of $\\frac{1}{{\\pi}^n}\\sum_{k\\in \\mathbb{Z}^n}\\prod_{j=1}^n\\frac{1}{1+(m_{j}^{T}k)^2}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/484259",
+  "module": "OMAStatements.S_mo_484259",
+  "file": "statements/mo-484259.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-484259.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given vectors $m_{j}\\in\\mathbb{Z}^{n},M=(m_{1} \\ldots m_{n}),\\det(M)\\not =0$. Is it possible to find a closed form of:\n$$S=\\frac{1}{{\\pi}^n}\\sum_{k\\in \\mathbb{Z}^n}\\prod_{j=1}^n\\frac{1}{1+(m_{j}^{T}k)^2}$$\n(I'm just asking the possibility of finding closed form, but it would be great if one can find it explicitly)\n\nI observed that if $|\\det(M)|=1$, then $S=\\coth^{n}(\\pi)$ because $M$ acts like an automorphism of $\\mathbb{Z}^n$, thus we can make \"substitution\" and seperate $S$ into product of sums. However, it is not clear how to find $S$ if $|\\det(M)|\\not=1$. For instance:\n\n$$S_2=\\frac{1}{\\pi^{2}}\\sum_{(a,b)\\in\\mathbb{Z}^2}\\frac{1}{(1+(a+2b)^2)(1+(3a+2b)^2)}=\\frac{\\cosh^{2}(\\pi)+\\cosh(\\pi)+2}{4\\cosh^{2}(\\pi)-4}$$\nI used residue theorem to calculate $S_2$, the intermidiate form looks like this:\n\n$$S_2=\\frac{2}{\\pi}\\sum_{b\\in\\mathbb{Z}}\\left(\\frac{3i\\cot\\left(\\frac{1}{3}(2\\pi b+i\\pi)\\right)}{16(2b^{2}-ib+1)}+\\frac{\\coth(\\pi-i2\\pi b)}{16(2b^2+i3b-1)}\\right)$$\nFrom here I could use residue theorem again but I can't do it by hand so I let my free WolframAlpha do it for me, the calculator had hard time calculating it as well (but I got the result after all).\n\n• Is this the only way to …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (M : Matrix (Fin n) (Fin n) ℤ), M.det ≠ 0 →\n      (1 / Real.pi ^ n) *\n        (∑' k : Fin n → ℤ,\n          ∏ j : Fin n, 1 / (1 + (∑ i : Fin n, (M j i : ℝ) * (k i : ℝ)) ^ 2)) =\n      (1 / (M.det.natAbs : ℝ) ^ n) *\n        (∑ q : Fin n → Fin M.det.natAbs,\n          ∏ j : Fin n,\n            Real.cosh\n              (Real.pi * (1 - 2 * Int.fract\n                ((∑ i : Fin n, (M.adjugate i j : ℝ) * ((q i : ℕ) : ℝ)) / (M.det : ℝ)))) /\n              Real.sinh Real.pi)",
+  "solution": {
+    "problem_id": "mo-484259",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-484259.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:20:20.036951+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:35:01Z"
+}

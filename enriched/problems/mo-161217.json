@@ -1,0 +1,36 @@
+{
+  "id": "mo-161217",
+  "title": "Is there an example where the error of Gauss-Laguerre quadrature does not vanish?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/161217",
+  "module": "OMAStatements.S_mo_161217",
+  "file": "statements/mo-161217.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-161217.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The $n$th Gauss-Laguerre quadrature aims to approximate integral $$\\int_{\\mathbb{R}_+} f(x) \\exp(-x)$$ by the sum\n$$\\sum_{i=1}^n f(x_i) w_i$$\nwhere $x_1,...,x_n$ are the roots of the $n$th Laguerre polynomial $L_n$, and the weights $w_1,...,w_n$ are chosen according to $w_i=\\frac{1}{x_i (L_n'(x_i))^2}$. \n\nThe intuition is that if $f$ is polynomial of degree at most $2n-1$ then the approximation is exact; In general, the approximation error (as in any Gauss quadrature) is known to be given by $$E_n(f) = \\frac{(n!)^2}{(2n)!} f^{(2n)}(\\xi)$$ for some $\\xi \\in (0,\\infty)$. My question is simply the following: \n\n Is there function $f$ that is smooth in $(0,\\infty)$, such that the the approximation error $E_n(f)$\n does not go to zero as $n\\to \\infty$?\n\nMy feeling is that if $f$ derivative grows very fast, or, say, $f$ has infinite derivative at the end point 0, e.g., $f(x)=x \\log x$, then maybe $\\xi$ is very close to zero and the error will not improve as $n$ grows, but I am no expert in this field. Any comment will be welcomed.",
+  "lean": "theorem main :\n    (∀ n : ℕ, 1 ≤ n →\n      (laguerrePoly n).roots.toFinset.card = n ∧\n      ∀ x ∈ (laguerrePoly n).roots.toFinset,\n        0 < x ∧ (laguerrePoly n).derivative.eval x ≠ 0) ∧\n    ∃ f : ℝ → ℝ,\n      ContDiff ℝ (⊤ : ℕ∞) f ∧\n      (∀ x : ℝ, 0 ≤ f x) ∧\n      MeasureTheory.IntegrableOn (fun x => f x * Real.exp (-x)) (Set.Ioi 0) MeasureTheory.volume ∧\n      ¬ Filter.Tendsto (fun n => gaussLaguerreError n f) Filter.atTop (nhds 0)",
+  "solution": {
+    "problem_id": "mo-161217",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-161217.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:23:06.570342+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:34:57Z"
+}

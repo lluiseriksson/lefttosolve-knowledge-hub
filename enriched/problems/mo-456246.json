@@ -1,0 +1,37 @@
+{
+  "id": "mo-456246",
+  "title": "Homotopy equivalence of chain complexes from subcomplexes and quotient complexes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/456246",
+  "module": "OMAStatements.S_mo_456246",
+  "file": "statements/mo-456246.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-456246.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C_1$ be a finite-dimensional chain complex over $\\mathbb{C}$ coefficients. Let $S_i$ be a subcomplex of $C_1$ and let $Q_1$ be the quotient complex. Suppose $S_1$ and $Q_1$ are chain homotopy equivalent to complexes $S_2$ and $Q_2$ by specific chain maps $f_1$ and $f_2$ (with inverse $g_1$ and $g_2$), respectively. Can we show that $C_1$ is chain homotopic equivalent to some complex $C_2$ with subcomplex $S_2$ and quotient complex $Q_2$, such that the chain map $f$ restricts to $f_1$ and $f_2$?\n\nMore generally, let $C_1$ be a filtered finite-dimensional chain complex over $\\mathbb{C}$. Suppose the associated graded complex $gr(C_1)$ is chain homotopic to some graded chain complex $G$ via a chain homotopy $f_{gr}$. Can we show that $C_1$ is filtered chain homotopy equivalent to some filtered complex $C_2$ by a map $f$ that restricts to $f_{gr}$?",
+  "lean": "theorem main :\n    (∀ {k : Type u} [Field k]\n      (C₁ : ChainComplexData.{u, v} k) (S₁ : Subcomplex C₁)\n      (S₂ Q₂ : ChainComplexData.{u, v} k)\n      (f₁ : ChainMap S₁.toComplex S₂) (g₁ : ChainMap S₂ S₁.toComplex)\n      (h₁ : ∀ n : ℤ, S₁.toComplex.V n →ₗ[k] S₁.toComplex.V (n + 1))\n      (k₁ : ∀ n : ℤ, S₂.V n →ₗ[k] S₂.V (n + 1))\n      (f₂ : ChainMap S₁.quot Q₂) (g₂ : ChainMap Q₂ S₁.quot)\n      (h₂ : ∀ n : ℤ, S₁.quot.V n →ₗ[k] S₁.quot.V (n + 1))\n      (k₂ : ∀ n : ℤ, Q₂.V n →ₗ[k] Q₂.V (n + 1)),\n      IsChainHomotopy (g₁.comp f₁) (ChainMap.id S₁.toComplex) h₁ →\n      IsChainHomotopy (f₁.comp g₁) (ChainMap.id S₂) k₁ →\n      IsChainHomotopy (g₂.comp f₂) (ChainMap.id S₁.quot) h₂ →\n      IsChainHomotopy (f₂.comp g₂) (ChainMap.id Q₂) k₂ →\n      ∃ (C₂ : ChainComplexData.{u, v} k) (S₂_sub : Subcomplex C₂)\n        (eS : ChainIso S₂ S₂_sub.toComplex) (eQ : ChainIso S₂_sub.quot Q₂)\n        (f : ChainMap C₁ C₂) (g : ChainMap C₂ C₁)\n        (H : ∀ n : ℤ, C₁.V n →ₗ[k] C₁.V (n + 1))\n        (K : ∀ n : ℤ, C₂.V n →ₗ[k] C₂.V (n + 1)),\n        IsChainHomotopy (g.comp f) (ChainMap.id C₁) H ∧\n        IsChainHomotopy (f.comp g) (ChainMap.id C₂) K ∧\n        (∀ (n : ℤ) (s : S₁.toComplex.V n),\n          f.f n (S₁.incl.f n s) = S₂_sub.incl.f n (eS.toMap.f n (f₁.f n s))) ∧\n        (∀ (n : ℤ) (x : C₁.V n),\n          eQ.toMap.f n (S₂_sub.proj.f n (f.f n x)) = f₂.f n (S₁.proj.f n x)) ∧\n        (∀ (n : ℤ) (s' : S₂.V n),\n          g.f n (S₂_sub.incl.f n (eS.toMap.f n s')) = S₁.incl.f n (g₁.f n s')) ∧\n        (∀ (n : ℤ) (y : C₂.V n),\n          S₁.proj.f n (g.f n y) = g₂.f n (eQ.toMap.f n (S₂_sub.proj.f n y)))) ∧\n    (∀ {k : Type u} [Field k] {m : ℕ}\n      (C₁ : ChainComplexData.{u, v} k) (fil₁ : FiniteFiltration C₁ m)\n      (G : Fin m → ChainComplexData.{u, v} k)\n      (f_gr : ∀ j : Fin m, ChainMap (fil₁.gr j) (G j))\n      (g_gr : ∀ j : Fin m, ChainMap (G j) (fil₁.gr j))\n      (h_gr : ∀ (j : Fin m) (n : ℤ), (fil₁.gr j).V n →ₗ[k] (fil₁.gr j).V (n + 1))\n      (k_gr : ∀ (j : Fin m) (n : ℤ), (G j).V n →ₗ[k] (G j).V (n + 1)),\n      (∀ j : Fin m, IsChainHomotopy ((g_gr j).comp (f_gr j)) (ChainMap.id (fil₁.gr j)) (h_gr j)) →\n      (∀ j : Fin m, IsChainHomotopy ((f_gr j).comp (g_gr j)) (ChainMap.id (G j)) (k_gr j)) →\n      ∃ (C₂ : ChainComplexData.{u, v} k) (fil₂ : FiniteFiltration C₂ m)\n        (eGr : ∀ j : Fin m, ChainIso (G j) (fil₂.gr j))\n        (f : ChainMap C₁ C₂) (g : ChainMap C₂ C₁)\n        (H : ∀ n : ℤ, C₁.V n →ₗ[k] C₁.V (n + 1))\n        (K : ∀ n : ℤ, C₂.V n →ₗ[k] C₂.V (n + 1)),\n        IsChainHomotopy (g.comp f) (ChainMap.id C₁) H ∧\n        IsChainHomotopy (f.comp g) (ChainMap.id C₂) K ∧\n        (∀ (j : Fin (m + 1)) (n : ℤ) (x : C₁.V n),\n          x ∈ (fil₁.F j).S n → f.f n x ∈ (fil₂.F j).S n) ∧\n        (∀ (j : Fin (m + 1)) (n : ℤ) (y : C₂.V n),\n          y ∈ (fil₂.F j).S n → g.f n y ∈ (fil₁.F j).S n) ∧\n        (∀ (j : Fin (m + 1)) (n : ℤ) (x : C₁.V n),\n          x ∈ (fil₁.F j).S n → H n x ∈ (fil₁.F j).S (n + 1)) ∧\n        (∀ (j : Fin (m + 1)) (n : ℤ) (y : C₂.V n),\n          ",
+  "solution": {
+    "problem_id": "mo-456246",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-456246.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T19:17:33.883707+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:35:02Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-178450",
+  "title": "Measure concentration for law of large numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/178450",
+  "module": "OMAStatements.S_mo_178450",
+  "file": "statements/mo-178450.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-178450.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The classical law of large numbers states that\n$$\\frac1k\\sum_{i=1}^k X_i \\rightarrow \\mathbb{E} X_1$$\nfor i.i.d. $X_1, X_2, \\ldots$ with finite $L^1$ norm.\n\nI was wondering whether is it possible to derive a concentration bound for\n$$\\mathbb{P}\\Big(\\sup_{k \\geq j} \\Big|\\frac1k\\sum_{i=1}^k X_i - \\mathbb{E} X_1 \\Big| > c\\Big)$$\nfor a large $j$ and some $c > 0$.\n\nIt would be great if any relevant references could be suggested.",
+  "lean": "theorem main :\n    (∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n        (X : ℕ → Ω → ℝ) (μ : ℝ) (v : ℝ≥0),\n        0 < v → iIndepFun X P → (∀ i, HasSubgaussianMGF (fun ω => X i ω - μ) v P) →\n        ∀ (j : ℕ), 1 ≤ j → ∀ (c : ℝ), 0 < c →\n          P.real (⋃ (k : ℕ) (_ : j ≤ k),\n            {ω | c < |(∑ i ∈ Finset.range k, X i ω) / (k : ℝ) - μ|}) ≤\n            2 * Real.exp (-(j : ℝ) * c ^ 2 / (2 * (v : ℝ))) /\n              (1 - Real.exp (-c ^ 2 / (2 * (v : ℝ))))) ∧\n    (∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n        (X : ℕ → Ω → ℝ) (μ v : ℝ),\n        0 ≤ v → iIndepFun X P → (∀ i, MemLp (X i) 2 P) →\n        (∀ i, ∫ ω, X i ω ∂P = μ) → (∀ i, ∫ ω, (X i ω - μ) ^ 2 ∂P ≤ v) →\n        ∀ (j : ℕ), 1 ≤ j → ∀ (c : ℝ), 0 < c →\n          P.real (⋃ (k : ℕ) (_ : j ≤ k),\n            {ω | c < |(∑ i ∈ Finset.range k, X i ω) / (k : ℝ) - μ|}) ≤\n            8 * v / (c ^ 2 * (j : ℝ)))",
+  "solution": {
+    "problem_id": "mo-178450",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/mo-178450.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T19:23:11.476147+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:34:56Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2310.09377",
+  "title": "Off-diagonal online size Ramsey numbers for paths",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2310.09377",
+  "module": "OMAStatements.S_arxiv_2310_09377",
+  "file": "statements/arxiv-2310.09377.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2310.09377.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also show that $\\tilde{r}(P_4,P_n)\\le \\lceil 7n/5\\rceil -1$ for $n\\ge 10$, which improves the upper bound obtained by J.~Cyman, T.~Dzido, J.~Lapinskas, and A.~Lo and implies their conjecture that $\\tilde{r}(P_4,P_n)=\\lceil 7n/5\\rceil -1$.\n\nConsider the following Ramsey game played on the edge set of $K_{\\mathbb N}$. In every round, Builder selects an edge and Painter colours it red or blue. Builder's goal is to force Painter to create a red copy of a path $P_k$ on $k$ vertices or a blue copy of $P_n$ as soon as possible. The online (size) Ramsey number $\\tilde{r}(P_k,P_n)$ is the number of rounds in the game provided Builder and Painter play optimally. We prove that $\\tilde{r}(P_k,P_n)\\le (5/3+o(1))n$ provided $k=o(n)$ and $n\\to \\infty$. We also show that $\\tilde{r}(P_4,P_n)\\le \\lceil 7n/5\\rceil -1$ for $n\\ge 10$, which improves the upper bound obtained by J.~Cyman, T.~Dzido, J.~Lapinskas, and A.~Lo and implies their conjecture that $\\tilde{r}(P_4,P_n)=\\lceil 7n/5\\rceil -1$.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 4 ≤ n → onlineSizeRamseyPath 4 n = Nat.ceil ((7 * (n : ℚ)) / 5) - 1",
+  "solution": {
+    "problem_id": "arxiv-2310.09377",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170315#proofs/arxiv-2310.09377.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-03T19:22:23.887749+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:34:45Z"
+}
