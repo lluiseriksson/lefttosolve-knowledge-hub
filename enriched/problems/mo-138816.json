@@ -1,0 +1,37 @@
+{
+  "id": "mo-138816",
+  "title": "decreasing rearrangements: why the asymmetry of measure-preserving maps?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/138816",
+  "module": "OMAStatements.S_mo_138816",
+  "file": "statements/mo-138816.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-138816.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Ryff proved in 1970 that the decreasing rearrangement $f^*$ of a, say, continuous function $f:[0,1]\\to\\mathbb{R}$ admits a measure preserving map $\\phi$ such that $f=f^*\\circ\\phi$. In general it is impossible to find a measure-preserving map $\\psi$ such that $f^*=f\\circ\\psi$; Ryff's counterexample was reproduced at Existence of rearrangements of functions in $L^p([0,1])$ when given a measure preserving map The counterexample is simple and clear, yet one would like to have a more conceptual explanation of the asymmetry between the existence of $\\phi$ and the nonexistence of $\\psi$.\n\nNote that passage to the decreasing rearrangement decreases the $L^p$ norm of the derivative (whenever defined) of $f$ by the Szegő inequality. Can this be generalized to show that precomposing a function by a measure-preserving map always increases the $L^p$ norm of the derivative (whenever defined) of the function?\n\nI noticed that in the introduction to chapter 3 in the book\n\nLieb, Elliott H.; Loss, Michael Analysis. Second edition. Graduate Studies in Mathematics, 14. American Mathematical Society, Providence, RI, 2001\n\nthe authors mention that passage to the monotone rearrangement decreases the …",
+  "lean": "theorem main :\n    ∀ (f : ℝ → ℝ), ContinuousOn f (Set.Icc 0 1) →\n      ∃ φ : ℝ → ℝ,\n        MeasurePreserving φ (volume.restrict (Set.Icc 0 1)) (volume.restrict (Set.Icc 0 1)) ∧\n        Set.MapsTo φ (Set.Icc 0 1) (Set.Icc 0 1) ∧\n        ∀ x ∈ Set.Icc 0 1, f x = decreasingRearrangement f (φ x)",
+  "solution": {
+    "problem_id": "mo-138816",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-138816.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T17:51:34.388145+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:05:08Z"
+}

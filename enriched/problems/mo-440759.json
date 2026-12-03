@@ -1,0 +1,36 @@
+{
+  "id": "mo-440759",
+  "title": "What is the relationship between higher-order derivations (in the sense of Hasse-Schmidt) and differential operators?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/440759",
+  "module": "OMAStatements.S_mo_440759",
+  "file": "statements/mo-440759.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-440759.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ and $B$ be $R$-algebras. A Hasse-Schmidt $m$-derivation $D : A \\to B$ is a tuple $(D_0, D_1, \\dots, D_m)$ of $R$-linear maps $A \\to B$ satisfying the generalized Leibniz law,\n\n$$ D_k(xy) = \\sum_{p + q = k} D_p(x) D_q(y) $$\n\nIf $M$ is an $A$-module, an $R$-linear map $D : A \\to M$ is an $n$-th-order differential operator (in the sense of EGA) if, for each $x \\in A$ the $R$-linear map,\n\n$$ a \\mapsto D(xa) - x D(a) $$\n\nis an $(n-1)$-th-order differential operator. Also, a zeroth order differential operator is by definition an $A$-module map $A \\to M$.\n\nNow it is easy to show that if $D$ is a Hasse-Schmidt $m$-derivation then each $D_k$ is a $k$-th-order differential operator. In characteristic zero, I believe these operators (ranging over all $D$) generate the entire space of $n$-th-order differential operators. Is this true in positive characteristic?\n\nThese operators arise when studying jet schemes. If $X$ is a $k$-scheme, one definition of $J_m(X)$ is the scheme representing the functor,\n\n$$ T \\mapsto \\mathrm{Hom}(T \\times \\Delta^m, X) $$\n\nwhere $\\Delta^m = \\mathrm{Spec}(k[t]/(t^{m+1}))$. If $X = \\mathrm{Spec}(A)$ then this functor restricted to affine schemes …",
+  "lean": "theorem main : ∀ (R A B : Type) [CommRing R] [CommRing A] [CommRing B]\n    [Algebra R A] [Algebra R B], 0 < ringChar R →\n    ∀ (g : A →ₐ[R] B) (n : ℕ) (f : A →ₗ[R] B),\n      orderAtMost g n f ↔ f ∈ Submodule.span B\n        {h : A →ₗ[R] B | ∃ k ≤ n, ∃ D : ℕ → (A →ₗ[R] B),\n          D 0 = g.toLinearMap ∧ D k = h ∧\n          ∀ i ≤ k, ∀ a b : A,\n            D i (a*b) = ∑ j ∈ Finset.range (i+1), D j a * D (i-j) b}",
+  "solution": {
+    "problem_id": "mo-440759",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119850",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T02:40:58.919815+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:04:59Z"
+}

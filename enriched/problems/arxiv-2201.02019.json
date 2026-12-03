@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2201.02019",
+  "title": "On the Hilbert number for piecewise linear vector fields with algebraic discontinuity set",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2201.02019",
+  "module": "OMAStatements.S_arxiv_2201_02019",
+  "file": "statements/arxiv-2201.02019.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2201.02019.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $n\\geq2$, it is still unknown whether $\\mathcal{H}(n)$ is finite or not.\n\nThe second part of the Hilbert's sixteenth problem consists in determining the upper bound $\\mathcal{H}(n)$ for the number of limit cycles that planar polynomial vector fields of degree $n$ can have. For $n\\geq2$, it is still unknown whether $\\mathcal{H}(n)$ is finite or not. The main achievements obtained so far establish lower bounds for $\\mathcal{H}(n)$. Regarding asymptotic behavior, the best result says that $\\mathcal{H}(n)$ grows as fast as $n^2\\log(n)$. Better lower bounds for small values of $n$ are known in the research literature. In the recent paper \"Some open problems in low dimensional dynamical systems\" by A. Gasull, Problem 18 proposes another Hilbert's sixteenth type problem, namely improving the lower bounds for $\\mathcal{L}(n)$, $n\\in\\mathbb{N}$, which is defined as the maximum number of limit cycles that planar piecewise linear differential systems with two zones separated by a branch of an algebraic curve of degree $n$ can have. So far, $\\mathcal{L}(n)\\geq [n/2],$ $n\\in\\mathbb{N}$, is the best known general lower bound. Again, better lower bounds for small values of $n$ are known in the research literature. Here, by using a recently developed second order Melnikov method for nonsmooth systems with nonlinear discontinuity manifold, …",
+  "lean": "theorem main : ∀ k : ℕ, 1 ≤ k →\n    (∀ i₁ j₁ i₂ j₂ : ℕ, 1 ≤ j₁ → j₁ ≤ k → 1 ≤ j₂ → j₂ ≤ k → i₁ ≤ 2 * j₁ → i₂ ≤ 2 * j₂ →\n      (p k i₁ j₁ = p k i₂ j₂ ↔ i₁ = i₂ ∧ j₁ = j₂)) ∧\n    (∀ i₁ j₁ i₂ j₂ : ℕ, 1 ≤ j₁ → j₁ ≤ k + 1 → 1 ≤ j₂ → j₂ ≤ k + 1 → i₁ ≤ 2 * j₁ →\n      i₂ ≤ 2 * j₂ → i₂ ≤ i₁ →\n      (p k i₁ j₁ = p k i₂ j₂ ↔\n        (i₁ = i₂ ∧ j₁ = j₂) ∨\n        (i₁ = 2 * k + 1 ∧ i₂ = 0 ∧ j₁ = k + 1 ∧ j₂ = 1) ∨\n        (i₁ = 2 * k + 2 ∧ i₂ = 1 ∧ j₁ = k + 1 ∧ j₂ = 1)))",
+  "solution": {
+    "problem_id": "arxiv-2201.02019",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126597",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-02T03:39:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:04:58Z"
+}

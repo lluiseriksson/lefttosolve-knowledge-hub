@@ -1,0 +1,37 @@
+{
+  "id": "mo-161693",
+  "title": "Feynman-Kac theorem: probabilistic proof of existence of solution to parabolic PDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/161693",
+  "module": "OMAStatements.S_mo_161693",
+  "file": "statements/mo-161693.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-161693.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Friedman (in his book: PDEs of Parabolic Type) shows how to construct a solution to the Cauchy problem\n$$\n\\partial_t u(t,x) = b(x) \\partial_x u(t,x) + \\frac{1}{2} \\sigma(x)^2 \\partial_{x,x} u(t,x)\n$$\nwith initial condition $u(0,x) = f(x)$ using the parametrix method (no probability involved) under the conditions: $b, \\sigma, f$ are $\\alpha$-Holder continuous. In particular, $u \\in C^{1,2}$.\n\nIt is also well-know by the Feynman-Kac theorem that if $u$ has polynomial growth, then it has a stochastic representation as $u(t,x) = \\mathbb{E}[f(X_t^x)]$, where $X$ solves the SDE\n$$\nX_t^x = x + \\int_0^t b(X_s^x) \\, ds + \\int_0^t \\sigma(X_s^x) \\, dB_s .\n$$\n\nAs Friedman shows (in another book: SDEs and Applications), one can define $v(t,x) := \\mathbb{E}[f(X_t^x)]$ and prove directly that $v \\in C^{1,2}$ and it solves the above PDE when the following conditions are satisfied: $b, \\sigma, f$ are all twice continuously differentiable with bounded derivatives.\n\nMy questions:\n\n(1): Why do we make different assumptions about the regularity of $b, \\sigma, f$ in each case?\n\n(2): Can one define $v(t,x) := \\mathbb{E}[f(X_t^x)]$ and, under the assumptions $b, \\sigma, f$ are $\\alpha$-Holder continuous …",
+  "lean": "theorem main :\n    -- 1. Exact Gaussian Feynman–Kac smoothing, classical C^{1,2} PDE, and α-Hölder initial convergence\n    ((∀ (b σ : ℝ) (f : ℝ → ℝ) (M : ℝ),\n        0 < σ → Measurable f → (∀ y, |f y| ≤ M) →\n        ∀ t : ℝ, 0 < t → ∀ x : ℝ,\n          fkSemigroup b σ f t x = ∫ y : ℝ, f y * gaussKernel b σ t x y ∧\n          HasDerivAt (fun x' => fkSemigroup b σ f t x')\n            ((σ * Real.sqrt t)⁻¹ *\n              ∫ z : ℝ, f (x + b * t + σ * Real.sqrt t * z) * z * stdGauss z) x ∧\n          HasDerivAt (fun x' => deriv (fkSemigroup b σ f t) x')\n            ((σ ^ 2 * t)⁻¹ *\n              ∫ z : ℝ, f (x + b * t + σ * Real.sqrt t * z) * (z ^ 2 - 1) * stdGauss z) x ∧\n          HasDerivAt (fun t' => fkSemigroup b σ f t' x)\n            (b * deriv (fkSemigroup b σ f t) x +\n              (1 / 2 : ℝ) * σ ^ 2 * deriv (deriv (fkSemigroup b σ f t)) x) t) ∧\n      (∀ (b σ L α : ℝ) (f : ℝ → ℝ),\n        0 < σ → 0 ≤ L → 0 < α → α ≤ 1 → Measurable f →\n        (∀ x y, |f x - f y| ≤ L * |x - y| ^ α) →\n        ∀ t : ℝ, 0 < t → ∀ x : ℝ,\n          |fkSemigroup b σ f t x - f x| ≤ L * ((|b| * t) ^ α + (σ * Real.sqrt t) ^ α))) ∧\n    -- 2. Bismut–Elworthy–Li sharp smoothing bounds, α-Hölder Schauder rates, and integrability threshold\n    ((∀ (b σ M : ℝ) (f : ℝ → ℝ),\n        0 < σ → 0 ≤ M → Measurable f → (∀ y, |f y| ≤ M) →\n        ∀ t : ℝ, 0 < t → ∀ x : ℝ,\n          |deriv (fkSemigroup b σ f t) x| ≤ M * Real.sqrt (2 / Real.pi) / (σ * Real.sqrt t) ∧\n          |deriv (deriv (fkSemigroup b σ f t)) x| ≤ 2 * M / (σ ^ 2 * t)) ∧\n      (∀ (b σ L α M : ℝ) (f : ℝ → ℝ),\n        0 < σ → 0 ≤ L → 0 < α → α ≤ 1 → Measurable f →\n        (∀ y, |f y| ≤ M) → (∀ x y, |f x - f y| ≤ L * |x - y| ^ α) →\n        ∀ t : ℝ, 0 < t → ∀ x : ℝ,\n          |deriv (fkSemigroup b σ f t) x| ≤ 2 * L * σ ^ (α - 1) * t ^ ((α - 1) / 2) ∧\n          |deriv (deriv (fkSemigroup b σ f t)) x| ≤ 5 * L * σ ^ (α - 2) * t ^ ((α - 2) / 2)) ∧\n      (∀ (T α : ℝ), 0 < T →\n        (IntervalIntegrable (fun t : ℝ => t ^ ((α - 2) / 2)) volume 0 T ↔ 0 < α))) ∧\n    -- 3. Sharpness of uniform ellipticity (σ = 0 counterexample for α-Hölder vs C² flow differentiation)\n    ((∀ (α b t : ℝ), 0 < α → α < 1 →\n        (∀ y, |holderCusp α y| ≤ 1) ∧\n        (∀ x y, |holderCusp α x - holderCusp α y| ≤ |x - y| ^ α) ∧\n        ¬ DifferentiableAt ℝ (fun x => fkSemigroup b 0 (holderCusp α) t x) (-b * t)) ∧\n      (∀ (b : ℝ) (f : ℝ → ℝ),\n        (∀ y, DifferentiableAt ℝ f y ∧ DifferentiableAt ℝ (deriv f) y) →\n        ∀ t x : ℝ,\n          HasDerivAt (fun x' => fkSemigroup b 0 f t x') (deriv f (x + b * t)) x ∧\n          HasDerivAt (fun x' => deriv (fkSemigroup b 0 f t) x') (deriv (deriv f) (x + b * t)) x ∧\n          HasDerivAt (fun t' => fkSemigroup b 0 f t' x) (b * deriv (fkSemigroup b 0 f t) x) t)) ∧\n    -- 4. Variable-coefficient parabolic maximum principle, Chapman–Kolmogorov, and Phragmén–Lindelöf uniqueness\n    ((∀ (b σ : ℝ → ℝ) (T a c M : ℝ) (u : ℝ → ℝ → ℝ),\n        0 < T → a < c →\n        ContinuousOn (Function.uncurry u) (Set.Icc 0 T ×ˢ Set.Icc ",
+  "solution": {
+    "problem_id": "mo-161693",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-161693.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-03T17:52:21.440792+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:05:07Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-132743",
+  "title": "probability of having linearly independent sparse vectors over finite fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/132743",
+  "module": "OMAStatements.S_mo_132743",
+  "file": "statements/mo-132743.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-132743.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that there are $i< N$ linearly independent $N$-dimensional vectors $\\mathbf{v}_1,\\mathbf{v}_2,\\ldots,\\mathbf{v}_i$ over a finite field $\\mathbb{F}_q$, whose elements are denoted as $\\{0,1,2,\\ldots,q-1\\}$. Each vector consists of exactly $m$ nonzero elements uniformly randomly chosen from $\\{1,2,\\ldots,q-1\\}$, $m\\ll N$. The nonzero coordinates of each vector are randomly located.\n\nNow the question is, given a new such random $N$-dimensional vector $\\mathbf{v}_{i+1}$, what is the probability that it is linearly independent with the previous $i$ vectors?\n\nBest Regards.",
+  "lean": "theorem main :\n    ∀ {F : Type*} [Field F] [Fintype F] [DecidableEq F]\n      (N i m : ℕ), 1 ≤ m → m ≤ N → i < N →\n      ∀ (v : Fin i → (Fin N → F)),\n        LinearIndependent F v →\n        (∀ j : Fin i, v j ∈ sparseVectors F N m) →\n        let q := Fintype.card F\n        let S := sparseVectors F N m\n        let W := Submodule.span F (Set.range v)\n        S.card = Nat.choose N m * (q - 1) ^ m ∧\n        0 < S.card ∧\n        (∀ w : Fin N → F, LinearIndependent F (Fin.snoc v w) ↔ w ∉ W) ∧\n        (S.filter (fun w => LinearIndependent F (Fin.snoc v w))).card =\n          S.card - (S.filter (fun w => w ∈ W)).card ∧\n        ((S.filter (fun w => LinearIndependent F (Fin.snoc v w))).card : ℝ) / (S.card : ℝ) =\n          1 - ((S.filter (fun w => w ∈ W)).card : ℝ) /\n            ((Nat.choose N m * (q - 1) ^ m : ℕ) : ℝ) ∧\n        i * (q - 1) ≤ (S.filter (fun w => w ∈ W)).card ∧\n        (S.filter (fun w => w ∈ W)).card ≤ q ^ i - 1 ∧\n        1 - ((q ^ i - 1 : ℕ) : ℝ) / ((Nat.choose N m * (q - 1) ^ m : ℕ) : ℝ) ≤\n          ((S.filter (fun w => LinearIndependent F (Fin.snoc v w))).card : ℝ) / (S.card : ℝ) ∧\n        ((S.filter (fun w => LinearIndependent F (Fin.snoc v w))).card : ℝ) / (S.card : ℝ) ≤\n          1 - ((i * (q - 1) : ℕ) : ℝ) / ((Nat.choose N m * (q - 1) ^ m : ℕ) : ℝ)",
+  "solution": {
+    "problem_id": "mo-132743",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-132743.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T17:51:29.545985+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:05:05Z"
+}

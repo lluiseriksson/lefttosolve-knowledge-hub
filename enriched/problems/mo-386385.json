@@ -1,0 +1,36 @@
+{
+  "id": "mo-386385",
+  "title": "Are partial elements necessary in boolean-valued models?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/386385",
+  "module": "OMAStatements.S_mo_386385",
+  "file": "statements/mo-386385.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386385.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It seems to me that there is a difference in the treatment of \"partial\" elements in boolean-valued models in set theory vs topos theory: in set theory, one usually only considers \"global\" elements of boolean-valued models, but in topos theory one also considers \"partial\" elements.\nPeter Lumsdaine remarks here that the cumulative hierarchy constructed inside a topos is flabby, and apparently this is why there is no loss of generality in ignoring \"partial\" elements in boolean-valued models of set theory.\nThis is very plausible to me, but I am not sure I really understand what is going on.\nI also would like to know if this is something special about boolean-valued models of set theory.\n\nLet me define terms.\n\nFix a complete Heyting algebra $A$.\nAn $A$-valued partial equivalence relation (PER) on a set $X$ is a map $e : X \\times X \\to A$ satisfying the following conditions:\n\n• For all pairs $(x_0, x_1)$ of elements of $X$, $e (x_0, x_1) = e (x_1, x_0)$.\n\n• For all triples $(x_0, x_1, x_2)$ of elements of $X$, $e (x_0, x_1) \\land e (x_1, x_2) \\le e (x_0, x_2)$.\n\nNote that it follows that $e (x_0, x_1) \\le e (x_0, x_0) \\land e (x_1, x_1)$.\nWe should think of $e (x, x)$ as being the …",
+  "lean": "theorem main :\n    (∀ (A : Type u) [Order.Frame A] (R : ℕ → Type v) (X : Type w) (M₀ : HStr A R X),\n      ∃ (Y : Type (max u w)) (M : HStr A R Y) (f : X → Y),\n        IsElemEmb M₀ M f ∧ M.HasRestriction ∧ M.HasAmalgamation ∧\n          ∀ y : Y, M.Generated (Set.range f) y) ∧\n    (∀ (A : Type u) [Order.Frame A] (R : ℕ → Type v) (X : Type w) (M : HStr A R X),\n      M.Flabby → M.IsElementary M.globals)",
+  "solution": {
+    "problem_id": "mo-386385",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125591",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T02:33:13.215177+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:05:00Z"
+}

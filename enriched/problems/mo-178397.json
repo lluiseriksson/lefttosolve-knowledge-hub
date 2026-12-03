@@ -1,0 +1,36 @@
+{
+  "id": "mo-178397",
+  "title": "connections and curvature",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/178397",
+  "module": "OMAStatements.S_mo_178397",
+  "file": "statements/mo-178397.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-178397.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M, g)$ be a Riemannian manifold. Is it possible to construct two different affine (or metric) connections, say $\\nabla$ and $\\nabla'$, which induce the SAME curvature tensor, i.e. $R(X, Y)Z=R'(X, Y)Z$ for any $X, Y, Z\\in\\Gamma(TM)$? I am not interested about answers related to metrics conformal to $g$.\nAre there any references related to this question? Thank you very much.",
+  "lean": "theorem main :\n    (∃ conn₁ conn₂ : AffineConnection,\n      IsMetricCompatible conn₁ ∧ IsTorsionFree conn₁ ∧\n      IsMetricCompatible conn₂ ∧ conn₁ ≠ conn₂ ∧ SameCurvature conn₁ conn₂) ∧\n    (∃ conn₁ conn₂ : AffineConnection,\n      IsMetricCompatible conn₁ ∧ IsTorsionFree conn₁ ∧\n      IsTorsionFree conn₂ ∧ conn₁ ≠ conn₂ ∧ SameCurvature conn₁ conn₂)",
+  "solution": {
+    "problem_id": "mo-178397",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-178397.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T17:52:31.124778+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:05:07Z"
+}

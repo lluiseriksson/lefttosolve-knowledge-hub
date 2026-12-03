@@ -1,0 +1,37 @@
+{
+  "id": "mo-10889",
+  "title": "Conditions that allow unique solutions for Linear Diophantine equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/10889",
+  "module": "OMAStatements.S_mo_10889",
+  "file": "statements/mo-10889.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-10889.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(This posting became very long, so I should note that there are two alternative but nearly equivalent formulations of the same question being given. The first one asks for the optimal strategy for playing a game, the second is a more formally stated optimization problem. There is also a proposed solution for the n = 2 case, and an answer by Boris Bukh (below) for the unbounded case of [$a_1$, ..., $a_n$].)\n\nYou and I play a game:\n\nI hand you an empty box and 'n' > 1 canisters of balls, where 'n' is agreed upon beforehand. The balls in each canister have a unique integer mass to my specification, 'L' < [$a_1$, ..., $a_n$] < 'M' (where 'L' and 'M' are some fixed, lowest and largest possible integer masses, respectively), and no two canisters will have balls with the same mass. \n\nNow, after blindfolding myself, I ask you to fill the empty box with somewhere between zero or a finite integer number of copies, 'T', of each type of ball: [$x_1$, ..., $x_n$]. Here, 'T' is the same for all ball types. \n\nWhen finished, you fully seal the box, hand it back to me, and ask for the copy numbers of each ball type. To accomplish this, all I am allowed to do is place the box on a scale to 'weigh' …",
+  "lean": "theorem main : ∀ L M a b : ℕ, Admissible L M a b →\n    (∀ c d : ℕ, Admissible L M c d → Nat.lcm c d ≤ Nat.lcm a b) →\n    ∀ c d T : ℕ, Admissible L M c d → CanRecover c d T → CanRecover a b T",
+  "solution": {
+    "problem_id": "mo-10889",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113419",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T01:09:47.590544+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:05:03Z"
+}

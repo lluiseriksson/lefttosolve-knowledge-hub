@@ -1,0 +1,36 @@
+{
+  "id": "mo-146175",
+  "title": "Separating the spectrum of a Hermitian matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/146175",
+  "module": "OMAStatements.S_mo_146175",
+  "file": "statements/mo-146175.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-146175.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given Hermitian matrix $A$, I would like to perturbate it so that its eigenvalues become well-separated.\nSpecifically, let $A$ be some Hermitian matrix, and let $G$ be a Gaussian matrix, with each\nentry $G_{i,j} \\sim {\\cal N}(0,1)$.\nLet $\\epsilon>0$ be some parameter.\nDoes there exist a function $f(\\epsilon)$ such that the following holds with high probability:\n\nThe eigenvalues $\\lambda_1 \\geq \\lambda_2 \\geq ... \\geq \\lambda_n$ of \n$A+ \\epsilon G$ have pairwise spacing at least $f(\\epsilon)$, i.e.\n$\\lambda_i - \\lambda_j \\geq f(\\epsilon)$, for all $i<j$.\n\nNote that since some eigenvalues may appear with multiplicity, variational techniques may not work here, due to non-existence of the second order derivative.\n\nIn addition, some eigenvalues can be at arbitrarily close distance to each other so that while variational techniques collapse, degenerate perturbation analysis is not completely accurate either.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ), A.IsHermitian →\n      ∀ ε : ℝ, 0 < ε → ∀ δ : ℝ, 0 < δ →\n        ∃ f : ℝ, 0 < f ∧\n          1 - ENNReal.ofReal δ ≤\n            (MeasureTheory.Measure.pi\n              (fun _ : Fin n × Fin n => ProbabilityTheory.gaussianReal 0 1))\n              { x : Fin n × Fin n → ℝ | ∃ eigs : Fin n → ℂ,\n                  (A + (ε : ℂ) • Matrix.of (fun i j => (x (i, j) : ℂ))).charpoly =\n                    ∏ i : Fin n, (Polynomial.X - Polynomial.C (eigs i)) ∧\n                  ∀ i j : Fin n, i ≠ j → f ≤ dist (eigs i) (eigs j) }",
+  "solution": {
+    "problem_id": "mo-146175",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-146175.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T17:51:50.166659+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:04:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-134407",
+  "title": "Tiling of the plane with manholes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 41,
+  "points": 54,
+  "ref": "https://mathoverflow.net/questions/134407",
+  "module": "OMAStatements.S_mo_134407",
+  "file": "statements/mo-134407.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-134407.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Some shapes, such as the disk or the Releaux triangle can be used as manholes,\nthat is, it is a curve of constant width. \n(The width between two parallel tangents to the curve are independent of the orientation of the curve.)\n\n(1) Is it possible to tile the plane with such shapes?\n\nThe shapes should be simply connected, and all must have an area greater than some fixed uniform $\\epsilon.$ \nOtherwise, we'd just tile the plane with disks of various diameters where some are arbitrarily small, similar to the Apollonian circle.\nBy scaling the tiling, we can take $\\epsilon=1$.\n\nAs a note, \nan earlier question here on MO gave a positive answer on the existence of non-convex simply connected manholes.\n\nSome clarifications: By tiling, we mean that all manholes used are closed sets,\nand there is no open ball that is simultaneously in the interior of two different manholes. Thus, boundaries of manholes may intersect.\nNote, we may use several different manholes in a tiling (otherwise, we are essentially asking for a solution for the open einstein problem).\n\nIf the answer is negative, a more general question is the following.\nDefine the roundness of an object as the minimum width divided by …",
+  "lean": "theorem main :\n    -- Part 1: Strict convexity, unique supporting points, exposed boundary, and inradius bound\n    -- for compact constant-width sets\n    (∀ (S : Set Plane) (w : ℝ), HasConstantWidth S w →\n      let K := convexHull ℝ S\n      HasConstantWidth K w ∧\n      Metric.diam K = w ∧\n      IsStrictlyConvexBody K ∧\n      (∀ u : Plane, ‖u‖ = 1 → ∃! x : Plane, x ∈ K ∧ inner ℝ x u = supportFn K u) ∧\n      frontier K ⊆ S ∧\n      (∃ c : Plane, Metric.closedBall c (w / 6) ⊆ K)) ∧\n    -- Part 2: Automatic convexity of simply connected constant-width shapes\n    (∀ (S : Set Plane) (w : ℝ), HasConstantWidth S w → SimplyConnectedSpace S →\n      S = convexHull ℝ S ∧ IsStrictlyConvexBody S) ∧\n    -- Part 3: Two-tile contact lemma and uniform-area local finiteness (no upper width bound)\n    (∀ (K₁ K₂ : Set Plane), IsStrictlyConvexBody K₁ → IsStrictlyConvexBody K₂ →\n      Disjoint (interior K₁) (interior K₂) → (K₁ ∩ K₂).Subsingleton) ∧\n    (∀ (ι : Type) (K : ι → Set Plane) (ε ρ : ℝ),\n      0 < ε → 0 < ρ →\n      (∀ i, IsStrictlyConvexBody (K i)) →\n      (∀ i, ENNReal.ofReal ε ≤ volume (K i)) →\n      (∀ i, ρ ≤ roundness (K i)) →\n      Pairwise (fun i j => Disjoint (interior (K i)) (interior (K j))) →\n      ∀ (x₀ : Plane) (R : ℝ), 0 < R →\n        {i : ι | (K i ∩ Metric.closedBall x₀ R).Nonempty}.Finite) ∧\n    -- Part 4: Main impossibility theorem (no uniform-area tiling by simply connected manholes)\n    (¬ ∃ (ι : Type) (S : ι → Set Plane) (ε : ℝ),\n      0 < ε ∧\n      (∀ i, ∃ w : ℝ, HasConstantWidth (S i) w) ∧\n      (∀ i, SimplyConnectedSpace (S i)) ∧\n      (∀ i, ENNReal.ofReal ε ≤ volume (S i)) ∧\n      (⋃ i, S i) = Set.univ ∧\n      Pairwise (fun i j => Disjoint (interior (S i)) (interior (S j)))) ∧\n    -- Part 5a: Strictly convex generalization (uniform area and uniform roundness lower bounds)\n    (¬ ∃ (ι : Type) (K : ι → Set Plane) (ε ρ : ℝ),\n      0 < ε ∧ 0 < ρ ∧\n      (∀ i, IsStrictlyConvexBody (K i)) ∧\n      (∀ i, ENNReal.ofReal ε ≤ volume (K i)) ∧\n      (∀ i, ρ ≤ roundness (K i)) ∧\n      (⋃ i, K i) = Set.univ ∧\n      Pairwise (fun i j => Disjoint (interior (K i)) (interior (K j)))) ∧\n    -- Part 5b: Sharpness witness — periodic regular hexagon tiling with exact roundness √3 / 2\n    (IsCompact regHex ∧ Convex ℝ regHex ∧ SimplyConnectedSpace regHex ∧\n      ENNReal.ofReal 1 ≤ volume regHex ∧\n      minWidth regHex = 2 ∧\n      maxWidth regHex = 4 / Real.sqrt 3 ∧\n      roundness regHex = Real.sqrt 3 / 2 ∧\n      (⋃ z : ℤ × ℤ, hexTile z) = Set.univ ∧\n      Pairwise (fun z₁ z₂ => Disjoint (interior (hexTile z₁)) (interior (hexTile z₂))) ∧\n      (∀ z : ℤ × ℤ, ENNReal.ofReal 1 ≤ volume (hexTile z)) ∧\n      (∀ z : ℤ × ℤ, roundness (hexTile z) = Real.sqrt 3 / 2))",
+  "solution": {
+    "problem_id": "mo-134407",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-134407.lean",
+    "points": 54,
+    "contributors": null,
+    "created_at": "2026-12-03T17:51:31.9568+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:05:08Z"
+}

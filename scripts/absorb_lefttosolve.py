@@ -130,7 +130,7 @@ def http_get_json(url: str, timeout: float = 25.0) -> tuple[bool, Any, dict[str,
         return False, str(exc), {}
 
 
-def http_post_json(url: str, payload: dict[str, Any], headers: dict[str, str], timeout: float = 6.0) -> tuple[bool, Any]:
+def http_post_json(url: str, payload: dict[str, Any], headers: dict[str, str], timeout: float = 12.0) -> tuple[bool, Any]:
     raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request(
         url,

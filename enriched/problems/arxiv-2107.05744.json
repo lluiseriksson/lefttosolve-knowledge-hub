@@ -1,0 +1,43 @@
+{
+  "id": "arxiv-2107.05744",
+  "title": "The apparent structure of dense Sidon sets",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2107.05744",
+  "module": "OMAStatements.S_arxiv_2107_05744",
+  "file": "statements/arxiv-2107.05744.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2107.05744.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that all dense Sidon sets arise in this manner.\n\nThe correspondence between perfect difference sets and transitive projective planes is well-known. We observe that all known dense (i.e., close to square-root size) Sidon subsets of abelian groups come from projective planes through a similar construction. We classify the Sidon sets arising in this manner from desarguesian planes and find essentially no new examples, but there are many further examples arising from nondesarguesian planes. We conjecture that all dense Sidon sets arise in this manner. We also give a brief bestiary of somewhat smaller Sidon sets with a variety of algebraic origins, and for some of them provide an overarching pattern.",
+  "lean": "theorem main :\n    ∀ p : ℕ, p.Prime →\n      ∀ S : Finset (GroupPoints p), S.card = p → IsSidon S →\n        ∃ H : AddSubgroup (GroupPoints p),\n          (H : Set (GroupPoints p)) = missingDifferences S ∧ Nat.card H = p",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "arxiv-2107.05744.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 28,
+      "statement_preview": "∀ (q : ℕ) [Fact q.Prime], 5 ≤ q →\n    ∀ S : Finset (GroupPoints q), S.card = q → IsSidon S →\n      ∃ a b : ZMod q, (a ≠ 0 ∨ b ≠ 0) ∧ (\n        let π : GroupPoints q → ZMod q := fun z => a*z.1+b*z.2\n        ∀ x ∈ S, ∀ y ∈ S, x ≠ y → π x = π "
+    },
+    {
+      "id": "arxiv-2107.05744.R3.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 28,
+      "statement_preview": "∀ (q : ℕ) [Fact q.Prime], 5 ≤ q →\n    ∀ S : Finset (GroupPoints q), S.card = q → IsSidon S →\n      ∀ a b : ZMod q, (a ≠ 0 ∨ b ≠ 0) → ¬ (\n        let π : GroupPoints q → ZMod q := fun z => a*z.1+b*z.2\n        ∃ a ∈ S, ∃ b ∈ S, a ≠ b ∧ π a = "
+    }
+  ],
+  "enriched_utc": "2026-12-03T18:05:16Z"
+}

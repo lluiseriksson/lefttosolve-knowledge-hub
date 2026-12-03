@@ -1,0 +1,36 @@
+{
+  "id": "mo-140854",
+  "title": "What is known about the krull dimension of an ultrapower ring?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/140854",
+  "module": "OMAStatements.S_mo_140854",
+  "file": "statements/mo-140854.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-140854.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a ring, $F$ a free ultrafilter on a set $X$ which is not countably complete, and $R_F$ the ultrapower of $R$ with $R \\not\\cong R_F$. The following two results are from a masters thesis written in 1980 by James A. Nickerson, called \"Ultraproducts in Commutative Algebra.\"\n\nLemma: If $R$ is a one-dimensional local integral domain, then $R_F$ will be a two or more-dimensional local integral domain. \n\nCorollary: If $1 \\leq Dim(R) < \\infty$, then $Dim(R_F) > Dim(R)$.\n\nProof of corollary: Let $n \\geq 1$ be the dimension of $R$. Then we have $n$ strict inclusions of prime ideals, as $P_0 \\subsetneq P_1 \\subsetneq \\cdots \\subsetneq P_n$. Since the prime ideals of $R/P_0$ are in a one to one, order preserving correspondence with the prime ideals of $R$ which contain $P_0$, we have in the integral domain $\\mathcal R = R/P_0$ $n$ strict inclusions of prime ideals, as $$ \\{0\\} = P_0/P_0 \\subsetneq P_1/P_0 \\subsetneq \\cdots \\subsetneq P_n/P_0$$. There are no prime ideals between $P_0/P_0$ and $P_1/P_0$; such an ideal would have to take the form $I/P_0$ with $P_0 \\subsetneq I \\subsetneq P_1$, which forces $Dim(R) > n$. \n\nRelabeling the ideals, as $\\mathfrak P_0 = P_0/P_0, \\mathfrak …",
+  "lean": "theorem main :\n    (∀ {X : Type*} (F : Ultrafilter X)\n        (_hF : ∃ A : ℕ → Set X, (∀ k : ℕ, A k ∈ F) ∧ (⋂ k : ℕ, A k) = ∅)\n        {R : Type*} [CommRing R] [IsDomain R] [IsLocalRing R],\n        ringKrullDim R = 1 →\n        IsDomain (Filter.Germ (F : Filter X) R) ∧\n          IsLocalRing (Filter.Germ (F : Filter X) R) ∧\n          (2 : WithBot ℕ∞) ≤ ringKrullDim (Filter.Germ (F : Filter X) R)) ∧\n    (∀ {X : Type*} (F : Ultrafilter X)\n        (_hF : ∃ A : ℕ → Set X, (∀ k : ℕ, A k ∈ F) ∧ (⋂ k : ℕ, A k) = ∅)\n        {R : Type*} [CommRing R],\n        1 ≤ ringKrullDim R → ringKrullDim R < ⊤ →\n        ringKrullDim R < ringKrullDim (Filter.Germ (F : Filter X) R))",
+  "solution": {
+    "problem_id": "mo-140854",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-140854.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T17:51:39.231448+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:04:48Z"
+}

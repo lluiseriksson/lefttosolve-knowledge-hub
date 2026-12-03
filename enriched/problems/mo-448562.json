@@ -1,0 +1,36 @@
+{
+  "id": "mo-448562",
+  "title": "$f(x)\\equiv 0\\pmod p$ has a solution if and only if the Artin symbol $\\sigma_p$ fix some root of $f$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/448562",
+  "module": "OMAStatements.S_mo_448562",
+  "file": "statements/mo-448562.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448562.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f(X)\\in\\mathbb{Z}[X]$ be a monic irreducible polynomial of degree $>1$, let $K$ be the splitting field of $f$ over $\\mathbb{Q}$ with Galois group $G$. For a rational prime $p$ unramified in $K$, let $\\sigma_p$ be the Artin symbol denoting the conjugacy class of $G$ consisting of the Frobenius automorphisms associated to primes above $p$.\n\nI want to know that if the following statement is true ?\n\n$f(x)\\equiv 0\\pmod p$ has a solution if and only if $\\sigma_p$ fix some root of $f$ ?\n\nIf all elements of $\\sigma_p$ fix some root of $f$, say $\\beta$. By the definition of the Frobenius automorphism, we see that $$\\beta=\\bigl(\\frac{K/\\mathbb{Q}}{\\mathfrak{p_i}}\\bigr)(\\beta)\\equiv \\beta^p \\pmod {\\mathfrak{p}_i}$$\nfor every $\\mathfrak{p}_i$ above $p$. Therefore $\\bar{\\beta}\\in\\mathcal{O}_K/\\mathfrak{p}_i$ lies in $\\mathbb{F}_p$ under the extension $\\mathbb{Z}/p\\mathbb{Z}\\hookrightarrow \\mathcal{O}_K/\\mathfrak{p}_i$. Thus $f(\\bar{\\beta})=0$.\n\nThis seems to have shown the if part.\n\nConversely, if $f(x)\\equiv 0\\pmod p$ has a solution $\\gamma\\in \\mathbb{Z}/p\\mathbb{Z}$, is it true that $\\sigma_p$ fix some root of $f$ ?\n\nedit: From the comment of Joachim König, if in addition that $p\\nmid …",
+  "lean": "theorem main :\n    ∀ f : ℤ[X], f.Monic → Irreducible f → 1 < f.natDegree →\n      ∀ p : ℕ, p.Prime → Unramified (SF f) p →\n        ((∃ x : ZMod p, (f.map (Int.castRingHom (ZMod p))).eval x = 0) ↔\n          ∃ (P : Ideal (𝓞 (SF f))) (σ : SF f ≃ₐ[ℚ] SF f),\n            IsFrob (SF f) p P σ ∧ ∃ β : SF f, aeval β f = 0 ∧ σ β = β)",
+  "solution": {
+    "problem_id": "mo-448562",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127073",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T03:54:11.240576+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:04:55Z"
+}

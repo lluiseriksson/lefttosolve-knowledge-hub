@@ -1,0 +1,36 @@
+{
+  "id": "mo-118819",
+  "title": "On direct limit of Stiefel mainfold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/118819",
+  "module": "OMAStatements.S_mo_118819",
+  "file": "statements/mo-118819.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-118819.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'd like to build a model for the space $EU(n)$: the total space of universal bundle $\\pi:EU(n) \\rightarrow BU(n)$. $\\;$ $EU(n)$ must be a conctractible space on which $U(n)$ acts freely. So I consider Stiefel manifold $V_{n}(\\mathbb{C}^{k})$ of $\\;$ $n-$frame in $\\mathbb{C}^{k}$ and the associated fiber bundle \n$$ V_{n-1}(\\mathbb{C}^{k-1}) \\rightarrow V_{n}(C^{k}) \\rightarrow S^{2k-1} $$ \nThe induced sequence in homotopy shows that all homotopy gruops vanish for $k$ large. Indeed, the natural action of $U(n)$ on $V_{n}(\\mathbb{C}^{k})$ is free (the quotien is the Grassmannian manifold). So I can choose \n$$ EU(n)=\\lim_{k \\to \\infty} V_{n}(\\mathbb{C}^{k}) = V_{n}(\\mathbb{C}^{\\infty}) $$\nthe direct limit of $V_{n}(\\mathbb{C}^{k})$. How could I prove that the action of $U(n)$ on $V_{n}(\\mathbb{C}^{k})$ is still free? In other words, why is the limit of a free action free?",
+  "lean": "theorem main :\n    (∀ {G ι : Type*} [Group G] [Preorder ι] [IsDirected ι (· ≤ ·)]\n      (X : ι → Type*) [∀ i, MulAction G (X i)]\n      (map : ∀ {i j : ι}, i ≤ j → X i → X j),\n      (∀ (i : ι) (x : X i), map (le_refl i) x = x) →\n      (∀ {i j k : ι} (hij : i ≤ j) (hjk : j ≤ k) (x : X i),\n        map hjk (map hij x) = map (hij.trans hjk) x) →\n      (hmap : ∀ {i j : ι} (h : i ≤ j) (g : G) (x : X i), map h (g • x) = g • map h x) →\n      (∀ i (g : G) (x : X i), g • x = x → g = 1) →\n      ∀ (g : G) (z : DirectLimit X map),\n        directLimitSmul X map hmap g z = z → g = 1) ∧\n    (∀ (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ)\n      (z : DirectLimit (StiefelFrame n) (fun h => stiefelEmbed n h)),\n      stiefelLimitSmul n U z = z → U = 1)",
+  "solution": {
+    "problem_id": "mo-118819",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-118819.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T17:51:26.802452+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:05:10Z"
+}

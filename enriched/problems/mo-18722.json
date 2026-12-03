@@ -1,0 +1,36 @@
+{
+  "id": "mo-18722",
+  "title": "Linear disjointness of subfields of a centrally finite division algbera",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/18722",
+  "module": "OMAStatements.S_mo_18722",
+  "file": "statements/mo-18722.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-18722.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for papers or books which discuss this problem. Thank you for reading:\n\nLet K and L be two subfields of a non-commutative division algebra D with the center Z. Suppose that K and L contain Z and that D is finite dimensional over Z. Let V be the tensor product of K and L over Z, viewed as a vector space over Z. Consider the linear map g from V to D defined by g(x \\otimes y) = xy, for every x in K and y in L. My question is this:\n\nUnder what condition(s) on K and L the map g is injective?\n\nWhat is clear is that the intersection of K and L has to be Z. But that is not sufficient in general. Would this necessary condition be also sufficient if K and L were maximal subfields?",
+  "lean": "theorem main :\n    ∀ (D : Type) [DivisionRing D] (Z : Type) [Field Z] [Algebra Z D],\n      (∀ x : D, x ∈ Subring.center D → x ∈ (⊥ : Subalgebra Z D)) →\n      Module.Finite Z D →\n      (∃ a b : D, a * b ≠ b * a) →\n      ∀ (K L : Subalgebra Z D),\n        IsField K → IsField L →\n        (∀ M : Subalgebra Z D, IsField M → K ≤ M → M = K) →\n        (∀ M : Subalgebra Z D, IsField M → L ≤ M → M = L) →\n        K ⊓ L = ⊥ →\n        Function.Injective (mulMap K L)",
+  "solution": {
+    "problem_id": "mo-18722",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-18722.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T17:53:24.132165+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:05:06Z"
+}

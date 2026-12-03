@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a398738",
+  "title": "A398738: Lexicographically earliest sequence of positive integers such that no three of the points (n, a(n)) are collinear and no point (n,",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 30,
+  "ref": "https://oeis.org/A398738",
+  "module": "OMAStatements.S_oeis_a398738",
+  "file": "statements/oeis-a398738.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a398738.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: d2(n) != 1 for infinitely many n, i.e., no run of consecutive n with d2(n) = 1 is infinite. The Additional comments link gives a sufficient condition for such a run to end; for n <= 15648069 it holds for every maximal run except the trivial run n = 3.",
+  "lean": "theorem main : Set.Infinite {n : ℕ | 3 ≤ n ∧ d2 n ≠ 1}",
+  "solution": {
+    "problem_id": "oeis-a398738",
+    "handle": "masmt555",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126983",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-02T03:50:41.6472+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:04:56Z"
+}

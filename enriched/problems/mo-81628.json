@@ -1,0 +1,36 @@
+{
+  "id": "mo-81628",
+  "title": "Is the radical of a homogeneous ideal homogeneous?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/81628",
+  "module": "OMAStatements.S_mo_81628",
+  "file": "statements/mo-81628.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-81628.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be an $M$-graded $R$-algebra, where $M$ is some monoid, and $I\\subset S$ an homogeneous ideal. The original, naïve, question, was: is it true that $\\sqrt{I}$ is homogeneous? In this generality, the answer is no (see comments). However, if $M$ is a cancellative monoid with a total order, then the usual proof for $M=\\mathbb{N}$ works, and indeed $\\sqrt{I}$ is homogeneous. So:\n\n• Is there a natural class of monoids $M$ (larger, or different, from totally ordered cancellative monoids) such that in every $M$-graded algebra the radical of a homogeneous ideal is homogeneous?\n\n• The same question, for fixed $R$. In darij grinberg's example, it is relevant that the characteristic of the ring is 2. So, given a ring $R$, is there a natural class of monoids such that in every $M$-graded $R$-algebra the radical of a homogeneous ideal is homogeneous?\n\nI am assuming everything in sight is commutative.",
+  "lean": "theorem main :\n    ¬ ∀ (M R S : Type) [AddCommMonoid M] [DecidableEq M] [CommRing R] [CommRing S] [Algebra R S]\n      (𝒜 : M → Submodule R S) [GradedAlgebra 𝒜] (I : Ideal S),\n      I.IsHomogeneous 𝒜 → I.radical.IsHomogeneous 𝒜",
+  "solution": {
+    "problem_id": "mo-81628",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125273",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T02:17:53.624705+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:05:02Z"
+}

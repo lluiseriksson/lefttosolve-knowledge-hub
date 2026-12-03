@@ -1,0 +1,37 @@
+{
+  "id": "mo-163438",
+  "title": "$f, \\hat{f} \\in L^{p}\\cap L^{\\infty} \\implies f\\in B(\\mathbb R)$ (algebra of Fourier- Stieltjes transforms )?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/163438",
+  "module": "OMAStatements.S_mo_163438",
+  "file": "statements/mo-163438.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-163438.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a bounded complex Borel measure $\\mu$ on $\\mathbb R$, we define, its Fourier-Stieltjes transform, $\\hat{\\mu}(y)= \\int_{\\mathbb R} e^{-2\\pi ix\\cdot y} d\\mu(x); (y\\in \\mathbb R).$\n\nLet $1\\leq p \\leq \\infty $ and we\n put, $$X_{p}= \\{f\\in L^{p}(\\mathbb R)\\cap L^{\\infty}(\\mathbb R) :\\hat{f}\\in L^{p}(\\mathbb R)\\cap L^{\\infty}(\\mathbb R)\\};$$ and we consider the algebra of Fourier-Stieltjes transforms(functions of Fourier-Stieltjes transforms), namely,\n\n$$B(\\mathbb R) = \\{f:\\mathbb R \\to \\mathbb C : \\exists \\ \\text{bounded complex Borel measure} \\ \\mu \\ \\text{on} \\ \\mathbb R \\ni \\ \\hat{\\mu}= f \\}.$$\n\nFor $p=1,$ clearly, by inversion formula, $X_{p} \\subset B(\\mathbb R).$\n\n My Question: Can we expect, $X_{p}\\subset B(\\mathbb R)$ for $1<p\\leq \\infty $ ? At least for some values of $p;$ or we get a counter examples for some values of $p$ ?\n\nThanks,",
+  "lean": "theorem main :\n    ∀ p : ℝ≥0∞, 1 < p →\n      ∃ f : ℝ → ℂ,\n        MemLp f p volume ∧\n        MemLp f ⊤ volume ∧\n        MemLp (𝓕 f) p volume ∧\n        MemLp (𝓕 f) ⊤ volume ∧\n        ¬ ∃ μ : ComplexMeasure ℝ, fourierStieltjes μ = f",
+  "solution": {
+    "problem_id": "mo-163438",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-163438.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T17:52:26.536775+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T18:04:52Z"
+}
