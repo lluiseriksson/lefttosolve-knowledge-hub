@@ -1,0 +1,36 @@
+{
+  "id": "mo-23134",
+  "title": "Lower bounds for period length of continued fraction of square root",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/23134",
+  "module": "OMAStatements.S_mo_23134",
+  "file": "statements/mo-23134.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-23134.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "EDIT: Dror answered this to my complete satisfaction. The simple continued fraction for $$ \\sqrt{n^2 + 1}$$ has length exactly the same, no dependence on $n$!!!!! No lower bound of the type I wanted is possible.\nThe adjacent reduced indefinite binary quadratic forms in the complete cycle are \n$$ \\langle 1, \\; 2 n, \\; -1 \\rangle $$\n$$ \\langle -1, \\; 2 n, \\; 1 \\rangle $$\n$$ \\langle 1, \\; 2 n, \\; -1 \\rangle $$\nfor a cycle length of 2. \n\nThe first nontrivial solution to the $+1$ Pell equation becomes\n$$ (2 n^2 + 1)^2 - ( n^2 + 1) (2 n)^2 = 1 $$\n\nSo no lower bound on cycle lengths can\ndepend only on the approximate size of the number of\nwhich one is taking the square root, and all my crap below is useless. Oh, well, I put in the effort to write the question carefully, and I got an answer. There is still Dror's idea of short c.f's for $\\sqrt n$ where $n$ avoids this kind of special pattern.\n\nEDIT: evidently Schinzel studied these \"sleepers, creepers, jeepers, etc.\" with known very short continued fraction lengths. So Dror had explicitly asked me whether I wanted to disregard those but I could not recognize the terminology and gave a misleading answer. So my method may be useless, but …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 1 ≤ n →\n      (GenContFract.of (Real.sqrt ((n : ℝ) ^ 2 + 1))).h = n ∧\n      ∀ k : ℕ, (GenContFract.of (Real.sqrt ((n : ℝ) ^ 2 + 1))).s.get? k =\n        some ⟨1, 2 * (n : ℝ)⟩",
+  "solution": {
+    "problem_id": "mo-23134",
+    "handle": "harryxo",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125660",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T02:37:17.77872+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:24:40Z"
+}

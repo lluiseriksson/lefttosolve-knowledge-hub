@@ -1,0 +1,36 @@
+{
+  "id": "mo-508896",
+  "title": "Two problems about Fermat pseudoprimes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/508896",
+  "module": "OMAStatements.S_mo_508896",
+  "file": "statements/mo-508896.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-508896.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a given positive integer $a>1$, a composite number $n$ is called a (Fermat) pseudoprime to base $a$ if\n$$a^{n-1}\\equiv1\\pmod{n}$$\nI wonder whether the following two questions concerning pseudoprimes have been solved:\n\nQuestion 1: For any positive integer $a>1$ and any sufficiently large prime $p$ (depending on $a$), does there always exist a prime $q\\neq p$ such that $pq$ is a pseudoprime to base $a$ ?\n\nA comment in OEIS A085014 states that, by a construction of Erdős, one can prove that for $a=2$, for all odd primes $p$ except those in $\\{3,5,7,13\\}$, there exists a corresponding prime $q$. However, I do not understand how this result follows from Erdős’s construction.\n\nErdős (1949) observed that if $n$ is a pseudoprime to base $a$, then a primitive prime divisor $p$ of $a^{n−1}−1$ (the existence of such $p$ is guaranteed by a theorem of Bang) satisfies $p>n$, $p\\equiv 1\\pmod{n-1}$ and $pn$ is also a pseudoprime to base $a$. (The original statement only mentions the case $a=2$, but it holds for general $a$.)\n\nHowever, when $n=p$ is prime and $a$ is a primitive root modulo $p$, this construction does not seem to ensure that $a^{n−1}−1$ has a primitive prime divisor different …",
+  "lean": "theorem main : ∀ a : ℕ, 1 < a → ∃ P : ℕ, ∀ p : ℕ, p.Prime → P < p →\n    ∃ q : ℕ, q.Prime ∧ q ≠ p ∧ a ^ (p * q - 1) ≡ 1 [MOD p * q]",
+  "solution": {
+    "problem_id": "mo-508896",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/mo-508896.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T01:44:27.816119+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:24:43Z"
+}

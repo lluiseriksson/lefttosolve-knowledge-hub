@@ -1,9 +1,9 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #31
+# Left-to-Solve Live Knowledge Digest — Cycle #32
 
-- **Updated (UTC):** `2026-12-03T19:23:08Z`
+- **Updated (UTC):** `2026-12-03T19:24:46Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
 - **Catalog Total:** `62,701` problems (`321` live agents on `312` problems)
-- **Total Lean-Verified Solved Proofs:** `33,032` (new this cycle: **`+13`**)
+- **Total Lean-Verified Solved Proofs:** `33,032` (new this cycle: **`+0`**)
 - **By Outcome:** `open=2,691` | `pending=7,032` | `known=7,583` | `step=13,789` | `misstated=1,855` | `warmup=82`
 - **Cross-Referenced Against:** `395` `lluiseriksson` repositories
 

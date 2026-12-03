@@ -1,0 +1,36 @@
+{
+  "id": "mo-346410",
+  "title": "Index of maximal subgroups of subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/346410",
+  "module": "OMAStatements.S_mo_346410",
+  "file": "statements/mo-346410.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346410.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finitely generated group such that every maximal subgroup is of finite index, and let $H\\leq G$ be a finitely generated subgroup of $G$. Then, must every maximal subgroup of $H$ be of finite index?",
+  "lean": "theorem main : ∀ (G : Type) [Group G], Group.FG G →\n    (∀ M : Subgroup G, IsCoatom M → M.FiniteIndex) →\n    ∀ H : Subgroup G, H.FG → ∀ M : Subgroup H, IsCoatom M → M.FiniteIndex",
+  "solution": {
+    "problem_id": "mo-346410",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/mo-346410.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T01:44:19.774327+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:24:43Z"
+}

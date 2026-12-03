@@ -1,0 +1,37 @@
+{
+  "id": "mo-386554",
+  "title": "Big Zariski topos and classifying topos of local rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/386554",
+  "module": "OMAStatements.S_mo_386554",
+  "file": "statements/mo-386554.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386554.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the paper ``Using the internal language of toposes in algebraic geometry'', Blechschmidt mentions several approaches to defining the big Zariski topos over a scheme. I have two questions, which are really only about working over $\\mathrm{Spec}\\mathbb{Z}$.\n\n• I have seen (for example on nLab) that $\\mathrm{Sh}(\\mathrm{CRing}_{fp}^{op})$ is the classifying topos of the theory of local rings. This is nice because then the points of the topos are exactly local rings in $\\mathrm{Set}$. I was wondering what exactly does the restricting to finitely presented rings achieve? Is it necessary for proving it is the classifying topos or is it just to bypass size issues? If so...\n\n• Let $\\mathscr{U}$ be a Grothendieck universe and define $\\mathrm{Sh}(\\mathrm{CRing}_{\\mathscr{U}}^{op})$ as sheaves on the dual category of commutative rings in $\\mathscr{U}$ with respect to the Zariski topology. Then is $\\mathrm{Sh}(\\mathrm{CRing}_{\\mathscr{U}}^{op})$ the classifying topos of local rings in $\\mathscr{U}$? If not, is it related in some way?\n\nFor reference, I am very much an amateur in topos theory so my questions may be ill-formulated. I apologise in advance.",
+  "lean": "theorem main : ∃ Φ₁ Φ₂ : GrothendieckTopology.Point.{u} zariski.{u},\n    Nonempty (IsFP.{u}.ι ⋙ Φ₁.fiber ≅ IsFP.{u}.ι ⋙ Φ₂.fiber) ∧ IsEmpty (Φ₁ ≅ Φ₂)",
+  "solution": {
+    "problem_id": "mo-386554",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125606",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T02:33:12.588669+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:24:41Z"
+}

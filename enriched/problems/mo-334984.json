@@ -1,0 +1,36 @@
+{
+  "id": "mo-334984",
+  "title": "Elliptic curve model of the finite field extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/334984",
+  "module": "OMAStatements.S_mo_334984",
+  "file": "statements/mo-334984.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334984.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently Thorsten Kleinjung and Benjamin Wesolowski published https://arxiv.org/abs/1906.10668\nThere is the definition of an elliptic curve model of a finite field extension:\n\n Definition 2.1 (Elliptic curve model). Consider a prime power $q$ and\n an integer $n > 1$. Suppose there is an ordinary elliptic curve $E$\n defined over $\\mathbb F_q$, a rational point $Q\\in E(\\mathbb F_q)$ and an irreducible divisor\n $I$ of degree $n$ over $\\mathbb F_q$ such that for any $f\\in \\mathbb F_q(E)$, one has $f\\circ \\phi_q\\equiv f\\circ \\tau_Q \\mod I$,\n where $\\phi_q$ is the q-Frobenius and $\\tau_Q$ is the translation by\n $Q$. Then, $\\mathbb F_q[I]\\cong \\mathbb F_{q^n}$, and we call $(E,Q,I)$ a $(q,n)$-elliptic curve model\n of the field $\\mathbb F_{q^n}$.\n\nTell me what is the meaning of maps equivalence modulo divisor, please. And in what book can I find the detailed presentation of the topic.\nThanks.",
+  "lean": "theorem main :\n    ∀ (F : Type*) [Field F] [Fintype F] (E : WeierstrassCurve.Affine F) [E.IsElliptic]\n      (A : ValuationSubring E.FunctionField) [IsDiscreteValuationRing A]\n      [Algebra F A] [IsScalarTower F A E.FunctionField],\n      let κ := IsLocalRing.ResidueField A\n      ∀ (n : ℕ), 1 < n → Module.finrank F κ = n →\n      ∀ f g : A,\n        (A.valuation (f.val - g.val) < 1 ↔ IsLocalRing.residue A f = IsLocalRing.residue A g) ∧\n        (IsLocalRing.residue A f = IsLocalRing.residue A g ↔\n          ∀ σ : κ →ₐ[F] AlgebraicClosure F, σ (IsLocalRing.residue A f) =\n            σ (IsLocalRing.residue A g))",
+  "solution": {
+    "problem_id": "mo-334984",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105855",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T01:47:38.980795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:24:42Z"
+}

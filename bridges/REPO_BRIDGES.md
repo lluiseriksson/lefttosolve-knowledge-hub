@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-03T19:23:08Z` (Cycle #31). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-03T19:24:46Z` (Cycle #32). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (231 enriched items)
+## Domain: `algebra_complexity_coding_info` (237 enriched items)
 
 - **`mo-427559`** (`pending` / `proof`, 2026-12-03) — Hochschild cohomology and outer automorphisms
   - Repos: none | Detail: `enriched/problems/mo-427559.json`
@@ -65,7 +65,7 @@ Updated `2026-12-03T19:23:08Z` (Cycle #31). Each entry includes the Lean 4 theor
   - Repos: `pauli-weyl-quantum-ricci-curvature`, `quantum-hedetniemi-operator-calculus`, `det-matrix-product-verification-certificates`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-294546.json`
   - Lean: `theorem main :     -- 1. Classical circle baseline: derivative multiplier, Parseval, and exact Sobolev equivalence     ((∀ (S : Finset ℤ) (c : ℤ → ℂ) (k : ℕ) (n : ℤ),         (∫ θ `
 
-## Domain: `analytic_number_theory_arithmetic` (155 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (161 enriched items)
 
 - **`mo-410114`** (`pending` / `proof`, 2026-12-03) — Frobenius endomorphism is not flat
   - Repos: `respaldo-riemann-prime-resolvent`, `boolean-fourier-arrow-geometry`, `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry` | Detail: `enriched/problems/mo-410114.json`
@@ -121,7 +121,7 @@ Updated `2026-12-03T19:23:08Z` (Cycle #31). Each entry includes the Lean 4 theor
   - Repos: `complex-polynomial-szego-mahler-geometry`, `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-195653.json`
   - Lean: `theorem main :     ∀ (k : Type) [Field k] [Fintype k] [CharP k 2],       ∃ (K : Type) (_ : Field K) (_ : Algebra (RatFunc k) K)         (_ : Algebra (Polynomial k) K) (_ : IsScalar`
 
-## Domain: `erdos_combinatorics_graphs` (113 enriched items)
+## Domain: `erdos_combinatorics_graphs` (115 enriched items)
 
 - **`mo-391284`** (`pending` / `proof`, 2026-12-03) — The dual of $\mathrm{BV}$
   - Repos: `det-matrix-product-verification-certificates`, `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ`, `coding-discrete-information-geometry`, `local-certification-phase-boundary` | Detail: `enriched/problems/mo-391284.json`
@@ -231,7 +231,7 @@ Updated `2026-12-03T19:23:08Z` (Cycle #31). Each entry includes the Lean 4 theor
   - Repos: `quantum-entropic-metric-geometry`, `tropical-kleene-spectral-geometry`, `aqft-split-inclusion-series`, `coding-discrete-information-geometry` | Detail: `enriched/problems/mo-322371.json`
   - Lean: `theorem main : ∃ (a : ℕ → ℕ → Bool) (f : PowerSeries ℤ_[2]) (c : ℤ_[2]),     (∀ m, HasSum (fun n => if a n m then (2:ℤ_[2])^n else 0) (PowerSeries.coeff m f)) ∧     (1 - PowerSerie`
 
-## Domain: `spectral_matrix_operator_pde` (149 enriched items)
+## Domain: `spectral_matrix_operator_pde` (151 enriched items)
 
 - **`mo-420098`** (`pending` / `disproof`, 2026-12-03) — Minimal number of generators of kernel of a matrix of polynomials over $\mathbb Q$ and $\mathbb Z$
   - Repos: `matrix-logdet-means-resolvent-perron`, `det-matrix-product-verification-certificates`, `finite-free-otto-villani`, `free-prob-sparse-hamiltonian-certificates` | Detail: `enriched/problems/mo-420098.json`

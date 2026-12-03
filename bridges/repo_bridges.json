@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-03T19:23:08Z",
-  "cycle": 31,
-  "count": 447,
+  "updated_utc": "2026-12-03T19:24:46Z",
+  "cycle": 32,
+  "count": 457,
   "items": [
     {
       "problem_id": "mo-427559",
@@ -11975,6 +11975,73 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-23134",
+      "title": "Lower bounds for period length of continued fraction of square root",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:37:17.77872+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125660",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_23134",
+      "proofFile": "proofs/mo-23134.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, 1 ≤ n →\n      (GenContFract.of (Real.sqrt ((n : ℝ) ^ 2 + 1))).h = n ∧\n      ∀ k : ℕ, (GenContFract.of (Real.sqrt ((n : ℝ) ^ 2 + 1))).s.get? k =\n        some ⟨1, 2 * (n : ℝ)⟩",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "continued fraction"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "openai-simple-polytope-diameter-certificates",
+        "qst-resolvent-monotones-complete-convertibility",
+        "unary-tracker-t-count-lower-bounds"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-111465",
+      "title": "finite etale group scheme  over a field",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:37:16.505453+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118773",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_111465",
+      "proofFile": "proofs/mo-111465.lean",
+      "lean_preview": "theorem main :\n    ∃ (k : Type) (hk : Field k),\n      letI : Field k := hk\n      ∃ (A : Type) (hA : CommRing A),\n        letI : CommRing A := hA\n        ∃ hH : HopfAlgebra k A,\n          letI : HopfAlgebra k A := hH\n          Module.Finite k A ∧ Algebra.Etale k A ∧\n            ∀ n : ℕ, ¬ Nonempty (A",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "galois",
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-theory-delsarte-ml-geometry",
+        "quantum-entropic-metric-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "radical-turnpike-galois-barriers-and-sdp",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
       "problem_id": "oeis-a398270",
       "title": "A398270: Array read by antidiagonals: T(n,k) is the feedback vertex set number of the grid graph Pn X Pk.",
       "outcome": "pending",
@@ -12205,6 +12272,39 @@
       ],
       "top_repo_score": 7,
       "priority_score": 114
+    },
+    {
+      "problem_id": "mo-386554",
+      "title": "Big Zariski topos and classifying topos of local rings",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:33:12.588669+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125606",
+      "fields": [
+        "Algebraic Geometry",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_386554",
+      "proofFile": "proofs/mo-386554.lean",
+      "lean_preview": "theorem main : ∃ Φ₁ Φ₂ : GrothendieckTopology.Point.{u} zariski.{u},\n    Nonempty (IsFP.{u}.ι ⋙ Φ₁.fiber ≅ IsFP.{u}.ι ⋙ Φ₂.fiber) ∧ IsEmpty (Φ₁ ≅ Φ₂)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "coding-krawtchouk-chi2-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "local-certification-phase-boundary"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
     },
     {
       "problem_id": "oeis-a358267",
@@ -12633,6 +12733,43 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-334984",
+      "title": "Elliptic curve model of the finite field extension",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:47:38.980795+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105855",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_334984",
+      "proofFile": "proofs/mo-334984.lean",
+      "lean_preview": "theorem main :\n    ∀ (F : Type*) [Field F] [Fintype F] (E : WeierstrassCurve.Affine F) [E.IsElliptic]\n      (A : ValuationSubring E.FunctionField) [IsDiscreteValuationRing A]\n      [Algebra F A] [IsScalarTower F A E.FunctionField],\n      let κ := IsLocalRing.ResidueField A\n      ∀ (n : ℕ), 1 < n → M",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "elliptic",
+        "frobenius",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "curve-isoperimetric-csf-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "extension-complexity-nonadditivity-certificates",
+        "quantum-entropic-metric-geometry",
+        "border-vp-vnp-residue-certificates",
+        "choi-tensor-power-positivity-and-indecomposability"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 138
+    },
+    {
       "problem_id": "mo-439787",
       "title": "Can a polytopal graph be \"centrally symmetric\" in more than one way?",
       "outcome": "pending",
@@ -12664,6 +12801,41 @@
       ],
       "top_repo_score": 13,
       "priority_score": 108
+    },
+    {
+      "problem_id": "mo-508896",
+      "title": "Two problems about Fermat pseudoprimes",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:44:27.816119+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/mo-508896.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_508896",
+      "proofFile": "proofs/mo-508896.lean",
+      "lean_preview": "theorem main : ∀ a : ℕ, 1 < a → ∃ P : ℕ, ∀ p : ℕ, p.Prime → P < p →\n    ∃ q : ℕ, q.Prime ∧ q ≠ p ∧ a ^ (p * q - 1) ≡ 1 [MOD p * q]",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "erdős",
+        "fermat",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "sunflower-base-certificates",
+        "nearly-optimal-integer-roots-certificates",
+        "positive-curvature-clique-exclusion-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
     },
     {
       "problem_id": "mo-422505",
@@ -12700,6 +12872,67 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "mo-346410",
+      "title": "Index of maximal subgroups of subgroups",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T01:44:19.774327+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/mo-346410.lean",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_346410",
+      "proofFile": "proofs/mo-346410.lean",
+      "lean_preview": "theorem main : ∀ (G : Type) [Group G], Group.FG G →\n    (∀ M : Subgroup G, IsCoatom M → M.FiniteIndex) →\n    ∀ H : Subgroup G, H.FG → ∀ M : Subgroup H, IsCoatom M → M.FiniteIndex",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "hitting-time-index-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "arxiv-2009.08444",
+      "title": "A five distance theorem for Kronecker sequences",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:44:15.801766+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/arxiv-2009.08444.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2009_08444",
+      "proofFile": "proofs/arxiv-2009.08444.lean",
+      "lean_preview": "theorem main :\n    ∀ (A : Matrix (Fin 3) (Fin 3) ℝ), |A.det| = 1 →\n      ∀ (α : Fin 3 → ℝ) (N : ℕ), (distances A α N).encard ≤ 9",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "kronecker",
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "matrix-logdet-means-resolvent-perron",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "vinogradov-two-source-extractors-certificates",
+        "beyond-gap-gibbs-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 127
     },
     {
       "problem_id": "mo-362650",
@@ -13575,6 +13808,102 @@
       ],
       "top_repo_score": 8,
       "priority_score": 132
+    },
+    {
+      "problem_id": "mo-359686",
+      "title": "Conjecture by Ekedahl on Weyl groups and Abelian varieties",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T23:24:44.06828+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121469",
+      "fields": [
+        "Algebraic Geometry",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_359686",
+      "proofFile": "proofs/mo-359686.lean",
+      "lean_preview": "theorem main : ∀ g : ℕ,\n    Nat.card {w : Equiv.Perm (Fin g) × (Fin g → Bool) // InInterval w} =\n      ∑ k ∈ Finset.range (g+1), k.factorial * Nat.stirlingSecond (g+1) (k+1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "group"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "det-matrix-product-verification-certificates",
+        "harmonic-uncertainty-frame-geometry",
+        "magnetic-laplacian-frustration-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "oeis-a125607",
+      "title": "A125607: Lesser of the smallest pair of consecutive positive reduced quadratic residues modulo p = prime(n) > 5.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T23:20:09.561309+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122502",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a125607",
+      "proofFile": "proofs/oeis-a125607.lean",
+      "lean_preview": "theorem main : Irrational residueConstant",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "erdos-1033-triangle-degree-sum",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 95
+    },
+    {
+      "problem_id": "oeis-a290515",
+      "title": "A290515: a(n) = smallest number that is the start of a gap of size n between successive prime powers (A000961), or 0 if no such number exis",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T23:15:19.361722+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122467",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a290515",
+      "proofFile": "proofs/oeis-a290515.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, 1 ≤ n → ∃ a : ℕ, IsPPowOrOne a ∧ IsPPowOrOne (a + n) ∧\n      ∀ b : ℕ, a < b → b < a + n → ¬ IsPPowOrOne b",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "beyond-gap-gibbs-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "ym-mass-gap-lean-verification"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
     },
     {
       "problem_id": "mo-142344",

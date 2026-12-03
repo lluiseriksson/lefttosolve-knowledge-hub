@@ -1,0 +1,37 @@
+{
+  "id": "mo-359686",
+  "title": "Conjecture by Ekedahl on Weyl groups and Abelian varieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/359686",
+  "module": "OMAStatements.S_mo_359686",
+  "file": "statements/mo-359686.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359686.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A conjecture was made on p.14 in \"Cycle Classes of the E-O Stratification on the Moduli of Abelian Varieties\" by Torsten Ekedahl (late, excellent contributor to MO) and Gerard Van Der Geer concerning number of elements of the Weyl groups defined in the initial paragraph of the paper and supposing these can be identified with OEIS A000629.\n\n Conjecture. Fix a positive integer $g$. Let $W_g$ be the subgroup\n \\begin{align}\n\\left\\{\\sigma \\in S_{2g} \\mid \\sigma\\left(i\\right) + \\sigma\\left(2i+1-g\\right) = 2g + 1 \\text{ for all } g \\right\\}\n\\end{align}\n of the symmetric group $S_{2g}$; this is a Coxeter group of type $C_{g}$. It is isomorphic to the semi-direct product $S_g \\ltimes \\left( \\mathbb Z / 2 \\mathbb Z \\right)^g$, where $S_g$ acts on $\\left( \\mathbb Z / 2 \\mathbb Z \\right)^g$ by permuting the factors.\n\n Let $w_\\varnothing \\in W_g$ be the permutation that sends $1, 2, \\ldots, g, g+1, g+2, \\ldots, 2g$ to $g+1, g+2, \\ldots, 2g, 1, 2, \\ldots, g$, respectively. Let $\\leq$ denote the Bruhat order on $W_g$. Then, the number of all $w \\in W_g$ that satisfy $w \\leq w_\\varnothing$ is\n \\begin{align}\n\\left. \\left(x \\dfrac{d}{dx}\\right)^g \\left(\\dfrac{1}{1-x}\\right) …",
+  "lean": "theorem main : ∀ g : ℕ,\n    Nat.card {w : Equiv.Perm (Fin g) × (Fin g → Bool) // InInterval w} =\n      ∑ k ∈ Finset.range (g+1), k.factorial * Nat.stirlingSecond (g+1) (k+1)",
+  "solution": {
+    "problem_id": "mo-359686",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121469",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T23:24:44.06828+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-03T19:24:37Z"
+}
