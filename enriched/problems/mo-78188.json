@@ -1,0 +1,36 @@
+{
+  "id": "mo-78188",
+  "title": "Decomposition of Haar measure other than Hurwitz's",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/78188",
+  "module": "OMAStatements.S_mo_78188",
+  "file": "statements/mo-78188.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-78188.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hurwitz defined a decomposition of the Haar measure on $SO(n)$ based on Given's rotation. So by left multiplication of Givens rotation one can always bring an orthogonal matrix into the identity. The order of multiplication is $R(1,2;\\theta_1)R(2,3;\\theta_2) \\ldots R(n-1,n;\\theta_{n-1}) R(2,3;\\theta_n) \\ldots R(n-1,n;\\theta_{\\binom{n}{2}})$ where the $\\theta$'s are independent and have certain beta distributions (not identically distributed). My question is whether this decomposition holds for other product of Givens rotations. Also if we take uniform iid $\\theta_j$'s, is the singularity always on the set where some $\\theta_j = 0 $ or $\\pi$? This is the case for the Hurwitz decomposition. If not please describe the singular set for iid uniform $\\theta_j$'s. For a reference of Hurwitz decomposition, see the paper by Diaconis and Saloff-Coste: www-stat.stanford.edu/~cgates/PERSI/papers/kac10.pdf",
+  "lean": "theorem main :\n    ∀ (n m : ℕ), 2 ≤ n → m = n.choose 2 →\n      ∀ (w : Fin m → Fin n × Fin n),\n        (∀ t : Fin m, (w t).1 < (w t).2) →\n        Function.Injective w →\n        ∀ (θ : Fin m → ℝ),\n          (∀ t : Fin m, θ t ≠ 0 ∧ θ t ≠ Real.pi) →\n          ¬ LocalSingular n m w θ",
+  "solution": {
+    "problem_id": "mo-78188",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/160814",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T20:38:44.576449+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:45:09Z"
+}

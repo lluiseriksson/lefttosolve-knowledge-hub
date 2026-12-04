@@ -1,0 +1,36 @@
+{
+  "id": "mo-165154",
+  "title": "Sensitivity analysis in conic optimization",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/165154",
+  "module": "OMAStatements.S_mo_165154",
+  "file": "statements/mo-165154.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-165154.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a conic optimization of the form:\n\n$$\\min_x \\langle c, x \\rangle,\\ \\text{s.t.}\\ Ax = b,\\ x \\in K.$$\n\nwhere $x \\in \\mathbb{R}^{n}$, $A$ is an $m \\times n$ matrix, $b \\in \\mathbb{R}^m$, $K$ is a self dual cone in $\\mathbb{R}^n$ and $\\langle~,~\\rangle$ is the standard Euclidean inner product on $\\mathbb{R}^n$.\n\nI am looking for conditions under which the optimal value function is a continuous function of perturbations in the vector $b$. In particular, if we replace $b$ with $b + \\Delta b$, so the linear constraint becomes $Ax = b + \\Delta b$, and if we let $\\phi ( \\Delta b)$ denote the optimal value of this perturbed problem, I am interested in when $| \\phi(0) - \\phi(\\Delta b) | \\rightarrow 0$ as $\\| \\Delta b\\|_{\\infty} \\rightarrow 0$.\n\nI have seen results that show $\\phi(\\Delta b)$ is a linear function in $\\Delta b$ for perturbations that preserve the optimal partitions, but I am interested in the case when the optimal partition is not necessarily preserved.",
+  "lean": "theorem main : ∀ (n m : ℕ) (K : ConvexCone ℝ (Coord n))\n    (_selfDual : ∀ x, x ∈ K ↔ ∀ z ∈ K, 0 ≤ ∑ i, x i * z i)\n    (A : Coord n →ₗ[ℝ] Coord m) (c : Coord n →ₗ[ℝ] ℝ) (b : Coord m),\n    (costs K A c b).Nonempty → BddBelow (costs K A c b) →\n    (b ∈ interior (A '' (K : Set (Coord n))) ↔\n      ((∀ᶠ y in 𝓝 b, (costs K A c y).Nonempty ∧ BddBelow (costs K A c y)) ∧\n        ContinuousAt (fun y => sInf (costs K A c y)) b))",
+  "solution": {
+    "problem_id": "mo-165154",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91223",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T20:20:28.29888+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:45:23Z"
+}

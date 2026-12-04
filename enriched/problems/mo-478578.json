@@ -1,0 +1,37 @@
+{
+  "id": "mo-478578",
+  "title": "On the parity of the sum $\\sum_{1\\le j<k\\le p-1\\atop p\\nmid aj^2+bjk+ck^2}(aj^2+bjk+ck^2)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/478578",
+  "module": "OMAStatements.S_mo_478578",
+  "file": "statements/mo-478578.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478578.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "QUESTION. Let $p$ be an odd prime and let $a,b,c\\in\\mathbb Z$. How to determine the parity of the sum\n$$S_p(a,b,c)=\\sum_{1\\le j<k\\le p-1\\atop p\\nmid aj^2+bjk+ck^2}(aj^2+bjk+ck^2)$$\nin terms of $a,b,c$ and $p$? Can one find an explicit pattern for the parity of $S_p(a,b,c)$?\n\nYour comments are welcome!",
+  "lean": "theorem main :\n    ∀ (p : ℕ) (a b c : ℤ), p.Prime → Odd p →\n      restrictedSum p a b c % 2 = parityFormula p a b c % 2",
+  "solution": {
+    "problem_id": "mo-478578",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-478578.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:26.838192+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:45:25Z"
+}

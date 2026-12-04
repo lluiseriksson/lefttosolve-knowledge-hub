@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a239126",
+  "title": "A239126: Rectangular array showing the starting values M(n, k), k >= 1, for the Collatz operation (ud)^n, n >= 1, ending in an odd number, ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A239126",
+  "module": "OMAStatements.S_oeis_a239126",
+  "file": "statements/oeis-a239126.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a239126.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The two operations on natural numbers m used in the Collatz 3x+1 conjecture are here (following the M. Trümper paper given in the link) denoted by u for 'up' and d for 'down': u m = 3*m+1, if m is odd, and d m = m/2 if m is even. The present array gives all start numbers M(n, k) for the Collatz word (ud)^n = s^n (s = ud is useful because, except for the one letter word u, at least one d follows a letter u), with n >= 1, and k >= 1. Such Collatz sequences have the maximal number of u's (grow fastest).",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → ∀ m : ℕ,\n    (followsUD n m ↔ ∃ k : ℕ, 1 ≤ k ∧ m + 1 = 2 ^ (n + 1) * k) ∧\n    (followsUD n m → ups (2 * n) m = n ∧ ∀ x : ℕ, ups (2 * n) x ≤ n)",
+  "solution": {
+    "problem_id": "oeis-a239126",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76530",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-04T20:39:13.429126+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:45:11Z"
+}

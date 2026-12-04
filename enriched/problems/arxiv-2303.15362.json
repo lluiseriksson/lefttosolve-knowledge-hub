@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2303.15362",
+  "title": "Very well-covered graphs by Betti splittings",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2303.15362",
+  "module": "OMAStatements.S_arxiv_2303_15362",
+  "file": "statements/arxiv-2303.15362.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2303.15362.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we conjecture the same is true for each power of the cover ideal of a Cohen-Macaulay very well-covered graph, and settle it in the bipartite case.\n\nA very well-covered graph is an unmixed graph without isolated vertices such that the height of its edge ideal is half of the number of vertices. We study these graphs by means of Betti splittings and mapping cone constructions. We show that the cover ideals of Cohen-Macaulay very well-covered graphs are splittable. As a consequence, we compute explicitly the minimal graded free resolution of the cover ideals of such a class of graphs and prove that these graphs have homological linear quotients. Finally, we conjecture the same is true for each power of the cover ideal of a Cohen-Macaulay very well-covered graph, and settle it in the bipartite case.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (xx xy : Fin n → Fin n → Bool), 0 < n → validGraph xx xy = true →\n      ∀ l : ℕ, 0 < l →\n        let d := 2 * n\n        let G := powers d (covers xx xy) l\n        lexQuotients d G = true ∧ ∀ k : ℕ, lexQuotients d (shifts d k G) = true",
+  "solution": {
+    "problem_id": "arxiv-2303.15362",
+    "handle": "marcusbuffett",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/160903",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T20:38:47.570448+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:45:13Z"
+}

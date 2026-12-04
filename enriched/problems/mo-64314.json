@@ -1,0 +1,36 @@
+{
+  "id": "mo-64314",
+  "title": "Levy theorem for signed measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/64314",
+  "module": "OMAStatements.S_mo_64314",
+  "file": "statements/mo-64314.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-64314.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Levy theorem states that if $(\\mu_n)_n$ is a sequence of probability measures on $\\mathbb{R}^d$ such that the sequence of Fourier transforms $(\\mathcal{F}(\\mu_n))_n$ converges pointwise to a function $f\\colon\\mathbb{R}^d\\to\\mathbb{R}$ that is continuous at $0$, then there exists a unique probability $\\mu$ with $\\mathcal{F}(\\mu)=f$, and $(\\mu_n)$ tends weakly to $\\mu$ in $\\mathbb{R}^d$.\n\nThe question: Is there a version for signed bounded measures on $\\mathbb{R}^d$.\n\nThanks in advance.",
+  "lean": "theorem main : ∀ (P N : ℕ → Measure ℝ), (∀ n, IsFiniteMeasure (P n)) →\n    (∀ n, IsFiniteMeasure (N n)) → ∀ f : ℝ → ℂ,\n    (∀ t, Tendsto (fun n => charFun (P n) t - charFun (N n) t) atTop (𝓝 (f t))) →\n    ContinuousAt f 0 →\n    ∃ P₀ N₀ : Measure ℝ, IsFiniteMeasure P₀ ∧ IsFiniteMeasure N₀ ∧\n      (∀ t, charFun P₀ t - charFun N₀ t = f t) ∧\n      ∀ g : BoundedContinuousFunction ℝ ℝ,\n        Tendsto (fun n => (∫ x, g x ∂(P n)) - ∫ x, g x ∂(N n)) atTop\n          (𝓝 ((∫ x, g x ∂P₀) - ∫ x, g x ∂N₀))",
+  "solution": {
+    "problem_id": "mo-64314",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74330",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-04T06:49:35.581699+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:45:29Z"
+}

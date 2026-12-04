@@ -1,0 +1,37 @@
+{
+  "id": "mo-350003",
+  "title": "Infinite connected $T_2$-space with fixed-cardinality fibers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/350003",
+  "module": "OMAStatements.S_mo_350003",
+  "file": "statements/mo-350003.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350003.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is an example of a connected $T_2$-space $(X,\\tau)$ with $X$ infinite and the following property?\n\n If $\\alpha \\leq |X|$ is a non-empty cardinal, then there is a continuous map $f:X\\to X$ such that $|f^{-1}(\\{y\\})| = \\alpha$ for all $y\\in X$.",
+  "lean": "theorem main :\n    ∃ (X : Type) (_ : TopologicalSpace X),\n      ConnectedSpace X ∧ T2Space X ∧ Infinite X ∧\n      ∀ α : Cardinal.{0}, α ≠ 0 → α ≤ Cardinal.mk X →\n        ∃ f : X → X, Continuous f ∧ ∀ y : X, Cardinal.mk (f ⁻¹' {y}) = α",
+  "solution": {
+    "problem_id": "mo-350003",
+    "handle": "l0rinc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161007",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:38:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:45:27Z"
+}

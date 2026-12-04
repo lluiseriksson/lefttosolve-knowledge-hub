@@ -1,0 +1,36 @@
+{
+  "id": "mo-326903",
+  "title": "Do kissing numbers with distance $d$ always grow polynomially or exponentially in dimension?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/326903",
+  "module": "OMAStatements.S_mo_326903",
+  "file": "statements/mo-326903.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326903.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A_d(n)$ be the largest number of points that can be packed on the $n$-unit sphere, such that every point is at least $d$ apart. Compare with, for instance, https://arxiv.org/abs/1507.03631\n\nWhen d=1, these are the standard kissing numbers, and they are known to grow exponentially in n. For any smaller d we can see that it must be exponential as well, because there is a simple exponential upper bound based on solid angles subtended by $A$-many circles on the surface.\n\nFor d=√2, these are vectors that are \"at least\" orthogonal (nonpositive inner product), and $A_d(n)$ is just 2n, in an octahedral packing. This implies that for any d>√2, the growth in n is at most linear.\n\nOn a smaller note, for d≥√3, A_d(n) is a constant in n.\n\nQuestion: What happens for values of $d \\in (1,\\sqrt 2)$? Is it true that $A_d(n)$ is always either asymptotically linear, or at least exponential? If so, is the transition at d=√2 exactly?\n\nAnd a side question, is $A_d(n)$ always either asymptotically linear or constant on $d\\in(\\sqrt 2,\\sqrt 3)$?",
+  "lean": "theorem main :\n    (∀ d : ℝ, 0 < d → d < Real.sqrt 2 →\n      ∃ c : ℝ, 1 < c ∧ ∀ n : ℕ, 1 ≤ n →\n        ∃ S : Finset (EuclideanSpace ℝ (Fin n)),\n          IsSphericalPacking n d S ∧ c ^ n ≤ (S.card : ℝ)) ∧\n    (∀ n : ℕ,\n      (∃ S : Finset (EuclideanSpace ℝ (Fin n)),\n        IsSphericalPacking n (Real.sqrt 2) S ∧ S.card = 2 * n) ∧\n      (∀ S : Finset (EuclideanSpace ℝ (Fin n)),\n        IsSphericalPacking n (Real.sqrt 2) S → S.card ≤ 2 * n)) ∧\n    (∀ d : ℝ, Real.sqrt 2 < d →\n      ∃ C : ℝ, ∀ (n : ℕ) (S : Finset (EuclideanSpace ℝ (Fin n))),\n        IsSphericalPacking n d S → (S.card : ℝ) ≤ C)",
+  "solution": {
+    "problem_id": "mo-326903",
+    "handle": "Trlstanc",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/160844",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:38:45.258583+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:45:08Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.20071",
+  "title": "Is the Signed Zarankiewicz Number the Same as the Recursive-line Zarankiewicz Number?",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.20071",
+  "module": "OMAStatements.S_arxiv_2609_20071",
+  "file": "statements/arxiv-2609.20071.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.20071.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Whether \\(z_{SL}(m,n)=z_{RL}(m,n)\\) in general remains an open problem.\n\nLöfberg and Qi introduced the second order Zarankiewicz number \\(z_2\\), the recursive-line Zarankiewicz number \\(z_{RL}\\), and the signed Zarankiewicz number \\(z_{SL}\\) for doubly simple biquadratic forms. It was shown that \\[ z_2(m,n)\\ge z_{SL}(m,n)\\ge z_{RL}(m,n) \\] for all \\(m\\) and \\(n\\). However, there was no evidence that there exist particular \\(m\\) and \\(n\\) such that \\(z_{SL}(m,n)>z_{RL}(m,n)\\). The motivation for introducing \\(z_{SL}\\) was as follows: during the study of the exceptional case \\(m=15\\), \\(n=6\\), Löfberg and Qi showed that \\[ z_2(15,6)=z_{SL}(15,6)=60, \\] but the exact value of \\(z_{RL}(15,6)\\) was unknown then. In this paper we show that \\[ z_{RL}(15,6)=60. \\] This eliminates the motivation for introducing \\(z_{SL}\\). Whether \\(z_{SL}(m,n)=z_{RL}(m,n)\\) in general remains an open problem. Recently, Lebedev presented an explicit construction separating the augmented Zarankiewicz number \\(z_A\\) from the limited augmented Zarankiewicz number \\(z_L\\) at \\(m=n=1893\\). We hope that the separation problem for \\(z_{SL}\\) and \\(z_{RL}\\) can also be solved. We also present the exact values of \\(z_{RL}(m,6)\\) for \\(6\\le m\\le 16\\).",
+  "lean": "theorem main :\n    (∀ m : ℕ, ∀ S : Fin m → Finset (Fin 6), RectangleFree S →\n      (∑ i, (S i).card) ≤ m + 15 ∧ 2 * (∑ i, (S i).card) ≤ 3 * m + 15) ∧\n    ∀ q : ℕ, ∃ S : Fin (15 + q) → Finset (Fin 6),\n      RectangleFree S ∧ (∑ i, (S i).card) = 15 + q + 15",
+  "solution": {
+    "problem_id": "arxiv-2609.20071",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131757",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T08:00:46.531116+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:45:20Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a128746",
+  "title": "A128746: Height of the last peak summed over all skew Dyck paths of semilength n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A128746",
+  "module": "OMAStatements.S_oeis_a128746",
+  "file": "statements/oeis-a128746.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a128746.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: -(n+2)*(n-1)*a(n) +(6*n^2-3*n+2)*a(n-1) -5*n*(n-2)*a(n-2)=0.",
+  "lean": "theorem main : ∀ n : ℕ, 3 ≤ n →\n    (-(n : ℚ) ^ 2 - (n : ℚ) + 2) * a n + (6 * (n : ℚ) ^ 2 - 3 * (n : ℚ) + 2) * a (n - 1)\n      + (-5 * (n : ℚ) ^ 2 + 10 * (n : ℚ)) * a (n - 2) = 0",
+  "solution": {
+    "problem_id": "oeis-a128746",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/73325",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-11-30T15:57:56.172788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:45:25Z"
+}

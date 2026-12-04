@@ -1,0 +1,359 @@
+{
+  "id": "CongruentNumber.Tunnell_even",
+  "title": "Congruent Number — Tunnell even",
+  "source": "Wikipedia",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 43,
+  "fame": 85,
+  "points": 36,
+  "ref": "https://en.wikipedia.org/wiki/Congruent_number",
+  "module": "FormalConjectures.Wikipedia.CongruentNumber",
+  "file": "FormalConjectures/Wikipedia/CongruentNumber.lean",
+  "line": 111,
+  "proofFile": "proofs/CongruentNumber.Tunnell_even.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Tunnell's theorem (necessary condition) for even squarefree congruent numbers.",
+  "lean": "theorem Tunnell_even (n : ℕ) (hsqf : Squarefree n) (heven : Even n) :\n    congruentNumber n → 2 * (C n).ncard = (D n).ncard",
+  "solution": {
+    "problem_id": "CongruentNumber.Tunnell_even",
+    "handle": "ysanatomic",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/1145#closed",
+    "points": 2,
+    "contributors": [
+      "ysanatomic"
+    ],
+    "created_at": "2026-12-01T13:59:17.433345+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (D N : Type) [Field D] [NumberField D] [Field N] [NumberField N] [Algebra D N]\n    [FiniteDimensional D N] [IsAbelianGalois D N]\n    (v : HeightOneSpectrum (𝓞 D)) (t : HeightOneSpectrum (𝓞 N)) [t.asIdeal.LiesOver v.asIdeal]\n    (f : v.adi"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (D N : Type) [Field D] [NumberField D] [Field N] [NumberField N] [Algebra D N]\n    [FiniteDimensional D N] [IsGalois D N]\n    (v : HeightOneSpectrum (𝓞 D)) (t : HeightOneSpectrum (𝓞 N)) [t.asIdeal.LiesOver v.asIdeal]\n    (f : v.adicComple"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀ (G : ProfiniteGrp.{0}) (A : Rep.{0} ℤ G),\n  let S := ClosedSubgroup G\n  let U := fun H : S => H.toSubgroup\n  let T : S := ⟨⊤,isClosed_univ⟩\n  let M := fun H J : S => (U J).subgroupOf (U H)\n  letI : Module ℤ A.V := A.hV2\n  let B := fun H"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀ (G : ProfiniteGrp.{0}) (A : Rep.{0} ℤ G),\n  let S := ClosedSubgroup G\n  let U := fun H : S => H.toSubgroup\n  let T : S := ⟨⊤,isClosed_univ⟩\n  let M := fun H J : S => (U J).subgroupOf (U H)\n  letI : Module ℤ A.V := A.hV2\n  let B := fun H"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀ (G : ProfiniteGrp) (A : Rep ℤ G),\n  let S := ClosedSubgroup G\n  let U := fun H : S => H.toSubgroup\n  let T : S := ⟨⊤, isClosed_univ⟩\n  let M := fun H J : S => (U J).subgroupOf (U H)\n  letI : Module ℤ A.V := A.hV2\n  let B := fun H : S =>"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀ (G : ProfiniteGrp) (A : Rep ℤ G),\n  let S := ClosedSubgroup G\n  let U := fun H : S => H.toSubgroup\n  let T : S := ⟨⊤,isClosed_univ⟩\n  let M := fun H J : S => (U J).subgroupOf (U H)\n  letI : Module ℤ A.V := A.hV2\n  let B := fun H : S => "
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : ProfiniteGrp.{0}) (A : Rep.{0} ℤ G),\n  let S := ClosedSubgroup G\n  let U := fun H : S => H.toSubgroup\n  let T : S := ⟨⊤,isClosed_univ⟩\n  let M := fun H J : S => (U J).subgroupOf (U H)\n  letI : Module ℤ A.V := A.hV2\n  let B := fun H :"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : ProfiniteGrp.{0}) (A : Rep.{0} ℤ G),\n  let S := ClosedSubgroup G\n  let U := fun H : S => H.toSubgroup\n  let T : S := ⟨⊤,isClosed_univ⟩\n  let M := fun H J : S => (U J).subgroupOf (U H)\n  letI : Module ℤ A.V := A.hV2\n  let B := fun H :"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : ProfiniteGrp) (A : Rep ℤ G),\n  let S := ClosedSubgroup G\n  let U := fun H : S => H.toSubgroup\n  let T : S := ⟨⊤, isClosed_univ⟩\n  let M := fun H J : S => (U J).subgroupOf (U H)\n  letI : Module ℤ A.V := A.hV2\n  let B := fun H : S => ("
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀(D N:Type)[Field D][NumberField D][Field N][NumberField N][Algebra D N]\n   [FiniteDimensional D N][IsGalois D N](g:Gal(N/D)),(∀s,s∈Subgroup.zpowers g) →\n   let G:=Gal(N/D)\n   let V:=HeightOneSpectrum (𝓞 D)\n   let W:=HeightOneSpectrum (𝓞 "
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀(D N:Type)[Field D][NumberField D][Field N][NumberField N][Algebra D N]\n   [FiniteDimensional D N][IsGalois D N](g:Gal(N/D)),(∀s,s∈Subgroup.zpowers g) →\n   let G:=Gal(N/D)\n   let V:=HeightOneSpectrum (𝓞 D)\n   let W:=HeightOneSpectrum (𝓞 "
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀(F:Type)[Field F][ValuativeRel F][TopologicalSpace F][IsNonarchimedeanLocalField F]\n   (Y:Type)[Field Y][Algebra F Y][FiniteDimensional F Y][IsGalois F Y][IsCyclic Gal(Y/F)],\n   (Units.map (Algebra.norm F (S:=Y))).range.index=Module.finr"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n(∀(F:Type)[Field F][ValuativeRel F][TopologicalSpace F][IsNonarchimedeanLocalField F]\n   (Y:Type)[Field Y][Algebra F Y][FiniteDimensional F Y][IsGalois F Y][IsCyclic Gal(Y/F)],\n   (Units.map (Algebra.norm F (S:=Y))).range.index=Module.fin"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : ProfiniteGrp) (A : Rep ℤ G),\n  let S := ClosedSubgroup G\n  let U := fun H : S => H.toSubgroup\n  let T : S := ⟨⊤,isClosed_univ⟩\n  let M := fun H J : S => (U J).subgroupOf (U H)\n  letI : Module ℤ A.V := A.hV2\n  let B := fun H : S => (R"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : ProfiniteGrp) (A : Rep ℤ G),\n  let S := ClosedSubgroup G\n  let U := fun H : S => H.toSubgroup\n  let T : S := ⟨⊤,isClosed_univ⟩\n  let M := fun H J : S => (U J).subgroupOf (U H)\n  letI : Module ℤ A.V := A.hV2\n  let B := fun H : S => (R"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀(G:ProfiniteGrp) (A:Rep ℤ G),\n let S:=ClosedSubgroup G\n let U:=fun H:S=>H.toSubgroup\n let M:=fun H J:S=>(U J).subgroupOf (U H)\n let T:S:=⟨⊤,isClosed_univ⟩\n letI : Module ℤ A.V:=A.hV2\n let B:=fun H:S=>(Representation.invariants (A.ρ.comp (U"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀ (F : Type) [Field F] [NumberField F] (v : HeightOneSpectrum (𝓞 ℚ)),\n    let K := v.adicCompletion ℚ\n    Set.range (fun x : (K ⊗[ℚ] F)ˣ => -WithZero.log (Valued.v (Algebra.norm K x.val))) =\n      (↑(AddSubgroup.closure {n : ℤ | ∃ w : Hei"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n  let A := AdeleRing (𝓞 ℚ) ℚ\n  let P := HeightOneSpectrum (𝓞 ℚ)\n  ∀ (F:Type) [Field F] [NumberField F] (m:ℕ+) (y:(A⊗[ℚ]F)ˣ),\n    let N:=Units.map (Algebra.norm A (S:=A⊗[ℚ]F))\n    ∃ t:(A⊗[ℚ]F)ˣ, N y / N t ∈ (Units.map (algebraMap ℚ A).toMo"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n  let Z := (Int.castRingHom (∀ n:ℕ+,ZMod (n:ℕ))).range.topologicalClosure\n  let ev (m:ℕ+) := Units.map (((Pi.evalRingHom (fun i:ℕ+ => ZMod (i:ℕ)) m).comp Z.subtype).toMonoidHom)\n  let G:=Gal(SeparableClosure ℚ/ℚ)\n  ∃ d:G →* Zˣ, Continuous"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n(∀ (D : Type) [Field D] [NumberField D] (p : HeightOneSpectrum (𝓞 D)), let k := p.adicCompletion D\n  let Ω := SeparableClosure k\n  let A := Rep.ofAlgebraAutOnUnits k Ω\n  let S := ClosedSubgroup Gal(Ω/k)\n  let U := fun H : S => H.toSubgrou"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀ (G : ProfiniteGrp) (A : Rep ℤ G),\n  let S := ClosedSubgroup G\n  let U := fun H : S => H.toSubgroup\n  let T : S := ⟨⊤,isClosed_univ⟩\n  let M := fun H J : S => (U J).subgroupOf (U H)\n  letI : Module ℤ A.V := A.hV2\n  let B := fun H : S => "
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀(k:Type) [Field k], let Ω:=SeparableClosure k\n  let I:=IntermediateField k Ω\n  let G:=Gal(Ω/k)\n  let A:=Rep.ofAlgebraAutOnUnits k Ω\n  let S:=ClosedSubgroup G\n  let U(H:S):=H.toSubgroup\n  let T:S:=⟨⊤,isClosed_univ⟩\n  let M(H J:S):=(U J).s"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀ (D : Type) [Field D] [NumberField D] (p : HeightOneSpectrum (𝓞 D)), let k := p.adicCompletion D\n  let Ω := SeparableClosure k\n  let A := Rep.ofAlgebraAutOnUnits k Ω\n  let G := Gal(Ω/k)\n  let S := ClosedSubgroup G\n  let T : S := ⟨⊤, isCl"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (E : Type) [Field E] [NumberField E] (t : HeightOneSpectrum (𝓞 E)) (v : HeightOneSpectrum (𝓞 ℚ)),\n    t.asIdeal.LiesOver v.asIdeal → ∀ (f : v.adicCompletion ℚ →+* t.adicCompletion E), Continuous f →\n    letI : Algebra (v.adicCompletion ℚ)"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(∀ (D M:Type) [Field D] [NumberField D] [Field M] [NumberField M] [Algebra D M]\n  [FiniteDimensional D M] [IsAbelianGalois D M], let A:=AdeleRing (𝓞 D) D\n  let P (B:Type) [Field B] [Algebra D B] := (Units.map (algebraMap D A).toMonoidHom).r"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(∀ (D M:Type) [Field D] [NumberField D] [Field M] [NumberField M] [Algebra D M]\n  [FiniteDimensional D M] [IsAbelianGalois D M], let A:=AdeleRing (𝓞 D) D\n  let P (B:Type) [Field B] [Algebra D B] := (Units.map (algebraMap D A).toMonoidHom).r"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀(D:Type)[Field D][NumberField D](E:IntermediateField D (SeparableClosure D))\n   [FiniteDimensional D E][IsGalois D E],\n   let p:=Module.finrank D E\n   p.Prime → (primitiveRoots p D).Nonempty →\n   letI:NumberField E:=NumberField.of_module"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀(D:Type)[Field D][NumberField D](E:IntermediateField D (SeparableClosure D))\n   [FiniteDimensional D E][IsGalois D E],\n   let p:=Module.finrank D E\n   p.Prime → (primitiveRoots p D).Nonempty →\n   letI:NumberField E:=NumberField.of_module"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀(D M:Type)[Field D][NumberField D][Field M][Algebra D M][FiniteDimensional D M][IsGalois D M][IsCyclic Gal(M/D)]\n    (p:ℕ),0<p → let V:=HeightOneSpectrum (𝓞 D)\n    let A:=AdeleRing (𝓞 D) D\n   let J(F:Finset V):=Subgroup.closure {a:Aˣ | ∀"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀(D:Type)[Field D][NumberField D](p:ℕ),p.Prime → (primitiveRoots p D).Nonempty →\n   let V:=HeightOneSpectrum (𝓞 D)\n   ∀ S T:Finset V,(∀v:V,v.asIdeal ∣ Ideal.span {(p:𝓞 D)} → v∈S) →\n    ∀x:(↑(S∪T):Set V).unit D,(∀w:InfinitePlace D,∃ y:w.Co"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀ (G U J C:Type)[Group G][Fintype G][CommGroup U][CommGroup J][CommGroup C]\n    [MulDistribMulAction G U][MulDistribMulAction G J][MulDistribMulAction G C]\n    (g:G), (∀ s,s∈Subgroup.zpowers g) → ∀ (i:U→*J)(j:J→*C),\n    (∀ s:G,∀ x:U,i (s•"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀ (K L:Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L],\n  let G:=Gal(L/K)\n  ∀ (S:Finset (HeightOneSpectrum (𝓞 L))) (σ:G), (∀ g:G,g∈Subgroup.zpowers σ) →\n  let p (g:G):=HeightO"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀(D N:Type)[Field D][NumberField D][Field N][NumberField N][Algebra D N]\n   [FiniteDimensional D N][IsGalois D N](g:Gal(N/D)),(∀s,s∈Subgroup.zpowers g) →\n   let G:=Gal(N/D)\n   let V:=HeightOneSpectrum (𝓞 D)\n   let W:=HeightOneSpectrum (𝓞 "
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(\n∀(D N:Type)[Field D][NumberField D][Field N][NumberField N][Algebra D N]\n   [FiniteDimensional D N][IsGalois D N](g:Gal(N/D)),(∀s,s∈Subgroup.zpowers g) →\n   let G:=Gal(N/D)\n   let V:=HeightOneSpectrum (𝓞 D)\n   let W:=HeightOneSpectrum (𝓞 "
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n p:ℕ) (hp:p.Prime),0<n → 3<p → p%4=1 → ¬p∣2*n → ∀ q:GaussianInt,q.norm.natAbs=p →\n  let v:HeightOneSpectrum ℤ:=Rat.HeightOneSpectrum.primesEquiv.symm ⟨p,hp⟩\n  let Q:Type:=v.adicCompletion ℚ\n  let Z:ValuationSubring (v.adicCompletion ℚ):"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀(n p:ℕ)(hp:p.Prime),0<n→p%4=1→¬p∣2*n→∀(M:PeriodPair),M.ω₁=((∫x in Ioi (n:ℝ),(Real.sqrt (x^3-(n:ℝ)^2*x))⁻¹):ℝ)→M.ω₂=I*M.ω₁→∀q:GaussianInt,q.norm.natAbs=p→\nlet b:HeightOneSpectrum ℤ:=Rat.HeightOneSpectrum.primesEquiv.symm ⟨p,hp⟩;let Q:Type:="
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀(n p:ℕ),0<n→p.Prime→p%4=1→¬p∣2*n→∀q:GaussianInt,q.norm.natAbs=p→\n  let K:=ℚ⟮I⟯;∀[NumberField K](i:K),(i:ℂ)=I→∀(v:HeightOneSpectrum (𝓞 K))(z:𝓞 K),z∈v.asIdeal→(z:K)=q.re+q.im*i→\n  (∃P:(⟨0,0,0,-(n:ℚ)^2,0⟩:WeierstrassCurve ℚ).toAffine.Point,¬I"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀(n p r:ℕ),0<n→p.Prime→p≠2→∀q:GaussianInt,q.norm.natAbs=p→\n  let K:=ℚ⟮I⟯;let Ω:=algebraicClosure K ℂ;∀[NumberField K](D:IntermediateField K Ω)[NumberField D],IsAbelianGalois K D→∀i:K,(i:ℂ)=I→\n  let W (B:Type)[Field B]:WeierstrassCurve B:=⟨0"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : ProfiniteGrp.{0}) (A : Rep.{0} ℤ G),\n  let S := ClosedSubgroup G\n  let U := fun H : S => H.toSubgroup\n  let T : S := ⟨⊤,isClosed_univ⟩\n  let M := fun H J : S => (U J).subgroupOf (U H)\n  letI : Module ℤ A.V := A.hV2\n  let B := fun H :"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_even.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : ProfiniteGrp.{0}) (A : Rep.{0} ℤ G),\n  let S := ClosedSubgroup G\n  let U := fun H : S => H.toSubgroup\n  let T : S := ⟨⊤,isClosed_univ⟩\n  let M := fun H J : S => (U J).subgroupOf (U H)\n  letI : Module ℤ A.V := A.hV2\n  let B := fun H :"
+    }
+  ],
+  "enriched_utc": "2026-12-04T20:45:29Z"
+}

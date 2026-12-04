@@ -1,0 +1,37 @@
+{
+  "id": "mo-496432",
+  "title": "The decomposition induced by an isogeny of complex abelian varieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/496432",
+  "module": "OMAStatements.S_mo_496432",
+  "file": "statements/mo-496432.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496432.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f : Y \\to X$ be an isogeny of complex abelian varieties $X = V/\\Lambda$ and $Y = V/\\Gamma$ whose analytic representation is the identity on the $\\mathbb{C}$-vector space $V$. Let $L = L(H, \\chi)$ be an ample line bundle on $X$, where $H$ is a positive definite hermitian inner product on $V$ and $\\chi : \\Lambda \\to \\mathrm{U}(1)$ is a semicharacter with respect to $E = \\mathrm{Im}H$.\n\nIn Birkenhake-Lange's book Complex abelian varieties, it is claimed (beginning of Section 6.5) that any decomposition $\\Lambda = \\Lambda_1 \\oplus \\Lambda_2$ into isotropic sublattices (with respect to $E$) induces a similar decomposition $\\Gamma = \\Gamma_1 \\oplus \\Gamma_2$ such that $\\Gamma_i \\subset \\Lambda_i$.\n\nWhy? Isn't the following a counterexample?\n\nLet $V = \\mathbb{C}$ with $H(z,w)=z\\bar{w}$, $\\Lambda = \\mathbb{Z} + i\\mathbb{Z}$, and $\\Gamma = (1+i)\\mathbb{Z} + 2i\\mathbb{Z}$. We have a decomposition $\\Lambda = \\Lambda_1 \\oplus \\Lambda_2$ where $\\Lambda_1 = \\mathbb{Z}$ and $\\Lambda_2 = i\\mathbb{Z}$. The conditions $\\Gamma = \\Gamma_1 \\oplus \\Gamma_2$ and $\\Gamma_i \\subset \\Lambda_i$ imply that $\\Gamma_i = \\Lambda_i \\cap \\Gamma$. But then $\\Gamma_1 = 2\\mathbb{Z}$ and $\\Gamma_2 = …",
+  "lean": "theorem main :\n    ∀ (V : Type) [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]\n      (Λ Γ : Submodule ℤ V) [DiscreteTopology Λ] [DiscreteTopology Γ]\n      [IsZLattice ℝ Λ] [IsZLattice ℝ Γ],\n      Γ ≤ Λ →\n      Γ.toAddSubgroup.relIndex Λ.toAddSubgroup ≠ 0 →\n      (∀ x ∈ Λ, ∀ y ∈ Λ, ∃ n : ℤ, alternatingForm x y = (n : ℝ)) →\n      ∀ (Λ₁ Λ₂ : Submodule ℤ V),\n        IsIsotropic Λ₁ → IsIsotropic Λ₂ →\n        Λ₁ ⊓ Λ₂ = ⊥ → Λ₁ ⊔ Λ₂ = Λ →\n        ∃ Γ₁ Γ₂ : Submodule ℤ V, Γ₁ ≤ Λ₁ ∧ Γ₂ ≤ Λ₂ ∧ Γ₁ ⊓ Γ₂ = ⊥ ∧ Γ₁ ⊔ Γ₂ = Γ",
+  "solution": {
+    "problem_id": "mo-496432",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133436",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T09:36:23.061463+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:45:19Z"
+}

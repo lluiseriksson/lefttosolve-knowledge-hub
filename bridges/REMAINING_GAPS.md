@@ -1,20 +1,20 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T20:34:31Z` (Cycle #144).
+Updated `2026-12-04T20:45:47Z` (Cycle #145).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
-- **`arxiv-2107.05744`** (1 open steps remaining; repos: hbar-perfect-edmonds-clifford, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, ternary-cap-set-growth-certificates)
+- **`arxiv-2107.05744`** (1 open steps remaining; repos: dense-sidon-projective-barriers, hbar-perfect-edmonds-clifford, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, erdos-1052-unitary-perfect-obstructions, ternary-cap-set-growth-certificates)
   - Open step: `arxiv-2107.05744.R3.H1`
-- **`mo-512924`** (1 open steps remaining; repos: orth-matrix-rep-phase-transition, spectral-graph-extremal-geometry, det-matrix-product-verification-certificates, graph-slepian-area-laws, lean-transfer-matrix, psd-graph-positivity-clifford-chasm)
+- **`mo-512924`** (1 open steps remaining; repos: ramanujan-fp-nullity-isogeny, orth-matrix-rep-phase-transition, spectral-graph-extremal-geometry, det-matrix-product-verification-certificates, graph-slepian-area-laws, lean-transfer-matrix)
   - Open step: `mo-512924.R1.H2`
 - **`Erdos1056.erdos_1056.variants.noll_simmons`** (1 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap)
   - Open step: `Erdos1056.erdos_1056.variants.noll_simmons.R1.H2`
 - **`Erdos1159.erdos_1159`** (1 open steps remaining; repos: ternary-cap-set-growth-certificates, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers)
   - Open step: `Erdos1159.erdos_1159.R2.H1`
-- **`Erdos911.erdos_911`** (1 open steps remaining; repos: erdos-128-one-fortieth, spectral-graph-extremal-geometry, erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers)
+- **`Erdos911.erdos_911`** (1 open steps remaining; repos: erdos-128-one-fortieth, spectral-graph-extremal-geometry, c89c-ramsey-k6-bilinear-refinement, erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation)
   - Open step: `Erdos911.erdos_911.R1.H2`
-- **`Erdos1053.erdos_1053`** (1 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap)
+- **`Erdos1053.erdos_1053`** (1 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-1052-unitary-perfect-obstructions, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers)
   - Open step: `Erdos1053.erdos_1053.R1.H2`
 - **`wpc-illumination-conjecture`** (1 open steps remaining; repos: coding-discrete-information-geometry, convex-variational-ball-geometry, curve-isoperimetric-csf-geometry, paper133-hadwiger-4d-polytopes-and-shadow-peeling, pde-spectral-energy-cfl-geometry, symplectic-shadow-energy-geometry)
   - Open step: `wpc-illumination-conjecture.R1.H2`
@@ -32,7 +32,7 @@ Updated `2026-12-04T20:34:31Z` (Cycle #144).
   - Open step: `oeis-a293659.R1.H2`
 - **`oeis-a335360`** (1 open steps remaining; repos: paper150-higher-dim-partitions)
   - Open step: `oeis-a335360.R1.H2`
-- **`Green4.large_green_4`** (1 open steps remaining; repos: det-matrix-product-verification-certificates, envy-free-five-agent-certificates, green-problem-22-certified-ramsey-v2, heisenberg-large-davenport, unitary-multiplicative-finite-free-info, ternary-cap-set-growth-certificates)
+- **`Green4.large_green_4`** (1 open steps remaining; repos: det-matrix-product-verification-certificates, envy-free-five-agent-certificates, green-problem-22-certified-ramsey-v2, heisenberg-large-davenport, unitary-multiplicative-finite-free-info, erdos-142-ap-free-behrend-barriers)
   - Open step: `Green4.large_green_4.R2.H2`
 - **`oeis-a374613`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `oeis-a374613.R1.H1`
@@ -58,24 +58,24 @@ Updated `2026-12-04T20:34:31Z` (Cycle #144).
   - Open step: `Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.R1.H2`
 - **`AuslanderReiten.auslander_reiten.variants.normal`** (1 open steps remaining; repos: ac0-not-in-bqac0-qpoly-certificates, mathlib-plane-tree-catalan)
   - Open step: `AuslanderReiten.auslander_reiten.variants.normal.R1.H1`
-- **`Green97.green_97.variants.eberhard_manners_mrazovic`** (1 open steps remaining; repos: paper144-pythagorean-hl-pairs, unary-tracker-t-count-lower-bounds, green-problem-22-certified-ramsey-v2, green-problem-37-certified-v2, toroidal-complex-elliptope-doc-ppt2)
+- **`Green97.green_97.variants.eberhard_manners_mrazovic`** (1 open steps remaining; repos: paper144-pythagorean-hl-pairs, unary-tracker-t-count-lower-bounds, green-problem-22-certified-ramsey-v2, green-problem-37-certified-v2, toroidal-complex-elliptope-doc-ppt2, turan-even-mod3)
   - Open step: `Green97.green_97.variants.eberhard_manners_mrazovic.R2.H2`
+- **`oeis-a325116`** (1 open steps remaining; repos: turan-even-mod3)
+  - Open step: `oeis-a325116.R1.H2`
 - **`oeis-a399381`** (1 open steps remaining; repos: erdos-36-minimum-overlap, heisenberg-large-davenport, nearly-optimal-integer-roots-certificates, extensive-form-nfce-sharp-gap-and-hardness, nfce-extensive-form-sharp-gap-and-support, positive-grassmannian-plucker-chasm)
   - Open step: `oeis-a399381.R1.H1`
-- **`oeis-a258670`** (1 open steps remaining; repos: asymptotic-spectrum-sharp-spanning-and-poly-mult, openai-tensor-asymptotic-spectrum-certificates, paper150-higher-dim-partitions)
-  - Open step: `oeis-a258670.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `316` steps solved in last 24h (`3676` total solved steps)
-- **`Erdos101.erdos_101`**: `106` steps solved in last 24h (`1196` total solved steps)
-- **`Erdos396.erdos_396`**: `80` steps solved in last 24h (`932` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `44` steps solved in last 24h (`951` total solved steps)
+- **`Erdos1052.erdos_1052`**: `322` steps solved in last 24h (`3680` total solved steps)
+- **`Erdos101.erdos_101`**: `107` steps solved in last 24h (`1197` total solved steps)
+- **`Erdos396.erdos_396`**: `81` steps solved in last 24h (`932` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `46` steps solved in last 24h (`953` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `22` steps solved in last 24h (`123` total solved steps)
 - **`Green14.W_3_15`**: `12` steps solved in last 24h (`45` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `10` steps solved in last 24h (`40` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `7` steps solved in last 24h (`116` total solved steps)
 - **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `6` steps solved in last 24h (`15` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `6` steps solved in last 24h (`115` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `5` steps solved in last 24h (`324` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `4` steps solved in last 24h (`38` total solved steps)
 - **`Erdos1182.erdos_1182.variants.small_values`**: `3` steps solved in last 24h (`24` total solved steps)
