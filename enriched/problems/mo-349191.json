@@ -1,0 +1,36 @@
+{
+  "id": "mo-349191",
+  "title": "Is there a good approximation for this Gaussian-like integration?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/349191",
+  "module": "OMAStatements.S_mo_349191",
+  "file": "statements/mo-349191.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349191.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there an analytic solution or approximation for the following Gaussian-like integration? $\\frac{1}{\\eta^{2n}} \\frac{1}{\\sqrt{2 \\pi}} \\int_{-\\eta}^{+\\eta} e^{-x^2/2} x^{2n} dx$? The numerical plot suggests that it initially decrease faster, but reach a steady decrease of $(2n)^{-1.06}$ numerically when $2n > 100$ for all $\\eta$.",
+  "lean": "theorem main :\n    ∀ (η : ℝ), 0 < η → ∀ n : ℕ,\n      gaussianMoment η n =\n        (1 / Real.sqrt Real.pi) * 2 ^ n * (1 / η ^ (2 * n)) *\n          (Real.Gamma (n + 1 / 2) - upperGamma (n + 1 / 2) (η ^ 2 / 2))",
+  "solution": {
+    "problem_id": "mo-349191",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151143",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-04T11:07:31.062153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:07Z"
+}

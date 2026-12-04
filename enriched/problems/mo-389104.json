@@ -1,0 +1,36 @@
+{
+  "id": "mo-389104",
+  "title": "What is the isomorphism from $\\operatorname{Ext}^1_{T}(Y,X)$ to $\\operatorname{Ext}_T(\\mathbf{1},X\\otimes Y^{\\vee})$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/389104",
+  "module": "OMAStatements.S_mo_389104",
+  "file": "statements/mo-389104.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-389104.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T$ be an abelian rigid monoidal category and $\\mathbf{1}$ be a unit object in $T$. For two objects $X$ and $Y$ in $T$, there is a natural group isomorphism\n\n$$n:\\operatorname{Ext}^1_{T}(Y,X)\\stackrel{\\sim}{\\longrightarrow}\\operatorname{Ext}^1_{T}(\\mathbf{1},X\\otimes Y^{\\vee})$$\ninduced by $\\operatorname{Hom}_T(Y,X)\\cong \\operatorname{Hom}_T(\\mathbf{1},X\\otimes Y^{\\vee})$. Can one describe $n$ explicitely in terms of Yoneda extensions? Namely, what is \"$?$\" in\n$$n(0\\to X \\to E \\to Y \\to 0)~\\equiv ~0\\to X\\otimes Y^{\\vee}\\to ~?~ \\to \\mathbf{1} \\to 0 $$\nwhere $\\equiv$ determines extensions up to congruence relations.\n\nMany thanks!",
+  "lean": "theorem main : ∀ {C : Type u} [Category.{v} C] [Abelian C] [MonoidalCategory C]\n    [RigidCategory C] (X Y : C),\n    letI := HasExt.standard C\n    ∃ n : Ext Y X 1 ≃+ Ext (𝟙_ C) (X ⊗ Yᘁ) 1,\n      ∀ {E : C} (i : X ⟶ E) (p : E ⟶ Y) (w : i ≫ p = 0)\n        (h : (ShortComplex.mk i p w).ShortExact),\n        let q := p ▷ Yᘁ\n        let c := coevaluation Y Yᘁ\n        ∃ (j : X ⊗ Yᘁ ⟶ pullback q c) (w' : j ≫ pullback.snd q c = 0)\n          (h' : (ShortComplex.mk j (pullback.snd q c) w').ShortExact),\n          j ≫ pullback.fst q c = i ▷ Yᘁ ∧ n h.extClass = h'.extClass",
+  "solution": {
+    "problem_id": "mo-389104",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134609",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T10:57:19.135265+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:10Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-195148",
+  "title": "Are A and A^T unitarily equivalent over a p-adic field?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/195148",
+  "module": "OMAStatements.S_mo_195148",
+  "file": "statements/mo-195148.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-195148.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E/F$ be a quadratic extension of p-adic field. Let $U=\\{u\\in GL_2(E): uu^*=1\\}$ be the unitary group of rank 2. \n\nMy question is: given a matrix $A\\in GL_2(E)$ can we find $u_1,u_2\\in U$ such that\n$A^T=u_1Au_2$, where $A^T$ is the transpose of A.",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (F E : Type) [Field F] [Field E]\n    [Algebra ℚ_[p] F] [FiniteDimensional ℚ_[p] F] [Algebra F E] [FiniteDimensional F E],\n    Module.finrank F E = 2 → ∀ (σ : E ≃ₐ[F] E), σ ≠ AlgEquiv.refl →\n    ∀ A : Matrix (Fin 2) (Fin 2) E, IsUnit A →\n      ∃ U V : Matrix (Fin 2) (Fin 2) E,\n        IsUnit U ∧ U * adjoint σ U = 1 ∧ IsUnit V ∧ V * adjoint σ V = 1 ∧\n        A.transpose = U * A * V",
+  "solution": {
+    "problem_id": "mo-195148",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152180",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T12:10:53.335002+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:36:54Z"
+}

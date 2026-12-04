@@ -1,0 +1,36 @@
+{
+  "id": "mo-430216",
+  "title": "Estimate the second derivative of a Jacobi field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/430216",
+  "module": "OMAStatements.S_mo_430216",
+  "file": "statements/mo-430216.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430216.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading Local convexity and nonnegative curvature-Gromov's proof of the sphere theorem of Eschenburg recently. In his proof in Lemma 4.3, he consider the following question:\n\nSuppose $0\\leq K\\leq k$ on $U\\subset M$. Fix $x\\in U_r$, where the convexity radius on $U$ is less than $r$ and $U_r=\\{x\\in U|B_r(x)\\subset U\\}$. $x\\in T_xM$ with $\\|v\\|=1$. Let $c$ be a geodesic with $c(0)=x$ and $c'(0)=v$. For any $u\\in T_xM$ with $\\|u\\|<r$. Let $a_u(s,t)=\\operatorname{exp}_{c(t)}sP_tu$ where $P_t$ denotes the parallel dis[lacement along $c$. Let $U=\\frac{d}{dt}a_u$, $V=\\frac{d}{dt}a_u$. Thus $V_t(0)=c'(t)$, $V_t'(0)=\\frac{D}{dt}U(0,t)=0$. By Rauch's theorem, we get $\\|V\\|<\\|v\\|=1$.\n\nThen he said that $\\|V''\\|=\\|R(V,U)U\\|\\leq kr^2$, but I think that we can only get $g(R(V,U)U,V)\\leq kr^2$. So how did he arrived at this conclusion?",
+  "lean": "theorem main :\n    ∀ (E : Type u) [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n      [FiniteDimensional ℝ E] (R : CurvatureTensor E) (k r : ℝ),\n      CurvatureSymmetries R → 0 ≤ k → SectionalBounds R k →\n      ∀ U V Vpp : E, ‖U‖ < r → ‖V‖ < 1 → Vpp = -R V U U →\n        ‖Vpp‖ = ‖R V U U‖ ∧ ‖R V U U‖ ≤ k * r^2",
+  "solution": {
+    "problem_id": "mo-430216",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151294",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T11:12:09.864153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:07Z"
+}

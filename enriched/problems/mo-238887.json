@@ -1,0 +1,36 @@
+{
+  "id": "mo-238887",
+  "title": "Quadratic estimation error differential entropy",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/238887",
+  "module": "OMAStatements.S_mo_238887",
+  "file": "statements/mo-238887.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238887.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading the book \"Elements of information theory\" by thomas M. Cover and Joy A. Thomas, second edition. In page 255 of the book there is a theorem:\n\nFor any random variables $X$ and estimator $\\hat{X}$, $E(X - \\hat{X})^2 \\geq \\frac{1}{2\\pi e}e^{2h(X)}$.\nThe proof uses at its core the fact that $var(X) \\geq \\frac{1}{2\\pi e}e^{2h(X)}$.\n\nEdit: I include here the proof:\n\n$E(X-\\hat{X})^2 \\geq \\min_{\\hat{X}}E(X-\\hat{X})^2 = E(X-E(X))^2 = var(X) \\geq \\frac{1}{2\\pi e}e^{2h(X)}$\n\nRight after the proof there is a corollary that says: Given side information $Y$ and estimator $\\hat{X}(Y)$, it follows that: $E(X - \\hat{X}(Y))^2 \\geq \\frac{1}{2\\pi e}e^{2h(X|Y)}$, however, no further explanation is supplied for how to derive this corollary from the previous theorem.\n\nI assume that if I fight the equations for a while I might be able to derive the corollary from something, however I can't manage to find a simple way to derive it from the previous theorem. I wonder if I miss something very simple here.\n\nSo far my best attempt was to split $(X - \\hat{X}(Y))$ into $(X - Y) + (Y - \\hat{X}(Y))$.",
+  "lean": "theorem main : ∀ {Y : Type*} [MeasurableSpace Y] (ν : Measure Y) [IsProbabilityMeasure ν]\n    (κ : Kernel Y ℝ) [IsMarkovKernel κ] (estimate : Y → ℝ) (he : Measurable estimate)\n    (hd : ∀ᵐ y ∂ν, κ y ≪ volume)\n    (hi : ∀ᵐ y ∂ν, Integrable (negLogDensity (κ y)) (κ y))\n    (hh : Integrable (fun y => differentialEntropy (κ y)) ν),\n    UnconditionalBound →\n      ENNReal.ofReal (entropyBound (∫ y, differentialEntropy (κ y) ∂ν)) ≤\n        ∫⁻ p : Y × ℝ, ENNReal.ofReal ((p.2 - estimate p.1)^2) ∂(ν ⊗ₘ κ)",
+  "solution": {
+    "problem_id": "mo-238887",
+    "handle": "i-kacba",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151744",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T11:34:00.415144+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:36:52Z"
+}

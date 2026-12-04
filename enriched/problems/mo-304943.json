@@ -1,0 +1,36 @@
+{
+  "id": "mo-304943",
+  "title": "Density on Hölder spaces whose elements vanish on the boundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/304943",
+  "module": "OMAStatements.S_mo_304943",
+  "file": "statements/mo-304943.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304943.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to ask the following problem.\n\nLet $\\Omega$ be a $C^{r+1,\\alpha}$ domain, $r\\in \\mathbb{N}, 0<\\alpha<1.$ We denote $$C^{r,\\alpha}_{0}(\\overline{\\Omega})=\\{f\\in C^{r,\\alpha}(\\overline{\\Omega}): f=0 \\mbox{ on }\\partial \\Omega\\},$$\nhere $C^{r,\\alpha}(\\overline{\\Omega})$ is Holder spaces. Is $C^{r+1,\\alpha}_0(\\overline{\\Omega})$ dense in $C^{r,\\alpha}_0(\\overline{\\Omega})?$ \n\nWe see that when $r\\geq 2$, the answer is positive. For any $u\\in C^{r,\\alpha}_{0}(\\overline{\\Omega}),$ we have \n$$\\Delta u := f\\in C^{r-2,\\alpha}_{0}(\\overline{\\Omega}).$$ Then there exists a sequence $f_n\\in C^{r-1,\\alpha}_{0}(\\overline{\\Omega})$ such that $f_n\\rightarrow f$ in $C^{r-2,\\alpha}_{0}(\\overline{\\Omega}).$ With each $f_n,$ there exists unique $u_n\\in C^{r+1,\\alpha}_{0}(\\overline{\\Omega})$ such that \n\n$$\\left\\{\\begin{array}{ll}\\Delta u_n=f_n &\\mbox{ in }\\Omega\\\\\nu_n =0 &\\mbox{ on }\\partial \\Omega. \\end{array}\\right.$$\nTherefore, by eliptic regularity, we obtain that $||u_n-u||_{C^{2,\\alpha}}\\leq C||f_n-f||_{C^{r-2,\\alpha}}.$ It implies the conclution. \nIt seems that we can not apply the above method for the case $r=1.$",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n      (r : ℕ) (α : ℝ) (Ω : Set E),\n      0 < α → α < 1 → RegularDomain (r + 1) α Ω →\n      ∀ f : E → ℝ, BoundaryZeroHolder r α Ω f →\n        ∀ ε > 0, ∃ g : E → ℝ, BoundaryZeroHolder (r + 1) α Ω g ∧\n          HolderClose r α (closure Ω) f g ε",
+  "solution": {
+    "problem_id": "mo-304943",
+    "handle": "Laren-Hagen",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151171",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T11:07:29.936264+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:08Z"
+}

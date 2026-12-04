@@ -1,0 +1,37 @@
+{
+  "id": "mo-272574",
+  "title": "Banach density of a sequence of spheres in a virtually nilpotent group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/272574",
+  "module": "OMAStatements.S_mo_272574",
+  "file": "statements/mo-272574.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272574.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finitely-generated group of polynomial growth equipped with the word metric (with respect to a fixed symmetric generating set). \n\nLet \n\\begin{equation*}\nA = \\left\\{ g \\in G: |g| = mn, n \\in \\mathbb{N} \\right\\}\n\\end{equation*}\nfor some fixed integer $m \\geq 2$.\n\n$A$ is therefore a nested sequence of spheres in $G$. \n\nIs there a constant $c$, perhaps depending on the growth function but independent of $g$, so that \n\\begin{equation*}\nc\\frac{ \\#\\left(B_k \\cap A \\right)}{\\#B_k} \\geq \\frac{ \\#\\left(gB_k \\cap A \\right)}{\\#B_k},\n\\end{equation*}\nwhere $B_k$ is the ball of radius $k$?",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] (S : Finset G),\n      (∀ s ∈ S, s⁻¹ ∈ S) →\n      Subgroup.closure (S : Set G) = ⊤ →\n      (∃ C d : ℕ, ∀ k : ℕ, (wordBall S k).ncard ≤ C * (k + 1) ^ d) →\n      ∀ (m : ℕ), 2 ≤ m →\n        ∃ c : ℝ, 0 < c ∧\n          ∀ (g : G) (k : ℕ),\n            (((fun h => g * h) '' wordBall S k ∩ sphereUnion S m).ncard : ℝ) /\n                ((wordBall S k).ncard : ℝ) ≤\n              c * (((wordBall S k ∩ sphereUnion S m).ncard : ℝ) /\n                ((wordBall S k).ncard : ℝ))",
+  "solution": {
+    "problem_id": "mo-272574",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/150933",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T10:51:13.238085+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:36:47Z"
+}

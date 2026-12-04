@@ -1,0 +1,36 @@
+{
+  "id": "mo-238817",
+  "title": "Can a semigroup with zero be globally isomorphic to a semigroup without zero?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/238817",
+  "module": "OMAStatements.S_mo_238817",
+  "file": "statements/mo-238817.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238817.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is not a great question for sure and it may even be trivial for all I know, but a couple of years ago, when I still thought I'd be a mathematician, I spent quite a lot of time thinking about it and my advisor wasn't able to help so I'd like to ask it here, even if only for the feeling that my effort wasn't completely wasted if anybody reads it. Hopefully that's OK.\n\nTwo semigroups are called globally isomorphic if their power semigroups are isomorphic. The power semigroup $P(S)$ of a semigroup $S$ is the semigroup of all non-empty subsets of $S$ with the natural multiplication.\n\nMogiljanskaja gave examples of semigroups which are globally isomorphic but not isomorphic, and more examples have been produced since. All of those examples, at least the ones I've seen, are semigroups with zero which differ on their annihilators, say, $\\mathrm{Ann}(S) = \\{s\\in S\\,|\\,(\\forall r\\in S)\\, rs=0\\}$ or ones built from such semigroups. In general, there doesn't seem to be a great variety of examples. Mogiljanskaja asked what other kinds of examples could be found, and the general question seems to be: \"what of the semigroup structure does a power isomorphism have to preserve?\"\n\nThe first …",
+  "lean": "theorem main : ∃ (S T : Type) (_ : Semigroup S) (_ : Semigroup T),\n    HasZero S ∧ ¬ HasZero T ∧ GloballyIso S T",
+  "solution": {
+    "problem_id": "mo-238817",
+    "handle": "oceancheol",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151066",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T11:03:32.806879+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:36:51Z"
+}

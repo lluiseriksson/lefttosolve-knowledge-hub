@@ -1,0 +1,37 @@
+{
+  "id": "mo-314527",
+  "title": "Optimal Strategies for a \"Blind\" Graph Coloring Game",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/314527",
+  "module": "OMAStatements.S_mo_314527",
+  "file": "statements/mo-314527.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314527.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By the \"blind\" graph coloring game I denote the following problem, which is played by two players:\n\n• player A has $k<n$ colors at hand to color the $n$ vertices of a graph $G$, but that player has no information about the adjacency relations between the vertices.\n\n• player B has $m\\ge n$ edges available for establishing the adajacency relations between pairs of vertices, but that player has no information about the permutation in which the vertices are enumerated to player A.\n\n• both players make their choices without communication and the choices are only disclosed after both players have made their choices.\n\n• The payment is regulated as follows: player A pays 1 currency unit to player B for each edge that is adjacent to a pair of equally colored vertices, whereas player B pays 1 currency unit to player A for each edge that is adjacent to a pair of differently colored vertices.\n\nQuestion:\n\nwhat are the optimal strategies for player A and for player B that maximize the individual expected revenues if the game is played infinitely often?",
+  "lean": "theorem main :\n    ∀ (n k m : ℕ) (hk : 0 < k), k < n → n ≤ m →\n      (∀ i : Fin k, Fintype.card {x : Fin n // color hk x = i} =\n        n / k + if i.val < n % k then 1 else 0) ∧\n      (∀ G : SimpleGraph (Fin n), G.edgeSet.ncard = m →\n        expectedRevenue (edgeIndicator G) (edgeRevenue (color hk)) =\n          gameValue (n := n) m hk) ∧\n      (∀ G : SimpleGraph (Fin n), G.edgeSet.ncard = m → ∀ c : Fin n → Fin k,\n        gameValue (n := n) m hk ≤ expectedRevenue (edgeRevenue c) (edgeIndicator G))",
+  "solution": {
+    "problem_id": "mo-314527",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151279",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T11:12:13.999711+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:36:46Z"
+}

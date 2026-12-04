@@ -1,0 +1,36 @@
+{
+  "id": "mo-203703",
+  "title": "Are lax functor categories into a cartesian closed 2-category cartesian closed?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/203703",
+  "module": "OMAStatements.S_mo_203703",
+  "file": "statements/mo-203703.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-203703.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $C$ is a complete closed monoidal category and $I$ is any small category. Then the functor category $Fun(I,C)$ is again a closed monoidal category with the pointwise tensor product $F \\otimes G (x) = F(x) \\otimes G(x)$. See here \n\nI am wondering about an analog of this for strict 2-categories. I just care about the cartesian setting. So, specifically let $C$ be a complete strict 2-category whose underlying 1-category is cartesian closed. Let $I$ be a small strict 2-category (though I just care about the case that $I = (0 \\to 1)$ is the arrow 1-category). Let $Lax(I,C)$ denote the lax functor 2-category of strict functors, lax natural transformations, and modifications. \n\nIs it the case that the underlying category of $Lax(I,C)$ is Cartesian closed?",
+  "lean": "theorem main :\n    ¬ (∀ (C : Type 1) [Bicategory.{0, 0} C] [Bicategory.Strict C]\n        [Limits.HasLimits C] [CartesianMonoidalCategory C] [MonoidalClosed C],\n        ∃ (_ : CartesianMonoidalCategory (LaxArrow C)),\n          Nonempty (MonoidalClosed (LaxArrow C)))",
+  "solution": {
+    "problem_id": "mo-203703",
+    "handle": "pankajarm",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144401",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T10:57:18.25379+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:11Z"
+}

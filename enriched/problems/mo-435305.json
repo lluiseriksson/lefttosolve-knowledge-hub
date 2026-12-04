@@ -1,0 +1,37 @@
+{
+  "id": "mo-435305",
+  "title": "A ball with slit at the radius is not $W^{1,1}$-extension domain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/435305",
+  "module": "OMAStatements.S_mo_435305",
+  "file": "statements/mo-435305.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-435305.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that: A domain $\\Omega\\subset \\mathbb{R}^d$ is an $W^{1,1}$-extension domain if there exists an operator $E:W^{1,1}(\\Omega)\\to W^{1,1}(\\mathbb{R^d})$ and a constant $c= c(d,\\Omega)>0$ such that $Eu|_\\Omega= u$ and\n$\\|Eu\\|_{W^{1,1}(\\mathbb{R}^d)}\\leq c\\|u\\|_{W^{1,1}(\\Omega)}$ for all $u\\in W^{1,1}(\\Omega)$.\n\nLet $\\Omega= B(0,1)\\setminus\\{ (x_1,0): x_1\\geq0 \\}\\subset \\mathbb{R}^2$ be the unit ball off a radius.\n\nQuestion how to show that $\\Omega$ is not a $W^{1,1}$-extension domain?\n\nNote that in the case where B is off the diameter, it is easier. Namely if $\\Omega= B(0,1)\\setminus\\{ (x_1,0)\\}= B(0,1)\\cap\\{ x_2=0\\}\\subset \\mathbb{R}^2$.\n\nIt suffices to consider $u(x)= \\mathbb{1}_{B_+}(x)$ with $B_+= B(0,1)\\cap\\{x_2>0\\}$.\nIn this case, one easily checks that $u\\in W^{1,1}(\\Omega)$. Assume $Eu$ an extension of $u$ to $\\mathbb R^2$ exists\n\nFor any $\\phi\\in C_c^\\infty(B(0,1)$, i.e., $\\phi=0$ on $\\partial B$, we have by integration by part that\n\n$$\\int_{B(0,1)} Eu \\partial_2 \\phi dx = \\int_{B_+} \\partial_2 \\phi dx= \\int_{-1}^1 \\phi(t,0) d t$$\nThis means that $Eu$ is not weakly differentiable.\nIn other words, any extension $Eu$ of $u$ to $\\mathbb{R}^2$, is not weak differentiable …",
+  "lean": "theorem main : ¬ ExtensionDomain slitDisk",
+  "solution": {
+    "problem_id": "mo-435305",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151828",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T11:42:27.823783+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:02Z"
+}

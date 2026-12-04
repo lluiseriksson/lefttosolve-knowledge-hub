@@ -1,0 +1,36 @@
+{
+  "id": "mo-384121",
+  "title": "Finding rational points via birational map",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/384121",
+  "module": "OMAStatements.S_mo_384121",
+  "file": "statements/mo-384121.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384121.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be an affine curve given by $p_C(x,y)=0$ where $$ p_C=2x^3y + 2xy^3 +x^3 + y^3 + 5x^2y + 5xy^2 + 2x^2 + 2y^2 + 2x^2y^2 + 2xy $$\nand let $\\overline{C}$ denote the projective closure of $C$. For $K = \\mathbb{Q}(\\sqrt{-33})$, I am trying to determine all $K$-rational points on $\\overline{C}$.\nSage/Magma tells us that $\\overline{C}$ has genus 1 and is birational (over $\\mathbb{Q}$) to the elliptic curve $E_C$ defined by the equation\n$$ y^2+2xy+2y = x^3 - x^2 - 2x$$\nwith the map $\\phi$ given by\n$$ \\phi : \\overline{C} \\rightarrow E_C $$\n$$ (x,y,z) \\mapsto (p_1^{\\phi}, p_2^{\\phi},p_3^{\\phi} ) $$\nwhere\n$$ p_1^{\\phi}=2x^2y^2 + 3x^2yz + 4xy^2z + x^2z^2 + x^2z^2 + 6xyz^2 -y^2z^2 + 2xz^3 $$\n$$ p_2^{\\phi} = 2x^2y^2 + 4xy^3 - x2^yz + 10xy2^z + 3y^3z - x^2z2^ + 7y2^z2 - 2xz^3 + 2yz^3 $$\n$$ p_3^{\\phi} = y^4 + 3y^3z + 3y^2z^2 + yz^3$$\nBy Sage the Mordell-Weil rank is positive and more precisely $E(K) \\simeq \\mathbb{Z}/6\\mathbb{Z} \\oplus \\mathbb{Z}.$ (In fact, $E_C$ is birational to the modular curve $X_0(36)$ with equation $y^2=x^3+1)$. Does this imply that there are infinitely many $K$-rational points on $\\overline{C}$ under $\\phi$?",
+  "lean": "theorem main : Nonempty (EC.Point ≃+ (ZMod 6 × ℤ)) →\n    projectivePoints.Infinite",
+  "solution": {
+    "problem_id": "mo-384121",
+    "handle": "Laren-Hagen",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151600",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T11:25:10.10386+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:16Z"
+}

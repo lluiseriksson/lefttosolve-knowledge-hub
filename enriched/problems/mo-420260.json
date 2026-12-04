@@ -1,0 +1,37 @@
+{
+  "id": "mo-420260",
+  "title": "Existence of saddle points under a $C^0$-perturbation of a continuous function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/420260",
+  "module": "OMAStatements.S_mo_420260",
+  "file": "statements/mo-420260.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420260.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:\\mathbb{R}\\to \\mathbb{R}$ be a continuous function and has a strict maximum point $a$ and strict minimum point $b$. Define $g(x,y)=f(x)+f(y)$ and $h_\\varepsilon(x,y)$ be a family of continuous functions which converge to 0 uniformly about $x,y$ as $\\varepsilon\\to 0$. Clearly, $(a,a)$ is a strict maximum point of $g$ and for any $\\varepsilon$ small, $g+h_\\varepsilon$ has a maximum point $(x_\\varepsilon, y_\\varepsilon)$ and $\\lim_{\\varepsilon\\to0}x_\\varepsilon=\\lim_{\\varepsilon\\to0}y_\\varepsilon=a$.\n\nSimilarly, $(a,b)$ is a saddle point of $g$. My question is, for any $\\varepsilon$ small, does $g+h_\\varepsilon$ have a saddle point $(x_\\varepsilon, y_\\varepsilon)$ and $\\lim_{\\varepsilon\\to0}x_\\varepsilon=a, \\lim_{\\varepsilon\\to0}y_\\varepsilon=b$? If not, then can we add some condition to make this true?",
+  "lean": "theorem main : ∀ (f : ℝ → ℝ) (a b : ℝ) (h : ℝ → Plane → ℝ),\n    Continuous f → StrictPeak f a → StrictPeak (fun t => -f t) b →\n    (∀ e, Continuous (h e)) →\n    (∀ d > 0, ∃ η > 0, ∀ e, 0 < |e| → |e| < η → ∀ p, |h e p| < d) →\n    ∀ δ > 0, ∃ η > 0, ∀ e, 0 < |e| → |e| < η →\n      ∃ p, dist p (a,b) < δ ∧ Saddle (Perturbed f h e) p",
+  "solution": {
+    "problem_id": "mo-420260",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/150920",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T10:51:15.006347+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:12Z"
+}

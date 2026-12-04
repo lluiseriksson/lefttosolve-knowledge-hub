@@ -1,0 +1,36 @@
+{
+  "id": "mo-134450",
+  "title": "Extend Homeomorphism to Uniformly Continuous Function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/134450",
+  "module": "OMAStatements.S_mo_134450",
+  "file": "statements/mo-134450.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-134450.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a space $A$ which is homeomorphic to the open $n$-ball $B_n$.\nI'm trying to build a CW-complex with it, so\n I want a continuous function from the closed ball $\\overline{B}_n$\nto the closure $\\overline{A}$. \nThe spaces I'm working with are relatively nice,\nthey are embedded in the unit cube $(0,1)^m$ for $m\\geq n$. I know that this alone is not enough, as $\\sin(\\frac{1}{x})$ can be shifted and shrunk into the unit square.\n\nOn the other hand, I know that if there is a uniformly continuous map\n from $B_n$ to $A$, then it will preserve Cauchy sequences,\n so it can be extended to a continuous map on the closures.\nFurthermore, if a continuous map exists on the closures,\n the restrictions to the interior has to preserve Cauchy sequences.\n\nSo my general question is, what kind of properties could I look for in $A$\nthat would guarantee that a uniformly continuous map exists,\n or at least one that preserves Cauchy sequences.\n\nMore specifically, I feel like it should work as long as $A$ has finite volume \n(surface volume? measure? \nwhatever the correct generalization of arc length and surface area would be).\nAre there any theorems that might say something along those lines?\n\nEdit: The …",
+  "lean": "theorem main : Claim",
+  "solution": {
+    "problem_id": "mo-134450",
+    "handle": "i-kacba",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151609",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T11:25:07.947291+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:17Z"
+}

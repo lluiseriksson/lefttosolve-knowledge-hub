@@ -1,0 +1,37 @@
+{
+  "id": "mo-118879",
+  "title": "Viscosity solution of the PDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/118879",
+  "module": "OMAStatements.S_mo_118879",
+  "file": "statements/mo-118879.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-118879.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega$ be bounded domain, $u=0$ on $\\delta\\Omega$ and\n$$|Du|-f(x,u)=0$$ \n\nwhere $f\\ge 0$ and $f$ is strictly monotone for fixed $x.$ I am looking for the reference to show that it has unique viscosity solution.\n\nP.S. It has been posted before mathstackexchange.",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n      [FiniteDimensional ℝ E] [Nontrivial E] (Ω : Set E),\n      IsOpen Ω → Bornology.IsBounded Ω → IsConnected Ω →\n      ∀ f : E → ℝ → ℝ, (∀ x ∈ Ω, ∀ s, 0 ≤ f x s) →\n      (∀ x ∈ Ω, StrictMono (f x)) →\n      ∃ u, IsDirichletSolution Ω f u ∧\n        ∀ v, IsDirichletSolution Ω f v → EqOn u v (closure Ω)",
+  "solution": {
+    "problem_id": "mo-118879",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/150782",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T10:46:43.732511+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:13Z"
+}

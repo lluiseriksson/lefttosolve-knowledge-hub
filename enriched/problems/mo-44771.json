@@ -1,0 +1,36 @@
+{
+  "id": "mo-44771",
+  "title": "Sum of subobjects",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/44771",
+  "module": "OMAStatements.S_mo_44771",
+  "file": "statements/mo-44771.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-44771.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a module A and submodules M, N we may consider the intersection and sum of M and N. In an abelian category, given two monics f:M->A and g:N->A, we can form the intersection by taking the pullback of f,g, and the pullback object is a subobject of M,N because pullbacks of monics are monics. The best way I can think of taking the sum M+N is to factor f,g through the coproduct of M,N, then take the image of this arrow, but this doesn't use the fact that f,g are monic (unlike for intersection). Is there any better way of expressing M+N?",
+  "lean": "theorem main : ∀ {C : Type u} [Category.{v} C] [Abelian C]\n    {M N A : C} (f : M ⟶ A) (g : N ⟶ A) [Mono f] [Mono g],\n    IsPushout (pullback.fst f g) (pullback.snd f g)\n      (biprod.inl ≫ factorThruImage (biprod.desc f g))\n      (biprod.inr ≫ factorThruImage (biprod.desc f g))",
+  "solution": {
+    "problem_id": "mo-44771",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151342",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T11:16:55.508965+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:18Z"
+}

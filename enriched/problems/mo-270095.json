@@ -1,0 +1,36 @@
+{
+  "id": "mo-270095",
+  "title": "Functors between categories of equivariant sheaves are equivariant sheaves on the product?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/270095",
+  "module": "OMAStatements.S_mo_270095",
+  "file": "statements/mo-270095.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-270095.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow up question to this question which remained unanswered (satisfactorily) even after a large bounty. I have made a litlle progress and I have no a more specific question which might be easier to answer. I hope that in writing this follow up question I'm not violating any rules. If I am I apologize.\n\nLet $G$ and $H$ be finite groups and $X$ and $Y$, $G$ and $H$-sets respectively. The main question is still the following:\n\n Question: What kind of natural functors are there between categories of equivariant sheaves $Sh_G(X) \\to Sh_H(Y)$?\n\nLet's work with sheaves of sets and suppose for the moment $X$ and $Y$ points (Let's work with right actions throughout). In this case we're looking for functors: $G$-Sets $\\to H$-Sets. The general yoga of functors = bi-modules gave me the idea to look inside the category of $G^{op} \\times H$-Sets. Here's a nice step forward:\n\n There's always a canonical functor \n\n $$G \\text{-Sets} \\times (G^{op} \\times H) \\text{ -Sets} \\to H \\text{-Sets}$$\n\n Which on objects acts by taking the \"tensor product\" $(A,P) \\mapsto A \\times_G P$ (note that we modded out by the right action of $G$ on $A$ and the left action on $P$ so now we only have a right …",
+  "lean": "theorem main :\n    ∀ (G H X Y : Type u) [Group G] [Group H] [Finite G] [Finite H]\n      [MulAction Gᵐᵒᵖ X] [MulAction Hᵐᵒᵖ Y],\n    let A := ActionCategory Gᵐᵒᵖ X\n    let B := ActionCategory Hᵐᵒᵖ Y\n    (∀ K : Aᵒᵖ ⥤ Presheaves B,\n      (∃ L, Realizes K L ∧ ∀ L', Realizes K L' → Nonempty (L' ≅ L)) ∧\n      (∃ R, Realizes K.flip R ∧ ∀ R', Realizes K.flip R' → Nonempty (R' ≅ R))) ∧\n    (∀ L : Presheaves A ⥤ Presheaves B, PreservesColimitsOfSize.{u, u} L →\n      ∃ K : Aᵒᵖ ⥤ Presheaves B, Realizes K L) ∧\n    (∀ R : Presheaves B ⥤ Presheaves A, PreservesColimitsOfSize.{u, u} R →\n      ∃ K : Aᵒᵖ ⥤ Presheaves B, Realizes K.flip R)",
+  "solution": {
+    "problem_id": "mo-270095",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151585",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T11:25:08.177254+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:05Z"
+}

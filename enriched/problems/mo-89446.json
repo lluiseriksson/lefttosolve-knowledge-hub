@@ -1,0 +1,36 @@
+{
+  "id": "mo-89446",
+  "title": "Example showing that area is discontinuous in the 2-variation seminorm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/89446",
+  "module": "OMAStatements.S_mo_89446",
+  "file": "statements/mo-89446.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-89446.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The $p$-variation seminorm (where $p \\ge 1$) of a continuous curve $\\alpha: [0,1] \\to \\mathbb{R}^2$ is defined as the supremum over all partitions $t_0 = 0 \\le t_1 \\le \\cdots \\le t_n = 1$ of:\n$\\left(\\sum_{i = 0}^{n-1}|\\alpha(t_{i+1}) - \\alpha(t_i)|^p\\right)^{1/p}$\n\nFor $p > 2$ the $p$-variation of the curve making $n^2$ turns around a circle of radius $1/n$ goes to $0$ when $n \\to +\\infty$. On the other hand the area enclosed by each of these curves is exactly $\\pi$.\n\nI'm looking for such an example for $p = 2$. That is, I'm looking for a sequence of piecewise smooth closed curves whose $2$-variation goes to zero but such that the $\\liminf$ of the sequence of areas enclosed by each curve is positive.\n\nMy motivation is that I'm studying the book \"Differential equations driven by rough paths\" (by T. Lyons, et al). They give the example above for $p > 2$ and state that one can construct such an example for $p = 2$. However I haven't been able to do so, so far. \n\nThis example would show that there is no way to define \"enclosed area\" as a continuous functional on the space of continuous curves with finite $2$-variation. Hence is important in motivating the theory of rough paths because …",
+  "lean": "theorem main :\n    ∃ γ : ℕ → ℝ → ℂ, (∀ n, IsPiecewiseSmoothClosed (γ n)) ∧\n      Tendsto (fun n => pVariation 2 (γ n)) atTop (𝓝 0) ∧\n      ∃ c : ℝ, 0 < c ∧ ∀ᶠ n in atTop, c ≤ enclosedArea (γ n)",
+  "solution": {
+    "problem_id": "mo-89446",
+    "handle": "kenja-b",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/138130",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T10:57:19.03596+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:11Z"
+}

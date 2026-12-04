@@ -1,0 +1,36 @@
+{
+  "id": "mo-344767",
+  "title": "Unitors and projections in cartesian category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/344767",
+  "module": "OMAStatements.S_mo_344767",
+  "file": "statements/mo-344767.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344767.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a cartesian monoidal category we have the product with two projections $\\pi_1$ and $\\pi_2$, and the terminal object $1$. We also have unitors $\\rho_A \\colon A \\times 1 \\to A$ and $\\lambda_A \\colon 1 \\times A \\to A$. The obvious unitors are given by projections: $\\rho = \\pi_1$ and $\\lambda = \\pi_2$. Is it possible to have, for the same product and terminal object, a different set of unitors (and, by analogy, associators)? Would it still be called a cartesian monoidal category? \n\nNote: Unitors determine projections. Given $! \\colon A \\to 1$ the unique morphism to the terminal object, we can define $\\pi'_1: A \\times B \\to A$ as $\\pi'_1 = \\rho \\circ (A \\times \\, !)$. But is this the same projection that defines the product?",
+  "lean": "theorem main :\n    CanChangeCoherence ∧\n    ∀ (C : Type u) [Category.{v} C] (m : CartesianMonoidalCategory C)\n      (n : MonoidalCategory C), SameTensor m.toMonoidalCategory n →\n      ∃ k : CartesianMonoidalCategory C, k.toMonoidalCategory = n",
+  "solution": {
+    "problem_id": "mo-344767",
+    "handle": "iakovnv",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151819",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-04T11:34:00.828433+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:15Z"
+}

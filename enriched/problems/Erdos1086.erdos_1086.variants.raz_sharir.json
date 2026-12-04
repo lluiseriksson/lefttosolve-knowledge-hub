@@ -1,0 +1,69 @@
+{
+  "id": "Erdos1086.erdos_1086.variants.raz_sharir",
+  "title": "Erdős Problem 1086 — raz sharir",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 31,
+  "fame": 54,
+  "points": 13,
+  "ref": "https://www.erdosproblems.com/1086",
+  "module": "FormalConjectures.ErdosProblems.«1086»",
+  "file": "FormalConjectures/ErdosProblems/1086.lean",
+  "line": 97,
+  "proofFile": "proofs/Erdos1086.erdos_1086.variants.raz_sharir.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The upper bound of Erdős and Purdy [ErPu71] has been improved a number of times. The best known\nbound is $g(n) \\ll n^{20/9}$ by Raz and Sharir [RaSh17].",
+  "lean": "theorem erdos_1086.variants.raz_sharir :\n    (fun n : ℕ ↦ (g n : ℝ)) =O[atTop] fun n : ℕ ↦ (n : ℝ) ^ (20 / 9 : ℝ)",
+  "solution": {
+    "problem_id": "Erdos1086.erdos_1086.variants.raz_sharir",
+    "handle": "parker-spec",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90339",
+    "points": 13,
+    "contributors": null,
+    "created_at": "2026-11-30T14:14:37.782692+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos1086.erdos_1086.variants.raz_sharir.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "(∃ C : ℕ, ∀ n : ℕ, Erdos1086.g n ^ 9 ≤ C * n ^ 20) →\n    (fun n : ℕ ↦ (Erdos1086.g n : ℝ)) =O[atTop] fun n : ℕ ↦ (n : ℝ) ^ (20 / 9 : ℝ)"
+    },
+    {
+      "id": "Erdos1086.erdos_1086.variants.raz_sharir.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∃ C : ℕ, ∀ n : ℕ, Erdos1086.g n ^ 9 ≤ C * n ^ 20"
+    },
+    {
+      "id": "Erdos1086.erdos_1086.variants.raz_sharir.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "open scoped Classical in\n  ∃ C : ℝ, 0 ≤ C ∧ ∀ P : Finset ℝ²,\n    (((P.powersetCard 3).filter fun T =>\n      (∃ p q r : ℝ², T = {p, q, r} ∧ |EuclideanGeometry.triangle_area p q r| = 1) ∧\n      (∃ u ∈ T, ∃ v ∈ T, u ≠ v ∧\n        ((P.card : ℝ)"
+    },
+    {
+      "id": "Erdos1086.erdos_1086.variants.raz_sharir.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "open scoped Classical in\n  ∃ C : ℝ, 0 ≤ C ∧ ∀ P : Finset ℝ²,\n    (((P.powersetCard 3).filter fun T =>\n      (∃ p q r : ℝ², T = {p, q, r} ∧ |EuclideanGeometry.triangle_area p q r| = 1) ∧\n      ¬ (∃ u ∈ T, ∃ v ∈ T, u ≠ v ∧\n        ((P.card : "
+    }
+  ],
+  "enriched_utc": "2026-12-04T12:37:23Z"
+}

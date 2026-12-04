@@ -1,0 +1,36 @@
+{
+  "id": "mo-322192",
+  "title": "Unconditional lower bound for volume of blowup $\\mu(B^\\epsilon)$ for $\\mu(B) \\in (0, 1)$ and $\\epsilon > 0$ not \"too large\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/322192",
+  "module": "OMAStatements.S_mo_322192",
+  "file": "statements/mo-322192.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322192.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a Borel subset $B$ of a metric space $X = (X,d)$ and $\\epsilon>0$, recall the defintion of the $\\epsilon$-blowup of $B$, namely $B^\\epsilon = \\{x \\in X | d(x,B) \\le \\epsilon\\}$. Let $\\mu$ be a probability measure on $X$, and suppose $0 < \\mu(B) < 1$. Under certain conditions (on $\\mu$), we know that $1-\\mu(B^\\epsilon)$ decreases exponentially with increasing $\\epsilon \\ge \\epsilon_0$, where $\\epsilon_0>0$ is some phase-transition point. This is the phenomenon of measure-concentration in metric spaces. For example, Corollary 1.1 of Otto-Villani (2000) shows such a result with $\\epsilon_0 = \\sqrt{2\\log(1/\\mu(B))}$ for measures satisfying the Talagrand transportation-cost inequality.\n\nQuestion\n\nCan one have an unconditional upper bound (maybe something not exponential, but polynomial in $\\epsilon$) for $1-\\mu(B^\\epsilon)$ valid for \"small\" $\\epsilon$, say for all $\\epsilon \\le \\epsilon_0' < \\epsilon_0$ ?\n\nClarifications\n\nUnconditional, meaning not assuming any magical properties on $\\mu$, like log-concavity, etc.\n\nPolynomial, meaning something like $1-\\mu(B^\\epsilon) \\le \\epsilon poly(\\epsilon)$.",
+  "lean": "theorem main :\n    ∀ (X : Type) [MetricSpace X] [MeasurableSpace X] [BorelSpace X]\n      (μ : Measure X) [IsProbabilityMeasure μ] (B : Set X),\n      MeasurableSet B → 0 < μ.real B → μ.real B < 1 →\n      ∃ δ : ℝ, 0 < δ ∧ δ < Real.sqrt (2 * Real.log (1 / μ.real B)) ∧\n        ∃ p : Polynomial ℝ, ∀ ε : ℝ, 0 < ε → ε ≤ δ →\n          1 - μ.real (blowup B ε) ≤ ε * p.eval ε",
+  "solution": {
+    "problem_id": "mo-322192",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/150837",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T10:51:14.669543+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:12Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-297267",
+  "title": "Trees and Shabat polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/297267",
+  "module": "OMAStatements.S_mo_297267",
+  "file": "statements/mo-297267.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-297267.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently, I read the relation between Shabat polynomials and trees. The book [0] says that if $p: \\mathbb{C} \\to \\mathbb{C}$ is a degree-$n$ polynomial such that the segment $[-1,1]$ contains no critical value of $p$ then $p^{-1} ([-1,1])$ has $n$ connected components and each is homeomorphic to $[-1,1]$. \n\nI can't argue why this should be true. Only things that I can say is that $p$ becomes a $n$-sheeted covering map from $p^{-1} ([-1,1])$ to $[-1,1]$. Any kind of help will be appreciated.\n\n[0] Sergei K. Lando, Alexander K. Zvonkin, Graphs on Surfaces and their Applications. (Chapter 2: Dessins d’Enfants)",
+  "lean": "theorem main : ∀ p : ℂ[X],\n    (∀ z, p.eval z ∈ complexSegment → p.derivative.eval z ≠ 0) →\n    Nonempty (ConnectedComponents (preimageSegment p) ≃ Fin p.natDegree) ∧\n      ∀ z : preimageSegment p, Nonempty (connectedComponent z ≃ₜ realSegment)",
+  "solution": {
+    "problem_id": "mo-297267",
+    "handle": "nijv",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/150984",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T10:57:20.127161+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:10Z"
+}

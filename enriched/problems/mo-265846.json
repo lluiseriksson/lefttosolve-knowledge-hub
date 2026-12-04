@@ -1,0 +1,37 @@
+{
+  "id": "mo-265846",
+  "title": "Configurations of minimal vectors for a 4-dimensional symplectic lattice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/265846",
+  "module": "OMAStatements.S_mo_265846",
+  "file": "statements/mo-265846.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265846.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The possible configurations of minimal vectors for a 4-dimensional lattice are known for ages, but what about symplectic lattices ? If a 4-dimensional symplectic lattice $\\Lambda$ has two minimal vectors $u,u'$, we know by Cauchy-Schwarz that $w(u,u')=0$ or $\\pm 1$ where $w$ is the standard symplectic form on $\\mathbb{R}^4$. If $w(u,u')=1$ we know we can complete them into a symplectic basis of $\\Lambda$, so there is one minimal class modulo $Sp(4,\\mathbb{Z})$ of symplectic lattices with only two non-isotropic minimal vectors.\n\nIf we have three non-coplanar minimal vectors $(u,u',u'')$, we cannot have $w(u,u')=w(u,u'')=w(u',u'')=0$ because there is no 3-dimensional totally isotropic subspace in $\\mathbb{R}^4$, but can we have $w(u,u')=w(u,u'')=1$ and $w(u',u'')=0$, or the three equal to 1 ?\n\nMore generally, do we have a classification of the minimal classes modulo $Sp(4,\\mathbb{Z})$ ?",
+  "lean": "theorem main : HasPairingPattern 0 ∧ HasPairingPattern 1",
+  "solution": {
+    "problem_id": "mo-265846",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143187",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T11:03:26.912593+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:09Z"
+}

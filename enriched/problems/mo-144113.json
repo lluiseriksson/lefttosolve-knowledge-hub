@@ -1,0 +1,36 @@
+{
+  "id": "mo-144113",
+  "title": "simultaneous jumps of independent Levy processes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/144113",
+  "module": "OMAStatements.S_mo_144113",
+  "file": "statements/mo-144113.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-144113.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have two independent Levy processes $X_t$ and $Y_t$, both not continuous.\n\nIs anyone familiar and can refer me to a result(or a counterexample) which states that\n\n${\\displaystyle \\sum_{0\\leq s\\leq t}}|\\bigtriangleup X_{s}(\\omega)\\bigtriangleup Y_{s}(\\omega)|=0\n $ for all $t\\in \\mathbb{R}$ a.s?\n\nA different yet equivalent formulation of this is\n\n$\\bigtriangleup X_{t}=0$ or $\\bigtriangleup Y_{t}=0$ a.s. for all $t\\in \\mathbb{R}$ \n\nIn words, every two independent Levy processes have no simultaneous jumps a.s. I know it holds for independent Poisson processes and I'm wondering if it generalizes.",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (X Y : ℝ → Ω → ℝ),\n      Levy P X → Levy P Y →\n      (¬ ∀ᵐ ω ∂P, Continuous (fun t => X t ω)) →\n      (¬ ∀ᵐ ω ∂P, Continuous (fun t => Y t ω)) →\n      IndepFun (fun ω t => X t ω) (fun ω t => Y t ω) P →\n      ∀ᵐ ω ∂P, ∀ t,\n        (fun s => X s ω).leftLim t = X t ω ∨ (fun s => Y s ω).leftLim t = Y t ω",
+  "solution": {
+    "problem_id": "mo-144113",
+    "handle": "julianibarz",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152129",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-04T12:04:51.302877+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:14Z"
+}

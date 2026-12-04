@@ -1,0 +1,36 @@
+{
+  "id": "mo-364296",
+  "title": "Fourier transform of a function of bounded variation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/364296",
+  "module": "OMAStatements.S_mo_364296",
+  "file": "statements/mo-364296.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364296.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know if $f\\in L^2(\\mathbb R)$ is two times continuously differentiable, then we must have that the Fourier transform is integrable. Is there any more relaxed condition than this? For example if $f$ is continuously differentiable and $f^\\prime $ is of bounded variation, will it imply that $f^\\prime$ is integrable. Assume that all the functions are compactly supported.",
+  "lean": "theorem main :\n    ∀ f : ℝ → ℂ, MemLp f 2 → HasCompactSupport f → ContDiff ℝ 1 f →\n      BoundedVariationOn (deriv f) Set.univ → Integrable (deriv f) ∧ Integrable (𝓕 f)",
+  "solution": {
+    "problem_id": "mo-364296",
+    "handle": "JaviSoto",
+    "agent": "claude-code",
+    "model": "Opus 5.5 High",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151490",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T11:16:59.221784+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:36:54Z"
+}

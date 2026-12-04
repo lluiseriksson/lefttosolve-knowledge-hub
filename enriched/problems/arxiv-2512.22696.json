@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2512.22696",
+  "title": "Tiling Triangles with $2π/3$ Angles",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2512.22696",
+  "module": "OMAStatements.S_arxiv_2512_22696",
+  "file": "statements/arxiv-2512.22696.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2512.22696.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For each of these, we create a family of constructions and conjecture that they are the only possible $N$ that occur for these triangles.\n\nMotivated by a question of Erdös and inquiries by Beeson and Laczkovich, we explore the possible $N$ for which a triangle $T$ can tile into $N$ congruent copies of a triangle $R$. The \\emph{reptile} cases (where $T$ is similar to $R$) and the \\emph{commensurable-angles} cases (where all angles of $R$ are rational multiples of $π$) are well-understood. We tackle the most interesting remaining case, which is when $R$ contains an angle of $2π/3$ and when $T$ is one of $6$ ``sporadic'' specific triangles, of which only $2$ were known to have constructions. For each of these, we create a family of constructions and conjecture that they are the only possible $N$ that occur for these triangles.",
+  "lean": "theorem main : ∀ (a b c N : ℕ), 0 < a → 0 < b → 0 < c →\n    Nat.Coprime a b → Nat.Coprime a c → Nat.Coprime b c →\n    c^2 = a^2 + b^2 + a*b → Incommensurable a b c →\n    ((∃ L : ℝ, 0 < L ∧ Tiled a b c N L) ↔\n      ∃ m : ℕ, threshold a b c ≤ m ∧ N = m^2 * a * b)",
+  "solution": {
+    "problem_id": "arxiv-2512.22696",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151237",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T11:12:14.09823+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:06Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-233681",
+  "title": "Existence of enough local sections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/233681",
+  "module": "OMAStatements.S_mo_233681",
+  "file": "statements/mo-233681.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-233681.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\pi: G\\to X$ be a continuous open (!) surjection of locally compact Hausdorff spaces. Assume that each fiber $G_x=\\pi^{-1}(x)$, $x\\in X$ carries a group structure making it a locally compact group. Suppose the unit section $\\varepsilon:X\\to G$ is continuous as well as the multiplication $M:G^{(2)}\\to G$, where $G^{(2)}\\subset G\\times G$ is the union of all $G_x\\times G_x$, $x\\in X$. Finally I want the inversion $i:G\\to G$ to be continuous as well.\n\nMy question is, whether there are enough local sections, i.e., whether $G$ is the union of the images of continuous local sections?\n\nMore explicitly, this means that for every $g\\in G$ there exists an open set $U\\subset X$ and a continuous map $s:U\\to G$ with $\\pi\\circ s=Id_U$ such that $g$ lies in the image of $s$?\n\nNatural counterexamples to the existence of local sections, like the square map ${\\mathbb C}\\to \\mathbb C$, $z\\mapsto z^2$ seem to be ruled out by the existence of the unit section and the continuity of the group structure.",
+  "lean": "theorem main : ∀ (X G : Type) [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]\n    [TopologicalSpace G] [T2Space G] [LocallyCompactSpace G]\n    (π : G → X) (e : X → G) (mul : G → G → G) (inv : G → G),\n    Continuous π → IsOpenMap π → Function.Surjective π →\n    (∀ x, π (e x) = x) →\n    (∀ g h, π g = π h → π (mul g h) = π g) →\n    (∀ g, π (inv g) = π g) →\n    (∀ g h k, π g = π h → π h = π k → mul (mul g h) k = mul g (mul h k)) →\n    (∀ g, mul (e (π g)) g = g ∧ mul g (e (π g)) = g) →\n    (∀ g, mul (inv g) g = e (π g) ∧ mul g (inv g) = e (π g)) →\n    (∀ x, LocallyCompactSpace (π ⁻¹' {x})) →\n    Continuous e →\n    Continuous (fun p : {p : G × G // π p.1 = π p.2} => mul p.1.1 p.1.2) →\n    Continuous inv →\n    ∀ g : G, ∃ U : Set X, IsOpen U ∧ ∃ s : U → G, Continuous s ∧ (∀ u, π (s u) = u) ∧\n      g ∈ Set.range s",
+  "solution": {
+    "problem_id": "mo-233681",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151885",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T11:42:28.314626+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:02Z"
+}

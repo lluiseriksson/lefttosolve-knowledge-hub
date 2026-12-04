@@ -1,0 +1,347 @@
+{
+  "id": "oeis-a263979",
+  "title": "A263979: Least prime p of the form p = a^2 + b^2 with a > n and b > n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A263979",
+  "module": "OMAStatements.S_oeis_a263979",
+  "file": "statements/oeis-a263979.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a263979.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) <= 2*(2n+1)^2 for all n >= 0.",
+  "lean": "theorem main :\n    ∀ n : ℕ, ∃ x y : ℕ, n < x ∧ n < y ∧ Nat.Prime (x ^ 2 + y ^ 2) ∧\n      x ^ 2 + y ^ 2 ≤ 2 * (2 * n + 1) ^ 2",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : Fin 3,\n  let j := m.val+1\n  let B : Fin 3 → Fin 10 → ℕ := ![\n    ![7536,9949,12103,15195,16763,18555,19806,21524,23796,25106],\n    ![4118,7400,11249,12785,15075,16129,19092,20439,22219,23550],\n    ![1727,6448,9100,10654,13324,15752,17"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : Fin 3,\n  let j := m.val+1\n  let B : Fin 3 → Fin 10 → ℕ := ![\n    ![7536,9949,12103,15195,16763,18555,19806,21524,23796,25106],\n    ![4118,7400,11249,12785,15075,16129,19092,20439,22219,23550],\n    ![1727,6448,9100,10654,13324,15752,17"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H2.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : Fin 3,\n  let j := m.val+1\n  let F (x : ℝ) := ∑' z : ℤ×ℤ,\n    ((z.1:ℂ)+Complex.I*(z.2:ℂ))^(4*j) * Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2+(z.2:ℂ)^2))\n  let L (s : ℂ) := (Real.pi:ℂ)^(2*j)/4 * mellin F (s+(2*j:ℕ))\n  (logDeriv L 2).re ≤ (!"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H1.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let j : ℕ := 3\n  let B : Fin 10 → ℕ := ![1727,6448,9100,10654,13324,15752,17514,18515,20568,21742]\n  let T := (Set.Ioi (1:ℝ)).indicator fun x : ℝ => ∑' z : ℤ×ℤ,\n    ((z.1:ℂ)+Complex.I*(z.2:ℂ))^(4*j) * Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2+"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H1.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let j : ℕ := 3\n  let B : Fin 10 → ℕ := ![1727,6448,9100,10654,13324,15752,17514,18515,20568,21742]\n  let T := (Set.Ioi (1:ℝ)).indicator fun x : ℝ => ∑' z : ℤ×ℤ,\n    ((z.1:ℂ)+Complex.I*(z.2:ℂ))^(4*j) * Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2+"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H1.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let j : ℕ := 3\n  let B : Fin 10 → ℕ := ![1727,6448,9100,10654,13324,15752,17514,18515,20568,21742]\n  let T := (Set.Ioi (1:ℝ)).indicator fun x : ℝ => ∑' z : ℤ×ℤ,\n    ((z.1:ℂ)+Complex.I*(z.2:ℂ))^(4*j) * Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2+"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H1.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let j : ℕ := 3\n  let B : Fin 10 → ℕ := ![1727,6448,9100,10654,13324,15752,17514,18515,20568,21742]\n  let T := (Set.Ioi (1:ℝ)).indicator fun x : ℝ => ∑' z : ℤ×ℤ,\n    ((z.1:ℂ)+Complex.I*(z.2:ℂ))^(4*j) * Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2+"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let j : ℕ := 2\n  let B : Fin 10 → ℕ := ![4118,7400,11249,12785,15075,16129,19092,20439,22219,23550]\n  let T := (Set.Ioi (1:ℝ)).indicator fun x : ℝ => ∑' z : ℤ×ℤ,\n    ((z.1:ℂ)+Complex.I*(z.2:ℂ))^(4*j) * Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let j : ℕ := 2\n  let B : Fin 10 → ℕ := ![4118,7400,11249,12785,15075,16129,19092,20439,22219,23550]\n  let T := (Set.Ioi (1:ℝ)).indicator fun x : ℝ => ∑' z : ℤ×ℤ,\n    ((z.1:ℂ)+Complex.I*(z.2:ℂ))^(4*j) * Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H1.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let j : ℕ := 2\n  let B : Fin 10 → ℕ := ![4118,7400,11249,12785,15075,16129,19092,20439,22219,23550]\n  let T := (Set.Ioi (1:ℝ)).indicator fun x : ℝ => ∑' z : ℤ×ℤ,\n    ((z.1:ℂ)+Complex.I*(z.2:ℂ))^(4*j) * Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H1.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let j : ℕ := 2\n  let B : Fin 10 → ℕ := ![4118,7400,11249,12785,15075,16129,19092,20439,22219,23550]\n  let T := (Set.Ioi (1:ℝ)).indicator fun x : ℝ => ∑' z : ℤ×ℤ,\n    ((z.1:ℂ)+Complex.I*(z.2:ℂ))^(4*j) * Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let j : ℕ := 1\n  let B : Fin 10 → ℕ := ![7536,9949,12103,15195,16763,18555,19806,21524,23796,25106]\n  let T := (Set.Ioi (1:ℝ)).indicator fun x : ℝ => ∑' z : ℤ×ℤ,\n    ((z.1:ℂ)+Complex.I*(z.2:ℂ))^(4*j) * Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let j : ℕ := 1\n  let B : Fin 10 → ℕ := ![7536,9949,12103,15195,16763,18555,19806,21524,23796,25106]\n  let T := (Set.Ioi (1:ℝ)).indicator fun x : ℝ => ∑' z : ℤ×ℤ,\n    ((z.1:ℂ)+Complex.I*(z.2:ℂ))^(4*j) * Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H1.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let j : ℕ := 1\n  let B : Fin 10 → ℕ := ![7536,9949,12103,15195,16763,18555,19806,21524,23796,25106]\n  let T := (Set.Ioi (1:ℝ)).indicator fun x : ℝ => ∑' z : ℤ×ℤ,\n    ((z.1:ℂ)+Complex.I*(z.2:ℂ))^(4*j) * Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H1.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let j : ℕ := 1\n  let B : Fin 10 → ℕ := ![7536,9949,12103,15195,16763,18555,19806,21524,23796,25106]\n  let T := (Set.Ioi (1:ℝ)).indicator fun x : ℝ => ∑' z : ℤ×ℤ,\n    ((z.1:ℂ)+Complex.I*(z.2:ℂ))^(4*j) * Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2"
+    },
+    {
+      "id": "oeis-a263979.R2.H2.R1.H2.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ Y : ℝ, 8000000000 ≤ Y →\n    let h := Real.log 2/2\n    let b : ℝ := 13/2\n    let D := (b*Real.cosh b-Real.sinh b)/b^3\n    let ρ (n : ℝ) := 1-(Real.log (n/(Real.sqrt 2*Y))/h)^2\n    let disk (r : ℝ) := r * ∑' k : ℕ,\n      ((b^2/4)*r)^k / ((k"
+    },
+    {
+      "id": "oeis-a263979.R2.H2.R1.H2.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(∃ S : Finset ℝ,\n    (∀ t ∈ S, (0:ℝ) < t ∧ t ≤ 1536 ∧\n      riemannZeta ⟨1/2,t⟩ * DirichletCharacter.LFunction\n        (ZMod.χ₄.ringHomComp (Int.castRingHom ℂ)) ⟨1/2,t⟩ = 0) ∧\n    (S.filter (· < 22)).card ≤ 8 ∧\n    (11112158070/10000000000:"
+    },
+    {
+      "id": "oeis-a263979.R1.H2.R1.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : Fin 3,\n  let j := m.val+1\n  let B : Fin 3 → Fin 10 → ℕ := ![\n    ![7536,9949,12103,15195,16763,18555,19806,21524,23796,25106],\n    ![4118,7400,11249,12785,15075,16129,19092,20439,22219,23550],\n    ![1727,6448,9100,10654,13324,15752,17"
+    },
+    {
+      "id": "oeis-a263979.R1.H2.R1.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : Fin 3,\n  let j := m.val+1\n  let B : Fin 3 → Fin 10 → ℕ := ![\n    ![7536,9949,12103,15195,16763,18555,19806,21524,23796,25106],\n    ![4118,7400,11249,12785,15075,16129,19092,20439,22219,23550],\n    ![1727,6448,9100,10654,13324,15752,17"
+    },
+    {
+      "id": "oeis-a263979.R1.H2.R1.H3.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : Fin 3,\n  let j := m.val+1\n  let B : Fin 3 → Fin 10 → ℕ := ![\n    ![7536,9949,12103,15195,16763,18555,19806,21524,23796,25106],\n    ![4118,7400,11249,12785,15075,16129,19092,20439,22219,23550],\n    ![1727,6448,9100,10654,13324,15752,17"
+    },
+    {
+      "id": "oeis-a263979.R1.H2.R1.H3.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : Fin 3,\n  let j := m.val+1\n  let F (x : ℝ) := ∑' z : ℤ×ℤ,\n    ((z.1:ℂ)+Complex.I*(z.2:ℂ))^(4*j) * Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2+(z.2:ℂ)^2))\n  let L (s : ℂ) := (Real.pi:ℂ)^(2*j)/4 * mellin F (s+(2*j:ℕ))\n  let T : ℝ := (![251056"
+    },
+    {
+      "id": "oeis-a263979.R1.H2.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ Y : ℝ, 8000000000 ≤ Y →\n    let h := Real.log 2/2\n    let b : ℝ := 13/2\n    let D := (b*Real.cosh b-Real.sinh b)/b^3\n    let ρ (n : ℝ) := 1-(Real.log (n/(Real.sqrt 2*Y))/h)^2\n    let disk (r : ℝ) := r * ∑' k : ℕ,\n      ((b^2/4)*r)^k / ((k"
+    },
+    {
+      "id": "oeis-a263979.R1.H2.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ Y : ℝ, 8000000000 ≤ Y →\n    let h := Real.log 2/2\n    let b : ℝ := 13/2\n    let D := (b*Real.cosh b-Real.sinh b)/b^3\n    let disk (r : ℝ) := r * ∑' k : ℕ,\n      ((b^2/4)*r)^k / ((k.factorial:ℝ)*((k+1).factorial:ℝ))\n    let F (x : ℝ) := (("
+    },
+    {
+      "id": "oeis-a263979.R1.H2.R1.H2.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(∀ z : ℂ, 17/20 < z.re → z.re < 1 → 0 ≤ z.im → z.im ≤ 35 →\n    riemannZeta z * DirichletCharacter.LFunction (χ₄.ringHomComp (Int.castRingHom ℂ)) z ≠ 0) →\n  let F (x : ℝ) := (∑' z : ℤ×ℤ, Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2+(z.2:ℂ)^2))) - "
+    },
+    {
+      "id": "oeis-a263979.R1.H2.R1.H2.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (I : Type) (β γ : I → ℝ),\n  let μ (i : I) := (2-β i)/((2-β i)^2+(γ i)^2)\n  (∃ e : I ≃ I, (∀ i, 0≤β i ∧ β i≤1) ∧ (∀ i, β (e i)=1-β i) ∧\n    (∀ i, |γ (e i)|=|γ i|) ∧ (∀ i, |γ i|≤35 → β i≤17/20) ∧\n    Summable μ ∧ (∑' i, μ i) ≤ 36/100) →\n  ∀"
+    },
+    {
+      "id": "oeis-a263979.R2.H2.R1.H2.R2.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ t : ℝ, 8000000000 ≤ t →\n    |(∑ p ∈ Icc 0 ⌊t⌋₊, if p.Prime ∧ p % 4 = 1 then 2 * Real.log p else 0) - t| ≤ t / 8000"
+    },
+    {
+      "id": "oeis-a263979.R2.H2.R1.H2.R2.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ Y : ℝ, 8000000000 ≤ Y →\n    let h := Real.log 2 / 2\n    let b : ℝ := 13 / 2\n    let D := (b * Real.cosh b - Real.sinh b) / b ^ 3\n    let ρ (t : ℝ) := 1 - (Real.log (t / (Real.sqrt 2 * Y)) / h) ^ 2\n    let disk (r : ℝ) := r * ∑' k : ℕ,\n   "
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : Fin 3,\n  let j := m.val+1\n  let B : Fin 3 → Fin 10 → ℕ := ![\n    ![7536,9949,12103,15195,16763,18555,19806,21524,23796,25106],\n    ![4118,7400,11249,12785,15075,16129,19092,20439,22219,23550],\n    ![1727,6448,9100,10654,13324,15752,17"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : Fin 3,\n  let j := m.val+1\n  let F (x : ℝ) := ∑' z : ℤ×ℤ,\n    ((z.1:ℂ)+Complex.I*(z.2:ℂ))^(4*j) * Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2+(z.2:ℂ)^2))\n  let L (s : ℂ) := (Real.pi:ℂ)^(2*j)/4 * mellin F (s+(2*j:ℕ))\n  let T : ℝ := (![251056"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let j : ℕ := 1\n  let B : Fin 10 → ℕ := ![7536,9949,12103,15195,16763,18555,19806,21524,23796,25106]\n  let T := (Set.Ioi (1:ℝ)).indicator fun x : ℝ => ∑' z : ℤ×ℤ,\n    ((z.1:ℂ)+Complex.I*(z.2:ℂ))^(4*j) * Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let j : ℕ := 2\n  let B : Fin 10 → ℕ := ![4118,7400,11249,12785,15075,16129,19092,20439,22219,23550]\n  let T := (Set.Ioi (1:ℝ)).indicator fun x : ℝ => ∑' z : ℤ×ℤ,\n    ((z.1:ℂ)+Complex.I*(z.2:ℂ))^(4*j) * Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let j : ℕ := 3\n  let B : Fin 10 → ℕ := ![1727,6448,9100,10654,13324,15752,17514,18515,20568,21742]\n  let T := (Set.Ioi (1:ℝ)).indicator fun x : ℝ => ∑' z : ℤ×ℤ,\n    ((z.1:ℂ)+Complex.I*(z.2:ℂ))^(4*j) * Complex.exp (-(Real.pi:ℂ)*x*((z.1:ℂ)^2+"
+    },
+    {
+      "id": "oeis-a263979.R2.H2.R1.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∃ S : Finset ℝ,\n    (∀ t ∈ S, (0:ℝ) < t ∧ t ≤ 1536 ∧\n      riemannZeta ⟨1/2,t⟩ * DirichletCharacter.LFunction\n        (ZMod.χ₄.ringHomComp (Int.castRingHom ℂ)) ⟨1/2,t⟩ = 0) ∧\n    (S.filter (· < 22)).card ≤ 8 ∧\n    (11112158070/10000000000:ℝ"
+    },
+    {
+      "id": "oeis-a263979.R2.H2.R1.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "(∃ S : Finset ℝ,\n    (∀ t ∈ S, (0:ℝ) < t ∧ t ≤ 1536 ∧\n      riemannZeta ⟨1/2,t⟩ * DirichletCharacter.LFunction\n        (ZMod.χ₄.ringHomComp (Int.castRingHom ℂ)) ⟨1/2,t⟩ = 0) ∧\n    (S.filter (· < 22)).card ≤ 8 ∧\n    (11112158070/10000000000:"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ m : Fin 3,\n  let j := m.val+1\n  let B : Fin 3 → Fin 10 → ℕ := ![\n    ![7536,9949,12103,15195,16763,18555,19806,21524,23796,25106],\n    ![4118,7400,11249,12785,15075,16129,19092,20439,22219,23550],\n    ![1727,6448,9100,10654,13324,15752,17"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ m : Fin 3,\n  let j := m.val+1\n  let B : Fin 3 → Fin 10 → ℕ := ![\n    ![7536,9949,12103,15195,16763,18555,19806,21524,23796,25106],\n    ![4118,7400,11249,12785,15075,16129,19092,20439,22219,23550],\n    ![1727,6448,9100,10654,13324,15752,17"
+    },
+    {
+      "id": "oeis-a263979.R2.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ Y : ℝ, 8000000000 ≤ Y →\n    let h := Real.log 2/2\n    let b : ℝ := 13/2\n    let D := (b*Real.cosh b-Real.sinh b)/b^3\n    let ρ (n : ℝ) := 1-(Real.log (n/(Real.sqrt 2*Y))/h)^2\n    let disk (r : ℝ) := r * ∑' k : ℕ,\n      ((b^2/4)*r)^k / ((k"
+    },
+    {
+      "id": "oeis-a263979.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ Y : ℝ, 8000000000 ≤ Y →\n    let h := Real.log 2/2\n    let b : ℝ := 13/2\n    let D := (b*Real.cosh b-Real.sinh b)/b^3\n    let ρ (n : ℝ) := 1-(Real.log (n/(Real.sqrt 2*Y))/h)^2\n    let disk (r : ℝ) := r * ∑' k : ℕ,\n      ((b^2/4)*r)^k / ((k"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ Y : ℝ, 8000000000 ≤ Y →\n  let h := Real.log 2 / 2\n  let b : ℝ := 13/2\n  let D := (b*Real.cosh b-Real.sinh b)/b^3\n  let ρ (p : ℝ) := 1-(Real.log (p/(Real.sqrt 2*Y))/h)^2\n  let disk (r : ℝ) := r * ∑' k : ℕ,\n    ((b^2/4)*r)^k / ((k.factorial"
+    },
+    {
+      "id": "oeis-a263979.R2.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ Y : ℝ, 8000000000 ≤ Y →\n  let h := Real.log 2 / 2\n  let b : ℝ := 13/2\n  let D := (b*Real.cosh b-Real.sinh b)/b^3\n  let ρ (p : ℝ) := 1-(Real.log (p/(Real.sqrt 2*Y))/h)^2\n  let disk (r : ℝ) := r * ∑' k : ℕ,\n    ((b^2/4)*r)^k / ((k.factorial"
+    }
+  ],
+  "enriched_utc": "2026-12-04T12:37:22Z"
+}

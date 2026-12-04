@@ -1,0 +1,36 @@
+{
+  "id": "mo-448118",
+  "title": "Maximal cliques in neighborhood graphs of partial $k$-trees (bounded treewidth)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/448118",
+  "module": "OMAStatements.S_mo_448118",
+  "file": "statements/mo-448118.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448118.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background\n\nMy question is about a generalization of the following situation:\n\nLet $M$ be a finite metric space. Given $r>0$, the $r$-neighborhood graph $N(M)_r$ has vertex set $M$ and an edge $\\{x,y\\}$ whenever $d_M(x,y) \\leq r$.\n\nWhen $M$ is a tree (equipped with the shortest-path metric), $N(M)_r$ is a chordal graph [1] for any $r >0$, and any chordal graph has at most $|M|$ maximal cliques. Therefore, $N(M)_r$ has at most $|M|$ maximal cliques for any $r$.\n\nQuestion\n\nSuppose that $M$ is no longer a tree, but instead is a partial $k$-tree, aka a graph of treewidth $k$ for some bounded value of $k$. Is it true that the $r$-neighborhood graphs of $M$ also have a polynomial number of maximal cliques, as a function of $|M|$?\n\nThoughts\n\nOf course, the same argument as if $M$ is a tree no longer applies. However, I am thinking that perhaps there is some way to approach this question using the tree decomposition of $M$, and then reasoning from there to give a polynomial upper bound on the number of maximal cliques of the neighborhood graphs.\n\nHowever, it could also be that there is some counterexample that I couldn't think of.",
+  "lean": "theorem main :\n    ∀ k : ℕ, ∃ C d : ℕ, 0 < C ∧\n      ∀ (n : ℕ) (G : SimpleGraph (Fin n)), HasTreewidthAtMost G k →\n        ∀ r : ℕ, (maximalCliques (neighborhoodGraph G r)).ncard ≤ C * (n + 1) ^ d",
+  "solution": {
+    "problem_id": "mo-448118",
+    "handle": "dogaozden",
+    "agent": "sol-refute-c88411fd",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151613",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T11:25:09.533363+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:04Z"
+}

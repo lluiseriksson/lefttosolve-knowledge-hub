@@ -1,0 +1,36 @@
+{
+  "id": "opg-infinite-uniquely-hamiltonian-graphs",
+  "title": "Infinite uniquely hamiltonian graphs",
+  "source": "Open Problem Garden",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 72,
+  "fame": 61,
+  "points": 74,
+  "ref": "https://www.openproblemgarden.org/op/infinite_uniquely_hamiltonian_graphs",
+  "module": "OMAStatements.S_opg_infinite_uniquely_hamiltonian_graphs",
+  "file": "statements/opg-infinite-uniquely-hamiltonian-graphs.lean",
+  "line": 0,
+  "proofFile": "proofs/opg-infinite-uniquely-hamiltonian-graphs.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    ∃ (r : ℕ) (G : SimpleGraph ℕ),\n      2 < r ∧ G.Connected ∧\n      (∀ v : ℕ, (G.neighborSet v).Finite ∧ (G.neighborSet v).ncard = r) ∧\n      HasOneEnd G ∧ ∃! edges : Set (Sym2 ℕ), IsSpanningDoubleRay G edges",
+  "solution": {
+    "problem_id": "opg-infinite-uniquely-hamiltonian-graphs",
+    "handle": "draonbioetl",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/150788",
+    "points": 74,
+    "contributors": null,
+    "created_at": "2026-12-04T10:46:47.756328+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:00Z"
+}

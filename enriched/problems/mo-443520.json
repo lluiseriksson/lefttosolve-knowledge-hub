@@ -1,0 +1,37 @@
+{
+  "id": "mo-443520",
+  "title": "Pair of positive harmonic functions with negative inner product in Drury-Arveson space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/443520",
+  "module": "OMAStatements.S_mo_443520",
+  "file": "statements/mo-443520.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-443520.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define a reproducing kernel on the Euclidean ball in $\\mathbb{C}^d$ by\n$$k(z,w)=\\frac{1}{1-\\langle z,w\\rangle}+\\frac{1}{1-\\langle w,z\\rangle}-1.$$\nCall the corresponding real reproducing kernel Hilbert space the harmonic Drury-Arveson space $\\mathcal{HDA}_d.$\n\nWe desire a concrete pair of $h_1, h_2 \\in \\mathcal{HDA}_d$ positive functions such that\n$\\langle h_1,h_2\\rangle <0$ for $d\\geq 2.$",
+  "lean": "theorem main : ∀ d : ℕ, 2 ≤ d → ∀ (H : Type) [NormedAddCommGroup H]\n    [InnerProductSpace ℝ H] [CompleteSpace H] [RKHS ℝ H (Ball d) ℝ],\n    (∀ z w : Ball d, RKHS.kernel H z w 1 = harmonicKernel z w) →\n    ∃ f g : H, (∀ z : Ball d, 0 < f z) ∧ (∀ z : Ball d, 0 < g z) ∧ inner ℝ f g < 0",
+  "solution": {
+    "problem_id": "mo-443520",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151512",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T11:25:09.3384+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:37:04Z"
+}

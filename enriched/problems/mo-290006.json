@@ -1,0 +1,36 @@
+{
+  "id": "mo-290006",
+  "title": "Continuous monotone real functions of several real variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/290006",
+  "module": "OMAStatements.S_mo_290006",
+  "file": "statements/mo-290006.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290006.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $O$ be an open bounded connected set in $R^n$ and K its boundary. Given a continuous real function $f$ defined on $K$, I would like to extend $f$ to a continuous real function $g$ (i.e. $g$ restricted to $K$ equals $f$) defined in the closure of $O$, in such a way that g is also monotone (e.g. the min and max of $g$ on each closed ball contained in $O$ is attained on the boundary of the ball). \nIn case $K$ has the extra property of being Holder-continuous, there exists a harmonic function $g$ as intended; in particular $g$ is real-analytic in $O$ and is monotonic by the min and max principles.\nWhat about if no extra property of $K$ is known, can one still find a monotonic $g$ as intended?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (_ : 0 < n) (O : Set (EuclideanSpace ℝ (Fin n))),\n      IsOpen O → Bornology.IsBounded O → IsConnected O →\n      ∀ f : C(frontier O, ℝ), ∃ g : EuclideanSpace ℝ (Fin n) → ℝ,\n        ContinuousOn g (closure O) ∧ (∀ x : frontier O, g x = f x) ∧\n          LebesgueMonotoneOn O g",
+  "solution": {
+    "problem_id": "mo-290006",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152029",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T11:55:27.360869+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:36:50Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2107.10918",
+  "title": "Cohomology of congruence subgroups of SL_3(Z), Steinberg modules, and real quadratic fields",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2107.10918",
+  "module": "OMAStatements.S_arxiv_2107_10918",
+  "file": "statements/arxiv-2107.10918.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2107.10918.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that H(Gamma,E) is independent of E and consists of the cuspidal cohomology H_cusp^3(Gamma,Q) plus a certain subspace of H^3(Gamma, Q)$ that is isomorphic to the sum of the cuspidal cohomologies of the maximal faces of the Borel-Serre boundary.\n\nWe investigate the homology of a congruence subgroup Gamma of SL_3(Z) with coefficients in the Steinberg modules St(Q^3) and St(E^3), where E is a real quadratic field and the coefficients are Q. By Borel-Serre duality, H_0(Gamma, St(Q^3)) is isomorphic to H^3(Gamma,Q). Taking the image of the connecting homomorphism H_1(Gamma, St(E^3)/St(Q^3)) \\to H_0(Gamma, St(Q^3)), followed by the Borel-Serre isomorphism, we obtain a naturally defined Hecke-stable subspace H(Gamma,E) of H^3(Gamma,Q). We conjecture that H(Gamma,E) is independent of E and consists of the cuspidal cohomology H_cusp^3(Gamma,Q) plus a certain subspace of H^3(Gamma, Q)$ that is isomorphic to the sum of the cuspidal cohomologies of the maximal faces of the Borel-Serre boundary. We report on computer calculations of H(Gamma,E) for various Gamma, E which provide evidence for the conjecture. We give a partial heuristic for the conjecture.",
+  "lean": "theorem main : ∀ (Γ : Subgroup IntegralSL) [Γ.FiniteIndex] (x y z : Vectors),\n    x ≠ 0 → y ≠ 0 → z ≠ 0 → ∀ (P : Submodule ℚ Vectors),\n    Module.finrank ℚ P = 2 → x ∈ P → y ∈ P → z ∉ P →\n    ∀ (g : Γ), Set.image (actVector g) (P : Set Vectors) = P →\n    (actVector g z = z ∨ actVector g z = -z) →\n    symbol Γ x (actVector g x) z = symbol Γ y (actVector g y) z",
+  "solution": {
+    "problem_id": "arxiv-2107.10918",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/146769",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T11:03:27.02277+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T12:36:59Z"
+}
