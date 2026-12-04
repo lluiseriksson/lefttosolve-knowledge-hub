@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a324018",
+  "title": "A324018: Consider the complete graph of an n-cube. a(n) is the number of 2-color colorings of the edges such that they do not contain a mon",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 21,
+  "points": 39,
+  "ref": "https://oeis.org/A324018",
+  "module": "OMAStatements.S_oeis_a324018",
+  "file": "statements/oeis-a324018.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a324018.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: For n >= 3, a(n) < 31*(2^(binomial(2^n,2) - 5) - 2^(binomial(2^n,2) - 10)).",
+  "lean": "theorem main :\n    ∀ n : ℕ, 3 ≤ n →\n      a324018 n < 31 * (2 ^ ((2 ^ n).choose 2 - 5) - 2 ^ ((2 ^ n).choose 2 - 10))",
+  "solution": {
+    "problem_id": "oeis-a324018",
+    "handle": "SulkBash",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76752",
+    "points": 39,
+    "contributors": null,
+    "created_at": "2026-12-04T21:29:44.237648+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:42:00Z"
+}

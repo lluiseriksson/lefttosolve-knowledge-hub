@@ -1,0 +1,36 @@
+{
+  "id": "mo-446017",
+  "title": "Coefficient growth upper bound of a recurrence relation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/446017",
+  "module": "OMAStatements.S_mo_446017",
+  "file": "statements/mo-446017.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446017.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the recurrence relation one can obtain from the radial Schrödinger equation for the hydrogen atom, where $\\psi(r)=\\sum_{n=0}^{\\infty} a_nr^n$:\n\n$$(n+3)(n+2)a_{n+2}+2a_{n+1}=2|E|a_n, n\\geq0$$\n\nSubject to $a_{n} = 0$ for $n \\lt 0$, and $\\lim_{n\\rightarrow\\infty} \\sup |a_n|^{\\frac{1}{n}}=0$. The solutions to this equation are well-known (these are just the hydrogen s-orbitals), so I am not interested in solving it, or obtaining the quantised energies. What I am interested in is how one can connect the rate of decay of the absolute value of the coefficients to the form of the recurrence relation, when one cannot provide a nice closed-form solution of the above equation.\n\nGiven that the above is an eigenvalue equation, it is natural to assume a solution of the form (of course, it is a separate question entirely how generally applicable this assumption is - it certainly does not hold when $a_n=0$, but it does hold for the solutions to the hydrogen atom):\n\n$$a_{n+1} = -f(n+1)a_n$$\n\nfor some $f(n)$ that is strictly positive for all $n>0$. It is clear from the form of the recurrence relation that we want $f(n)\\sim O(\\frac{1}{n})$, so for large enough $n$, we can say that $f(n)$ …",
+  "lean": "theorem main : ∀ K t : ℝ, 0 ≤ K → 0 < t → ∃ a : ℕ → ℝ,\n    a 0 = 1 ∧ a 1 = -t ∧\n    (∀ n : ℕ, ((n : ℝ) + 3) * (n + 2) * a (n + 2) + 2 * a (n + 1) = K * a n) ∧\n    (∀ n : ℕ, 0 < (-1 : ℝ) ^ n * a n) ∧\n    (∀ n : ℕ, |a n| ≤ (K + 2 * t + 2) ^ n / ((n + 1).factorial : ℝ)) ∧\n    Tendsto (fun n : ℕ => |a n| ^ ((n : ℝ)⁻¹)) atTop (𝓝 0) ∧\n    |a 2| / |a 1| = (K + 2 * t) / (6 * t)",
+  "solution": {
+    "problem_id": "mo-446017",
+    "handle": "brandontomlin2",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164645",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T21:06:28.441575+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:42:07Z"
+}

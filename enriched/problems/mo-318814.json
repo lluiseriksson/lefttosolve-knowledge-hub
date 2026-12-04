@@ -1,0 +1,37 @@
+{
+  "id": "mo-318814",
+  "title": "Are Stochastic Process Characterized by Their conditional Moments",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/318814",
+  "module": "OMAStatements.S_mo_318814",
+  "file": "statements/mo-318814.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-318814.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $X_t$ is a real-valued stochastic process. Then is $X_t$ characterized by it's conditional moments? In the sence that, if $Y_t$ is another process, such that\n$$\n\\mathbb{E}\\left[\\int_s^T\\left(Y_t\\right)^kdt|\\mathcal{F}_s\\right]=\\mathbb{E}\\left[\\int_s^T\\left(X_t\\right)^kdt|\\mathcal{F}_s\\right],\n$$\nfor all $0\\leq s\\leq T<\\infty$, and $k \\in \\mathbb{N}$, then are $X_t$ and $Y_t$, $\\mathbb{P}$-a.s. equal (assuming that the expressions are always well-defined)?\n\nIntuition:\n\nI expect it to be yes (in distribution at least). Since this means that both have the same \"conditional\" Fourier Transforms, which I expect implies that they have the same Fourier Transform. So they have the same transition density... Then using a representation theorem, I guess we can conclude they're the same. But this is very hand wavy and probably wrong somehow...",
+  "lean": "theorem main :\n    ∀ (Ω : Type u) [m : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (F H : Filtration ℝ≥0 m) (X Y : ℝ≥0 → Ω → ℝ),\n      F ≤ H → F.IsRightContinuous →\n      (∀ (t : ℝ≥0) (N : Set Ω), μ N = 0 → MeasurableSet[F t] N) →\n      Adapted H X → Adapted H Y →\n      momentsExist μ X → momentsExist μ Y →\n      (∀ (s T : ℝ≥0), s ≤ T → ∀ k : ℕ,\n        μ[powerIntegral Y s T k | F s] =ᵐ[μ] μ[powerIntegral X s T k | F s]) →\n      ∀ t, X t =ᵐ[μ] Y t",
+  "solution": {
+    "problem_id": "mo-318814",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165439",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T21:35:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:42:02Z"
+}

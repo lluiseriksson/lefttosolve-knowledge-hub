@@ -1,0 +1,36 @@
+{
+  "id": "mo-297390",
+  "title": "Is the Milnor boundary map, a natural transformation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/297390",
+  "module": "OMAStatements.S_mo_297390",
+  "file": "statements/mo-297390.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-297390.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the Milnor $K_n$-functors for discrete valuiation fields. For any discrete valuation field $F$ we can associate an abelian group $K_n(F)$ and the construction is given thanks a universal property involving Steinberg map. We also have a map called $r$-th boundary map, which is given by:\n$$\\partial_n: K_n(F)\\to K_{n-1}(\\overline F)$$\n\nWe can see $\\partial_n$ as a transformation between functors, and my question is the following one: \n\n Is $\\partial_n$ a natural tranformation?\n\nSuppose that we have an embedding of discrete valuation fields $F\\to L$ which gives $\\overline F\\to \\overline L$; then is the following diagram commutative?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (F₁ k₁ : Type) [Field F₁] [Field k₁] (D₁ : DVData F₁ k₁)\n      (F₂ k₂ : Type) [Field F₂] [Field k₂] (D₂ : DVData F₂ k₂)\n      (φ : DVHom D₁ D₂)\n      (mapHi : MilnorK (n + 1) F₁ →+ MilnorK (n + 1) F₂)\n      (mapLo : MilnorK n k₁ →+ MilnorK n k₂)\n      (bd₁ : MilnorK (n + 1) F₁ →+ MilnorK n k₁)\n      (bd₂ : MilnorK (n + 1) F₂ →+ MilnorK n k₂),\n      IsMilnorMap φ.toRingHom mapHi →\n      IsMilnorMap φ.resRingHom mapLo →\n      IsMilnorBoundary n D₁ bd₁ →\n      IsMilnorBoundary n D₂ bd₂ →\n      bd₂.comp mapHi = mapLo.comp bd₁",
+  "solution": {
+    "problem_id": "mo-297390",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161901",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T20:50:44.946058+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:42:09Z"
+}

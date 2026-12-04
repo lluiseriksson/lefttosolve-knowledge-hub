@@ -1,0 +1,36 @@
+{
+  "id": "mo-379975",
+  "title": "How to write down an explicit equation of given degree yielding a smooth hypersurface in a projective space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/379975",
+  "module": "OMAStatements.S_mo_379975",
+  "file": "statements/mo-379975.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379975.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let F be a field of positive characteristic $p$ and let $d,n$ be two positive integers.\n\nCan we explicitly write down an equation defining a smooth hypersurface $X_d⊂\\mathbb P^n_F$ of degree d ?\n\nThis is easy if $p$ does not divide $d$: the Fermat equation $∑x^d_i=0$ will do.\n\nBut what if $p$ does divide $d$ ?",
+  "lean": "theorem main : ∀ (F : Type*) [Field F] (p : ℕ) [Fact p.Prime] [CharP F p]\n    (d n : ℕ), 0 < d → 0 < n →\n    let P : MvPolynomial (Fin (n + 1)) F :=\n      if p ∣ d then\n        MvPolynomial.X (R := F) (Fin.last n) ^ d +\n          ∑ i : Fin n, MvPolynomial.X (R := F) i.castSucc ^ (d - 1) * MvPolynomial.X (R := F) i.succ\n      else\n        ∑ i : Fin (n + 1), MvPolynomial.X (R := F) i ^ d\n    P ≠ 0 ∧ P.IsHomogeneous d ∧\n      ∀ x : Fin (n + 1) → AlgebraicClosure F, x ≠ 0 →\n        MvPolynomial.eval₂ (algebraMap F (AlgebraicClosure F)) x P = 0 →\n          ∃ i : Fin (n + 1),\n            MvPolynomial.eval₂ (algebraMap F (AlgebraicClosure F)) x\n              (MvPolynomial.pderiv i P) ≠ 0",
+  "solution": {
+    "problem_id": "mo-379975",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164382",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T21:06:30.350787+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:42:05Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-327128",
+  "title": "Compatibility of $\\mathrm{SL}_2$ representations, bilinear forms and isotropic flags",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/327128",
+  "module": "OMAStatements.S_mo_327128",
+  "file": "statements/mo-327128.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327128.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a finite dimensional $\\mathbf{C}$-vector space with a symplectic (non-degenerate anti-symmetric bilinear) form $\\omega: V\\times V \\to \\mathbf{C}$ and a symplectic $\\mathrm{SL}_2$-representation on $V$, i.e. a homomorphism of algebraic groups $\\rho: \\mathrm{SL}_2(\\mathbf{C}) \\to \\mathrm{Sp}(V, \\omega)$. \n\nLet $V = V^{-n} \\supseteq V^{-n+1} \\supseteq \\cdots \\supseteq V^{n-1}\\supseteq V^n = 0$ be a decreasing filtration such that $(V^i)^{\\perp} = V^{-i}$ for each $i$, where the orthogonal complement is taken with respect to $\\omega$. Let $\\{e, h, f\\}$ be the standard basis of $\\mathfrak{sl}_2$ so that $[e,f] = h$, $[h, e] = 2e$, $[h, f] = -2f$. Suppose that $h\\, V^i \\subseteq V^i$ and $e\\, V^i\\subseteq V^{i+1}$ for each $i$. \n\n Question 1: If we denote by $s = \\begin{pmatrix}0 & 1 \\\\ -1 & 0\n \\end{pmatrix}$ the simple reflection, do we have a Hodge-like\n decomposition with involution $s$ in the sense that the quotient map\n $V^i\\to V^i/V^{i+1}$ induces an isomorphism $s(V^{-i-1})\\cap V^i\\to\n V^i/V^{i+1}$ for each $i$?\n\nFor each $\\lambda \\in \\mathbf{N}$, denote by $V(\\lambda)$ the isotypic component of the representation $\\rho$ of highest weight $\\lambda$. \n\n Question 2: Is …",
+  "lean": "theorem main :\n    ¬ (∀ (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]\n        (ω : V →ₗ[ℂ] V →ₗ[ℂ] ℂ)\n        (ρ : Matrix.SpecialLinearGroup (Fin 2) ℂ →* (V ≃ₗ[ℂ] V))\n        (e f : V →ₗ[ℂ] V) (n : ℕ) (F : ℤ → Submodule ℂ V),\n      (∀ x y : V, ω x y = -(ω y x)) →\n      (∀ x : V, (∀ y : V, ω x y = 0) → x = 0) →\n      (∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℂ) (x y : V),\n        ω (ρ g x) (ρ g y) = ω x y) →\n      (∀ (v : V) (l : V →ₗ[ℂ] ℂ), ∃ P : MvPolynomial (Fin 2 × Fin 2) ℂ,\n        ∀ g : Matrix.SpecialLinearGroup (Fin 2) ℂ,\n          l (ρ g v) = MvPolynomial.eval (fun ij : Fin 2 × Fin 2 => g.1 ij.1 ij.2) P) →\n      (∀ (v : V) (l : V →ₗ[ℂ] ℂ),\n        HasDerivAt (fun t : ℂ => l (ρ (upperRoot t) v)) (l (e v)) 0 ∧\n        HasDerivAt (fun t : ℂ => l (ρ (lowerRoot t) v)) (l (f v)) 0) →\n      F (-(n : ℤ)) = ⊤ → F (n : ℤ) = ⊥ →\n      (∀ i : ℤ, -(n : ℤ) ≤ i → i < (n : ℤ) → F (i + 1) ≤ F i) →\n      (∀ i : ℤ, -(n : ℤ) ≤ i → i ≤ (n : ℤ) → ∀ v : V,\n        v ∈ F (-i) ↔ ∀ w ∈ F i, ω w v = 0) →\n      (∀ i : ℤ, -(n : ℤ) ≤ i → i ≤ (n : ℤ) →\n        ∀ v ∈ F i, e (f v) - f (e v) ∈ F i) →\n      (∀ i : ℤ, -(n : ℤ) ≤ i → i < (n : ℤ) →\n        ∀ v ∈ F i, e v ∈ F (i + 1)) →\n      ∀ i : ℤ, -(n : ℤ) ≤ i → i < (n : ℤ) →\n        Function.Bijective\n          (fun z : ↥(F i ⊓ (F (-i - 1)).map (ρ reflection).toLinearMap) =>\n            ((F (i + 1)).comap (F i).subtype).mkQ (⟨z.1, z.property.1⟩ : F i)))",
+  "solution": {
+    "problem_id": "mo-327128",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164125",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T21:06:28.277713+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:42:08Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a263716",
+  "title": "A263716: Irregular triangle read by rows: numbers in the Collatz conjecture in the order of their first appearance.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 32,
+  "points": 29,
+  "ref": "https://oeis.org/A263716",
+  "module": "OMAStatements.S_oeis_a263716",
+  "file": "statements/oeis-a263716.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a263716.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This sequence goes to infinity as n gets larger. On the Collatz conjecture this sequence is a permutation of the positive integers. [Corrected by Charles R Greathouse IV, Jul 29 2016]",
+  "lean": "theorem main :\n    Filter.Tendsto a Filter.atTop Filter.atTop ∧\n    ((∀ x : ℕ, 0 < x → ∃ t : ℕ, step^[t] x = 1) →\n      Function.Injective a ∧ Set.range a = Set.Ioi 0)",
+  "solution": {
+    "problem_id": "oeis-a263716",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76589",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T20:51:03.901351+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:42:00Z"
+}
