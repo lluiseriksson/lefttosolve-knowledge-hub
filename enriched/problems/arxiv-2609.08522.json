@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.08522",
+  "title": "Rank-Adaptive and Linearly Convergent Frank--Wolfe Method over Spectrahedron via Nonconvex Oracle",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.08522",
+  "module": "OMAStatements.S_arxiv_2609_08522",
+  "file": "statements/arxiv-2609.08522.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.08522.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For Frank--Wolfe (FW) methods for convex optimization over the spectrahedron, it remains open whether a block-update variant can be linearly convergent when the update rank never exceeds the (unknown) optimal rank $r^*$ at each iteration.\n\nFor Frank--Wolfe (FW) methods for convex optimization over the spectrahedron, it remains open whether a block-update variant can be linearly convergent when the update rank never exceeds the (unknown) optimal rank $r^*$ at each iteration. Existing block and spectral FW methods require an update rank at least $r^*$---and typically prior knowledge of $r^*$---to obtain a linear rate. This paper develops a rank-adaptive FW method whose update ranks satisfy $\\widehat{r}_t\\le r_t\\le r^*$ at every iteration and which converges linearly after a finite burn-in under quadratic growth and strict complementarity, the two conditions commonly used in spectral FW analyses. The method is built on two designs. The first is a nonconvex spectral oracle, motivated by the geometric connection between the simplex and the spectrahedron; it yields a thresholding rank $r_t$ of the current iterate and a closed-form low-rank solution. Computing $r_t$ exactly, however, requires a full eigendecomposition. The second introduces the efficient rank $\\widehat{r}_t$ of the current iterate, a cheap surrogate that inherits the …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (x : Fin n → ℝ) (d : ℝ), x ∈ simplex n → 0 < d →\n      simplex n = simplexBall (fun _ => 1 / (n : ℝ)) (1 / (n : ℝ)) ∧\n      simplex n ∩ simplexBall x d =\n        simplexBall\n          (fun i => max (x i) d + ((∑ j, min d (x j)) / (n : ℝ) - d))\n          ((∑ j, min d (x j)) / (n : ℝ)) ∧\n      ∀ y ∈ simplex n, Real.sqrt (∑ i, (x i - y i) ^ 2) ≤ d → y ∈ simplexBall x d) ∧\n    (∀ d : ℝ, 0 < d →\n      (!![1, 0; 0, 0] : Matrix (Fin 2) (Fin 2) ℝ) ∈ spectralBall !![1, 0; 0, 0] d ∧\n      (!![0, 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ) ∈ spectralBall !![1, 0; 0, 0] d ∧\n      (d < 1 / 2 →\n        ((1 / 2 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℝ)) ∉ spectralBall !![1, 0; 0, 0] d))",
+  "solution": {
+    "problem_id": "arxiv-2609.08522",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114141",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T03:28:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:36:54Z"
+}

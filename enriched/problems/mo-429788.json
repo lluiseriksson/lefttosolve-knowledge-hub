@@ -1,0 +1,36 @@
+{
+  "id": "mo-429788",
+  "title": "Weakening of open determinacy for uncountably long games",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/429788",
+  "module": "OMAStatements.S_mo_429788",
+  "file": "statements/mo-429788.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429788.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a cardinal $\\kappa$ I'll use the phrase \"$(\\kappa,\\kappa)$-game\" to mean \"two-player, perfect-information, deterministic game on $\\kappa$ of length $\\kappa$.\"\n\nSay that a cardinal $\\kappa$ is LOI (= limited open indeterminacies) iff for every tree $T\\subseteq\\kappa^{<\\kappa}$ the corresponding \"$\\kappa$-open\" game $G_T$ has the property that there is a set $\\Sigma_T$ of strategies for (at least) one of players $1$ and $2$ such that\n\n• every strategy for the other player is beaten by some element of $\\Sigma_T$, and\n\n• $\\vert \\Sigma_T\\vert<2^\\kappa$.\n\n(To be clear, the game $G_T$ is the $(\\kappa,\\kappa)$-game in which on turn $\\alpha<\\kappa$ player $parity(\\alpha)$ plays an ordinal $\\beta_\\alpha$, and player $1$ wins iff the sequence $(\\beta_\\alpha)_{\\alpha<\\kappa}$ eventually leaves $T$.)\n\nLOI is a \"near-determinacy\" principle for (a not-too-small class of) games of uncountable length which is not trivially trivialized by the failure of determinacy for games of length $\\omega_1$. For example, if $\\kappa$ is inaccessible then recasting an undetermined game of length $\\lambda<\\kappa$ as a game of length $\\kappa$ by just adding \"dummy moves\" does result in an undetermined game on …",
+  "lean": "theorem main : ∃ κ : Cardinal.{0}, ℵ₀ < κ ∧ ∀ turn : Ordinal.{0} → Bool, IsLOI turn κ",
+  "solution": {
+    "problem_id": "mo-429788",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126207",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T03:14:08.867102+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:36:58Z"
+}

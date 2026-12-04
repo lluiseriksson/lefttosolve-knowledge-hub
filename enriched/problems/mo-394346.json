@@ -1,0 +1,36 @@
+{
+  "id": "mo-394346",
+  "title": "Is there any injective mapping from smooth functions on closed interval to smooth functions on circle? Motivated by signal processing",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/394346",
+  "module": "OMAStatements.S_mo_394346",
+  "file": "statements/mo-394346.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394346.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One advantage of Discrete Cosine Transform (DCT) over Discrete Fourier Transform (DFT) is that DCT maps any \"continuous\" signal defined on interval to a continuous one defined on circle.\n\nI will omit this signal processing stuff and just describe what it means in our every-day mathematical language.\n\nLet say we have a continuous function $f:[0,1]\\to\\mathbb{R}$, and we wish to decompose it into countable series of whole-valued frequencies. Thus, we would have to wrap $f$ around the circle and in general it would result in discontinuity (see image below) since in general $f(0)\\neq f(1).$\n\nThe trick with Cosine Transform is to reflect $f$ across $y$-axis resulting in function defined on $[-1,1]$. This function has equal values at boundaries so it could be wrapped around circle continuously (see image below).\n\nI wonder if the trick from Cosine Transform can be pushed further to preserve smoothness. More precisely, is there any injective operation $\\Phi$ such that it maps any smooth function $f:[0,1]\\to\\mathbb{R}$ to a smooth function $\\Phi(f):S^1\\to\\mathbb{R}$? If so, is there any \"simple\" such $\\Phi$ like in the Cosine Transform?",
+  "lean": "theorem main : ∃ Φ : (ℝ → ℝ) → (ℝ → ℝ),\n    (∀ f g : ℝ → ℝ, Φ (f + g) = Φ f + Φ g) ∧ (∀ (c : ℝ) (f : ℝ → ℝ), Φ (c • f) = c • Φ f) ∧\n    (∀ f : ℝ → ℝ, ContDiffOn ℝ (⊤ : ℕ∞) f (Set.Icc 0 1) →\n      ContDiff ℝ (⊤ : ℕ∞) (Φ f) ∧ Function.Periodic (Φ f) (2 * Real.pi)) ∧\n    ∀ f g : ℝ → ℝ, ContDiffOn ℝ (⊤ : ℕ∞) f (Set.Icc 0 1) →\n      ContDiffOn ℝ (⊤ : ℕ∞) g (Set.Icc 0 1) → Φ f = Φ g → Set.EqOn f g (Set.Icc 0 1)",
+  "solution": {
+    "problem_id": "mo-394346",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126293",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T03:21:13.699896+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:36:56Z"
+}

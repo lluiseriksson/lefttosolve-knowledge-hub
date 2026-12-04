@@ -1,0 +1,36 @@
+{
+  "id": "mo-132762",
+  "title": "for which truth-operations f can f-membership in a prime ideal be represented by a polynomial?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/132762",
+  "module": "OMAStatements.S_mo_132762",
+  "file": "statements/mo-132762.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-132762.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Nota bene: all rings are supposed commutative with $1$ and all ring homomorphism should be unital.\n\nLet $B$ be the set of truth values {True, False}. For a formula $\\phi$ denote by $[\\phi]\\in B$ it's truth value. E.g. $[x=x] = True$ for all $x$.\n\nLet $o\\colon B^n \\to B$ a $n$-ary truth-operation, $0≠n\\in \\mathbb{N}$.\n\nLet $B$ be a Rings $\\mathfrak p\\subset B$ a prime Ideal. We say the triple $(o,\\mathfrak p,B)$ is $A$-guessable if $B$ is an $A$-Algebra (i.e. there is a chosen ring homomorphism $A\\to B$) and there exists a polynomial $f_o=f_o(T_1,\\ldots,T_n)\\in A[T_1,\\ldots,T_n]$ such that for all $x_1,\\ldots, x_n\\in B$ we have $[f_o(x_1,\\ldots,x_n)\\in\\mathfrak{p}]=o([x_1\\in \\mathfrak{p}],\\ldots,[x_n\\in\\mathfrak{p}])$.\n\nClearly for any Ring $A$ a triple $(o,\\mathfrak p,B)$ is $B$-guessable (with $id\\colon B\\to B$) if it is $A$-guessable if it is $\\mathbb{Z}$-guessable (with the obvious map $\\mathbb{Z}\\to B$).\n\nCall a triple $(o, \\mathfrak p,B)$ guessable if it is $B$-guessable\n\nCall $o$ (very) easy if every triple $(o, \\mathfrak p,B)$ is ($\\mathbb{Z}$-) guessable.\n\nExamples:\n\nif $o=pr_i\\colon(v_1,\\ldots,v_n)\\mapsto v_i$ for some $i$, then trivially every $(o, \\mathfrak p,B)$ is …",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → ∀ o : Set (Fin n) → Prop,\n    Easy o ↔ ((∀ T, o T) ∨ ∃ S : Set (Fin n), ∀ T, (o T ↔ (S ∩ T).Nonempty))",
+  "solution": {
+    "problem_id": "mo-132762",
+    "handle": "JeremyDevs",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105326",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T17:46:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:36:46Z"
+}

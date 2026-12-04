@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1809.03462",
+  "title": "Steady state clusters and the Rath-Toth mean field forest fire model",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1809.03462",
+  "module": "OMAStatements.S_arxiv_1809_03462",
+  "file": "statements/arxiv-1809.03462.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1809.03462.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that $\\mathcal{C}(t)$ is the local limit of the evolution of the cluster of a tagged vertex in the stationary state of the mean field forest fire model of Ráth and Tóth. We conjecture that it is the local weak limit of the stationary Ráth-Tóth model.\n\nWe introduce a random finite rooted tree $\\mathcal{C}$, the steady state cluster, characterized by a recursive description: $\\mathcal{C}$ is a singleton with probability $1/2$ and otherwise is obtained by joining by an edge the roots of two independent trees $\\mathcal{C}'$ and $\\mathcal{C}''$, each having the law of $\\mathcal{C}$, then re-rooting the resulting tree at a uniform random vertex. We construct a stationary regenerative stochastic process $\\mathcal{C}(t)$, the steady state cluster growth process. It is characterized by a simple fixed-point property. Its stationary distribution is the law of the steady state cluster $\\mathcal{C}$. We conjecture that $\\mathcal{C}(t)$ is the local limit of the evolution of the cluster of a tagged vertex in the stationary state of the mean field forest fire model of Ráth and Tóth. We describe its explosions in terms of a Lévy subordinator, using a state-dependent time change. The steady state cluster is also a multitype Galton-Watson tree with a continuum of types. The steady state cluster conditioned on its size is a random …",
+  "lean": "theorem main : ∀ p : ℕ → ℝ, p 1 = 1 →\n    (∀ r : ℕ, 2 ≤ r → p r = ∑ k ∈ Finset.Icc 1 (r - 1), p (r - k) * w k) →\n    ∀ r : ℕ, 1 ≤ r → p r = ((2 * r - 2).choose (r - 1) : ℝ) / 4 ^ (r - 1)",
+  "solution": {
+    "problem_id": "arxiv-1809.03462",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126245",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-02T03:17:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:36:58Z"
+}

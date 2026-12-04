@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2001.00389",
+  "title": "Classification of Networks with Asymmetric Inputs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2001.00389",
+  "module": "OMAStatements.S_arxiv_2001_00389",
+  "file": "statements/arxiv-2001.00389.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2001.00389.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also give a simple criterion to test if a network is minimal and we conjecture lower estimates for the number of distinct ODE-classes of n-cell networks with any number k of asymmetric inputs.\n\nCoupled cell systems associated with a coupled cell network are determined by (smooth) vector fields that are consistent with the network structure. Here, we follow the formalisms of Stewart, Golubitsky and Pivato (Symmetry groupoids and patterns of synchrony in coupled cell networks, SIAM J. Appl. Dyn. Syst. 2 (4) (2003) 609--646), Golubistky, Stewart and Torok (Patterns of synchrony in coupled cell networks with multiple arrows, SIAM J. Appl. Dynam. Sys. 4 (1) (2005) 78--100) and Field (Combinatorial dynamics, Dynamical Systems 19 (2004) (3) 217--243). It is known that two non-isomorphic n-cell coupled networks can determine the same sets of vector fields -- these networks are said to be ODE-equivalent. The set of all n-cell coupled networks is so partitioned into classes of ODE-equivalent networks. With no further restrictions, the number of ODE-classes is not finite and each class has an infinite number of networks. Inside each ODE-class we can find a finite subclass of networks that minimize the number of edges in the class, called minimal networks. In this paper, we consider coupled cell networks with asymmetric inputs. That is, …",
+  "lean": "theorem main : ∀ (n k : ℕ), 0 < n → k ≤ n * (n - 1) →\n    (n * (n - 1)).choose k ≤ Nat.card (ODEClass n k) ∧\n    Nat.card (ODEClass n k) = Nat.card (ODEClass n (n * (n - 1) - k))",
+  "solution": {
+    "problem_id": "arxiv-2001.00389",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148244",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T07:32:44.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:36:47Z"
+}

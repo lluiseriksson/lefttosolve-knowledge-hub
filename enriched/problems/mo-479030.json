@@ -1,0 +1,37 @@
+{
+  "id": "mo-479030",
+  "title": "Does automorphism of classifying stack come from automorphism of group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/479030",
+  "module": "OMAStatements.S_mo_479030",
+  "file": "statements/mo-479030.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-479030.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field and $G$ be a group. For simplicity, let us assume $\\operatorname{char}k=0$ and $G$ is a finite abelian group. We do not assume $k$ is algebraically closed. If there is an automorphism $\\phi: G\\to G$, it will induce an automorphism $\\phi: \\mathbf{B}G\\to \\mathbf{B}G $, where $\\mathbf{B}G$ is the classifying stack of the group $G$ over $\\operatorname{Spec}k$. My question is\n\nWhether all automorphisms between $\\mathbf{B}G$ are induced by automorphisms of $G$.\n\nBy the comments below, if $k$ is algebraically closed, then it is true.\nIf $k$ is not algebraically closed, it seems we can construct automorphism of $\\mathbf{B}G$ which does not come from automorphism of $G$.",
+  "lean": "theorem main :\n    ¬ ∀ (k : Type) [Field k] [CharZero k] (G : Type) [CommGroup G] [Fintype G]\n      (F : Mor k G), F.IsEquiv → ∃ φ : G ≃* G, Nonempty (Iso2 F (Mor.induced k G φ))",
+  "solution": {
+    "problem_id": "mo-479030",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126233",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T03:17:50.272488+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:36:57Z"
+}

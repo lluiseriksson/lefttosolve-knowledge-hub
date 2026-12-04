@@ -1,0 +1,36 @@
+{
+  "id": "mo-115317",
+  "title": "Condition for block symmetric real matrix eigenvalues to be real",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/115317",
+  "module": "OMAStatements.S_mo_115317",
+  "file": "statements/mo-115317.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-115317.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a $2n \\times 2n$ block symmetric matrix that in the simplest case ($n=2$) looks like:\n\n$$\nM_2 = \\begin{bmatrix} \na_1 & 0 & b_{1,2} & -b_{1,2}\\\\\\\n0 & -a_1 & b_{1,2} & -b_{1,2}\\\\\\\nb_{1,2} & -b_{1,2} & a_2 & 0 \\\\\\\nb_{1,2} & -b_{1,2} & 0 & -a_2 \\\\\\\n\\end{bmatrix} \n$$\n\nAll the elements are real. The general matrix has then this form:\n\n$$\nM_n = \\begin{bmatrix} \na_1 & 0 & b_{1,2} & -b_{1,2} & & b_{1,n-1} & -b_{1,n-1} & b_{1,n} & -b_{1,n}\\\\\\ \n0 & -a_1 & b_{1,2} & -b_{1,2}& \\ldots & b_{1,n-1} & -b_{1,n-1} & b_{1,n} & -b_{1,n}\\\\\\\nb_{1,2} & -b_{1,2} & a_{2} & 0 & & b_{2,n-1} & -b_{2,n-1}& b_{2,n} & -b_{2,n} \\\\\\\nb_{1,2} & -b_{1,2} & 0 & -a_{2} & & b_{2,n-1} & -b_{2,n-1}& b_{2,n} & -b_{2,n}\\\\\\\n & \\vdots & & & \\ddots & &\\vdots & \\\\\\\nb_{1,n-1} & -b_{1,n-1} & b_{2,n-1} & -b_{2,n-1} & \\ldots & a_{n-1} & 0 & b_{n,n-1} & -b_{n,n-1}\\\\\\\nb_{1,n-1} & -b_{1,n-1} & b_{2,n-1} & -b_{2,n-1} & \\ldots & 0 & -a_{n-1} & b_{n,n-1} & -b_{n,n-1}\\\\\\\nb_{1,n} & -b_{1,n} & b_{2,n} & -b_{2,n} & & b_{n,n-1} & -b_{n,n-1} &a_{n} & 0 \\\\\\\nb_{1,n} & -b_{1,n} & b_{2,n} & -b_{2,n} & \\ldots & b_{n,n-1} & -b_{n,n-1} & 0 & -a_{n} \n\\end{bmatrix} \n$$\n\nNow, I am solving the eigenproblem numerically for various dimensions of …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (a c : Fin n → ℝ) (C : Fin n → Fin n → ℝ),\n      (∀ i, 0 < a i ∧ 0 ≤ c i ∧ c i < a i) →\n      (∀ i j, C i j = C j i ∧ |C i j| < 1) →\n      ∀ z : ℂ,\n        (∃ v : (Fin n × Fin 2) → ℂ, v ≠ 0 ∧\n          ((giuliaMatrix a c C).map Complex.ofReal).mulVec v = z • v) →\n        z.im = 0",
+  "solution": {
+    "problem_id": "mo-115317",
+    "handle": "MMexicann",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/40298",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T17:43:18.161767+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:36:50Z"
+}

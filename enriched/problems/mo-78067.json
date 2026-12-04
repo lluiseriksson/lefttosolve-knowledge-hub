@@ -1,0 +1,36 @@
+{
+  "id": "mo-78067",
+  "title": "$L^1$ norm of the Fourier transform of a truncated Gaussian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/78067",
+  "module": "OMAStatements.S_mo_78067",
+  "file": "statements/mo-78067.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-78067.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked this question on Math StackExchange recently but the only useful comment I got was that this could be a good question for Math Overflow. Here it goes:\n\nConsider the Gaussian $G(x):=e^{-x^2}$ on the real line, and localize it to the region $|x|\\sim 2^k$ by multiplying it by an appropriate smooth cut-off. More precisely, take $\\phi\\in C_0^\\infty(\\mathbb{R})$ supported in the region \n$$\\{x\\in\\mathbb{R}: \\frac{1}{2}<|x|\\leq2\\}$$ \nsuch that $0\\leq\\phi\\leq 1,$ and let $\\phi_k(x):=\\phi(2^{-k}x)$. Consider:\n$$G_k(x):=\\phi_k(x)G(x).$$\nIt is straightforward to check that $\\|G_k\\|_{L^1}\\lesssim 2^ke^{-4^k}$, which tends (very quickly) to $0$ as $k\\rightarrow\\infty$. Also, using Young's convolution inequality one can easily show that $\\|\\widehat{G_k}\\|_{L^1}\\leq \\|\\phi\\|_1\\|G\\|_1$, but this gives no decay in terms of $k$. \n\nMy question is: does $\\|\\widehat{G_k}\\|_{L^1}$ decay as $k\\rightarrow\\infty$? If so, how fast? Can you prove sharp bounds (in $k$)?\n\nThank you.",
+  "lean": "theorem main : ∀ φ : ℝ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →\n    tsupport φ ⊆ {x : ℝ | 1 / 2 < |x| ∧ |x| ≤ 2} → (∀ x, 0 ≤ φ x ∧ φ x ≤ 1) →\n    Tendsto (fun k : ℕ => eLpNorm (𝓕 (truncGauss φ k)) 1 volume) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-78067",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-78067.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T17:39:27.567271+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:36:52Z"
+}
