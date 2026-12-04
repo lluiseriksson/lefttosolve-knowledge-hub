@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a036038",
+  "title": "A036038: Triangle T(n,k) read by rows: multinomial coefficients for the partitions of n listed in Abramowitz-Stegun order, 1 <= k <= A00004",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 41,
+  "points": 23,
+  "ref": "https://oeis.org/A036038",
+  "module": "OMAStatements.S_oeis_a036038",
+  "file": "statements/oeis-a036038.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a036038.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The conjecture on the Jack polynomials of zero order is true as evident from equation a) on p. 80 of the Stanley reference, suggested to me by Steve Kass. The conventions for denoting the more general Jack polynomials J(n,alpha) vary. Using Stanley's convention, these Jack polynomials are the umbral extensions of the multinomial expansion of (s1*x1 + s2*x2 + ... + s(n+1)*x(n+1))^n in which the subscripts of the (sk)^j in the symmetric monomial expansions are finally ignored and the exponent dropped to give sj(alpha) = j-th row polynomial of A094638 or |A008276| in ascending powers of alpha. (The MOPS table has some inconsistency between n = 3 and n = 4.)",
+  "lean": "theorem main :\n    ∀ n : ℕ, 1 ≤ n → ∀ k : ℕ, 1 ≤ k → ∀ l : List ℕ, (asParts n)[k - 1]? = some l →\n      T n k =\n        MvPolynomial.coeff\n          (Finsupp.equivFunOnFinite.symm (fun i : Fin l.length => l[i]))\n          ((∑ i : Fin l.length, MvPolynomial.X i) ^ n : MvPolynomial (Fin l.length) ℕ)",
+  "solution": {
+    "problem_id": "oeis-a036038",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6-luna",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83282",
+    "points": 35,
+    "contributors": null,
+    "created_at": "2026-12-02T03:46:41.256112+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:38:53Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-311851",
+  "title": "Every closed subspace $A$ of $C_0(K)$ can be regarded as a subspace of continuous functions on $A^*$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/311851",
+  "module": "OMAStatements.S_mo_311851",
+  "file": "statements/mo-311851.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311851.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We consider a locally compact Hausdorff space $X$ and the Banach space $C_0(X)$ of continuous functions on $X$ taking values at $\\mathbb K = \\mathbb R$ or $\\mathbb C$, equipped with the supremum norm.\n\nI'm studying this paper: http://www.siue.edu/MATH/kj_papers/Into.pdf. At page 375, in the proof of Lemma 2, it says the following:\n\n \"If $A$ is a closed subspace of $C_0(X)$, then any functional $F\\in A^\\ast$ can be extended, with the same norm, to a regular Borel measure $\\mu_F$ on $X$.\"\n\nUntil this point, there is no big deal. We use Hahn-Banach to extend $F$ to $\\tilde F\\in(C_0(X))^*$ with the same norm then use Riesz Representation Theorem to get a regular Borel measure $\\mu_F$ at $X$ such that\n$$\n\\tilde F(f)=\\int f d\\mu_F,\\ \\forall f \\in C_0(X).\n$$\nContinuing:\n\n \"On the other hand, $A$ can be regarded as a subspace of continuous functions on $A^*$ with the weak* topology, and any such measure $\\mu_F$ can be regarded as a regular Borel measure defined on a closed subset of $A^*$.\"\n\nI'm having difficult to understand it. \n\nIn the first statement, I came to the conclusion that he reffers to the image of $A$ by the James map $J: A \\to A^{**}$, and since the weak* topology preserves …",
+  "lean": "theorem main :\n    ∀ (X 𝕜 : Type*) [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X]\n      [MeasurableSpace X] [BorelSpace X] [RCLike 𝕜]\n      (A : Submodule 𝕜 C₀(X, 𝕜)), IsClosed (A : Set C₀(X, 𝕜)) →\n      ∃ J : A →ₗ[𝕜] C(WeakDual 𝕜 A, 𝕜),\n        Function.Injective J ∧ (∀ a ℓ, J a ℓ = ℓ a) ∧\n        ∃ S : Set (WeakDual 𝕜 A), IsClosed S ∧\n          ∃ δ : C(X, S), (∀ x a, (δ x).val a = (a.val : C₀(X, 𝕜)) x) ∧\n          let : MeasurableSpace S := borel S\n          ∀ (F : StrongDual 𝕜 A) (μ : VectorMeasure X 𝕜),\n            IsFiniteMeasure μ.variation → μ.variation.Regular →\n            (μ.variation Set.univ).toReal =\n              sSup ((fun a : A => ‖F a‖) '' {a : A | ‖a‖ ≤ 1}) →\n            (∀ a : A, F a = μ.integral (fun x => a.val x) (ContinuousLinearMap.mul ℝ 𝕜)) →\n            ∃ ν : VectorMeasure S 𝕜, ν.variation.Regular ∧\n              (∀ E : Set S, MeasurableSet E → ν E = μ (δ ⁻¹' E)) ∧\n              (∀ a : A, F a = ν.integral (fun s => J a s.val) (ContinuousLinearMap.mul ℝ 𝕜))",
+  "solution": {
+    "problem_id": "mo-311851",
+    "handle": "scott-cmd11",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154532",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T16:23:42.063087+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:38:48Z"
+}

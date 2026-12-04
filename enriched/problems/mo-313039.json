@@ -1,0 +1,37 @@
+{
+  "id": "mo-313039",
+  "title": "Duality between coalgebras and (pseudocompact) algebras - uniqueness",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/313039",
+  "module": "OMAStatements.S_mo_313039",
+  "file": "statements/mo-313039.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313039.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following result is well-known. It can for example be found in [Iovanov: The representation theory of profinite algebras, Theorem 1.0.2]. For definitions, see below.\n\n Let $k$ be a field. The following are equivalent for a $k$-algebra $A$:\n\n • $A$ is pseudocompact,\n\n • $A$ is profinite,\n\n • $A\\cong C^*$ where $C$ is a coalgebra (and $(-)^*=\\operatorname{Hom}_k(-,k)$). \n\nThe questions I have are about uniqueness:\n\n • What is an explicit example of a profinite algebra where $C$ is not unique, i.e. two coalgebras $C$ and $C'$ whose duals are isomorphic as $k$-algebras (but of course not as pseudocompact algebras as the categories of coalgebras and pseudocompact algebras are dual.\n\n • Formulated another way: What is an example of an algebra $A$ with two pseudocompact topologies on it?\n\n • What about (infinitely generated) modules over a (noetherian) pseudocompact algebra. \n\nSome background:\n\nA pseudocompact $k$-algebra is a Hausdorff linear topological $k$-algebra ($k$ here has the discrete topology) $A$ having a basis $\\mathcal{F}$ consisting of ideals of finite codimension such that the natural morphism $A\\to \\varprojlim A/I$ is an isomorphism. \n\nThere is a duality of categories …",
+  "lean": "theorem main : ∃ (k : Type) (hk : Field k),\n    letI := hk\n    ∃ (C D : ModuleCat.{0} k) (c : Coalgebra k C) (d : Coalgebra k D),\n      letI := c\n      letI := d\n      Nonempty (WithConv (Module.Dual k C) ≃ₐ[k] WithConv (Module.Dual k D)) ∧\n      IsEmpty (C ≃ₗc[k] D)",
+  "solution": {
+    "problem_id": "mo-313039",
+    "handle": "i-kacba",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154700",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T16:35:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:38:46Z"
+}

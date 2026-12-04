@@ -1,0 +1,37 @@
+{
+  "id": "mo-366312",
+  "title": "The edge precoloring extension problem for complete graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/366312",
+  "module": "OMAStatements.S_mo_366312",
+  "file": "statements/mo-366312.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-366312.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider coloring the edges of a complete graph on even order. This can be seen as the completion of an order $n$ symmetric Latin square except the leading diagonal. My question pertains to whether we can always complete the edge coloring in $n-1$ colors given a certain set of colors? The number of colors I fix is exactly equal to $\\frac{(k)(k+2)}{2}$, where $k=\\frac{n}{2}$ and form $4$ distinct consecutive last four subdiagonals (and, by symmetry, superdiagonals) in the partial Latin square.\n\nFor example, in the case of $K_8$, I fix the following colors:\n\\begin{bmatrix}X&&&&1&3&7&4\\\\&X&&&&2&4&1\\\\&&X&&&&3&5\\\\&&&X&&&&6\\\\1&&&&X&&&\\\\3&2&&&&X&&\\\\7&4&3&&&&X&\\\\4&1&5&6&&&&X\\end{bmatrix}\n\nA completion to a proper edge coloring in this case would be:\n\n\\begin{bmatrix}X&5&6&2&1&3&7&4\\\\5&X&7&3&6&2&4&1\\\\6&7&X&4&2&1&3&5\\\\2&3&4&X&7&5&1&6\\\\1&6&2&7&X&4&5&3\\\\3&2&1&5&4&X&6&7\\\\7&4&3&1&5&6&X&2\\\\4&1&5&6&3&7&2&X\\end{bmatrix}\n\nCan the above be always done if the colors I fix follow the same pattern for all even order complete graphs? Note that the pattern followed in the precoloring consists of two portions-\n\ni) the last $k-1$ subdiagonals are actually taken from a canonical $n$-edge coloring of the …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 4 ≤ n → Even n → ∀ s : ℕ → ℕ, ValidPattern n s →\n      ∃ c, IsCompletion n c ∧ Extends n s c",
+  "solution": {
+    "problem_id": "mo-366312",
+    "handle": "gitcommit90",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113171",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-11-30T17:20:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:38:41Z"
+}

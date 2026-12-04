@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a377307",
+  "title": "A377307: Minimum number of consecutive pieces that must be added to the pattern given by the binary representation of n to produce a winnin",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A377307",
+  "module": "OMAStatements.S_oeis_a377307",
+  "file": "statements/oeis-a377307.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a377307.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Gordon Hamilton conjectures in his reference below that a(n) is positive for all n.",
+  "lean": "theorem main :\n    ∀ n : ℕ, ∃ k : ℕ, 0 < k ∧ Winning (startingPosition n k)",
+  "solution": {
+    "problem_id": "oeis-a377307",
+    "handle": "romechenko",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117486",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-11-30T17:29:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:38:49Z"
+}

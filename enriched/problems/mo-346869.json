@@ -1,0 +1,37 @@
+{
+  "id": "mo-346869",
+  "title": "Regular sequence of binary forms in a subspace",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/346869",
+  "module": "OMAStatements.S_mo_346869",
+  "file": "statements/mo-346869.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346869.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A_d=\\mathbb{C}[x_1,\\dots,x_n]_d$ denote the vector space of homogeneous polynomials of degree d. And assume $U\\subset A_d$ is a subspace of codimension $d-1$ such that there is no point in $\\mathbb{P}^{n-1}$ where every form in $U$ vanishes ($\\mathcal{V}(U)=\\emptyset$).\n\nAfter applying a general change of coordinates to $x_1,d\\dots,x_n$ we can assume that $\\dim (U\\cap \\mathbb{C}[x_1,x_2]_d)=2$ for dimensional reasons. Let $f_1,f_2$ span this intersection.\n\nI would like to know if the zero set of $f_1,f_2$ in $\\mathbb{P}^1$ is empty if we chose generic coordinates (or probably equivalent there exists a change of coordinates such that the zero set of $f_1,f_2$ is empty).\n\nIt feels like this should easily be true but since we just intersect in degree d this doesnt seem to be \nany kind of projection.\n\nEquivalently we can intersect $U$ with $\\mathbb{C}[l_1,l_2]_d$ for two generic linear forms instead of applying the coordinate change to $U$.",
+  "lean": "theorem main : ∃ (n d : ℕ) (_ : 2 ≤ n) (_ : 1 ≤ d) (U : Submodule ℂ (Forms n d)),\n    Module.finrank ℂ (Forms n d ⧸ U) = d-1 ∧\n    (∀ x : Fin n → ℂ, x ≠ 0 → ∃ F ∈ U, eval x (F : MvPolynomial (Fin n) ℂ) ≠ 0) ∧\n    Generic (fun L => Module.finrank ℂ (U.comap (substitute L)) = 2) ∧\n    ∀ L, LinearIndependent ℂ L → Module.finrank ℂ (U.comap (substitute L)) = 2 →\n      ∃ z : Fin 2 → ℂ, z ≠ 0 ∧ ∀ c ∈ U.comap (substitute L), binaryValue c z = 0",
+  "solution": {
+    "problem_id": "mo-346869",
+    "handle": "i-kacba",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154677",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T16:31:02.502653+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:38:50Z"
+}

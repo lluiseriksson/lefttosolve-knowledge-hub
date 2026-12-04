@@ -1,0 +1,283 @@
+{
+  "id": "Erdos1182.erdos_1182.variants.small_values",
+  "title": "Erdős Problem 1182 — small values",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 32,
+  "fame": 55,
+  "points": 22,
+  "ref": "https://www.erdosproblems.com/1182",
+  "module": "FormalConjectures.ErdosProblems.«1182»",
+  "file": "FormalConjectures/ErdosProblems/1182.lean",
+  "line": 270,
+  "proofFile": "proofs/Erdos1182.erdos_1182.variants.small_values.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The first few values of $F(n)$ and $f(n)$ (beginning with $n=2$) are $1,2,5,7,8$ and $1,2,5,8,12$\nrespectively, as reported in [BEFRS80, Table I]. Brandt, Brinkmann and Harmuth [BBH98, Table 2]\nextended these (by computer) to all $n\\le 12$:\n$$F(n):\\ 1,2,5,7,8,11,11,16,18,23,23,\\qquad f(n):\\ 1,2,5,8,12,16,20,27,33,41,49$$\nfor $n=2,\\ldots,12$. (The value for $n=2$ is from [BEFRS80]; [BBH98] start at $n=3$.)",
+  "lean": "theorem erdos_1182.variants.small_values :\n    (F 2 = 1 ∧ F 3 = 2 ∧ F 4 = 5 ∧ F 5 = 7 ∧ F 6 = 8 ∧ F 7 = 11 ∧ F 8 = 11 ∧ F 9 = 16 ∧\n      F 10 = 18 ∧ F 11 = 23 ∧ F 12 = 23) ∧\n    (f 2 = 1 ∧ f 3 = 2 ∧ f 4 = 5 ∧ f 5 = 8 ∧ f 6 = 12 ∧ f 7 = 16 ∧ f 8 = 20 ∧ f 9 = 27 ∧\n      f 10 = 33 ∧ f 11 = 41 ∧ f 12 = 49)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ C : SimpleGraph (Fin 21), C.CliqueFree 3 →\n    (∀ v, C.degree v ≤ 10) →\n    (∀ I : Finset (Fin 21), I.card = 11 → ¬ C.IsIndepSet (I : Set (Fin 21))) →\n    (∀ i j : Fin 21, i.val < 10 → j.val < 10 → ¬ C.Adj i j) →\n    (∀ i j : Fin 21, 10 ≤"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ C : SimpleGraph (Fin 21), C.CliqueFree 3 →\n    (∀ v, C.degree v ≤ 9) →\n    (∀ I : Finset (Fin 21), I.card = 10 → ¬ C.IsIndepSet (I : Set (Fin 21))) →\n    (∀ i j : Fin 21, i.val < 6 → j.val < 6 → ¬ C.Adj i j) →\n    (∀ i j : Fin 21, 6 ≤ i.v"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ C : SimpleGraph (Fin 23), C.CliqueFree 3 →\n    (∀ v, C.degree v ≤ 10) →\n    (∀ I : Finset (Fin 23), I.card = 11 → ¬ C.IsIndepSet (I : Set (Fin 23))) →\n    (∀ i j : Fin 23, i.val < 10 → j.val < 10 → ¬ C.Adj i j) →\n    (∀ i j : Fin 23, 10 ≤"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H4.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ C : SimpleGraph (Fin 23), C.CliqueFree 3 →\n    (∀ v, C.degree v ≤ 9) →\n    (∀ I : Finset (Fin 23), I.card = 10 → ¬ C.IsIndepSet (I : Set (Fin 23))) →\n    (∀ i j : Fin 23, i.val < 6 → j.val < 6 → ¬ C.Adj i j) →\n    (∀ i j : Fin 23, 6 ≤ i.v"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ C : SimpleGraph (Fin 19), C.CliqueFree 3 →\n    (∀ v, C.degree v ≤ 8) →\n    (∃ v, C.degree v = 8 ∧ ∀ i : Fin 19, i.val < 8 → C.Adj v i) →\n    (∀ I : Finset (Fin 19), I.card = 9 → ¬ C.IsIndepSet (I : Set (Fin 19))) →\n    (∀ i j : Fin 19, i."
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ C : SimpleGraph (Fin 19), C.CliqueFree 3 →\n    (∀ v, C.degree v ≤ 7) →\n    (∀ I : Finset (Fin 19), I.card = 9 → ¬ C.IsIndepSet (I : Set (Fin 19))) →\n    (∀ i j : Fin 19, i.val < 8 → j.val < 8 → ¬ C.Adj i j) →\n    (∀ i j : Fin 19, 8 ≤ i.va"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ C : SimpleGraph (Fin 19), C.CliqueFree 3 →\n    (∀ v, C.degree v ≤ 7) →\n    (∀ I : Finset (Fin 19), I.card = 8 → ¬ C.IsIndepSet (I : Set (Fin 19))) →\n    (∀ i j : Fin 19, i.val < 7 → j.val < 7 → ¬ C.Adj i j) →\n    (∀ i j : Fin 19, 7 ≤ i.va"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ C : SimpleGraph (Fin 19), C.CliqueFree 3 →\n    (∀ v, C.degree v ≤ 6) →\n    (∀ I : Finset (Fin 19), I.card = 7 → ¬ C.IsIndepSet (I : Set (Fin 19))) →\n    (∀ i j : Fin 19, i.val < 6 → j.val < 6 → ¬ C.Adj i j) →\n    (∀ i j : Fin 19, 6 ≤ i.va"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ C : SimpleGraph (Fin 17), C.CliqueFree 3 →\n    (∀ v, C.degree v ≤ 7) →\n    (∀ I : Finset (Fin 17), I.card = 8 → ¬ C.IsIndepSet (I : Set (Fin 17))) →\n    (∀ i j : Fin 17, i.val < 7 → j.val < 7 → ¬ C.Adj i j) →\n    (∀ i j : Fin 17, 7 ≤ i.va"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ C : SimpleGraph (Fin 17), C.CliqueFree 3 →\n    (∀ v, C.degree v ≤ 6) →\n    (∀ I : Finset (Fin 17), I.card = 8 → ¬ C.IsIndepSet (I : Set (Fin 17))) →\n    (∀ i j : Fin 17, i.val < 6 → j.val < 6 → ¬ C.Adj i j) →\n    (∀ i j : Fin 17, 6 ≤ i.va"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ C : SimpleGraph (Fin 17), C.CliqueFree 3 →\n    (∀ v, 3 ≤ C.degree v ∧ C.degree v ≤ 5) →\n    (∀ I : Finset (Fin 17), I.card = 6 → ¬ C.IsIndepSet (I : Set (Fin 17))) →\n    (∀ i j : Fin 17, i.val < 5 → j.val < 5 → ¬ C.Adj i j) →\n    (∀ i j :"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(∀ m ∈ ([8757838336, 33688088] : List ℕ),\n    ∀ C : SimpleGraph (Fin 13), C.CliqueFree 3 →\n      let G : SimpleGraph (Fin 7) :=\n        { Adj := fun i j => i ≠ j ∧ m.testBit ((min i j).val*7+(max i j).val) = false\n          symm := ⟨fun i j"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(∀ m ∈ ([2251801971660822] : List ℕ),\n    ∀ C : SimpleGraph (Fin 17), C.CliqueFree 3 →\n      let G : SimpleGraph (Fin 9) :=\n        { Adj := fun i j => i ≠ j ∧ m.testBit ((min i j).val*9+(max i j).val) = false\n          symm := ⟨fun i j h ="
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R2.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m ∈ ([158495020111019088292975255562, 9444734656926049394710] : List ℕ),\n    ∀ C : SimpleGraph (Fin 21), C.CliqueFree 3 →\n      let G : SimpleGraph (Fin 11) :=\n        { Adj := fun i j => i ≠ j ∧ m.testBit ((min i j).val*11+(max i j).val)"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R2.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m ∈ ([14855280693082744087392632874, 4951760378943817067685560330, 604831853708092460023990, 40564825856395375891792278241302] : List ℕ),\n    ∀ C : SimpleGraph (Fin 23), C.CliqueFree 3 →\n      let G : SimpleGraph (Fin 12) :=\n        { Adj"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R2.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ G : SimpleGraph (Fin 10), G.Connected → G.edgeSet.ncard = 18 →\n    ∃ m ∈ ([618970019714747783169716278, 72057645653176374] : List ℕ),\n      ∃ e : Fin 10 ↪ Fin 10, ∀ i j, G.Adj i j →\n        m.testBit ((min (e i) (e j)).val * 10 + (max (e "
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R2.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ G : SimpleGraph (Fin 11), G.Connected → G.edgeSet.ncard = 23 →\n    ∃ m ∈ ([158495020111019088292975255562, 9444734656926049394710] : List ℕ),\n      ∃ e : Fin 11 ↪ Fin 11, ∀ i j, G.Adj i j →\n        m.testBit ((min (e i) (e j)).val * 11 + "
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R2.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ G : SimpleGraph (Fin 12), G.Connected → G.edgeSet.ncard = 23 →\n    ∃ m ∈ ([14855280693082744087392632874, 4951760378943817067685560330, 604831853708092460023990, 40564825856395375891792278241302] : List ℕ),\n      ∃ e : Fin 12 ↪ Fin 12, ∀ "
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ C : SimpleGraph (Fin 17), C.CliqueFree 3 →\n  (∀ v, C.degree v ≤ 7) → ∃ f : Fin 9 ↪ Fin 17, ∀ i j, i<j →\n    (2251801971660822 : ℕ).testBit (i.val*9+j.val)=false → ¬ C.Adj (f i) (f j)"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ C : SimpleGraph (Fin 19), C.CliqueFree 3 →\n  (∀ v, C.degree v ≤ 8) → ∃ f : Fin 10 ↪ Fin 19, ∀ i j, i<j →\n    (618970019714747783169716278 : ℕ).testBit (i.val*10+j.val)=false → ¬ C.Adj (f i) (f j)"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ k : Fin 4,\n  let n := k.val+9\n  let q := (![16,18,23,23] : Fin 4 → ℕ) k\n  let masks := (![[2251801971660822],[618970019714747783169716278,72057645653176374],[158495020111019088292975255562,9444734656926049394710],[148552806930827440873926"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ k : Fin 6,\n  let n := k.val+7\n  let masks := (![[8757838336,33688088],[36169948434793600,70781333153792],[2251801971660822],[618970019714747783169716278,72057645653176374],[158495020111019088292975255562,9444734656926049394710],[148552806"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R2.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "(let masks := (![822777387642256703234551838076830900798754331299012273175546532,822764833055638660808762661315316885505752648441781026290401700] : Fin 2 → ℕ)\n  let C (a : Fin 2) : SimpleGraph (Fin 15) :=\n    { Adj := fun i j => i ≠ j ∧ (ma"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R2.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ t : Fin 2,\n  let n := t.val+11\n  let h := 2*n-1\n  let ms := (![[0x3c03c78079e01ef00ff00f1e007803c03c00781e0f0f01e7bfc0,0x1300c9300ca601898064c034c02980260130130260984c4c9a512,0x14618714a110c3142298116d102a2148904630c2494281d0a4873,0x8c114"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ t : Fin 3,\n  let n := t.val+4\n  let m := (![2048,540672,541065248] : Fin 3 → ℕ) t\n  ∀ C : SimpleGraph (Fin (2*n-1)), C.CliqueFree 3 →\n    ∃ f : Fin n ↪ Fin (2*n-1), ∀ i j, i < j →\n      m.testBit (i.val*n+j.val) = false → ¬ C.Adj (f i) (f"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ t : Fin 2,\n  let n := t.val+7\n  let m := (![8757838336,36169948434793600] : Fin 2 → ℕ) t\n  ∀ C : SimpleGraph (Fin (2*n-1)), C.CliqueFree 3 →\n    ∃ f : Fin n ↪ Fin (2*n-1), ∀ i j, i < j →\n      m.testBit (i.val*n+j.val) = false → ¬ C.Adj ("
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ t : Fin 2,\n  let n := t.val+9\n  let m := (![2251801971660822,618970019714747783169716278] : Fin 2 → ℕ) t\n  ∀ C : SimpleGraph (Fin (2*n-1)), C.CliqueFree 3 →\n    ∃ f : Fin n ↪ Fin (2*n-1), ∀ i j, i < j →\n      m.testBit (i.val*n+j.val) = f"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ t : Fin 2,\n  let n := t.val+11\n  let m := (![158495020111019088292975255562,14855280693082744087392632874] : Fin 2 → ℕ) t\n  ∀ C : SimpleGraph (Fin (2*n-1)), C.CliqueFree 3 →\n    ∃ f : Fin n ↪ Fin (2*n-1), ∀ i j, i < j →\n      m.testBit (i"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ k : Fin 9,\n  let n := k.val+4\n  let q := (![5,8,12,16,20,27,33,41,49] : Fin 9 → ℕ) k\n  ∃ G : SimpleGraph (Fin n), G.Connected ∧ G.edgeSet.ncard = q ∧\n    ∀ C : SimpleGraph (Fin (2*n-1)), Maximal (fun B => B.CliqueFree 3) C → G ⊑ Cᶜ\n\n/-- A"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ k : Fin 9,\n  let n := k.val+4\n  let q := (![5,8,12,16,20,27,33,41,49] : Fin 9 → ℕ) k\n  ∀ G : SimpleGraph (Fin n), G.Connected → G.edgeSet.ncard=q+1 →\n    ∃ C : SimpleGraph (Fin (2*n-1)), C.CliqueFree 3 ∧ ¬ G ⊑ Cᶜ"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "Erdos1182.F 3 ≤ 2 ∧ Erdos1182.F 4 = 5 ∧ Erdos1182.F 5 = 7 ∧\n  Erdos1182.F 6 = 8 ∧ Erdos1182.F 7 = 11 ∧ Erdos1182.F 8 = 11 ∧\n  Erdos1182.F 9 = 16 ∧ Erdos1182.F 10 = 18 ∧ Erdos1182.F 11 = 23 ∧ Erdos1182.F 12 = 23\n\n/-- The small values of f fo"
+    },
+    {
+      "id": "Erdos1182.erdos_1182.variants.small_values.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "Erdos1182.f 3 = 2 ∧ Erdos1182.f 4 = 5 ∧ Erdos1182.f 5 = 8 ∧\n  Erdos1182.f 6 = 12 ∧ Erdos1182.f 7 = 16 ∧ Erdos1182.f 8 = 20 ∧\n  Erdos1182.f 9 = 27 ∧ Erdos1182.f 10 = 33 ∧ Erdos1182.f 11 = 41 ∧ Erdos1182.f 12 = 49"
+    }
+  ],
+  "enriched_utc": "2026-12-04T16:39:27Z"
+}

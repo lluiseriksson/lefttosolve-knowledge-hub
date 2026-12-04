@@ -1,0 +1,36 @@
+{
+  "id": "mo-423552",
+  "title": "Are square configurations the only critical points of the energy on the circle?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/423552",
+  "module": "OMAStatements.S_mo_423552",
+  "file": "statements/mo-423552.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423552.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\S}{\\mathbb{S}^1}$\n$\\newcommand{\\la}{\\lambda}$Let$$M=\\{(x_1,x_2,x_3,x_4) \\in (\\S)^4\\,\\, |\\,\\, \\text{ all the } x_i \\, \\text{ are distinct}\\} $$\n\nDefine $E:M \\to \\mathbb{R}$ by\n$$E(x_1,x_2,x_3,x_4)=\\sum_{i < j}\\frac{1}{\\| x_i - x_j \\|},$$\n\nwhere $\\| x_i - x_j \\|$ denotes the Euclidean distance in $\\mathbb{R}^2$.\n\nQuestion: Does $E$ have any critical points besides square configurations?\n\nAnalysis:\n\nLet $\\beta(t)$ be a path in $\\S$, $\\beta(0)=x_4, \\dot \\beta(0)=x_{4}^{\\perp} \\in T_{x_4}\\S$. Then\n$$dE_p(0,0,0,x_{4}^{\\perp})=\\sum_{i=1}^3 \\| x_i - x_4 \\|^{-3}\\langle x_i,x_{4}^{\\perp}\\rangle, \\tag{1}$$\n\nLet $\\theta_{ij}$ denote the angle between $x_j,x_i$ measured from $j$ to $i$. Choosing $x_i^\\perp$ to be counter clockwise, it holds that\n$$\n\\langle x_i,x_{j}^{\\perp}\\rangle=\\sin\\theta_{ij}.\n$$\nFor $i\\neq j$, set $\na_{ij}:=\\lambda_{ij} \\sin\\theta_{ij}\n$, where $$\\lambda_{ij}:= \\| x_i - x_j \\|^{-3}=\\big(2|\\sin(\\theta_{ij}/2)|\\big)^{-3}.$$\n\nThen, $dE_p=0$ if and only if\n$$\n\\sum_{j \\neq i} \\la_{ij}\\langle x_j,x_i^\\perp \\rangle=0\n$$\nor\n$$\n\\sum_{j \\neq i} |\\sin(\\theta_{ij}/2)|^{-3}\\sin(\\theta_{ij})=0. \\tag{2}\n$$\nfor every $1 \\le i \\le 4$.",
+  "lean": "theorem main : ∀ x : Fin 4 → ℝ × ℝ, IsCriticalPoint x → IsSquareConfig x",
+  "solution": {
+    "problem_id": "mo-423552",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119518",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-02T02:40:57.349975+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:38:55Z"
+}

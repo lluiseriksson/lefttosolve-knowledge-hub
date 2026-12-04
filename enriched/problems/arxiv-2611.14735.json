@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2611.14735",
+  "title": "Discrete total variation under the multinomial, Part 5: cyclic total variation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2611.14735",
+  "module": "OMAStatements.S_arxiv_2611_14735",
+  "file": "statements/arxiv-2611.14735.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2611.14735.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Uniform control of three ridge blocks proves this optimizer on every compact ridge window, upgrading the previously heuristic \\(\\sqrt N\\) mode law to a theorem; the global localization of the exact maximizer remains open.\n\nWe study the cyclic discrete total variation obtained by adding the wrap-around edge to the usual open-chain statistic. Under the uniform multinomial law the cyclic symmetry recombines the same per-edge, adjacent, and disjoint covariance blocks used for the linear statistic, but with different multiplicities, and this simplifies the variance: the bin-independent leading coefficient \\(2A+4B\\) carries over, the constant-order correction collapses \\emph{exactly} to \\(β_c(n)=β_1 n\\) (no \\(n^0\\) or \\(1/n\\) tail; obtained directly here, and already reached in Part~2 through the transfer identity), and a conditional second-order coefficient \\(γ_c(n)\\) is given. The exact finite-\\(N\\) cyclic--linear transfer identity of Part~2, read order by order, both delivers these and, as its main consequence for the \\emph{linear} statistic, explains the traveling mode of the linear variance: comparison with the (first-order) mode-free symmetric cyclic profile shows that deleting one edge introduces a rising contribution whose balance against the falling cyclic bulk creates a ridge at \\(n\\asymp\\sqrt{K_0N}\\) with local optimizer …",
+  "lean": "theorem main :\n    ∃ lower upper : ℝ, 0 < lower ∧ lower ≤ upper ∧\n      ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ N : ℕ, N₀ ≤ N →\n        (∃ n : ℕ, isMaximizer N n) ∧\n        ∀ n : ℕ, isMaximizer N n →\n          lower * Real.sqrt (N : ℝ) ≤ (n : ℝ) ∧ (n : ℝ) ≤ upper * Real.sqrt (N : ℝ)",
+  "solution": {
+    "problem_id": "arxiv-2611.14735",
+    "handle": "hehz2020",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154672",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T16:31:03.520584+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:38:47Z"
+}

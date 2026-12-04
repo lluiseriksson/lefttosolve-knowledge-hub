@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a164843",
+  "title": "A164843: The smallest magic constant of an n X n magic square with distinct prime entries.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 20,
+  "ref": "https://oeis.org/A164843",
+  "module": "OMAStatements.S_oeis_a164843",
+  "file": "statements/oeis-a164843.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a164843.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "a(n) >= m(n), where m(n) is the smallest integer of the same parity as n, which is >= (Sum{k=1..n^2} prime(k+1))/n. For example, Sum{k=1..5^2} prime(k+1)/5=231.8, so m(5)=233. Conjecture: for n > 4, a(n)=m(n) or a(n)=m(n)+2.",
+  "lean": "theorem main :\n    (∀ n : ℕ, 3 ≤ n → m n ≤ a n) ∧\n    (∀ n : ℕ, 4 < n → a n = m n ∨ a n = m n + 2)",
+  "solution": {
+    "problem_id": "oeis-a164843",
+    "handle": "7fff-zip",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116988",
+    "points": 20,
+    "contributors": null,
+    "created_at": "2026-11-30T16:50:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:38:45Z"
+}

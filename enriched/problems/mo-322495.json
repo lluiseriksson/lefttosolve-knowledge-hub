@@ -1,0 +1,36 @@
+{
+  "id": "mo-322495",
+  "title": "Flatness of modules over dual numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/322495",
+  "module": "OMAStatements.S_mo_322495",
+  "file": "statements/mo-322495.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322495.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth, affine complex surface, and $M$ be a coherent $\\mathcal{O}_X$-module. Denote by $D:=\\mbox{Spec}(\\mathbb{C}[t]/(t^2))$ and $X_D:=X \\times_{\\mathbb{C}} D$, the trivial deformation of $X$. Let \n$$0 \\to M \\to M' \\to M \\to 0$$\nbe a short exact sequence of $\\mathcal{O}_X$-modules. Under the natural morphism $$ \\mathcal{O}_{X_D} \\to \\mathcal{O}_X,$$ we can consider any $\\mathcal{O}_X$-module as an $\\mathcal{O}_{X_D}$-module. My question is: Is $M'$ going to be $D$-flat, considered as an $\\mathcal{O}_{X_D}$-module?",
+  "lean": "theorem main : ¬ (∀ (A : Type) [CommRing A] [IsDomain A] [Algebra ℂ A] [Algebra.Smooth ℂ A],\n    ringKrullDim A = 2 →\n    ∀ (M M' : Type) [AddCommGroup M] [Module A M] [AddCommGroup M'] [Module A M'],\n      Module.Finite A M →\n      ∀ (f : M →ₗ[A] M') (g : M' →ₗ[A] M),\n        Function.Injective f → Function.Surjective g → Function.Exact f g →\n        @Module.Flat (DualNumber ℂ) M' _ _ (Module.compHom M' (toA A)))",
+  "solution": {
+    "problem_id": "mo-322495",
+    "handle": "zarnab222-dev",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154588",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T16:31:06.023909+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:38:46Z"
+}

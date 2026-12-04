@@ -1,0 +1,36 @@
+{
+  "id": "mo-291485",
+  "title": "An Abelian quotient ring by socle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/291485",
+  "module": "OMAStatements.S_mo_291485",
+  "file": "statements/mo-291485.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291485.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a ring with identity whose (right) socle $S$ contains its nilpotent elements. Is it necessarily true that the quotient $R/S$ is an abelian ring? ( By an abelian ring I mean a ring whose idempotents are central.) \nFor example, $R$ may be a reduced ring -such as a domain-which does trivialy satisfies the hypothesis.\nThanks for any answer!",
+  "lean": "theorem main :\n    ∀ (R : Type*) [Ring R],\n      (∀ x : R, IsNilpotent x → x ∈ rightSocle R) →\n      IsAbelianRing (rightSocleIdeal R).ringCon.Quotient",
+  "solution": {
+    "problem_id": "mo-291485",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154652",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T16:31:04.926039+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:38:47Z"
+}

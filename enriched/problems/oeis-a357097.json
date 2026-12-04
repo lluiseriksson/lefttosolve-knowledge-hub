@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a357097",
+  "title": "A357097: A multiplication table for the rows of the extended Wythoff array. See comments for definition.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 19,
+  "ref": "https://oeis.org/A357097",
+  "module": "OMAStatements.S_oeis_a357097",
+  "file": "statements/oeis-a357097.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a357097.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A(A019586(x), A019586(y)) = A019586(A101330(x,y)). (conjectured)",
+  "lean": "theorem main : conjecture",
+  "solution": {
+    "problem_id": "oeis-a357097",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129900",
+    "points": 19,
+    "contributors": null,
+    "created_at": "2026-12-02T06:12:32.800514+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:38:51Z"
+}

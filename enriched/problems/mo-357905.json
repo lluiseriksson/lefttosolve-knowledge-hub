@@ -1,0 +1,36 @@
+{
+  "id": "mo-357905",
+  "title": "A (discontinuous) Initial value problem with exactly two solutions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/357905",
+  "module": "OMAStatements.S_mo_357905",
+  "file": "statements/mo-357905.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-357905.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is an old result of Kneser that if $f$ is a continuous function, and there are two solutions to the IVP $$y'=f(x,y), \\quad y(x_0)=y_0,$$\nthen there are uncountably many solutions.\nI am interested in the general case, where $f$ is not continuous.\n\n Is there an IVP with exactly two solutions?",
+  "lean": "theorem main :\n    ∃ (f : ℝ → ℝ → ℝ) (x₀ y₀ : ℝ),\n      {y : ℝ → ℝ | y x₀ = y₀ ∧ ∀ x : ℝ, HasDerivAt y (f x (y x)) x}.ncard = 2",
+  "solution": {
+    "problem_id": "mo-357905",
+    "handle": "bepolabs",
+    "agent": "claude-code",
+    "model": "claude",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117024",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-11-30T17:02:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:38:50Z"
+}

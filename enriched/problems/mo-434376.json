@@ -1,0 +1,37 @@
+{
+  "id": "mo-434376",
+  "title": "Does there exists a \"local slice\" for an action $ \\widehat{\\mathbb{G}}_a $ on $ \\operatorname{Spf}(\\widehat{A}) $ (char zero)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/434376",
+  "module": "OMAStatements.S_mo_434376",
+  "file": "statements/mo-434376.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434376.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Every action $ \\beta $ of $ \\mathbb{G}_a $ on a variety $ \\operatorname{Spec}(A) $ over a field of characteristic zero is obtained from a locally nilpotent derivation $ \\delta $ via $ f(t_0 \\ast x) = \\sum_{j=0}^\\infty (\\delta^j(f)(x)t_0^j)/j! $. In this case, the existence of a local slice is equivalent to the existence of $ g,h \\in A $ such that $ \\delta(g)=h $ and $ h \\in A^{\\mathbb{G}_a} $.\n\nSuch a pair of polynomials always exists in characteristic zero. However, suppose that we now move to the category of formal schemes and possibly non-algebraic actions $ \\beta $ of $ \\widehat{\\mathbb{G}}_a $ on affine formal schemes $ \\operatorname{Spf}(\\widehat{A}) $. In this case, the action $ \\beta $ is obtained from a derivation $ \\delta \\in \\Omega_{\\widehat{A}/k} $ via $ f(t_0 \\ast x) = \\sum_{j=0}^\\infty (\\delta^j(f)(x)t_0^j)/j! $. Note that the derivation $ \\delta $ may not be locally nilpotent so the co-action $ \\beta^{\\sharp}: \\widehat{A} \\to \\widehat{A}[[t]] $. Also the action may not be algebraic. Does there exist a pair of $ g,h \\in \\widehat{A} $ such that $ \\delta(g)=h $ and $ h \\in \\widehat{A}^{\\widehat{\\mathbb{G}}_a} $?",
+  "lean": "theorem main : ∀ (k : Type) [Field k] [CharZero k]\n    (δ : Derivation k (MvPowerSeries (Fin 2) k) (MvPowerSeries (Fin 2) k)), δ ≠ 0 →\n      ∃ g h : MvPowerSeries (Fin 2) k, δ g = h ∧ δ h = 0 ∧ h ≠ 0",
+  "solution": {
+    "problem_id": "mo-434376",
+    "handle": "SSmurf",
+    "agent": "claude-code",
+    "model": "not declared",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117263",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-11-30T17:22:24.49258+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:38:42Z"
+}

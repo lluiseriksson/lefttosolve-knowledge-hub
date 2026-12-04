@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T16:28:15Z` (Cycle #122).
+Updated `2026-12-04T16:39:28Z` (Cycle #123).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,15 +67,16 @@ Updated `2026-12-04T16:28:15Z` (Cycle #122).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `233` steps solved in last 24h (`3605` total solved steps)
-- **`Erdos101.erdos_101`**: `54` steps solved in last 24h (`1145` total solved steps)
-- **`Erdos396.erdos_396`**: `44` steps solved in last 24h (`912` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `33` steps solved in last 24h (`943` total solved steps)
+- **`Erdos1052.erdos_1052`**: `241` steps solved in last 24h (`3611` total solved steps)
+- **`Erdos101.erdos_101`**: `56` steps solved in last 24h (`1148` total solved steps)
+- **`Erdos396.erdos_396`**: `47` steps solved in last 24h (`917` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `34` steps solved in last 24h (`944` total solved steps)
 - **`Green14.W_3_15`**: `10` steps solved in last 24h (`43` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `9` steps solved in last 24h (`108` total solved steps)
 - **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `5` steps solved in last 24h (`14` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `4` steps solved in last 24h (`324` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `4` steps solved in last 24h (`38` total solved steps)
+- **`Erdos1182.erdos_1182.variants.small_values`**: `3` steps solved in last 24h (`24` total solved steps)
 - **`Erdos687.erdos_687.variants.maier_pomerance`**: `3` steps solved in last 24h (`28` total solved steps)
 - **`oeis-a263979`**: `3` steps solved in last 24h (`25` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `3` steps solved in last 24h (`112` total solved steps)
@@ -96,4 +97,3 @@ Updated `2026-12-04T16:28:15Z` (Cycle #122).
 - **`ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable`**: `2` steps solved in last 24h (`11` total solved steps)
 - **`Erdos599.erdos_599`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
-- **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)

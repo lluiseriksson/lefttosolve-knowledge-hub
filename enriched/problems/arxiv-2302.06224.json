@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2302.06224",
+  "title": "Complexity of natural numbers and arithmetic compact sets",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 39,
+  "ref": "https://arxiv.org/abs/2302.06224",
+  "module": "OMAStatements.S_arxiv_2302_06224",
+  "file": "statements/arxiv-2302.06224.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2302.06224.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We pose the question about the unicity of this compact.\n\nThe complexity $\\Vert n\\Vert$ of a natural number is the least number of $1$ needed to represent $n$ using the 5 symbols $(, ), *, +, 1$. A natural number $n$ is called stable is $\\Vert 3^kn\\Vert =\\Vert n\\Vert +3k$. For each natural number $n$, the number $3^an$ is stable for some $a\\ge0$, and we define the stable complexity of $n$ as $\\Vert n \\Vert _{\\rm st}=\\Vert 3^an\\Vert -3a$. We show that the closure of the set of all fractions $n/3^{\\lfloor \\Vert {n}\\Vert _{\\rm st}/3\\rfloor}$ has remarkable properties; self-similarity $3K'''=K$, well-ordered, and certain arithmetical properties. We pose the question about the unicity of this compact. This question raises some problems about the complexity of natural numbers that we are unable to answer.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → ∃ a : ℕ, IsStable (3 ^ a * n)",
+  "solution": {
+    "problem_id": "arxiv-2302.06224",
+    "handle": "JeremyDevs",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/101633",
+    "points": 39,
+    "contributors": null,
+    "created_at": "2026-11-30T16:53:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:38:44Z"
+}
