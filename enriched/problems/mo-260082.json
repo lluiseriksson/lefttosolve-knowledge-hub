@@ -1,0 +1,36 @@
+{
+  "id": "mo-260082",
+  "title": "Concentration Inequality for Score Functions of Exponential Familty",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/260082",
+  "module": "OMAStatements.S_mo_260082",
+  "file": "statements/mo-260082.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260082.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be the density of a continuous one-parameter exponential family distribution on $\\mathbb{R}$. We assume that \n$$p(x) = c(x)\\cdot \\exp\\bigl [ x \\cdot \\theta - b(\\theta ) \\bigr ], $$\nwhere $\\theta \\in \\mathbb{R}$ is the parameter. The score function is defined as \n$$\nS(x) = \\frac{\\mathrm{d}( \\log p(x))}{\\mathrm{d}x} = \\frac{ p'(x)}{p(x) } = \\theta + c'(x) / c(x).\n$$\nIt can be shown that for $X \\sim p$, $\\mathbb{E} S(X) = 0$ and $\\text{Var} [ S(X)] = I_p$, which is the Fisher's information of $p$.\n\nNow we set $X_1, \\ldots, X_n \\sim p$ to be $n$ i.i.d. random variables. It is easy to see that \n$$\n\\frac{1}{n} \\sum_{i=1}^n S(X_i) \\xrightarrow{a.s} 0,~~\\frac{1}{\\sqrt{n} } \\sum_{i=1}^n S(X_i)\\xrightarrow{p} N(0, I_p).\n$$\nI was wondering if there is any result on the concentration behavior of $\\frac{1}{n} \\sum_{i=1}^n S(X_i)$. Is it possible to obtain \n$$\n\\mathbb{P} \\biggl [ \\frac{1}{n} \\sum_{i=1}^n S(X_i) > t \\biggr ] \\leq \\exp( - n \\cdot C \\cdot t^{\\alpha} )\n$$\nfor some constants $C>0$ and $\\alpha >0$? In particular, if $\\alpha = 2$, we just show that $\\frac{1}{n} \\sum_{i=1}^n S(X_i)$ has a Gaussian-type tail.",
+  "lean": "theorem main :\n    ∀ (c : ℝ → ℝ) (θ : ℝ) (b : ℝ → ℝ),\n      ContDiff ℝ ⊤ c →\n      (∀ x : ℝ, 0 < c x) →\n      (∀ η : ℝ, Integrable (fun x : ℝ => c x * Real.exp (x * η))) →\n      (∀ η : ℝ, ∫ x : ℝ, c x * Real.exp (x * η - b η) = 1) →\n      let p : ℝ → ℝ := fun x => c x * Real.exp (x * θ - b θ)\n      let S : ℝ → ℝ := fun x => deriv (fun y => Real.log (p y)) x\n      Integrable (fun x : ℝ => S x * p x) →\n      (∫ x : ℝ, S x * p x = 0) →\n      Integrable (fun x : ℝ => S x ^ 2 * p x) →\n      ∃ C : ℝ, 0 < C ∧ ∃ α : ℝ, 0 < α ∧\n        ∀ (n : ℕ), 1 ≤ n → ∀ t : ℝ, 0 < t →\n          (Measure.pi (fun _ : Fin n => densityMeasure p)).real\n            {ω : Fin n → ℝ | t < (n : ℝ)⁻¹ * ∑ i : Fin n, S (ω i)} ≤\n              Real.exp (-(n : ℝ) * C * t ^ α)",
+  "solution": {
+    "problem_id": "mo-260082",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129061",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T08:57:11.186921+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:59:16Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-471051",
+  "title": "Extension of a tangent vector field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/471051",
+  "module": "OMAStatements.S_mo_471051",
+  "file": "statements/mo-471051.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471051.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega$ be an open subset of $S^2$ with $\\overline{\\Omega} \\neq S^2$. Suppose a continuous tangent vector field $G$ is defined on $\\partial \\Omega$ such that $|G(y)| = 1$ for all $y \\in \\partial \\Omega$.\n\nUnder what conditions can one guarantee the existence of a continuous tangent vector field $F$ on $\\overline{\\Omega}$ such that $|F(x)| = 1$ for all $x \\in \\overline{\\Omega}$ and $F = G$ on $\\partial \\Omega$? I would appreciate any hints or references.",
+  "lean": "theorem main :\n    ∀ (Ω : Set Sphere), IsOpen Ω → closure Ω ≠ Set.univ →\n    ∀ (G : C(↥(frontier Ω), Ambient)),\n    (∀ y, inner ℝ (y.val : Ambient) (G y) = 0 ∧ ‖G y‖ = 1) →\n    ((∃ F : C(↥(closure Ω), Ambient),\n        (∀ x, inner ℝ (x.val : Ambient) (F x) = 0 ∧ ‖F x‖ = 1) ∧\n        ∀ y, F (Set.inclusion frontier_subset_closure y) = G y) ↔\n      ∃ p : Polys, (∀ x ∈ closure Ω, polyTangent p x ≠ 0) ∧\n        ∀ y : ↥(frontier Ω), 0 < inner ℝ (G y) (polyTangent p y.val))",
+  "solution": {
+    "problem_id": "mo-471051",
+    "handle": "unbowedgod",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132787",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T08:57:12.578497+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:59:09Z"
+}

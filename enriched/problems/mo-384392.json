@@ -1,0 +1,37 @@
+{
+  "id": "mo-384392",
+  "title": "A sequence of compact operators, weak convergence versus strong convergence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/384392",
+  "module": "OMAStatements.S_mo_384392",
+  "file": "statements/mo-384392.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384392.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,\\mu)$ be a finite measure space.\n\nWe consider two sequences of bounded linear operators $\\{T_n\\}_{n=1}^\\infty$ and $\\{S_n\\}_{n=1}^\\infty$ on $L^2(X,\\mu)$. We denote by $\\mathcal{L}$ the space of bounded linear operators on $L^2(X,\\mu)$.\nWe assume that $\\{T_n\\}_{n=1}^\\infty$ strongly converges to some $T \\in \\mathcal{L}$, and $\\{S_n\\}_{n=1}^\\infty$ weakly converges to $S \\in \\mathcal{L}$. Then, it is easy to show that $\\{T_nS_n\\}_{n=1}^\\infty$ weakly converges to $TS$ in $L^2(X,\\mu)$.\n\nIn general, $\\{T_nS_n\\}_{n=1}^\\infty$ does not converge to $TS$ strongly in $L^2(X,\\mu)$.\n\nThen, we assume that each $T_n$ possesses a non-negative integral kernel. That is, for $n \\in \\mathbb{N}$, there exists $p_n=p_n(x,y)\\colon X \\times X \\to [0,\\infty)$ such that\n\\begin{align*}\nT_nf(x)=\\int_{X}p_n(x,y)f(y)\\,\\mu(dy),\\quad f \\in L^2(X,\\mu),\\quad \\mu\\text{-a.e. }x\\in X.\n\\end{align*}\nWe assume moreover that there exists $C>0$ such that for any $n \\in \\mathbb{N}$,\n\\begin{align*}\n(1)\\quad\\mu\\text{-ess.sup}_{x,y \\in X}\\,p_n(x,y) \\in [0,C).\n\\end{align*}\nThen, each $T_n$ is of Hilbert--Schmidt type (in particular, $T_n$ is a compact operator on $L^2(X,\\mu)$). Also, in this situation, …",
+  "lean": "theorem main :\n    ∀ (𝕜 : Type) [RCLike 𝕜] (X : Type*) [MeasurableSpace X]\n      (μ : Measure X) [IsFiniteMeasure μ]\n      (Tₙ Sₙ : ℕ → L2Operator 𝕜 μ) (T S : L2Operator 𝕜 μ),\n      (∀ f : Lp 𝕜 2 μ, Tendsto (fun n => Tₙ n f) atTop (𝓝 (T f))) →\n      (∀ f g : Lp 𝕜 2 μ,\n        Tendsto (fun n => ⟪g, Sₙ n f⟫_𝕜) atTop (𝓝 ⟪g, S f⟫_𝕜)) →\n      (∃ C : ℝ≥0, 0 < C ∧ ∃ p : ℕ → X × X → ℝ≥0,\n        ∀ n, Measurable (p n) ∧\n          essSup (fun z => (p n z : ℝ≥0∞)) (μ.prod μ) < (C : ℝ≥0∞) ∧\n          ∀ f : Lp 𝕜 2 μ, ∀ᵐ x ∂μ,\n            Tₙ n f x = ∫ y, ((p n (x, y) : ℝ) : 𝕜) * f y ∂μ) →\n      ∀ u : Lp 𝕜 2 μ,\n        (∃ B : ℝ, ∀ᵐ x ∂μ, ‖u x‖ ≤ B) →\n        (∃ B : ℝ, ∀ᵐ x ∂μ, ∀ n, ‖Sₙ n u x‖ ≤ B) →\n        Tendsto (fun n => ∫ x, ‖Tₙ n (Sₙ n u) x - T (S u) x‖ ^ 2 ∂μ)\n          atTop (𝓝 (0 : ℝ))",
+  "solution": {
+    "problem_id": "mo-384392",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132690",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T08:53:03.638094+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:59:20Z"
+}

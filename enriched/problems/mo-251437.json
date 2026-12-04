@@ -1,0 +1,36 @@
+{
+  "id": "mo-251437",
+  "title": "concentration bounds on weighted multinomial sum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/251437",
+  "module": "OMAStatements.S_mo_251437",
+  "file": "statements/mo-251437.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-251437.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider i.i.d random vectors $Y_{1},..,Y_{n}$ and they are chosen uniformly at random from $\\{e_{1},..,e_{L}\\}$ where $e_{i}$ is a $L\\times 1$ vector with $i$th component be 1 and the others be 0. Given weights $h=(h_1,h_2,..,h_n)\\in R^n$ that satisfy $\\sum h_k=0 $, we would like to study the tail probability bounds of $$S^2(h)\\triangleq\\|\\sum_{k=1}^n h_kY_k\\|^2_2 $$ \n\n• some simple calculations give $ES^2(h)=\\|h\\|_2^2+\\sum_{k\\neq k'}h_kh_{k'}\\frac1L=(1-\\frac1L)\\|h\\|_2^2$. Note that for distinct $k_1,k_2,k_3$, $Y_{k_1}^TY_{k_2}$ and $Y_{k_1}^TY_{k_3}$ are uncorrelated, thus $$Var(S^2(h))=4Var(\\sum_{k< k'} h_kh_{k'}Y_k^TY_{k'}) $$ \n$$=4\\sum_{k< k'} h_k^2h_{k'}^2Var(Y_k^TY_{k'})\\ $$ $$= 4\\sum_{k< k'} h_k^2h_{k'}^2\\frac1L(1-\\frac1L) \\leq\\frac{2\\|h\\|_2^4}{L}(1-\\frac1L)$$Then Chebyshev inequality yields $\\forall t>0$ $$P(\\frac{S^2(h)-ES^2(h)}{ES^2(h)}>t)\\leq \\frac{Var(S^2(h))}{t^2(ES^2(h))^2}\\leq \\frac2{t^2(L-1)}$$\n\n• Direct apply a Bernstein inequality for suprema of empirical process (Thm 8.42 in the book 'Mathematical Introduction to Compressed Sensing')\n\nTheorem 8.42 Let $\\cal{F}$ be a countable set of functions $F:R^L\\rightarrow R$. Let $Y_1,..,Y_n$ be independent random vectors …",
+  "lean": "theorem main : ¬ ∀ a A : ℝ, 0 < a → a ≤ A → ∃ C c δ : ℝ, 0 < c ∧ 0 < δ ∧\n    ∀ (n L : ℕ) (h : Fin n → ℝ), 2 ≤ L → (L : ℝ) ≤ δ * n → ∑ k, h k = 0 →\n      a * L / n ≤ ∑ k, h k ^ 2 → ∑ k, h k ^ 2 ≤ A * L / n →\n      (∃ k, a * L / n ≤ |h k|) → (∀ k, |h k| ≤ A * L / n) →\n      probTail n L h ≤ C * Real.exp (-c * n)",
+  "solution": {
+    "problem_id": "mo-251437",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128948",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T08:57:11.194385+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:59:14Z"
+}

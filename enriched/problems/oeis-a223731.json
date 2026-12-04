@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a223731",
+  "title": "A223731: All positive numbers that are primitive sums of three nonzero squares.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 8,
+  "points": 24,
+  "ref": "https://oeis.org/A223731",
+  "module": "OMAStatements.S_oeis_a223731",
+  "file": "statements/oeis-a223731.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a223731.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectured g.f.: (x^77 +2*x^76 -2*x^75 +x^74 -x^73 -x^72 +2*x^50 -x^49 +2*x^47 -2*x^46 -x^45 +x^34 +2*x^33 -2*x^32 +x^31 -x^30 -x^29 +2*x^22 -x^21 +2*x^19 -2*x^18 -x^17 +3*x^15 -2*x^14 +x^13 -x^12 -x^10 +2*x^9 +2*x^7 +2*x^6 -3*x^4 -2*x^3 -3*x^2 -3*x -3)*x / (-x^6 +x^5 +x -1).",
+  "lean": "theorem main :\n    (PowerSeries.mk fun n => if n = 0 then (0 : ℚ) else (a n : ℚ)) *\n        (-X ^ 6 + X ^ 5 + X - 1) =\n      X * (X ^ 77 + 2 * X ^ 76 - 2 * X ^ 75 + X ^ 74 - X ^ 73 - X ^ 72 + 2 * X ^ 50 - X ^ 49 +\n        2 * X ^ 47 - 2 * X ^ 46 - X ^ 45 + X ^ 34 + 2 * X ^ 33 - 2 * X ^ 32 + X ^ 31 - X ^ 30 -\n        X ^ 29 + 2 * X ^ 22 - X ^ 21 + 2 * X ^ 19 - 2 * X ^ 18 - X ^ 17 + 3 * X ^ 15 -\n        2 * X ^ 14 + X ^ 13 - X ^ 12 - X ^ 10 + 2 * X ^ 9 + 2 * X ^ 7 + 2 * X ^ 6 - 3 * X ^ 4 -\n        2 * X ^ 3 - 3 * X ^ 2 - 3 * X - 3)",
+  "solution": {
+    "problem_id": "oeis-a223731",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172986#proofs/oeis-a223731.lean",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-02T08:57:15.750073+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:59:07Z"
+}

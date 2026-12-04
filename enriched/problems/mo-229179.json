@@ -1,0 +1,36 @@
+{
+  "id": "mo-229179",
+  "title": "$T$-nilpotent ideals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/229179",
+  "module": "OMAStatements.S_mo_229179",
+  "file": "statements/mo-229179.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-229179.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a subset $I$ of a ring $R$ is left (resp.,\nright) $T$-nilpotent in case for every sequence $$a_1,a_2,\\cdots $$\nin $I$ there is an $n$ such that $a_1\\cdots a_n=0$ (resp.,\n$a_n\\cdots a_1=0$). Every nilpotent ideal is left and right\n$T$-nilpotent. \n\nIs there any characterization for rings $R$ in which the Jacobson radical is $T$-nilpotent?",
+  "lean": "theorem main :\n    ∀ (R : Type) [Ring R],\n      IsLeftTNilpotent (jacobsonRadical R) ↔\n        ∀ (M : Type) [AddCommGroup M] [Module R M],\n          smulSubmodule (jacobsonRadical R) M = ⊤ → Subsingleton M",
+  "solution": {
+    "problem_id": "mo-229179",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132615",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T08:49:04.565838+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:59:21Z"
+}

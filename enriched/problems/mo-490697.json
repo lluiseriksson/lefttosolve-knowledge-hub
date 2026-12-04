@@ -1,0 +1,36 @@
+{
+  "id": "mo-490697",
+  "title": "Strongly difference-closed field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/490697",
+  "module": "OMAStatements.S_mo_490697",
+  "file": "statements/mo-490697.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-490697.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a field $F$ and an automorphism $\\phi:F\\to F$, according to the definition in Kedlaya's book, a strongly difference closed field means that any dualizable (i.e., admits a dual) difference module over $(F,\\phi)$ is trivial.\n\nQuestion: If $(F,\\phi)$ is strongly difference-closed, is $(F,\\phi^d)$ also strongly difference closed for $d\\in\\mathbf{Z}\\setminus\\{0\\}$?\n\nIf not, is there a condition on $F$ under which this implication holds?",
+  "lean": "theorem main :\n    ∀ {F : Type*} [Field F] (φ : F ≃+* F), stronglyDifferenceClosed φ →\n      ∀ d : ℤ, d ≠ 0 → stronglyDifferenceClosed (φ ^ d)",
+  "solution": {
+    "problem_id": "mo-490697",
+    "handle": "unbowedgod",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132812",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T08:57:13.965071+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:59:08Z"
+}

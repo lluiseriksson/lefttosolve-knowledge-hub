@@ -1,0 +1,37 @@
+{
+  "id": "mo-480367",
+  "title": "Continuous functions on HLS groupoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/480367",
+  "module": "OMAStatements.S_mo_480367",
+  "file": "statements/mo-480367.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480367.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading a paper about property (T) for groupoids: Topological property (T) for groupoids. In section 4.4 they discuss the HLS groupoids which I describe define here.\n\nLet $\\Gamma$ be a discrete group and $(N_k)_{k \\in \\mathbb N}$ a decreasing sequence of normal subgroups of finite index. Let $\\Gamma_k := \\Gamma/N_k$ and denote $q_k: \\Gamma \\rightarrow \\Gamma_k$ the quotient homomorphism. If we let $\\overline{\\mathbb N}$ to be the one-point compactification of $\\mathbb N$ we define $G$ to be the quotient of $\\overline{\\mathbb N} \\times \\Gamma$ by the relation\n$$\n(k,t) \\sim (l,u) \\, \\text{ if } \\, k = l \\, \\text{ and } \\, q_k(t) = q_k(u),\n$$\nThen $G$ is a group bundle over $\\overline{\\mathbb N}$, meaning it is a topological groupoid (étale and even ample) for the obvious structure maps. We further assume $G$ is Hausdorff. For every $t \\in \\Gamma$, define the set\n$$\nS_t := \\{[k,q_n(t)]: n \\in \\mathbb N \\}\n$$\nIn Lemma 4.10, they claim that the assignment $t \\mapsto \\chi_{S_t}$ extends to an injective $*$-homomorphism $\\iota: \\mathbb C\\Gamma \\rightarrow C_c(G)$.\n\nI don't think this map is well defined since $\\chi_{S_t}$ is not necessarily continuous on $G$. Am I seeing something …",
+  "lean": "theorem main :\n    ∀ (Γ : Type*) [Group Γ] [TopologicalSpace Γ] [DiscreteTopology Γ]\n        (N : OnePoint ℕ → Subgroup Γ) [∀ k, (N k).Normal],\n      (∀ k : OnePoint ℕ, (∀ n : ℕ, (n : OnePoint ℕ) ≠ k) → N k = ⊥) →\n      Antitone (fun n : ℕ => N (n : OnePoint ℕ)) →\n      (∀ n : ℕ, Finite (Γ ⧸ N (n : OnePoint ℕ))) → T2Space (Bundle N) →\n      ∃ L : MonoidAlgebra ℂ Γ →ₗ[ℂ] CompactlySupportedContinuousMap (Bundle N) ℂ,\n        Function.Injective L ∧\n        (∀ (g : Γ) (x : Bundle N), L (MonoidAlgebra.of ℂ Γ g) x =\n          (sectionSet N g).indicator (fun _ => (1 : ℂ)) x) ∧\n        (∀ (a b : MonoidAlgebra ℂ Γ) (k : OnePoint ℕ) (z : Γ ⧸ N k),\n          L (a * b) ⟨k, z⟩ = finsum (fun h : Γ ⧸ N k =>\n            L a ⟨k, h⟩ * L b ⟨k, h⁻¹ * z⟩)) ∧\n        (∀ (c : Γ →₀ ℂ) (k : OnePoint ℕ) (z : Γ ⧸ N k),\n          L (c.sum (fun g w => star w • MonoidAlgebra.of ℂ Γ (g⁻¹))) ⟨k, z⟩ =\n            star (L (c.sum (fun g w => w • MonoidAlgebra.of ℂ Γ g)) ⟨k, z⁻¹⟩))",
+  "solution": {
+    "problem_id": "mo-480367",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131460",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T09:01:34.298606+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:59:02Z"
+}

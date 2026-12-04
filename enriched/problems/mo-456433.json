@@ -1,0 +1,37 @@
+{
+  "id": "mo-456433",
+  "title": "A new series for $\\sqrt3/\\pi$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/456433",
+  "module": "OMAStatements.S_mo_456433",
+  "file": "statements/mo-456433.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-456433.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently, I conjectured the following identity:\n$$\\sum_{k=0}^\\infty\\frac{(66k^2+37k+4)\\binom{2k}k\\binom{3k}k\\binom{4k}{2k}}{(2k+1)729^k}=\\frac{27\\sqrt3}{2\\pi}.\\tag{1}$$\nThis can be easily checked numerically via Mathematica or Maple as the series converges fast with the converging rate $16/27$. Note that $(1)$ is not of the Ramanujan type.\n\nIn the spirit of my paper \"Series with summands involving harmonic numbers\" available from http://arxiv.org/abs/2210.07238, motivated by $(1)$ I also conjecture that\n\\begin{align}&\\sum_{k=0}^\\infty\\frac{\\binom{2k}k\\binom{3k}k\\binom{4k}{2k}}{(2k+1)729^k}\\left((66k^2+37k+4)(2H_{4k}-H_{2k}-3H_k)+60k+26\\right)\n\\\\&\\qquad=\\frac{81\\sqrt3\\,\\log3}{2\\pi}\\tag{2}\\end{align}\nand\n$$\\sum_{k=0}^\\infty\\frac{\\binom{2k}k\\binom{3k}k\\binom{4k}{2k}}{(2k+1)729^k}\\left((66k^2+37k+4)(3H_{3k}-2H_{2k}+3H_k)-\\frac{108k^2+92k+23}{2k+1}\\right)\n=0$$\nwhere $H_n$ denotes the harmonic number $\\sum_{0<j\\le n}1/j$.\n\nQUESTION. Is the identity $(1)$ new? If not, can one provide a reference? If it is new, how to prove the above three identities?\n\nYour comments are welcome!",
+  "lean": "theorem main :\n    HasSum (fun k : ℕ => (66 * k ^ 2 + 37 * k + 4) * c k) (27 * Real.sqrt 3 / (2 * Real.pi)) ∧\n    HasSum (fun k : ℕ => c k * ((66 * k ^ 2 + 37 * k + 4) *\n        (2 * (harmonic (4 * k) : ℝ) - harmonic (2 * k) - 3 * harmonic k) + 60 * k + 26))\n      (81 * Real.sqrt 3 * Real.log 3 / (2 * Real.pi)) ∧\n    HasSum (fun k : ℕ => c k * ((66 * k ^ 2 + 37 * k + 4) *\n        (3 * (harmonic (3 * k) : ℝ) - 2 * harmonic (2 * k) + 3 * harmonic k) -\n          (108 * k ^ 2 + 92 * k + 23) / (2 * k + 1))) 0",
+  "solution": {
+    "problem_id": "mo-456433",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172986#proofs/mo-456433.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T08:57:11.901714+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:59:11Z"
+}

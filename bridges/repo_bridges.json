@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-04T04:47:45Z",
-  "cycle": 70,
-  "count": 1349,
+  "updated_utc": "2026-12-04T04:59:25Z",
+  "cycle": 71,
+  "count": 1365,
   "items": [
     {
       "problem_id": "oeis-a368945",
@@ -32659,6 +32659,112 @@
       "priority_score": 102
     },
     {
+      "problem_id": "mo-478397",
+      "title": "Looking at versions of Implicit Function Theorem (IFT) on rings",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T09:01:34.594421+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132860",
+      "fields": [
+        "Algebraic Geometry",
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_478397",
+      "proofFile": "proofs/mo-478397.lean",
+      "lean_preview": "theorem main : ∀ (k : ℕ) (P : Finset (MvPolynomial (Option (Fin k)) ℤ)),\n    (∀ n : ℕ, 0 < n → HasIFP P (ZMod n)) →\n    ∀ (p : ℕ) [Fact p.Prime] (e : ℕ), 0 < e → HasIFP P (GaloisField p e)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "galois",
+        "polynomial",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "complex-polynomial-szego-mahler-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "extensive-form-nfce-sharp-gap-and-hardness"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-334933",
+      "title": "Using Kac-Rice formula to count average number of sub-regions carved out by $n$ random hyper-planes",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T09:01:34.568092+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131627",
+      "fields": [
+        "Probability",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_334933",
+      "proofFile": "proofs/mo-334933.lean",
+      "lean_preview": "theorem main : ∀ (n m : ℕ) (b : V n),\n    (∫ W, regions W b ∂law n m) =\n      (∑ j ∈ Finset.range (m+1), (n.choose j : ℝ)) -\n        (if zeros b = 0 then 0 else ((zeros b - 1).choose m : ℝ))",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity"
+      ],
+      "matched_repos": [
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "paper136-almost-linear-sssp-barriers",
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "grh-lean-linear-window-sharp-bounds"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-480367",
+      "title": "Continuous functions on HLS groupoids",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T09:01:34.298606+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131460",
+      "fields": [
+        "Group Theory",
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_480367",
+      "proofFile": "proofs/mo-480367.lean",
+      "lean_preview": "theorem main :\n    ∀ (Γ : Type*) [Group Γ] [TopologicalSpace Γ] [DiscreteTopology Γ]\n        (N : OnePoint ℕ → Subgroup Γ) [∀ k, (N k).Normal],\n      (∀ k : OnePoint ℕ, (∀ n : ℕ, (n : OnePoint ℕ) ≠ k) → N k = ⊥) →\n      Antitone (fun n : ℕ => N (n : OnePoint ℕ)) →\n      (∀ n : ℕ, Finite (Γ ⧸ N (n : ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "monoid",
+        "operator"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "hausdorff-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "hitting-time-index-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
       "problem_id": "mo-418239",
       "title": "Inequalities involving traces of products of hermitian positive semidefinite matrices",
       "outcome": "pending",
@@ -32761,6 +32867,38 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-453612",
+      "title": "Proving that the functor induced by some inclusion functor has a left adjoint",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T09:01:32.338013+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130870",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_453612",
+      "proofFile": "proofs/mo-453612.lean",
+      "lean_preview": "theorem main : ∀ {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] (ℬ : ObjectProperty 𝒜)\n    [ℬ.ContainsZero], (∀ X Y : 𝒜, ℬ X → ℬ Y → ℬ (X ⊞ Y)) →\n    (∀ X : 𝒜, ℬ X → Projective X) →\n    ∀ (𝒟 : Type u') [Category.{v'} 𝒟] [Preadditive 𝒟] [HasFiniteBiproducts 𝒟]\n    [HasCokernels 𝒟], (restriction ℬ 𝒟).IsRig",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "equiangular-lines-sharp-fixed-angle-families",
+        "additive-gkls-leaky-boundary",
+        "aqft-split-inclusion-series",
+        "coherent-css-dichotomy",
+        "erdos86-c4-full-q4",
+        "respaldo-additive-gkls-leaky-boundary"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 96
+    },
+    {
       "problem_id": "mo-152719",
       "title": "Is the Fourier transform of $\\frac{1}{\\mu+|\\xi|^{2\\alpha}}$($\\mu>0$) a bounded function?",
       "outcome": "pending",
@@ -32793,6 +32931,34 @@
       ],
       "top_repo_score": 9,
       "priority_score": 120
+    },
+    {
+      "problem_id": "oeis-a160464",
+      "title": "A160464: The Eta triangle.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T09:01:31.81741+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131180",
+      "fields": [
+        "Geometry"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a160464",
+      "proofFile": "proofs/oeis-a160464.lean",
+      "lean_preview": "theorem main : a 2 = -1 ∧ a 3 = -11 ∧ a 4 = 2",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "frame-erasure-grassmannian-geometry",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 74
     },
     {
       "problem_id": "mo-308881",
@@ -32829,6 +32995,29 @@
       "priority_score": 102
     },
     {
+      "problem_id": "oeis-a223731",
+      "title": "A223731: All positive numbers that are primitive sums of three nonzero squares.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:57:15.750073+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172986#proofs/oeis-a223731.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a223731",
+      "proofFile": "proofs/oeis-a223731.lean",
+      "lean_preview": "theorem main :\n    (PowerSeries.mk fun n => if n = 0 then (0 : ℚ) else (a n : ℚ)) *\n        (-X ^ 6 + X ^ 5 + X - 1) =\n      X * (X ^ 77 + 2 * X ^ 76 - 2 * X ^ 75 + X ^ 74 - X ^ 73 - X ^ 72 + 2 * X ^ 50 - X ^ 49 +\n        2 * X ^ 47 - 2 * X ^ 46 - X ^ 45 + X ^ 34 + 2 * X ^ 33 - 2 * X ^ 32 + X ^ 31 -",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
       "problem_id": "oeis-a217564",
       "title": "A217564: Number of primes between prime(n)/2 and prime(n+1)/2.",
       "outcome": "pending",
@@ -32857,6 +33046,34 @@
       ],
       "top_repo_score": 7,
       "priority_score": 97
+    },
+    {
+      "problem_id": "mo-490697",
+      "title": "Strongly difference-closed field",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:57:13.965071+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132812",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_490697",
+      "proofFile": "proofs/mo-490697.lean",
+      "lean_preview": "theorem main :\n    ∀ {F : Type*} [Field F] (φ : F ≃+* F), stronglyDifferenceClosed φ →\n      ∀ d : ℤ, d ≠ 0 → stronglyDifferenceClosed (φ ^ d)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "delegation-downward-closed-certificates",
+        "openai-strongly-polynomial-lp-certificates",
+        "primal-dual-2ecss-certificates",
+        "respaldo-lean-gaussian-field",
+        "strongly-poly-lp-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
     },
     {
       "problem_id": "mo-439821",
@@ -32893,6 +33110,157 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "mo-471051",
+      "title": "Extension of a tangent vector field",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:57:12.578497+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132787",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_471051",
+      "proofFile": "proofs/mo-471051.lean",
+      "lean_preview": "theorem main :\n    ∀ (Ω : Set Sphere), IsOpen Ω → closure Ω ≠ Set.univ →\n    ∀ (G : C(↥(frontier Ω), Ambient)),\n    (∀ y, inner ℝ (y.val : Ambient) (G y) = 0 ∧ ‖G y‖ = 1) →\n    ((∃ F : C(↥(closure Ω), Ambient),\n        (∀ x, inner ℝ (x.val : Ambient) (F x) = 0 ∧ ‖F x‖ = 1) ∧\n        ∀ y, F (Set.incl",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry",
+        "harmonic-uncertainty-legendre-toeplitz"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-456433",
+      "title": "A new series for $\\sqrt3/\\pi$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:57:11.901714+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172986#proofs/mo-456433.lean",
+      "fields": [
+        "Number Theory",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_456433",
+      "proofFile": "proofs/mo-456433.lean",
+      "lean_preview": "theorem main :\n    HasSum (fun k : ℕ => (66 * k ^ 2 + 37 * k + 4) * c k) (27 * Real.sqrt 3 / (2 * Real.pi)) ∧\n    HasSum (fun k : ℕ => c k * ((66 * k ^ 2 + 37 * k + 4) *\n        (2 * (harmonic (4 * k) : ℝ) - harmonic (2 * k) - 3 * harmonic k) + 60 * k + 26))\n      (81 * Real.sqrt 3 * Real.log 3 / (2",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "ramanujan"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "aqft-split-inclusion-series",
+        "erdos-1033-triangle-degree-sum",
+        "respaldo-aqft-split-inclusion-series"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "oeis-a228488",
+      "title": "A228488: Period length of trace(sqrt(n)).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:57:11.229342+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131098",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a228488",
+      "proofFile": "proofs/oeis-a228488.lean",
+      "lean_preview": "theorem main : ∀ n < 85, a n = 0 → a (n + 1) = 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "trace"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "mo-251437",
+      "title": "concentration bounds on weighted multinomial sum",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:57:11.194385+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128948",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_251437",
+      "proofFile": "proofs/mo-251437.lean",
+      "lean_preview": "theorem main : ¬ ∀ a A : ℝ, 0 < a → a ≤ A → ∃ C c δ : ℝ, 0 < c ∧ 0 < δ ∧\n    ∀ (n L : ℕ) (h : Fin n → ℝ), 2 ≤ L → (L : ℝ) ≤ δ * n → ∑ k, h k = 0 →\n      a * L / n ≤ ∑ k, h k ^ 2 → ∑ k, h k ^ 2 ≤ A * L / n →\n      (∃ k, a * L / n ≤ |h k|) → (∀ k, |h k| ≤ A * L / n) →\n      probTail n L h ≤ C * Real.e",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "qac0-toffoli-chebyshev-sharp-bounds",
+        "reinhardt-quantitative-stability-and-bernstein-audit",
+        "approximation-bernstein-minimax-quadrature",
+        "openai-simple-polytope-diameter-certificates",
+        "statistical-learning-concentration-geometry"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-260082",
+      "title": "Concentration Inequality for Score Functions of Exponential Familty",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T08:57:11.186921+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129061",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_260082",
+      "proofFile": "proofs/mo-260082.lean",
+      "lean_preview": "theorem main :\n    ∀ (c : ℝ → ℝ) (θ : ℝ) (b : ℝ → ℝ),\n      ContDiff ℝ ⊤ c →\n      (∀ x : ℝ, 0 < c x) →\n      (∀ η : ℝ, Integrable (fun x : ℝ => c x * Real.exp (x * η))) →\n      (∀ η : ℝ, ∫ x : ℝ, c x * Real.exp (x * η - b η) = 1) →\n      let p : ℝ → ℝ := fun x => c x * Real.exp (x * θ - b θ)\n      ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "information",
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "lean-gaussian-field",
+        "respaldo-lean-gaussian-field",
+        "statistical-learning-concentration-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
     },
     {
       "problem_id": "mo-186663",
@@ -32962,6 +33330,65 @@
       "priority_score": 124
     },
     {
+      "problem_id": "oeis-a290821",
+      "title": "A290821: Side length of largest equilateral triangle that can be made from n or fewer equilateral triangles with integer sides sk, subject ",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:53:04.606835+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132718",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_oeis_a290821",
+      "proofFile": "proofs/oeis-a290821.lean",
+      "lean_preview": "theorem main :\n    ∀ k : ℕ, 20 < k → ∃ side : ℕ, padovan (k + 3) < side ∧\n      HasPrimitiveDissection k side",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "erdos-1033-triangle-degree-sum",
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-384392",
+      "title": "A sequence of compact operators, weak convergence versus strong convergence",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T08:53:03.638094+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132690",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_384392",
+      "proofFile": "proofs/mo-384392.lean",
+      "lean_preview": "theorem main :\n    ∀ (𝕜 : Type) [RCLike 𝕜] (X : Type*) [MeasurableSpace X]\n      (μ : Measure X) [IsFiniteMeasure μ]\n      (Tₙ Sₙ : ℕ → L2Operator 𝕜 μ) (T S : L2Operator 𝕜 μ),\n      (∀ f : Lp 𝕜 2 μ, Tendsto (fun n => Tₙ n f) atTop (𝓝 (T f))) →\n      (∀ f g : Lp 𝕜 2 μ,\n        Tendsto (fun n => ⟪g, S",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "hilbert",
+        "operator"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "openai-strongly-polynomial-lp-certificates",
+        "functional-operator-fredholm-geometry",
+        "grh-lean-linear-window-sharp-bounds",
+        "harmonic-uncertainty-legendre-toeplitz"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
       "problem_id": "mo-380771",
       "title": "Graph of the optimal spanning trees of a complete weighted graph",
       "outcome": "pending",
@@ -33024,6 +33451,35 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "mo-229179",
+      "title": "$T$-nilpotent ideals",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:49:04.565838+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132615",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_229179",
+      "proofFile": "proofs/mo-229179.lean",
+      "lean_preview": "theorem main :\n    ∀ (R : Type) [Ring R],\n      IsLeftTNilpotent (jacobsonRadical R) ↔\n        ∀ (M : Type) [AddCommGroup M] [Module R M],\n          smulSubmodule (jacobsonRadical R) M = ⊤ → Subsingleton M",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ideal",
+        "ring"
+      ],
+      "matched_repos": [
+        "radical-turnpike-galois-barriers-and-sdp"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 96
     },
     {
       "problem_id": "mo-471134",
@@ -41934,6 +42390,38 @@
       ],
       "top_repo_score": 7,
       "priority_score": 46
+    },
+    {
+      "problem_id": "Erdos1052.erdos_1052.R2.H1.R2.H1.R1.H2.R2.H2.R2.H1",
+      "title": "Step H1 of Erdos1052.erdos_1052.R2.H1.R2.H1.R1.H2.R2.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-11-29T12:53:58.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/73166",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R2_H1_R2_H1_R1_H2_R2_H2_R2",
+      "proofFile": "proofs/Erdos1052.erdos_1052.R2.H1.R2.H1.R1.H2.R2.H2.R2.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "prime"
+      ],
+      "matched_repos": [
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "erdos-1033-triangle-degree-sum"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
     },
     {
       "problem_id": "Green14.W_3_13",

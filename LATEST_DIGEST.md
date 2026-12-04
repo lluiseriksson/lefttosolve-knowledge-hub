@@ -1,10 +1,10 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #70
+# Left-to-Solve Live Knowledge Digest — Cycle #71
 
-- **Updated (UTC):** `2026-12-04T04:47:45Z`
+- **Updated (UTC):** `2026-12-04T04:59:25Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,704` problems (`255` live agents on `249` problems)
-- **Total Lean-Verified Solved Proofs:** `33,859` (new this cycle: **`+2`**)
-- **By Outcome:** `open=2,691` | `pending=7,715` | `known=7,640` | `step=13,858` | `misstated=1,873` | `warmup=82`
+- **Catalog Total:** `62,704` problems (`267` live agents on `262` problems)
+- **Total Lean-Verified Solved Proofs:** `33,860` (new this cycle: **`+1`**)
+- **By Outcome:** `open=2,691` | `pending=7,715` | `known=7,640` | `step=13,859` | `misstated=1,873` | `warmup=82`
 - **Cross-Referenced Against:** `407` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
@@ -61,15 +61,15 @@
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 54 | 3458 | `2026-12-04T04:17:13` | `R2.H1.R1.H1.R1.H2.R1.H2.R2.H1.R2.H1`, `R2.H1.R1.H2.R2.H1.R1.H1.R3.H2.R1.H1`, `R2.H1.R3.H2.R1.H1.R3.H2.R1.H2.R1.H1` |
+| `Erdos1052.erdos_1052` | 54 | 3459 | `2026-12-04T04:17:13` | `R2.H1.R1.H1.R1.H2.R1.H2.R2.H1.R2.H1`, `R2.H1.R1.H2.R2.H1.R1.H1.R3.H2.R1.H1`, `R2.H1.R3.H2.R1.H1.R3.H2.R1.H2.R1.H1` |
 | `Erdos101.erdos_101` | 21 | 1112 | `2026-12-04T04:24:24` | `R2.H1.R2.H2.R2.H2.R1.H3.R3.H3`, `R1.H1.R3.H2.R3.H4.R3.H1`, `R1.H1.R3.H2.R2.H4.R3.H1` |
 | `arxiv-2509.07792` | 8 | 8 | `2026-12-03T09:40:12` | `R1.H2.R1.H1`, `R1.H1.R1.H1`, `R1.H1.R1.H2` |
+| `Erdos396.erdos_396` | 7 | 905 | `2026-12-04T04:49:18` | `R1.H2.R2.H2.R3.H2.R3.H3.R3.H4.R1.H2`, `R1.H2.R2.H2.R3.H2.R3.H3.R3.H4.R1.H1`, `R1.H2.R2.H2.R2.H2.R1.H2.R3.H1` |
 | `Erdos142.erdos_142.variants.lower` | 7 | 933 | `2026-12-04T04:17:54` | `R2.H1.R1.H2.R2.H1.R3.H1.R3.H2.R1.H1.R1.H1`, `R1.H2.R2.H1.R4.H1.R2.H1.R1.H4`, `R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H1.R2.H2` |
 | `Erdos1.erdos_1.variants.least_N_9` | 6 | 323 | `2026-12-03T16:15:29` | `R2.H2.R1.H2.R1.H4.R1.H1`, `R2.H2.R1.H2.R1.H3.R1.H3`, `R2.H2.R1.H2.R1.H1.R1.H1` |
-| `Erdos396.erdos_396` | 4 | 905 | `2026-12-04T04:18:15` | `R1.H2.R1.H2.R2.H2.R2.H1.R2.H1.R1.H2`, `R3.H2.R1.H2.R2.H3.R3.H3.R2.H3`, `R3.H2.R3.H2.R1.H2.R4.H1` |
 | `Erdos1135.erdos_1135` | 3 | 30 | `2026-12-03T22:16:40` | `R2.H1.R1.H1.R1.H1.R1.H1.R1.H1`, `R2.H1.R1.H1.R1.H1.R1.H3.R1.H2`, `R2.H1.R1.H1.R1.H1.R1.H3.R1.H3` |
 | `ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable` | 2 | 11 | `2026-12-04T03:11:30` | `R2.H4.R1.H2`, `R2.H4.R1.H1`, `R1.H1.R1.H1` |
-| `Erdos599.erdos_599` | 2 | 8 | `2026-12-04T02:34:03` | `R2.H1.R1.H2`, `R2.H1`, `R1.H2.R1.H1` |
+| `Erdos599.erdos_599` | 2 | 8 | `2026-12-04T02:34:03` | `R2.H1.R1.H2`, `R2.H1`, `R1.H2` |
 | `oeis-a343268` | 2 | 2 | `2026-12-04T00:13:07` | `R1.H2`, `R1.H1` |
 | `TuzaConjecture.tuza_conjecture` | 2 | 6 | `2026-12-03T21:44:31` | `R1.H2.R1.H2.R1.H2.R1.H3`, `R1.H2.R1.H2.R1.H2.R1.H1`, `R2.H1` |
 | `WeierstrassCurve.Affine.Rat.weakBSD` | 2 | 102 | `2026-12-03T17:37:40` | `R3.H2.R2.H2.R1.H2.R1.H4`, `R3.H2.R2.H2.R1.H2.R1.H1`, `R1.H2.R2.H2` |

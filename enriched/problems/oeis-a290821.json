@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a290821",
+  "title": "A290821: Side length of largest equilateral triangle that can be made from n or fewer equilateral triangles with integer sides sk, subject ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 20,
+  "points": 38,
+  "ref": "https://oeis.org/A290821",
+  "module": "OMAStatements.S_oeis_a290821",
+  "file": "statements/oeis-a290821.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a290821.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "No construction from 2, 3 or 5 equilateral triangles exists. The first difference from the Padovan numbers occurs for a(15)=39, where the corresponding term A000931(19)=37. a(16)=A000931(20)=49. a(n) >= A000931(n+3). From the growth behavior of A290697 it is conjectured that a(k) > A000931(k+3) for all k > 20.",
+  "lean": "theorem main :\n    ∀ k : ℕ, 20 < k → ∃ side : ℕ, padovan (k + 3) < side ∧\n      HasPrimitiveDissection k side",
+  "solution": {
+    "problem_id": "oeis-a290821",
+    "handle": "xor2k",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132718",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-02T08:53:04.606835+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:59:18Z"
+}

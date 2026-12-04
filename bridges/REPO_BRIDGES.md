@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-04T04:47:45Z` (Cycle #70). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-04T04:59:25Z` (Cycle #71). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (665 enriched items)
+## Domain: `algebra_complexity_coding_info` (670 enriched items)
 
 - **`Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3.json`
@@ -60,7 +60,7 @@ Updated `2026-12-04T04:47:45Z` (Cycle #70). Each entry includes the Lean 4 theor
 - **`Erdos101.erdos_101.R1.H2.R3.H2.R1.H2.R1.H3.R3.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Erdos101.erdos_101.R1.H2.R3.H2.R1.H2.R1.H3
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R1.H2.R3.H2.R1.H2.R1.H3.R3.H2.json`
 
-## Domain: `analytic_number_theory_arithmetic` (390 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (392 enriched items)
 
 - **`oeis-a179289`** (`pending` / `disproof`, 2026-12-04) — A179289: Smallest index k such that prime(k)*2^n-1 is prime, or zero if there is no prime.
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `hitting-time-index-certificates` | Detail: `enriched/problems/oeis-a179289.json`
@@ -117,7 +117,7 @@ Updated `2026-12-04T04:47:45Z` (Cycle #70). Each entry includes the Lean 4 theor
   - Repos: `matrix-verification-sharp-constant-and-nonscalar`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/mo-222477.json`
   - Lean: `theorem main :     (∀ (E F : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]       [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ`
 
-## Domain: `erdos_combinatorics_graphs` (251 enriched items)
+## Domain: `erdos_combinatorics_graphs` (252 enriched items)
 
 - **`Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3.json`
@@ -165,7 +165,7 @@ Updated `2026-12-04T04:47:45Z` (Cycle #70). Each entry includes the Lean 4 theor
   - Repos: `spectral-graph-extremal-geometry`, `extension-complexity-nonadditivity-certificates`, `non-tracial-kms-ancilla-collapse-ricci`, `psd-graph-positivity-clifford-chasm` | Detail: `enriched/problems/mo-231685.json`
   - Lean: `theorem main :     (∀ (n : ℕ) (ok : Tour n → Prop),       (∀ s, compatible ok s ↔ independent (forbiddenQuartets ok) s) ∧       (∀ s, maximalCompatible ok s ↔ independent (forbidde`
 
-## Domain: `general` (219 enriched items)
+## Domain: `general` (224 enriched items)
 
 - **`oeis-a368945`** (`pending` / `proof`, 2026-12-04) — A368945: a(n) is the length of the central extent of width 0 for the symmetric representation of sigma, SRS(n), when that has an even numbe
   - Repos: `cartan-symmetric-space-synchronization` | Detail: `enriched/problems/oeis-a368945.json`
@@ -225,7 +225,7 @@ Updated `2026-12-04T04:47:45Z` (Cycle #70). Each entry includes the Lean 4 theor
   - Repos: `erdos128-matching-intersection` | Detail: `enriched/problems/oeis-a363957.json`
   - Lean: `theorem main : (∀ N n, n ∈ termsUpTo N ↔ n ≤ N ∧ ∃ a b c z : ℕ,     0 < a ∧ 0 < b ∧ 0 < c ∧ 3 ≤ z ∧ a^5+b^3 = n ∧ c^z = n) ∧     (∀ N, ∃ n > N, n ∈ termsUpTo n)`
 
-## Domain: `spectral_matrix_operator_pde` (426 enriched items)
+## Domain: `spectral_matrix_operator_pde` (432 enriched items)
 
 - **`Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1.R1.H4`** (`step` / `proof`, 2026-12-04) — Step H4 of Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1
   - Repos: `erdos-1033-triangle-degree-sum`, `monotone-splitting-cayley-geometry`, `paper152-monotone-crossing-extremality-rydberg`, `erdos-128-sparse-halves` | Detail: `enriched/problems/Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1.R1.H4.json`
