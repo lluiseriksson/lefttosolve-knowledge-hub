@@ -1,0 +1,36 @@
+{
+  "id": "mo-487145",
+  "title": "A new series for $\\pi^2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/487145",
+  "module": "OMAStatements.S_mo_487145",
+  "file": "statements/mo-487145.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487145.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In 2023, I discovered the identity\n$$\\sum_{k=0}^\\infty\\frac{(92k^3+54k^2+12k+1)\\binom{2k}k^7}{(6k+1)256^k\\binom{6k}{3k}\\binom{3k}k}=\\frac{12}{\\pi^2},\\tag{1}$$\nwhich was later confirmed by K. C. Au in arXiv:2312.14051.\n\nFor any positive integer $m$, the harmonic numbers of order $m$ are defined by\n$$H_n^{(m)}:=\\sum_{0<k\\le n}\\frac1{k^m}\\ \\ \\ \\ (n=0,1,2,\\ldots).$$\nIn a paper of mine, I conjectured that\n$$\\sum_{k=0}^\\infty\\frac{\\binom{2k}k^7(P(k)(20H_{2k}^{(2)}-7H_k^{(2)})+44k+10)}{(6k+1)256^k\\binom{6k}{3k}\\binom{3k}k}=4,\\tag{2}$$\nwhere $P(k)=92k^3+54k^2+12k+1$.\n\nInspired by $(1)$ and $(2)$, I recently found the conjectural identity\n$$\\sum_{k=0}^\\infty\\frac{\\binom{2k}k^7(P(k)(272H_{2k}^{(4)}-13H_k^{(4)})+64/(2k+1))}{(6k+1)256^k\\binom{6k}{3k}\\binom{3k}k}=\\frac{188}{15}\\pi^2.\\tag{3}$$\nAll the series in $(1)-(3)$ have converging rate $4/27$, so the identities $(1)-(3)$ can be easily checked numerically via Mathematica.\n\nQuestion. Can one prove $(3)$ via Au's WZ-seeds method? Can one find a series identity for $\\pi^4$ involving harmonic numbers of order six which is similar to $(3)$?\n\nBy the way, I also noted …",
+  "lean": "theorem main : HasSum (fun k : ℕ => f k *\n      ((92 * (k : ℝ) ^ 3 + 54 * k ^ 2 + 12 * k + 1) * (272 * H4 (2 * k) - 13 * H4 k) +\n        64 / (2 * k + 1)))\n    (188 / 15 * Real.pi ^ 2)",
+  "solution": {
+    "problem_id": "mo-487145",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134241",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T11:13:22.304781+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:26:58Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-101362",
+  "title": "What odd-length binary codes have Hamming weights restricted to be multiples of eight?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/101362",
+  "module": "OMAStatements.S_mo_101362",
+  "file": "statements/mo-101362.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-101362.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a $k$ by $n$ binary matrix with row vectors $\\lbrace \\vec{x}_j {\\rbrace} _{j=1}^k$. We can interpret $G$ as a generator matrix of a linear $[n,k]$ code $\\cal{C}$ whose codewords consist of all linear combinations of these vectors (with arithmetic defined for GF(2)).\n\nLet $H$ be a $(n-k)$ by $n$ binary matrix with row vectors $\\lbrace \\vec{y}_j {\\rbrace} _{j=1}^{n-k}$ where $\\vec{x}_a \\cdot \\vec{y}_b = 0~\\forall a, b$. We can interpret $H$ as a parity check matrix for code $\\cal{C}$. Alternatively, we can treat $H$ as the generator for the dual $[n,n-k]$ code $\\cal{C}^\\perp$.\n\nIf we require both that $n$ be odd and that all codewords of $\\cal{C}$ (not just the rows of $G$) have a Hamming weight $w_j \\equiv 0$ (mod 8), what minimum distances are possible for $\\cal{C}^\\perp$? What families of codes satisfy these properties?\n\nSo far, I have identified the following examples:\n\ndistance 2:\n$\\cal{C}$ = [8,1,8] repetition code, $\\cal{C}^\\perp$ = [8,7,2]\n\ndistance 3:\n$\\cal{C}$ = [15,4,8] Reed-Muller code, $\\cal{C}^\\perp$ = [15,11,3] Hamming code\n\nMy previous example (based on the Golay code) for distance 4 was incorrect. It was only distance 3, and in fact I have repeatedly …",
+  "lean": "theorem main : ∀ d : ℕ, 0 < d →\n    ∃ (n : ℕ) (code : Submodule (ZMod 2) (Word n)),\n      Odd n ∧ (∀ word ∈ code, 8 ∣ weight word) ∧ IsLeast (dualWeights code) d",
+  "solution": {
+    "problem_id": "mo-101362",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135257",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T12:18:00.507681+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:26:54Z"
+}

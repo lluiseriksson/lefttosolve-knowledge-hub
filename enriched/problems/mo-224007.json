@@ -1,0 +1,36 @@
+{
+  "id": "mo-224007",
+  "title": "Bounds on the number of zeros of a quadratic form",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/224007",
+  "module": "OMAStatements.S_mo_224007",
+  "file": "statements/mo-224007.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-224007.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Q(x_1, \\dots, x_n)$ be a non-degenerate indefinite quadratic form with integer coefficients. Let $N(Q,T)$ be the set of vectors $x=(x_1, \\dots, x_n) \\in {\\mathbb Z}^n$ such that $|x|<T$ and $Q(x)=0$, where $|x|$ denotes the (say) Euclidean norm of $x$. Let $N(Q,T;x_0)$ denote the subset of $N(Q,T)$ consisting of those vectors $x$ with $x \\equiv x_0 \\pmod{m}$ for some $m \\ge 1$ and $x_0 \\in {\\mathbb Z}^n$. Is it true that if there are no local obstructions, then a positive proportion of the elements of $N(Q,T)$ are in $N(Q,T;x_0)$, i.e.,\n$$ \\liminf_{T \\to \\infty} \\frac{|N(Q,T;x_0)|}{|N(Q,T)|}>0. $$ \n\nOf course, I am implicitly assuming that $Q(x)=0$ has non-trivial solutions.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (Q : QuadraticForm ℤ (Fin n → ℤ)),\n      (Matrix.of fun i j : Fin n =>\n        QuadraticMap.polar Q (Pi.single i 1) (Pi.single j 1)).det ≠ 0 →\n      (∃ x : Fin n → ℤ, 0 < Q x) →\n      (∃ y : Fin n → ℤ, Q y < 0) →\n      (∃ x : Fin n → ℤ, x ≠ 0 ∧ Q x = 0) →\n      ∀ (m : ℕ), 1 ≤ m → ∀ (x₀ : Fin n → ℤ),\n        (∀ M : ℕ, 0 < M →\n          ∃ x : Fin n → ℤ, (∀ i, (m : ℤ) ∣ (x i - x₀ i)) ∧ (M : ℤ) ∣ Q x) →\n        0 < Filter.liminf\n          (fun T : ℝ =>\n            ((quadZerosCong n Q T m x₀).ncard : ℝ) / ((quadZeros n Q T).ncard : ℝ))\n          Filter.atTop",
+  "solution": {
+    "problem_id": "mo-224007",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130781",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T12:21:33.678968+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:26:53Z"
+}

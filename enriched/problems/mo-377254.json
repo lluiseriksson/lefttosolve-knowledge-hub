@@ -1,0 +1,37 @@
+{
+  "id": "mo-377254",
+  "title": "When does a semisimple $\\mathbb{C}$-algebra come from a group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/377254",
+  "module": "OMAStatements.S_mo_377254",
+  "file": "statements/mo-377254.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377254.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{A}$ be a semisimple $\\mathbb{C}$-algebra. By the Artin-Wedderburn theorem, it is isomorphic to a direct product of matrix algebras:\n$$ \\mathcal{A} = \\prod_{i=1}^m M_{n_i}(\\mathbb{C})$$\n\nUnder what conditions on $m,\\,n_i$ can we say that $\\mathcal{A} \\simeq \\mathbb{C}[G]$ for some finite group $G$?.\nThis amounts to finding a group $G$ which has exactly $\\#\\{i \\vert \\, n_i = k \\}$ non-isomorphic complex irreducible representations of dimension $k$, for each $k \\in \\mathbb{N}$. Note that we must ask for $n_i \\vert \\sum_{i=1}^m n_i^2$, since the dimensions of irreps divide the order of a group.\n\nOf course, one can also phrase this in terms of \"which finite dimensional $C^*$ algebras arise as group $C^*$ algebras?\", so one can also consider the question for arbitrary unital $C^*$ algebras, asking under what sufficient conditions does it come from a discrete group?\n\nAny idea or reference will be greatly appreciated.",
+  "lean": "theorem main : ∀ {m : ℕ} (n : Fin m → ℕ),\n    (∃ (G : Type) (_ : Group G) (_ : Finite G),\n      Nonempty (MonoidAlgebra ℂ G ≃ₐ[ℂ] Blocks n)) ↔\n    ∃ (e : Entry n) (t : Entry n → Entry n → Entry n),\n      (∀ a, ∃ b, t b a = e) ∧ Ideal.span (equations n e t) ≠ ⊤",
+  "solution": {
+    "problem_id": "mo-377254",
+    "handle": "nijv",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135338",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T12:26:57.901525+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:26:53Z"
+}

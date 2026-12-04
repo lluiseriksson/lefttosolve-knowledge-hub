@@ -1,0 +1,36 @@
+{
+  "id": "mo-136716",
+  "title": "geometric inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/136716",
+  "module": "OMAStatements.S_mo_136716",
+  "file": "statements/mo-136716.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-136716.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A_1, A_2,\\ldots, A_n$ be $n$ points on the unit circle centered at $O$. It is known that $\\overline{OA_1}+\\overline{OA_2}+\\ldots +\\overline{OA_n}=\\overline{0}$. \n\nDefine the following two quantities\n$$S_1=\\frac{1}{n}\\sum_{j=2}^n A_1A_j$$\nand\n$$S^{*}=\\frac{1}{n^2}\\sum_{1\\le i<j\\le n} A_iA_j.$$\n\nHere $A_iA_j$ denotes the Euclidean distance between $A_i$ and $A_j$.\n\n Can one prove that $S_1+S^{*}\\le 2$. (An even better bound may be possible).\n\n[Edit: Fejes Tóth proved that if $n$ points lie on a unit circle then $S^∗\\le\\frac2\\pi$, see\n\n Fejes Tóth, L. On the sum of distances determined by a pointset. Acta Math. Acad. Sci. Hungar., 7, 1956, 397–401.\n\nOn the other hand the condition that the center of gravity is located at $O$ gives easily a bound $S_1\\le\\sqrt2$. (Just use the fact that $\\sum_{j=2}^nA_1A^2_j=2n$ and Cauchy-Schwarz). From these two, one can get an upper bound $S_1+S^∗\\le\\sqrt2+\\frac2\\pi=2.0508\\dots$ But one can notice that this is not tight since if $S_1$ is close to $\\sqrt2$ then $S^∗$ is close to $1/2$. I did some numerical experiments which suggest $2.0508$ can be replaced by $2$.]\n\nThanks,\n\nDan",
+  "lean": "theorem main : ∀ (n : ℕ) (z : Fin (n + 1) → ℂ), (∀ i, ‖z i‖ = 1) → ∑ i, z i = 0 →\n    (∑ j, ‖z 0 - z j‖) / (n + 1) +\n      (∑ i, ∑ j, if i < j then ‖z i - z j‖ else 0) / ((n : ℝ) + 1) ^ 2 ≤ 2",
+  "solution": {
+    "problem_id": "mo-136716",
+    "handle": "unbowedgod",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135366",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T12:26:58.49766+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:26:51Z"
+}

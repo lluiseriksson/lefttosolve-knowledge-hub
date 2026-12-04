@@ -1,0 +1,36 @@
+{
+  "id": "mo-270358",
+  "title": "Probability of Intersection of Randomly Shifted Pulses",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/270358",
+  "module": "OMAStatements.S_mo_270358",
+  "file": "statements/mo-270358.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-270358.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Defining a function $f_{a,T}:\\mathbb R \\to \\{0,1\\}$ to be $T$-periodic ($\\forall x: f_{a,T}(x)=f_{a,T}(x+T)$), with $a\\in[0,T]$ such that $\\forall x\\in [0,T] : f_{a,T}(x)= 1 \\iff x\\in [0,a]$.\n\nGiven parameters $k,a,b, T, S$, what's the probability (over random $r$ which is uniformly distributed over $[0,T]$) that there exists an interval of size $\\geq k$ (size of an interval is its endpoints difference) which is a sub-interval of the interval $[0,T]$ and on which it holds that both $f_{a,T}(x+r)=1$ and $f_{b,S}(x)=1$?",
+  "lean": "theorem main : ∀ k a b T S : ℝ, 0 < T → 0 < S → 0 ≤ a → a ≤ T → 0 ≤ b → b ≤ S →\n    volume.real (favourable k a b T S) / T = overlapProbability k a b T S ∧\n    ((∃ f : ℝ → Prop, literalPulse a T f) ↔ a = T) ∧\n    ((∃ f : ℝ → Prop, literalPulse b S f) ↔ b = S)",
+  "solution": {
+    "problem_id": "mo-270358",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135305",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T12:26:59.612075+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:26:50Z"
+}

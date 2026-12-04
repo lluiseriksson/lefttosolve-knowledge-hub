@@ -1,0 +1,36 @@
+{
+  "id": "mo-123720",
+  "title": "p-adic Lie theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/123720",
+  "module": "OMAStatements.S_mo_123720",
+  "file": "statements/mo-123720.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-123720.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that exponential map in $C^{n\\times n}$ will cover all non-sigular matrix $GL(n,C)$, which is a basic fact in Lie group and lie algebra theory, whether it is true for p-adic cases. \n\nRecent I may need facts in classical matrix analysis to be generalized in p-aidc matrix cases. something are really trivial, however some others may have essential difficulties at least to me. it is quite striking fact that entire p-adic map doesn't omit value in $C_{p}$, and the p-adic exponential map\ncan not defined in whole $C_{p}$\n\nAny references and comments will be appreciated.",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime],\n    ¬ (∀ n : ℕ, 0 < n → ∀ A : (Matrix (Fin n) (Fin n) ℂ_[p])ˣ,\n      ∃ X : Matrix (Fin n) (Fin n) ℂ_[p],\n        HasSum (fun k : ℕ => (k.factorial : ℂ_[p])⁻¹ • X ^ k)\n          (A : Matrix (Fin n) (Fin n) ℂ_[p]))",
+  "solution": {
+    "problem_id": "mo-123720",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131599",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T12:57:14.357806+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:26:49Z"
+}
