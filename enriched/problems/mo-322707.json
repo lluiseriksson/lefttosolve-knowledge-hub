@@ -1,0 +1,36 @@
+{
+  "id": "mo-322707",
+  "title": "Geometric genus after projection",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/322707",
+  "module": "OMAStatements.S_mo_322707",
+  "file": "statements/mo-322707.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322707.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am using the software \"Singular\" for computing the geometric genus of a space curve, but something is going wrong. Let me consider the following\n3-dimensional curve:\n\n$$\\begin{array}{c}x_3 D(x_1,x_2)=N(x_1,x_2), \\\\\nP(x_1,x_2,x_3)=0,\n\\end{array} $$\nwhere $D(x_1,x_2)$, $N(x_1,x_2)$ and $P(x_1,x_2,x_3)$ are certain polynomials. For a choice of them, The package “Singular” gives genus\nequal to 3. Then, I try something different. I use the first equation for eliminating the variable $x_3$. In this way, I get a plane curve.\nI compute the genus and I get 4. But, if I am not wrong, the plane curve and the original space curve are birationally equivalent. Thus, their genus should be equal. What is wrong?\n\nP.S: Example. If I take the curve\n\n$2842 \\text{x1}^3+\\text{x1}^2 (647 \\text{x2}-22778 \\text{x3}-777)-2 \\text{x1} (\\text{x2} (69 \\text{x2}+10163 \\text{x3}+34)+980 \\text{x3})+\\text{x2} (\\text{x2} (2093 \\text{x2}+601)-4 (527 \\text{x2}+490) \\text{x3})=0,$\n\n$37828 \\text{x1}^3+7 \\text{x1}^2 (4488 \\text{x2}-26516 \\text{x3}-749)+\\text{x1} \\left(15239 \\text{x2}^2+3 \\text{x2} (889-53285 \\text{x3})+2520 (\\text{x3}-6) \\text{x3}\\right)+\\text{x2} \\left(21987 \\text{x2}^2+\\text{x2} (6482-11419\n …",
+  "lean": "theorem main :\n    (∀ (k L : Type) [Field k] [Field L] [Algebra k L]\n      (a : Fin 2 → L) (z : L) (D N : MvPolynomial (Fin 2) k),\n      z * aeval a D = aeval a N → aeval a D ≠ 0 →\n      IntermediateField.adjoin k (insert z (Set.range a)) =\n        IntermediateField.adjoin k (Set.range a)) ∧\n    (∀ (k : Type) [Field k] (D N : MvPolynomial (Fin 2) k)\n      (P : Polynomial (MvPolynomial (Fin 2) k)) (a : Fin 2 → k),\n      eval a D ≠ 0 →\n        (eval a (cleared D N P) = 0 ↔\n          ∃ z : k, z * eval a D = eval a N ∧ Polynomial.eval₂ (eval a) z P = 0)) ∧\n    (∃ (D N : MvPolynomial (Fin 2) ℚ) (P : Polynomial (MvPolynomial (Fin 2) ℚ))\n        (a b : Fin 2 → ℚ) (Q : MvPolynomial (Fin 2) ℚ),\n      (∃ z : ℚ, z * eval b D = eval b N ∧ Polynomial.eval₂ (eval b) z P = 0 ∧\n        eval b D ≠ 0) ∧\n      eval a (cleared D N P) = 0 ∧ eval a Q ≠ 0 ∧\n      ∀ (c : Fin 2 → ℚ) (z : ℚ), z * eval c D = eval c N →\n        Polynomial.eval₂ (eval c) z P = 0 → eval c Q = 0)",
+  "solution": {
+    "problem_id": "mo-322707",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-322707.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:15:56.970427+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:17:27Z"
+}

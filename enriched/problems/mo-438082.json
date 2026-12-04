@@ -1,0 +1,37 @@
+{
+  "id": "mo-438082",
+  "title": "Relation between equivariant geometry and representation theory (of geometric objects)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/438082",
+  "module": "OMAStatements.S_mo_438082",
+  "file": "statements/mo-438082.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-438082.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Equivariant geometry studies \"manifolds\" with an extra structure $G\\times M\\rightarrow M$.\n\nRepresentation theory studies \"Lie algebroids\" with an extra structure $\\Gamma(M,A)\\times \\Gamma(M,E)\\rightarrow \\Gamma(M,E)$.\n\nThere may be other similarities, but, I am not able to collect them together now.\n\nQuestion is the following:\n\nIs any relation between equivariant geometry (in appropriate sense) and representation theory (of appropriate geometric objects)?\n\nI do not have any further data to support my guess. I will add more details if and when I find something interesting.",
+  "lean": "theorem main :\n    ∀ {G M : Type} [Group G] [MulAction G M]\n      (E : M → Type) [∀ x, AddCommGroup (E x)] [∀ x, Module ℝ (E x)]\n      [TopologicalSpace G] [TopologicalSpace (Sigma E)]\n      {HG HT : Type} [TopologicalSpace HG] [TopologicalSpace HT]\n      {VG VT : Type} [NormedAddCommGroup VG] [NormedSpace ℝ VG]\n      [NormedAddCommGroup VT] [NormedSpace ℝ VT]\n      (IG : ModelWithCorners ℝ VG HG) (IT : ModelWithCorners ℝ VT HT)\n      [ChartedSpace HG G] [ChartedSpace HT (Sigma E)],\n      ∃ F : {A : EquivariantBundleAction (G := G) E //\n          ContMDiff (IG.prod IT) IT ∞ (fun p : G × Sigma E => A.action.smul p.1 p.2)} ≃\n        {R : ActionGroupoidRep (G := G) E //\n          ContMDiff (IG.prod IT) IT ∞ (fun p : G × Sigma E =>\n            (⟨p.1 • p.2.1, R.map p.1 p.2.1 p.2.2⟩ : Sigma E))},\n        ∀ A g x (v : E x),\n          (⟨g • x, (F A).val.map g x v⟩ : Sigma E) = A.val.action.smul g ⟨x, v⟩",
+  "solution": {
+    "problem_id": "mo-438082",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-438082.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:23:04.368599+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:17:12Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-508870",
+  "title": "Kodaira dimension under small perturbations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/508870",
+  "module": "OMAStatements.S_mo_508870",
+  "file": "statements/mo-508870.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-508870.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was reading Hacon-McKernan-Xu's paper \"Boundedness of moduli of varieties of general type\". In the proof of Lemma 6.1, they used the following fact (Kodaira dimension stable under small perturbations):\n\nLet $(X,\\Delta)$ be a dlt pair, such that $\\lfloor\\Delta\\rfloor = S$ so that $\\Delta = S+B$. Assume that $(X,\\Delta)$ be a good minimal model and $X\\to Z$ be the log canonical model. Assume that $S$ does not dominant $Z$. Prove if $\\epsilon$ is sufficiently small then $D_{\\epsilon} = K_{X}+(1-\\epsilon) S+B$ has the same Kodaira dimension as $D= K_{X}+\\Delta$.\n\nHere is my attempt:\n\nOne direction is clear as $$\\kappa(D_{\\epsilon})\\le \\kappa(D),$$the other direction may require some argument. I take the short exact sequence $$0\\to \\mathcal{O}_{X}(\\lfloor mD_{\\epsilon}\\rfloor) \\to \\mathcal{O}_X(\\lfloor mD\\rfloor )\\to \\mathcal{O}_{\\lfloor m \\epsilon \\rfloor S}(\\lfloor mD\\rfloor)\\to 0,$$and therefore if one can bound the asymptotic growth of the 3rd terms $h^0(S, \\mathcal{O}_{\\lfloor m \\epsilon \\rfloor S}(\\lfloor mD\\rfloor) ) \\le O(m^{\\kappa(D)-1})$, then we can finish the proof.\n\nHowever it's not clear why sufficient small $0<\\epsilon\\ll 1$ can achieve this?",
+  "lean": "theorem main : ∀ (k F P : Type) [Field k] [Field F] [Algebra k F] [DecidableEq P]\n    (v : Principal F P) (D : P → ℝ) (A : Finset P) (r : ℕ),\n    0 < r →\n    (∃ f, sections v D r f) →\n    (∀ p ∈ A, ∃ (n : ℕ) (_ : 0 < n) (f : Fˣ),\n      sections v D (n * r) f ∧ 1 ≤ ((v f).toAdd p : ℝ) + (n * r : ℕ) * D p) →\n    ∃ δ : ℝ, 0 < δ ∧ ∀ ε : ℝ, 0 ≤ ε → ε < δ →\n      (∃ m : ℕ, 0 < m ∧ ∃ f : Fˣ,\n        sections v (fun p => D p - ε * (if p ∈ A then 1 else 0)) m f) ∧\n      iitakaField (k := k) v (fun p => D p - ε * (if p ∈ A then 1 else 0)) =\n        iitakaField (k := k) v D",
+  "solution": {
+    "problem_id": "mo-508870",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-508870.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:25:41.811711+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:17:05Z"
+}

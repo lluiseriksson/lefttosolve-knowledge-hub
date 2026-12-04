@@ -1,0 +1,37 @@
+{
+  "id": "mo-453910",
+  "title": "Compatibility of different exchange structures $\\operatorname{Ex}^*_{\\#},\\operatorname{Ex}^*_*,\\operatorname{Ex}_{\\# *}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/453910",
+  "module": "OMAStatements.S_mo_453910",
+  "file": "statements/mo-453910.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453910.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{Cat}$ denotes the $2$-category of small categories and $\\mathscr{S}=\\mathrm{Sch}/S$ be some category of schemes over a given scheme $S$, consider a $2$-functor $\\mathscr{M}:\\mathscr{S}^{op} \\longrightarrow \\mathcal{Cat}$.\n\nFor each morphism $f: X \\longrightarrow Y$, we denote by $f^*:\\mathscr{M}(Y) \\longrightarrow \\mathscr{M}(X)$ the corresponding fiber functor and suppose that:\n\n• Each $f^*$ admits a right adjoint, denoted by $f_*:\\mathscr{M}(X) \\longrightarrow \\mathscr{M}(Y)$.\n\n• If $f$ is smooth, then $f^*$ admits a left adjoint $f_{\\#}:\\mathscr{M}(X) \\longrightarrow \\mathscr{M}(Y)$.\n\nFor algebraic-geometers, you can think of $\\mathscr{M} = D^b_c(X,\\overline{\\mathbb{Q}}_l)$, $f^*,f_*$ the usual operators, $f_{\\#} = f_!(-d)[-2d]$ ($(-1)$ Tate twist). Then you can see that there are several exchange structures associated to some class of cartesian squares\n$\\require{AMScd}$\n\\begin{CD}\nY @>{q}>> X \\\\\n@V{g}VV @V{f}VV\\\\\nT @>{p}>> U\n\\end{CD}\n\n• The exchange structure $\\operatorname{Ex}^*_*: p^*f_* \\longrightarrow g_*g^*p^*f_* = g_*q^*f^*f_* \\longrightarrow g_*q^*$.\n\n• Similarly, the exchange structure $\\operatorname{Ex}_{\\#}^*: q_{\\#}g^* \\longrightarrow f^*p_{\\#}$ in …",
+  "lean": "theorem main : ∀ (hl : ∀ t, IsIso (exL ap aq e t)) (hr : ∀ x, IsIso (exR af ag e x)) (y : Y),\n (af.homEquiv (P.obj (G.obj y)) (Q.obj y)) (inv (exL ap aq e (G.obj y)) ≫ Q.map (ag.counit.app y)) =\n (ap.homEquiv (G.obj y) (F.obj (Q.obj y))).symm (G.map (aq.unit.app y) ≫ inv (exR af ag e (Q.obj y)))",
+  "solution": {
+    "problem_id": "mo-453910",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-453910.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:23:44.768032+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:17:08Z"
+}

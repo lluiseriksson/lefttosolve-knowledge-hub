@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T02:15:23Z` (Cycle #54).
+Updated `2026-12-04T02:17:30Z` (Cycle #55).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -20,10 +20,10 @@ Updated `2026-12-04T02:15:23Z` (Cycle #54).
   - Open step: `oeis-a374613.R1.H1`
 - **`oeis-a217564`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `oeis-a217564.R1.H1`
-- **`oeis-a338139`** (1 open steps remaining; repos: choi-tensor-power-positivity-and-indecomposability, nearly-optimal-integer-roots-certificates, positive-grassmannian-plucker-chasm, vinogradov-two-source-extractors-certificates)
-  - Open step: `oeis-a338139.R1.H2`
 - **`oeis-a272084`** (1 open steps remaining; repos: openai-tape-int-mult-certificates)
   - Open step: `oeis-a272084.R1.H2`
+- **`oeis-a338139`** (1 open steps remaining; repos: choi-tensor-power-positivity-and-indecomposability, nearly-optimal-integer-roots-certificates, positive-grassmannian-plucker-chasm, vinogradov-two-source-extractors-certificates)
+  - Open step: `oeis-a338139.R1.H2`
 - **`oeis-a377236`** (1 open steps remaining; repos: paper144-pythagorean-hl-pairs)
   - Open step: `oeis-a377236.R1.H2`
 - **`oeis-a343268`** (1 open steps remaining; repos: ac0-not-in-bqac0-qpoly-certificates)
@@ -35,7 +35,7 @@ Updated `2026-12-04T02:15:23Z` (Cycle #54).
 - **`mo-478499`** (2 open steps remaining; repos: choi-tensor-power-positivity-and-indecomposability, paper134-walled-brauer-classification-npt-bound-entanglement, qst-resolvent-monotones-complete-convertibility, border-vp-vnp-residue-certificates, non-tracial-kms-ancilla-collapse-ricci, positive-grassmannian-plucker-chasm)
   - Open step: `mo-478499.R1.H1`
   - Open step: `mo-478499.R1.H2`
-- **`mo-504646`** (2 open steps remaining; repos: spectral-graph-extremal-geometry, coding-discrete-information-geometry, convex-variational-ball-geometry, curve-isoperimetric-csf-geometry, hypercube-edge-c6-q4, magnetic-laplacian-frustration-geometry)
+- **`mo-504646`** (2 open steps remaining; repos: spectral-graph-extremal-geometry, coding-discrete-information-geometry, convex-variational-ball-geometry, curve-isoperimetric-csf-geometry, erdos128-matching-intersection, hypercube-edge-c6-q4)
   - Open step: `mo-504646.R1.H1`
   - Open step: `mo-504646.R1.H2`
 - **`arxiv-2010.01390`** (2 open steps remaining; repos: vinogradov-two-source-extractors-certificates, hypercube-vertex-q4-q5, boolean-fourier-arrow-geometry, hypercube-vertex-turan-q5, coding-discrete-information-geometry, hitting-time-index-certificates)

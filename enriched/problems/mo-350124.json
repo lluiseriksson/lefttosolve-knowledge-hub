@@ -1,0 +1,36 @@
+{
+  "id": "mo-350124",
+  "title": "Definition of Lie derivatives of sections of natural vector bundles - product preservation needed?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/350124",
+  "module": "OMAStatements.S_mo_350124",
+  "file": "statements/mo-350124.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350124.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Section 6.15 of Natural Operations by Kolár, Michor, and Slovak defines the Lie derivative of a section of a natural vector bundle along a vector field. Set-theoretically, the definition is clear. Just after, the authors assert the Lie derivative to be a smooth section. To see this for myself, I have tried to write it as a composite of smooth maps. However, there seems to be an obstacle without assuming the natural vector bundle is product-preserving.\n\nQuestion. Is the Lie derivative of a section itself a smooth section also for non-product preserving natural vector bundles?\n\nBelow I give my description of the Lie derivative as a composite of smooth maps. First, a couple of details.\n\n• If $\\vec v$ is a vector field I will write $X\\times \\mathbb R\\supset \\mathfrak D(\\vec v)\\overset{\\exp \\vec v}{\\longrightarrow} X$ for its flow map. The map $\\mathfrak D(\\vec v)\\to X\\times \\mathbb R$ given by $(x,t)\\mapsto (\\exp \\vec v(x,t),t)$ is a $C^\\infty$ isomorphism $\\mathfrak D(\\vec v)\\cong \\mathfrak D(-\\vec v)$.\n\n• If we have a morphism $f$ of submersions over $Z$ (commutative triangle with top side $f:X\\times (a,b)\\to Y$) whose domain is $X\\times (a,b)$ then its (relative) time-derivative is …",
+  "lean": "theorem main :\n    ∀ {B ι E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]\n      [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]\n      {F : B → Type} [∀ x, AddCommGroup (F x)] [∀ x, Module ℝ (F x)]\n      (U : ι → Set E) (b : ι → E → B) (c : ι → B → E)\n      (e : ∀ (i : ι) x, F x ≃ₗ[ℝ] V)\n      (flow : ℝ → B → B) (pull : ∀ t x, F (flow t x) →ₗ[ℝ] F x)\n      (s : ∀ x, F x) (D : ι → Set (E × ℝ)),\n      (∀ x, ∃ i p, p ∈ U i ∧ b i p = x) →\n      (∀ x, flow 0 x = x) →\n      (∀ i, IsOpen (D i)) → (∀ i p, p ∈ U i → (p,0) ∈ D i) →\n      (∀ i (q : E × ℝ), q ∈ D i → c i (flow q.2 (b i q.1)) ∈ U i ∧\n        b i (c i (flow q.2 (b i q.1))) = flow q.2 (b i q.1)) →\n      (∀ i, ContDiffOn ℝ ∞ (fun q : E × ℝ => c i (flow q.2 (b i q.1))) (D i)) →\n      (∀ i, ContDiffOn ℝ ∞ (fun q : (E × ℝ) × V =>\n        e i (b i q.1.1) (pull q.1.2 (b i q.1.1)\n          ((e i (flow q.1.2 (b i q.1.1))).symm q.2))) (D i ×ˢ Set.univ)) →\n      (∀ i, ContDiffOn ℝ ∞ (fun p => e i (b i p) (s (b i p))) (U i)) →\n      ∃ L : ∀ x, F x,\n        (∀ i p, p ∈ U i → HasDerivAt\n          (fun t => e i (b i p) (pull t (b i p) (s (flow t (b i p)))))\n          (e i (b i p) (L (b i p))) 0) ∧\n        (∀ i, ContDiffOn ℝ ∞ (fun p => e i (b i p) (L (b i p))) (U i))",
+  "solution": {
+    "problem_id": "mo-350124",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-350124.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:16:45.18514+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:17:26Z"
+}

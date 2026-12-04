@@ -1,0 +1,37 @@
+{
+  "id": "mo-300026",
+  "title": "Known Methods for \"Mutexing\" Antiparallel Arcs in Graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/300026",
+  "module": "OMAStatements.S_mo_300026",
+  "file": "statements/mo-300026.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300026.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I recently faced the problem of calculating shortest paths in undirected graphs in the presence of negative edge weights; I could not find any applicable algorithms via online search.\n\nTransforming the undirected graph to a directed one by replacing each edge $e_{ij}$ with a pair of antiparallel arcs $a_{ij}$ and $a_{ji}$ and then applying the Bellman-Ford algorithm is not an option, because egdes with negative weight correspond to a negative cycle consisting of a pair of antiparallel arcs.\n\nImposing the constraint, that the successor of a vertex must not be equal to its immediate predecessor doesn't rule out all negative cycles that contain a pair of antiparallel arcs, and apart from that, leaves open the question of which of the antiparallel arcs should be excluded.\n\nAfter some experimenting I found this candidate transformation of a pair of antiparallel arcs (and thus for undirected edges):\n\nThat transformation also can't rule out antiparallel arcs from appearing in a partial shortest path constructed with the Bellman-Ford algorithm; it appears to me however, that calculating the shortest path via mincost flow reliably rules out antiparallel arcs from appearing in the …",
+  "lean": "theorem main : ∀ (V : Type*) [Fintype V] [DecidableEq V] (A : V → V → Prop) [DecidableRel A],\n    Symmetric A → ∀ w : V → V → ℝ, (∀ x y, w x y = w y x) →\n    (∀ x y es, (∃ h, LabelWalk (Locked A) (x,∅) es (y,h)) ↔\n      LabelWalk (Arc A) x es y ∧ es.Pairwise (fun e f => e.swap ≠ f)) ∧\n    (∀ x y, x ≠ y → A x y → w x y < 0 → Walk A x [y,x] x ∧ cost w x [y,x] < 0 ∧\n      ∀ b : ℝ, ∃ l, Walk A x l y ∧ cost w x l < b) ∧\n    ∀ x t, let paths := search A t (Fintype.card V) x {x}\n           (∀ l, l ∈ paths ↔ Walk A x l t ∧ (x::l).Nodup) ∧\n           ((∃ l, Walk A x l t ∧ (x::l).Nodup) → ∃ best ∈ paths,\n             ∀ l, Walk A x l t → (x::l).Nodup → cost w x best ≤ cost w x l)",
+  "solution": {
+    "problem_id": "mo-300026",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-300026.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:13:06.765806+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:17:28Z"
+}

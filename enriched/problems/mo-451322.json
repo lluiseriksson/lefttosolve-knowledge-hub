@@ -1,0 +1,36 @@
+{
+  "id": "mo-451322",
+  "title": "Extensions of Euler–Maclaurin formula",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/451322",
+  "module": "OMAStatements.S_mo_451322",
+  "file": "statements/mo-451322.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-451322.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are ways to approximate a sum through integration like the Euler–Maclaurin formula, which requires the function $f(x)$ to be continuous, but there are several ways to extend the formula to functions with singularities:\n\n• Buchheit and Keßler - Singular Euler–Maclaurin expansion (See also their post at the Wolfram Blog:\nThe singular Euler–Maclaurin expansion)\n\n• Waterman, Yos, and Abodeely - Numerical Integration of Non-analytic Functions.\n\nFor me, it's not clear if the mentioned rules are acceptable and if not, what happens with the approximation after the application of the formula to the following functions, if one (or more) of the points in the sum are points of discontinuity for a given function (assuming $f$ is continuous):\n\n• $\\Gamma(x)$\n\n• $\\ln\\Gamma(x)$\n\n• $\\ln(f(x))$\n\n• $\\dfrac{1}{f(x)^2}$\n\nThe other question is: is it possible to determine if there is a point of singularity in a sum, for example, $\\sum_{a}^{b}\\ln(f(x))$, without computing the sum componentwise?",
+  "lean": "theorem main : (∀ (s : Finset ℤ) (D : ℤ → Prop) (v : ℤ → ℝ),\n (∃! t, Compatible s D v t) ↔ ∀ i ∈ s, D i) ∧\n (∀ (s : Finset ℤ) (D : ℤ → Prop) (v : ℤ → ℝ),\n (∃ i ∈ s, ¬ D i) → ∀ t, Compatible s D v t) ∧\n (∀ (a b : ℤ) (f : ℝ → ℝ), Continuous f → let s := Icc a b;\n ((∃! t, Compatible s gammaDom (fun i => Real.Gamma i) t) ↔ (b < a ∨ 0 < a)) ∧\n ((∃! t, Compatible s (fun i => gammaDom i ∧ 0 < Real.Gamma i) (fun i => Real.log (Real.Gamma i)) t) ↔ (b < a ∨ 0 < a)) ∧\n ((∃! t, Compatible s (fun i => 0 < f i) (fun i => Real.log (f i)) t) ↔ ∀ i ∈ s, 0 < f i) ∧\n ((∃! t, Compatible s (fun i => f i ≠ 0) (fun i => 1 / (f i)^2) t) ↔ ∀ i ∈ s, f i ≠ 0)) ∧\n (∀ (a b : ℤ) (q : Finset ℝ) (k : ℤ), k ∈ Icc a b → (k : ℝ) ∉ q →\n ∃ g : ℝ → ℝ, Continuous g ∧ (∀ x ∈ q, g x = 1) ∧ (∀ x, 0 ≤ g x) ∧ g k = 0)",
+  "solution": {
+    "problem_id": "mo-451322",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-451322.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:23:15.982933+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:17:10Z"
+}

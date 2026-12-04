@@ -1,0 +1,37 @@
+{
+  "id": "mo-385882",
+  "title": "A $\\partial\\bar\\partial$ type problem in Kähler Geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/385882",
+  "module": "OMAStatements.S_mo_385882",
+  "file": "statements/mo-385882.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385882.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On any compact Kähler manifold $M^n$ one can ask: given a closed $p,q$ form $\\alpha$ on $M$ does $\\exists\\beta\\in\\Omega^{p-1,q-1}(M;\\mathbb{C})$ such that $\\alpha=\\partial\\bar\\partial\\beta.$\n\nI am interested in a similar question, given a form $\\alpha\\in\\Omega^{n-q-1,n-p-1}(M;\\mathbb{C}),$ when can we find a $\\beta\\in\\Omega^{p,q}(M;\\mathbb{C})$ such that $\\alpha=*\\partial\\bar\\partial\\beta.$ What conditions one should impose on $\\alpha$ to ensure a solution. Here $*$ is the complex-linear extension of the Hodge star operator on real forms.\n\nIn case, it's hard to deal with the general problem, my current problem deals with a Kähler 3-fold and I am trying to solve the equation $*\\partial\\bar\\partial:\\Omega^{1,1}\\rightarrow \\Omega^{1,1}; *\\partial\\bar\\partial\\beta=\\alpha,$ for a given $\\alpha$. Any help is appreciated.",
+  "lean": "theorem main : ∀ {V : Type*} [AddCommGroup V] [Module ℂ V]\n    (P : ℕ → ℕ → Submodule ℂ V) (A B C L G : V →ₗ[ℂ] V) (T : V ≃ₗ[ℂ] V)\n    (n p q : ℕ) (_hp : p < n) (_hq : q < n)\n    (_starType : ∀ a ∈ P (n-q-1) (n-p-1), T.symm a ∈ P (p+1) (q+1))\n    (_greenType : ∀ x ∈ P (p+1) (q+1), G x ∈ P (p+1) (q+1))\n    (_lowerType : ∀ x ∈ P (p+1) (q+1), L x ∈ P p q)\n    (_bb : ∀ x, B (B x) = 0)\n    (_closedExact : ∀ x, (A+B) ((A+B) x) = 0)\n    (_splitClosed : ∀ x ∈ P (p+1) (q+1), (A+B) x = 0 → A x = 0 ∧ B x = 0)\n    (_greenA : ∀ x, A (G x) = G (A x)) (_greenB : ∀ x, B (G x) = G (B x))\n    (_kahler : ∀ x, C x = B (L x) - L (B x))\n    (_greenExact : ∀ y, let x := (A+B) y; A (C (G x)) + C (A (G x)) = x)\n    (a : V), a ∈ P (n-q-1) (n-p-1) → ((∃ b ∈ P p q, T (A (B b)) = a) ↔ ∃ y, (A+B) y = T.symm a)",
+  "solution": {
+    "problem_id": "mo-385882",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-385882.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:18:51.763209+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:17:21Z"
+}

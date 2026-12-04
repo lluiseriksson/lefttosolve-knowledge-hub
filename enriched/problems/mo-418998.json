@@ -1,0 +1,37 @@
+{
+  "id": "mo-418998",
+  "title": "Is diffeomorphism of symplectic manifolds which preserves Lagrangian submanifolds and $J$-holomorphic curves necessarily symplectomorphism?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/418998",
+  "module": "OMAStatements.S_mo_418998",
+  "file": "statements/mo-418998.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418998.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a diffeomorphism of two symplectic manifolds $M_1$ and $M_2$ with compatible J structures, which sends Lagrangian submanifolds of $M_1$ to Lagrangian submanifolds of $M_2$. Assume moreover that any $J$-holomorphic disk in $M_1$ is send to a $J$-holomorphic disk in $M_2$ with the same symplectic area. Is this diffeomorphism necessarily symplectomorphism?\n\nWould there be a generalization of this question without a condition of preserving Lagrangian submanifolds or maybe without fixed $J$ structures? Or maybe we should think about Lagrangian immersions instead of submanifolds?",
+  "lean": "theorem main :\n    ∀ {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]\n      [NormedAddCommGroup F] [NormedSpace ℝ F]\n      (U : Set E) (V : Set F) (f : E → F)\n      (J : E → E →L[ℝ] E) (K : F → F →L[ℝ] F)\n      (ω : E → E →L[ℝ] E →L[ℝ] ℝ) (η : F → F →L[ℝ] F →L[ℝ] ℝ),\n    IsOpen U → IsOpen V → Set.MapsTo f U V → ContDiffOn ℝ 1 f U →\n    ContinuousOn ω U → ContinuousOn η V →\n    (∀ x ∈ U, ∀ v, J x (J x v) = -v) →\n    (∀ y ∈ V, ∀ w, K y (K y w) = -w) →\n    (∀ x ∈ U, ∀ v w, ω x v (J x w) = ω x w (J x v)) →\n    (∀ y ∈ V, ∀ v w, η y v (K y w) = η y w (K y v)) →\n    (∀ x ∈ U, ∀ v, ∃ R > 0, ∃ u : Plane → E,\n      u 0 = x ∧ fderiv ℝ u 0 1 = v ∧\n      Set.MapsTo u (Metric.ball 0 R) U ∧ ContDiffOn ℝ 1 u (Metric.ball 0 R) ∧\n      (∀ z ∈ Metric.ball 0 R, ∀ a, fderiv ℝ u z (rot a) = J (u z) (fderiv ℝ u z a))) →\n    (∀ (R : ℝ) (u : Plane → E), 0 < R →\n      Set.MapsTo u (Metric.ball 0 R) U → ContDiffOn ℝ 1 u (Metric.ball 0 R) →\n      (∀ z ∈ Metric.ball 0 R, ∀ a, fderiv ℝ u z (rot a) = J (u z) (fderiv ℝ u z a)) →\n      (∀ z ∈ Metric.ball 0 R, ∀ a,\n        fderiv ℝ (f ∘ u) z (rot a) = K (f (u z)) (fderiv ℝ (f ∘ u) z a)) ∧\n      (∀ r ∈ Set.Ioo 0 R,\n        (∫ z in Metric.ball (0 : Plane) r, ω (u z) (fderiv ℝ u z 1) (fderiv ℝ u z Complex.I)) =\n        (∫ z in Metric.ball (0 : Plane) r, η (f (u z)) (fderiv ℝ (f ∘ u) z 1) (fderiv ℝ (f ∘ u) z Complex.I)))) →\n    ∀ x ∈ U, ∀ v w, η (f x) (fderiv ℝ f x v) (fderiv ℝ f x w) = ω x v w",
+  "solution": {
+    "problem_id": "mo-418998",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-418998.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:20:59.650017+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:17:17Z"
+}

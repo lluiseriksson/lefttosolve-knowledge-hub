@@ -1,0 +1,36 @@
+{
+  "id": "mo-372838",
+  "title": "Can one define a bounded noise process by conditioning standard Gaussian white noise on the assumption of boundedness?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/372838",
+  "module": "OMAStatements.S_mo_372838",
+  "file": "statements/mo-372838.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372838.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background of the question.\n\nOne of the problems that arises with Wiener-driven (and more general Lévy-driven) models of noisy systems is that, due to the extremely rapid decay of tails of infinitely divisible distributions, the theoretical long-term predictions of the model may be affected by the almost-sure occurrence of arbitrarily extreme freak events that have no physical meaning for the problems intended to be addressed by the model. One way to get round this is to work explicitly with the long-but-finite-time predictions of the model; but another way round this is to work with a \"bounded-noise\" model that approximates driving by a Wiener process.\n\nOne common \"bounded-noise\" approximation is dichotomous Markov noise ([1], see also [2]):\n\n• in place of the driving $\\,\\circ \\,dW_t$ from a Wiener process $(W_t)_{t \\in \\mathbb{R}}$, we instead have the driving $\\sqrt{\\lambda}(-1)^{N_{\\lambda t}} dt$ for some (large) $\\lambda>0$, where $N_0$ is odd or even with equal probability and $(N_\\tau-N_0)_{\\tau \\in \\mathbb{R}}$ is a Poisson process of intensity $1$ independent of $N_0$.\n\nHowever, I suspect it might sometimes be of interest to have a \"bounded-noise\" driving process whose …",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)\n    [IsProbabilityMeasure P] (X : ℕ → Ω → ℝ),\n    iIndepFun X P → (∀ n, P.map (X n) = gaussianReal 0 1) →\n    (∀ n, Measurable (X n)) →\n    let B : Set Ω := {ω | ∃ f : ℝ → ℝ, Measurable f ∧\n      (∃ C : ℝ, ∀ᵐ t ∂(volume : Measure ℝ), |f t| ≤ C) ∧\n      ∀ n : ℕ, X n ω = ∫ t in Ioc (n : ℝ) ((n : ℝ) + 1), f t}\n    P {ω | ∃ K : ℕ, ∀ n, |X n ω| ≤ (K : ℝ)} = 0 ∧\n    P B = 0 ∧ ProbabilityTheory.cond P B = 0",
+  "solution": {
+    "problem_id": "mo-372838",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-372838.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:18:19.148644+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:17:22Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-506614",
+  "title": "Relationship between detection in generalized homology and ordinary homology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/506614",
+  "module": "OMAStatements.S_mo_506614",
+  "file": "statements/mo-506614.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506614.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a space (or spectrum) and $A$ a generalized homology theory. Let $x \\in A_n(X)$. We say that $x$ is detected by a map $i: Y \\to X$ if $x \\in \\text{Im}(i_*: A_n(Y) \\to A_n(X))$.\nIs detection of $x$ over $A$ equivalent to detection in some ordinary homology?\n\nFormally: given a class $x \\in A_n(X)$, can we find an ordinary homology class $x' \\in H_k(X; R)$ such that for any space $Y$ and a map $i:Y \\to X$:$$x \\text{ is detected by } i \\iff x' \\text{ is detected by } i?$$\n\nSpecifically I am interested in the case where $X=\\mathbb{CP}^\\infty$ and for toy model let's begin with $A = \\mathbb{S}_{\\leq 1}, n=4k+1$ (where $k \\in \\mathbb{N}$) and $x$ to be a generator of $A_n(X) \\simeq \\mathbb{Z}/2$ (the \"new\" non-trivial homology group). In this case we can take $R = \\mathbb{Z}/2$ and $x' \\in H_{4k}(X,\\mathbb{Z}/2)$ to be a generator. We can use the Postnikov tower of $A$ to get a diagram:\n\nhence, if $x'$ is detected by $y'$, then we can push it to $\\varphi(y')$ which detects $x$.\nBut, I have no idea about the other direction. If there is $y \\in A_{4k+1}(Y)$ that detects $x$, we can't pull it back to the $\\mathbb{Z}/2$ homology. My intuition is that we need to know that $A_n(Y)$ …",
+  "lean": "theorem main : ¬ ∃ (k : ℤ) (R : Type) (_ : AddCommGroup R) (z : H Set.univ k R),\n    ∀ s : Set Cell, x ∈ Set.range (aIncl s) ↔ z ∈ Set.range (incl s)",
+  "solution": {
+    "problem_id": "mo-506614",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-506614.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:25:38.083262+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:17:06Z"
+}

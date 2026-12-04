@@ -1,0 +1,36 @@
+{
+  "id": "mo-465881",
+  "title": "Brownian motion reflected at a trailing barrier",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/465881",
+  "module": "OMAStatements.S_mo_465881",
+  "file": "statements/mo-465881.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-465881.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_t$ be a Brownian motion with positive drift starting at 0. The process with reflection at fixed barrier $b<0$ (sometimes called a \"regulated Brownian motion\") is:\n\n\\begin{equation}\n\\label{fixed-barrier}\nY_t = X_t + \\max\\left\\{ 0, \\,\\, \\max_{0 \\le n \\le t}(b - X_n)\\right\\}. \n\\end{equation}\n\nConsider instead $Z_t$ constructed by starting at $Z_0=X_0$ and then reflecting $X_t$ at a \"trailing barrier\" which starts at the same $b <0$ as above, but then increases whenever $Z_t$ attains a new maximum :\n\n\\begin{equation}\n\\label{trailing-barrier}\nZ_t = X_t + \\max\\left\\{ 0, \\,\\,\\max_{0 \\le n\\ \\le t}\\left(\\max_{0 \\le i \\le n}(b+\\,Z_i - X_n)\\right)\\right\\}.\n\\end{equation}\n\nI want to find the transition density (or say something else useful) for this $Z_t$: a Brownian motion reflected at a trailing barrier, where the barrier is a fixed distance below the running maximum of the reflected process.\n\nHere’s a simulation of $X_t$ (red) and $Z_t$ (blue) with $b=-0.6$. We can see that the reflecting barrier (dashed blue line) often stays fixed for extended periods; it moves only at times when $Z_t$ reaches a new maximum.\n\nDrifting Brownian motion reflected at trailing barrier\n\nThe brown …",
+  "lean": "theorem main : ∀ (X L : ℝ → ℝ) (b s t m lo hi : ℝ), Continuous X → X 0 = 0 → b < 0 → 0 ≤ s → s ≤ t →\n  (∀ u, 0 ≤ u → 0 ≤ L u) →\n  (∀ i n u, 0 ≤ i → i ≤ n → n ≤ u → b + (X i + L i) - X n ≤ L u) →\n  (∀ u, 0 ≤ u → L u = 0 ∨ ∃ i n, 0 ≤ i ∧ i ≤ n ∧ n ≤ u ∧ L u = b + (X i + L i) - X n) →\n  IsGreatest ((fun i => X i + L i) '' Set.Icc 0 s) m →\n  IsLeast (X '' Set.Icc s t) lo → IsGreatest (X '' Set.Icc s t) hi → hi - lo < -b →\n  L t = max (L s) (b + m - lo) ∧\n  IsGreatest ((fun i => X i + L i) '' Set.Icc 0 t) (max m (hi + L s))",
+  "solution": {
+    "problem_id": "mo-465881",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-465881.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:25:23.635326+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:17:07Z"
+}

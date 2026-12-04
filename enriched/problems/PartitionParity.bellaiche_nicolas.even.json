@@ -1,0 +1,120 @@
+{
+  "id": "PartitionParity.bellaiche_nicolas.even",
+  "title": "Parities of partition numbers — even",
+  "source": "Papers",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 43,
+  "fame": 50,
+  "points": 31,
+  "ref": "https://www.jstor.org/stable/2003251",
+  "module": "FormalConjectures.Paper.PartitionParity",
+  "file": "FormalConjectures/Paper/PartitionParity.lean",
+  "line": 114,
+  "proofFile": "proofs/PartitionParity.bellaiche_nicolas.even.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The number of `n ≤ X` with `p(n)` even is `≫ √X log log X`. (Bellaïche–Nicolas)",
+  "lean": "theorem bellaiche_nicolas.even :\n    (fun X : ℝ ↦ √X * X.log.log) =O[atTop]\n      fun X : ℝ ↦ ({n : ℕ | n ≤ X ∧ Even (partitionNumber n)}.ncard : ℝ)",
+  "solution": {
+    "problem_id": "PartitionParity.bellaiche_nicolas.even",
+    "handle": "vubui",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/13853#closed",
+    "points": 2,
+    "contributors": [
+      "ignacio-rocco",
+      "yyymess"
+    ],
+    "created_at": "2026-12-04T00:13:06.677055+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "PartitionParity.bellaiche_nicolas.even.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "let delta : PowerSeries (ZMod 2) := PowerSeries.mk fun n =>\n    if n % 2 = 1 ∧ n.sqrt ^ 2 = n then 1 else 0\n  ∀ (t : ℕ), 2 ≤ t → ∀ (l : List ℕ), l.length = 2 ^ (t - 1) →\n    (∀ p ∈ l, Nat.Prime p ∧ p ≠ 2) →\n    ∀ u : ℕ,\n      l.foldr (fun p"
+    },
+    {
+      "id": "PartitionParity.bellaiche_nicolas.even.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ᶠ x : ℝ in atTop, ∀ (k B : ℕ), Odd k → (k : ℝ) ≤ x →\n    (B : ℝ) ≤ (1 / 2 : ℝ) * Real.log (Real.log x) →\n    (({m : ℕ | (m : ℝ) ≤ x ∧\n        ({p : ℕ | Nat.Prime p ∧ p ≠ 2 ∧ p ∣ 8 * m + k ∧ ¬ p ^ 2 ∣ 8 * m + k}.ncard < B)}.ncard : ℝ)\n     "
+    },
+    {
+      "id": "PartitionParity.bellaiche_nicolas.even.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "(fun X : ℝ => X ^ (5 / 8 : ℝ)) =O[atTop]\n    fun X : ℝ => ({n : ℕ | n ≤ X ∧ Even (Nat.partitionNumber n)}.ncard : ℝ)"
+    },
+    {
+      "id": "PartitionParity.bellaiche_nicolas.even.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "(fun X : ℝ => Real.sqrt X * Real.log (Real.log X)) =O[atTop] fun X : ℝ => X ^ (5 / 8 : ℝ)"
+    },
+    {
+      "id": "PartitionParity.bellaiche_nicolas.even.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ x : ℝ, 3 ≤ x → log (log x) ≤ 16.2 →\n  0.28 * √x * √(log (log x)) ≤ ({n : ℕ | (n : ℝ) ≤ x ∧ Even (Nat.partitionNumber n)}.ncard : ℝ)"
+    },
+    {
+      "id": "PartitionParity.bellaiche_nicolas.even.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ x : ℝ, 3 ≤ x → 16.2 ≤ log (log x) →\n  0.408 * 0.335 * √x * log (log x) *\n    (1 - 39.5 / ((1 - 0.335) *\n      (log (8*x)) ^ (1 - 0.335 + 0.335 * log 0.335))) ≤ ({n : ℕ | (n : ℝ) ≤ x ∧ Even (Nat.partitionNumber n)}.ncard : ℝ)"
+    },
+    {
+      "id": "PartitionParity.bellaiche_nicolas.even.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "let delta : PowerSeries (ZMod 2) := PowerSeries.mk fun n =>\n    if n % 2 = 1 ∧ n.sqrt ^ 2 = n then 1 else 0\n  ∀ᶠ x : ℝ in atTop, ∀ t : ℕ, 0 < t → 16 * (2 : ℝ) ^ t ≤ Real.sqrt x →\n    let k : ℕ := (4 ^ t - 1) / 3\n    (({n : ℕ | (n : ℝ) ≤ 8 *"
+    },
+    {
+      "id": "PartitionParity.bellaiche_nicolas.even.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "let delta : PowerSeries (ZMod 2) := PowerSeries.mk fun n =>\n    if n % 2 = 1 ∧ n.sqrt ^ 2 = n then 1 else 0\n  ∀ᶠ x : ℝ in atTop, ∃ t : ℕ, 0 < t ∧ Real.log (Real.log x) ≤ 2 * (2 : ℝ) ^ t ∧\n    16 * (2 : ℝ) ^ t ≤ Real.sqrt x ∧\n    let k : ℕ :"
+    },
+    {
+      "id": "PartitionParity.bellaiche_nicolas.even.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ x : ℝ, 1 < x →\n  0.069 * Real.sqrt x * Real.log (Real.log x) ≤\n    ({n : ℕ | (n : ℝ) ≤ x ∧ Even (Nat.partitionNumber n)}.ncard : ℝ)\n\n/-- A pointwise bound c sqrt x log log x ≤ F(x) for x > 1 gives sqrt X log log X = O(F). -/"
+    },
+    {
+      "id": "PartitionParity.bellaiche_nicolas.even.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (c : ℝ) (F : ℝ → ℝ), 0 < c →\n  (∀ x : ℝ, 1 < x → c * Real.sqrt x * Real.log (Real.log x) ≤ F x) →\n  (fun X : ℝ ↦ Real.sqrt X * Real.log (Real.log X)) =O[atTop] F"
+    }
+  ],
+  "enriched_utc": "2026-12-04T02:17:29Z"
+}

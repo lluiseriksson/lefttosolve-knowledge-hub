@@ -1,0 +1,36 @@
+{
+  "id": "mo-419545",
+  "title": "First Chern form of line subbundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/419545",
+  "module": "OMAStatements.S_mo_419545",
+  "file": "statements/mo-419545.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419545.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\pi:E\\to X$ be a holomorphic vector bundle over a complex manifold. Denote by $\\tilde{E}=\\pi^*E\\to E$ the pullback of $E$ over itself. There exists a tautological line bundle $L\\subset \\tilde{E}$ whose fiber over $(z,v)$ is the line spanned by $v$ inside $E_z=\\tilde{E}_{(z,v)}$. Endow $\\tilde{E}$ with a Hermitian metric $h$, which induces by restriction a metric on $L$.\n\nDenote by $c_1(\\tilde{E},h)$ and $c_1(L,h)$ the first Chern forms associated to the metric $h$ on $\\tilde{E}$ and $L$ (they are define by $c_1(h)=\\frac{i}{2\\pi}\\operatorname{Tr}(F_h)$).\n\nMy question is the following: Can we relate the two first Chern forms $c_1(\\tilde{E},h)$ and $c_1(L,h)$? For example, is there some inequality between them as (1,1)-forms on $E$ ?",
+  "lean": "theorem main :\n    ∀ (X : Type*) (V : X → Type*) [Nonempty X]\n      [∀ z, AddCommGroup (V z)] [∀ z, Module ℂ (V z)],\n      ¬ ∃ L : (p : Sigma V) → Submodule ℂ (V p.1),\n        (∀ p : Sigma V, L p = Submodule.span ℂ ({p.2} : Set (V p.1))) ∧\n        (∀ p : Sigma V, Module.finrank ℂ (L p) = 1)",
+  "solution": {
+    "problem_id": "mo-419545",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-419545.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:21:04.898788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:17:15Z"
+}

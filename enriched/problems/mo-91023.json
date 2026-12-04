@@ -1,0 +1,36 @@
+{
+  "id": "mo-91023",
+  "title": "Spin-c structures for a closed,oriented 3-manifold equipped with a null homologous knot",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/91023",
+  "module": "OMAStatements.S_mo_91023",
+  "file": "statements/mo-91023.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-91023.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Y$ be a closed, oriented 3-manifold equipped with an oriented null homologous knot $K$. I want to understand the relative $spin^c$ structures for $(Y,K)$. There is canonical zero surgery $Y_0(K)$. For a $spin^c$ structure $s\\in Spin^c(Y_0(K))$ consider restriction of $s$ to $Y-K$. My question is how can we uniquely extend it to $Y$ ?",
+  "lean": "theorem main : ∀ {E A B C : Type*} [AddCommGroup E] [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]\n    {S T U : Type*} [AddTorsor A S] [AddTorsor B T]\n    (i : E →+ ℤ × ℤ) (δ : ℤ × ℤ →+ A) (r : A →+ B) (j : B →+ C),\n    (∃ e, i e = (1,0)) →\n    (∀ e n, δ (i e + (0,n)) = 0) →\n    (∀ a, r a = 0 ↔ ∃ x, δ x = a) →\n    (∀ b, j b = 0 ↔ ∃ a, r a = b) →\n    ∀ (R : S → T) (R₀ : U → T), (∀ a s, R (a +ᵥ s) = r a +ᵥ R s) →\n    (∀ u s, j (R₀ u -ᵥ R s) = 0) →\n    ∀ u, ∃! s, R s = R₀ u",
+  "solution": {
+    "problem_id": "mo-91023",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-91023.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:26:52.561152+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:17:03Z"
+}

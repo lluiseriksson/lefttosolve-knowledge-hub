@@ -1,0 +1,37 @@
+{
+  "id": "mo-425294",
+  "title": "The stochastic parallel transport as a limit of piecewise geodesic parallel transports",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/425294",
+  "module": "OMAStatements.S_mo_425294",
+  "file": "statements/mo-425294.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425294.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,g)$ be a Riemannian manifold, and $E \\to M$ be a vector bundle endowed with a connection $\\nabla$. If $c:[0,1] \\to M$ is a continuous curve, and if $\\Delta = \\{t_1, \\dots, t_m\\} \\subset [0,1]$, then for small enough $\\| \\Delta \\| = \\sup_i (t_{i+1} - t_i)$ the points $c(t_i)$ and $c(t_{i+1})$ may be joined by a unique minimizing geodesic, for all $i$. One thus gets a new piecewise geodesic curve $c_\\Delta$. If $v \\in E_{c(0)}$ then one may consider its parallel transport $v_\\Delta \\in E_{c(1)}$ along $c_\\Delta$. Denote this parallel transport operator by $U_\\Delta (c) : E_{c(0)} \\to E_{c(1)}$.\n\nI have seen stated ([1], [2]) that $U_\\Delta$ has a limit in measure (the Wiener measure, that is), called the stochastic parallel transport. Nevertheless, I have not seen a rigorous statement of this.\n\nIn what space do the objects $U_\\Delta$ live? What is the topology on it, in which we consider the limit $\\lim _{\\|\\Delta\\| \\to 0} U_\\Delta$?\n\nI know what convergence in measure means for functions, but the objects $U_\\Delta$ are not functions, so I would like to see a very precise statement of what that convergence means. Precise bibliographic references would count as an …",
+  "lean": "theorem main : ∀ {M : Type*} [TopologicalSpace M] (E : M → Type*) [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace ℝ (E x)]\n    {D : Type*} (mesh : D → ℝ) [MeasurableSpace (Paths M)]\n    (μ : Measure (Paths M)) [IsProbabilityMeasure μ] (U : D → Section E) (S : Section E),\n    TendstoInMeasure μ (fun d => tag E (U d)) (comap mesh (𝓝 0)) (tag E S) ↔\n    ∀ ε : ℝ, 0 < ε → ∀ η : ℝ, 0 < η → ∃ δ : ℝ, 0 < δ ∧ ∀ d, |mesh d| < δ →\n      μ {c | ε ≤ ‖U d c - S c‖} < ENNReal.ofReal η",
+  "solution": {
+    "problem_id": "mo-425294",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-425294.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:22:00.505715+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:17:14Z"
+}

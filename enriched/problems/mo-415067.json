@@ -1,0 +1,36 @@
+{
+  "id": "mo-415067",
+  "title": "Monogenic function fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/415067",
+  "module": "OMAStatements.S_mo_415067",
+  "file": "statements/mo-415067.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415067.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a number field $K$ is said to be monogenic if its ring of integers is of the form $\\mathbb{Z}[\\alpha]$, or equivalently, if it has a power integral basis. There are many references one can consult about the number fields case, this type of fields has been studied in particular in connection to diophantine equations. My interest is in the global function fields analogue, say finite extensions $F/\\mathbb{F}_q[T]$, where $\\mathbb{F}_q$ is the finite field with $q$ elements. The \"ring of integers\" in this case is the ring of elements regular away from a fixed place $\\infty$. I have been googling around and did not find as many sources (books, papers, ...) on that as I expected. My naive question is: is it not as interesting as the number fields case? If so, what might be the reason?\n\nIn the number fields case, Dedekind gave a criterion for monogeneity (or non-monogeneity) of number fields. I am wondering if there is anything analogous for function fields.\n\nThank you.",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] [Fintype k]\n    (L : Type*) [Field L] [Algebra (RatFunc k) L] [FiniteDimensional (RatFunc k) L]\n    [Algebra k[X] L] [IsScalarTower k[X] (RatFunc k) L]\n    (κ : Type*) [Field κ] [Fintype κ] [Algebra k[X] κ]\n    (n : ℕ), Fintype.card κ < n →\n    ∀ (φ : Fin n → integralClosure k[X] L →ₐ[k[X]] κ), Function.Injective φ →\n    ¬ ∃ a : integralClosure k[X] L, Algebra.adjoin k[X] {a} = ⊤",
+  "solution": {
+    "problem_id": "mo-415067",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-415067.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:20:33.413619+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:17:18Z"
+}

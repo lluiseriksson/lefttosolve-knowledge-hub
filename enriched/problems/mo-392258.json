@@ -1,0 +1,36 @@
+{
+  "id": "mo-392258",
+  "title": "Construction of genus class fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/392258",
+  "module": "OMAStatements.S_mo_392258",
+  "file": "statements/mo-392258.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392258.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a finite extension $K/\\mathbb{Q}$, the genus class field $L$ is defined to be the maximal abelian extension of $\\mathbb{Q}$ that is a subfield of the Hilbert class field $H$ of $K$. I am trying to understand the proof of an alternative construction of $G$ in the case when $K$ is a cyclic extension with prime degree $l$ as follows.\n\nLet $p_1, p_2, ..., p_n$ be the primes in $\\mathbb{Q}$ that ramify in $K$. Let $L_1, L_2, ..., L_n$ be cyclic extensions of degree $l$ over $\\mathbb{Q}$ such that $L_i$ ramifies only at $p_i$. Then $L = L_1 L_2...L_n$.\n\nI was reading the proof in \"Construction of class Fields - Carl Herz\". The basic strategy is to associate $L$ and the $L_i$'s to norm subgroups of $K$ using class field theory and relate them. But I find it hard to comprehend and justify certain crucial claims in the proof one of which I posted on MO earlier (Norm groups of number fields).\n\nCan someone refer me to an alternate proof of this fact or provide some light into Carl's proof if possible?",
+  "lean": "theorem main : ∀ (d : ℤ) (p : ℕ), single d p →\n  ∀ e : ℤ, single e p → quad d = quad e",
+  "solution": {
+    "problem_id": "mo-392258",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-392258.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:19:26.161187+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:17:19Z"
+}
