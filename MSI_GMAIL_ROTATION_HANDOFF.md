@@ -61,6 +61,10 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
    - Lean 4.36.0 (`-DwarningAsError=true`): **33 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind` (constructive verification of Wall's 24-digit solution + elementary finite telescoping elimination $49\,\sigma^*(c)\le 65\,c \implies 3\,\sigma^*(c) < 4c$ for all odd squareful parts).
    - Exact-$\mathbb{Q}$ (`verify_erdos_1052.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean ($\omega\le 4$ classification, $250$ odd squareful cores, $2^a+1$ carry cascade, $n\le 5000$ census, Wall 12-prime DAG).
    - Tests: **69/69** `pytest` checks; **3** 300-DPI inspected figures; **3-page** Tectonic PDF (`0 Overfull \hbox`).
+10. **`https://github.com/lluiseriksson/weak-bsd-elliptic-descent-selmer`** (`WeierstrassCurve.Affine.Rat.weakBSD`)
+   - Lean 4.36.0 (`-DwarningAsError=true`): **25 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind` (universal $c_4^3-c_6^2=1728\Delta$, long-Weierstrass negation, denominator-cleared $2$-isogeny morphism, Cremona `15a1` $\mathbb{Z}/4\times\mathbb{Z}/2$ mod-$p$ injection, CM $a_p=0$ supersingularity).
+   - Exact-$\mathbb{Q}$ (`verify_weak_bsd.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (rank-$0..3$ Euler partial products, Tunnell $1\le n\le 39$, `37a1` quadratic height growth, sqrt-free Sato--Tate $M_2$).
+   - Tests: **67/67** `pytest` checks; **3** 300-DPI inspected figures; **3-page** Tectonic PDF (`0 Overfull \hbox`).
 
 ---
 
