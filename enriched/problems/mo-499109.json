@@ -1,0 +1,37 @@
+{
+  "id": "mo-499109",
+  "title": "Existence of two-sided Pimsner-Popa basis and subfactor planar algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/499109",
+  "module": "OMAStatements.S_mo_499109",
+  "file": "statements/mo-499109.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499109.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given an extremal subfactor $N\\subset M$ with $[M:N]<\\infty$, Vaughan Jones asked whether there exists a two-sided Pimsner-Popa basis- that is, whether there exists a set $\\{\\lambda_i: 1\\leq i\\leq n\\}$ such that both $\\{\\lambda_i: 1\\leq i\\leq n\\}$ and $\\{\\lambda^*_i:1\\leq i\\leq n\\}$ are bases for $M/N$. This question is also implicit in Popa's work.\n\nMy question is: If a subfactor admits a two-sided Pimsner-Popa basis, can we deduce anything special about its planar algebra or standard invariant? What consequences can be expected from the existence of such a basis?",
+  "lean": "theorem main : ∀ {M : Type*} [Ring M] [StarRing M] [Algebra ℂ M] (N : Subalgebra ℂ M)\n    (factor : ∀ a : M, (∀ y, y*a=a*y) → ∃ c : ℂ, a = algebraMap ℂ M c)\n    (τ : M →ₗ[ℂ] ℂ) (tr1 : τ 1 = 1) (tr : ∀ a b, τ (a*b) = τ (b*a))\n    (E : M → M) (hE : ∀ y, E y ∈ N) (n : ℕ) (b : Fin n → M)\n    (basis : ∀ y, ∑ i, b i * E (star (b i)*y) = y)\n    (leftBasis : ∀ y, ∑ i, E (y*b i)*star (b i) = y)\n    (adjBasis : ∀ y, ∑ i, star (b i)*E (b i*y) = y)\n    (adjLeft : ∀ y, ∑ i, E (y*star (b i))*b i = y),\n    ∀ x : M, (∀ a ∈ N, a*x=x*a) →\n      (∑ i, b i*x*star (b i)) = algebraMap ℂ M (τ (∑ i, b i*star (b i)) * τ x) ∧\n      (∑ i, star (b i)*x*b i) = algebraMap ℂ M (τ (∑ i, b i*star (b i)) * τ x)",
+  "solution": {
+    "problem_id": "mo-499109",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-499109.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:22:15.866895+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:37:02Z"
+}

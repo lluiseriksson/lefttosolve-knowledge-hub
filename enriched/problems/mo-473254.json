@@ -1,0 +1,36 @@
+{
+  "id": "mo-473254",
+  "title": "Critical exponent for groups with parabolics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/473254",
+  "module": "OMAStatements.S_mo_473254",
+  "file": "statements/mo-473254.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473254.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm going to ask this question first in classical setting and then sketch its natural geometric setting.\n\nLet $\\Gamma$ be a subgroup of $\\operatorname{PSL}_2(\\mathbb Z)$ (the question is mostly interesting in the case where $\\Gamma$ is a thin subgroup, i.e. non-elementary and of infinite index). Let $o$ be any point in the Poincaré half-plane $\\mathbb H^2$. Define the Poincaré series\n$$ p_o(s) = \\sum_{\\gamma \\in \\Gamma} e^{-s \\cdot d(o, \\gamma o)}. $$\nThis always converges for $s > 1$ and the smallest $s$ for which it converges is called the critical exponent of $\\Gamma$.\n\nOn the other hand let $\\Gamma_\\infty$ be the subgroup\n$$ \\Gamma_\\infty = \\Gamma \\cap \\left\\{ \\begin{pmatrix} 1 & x \\\\ 0 & 1 \\end{pmatrix} :\\: x \\in \\mathbb Z \\right\\} $$\nand let\n$$ q_o(s) = \\sum_{\\gamma \\in \\Gamma/\\Gamma_\\infty} \\operatorname{Im}(\\gamma o)^s $$\nwhich also converges for $s > 1$.\n\nI am fairly certain that the infimal abscissa of convergence for the series $q_o(s)$ is the critical exponent of $\\Gamma$, and that the behaviour at the critical exponent is the same. At least for the equality of abscissae of convergence i think this can be proved directly, by elementary estimates. I am also wondering …",
+  "lean": "theorem main : ∀ (Γ : Subgroup Modular) (o : UpperHalfPlane),\n    abscissa (pTerm Γ o) = abscissa (qTerm Γ o) ∧\n    ∀ δ : ℝ, abscissa (pTerm Γ o) = (δ : EReal) →\n      (Summable (pTerm Γ o δ) ↔ Summable (qTerm Γ o δ))",
+  "solution": {
+    "problem_id": "mo-473254",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-473254.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:20:29.934588+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:36:52Z"
+}

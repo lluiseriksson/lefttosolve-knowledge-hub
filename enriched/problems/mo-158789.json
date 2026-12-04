@@ -1,0 +1,36 @@
+{
+  "id": "mo-158789",
+  "title": "Analogous filter to Kalman filter that maximized mode instead (as opposed to minimizing variance)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/158789",
+  "module": "OMAStatements.S_mo_158789",
+  "file": "statements/mo-158789.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158789.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I may have a potential application where maximizing the mode (as opposed to typically minimizing the variance) would be useful for state estimates. The situation may arise from skewed distributions where the mode is of more interest than the mean. I was wondering if anyone has seen a filter like this before? Thank you.\n\nJosh",
+  "lean": "theorem main :\n    ∀ {S Y : Type} [Fintype S] [Nonempty S] [DecidableEq S] [Fintype Y]\n      (prior : S → ℝ) (transition : S → S → ℝ) (sensor : S → Y → ℝ)\n      (obs : Y),\n    (∀ s, 0 ≤ prior s) → (∑ s, prior s = 1) →\n    (∀ s x, 0 ≤ transition s x) → (∀ s, ∑ x, transition s x = 1) →\n    (∀ x y, 0 ≤ sensor x y) → (∀ x, ∑ y, sensor x y = 1) →\n    let joint := fun s x y => prior s * transition s x * sensor x y\n    let evidence := ∑ s, ∑ x, joint s x obs\n    0 < evidence →\n    let predictive := fun x => ∑ s, prior s * transition s x\n    let weight := fun x => predictive x * sensor x obs\n    let posterior := fun x => weight x / (∑ z, weight z)\n    let risk := fun a => (∑ s, ∑ x, joint s x obs * (if x = a then 0 else 1)) / evidence\n    (∀ x, 0 ≤ posterior x) ∧ (∑ x, posterior x = 1) ∧\n    (∀ x, posterior x = (∑ s, joint s x obs) / evidence) ∧\n    (∃ a, ∀ b, weight b ≤ weight a) ∧\n    (∀ a, ((∀ b, weight b ≤ weight a) ↔ (∀ b, posterior b ≤ posterior a)) ∧\n      ((∀ b, posterior b ≤ posterior a) ↔ (∀ b, risk a ≤ risk b)))",
+  "solution": {
+    "problem_id": "mo-158789",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-158789.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:26:32.390831+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:37:00Z"
+}

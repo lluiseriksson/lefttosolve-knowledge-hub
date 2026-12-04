@@ -1,0 +1,36 @@
+{
+  "id": "mo-500441",
+  "title": "Quasi-isogeny corresponding to the image of the Frobenius in the Dieudonné module of a $p$-divisible group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/500441",
+  "module": "OMAStatements.S_mo_500441",
+  "file": "statements/mo-500441.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500441.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a $p$-divisible group over a perfect field $k$ of characteristic $p>0$. Let $M(X)$ be the covariant Dieudonné module of $X$. Thus, $M(X)$ is a finite free $W(k)$-module equipped with a $\\sigma$-linear operator $F$ and a $\\sigma^{-1}$-linear operator $V$, such that $FV=VF=p\\cdot\\mathrm{id}_{M(X)}$. Here, $\\sigma:x \\mapsto x^p$ is the arithmetic Frobenius of $k$.\n\nLet $N := M(X) \\otimes_{\\mathbb Z} \\mathbb Q$ denote the isocristal of $X$. In other words, $N$ is a $W(k)_{\\mathbb Q}$-vector space containing $M(X)$ as a $W(k)$-lattice. By Dieudonné theory, $W(k)$-lattices of $N$ which are stable by $F$ and $V$ correspond to quasi-isogenies $Y \\to X$, and sublattices of $M(X)$ stable by $F$ and $V$ correspond to actual isogenies $Y \\to X$.\n\nNow, consider $F(M(X)) \\subset M(X)$. Since $k$ is perfect, this is certainly a sublattice of $M(X)$ which is stable under $F$ and $V$.\n\nWhat is the $p$-adic group $Y$ and the isogeny $Y \\to X$ which corresponds to the inclusion $F(M(X)) \\subset M(X)$?\n\nI tried considering the $p$-twist $X^{(p)} := X \\times_{k,\\sigma} k$, whose Dieudonné module is\n$$M(X^{(p)}) = M(X)^{(p)} := M(X) \\otimes_{W(k),\\sigma} W(k).$$\nThe Verschiebung morphism …",
+  "lean": "theorem main : ∀ {R G : Type*} [CommRing R] (σ τ : R →+* R)\n    [RingHomInvPair σ τ] [RingHomInvPair τ σ] [RingHomSurjective σ] (p : ℕ)\n    (Hom : G → G → Type*) (A : G → Type*) [∀ Y, AddCommGroup (A Y)]\n    [∀ Y, Module R (A Y)] (D : ∀ {Y Z}, Hom Y Z → (A Y →ₗ[R] A Z))\n    (X Xp : G) (versch : Hom Xp X) (t : A X ≃ₛₗ[σ] A Xp)\n    (F : A X →ₛₗ[σ] A X) (V : A X →ₛₗ[τ] A X),\n    (∀ x, V (F x) = p • x) → (∀ x, F (V x) = p • x) →\n    Function.Injective (fun x : A X => p • x) →\n    (∀ x, D versch (t x) = F x) →\n    (∀ x ∈ F.range, F x ∈ F.range ∧ V x ∈ F.range) ∧\n    Represents (D versch) F.range",
+  "solution": {
+    "problem_id": "mo-500441",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-500441.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:22:17.967575+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:36:47Z"
+}

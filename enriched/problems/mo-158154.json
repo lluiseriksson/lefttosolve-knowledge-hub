@@ -1,0 +1,36 @@
+{
+  "id": "mo-158154",
+  "title": "Anderson localization for non-i.i.d. potentials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/158154",
+  "module": "OMAStatements.S_mo_158154",
+  "file": "statements/mo-158154.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158154.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a random potential $V$ on edges of $\\mathbb{Z}$ defined in the following way:\n\na) each edge starts with an i.i.d. $0$ or $1$\n\nb) each edge chooses its new potential value according to some predetermined function $f$ of its neighborhood of diameter $l$, $F: \\{0,1\\}^l \\rightarrow \\mathbb{R}$ (same function for each vertex)\n\nIn other words, $V$ arises as a \"factor of i.i.d.\" (obtained from i.i.d. by a rule depending on bounded neighborhoods)\n\nAre there any techniques for proving Anderson localization for this class of potentials? (e.g. of the form - if an i.i.d. potential of some type exhibits localization, then a factor of i.i.d. potential does so as well)",
+  "lean": "theorem main :\n    ∀ (p : ℝ≥0) (hp : p ≤ 1) (_ : 0 < p) (_ : p < 1)\n      (l : ℕ) (_ : 0 < l) (F : (Fin l → Bool) → ℝ),\n      ∀ᵐ ω : ℤ → Bool ∂Measure.infinitePi (fun _ : ℤ => (PMF.bernoulli p hp).toMeasure),\n        Dense (eigenspan (fun n => F (fun j => ω (n + (j.val : ℤ)))) : Set (lp (fun _ : ℤ => ℂ) 2))",
+  "solution": {
+    "problem_id": "mo-158154",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-158154.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:26:28.778021+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:37:01Z"
+}

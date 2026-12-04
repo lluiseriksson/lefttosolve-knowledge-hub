@@ -1,0 +1,37 @@
+{
+  "id": "mo-259096",
+  "title": "Short exact sequences in p-group algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/259096",
+  "module": "OMAStatements.S_mo_259096",
+  "file": "statements/mo-259096.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259096.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a group algebra of a finite p-group over a field of characteristic p.\nTachikawa proved that in this case $Ext^{1}(M,M) \\neq 0$ for any finite dimensional non-projective module $M$.\nCan one give a nice explicit description of W in a possibly \"canonical\" exact sequence $0 \\rightarrow M \\rightarrow W \\rightarrow M \\rightarrow 0$?\nMaybe one can even find a description (how to build W from M with some homological tricks) which could extent the result to more general local algebras.",
+  "lean": "theorem main : ∀ (q : P →ₗ[R] M), Function.Surjective q → ∀ (f : q.ker →ₗ[R] M),\n    (¬ ∃ g : P →ₗ[R] M, g.comp q.ker.subtype = f) →\n    let S := relations q f\n    let i := S.mkQ.comp (LinearMap.inl R M P)\n    ∃ d : ((M × P) ⧸ S) →ₗ[R] M, (∀ m p, d (S.mkQ (m,p)) = q p) ∧ Function.Injective i ∧ LinearMap.range i = d.ker ∧ Function.Surjective d ∧ ¬ ∃ r : ((M × P) ⧸ S) →ₗ[R] M, r.comp i = LinearMap.id",
+  "solution": {
+    "problem_id": "mo-259096",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-259096.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:27:24.136899+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:37:00Z"
+}

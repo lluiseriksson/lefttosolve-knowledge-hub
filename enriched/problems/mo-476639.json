@@ -1,0 +1,37 @@
+{
+  "id": "mo-476639",
+  "title": "Dirichlet problem for an elliptic operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/476639",
+  "module": "OMAStatements.S_mo_476639",
+  "file": "statements/mo-476639.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476639.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "consider de Dirichlet problem $Lu=0$ on the unit ball B of $\\Bbb C^n$ and $u=f$ on the unit sphere $S^{2n-1}$, we suppose that $L$ is an elliptic operator.\nMy question is there is a formula of the solution $u$ and the green function of the operator $L$.\nThank you for your help in advance.",
+  "lean": "theorem main :\n    (∀ ξ : ℝ × ℝ, ξ ≠ 0 → 0 < principalSymbol ξ) ∧\n    (∃ c : ℝ, 0 < c ∧ ∀ ξ : ℝ × ℝ,\n      c * (ξ.1 ^ 2 + ξ.2 ^ 2) ≤ principalSymbol ξ) ∧\n    ∃ (u v : ℝ → ℝ → ℝ),\n      ContDiff ℝ ⊤ (fun p : ℝ × ℝ => u p.1 p.2) ∧\n      ContDiff ℝ ⊤ (fun p : ℝ × ℝ => v p.1 p.2) ∧\n      u 0 0 ≠ v 0 0 ∧\n      (∀ x y, x^2 + y^2 < 1 → L u x y = 0) ∧\n      (∀ x y, x^2 + y^2 < 1 → L v x y = 0) ∧\n      (∀ x y, x^2 + y^2 = 1 → u x y = 0 ∧ v x y = 0)",
+  "solution": {
+    "problem_id": "mo-476639",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-476639.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:20:34.532425+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:36:46Z"
+}

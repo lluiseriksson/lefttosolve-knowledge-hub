@@ -1,0 +1,37 @@
+{
+  "id": "mo-490105",
+  "title": "Sufficient conditions to prove invariance of a state of a $C^*$ algebra under a group $G$ of $*$-automorphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/490105",
+  "module": "OMAStatements.S_mo_490105",
+  "file": "statements/mo-490105.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-490105.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow-up question of a previous question that I asked on Math Stack Exchange: Doubt on invariant states and asymptotic abelianess, where it is observed that having a state $\\omega$ over a $C^*$ algebra asymptotically abelian is not sufficient to prove that $\\omega$ is $G$-invariant. So, the question now is: which other conditions we need to have, together with asymptotic abelianess, to prove that $\\omega$ is $G$-invariant? I tried to search online and in other books, but didn't find anything helpful.\n\nNote: I have already asked this question on Math Stack Exchange but without any luck.",
+  "lean": "theorem main : ∀ (A : Type*) [CStarAlgebra A] (ω : A →ₗ[ℂ] ℂ),\n    IsTracialState ω →\n    (∀ τ : A →ₗ[ℂ] ℂ, IsTracialState τ → τ = ω) →\n    ∀ (α : A ≃⋆ₐ[ℂ] A) (a : A), ω (α a) = ω a",
+  "solution": {
+    "problem_id": "mo-490105",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-490105.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:21:27.688787+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:37:03Z"
+}

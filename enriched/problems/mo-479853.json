@@ -1,0 +1,37 @@
+{
+  "id": "mo-479853",
+  "title": "Irreducible non-reductive subgroup in GL(n) over a characteristic 0 field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/479853",
+  "module": "OMAStatements.S_mo_479853",
+  "file": "statements/mo-479853.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-479853.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be an $n$-dimensional vector space over a characteristic $0$ field $k$ (or better, let $V=\\mathbb{A}^n_k$). I wonder whether the following is true:\n\nAbsolutely irreducible subgroups $H$ of $\\operatorname{GL}(n)=\\operatorname{Aut}(V)$, where the latter two groups are regarded as algebraic groups, are reductive.\n\nBy absolute irreducibility I mean the subgroup $H_K$ acts irreducibly on $V_K$ for any field extension $k\\to K$, i.e., there is no parabolic subgroup of $\\operatorname{GL}(n)$ containing $H$. If it is true, I would like a reference to a proof; if it is not true, I wonder where I can find a counter-example.\n\nMy opinion on this is that I need to see whether the set of irreducible groups can inject into the set of reductive groups (or the set of non-reductive ones can inject into the set of non-irreducible ones). On the one hand, there is a correspondence of parabolic subgroups and cocharacters of $\\operatorname{GL}(n)$. However, on the other hand, I don't know a classification of reductive subgroups or that of non-reductive ones.\n\nAny help will be appreciated.",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] [CharZero k] (V : Type*) [AddCommGroup V]\n    [Module (AlgebraicClosure k) V] [FiniteDimensional (AlgebraicClosure k) V]\n    (H : Subgroup (V ≃ₗ[AlgebraicClosure k] V))\n    (irr : ∀ W : Submodule (AlgebraicClosure k) V,\n      (∀ h : H, ∀ v ∈ W, h.val v ∈ W) → W = ⊥ ∨ W = ⊤)\n    (U : Subgroup H) [U.Normal]\n    (unip : ∃ (m : ℕ) (F : ℕ → Submodule (AlgebraicClosure k) V),\n      F 0 = ⊥ ∧ F m = ⊤ ∧ Monotone F ∧\n      ∀ i < m, ∀ u : U, ∀ v ∈ F (i+1),\n        u.val.val v - v ∈ F i), U = ⊥",
+  "solution": {
+    "problem_id": "mo-479853",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-479853.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:20:37.968066+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:36:54Z"
+}

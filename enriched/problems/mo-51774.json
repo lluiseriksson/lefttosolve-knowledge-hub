@@ -1,0 +1,36 @@
+{
+  "id": "mo-51774",
+  "title": "Are there properties of polynomials reflected in the Asymptotic distribution of their zeros?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/51774",
+  "module": "OMAStatements.S_mo_51774",
+  "file": "statements/mo-51774.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-51774.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are many results of the form :\n\n\"Here is an interesting family of polynomials of a complex variable and here is the asymptotic distribution of zeros.\"\n\nSuch results can be found for The Jones polynomials of families of Links a la Shrock and Chang\n\nThere are results on the zeros of Partition polynomials by Boyer and Goh\n\nAlan Sokal also has many papers investigating of limiting behavior of zeros when looking at Potts Model partition functions.\n\nI am wondering if there are any result that go the other direction? \n\nIn particular I have a family of recursively defined polynomials and I know that the zeros converge on the unit circle and a collection of isolated points.\n\nHas anyone seen results that would tell me something about such polynomials, or any results at all that start with a family of polynomials and their limiting distribution of zeros?\n\nP.S.\n\nI don't really know what a good tag should be. So if anyone knows please add it.",
+  "lean": "theorem main : ∀ (p : ℕ → ℂ[X]) (μ : Measure ℂ) [IsProbabilityMeasure μ],\n    (∀ n, 0 < (p n).natDegree) →\n    (∀ f : ℂ → ℝ, Continuous f → (∃ C : ℝ, ∀ z, |f z| ≤ C) →\n      Tendsto (fun n => zeroAverage (p n) f) atTop (𝓝 (∫ z, f z ∂μ))) →\n    (∃ f : ℂ → ℝ, Continuous f ∧ (∃ C : ℝ, ∀ z, |f z| ≤ C) ∧\n      (∫ z, f z ∂μ) ≠ ∫ z, f (starRingEnd ℂ z) ∂μ) →\n    ∀ᶠ n in atTop, ∃ k, ((p n).coeff k).im ≠ 0",
+  "solution": {
+    "problem_id": "mo-51774",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-51774.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:22:58.649416+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:36:51Z"
+}

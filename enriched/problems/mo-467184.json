@@ -1,0 +1,36 @@
+{
+  "id": "mo-467184",
+  "title": "Concentration result for self-normalized empirical process",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/467184",
+  "module": "OMAStatements.S_mo_467184",
+  "file": "statements/mo-467184.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467184.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Theorem 1.1 of this paper by Bercu, Gassiat and Rio, a concentration result is derived for the 'self-normalized' empirical process. Specifically, suppose that $(X,X_n)_{n \\ge 1}$ is a sequence of i.i.d. random variables, and let $\\mathcal{F}$ be a class of functions that is\n\n• Centered: $\\mathbb{E} f(X) = 0$ for every $f \\in \\mathcal{F}$\n\n• Normalized: $\\mathbb{E} f^2(x)=1$ for every $f \\in \\mathcal{F}$\n\n• Countable\n\nDefine the random variable $W_n(f) = \\frac{P_n(f)}{\\sqrt{P_n(f^2)}}$ where $P_n$ denotes expectation with respect to the empirical measure.\n\nThen, for any $\\delta>0$, $\\alpha > \\sqrt{2}$, there exist $\\theta>0, n_0$ depending on $\\mathcal{F}, \\alpha, \\delta$ such that for all $n \\ge n_0$ and any $x \\in [0, \\theta \\sqrt{n}]$\n\n$$\n\\mathbb{P}(\\sqrt{n} \\sup_{f \\in \\mathcal{F}} W_n(f) \\ge x + \\alpha E) \\le 2 \\exp (-\\frac{x^2}{4\\alpha^2 (1+\\delta)}).\n$$\nHere, $E$ is a quantity that captures the complexity of the underlying class $\\mathcal{F}$.\n\nI have two questions about this theorem:\n\n• The assumption of countability seems a bit odd to me compared to other results in empirical process theory and I was hoping to apply this result to a (uncountably) infinite family …",
+  "lean": "theorem main :\n    ∀ (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure μ]\n      [MeasureTheory.NullSingletonClass μ], μ (Set.Iic 0) = ENNReal.ofReal (1/2) →\n      (∀ s, Measurable (modified s) ∧\n        (∫ t, modified s t ∂μ) = 0 ∧ (∫ t, modified s t ^ 2 ∂μ) = 1 ∧\n        modified s =ᵐ[μ] modified ∅) ∧\n      (∀ n : ℕ, 0 < n → ∀ z : Fin n → ℝ, (⨆ s : Finset ℝ, W n (modified s) z) = 1) ∧\n      (∀ (E α δ θ : ℝ) (n₀ : ℕ), Real.sqrt 2 < α → 0 < δ → 0 < θ →\n        ∃ (n : ℕ) (x : ℝ), n₀ ≤ n ∧ 0 < n ∧ 0 ≤ x ∧ x ≤ θ * Real.sqrt n ∧\n          (MeasureTheory.Measure.pi (fun _ : Fin n => μ))\n            {z | Real.sqrt n * (⨆ s : Finset ℝ, W n (modified s) z) ≥ x + α * E} >\n          ENNReal.ofReal (2 * Real.exp (-x^2 / (4 * α^2 * (1 + δ)))))",
+  "solution": {
+    "problem_id": "mo-467184",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-467184.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:19:42.662929+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:36:56Z"
+}

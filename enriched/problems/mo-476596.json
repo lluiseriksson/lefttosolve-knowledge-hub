@@ -1,0 +1,36 @@
+{
+  "id": "mo-476596",
+  "title": "Realizing arithmetic hierarchy in algebraic number theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/476596",
+  "module": "OMAStatements.S_mo_476596",
+  "file": "statements/mo-476596.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476596.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it possible to realize arithmetic hierarchy in algebraic number theory?\n\nFor example, consider a $\\Pi^0_4$ statement of the form $\\forall x \\exists y \\forall z \\exists w \\phi(x,y,z,w)=0$ where $\\phi$ is some recursive function and $x,y,z,w$ are elements of an algebraic number field. Are there such statements in algebraic number theory?\n\nRelated posts:\n\nlogics restricted in arithmetic hierarchy",
+  "lean": "theorem main :\n ∃ e : ℚ → ℕ, Computable e ∧ Function.Surjective e ∧\n ∀ f : ℕ × (ℕ × (ℕ × ℕ)) → ℕ, Computable f →\n ∃ g : ℚ × (ℚ × (ℚ × ℚ)) → ℕ, Computable g ∧\n (∀ x y z w, g (x,y,z,w) = f (e x,e y,e z,e w)) ∧\n ((∀ x : ℕ, ∃ y : ℕ, ∀ z : ℕ, ∃ w : ℕ, f (x,y,z,w) = 0) ↔\n  (∀ x : ℚ, ∃ y : ℚ, ∀ z : ℚ, ∃ w : ℚ, g (x,y,z,w) = 0))",
+  "solution": {
+    "problem_id": "mo-476596",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-476596.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:20:31.709793+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:36:56Z"
+}

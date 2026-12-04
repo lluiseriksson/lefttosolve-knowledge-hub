@@ -1,0 +1,36 @@
+{
+  "id": "mo-354568",
+  "title": "Chow form of closure of product of affine varieties given the chow forms of their closurs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/354568",
+  "module": "OMAStatements.S_mo_354568",
+  "file": "statements/mo-354568.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354568.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is about the connection between $\\overline{X\\times Y}$ and $\\overline{X}$,$\\overline{Y}$ where $X\\subset \\mathbb{A}^{n},\\;Y\\subset\\mathbb{A}^{m}$ are affine varities over an algebraically closed field $k$, where the closure is in corresponding projective space. More specifically, given the chow forms $f,g$ of $\\overline{X}$,$\\overline{Y}$, what is the chow form of $\\overline{X\\times Y}$? \n\nHere is one possible way to procceed - from $f,g$ one can extract equations for $X$,$Y$, then form equations for $X\\times Y$, take the closure and take chow form. This is computable, and probably even good enough for my purpose. \n\nHowever, I am looking for any geometric insight into this problem, how can one even find $\\overline{X\\times Y}$ using $\\overline{X},\\overline{Y}$ using normal operations in projective space, i.e joins, intersection with divisors, segre embedding etc. \n\nAny references or ideas will be appreciated.",
+  "lean": "theorem main : ∀ {k ι κ : Type} [Field k] [IsAlgClosed k]\n    (X : Set (Points k ι)) (Y : Set (Points k κ)),\n    algClosure (affineCone {z | (fun i => z (.inl i)) ∈ X ∧ (fun j => z (.inr j)) ∈ Y}) =\n      algClosure (segreProjection '' Set.image2 segre (algClosure (affineCone X))\n        (algClosure (affineCone Y)))",
+  "solution": {
+    "problem_id": "mo-354568",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-354568.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:29:14.147669+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:36:57Z"
+}

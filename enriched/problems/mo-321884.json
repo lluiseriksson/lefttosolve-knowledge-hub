@@ -1,0 +1,36 @@
+{
+  "id": "mo-321884",
+  "title": "Inductive limits of unitary groups and quantum mechanics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/321884",
+  "module": "OMAStatements.S_mo_321884",
+  "file": "statements/mo-321884.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321884.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm curious if someone has seen concrete applications of $U(\\infty)$ in quantum mechanics. Is it possible, for example, in some particular cases to write down the propagator as a limit of a sequence of propagators in finite dimensions?",
+  "lean": "theorem main : ∀ (E : ℕ → ℝ), (∀ t k, ‖phase E t k‖ = 1) ∧ (∀ n t k, ‖block E n t k‖ = 1) ∧ ∀ (x : ℕ → ℂ), Summable (fun k => ‖x k‖ ^ 2) → ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ t : ℝ, (∑' k, ‖block E n t k * x k - phase E t k * x k‖ ^ 2) < ε",
+  "solution": {
+    "problem_id": "mo-321884",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-321884.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:27:40.947514+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:36:49Z"
+}

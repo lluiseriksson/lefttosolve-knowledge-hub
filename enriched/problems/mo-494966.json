@@ -1,0 +1,36 @@
+{
+  "id": "mo-494966",
+  "title": "Derived fiber product and exterior powers of excess bundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/494966",
+  "module": "OMAStatements.S_mo_494966",
+  "file": "statements/mo-494966.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-494966.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $X\\to Z$ and $Y\\to Z$ are smooth subvarieties of a smooth variety $Z$, and the classical intersection $(X\\times_ZY)^\\text{cl}$ is also smooth, then $H^{-i}(\\mathcal{O}_{X \\times^L_Z Y})$ is the $i$-th exterior power of the excess bundle. Does something like this remain true if $(X\\times_ZY)^\\text{cl}$ is not smooth?",
+  "lean": "theorem main : Function.Injective S ∧\n (∀ a b c : R, x^2*a+x*y*b+y^2*c=0 ↔ ∃ u, S u=(a,b,c)) ∧\n (∀ a b c : R, S (B a b c)=(x*y*a+y^2*b,-x^2*a+y^2*c,-x^2*b-x*y*c)) ∧\n (∀ a b c : R, B a b c=0 ↔ ∃ t, K t=(a,b,c)) ∧\n (∀ u v a b c, D (u+B a b c) v=D u v) ∧\n (∀ u v w, D (u+v) w=D u w+D v w) ∧\n (∀ (r : R) u v, D (r • u) v=eps r*D u v) ∧\n (∀ u v, D u v= -D v u) ∧ (∀ u, D u u=0) ∧ D (1,0) (0,1)=1",
+  "solution": {
+    "problem_id": "mo-494966",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-494966.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:22:12.206196+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:37:02Z"
+}

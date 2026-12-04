@@ -1,0 +1,36 @@
+{
+  "id": "mo-307184",
+  "title": "Differentiability of a stochastic process depending on a spatial parameter",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/307184",
+  "module": "OMAStatements.S_mo_307184",
+  "file": "statements/mo-307184.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-307184.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let\n\n• $(\\Omega,\\mathcal A,\\operatorname P)$ be a probability space\n\n• $T>0$\n\n• $I:=(0,T]$\n\n• $d\\in\\mathbb N$\n\n• $M:\\Omega\\times\\overline I\\times\\mathbb R^d\\to\\mathbb R$ such that $M(\\;\\cdot\\;,\\;\\cdot\\;,x)$ is $\\mathcal A\\otimes\\mathcal B(\\overline I)$-measurable for all $x\\in\\mathbb R^d$\n\nNow, let $i\\in\\left\\{1,\\ldots,d\\right\\}$ and $$N(\\omega,t,x,\\theta):=\\frac{M(\\omega,t,x+\\theta e_i)-M(\\omega,t,x)}\\theta$$ for $(\\omega,t,x,\\theta)\\in\\Omega\\times\\overline I\\times\\mathbb R^d\\times\\left(\\mathbb R\\setminus\\left\\{0\\right\\}\\right)$.\n\n Let $\\delta\\in(0,1]$. Assuming that for all $p\\ge2$, there is a $C>0$ such that $$\\int\\sup_{t\\in\\overline I}\\left|N(\\omega,t,x,\\theta)-N(\\omega,t,y,\\vartheta)\\right|^p\\operatorname P\\left[{\\rm d}\\omega\\right]\\le C\\left(|x-y|^{\\delta p}+|\\theta-\\vartheta|^{\\delta p}\\right)\\tag1$$ for all $(x,\\theta),(y,\\vartheta)\\in\\mathbb R^d\\times\\left(\\mathbb R\\setminus\\left\\{0\\right\\}\\right)$, how can we conclude that $M(\\omega,t,\\;\\cdot\\;)$ is partially differentiable with respect to the $i$th variable for $\\operatorname P$-almost all $\\omega\\in\\Omega$ for all $t\\in\\overline I$?\n\nThis should be an application of a Kolmogorov-type theorem, but which version of that …",
+  "lean": "theorem main :\n    ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (T : ℝ) (_ : 0 < T) (d : ℕ) (i : Fin d) (δ : ℝ), 0 < δ → δ ≤ 1 →\n    ∀ M : Ω → Set.Icc (0 : ℝ) T → (Fin d → ℝ) → ℝ,\n      (∀ x, Measurable (fun z : Ω × Set.Icc (0 : ℝ) T => M z.1 z.2 x)) →\n      let e : Fin d → ℝ := fun j => if j = i then 1 else 0\n      let N := fun ω t (x : Fin d → ℝ) (θ : ℝ) => (M ω t (x + θ • e) - M ω t x) / θ\n      (∀ p : ℝ, 2 ≤ p → ∃ C : ℝ, 0 < C ∧\n        ∀ (x y : Fin d → ℝ) (θ ϑ : ℝ), θ ≠ 0 → ϑ ≠ 0 →\n          (∫⁻ ω, ⨆ t, ENNReal.ofReal (|N ω t x θ - N ω t y ϑ| ^ p) ∂P) ≤\n            ENNReal.ofReal (C * (‖x - y‖ ^ (δ * p) + |θ - ϑ| ^ (δ * p)))) →\n      ∀ᵐ ω ∂P, ∀ t x, DifferentiableAt ℝ (fun h : ℝ => M ω t (x + h • e)) 0",
+  "solution": {
+    "problem_id": "mo-307184",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-307184.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:27:34.548324+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:36:59Z"
+}

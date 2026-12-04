@@ -1,0 +1,36 @@
+{
+  "id": "mo-468772",
+  "title": "Characterizing the complex structure on a non-compact Riemann surface",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/468772",
+  "module": "OMAStatements.S_mo_468772",
+  "file": "statements/mo-468772.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468772.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A consequence of Torelli's theorem is that a closed Riemann surface $X$ is determined by its period matrix. More precisely, fix $(\\alpha_i)$ a basis of $H_1(X, \\mathbb{Z})$ and for $J$ some complex structure on $X$ consider the space of $J$-holomorphic 1-forms $H_J^0(X, \\mathbb{C})$ of basis $(\\zeta_j)$. Then $J$ is determined by the $\\int_{\\alpha_i} \\zeta_j$.\n\nDoes there exist a generalization of this to non-compact Riemann surfaces ? As there would not be a Jacobian, I expect that the theorem does not generalizes directly. However, does there exist some way to characterize the complex structure on $X$ using only these kinds of holomorphic and topological information on $X$ ?",
+  "lean": "theorem main : Nonempty (ℂ ≃ₜ disk) ∧ ContractibleSpace ℂ ∧ ContractibleSpace disk ∧\n    ¬ ∃ e : ℂ ≃ disk, Differentiable ℂ (fun z => (e z : ℂ)) ∧\n      ∃ g : ℂ → ℂ, DifferentiableOn ℂ g disk ∧ ∀ z : disk, g z = e.symm z",
+  "solution": {
+    "problem_id": "mo-468772",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-468772.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:20:24.920652+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:36:53Z"
+}

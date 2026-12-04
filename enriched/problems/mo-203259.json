@@ -1,0 +1,37 @@
+{
+  "id": "mo-203259",
+  "title": "Mappings between adaptive networks and Markov processes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/203259",
+  "module": "OMAStatements.S_mo_203259",
+  "file": "statements/mo-203259.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-203259.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Are there any known mappings between adaptive networks models (i.e. graph model representations of networks where the internal vertex dynamics and connectivity topology can change subject to specific sets of constraints) and Markov chain/model representations of the state evolution of the structure of a network? In other words, given what is currently known about how to construct adaptive networks and model their evolving dynamics, are there any known 'isomorphic' or equivalent mappings or representations of such networks as Markov processes?\n\nNote that I am attempting to keep the question as focused as possible here. But there are very specific reasons I am asking this relevant to some of our current theoretical work that I would be happy to elaborate on should additional details or clarifications be needed- if there is any interest in the question in the first place.",
+  "lean": "theorem main : ∀ (N A : Type*) [Fintype N] [Fintype A]\n    (K : (SimpleGraph N × (N → A)) → (SimpleGraph N × (N → A)) → ℝ),\n    (∀ s, ProbRow (K s)) ↔\n    ∃ (T : (SimpleGraph N × (N → A)) → SimpleGraph N → ℝ)\n      (L : (SimpleGraph N × (N → A)) → SimpleGraph N → (N → A) → ℝ),\n      (∀ s, ProbRow (T s)) ∧ (∀ s g, ProbRow (L s g)) ∧\n      ∀ s g a, K s (g,a) = T s g * L s g a",
+  "solution": {
+    "problem_id": "mo-203259",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-203259.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:26:34.830476+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:36:55Z"
+}

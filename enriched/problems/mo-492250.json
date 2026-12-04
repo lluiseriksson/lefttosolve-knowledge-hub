@@ -1,0 +1,36 @@
+{
+  "id": "mo-492250",
+  "title": "Relation between local-to-global principle in stratification and topology of the Balmer spectrum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/492250",
+  "module": "OMAStatements.S_mo_492250",
+  "file": "statements/mo-492250.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492250.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The context of my question is the theory of stratification of a tensor triangulated category via Balmer-Favi support recently developed by Barthel, Heard and Sanders in their paper \"Stratification in tensor triangular geometry with applications to spectral Mackey functors\" and the follow-up \"Cosupport in tensor triangular geometry\" (written together with Castellana).\n\nTo give a short recap, fixed a rigid-compactly generated tensor triangulated category $(\\mathcal{T}, \\otimes, 1)$ we want to provide a classification of all its localizing tensor ideals. The principal tool to provide such a classification is the Balmer-Favi support. We have to suppose that the Balmer spectrum $\\text{Spc}(\\mathcal{T}^c)$ is weakly neotherian, i.e. for each Balmer prime $\\mathfrak{p} \\in \\text{Spc}(\\mathcal{T}^c)$ there exist two Thomason subsets $Y_1, Y_2 \\subseteq \\text{Spc}(\\mathcal{T}^c)$ such that $\\{\\mathfrak{p}\\}=Y_1\\cap Y_2$. Given a Thomason subset $Y\\subseteq \\text{Spc}(\\mathcal{T}^c)$, we can construct the exact triangle\n\\begin{equation}\ne_Y\\rightarrow 1\\rightarrow f_Y\\rightarrow \\Sigma e_Y\n\\end{equation}\nwhere $e_Y, f_Y$ are respectively the left and right Rickard idempotents. Therefore, we …",
+  "lean": "theorem main : ∀ (X A : Type*) [TopologicalSpace X] (R : Rickard X A),\n    WeaklyNoetherian X → WeaklyScatteredDual X →\n    ∀ a : A, generated R {a} = generated R (pointPieces R a)",
+  "solution": {
+    "problem_id": "mo-492250",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-492250.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:21:29.088307+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:37:03Z"
+}

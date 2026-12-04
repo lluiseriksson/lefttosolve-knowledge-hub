@@ -1,0 +1,36 @@
+{
+  "id": "mo-209478",
+  "title": "MLE and CRLB with mismatched likelihoods",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/209478",
+  "module": "OMAStatements.S_mo_209478",
+  "file": "statements/mo-209478.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209478.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that I can do a Karhunen-Loeve expansion of a log-likelihood function $p(\\bf{x};\\theta)$ into N terms and that these accounts for a fraction $1-\\delta$ of the total energy. Now consider estimation of $\\theta$ based on the expansion.\n\nTwo questions: \n1. Can I obtain a bound on the error of MLE based on the expansion to the true MLE?\n2. Can I derive a new CRLB for the mismatched model?",
+  "lean": "theorem main :\n (∀ d : ℝ, 0 < d → ∃ e : ℝ, 0 < e ∧ e < 1/2 ∧\n (∀ θ, (∑ x : Bool, p e x θ) = 1 ∧ ∀ x, 0 < p e x θ) ∧\n (∑ x : Bool, s x) = 0 ∧ (∑ x : Bool, (s x)^2)/2 = 1 ∧\n (b e)^2 < (a e)^2 ∧ 1-d < (a e)^2 / ((a e)^2 + (b e)^2) ∧\n ∀ R : ℝ, ∃ M : ℝ, 0 < M ∧\n (∀ x j, L e x (grid M j) = cut e x (grid M j) + b e * s x * s j) ∧\n (∑ x : Bool, ∑ j : Bool, (L e x (grid M j))^2)/4 = (a e)^2 + (b e)^2 ∧\n (∀ x, Maximizes M (L e) x (mle M x) ∧ (∀ z, Maximizes M (L e) x z → z = mle M x) ∧ Maximizes M (cut e) x (approxMLE x)) ∧\n R < |approxMLE true - mle M true|) ∧\n (∀ {X : Type} [Fintype X] (P : ℝ → X → ℝ) (ell : X → ℝ → ℝ) (g : ℝ → ℝ) (T : X → ℝ) (t : ℝ),\n (∀ u, ∑ x, P u x = 1) → (∀ x, 0 < P t x) → (∀ x, DifferentiableAt ℝ (fun u => P u x) t) → DifferentiableAt ℝ g t →\n (∀ x, DifferentiableAt ℝ (deriv (ell x)) (g t)) →\n (∀ᶠ u in nhds t, (∑ x, P u x * deriv (ell x) (g u)) = 0) →\n (∀ᶠ u in nhds t, (∑ x, P u x * T x) = g u) →\n let I := ∑ x, (deriv (fun u => P u x) t)^2 / P t x\n let A := -(∑ x, P t x * deriv (deriv (ell x)) (g t))\n let C := ∑ x, deriv (fun u => P u x) t * deriv (ell x) (g t)\n 0 < I → A ≠ 0 → deriv g t = C/A ∧ C^2 / (A^2*I) ≤ ∑ x, P t x * (T x - g t)^2)",
+  "solution": {
+    "problem_id": "mo-209478",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-209478.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:26:36.731454+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:37:05Z"
+}

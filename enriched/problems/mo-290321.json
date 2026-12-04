@@ -1,0 +1,37 @@
+{
+  "id": "mo-290321",
+  "title": "Absolute continuity of DOS measure for Schrödinger operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/290321",
+  "module": "OMAStatements.S_mo_290321",
+  "file": "statements/mo-290321.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290321.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Kotani theory gives roughly that for ergodic operators there is a certain equivalence between absolutely continuous spectrum and an absolutely continuous density of states measure. \n\nI would like to ask whether this is also true in the \"opposite case\", i.e. given a periodic Schrödinger operator $-\\Delta+V$ on $\\mathbb{R}^n$ (by this I mean that the potential is periodic):\n\nIs it true that if this operator has purely absolutely continuous spectrum (which is always true in dimension $1$), then the DOS measure is absolutely continuous?- It somehow sounds very reasonable but I fail to see from what it should follow exactly?",
+  "lean": "theorem main : ∀ (n : ℕ) (Q : Set (Space n)), MeasurableSet Q → volume Q ≠ 0 → volume Q ≠ ∞ →\n  ∀ (P : Set ℝ → H n →L[ℂ] H n) (μ : H n → Measure ℝ),\n  (∀ u B, MeasurableSet B → μ u B = ENNReal.ofReal (‖P B u‖ ^ 2)) →\n  (∀ u, μ u ≪ volume) →\n  ∀ (e : HilbertBasis ℕ ℂ (H n)) (loc : H n →L[ℂ] H n),\n  (∀ u, ∀ᵐ x ∂volume, (loc u) x = Q.indicator (fun y => u y) x) →\n  ∀ dos : Measure ℝ, (∀ B, MeasurableSet B → dos B =\n    (∑' j : ℕ, ENNReal.ofReal (‖P B (loc (e j))‖ ^ 2)) / volume Q) → dos ≪ volume",
+  "solution": {
+    "problem_id": "mo-290321",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-290321.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:27:32.785129+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:36:59Z"
+}

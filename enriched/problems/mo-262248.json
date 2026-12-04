@@ -1,0 +1,36 @@
+{
+  "id": "mo-262248",
+  "title": "Special unitary group of an affine algebra is integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/262248",
+  "module": "OMAStatements.S_mo_262248",
+  "file": "statements/mo-262248.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262248.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be an affine $\\mathbb C-$algebra with a linear involution $x\\rightarrow \\bar x=\\iota(x)$, let $S=R/\\iota$ and $\\psi:R^n\\times R^n\\rightarrow R$ be an $R/S-$hermitian form. Finaly let $$SU_n(R)=\\{\\phi\\in SL_r(R)| \\psi(\\phi\\times\\phi)=\\psi\\}$$\n\nThen $SU_n(R)$ has the structure of an ind-scheme over $\\mathbb C$. \n\n How can one prove that $SU_n(R)$ is integral ?",
+  "lean": "theorem main : ¬ IsDomain coordinateRing",
+  "solution": {
+    "problem_id": "mo-262248",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-262248.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:27:27.192095+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:36:51Z"
+}

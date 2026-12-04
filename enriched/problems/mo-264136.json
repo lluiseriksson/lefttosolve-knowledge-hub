@@ -1,0 +1,36 @@
+{
+  "id": "mo-264136",
+  "title": "Finding a subspace with desired angles between vectors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/264136",
+  "module": "OMAStatements.S_mo_264136",
+  "file": "statements/mo-264136.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264136.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a set of vectors S in some high dimensional space V. I want to find a subspace B such that the cosine similarities of their projections in B are \"close\" to some fixed values. i.e.\n\n$$\n\\forall v_i v_j \\in S, \\frac{(Bv_i)\\cdot(Bv_j)}{||Bv_i||||Bv_j||} \\sim d_{ij}\n$$\n\nwhere the $d_{ij}$'s are fixed. Obviously I've left the definition of \"close\" vague. I'd be interested in any solution with a precise objective (e.g. minimize sum of square residuals) that is easy to implement.",
+  "lean": "theorem main : ∀ (n k m : ℕ) (v : Fin m → Fin n → ℝ) (d : Fin m → Fin m → ℝ) (enum : ℕ → Matrix (Fin n) (Fin k) ℚ), Function.Surjective enum → ∀ (A : Mat n k), valid v A → ∀ (ε : ℝ), 0 < ε → ∃ N, ∀ b ≥ N, ∃ t ≤ b, valid v (castMat (enum t)) ∧ loss v d (castMat (enum t)) < loss v d A + ε",
+  "solution": {
+    "problem_id": "mo-264136",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-264136.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:27:28.784528+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:37:05Z"
+}

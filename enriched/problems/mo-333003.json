@@ -1,0 +1,36 @@
+{
+  "id": "mo-333003",
+  "title": "Isolating Real Roots of Polynomial–Exponential Function over Algebraic Numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/333003",
+  "module": "OMAStatements.S_mo_333003",
+  "file": "statements/mo-333003.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333003.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{A}$ be the set of algebraic numbers and $\\mathbb{A}[t]$ the set of polynomials in $t$ with coefficients in $\\mathbb{A}$. Given a finite sum of $F(t)=\\sum_{k}f_k(t) e^{\\eta_k t}$ for pairwise distinct $\\eta_k\\in \\mathbb{A}$ and $f_k(t)\\in \\mathbb{A}[t]$, how to isolate the real roots of $F(t)=0$.",
+  "lean": "theorem main : ∀ (n : ℕ) (η : Fin n → ℂ) (f : Fin n → Polynomial ℂ),\n    Function.Injective η → (∀ k, IsAlgebraic ℚ (η k)) →\n    (∀ k j, IsAlgebraic ℚ ((f k).coeff j)) →\n    let F : ℝ → ℂ := fun t => ∑ k, (f k).eval (t : ℂ) * Complex.exp (η k * (t : ℂ))\n    (∃ t, F t ≠ 0) →\n    ∃ intervals : Finset (ℚ × ℚ),\n      (∀ x, F x = 0 → ∃ p ∈ intervals, (p.1 : ℝ) < x ∧ x < (p.2 : ℝ)) ∧\n      (∀ p ∈ intervals, ∃! x : ℝ, F x = 0 ∧ (p.1 : ℝ) < x ∧ x < (p.2 : ℝ))",
+  "solution": {
+    "problem_id": "mo-333003",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-333003.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:27:45.327569+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:36:48Z"
+}

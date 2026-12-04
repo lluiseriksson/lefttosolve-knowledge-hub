@@ -1,0 +1,36 @@
+{
+  "id": "mo-235757",
+  "title": "How to value $\\Omega$ in T-system for twisted quantum affine algebras?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/235757",
+  "module": "OMAStatements.S_mo_235757",
+  "file": "statements/mo-235757.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235757.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us proceed to the unrestricted T-systems. Choose $h\\in {\\mathbb{C}\\backslash 2\\pi \\sqrt{-1} \\mathbb{Q}}$ arbitrarily.\nThe unrestricted T-system for $U_{q}(X_{N}^{(\\mathfrak{k})})$ is the following relations.\nFor $X_{N}^{(\\mathfrak{k})}=A_{2r}^{(2)}$,\n\\begin{align}\nT_{m}^{(a)}(u-1)T_{m}^{(a)}(u+1)&=T_{m-1}^{(a)}(u)T_{m+1}^{(a)}(u)+T_{m}^{(a-1)}(u)T_{m}^{(a+1)}(u), (1\\leq a\\leq r-1)\\\\\nT_{m}^{(r)}(u-1)T_{m}^{(r)}(u+1)&=T_{m-1}^{(r)}(u)T_{m+1}^{(r)}(u)+T_{m}^{(r-1)}(u)T_{m}^{(r)}(u+\\Omega),\n\\end{align}\nwhere $\\Omega=2\\pi \\sqrt{-1}/{\\mathfrak{k}h}$.\n\nMy question is how to value $\\Omega$ in T-system for twisted quantum affine algebras?\n\nFor example in type $A_{r}$, the untwisted case.\n\\begin{align} \nT_{m}^{(a)}(u-1)T_{m}^{(a)}(u+1)&=T_{m-1}^{(a)}(u)T_{m+1}^{(a)}(u)+T_{m}^{(a-1)}(u)T_{m}^{(a+1)}(u).\n \\end{align}\n$A_{3}$, if $a=m=2$, then \n\\begin{align}\n2_{-4}2_{-2}\\ast2_{-2}2_{0}=2_{-2}*2_{-4}2_{-2}2_{0}+1_{-3}1_{-1}*3_{-3}3_{-1}\n\\end{align}\nthen we have\n\\begin{align}\nT_{2}^{(2)}(-3)T_{2}^{(2)}(-1)&=T_{1}^{(2)}(-2)T_{3}^{(2)}(-2)+T_{2}^{(1)}(-2)T_{2}^{(3)}(-2),\n \\end{align}\nwhich satisfies the above equation.\nI want to get the similar equation like $A_{3}$",
+  "lean": "theorem main : ∀ h : ℂ, (∀ t : ℚ, h ≠ 2 * Real.pi * Complex.I * (t : ℂ)) →\n  let Ω := 2 * (Real.pi : ℂ) * Complex.I / (2 * h)\n  let q := Complex.exp h\n  Ω = Real.pi * Complex.I / h ∧\n  (∀ u : ℂ, Complex.exp (h * (u + Ω)) = -Complex.exp (h * u)) ∧\n  (∀ (Y : ℕ → ℂ → ℂ) (a m : ℕ) (u : ℂ),\n    (∏ j ∈ Finset.range m, Y a (Complex.exp (h * (u + Ω + 2 * (j : ℂ))))) =\n    ∏ j ∈ Finset.range m, Y a (-Complex.exp (h * (u + 2 * (j : ℂ))))) ∧\n  (∀ (r : ℕ), 0 < r → ∀ S : ℕ → ℕ → ℂ → ℂ,\n    (∀ (m : ℕ) (u : ℂ), 0 < m →\n      S r m (Complex.exp (h * (u-1))) * S r m (Complex.exp (h * (u+1))) =\n      S r (m-1) (Complex.exp (h*u)) * S r (m+1) (Complex.exp (h*u)) +\n      S (r-1) m (Complex.exp (h*u)) * S r m (Complex.exp (h*(u+Ω)))) →\n    (∀ (m : ℕ) (u : ℂ), 0 < m →\n      let z := Complex.exp (h*u)\n      S r m (z / q) * S r m (z * q) =\n      S r (m-1) z * S r (m+1) z + S (r-1) m z * S r m (-z)) ∧\n    (S r 2 (q ^ (-3 : ℤ)) * S r 2 (q ^ (-1 : ℤ)) =\n    S r 1 (q ^ (-2 : ℤ)) * S r 3 (q ^ (-2 : ℤ)) +\n    S (r-1) 2 (q ^ (-2 : ℤ)) * S r 2 (-(q ^ (-2 : ℤ)))))",
+  "solution": {
+    "problem_id": "mo-235757",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-235757.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:27:00.814857+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:36:55Z"
+}

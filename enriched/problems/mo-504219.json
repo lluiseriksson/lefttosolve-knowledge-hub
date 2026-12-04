@@ -1,0 +1,36 @@
+{
+  "id": "mo-504219",
+  "title": "Property of base change map for sheaves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/504219",
+  "module": "OMAStatements.S_mo_504219",
+  "file": "statements/mo-504219.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504219.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider following cartesian diagram of schemes\n\n$$\n\\require{AMScd}\n\\begin{CD}\nX'=X \\times_S S' @>{g'} >> X \\\\\n@VVf'V @VVfV \\\\\nS' @>{g}>> S\n\\end{CD}\n$$\n\nFor sheaf $F$ on $X$ there is a well known base change map $g^*f_*F \\to f'_* g'^*F$ which always exists from abstract reasons (and sometimes gives even an equivalence, eg for flat $g$).\n\nIf we specialize to $F=\\mathcal{O}_X$, the structure sheaf of $X$, then if we consider structure map $\\mathcal{O}_S \\to f_*\\mathcal{O}_X$ coming from $f$, pullback it along $g$ obtaining $\\mathcal{O}_{S'}=g^*\\mathcal{O}_S \\to g^*f_*\\mathcal{O}_X$, composing it with base change map obtaining\n\n$$\\mathcal{O}_{S'} \\to g^*f_*\\mathcal{O}_X \\to f'_*g'^*\\mathcal{O}_{X}=f'_*\\mathcal{O}_{X'} \\tag{1}$$\n\nQuestion: How to see that it coincides with canonical structure map $\\mathcal{O}_{S'} \\to f'_*\\mathcal{O}_{X'}$ corresponding to $f': X' \\to S'$?\n\nFirstly I thought that it's an easy matter of tracking down the construction, resp unraveling definitions of the base change map, see eg here, but I not found a clean formal reason how to draw from these that indeed the composition (1) should actually coincide with usual structure map $\\mathcal{O}_{S'} \\to …",
+  "lean": "theorem main : ∀ {S X T Y : Type u} [Category.{v} S] [Category.{v} X]\n    [Category.{v} T] [Category.{v} Y]\n    {fL : S ⥤ X} {fR : X ⥤ S} {gL : S ⥤ T} {gR : T ⥤ S}\n    {pL : T ⥤ Y} {pR : Y ⥤ T} {qL : X ⥤ Y} {qR : Y ⥤ X}\n    (f : fL ⊣ fR) (g : gL ⊣ gR) (p : pL ⊣ pR) (q : qL ⊣ qR)\n    (c : pR ⋙ gR ≅ qR ⋙ fR)\n    (OS : S) (OX : X) (OT : T) (OY : Y)\n    (sf : OS ⟶ fR.obj OX) (sg : OS ⟶ gR.obj OT)\n    (sp : OT ⟶ pR.obj OY) (sq : OX ⟶ qR.obj OY),\n    sg ≫ gR.map sp ≫ c.hom.app OY = sf ≫ fR.map sq →\n    (g.homEquiv OS OT).symm sg ≫ sp =\n      gL.map sf ≫ (g.homEquiv (fR.obj OX) (pR.obj (qL.obj OX))).symm\n        (fR.map (q.unit.app OX) ≫ c.inv.app (qL.obj OX)) ≫\n        pR.map ((q.homEquiv OX OY).symm sq)",
+  "solution": {
+    "problem_id": "mo-504219",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-504219.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:22:20.014126+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:37:01Z"
+}
