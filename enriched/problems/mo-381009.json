@@ -1,0 +1,36 @@
+{
+  "id": "mo-381009",
+  "title": "Concentration inequality for norm of solution to nonlinear least-squares problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/381009",
+  "module": "OMAStatements.S_mo_381009",
+  "file": "statements/mo-381009.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381009.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define the piecewise-linear function $\\psi(t):=\\max(t,0)$ for all $t \\in \\mathbb R$.\n\n• Let $d,n,k \\to \\infty$ at the same rate (i.e $n \\asymp k \\asymp d$).\n\n• Let $y_1,\\ldots,y_n \\in \\{-1,1\\}$ uniformly iid.\n\n• Let $x_1,\\ldots,x_n$ be sampled iid uniformly on the $(d-1)$-dimensional unit-sphere, independently of the $y_i$'s.\n\n• Let $w_1,\\ldots,w_k$ be sampled iid from $\\mathcal N(0,(1/d)I_d)$, and independently of the $x_i$'s and $y_i$'s.\n\n• Let $Z$ be the $n \\times k$ matrix with $i$th row $z_{i,j} := \\psi(x_i^\\top w_j)$ for all $(i,j) \\in [n] \\times[k]$.\n\n• Let $\\overline{z} := Z^\\top y = \\sum_{i=1} y_i z_i \\in \\mathbb R^k$.\n\n• Let $v \\in \\mathbb R^k$ be the solution to the linear system $Z v = y$.\n\nNote that $Z$, $\\overline{z}$, and $v$ are all random.\n\nQuestion. What are good concentration inequalities for $\\|\\overline{z}\\|_2$ and $\\|v\\|_2$ ?\n\nNote. I'm really only interested in high-probability lower-bounds for $\\|v\\|_2$. My interest in $\\|\\overline{z}\\|_2$ is due to the fact that $\\overline{z}^\\top v = \\sum_{i=1}^n y_i z_i^\\top v = \\sum_{i=1} y_i^2 = n$, and so Cauchy-Schwarz gives $$\n\\|v\\| \\ge \\frac{n}{\\|\\overline{z}\\|}. \\tag{*}\n$$\n\nThus, an upper-bound for …",
+  "lean": "theorem main : ∀ (d n k : ℕ) [NeZero d] [NeZero n] [NeZero k] (t : ℝ), 0 < t →\n    (∫ x, ∫ w, tail (design (n := n) (k := k) (d := d) x w) t\n      ∂Measure.pi (fun _ => stdGaussian (Space d))\n      ∂Measure.pi (fun _ => ((inputs d : ProbabilityMeasure _) : Measure _))) ≤\n      (n : ℝ) * k / (d * t) ∧\n    ∀ (x : Fin n → Sphere d) (w : Fin k → Space d) (s : Fin n → Bool) (v : Fin k → ℝ),\n      (∀ i, ∑ j, design x w i j * v j = sign s i) →\n      energy (design x w) s < t → (n : ℝ) ^ 2 ≤ t * ∑ j, v j ^ 2",
+  "solution": {
+    "problem_id": "mo-381009",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106424",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T03:46:40.338435+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:17:06Z"
+}

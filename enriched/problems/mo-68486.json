@@ -1,0 +1,37 @@
+{
+  "id": "mo-68486",
+  "title": "Doing column permutation under row overlap constraint",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/68486",
+  "module": "OMAStatements.S_mo_68486",
+  "file": "statements/mo-68486.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-68486.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In coding theory, there are parity-check codes whose parity-check matrices $H$ are generated via column permutations. For instance, the binary LDPC codes constructed in Gallager's 1962 IRE Trans paper uses the following $H$ matrix:\n\n$$H = \\left[\\begin{array}{c}\nX_1\\\\\nX_2\\\\\n\\vdots\\\\\nX_n\n\\end{array}\\right]$$\n\nwhere submatrices $X_i$, $2 \\leq i \\leq n$ are obtained by randomly permuting columns of $X_1$ of certain kind. However, to make the codes suitable to iterative decoding, typically we impose one restriction which requires that any two row vectors in $H$ mustn't have 2 or more overlapping nonzero elements. In other words, we would like $H$ to be free of $2 \\times 2$ all-one matrix.\n\nI tried to write a program to do that, but so far my effort is not good. I'm wondering if there is any known algorithmic way to adjust the permutated submatrices $X_1, \\dots, X_n$ so that the overlapping constraint is satisfied? \n\nThanks for your help!",
+  "lean": "theorem main : ∀ (b : ℕ) (base : List (Row b)) (k : ℕ) (ps : List (Perm b)),\n    ps ∈ search base k ↔ ps.length = k ∧ (rows base ps).Pairwise compatible",
+  "solution": {
+    "problem_id": "mo-68486",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105082",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T03:46:39.929694+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:17:08Z"
+}

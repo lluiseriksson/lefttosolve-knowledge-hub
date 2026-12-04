@@ -1,0 +1,137 @@
+{
+  "id": "Erdos360.erdos_360",
+  "title": "Erdős Problem 360",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 42,
+  "fame": 62,
+  "points": 24,
+  "ref": "https://www.erdosproblems.com/360",
+  "module": "FormalConjectures.ErdosProblems.«360»",
+  "file": "FormalConjectures/ErdosProblems/360.lean",
+  "line": 67,
+  "proofFile": "proofs/Erdos360.erdos_360.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f(n)$ be minimal such that $\\{1,\\ldots,n-1\\}$ can be partitioned into $f(n)$ classes so that\n$n$ cannot be expressed as a sum of distinct elements from the same class. How fast does $f(n)$\ngrow?\n\nA problem of Erdős and Graham [ErGr80]. Conlon, Fox, and Pham [CFP21, Theorem 1.5] determined\nthe order of growth of $f(n)$ up to a multiplicative constant, proving\n$$f(n) \\asymp \\frac{n^{1/3}(n/\\phi(n))}{(\\log n)^{1/3}(\\log\\log n)^{2/3}}.$$\nHere $\\phi$ is Euler's totient function, and the statement is asymptotic ($n \\to \\infty$).",
+  "lean": "theorem erdos_360 : (fun n : ℕ ↦ (f n : ℝ)) =Θ[atTop] erdos_360.answer",
+  "solution": {
+    "problem_id": "Erdos360.erdos_360",
+    "handle": "green-notes",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/1692#closed",
+    "points": 2,
+    "contributors": [
+      "green-notes",
+      "OrangeHeadz"
+    ],
+    "created_at": "2026-12-04T07:01:36.360185+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos360.erdos_360.R1.H4.R1.H4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ ξ : ℝ, 0 < ξ ∧ ξ < 1 / 100 ∧\n    ∀ (m : ℕ) [NeZero m] (A : Finset (ZMod m)),\n      A.Nonempty →\n      (A.card : ℝ) ≤ ξ * (m : ℝ) →\n      ((A + A).card : ℝ) ≤ 2.04 * (A.card : ℝ) →\n      ∃ H : AddSubgroup (ZMod m), H ≠ ⊤ ∧\n        ((∃ (x d"
+    },
+    {
+      "id": "Erdos360.erdos_360.R1.H4.R1.H4.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (m : ℕ) [NeZero m] (A : Finset (ZMod m)) (k : ℕ),\n    1 ≤ k →\n    (∀ H : AddSubgroup (ZMod m), H ≠ ⊤ → ¬ ∃ x : ZMod m, ∀ a ∈ A, a - x ∈ H) →\n    min (m : ℝ) (((k + 1 : ℕ) : ℝ) * (A.card : ℝ) / 2) ≤\n      ((((Fintype.piFinset (fun _ : Fin "
+    },
+    {
+      "id": "Erdos360.erdos_360.R1.H4.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n D m : ℕ) (S : Fin n → Finset ℕ) (I : Finset (Fin n)),\n    2 ≤ D → 3 ≤ m → I.card = 2 * ((D - 2) / (m - 2)) + 1 →\n    (∀ i ∈ I, m ≤ (S i).card) →\n    (∀ i ∈ I, ∃ x, S i ⊆ Finset.Icc x (x+D)) →\n    (∀ i ∈ I, ∀ d : ℕ, 1 < d → ¬ (∀ x ∈ S i"
+    },
+    {
+      "id": "Erdos360.erdos_360.R1.H4.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ) (S : Fin n → Finset ℕ) (I T : Finset (Fin n)) (a w D p : ℕ),\n    Disjoint I T → D ≤ w + 1 →\n    (∀ i ∈ T, ∃ x ∈ S i, ∃ y ∈ S i, x+p ≤ y ∧ y ≤ x+D) →\n    (∀ t ∈ Finset.Icc a (a+w), ∃ f : Fin n → ℕ,\n        (∀ i ∈ I, f i ∈ S i) ∧ ∑ "
+    },
+    {
+      "id": "Erdos360.erdos_360.R1.H4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ᶠ n : ℕ in atTop, ∀ r x : ℕ, r ≤ n → (n : ℝ) ^ (1 / 10 : ℝ) ≤ (r : ℝ) →\n    (n : ℝ) ^ (1 / 4 : ℝ) ≤ (x : ℝ) →\n    let S := n.primeFactors ∪ (Finset.range r).image (Nat.nth Nat.Prime)\n    let tau := ∏ p ∈ S, (1 - (1 : ℝ) / p)\n    let Y_up :"
+    },
+    {
+      "id": "Erdos360.erdos_360.R1.H4.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ᶠ n : ℕ in atTop, ∀ r a b L : ℕ, (n : ℝ) ^ (1 / 10 : ℝ) ≤ (r : ℝ) → r ≤ n →\n    1 ≤ b → b ≤ n → (r : ℝ) ^ (1 / 16 : ℝ) ≤ (L : ℝ) →\n    let P := (Finset.range r).image (Nat.nth Nat.Prime) \\ n.primeFactors\n    (((Finset.range L).filter (fun "
+    },
+    {
+      "id": "Erdos360.erdos_360.R1.H4.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ ℓ q m : ℕ, 8 ≤ ℓ → 1 ≤ q → 3 ≤ m → 3 * q ≤ ℓ * (m - 2) →\n    ∀ S : Fin ℓ → Finset ℕ,\n      (∀ i, m ≤ (S i).card) →\n      (∀ i, ∃ a : ℕ, S i ⊆ Finset.Icc a (a + q)) →\n      (∀ i, ∀ d : ℕ, 1 < d → ¬ (∀ x ∈ S i, ∀ y ∈ S i, x % d = y % d)) →\n"
+    },
+    {
+      "id": "Erdos360.erdos_360.R1.H4.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ c : ℝ, 0 < c ∧ ∃ ℓ : ℕ, 8 ≤ ℓ ∧ ∀ᶠ n : ℕ in atTop,\n    ∀ y r v : ℕ, ∀ Q : Finset ℕ,\n      let psi := (n : ℝ) ^ (1 / 3 : ℝ) * ((n : ℝ) / (n.totient : ℝ)) /\n        (Real.log (n : ℝ) ^ (1 / 3 : ℝ) * Real.log (Real.log (n : ℝ)) ^ (2 / 3 : ℝ)"
+    },
+    {
+      "id": "Erdos360.erdos_360.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ n r d : ℕ, ∀ S : Finset ℕ, 2 ≤ n → 1 ≤ d →\n    (∀ p ∈ S, p.Prime ∧ ¬ p ∣ n) →\n    Nat.Coprime d n →\n    (∀ p : ℕ, p.Prime → p ∣ d → p ∈ S) →\n    let R' := (Finset.Icc 1 (n / d)).filter (fun t ↦ ∀ p ∈ S, ¬ p ∣ t)\n    Erdos360.f n ≤ r / 2 +"
+    },
+    {
+      "id": "Erdos360.erdos_360.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop, ∃ r d : ℕ, ∃ S : Finset ℕ,\n    1 ≤ d ∧ (∀ p ∈ S, p.Prime ∧ ¬ p ∣ n) ∧ Nat.Coprime d n ∧\n    (∀ p : ℕ, p.Prime → p ∣ d → p ∈ S) ∧\n    let R' := (Finset.Icc 1 (n / d)).filter (fun t ↦ ∀ p ∈ S, ¬ p ∣ t)\n    "
+    },
+    {
+      "id": "Erdos360.erdos_360.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ c : ℝ, 0 < c → ∀ᶠ n : ℕ in atTop,\n    let psi := (n : ℝ) ^ (1 / 3 : ℝ) * ((n : ℝ) / (n.totient : ℝ)) /\n      (Real.log n ^ (1 / 3 : ℝ) * Real.log (Real.log n) ^ (2 / 3 : ℝ))\n    let r := ⌊c * psi⌋₊\n    let tau := ∏ p ∈ n.primeFactors ∪ (F"
+    },
+    {
+      "id": "Erdos360.erdos_360.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in atTop, ∀ y : ℕ,\n    let psi := (n : ℝ) ^ (1 / 3 : ℝ) * ((n : ℝ) / (n.totient : ℝ)) /\n      (Real.log n ^ (1 / 3 : ℝ) * Real.log (Real.log n) ^ (2 / 3 : ℝ))\n    let r := ⌊c * psi⌋₊\n    let tau := ∏ p ∈ n.primeFac"
+    }
+  ],
+  "enriched_utc": "2026-12-04T07:17:00Z"
+}

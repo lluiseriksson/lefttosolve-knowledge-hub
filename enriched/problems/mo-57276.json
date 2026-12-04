@@ -1,0 +1,36 @@
+{
+  "id": "mo-57276",
+  "title": "Convolution on symmetric group Sn",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/57276",
+  "module": "OMAStatements.S_mo_57276",
+  "file": "statements/mo-57276.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-57276.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have question regarding convolution of functions (say\ng and h) defined on Sn. In Fourier space this is equivalent to IFT(G.H),\nwhere G = FT(g) and H = FT(h).\n\nFast Fourier transforms (Clausen's FFT) proceeds by recursively breaking\ndown Fourier transformation over Sn into smaller transforms over S_(n-1),\nS_(n-2)... and computing each S_(k)-transform from the k independent\nS_(k-1) transforms.\n\nNow the question I have is - How does the convolution of two functions (g\n& h, each defined on Sn) translate to S_(n-1)? In other words, is their\nany defining expression involving G' and H' to provide the n-1 independent\nS_(n-1) transforms to get final the convolution.\n\nG': descendant Fourier transform of G on S_(n-1)\nH': descendant Fourier transform of H on S_(n-1)\nFT: Fourier transform\nIFT: Inverse Fourier transform\n\nI would appreciate if anyone can direct me to some papers/books which talk\nabout these concepts.\n\nDP",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (π : Equiv.Perm (Fin (n + 1))),\n      ∃! pt : Fin (n + 1) × Equiv.Perm (Fin n), rep pt.1 * emb pt.2 = π) ∧\n    (∀ (n : ℕ) (g h : Equiv.Perm (Fin (n + 1)) → ℂ) (k : Fin (n + 1)) (τ : Equiv.Perm (Fin n)),\n      slice (conv g h) k τ = ∑ j : Fin (n + 1), conv (biSlice g k j) (slice h j) τ) ∧\n    (∀ (n d : ℕ) (r : Equiv.Perm (Fin n) →* Matrix (Fin d) (Fin d) ℂ)\n      (g h : Equiv.Perm (Fin (n + 1)) → ℂ) (k : Fin (n + 1)),\n      fourier r (slice (conv g h) k) =\n        ∑ j : Fin (n + 1), fourier r (biSlice g k j) * fourier r (slice h j))",
+  "solution": {
+    "problem_id": "mo-57276",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126861",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T03:46:39.910802+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:17:09Z"
+}

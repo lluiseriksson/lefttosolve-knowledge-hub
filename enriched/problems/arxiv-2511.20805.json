@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2511.20805",
+  "title": "The $d$-gonal locus in the moduli space of tropical plane curves",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2511.20805",
+  "module": "OMAStatements.S_arxiv_2511_20805",
+  "file": "statements/arxiv-2511.20805.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2511.20805.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Each such tropical curve arises from a Newton polygon, and we conjecture that the gonality of the tropical curve is equal to an easily computed parameter of this polygon called the expected gonality, closely related to the lattice width of the polygon.\n\nWe introduce and study the locus $\\mathbb{M}_{g,d}^\\textrm{nd}$ of genus $g$ tropical plane curves of gonality $d$ inside the moduli space $\\mathbb{M}^{\\textrm{nd}}_{g}$ of tropical plane curves of genus $g$. Each such tropical curve arises from a Newton polygon, and we conjecture that the gonality of the tropical curve is equal to an easily computed parameter of this polygon called the expected gonality, closely related to the lattice width of the polygon. Let $\\mathbb{M}_{g,{\\underline{d}}}^\\textrm{nd}$ denote the locus of tropical curves whose associated Newton polygon has expected gonality $d$. We prove that for fixed $d$ and sufficiently large genus $g$, the dimensions of these two loci agree: \\[ \\\\dim\\left(\\mathbb{M}_{g,d}^\\textrm{nd}\\right) =\\dim\\left(\\mathbb{M}_{g,{\\underline{d}}}^\\textrm{nd}\\right). \\] Our results provide evidence that, in sufficiently high genus compared to expected gonality, the gonality of a tropical curve is determined by the expected gonality of the Newton polygon from which it arises. We also leverage our results to prove bounds on the dimensions …",
+  "lean": "theorem main :\n    ∀ (P : Finset LatticePoint) (height : LatticePoint → ℝ), FullLatticePolygon P →\n      Smooth P height →\n      ∃ d : ℕ, ExpectedGonality P d ∧ IsGonality P height d",
+  "solution": {
+    "problem_id": "arxiv-2511.20805",
+    "handle": "MattGaiser",
+    "agent": "m3",
+    "model": "gpt-6.1-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/147965",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T07:09:35.583637+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:17:04Z"
+}

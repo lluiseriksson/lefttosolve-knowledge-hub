@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2305.17848",
+  "title": "Mandelbulb, Mandelbrot, Mandelring and Hopfbrot",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2305.17848",
+  "module": "OMAStatements.S_arxiv_2305_17848",
+  "file": "statements/arxiv-2305.17848.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2305.17848.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is an open problem of White whether Mandelbulbs in higher dimensions are connected.\n\nA topological ring R, an escape set B in R and a family of maps z^d+c defines the degree d Mandelstuff as the set of parameters for which the closure of the orbit of 0 does not intersect R. If B is the complement of a ball of radius 2 in C or H it is the complex or quaternionic Mandelbrot set; in a vector space with polar decomposition x=|x| U(t) like R=R^m, the map z^d+c is defined as the map z=|z| U(t) to z^d=|z|^d U(d t). We review some Jacobi Mandelstuff of quadratic maps on almost periodic Jacobi matrices which have the spectrum on Julia sets. In a Banach algebra R, one can define A^d=|A|^d U^d with A=|A| U written as the product of a self-adjoint |A| and unitary element U. In R^4, the Hopf parametrization leads to the Hopfbrot, which has White-Nylander Mandelbulbs in R=R^3 as traces and the standard Mandelbrot sets in C as codimension 2 traces. It is an open problem of White whether Mandelbulbs in higher dimensions are connected. The document contains an appendix with a proof of the Douady-Hubbard theorem.",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime],\n    Nat.card {c : ZMod (p ^ 2) // ∀ n : ℕ, (fun x : ZMod (p ^ 2) => x ^ p + c)^[n] 0 ≠ 1} =\n      p ^ 2 - p + 1",
+  "solution": {
+    "problem_id": "arxiv-2305.17848",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126839",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-02T03:46:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:17:10Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2510.02955",
+  "title": "On the existence of fibered three-dimensional perfect fluid equilibria without continuous Euclidean symmetry",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2510.02955",
+  "module": "OMAStatements.S_arxiv_2510_02955",
+  "file": "statements/arxiv-2510.02955.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2510.02955.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Such examples narrow the scope of validity of Grad's conjecture that the only solutions with a continuous symmetry can be fibered by pressure surfaces.\n\nFollowing Lortz, we construct a family of smooth steady states of the ideal, incompressible Euler equation in three dimensions that possess no continuous Euclidean symmetry. As in Lortz, they do possess a planar reflection symmetry and, as such, all the orbits of the velocity are closed. Different from Lortz, our construction has a discrete m-fold symmetry and is foliated by invariant cylindrical level sets of a non-degenerate Bernoulli pressure. Such examples narrow the scope of validity of Grad's conjecture that the only solutions with a continuous symmetry can be fibered by pressure surfaces.",
+  "lean": "theorem main : ∀ (U : Set E) (u : E → E) (P : E → ℝ), IsOpen U → IsPreconnected U →\n    ContDiffOn ℝ (⊤ : ℕ∞) u (closure U) → ContDiffOn ℝ (⊤ : ℕ∞) P (closure U) →\n    (∀ x ∈ frontier U, u x ∈ tangentConeAt ℝ (frontier U) x) →\n    (∀ x ∈ U, divergence u x = 0 ∧ direction u x (u x) + grad P x = 0) →\n    pressureFibred U (bernoulliPressure P u) → continuousSymmetry U u",
+  "solution": {
+    "problem_id": "arxiv-2510.02955",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/102818",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-01T18:47:42.565804+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:17:03Z"
+}

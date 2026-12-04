@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-04T07:07:16Z` (Cycle #84). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-04T07:17:15Z` (Cycle #85). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (801 enriched items)
+## Domain: `algebra_complexity_coding_info` (810 enriched items)
 
+- **`mo-224360`** (`pending` / `proof`, 2026-12-04) — Wild automorphisms of a free group
+  - Repos: `unitary-multiplicative-finite-free-info`, `delegation-downward-closed-certificates`, `envy-free-cake5-certificates`, `envy-free-five-agent-certificates` | Detail: `enriched/problems/mo-224360.json`
+  - Lean: `theorem main :     ∀ (X : Type) [Countable X] [Infinite X],       ∃ (α : FreeGroup X ≃* FreeGroup X) (H : Subgroup (FreeGroup X)),         @IsClosed (FreeGroup X) (profiniteTop (Fr`
 - **`arxiv-2403.10926`** (`pending` / `proof`, 2026-12-04) — The distance problem on measured metric spaces
   - Repos: `quantum-entropic-metric-geometry`, `vinogradov-two-source-extractors-certificates`, `nfce-extensive-form-sharp-gap-and-support` | Detail: `enriched/problems/arxiv-2403.10926.json`
   - Lean: `theorem main :     ∀ f : ℝ → ENNReal, Measurable f → (∀ x < 0, f x = 0) → ∫⁻ x, f x = 1 →       (∀ ε > 0, 0 < ∫⁻ x in Set.Ico (0 : ℝ) ε, f x) →       ∃ (S : Type) (_ : MetricSpace `
@@ -62,14 +65,21 @@ Updated `2026-12-04T07:07:16Z` (Cycle #84). Each entry includes the Lean 4 theor
 - **`arxiv-1809.10090`** (`pending` / `proof`, 2026-12-04) — Convergence of measures on compactifications of locally symmetric spaces
   - Repos: `local-certification-phase-boundary`, `mito-polariton-resource-boundary-certificates`, `nfce-extensive-form-sharp-gap-and-support`, `respaldo-additive-gkls-leaky-boundary` | Detail: `enriched/problems/arxiv-1809.10090.json`
   - Lean: `theorem main : ∀ {ι U W : Type*} [DecidableEq ι] [AddCommGroup U] [Module ℚ U]     [AddCommGroup W] [Module ℚ W]     (I : Set ι) (B : LinearMap.BilinForm ℚ (U × W))     (root weigh`
-- **`mo-121687`** (`pending` / `proof`, 2026-12-04) — Multivariate polynomial with positive coefficients
-  - Repos: `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `ac0-not-in-bqac0-qpoly-certificates`, `complex-polynomial-szego-mahler-geometry` | Detail: `enriched/problems/mo-121687.json`
-  - Lean: `theorem main :     ∀ (n : ℕ) (hn : 3 ≤ n),     let x : Fin n → MvPolynomial (Fin n) ℚ :=       fun k => ∑ i ∈ Finset.univ.filter (fun i => i ≤ k), MvPolynomial.X i     let g : MvPo`
 
-## Domain: `analytic_number_theory_arithmetic` (487 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (496 enriched items)
 
+- **`arxiv-1804.07104.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of arxiv-1804.07104.R1.H2
+  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/arxiv-1804.07104.R1.H2.R1.H2.json`
+- **`mo-172483`** (`pending` / `proof`, 2026-12-04) — On simple normality to co-prime bases
+  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `openai-simple-polytope-diameter-certificates`, `vinogradov-two-source-extractors-certificates` | Detail: `enriched/problems/mo-172483.json`
+  - Lean: `theorem main :     Set.Infinite {x : ℚ | 0 < x ∧ x < 1 ∧       ∃ b c : ℕ, 2 ≤ b ∧ 2 ≤ c ∧ Nat.Coprime b c ∧ simplyNormal x b ∧ simplyNormal x c}`
+- **`oeis-a127441.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A127441: Numbers n such that between n and n+sqrt(n) there are no primes.
+  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a127441.R1.H1.json`
 - **`oeis-a217564.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A217564: Number of primes between prime(n)/2 and prime(n+1)/2.
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a217564.R1.H1.json`
+- **`Erdos360.erdos_360`** (`known` / `proof`, 2026-12-04) — Erdős Problem 360
+  - Repos: `erdos-1033-triangle-degree-sum`, `analytic-multiplicative-sieve-diophantine-geometry`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation` | Detail: `enriched/problems/Erdos360.erdos_360.json`
+  - Lean: `theorem erdos_360 : (fun n : ℕ ↦ (f n : ℝ)) =Θ[atTop] erdos_360.answer`
 - **`WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R3.H2.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R3.H2
   - Repos: none | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R3.H2.R1.H2.json`
 - **`mo-209033`** (`pending` / `proof`, 2026-12-04) — Are there infinitely many zeros of $\chi(s)+ \dfrac{2^{s}- 2^{2s-1}}{2^{s}-1}$ on the critical line?
@@ -108,25 +118,18 @@ Updated `2026-12-04T07:07:16Z` (Cycle #84). Each entry includes the Lean 4 theor
   - Lean: `theorem main : ∀ n : ℕ, 1 ≤ n →     ((A214783 n : ℤ) = (n : ℤ) - 4 ∨ (A214783 n : ℤ) = (n : ℤ) + 6) → n.Prime`
 - **`oeis-a293659.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A293659: Base-6 circular primes that are not base-6 repunits.
   - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `submodular-base-polytope-geometry`, `sunflower-base-certificates` | Detail: `enriched/problems/oeis-a293659.R1.H1.json`
-- **`oeis-a299962`** (`known` / `proof`, 2026-12-04) — A299962: Square array T(n, k) read by antidiagonals upwards, n > 0 and k > 0: T(n, k) is the k-th positive number whose Collatz sequence co
-  - Repos: `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a299962.json`
-  - Lean: `theorem main :     (∀ m : ℕ, 0 < m → ∃ j : ℕ, (collatzStep^[j]) m = 1) →     (∀ k : ℕ, 0 < k → T 1 k = k) ∧     (∀ k : ℕ, 0 < k → T 2 k = k + 1)`
-- **`mo-323928`** (`pending` / `proof`, 2026-12-04) — Dimension of fixed vectors of a semi-linear operator
-  - Repos: `quantum-hedetniemi-operator-calculus`, `det-matrix-product-verification-certificates`, `equiangular-lines-sharp-fixed-angle-families`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-323928.json`
-  - Lean: `theorem main : ∀ (L : Type) [Field L] (σ : L →+* L) (n m : ℕ)     (A : Matrix (Fin n) (Fin n) L) (v : Fin m → Fin n → L),     (∀ i, A.mulVec (v i) = fun k => σ (v i k)) →     Linea`
-- **`oeis-a386921`** (`pending` / `disproof`, 2026-12-04) — A386921: Numerators of the partial sums of 1/d(prime(k)+1), where d is the number of divisors function.
-  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `det-matrix-product-verification-certificates` | Detail: `enriched/problems/oeis-a386921.json`
-  - Lean: `theorem main : Asymptotics.IsEquivalent Filter.atTop     (fun n : ℕ => ((S n : ℚ) : ℝ))     (fun n : ℕ => K * (n : ℝ) / Real.log n ^ ((3 : ℝ) / 2))`
-- **`oeis-a214785`** (`pending` / `proof`, 2026-12-04) — A214785: Numbers k such that k + 6 = A214783(k).
-  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a214785.json`
-  - Lean: `theorem main : ∀ n : ℕ, IsTerm n → n.Prime`
 
-## Domain: `erdos_combinatorics_graphs` (311 enriched items)
+## Domain: `erdos_combinatorics_graphs` (315 enriched items)
 
+- **`Erdos393.erdos_393.variants.bui_pratt_zaharescu.R1.H1.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Erdos393.erdos_393.variants.bui_pratt_zaharescu.R1.H1
+  - Repos: `det-matrix-product-verification-certificates`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos393.erdos_393.variants.bui_pratt_zaharescu.R1.H1.R1.H2.json`
 - **`Erdos396.erdos_396.R1.H2.R1.H3.R1.H1.R2.H3.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos396.erdos_396.R1.H2.R1.H3.R1.H1.R2.H3.R1.H2
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos396.erdos_396.R1.H2.R1.H3.R1.H1.R2.H3.R1.H2.R1.H1.json`
 - **`Erdos396.erdos_396.R1.H2.R1.H3.R2.H1.R2.H3.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos396.erdos_396.R1.H2.R1.H3.R2.H1.R2.H3.R1.H2
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos396.erdos_396.R1.H2.R1.H3.R2.H1.R2.H3.R1.H2.R1.H1.json`
+- **`Erdos360.erdos_360`** (`known` / `proof`, 2026-12-04) — Erdős Problem 360
+  - Repos: `erdos-1033-triangle-degree-sum`, `analytic-multiplicative-sieve-diophantine-geometry`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation` | Detail: `enriched/problems/Erdos360.erdos_360.json`
+  - Lean: `theorem erdos_360 : (fun n : ℕ ↦ (f n : ℝ)) =Θ[atTop] erdos_360.answer`
 - **`Erdos396.erdos_396.R2.H2.R1.H2.R3.H3.R3.H3.R2.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos396.erdos_396.R2.H2.R1.H2.R3.H3.R3.H3
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos396.erdos_396.R2.H2.R1.H2.R3.H3.R3.H3.R2.H1.json`
 - **`mo-209033`** (`pending` / `proof`, 2026-12-04) — Are there infinitely many zeros of $\chi(s)+ \dfrac{2^{s}- 2^{2s-1}}{2^{s}-1}$ on the critical line?
@@ -166,20 +169,18 @@ Updated `2026-12-04T07:07:16Z` (Cycle #84). Each entry includes the Lean 4 theor
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H2.R1.H2.R3.H2.R2.H1.R3.H3.json`
 - **`Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R1.H1.R2.H1.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R1.H1.R2.H1
   - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R1.H1.R2.H1.R1.H1.json`
-- **`mo-247738`** (`pending` / `proof`, 2026-12-04) — Doubly edge-contraction critical graphs
-  - Repos: `spectral-graph-extremal-geometry`, `non-tracial-kms-ancilla-collapse-ricci`, `graph-slepian-area-laws`, `hypercube-edge-c6-q4` | Detail: `enriched/problems/mo-247738.json`
-  - Lean: `theorem main : ∃ (n : ℕ) (G : SimpleGraph (Fin n)),     G.Connected ∧ G ≠ ⊤ ∧ 2 ≤ G.edgeSet.ncard ∧     ∀ S : Finset (Sym2 (Fin n)), (↑S : Set (Sym2 (Fin n))) ⊆ G.edgeSet →       1`
-- **`Erdos1159.erdos_1159.R2.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Erdős Problem 1159
-  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation`, `erdos-170-sparse-rulers` | Detail: `enriched/problems/Erdos1159.erdos_1159.R2.H2.json`
 
-## Domain: `general` (275 enriched items)
+## Domain: `general` (277 enriched items)
 
-- **`oeis-a217564.R1.H1.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of oeis-a217564.R1.H1
-  - Repos: none | Detail: `enriched/problems/oeis-a217564.R1.H1.R1.H2.json`
+- **`arxiv-2511.20805`** (`pending` / `disproof`, 2026-12-04) — The $d$-gonal locus in the moduli space of tropical plane curves
+  - Repos: `curve-isoperimetric-csf-geometry`, `vinogradov-two-source-extractors-certificates`, `deterministic-dlp-optimal-collision-potentials-and-newton-filtering`, `heisenberg-large-davenport` | Detail: `enriched/problems/arxiv-2511.20805.json`
+  - Lean: `theorem main :     ∀ (P : Finset LatticePoint) (height : LatticePoint → ℝ), FullLatticePolygon P →       Smooth P height →       ∃ d : ℕ, ExpectedGonality P d ∧ IsGonality P height`
 - **`oeis-a058265`** (`pending` / `proof`, 2026-12-04) — A058265: Decimal expansion of the tribonacci constant t, the real root of x^3 - x^2 - x - 1.
   - Repos: `det-matrix-product-verification-certificates` | Detail: `enriched/problems/oeis-a058265.json`
   - Lean: `theorem main :     ∀ t : ℝ, t ^ 3 - t ^ 2 - t - 1 = 0 →       t = A (Real.exp (-(Real.pi * Real.sqrt 11))) * A (Real.exp (-(Real.pi / Real.sqrt 11))) /         Real.sqrt 2`
   - **Open reduction steps remaining (2):** `oeis-a058265.R1.H1, oeis-a058265.R1.H2`
+- **`oeis-a217564.R1.H1.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of oeis-a217564.R1.H1
+  - Repos: none | Detail: `enriched/problems/oeis-a217564.R1.H1.R1.H2.json`
 - **`Constant14.c14_lower_bound_improved.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Constant14.c14_lower_bound_improved.R1.H1
   - Repos: `openai-omega-nine-fourths-lower-bound-certificates`, `unary-tracker-t-count-lower-bounds` | Detail: `enriched/problems/Constant14.c14_lower_bound_improved.R1.H1.R1.H1.json`
 - **`Fuglede.FugledeConjecture.variants.dim_1.R1.H4.R2.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Fuglede.FugledeConjecture.variants.dim_1.R1.H4
@@ -224,12 +225,11 @@ Updated `2026-12-04T07:07:16Z` (Cycle #84). Each entry includes the Lean 4 theor
   - Lean: `theorem main : ∀ (x m τ σ ν : ℝ), 0 < τ → 0 < σ → 0 < ν →     let s := Real.sqrt ν * σ     let a := s^2 / (2*τ^2)     let p := (ν+1)/2     let b := s*(m-x)/τ^2     let posterior :=`
 - **`oeis-a270559.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A270559: Number of ordered ways to write n as x^4 + x^3 + y^2 + z*(z+1)/2, where x, y and z are integers with x nonzero, y nonnegative and 
   - Repos: none | Detail: `enriched/problems/oeis-a270559.R1.H1.json`
-- **`oeis-a384931`** (`pending` / `proof`, 2026-12-04) — A384931: Number of 2-dense sublists of divisors of the number of partitions of n.
-  - Repos: `paper150-higher-dim-partitions` | Detail: `enriched/problems/oeis-a384931.json`
-  - Lean: `theorem main : ∀ n : ℕ, a n = a237271 (a000041 n)`
 
-## Domain: `spectral_matrix_operator_pde` (505 enriched items)
+## Domain: `spectral_matrix_operator_pde` (515 enriched items)
 
+- **`Erdos393.erdos_393.variants.bui_pratt_zaharescu.R1.H1.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Erdos393.erdos_393.variants.bui_pratt_zaharescu.R1.H1
+  - Repos: `det-matrix-product-verification-certificates`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos393.erdos_393.variants.bui_pratt_zaharescu.R1.H1.R1.H2.json`
 - **`oeis-a096732`** (`pending` / `disproof`, 2026-12-04) — A096732: a(n)=det(Mn) where Mn is the n X n matrix m(i,j)=i^j*j^i.
   - Repos: `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron`, `respaldo-lean-transfer-matrix` | Detail: `enriched/problems/oeis-a096732.json`
   - Lean: `theorem main :     Tendsto (fun n : ℕ => ((a n : ℝ) ^ (1 / (n : ℝ) ^ 2)) / n) atTop       (𝓝 (2 * Real.exp (-3 / 2)))`
@@ -286,9 +286,6 @@ Updated `2026-12-04T07:07:16Z` (Cycle #84). Each entry includes the Lean 4 theor
   - Lean: `theorem main : ∀ {K : Type*} [Field K] [DecidableEq K] (m n : ℕ)     (A : Fin m → Fin n → K) (b : Fin m → K),     match solve n m A b with     | none => ¬ ∃ x, ∀ i, dot (A i) x = b`
 - **`Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1.R1.H4`** (`step` / `proof`, 2026-12-04) — Step H4 of Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1
   - Repos: `erdos-1033-triangle-degree-sum`, `monotone-splitting-cayley-geometry`, `paper152-monotone-crossing-extremality-rydberg`, `erdos-128-sparse-halves` | Detail: `enriched/problems/Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1.R1.H4.json`
-- **`mo-442265`** (`pending` / `disproof`, 2026-12-04) — Comparison principle for Elliptic PDE with exponential nonlinearity
-  - Repos: `pde-semigroup-robin-blowup-timestepping`, `pde-spectral-energy-cfl-geometry`, `magnetic-laplacian-frustration-geometry`, `sdpi-bhattacharyya-laplacian` | Detail: `enriched/problems/mo-442265.json`
-  - Lean: `theorem main :     ∀ (n : ℕ), 2 ≤ n →     ∀ (R : ℝ), 0 < R →     ∀ (φ_rad ψ_rad : ℝ → ℝ),       let φ : EuclideanSpace ℝ (Fin n) → ℝ := fun x => φ_rad ‖x‖       let ψ : EuclideanSp`
 
 ## Domain: `yang_mills_lattice_qft` (62 enriched items)
 

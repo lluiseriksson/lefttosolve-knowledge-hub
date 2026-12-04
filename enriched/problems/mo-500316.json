@@ -1,0 +1,36 @@
+{
+  "id": "mo-500316",
+  "title": "Changes to the Delaunay Triangulation after deleting a point inside the convex hull",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/500316",
+  "module": "OMAStatements.S_mo_500316",
+  "file": "statements/mo-500316.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500316.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the Delaunay Triangulation $\\mathcal{DT}(P)$ of a finite set $P$ of points in the euclidean plane.\n\n• let $CH\\subset P$ be all points of $P$ that are on $P$'s convex hull, and not just the corners of the convex hull.\n\n• let $\\overset{\\circ}{\\mathcal{DT}}$ be the Delaunay Triangulation of $P\\setminus \\left(CH\\cup p\\notin CH\\right)$\n\n• let $\\mathcal{R}_p(\\mathcal{DT})$ be the finite polygonal, starshaped region that is defined by $p$'s neighbor-vertices in $\\mathcal{DT}$ when sorted in ccw order around $p$.\n\nQuestion:\n\nis it true that $\\overset{\\circ}{\\mathcal{DT}}$ differs from $\\mathcal{DT}$ only inside $\\mathcal{R}_p(\\mathcal{DT})$?",
+  "lean": "theorem main : ∀ (P : Finset Pt) (p : Pt), p ∈ P →\n    p ∈ interior (convexHull ℝ (P : Set Pt)) → NoFourConcyclic P →\n    ∀ (T T' : Finset (Finset Pt)), IsDelaunayTriangulation P T →\n      IsDelaunayTriangulation (P.erase p) T' →\n      (∀ t ∈ T, t ∉ T' → convexHull ℝ (t : Set Pt) ⊆ starRegion T p) ∧\n      (∀ t ∈ T', t ∉ T → convexHull ℝ (t : Set Pt) ⊆ starRegion T p)",
+  "solution": {
+    "problem_id": "mo-500316",
+    "handle": "kenja-b",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5 (high)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126424",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T03:46:42.371972+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:17:05Z"
+}

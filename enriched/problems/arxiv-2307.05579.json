@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2307.05579",
+  "title": "Prime divisors and the number of conjugacy classes of finite groups",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2307.05579",
+  "module": "OMAStatements.S_arxiv_2307_05579",
+  "file": "statements/arxiv-2307.05579.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2307.05579.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that we can take $D=1$ and prove that for solvable groups, we can take $D=1/3$.\n\nWe prove that there exists a universal constant $D$ such that if $p$ is a prime divisor of the index of the Fitting subgroup of a finite group $G$, then the number of conjugacy classes of G is at least $Dp/log_2 p$. We conjecture that we can take $D=1$ and prove that for solvable groups, we can take $D=1/3$.",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Finite G] (p : ℕ), p.Prime →\n      p ∣ (fittingSubgroup G).index →\n      (p : ℝ) / Real.logb 2 (p : ℝ) ≤ (Nat.card (ConjClasses G) : ℝ)",
+  "solution": {
+    "problem_id": "arxiv-2307.05579",
+    "handle": "alireza-karimi",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99929",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-01T18:47:44.424002+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:16:54Z"
+}

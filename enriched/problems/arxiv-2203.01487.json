@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2203.01487",
+  "title": "Logarithmic Voronoi Cells for Gaussian Models",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2203.01487",
+  "module": "OMAStatements.S_arxiv_2203_01487",
+  "file": "statements/arxiv-2203.01487.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2203.01487.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we state a conjecture that logarithmic Voronoi cells for unrestricted correlation models are not semi-algebraic.\n\nWe extend the theory of logarithmic Voronoi cells to Gaussian statistical models. In general, a logarithmic Voronoi cell at a point on a Gaussian model is a convex set contained in its log-normal spectrahedron. We show that for models of ML degree one and linear covariance models the two sets coincide. In particular, they are equal for both directed and undirected graphical models. We introduce decomposition theory of logarithmic Voronoi cells for the latter family. We also study covariance models, for which logarithmic Voronoi cells are, in general, strictly contained in log-normal spectrahedra. We give an explicit description of logarithmic Voronoi cells for the bivariate correlation model and show that they are semi-algebraic sets. Finally, we state a conjecture that logarithmic Voronoi cells for unrestricted correlation models are not semi-algebraic.",
+  "lean": "theorem main : ∀ m n : ℕ, 0 < n →\n    (∀ (Θ : Set (Matrix (Fin m) (Fin m) ℝ)) (Sig : Matrix (Fin m) (Fin m) ℝ),\n      Θ ⊆ {T | T.PosDef} → Sig ∈ Θ → Convex ℝ (logVor n Θ Sig)) ∧\n    (∀ (K : Matrix (Fin m) (Fin m) ℝ) (lam : ℝ), K.PosDef → 0 < lam →\n      logVor n (concentrationModel K) ((1 / lam) • K⁻¹) =\n        {S | S.PosDef ∧ (S * K).trace = (m : ℝ) / lam})",
+  "solution": {
+    "problem_id": "arxiv-2203.01487",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126815",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-02T03:46:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:17:07Z"
+}

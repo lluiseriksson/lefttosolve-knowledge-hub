@@ -1,0 +1,37 @@
+{
+  "id": "mo-476602",
+  "title": "A matrix-valued analogue of a classical inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/476602",
+  "module": "OMAStatements.S_mo_476602",
+  "file": "statements/mo-476602.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476602.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p \\geq 4$ be an even integer. In the study of variational problems in $W^{1, p}$, it is handy to know that for $a, b \\in \\mathbb R^d$,\n$$|a - b|^p \\leq 2^{p - 1} (|a|^{p - 2} + |b|^{p - 2}) |a - b|^2 \\leq 2^{p - 2} \\langle |b|^{p - 2} b - |a|^{p - 2} a, b - a\\rangle.$$\nIndeed this inequality implies that the Comparison Principle holds for the $p$-Laplacian.\n\nMy question is if the following matrix analogue holds. Let us use the Frobenius inner product on square matrices. Let $Q(A) := \\sqrt{AA^\\dagger}$ denote the positive-semidefinite part of $A \\in \\mathbb R^{d \\times c}$.\n\nDoes there exist $C = C(d, c) > 0$ such that for every $A, B \\in \\mathbb R^{d \\times c}$,\n$$|A - B|^p \\leq C^p \\langle Q(B)^{p - 2} B - Q(A)^{p - 2} A, B - A\\rangle?$$\n\nSuch an inequality would be useful to prove certain estimates on the Daskalopoulous--Uhlenbeck Schatten $p$-Laplacian.\n\nI drew $1000$ matrices in $\\mathbb R^{2 \\times 2}$ with entries in $[-1, 1]$ at random and checked this inequality for $4 \\leq p \\leq 20$ on them. It seems to hold with $C < 1.6$. By scale-invariance, the boundedness of the entries should not be very important.\n\nTo try to prove this inequality, let's first observe that the …",
+  "lean": "theorem main :\n    ∀ d c : ℕ, ∃ C : ℝ, 0 < C ∧\n      ∀ (p : ℕ), 4 ≤ p → Even p →\n      ∀ A B : Matrix (Fin d) (Fin c) ℝ,\n        frobeniusNorm (A - B) ^ p ≤ C ^ p *\n          frobeniusInner\n            (CFC.sqrt (B * Bᵀ) ^ (p - 2) * B - CFC.sqrt (A * Aᵀ) ^ (p - 2) * A)\n            (B - A)",
+  "solution": {
+    "problem_id": "mo-476602",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/101197",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T18:47:41.552605+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:16:58Z"
+}
