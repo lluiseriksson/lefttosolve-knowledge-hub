@@ -1,0 +1,36 @@
+{
+  "id": "mo-447823",
+  "title": "Weak*-separability of the unit ball of $X’$ and density characters and cardinalities of $X$ and $X’$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/447823",
+  "module": "OMAStatements.S_mo_447823",
+  "file": "statements/mo-447823.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447823.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(This question has also been asked on Math StackExchange.)\n\nLet $X$ be a Banach space, $X’$ be its continuous dual such that its unit ball is weak*-separable. I’ve been wondering what can be said about the density characters (which I’ll denote by $d$) and cardinalities of both $X$ and $X’$. Let’s exclude the simplest case that both spaces are norm-separable. And for simplicity let’s assume the generalized continuum hypothesis. Then I can show there are three potential possibilities, two of which I have examples:\n\n• $d(X) = \\aleph_0$, $|X| = 2^{\\aleph_0}$, $d(X’) = 2^{\\aleph_0}$, $|X’| = 2^{\\aleph_0}$. This happens, for example, when $X = l^1(\\mathbb{N})$ and $X’ = l^\\infty(\\mathbb{N})$;\n\n• $d(X) = 2^{\\aleph_0}$, $|X| = 2^{\\aleph_0}$, $d(X’) = 2^{2^{\\aleph_0}}$, $|X’| = 2^{2^{\\aleph_0}}$. This happens, for example, when $X = l^\\infty(\\mathbb{N})$ and $X’ = l^\\infty(\\mathbb{N})’$ or when $X = l^1(2^{\\aleph_0})$ and $X’ = l^\\infty(2^{\\aleph_0})$;\n\nHowever, I have been failing to find an example for the third case, which is when $d(X) = 2^{\\aleph_0}$, $|X| = 2^{\\aleph_0}$, $d(X’) = 2^{\\aleph_0}$, $|X’| = 2^{\\aleph_0}$. So I’ve been wondering if this case is actually possible. Namely, …",
+  "lean": "theorem main :\n    ∃ (X : Type) (_ : NormedAddCommGroup X) (_ : NormedSpace ℝ X) (_ : CompleteSpace X),\n      ¬ TopologicalSpace.SeparableSpace X ∧\n      (∃ D : Set (WeakDual ℝ X), D.Countable ∧\n        D ⊆ {φ : WeakDual ℝ X | ‖WeakDual.toStrongDual φ‖ ≤ 1} ∧\n        {φ : WeakDual ℝ X | ‖WeakDual.toStrongDual φ‖ ≤ 1} ⊆ closure D) ∧\n      (∃ D : Set (StrongDual ℝ X), Dense D ∧ #D ≤ 𝔠) ∧\n      (∀ D : Set (StrongDual ℝ X), Dense D → 𝔠 ≤ #D)",
+  "solution": {
+    "problem_id": "mo-447823",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118231",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T21:07:48.557572+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:55Z"
+}

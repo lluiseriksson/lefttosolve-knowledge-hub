@@ -1,0 +1,37 @@
+{
+  "id": "mo-319023",
+  "title": "Invariant compact in division ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/319023",
+  "module": "OMAStatements.S_mo_319023",
+  "file": "statements/mo-319023.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-319023.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a discrete valued (with discrete valuation $v$) complete local division ring with ring of valuation $V$. Let $F$ be a compact subset of $V$. Suppose that for all $x\\in F$ and for all $y\\in V^\\times$, one has $x^y:=yxy^{-1}\\in F$. Can one find a finite number of elements $b_1,\\dotsc,b_r\\in F$ and an $e\\in\\mathbb N$, denoting $B_i:=\\{x\\in V\\mid v(b_i-x)\\ge e\\}$, such that $B_i\\cap B_j=\\emptyset$ and $F\\subset \\bigcup_{i=1}^rB_i$ and for all $1\\le i\\le r$ and for all $y\\in V^\\times$, $yB_iy^{-1}\\subset B_i$.\n\nThat's clearly true in the commutative case, but I do not if it is true when $K$ is not commutative.",
+  "lean": "theorem main : ∀ {K : Type*} [DivisionRing K] [Valued K ℤᵐ⁰] [CompleteSpace K],\n    Function.Surjective (Valued.v : Valuation K ℤᵐ⁰) →\n    ∀ (F : Set (Integers K)), IsCompact F →\n      (∀ x ∈ F, ∀ u : (Integers K)ˣ, unitConjugate u x ∈ F) →\n      ∃ (e : ℕ) (centers : Finset (Integers K)), 0 < e ∧\n        (∀ b ∈ centers, b ∈ F) ∧\n        (∀ b ∈ centers, ∀ c ∈ centers, b ≠ c → Disjoint (depthBall e b) (depthBall e c)) ∧\n        (∀ x ∈ F, ∃ b ∈ centers, x ∈ depthBall e b) ∧\n        ∀ b ∈ centers, ∀ (u : (Integers K)ˣ) (x : Integers K),\n          x ∈ depthBall e b → unitConjugate u x ∈ depthBall e b",
+  "solution": {
+    "problem_id": "mo-319023",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116811",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T21:45:22.974951+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:50Z"
+}

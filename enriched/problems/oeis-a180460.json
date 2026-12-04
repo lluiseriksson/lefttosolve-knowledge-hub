@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a180460",
+  "title": "A180460: a(n) is the smallest number m such that sigma(m)=22^n, or 0 if m does not exist.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A180460",
+  "module": "OMAStatements.S_oeis_a180460",
+  "file": "statements/oeis-a180460.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a180460.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: Given any even integer E not a power of 2 (see A078426) there exists a positive integer N such that for all n>=N the equation sigma(m)=E^n has at least one solution for m.",
+  "lean": "theorem main : ∀ E : ℕ, 0 < E → Even E → (¬ ∃ k : ℕ, E = 2 ^ k) →\n    ∃ N : ℕ, 0 < N ∧ ∀ n : ℕ, N ≤ n → ∃ m : ℕ, sigma 1 m = E ^ n",
+  "solution": {
+    "problem_id": "oeis-a180460",
+    "handle": "KalleNikula-Gill",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149683",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T09:34:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:47Z"
+}

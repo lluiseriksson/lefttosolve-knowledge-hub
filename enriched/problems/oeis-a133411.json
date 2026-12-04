@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a133411",
+  "title": "A133411: Smallest highly composite number of the form k*a(n-1) where k is an integer greater than 1.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A133411",
+  "module": "OMAStatements.S_oeis_a133411",
+  "file": "statements/oeis-a133411.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a133411.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: subsequence of A019505.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, 1 ≤ m ∧ b m = a n",
+  "solution": {
+    "problem_id": "oeis-a133411",
+    "handle": "drdedge",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121157",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-01T22:08:32.034572+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:49Z"
+}

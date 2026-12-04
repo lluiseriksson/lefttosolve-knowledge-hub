@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T09:37:05Z` (Cycle #98).
+Updated `2026-12-04T09:47:01Z` (Cycle #99).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -68,15 +68,14 @@ Updated `2026-12-04T09:37:05Z` (Cycle #98).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `90` steps solved in last 24h (`3468` total solved steps)
+- **`Erdos1052.erdos_1052`**: `93` steps solved in last 24h (`3469` total solved steps)
 - **`Erdos396.erdos_396`**: `27` steps solved in last 24h (`912` total solved steps)
-- **`Erdos101.erdos_101`**: `19` steps solved in last 24h (`1111` total solved steps)
+- **`Erdos101.erdos_101`**: `18` steps solved in last 24h (`1112` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `15` steps solved in last 24h (`934` total solved steps)
 - **`Green14.W_3_15`**: `8` steps solved in last 24h (`41` total solved steps)
-- **`arxiv-2509.07792`**: `6` steps solved in last 24h (`8` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `5` steps solved in last 24h (`324` total solved steps)
+- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `4` steps solved in last 24h (`38` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `4` steps solved in last 24h (`103` total solved steps)
-- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `3` steps solved in last 24h (`37` total solved steps)
 - **`Erdos360.erdos_360`**: `3` steps solved in last 24h (`12` total solved steps)
 - **`Erdos1135.erdos_1135`**: `3` steps solved in last 24h (`30` total solved steps)
 - **`Green93.green_93.variants.bskk_small`**: `2` steps solved in last 24h (`2` total solved steps)
@@ -86,6 +85,7 @@ Updated `2026-12-04T09:37:05Z` (Cycle #98).
 - **`Erdos599.erdos_599`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
+- **`opg-2-accessibility-of-primes`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `1` steps solved in last 24h (`110` total solved steps)
 - **`oeis-a289760`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`Green100.green_100.variants.operator_norm`**: `1` steps solved in last 24h (`13` total solved steps)

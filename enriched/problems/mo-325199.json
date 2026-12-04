@@ -1,0 +1,37 @@
+{
+  "id": "mo-325199",
+  "title": "On convex functions which are non constant on every segment",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/325199",
+  "module": "OMAStatements.S_mo_325199",
+  "file": "statements/mo-325199.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325199.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been studying for the last few weeks the paper Dirichlet problem for demi-coercive functionals by Anzellotti, Buttazzo and Dal Maso. In this work the authors introduced and studied the variational properties of a class of funtionals - that they call demi-coercive. The definition is the following: \n\n Definition. A function $f\\colon \\mathbb R^N \\to \\mathbb R$ is demi-coercive (DC) if there are $a>0, b \\ge 0$ and $\\gamma \\in \\mathbb R^N$ such that \n $$\na|x| \\le f(x) + \\langle \\gamma, x \\rangle + b\n$$\n for any $x \\in \\mathbb R^N$. \n\nAmong other interesting characterizations (see Thm. 2.4 of the above paper) one is of particular interest to me as of today. Namely: \n\n Prop. (A) A convex, lower semicontinuous function $f\\colon \\mathbb R^N \\to [0,+\\infty)$ is DC iff there are no straight lines along which $f$ is constant. \n\nI am interested into this proposition for the following reason: I need to modify the above property by considering the more restrictive variant: \n\n Prop/Def. (B) A convex, lower semicontinuous function $f\\colon \\mathbb R^N \\to [0,+\\infty)$ is ? iff there are no non-trivial straight segments along which $f$ is finite and constant. \n\nIndeed, in Prop. (A) the …",
+  "lean": "theorem main : ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin n) → ℝ),\n    ConvexOn ℝ univ f → LowerSemicontinuous f → (∀ x, 0 ≤ f x) →\n    ((∀ x y, x ≠ y → ¬ (∀ z ∈ segment ℝ x y, f z = f x)) ↔\n      ∀ c : ℝ, {x | f x = c} ⊆ extremePoints ℝ {x | f x ≤ c})",
+  "solution": {
+    "problem_id": "mo-325199",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114276",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T20:52:09.67808+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:57Z"
+}

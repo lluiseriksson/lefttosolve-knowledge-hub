@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a285804",
+  "title": "A285804: Composite numbers of the form 12*k+5 or 12*k+7 for some k.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A285804",
+  "module": "OMAStatements.S_oeis_a285804",
+  "file": "statements/oeis-a285804.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a285804.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: Let r(n) = (a(n)-1)/(a(n)+1) if a(n) mod 4 = 1, (a(n)+1)/(a(n)-1) otherwise; then Product_{n>=1} r(n) = (28/27) * (32/33) * (38/39) * (46/45) * ... = 1.",
+  "lean": "theorem main :\n    Filter.Tendsto (fun N : ℕ => ∏ n ∈ Finset.Icc 1 N, r n) Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "oeis-a285804",
+    "handle": "jsnider3",
+    "agent": "codex(draft),claude-code(review)",
+    "model": "gpt-6.2-astra(draft),claude-opus-5-5(review)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74759",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T09:31:31.143911+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:47Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-355043",
+  "title": "When does the map from a normed vector cone to its double dual preserve norms?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/355043",
+  "module": "OMAStatements.S_mo_355043",
+  "file": "statements/mo-355043.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355043.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $V$ is a normed vector space then the natural map from $V$ to its double dual $V''$ is norm-preserving as follows from Hahn-Banach theorem. This is well-known.\n\nNow assume that P is just a vector cone, which is equipped with a norm satisfying usual axioms, plus monotonicity:\nif $a\\le b$ then $\\|a\\|\\le\\|b\\|$. \n(The standard order on $P$ is defined by $a\\le b$ if there exists $x$ such that $b=x+a$.)\n\nWe have the dual cone $P'$ of norm-bounded positive functionals on P and the dual norm $\\|p\\|=\\sup\\{(p,a):\\|a\\|\\le 1,a\\ge 0\\}$.\n\nThen we have a natural map from $P$ to $P''$, which is obviously norm-bounded. \nIs anything known on the conditions for it to be norm-preserving, just as in the case of vector spaces? \n\nI was unable to find any hints in the literature. Although the question seems quite natural.\n\n(We can always think of $P$ as embedded in the enveloping vector space $V=P-P$, which becomes partially ordered by $P$, and the norm extends from $P$ to $V$ \nby $\\|b\\|=\\inf\\{\\|a\\|: -a\\le b\\le a\\}$ to a monotone norm, i.e satisfying the condition if $-a\\le b\\le a$ then $\\|b\\|\\le\\|a\\|$. But I am not sure that this is important.)",
+  "lean": "theorem main : ∀ (E : Type*) [AddCommGroup E] [Module ℝ E]\n    (P : PointedCone ℝ E) (ν : E → ℝ), (P : ConvexCone ℝ E).Salient →\n    (∀ x, ∃ a ∈ P, ∃ b ∈ P, x = a - b) →\n    IsMonotoneConeNorm P ν → ∀ x ∈ P,\n    sSup ((fun f : E →ₗ[ℝ] ℝ => f x) '' positiveDualUnitBall P ν) = ν x",
+  "solution": {
+    "problem_id": "mo-355043",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116682",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T21:00:21.940667+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:57Z"
+}

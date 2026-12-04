@@ -1,0 +1,36 @@
+{
+  "id": "mo-141516",
+  "title": "Bits required to encode difference between number of subgraphs with odd number of edges and number of subgraphs with even number of edges",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/141516",
+  "module": "OMAStatements.S_mo_141516",
+  "file": "statements/mo-141516.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-141516.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H = ( V, E )$ be a $k$-uniform connected hypergraph, with $n = |V|$ vertices and $m = |E|$ hyperedges. Let $O_w$ be the number of edge induced subgraphs of $H$ having $w$ vertices and an odd number of hyperedges. Let $E_w$ be the number of edge induced subgraphs of $H$ having $w$ vertices and an even number of hyperedges. Let $\\Delta_w = O_w - E_w$.\n\nLet $b_w$ be the number of bits required to encode $\\Delta_w$. Let $b = \\displaystyle\\max_{\\substack{w}} b_w$.\n\nI'm interested in how $b$ grows. I would like to determine the best possible upper bound for $b$ which is expressible as a function of only $n$, $m$ and $k$. More precisely, I would like to determine a function $f(n,m,k)$ having both the following properties:\n\n• $b \\leq f( n, m, k )$ for any $k$-uniform hypergraph $H$ having $n$ vertices and $m$ hyperedges.\n\n• $f(n,m,k)$ grows slower than any other function which satisfies the 1st property.\n\nIn general both $O_w$ and $E_w$ are exponential in $m$, therefore I expect that their difference $\\Delta_w$ is not exponential in $m$ and thus that $b \\in o( m )$. \n\nHowever for the moment I've no clue on how to try to prove this.\n\n Questions \n\n • How does $b$ grow with respect to …",
+  "lean": "theorem main :\n    ∀ k : ℕ, ∀ ε : ℝ, 0 < ε → ∃ M : ℕ, ∀ (n : ℕ) (E : Finset (Finset (Fin n))),\n      (∀ e ∈ E, e.card = k) → IsConnectedHypergraph E → M ≤ E.card →\n        (bits E : ℝ) ≤ ε * (E.card : ℝ)",
+  "solution": {
+    "problem_id": "mo-141516",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "sonnet",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120520",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T21:15:28.037379+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:53Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-239152",
+  "title": "Missing count in number of perfect matchings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/239152",
+  "module": "OMAStatements.S_mo_239152",
+  "file": "statements/mo-239152.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239152.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f(G)$ give number of perfect matchings of a graph $G$.\n\nDenote $\\mathcal N_{2n}=\\{0,1,2,\\dots,n!-1,n!\\}$.\n\nDenote collection of all $2n$ vertex balanced bipartite graph to be $\\mathcal G_{2n}$.\n\nThere are many $m\\in\\mathcal N_{2n}$ that do not have a $G\\in \\mathcal G_{2n}$ such that $f(G)=m$ (refer Are all numbers from $1$ to $n!$ the number of perfect matchings of some bipartite graph?).\n\nHow many numbers do we hit or miss in $\\mathcal N_{2n}$?\n\n Can $\\bigg|{\\big\\{m\\in\\mathcal N_{2n}:f^{-1}(m)\\cap\\mathcal G_{2n}\\neq\\emptyset\\big\\}}\\bigg|=O(2^{n^c})$ hold for some fixed $c\\in(0,1)$?\n\nConjecture (Update):\n\n $\\bigg|{\\big\\{m\\in\\mathcal N_{2n}:f^{-1}(m)\\cap\\mathcal G_{2n}\\neq\\emptyset\\big\\}}\\bigg|={n^{\\Omega(n)}}$ holds.",
+  "lean": "theorem main : ∃ c : ℝ, 0 < c ∧ ∀ᶠ n : ℕ in Filter.atTop,\n    (n : ℝ) ^ (c * n) ≤ ((Finset.univ : Finset (Fin n → Fin n → Bool)).image\n      (fun M => (Matrix.of (fun i j => if M i j then (1 : ℕ) else 0)).permanent)).card",
+  "solution": {
+    "problem_id": "mo-239152",
+    "handle": "hkvst",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110192",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T21:30:13.681028+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:51Z"
+}

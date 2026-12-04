@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2202.11288",
+  "title": "Fast algebraic multigrid for block-structured dense and Toeplitz-like-plus-Cross systems arising from nonlocal diffusion problems",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2202.11288",
+  "module": "OMAStatements.S_arxiv_2202_11288",
+  "file": "statements/arxiv-2202.11288.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2202.11288.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, how to build/check restriction and prolongation operators in practical of AMG methods for nonsymmetric {\\em sparse} systems is still an interesting open question [Brezina, Manteuffel, McCormick, Runge, and Sanders, SIAM J.\n\nAlgebraic multigrid (AMG) is one of the most efficient iterative methods for solving large sparse system of equations. However, how to build/check restriction and prolongation operators in practical of AMG methods for nonsymmetric {\\em sparse} systems is still an interesting open question [Brezina, Manteuffel, McCormick, Runge, and Sanders, SIAM J. Sci. Comput. (2010); Manteuffel and Southworth, SIAM J. Sci. Comput. (2019)]. This paper deals with the block-structured dense and Toeplitz-like-plus-Cross systems, including {\\em nonsymmetric} indefinite, symmetric positive definite (SPD), arising from nonlocal diffusion problem and peridynamic problem. The simple (traditional) restriction operator and prolongation operator are employed in order to handle such block-structured dense and Toeplitz-like-plus-Cross systems, which is convenient and efficient when employing a fast AMG. We focus our efforts on providing the detailed proof of the convergence of the two-grid method for such SPD situations. The numerical experiments are performed in order to verify the convergence with a computational cost of only …",
+  "lean": "theorem main : ∀ (n N : ℕ) (a : ℤ → ℝ) (M : Matrix (Fin (2 * n + 1)) (Fin (2 * n + 1)) ℝ),\n    (∀ p q : Fin (2 * n + 1), p.val < N → q.val < N → M p q = a ((q.val : ℤ) - (p.val : ℤ))) →\n    ∀ i j : Fin n, 2 * i.val + 2 < N → 2 * j.val + 2 < N →\n      8 * galerkin n M i j =\n        a (2 * ((j.val : ℤ) - (i.val : ℤ)) - 2) + 4 * a (2 * ((j.val : ℤ) - (i.val : ℤ)) - 1)\n          + 6 * a (2 * ((j.val : ℤ) - (i.val : ℤ)))\n          + 4 * a (2 * ((j.val : ℤ) - (i.val : ℤ)) + 1) + a (2 * ((j.val : ℤ) - (i.val : ℤ)) + 2)",
+  "solution": {
+    "problem_id": "arxiv-2202.11288",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114484",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-01T20:52:09.506519+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:58Z"
+}

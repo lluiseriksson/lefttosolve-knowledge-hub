@@ -1,0 +1,37 @@
+{
+  "id": "mo-445169",
+  "title": "What structure is preserved by pseudo-homeomorphisms of pseudo-Euclidean spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/445169",
+  "module": "OMAStatements.S_mo_445169",
+  "file": "statements/mo-445169.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-445169.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us recall that for integer numbers $t,s\\ge 0$ the pseudo-Euclidean space $\\mathbb R^{t,s}$ is the vector space $\\mathbb R^{t+s}$ endowed with the quadratic form $q_{t,s}:\\mathbb R^{t+s}\\to\\mathbb R$ assigning to every vector $x=(x)_{i\\in t+s}$ the real number $$q_{t,s}(x)=\\sum_{i\\in t}x_i^2-\\sum_{j\\in s}x_{t+j}^2.$$\nThe pseudo-Euclidean space $\\mathbb R^{1,3}$, called the Minkowski spacetime, plays an important role in the Einstein Relativity Theory.\n\nFor every $x\\in\\mathbb R^{t,s}$ and $\\varepsilon>0$, let $$B_{t,s}(x,\\varepsilon):=\\{y\\in\\mathbb R^{t,s}:|q_{t,s}(x-y)|<\\varepsilon^2\\}$$be the pseudo-ball of radius $\\varepsilon$ around $x$.\n\nIn the pseudo-Euclidean space $\\mathbb R^{1,1}$ the pseudo-ball of radius one around zero is the set of points between the hyperbolas:\n\nA function $f:\\mathbb R^{t,s}\\to \\mathbb R^{t,s}$ is defined to be pseudo-continuous if $$\\forall x\\in\\mathbb R^{t,s}\\;\\forall\\varepsilon>0\\;\\exists \\delta>0\\;f[B_{t,s}(x,\\delta)]\\subseteq B_{t,s}(f(x),\\varepsilon).$$\n\nA function $f:\\mathbb R^{t,s}\\to \\mathbb R^{t,s}$ is defined to be a pseudo-homeomorphism of the pseudo-Euclidean space $\\mathbb R^{t,s}$ if $f$ is bijective and the functions $f$ and …",
+  "lean": "theorem main : ∀ f : Plane ≃ Plane,\n    (PCont f ∧ PCont f.symm) ↔\n    ∃ g h : ℝ ≃ ℝ, Radial g ∧ Radial h ∧\n      ((∀ p : Plane, f p = (g p.1, h p.2)) ∨\n       (∀ p : Plane, f p = (h p.2, g p.1)))",
+  "solution": {
+    "problem_id": "mo-445169",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117440",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T21:07:49.791184+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:55Z"
+}

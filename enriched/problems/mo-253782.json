@@ -1,0 +1,36 @@
+{
+  "id": "mo-253782",
+  "title": "Asymptotic Analysis of a Combinatorial Quantity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/253782",
+  "module": "OMAStatements.S_mo_253782",
+  "file": "statements/mo-253782.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253782.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am investigating a particular problem related with generalized derangements. It is as follows: \n\nImagine that you a have a collection of $2N$ objects each one of a unique type: $1,2,3$ or $4$. Objects of the same type are indistinguishable. You have $n_1$ objects of type $1$, ... and $n_4$ objects of type $4$. Here $n_1,n_2,n_3,n_4$ are given non-negative integers such that $n_1+n_2=n_3+n_4=N$. You also have four boxes $Q_1,Q_2,Q_3$ and $Q_4$. Box $Q_1$ has room for $n_1$ objects, ... and box $Q_4$ has room for $n_4$ objects. Lets call by $A$ any general rearrangement of all the objects in the given boxes. For a given rearrangement $A$, denote by $A_1$ the number of objects of type $1$ in box $Q_1$, ... and by $A_4$ the number of objects of type $4$ in box $Q_4$. \n\nThe problem consists in finding a lower bound for the following quantity\n$$\nB(n_1,...,n_4)=\\sum_{A} (-1)^{A_1+A_2+A_3+A_4}\n$$\nas $N\\to\\infty$. My conjecture is that \n$$\nB(n_1,...,n_4)\\geq \\epsilon\\frac{4^N}{N},\n$$\nwhere $\\epsilon$ is a positive number independent of $n_1,n_2,n_3$ and $n_4$.\n\nWhat is known is (see Gillis and Kleeman):\n\n1) $B$ is strictly positive .\n\n2) There is huge closed formula for $B$ which is …",
+  "lean": "theorem main : ∃ ε : ℝ, 0 < ε ∧ ∀ (N : ℕ) (n : Fin 4 → ℕ), 1 ≤ N → n 0 + n 1 = N →\n    n 2 + n 3 = N → ε * 4 ^ N / N ≤ B n",
+  "solution": {
+    "problem_id": "mo-253782",
+    "handle": "hkvst",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/107361",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T21:30:15.550189+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:50Z"
+}

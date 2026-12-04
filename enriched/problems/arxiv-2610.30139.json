@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.30139",
+  "title": "A General Variable Neighborhood Search for Logistic Network Flow Design with Nonlinear Edge Costs and Transshipment Capacities",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.30139",
+  "module": "OMAStatements.S_arxiv_2610_30139",
+  "file": "statements/arxiv-2610.30139.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.30139.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We formulate the problem as a mixed integer linear program in both an arc-based and a path-based form, derive its linear relaxation, and propose a metaheuristic solver based on General Variable Neighborhood Search (GVNS).\n\nWe study the problem of routing multiple commodities through a logistic transport network so as to minimise the joint cost of vehicle movements and of transshipment (reload) operations at intermediate storages. The problem combines two features that are common in practice but rarely treated together: edge costs that are nonlinear in the transported volume, because freight is carried by vehicles of fixed capacity, and hard upper bounds on the volume that can be reloaded at each node. We formulate the problem as a mixed integer linear program in both an arc-based and a path-based form, derive its linear relaxation, and propose a metaheuristic solver based on General Variable Neighborhood Search (GVNS). The method works in the path space and relies on three problem-specific neighborhoods that generate new candidate paths by (i) shortest paths under a reload-aware metric, (ii) edges carrying partially loaded vehicles, and (iii) detours around congested storages. We evaluate the method on our open benchmark for this problem (arXiv:2606.20653): a corpus of realistic logistic networks calibrated on real road graphs …",
+  "lean": "theorem main :\n    ∀ {P E K V : Type} [Fintype P] [Fintype E]\n      [DecidableEq E] [DecidableEq K] [DecidableEq V]\n      (commodity : P → K) (roads : P → Finset E) (transit : P → Finset V)\n      (d : K → ℝ) (W f : V → ℝ) (c : E → ℝ) (C : ℝ),\n      0 < C → (∀ e, 0 ≤ c e) →\n      ∀ x, feasibleFlow commodity transit d W x →\n      let load := edgeLoad roads x\n      let count := fun e => load e / C\n      let cost := fun y : E → ℝ =>\n        (∑ e, c e * y e) + ∑ p, x p * (∑ v ∈ transit p, f v)\n      let reduced := ∑ p, x p * ((∑ e ∈ roads p, c e) / C + ∑ v ∈ transit p, f v)\n      (∀ e, 0 ≤ count e ∧ load e = C * count e) ∧\n      cost count = reduced ∧\n      ∀ y : E → ℝ, (∀ e, load e ≤ C * y e) → reduced ≤ cost y",
+  "solution": {
+    "problem_id": "arxiv-2610.30139",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144828",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T09:37:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:42Z"
+}

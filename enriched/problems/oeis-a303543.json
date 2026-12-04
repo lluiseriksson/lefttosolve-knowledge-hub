@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a303543",
+  "title": "A303543: Number of ways to write n as a^2 + b^2 + C(k) + C(m) with 0 <= a <= b and 0 < k <= m, where C(k) denotes the Catalan number binomi",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A303543",
+  "module": "OMAStatements.S_oeis_a303543",
+  "file": "statements/oeis-a303543.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a303543.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) > 0 for all n > 1. In other words, any integer n > 1 can be written as the sum of two squares and two Catalan numbers. · This is similar to the author's conjecture in A303540. It has been verified that a(n) > 0 for all n = 2..10^9.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 1 < n →\n      ∃ a b k m : ℕ, 0 < k ∧ 0 < m ∧ a ^ 2 + b ^ 2 + catalan k + catalan m = n",
+  "solution": {
+    "problem_id": "oeis-a303543",
+    "handle": "DevinWatson",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/108529",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T21:07:51.203158+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:54Z"
+}

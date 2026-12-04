@@ -1,0 +1,36 @@
+{
+  "id": "mo-224369",
+  "title": "\"Natural\" action of a semidirect product of groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/224369",
+  "module": "OMAStatements.S_mo_224369",
+  "file": "statements/mo-224369.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-224369.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a group $N$ acting on a set $X$, and a group $Q$ acting on $Y$. Moreover, we are given $\\phi: Q \\to \\mathrm{Aut}(N)$. \n\nMy question is, is there a \"natural\" action on a set that can be constructed from $X$ and $Y$ (maybe $X \\times Y$?) on which the semidirect product $N \\rtimes_{\\varphi} Q$ acts. \n\nFor example, when $\\phi$ is trivial (so we are considering direct product of groups), then the answer to this question is trivial (our set is $X \\times Y$ and the action is coordinatewise). \n\nPS In general I am interested in a case when $X$ and $Y$ have more structure, but let us start with sets.",
+  "lean": "theorem main :\n    ∀ (N Q X Y : Type) [Group N] [Group Q] [MulAction N X] [MulAction Q Y]\n      (φ : Q →* MulAut N),\n      (∃ ρ : (N ⋊[φ] Q) →* Equiv.Perm (Quotient (quotientRel (X := X) φ) × Y),\n        ∀ (g : N ⋊[φ] Q) (x : X) (y : Y),\n          ρ g (Quotient.mk _ x, y) = (Quotient.mk _ (g.left • x), g.right • y)) ∧\n      (φ = 1 → quotientRel (X := X) φ = ⊥)",
+  "solution": {
+    "problem_id": "mo-224369",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/150034",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T09:34:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:43Z"
+}

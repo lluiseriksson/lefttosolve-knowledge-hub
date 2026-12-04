@@ -1,0 +1,37 @@
+{
+  "id": "mo-21235",
+  "title": "How to shown that the Tangent Bundle of a vector space is a Vector Bundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/21235",
+  "module": "OMAStatements.S_mo_21235",
+  "file": "statements/mo-21235.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-21235.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello,\n\nI have the following question about the tangent bundle $T_M =\n\\bigcup_{p \\in M} \\{p\\} \\times T_p M$ defined on a manifold $M$ of class $C^r$\nmodeled on a normed space $X$. My problem is showing that the tangent bundle\nalso forms a vector bundle. I found the following definition of a vector\nbundle\n\nA vector bundle is a tuple $E, B, \\pi, F, \\mathcal{T}$ where $E, B$ are\ntopological spaces, \\ $\\pi : E \\rightarrow B$ a continuous surjection, $F$ a\nnormed metric space, $\\mathcal{T}$ is a family $\\{U_i, \\varphi_i \\}_{i \\in I}$\nof homeomorphism $\\varphi_i : U_i \\times F \\rightarrow \\pi^{- 1} (U_i)$ with\n$B = \\bigcup_{i \\in I} U_i$ such that\n\n• $\\forall b \\in B \\succ \\pi^{- 1} (\\{b\\})$ has the structure of a\nnormed vectorspace\n\n• $\\forall i \\in I$ we have $\\forall x \\in U_i$ and $\\forall v \\in F$\nthat $\\pi (\\varphi_i (x, v)) = x$\n\n• $\\forall i \\in I, x \\in U_i$ the map $\\varphi_i^{(x)} : F \\rightarrow\n \\pi^{- 1} (\\{x\\})$ defined by $\\varphi_i^{(x)} (v) = \\varphi_i (x, v)$ is a\nlinear function between the vector spaces $F$ and $\\pi^{- 1} (\\{x\\})$ \n\nWe call\n\n• $E$ the total space of the vector bundle\n\n• $B$ the base space of the vector bundle\n\n• $\\pi$ is the projection map of the …",
+  "lean": "theorem main : ∀ (E H M : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]\n    (I : ModelWithCorners ℝ E H) [IsManifold I 1 M],\n    VectorBundle ℝ E (TangentSpace I : M → Type) ∧\n      ∀ x : M,\n        let e := trivializationAt E (TangentSpace I) x\n        e.source = Bundle.TotalSpace.proj ⁻¹' (chartAt H x).source ∧\n        e.target = (chartAt H x).source ×ˢ (univ : Set E) ∧\n        ∀ z : TangentBundle I M, e z =\n          (z.1, fderivWithin ℝ\n            ((chartAt H x).extend I ∘ ((chartAt H z.1).extend I).symm)\n            (range I) ((chartAt H z.1).extend I z.1) z.2)",
+  "solution": {
+    "problem_id": "mo-21235",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/150090",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T09:37:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-427623",
+  "title": "Bounding chain lengths in a \"balls in boxes\" poset",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/427623",
+  "module": "OMAStatements.S_mo_427623",
+  "file": "statements/mo-427623.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427623.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given are constants $c_i>0$, $i\\in\\{1,\\dots,k\\}$, and $n$ indistinguishable balls distributed among $k$ distinguishable boxes as $(n_1,\\dots, n_k)$ (so that $\\sum_i n_i = n$). We are allowed to move a ball from box $i$ to box $j$ if $c_j n_j < c_i (n_i -1)$. Does there exist a constant $\\lambda>0$ so that for any choice of $n,k,\\{c_i\\}_{i=1}^k$ this process necessarily stops after at most $\\lambda n^2$ steps?\n\nThis can be thought of as follows: Each configuration of balls $(n_1,\\dots,n_k)$ has an energy $\\sum_i c_i (n_i^2 - n_i)$, and you are allowed to move a ball from one box to another only if it strictly lowers the energy. (From this perspective, the tricky bit is that you are only allowed to move one ball at a time, which prevents you from hitting every state on the way from high energy to low.)\n\nThis problem was posed on MSE here, and despite being bountied it did not get any responses that I think are likely to lead to a solution. I've experimented with this problem a bit, and also with the somewhat more general problem where the energy has the form $\\sum_i \\phi_i(n_i)$, for arbitrary increasing, convex functions $\\phi_i$, and I've not been able to find a case where you can …",
+  "lean": "theorem main : ∃ lam : ℝ, 0 < lam ∧ ∀ (k : ℕ) (c : Fin k → ℝ), (∀ i, 0 < c i) →\n    ∀ (L : ℕ) (s : ℕ → Fin k → ℕ), (∀ t < L, Move c (s t) (s (t + 1))) →\n      (L : ℝ) ≤ lam * (∑ i, s 0 i : ℕ) ^ 2",
+  "solution": {
+    "problem_id": "mo-427623",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106064",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T21:30:12.529916+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:52Z"
+}

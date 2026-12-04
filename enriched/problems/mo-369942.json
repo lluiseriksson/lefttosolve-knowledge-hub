@@ -1,0 +1,36 @@
+{
+  "id": "mo-369942",
+  "title": "Analogue of Lipschitz continuity of $W^{1,\\infty}$ for Hölder continuity and Sobolev-Slobodeckij spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/369942",
+  "module": "OMAStatements.S_mo_369942",
+  "file": "statements/mo-369942.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369942.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A function $u : U \\rightarrow \\mathbb R$ is an element of the Hölder space $C^{\\alpha}(U)$ if\n\n• $\\sup\\limits_{x \\in U} |u(x)| < \\infty$\n\n• $\\sup\\limits_{x,y \\in U} \\dfrac{|u(x) - u(y)|}{|x-y|^\\alpha} < \\infty$\n\nA function $u : U \\rightarrow \\mathbb R$ is an element of the fractional Sobolev space $W^{\\alpha,\\infty}(U)$ if\n\n• $\\mathrm{esssup}_{x \\in U} |u(x)| < \\infty$\n\n• $\\mathrm{esssup}_{x,y \\in U} \\dfrac{|u(x) - u(y)|}{|x-y|^\\alpha} < \\infty$\n\nHere, $\\mathrm{esssup}$ denotes the essentially supremum.\n\nClearly, $C^\\alpha(U)$ is a subspace of $W^{\\alpha,\\infty}(U)$. Does the converse statement hold, that is, $W^{\\alpha,\\infty}(U)$ is a subspace of $C^\\alpha(U)$?\n\nThe claim is true if $\\alpha = 1$ when $U$ has sufficient boundary regularity, in which case we just deal with Rademacher's theorem: a function is Lipschitz continuous if and only if it is essentially bounded with essentially bounded derivatives.\n\nThe generalization is claimed in the Encyclopedia of Math but no reference is given.\n\nDoes there exist a short proof or an explicit reference in the literature (paper, textbook)?",
+  "lean": "theorem main : ∀ (n : ℕ) (U : Set (EuclideanSpace ℝ (Fin n))) (α : ℝ),\n    IsOpen U → 0 < α → α ≤ 1 →\n    ∀ u : EuclideanSpace ℝ (Fin n) → ℝ,\n      (∃ M : ℝ, ∀ᵐ x ∂(volume.restrict U), |u x| ≤ M) →\n      (∃ C : ℝ, ∀ᵐ p ∂((volume.restrict U).prod (volume.restrict U)),\n          |u p.1 - u p.2| ≤ C * ‖p.1 - p.2‖ ^ α) →\n      ∃ v : EuclideanSpace ℝ (Fin n) → ℝ,\n        (∃ M : ℝ, ∀ x ∈ U, |v x| ≤ M) ∧\n        (∃ C : ℝ, ∀ x ∈ U, ∀ y ∈ U, |v x - v y| ≤ C * ‖x - y‖ ^ α) ∧\n        ∀ᵐ x ∂(volume.restrict U), u x = v x",
+  "solution": {
+    "problem_id": "mo-369942",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/115340",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T20:52:09.178128+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:58Z"
+}

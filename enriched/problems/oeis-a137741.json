@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a137741",
+  "title": "A137741: Number of different strings of length n+4 obtained from \"123...n\" by iteratively duplicating any substring.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 24,
+  "points": 24,
+  "ref": "https://oeis.org/A137741",
+  "module": "OMAStatements.S_oeis_a137741",
+  "file": "statements/oeis-a137741.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a137741.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "a(n) = n^4 for n=1,2; a(n) = 1/24*(n+3)*(n^3+15*n^2+50*n-96) for n>2 (conjectured). · G.f.: x*(x^6+x^5-8*x^4+x^3+16*x^2-11*x-1) / (x-1)^5 (conjectured).",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    (a n : ℚ) =\n      if n ≤ 2 then (n : ℚ) ^ 4\n      else ((n : ℚ) + 3) * ((n : ℚ) ^ 3 + 15 * (n : ℚ) ^ 2 + 50 * (n : ℚ) - 96) / 24",
+  "solution": {
+    "problem_id": "oeis-a137741",
+    "handle": "RoaringRagnar",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74746",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-04T09:23:17.828112+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:48Z"
+}

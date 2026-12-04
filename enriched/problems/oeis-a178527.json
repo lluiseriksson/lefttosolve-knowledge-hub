@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a178527",
+  "title": "A178527: Primes p such that either p - 2 or p + 2 has more than two distinct prime divisors.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A178527",
+  "module": "OMAStatements.S_oeis_a178527",
+  "file": "statements/oeis-a178527.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a178527.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Sequence contains \"many\" pairs of cousin primes. More exactly, our conjectures are: (1) sequence contains almost all cousin primes; (2)for x >= 107, c(x)/A(x) > C(x)/pi(x), where A(x), c(x) and C(x) are the counting functions for this sequence, cousin pairs in this sequence and all cousin pairs respectively. · The probability that n has no more than two prime divisors is, as well known, O(log(log(n))/log(n)), i.e., it is natural to conjecture that almost all cousin pairs are in the sequence. Furthermore, it is natural to conjecture that the inequality is true as well, since A(x) < pi(x).",
+  "lean": "theorem main : ∀ x : ℕ, 107 ≤ x →\n    count ordinaryPair (x-4) * count inSequence x <\n      count sequencePair (x-4) * count Nat.Prime x",
+  "solution": {
+    "problem_id": "oeis-a178527",
+    "handle": "Air-crypto",
+    "agent": "codex",
+    "model": "gpt-6.2-astra + gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149876",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T09:33:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:43Z"
+}

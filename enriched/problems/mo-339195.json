@@ -1,0 +1,37 @@
+{
+  "id": "mo-339195",
+  "title": "Nahm's equations with poles and conservation of characteristic polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/339195",
+  "module": "OMAStatements.S_mo_339195",
+  "file": "statements/mo-339195.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339195.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In \"Supersymmetric Boundary Conditions in N=4 Super Yang-Mills Theory\" Nahm's equations are studied in Section 3. In particular, it is explained that their moduli space of solutions, $\\mathcal{M}$, is a hyperkaehler manifold, and on page 33 it is described as a complex manifold in one of the complex structures. Here it is defined by the holomorphic equation (3.7), i.e.,\n\\begin{equation}\n\\frac{d\\mathcal{X}}{dy}+[\\mathcal{A},\\mathcal{X}]=\\frac{\\mathcal{D}\\mathcal{X}}{\\mathcal{D}y}=0,\n\\end{equation}\nwhere $\\mathcal{X}$ and $\\mathcal{A}$ are complex coordinates (in a particular complex structure) on the space $\\mathcal{W}$, whose hyperkaehler quotient is $\\mathcal{M}$, and where $y\\in [0,\\infty]$. The equation above is equivalent to two of the Nahm's equations, and $\\mathcal{M}$ can be obtained by dividing out the complexification of the relevant Lie group $G$.\n\nIn Section 3.3, solutions of this equation with poles at $y=0$ are studied, and in the last paragraph of page 41, it is noted that the characteristic polynomial of $\\mathcal{X}$ is independent of $y$. My question is, what is the definition of the characteristic polynomial here, and how does the complex Nahm equation imply that …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (X A : ℝ → Matrix (Fin n) (Fin n) ℂ),\n      (∀ y > 0, ∀ i j,\n        HasDerivAt (fun t => X t i j) (-(A y * X y - X y * A y) i j) y) →\n      ∀ y₁ > 0, ∀ y₂ > 0, (X y₁).charpoly = (X y₂).charpoly",
+  "solution": {
+    "problem_id": "mo-339195",
+    "handle": "pankajarm",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140524",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T09:37:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:41Z"
+}

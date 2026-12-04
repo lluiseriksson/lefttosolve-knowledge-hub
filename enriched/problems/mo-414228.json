@@ -1,0 +1,36 @@
+{
+  "id": "mo-414228",
+  "title": "Regular pseudographs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/414228",
+  "module": "OMAStatements.S_mo_414228",
+  "file": "statements/mo-414228.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414228.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a counting known for $3$-regular (or any $n$-regular) pseudo graph of a given order $|V|$? An asymptotic result for connected (or disconnected) graphs is good enough. It would be even better to know an asymptotic counting with $2$-labeling, i.e. pseudo graph a given order $|V|$ labelled with two labels (say 0,1).",
+  "lean": "theorem main : ∀ n d c : ℕ,\n    Nat.card (RegPseudograph n d × (Fin n → Fin c)) =\n      c^n * MvPolynomial.coeff (regularDegree n d) (slots n d)",
+  "solution": {
+    "problem_id": "mo-414228",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120499",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T21:15:28.193496+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:52Z"
+}

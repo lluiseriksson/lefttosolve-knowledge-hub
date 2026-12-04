@@ -1,0 +1,37 @@
+{
+  "id": "mo-413621",
+  "title": "Smooth, non-analytic functions of non-normal matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/413621",
+  "module": "OMAStatements.S_mo_413621",
+  "file": "statements/mo-413621.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-413621.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My apologies if this isn't a well-enough-posed question, I think I'm partly unsure of what exact question to even ask.\n\nThere are many different ways in which we can take a function of a matrix.\n\n• We can apply a holomorphic function to any matrix, using power series, Cauchy's integral formula, or even just applying the known formula to the Jordan blocks.\n\n• We can apply any continuous (or up to measure zero, measurable) function to a normal matrix by approximating with Stone-Weierstrass, or applying the function to the eigenvalues.\n\n• We can apply a smooth (or even $C^k$, where $k$ is the size of the largest Jordan block) function to any matrix with real eigenvalues, by either using the formula on Jordan blocks or by approximating with Stone-Weierstrass in the $C^k$ norm.\n\nMy general question is therefore:\n\nWhat happens when we try to apply general smooth functions of $\\mathbb{C}$ to general matrices with complex eigenvalues?\n\nIf a matrix is diagonalizable, we can easily just diagonalize it, and apply any function to the eigenvalues. Even if it isn't diagonalizable, it seems we should still be able to apply the same formula to the Jordan blocks. While $f$ is not holomorphic, it …",
+  "lean": "theorem main : ∃ A B : Bool → ℕ → M, ∃ L : Bool → M,\n    L false ≠ L true ∧ ∀ b,\n      (∀ n, ConjImage (A b n) (B b n)) ∧\n      Tendsto (A b) atTop (𝓝 0) ∧ Tendsto (B b) atTop (𝓝 (L b))",
+  "solution": {
+    "problem_id": "mo-413621",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120210",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T21:15:24.764045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:53Z"
+}

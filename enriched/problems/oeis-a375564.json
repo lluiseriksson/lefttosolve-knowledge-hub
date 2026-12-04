@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a375564",
+  "title": "A375564: a(1) = 1, a(2) = 2; for n > 2, a(n) is the smallest unused positive number that is coprime to a(n-1) if a(n-1) is prime, otherwise",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 20,
+  "ref": "https://oeis.org/A375564",
+  "module": "OMAStatements.S_oeis_a375564",
+  "file": "statements/oeis-a375564.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a375564.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The fixed points are 1, 2, 3, 4, 15, 51, 63, 363, 437, ... There are thirty-two fixed points in the first 100000 terms and it is likely there are infinitely many in total. The sequence is conjectured to be a permutation of the positive integers.",
+  "lean": "theorem main :\n    (∀ i j : ℕ, 1 ≤ i → 1 ≤ j → a i = a j → i = j) ∧\n    (∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, 1 ≤ n ∧ a n = m)",
+  "solution": {
+    "problem_id": "oeis-a375564",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/102098",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-01T15:55:55.146831+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:44Z"
+}

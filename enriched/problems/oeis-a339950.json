@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a339950",
+  "title": "A339950: Numbers k such that all k-sections of the infinite Fibonacci word A014675 have just two different run-lengths.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A339950",
+  "module": "OMAStatements.S_oeis_a339950",
+  "file": "statements/oeis-a339950.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a339950.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) = A189378(n-1)+1 for n >= 2. · The unique 1-section of W is W itself, which is a concatenation of runs 1, 2, and 22, so that a(1) = 2. The sequence A339949 shows that a(n) > 2 for n = 2,3,4,5,6. For n = 7, the n-section of W that starts with its first letter, 2, is 221221221221221221221221221221221221121..., in which the runs are 22, 1, 11, supporting the conjecture that a(2) = 7.",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → (a n : ℤ) = b (n - 1) + 1",
+  "solution": {
+    "problem_id": "oeis-a339950",
+    "handle": "NOELOO6",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/107948",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T21:30:15.439428+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:46:51Z"
+}
