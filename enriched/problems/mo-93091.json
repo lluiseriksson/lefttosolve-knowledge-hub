@@ -1,0 +1,37 @@
+{
+  "id": "mo-93091",
+  "title": "Free affine actions of Borel subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/93091",
+  "module": "OMAStatements.S_mo_93091",
+  "file": "statements/mo-93091.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-93091.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Call an upper triangular $m\\times m$ matrix $A$ admissible if the lowest non-zero entry of $A-I$ lies in the last column, and is strictly lower than any other non-zero entry of $A-I$. I'll also regard $A=I$ itself as admissible. Let ${T^{*}}=T^{*}(n,\\mathbb{R})$ denote the group of upper triangular matrices with real entries and positive entries on the main diagonal, and with the last diagonal entry equal to 1. This group has a natural affine action on $\\mathbb{R}^{n-1}$ where the last column (apart from the bottom entry) of an element of $T^*$ acts by translation after the top left-hand $(n-1)\\times (n-1)$ part has acted linearly.\n\n(If $T^*$ seems artificial or awkward to work with, note that it embeds in the group $T(n+1,\\mathbb{R})$ of upper triangular $(n+1)\\times(n+1)$ matrices with positive diagonal entries (that is, the identity component of the Borel subgroup of $\\mathrm{GL}(n+1,\\mathbb{R})$), and that $T(n+1,\\mathbb{R})$ embeds in $T^*=T^*(n+2,\\mathbb{R})$, so $T^*$ may be replaced by $T$ in much of what follows.)\n\nJohn Milnor in a well-known paper of 1977 proves that a soluble, connected and simply connected Lie group $G$ admits a free affine action on $\\mathbb{R}^n$ for …",
+  "lean": "theorem main :\n    (∀ n : ℕ, EmbedsAdmissibly (n + 1)\n      {A | PositiveUpper A ∧ A (Fin.last n) (Fin.last n) = 1}) ∧\n    (∀ n : ℕ, EmbedsAdmissibly (n + 1) {A | PositiveUpper A})",
+  "solution": {
+    "problem_id": "mo-93091",
+    "handle": "intellicoins1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/155888",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T17:49:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:57:37Z"
+}

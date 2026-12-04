@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T17:47:09Z` (Cycle #129).
+Updated `2026-12-04T17:58:37Z` (Cycle #130).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,11 +67,11 @@ Updated `2026-12-04T17:47:09Z` (Cycle #129).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `259` steps solved in last 24h (`3629` total solved steps)
-- **`Erdos101.erdos_101`**: `59` steps solved in last 24h (`1151` total solved steps)
-- **`Erdos396.erdos_396`**: `52` steps solved in last 24h (`921` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `36` steps solved in last 24h (`945` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `10` steps solved in last 24h (`111` total solved steps)
+- **`Erdos1052.erdos_1052`**: `261` steps solved in last 24h (`3631` total solved steps)
+- **`Erdos101.erdos_101`**: `60` steps solved in last 24h (`1152` total solved steps)
+- **`Erdos396.erdos_396`**: `52` steps solved in last 24h (`919` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `38` steps solved in last 24h (`947` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `15` steps solved in last 24h (`116` total solved steps)
 - **`Green14.W_3_15`**: `10` steps solved in last 24h (`43` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `5` steps solved in last 24h (`35` total solved steps)
 - **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `5` steps solved in last 24h (`14` total solved steps)
@@ -83,10 +83,10 @@ Updated `2026-12-04T17:47:09Z` (Cycle #129).
 - **`oeis-a263979`**: `3` steps solved in last 24h (`25` total solved steps)
 - **`Erdos360.erdos_360`**: `3` steps solved in last 24h (`12` total solved steps)
 - **`Erdos1135.erdos_1135`**: `3` steps solved in last 24h (`30` total solved steps)
+- **`AlspachConjecture.alspach_conjecture`**: `2` steps solved in last 24h (`72` total solved steps)
 - **`oeis-a333308`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`mo-435104`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`mo-132182`**: `2` steps solved in last 24h (`2` total solved steps)
-- **`Erdos813.erdos_813.variants.upper`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`erdos-970`**: `2` steps solved in last 24h (`3` total solved steps)
 - **`wp-kusner-conjecture`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a243977`**: `2` steps solved in last 24h (`2` total solved steps)

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2402.01006",
+  "title": "Edge mappings of graphs: Turán type parameters",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 39,
+  "ref": "https://arxiv.org/abs/2402.01006",
+  "module": "OMAStatements.S_arxiv_2402_01006",
+  "file": "statements/arxiv-2402.01006.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2402.01006.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We prove that if $F$ is a forest, then $\\mathcal{M}(F)$ is finite if and only if $F$ is a matching, and we conjecture that for all non-forest graphs $G$, the set $\\mathcal{M}(G)$ is infinite.\n\nIn this paper, we address problems related to parameters concerning edge mappings of graphs. The quantity $h(n,G)$ is defined to be the maximum number of edges in an $n$-vertex graph $H$ such that there exists a mapping $f: E(H)\\rightarrow E(H)$ with $f(e)\\neq e$ for all $e\\in E$ and further in all copies $G'$ of $G$ in $H$ there exists $e\\in E(G')$ with $f(e)\\in E(G')$. Among other results, we determine $h(n, G)$ when $G$ is a matching and $n$ is large enough. As a related concept, we say that $H$ is unavoidable for $G$ if for any mapping $f: E(H)\\rightarrow E(H)$ with $f(e)\\neq e$ there exists a copy $G'$ of $G$ in $H$ such that $f(e)\\notin E(G')$ for all $e\\in E(G)$. The set of minimal unavoidable graphs for $G$ is denoted by $\\mathcal{M}(G)$. We prove that if $F$ is a forest, then $\\mathcal{M}(F)$ is finite if and only if $F$ is a matching, and we conjecture that for all non-forest graphs $G$, the set $\\mathcal{M}(G)$ is infinite. Several other parameters are defined with basic results proved. Lots of open problems remain.",
+  "lean": "theorem main :\n    ∀ t : ℕ, 3 ≤ t → ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →\n      IsGreatest (attainable t n) ((t - 1) * (n - t + 1) + (t - 1).choose 2 + (t - 1))",
+  "solution": {
+    "problem_id": "arxiv-2402.01006",
+    "handle": "alireza-karimi",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/103634",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-11-30T14:45:38.861783+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:57:47Z"
+}

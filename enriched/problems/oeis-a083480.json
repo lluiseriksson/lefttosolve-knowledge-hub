@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a083480",
+  "title": "A083480: Compress the triangular array A049597 by suppressing zero entries and reversing the order of each row.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A083480",
+  "module": "OMAStatements.S_oeis_a083480",
+  "file": "statements/oeis-a083480.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a083480.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Row sums => A000041. Diagonals are sums of Gaussian polynomials (which then sum to powers of two). The number of entries on each row is conjectured to conform to: 0 1 1 1 2 2 3 3 4 5 5 6 7 7 8 9 10 10 11 12 13 13 14 15 16 17 17 ... a sequence which stutters after values 0,1,2,4,6,9,12,16,...A002620. · Regarding the first element of the sequence as T(1,0), it appears that this is the number of partitions of n with k elements not in the first hook; i.e., with n - (max part size) - (number of parts) + 1 = k. If this is correct, we have T(n,0) = n and for k > 0, T(n,k) = sum{j >= max(0,2k-n+2)} j * T(k,j). This is equivalent to T(n,k) = T(n-1,k) + sum{j >= max(0,2k-n+2)} T(k,j) and thus to T(n,k) = 2* T(n-1,k) - T(n-2,k) + T(k,2k-n+2) [taking T(n,k) = 0 if k < 0]. It also implies the correctness of the conjecture about the row lengths.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → ∀ k : ℕ,\n    T n k = (Finset.univ.filter (fun p : Nat.Partition n =>\n      (n : ℤ) - (p.parts.sup : ℕ) - (Multiset.card p.parts : ℤ) + 1 = k)).card",
+  "solution": {
+    "problem_id": "oeis-a083480",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/97495",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-11-30T14:47:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:57:50Z"
+}

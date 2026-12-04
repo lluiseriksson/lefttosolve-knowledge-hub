@@ -1,0 +1,37 @@
+{
+  "id": "mo-511761",
+  "title": "Product vs sum in $\\mathbb C[x,y,z]$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 57,
+  "fame": 43,
+  "points": 56,
+  "ref": "https://mathoverflow.net/questions/511761",
+  "module": "OMAStatements.S_mo_511761",
+  "file": "statements/mo-511761.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511761.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R= \\mathbb C[x,y,z]$. Prove or disprove: for any $A,B,C,D\\in R$, $A^2B^2C^2D^2 \\in (A^3,B^3,C^3,D^3)$, where $(-)$ denotes the generated ideal.\n\nNote: has been tried by several internal AI systems and automated agents.\n\nBy the Briançon--Skoda theorem, we have $A^3B^3C^3D^3 \\in (A^4, B^4, C^4, D^4)$, so the question is asking for a sharpening of this (see for example, page 2 of Hochster's notes).",
+  "lean": "theorem main :\n    ∀ A B C D : R, A ^ 2 * B ^ 2 * C ^ 2 * D ^ 2 ∈\n      Ideal.span ({A ^ 3, B ^ 3, C ^ 3, D ^ 3} : Set R)",
+  "solution": {
+    "problem_id": "mo-511761",
+    "handle": "dtcrb",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/155823",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T17:44:14.67175+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:57:49Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a126769",
+  "title": "A126769: Primes p of the form k^4 + s where k > 1, s >= 1 and k^2 + s is also prime.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A126769",
+  "module": "OMAStatements.S_oeis_a126769",
+  "file": "statements/oeis-a126769.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a126769.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: Every prime q > 3 can be written in a nontrivial way as the sum of two or more squares, q = Sum{i} (ki)^2, such that the sum of the fourth powers of the squared numbers is again prime, p = Sum{i} (ki)^4. (Tomas Xordan) · This sequence illustrates an easy case of the conjecture: For primes q arising in the sequence there exists an integer k > 1, a positive integer s and a prime p such that k^2 < q, s = q - k^2, p = k^4 + s and p > q.",
+  "lean": "theorem main : ∀ q : ℕ, q.Prime → 3 < q →\n    ∃ l : List ℕ, 2 ≤ l.length ∧ (∀ k ∈ l, 1 ≤ k) ∧ (∃ k ∈ l, 1 < k) ∧\n      (l.map (fun k => k ^ 2)).sum = q ∧ ((l.map (fun k => k ^ 4)).sum).Prime",
+  "solution": {
+    "problem_id": "oeis-a126769",
+    "handle": "l0rinc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/109925",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-11-30T14:38:37.729068+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:57:40Z"
+}
