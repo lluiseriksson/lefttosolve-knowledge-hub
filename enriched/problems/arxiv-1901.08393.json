@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1901.08393",
+  "title": "Adaptive boundary element methods for the computation of the electrostatic capacity on complex polyhedra",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1901.08393",
+  "module": "OMAStatements.S_arxiv_1901_08393",
+  "file": "statements/arxiv-1901.08393.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1901.08393.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, the accurate computation of the capacity for general three dimensional polyhedra is still an open problem.\n\nThe accurate computation of the electrostatic capacity of three dimensional objects is a fascinating benchmark problem with a long and rich history. In particular, the capacity of the unit cube has widely been studied, and recent advances allow to compute its capacity to more than ten digits of accuracy. However, the accurate computation of the capacity for general three dimensional polyhedra is still an open problem. In this paper, we propose a new algorithm based on a combination of ZZ-type a posteriori error estimation and effective operator preconditioned boundary integral formulations to easily compute the capacity of complex three dimensional polyhedra to 5 digits and more. While this paper focuses on the capacity as a benchmark problem, it also discusses implementational issues of adaptive boundary element solvers, and we provide codes based on the boundary element package Bempp to make the underlying techniques accessible to a wide range of practical problems.",
+  "lean": "theorem main :\n    ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n      (energy : LinearMap.BilinForm ℝ E) (load : E →ₗ[ℝ] ℝ)\n      (trial : Submodule ℝ E) (exactDensity discreteDensity : E)\n      (c C : ℝ) (hc : 0 < c) (hC : 0 < C)\n      (hsym : ∀ u v, energy u v = energy v u)\n      (henergy : ∀ u, c * ‖u‖ ^ 2 ≤ energy u u ∧ energy u u ≤ C * ‖u‖ ^ 2)\n      (hload : ∃ w ∈ trial, load w ≠ 0)\n      (hdiscrete : discreteDensity ∈ trial)\n      (hex : ∀ w, energy exactDensity w = load w)\n      (hgal : ∀ w ∈ trial, energy discreteDensity w = load w),\n      0 < capacity load discreteDensity ∧\n      capacity load discreteDensity ≤ capacity load exactDensity ∧\n      4 * Real.pi * (capacity load exactDensity - capacity load discreteDensity) =\n        energy (exactDensity - discreteDensity) (exactDensity - discreteDensity) ∧\n      c * ‖exactDensity - discreteDensity‖ ^ 2 ≤\n        energy (exactDensity - discreteDensity) (exactDensity - discreteDensity) ∧\n      energy (exactDensity - discreteDensity) (exactDensity - discreteDensity) ≤\n        C * ‖exactDensity - discreteDensity‖ ^ 2",
+  "solution": {
+    "problem_id": "arxiv-1901.08393",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145039",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T19:46:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:48:30Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-334834",
+  "title": "A rationality question over skew-fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/334834",
+  "module": "OMAStatements.S_mo_334834",
+  "file": "statements/mo-334834.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334834.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a skew-field, $k$ its center, and $V$ a finite-dimensional left vector space over $K$. Assume that $E$ is a $k$-subalgebra of $\\mathrm{End}_K(V)$, and that $E$ is a (commutative) field.\n\nCan one always find a (commutative) field $L$ included in $K$ (and containing $k$), a $L$-vector space $W$ and an isomorphism of left $K$-vector spaces $V\\simeq K\\underset{L}{\\otimes}W$ such that $E$ lies into the image of the canonical map $\\mathrm{End}_L(W)\\to\\mathrm{End}_K(K\\underset{L}{\\otimes}W)\\simeq\\mathrm{End}_K(V)$?",
+  "lean": "theorem main :\n    ∀ (K V : Type) [DivisionRing K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]\n      (E : Subring (Module.End K V)),\n      IsCentralSubfield E → ∃ L : Subfield K, IsCommSubfield L ∧ DescendsTo L E",
+  "solution": {
+    "problem_id": "mo-334834",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/108398",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-11-30T13:58:00.903875+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:48:30Z"
+}
