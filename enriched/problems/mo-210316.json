@@ -1,0 +1,36 @@
+{
+  "id": "mo-210316",
+  "title": "Does a positive-measure subset of the unit interval almost surely intersect a random translation of some countable subgroup of $\\mathbb{R}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/210316",
+  "module": "OMAStatements.S_mo_210316",
+  "file": "statements/mo-210316.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-210316.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Please forgive me if this is a very easy question.\n\nLet $A \\subset [0,1]$ be a Borel-measurable set with strictly positive Lebesgue measure. Does there necessarily exist a countable subgroup $G$ of $\\mathbb{R}$ such that the set\n$$ \\{ t \\in [0,1] : (t+G) \\cap A \\neq \\emptyset \\} $$\nhas Lebesgue measure 1?",
+  "lean": "theorem main :\n    ∀ A : Set ℝ, A ⊆ Set.Icc 0 1 → MeasurableSet A → 0 < volume A →\n      ∃ G : AddSubgroup ℝ, (G : Set ℝ).Countable ∧\n        volume {t ∈ Set.Icc (0 : ℝ) 1 | ∃ g ∈ G, t + g ∈ A} = 1",
+  "solution": {
+    "problem_id": "mo-210316",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74322",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-04T06:42:10.390642+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:56:52Z"
+}

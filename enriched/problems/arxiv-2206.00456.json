@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2206.00456",
+  "title": "Generalizing the Mukai Conjecture to the symplectic category and the Kostant game",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2206.00456",
+  "module": "OMAStatements.S_arxiv_2206_00456",
+  "file": "statements/arxiv-2206.00456.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2206.00456.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this paper we pose the question of whether the (generalized) Mukai inequalities hold for compact, positive monotone symplectic manifolds.\n\nIn this paper we pose the question of whether the (generalized) Mukai inequalities hold for compact, positive monotone symplectic manifolds. We first provide a method that enables one to check whether the (generalized) Mukai inequalities hold true. This only makes use of the almost complex structure of the manifold and the analysis of the zeros of the so-called generalized Hilbert polynomial, which takes into account the Atiyah-Singer indices of all possible line bundles. We apply this method to generalized flag varieties. In order to find the zeros of the corresponding generalized Hilbert polynomial we introduce a modified version of the Kostant game and study its combinatorial properties.",
+  "lean": "theorem main : ∀ (l : ℕ) (m : Fin l → ℕ) (P : MvPolynomial (Fin l) ℚ),\n    MvPolynomial.eval (fun i => (m i : ℚ)) P ≠ 0 →\n    (∀ k : Fin l → ℕ, k ≤ m → k ≠ m → MvPolynomial.eval (fun i => (k i : ℚ)) P = 0) →\n    ∑ i, m i ≤ P.totalDegree",
+  "solution": {
+    "problem_id": "arxiv-2206.00456",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127904",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-02T04:27:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:56:53Z"
+}

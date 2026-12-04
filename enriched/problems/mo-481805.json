@@ -1,0 +1,36 @@
+{
+  "id": "mo-481805",
+  "title": "Can an algebra be isomorphic to its own algebra of $n^2 \\times n^2$ matrices but not its own algebra of $n \\times n$ matrices?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/481805",
+  "module": "OMAStatements.S_mo_481805",
+  "file": "statements/mo-481805.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481805.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there an associative unital algebra $A$ which is isomorphic to its own algebra of $n^2\\times n^2$ matrices $\\operatorname{Mat}_{n^2}(A)$, but not isomorphic to its algebra of $n \\times n$ matrices $\\operatorname{Mat}_n(A)$?",
+  "lean": "theorem main : ∃ (n : ℕ) (k A : Type) (_ : Field k) (_ : Ring A) (_ : Algebra k A), 2 ≤ n ∧\n    Nonempty (A ≃ₐ[k] Matrix (Fin (n ^ 2)) (Fin (n ^ 2)) A) ∧\n    IsEmpty (A ≃ₐ[k] Matrix (Fin n) (Fin n) A)",
+  "solution": {
+    "problem_id": "mo-481805",
+    "handle": "thijsmissiaen",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/147549",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T06:47:48.877154+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:56:51Z"
+}

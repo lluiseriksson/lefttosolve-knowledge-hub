@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1812.00871",
+  "title": "Quantum dilogarithm identities for n-cycle quivers",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1812.00871",
+  "module": "OMAStatements.S_arxiv_1812_00871",
+  "file": "statements/arxiv-1812.00871.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1812.00871.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we conjecture an upper bound on the possible lengths of maximal green sequences.\n\nWe prove quantum dilogarithm identities for $n$-cycle quivers. By the combinatorial approach of Keller, each side of our identity determines a maximal green sequence of quiver mutations. Thus we interpret our identities as factorizations of the refined Donaldson--Thomas invariant for the quiver with potential. Finally, we conjecture an upper bound on the possible lengths of maximal green sequences.",
+  "lean": "theorem main : ∀ n : ℕ, 3 ≤ n →\n    (∀ (m : ℕ) (s : Fin m → Arc n), green s → m ≤ (n+1).choose 2 - 1) ∧\n    (∃ s : Fin ((n+1).choose 2 - 1) → Arc n, green s ∧\n      (∀ x, (∃ i, s i = x) ↔ x.1.1 ≤ x.1.2) ∧\n      ∀ i j, i < j → diagramOrder (s i) (s j))",
+  "solution": {
+    "problem_id": "arxiv-1812.00871",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110503",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-01T19:10:16.651089+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:56:50Z"
+}

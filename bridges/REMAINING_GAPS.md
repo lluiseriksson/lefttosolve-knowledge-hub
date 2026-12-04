@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T06:47:21Z` (Cycle #82).
+Updated `2026-12-04T06:56:59Z` (Cycle #83).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -10,6 +10,8 @@ Updated `2026-12-04T06:47:21Z` (Cycle #82).
   - Open step: `Erdos1056.erdos_1056.variants.noll_simmons.R1.H2`
 - **`Erdos1159.erdos_1159`** (1 open steps remaining; repos: ternary-cap-set-growth-certificates, erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap)
   - Open step: `Erdos1159.erdos_1159.R2.H1`
+- **`Erdos1053.erdos_1053`** (1 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap, erdos-86-hypercube-c4)
+  - Open step: `Erdos1053.erdos_1053.R1.H2`
 - **`Erdos911.erdos_911`** (1 open steps remaining; repos: spectral-graph-extremal-geometry, erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap)
   - Open step: `Erdos911.erdos_911.R1.H2`
 - **`wpc-illumination-conjecture`** (1 open steps remaining; repos: coding-discrete-information-geometry, convex-variational-ball-geometry, curve-isoperimetric-csf-geometry, paper133-hadwiger-4d-polytopes-and-shadow-peeling, pde-spectral-energy-cfl-geometry, symplectic-shadow-energy-geometry)
@@ -65,19 +67,16 @@ Updated `2026-12-04T06:47:21Z` (Cycle #82).
 - **`arxiv-2010.01390`** (2 open steps remaining; repos: vinogradov-two-source-extractors-certificates, hypercube-vertex-q4-q5, boolean-fourier-arrow-geometry, hypercube-vertex-turan-q5, coding-discrete-information-geometry, hitting-time-index-certificates)
   - Open step: `arxiv-2010.01390.R1.H1`
   - Open step: `arxiv-2010.01390.R1.H2`
-- **`arxiv-1912.01829`** (2 open steps remaining; repos: polynomial-master-equations-certificates, complex-polynomial-szego-mahler-geometry, openai-strongly-polynomial-lp-certificates, polynomial-decomposition-reconfig-certificates, polynomial-heat-collapse, mathlib-plane-tree-catalan)
-  - Open step: `arxiv-1912.01829.R1.H1`
-  - Open step: `arxiv-1912.01829.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `75` steps solved in last 24h (`3463` total solved steps)
+- **`Erdos1052.erdos_1052`**: `77` steps solved in last 24h (`3463` total solved steps)
 - **`Erdos101.erdos_101`**: `21` steps solved in last 24h (`1112` total solved steps)
 - **`Erdos396.erdos_396`**: `19` steps solved in last 24h (`905` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `12` steps solved in last 24h (`934` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `6` steps solved in last 24h (`323` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `3` steps solved in last 24h (`103` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `4` steps solved in last 24h (`103` total solved steps)
 - **`Green14.W_3_15`**: `3` steps solved in last 24h (`36` total solved steps)
 - **`Erdos1135.erdos_1135`**: `3` steps solved in last 24h (`30` total solved steps)
 - **`oeis-a004432`**: `2` steps solved in last 24h (`14` total solved steps)
@@ -86,6 +85,7 @@ Updated `2026-12-04T06:47:21Z` (Cycle #82).
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `2` steps solved in last 24h (`8` total solved steps)
+- **`Erdos1053.erdos_1053`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`Constant14.c14_lower_bound_improved`**: `1` steps solved in last 24h (`5` total solved steps)
 - **`Fuglede.FugledeConjecture.variants.dim_1`**: `1` steps solved in last 24h (`6` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `1` steps solved in last 24h (`35` total solved steps)
@@ -100,4 +100,3 @@ Updated `2026-12-04T06:47:21Z` (Cycle #82).
 - **`oeis-a270559`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`CollatzConjecture.collatz_conjecture`**: `1` steps solved in last 24h (`36` total solved steps)
 - **`arxiv-2409.19103`**: `1` steps solved in last 24h (`5` total solved steps)
-- **`AuslanderReiten.auslander_reiten.variants.normal`**: `1` steps solved in last 24h (`2` total solved steps)

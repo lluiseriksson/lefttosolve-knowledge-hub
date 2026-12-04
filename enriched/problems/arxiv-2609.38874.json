@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.38874",
+  "title": "A codimension-5 Hopf bifurcation yielding 5 limit cycles in a SIRS epidemic model with nonlinear incidence rate",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.38874",
+  "module": "OMAStatements.S_arxiv_2609_38874",
+  "file": "statements/arxiv-2609.38874.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.38874.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "These results provide analytical and numerical evidence for the conjecture that five is maximal, but no codimension-six nonexistence theorem is claimed.\n\nIn a recent paper published in the Journal of Differential Equations (384, 2024), Cui and Zhao investigated an SIRS epidemic model with the nonlinear incidence rate $\\frac{kI^p}{1+αI^q}$, where $p>0$ and $q\\geq0$ are arbitrary real numbers. They proved that the codimension of a Bogdanov-Takens bifurcation in this model is at most two, while the codimension of the Hopf bifurcation was left as an open problem. In this work, we investigate this problem while keeping $p$ and $q$ free throughout the analysis. A strategic nondimensionalization and parametrization remove the exponential dependence of the positive equilibrium and convert the generalized-Hopf conditions into algebraic focus equations coupled to explicit semialgebraic admissibility regions. Using algebraic focus reduction, strict semialgebraic admissibility, and validated interval computation, we rigorously prove the existence of admissible nondegenerate generalized Hopf points generating three, four, and five small-amplitude limit cycles. In particular, we rigorously certify a strict-interior codimension-five weak focus and a full-rank local unfolding, thereby proving that five small-amplitude limit cycles can …",
+  "lean": "theorem main : ∀ p q X B s r : ℝ, 0 < p → 0 ≤ q → 0 < X → X < 1 / (s + 1) → 0 ≤ B → 0 < s →\n    s < r → r < s + 1 →\n    field p q X B s r ![1, 1] = 0 ∧\n    ∃ J : Matrix (Fin 2) (Fin 2) ℝ,\n      HasFDerivAt (field p q X B s r) (LinearMap.toContinuousLinearMap (Matrix.toLin' J))\n        ![1, 1] ∧\n      J.trace = -(1 / ((1 + B) * (1 - (s + 1) * X))) *\n        (B * q * r * (1 - (s + 1) * X) +\n          r * (1 + B) * ((1 / r + 1 - p) * (1 - (s + 1) * X) + X)) ∧\n      J.det = r / ((1 + B) * (1 - (s + 1) * X)) *\n        (B * q * (1 - (s + 1) * X) + (B + 1) * (1 - p * (1 - (s + 1) * X))) ∧\n      (p ≤ 1 → J.trace < 0 ∧ 0 < J.det ∧\n        ∀ μ : ℂ, μ ^ 2 - (J.trace : ℂ) * μ + (J.det : ℂ) = 0 → μ.re < 0)",
+  "solution": {
+    "problem_id": "arxiv-2609.38874",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127968",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T04:27:33.14832+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:56:52Z"
+}

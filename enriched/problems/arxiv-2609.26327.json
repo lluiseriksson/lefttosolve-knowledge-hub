@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.26327",
+  "title": "Escape, Oscillatory Relapse or Elimination: A Geometric Blow-up Analysis of a Tumour Model with Singular Bifurcations",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.26327",
+  "module": "OMAStatements.S_arxiv_2609_26327",
+  "file": "statements/arxiv-2609.26327.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.26327.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that this collision forms a novel singular transcritical Bogdanov-Takens organising centre.\n\nThe five-compartment tumour-immune model introduced by Kuznetsov et al. captures critical clinical phenomena, including tumour dormancy, immune evasion (`sneaking through'), and immunostimulation. Recent studies by Osojnik et al. highlighted the model's excitable and oscillatory dynamics, providing a mechanism for tumour relapse. In this paper, we recast these findings through the lens of geometric singular perturbation theory (GSPT) and the blow-up method, establishing a formal mathematical foundation for these phenomena. Because the model features a multiple-time-scale structure with dynamics separated by up to three orders of magnitude, standard Tikhonov-Fenichel theory is insufficient. To resolve this, we employ the parametrisation method to systematically compute higher-order approximations of the slow vector fields. We introduce a methodological novelty by demonstrating that the parametrisation method is indispensable within the geometric blow-up analysis. Specifically, we show that higher-order correction terms to the local centre manifolds are required to match the vector field on the corresponding slow manifold. Using these combined tools, we rigorously prove the existence of stable relaxation oscillations and …",
+  "lean": "theorem main : ∀ δ β₂ γ₂ α₂ γ₁ β₁ α₁ : ℝ, 0 < δ → 0 < β₂ → 0 < γ₂ → 0 < α₂ → 0 < γ₁ →\n    (f δ β₂ γ₂ (1 / 2) (β₂ / (4 * γ₂)) = 0 ∧\n      deriv (fun M => f δ β₂ γ₂ M (β₂ / (4 * γ₂))) (1 / 2) = 0 ∧\n      deriv (fun C => f δ β₂ γ₂ (1 / 2) C) (β₂ / (4 * γ₂)) = γ₂ * (δ + 1 / 2) ∧\n      γ₂ * (δ + 1 / 2) ≠ 0 ∧\n      deriv (deriv (fun M => f δ β₂ γ₂ M (β₂ / (4 * γ₂)))) (1 / 2) = 2 * β₂ * (δ + 1 / 2) ∧\n      2 * β₂ * (δ + 1 / 2) ≠ 0) ∧\n    (snBeta δ γ₁ α₂ (1 / 2) = α₂ / (4 * (δ + 1 / 2) ^ 2) ∧\n      (H δ β₁ β₂ γ₁ γ₂ α₁ α₂ (1 / 2) = 0 →\n        deriv (H δ β₁ β₂ γ₁ γ₂ α₁ α₂) (1 / 2) = 0 →\n        β₁ = α₂ / (4 * (δ + 1 / 2) ^ 2))) ∧\n    (H δ β₁ β₂ γ₁ γ₂ α₁ α₂ (1 / 2) = 0 ↔\n      α₁ = β₂ * (2 * β₁ - 2 * α₂ + γ₁ + 4 * β₁ * δ + 2 * δ * γ₁) / (4 * γ₂ * (2 * δ + 1)))",
+  "solution": {
+    "problem_id": "arxiv-2609.26327",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127360",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T04:12:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:56:55Z"
+}

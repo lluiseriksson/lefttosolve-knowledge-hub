@@ -1,0 +1,36 @@
+{
+  "id": "mo-269208",
+  "title": "Perturbation of a rank-restricted product of matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/269208",
+  "module": "OMAStatements.S_mo_269208",
+  "file": "statements/mo-269208.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269208.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I formulated a statement, which is hopefully true (at least I'm not knowledgeable enough to see a reason for it not to be). However, I'm struggling to come up with a proof.\n\nLet $W_i \\in \\mathbb{R}^{d_i \\times d_{i - 1}}, \\ i = 1, 2, \\ d := \\min d_i$. Consider $R := W_2 W_1$ with $\\textrm{rank}(R) \\leq d$.\n\n Can we obtain any matrix close to $R$ and of rank not larger than that of $R$ by small perturbations of the factors $W_j$?\n\nMore formally, let $\\epsilon>0$ be given. Can we then find a $\\delta>0$ such that for any $P$ with $\\|P-R\\|<\\delta$ and $\\textrm{rank}(P) \\leq d$, there are $V_i$ such that $V_2V_1=P$ and $\\|V_i-W_i\\|<\\epsilon$?\n\nDoes the statement seem correct to you? How could I prove it? Thank you.",
+  "lean": "theorem main : ∀ (d₀ d₁ d₂ : ℕ) (W₁ : Matrix (Fin d₁) (Fin d₀) ℝ)\n    (W₂ : Matrix (Fin d₂) (Fin d₁) ℝ),\n    (W₂ * W₁).rank ≤ min d₀ (min d₁ d₂) →\n    ∀ ε > 0, ∃ δ > 0, ∀ P : Matrix (Fin d₂) (Fin d₀) ℝ,\n      (∀ i j, |P i j - (W₂ * W₁) i j| < δ) → P.rank ≤ min d₀ (min d₁ d₂) →\n      ∃ (V₁ : Matrix (Fin d₁) (Fin d₀) ℝ) (V₂ : Matrix (Fin d₂) (Fin d₁) ℝ),\n        V₂ * V₁ = P ∧ (∀ i j, |V₁ i j - W₁ i j| < ε) ∧ (∀ i j, |V₂ i j - W₂ i j| < ε)",
+  "solution": {
+    "problem_id": "mo-269208",
+    "handle": "ivillar",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74328",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T06:42:57.788396+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:56:49Z"
+}

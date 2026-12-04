@@ -1,0 +1,36 @@
+{
+  "id": "mo-435822",
+  "title": "Frobenius and mixed characteristic valuation rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/435822",
+  "module": "OMAStatements.S_mo_435822",
+  "file": "statements/mo-435822.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-435822.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be an $\\mathbf{F}_p$-algebra. Kunz's theorem says that if $R$ is Noetherian, then the Frobenius of $R$ is flat iff $R$ is regular. Following the philosophy that valuation rings often behave like regular Noetherian rings, it is shown in Datta and Smith - Valuations and Frobenius that if $R$ is a valuation ring, then the Frobenius of $R$ is flat.\n\nI'm wondering about a mixed characteristic variant of this. Let $R$ be a $p$-complete valuation ring (in which $p$ is nonzero and not invertible) with maximal ideal $\\mathfrak{m}$, and let $\\pi \\in \\mathfrak{m}$ be a regular element such that $\\pi^p$ divides $p$. Is the Frobenius map $R/\\pi \\to R/\\pi^p$ flat?",
+  "lean": "theorem main : ∀ (p : ℕ) (hp : p.Prime) (R : Type*) [CommRing R] [IsDomain R]\n    [ValuationRing R] [IsAdicComplete (Ideal.span {(p : R)}) R],\n    (p : R) ≠ 0 → ¬ IsUnit (p : R) →\n    ∀ (π : R) (hπ : π ∈ IsLocalRing.maximalIdeal R), IsRegular π →\n      ∀ hdiv : π ^ p ∣ (p : R), (quotientFrobenius p hp π hπ hdiv).Flat",
+  "solution": {
+    "problem_id": "mo-435822",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110576",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T19:10:17.023541+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:56:45Z"
+}

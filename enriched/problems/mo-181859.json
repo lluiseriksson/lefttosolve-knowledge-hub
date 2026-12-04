@@ -1,0 +1,36 @@
+{
+  "id": "mo-181859",
+  "title": "RKHS norm and posterior of Gaussian process",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/181859",
+  "module": "OMAStatements.S_mo_181859",
+  "file": "statements/mo-181859.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181859.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Srinivas et al (2010) [appendix B], the authors claim the following \"easy to see\" property relating the norm of a function in a RKHS induced by a kernel $k(\\cdot,\\cdot)$, and its norm in the RKHS induced by the posterior covariance of a Gaussian process with the same kernel $k(\\cdot,\\cdot)$. I'm unable to see why this claim is correct:\n\nDefinitions: Let $k:\\mathcal{X} \\times \\mathcal{X} \\to \\mathbb{R}^+$ be a kernel function and $\\mathcal{H}_k$ the associated RKHS.\nLet $x_1, \\dots, x_T$ be a finite sequence of points in $\\mathcal{X}$.\nThe posterior covariance function of a Gaussian process of kernel $k$ perturbed by independent $\\mathcal{N}(0,\\sigma^2)$ noise is:\n$$k_T(x,y) := k(x,y) - \\mathrm{k}_T^\\top(x)\\Big(\\mathrm{K}_T+\\sigma^2\\mathrm{I}\\Big)^{-1}\\mathrm{k}_T(y)\\,,$$\nwhere the $(T\\times 1)$-vector $\\mathrm{k}_T$ is defined by $\\big[\\mathrm{k}_T(x)\\big]_t := k(x_t,x)$\nand the $(T\\times T)$-matrix $\\mathrm{K}_T$ by $\\big[\\mathrm{K}_T\\big]_{t,t'} := k(x_t,x_{t'})$.\n\nLet $\\mathcal{H}_{k_T}$ be the associated RKHS.\n\nQuestion: Show that $\\mathcal{H}_k = \\mathcal{H}_{k_T}$ and for all $f\\in \\mathcal{H}_k$: $$\\|f\\|_{k_T}^2 = \\|f\\|_k^2 + \\sigma^{-2} \\sum_{t=1}^T f(x_t)^2\\,.$$",
+  "lean": "theorem main :\n    ∀ {X H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n      [CompleteSpace H] [RKHS ℝ H X ℝ] (prior : X → X → {r : ℝ // 0 < r}),\n    let k : X → X → ℝ := fun x y => (prior x y).val\n    (∀ x y, RKHS.kernel H x y 1 = k x y) →\n    ∀ {T : ℕ} (sample : Fin T → X) (variance : ℝ), 0 < variance →\n    ∃ h : (kernelOperators (posteriorKernel k sample variance)).PosSemidef,\n      letI : Fact (kernelOperators (posteriorKernel k sample variance)).PosSemidef := ⟨h⟩\n      let Hpost := RKHS.OfKernel (kernelOperators (posteriorKernel k sample variance))\n      Set.range (fun f : H => (f : X → ℝ)) =\n        Set.range (fun g : Hpost => (g : X → ℝ)) ∧\n      ∀ (f : H) (g : Hpost), (f : X → ℝ) = (g : X → ℝ) →\n        ‖g‖ ^ 2 = ‖f‖ ^ 2 + variance⁻¹ * ∑ i, f (sample i) ^ 2",
+  "solution": {
+    "problem_id": "mo-181859",
+    "handle": "kenja-b",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126690",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T04:12:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:56:55Z"
+}

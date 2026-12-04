@@ -1,0 +1,36 @@
+{
+  "id": "mo-144528",
+  "title": "What are the possible integer values for spanning tree counts of a graph on n vertices?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/144528",
+  "module": "OMAStatements.S_mo_144528",
+  "file": "statements/mo-144528.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-144528.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A. Cayley showed that $n^\\left(n-2\\right)$ tightly upper bounds the number of spanning trees of a graph on $n$ vertices. Is there a closed form formula for the integer values in the range $[0,n^\\left(n-2\\right)]$ which correspond to spanning tree counts for some graph on n vertices.",
+  "lean": "theorem main : ∀ n k : ℕ, (∃ A : Finset (Edge n), count A = k) ↔\n    0 < (enumerator n).coeff k",
+  "solution": {
+    "problem_id": "mo-144528",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90468",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T19:10:17.057275+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:56:45Z"
+}
