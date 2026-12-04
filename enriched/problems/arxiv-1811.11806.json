@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1811.11806",
+  "title": "Fractional coloring with local demands and applications to degree-sequence bounds on the independence number",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1811.11806",
+  "module": "OMAStatements.S_arxiv_1811_11806",
+  "file": "statements/arxiv-1811.11806.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1811.11806.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture a local strengthening of both Shearer's bound on the independence number of triangle-free graphs and the fractional relaxation of Molloy's recent bound on their chromatic number, as well as a longstanding problem of Ajtai et al.\\ on the independence number of $K_r$-free graphs and the fractional relaxations of Reed's $ω, Δ, χ$ Conjecture and the Total Coloring Conjecture.\n\nIn a fractional coloring, vertices of a graph are assigned measurable subsets of the real line and adjacent vertices receive disjoint subsets; the fractional chromatic number of a graph is at most $k$ if it has a fractional coloring in which each vertex receives a subset of $[0, 1]$ of measure at least $1/k$. We introduce and develop the theory of \"fractional colorings with local demands\" wherein each vertex \"demands\" a certain amount of color that is determined by local parameters such as its degree or the clique number of its neighborhood. This framework provides the natural setting in which to generalize degree-sequence type bounds on the independence number. Indeed, by Linear Programming Duality, all of the problems we study have an equivalent formulation as a problem concerning weighted independence numbers, and they often imply new bounds on the independence number. Our results and conjectures are inspired by many of the most classical …",
+  "lean": "theorem main :\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (f : V → ℚ),\n      (∀ v, 0 ≤ f v) → (∀ v, f v ≤ 1 / ((G.degree v : ℚ) + 1)) →\n      ∃ N : ℕ, 0 < N ∧ (∀ v, ∃ k : ℤ, (k : ℚ) = N * f v) ∧\n        ∃ colors : V → Finset (Fin N),\n          (∀ v, (N : ℚ) * f v ≤ (colors v).card) ∧\n          (∀ u v, G.Adj u v → Disjoint (colors u) (colors v))",
+  "solution": {
+    "problem_id": "arxiv-1811.11806",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/157403",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T19:18:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:26:51Z"
+}

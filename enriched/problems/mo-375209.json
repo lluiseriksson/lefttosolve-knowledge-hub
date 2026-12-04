@@ -1,0 +1,37 @@
+{
+  "id": "mo-375209",
+  "title": "Coarsening is still henselian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/375209",
+  "module": "OMAStatements.S_mo_375209",
+  "file": "statements/mo-375209.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375209.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(K,v)$ be a valued field where $\\Gamma$ is its valued group. Let $\\Delta$ be convex subgroup of $\\Gamma$ and consider the coarse valuation $\\hat{v}:= K \\rightarrow \\Gamma/\\Delta$ which sends each element $x$ to the class $v(x)+\\Delta$. A valued field if said to be henselian if given any polynomial $P(x) \\in O[x]$ where $O$ is the valuation ring (i.e. $O=\\{ x \\in K \\| \\ v(x)\\geq 0\\}$), if there is some element $\\alpha \\in K$ such that $v(P(\\alpha))>0$ and $v(P'(\\alpha))=0$ then we can find an element $\\alpha' \\in K$ such that $v(\\alpha-\\alpha')>0$ and $P(\\alpha')=0$. (i.e. any non singular zero of the residue field can be lifted to the field.)\nI would like to know in detail how the following folklore statement is proved:\\\n\n**Let $(K,v, \\Gamma)$ be a henselian valued field and $(K, \\hat{v}, \\Gamma/\\Delta)$ the valued field with a coarse valuation. Then the valuation $\\hat{v}$ is also henselian. **",
+  "lean": "theorem main : ∀ {K : Type*} [Field K] (V W : ValuationSubring K),\n    V ≤ W → HasLift V → HasLift W",
+  "solution": {
+    "problem_id": "mo-375209",
+    "handle": "benfavre",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/157298",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T19:18:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:26:52Z"
+}
