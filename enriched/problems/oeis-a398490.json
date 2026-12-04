@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a398490",
+  "title": "A398490: a(n) is the maximum number of sides of a simple polygon with positive integer side lengths inscribed in a circle of radius n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 30,
+  "ref": "https://oeis.org/A398490",
+  "module": "OMAStatements.S_oeis_a398490",
+  "file": "statements/oeis-a398490.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a398490.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) is even for every n.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → Even (a n)",
+  "solution": {
+    "problem_id": "oeis-a398490",
+    "handle": "ddanila",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124358",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-02T01:36:40.32462+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:27:05Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-349074",
+  "title": "An absolute value eigenvalue question",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/349074",
+  "module": "OMAStatements.S_mo_349074",
+  "file": "statements/mo-349074.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349074.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote by $\\circ$ the Kronecker product, let $|\\cdot|$ denote the matrix/vector of absolute values, and let $e$ be the vector of all ones. Comparison is entrywise, i.e., $y \\ge x$ is equivalent to $y_i \\ge x_i$ for all $I$. \n\nProblem 1: Let $A$ be a real $n\\times n$ matrix, $n>1$, and assume\n\n$$\n(A \\circ A)e = (n-1)e.\n$$ Then there exists $x \\neq 0$ with $|Ax| \\ge |x|$.\n\nA weaker formulation (Problem 2):\nAssume \n$$\n|Ae| = n e.\n$$\nThen there exists $x \\neq 0$ with $|Ax| \\ge |x|$.\n\nThe first problem is sharp in the sense that assuming $(A \\circ A)e = (n-1)e$, then there exists no $x \\neq 0$ with $|Ax| > |x|$.\n\nEquality, i.e., there exists $x \\ne 0$ with $|Ax| \\ge |x|$, is true for the matrix with zero on, $+1$ above and $-1$ below the diagonal, i.e. for $A=(a_{ij})$ with\n$$ \na_{ij}=\n\\begin{cases}\n+1 & i<j\\\\\n0 & i=j\\\\\n-1 & i>j\\\\\n\\end{cases}\n$$",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ), 1 < n → RowSquareSums n A →\n      ∃ x : Fin n → ℝ, x ≠ 0 ∧ ∀ i, |x i| ≤ |A.mulVec x i|",
+  "solution": {
+    "problem_id": "mo-349074",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/mo-349074.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T01:44:22.356363+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:27:04Z"
+}

@@ -1,8 +1,435 @@
 {
-  "updated_utc": "2026-12-04T08:17:03Z",
-  "cycle": 91,
-  "count": 1804,
+  "updated_utc": "2026-12-04T08:27:12Z",
+  "cycle": 92,
+  "count": 1831,
   "items": [
+    {
+      "problem_id": "mo-370753",
+      "title": "Finding minimum operations to move ants through connected graph",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T08:20:06.647155+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74565",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_370753",
+      "proofFile": "proofs/mo-370753.lean",
+      "lean_preview": "theorem main : ∀ (m ants deadline : ℕ) (length : Fin m → ℕ), (∀ i, 0 < length i) →\n    ((∃ count : Fin m → ℕ, (∑ i, count i) = ants ∧\n      ∀ i, 0 < count i → length i + count i - 1 ≤ deadline) ↔\n    ants ≤ ∑ i, (deadline + 1 - length i))",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "erdos-36-minimum-overlap",
+        "graph-slepian-area-laws",
+        "hypercube-edge-c6-q4",
+        "psd-graph-positivity-clifford-chasm",
+        "erdos-128-one-fortieth"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+      "title": "Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T08:20:03.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148451",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H3_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+      "proofFile": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-170-autocorrelation"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-180229",
+      "title": "Operators on $\\ell_\\infty(\\Gamma)$ and almost disjoint families of subsets",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T08:20:01.555664+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148460",
+      "fields": [
+        "Logic & Foundations",
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_180229",
+      "proofFile": "proofs/mo-180229.lean",
+      "lean_preview": "theorem main : ∀ (𝕜 : Type*) [RCLike 𝕜],\n    ∃ (Γ : Type) (_ : Uncountable Γ) (T : B Γ 𝕜 →L[𝕜] B Γ 𝕜),\n      (∀ x, Filter.Tendsto (fun i => (x : B Γ 𝕜) i) Filter.cofinite (nhds 0) → T x = 0) ∧\n      ¬ ∃ M : Set Γ, ¬ M.Countable ∧\n        ∀ x : B Γ 𝕜, (∀ i ∉ M, x i = 0) → T x = 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "banach",
+        "operator"
+      ],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "functional-numradius-mercer-banach-lp",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "arxiv-2406.00762",
+      "title": "Mechanisms of unstable blowup in a quadratic nonlinear Schrödinger equation",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T08:20:01.181916+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148420",
+      "fields": [
+        "PDEs"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2406_00762",
+      "proofFile": "proofs/arxiv-2406.00762.lean",
+      "lean_preview": "theorem main :\n    ∀ u₀ : Data, RealData u₀ → AbsolutelySummable u₀ →\n      (GlobalSchrodinger u₀ ↔ ¬ HeatStrongStable u₀)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "tensor-perron-frobenius-scaling",
+        "pde-semigroup-robin-blowup-timestepping",
+        "polynomial-heat-collapse",
+        "game-equilibrium-offset-oscillation-geometry",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 103
+    },
+    {
+      "problem_id": "arxiv-2609.13346",
+      "title": "A Dynamic Central Limit Theorem for Mean-Field Quantum Filtering",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T08:16:23.303321+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145442",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2609_13346",
+      "proofFile": "proofs/arxiv-2609.13346.lean",
+      "lean_preview": "theorem main :\n    ∀ (d : ℕ) (_hd : 2 ≤ d) (L A γ ξ : Matrix (Fin d) (Fin d) ℂ)\n    (_hγ : γ.PosSemidef) (_htr : γ.trace = 1),\n    (A * measurementDerivative L γ ξ).trace =\n      (measurementAdjoint L A γ * ξ).trace",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "matrix",
+        "ring",
+        "trace"
+      ],
+      "matched_repos": [
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "respaldo-lean-gaussian-field",
+        "det-matrix-product-verification-certificates",
+        "lean-gaussian-field",
+        "paper146-quantum-texture-barriers"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 142
+    },
+    {
+      "problem_id": "arxiv-2611.05576",
+      "title": "A First Closed-Form Robin Parameter for Optimized Schwarz Waveform Relaxation as a Function of Iteration Count, Overlap, and Time Window Length",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T08:16:21.65914+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144865",
+      "fields": [
+        "Approximation"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2611_05576",
+      "proofFile": "proofs/arxiv-2611.05576.lean",
+      "lean_preview": "theorem main : ∀ (p r : ℝ), 0 < p → 0 ≤ r →\n    let A := 4 * p + 2 * p ^ 2\n    let B := p ^ 4 + 2 * p ^ 3 - p ^ 2\n    let Δ := A ^ 2 / 4 + A * p - B\n    let lower := p + A / 2 - Real.sqrt Δ\n    let upper := p + A / 2 + Real.sqrt Δ\n    (0 ≤ A * r - B ∧ r - p ≤ Real.sqrt (A * r - B)) ↔\n      if p < Re",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "frame"
+      ],
+      "matched_repos": [
+        "unary-tracker-t-count-lower-bounds",
+        "nearly-optimal-integer-roots-certificates",
+        "higher-dim-sparse-rulers",
+        "pde-semigroup-robin-blowup-timestepping",
+        "beyond-gap-gibbs-certificates",
+        "openai-omega-nine-fourths-lower-bound-certificates"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 112
+    },
+    {
+      "problem_id": "mo-347827",
+      "title": "Pullback of ideal sheaf under base change by completion of base ring",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T08:16:21.380141+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145030",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_347827",
+      "proofFile": "proofs/mo-347827.lean",
+      "lean_preview": "theorem main : ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]\n    (t : R) (ht : Ideal.span {t} = IsLocalRing.maximalIdeal R)\n    (Y : Scheme.{u}) [IsLocallyNoetherian Y] (f : Y ⟶ Spec (CommRingCat.of R))\n    [Flat f],\n    let J : Ideal R := Ideal.span {t}\n    let Rhat := AdicCo",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "submodular-base-polytope-geometry",
+        "ternary-cap-set-growth-certificates",
+        "coding-theory-delsarte-ml-geometry",
+        "boolean-fourier-arrow-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-291572",
+      "title": "Surface/Volume-Ratio of an $\\epsilon$-extension of a compact subset $S \\subset \\mathbb R^n$",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T08:16:21.195722+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148357",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_291572",
+      "proofFile": "proofs/mo-291572.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ (S : Set (EuclideanSpace ℝ (Fin n))),\n      IsCompact S → S.Nonempty → ∀ a b : ℝ, 0 ≤ a → a ≤ b → 0 < vol (parallel S a) →\n        0 < vol (parallel S b) → ratio S b ≤ ratio S a",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "extension-complexity-nonadditivity-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "delegation-downward-closed-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "arxiv-2404.11393",
+      "title": "Acylindrical hyperbolicity for Artin groups with a visual splitting",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T08:16:20.790957+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144870",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2404_11393",
+      "proofFile": "proofs/arxiv-2404.11393.lean",
+      "lean_preview": "theorem main :\n    ∀ {V : Type*} (G : SimpleGraph V) (Ω : Set V), TwoConvex G Ω →\n    ∀ T : Finset V, T.Nonempty →\n      (↑T : Set V).Pairwise (fun x y ↦ G.Adj x y ∨ (x ∈ Ω ∧ y ∈ Ω)) →\n      T ∈ coverFaces G Ω",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "graph",
+        "group"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "monotone-splitting-cayley-geometry",
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 136
+    },
+    {
+      "problem_id": "arxiv-2608.01446",
+      "title": "Coarse nodal counts on sub-Riemannian manifolds",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T08:16:20.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145205",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2608_01446",
+      "proofFile": "proofs/arxiv-2608.01446.lean",
+      "lean_preview": "theorem main : ∀ (G N : Type*) [MetricSpace G] [TopologicalSpace N]\n    (π : G → N), IsCoveringMap π → ∀ (K : Set G), IsCompact K →\n    ∃ r₀ > (0 : ℝ), ∀ g ∈ K, ∀ r < r₀,\n      Topology.IsEmbedding ((Metric.ball g r).domRestrict π)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp",
+        "group",
+        "laplacian",
+        "operator",
+        "riemann",
+        "ring",
+        "sobolev"
+      ],
+      "matched_repos": [
+        "linear-swap-regret-polyhedral-certificates",
+        "quantum-entropic-metric-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "respaldo-riemann-resolvent-programme",
+        "riemann-resolvent-programme",
+        "delegation-downward-closed-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 133
+    },
+    {
+      "problem_id": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H2",
+      "title": "Step H2 of Green14.W_3_15.R1.H1.R1.H2.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T08:16:20.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99309",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1",
+      "proofFile": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4",
+      "title": "Step H4 of Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T08:16:20.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148317",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1_H2_R1",
+      "proofFile": "proofs/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "mo-94368",
+      "title": "Genericity of sets without unique mean value",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T08:16:18.349747+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145148",
+      "fields": [
+        "Group Theory",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_94368",
+      "proofFile": "proofs/mo-94368.lean",
+      "lean_preview": "theorem main :\n    ∀ᵐ A ∂setBernoulli (Set.univ : Set ℤ) ⟨1 / 2, by norm_num⟩,\n      ∃ m₁ m₂ : InvariantMean, m₁.value A ≠ m₂.value A",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "bernoulli",
+        "group"
+      ],
+      "matched_repos": [
+        "matrix-logdet-means-resolvent-perron",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "dynamical-contraction-symplectic-geometry",
+        "respaldo-lean-2d-yang-mills"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 111
+    },
+    {
+      "problem_id": "oeis-a307706",
+      "title": "A307706: Number of unitary divisors of n that are smaller than sqrt((sqrt(2) - 1)*n).",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T08:14:54.391843+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74549",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a307706",
+      "proofFile": "proofs/oeis-a307706.lean",
+      "lean_preview": "theorem main :\n    ∀ k : ℕ, 2 ≤ k →\n      a132404 k ≠ 0 ∧ 4 ∣ a132404 k ∧ IsEarliestOcc k (a132404 k / 2)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "unitary-multiplicative-finite-free-info"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
     {
       "problem_id": "arxiv-2108.05420",
       "title": "Performance Assessment of Energy-preserving, Adaptive Time-step Variational Integrators",
@@ -431,9 +858,9 @@
         "quantum-hedetniemi-operator-calculus",
         "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
         "differential-spectral-isoperimetric-geometry",
+        "erdos-128-one-fortieth",
         "non-tracial-kms-ancilla-collapse-ricci",
-        "pde-spectral-energy-cfl-geometry",
-        "spectral-graph-extremal-geometry"
+        "pde-spectral-energy-cfl-geometry"
       ],
       "top_repo_score": 10,
       "priority_score": 138
@@ -628,12 +1055,12 @@
         "operator"
       ],
       "matched_repos": [
+        "higher-dim-sparse-rulers",
         "quantum-hedetniemi-operator-calculus",
         "critical-steering-certificates",
         "functional-operator-fredholm-geometry",
         "non-tracial-kms-ancilla-collapse-ricci",
-        "aqft-split-inclusion-series",
-        "hitting-time-index-certificates"
+        "aqft-split-inclusion-series"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -864,11 +1291,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -996,11 +1423,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 10,
       "priority_score": 55
@@ -1075,12 +1502,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -1106,11 +1533,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
-        "openai-erdos-rado-sunflower-certificates",
-        "erdos-170-autocorrelation"
+        "openai-erdos-rado-sunflower-certificates"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -1228,11 +1655,11 @@
       ],
       "matched_repos": [
         "det-matrix-product-verification-certificates",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
-        "lean-transfer-matrix",
-        "matrix-logdet-means-resolvent-perron"
+        "lean-transfer-matrix"
       ],
       "top_repo_score": 11,
       "priority_score": 70
@@ -1339,12 +1766,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -1369,12 +1796,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -1542,10 +1969,10 @@
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
         "analytic-multiplicative-sieve-diophantine-geometry",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap"
+        "erdos-170-sparse-rulers"
       ],
       "top_repo_score": 11,
       "priority_score": 105
@@ -1570,12 +1997,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -1666,9 +2093,9 @@
         "erdos-1033-triangle-degree-sum",
         "paper151-sharp-low-degree-spectral-tests",
         "det-matrix-product-verification-certificates",
+        "higher-dim-sparse-rulers",
         "lean-transfer-matrix",
-        "matrix-logdet-means-resolvent-perron",
-        "respaldo-lean-transfer-matrix"
+        "matrix-logdet-means-resolvent-perron"
       ],
       "top_repo_score": 9,
       "priority_score": 105
@@ -1920,11 +2347,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "gowers-long-certified-v2",
         "graph-slepian-area-laws",
         "psd-graph-positivity-clifford-chasm",
         "quantum-hedetniemi-operator-calculus",
-        "spectral-graph-extremal-geometry",
-        "extremal-spectral-graph-envelopes"
+        "spectral-graph-extremal-geometry"
       ],
       "top_repo_score": 7,
       "priority_score": 103
@@ -2093,12 +2520,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "abundant-factoring-sharp-exponents-and-endpoint",
-        "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation"
+        "erdos-1033-triangle-degree-sum"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -2266,12 +2693,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -2329,12 +2756,12 @@
         "graph"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -2436,12 +2863,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -2553,10 +2980,10 @@
       "matched_repos": [
         "extensive-form-nfce-sharp-gap-and-hardness",
         "heisenberg-large-davenport",
+        "heisenberg-su3-ricci-curvature-chasms",
         "ac0-not-in-bqac0-qpoly-certificates",
         "hitting-time-index-certificates",
-        "nfce-extensive-form-sharp-gap-and-support",
-        "non-tracial-kms-ancilla-collapse-ricci"
+        "nfce-extensive-form-sharp-gap-and-support"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -2759,6 +3186,7 @@
         "paper144-pythagorean-hl-pairs",
         "respaldo-riemann-prime-resolvent",
         "riemann-prime-resolvent",
+        "erdos-128-one-fortieth",
         "respaldo-lean-gaussian-field"
       ],
       "top_repo_score": 12,
@@ -2786,12 +3214,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -2818,12 +3246,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -3013,12 +3441,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -3148,6 +3576,7 @@
       "domains": [],
       "matched_keywords": [],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "point-span-tangent-absorption",
         "respaldo-point-span-tangent-absorption",
         "vinogradov-two-source-extractors-certificates"
@@ -3176,11 +3605,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
-        "openai-erdos-rado-sunflower-certificates",
-        "erdos-170-autocorrelation"
+        "openai-erdos-rado-sunflower-certificates"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -3268,9 +3697,9 @@
         "quantum-hedetniemi-operator-calculus",
         "det-matrix-product-verification-certificates",
         "equiangular-lines-sharp-fixed-angle-families",
+        "higher-dim-sparse-rulers",
         "lean-transfer-matrix",
-        "matrix-verification-sharp-constant-and-nonscalar",
-        "radical-turnpike-galois-barriers-and-sdp"
+        "matrix-verification-sharp-constant-and-nonscalar"
       ],
       "top_repo_score": 9,
       "priority_score": 120
@@ -3331,11 +3760,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -3616,7 +4045,7 @@
         "nonabelian-hypercube-plaquette-curvature",
         "erdos-86-hypercube-c4",
         "hypercube-edge-q3-q4",
-        "hypercube-vertex-q4-q5"
+        "hypercube-inducibility-q5"
       ],
       "top_repo_score": 7,
       "priority_score": 84
@@ -3643,12 +4072,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -3889,12 +4318,12 @@
         "matrix"
       ],
       "matched_repos": [
+        "higher-dim-sparse-rulers",
         "openai-omega-nine-fourths-lower-bound-certificates",
         "det-matrix-product-verification-certificates",
         "free-prob-sparse-hamiltonian-certificates",
         "lean-transfer-matrix",
-        "matrix-verification-sharp-constant-and-nonscalar",
-        "respaldo-lean-transfer-matrix"
+        "matrix-verification-sharp-constant-and-nonscalar"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -3997,12 +4426,12 @@
         "polynomial"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -4058,12 +4487,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -4088,12 +4517,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -4128,9 +4557,9 @@
         "erdos-1033-triangle-degree-sum",
         "monotone-splitting-cayley-geometry",
         "paper152-monotone-crossing-extremality-rydberg",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 11,
       "priority_score": 100
@@ -4157,12 +4586,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -4189,12 +4618,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -4275,12 +4704,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -4341,12 +4770,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -4395,11 +4824,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -4625,6 +5054,7 @@
         "respaldo-riemann-prime-resolvent",
         "riemann-prime-resolvent",
         "ac0-not-in-bqac0-qpoly-certificates",
+        "erdos-128-one-fortieth",
         "vinogradov-two-source-extractors-certificates"
       ],
       "top_repo_score": 7,
@@ -4878,12 +5308,12 @@
         "polynomial"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -4910,12 +5340,12 @@
         "polynomial"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -5105,10 +5535,10 @@
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
         "constructive-approximation-extremals",
+        "erdos-128-one-fortieth",
         "ternary-cap-set-growth-certificates",
         "paper151-sharp-low-degree-spectral-tests",
-        "point-span-tangent-absorption",
-        "respaldo-point-span-tangent-absorption"
+        "point-span-tangent-absorption"
       ],
       "top_repo_score": 7,
       "priority_score": 103
@@ -5133,12 +5563,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -5250,10 +5680,10 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "spectral-graph-extremal-geometry",
         "erdos-128-sparse-halves",
         "envy-free-five-agent-certificates",
-        "erdos-170-autocorrelation",
         "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 11,
@@ -5281,12 +5711,12 @@
         "polynomial"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -5438,12 +5868,12 @@
         "polynomial"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -5627,11 +6057,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -5712,7 +6142,7 @@
         "spectral-graph-extremal-geometry",
         "extremal-spectral-graph-envelopes",
         "rooted-tree-catalan-closure",
-        "graph-slepian-area-laws"
+        "erdos-128-one-fortieth"
       ],
       "top_repo_score": 10,
       "priority_score": 123
@@ -6215,8 +6645,8 @@
         "openai-strongly-polynomial-lp-certificates",
         "polynomial-master-equations-certificates",
         "complex-polynomial-szego-mahler-geometry",
-        "non-tracial-kms-ancilla-collapse-ricci",
-        "polynomial-decomposition-reconfig-certificates"
+        "gowers-long-certified-v2",
+        "non-tracial-kms-ancilla-collapse-ricci"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -6368,10 +6798,10 @@
       "matched_repos": [
         "quantum-hedetniemi-operator-calculus",
         "functional-operator-fredholm-geometry",
+        "gowers-long-certified-v2",
         "delegation-downward-closed-certificates",
         "openai-tape-int-mult-certificates",
-        "point-span-tangent-absorption",
-        "respaldo-point-span-tangent-absorption"
+        "point-span-tangent-absorption"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -6621,8 +7051,8 @@
         "finite-sample-spectral-certificates",
         "det-matrix-product-verification-certificates",
         "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
-        "lean-transfer-matrix",
-        "matrix-logdet-means-resolvent-perron"
+        "higher-dim-sparse-rulers",
+        "lean-transfer-matrix"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -6724,8 +7154,8 @@
         "heisenberg-large-davenport",
         "unary-tracker-t-count-lower-bounds",
         "hypercube-edge-c6-q4",
-        "hypercube-edge-q3-q4",
-        "additive-gkls-leaky-boundary"
+        "erdos-128-one-fortieth",
+        "hypercube-edge-q3-q4"
       ],
       "top_repo_score": 8,
       "priority_score": 121
@@ -6752,12 +7182,12 @@
         "polynomial"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -6846,13 +7276,15 @@
         "prime"
       ],
       "matched_repos": [
+        "gowers-long-certified-v2",
         "ac0-not-in-bqac0-qpoly-certificates",
+        "higher-dim-sparse-rulers",
         "paper150-higher-dim-partitions",
         "point-span-tangent-absorption",
         "respaldo-point-span-tangent-absorption"
       ],
-      "top_repo_score": 5,
-      "priority_score": 91
+      "top_repo_score": 6,
+      "priority_score": 94
     },
     {
       "problem_id": "oeis-a363957",
@@ -7104,11 +7536,11 @@
       ],
       "matched_repos": [
         "openai-omega-nine-fourths-lower-bound-certificates",
+        "erdos-128-one-fortieth",
         "vinogradov-two-source-extractors-certificates",
         "erdos-1033-triangle-degree-sum",
         "extensive-form-nfce-sharp-gap-and-hardness",
-        "matrix-logdet-means-resolvent-perron",
-        "spectral-graph-extremal-geometry"
+        "matrix-logdet-means-resolvent-perron"
       ],
       "top_repo_score": 10,
       "priority_score": 123
@@ -7432,12 +7864,12 @@
         "graph"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -7527,8 +7959,8 @@
         "hypercube-vertex-turan-q5",
         "lean-transfer-matrix",
         "respaldo-lean-transfer-matrix",
-        "hypercube-vertex-q4-q5",
-        "hypercube-vertex-q5-q5"
+        "erdos-128-one-fortieth",
+        "hypercube-vertex-q4-q5"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -7755,7 +8187,7 @@
         "vinogradov-two-source-extractors-certificates",
         "ac0-not-in-bqac0-qpoly-certificates",
         "critical-steering-certificates",
-        "online-learning-bandits-games-geometry"
+        "erdos-128-one-fortieth"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -8430,6 +8862,7 @@
       ],
       "matched_repos": [
         "non-tracial-kms-ancilla-collapse-ricci",
+        "erdos-128-one-fortieth",
         "local-certification-phase-boundary",
         "number-theory-explicit-envelopes",
         "respaldo-lean-gaussian-field"
@@ -8988,7 +9421,9 @@
         "harmonic-uncertainty-frame-geometry",
         "quantum-hedetniemi-operator-calculus",
         "functional-operator-fredholm-geometry",
-        "harmonic-uncertainty-legendre-toeplitz"
+        "harmonic-uncertainty-legendre-toeplitz",
+        "green-problem-22-certified-ramsey-v2",
+        "green-problem-37-certified-v2"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -9517,11 +9952,11 @@
       ],
       "matched_repos": [
         "harmonic-uncertainty-frame-geometry",
+        "higher-dim-sparse-rulers",
         "optimal-transport-sinkhorn-geometry",
         "extensive-form-nfce-sharp-gap-and-hardness",
         "harmonic-uncertainty-legendre-toeplitz",
-        "paper150-higher-dim-partitions",
-        "ac0-not-in-bqac0-qpoly-certificates"
+        "paper150-higher-dim-partitions"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -9555,10 +9990,10 @@
       "matched_repos": [
         "finite-free-otto-villani",
         "free-prob-sparse-hamiltonian-certificates",
+        "higher-dim-sparse-rulers",
         "openai-omega-nine-fourths-lower-bound-certificates",
         "unary-tracker-t-count-lower-bounds",
-        "unitary-multiplicative-finite-free-info",
-        "ac0-not-in-bqac0-qpoly-certificates"
+        "unitary-multiplicative-finite-free-info"
       ],
       "top_repo_score": 7,
       "priority_score": 129
@@ -9621,6 +10056,7 @@
       "matched_repos": [
         "ac0-not-in-bqac0-qpoly-certificates",
         "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "erdos-128-one-fortieth",
         "openai-tensor-asymptotic-spectrum-certificates",
         "qst-resolvent-monotones-complete-convertibility",
         "vinogradov-two-source-extractors-certificates"
@@ -9975,6 +10411,7 @@
         "nearly-optimal-integer-roots-certificates",
         "paper151-sharp-low-degree-spectral-tests",
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "openai-simple-polytope-diameter-certificates",
         "openai-tape-int-mult-certificates"
       ],
@@ -10299,7 +10736,7 @@
         "curve-isoperimetric-csf-geometry",
         "frame-erasure-grassmannian-geometry",
         "harmonic-uncertainty-frame-geometry",
-        "jacobi-christoffel-toda-geometry"
+        "heisenberg-su3-ricci-curvature-chasms"
       ],
       "top_repo_score": 11,
       "priority_score": 123
@@ -10804,6 +11241,7 @@
       "matched_repos": [
         "tensor-perron-frobenius-scaling",
         "aqft-split-inclusion-series",
+        "erdos-128-one-fortieth",
         "respaldo-aqft-split-inclusion-series",
         "split-graph-2pebbling"
       ],
@@ -10963,15 +11401,15 @@
         "polynomial"
       ],
       "matched_repos": [
+        "green-problem-22-certified-ramsey-v2",
         "erdos-1033-triangle-degree-sum",
+        "gowers-long-certified-v2",
         "heisenberg-large-davenport",
         "nine-fourths-phase-certificates",
-        "non-tracial-kms-ancilla-collapse-ricci",
-        "openai-strongly-polynomial-lp-certificates",
-        "polynomial-master-equations-certificates"
+        "non-tracial-kms-ancilla-collapse-ricci"
       ],
-      "top_repo_score": 7,
-      "priority_score": 114
+      "top_repo_score": 9,
+      "priority_score": 120
     },
     {
       "problem_id": "mo-302996",
@@ -11126,11 +11564,11 @@
       ],
       "matched_repos": [
         "spectral-graph-extremal-geometry",
+        "erdos-128-one-fortieth",
         "extension-complexity-cartesian-certificates",
         "extension-complexity-nonadditivity-certificates",
         "graph-slepian-area-laws",
-        "openai-simple-polytope-diameter-certificates",
-        "psd-graph-positivity-clifford-chasm"
+        "openai-simple-polytope-diameter-certificates"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -12001,10 +12439,10 @@
       "matched_repos": [
         "constructive-approximation-extremals",
         "gaussian-steering-analytic-saturation-and-chsh",
+        "gowers-long-certified-v2",
         "heisenberg-large-davenport",
         "hitting-time-index-certificates",
-        "lean-gaussian-field",
-        "markov-perturbation-variance-geometry"
+        "lean-gaussian-field"
       ],
       "top_repo_score": 5,
       "priority_score": 78
@@ -12370,8 +12808,8 @@
         "hypercube-vertex-q4-q5",
         "hypercube-vertex-turan-q5",
         "psd-graph-positivity-clifford-chasm",
-        "extension-complexity-cartesian-certificates",
-        "extension-complexity-nonadditivity-certificates"
+        "erdos-128-one-fortieth",
+        "extension-complexity-cartesian-certificates"
       ],
       "top_repo_score": 9,
       "priority_score": 120
@@ -13569,11 +14007,11 @@
       ],
       "matched_repos": [
         "choi-tensor-power-positivity-and-indecomposability",
+        "higher-dim-sparse-rulers",
         "nonabelian-su2-ade-ricci-curvature-chasms",
         "openai-simple-polytope-diameter-certificates",
         "openai-tensor-asymptotic-spectrum-certificates",
-        "tensor-perron-frobenius-scaling",
-        "nonabelian-hypercube-plaquette-curvature"
+        "tensor-perron-frobenius-scaling"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -13864,11 +14302,11 @@
       ],
       "matched_repos": [
         "free-prob-sparse-hamiltonian-certificates",
+        "higher-dim-sparse-rulers",
         "boolean-fourier-arrow-geometry",
         "det-matrix-product-verification-certificates",
         "differential-spectral-isoperimetric-geometry",
-        "extremal-spectral-graph-envelopes",
-        "finite-sample-spectral-certificates"
+        "extremal-spectral-graph-envelopes"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -14798,10 +15236,10 @@
       "matched_repos": [
         "coding-theory-delsarte-ml-geometry",
         "erdos128-matching-intersection",
+        "higher-dim-sparse-rulers",
         "hitting-time-index-certificates",
         "npt-bound-entanglement-sharp-dimension-family",
-        "paper150-higher-dim-partitions",
-        "quantum-entropic-metric-geometry"
+        "paper150-higher-dim-partitions"
       ],
       "top_repo_score": 6,
       "priority_score": 81
@@ -15137,11 +15575,11 @@
       ],
       "matched_repos": [
         "functional-numradius-mercer-banach-lp",
+        "higher-dim-sparse-rulers",
         "quantum-hedetniemi-operator-calculus",
         "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
         "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
-        "functional-operator-fredholm-geometry",
-        "paper150-higher-dim-partitions"
+        "functional-operator-fredholm-geometry"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -16079,11 +16517,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -16187,10 +16625,10 @@
       "matched_repos": [
         "spectral-graph-extremal-geometry",
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "graph-slepian-area-laws",
         "hypercube-edge-c6-q4",
-        "hypercube-edge-q3-q4",
-        "psd-graph-positivity-clifford-chasm"
+        "hypercube-edge-q3-q4"
       ],
       "top_repo_score": 9,
       "priority_score": 120
@@ -16270,12 +16708,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -16676,11 +17114,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -16770,12 +17208,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -16800,12 +17238,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -16830,12 +17268,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -16886,12 +17324,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -16923,7 +17361,7 @@
         "boolean-fourier-arrow-geometry",
         "non-tracial-kms-ancilla-collapse-ricci",
         "ac0-not-in-bqac0-qpoly-certificates",
-        "positive-grassmannian-plucker-chasm"
+        "erdos-128-one-fortieth"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -17472,12 +17910,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -17502,12 +17940,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -17564,12 +18002,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -17662,12 +18100,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -17695,7 +18133,7 @@
         "additive-gkls-leaky-boundary",
         "analytic-slice-partition-rank-separations-finite-fields",
         "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
-        "hausdorff-certificates"
+        "gowers-long-certified-v2"
       ],
       "top_repo_score": 10,
       "priority_score": 93
@@ -17724,7 +18162,9 @@
         "polynomial"
       ],
       "matched_repos": [
-        "paper148-huffman-distance-barriers"
+        "green-problem-22-certified-ramsey-v2",
+        "paper148-huffman-distance-barriers",
+        "green-problem-37-certified-v2"
       ],
       "top_repo_score": 6,
       "priority_score": 111
@@ -17821,12 +18261,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -17990,11 +18430,11 @@
       ],
       "matched_repos": [
         "free-prob-sparse-hamiltonian-certificates",
+        "higher-dim-sparse-rulers",
         "gaussian-steering-analytic-saturation-and-chsh",
         "unary-tracker-t-count-lower-bounds",
         "sparse-monge-optimal-dp-and-rectangle-rank",
-        "erdos-128-sparse-halves",
-        "lean-gaussian-field"
+        "erdos-128-sparse-halves"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -18618,9 +19058,9 @@
         "openai-permanent-hamiltonian-circuit-certificates",
         "vinogradov-two-source-extractors-certificates",
         "entropic-games-qre-geometry",
+        "lp-trichotomy-circuit-imbalance-v2",
         "online-learning-bandits-games-geometry",
-        "aqft-split-inclusion-series",
-        "game-equilibrium-offset-oscillation-geometry"
+        "aqft-split-inclusion-series"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -18653,11 +19093,11 @@
       ],
       "matched_repos": [
         "erdos86-c4-full-q4",
+        "green-problem-22-certified-ramsey-v2",
         "hypercube-edge-c6-q4",
         "extensive-form-nfce-sharp-gap-and-hardness",
         "hypercube-edge-q3-q4",
-        "reversible-branch-lab",
-        "ac0-not-in-bqac0-qpoly-certificates"
+        "reversible-branch-lab"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -18686,7 +19126,8 @@
       "matched_repos": [
         "unary-tracker-t-count-lower-bounds",
         "openai-omega-nine-fourths-lower-bound-certificates",
-        "ac0-not-in-bqac0-qpoly-certificates"
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "erdos-128-one-fortieth"
       ],
       "top_repo_score": 9,
       "priority_score": 105
@@ -19064,9 +19505,9 @@
         "vinogradov-two-source-extractors-certificates",
         "ac0-not-in-bqac0-qpoly-certificates",
         "curve-isoperimetric-csf-geometry",
+        "erdos-128-one-fortieth",
         "erdos86-c4-full-q4",
-        "nearly-optimal-integer-roots-certificates",
-        "quantum-modular-divergence-geometry"
+        "nearly-optimal-integer-roots-certificates"
       ],
       "top_repo_score": 10,
       "priority_score": 108
@@ -19093,9 +19534,9 @@
         "erdos-1033-triangle-degree-sum",
         "envy-free-cake5-certificates",
         "envy-free-five-agent-certificates",
+        "erdos-128-one-fortieth",
         "finite-free-heatflow-geometry",
-        "finite-free-otto-villani",
-        "free-prob-sparse-hamiltonian-certificates"
+        "finite-free-otto-villani"
       ],
       "top_repo_score": 6,
       "priority_score": 81
@@ -19444,9 +19885,9 @@
         "coding-discrete-information-geometry",
         "quantum-entropic-metric-geometry",
         "convex-variational-ball-geometry",
+        "quantum-subriemannian-ricci-collapse",
         "quantum-modular-divergence-geometry",
-        "curve-isoperimetric-csf-geometry",
-        "lie-algebra-trainability-certificates"
+        "curve-isoperimetric-csf-geometry"
       ],
       "top_repo_score": 12,
       "priority_score": 138
@@ -19876,10 +20317,10 @@
       "matched_repos": [
         "coding-theory-delsarte-ml-geometry",
         "harmonic-uncertainty-frame-geometry",
+        "higher-dim-sparse-rulers",
         "quantum-entropic-metric-geometry",
         "coding-discrete-information-geometry",
-        "curve-isoperimetric-csf-geometry",
-        "dynamical-contraction-symplectic-geometry"
+        "curve-isoperimetric-csf-geometry"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -20201,11 +20642,12 @@
         "dirichlet"
       ],
       "matched_repos": [
+        "green-problem-22-certified-ramsey-v2",
+        "green-problem-37-certified-v2",
         "local-certification-phase-boundary",
         "mathlib-plane-tree-catalan",
         "mito-polariton-resource-boundary-certificates",
-        "pde-semigroup-robin-blowup-timestepping",
-        "respaldo-additive-gkls-leaky-boundary"
+        "pde-semigroup-robin-blowup-timestepping"
       ],
       "top_repo_score": 5,
       "priority_score": 93
@@ -20235,11 +20677,11 @@
       ],
       "matched_repos": [
         "analytic-multiplicative-sieve-diophantine-geometry",
+        "erdos-128-one-fortieth",
         "equiangular-lines-dim18-20-certificates",
         "heisenberg-large-davenport",
         "nearly-optimal-integer-roots-certificates",
-        "real-equiangular-lines-18-20-certificates",
-        "respaldo-mi-economia-site"
+        "real-equiangular-lines-18-20-certificates"
       ],
       "top_repo_score": 6,
       "priority_score": 111
@@ -21681,9 +22123,9 @@
         "nonabelian-hypercube-plaquette-curvature",
         "openai-omega-nine-fourths-lower-bound-certificates",
         "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "heisenberg-su3-ricci-curvature-chasms",
         "hypercube-edge-c6-q4",
-        "hypercube-generalized-turan-q4",
-        "hypercube-vertex-q4-q5"
+        "hypercube-generalized-turan-q4"
       ],
       "top_repo_score": 13,
       "priority_score": 123
@@ -21784,9 +22226,9 @@
         "respaldo-riemann-prime-resolvent",
         "riemann-prime-resolvent",
         "npt-bound-entanglement-sharp-dimension-family",
+        "erdos-128-one-fortieth",
         "openai-omega-nine-fourths-lower-bound-certificates",
-        "point-span-tangent-absorption",
-        "respaldo-point-span-tangent-absorption"
+        "point-span-tangent-absorption"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -22952,7 +23394,8 @@
         "openai-simple-polytope-diameter-certificates",
         "ac0-not-in-bqac0-qpoly-certificates",
         "boolean-fourier-arrow-geometry",
-        "fourier-sqrtlog-certificates"
+        "fourier-sqrtlog-certificates",
+        "green-problem-37-certified-v2"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -23169,11 +23612,11 @@
       ],
       "matched_repos": [
         "det-matrix-product-verification-certificates",
+        "higher-dim-sparse-rulers",
         "lean-transfer-matrix",
         "respaldo-lean-transfer-matrix",
         "universal-extraction-sharp-constants",
-        "cartan-symmetric-space-synchronization",
-        "matrix-logdet-means-resolvent-perron"
+        "cartan-symmetric-space-synchronization"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -23536,6 +23979,7 @@
       ],
       "matched_repos": [
         "harmonic-uncertainty-frame-geometry",
+        "heisenberg-su3-ricci-curvature-chasms",
         "heisenberg-large-davenport",
         "quantum-hedetniemi-operator-calculus",
         "functional-operator-fredholm-geometry",
@@ -24356,6 +24800,7 @@
       "matched_repos": [
         "ternary-cap-set-growth-certificates",
         "spectral-graph-extremal-geometry",
+        "erdos-128-one-fortieth",
         "erdos-1033-triangle-degree-sum",
         "extremal-spectral-graph-envelopes",
         "vinogradov-two-source-extractors-certificates"
@@ -24550,11 +24995,11 @@
       ],
       "matched_repos": [
         "det-matrix-product-verification-certificates",
+        "higher-dim-sparse-rulers",
         "lean-transfer-matrix",
         "quantum-entropic-metric-geometry",
         "respaldo-lean-transfer-matrix",
-        "green52-cubelike-subspaces",
-        "matrix-logdet-means-resolvent-perron"
+        "green52-cubelike-subspaces"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -24591,7 +25036,7 @@
         "non-tracial-kms-ancilla-collapse-ricci",
         "paper135-geodesic-flow-loglip",
         "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
-        "lean-transfer-matrix"
+        "erdos-128-one-fortieth"
       ],
       "top_repo_score": 11,
       "priority_score": 123
@@ -24866,9 +25311,9 @@
         "offdiag-ramsey-multiplicity-k4-k5",
         "ramsey-multiplicity-k4-k5",
         "ramsey-multiplicity-k6",
+        "green-problem-22-certified-ramsey-v2",
         "hypercube-edge-c6-q4",
-        "ramsey-multiplicity-k7",
-        "hypercube-edge-q3-q4"
+        "ramsey-multiplicity-k7"
       ],
       "top_repo_score": 10,
       "priority_score": 112
@@ -24964,6 +25409,7 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "vinogradov-two-source-extractors-certificates",
+        "erdos-128-one-fortieth",
         "ternary-cap-set-growth-certificates"
       ],
       "top_repo_score": 7,
@@ -25156,6 +25602,7 @@
         "erdos-1033-triangle-degree-sum",
         "analytic-multiplicative-sieve-diophantine-geometry",
         "constructive-approximation-extremals",
+        "erdos-128-one-fortieth",
         "control-papers",
         "pauli-weyl-quantum-ricci-curvature"
       ],
@@ -25498,6 +25945,7 @@
         "lie-algebra-trainability-certificates",
         "universal-ancilla-collapse-ricci-curvature",
         "universal-extraction-sharp-constants",
+        "erdos-128-one-fortieth",
         "jordan-spin-factor-and-lie-border-rank",
         "respaldo-lean-gaussian-field"
       ],
@@ -25659,11 +26107,11 @@
       ],
       "matched_repos": [
         "hypercube-vertex-turan-q5",
+        "erdos-128-one-fortieth",
         "graph-slepian-area-laws",
         "hypercube-vertex-q4-q5",
         "hypercube-vertex-q5-q5",
-        "paper133-hadwiger-4d-polytopes-and-shadow-peeling",
-        "psd-graph-positivity-clifford-chasm"
+        "paper133-hadwiger-4d-polytopes-and-shadow-peeling"
       ],
       "top_repo_score": 8,
       "priority_score": 106
@@ -25811,12 +26259,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -26579,9 +27027,9 @@
         "hypercube-vertex-q4-q5",
         "hypercube-vertex-turan-q5",
         "spectral-graph-extremal-geometry",
+        "erdos-128-one-fortieth",
         "graph-slepian-area-laws",
-        "hypercube-edge-c6-q4",
-        "hypercube-edge-q3-q4"
+        "hypercube-edge-c6-q4"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -27160,12 +27608,12 @@
         "ring"
       ],
       "matched_repos": [
+        "higher-dim-sparse-rulers",
         "qst-resolvent-monotones-complete-convertibility",
         "respaldo-riemann-prime-resolvent",
         "extensive-form-nfce-sharp-gap-and-hardness",
         "npt-bound-entanglement-sharp-dimension-family",
-        "riemann-prime-resolvent",
-        "unitary-multiplicative-finite-free-info"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -27252,11 +27700,11 @@
       "matched_keywords": [],
       "matched_repos": [
         "free-prob-sparse-hamiltonian-certificates",
+        "higher-dim-sparse-rulers",
         "analytic-slice-partition-rank-separations-finite-fields",
         "erdos-128-sparse-halves",
         "point-span-tangent-absorption",
-        "respaldo-lean-gaussian-field",
-        "respaldo-point-span-tangent-absorption"
+        "respaldo-lean-gaussian-field"
       ],
       "top_repo_score": 7,
       "priority_score": 84
@@ -27351,11 +27799,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -27382,11 +27830,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -27829,10 +28277,10 @@
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
         "erdos-128-sparse-halves",
+        "erdos-128-one-fortieth",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 12,
       "priority_score": 55
@@ -27984,12 +28432,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -28041,12 +28489,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -28076,7 +28524,8 @@
       ],
       "matched_repos": [
         "npt-bound-entanglement-sharp-dimension-family",
-        "differential-spectral-isoperimetric-geometry"
+        "differential-spectral-isoperimetric-geometry",
+        "higher-dim-sparse-rulers"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -28133,10 +28582,11 @@
       "domains": [],
       "matched_keywords": [],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "matrix-logdet-means-resolvent-perron"
       ],
-      "top_repo_score": 5,
-      "priority_score": 78
+      "top_repo_score": 6,
+      "priority_score": 81
     },
     {
       "problem_id": "mo-195653",
@@ -28196,11 +28646,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 10,
       "priority_score": 55
@@ -28256,12 +28706,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -28361,12 +28811,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -28392,11 +28842,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 10,
       "priority_score": 55
@@ -28422,11 +28872,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 10,
       "priority_score": 55
@@ -28485,9 +28935,9 @@
         "spectral-graph-extremal-geometry",
         "hypercube-vertex-q4-q5",
         "hypercube-vertex-turan-q5",
+        "erdos-128-one-fortieth",
         "graph-slepian-area-laws",
-        "hypercube-edge-c6-q4",
-        "paper152-monotone-crossing-extremality-rydberg"
+        "hypercube-edge-c6-q4"
       ],
       "top_repo_score": 9,
       "priority_score": 105
@@ -28606,9 +29056,9 @@
         "coding-discrete-information-geometry",
         "convex-variational-ball-geometry",
         "vinogradov-two-source-extractors-certificates",
+        "higher-dim-sparse-rulers",
         "curve-isoperimetric-csf-geometry",
-        "harmonic-uncertainty-frame-geometry",
-        "npt-bound-entanglement-sharp-dimension-family"
+        "harmonic-uncertainty-frame-geometry"
       ],
       "top_repo_score": 10,
       "priority_score": 93
@@ -28669,8 +29119,8 @@
         "ramsey-multiplicity-k4-k5",
         "ramsey-multiplicity-k6",
         "ac0-not-in-bqac0-qpoly-certificates",
-        "ramsey-multiplicity-k7",
-        "ternary-cap-set-growth-certificates"
+        "green-problem-22-certified-ramsey-v2",
+        "ramsey-multiplicity-k7"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -28770,12 +29220,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -28900,7 +29350,7 @@
         "riemann-prime-resolvent",
         "non-tracial-kms-ancilla-collapse-ricci",
         "paper135-geodesic-flow-loglip",
-        "point-span-tangent-absorption"
+        "erdos-128-one-fortieth"
       ],
       "top_repo_score": 9,
       "priority_score": 105
@@ -29345,7 +29795,7 @@
         "boolean-fourier-arrow-geometry",
         "coding-discrete-information-geometry",
         "gaussian-steering-analytic-saturation-and-chsh",
-        "unary-tracker-t-count-lower-bounds"
+        "gowers-long-certified-v2"
       ],
       "top_repo_score": 10,
       "priority_score": 123
@@ -29505,15 +29955,15 @@
         "polynomial"
       ],
       "matched_repos": [
+        "green-problem-22-certified-ramsey-v2",
         "harmonic-uncertainty-frame-geometry",
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4",
-        "heisenberg-large-davenport"
+        "erdos-36-minimum-overlap"
       ],
-      "top_repo_score": 8,
-      "priority_score": 130
+      "top_repo_score": 9,
+      "priority_score": 133
     },
     {
       "problem_id": "mo-156106",
@@ -29600,12 +30050,12 @@
         "ring"
       ],
       "matched_repos": [
+        "higher-dim-sparse-rulers",
         "hypercube-vertex-q5-q5",
         "nonabelian-hypercube-plaquette-curvature",
         "optimal-cnot-hardness-certificates",
         "paper150-higher-dim-partitions",
-        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
-        "hypercube-edge-c6-q4"
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering"
       ],
       "top_repo_score": 8,
       "priority_score": 121
@@ -29789,6 +30239,7 @@
       ],
       "matched_repos": [
         "alphabet-lens-lab",
+        "erdos-128-one-fortieth",
         "positive-curvature-clique-exclusion-certificates",
         "alphabet-lens",
         "alphabet-lens-lab-registry",
@@ -29860,10 +30311,10 @@
       "matched_repos": [
         "spectral-graph-extremal-geometry",
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap"
+        "erdos-170-sparse-rulers"
       ],
       "top_repo_score": 8,
       "priority_score": 104
@@ -29975,12 +30426,12 @@
       "domains": [],
       "matched_keywords": [],
       "matched_repos": [
+        "higher-dim-sparse-rulers",
         "non-tracial-kms-ancilla-collapse-ricci",
         "optimal-transport-sinkhorn-geometry",
         "quantum-cmlsi-reverse-kl",
         "sparse-monge-optimal-dp-and-rectangle-rank",
-        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
-        "heisenberg-large-davenport"
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering"
       ],
       "top_repo_score": 6,
       "priority_score": 82
@@ -30015,8 +30466,8 @@
         "harmonic-uncertainty-frame-geometry",
         "psd-graph-positivity-clifford-chasm",
         "spectral-graph-extremal-geometry",
-        "erdos-128-sparse-halves",
-        "erdos-170-sparse-rulers"
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves"
       ],
       "top_repo_score": 10,
       "priority_score": 123
@@ -30178,8 +30629,8 @@
         "erdos-170-sparse-rulers",
         "hbar-perfect-edmonds-clifford",
         "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
-        "nearly-optimal-integer-roots-certificates",
-        "optimal-cnot-hardness-certificates"
+        "higher-dim-sparse-rulers",
+        "nearly-optimal-integer-roots-certificates"
       ],
       "top_repo_score": 7,
       "priority_score": 97
@@ -30248,10 +30699,10 @@
       "matched_repos": [
         "radical-turnpike-galois-barriers-and-sdp",
         "vinogradov-two-source-extractors-certificates",
+        "erdos-128-one-fortieth",
         "extension-complexity-cartesian-certificates",
         "extension-complexity-nonadditivity-certificates",
-        "hypercube-vertex-q4-q5",
-        "jordan-spin-factor-and-lie-border-rank"
+        "hypercube-vertex-q4-q5"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -30339,6 +30790,7 @@
       "matched_keywords": [],
       "matched_repos": [
         "det-matrix-product-verification-certificates",
+        "erdos-128-one-fortieth",
         "nearly-optimal-integer-roots-certificates",
         "positive-grassmannian-plucker-chasm",
         "vinogradov-two-source-extractors-certificates"
@@ -30433,8 +30885,8 @@
         "erdos-170-sparse-rulers",
         "graph-slepian-area-laws",
         "psd-graph-positivity-clifford-chasm",
-        "extremal-spectral-graph-envelopes",
-        "nearly-optimal-integer-roots-certificates"
+        "erdos-128-one-fortieth",
+        "extremal-spectral-graph-envelopes"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -30485,12 +30937,13 @@
       "domains": [],
       "matched_keywords": [],
       "matched_repos": [
+        "higher-dim-sparse-rulers",
         "erdos-128-sparse-halves",
         "free-prob-sparse-hamiltonian-certificates",
         "sparse-monge-optimal-dp-and-rectangle-rank"
       ],
-      "top_repo_score": 5,
-      "priority_score": 78
+      "top_repo_score": 6,
+      "priority_score": 81
     },
     {
       "problem_id": "mo-504791",
@@ -30915,6 +31368,7 @@
       ],
       "matched_repos": [
         "vinogradov-two-source-extractors-certificates",
+        "gowers-long-certified-v2",
         "hitting-time-index-certificates"
       ],
       "top_repo_score": 7,
@@ -32081,9 +32535,9 @@
         "erdos-1033-triangle-degree-sum",
         "erdos-128-sparse-halves",
         "envy-free-five-agent-certificates",
+        "erdos-128-one-fortieth",
         "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap"
+        "erdos-170-sparse-rulers"
       ],
       "top_repo_score": 11,
       "priority_score": 109
@@ -32272,11 +32726,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 79
@@ -33298,10 +33752,10 @@
       "matched_repos": [
         "spectral-graph-extremal-geometry",
         "extremal-spectral-graph-envelopes",
+        "erdos-128-one-fortieth",
         "graph-slepian-area-laws",
         "hypercube-edge-c6-q4",
-        "physmath-knowledge-tree",
-        "psd-graph-positivity-clifford-chasm"
+        "physmath-knowledge-tree"
       ],
       "top_repo_score": 9,
       "priority_score": 90
@@ -33890,6 +34344,7 @@
         "graph"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "positive-curvature-clique-exclusion-certificates",
         "positive-grassmannian-plucker-chasm"
       ],
@@ -33974,6 +34429,31 @@
       "priority_score": 147
     },
     {
+      "problem_id": "oeis-a330288",
+      "title": "A330288: Start with the list of numbers from 1 to n. As long as the list has odd and even elements, append to the list the sum of the small",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T12:27:02.052189+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135378",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a330288",
+      "proofFile": "proofs/oeis-a330288.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 1 ≤ n → (a n % 2 = 0 ↔ n = 4)",
+      "open_steps_remaining": [
+        "oeis-a330288.R1.H2"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "gowers-long-certified-v2"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
       "problem_id": "erdos-1117",
       "title": "Erdős Problem 1117",
       "outcome": "known",
@@ -33997,11 +34477,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 86
@@ -34326,10 +34806,10 @@
       "matched_repos": [
         "ternary-cap-set-growth-certificates",
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap"
+        "erdos-170-sparse-rulers"
       ],
       "top_repo_score": 11,
       "priority_score": 110
@@ -34802,10 +35282,10 @@
       "matched_repos": [
         "aqft-split-inclusion-series",
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "harmonic-uncertainty-frame-geometry",
         "nearly-optimal-integer-roots-certificates",
-        "positive-curvature-clique-exclusion-certificates",
-        "positive-grassmannian-plucker-chasm"
+        "positive-curvature-clique-exclusion-certificates"
       ],
       "top_repo_score": 5,
       "priority_score": 78
@@ -34909,7 +35389,7 @@
         "riemann-prime-resolvent",
         "non-tracial-kms-ancilla-collapse-ricci",
         "ac0-not-in-bqac0-qpoly-certificates",
-        "hitting-time-index-certificates"
+        "gowers-long-certified-v2"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -35099,14 +35579,15 @@
       "domains": [],
       "matched_keywords": [],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "ac0-not-in-bqac0-qpoly-certificates",
         "extensive-form-nfce-sharp-gap-and-hardness",
         "nfce-extensive-form-sharp-gap-and-support",
         "openai-simple-polytope-diameter-certificates",
         "vinogradov-two-source-extractors-certificates"
       ],
-      "top_repo_score": 5,
-      "priority_score": 78
+      "top_repo_score": 6,
+      "priority_score": 81
     },
     {
       "problem_id": "mo-272570",
@@ -35169,9 +35650,9 @@
         "pauli-weyl-quantum-ricci-curvature",
         "quantum-hedetniemi-operator-calculus",
         "heisenberg-large-davenport",
+        "heisenberg-su3-ricci-curvature-chasms",
         "npt-bound-entanglement-sharp-dimension-family",
-        "paper146-quantum-texture-barriers",
-        "paper149-quantum-rugosity-barriers"
+        "paper146-quantum-texture-barriers"
       ],
       "top_repo_score": 13,
       "priority_score": 123
@@ -35366,10 +35847,10 @@
       "matched_repos": [
         "harmonic-uncertainty-frame-geometry",
         "frame-erasure-grassmannian-geometry",
+        "higher-dim-sparse-rulers",
         "optimal-transport-sinkhorn-geometry",
         "paper150-higher-dim-partitions",
-        "extensive-form-nfce-sharp-gap-and-hardness",
-        "harmonic-uncertainty-legendre-toeplitz"
+        "extensive-form-nfce-sharp-gap-and-hardness"
       ],
       "top_repo_score": 13,
       "priority_score": 108
@@ -35671,9 +36152,9 @@
         "npt-bound-entanglement-sharp-dimension-family",
         "openai-simple-polytope-diameter-certificates",
         "coding-discrete-information-geometry",
+        "higher-dim-sparse-rulers",
         "polynomial-master-equations-certificates",
-        "polynomial-decomposition-reconfig-certificates",
-        "paper150-higher-dim-partitions"
+        "polynomial-decomposition-reconfig-certificates"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -35932,6 +36413,7 @@
         "collatz"
       ],
       "matched_repos": [
+        "gowers-long-certified-v2",
         "positive-grassmannian-plucker-chasm"
       ],
       "top_repo_score": 5,
@@ -36070,11 +36552,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 86
@@ -36564,15 +37046,15 @@
         "graph"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "spectral-graph-extremal-geometry",
         "erdos-1033-triangle-degree-sum",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap"
+        "erdos-170-sparse-rulers"
       ],
-      "top_repo_score": 8,
-      "priority_score": 85
+      "top_repo_score": 11,
+      "priority_score": 91
     },
     {
       "problem_id": "mo-122593",
@@ -36937,8 +37419,8 @@
         "grh-lean-linear-window-sharp-bounds",
         "quantum-hedetniemi-operator-calculus",
         "envy-free-cake5-certificates",
-        "universal-extraction-sharp-constants",
-        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds"
+        "erdos-128-one-fortieth",
+        "universal-extraction-sharp-constants"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -37121,7 +37603,7 @@
         "harmonic-uncertainty-legendre-toeplitz",
         "aqft-split-inclusion-series",
         "erdos-1033-triangle-degree-sum",
-        "respaldo-aqft-split-inclusion-series"
+        "erdos-128-one-fortieth"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -37237,10 +37719,10 @@
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
         "erdos-36-minimum-overlap",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
-        "erdos-86-hypercube-c4",
         "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-86-hypercube-c4"
       ],
       "top_repo_score": 10,
       "priority_score": 123
@@ -37363,9 +37845,9 @@
         "non-tracial-kms-ancilla-collapse-ricci",
         "spectral-graph-extremal-geometry",
         "psd-graph-positivity-clifford-chasm",
+        "erdos-128-one-fortieth",
         "extremal-spectral-graph-envelopes",
-        "graph-slepian-area-laws",
-        "hypercube-edge-c6-q4"
+        "graph-slepian-area-laws"
       ],
       "top_repo_score": 10,
       "priority_score": 108
@@ -38040,10 +38522,10 @@
       "matched_repos": [
         "vinogradov-two-source-extractors-certificates",
         "choi-tensor-power-positivity-and-indecomposability",
+        "higher-dim-sparse-rulers",
         "openai-simple-polytope-diameter-certificates",
         "openai-strongly-polynomial-lp-certificates",
-        "pauli-weyl-quantum-ricci-curvature",
-        "polynomial-master-equations-certificates"
+        "pauli-weyl-quantum-ricci-curvature"
       ],
       "top_repo_score": 10,
       "priority_score": 112
@@ -38472,9 +38954,9 @@
         "quantum-entropic-metric-geometry",
         "quantum-modular-divergence-geometry",
         "harmonic-uncertainty-frame-geometry",
+        "quantum-subriemannian-ricci-collapse",
         "stochastic-martingale-markov-geometry",
-        "analytic-multiplicative-sieve-diophantine-geometry",
-        "coding-discrete-information-geometry"
+        "analytic-multiplicative-sieve-diophantine-geometry"
       ],
       "top_repo_score": 10,
       "priority_score": 106
@@ -38990,6 +39472,7 @@
       ],
       "matched_repos": [
         "npt-bound-entanglement-sharp-dimension-family",
+        "higher-dim-sparse-rulers",
         "hypercube-generalized-turan-q4",
         "local-certification-phase-boundary",
         "openai-omega-nine-fourths-lower-bound-certificates"
@@ -39256,11 +39739,11 @@
       ],
       "matched_repos": [
         "harmonic-uncertainty-frame-geometry",
+        "higher-dim-sparse-rulers",
         "complex-polynomial-szego-mahler-geometry",
         "openai-strongly-polynomial-lp-certificates",
         "polynomial-master-equations-certificates",
-        "polynomial-decomposition-reconfig-certificates",
-        "polynomial-heat-collapse"
+        "polynomial-decomposition-reconfig-certificates"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -39519,8 +40002,8 @@
         "spectral-graph-extremal-geometry",
         "psd-graph-positivity-clifford-chasm",
         "erdos-1033-triangle-degree-sum",
-        "graph-slepian-area-laws",
-        "hypercube-vertex-q4-q5"
+        "erdos-128-one-fortieth",
+        "graph-slepian-area-laws"
       ],
       "top_repo_score": 9,
       "priority_score": 105
@@ -40362,6 +40845,39 @@
       "priority_score": 121
     },
     {
+      "problem_id": "mo-445306",
+      "title": "A question about Gauss-Green formula - a weaker assumption",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T06:35:41.607155+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129523",
+      "fields": [
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_445306",
+      "proofFile": "proofs/mo-445306.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))),\n    IsBoundedLipschitzDomain Ω →\n    ∀ (h : EuclideanSpace ℝ (Fin (n + 1)) → ℝ) (Dh : Fin (n + 1) → EuclideanSpace ℝ (Fin (n + 1)) → ℝ)\n      (L : EuclideanSpace ℝ (Fin (n + 1)) → ℝ),\n      IsH1 Ω h Dh → MemLp L 2 (volume.restrict ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "laplacian",
+        "lipschitz"
+      ],
+      "matched_repos": [
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "green-problem-22-certified-ramsey-v2",
+        "green-problem-37-certified-v2",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "mo-248192",
       "title": "Maximum density of a double-node-colored graph",
       "outcome": "pending",
@@ -40456,7 +40972,7 @@
         "coding-discrete-information-geometry",
         "hausdorff-certificates",
         "ac0-not-in-bqac0-qpoly-certificates",
-        "non-tracial-kms-ancilla-collapse-ricci"
+        "higher-dim-sparse-rulers"
       ],
       "top_repo_score": 8,
       "priority_score": 132
@@ -40931,10 +41447,10 @@
       "matched_repos": [
         "qst-resolvent-monotones-complete-convertibility",
         "vinogradov-two-source-extractors-certificates",
+        "higher-dim-sparse-rulers",
         "lie-algebra-trainability-certificates",
         "npt-bound-entanglement-sharp-dimension-family",
-        "paper134-walled-brauer-classification-npt-bound-entanglement",
-        "ac0-not-in-bqac0-qpoly-certificates"
+        "paper134-walled-brauer-classification-npt-bound-entanglement"
       ],
       "top_repo_score": 9,
       "priority_score": 139
@@ -41120,11 +41636,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 86
@@ -41455,15 +41971,15 @@
       "domains": [],
       "matched_keywords": [],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "delegation-downward-closed-certificates",
         "equiangular-lines-dim18-20-certificates",
         "extensive-form-nfce-sharp-gap-and-hardness",
         "game-equilibrium-offset-oscillation-geometry",
-        "nfce-extensive-form-sharp-gap-and-support",
-        "real-equiangular-lines-18-20-certificates"
+        "nfce-extensive-form-sharp-gap-and-support"
       ],
-      "top_repo_score": 5,
-      "priority_score": 78
+      "top_repo_score": 6,
+      "priority_score": 81
     },
     {
       "problem_id": "arxiv-2609.13764",
@@ -41716,6 +42232,7 @@
       "matched_keywords": [],
       "matched_repos": [
         "dynamical-contraction-symplectic-geometry",
+        "erdos-128-one-fortieth",
         "markov-perturbation-variance-geometry",
         "openai-simple-polytope-diameter-certificates",
         "vinogradov-two-source-extractors-certificates"
@@ -42242,7 +42759,7 @@
         "openai-tape-int-mult-certificates",
         "aqft-split-inclusion-series",
         "erdos-1033-triangle-degree-sum",
-        "extensive-form-nfce-sharp-gap-and-hardness"
+        "erdos-128-one-fortieth"
       ],
       "top_repo_score": 6,
       "priority_score": 96
@@ -43053,6 +43570,7 @@
         "offdiag-ramsey-multiplicity-k4-k5",
         "ramsey-multiplicity-k4-k5",
         "ramsey-multiplicity-k6",
+        "green-problem-22-certified-ramsey-v2",
         "ramsey-multiplicity-k7"
       ],
       "top_repo_score": 7,
@@ -43678,11 +44196,11 @@
       ],
       "matched_repos": [
         "grh-lean-linear-window-sharp-bounds",
+        "higher-dim-sparse-rulers",
         "optimal-cnot-hardness-certificates",
         "optimal-transport-sinkhorn-geometry",
         "ac0-not-in-bqac0-qpoly-certificates",
-        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
-        "hitting-time-index-certificates"
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds"
       ],
       "top_repo_score": 7,
       "priority_score": 118
@@ -44271,9 +44789,9 @@
         "analytic-slice-partition-rank-separations-finite-fields",
         "asymptotic-spectrum-sharp-spanning-and-poly-mult",
         "equiangular-lines-sharp-fixed-angle-families",
+        "erdos-128-one-fortieth",
         "nearly-optimal-integer-roots-certificates",
-        "openai-tensor-asymptotic-spectrum-certificates",
-        "paper150-higher-dim-partitions"
+        "openai-tensor-asymptotic-spectrum-certificates"
       ],
       "top_repo_score": 5,
       "priority_score": 78
@@ -44501,11 +45019,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 8,
       "priority_score": 89
@@ -44571,7 +45089,7 @@
         "coding-krawtchouk-chi2-geometry",
         "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
         "envy-free-five-agent-certificates",
-        "optimal-cnot-hardness-certificates"
+        "gowers-long-certified-v2"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -44702,8 +45220,8 @@
         "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
         "erdos-1033-triangle-degree-sum",
         "hypercube-vertex-turan-q5",
-        "erdos-36-minimum-overlap",
-        "graph-slepian-area-laws"
+        "erdos-128-one-fortieth",
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 9,
       "priority_score": 109
@@ -44856,11 +45374,11 @@
       ],
       "matched_repos": [
         "ternary-cap-set-growth-certificates",
+        "erdos-128-one-fortieth",
         "knodel-matbg-obstruction-repair",
         "npt-bound-entanglement-sharp-dimension-family",
         "permutohedron-hall-sharp-window-and-nmp",
-        "ac0-not-in-bqac0-qpoly-certificates",
-        "cogentic-maximin-kite-nash-certificates"
+        "ac0-not-in-bqac0-qpoly-certificates"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -45046,12 +45564,12 @@
         "trace"
       ],
       "matched_repos": [
+        "higher-dim-sparse-rulers",
         "pde-spectral-energy-cfl-geometry",
         "dynamical-contraction-symplectic-geometry",
         "vinogradov-two-source-extractors-certificates",
         "asymptotic-mms-allocation-certificates",
-        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
-        "extensive-form-nfce-sharp-gap-and-hardness"
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult"
       ],
       "top_repo_score": 8,
       "priority_score": 106
@@ -45250,10 +45768,10 @@
       "matched_repos": [
         "vinogradov-two-source-extractors-certificates",
         "dynamical-contraction-symplectic-geometry",
+        "higher-dim-sparse-rulers",
         "polynomial-master-equations-certificates",
         "differential-spectral-isoperimetric-geometry",
-        "hitting-time-index-certificates",
-        "online-learning-bandits-games-geometry"
+        "hitting-time-index-certificates"
       ],
       "top_repo_score": 10,
       "priority_score": 127
@@ -45441,6 +45959,7 @@
         "respaldo-riemann-prime-resolvent",
         "riemann-prime-resolvent",
         "ac0-not-in-bqac0-qpoly-certificates",
+        "gowers-long-certified-v2",
         "vinogradov-two-source-extractors-certificates"
       ],
       "top_repo_score": 7,
@@ -45600,8 +46119,8 @@
         "matrix-logdet-means-resolvent-perron",
         "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
         "erdos-1033-triangle-degree-sum",
-        "gaussian-steering-analytic-saturation-and-chsh",
-        "lean-transfer-matrix"
+        "erdos-128-one-fortieth",
+        "gaussian-steering-analytic-saturation-and-chsh"
       ],
       "top_repo_score": 8,
       "priority_score": 121
@@ -46235,11 +46754,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 94
@@ -46275,7 +46794,7 @@
         "extension-complexity-cartesian-certificates",
         "extension-complexity-nonadditivity-certificates",
         "extensive-form-nfce-sharp-gap-and-hardness",
-        "monotone-splitting-cayley-geometry"
+        "gowers-long-certified-v2"
       ],
       "top_repo_score": 12,
       "priority_score": 127
@@ -46487,6 +47006,7 @@
       ],
       "matched_repos": [
         "lean-rooted-tree-polymer-expansion",
+        "erdos-128-one-fortieth",
         "hitting-time-index-certificates",
         "vinogradov-two-source-extractors-certificates",
         "openai-fft-logarithmic-exponent-certificates"
@@ -46515,9 +47035,9 @@
         "dynamical-contraction-symplectic-geometry",
         "vinogradov-two-source-extractors-certificates",
         "det-matrix-product-verification-certificates",
+        "erdos-128-one-fortieth",
         "free-prob-sparse-hamiltonian-certificates",
-        "hitting-time-index-certificates",
-        "non-tracial-kms-ancilla-collapse-ricci"
+        "hitting-time-index-certificates"
       ],
       "top_repo_score": 7,
       "priority_score": 88
@@ -46739,7 +47259,7 @@
         "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
         "vinogradov-two-source-extractors-certificates",
         "ac0-not-in-bqac0-qpoly-certificates",
-        "game-equilibrium-offset-oscillation-geometry"
+        "erdos-128-one-fortieth"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -47185,11 +47705,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 78
@@ -47326,10 +47846,10 @@
       "matched_repos": [
         "vinogradov-two-source-extractors-certificates",
         "ac0-not-in-bqac0-qpoly-certificates",
+        "erdos-128-one-fortieth",
         "erdos86-c4-full-q4",
         "game-equilibrium-offset-oscillation-geometry",
-        "graph-slepian-area-laws",
-        "hypercube-vertex-q4-q5"
+        "graph-slepian-area-laws"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -47398,7 +47918,7 @@
         "non-tracial-kms-ancilla-collapse-ricci",
         "quantum-hedetniemi-operator-calculus",
         "spectral-graph-extremal-geometry",
-        "extremal-spectral-graph-envelopes"
+        "erdos-128-one-fortieth"
       ],
       "top_repo_score": 8,
       "priority_score": 147
@@ -47430,9 +47950,9 @@
         "functional-operator-fredholm-geometry",
         "differential-spectral-isoperimetric-geometry",
         "coding-theory-delsarte-ml-geometry",
+        "higher-dim-sparse-rulers",
         "jacobi-christoffel-toda-geometry",
-        "monotone-splitting-cayley-geometry",
-        "coding-discrete-information-geometry"
+        "monotone-splitting-cayley-geometry"
       ],
       "top_repo_score": 11,
       "priority_score": 123
@@ -48044,7 +48564,7 @@
         "openai-simple-polytope-diameter-certificates",
         "tape-multiplication-certificates",
         "delegation-downward-closed-certificates",
-        "erdos-36-minimum-overlap"
+        "erdos-128-one-fortieth"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -48108,9 +48628,9 @@
         "openai-omega-nine-fourths-lower-bound-certificates",
         "det-matrix-product-verification-certificates",
         "free-prob-sparse-hamiltonian-certificates",
+        "higher-dim-sparse-rulers",
         "lean-transfer-matrix",
-        "respaldo-lean-transfer-matrix",
-        "matrix-logdet-means-resolvent-perron"
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -48602,6 +49122,36 @@
       "priority_score": 112
     },
     {
+      "problem_id": "opg-long-rainbow-arithemtic-progressions",
+      "title": "Long rainbow arithmetic progressions",
+      "outcome": "known",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T02:21:21.368188+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171353#proofs/opg-long-rainbow-arithemtic-progressions.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 72,
+      "module": "OMAStatements.S_opg_long_rainbow_arithemtic_progressions",
+      "proofFile": "proofs/opg-long-rainbow-arithemtic-progressions.lean",
+      "lean_preview": "theorem main : ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧ ∀ k : ℕ, 3 ≤ k →\n    c₁ * (k : ℝ) ^ 2 ≤ (T k : ℝ) ∧ (T k : ℝ) ≤ c₂ * (k : ℝ) ^ 2",
+      "open_steps_remaining": [
+        "opg-long-rainbow-arithemtic-progressions.R1.H1",
+        "opg-long-rainbow-arithemtic-progressions.R1.H2"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "arithmetic progression"
+      ],
+      "matched_repos": [
+        "gowers-long-certified-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 89
+    },
+    {
       "problem_id": "opg-decomposing-an-eulerian-graph-into-cycles-with-no-two-consecutives-edges-on-a-pr",
       "title": "Decomposing an eulerian graph into cycles with no two consecutives edges on a prescribed eulerian tour.",
       "outcome": "known",
@@ -48986,11 +49536,12 @@
         "graph"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "nearly-optimal-integer-roots-certificates",
         "ym-d4-zero-seed-color0-balaban-nk"
       ],
-      "top_repo_score": 5,
-      "priority_score": 91
+      "top_repo_score": 6,
+      "priority_score": 94
     },
     {
       "problem_id": "oeis-a349753",
@@ -49119,8 +49670,8 @@
         "hypercube-vertex-q4-q5",
         "hypercube-vertex-turan-q5",
         "psd-graph-positivity-clifford-chasm",
-        "graph-slepian-area-laws",
-        "hypercube-edge-c6-q4"
+        "erdos-128-one-fortieth",
+        "graph-slepian-area-laws"
       ],
       "top_repo_score": 9,
       "priority_score": 120
@@ -49483,15 +50034,47 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "respaldo-riemann-prime-resolvent",
         "riemann-prime-resolvent",
         "sunflower-base-certificates",
         "nearly-optimal-integer-roots-certificates",
-        "positive-curvature-clique-exclusion-certificates",
-        "ac0-not-in-bqac0-qpoly-certificates"
+        "positive-curvature-clique-exclusion-certificates"
       ],
       "top_repo_score": 7,
       "priority_score": 114
+    },
+    {
+      "problem_id": "mo-430834",
+      "title": "Hamiltonian path in $\\{0,1\\}^n$ with rotations and bit-flip in position 0",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:44:26.472879+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/mo-430834.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_430834",
+      "proofFile": "proofs/mo-430834.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, 1 < n → ∃ (a b : Fin n → Bool) (p : (G n).Walk a b), p.IsHamiltonian",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "psd-graph-positivity-clifford-chasm",
+        "graph-slepian-area-laws",
+        "hypercube-edge-c6-q4",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
     },
     {
       "problem_id": "mo-422505",
@@ -49524,10 +50107,108 @@
         "positive-curvature-clique-exclusion-certificates",
         "psd-graph-positivity-clifford-chasm",
         "split-graph-2pebbling",
-        "extremal-spectral-graph-envelopes"
+        "erdos-128-one-fortieth"
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "mo-385134",
+      "title": "Does every finite lattice embed into a finite Eulerian lattice?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:44:24.383529+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/mo-385134.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_385134",
+      "proofFile": "proofs/mo-385134.lean",
+      "lean_preview": "theorem main : ∀ (L : Type) [Lattice L] [Fintype L],\n    ∃ (E : Type) (_ : Lattice E) (_ : Fintype E) (f : LatticeHom L E),\n      Function.Injective f ∧ Eulerian E",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "birkhoff",
+        "boolean",
+        "euler"
+      ],
+      "matched_repos": [
+        "quantum-cmlsi-reverse-kl",
+        "boolean-fourier-arrow-geometry",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "jordan-spin-factor-and-lie-border-rank",
+        "sparse-monge-optimal-dp-and-rectangle-rank"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 129
+    },
+    {
+      "problem_id": "mo-353415",
+      "title": "A conjecture about the barycenter of a polytope",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T01:44:23.534414+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/mo-353415.lean",
+      "fields": [
+        "Combinatorics",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_353415",
+      "proofFile": "proofs/mo-353415.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 2 ≤ n → ∀ i : Fin n,\n    ((i : ℕ) + 1 : ℝ) * ((n : ℝ) - (i : ℕ)) * ∫ x in Delta n, rho n x <\n      ∫ x in Delta n, x i * rho n x",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "grh-lean-linear-window-sharp-bounds",
+        "aqft-split-inclusion-series",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "linear-swap-regret-polyhedral-certificates",
+        "openai-simple-polytope-diameter-certificates",
+        "polytope-diameter-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-349074",
+      "title": "An absolute value eigenvalue question",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:44:22.356363+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/mo-349074.lean",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_349074",
+      "proofFile": "proofs/mo-349074.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ), 1 < n → RowSquareSums n A →\n      ∃ x : Fin n → ℝ, x ≠ 0 ∧ ∀ i, |x i| ≤ |A.mulVec x i|",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "kronecker",
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "respaldo-lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "matrix-verification-sharp-constant-and-nonscalar"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
     },
     {
       "problem_id": "mo-346410",
@@ -49557,6 +50238,37 @@
       "priority_score": 93
     },
     {
+      "problem_id": "arxiv-2111.07097",
+      "title": "Integral Evaluation of Odd Euler Sums, Multiple $t$-Value $t\\left(3,2,\\ldots,2\\right)$ and Multiple Zeta Value $ζ(3,2,\\ldots,2)$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:44:16.784679+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/arxiv-2111.07097.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2111_07097",
+      "proofFile": "proofs/arxiv-2111.07097.lean",
+      "lean_preview": "theorem main :\n    ∀ (N : ℕ) (hN : 1 ≤ N),\n   \n    Filter.Tendsto (fun m => partialT N m) Filter.atTop (nhds (closedForm N))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "euler",
+        "zeta"
+      ],
+      "matched_repos": [
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "delegation-downward-closed-certificates",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "gaussian-steering-analytic-saturation-and-chsh"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 103
+    },
+    {
       "problem_id": "arxiv-2009.08444",
       "title": "A five distance theorem for Kronecker sequences",
       "outcome": "pending",
@@ -49581,11 +50293,11 @@
       ],
       "matched_repos": [
         "det-matrix-product-verification-certificates",
+        "higher-dim-sparse-rulers",
         "matrix-logdet-means-resolvent-perron",
         "npt-bound-entanglement-sharp-dimension-family",
         "vinogradov-two-source-extractors-certificates",
-        "beyond-gap-gibbs-certificates",
-        "extensive-form-nfce-sharp-gap-and-hardness"
+        "beyond-gap-gibbs-certificates"
       ],
       "top_repo_score": 12,
       "priority_score": 127
@@ -49624,6 +50336,67 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "mo-462723",
+      "title": "Combinatorial classes where not almost all objects are asymmetric",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:43:56.170161+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123060",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_462723",
+      "proofFile": "proofs/mo-462723.lean",
+      "lean_preview": "theorem main : (∀ n, ∃ G : SimpleGraph (Fin n), Cluster G) ∧\n    Filter.Tendsto rigidShare Filter.atTop (nhds 0) ∧\n    (∀ k, k.factorial ≤ classCount (k + k))",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "erdős",
+        "graph",
+        "group",
+        "matroid"
+      ],
+      "matched_repos": [
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "hypercube-vertex-turan-q5",
+        "openai-tensor-asymptotic-spectrum-certificates",
+        "sunflower-asymmetric-bounds",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "airr-cluster-sync"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "oeis-a398490",
+      "title": "A398490: a(n) is the maximum number of sides of a simple polygon with positive integer side lengths inscribed in a circle of radius n.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T01:36:40.32462+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124358",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a398490",
+      "proofFile": "proofs/oeis-a398490.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 1 ≤ n → Even (a n)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "nearly-optimal-integer-roots-certificates",
+        "openai-simple-polytope-diameter-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
     },
     {
       "problem_id": "oeis-a343464",
@@ -49688,10 +50461,41 @@
         "paper146-quantum-texture-barriers",
         "pauli-weyl-quantum-ricci-curvature",
         "heisenberg-large-davenport",
-        "npt-bound-entanglement-sharp-dimension-family"
+        "heisenberg-su3-ricci-curvature-chasms"
       ],
       "top_repo_score": 14,
       "priority_score": 123
+    },
+    {
+      "problem_id": "arxiv-2302.11067",
+      "title": "Ending States of a Special Variant of the Chip-Firing Algorithm",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:36:37.982292+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124340",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2302_11067",
+      "proofFile": "proofs/arxiv-2302.11067.lean",
+      "lean_preview": "theorem main :\n    ∀ (s t : ℤ → ℕ) (a b : ℤ), a < b →\n      (∀ j : ℤ, 0 < s j ↔ a ≤ j ∧ j ≤ b) →\n      Relation.ReflTransGen Move s t →\n      (∀ j : ℤ, t j = 0 ∨ t (j + 1) = 0) →\n      ∀ j : ℤ, t j ≤ 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "unary-tracker-t-count-lower-bounds",
+        "vinogradov-two-source-extractors-certificates",
+        "erdos-128-one-fortieth",
+        "lean-rooted-tree-polymer-expansion",
+        "respaldo-rooted-tree-catalan-closure"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 106
     },
     {
       "problem_id": "mo-462661",
@@ -49853,7 +50657,7 @@
         "riemann-prime-resolvent",
         "ac0-not-in-bqac0-qpoly-certificates",
         "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
-        "jacobi-christoffel-toda-geometry"
+        "erdos-128-one-fortieth"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -49920,9 +50724,9 @@
         "erdos-36-minimum-overlap",
         "ternary-cap-set-growth-certificates",
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 8,
       "priority_score": 82
@@ -50218,11 +51022,11 @@
       ],
       "matched_repos": [
         "spectral-graph-extremal-geometry",
+        "erdos-128-one-fortieth",
         "qst-resolvent-monotones-complete-convertibility",
         "vinogradov-two-source-extractors-certificates",
         "extremal-spectral-graph-envelopes",
-        "analytic-slice-partition-rank-separations-finite-fields",
-        "hypercube-vertex-q4-q5"
+        "analytic-slice-partition-rank-separations-finite-fields"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -50622,8 +51426,8 @@
         "quantum-hedetniemi-operator-calculus",
         "spectral-graph-extremal-geometry",
         "choi-tensor-power-positivity-and-indecomposability",
-        "extensive-form-nfce-sharp-gap-and-hardness",
-        "extremal-spectral-graph-envelopes"
+        "erdos-128-one-fortieth",
+        "extensive-form-nfce-sharp-gap-and-hardness"
       ],
       "top_repo_score": 8,
       "priority_score": 132
@@ -50723,11 +51527,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "number-theory-explicit-envelopes",
         "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap"
+        "erdos-170-sparse-rulers"
       ],
       "top_repo_score": 11,
       "priority_score": 88
@@ -50797,11 +51601,11 @@
       ],
       "matched_repos": [
         "spectral-graph-extremal-geometry",
+        "erdos-128-one-fortieth",
         "graph-slepian-area-laws",
         "hypercube-edge-c6-q4",
         "psd-graph-positivity-clifford-chasm",
-        "split-graph-2pebbling",
-        "extremal-spectral-graph-envelopes"
+        "split-graph-2pebbling"
       ],
       "top_repo_score": 9,
       "priority_score": 105
@@ -50898,11 +51702,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 8,
       "priority_score": 81
@@ -51035,11 +51839,11 @@
       ],
       "matched_repos": [
         "hypercube-vertex-turan-q5",
+        "erdos-128-one-fortieth",
         "heisenberg-large-davenport",
         "hypercube-vertex-q4-q5",
         "matrix-logdet-means-resolvent-perron",
-        "npt-bound-entanglement-sharp-dimension-family",
-        "respaldo-riemann-prime-resolvent"
+        "npt-bound-entanglement-sharp-dimension-family"
       ],
       "top_repo_score": 8,
       "priority_score": 132
@@ -51642,10 +52446,10 @@
       "matched_repos": [
         "non-tracial-kms-ancilla-collapse-ricci",
         "spectral-graph-extremal-geometry",
+        "erdos-128-one-fortieth",
         "graph-slepian-area-laws",
         "psd-graph-positivity-clifford-chasm",
-        "split-graph-2pebbling",
-        "extremal-spectral-graph-envelopes"
+        "split-graph-2pebbling"
       ],
       "top_repo_score": 9,
       "priority_score": 105
@@ -51851,7 +52655,7 @@
         "det-matrix-product-verification-certificates",
         "erdos-128-sparse-halves",
         "free-prob-sparse-hamiltonian-certificates",
-        "hypercube-edge-c6-q4"
+        "higher-dim-sparse-rulers"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -52263,8 +53067,8 @@
         "spectral-graph-extremal-geometry",
         "det-matrix-product-verification-certificates",
         "erdos-36-minimum-overlap",
-        "graph-slepian-area-laws",
-        "hypercube-vertex-q4-q5"
+        "gowers-long-certified-v2",
+        "graph-slepian-area-laws"
       ],
       "top_repo_score": 8,
       "priority_score": 132
@@ -52699,6 +53503,7 @@
       "matched_repos": [
         "openai-omega-nine-fourths-lower-bound-certificates",
         "det-matrix-product-verification-certificates",
+        "higher-dim-sparse-rulers",
         "tape-multiplication-certificates",
         "paper150-higher-dim-partitions"
       ],
@@ -52936,15 +53741,15 @@
         "hall"
       ],
       "matched_repos": [
+        "gowers-long-certified-v2",
         "ac0-not-in-bqac0-qpoly-certificates",
         "hitting-time-index-certificates",
         "nevo-peeva-gapfree-regularity-certificates",
         "number-theory-explicit-envelopes",
-        "jordan-dyson-synchronization-dichotomy",
-        "paper138-pinwheel-pspace-density-gate-lifting"
+        "jordan-dyson-synchronization-dichotomy"
       ],
-      "top_repo_score": 6,
-      "priority_score": 100
+      "top_repo_score": 7,
+      "priority_score": 103
     },
     {
       "problem_id": "mo-427464",
@@ -53072,15 +53877,15 @@
         "prime"
       ],
       "matched_repos": [
+        "gowers-long-certified-v2",
+        "erdos-128-one-fortieth",
         "respaldo-riemann-prime-resolvent",
         "riemann-prime-resolvent",
         "unary-tracker-t-count-lower-bounds",
-        "ac0-not-in-bqac0-qpoly-certificates",
-        "mathlib-plane-tree-catalan",
-        "openai-omega-nine-fourths-lower-bound-certificates"
+        "ac0-not-in-bqac0-qpoly-certificates"
       ],
-      "top_repo_score": 7,
-      "priority_score": 95
+      "top_repo_score": 8,
+      "priority_score": 98
     },
     {
       "problem_id": "mo-301406",
@@ -53412,9 +54217,9 @@
         "heisenberg-large-davenport",
         "openai-strongly-polynomial-lp-certificates",
         "cartan-symmetric-space-synchronization",
+        "heisenberg-su3-ricci-curvature-chasms",
         "polynomial-master-equations-certificates",
-        "complex-polynomial-szego-mahler-geometry",
-        "grh-lean-linear-window-sharp-bounds"
+        "complex-polynomial-szego-mahler-geometry"
       ],
       "top_repo_score": 8,
       "priority_score": 121
@@ -53762,13 +54567,15 @@
         "gowers"
       ],
       "matched_repos": [
+        "gowers-long-certified-v2",
+        "erdos-128-one-fortieth",
         "harmonic-uncertainty-frame-geometry",
         "extensive-form-nfce-sharp-gap-and-hardness",
         "nfce-extensive-form-sharp-gap-and-support",
         "openai-fft-logarithmic-exponent-certificates"
       ],
-      "top_repo_score": 6,
-      "priority_score": 96
+      "top_repo_score": 7,
+      "priority_score": 99
     },
     {
       "problem_id": "oeis-a356903",
@@ -53962,7 +54769,7 @@
         "quantum-cmlsi-reverse-kl",
         "quantum-entropic-metric-geometry",
         "quantum-hedetniemi-operator-calculus",
-        "null-cone-quantum-gravity-certificates"
+        "green-problem-22-certified-ramsey-v2"
       ],
       "top_repo_score": 7,
       "priority_score": 103
@@ -54617,7 +55424,7 @@
         "positive-grassmannian-plucker-chasm",
         "functional-numradius-mercer-banach-lp",
         "ac0-not-in-bqac0-qpoly-certificates",
-        "openai-tape-int-mult-certificates"
+        "erdos-128-one-fortieth"
       ],
       "top_repo_score": 10,
       "priority_score": 108
@@ -54885,9 +55692,9 @@
         "physmath-knowledge-tree",
         "riemann-prime-resolvent",
         "spectral-graph-extremal-geometry",
+        "erdos-128-one-fortieth",
         "graph-slepian-area-laws",
-        "psd-graph-positivity-clifford-chasm",
-        "respaldo-riemann-prime-resolvent"
+        "psd-graph-positivity-clifford-chasm"
       ],
       "top_repo_score": 9,
       "priority_score": 105
@@ -54916,12 +55723,12 @@
         "operator"
       ],
       "matched_repos": [
+        "heisenberg-su3-ricci-curvature-chasms",
         "magnetic-holonomy-gauge-qms-ricci-collapse",
         "magnetic-laplacian-frustration-geometry",
         "pde-spectral-energy-cfl-geometry",
         "quantum-hedetniemi-operator-calculus",
-        "functional-operator-fredholm-geometry",
-        "positive-curvature-clique-exclusion-certificates"
+        "functional-operator-fredholm-geometry"
       ],
       "top_repo_score": 7,
       "priority_score": 118
@@ -55016,6 +55823,73 @@
       "priority_score": 91
     },
     {
+      "problem_id": "oeis-a192004",
+      "title": "A192004: Alternating row sums of array A187360: minimal polynomial of 2*cos(Pi/n) evaluated for x=-1.",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:51:41.416173+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/oeis-a192004.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a192004",
+      "proofFile": "proofs/oeis-a192004.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    a n = if (∃ k : ℕ, 1 ≤ k ∧ n = 2 ^ k) then -1\n          else if (∃ k : ℕ, n = 3 * 2 ^ k) then -2\n          else 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-decomposition-reconfig-certificates",
+        "polynomial-heat-collapse"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 80
+    },
+    {
+      "problem_id": "mo-89176",
+      "title": "Hahn Banach Theorem for multisublinear functionals",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T16:51:35.316473+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-89176.lean",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_89176",
+      "proofFile": "proofs/mo-89176.lean",
+      "lean_preview": "theorem main :\n    ∀ (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]\n      (U : Submodule ℝ V)\n      (S : V → V → ℝ),\n      IsSymmetricBisublinear S →\n      Continuous (fun p : V × V => S p.1 p.2) →\n      ∀ (T : U →ₗ[ℝ] U →ₗ[ℝ] ℝ),\n        (∀ u v : U, T u v = T v u) →\n   ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "group",
+        "operator"
+      ],
+      "matched_repos": [
+        "functional-numradius-mercer-banach-lp",
+        "functional-operator-fredholm-geometry",
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
       "problem_id": "mo-504574",
       "title": "Minimal number of variables needed to parametrize $\\operatorname{SL}_2(\\mathbb{Z})$",
       "outcome": "open",
@@ -55075,12 +55949,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -55106,11 +55980,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -55176,12 +56050,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -55208,12 +56082,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -55238,12 +56112,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -55268,12 +56142,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -55298,12 +56172,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -55330,12 +56204,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -55362,12 +56236,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -55394,12 +56268,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -55426,12 +56300,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -55467,11 +56341,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 93
@@ -55496,12 +56370,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -55528,12 +56402,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -55560,12 +56434,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -55592,12 +56466,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -55624,12 +56498,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -55654,12 +56528,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -55686,12 +56560,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -55718,12 +56592,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -55748,12 +56622,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -55778,12 +56652,12 @@
         "erdos"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "erdos-1033-triangle-degree-sum",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 7,
       "priority_score": 46
@@ -55810,12 +56684,12 @@
         "prime"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 61
@@ -55870,9 +56744,12 @@
       "matched_keywords": [
         "np"
       ],
-      "matched_repos": [],
-      "top_repo_score": 0,
-      "priority_score": 60
+      "matched_repos": [
+        "green-problem-22-certified-ramsey-v2",
+        "green-problem-37-certified-v2"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 75
     },
     {
       "problem_id": "oeis-a343268",
@@ -55926,8 +56803,8 @@
         "convex-variational-ball-geometry",
         "cogentic-discrete-log-certificates",
         "erdos-1033-triangle-degree-sum",
-        "erdos-128-sparse-halves",
-        "erdos-170-autocorrelation"
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves"
       ],
       "top_repo_score": 10,
       "priority_score": 91
@@ -55959,15 +56836,15 @@
         "hypergraph"
       ],
       "matched_repos": [
+        "erdos-128-one-fortieth",
         "erdos-1033-triangle-degree-sum",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
-      "top_repo_score": 7,
-      "priority_score": 79
+      "top_repo_score": 11,
+      "priority_score": 88
     },
     {
       "problem_id": "AuslanderReiten.auslander_reiten.variants.normal",
@@ -56171,9 +57048,9 @@
         "dynamical-contraction-symplectic-geometry",
         "erdos-36-minimum-overlap",
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers"
+        "erdos-170-autocorrelation"
       ],
       "top_repo_score": 8,
       "priority_score": 138
@@ -56284,11 +57161,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 11,
       "priority_score": 134
@@ -56409,11 +57286,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 128
@@ -56523,7 +57400,7 @@
         "boolean-fourier-arrow-geometry",
         "envy-free-five-agent-certificates",
         "erdos-1033-triangle-degree-sum",
-        "erdos-128-sparse-halves"
+        "erdos-128-one-fortieth"
       ],
       "top_repo_score": 10,
       "priority_score": 127
@@ -56706,10 +57583,47 @@
       "matched_repos": [
         "ternary-cap-set-growth-certificates",
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap"
+        "erdos-170-sparse-rulers"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 125
+    },
+    {
+      "problem_id": "Erdos911.erdos_911",
+      "title": "Erdős Problem 911",
+      "outcome": "open",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 60,
+      "module": "FormalConjectures.ErdosProblems.«911»",
+      "proofFile": "proofs/Erdos911.erdos_911.lean",
+      "lean_preview": "theorem erdos_911 :\n    ∃ f : ℝ → ℝ, Tendsto (fun x ↦ f x / x) atTop atTop ∧\n      ∃ C₀ : ℝ, ∀ C ≥ C₀, ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 0 < n →\n        C * n ≤ (G.edgeSet.ncard : ℝ) →\n          f C * G.edgeSet.ncard < (sizeRamsey G G : ℝ)",
+      "open_steps_remaining": [
+        "Erdos911.erdos_911.R1.H2"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős",
+        "graph",
+        "ramsey"
+      ],
+      "matched_repos": [
+        "erdos-128-one-fortieth",
+        "spectral-graph-extremal-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers"
       ],
       "top_repo_score": 11,
       "priority_score": 125
@@ -56740,11 +57654,49 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 124
+    },
+    {
+      "problem_id": "Erdos665.erdos_665",
+      "title": "Erdős Problem 665",
+      "outcome": "open",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 59,
+      "module": "FormalConjectures.ErdosProblems.«665»",
+      "proofFile": "proofs/Erdos665.erdos_665.lean",
+      "lean_preview": "theorem erdos_665 :\n    ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,\n    ∃ H : Finset (Finset (Fin n)), H.IsPairwiseBalancedDesign ∧\n      ∀ e ∈ H, e.card < n ∧ Real.sqrt n - C < e.card",
+      "open_steps_remaining": [
+        "Erdos665.erdos_665.R2.H1",
+        "Erdos665.erdos_665.R1.H1",
+        "Erdos665.erdos_665.R1.H2"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "design",
+        "erdos",
+        "erdős"
+      ],
+      "matched_repos": [
+        "erdos-128-one-fortieth",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers",
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 11,
       "priority_score": 124
@@ -56814,10 +57766,10 @@
       "matched_repos": [
         "spectral-graph-extremal-geometry",
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap"
+        "erdos-170-sparse-rulers"
       ],
       "top_repo_score": 9,
       "priority_score": 123
@@ -56857,48 +57809,11 @@
         "convex-variational-ball-geometry",
         "curve-isoperimetric-csf-geometry",
         "erdos-1033-triangle-degree-sum",
-        "erdos-128-sparse-halves",
-        "erdos-170-autocorrelation"
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves"
       ],
       "top_repo_score": 10,
       "priority_score": 122
-    },
-    {
-      "problem_id": "Erdos911.erdos_911",
-      "title": "Erdős Problem 911",
-      "outcome": "open",
-      "polarity": "",
-      "created_at": "",
-      "pr_url": "",
-      "fields": [
-        "Combinatorics"
-      ],
-      "difficulty": 60,
-      "module": "FormalConjectures.ErdosProblems.«911»",
-      "proofFile": "proofs/Erdos911.erdos_911.lean",
-      "lean_preview": "theorem erdos_911 :\n    ∃ f : ℝ → ℝ, Tendsto (fun x ↦ f x / x) atTop atTop ∧\n      ∃ C₀ : ℝ, ∀ C ≥ C₀, ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 0 < n →\n        C * n ≤ (G.edgeSet.ncard : ℝ) →\n          f C * G.edgeSet.ncard < (sizeRamsey G G : ℝ)",
-      "open_steps_remaining": [
-        "Erdos911.erdos_911.R1.H2"
-      ],
-      "domains": [
-        "erdos_combinatorics_graphs"
-      ],
-      "matched_keywords": [
-        "erdos",
-        "erdős",
-        "graph",
-        "ramsey"
-      ],
-      "matched_repos": [
-        "spectral-graph-extremal-geometry",
-        "erdos-1033-triangle-degree-sum",
-        "erdos-128-sparse-halves",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap"
-      ],
-      "top_repo_score": 8,
-      "priority_score": 119
     },
     {
       "problem_id": "arxiv-2409.19103",
@@ -57068,11 +57983,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 117
@@ -57138,11 +58053,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 116
@@ -57178,44 +58093,6 @@
       "priority_score": 116
     },
     {
-      "problem_id": "Erdos665.erdos_665",
-      "title": "Erdős Problem 665",
-      "outcome": "open",
-      "polarity": "",
-      "created_at": "",
-      "pr_url": "",
-      "fields": [
-        "Combinatorics"
-      ],
-      "difficulty": 59,
-      "module": "FormalConjectures.ErdosProblems.«665»",
-      "proofFile": "proofs/Erdos665.erdos_665.lean",
-      "lean_preview": "theorem erdos_665 :\n    ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,\n    ∃ H : Finset (Finset (Fin n)), H.IsPairwiseBalancedDesign ∧\n      ∀ e ∈ H, e.card < n ∧ Real.sqrt n - C < e.card",
-      "open_steps_remaining": [
-        "Erdos665.erdos_665.R2.H1",
-        "Erdos665.erdos_665.R1.H1",
-        "Erdos665.erdos_665.R1.H2"
-      ],
-      "domains": [
-        "erdos_combinatorics_graphs"
-      ],
-      "matched_keywords": [
-        "design",
-        "erdos",
-        "erdős"
-      ],
-      "matched_repos": [
-        "erdos-1033-triangle-degree-sum",
-        "erdos-128-sparse-halves",
-        "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 115
-    },
-    {
       "problem_id": "oeis-a363381",
       "title": "A363381: a(n) is the number of distinct n-cell patterns (or quasi-polyominoes) that tile an n X n square.",
       "outcome": "open",
@@ -57243,6 +58120,7 @@
         "respaldo-riemann-prime-resolvent",
         "riemann-prime-resolvent",
         "ac0-not-in-bqac0-qpoly-certificates",
+        "erdos-128-one-fortieth",
         "nearly-optimal-integer-roots-certificates",
         "vinogradov-two-source-extractors-certificates"
       ],
@@ -57309,11 +58187,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 112
@@ -57818,11 +58696,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 11,
       "priority_score": 92
@@ -57922,11 +58800,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 8,
       "priority_score": 91
@@ -58176,11 +59054,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos86-c4-full-q4",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
-        "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap"
+        "erdos-170-sparse-rulers"
       ],
       "top_repo_score": 11,
       "priority_score": 88
@@ -58282,11 +59160,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
         "erdos-128-sparse-halves",
         "erdos-170-autocorrelation",
         "erdos-170-sparse-rulers",
-        "erdos-36-minimum-overlap",
-        "erdos-86-hypercube-c4"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 80
@@ -58416,55 +59294,6 @@
       "priority_score": 76
     },
     {
-      "problem_id": "oeis-a088508",
-      "title": "A088508: Smallest m such that n divides floor(Pi*10^m), Pi=3.14...",
-      "outcome": "open",
-      "polarity": "",
-      "created_at": "",
-      "pr_url": "",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 37,
-      "module": "OMAStatements.S_oeis_a088508",
-      "proofFile": "proofs/oeis-a088508.lean",
-      "lean_preview": "theorem main : ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, n ∣ ⌊Real.pi * 10 ^ m⌋₊",
-      "open_steps_remaining": [
-        "oeis-a088508.R1.H2"
-      ],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [],
-      "top_repo_score": 0,
-      "priority_score": 74
-    },
-    {
-      "problem_id": "oeis-a164734",
-      "title": "A164734: Number of n-digit cycles of length 2 under the Kaprekar map A151949.",
-      "outcome": "known",
-      "polarity": "",
-      "created_at": "",
-      "pr_url": "",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 45,
-      "module": "OMAStatements.S_oeis_a164734",
-      "proofFile": "proofs/oeis-a164734.lean",
-      "lean_preview": "theorem main :\n    (∀ n : ℕ, 41 < n →\n      (a n : ℤ) = a (n - 7) + a (n - 9) + a (n - 14) - a (n - 16) - a (n - 21) - a (n - 23) +\n        a (n - 30)) ∧\n    (PowerSeries.mk fun n => (a n : ℚ)) *\n        (X ^ 30 - X ^ 23 - X ^ 21 - X ^ 16 + X ^ 14 + X ^ 9 + X ^ 7 - 1) =\n      X * (-X ^ 40 - X ^ 38 -",
-      "open_steps_remaining": [
-        "oeis-a164734.R1.H1"
-      ],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "equiangular-lines-sharp-fixed-angle-families",
-        "unary-tracker-t-count-lower-bounds"
-      ],
-      "top_repo_score": 5,
-      "priority_score": 61
-    },
-    {
       "problem_id": "Green14.W_3_15",
       "title": "Ben Green's Open Problem 14 — W 3 15",
       "outcome": "known",
@@ -58527,9 +59356,61 @@
       "matched_keywords": [
         "np"
       ],
+      "matched_repos": [
+        "green-problem-22-certified-ramsey-v2",
+        "green-problem-37-certified-v2"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 75
+    },
+    {
+      "problem_id": "oeis-a088508",
+      "title": "A088508: Smallest m such that n divides floor(Pi*10^m), Pi=3.14...",
+      "outcome": "open",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a088508",
+      "proofFile": "proofs/oeis-a088508.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, n ∣ ⌊Real.pi * 10 ^ m⌋₊",
+      "open_steps_remaining": [
+        "oeis-a088508.R1.H2"
+      ],
+      "domains": [],
+      "matched_keywords": [],
       "matched_repos": [],
       "top_repo_score": 0,
-      "priority_score": 60
+      "priority_score": 74
+    },
+    {
+      "problem_id": "oeis-a164734",
+      "title": "A164734: Number of n-digit cycles of length 2 under the Kaprekar map A151949.",
+      "outcome": "known",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a164734",
+      "proofFile": "proofs/oeis-a164734.lean",
+      "lean_preview": "theorem main :\n    (∀ n : ℕ, 41 < n →\n      (a n : ℤ) = a (n - 7) + a (n - 9) + a (n - 14) - a (n - 16) - a (n - 21) - a (n - 23) +\n        a (n - 30)) ∧\n    (PowerSeries.mk fun n => (a n : ℚ)) *\n        (X ^ 30 - X ^ 23 - X ^ 21 - X ^ 16 + X ^ 14 + X ^ 9 + X ^ 7 - 1) =\n      X * (-X ^ 40 - X ^ 38 -",
+      "open_steps_remaining": [
+        "oeis-a164734.R1.H1"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "equiangular-lines-sharp-fixed-angle-families",
+        "unary-tracker-t-count-lower-bounds"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 61
     },
     {
       "problem_id": "Constant14.c14_le_432",

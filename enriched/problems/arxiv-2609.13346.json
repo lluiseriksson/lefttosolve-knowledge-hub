@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.13346",
+  "title": "A Dynamic Central Limit Theorem for Mean-Field Quantum Filtering",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.13346",
+  "module": "OMAStatements.S_arxiv_2609_13346",
+  "file": "statements/arxiv-2609.13346.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.13346.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The conditional form is proved at leading order on a shrinking horizon and from below at its exact orders on every horizon; it is needed only for the concentration of the driving covariances, the Gaussianity of the pair, and uniqueness, and what remains open is one-sided and above the leading order.\n\nWe study Open Problem 3 of Kolokoltsov's survey \"Quantum filtering and propagation of chaos for open quantum systems\" (2026) on $H=\\mathbb{C}^d$ ($2\\le d<\\infty$ fixed): a dynamic central limit theorem for $N$ mean-field coupled quantum particles under continuous diffusive (homodyne) measurement. The tagged conditional state $Γ^{(1)}_t$ is compared with the one-particle filter $γ_t$ driven by its own innovation, the mean-field Hamiltonian evaluated at the deterministic Hartree-Lindblad mean $η_t$. The fluctuation $F^N_t=\\sqrt{N}(Γ^{(1)}_t-γ_t)$ is not autonomous in the limit: it is driven through the linearised filter by its own innovation, by an idiosyncratic Gaussian martingale carried by the connected correlations with the other particles, and by the empirical field $\\hat G^N_t=\\sqrt{N}(Γ_t-η_t)$, which itself satisfies an autonomous linear Gaussian equation, so that $(F,\\hat G)$ solves a closed system. Unconditionally, $(F^N,\\hat G^N)$ is tight, every limit point solves this system driven by a Brownian motion orthogonal to a …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (_hd : 2 ≤ d) (L A γ ξ : Matrix (Fin d) (Fin d) ℂ)\n    (_hγ : γ.PosSemidef) (_htr : γ.trace = 1),\n    (A * measurementDerivative L γ ξ).trace =\n      (measurementAdjoint L A γ * ξ).trace",
+  "solution": {
+    "problem_id": "arxiv-2609.13346",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145442",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T08:16:23.303321+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:26:55Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-353415",
+  "title": "A conjecture about the barycenter of a polytope",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/353415",
+  "module": "OMAStatements.S_mo_353415",
+  "file": "statements/mo-353415.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353415.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Could someone help me with the following conjecture? Thanks a lot!\n\nSuppose I have a polytope $\\Delta$ in $\\mathbb R^n (n\\geq 2)$ with coordinates $(x_1,x_2,\\cdots,x_n)$ defined by linear inequalities as follows.\n\\begin{equation}\n\\begin{split}\n\\Delta=\\{(x_1,\\cdots,&x_n)|0\\leq x_1\\leq n+1,\\,0\\leq x_2\\leq 2(n-1)+1,\\,\\cdots,\\\\\n&0\\leq x_i\\leq i(n+1-i)+1,\\,\\cdots,0\\leq x_n\\leq n+1,\\\\\n&f_1\\geq 0,\\,f_2\\geq 0,\\,\\cdots,f_n\\geq 0\\},\n\\end{split}\n\\end{equation}\nwhere, under the convention $x_0=x_{n+1}=0$, \n\\begin{equation}\n\\begin{split}\n&f_1(x_1,\\cdots,x_n)=2x_1-x_2-x_0=2x_1-x_2,\\\\\n&f_2(x_1,\\cdots,x_n)=2x_2-x_3-x_1,\\\\\n&\\cdots\\\\\n&f_j(x_1,\\cdots,x_n)=2x_j-x_{j+1}-x_{j-1},\\\\\n&\\cdots\\\\\n&f_{n-1}(x_1,\\cdots,x_n)=2x_{n-1}-x_n-x_{n-2},\\\\\n&f_n(x_1,\\cdots,x_n)=2x_n-x_{n+1}-x_{n-1}=2x_n-x_{n-1}.\\\\\n\\end{split}\n\\end{equation}\n\nLet $\\rho(x_1,\\cdots,x_n)$ be the density function over $\\Delta$ defined as follows,\n$$\\rho(x_1,\\cdots,x_n):=\\prod_{1\\leq i<j\\leq n+1}((x_i-x_{i-1})-(x_j-x_{j-1}))^2.$$\nHere we also use the the convention that $x_0=x_{n+1}=0$.\n\nThe barycenter $\\overline X=(\\overline x_1,\\cdots,\\overline x_n)$ of $\\Delta$ with respect to $\\rho$ is given by the following formula\n$$\\overline …",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → ∀ i : Fin n,\n    ((i : ℕ) + 1 : ℝ) * ((n : ℝ) - (i : ℕ)) * ∫ x in Delta n, rho n x <\n      ∫ x in Delta n, x i * rho n x",
+  "solution": {
+    "problem_id": "mo-353415",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/mo-353415.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T01:44:23.534414+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:27:03Z"
+}

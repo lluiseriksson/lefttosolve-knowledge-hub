@@ -1,0 +1,37 @@
+{
+  "id": "mo-94368",
+  "title": "Genericity of sets without unique mean value",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/94368",
+  "module": "OMAStatements.S_mo_94368",
+  "file": "statements/mo-94368.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-94368.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Following Rosenblatt and Yang, I say that a subset $A$ of $\\mathbb Z$ has a unique mean value if for all invariant means $\\lambda_1,\\lambda_2$ on $\\mathbb Z$, one has $\\lambda_1(A)=\\lambda_2(A)$.\n\nNotice that the set of subsets having a unique mean value has the same cardinality as the set of subsets non-having a unique mean value, thanks to Andreas Thom's answer to Intrinsically measurable subsets of amenable semigroups..\n\nNevertheless, roughly speaking, it should be clear that most subsets of $\\mathbb Z$ should not have a unique mean value. Indeed, to a have a unique mean value one needs a very particular structure, as almost-periodicity.\n\nQuestion: Is there any probabilistic way to formalize the intuition that generic subsets of $\\mathbb Z$ does not have a unique mean value?\n\nThank you in advance,\n\nValerio",
+  "lean": "theorem main :\n    ∀ᵐ A ∂setBernoulli (Set.univ : Set ℤ) ⟨1 / 2, by norm_num⟩,\n      ∃ m₁ m₂ : InvariantMean, m₁.value A ≠ m₂.value A",
+  "solution": {
+    "problem_id": "mo-94368",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145148",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T08:16:18.349747+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:27:07Z"
+}

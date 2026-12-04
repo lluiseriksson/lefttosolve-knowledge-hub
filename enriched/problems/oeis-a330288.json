@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a330288",
+  "title": "A330288: Start with the list of numbers from 1 to n. As long as the list has odd and even elements, append to the list the sum of the small",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A330288",
+  "module": "OMAStatements.S_oeis_a330288",
+  "file": "statements/oeis-a330288.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a330288.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(4)=10 is the only even term.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → (a n % 2 = 0 ↔ n = 4)",
+  "solution": {
+    "problem_id": "oeis-a330288",
+    "handle": "vaedprasad",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135378",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T12:27:02.052189+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a330288.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 1 ≤ n → (n % 4 = 1 ∨ n % 4 = 2) → a n % 2 = 1"
+    },
+    {
+      "id": "oeis-a330288.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 1 ≤ n → n ≠ 4 → (n % 4 = 0 ∨ n % 4 = 3) → a n % 2 = 1"
+    }
+  ],
+  "enriched_utc": "2026-12-04T08:27:01Z"
+}

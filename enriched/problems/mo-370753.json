@@ -1,0 +1,36 @@
+{
+  "id": "mo-370753",
+  "title": "Finding minimum operations to move ants through connected graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/370753",
+  "module": "OMAStatements.S_mo_370753",
+  "file": "statements/mo-370753.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-370753.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working on a project that requires to find the minimum number of steps to move ants from source to sink in a graph; one step is the movement of all ants from one node to the next of the graph. Only one ant per node\n\nI already solved the problem of finding all possible disjoint paths. The issue I have is selecting the number of ants to send per path.\n\nHere is an example:\n\nevery colour is a disjoint path. Given 12 ants, the best solution is to send 4 along gray, 3 along black, 3 along red, 1 along yellow and 1 along blue.\n\nThe only way that I found for now is a greedy solution but this will not scale well at all. I am not too good at math and I am sure there must be some smart formula to help me solve this problem. I tried to use the total length of the paths to help me solve it but I can't figure it out... Any help or resource is greatly appreciated\n\nMy current take:\nI am calculating solutions by seeing how many ants go through the shortest path (grey) while one goes through a second one. So for \"black\" is 2 as len(n) / len(shortest). This helps me create proportions. Moreover I have the paths stored in increasing order. I do not send ants through a edge with increased len …",
+  "lean": "theorem main : ∀ (m ants deadline : ℕ) (length : Fin m → ℕ), (∀ i, 0 < length i) →\n    ((∃ count : Fin m → ℕ, (∑ i, count i) = ants ∧\n      ∀ i, 0 < count i → length i + count i - 1 ≤ deadline) ↔\n    ants ≤ ∑ i, (deadline + 1 - length i))",
+  "solution": {
+    "problem_id": "mo-370753",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74565",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T08:20:06.647155+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:26:53Z"
+}

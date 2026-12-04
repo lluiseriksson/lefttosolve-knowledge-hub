@@ -1,0 +1,36 @@
+{
+  "id": "mo-462723",
+  "title": "Combinatorial classes where not almost all objects are asymmetric",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/462723",
+  "module": "OMAStatements.S_mo_462723",
+  "file": "statements/mo-462723.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462723.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{C} = \\bigcup_{n=0}^{\\infty}\\mathcal{C}_n$ be a class of finite (labeled) combinatorial objects, where $\\mathcal{C}_n$ is the set of objects on $[n] = \\{1,2,\\dotsc,n\\}$. For example, $\\mathcal{C}$ could be all finite graphs, with $\\mathcal{C}_n$ the graphs with vertex set $[n]$. Let us say that \"almost all objects in $\\mathcal{C}$ are asymmetric\" if the proportion of elements in $\\mathcal{C}_n$ with trivial automorphism group approaches 100% as $n\\to \\infty$.\n\nI would expect that for most of the commonly studied combinatorial classes $\\mathcal{C}$, almost all objects are asymmetric.\n\nFor example, for graphs I believe this was proved in [P. Erdős, A. Rényi, Asymmetric graphs, Acta Math. Acad. Sci. Hungar. 14 (1963) 295–315]. For matroids, this is conjectured in [D. Mayhew, M. Newman, D. Welsh, G. Whittle, On the asymptotic proportion of connected matroids, European J. Combin. 32 (6) (2011) 882–890], but is not known as far as I know. I would guess the same is true for posets, lattices, etc.\n\nQuestion: What are some examples of natural classes $\\mathcal{C}$ where not almost all objects are asymmetric?\n\nThe one example I know is trees. If almost every tree was …",
+  "lean": "theorem main : (∀ n, ∃ G : SimpleGraph (Fin n), Cluster G) ∧\n    Filter.Tendsto rigidShare Filter.atTop (nhds 0) ∧\n    (∀ k, k.factorial ≤ classCount (k + k))",
+  "solution": {
+    "problem_id": "mo-462723",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123060",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T01:43:56.170161+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:27:04Z"
+}

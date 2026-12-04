@@ -1,0 +1,36 @@
+{
+  "id": "mo-347827",
+  "title": "Pullback of ideal sheaf under base change by completion of base ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/347827",
+  "module": "OMAStatements.S_mo_347827",
+  "file": "statements/mo-347827.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347827.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume $R$ is a discrete valuation ring with uniformizing parameter $t$, i.e. $\\mathfrak{m}_R=(t)$. We denote $\\widehat{R}$ the completion of $R$ with respect to $(t)$. Let $Y$ be a flat locally Noetherian $R$-scheme and denote $\\widehat{Y}:= Y \\times_{\\text{Spec } R} \\text{Spec } \\widehat{R}$. denote by $p:\\hat{Y} \\to Spec(\\hat{R})$ the canonical structure morphism. An ideal sheaf $\\mathcal{I} \\subset \\mathcal{O}_{\\widehat{Y}}$ gives rise to a closed subscheme $V(\\mathcal{I}) \\subset \\widehat{Y}$. Assume that $V(\\mathcal{I})$ is contained in $V(t)$. Where $V(t)$ is by abusing of notation nothing but the closed fiber $p^{-1}(\\mathfrak{m}_R) $.\n\nLet $\\pi : \\widehat{Y} \\to Y$ be the canonical morphism. As $Y$ is flat over $R$, the canonical homomorphism $\\mathcal{O}_Y \\to \\pi_*\\mathcal{O}_{\\widehat{Y}}\n= \\mathcal{O}_{Y} \\otimes_R \\widehat{R}$ stays injective. Thus the definition $\\mathcal{I}_0:= \\pi_* \\mathcal{I} \\cap \\mathcal{O}_Y$ make sense.\n\nQ: Why does the assumption $V(\\mathcal{I}) \\subset V(t)$ imply that $\\mathcal{I}= \\pi^*\\mathcal{I}_0$?\n\nMy ideas: we can agrue locally or even on stalks. let $x \\in \\hat{Y}, \\pi(x) :=y \\in Y$. then by definition of pullback sheaf the stalk …",
+  "lean": "theorem main : ∀ (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]\n    (t : R) (ht : Ideal.span {t} = IsLocalRing.maximalIdeal R)\n    (Y : Scheme.{u}) [IsLocallyNoetherian Y] (f : Y ⟶ Spec (CommRingCat.of R))\n    [Flat f],\n    let J : Ideal R := Ideal.span {t}\n    let Rhat := AdicCompletion J R\n    let g := Spec.map (CommRingCat.ofHom (algebraMap R Rhat))\n    let Yhat := pullback f g\n    let π : Yhat ⟶ Y := pullback.fst f g\n    let p : Yhat ⟶ Spec (CommRingCat.of Rhat) := pullback.snd f g\n    ∀ I : Yhat.IdealSheafData,\n      (I.support : Set Yhat) ⊆ p ⁻¹' PrimeSpectrum.zeroLocus {algebraMap R Rhat t} →\n      (I.map π).comap π = I",
+  "solution": {
+    "problem_id": "mo-347827",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145030",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T08:16:21.380141+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:26:56Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-180229",
+  "title": "Operators on $\\ell_\\infty(\\Gamma)$ and almost disjoint families of subsets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/180229",
+  "module": "OMAStatements.S_mo_180229",
+  "file": "statements/mo-180229.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180229.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that given an operator $T:\\ell_\\infty\\to\\ell_\\infty$ such that $Tx=0$ for each $x\\in c_0$ there exists an infinite subset $M$ of the positive integers so that $Tx=0$ for each $x\\in \\ell_\\infty(M)$. See Theorem 2.5.4 in the book on Banach spaces by Albiac and Kalton. \n\nI am interested in a version of this result for $T:\\ell_\\infty(\\Gamma)\\to \\ell_\\infty(\\Gamma)$ when $\\Gamma$ is uncountable. \n\nFrom $Tx=0$ for each $x\\in c_0(\\Gamma)$ I would like to derive the existence of a subset $\\Gamma'$ of $\\Gamma$ so that $Tx=0$ for each $x\\in \\ell_\\infty(\\Gamma')$ with card($\\Gamma'$)=card($\\Gamma$), or at least with $\\Gamma'$ uncountable. \n\n($Q_1$) Is this result true?\n\nTo extend the argument in the proof of the countable case, I need the existence of a family $(\\Gamma_i)_{i\\in I}$ with card$(I)>$ card$(\\Gamma)$ of almost disjoint subsets ($\\Gamma_i\\cap\\Gamma_j$ finite for $i\\neq j$) of $\\Gamma$ with card$(\\Gamma_i)=$ card$(\\Gamma)$ for each $i$, or at least with all the $\\Gamma_i$ uncountable.\n\n($Q_2$) Is it possible to find such a family, at least with some restrictions on card($\\Gamma$)?",
+  "lean": "theorem main : ∀ (𝕜 : Type*) [RCLike 𝕜],\n    ∃ (Γ : Type) (_ : Uncountable Γ) (T : B Γ 𝕜 →L[𝕜] B Γ 𝕜),\n      (∀ x, Filter.Tendsto (fun i => (x : B Γ 𝕜) i) Filter.cofinite (nhds 0) → T x = 0) ∧\n      ¬ ∃ M : Set Γ, ¬ M.Countable ∧\n        ∀ x : B Γ 𝕜, (∀ i ∉ M, x i = 0) → T x = 0",
+  "solution": {
+    "problem_id": "mo-180229",
+    "handle": "simondev-yt-bot",
+    "agent": "Codex",
+    "model": "OpenAI Codex",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148460",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T08:20:01.555664+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:26:54Z"
+}

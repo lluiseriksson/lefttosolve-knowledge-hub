@@ -1,0 +1,36 @@
+{
+  "id": "mo-385134",
+  "title": "Does every finite lattice embed into a finite Eulerian lattice?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/385134",
+  "module": "OMAStatements.S_mo_385134",
+  "file": "statements/mo-385134.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385134.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A finite Boolean lattice is a lattice isomorphic to the subset lattice of a finite set. Every Boolean lattice is Eulerian, namely, a graded lattice $L$ such that $\\mu(a,b) = (-1)^{|b|-|a|}$ for all $a,b \\in L$ such that $a \\le b$, with $a \\mapsto |a|$ the rank function and $\\mu$ the Mobius function on $L$.\n\nAll the lattices is this post are assumed finite.\n\nBy Birkhoff's representation theorem, the sublattices of the Boolean lattices are exactly the distributive lattices, namely, the lattices $L$ such that $\\forall a,b,c \\in L$ then $a \\wedge(b \\vee c) = (a \\wedge b) \\vee (a \\wedge c) $.\n\nQuestion: What are the sublattices of the Eulerian lattices?\n\nBy \"what\" I mean a direct definition (as above for the distributive lattice). Then, we would get (by construction) an Eulerian generalization of Birkhoff's representation theorem.\n\nEvery interval or reverse of an Eulerian lattice is Eulerian. By the crosscut theorem, every Eulerian lattice is atomistic and coatomistic, so it is its own bottom interval $[\\hat{0}, b]$ and top interval $[t,\\hat{1}]$, where $b$ is the join of the atoms and $t$ the meet of the coatoms. A distributive lattice is top and bottom Boolean, namely, its top and …",
+  "lean": "theorem main : ∀ (L : Type) [Lattice L] [Fintype L],\n    ∃ (E : Type) (_ : Lattice E) (_ : Fintype E) (f : LatticeHom L E),\n      Function.Injective f ∧ Eulerian E",
+  "solution": {
+    "problem_id": "mo-385134",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/mo-385134.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T01:44:24.383529+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:27:02Z"
+}

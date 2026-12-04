@@ -1,0 +1,36 @@
+{
+  "id": "mo-430834",
+  "title": "Hamiltonian path in $\\{0,1\\}^n$ with rotations and bit-flip in position 0",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/430834",
+  "module": "OMAStatements.S_mo_430834",
+  "file": "statements/mo-430834.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430834.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We consider any non-negative integer as an ordinal, that is $0=\\emptyset$ and $n=\\{0,\\ldots,n-1\\}$ for every positive integer. Let $\\{0,1\\}^n$ denote the set of $\\{0,1\\}$-vectors of length $n$.\n\nDefine the left-rotation $\\ell_n:\\{0,1\\}^n\\to\\{0,1\\}^n$ in the following way: For $x\\in\\{0,1\\}^n$ let $$\\big(\\ell_n(x)\\big)_k = x_{k+1} \\text{ for } k\\in n-1\\text{ and } \\big(\\ell_n(x)\\big)_{n-1} = x_0.$$ It is easy to see that $\\ell_n: \\{0,1\\}^n\\to\\{0,1\\}^n$ is a bijection for every positive integer $n$; the right-rotation $r_n :\\{0,1\\}^n\\to\\{0,1\\}^n$ is the inverse of $\\ell_n$.\n\nMoreover the bit-flip at position 0, $b_n: \\{0,1\\}^n\\to\\{0,1\\}^n$ is defined by: For $x\\in\\{0,1\\}^n$ let $$\\big(b_n(x)\\big)_0 = 1-x_0\\text{ and } \\big(b_n(x)\\big)_k = x_k\\text{ for all }k\\in n\\setminus\\{0\\}.$$\n\nDefine an edge set $E_n$ on $\\{0,1\\}^n$ in the following way:\n$$E_n = \\big\\{\\{x,y\\}: x\\neq y \\in \\{0,1\\}^n \\text{ and }\\big(y = \\ell_n(x) \\text{ or } y = r_n(x) \\text{ or }y = b_n(x)\\big)\\big\\}.$$\n\nIt is easy to see that the graph $(\\{0,1\\}^n, E_n)$ is connected.\n\nQuestion. Given an integer $n>1$, does $(\\{0,1\\}^n, E_n)$ have a Hamiltonian path? Or even a Hamiltonian cycle?",
+  "lean": "theorem main :\n    ∀ n : ℕ, 1 < n → ∃ (a b : Fin n → Bool) (p : (G n).Walk a b), p.IsHamiltonian",
+  "solution": {
+    "problem_id": "mo-430834",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/mo-430834.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T01:44:26.472879+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:27:02Z"
+}
