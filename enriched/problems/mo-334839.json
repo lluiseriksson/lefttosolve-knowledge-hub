@@ -1,0 +1,36 @@
+{
+  "id": "mo-334839",
+  "title": "Automorphisms of algebras and orthogonal groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/334839",
+  "module": "OMAStatements.S_mo_334839",
+  "file": "statements/mo-334839.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334839.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a followup of my previous question.\n\nLet $A$ be a finite dimensional associative unital $F$-algebra. According to YCor's answer in the previous link, the property that a given linear map $s_A : A\\to F$ is preserved by the automorphisms of $A$ is not preserved by scalar extensions.\n\nNotice nevertheless that in YCor's example, the bilinear map $(x,y)\\in A\\times A\\mapsto s_A(xy)\\in F$ is degenerate, so we might wonder what happens if this bilinear map is non-degenerate. This yields two questions.\n\nQuestion 1. Let $s_A:A\\to F$ be a linear map such that $(x,y)\\in A\\times A\\mapsto s_A(xy)\\in F$ is non-degenerate. If $s_A\\circ \\varphi=s_A$ for all $\\varphi\\in \\operatorname{Aut}_{\\text{$F$-alg}}(A)$, does $s_{A\\otimes_F K}$ have the same property for all field extensions $K/F$ (where $s_{A\\otimes_F K}(a\\otimes 1)=s_A(a)$ and is extended by $K$-linearity)?\n\nHere is a stronger version of Question 1.\n\nQuestion 2. Let $b: V\\times V \\to F$ be a non-degenerate bilinear form (not necessarily symmetric). If every automorphism of $A$ is also an automorphism of the bilinear form $b$, is the same true for $b_K$ and all $K/F$, where $b_{K}$ is defined as you would think?\n\nThe last question is …",
+  "lean": "theorem main : ¬ (∀ (F : Type) [Field F] (A : Type) [Ring A] [Algebra F A]\n    [FiniteDimensional F A] (s : A →ₗ[F] F),\n    (∀ x : A, (∀ y : A, s (x * y) = 0) → x = 0) →\n    (∀ y : A, (∀ x : A, s (x * y) = 0) → y = 0) →\n    (∀ φ : A ≃ₐ[F] A, s.comp φ.toLinearMap = s) →\n    ∀ (K : Type) [Field K] [Algebra F K] (ψ : K ⊗[F] A ≃ₐ[K] K ⊗[F] A),\n      (s.baseChange K).comp ψ.toLinearMap = s.baseChange K)",
+  "solution": {
+    "problem_id": "mo-334839",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145816",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T05:35:16.636774+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:46:55Z"
+}

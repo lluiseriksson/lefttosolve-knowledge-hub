@@ -1,0 +1,36 @@
+{
+  "id": "mo-437980",
+  "title": "Can a billiard rack be a square, for every number of balls?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/437980",
+  "module": "OMAStatements.S_mo_437980",
+  "file": "statements/mo-437980.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437980.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A billiard rack is a rack, usually a triangle, that can hold a certain number of equal size billiard balls, such that the balls' centres cannot move within the rack.\n\nCan the rack be a square, for every number of balls? (For 1 to 25 balls, the answer is yes.)",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ (L : ℝ) (p : Centers n),\n      2 ≤ L ∧ Packing L p ∧ Rigid L p",
+  "solution": {
+    "problem_id": "mo-437980",
+    "handle": "nijv",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/146075",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T05:44:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:46:57Z"
+}

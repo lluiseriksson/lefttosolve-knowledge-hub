@@ -1,0 +1,37 @@
+{
+  "id": "mo-360988",
+  "title": "Integrality certification for product of two matrices $A B^{-1}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/360988",
+  "module": "OMAStatements.S_mo_360988",
+  "file": "statements/mo-360988.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360988.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's consider two non-singular integer matrices $A,B \\in\\mathbb{Z}^{n\\times n}$. I want a test to check if $A\\times B^{-1}$ is integral (or no denominators). I am referring to Colton Pauderis and Arne Storjohann's \"Deterministic unimodularity certification\" in\nvan der Hoeven, Joris (ed.) et al., Proceedings of the 37th international symposium on symbolic and algebraic computation, ISSAC 2012, Grenoble, France, July 22–25, 2012. New York, NY: Association for Computing Machinery (ACM) (ISBN 978-1-4503-1269-1). 281-288 (2012), MR3206315, Zbl 1308.65067. The inverse of a matrix $M$ can be written as a $x$-adic expansion:\n$$\nM^{-1}=c_0+c_1x+ c_2x^2+\\cdots \n$$\nIf the matrix $M$ is unimodular, the $x$-adic expansion is finite and Storjohann provides a fast algorithm to check this. (Here $x\\in \\mathbb{Z}_{>2}$ is relatively prime to determinant of $M$).\nMy approach was: I computed few $x$-adic terms of $B^{-1}$. Say: $B^{-1}=b_0+b_1x+\\cdots$. I can write matrix $A$ as a finite $x$-adic expansion. Let $A=a_0+a_1x+\\cdots +a_m+x^m$. Similarly, if $A\\times B^{-1}$ is integral, I should be able to write it as a finite $x$-adic expansion. Hence, I checked if $a_0 \\times b_i$ (or $a_j\\times …",
+  "lean": "theorem main : ∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℤ),\n    A.det ≠ 0 → B.det ≠ 0 →\n    ((∃ C : Matrix (Fin n) (Fin n) ℤ, overRat C = overRat A * (overRat B)⁻¹) ↔\n      ∀ i j, B.det ∣ (A * B.adjugate) i j)",
+  "solution": {
+    "problem_id": "mo-360988",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106789",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T06:54:01.922979+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:46:59Z"
+}

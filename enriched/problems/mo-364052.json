@@ -1,0 +1,37 @@
+{
+  "id": "mo-364052",
+  "title": "Average of product of matrix elements in the special orthogonal group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/364052",
+  "module": "OMAStatements.S_mo_364052",
+  "file": "statements/mo-364052.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364052.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two lists $i$ and $j$ of $2n$ positive integers less than $N$, Collins and Sniady have computed, in Integration with respect to the Haar measure on unitary, orthogonal and symplectic group (see also On some properties of orthogonal Weingarten functions by Collins and Matsumoto), the integral over the orthogonal group,\n$$ \\int_{O(N)} \\prod_{k=1}^{2n}u_{i_kj_k}du=\\sum_{\\sigma,\\tau}\\Delta_\\sigma(i)\\Delta_\\tau(j) {\\rm Wg}_N(\\sigma^{-1}\\tau),\\qquad (1)$$ where the sum is over matchings, $\\Delta_\\sigma(i)=1$ if and only if the sequence $i$ satisfies the matching $\\sigma$ and ${\\rm Wg}_N$ is called the Weingarten function.\n\nThis implies for instance that $\\int_{O(N)} u_{11}u_{22}du=0$ because the list $(1,2)$ does not match.\n\nOn the other hand, we know that a matrix from $SO(2)$ is of the form $u=\\begin{pmatrix}\\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\\\\n \\end{pmatrix}$ so clearly we have $\\int_{SO(2)} u_{11}u_{22}du=1/2$. This shows that the $SO(N)$ result can be quite different from the $O(N)$ one.\n\nIs there a general theory of integrals like (1) over $SO(N)$?",
+  "lean": "theorem main : ∀ (n : ℕ) (μ : Measure (Ortho n)) [IsProbabilityMeasure μ]\n    [Measure.IsMulLeftInvariant μ] (k : ℕ) (i j : Fin (2*k) → Idx n),\n    (∫ U in positive n, monomial i j U ∂μ) / μ.real (positive n) =\n      (∫ U, monomial i j U ∂μ) +\n      ∑ σ : Equiv.Perm (Idx n), (Equiv.Perm.sign σ : ℤ) *\n        ∫ U : Ortho n, monomial i j U * (∏ a, U.val (σ a) a) ∂μ",
+  "solution": {
+    "problem_id": "mo-364052",
+    "handle": "nijv",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145684",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T05:35:20.322848+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:46:49Z"
+}

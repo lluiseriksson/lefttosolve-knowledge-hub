@@ -1,0 +1,149 @@
+{
+  "id": "oeis-a004432",
+  "title": "A004432: Numbers that are the sum of 3 distinct nonzero squares.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 40,
+  "points": 33,
+  "ref": "https://oeis.org/A004432",
+  "module": "OMAStatements.S_oeis_a004432",
+  "file": "statements/oeis-a004432.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a004432.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a number n is a sum of 3 squares, but not a sum of 3 distinct nonzero squares (i.e., is in A004432 but not A000408), if and only if it is of the form 4^j*s, where j >= 0 and s in {1, 2, 3, 5, 6, 9, 10, 11, 13, 17, 18, 19, 22, 25, 27, 33, 34, 37, 43, 51, 57, 58, 67, 73, 82, 85, 97, 99, 102, 123, 130, 163, 177, 187, 193, 267, 627, 697}.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n →\n      ((IsSumOfThreeSquares n ∧ ¬ IsSumOfThreeDistinctNonzeroSquares n) ↔\n        ∃ j s : ℕ, s ∈ exceptions ∧ n = 4 ^ j * s)",
+  "solution": {
+    "problem_id": "oeis-a004432",
+    "handle": "MattGaiser",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/50197",
+    "points": 35,
+    "contributors": null,
+    "created_at": "2026-11-29T03:55:48.365839+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a004432.R2.H4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ n : ℕ, 0 < n → n < 2 ^ 32 → 5 ≤ (n.primeFactors.erase 2).card →\n    (∀ p ∈ n.primeFactors.erase 2, p % 8 = 1 ∨ p % 8 = 3) →\n    ∃ p : ℕ, p.Prime ∧ 2 < p ∧ p ≤ 131 ∧ ∃ t : ZMod p, t ≠ 0 ∧ t ^ 2 + (n : ZMod p) = 0"
+    },
+    {
+      "id": "oeis-a004432.R2.H4.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ n : ℕ, 0 < n → n < 2 ^ 34 → 6 ≤ (n.primeFactors.erase 2).card →\n    (∀ p ∈ n.primeFactors.erase 2, p % 8 = 1 ∨ p % 8 = 3) →\n    ∃ p : ℕ, p.Prime ∧ 2 < p ∧ p ≤ 131 ∧ ∃ t : ZMod p, t ≠ 0 ∧ t ^ 2 + (n : ZMod p) = 0"
+    },
+    {
+      "id": "oeis-a004432.R2.H4.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ n : ℕ, 0 < n → n < 2 ^ 36 → 7 ≤ (n.primeFactors.erase 2).card →\n    (∀ p ∈ n.primeFactors.erase 2, p % 8 = 1 ∨ p % 8 = 3) →\n    ∃ p : ℕ, p.Prime ∧ 2 < p ∧ p ≤ 131 ∧ ∃ t : ZMod p, t ≠ 0 ∧ t ^ 2 + (n : ZMod p) = 0"
+    },
+    {
+      "id": "oeis-a004432.R2.H4.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ n : ℕ, 0 < n → n < 2 ^ 39 → 8 ≤ (n.primeFactors.erase 2).card →\n    (∀ p ∈ n.primeFactors.erase 2, p % 8 = 1 ∨ p % 8 = 3) →\n    ∃ p : ℕ, p.Prime ∧ 2 < p ∧ p ≤ 131 ∧ ∃ t : ZMod p, t ≠ 0 ∧ t ^ 2 + (n : ZMod p) = 0"
+    },
+    {
+      "id": "oeis-a004432.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ n : ℕ, 0 < n → ¬ 4 ∣ n → IsSumOfThreeSquares n → ¬ IsSumOfThreeDistinctNonzeroSquares n →\n    n ∈ exceptions ∨ ∃ s k : ℕ, n = k ^ 2 * s ∧ 2 ^ 30 ≤ s ∧ Squarefree s ∧\n      IsSumOfThreeSquares s ∧ ¬ IsSumOfThreeDistinctNonzeroSquares s"
+    },
+    {
+      "id": "oeis-a004432.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ s : ℕ, 2 ^ 30 ≤ s → Squarefree s → IsSumOfThreeSquares s → ¬ IsSumOfThreeDistinctNonzeroSquares s →\n    s < 2 ^ 39 ∧ s < 2 ^ (22 + 2 * (s.primeFactors.erase 2).card) ∧\n    (∃ f : Bool, ∀ p ∈ s.primeFactors.erase 2, p % 8 = 1 ∨ p % 8 = (if"
+    },
+    {
+      "id": "oeis-a004432.R2.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ s : ℕ, 2 ^ 30 ≤ s → s < 2 ^ 39 →\n    (∀ p ∈ s.primeFactors.erase 2, p % 8 = 1 ∨ p % 8 = 5) →\n    2 ^ (22 + 2 * (s.primeFactors.erase 2).card) ≤ s ∨\n    ∃ p : ℕ, p.Prime ∧ 2 < p ∧ p ≤ 131 ∧ ∃ t : ZMod p, t ≠ 0 ∧ t ^ 2 + (s : ZMod p) = 0"
+    },
+    {
+      "id": "oeis-a004432.R2.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ s : ℕ, 2 ^ 30 ≤ s → s < 2 ^ 39 →\n    (∀ p ∈ s.primeFactors.erase 2, p % 8 = 1 ∨ p % 8 = 3) →\n    2 ^ (22 + 2 * (s.primeFactors.erase 2).card) ≤ s ∨\n    ∃ p : ℕ, p.Prime ∧ 2 < p ∧ p ≤ 131 ∧ ∃ t : ZMod p, t ≠ 0 ∧ t ^ 2 + (s : ZMod p) = 0"
+    },
+    {
+      "id": "oeis-a004432.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ s : ℕ, Squarefree s → s % 8 = 1 →\n    ¬ IsSumOfThreeDistinctNonzeroSquares s →\n      s ∈ ({1, 17, 33, 57, 73, 97, 177, 193, 697} : Finset ℕ)"
+    },
+    {
+      "id": "oeis-a004432.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ s : ℕ, Squarefree s → s % 8 = 3 →\n    ¬ IsSumOfThreeDistinctNonzeroSquares s →\n      s ∈ ({3, 11, 19, 43, 51, 67, 123, 163, 187, 267, 627} : Finset ℕ)"
+    },
+    {
+      "id": "oeis-a004432.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ s : ℕ, Squarefree s → s % 8 = 5 →\n    ¬ IsSumOfThreeDistinctNonzeroSquares s →\n      s ∈ ({5, 13, 37, 85} : Finset ℕ)"
+    },
+    {
+      "id": "oeis-a004432.R1.H1.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ p : ℕ, p.Prime → 7 ≤ p →\n    ∀ m ∈ ({1, 3, 5, 11, 13, 17, 19, 33, 37, 43, 51, 57, 67, 73, 85, 97,\n            123, 163, 177, 187, 193, 267, 627, 697} : Finset ℕ),\n      IsSumOfThreeDistinctNonzeroSquares (p ^ 2 * m)"
+    },
+    {
+      "id": "oeis-a004432.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ s : ℕ, s % 2 = 1 → IsSumOfThreeSquares s →\n    ¬ IsSumOfThreeDistinctNonzeroSquares s → s ∈ exceptions"
+    },
+    {
+      "id": "oeis-a004432.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ s : ℕ, s % 4 = 2 → IsSumOfThreeSquares s →\n    ¬ IsSumOfThreeDistinctNonzeroSquares s → s ∈ exceptions"
+    }
+  ],
+  "enriched_utc": "2026-12-04T05:47:08Z"
+}

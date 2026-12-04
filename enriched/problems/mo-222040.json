@@ -1,0 +1,36 @@
+{
+  "id": "mo-222040",
+  "title": "Supercommutator of exterior multiplication operators and their adjoints",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/222040",
+  "module": "OMAStatements.S_mo_222040",
+  "file": "statements/mo-222040.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-222040.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{h}$ be a complex Hilbert space and consider Grassmann algebra $\\mathcal{F}=\\bigwedge\\mathfrak{h}$ with its induced inner product. For $\\omega\\in\\mathcal{F}$ we also consider the operators $\\varepsilon_\\omega$ and its adjoint $\\varepsilon^\\dagger_\\omega$ on $\\mathcal{F}$, where $\\varepsilon_\\omega(\\eta):=\\omega\\wedge\\eta$.\n\nPhysically, $\\mathcal{F}$ is the fermionic Fock space of the (1-particle) Hilbert space $\\mathfrak{h}$, and $\\varepsilon_\\varphi,\\varepsilon_\\varphi^\\dagger$ are the creation/annihilation operators of the 1-particle state $\\varphi\\in\\mathfrak{h}$. A straightforward calculation shows that for $\\varphi,\\psi\\in\\mathfrak{h}\\subset\\mathcal{F}$ the canonical anticommutation relations $\\{\\varepsilon^\\dagger_\\varphi,\\varepsilon_\\psi\\}=\\langle\\psi,\\varphi\\rangle_\\mathfrak{h}$ are satisfied.\n\nNow, I want to compute higher commutation relations for these operators. For example, I have found the relation\n$\\varepsilon_\\omega\\varepsilon^\\dagger_\\varphi=(-1)^k\\left(\\varepsilon^\\dagger_\\varphi\\varepsilon_\\omega-\\varepsilon_{\\varepsilon^\\dagger_\\varphi\\omega}\\right)$, valid for all $\\omega\\in\\bigwedge^k\\mathfrak{h}$ and $\\varphi\\in\\mathfrak{h}$. It turns out that …",
+  "lean": "theorem main : ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (ω η : Fock H), (∃ b, expand b = η) ∧\n    ∀ (b : List (ℂ × List H)), expand b = η → ∀ z : Fock H,\n      ω * adjointWedge b z -\n        (b.map (fun t => star t.1 • annihilate t.2 (twist t.2 ω * z))).sum =\n      -(b.map (fun t => star t.1 • crossTerms t.2 (twist t.2 ω) z)).sum",
+  "solution": {
+    "problem_id": "mo-222040",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/103954",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T20:44:37.258251+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:46:53Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-498459",
+  "title": "Topology of completion of abelian first-countable topological group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/498459",
+  "module": "OMAStatements.S_mo_498459",
+  "file": "statements/mo-498459.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498459.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\CS{CS}\\DeclareMathOperator\\NS{NS}$Let $G$ be an abelian first-countable topological group. Define $$\\CS(G) := \\{(x_n) \\in G^{\\mathbb{N}} \\ | \\ (x_n) \\subset G \\text{ is Cauchy-sequence}\\}$$ and $$\\NS(G):=\\{(x_n) \\in \\CS(G) \\ | \\ (x_n) \\subset G \\text{ is null-sequence}\\}.$$ Then the completion of $G$ is defined (algebraically) as $\\hat G := \\CS(G)/\\NS(G)$.\n\nOne possibility to topologize $\\CS(G)$ and thus $\\hat G$ as quotient group with quotient topology is to give $G^{\\mathbb{N}}$ the product topology and $\\CS(G)$ the subspace topology.\n\nIs this the right topology?\n\nI don't think so because if $G$ had a neighborhood basis consisting of subgroups $G_0 \\supseteq G_1 \\supseteq G_2 \\supseteq ...$, the canonical map $\\phi_n: \\CS(G) \\to G/G_n, \\ (x_n) \\to \\bar x_N$ with $x_k-x_l \\in G_n$ for $k,l \\geq N$ would not be continuous, because $G/G_n$ is discrete and $\\phi_n$ is not locally constant.\n\nWould the \"right\" topology instead then be the initial topology with respect to the family $(\\phi_n)$? Which universal property should the canonical homomorphism $G \\to \\hat G, \\ x \\mapsto (x)+\\NS(G)$ have? (see also https://math.stackexchange.com/q/4846025)",
+  "lean": "theorem main :\n    ∀ (G : Type) [AddCommGroup G] [UniformSpace G] [IsUniformAddGroup G]\n      [FirstCountableTopology G],\n      ∃ q : {s : ℕ → G // CauchySeq s} → Completion G,\n        (∀ s, Tendsto (fun n : ℕ => (↑(s.val n) : Completion G)) atTop (𝓝 (q s))) ∧\n        IsQuotientMap q",
+  "solution": {
+    "problem_id": "mo-498459",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130392",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T06:42:52.568548+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:47:01Z"
+}

@@ -1,0 +1,91 @@
+{
+  "id": "oeis-a350520",
+  "title": "A350520: The number of degree-n^2 polynomials over Z/2Z that can be written as f(f(x)) where f is a polynomial.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A350520",
+  "module": "OMAStatements.S_oeis_a350520",
+  "file": "statements/oeis-a350520.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a350520.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture from Hugo Pfoertner, Jan 09 2022: Terms starting at 3 coincide with {A156232}/8.",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → 8 * a n = a156232 (n + 4)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a350520.R1.H2.R4.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ k t v : ℕ, 2 ≤ k → 2 ≤ t → Odd v →\n  ∀ r s : (ZMod 2)[X],\n  let q := 2^k\n  let w := 2^t\n  let m := w*v\n  let b := (r-s).natDegree\n  IsMonicOfDegree r m → IsMonicOfDegree s m → m < q →\n  r.coeff (m-1)=0 → s.coeff (m-1)=0 → b ≤ m-2 →\n  q*(m"
+    },
+    {
+      "id": "oeis-a350520.R1.H2.R4.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ k t v : ℕ, 2 ≤ k → 2 ≤ t → Odd v →\n  ∀ r s : (ZMod 2)[X],\n  let q := 2^k\n  let w := 2^t\n  let m := w*v\n  IsMonicOfDegree r m → s.natDegree < m → m < q →\n  r.coeff (m-1)=0 → q*(m-w)+w*m ≤ q*(m-2)+s.natDegree →\n  (X^q+r).derivative ≠ 0 → r."
+    },
+    {
+      "id": "oeis-a350520.R1.H2.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ k : ℕ, 1 ≤ k → ∀ a b c d : (ZMod 2)[X],\n  a.natDegree = 2^k → c.natDegree = 2^k →\n  0 < b.natDegree → b.natDegree = d.natDegree → b.natDegree < 2^k →\n  let f := a^2 + X*b^2\n  let g := c^2 + X*d^2\n  b * b.comp f = d * d.comp g →\n  a.comp f"
+    },
+    {
+      "id": "oeis-a350520.R1.H2.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ k : ℕ, 1 ≤ k → ∀ a c u v : (ZMod 2)[X],\n  a.natDegree = 2^k → c.natDegree = 2^k → 0 < (a-c).natDegree →\n  ((a-c).natDegree = 1 ∨ Even (a-c).natDegree) →\n  a.derivative = u^2 → c.derivative = v^2 →\n  let f := X + a^2\n  let g := X + c^2\n  l"
+    },
+    {
+      "id": "oeis-a350520.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ k : ℕ, 8 ≤ k → ∀ f g : (ZMod 2)[X],\n    IsMonicOfDegree f (2^k) → IsMonicOfDegree g (2^k) →\n    ∀ b : ℕ, (f-g).natDegree = b → 0 < b → b < 2^k →\n    (∀ p : (ZMod 2)[X], p = f ∨ p = g → ∀ j ∈ p.support, 0 < j →\n      (Odd j → j ≤ b) ∧ ((∀ "
+    },
+    {
+      "id": "oeis-a350520.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ k : ℕ, 8 ≤ k → ∀ f g : (ZMod 2)[X],\n    IsMonicOfDegree f (2^k) → IsMonicOfDegree g (2^k) →\n    ∀ b : ℕ, (f-g).natDegree = b → b < 2^k → 2^k < 2*b →\n    (∀ p : (ZMod 2)[X], p = f ∨ p = g → ∀ j ∈ p.support, 0 < j →\n      (Odd j → j ≤ b) ∧ "
+    },
+    {
+      "id": "oeis-a350520.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 0 < n → 4 ∣ n → (∃ d : ℕ, 1 < d ∧ Odd d ∧ d ∣ n) →\n    ∀ f g : (ZMod 2)[X], f.Monic → f.natDegree = n → g.Monic → g.natDegree = n →\n      f.derivative ≠ 0 → f.comp f = g.comp g → (f-g).natDegree = 0"
+    },
+    {
+      "id": "oeis-a350520.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ k : ℕ, 2 ≤ k → ∀ f g : (ZMod 2)[X],\n    f.Monic → f.natDegree = 2^k → g.Monic → g.natDegree = 2^k →\n      f.derivative ≠ 0 → f.comp f = g.comp g → (f-g).natDegree = 0"
+    }
+  ],
+  "enriched_utc": "2026-12-04T05:47:09Z"
+}

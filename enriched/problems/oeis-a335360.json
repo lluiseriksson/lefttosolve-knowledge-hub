@@ -1,0 +1,43 @@
+{
+  "id": "oeis-a335360",
+  "title": "A335360: Numbers m such that the number of unordered Goldbach partitions of 2m is greater than the number of unordered Goldbach partitions ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A335360",
+  "module": "OMAStatements.S_oeis_a335360",
+  "file": "statements/oeis-a335360.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a335360.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is conjectured that a(5)=353 is the last term in this sequence.",
+  "lean": "theorem main : IsGreatest {m : ℕ | 1 ≤ m ∧ G (4 * m) < G (2 * m)} 353",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a335360.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "353 ∈ {m : ℕ | 1 ≤ m ∧ G (4 * m) < G (2 * m)}"
+    },
+    {
+      "id": "oeis-a335360.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n ∈ {m : ℕ | 1 ≤ m ∧ G (4 * m) < G (2 * m)}, n ≤ 353"
+    }
+  ],
+  "enriched_utc": "2026-12-04T05:47:09Z"
+}

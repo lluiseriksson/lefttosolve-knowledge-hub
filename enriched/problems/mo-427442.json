@@ -1,0 +1,36 @@
+{
+  "id": "mo-427442",
+  "title": "Jacobian-like conjecture about the derivations of a polynomial algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/427442",
+  "module": "OMAStatements.S_mo_427442",
+  "file": "statements/mo-427442.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427442.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A = k[x_1,\\ldots, x_n]$ be a polynomial algebra over a field of characteristic $p$.\n\nLet $Der_k(A)$ denote the Lie algebra of derivations of $A$.\n\nAs we know, the Jacobian conjecture provides a criterion for a $n$-tuple of polynomials to be a set of variables.\n\nWe can ask the following question : what are (provable) criterions which tell whether the $n$-tuple of derivations $(D_1,\\ldots, D_n)$ is the $n$-tuple of partial derivations $\\partial_{y_1},\\ldots, \\partial_{y_n}$ in some polynomial basis of $A$?\n\n${\\bf Conjecture.}$ There is a family of variable derivations $D_1,\\ldots, D_{pn^n}$ and the set $R$ of $pn^n$ relations of the form $$[D_a, D_b]= D_aD_b - D_bD_a = D_c, D_a + D_b = D_c, D_a = 0, D_a\\not= 0, D_a = x_iD_b, $$$$1\\leq a, b, c\\leq pn^n$$ such that\n\n$$R((D_1,\\ldots, D_{pn^n})) = true \\Leftrightarrow (D_1,\\ldots, D_n) = (\\partial_{y_1},\\ldots, \\partial_{y_n})\\text{ in some polynomial basis }y_1,\\ldots, y_n\\text{ of }A.$$\n\n${\\bf Conjecture ((p, n) = (2, 2)).}$ In the particular case $(p, n) = (2, 2)$, $A = k[x_1, x_2]$ is it true that\n\n$$\\left\\{(D_1, D_2, D_3)\\in\\text{Der}_k(A)\\left\\vert\\begin{array}{cl} D_1, D_2, D_3\\not= 0,\\hfill\\\\ [D_1, D_2] = 0,\\hfill\\hfill\\\\ …",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] [CharP k 2] (D : Fin 3 → Der k),\n    Relations D ↔ CoordinateTriple D",
+  "solution": {
+    "problem_id": "mo-427442",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89726",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T20:44:37.287954+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:46:52Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a386921",
+  "title": "A386921: Numerators of the partial sums of 1/d(prime(k)+1), where d is the number of divisors function.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A386921",
+  "module": "OMAStatements.S_oeis_a386921",
+  "file": "statements/oeis-a386921.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a386921.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "a(n)/A386922(n) <= 4 * K * n/log(n)^(3/2) + O(n*log(log(n))/log(n)^(5/2)), where K = (1/sqrt(Pi)) * Product_{p prime} sqrt(p/(p-1)) * (p * log(p/(p-1)) - 1/(p-1)) = 0.25320111501639846923... (Iudelevich, 2022). Gabdullin et al. (2023) conjectured that a(n)/A386922(n) ~ K * n/log(n)^(3/2).",
+  "lean": "theorem main : Asymptotics.IsEquivalent Filter.atTop\n    (fun n : ℕ => ((S n : ℚ) : ℝ))\n    (fun n : ℕ => K * (n : ℝ) / Real.log n ^ ((3 : ℝ) / 2))",
+  "solution": {
+    "problem_id": "oeis-a386921",
+    "handle": "weizj99",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/146046",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-04T05:44:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:46:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-130950",
+  "title": "Groupoids vs. action groupoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/130950",
+  "module": "OMAStatements.S_mo_130950",
+  "file": "statements/mo-130950.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-130950.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A\\rightrightarrows X$ be a groupoid, where $X$ is the set of objects and $A$ is the set of arrows.\nMy favorite example of a groupoid is an action groupoid. If a group $G$ acts on the left on a set $X$,\nwe set\n$$\nA=\\{(x,g,y)\\mid x,y\\in X, g\\in G, y=g*x\\},\n$$\nthen $A\\rightrightarrows X$ with the evident maps is called the action groupoid corresponding to the action of $G$ on $X$.\nIt is often denoted by $G\\ltimes X$.\nIf $G$ acts on $X$ transitively, then $G\\ltimes X$ is a connected groupoid.\nConversely, any connected groupoid is isomorphic to an action groupoid, see the answers to my question\n Connected groupoids and action groupoids.\n\nNow let $\\Gamma$ be a group, and assume that $\\Gamma$ acts compatibly on $G$ and on $X$ (see my question\n Equivalence and weak equivalence of groupoids\nfor a natural example of such action). We say that the $\\Gamma$-groupoid $G\\ltimes X$ is an action $\\Gamma$-groupoid.\n\n Question 1. Is it true that any connected $\\Gamma$-groupoid is isomorphic to an action $\\Gamma$-groupoid?\n\n Question 2. Is it true that any connected $\\Gamma$-groupoid is weakly $\\Gamma$-equivalent to an action $\\Gamma$-groupoid?\n\nSee Equivalence and weak equivalence of groupoids …",
+  "lean": "theorem main : ∀ (Γ X : Type u) [Group Γ] [Groupoid.{u} X] [MulAction Γ X],\n    Nonempty X → (∀ x y : X, Nonempty (x ⟶ y)) →\n    ∀ L : ∀ (γ : Γ) (x y : X), (x ⟶ y) → ((γ • x) ⟶ (γ • y)),\n      (∀ x y (f : x ⟶ y), HEq (L 1 x y f) f) →\n      (∀ (γ δ : Γ) x y (f : x ⟶ y),\n        HEq (L (γ * δ) x y f) (L γ (δ • x) (δ • y) (L δ x y f))) →\n      (∀ (γ : Γ) x, L γ x x (𝟙 x) = 𝟙 (γ • x)) →\n      (∀ (γ : Γ) x y z (f : x ⟶ y) (g : y ⟶ z),\n        L γ x z (f ≫ g) = L γ x y f ≫ L γ y z g) →\n      ∃ (G : Type u) (hG : Group G),\n        letI : Group G := hG\n        ∃ a : MulAction G X,\n          letI : MulAction G X := a\n          ∃ (ρ : Γ →* MulAut G)\n            (e : ∀ x y : X, (x ⟶ y) ≃ {g : G // g • x = y}),\n            (∀ (γ : Γ) (g : G) (x : X), γ • (g • x) = (ρ γ g) • (γ • x)) ∧\n            (∀ x, (e x x (𝟙 x)).val = 1) ∧\n            (∀ x y z (f : x ⟶ y) (g : y ⟶ z),\n              (e x z (f ≫ g)).val = (e y z g).val * (e x y f).val) ∧\n            (∀ (γ : Γ) x y (f : x ⟶ y),\n              (e (γ • x) (γ • y) (L γ x y f)).val = ρ γ (e x y f).val)",
+  "solution": {
+    "problem_id": "mo-130950",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130685",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T06:57:41.49634+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:46:59Z"
+}

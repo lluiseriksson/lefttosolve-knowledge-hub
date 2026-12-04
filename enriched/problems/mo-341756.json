@@ -1,0 +1,37 @@
+{
+  "id": "mo-341756",
+  "title": "Characters and weights of Hilbert modular forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/341756",
+  "module": "OMAStatements.S_mo_341756",
+  "file": "statements/mo-341756.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-341756.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to learn about weights of Hilbert modular forms, viewing the weights as characters $Res_{\\mathcal{O}_F/\\mathbb{Q}}\\mathbb{G}_m \\to \\mathbb{G}_m$. For simplicity, assume that our totally real field $F$ is Galois over $\\mathbb{Q}$. I'm pretty sure that for parallel weight $k$, the character is just $\\left(Norm_{\\mathcal{O}_F/\\mathbb{Z}}\\right)^k$, and that after base changing to $\\mathbb{R}$ we get weights $(k_\\sigma)_{\\sigma \\colon F \\to \\mathbb{R}}$ which correspond to $n \\otimes r \\mapsto \\prod_\\sigma (\\sigma (n) \\otimes r)^{k_\\sigma}$.\n\nAre the characters corresponding to non-parallel weights defined over $\\mathcal{O}_F$, or do we have to base change all the way up to $\\mathbb{R}$? If they're defined over $\\mathcal{O}_F$, how are they defined? If they aren't, does this break integrality/rationality arguments?",
+  "lean": "theorem main : ∀ (F : Type u) [Field F] [NumberField F] [IsGalois ℚ F]\n    (_ : ∀ (σ : F →+* ℂ) (x : F), (σ x).im = 0)\n    (ι : F →ₐ[ℚ] ℝ) (k : (F →ₐ[ℚ] ℝ) → ℤ) (_ : ∃ σ τ, k σ ≠ k τ),\n    let O := integralClosure ℤ F\n    ∃ χ : (∀ (R : Type v) [CommRing R], (O →+* R) → Pts O R →* Rˣ),\n      (∀ (R S : Type v) [CommRing R] [CommRing S] (i : O →+* R)\n        (f : R →+* S) (x : Pts O R),\n        χ S (f.comp i) (Units.map (pushAlg O f).toRingHom.toMonoidHom x) = Units.map f.toMonoidHom (χ R i x)) ∧\n      (∀ (R : Type v) [CommRing R] (j : ℝ →+* R) (x : Pts O R),\n        χ R ((j.comp ι.toRingHom).comp O.val.toRingHom) x =\n          finprod (fun σ : F →ₐ[ℚ] ℝ =>\n            (Units.map (evalAlg ((j.comp σ.toRingHom).comp O.val.toRingHom)).toRingHom.toMonoidHom x) ^ (k σ)))",
+  "solution": {
+    "problem_id": "mo-341756",
+    "handle": "ember-lab-admin",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145851",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T05:39:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:46:50Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-326099",
+  "title": "Linear exponential sum with gcd",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/326099",
+  "module": "OMAStatements.S_mo_326099",
+  "file": "statements/mo-326099.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326099.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The sum $$\\sum _{d,d'\\leq D}\\sum _{h,h'=1}^q(h,q)e\\left (\\frac {dh+d'h'}{q}\\right )$$ is easily seen to be $$\\ll q^{2+\\epsilon }+D^2.$$ Indeed with a standard estimate for a linear exponential sum it is $$\\sum _{h,h'=1}^q(h,q)\\min \\left (D,\\frac {1}{||h/q||}\\right )\\min \\left (D,\\frac {1}{||h'/q||}\\right )\\\\ \\ll D^2+D\\sum _{h=1}^{q-1}\\frac {(q,h)}{||h/q||}+\\sum _{h,h'=1}^{q-1}\\frac {(q,h)}{||h/q||\\cdot ||h'/q||}$$ and then the claim follows from $$\\sum _{h=1}^{q-1}\\frac {(q,h)}{||h/q||}\\ll \\sum _{l|q}l\\sum _{h=1\\atop {(q,h)=l}}^{q-1}\\frac {1}{||h/q||}\\leq 2q\\sum _{l|q}l\\sum _{h=1\\atop {(q,h)=l}}^{q-1}\\frac {1}{h}\\ll q(\\log q)d(q)\\ll q^{1+\\epsilon }$$.\n\nIf I have instead the sum $$\\sum _{d,d'\\leq D}\\sum _{h,h'=1}^q(h+h',q)e\\left (\\frac {dh+d'h'}{q}\\right )$$ then I'm not sure if the same bound holds (the $h\\equiv h'$ contribution is already too large, but perhaps there are other large contributions). Does it?",
+  "lean": "theorem main : ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧\n    ∀ D q : ℕ, 0 < D → 0 < q →\n      ‖weightedSum D q‖ ≤ C * ((q : ℝ) ^ (2 + ε) + (D : ℝ) ^ 2)",
+  "solution": {
+    "problem_id": "mo-326099",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130721",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T06:57:43.254177+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:46:58Z"
+}

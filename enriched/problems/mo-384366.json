@@ -1,0 +1,36 @@
+{
+  "id": "mo-384366",
+  "title": "Binary quadratic forms order four in the form class group not having desired coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/384366",
+  "module": "OMAStatements.S_mo_384366",
+  "file": "statements/mo-384366.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384366.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been looking at binary quadratic forms for a question on MSE, If a binary quadratic form primitively represents $n$\nand $n^3$, must it be the identity form?, about forms representing a prime (not dividing the discriminant) and primitively representing its cube. I calculated that the order of such a form must be one or two or four. The group under Gauss composition, mostly using Dirichlet's description.\n\nWhen such a form has nice coefficients as $f=ax^2 + mc xy + ac y^2$, triple $\\langle a,mc,ac \\rangle,$ some pleasant things happen. The duplicate form has coefficients $\\langle a^2,mc,c \\rangle$ and the fourth power is evidently the identity, as $c \\mid mc$. This is what Dickson calls \"ambiguous\" as a representative of the class. We define\n\\begin{align*}\nX ={} & -ax^3 + 3acx y^2 + mc^2 y^3 \\\\\nY ={} & mx^3 + 3ax^2 y -ac y^3\n\\end{align*}\nafter which\n$ F = a X^2 + mcXY + ac Y^2 $ is identically equal to $f^3$ as polynomials in $x$, $y$.\n\nI have a single strange example so far, $\\langle 14, 8, 29 \\rangle$. It is of order four, and with\n\\begin{align*}\nf ={} & 14 x^2 + 8 xy+29y^2 , \\\\\nu={} & 6x^3 + 60x^2y - 3xy^2 -42y^3, \\\\\nv ={} & 8x^3- 18x^2y - 60xy^2 +y^3, \\\\\nh ={} & 14 u^2 + 8 …",
+  "lean": "theorem main : orderFour (14,8,29) ∧ ¬ nice (14,8,29) ∧\n    ∃ g : Form, (∀ x y : ℤ, x ≠ 0 ∨ y ≠ 0 → 0 < value g x y) ∧ orderFour g ∧ ¬ proper (14,8,29) g ∧ ¬ nice g",
+  "solution": {
+    "problem_id": "mo-384366",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106665",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T20:44:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:46:53Z"
+}

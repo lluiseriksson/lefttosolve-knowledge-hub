@@ -1,0 +1,37 @@
+{
+  "id": "mo-159897",
+  "title": "Homotopy with non piece-wise linear boundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/159897",
+  "module": "OMAStatements.S_mo_159897",
+  "file": "statements/mo-159897.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-159897.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "in the middle of a long proof I encounter the following problem.\n\nLet $E$ be a closed and convex set in $\\mathbb R^n$ such that for all $\\vec x\\in E$ it holds that $\\sum_ix_i=1$. (We can understand $E$ as a set of probability functions.)\n\nLet $x^\\dagger$ be the probability function in $E$ which has maximum Shannon entropy:\ni.e. $\\{x^\\dagger\\}=\\arg\\sup_{\\vec x\\in E}-\\sum_{i=1}^nx_i\\cdot \\log(x_i)$. This function is well-known to be unique. In the case I am interested in, I can assume that $x^\\dagger_i>0$ for all $i$.\n\nFor all $k\\in\\mathbb N$ let $c_k(i)$ be an $n$-tuple of numbers such that for all $1\\leq i\\leq n$ it holds that $\\lim_k c_k(i)=\\log(x_i)$.\n\nI need to show the following:\nthere exists a sequence $(q_k)_{k\\in\\mathbb N}$ with $q_k\\in E$ such that\n\n• $q_k \\in \\arg \\sup_{\\vec x\\in E}-\\sum_{i=1}^n x_i c_k(i)$ and\n\n• $\\lim_k q_k = x^\\dagger$.\n\nThe main problem is that $\\arg \\sup_{\\vec x\\in E}-\\sum_{i=1}^n x_i c_k(i)$ may contain more than one element.\n\nSo, if I replace $E$ by a closed, convex set with an open (i.e. non-empty) interior $U_\\epsilon(E)\\subset\\mathbb R^n$ with a boundary which is nowhere piece-wise linear,\nthen $\\arg \\sup_{\\vec x\\in U_\\epsilon(E)}-\\sum_{i=1}^n …",
+  "lean": "theorem main :\n    ¬ (∀ (n : ℕ) (E : Set (Fin n → ℝ)) (p : Fin n → ℝ)\n        (c : ℕ → Fin n → ℝ),\n      IsClosed E → Convex ℝ E →\n      (∀ x ∈ E, (∀ i, 0 ≤ x i) ∧ (∑ i, x i) = 1) →\n      p ∈ E → (∀ i, 0 < p i) →\n      (∀ x ∈ E, x ≠ p → entropy x < entropy p) →\n      (∀ i, Filter.Tendsto (fun k => c k i) Filter.atTop (𝓝 (Real.log (p i)))) →\n      ∃ q : ℕ → Fin n → ℝ,\n        (∀ k, q k ∈ E ∧ ∀ x ∈ E, score x (c k) ≤ score (q k) (c k)) ∧\n        Filter.Tendsto q Filter.atTop (𝓝 p))",
+  "solution": {
+    "problem_id": "mo-159897",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130456",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T06:46:27.430141+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:47:00Z"
+}

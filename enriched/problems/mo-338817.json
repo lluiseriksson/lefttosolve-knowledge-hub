@@ -1,0 +1,36 @@
+{
+  "id": "mo-338817",
+  "title": "Bayesian Inference with Student-t likelihood",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/338817",
+  "module": "OMAStatements.S_mo_338817",
+  "file": "statements/mo-338817.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338817.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I've observed $x$ from a Student-t distribution with unknown $\\mu$, and I'd now like to infer $\\mu$. Since the t-distribution isn't exponential family, there's no conjugate prior available, and so I'll assume $\\mu$ is Normally distributed.\n\n$$\\mu \\sim N(\\mu_0,\\sigma_0^2)$$\n$$x \\sim t_\\nu(\\mu, \\sigma^2)$$\n(student-t parametrization as used by Kevin Murphy https://www.cs.ubc.ca/~murphyk/Papers/bayesGauss.pdf)\n\nI'm aware that there's probably no closed-form expression for the posterior itself, but is it possible to analytically solve for the posterior mean, $$\\hat \\mu = \\mathbb{E}[\\mu\\mid x]$$\n\nThanks!",
+  "lean": "theorem main : ∀ (x m τ σ ν : ℝ), 0 < τ → 0 < σ → 0 < ν →\n    let s := Real.sqrt ν * σ\n    let a := s^2 / (2*τ^2)\n    let p := (ν+1)/2\n    let b := s*(m-x)/τ^2\n    let posterior := fun y => weight a p y * Real.exp (b*y)\n    0 < ∫ y, posterior y ∧\n    Summable (terms a p b 0) ∧ Summable (terms a p b 1) ∧\n    x + s * ((∫ y, y * posterior y) / ∫ y, posterior y) =\n    x + s * ((∑' n, terms a p b 1 n) / ∑' n, terms a p b 0 n)",
+  "solution": {
+    "problem_id": "mo-338817",
+    "handle": "scott-cmd11",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145793",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T05:35:17.873381+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:47:04Z"
+}

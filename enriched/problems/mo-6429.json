@@ -1,0 +1,37 @@
+{
+  "id": "mo-6429",
+  "title": "Asymptotically multiplicative functions and matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/6429",
+  "module": "OMAStatements.S_mo_6429",
+  "file": "statements/mo-6429.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-6429.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi,\n\nLet $\\mathbb{N}_{cop}^2$ denote the set of all pairs of coprime natural numbers. A function $f:\\mathbb{C}\\rightarrow\\mathbb{C}$ is called asymptotically multiplicative, iff $\\epsilon_{m,n}:=f(mn)-f(m)f(n)\\longrightarrow 0$ uniformly as $|(n,m)|\\longrightarrow\\infty$ throughout $\\mathbb{N}_{cop}^2$. Similarly, one could define conditioned asymptotic multiplicativity. Also, one may want to pick $f$ from some special space, e.g. $L^2$ or $C^{\\infty}$ or even $\\mathcal{M}$. \n\nNow, I figured out that one may be able to study such functions by observing 'nice' matrices. In particular, let $n$ be some fixed natural number and for a matrix $A=(a_{ij})\\in M_n(\\mathbb{C})$ let $\\tilde{a_{ij}}$ denotes the cofactor of $a_{ij}$. Is it in general possible to construct $\\forall n\\in\\mathbb{N}$ a matrix $A\\in\\{M_n(\\mathbb{C})}$ such that $\\forall 1\\leq i\\leq n, 1\\leq j\\leq n: a_{ij}\\tilde{a_{ij}}=f(i)f(j)$ ($f$ could be some arbitrary function, independent from the backgrounf I provided above)?\n\nThanks in advance,\n\nefq",
+  "lean": "theorem main : ¬ ∀ (f : ℂ → ℂ) (n : ℕ), ∃ A : Matrix (Fin n) (Fin n) ℂ,\n    ∀ i j : Fin n, A i j * A.adjugate j i = f (((i : ℕ) : ℂ) + 1) * f (((j : ℕ) : ℂ) + 1)",
+  "solution": {
+    "problem_id": "mo-6429",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130285",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T06:39:18.125124+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:47:02Z"
+}
