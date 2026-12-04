@@ -1,0 +1,36 @@
+{
+  "id": "mo-395121",
+  "title": "Matrix derivative w.r.t. a general inverse form: $(A^TA)^{-1/2}D(A^TA)^{-1/2}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/395121",
+  "module": "OMAStatements.S_mo_395121",
+  "file": "statements/mo-395121.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-395121.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to find derivative of matrix $(A^TA)^{-1/2}D(A^TA)^{-1/2}$ w.r.t. $A_{ij}$ where D is a diagonal matrix. Alternatively, it is okay too to have\n\n$$\\frac{\\partial}{\\partial A_{ij}} a^T(A^TA)^{-1/2}D(A^TA)^{-1/2}b$$\n\nIs there any reference for such problem? I have the matrix cookbook which gives results when $D=I$. But how is this general form evaluating to?\n\nTo give more information, empirical distribution of diagonal of diagonal matrix D converges to some known distribution.",
+  "lean": "theorem main : ∀ {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (hA : (gram A).det ≠ 0)\n    (d : Fin n → ℝ) (i : Fin m) (j : Fin n),\n    let E := Matrix.single i j (1 : ℝ)\n    let B := (gram A)⁻¹\n    let S := root A\n    let G := -(B * (Eᵀ * A + Aᵀ * E) * B)\n    let H := solve S G\n    let D := Matrix.diagonal d\n    HasDerivAt (fun t : ℝ => root (A + t • E) * D * root (A + t • E))\n      (H * D * S + S * D * H) 0",
+  "solution": {
+    "problem_id": "mo-395121",
+    "handle": "pankajarm",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165903",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:00:40.988947+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:35Z"
+}

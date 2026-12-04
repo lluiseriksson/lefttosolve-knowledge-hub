@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1803.00792",
+  "title": "A microscopic model for a one parameter class of fractional laplacians with dirichlet boundary conditions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1803.00792",
+  "module": "OMAStatements.S_arxiv_1803_00792",
+  "file": "statements/arxiv-1803.00792.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1803.00792.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Indeed, we conjecture that the limiting profile when $κ$ $\\rightarrow$ 0 is the one that we should obtain when taking small values of $θ$ > 0.\n\nWe prove the hydrodynamic limit for the symmetric exclusion process with long jumps given by a mean zero probability transition rate with infinite variance and in contact with infinitely many reservoirs with density $α$ at the left of the system and $β$ at the right of the system. The strength of the reservoirs is ruled by $κ$N --$θ$ > 0. Here N is the size of the system, $κ$ > 0 and $θ$ $\\in$. Our results are valid for $θ$ $\\le$ 0. For $θ$ = 0, we obtain a collection of fractional reaction-diffusion equations indexed by the parameter $κ$ and with Dirichlet boundary conditions. Their solutions also depend on $κ$. For $θ$ < 0, the hydrodynamic equation corresponds to a reaction equation with Dirichlet boundary conditions. The case $θ$ > 0 is still open. For that reason we also analyze the convergence of the unique weak solution of the equation in the case $θ$ = 0 when we send the parameter $κ$ to zero. Indeed, we conjecture that the limiting profile when $κ$ $\\rightarrow$ 0 is the one that we should obtain when taking small values of $θ$ > 0.",
+  "lean": "theorem main : ∀ (N : ℕ) (_ : 2 ≤ N) (γ c α β : ℝ),\n    1 < γ → γ < 2 → HasSum (kernel γ c) 1 → 0 < α → α ≤ β → β < 1 →\n    ∀ (η : Config N), (∀ x, η x = 0 ∨ η x = 1) → ∀ x y : Site N, x ≠ y →\n    let p := kernel γ c\n    let L := reservoir p (Set.Iic 0) α\n    let R := reservoir p (Set.Ici (N : ℤ)) β\n    let u := fun ξ : Config N => ξ x\n    let v := fun ξ : Config N => ξ y\n    let uv := fun ξ : Config N => ξ x * ξ y\n    bulk p uv η = η x * bulk p v η + η y * bulk p u η -\n      p (siteNumber y - siteNumber x) * (η y - η x) ^ 2 ∧\n    R uv η = η x * R v η + η y * R u η ∧\n    L uv η = η x * L v η + η y * L u η",
+  "solution": {
+    "problem_id": "arxiv-1803.00792",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145862",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T21:56:54.634375+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:32Z"
+}

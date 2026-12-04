@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2111.08812",
+  "title": "Computing the Morava K-theory of real Grassmanians using chromatic fixed point theory",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2111.08812",
+  "module": "OMAStatements.S_arxiv_2111_08812",
+  "file": "statements/arxiv-2111.08812.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2111.08812.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the Atiyah-Hirzebruch Spectral Sequences computing these all collapse after the first possible non-zero differential, and give much evidence that this is the case.\n\nWe study K(n)*(Gr(d,m)) for all n - the 2-local Morava K-theories of the real Grassmanian Gr(d,m) of d-planes in R^m, about which very little has been previously computed. We conjecture that the Atiyah-Hirzebruch Spectral Sequences computing these all collapse after the first possible non-zero differential, and give much evidence that this is the case. Computational patterns for all n seem similar to the known calculation of H*(Gr(d,m);Q), the n=0 case. We use a novel method to show that higher differentials can't occur: we get a lower bound on the size of K(n)*(Gr(d,m)) by constructing an action of C = the cyclic group of order 4, on our Grassmanians, and then applying the chromatic fixed point theory of the authors' previous paper. In essence, we bound the size of K(n)*(Gr(d,m)) from below by computing K(n-1)*(Gr(d,m)^C). Meanwhile, the AHSS after the first differential is determined by Q_n-homology, where Q_n is Milnor's nth primitive operation in mod 2 cohomology. Whenever we are able to calculate this, we have found that it agrees with our lower bound for the size of K(n)*(Gr(d,m)). We have two general families where we prove this: m at most …",
+  "lean": "theorem main : ∀ n l d : ℕ,\n    predictedRank n l 1 d + predictedRank n l 1 ((d : ℤ) - 1) =\n      predictedRank n l 0 d",
+  "solution": {
+    "problem_id": "arxiv-2111.08812",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145609",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T21:56:50.392025+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:39Z"
+}

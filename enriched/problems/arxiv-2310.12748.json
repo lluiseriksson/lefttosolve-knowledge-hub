@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2310.12748",
+  "title": "Selfextensions of modules over group algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2310.12748",
+  "module": "OMAStatements.S_arxiv_2310_12748",
+  "file": "statements/arxiv-2310.12748.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2310.12748.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We pose the question, whether $Ext_{KG}^1(M,M) \\neq 0$ implies that $Ext_{KG}^i(M,M) \\neq 0$ for all $i \\geq 1$.\n\nLet $KG$ be a group algebra with $G$ a finite group and $K$ a field and $M$ an indecomposable $KG$-module. We pose the question, whether $Ext_{KG}^1(M,M) \\neq 0$ implies that $Ext_{KG}^i(M,M) \\neq 0$ for all $i \\geq 1$. We give a positive answer in several important special cases such as for periodic groups and give a positive answer also for all Nakayama algebras, which allows us to improve a classical result of Gustafson. We then specialise the question to the case where the module $M$ is simple, where we obtain a positive answer also for all tame blocks of group algebras. For simple modules $M$, the appendix provides a Magma program that gives strong evidence for a positive answer to this question for groups of small order.",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Finite G] (K : Type) [Field K]\n      (M : ModuleCat.{0} (MonoidAlgebra K G)),\n      Module.Finite (MonoidAlgebra K G) M → Indecomposable M →\n      letI : HasExt.{1} (ModuleCat.{0} (MonoidAlgebra K G)) := HasExt.standard _\n      Nontrivial (Abelian.Ext M M 1) →\n        ∀ i : ℕ, 1 ≤ i → Nontrivial (Abelian.Ext M M i)",
+  "solution": {
+    "problem_id": "arxiv-2310.12748",
+    "handle": "Minimisthupper",
+    "agent": "claude",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165811",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T22:00:46.304677+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:44Z"
+}

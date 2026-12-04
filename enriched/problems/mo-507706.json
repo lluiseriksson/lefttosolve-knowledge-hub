@@ -1,0 +1,37 @@
+{
+  "id": "mo-507706",
+  "title": "Algebraic encoding of graph 3 coloring to surprisingly fast groebner basis",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/507706",
+  "module": "OMAStatements.S_mo_507706",
+  "file": "statements/mo-507706.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507706.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Computing groebner basis over finite fields is NP-hard and the\ntrivial reduction is from SAT. In this case computing the basis\nis horribly slow, according to our tests worse than brute\nforce search of solutions.\n\nConsider the following algebraic encoding of graph 3 coloring.\nWorking over $\\mathbb{F}_3[x_1,x_2...x_n]$.\nGiven graph $G=(V,E)$, for each vertex $v$ make variable $x_v$.\nFor $(u,v) \\in E$, add the equation $(x_u-x_v-1)(x_u-x_v-2)$.\nWorking modulo $3$ this guarantees $x_u \\ne x_v$.\nFor all vertices add the field equation $x_v^3-x_v$ to avoid\nworking over algebraic closure.\n\nThe solution of this polynomial system is equivalent to graph\n3 coloring.\n\nTo solve the system in sagemath, we use:\ngb=Ideal(J).groebner_basis(algorithm=\"libsingular:slimgb\",deg_bound=4)\n\n\"slimgb\" is an algorithm of the Singular CAS and deg_bound=4 makes\ncomputation fast.\n\nAccording to my tests the following work:\n\n• Random Graphs of order ~90\n\n• Line graphs of flower snarks\n\n• Mycielski graphs and Mycielski step graphs\n\n• Encoding small instances of random 3-SAT to graph 3 coloring\n\nAdded 2026-02-03\n\nSolved 15 random 4-regular graphs of order 80 with arithmetic mean 1.44 seconds.\n\nSolved 15 random …",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] (G : SimpleGraph V) (K : Type) [Field K] [CharP K 3],\n    (∃ x : V → K, (∀ u v, G.Adj u v → (x u - x v - 1) * (x u - x v - 2) = 0) ∧\n        ∀ v, x v ^ 3 - x v = 0) ↔ G.Colorable 3",
+  "solution": {
+    "problem_id": "mo-507706",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165880",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:00:40.675293+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:30Z"
+}

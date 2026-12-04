@@ -1,0 +1,36 @@
+{
+  "id": "mo-470654",
+  "title": "Inverse of adjacency matrix of overlapping cycle graphs?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470654",
+  "module": "OMAStatements.S_mo_470654",
+  "file": "statements/mo-470654.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470654.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a graph composed of two overlapping cycles: one cycle of length $\\ell$ and one cycle of length $m$ where the two cycles share $e$ edges. See picture as an example:\n\nThe eigenvalues and eigenvectors are well known for the cases graphs composed of disjoint cycles, as their adjacency matrix reduces to a circulant matrix. 1. Are the eigenvalues known for graphs like the example above?\n\n• Consider the matrix resolvent $R(z)$ of the adjacency matrix $A$ defined as $R(z)=(z-A)^{-1}$ for $z\\in \\mathbb{C}$ with $\\rm{Im}(z)\\neq 0$. Is the resolvent known for such graphs?",
+  "lean": "theorem main :\n    ∀ (I : Type) [Fintype I] [DecidableEq I]\n      (D : Matrix I I ℂ) (H : Matrix (Fin 2) (Fin 2) ℂ)\n      (E : Matrix (Fin 2) I ℂ), D.IsHermitian → H.IsHermitian →\n      ∀ z : ℂ, z.im ≠ 0 →\n      let A := pencil z H\n      let B := -E\n      let C := -E.conjTranspose\n      let K := pencil z D\n      let P := Matrix.fromBlocks A B C K\n      let S := A - B * K⁻¹ * C\n      IsUnit K ∧ IsUnit S ∧\n        P.det = K.det * S.det ∧\n        P⁻¹ = Matrix.fromBlocks S⁻¹ (-(S⁻¹ * B * K⁻¹))\n          (-(K⁻¹ * C * S⁻¹)) (K⁻¹ + K⁻¹ * C * S⁻¹ * B * K⁻¹)",
+  "solution": {
+    "problem_id": "mo-470654",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code + codex",
+    "model": "claude-opus-5-5 (some files: gpt-6.2-sol)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175010#proofs/mo-470654.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T21:59:10.018327+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:29Z"
+}

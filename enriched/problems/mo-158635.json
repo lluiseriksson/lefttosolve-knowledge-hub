@@ -1,0 +1,36 @@
+{
+  "id": "mo-158635",
+  "title": "When is an induced subgraph of a Johnson graph hamilton-connected?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/158635",
+  "module": "OMAStatements.S_mo_158635",
+  "file": "statements/mo-158635.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158635.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Johnson graph $J(n,k)$ has as its vertices the $k$-subsets of $\\{1, 2, \\dots, n\\}$ where two vertices are adjacent iff their intersection has size $k-1$. A graph is Hamilton-connected if every two vertices are joined by a Hamiltonian path. A recent paper by Alspach shows that Johnson graphs are Hamilton-connected.\n\nI'm interested in how many vertices can be removed from $J(n,k)$ while still requiring that the induced subgraph be Hamilton-connected. For example, the picture below shows $J(5,3)$ and an induced subgraph resulting from deleting four vertices. The induced subgraph is no longer Hamilton-connected; at the very least there is no Hamiltonian path from $345$ to $245$. However, any set of three vertices can be deleted from $J(5,3)$ and still gives rise to a Hamilton-connected induced subgraph. \n\nI searched the literature for anything that might be helpful for this question. I found a paper by Naimi and Shaw on induced subgraphs of Johnson graphs, but it doesn't deal with hamiltonicity. A sufficient condition proved by Chvátal and Erdős is that if a graph $G$'s independence number $\\alpha(G)$ is strictly less than its vertex connectivity $\\kappa(G)$ then it is …",
+  "lean": "theorem main : ∀ (n k : ℕ) (S : Finset (JV n k)), S.card < k * (n - k) - 2 →\n    HamiltonConnected ((johnson n k).induce {v | v ∉ S})",
+  "solution": {
+    "problem_id": "mo-158635",
+    "handle": "Carson1903",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165640",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T21:49:52.014865+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:38Z"
+}

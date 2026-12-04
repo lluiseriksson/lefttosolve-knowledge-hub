@@ -1,0 +1,37 @@
+{
+  "id": "mo-513991",
+  "title": "Color a complete graph with functions on vertices and edges",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/513991",
+  "module": "OMAStatements.S_mo_513991",
+  "file": "statements/mo-513991.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-513991.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is related to this one.\n\nConsider the set of the tuples $W_j(k) = \\{(a_0,\\ldots,a_k) \\in [j]^{k+1}: a_0 = 0, a_i \\le \\max \\{a_0,\\ldots,a_{i-1}\\}+1, i \\in [k]\\}$. Those are studied in On the Density of Languages\nRepresenting Finite Set Partitions by N. Moreira and R. Reis.\n\nThat paper gives the number of those tuples:\n\n$$|W_{j}(k)|=\\sum_{i=1}^j{S(k+1,i)}$$\n\nwhere $S(k+1,i)$ denotes a Stirling number of the second kind. I have done a little index adjustment to align to the linked question.\n\nFor example for $k \\ge 1$, $W_2(k) = \\{0\\} \\times \\{0,1\\}^k$, $W_3(1)=\\{(0,0),(0,1)\\}$, $W_3(2)=\\{(0,0,0),(0,0,1),(0,1,0),(0,1,1),(0,1,2)\\}$, and $|W_2(k)| = 2^k$, $|W_3(k)| = (3^k+1)/2$.\n\nAs noted in the linked question, we can color the edges of the complete graph on $|W_2(k)| = 2^k$ vertices with $k$ colors such that the graph formed from the edges of each color is triangle-free and admits a vertex $2$-coloring: if the vertices are $W_2(k)$, we can $k$-color the edges by coloring each edge by the first place where the two tuples of its endpoints differ. The $2$-coloring of the vertices is the value $0$ or $1$ of its tuple at the first place where the two tuples differ.\n\nNow in …",
+  "lean": "theorem main : ∀ k : ℕ, 1 ≤ k → k ≤ 7 → (W 2 k).card = 2 ^ k ∧ 2 * (W 3 k).card = 3 ^ k + 1",
+  "solution": {
+    "problem_id": "mo-513991",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165685",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T21:53:47.151655+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:37Z"
+}

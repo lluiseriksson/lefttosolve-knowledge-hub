@@ -1,0 +1,37 @@
+{
+  "id": "mo-306175",
+  "title": "A connected Borel subgroup of the plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/306175",
+  "module": "OMAStatements.S_mo_306175",
+  "file": "statements/mo-306175.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306175.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that the complex plane $\\mathbb C$ contain dense connected (additive) subgroups with dense complement but each dense path-connected subgroup of $\\mathbb C$ necessarily coincides with $\\mathbb C$.\n\n Problem. Does $(\\mathbb C,+)$ contain a proper dense connected subgroup, which is a Borel subset of $\\mathbb C$?",
+  "lean": "theorem main :\n    ∃ H : AddSubgroup ℂ,\n      H ≠ ⊤ ∧ Dense (H : Set ℂ) ∧ IsConnected (H : Set ℂ) ∧ MeasurableSet (H : Set ℂ)",
+  "solution": {
+    "problem_id": "mo-306175",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165671",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T21:53:48.330547+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:42Z"
+}

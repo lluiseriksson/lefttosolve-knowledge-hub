@@ -1,0 +1,37 @@
+{
+  "id": "mo-325928",
+  "title": "Metrically Ramsey ultrafilters",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/325928",
+  "module": "OMAStatements.S_mo_325928",
+  "file": "statements/mo-325928.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325928.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On Thuesday I was in Kyiv and discussed with Igor Protasov the system of MathOverflow and its power in answering mathematical problems. After this discussion Igor Protasov suggested to ask on MO the following his problems on metrically Ramsey ultrafilters (with hope that somebody can solve them). \n\nA coloring $c:[X]^2\\to \\{0,1\\}$ of the family $[X]^2$ of two-element subsets of a metric space $(X,d)$ is called isometric if there exists a function $\\chi:\\mathbb R\\to \\{0,1\\}$ such that $c(\\{x,y\\})=\\chi\\circ d(x,y)$ for any $\\{x,y\\}\\in [X]^2$.\n\nA free ultrafilter $\\mathcal U$ on a metric space $(X,d)$ is called a (metrically) Ramsey if for every (isometric) coloring $c:[X]^2\\to\\{0,1\\}$ there exists a set $U\\in\\mathcal U$ such that $c{\\restriction}[U]^2$ is constant.\n\n Problem 1. Is every metrically Ramsey ultrafilter on the metric space $\\mathbb N$ of natural numbers Ramsey?\n\nIf not, then\n\n Problem 2. Does there exist a ZFC-example of a metrically Ramsey ultrafilter on $\\mathbb N$?\n\nMore information on metrically Ramsey ultrafilters can be found in this paper.",
+  "lean": "theorem main :\n    ∀ U : Ultrafilter ℕ, U.toFilter ≤ cofinite →\n      (∀ χ : ℕ → Bool, HasHomogeneousMember U (fun x y => χ (Nat.dist x y))) →\n      ∀ c : ℕ → ℕ → Bool, (∀ x y, c x y = c y x) → HasHomogeneousMember U c",
+  "solution": {
+    "problem_id": "mo-325928",
+    "handle": "oddscope11",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165662",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T21:53:47.287423+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:36Z"
+}

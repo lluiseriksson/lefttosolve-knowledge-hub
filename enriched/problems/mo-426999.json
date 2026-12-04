@@ -1,0 +1,36 @@
+{
+  "id": "mo-426999",
+  "title": "Counting integer partitions below some Young diagram",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/426999",
+  "module": "OMAStatements.S_mo_426999",
+  "file": "statements/mo-426999.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426999.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question: Given positive, coprime integers $m<n$, consider the Young diagram $Y$ formed by the lattice points in the Cartesian plane lying below the line from $(0,0)$ to $(m,n)$ and within the rectangle $(0,m)\\times (0,n)$. The case $m=5$, $n=7$ is shown below. For positive integer $x$, how many integer partitions of $x$ are there whose Young diagram is $\\leq Y$ in the Young lattice?\n\nEquivalently, how many lattice paths are there from $(0,0)$ to $(m,n)$, moving only up and right and lying below the diagonal, whose integral over $[0,m]$ is precisely $x$?\n\nThis problem originated from this MSE question. The problem considered in that question was the following: Given positive integers $m<n$ (not necessarily coprime), how many binary sequences $(s_j)_{j=0}^\\infty$ with exactly $x$ 1's are there which have the property that $s_j=0 \\implies s_{j+m}=0 \\land s_{j+n}=0$. That problem can be reduced to the one I give above.\n\nThe problem posed above seems at least as hard as enumerating integer partitions, since for $x<m$ the number of such Young diagrams/lattice paths is precisely the number of integer partitions of $x$. Probably the best I could hope for is a convenient expression for …",
+  "lean": "theorem main : ∀ (m n : ℕ), 0 < m → m < n → m.Coprime n → ∀ x : ℕ,\n    (areaPolynomial (diagonalBounds m n) n).coeff x =\n      shapeCount (diagonalBounds m n) n x",
+  "solution": {
+    "problem_id": "mo-426999",
+    "handle": "pankajarm",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165904",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:00:42.926664+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:45Z"
+}

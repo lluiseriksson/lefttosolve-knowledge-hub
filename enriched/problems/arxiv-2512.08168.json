@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2512.08168",
+  "title": "Billey-Postnikov posets, rationally smooth Schubert varieties, and Poincaré duality",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2512.08168",
+  "module": "OMAStatements.S_arxiv_2512_08168",
+  "file": "statements/arxiv-2512.08168.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2512.08168.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We further develop the theory of BP decompositions and show that, in finite type, they can be recognized by pattern conditions and are indexed by the order ideals of a poset $\\mathsf{bp}(w)$ that we introduce; we conjecture that this holds in any Coxeter group.\n\nBilley-Postnikov (BP) decompositions govern when Schubert varieties $X(w)$ decompose as bundles of smaller Schubert varieties. We further develop the theory of BP decompositions and show that, in finite type, they can be recognized by pattern conditions and are indexed by the order ideals of a poset $\\mathsf{bp}(w)$ that we introduce; we conjecture that this holds in any Coxeter group. We then apply BP decompositions to show that, when $X(w)$ is rationally smooth and $W$ simply laced, the Schubert structure constants $c_{uv}^w$ satisfy a triangularity property, yielding a canonical involution on the Schubert cells of $X(w)$ respecting Poincaré duality. We also classify the rationally smooth Bruhat intervals in finite type (other than $E$) which admit generalized Lehmer codes, answering questions and conjectures of Billey-Fan-Losonczy, Bolognini-Sentinelli, and Bishop-Milićević-Thomas. Finally, we show that rationally smooth Schubert varieties in infinite type need not have Grassmannian BP decompositions, disproving conjectures of Richmond-Slofstra and Oh-Richmond.",
+  "lean": "theorem main :\n    ∀ (I W : Type) [Group W] (M : CoxeterMatrix I) (cs : CoxeterSystem M W)\n      (w : W) (J K : Set I),\n      IsBPAt cs w J → IsBPAt cs w K → IsBPAt cs w (J ∩ K) ∧ IsBPAt cs w (J ∪ K)",
+  "solution": {
+    "problem_id": "arxiv-2512.08168",
+    "handle": "yohann-bearzi",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165714",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T21:53:46.366925+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:49Z"
+}

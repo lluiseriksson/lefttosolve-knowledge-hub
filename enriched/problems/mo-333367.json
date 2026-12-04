@@ -1,0 +1,37 @@
+{
+  "id": "mo-333367",
+  "title": "Are the Erdos $L^4$ conjecture and related Turyn-Golay conjecture proved?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/333367",
+  "module": "OMAStatements.S_mo_333367",
+  "file": "statements/mo-333367.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333367.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I apologise if this is off-topic.\n\nThere is a two year old paper see here on arXiv claiming a solution to these conjectures on norms of polynomials with real coefficients of magnitude 1.\n\nErdos' $L^4$ conjecture:\n\nLet\n$$\nP(z)=\\frac{1}{\\sqrt{q}}\\left( \n\\epsilon_0 +\\epsilon_1 z +\\cdots +\\epsilon_{q-1} z^{q-1} \n\\right),\\quad \\epsilon_i=\\pm 1,\n$$\nwith $z\\in S^1.$\nThen, $\\lVert P \\rVert_4>(1+c),$ where $c>0.$\n\nThe paper claims to prove Erdos' $L^4$ conjecture which then implies the Turyn-Golay conjecture that the merit factor of any binary sequence is bounded. Which in turn implies that there are only finitely many Barker sequences with perfect aperiodic autocorrelation.\n\nThese conjectures are related to the Littlewood $L^1$ conjecture proved by McGehee-Pigno and Smith.\n\nNot being an expert, while the arguments look plausible to me, \nI was wondering if any of the experts here are aware of this paper, or have an opinion on its claims.\n\nEdit: The following has been moved to a separate question, see here since it can be independently answered: \n\nThe author also claims that Chowla's conjecture (applied to the Liouville function instead of the Mobius function), i.e., that} …",
+  "lean": "theorem main :\n    ∃ c : ℝ, 0 < c ∧ ∀ q : ℕ, 0 < q → ∀ ε : Fin q → ℝ, IsSign ε → 1 + c < l4norm q ε",
+  "solution": {
+    "problem_id": "mo-333367",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174973#proofs/mo-333367.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T21:58:13.830638+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:31Z"
+}

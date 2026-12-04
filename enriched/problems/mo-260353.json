@@ -1,0 +1,36 @@
+{
+  "id": "mo-260353",
+  "title": "A certain non-clean ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/260353",
+  "module": "OMAStatements.S_mo_260353",
+  "file": "statements/mo-260353.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260353.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am searching for a non-commutative ring $R$ with identity such that $R$ is not a clean ring and $R/Soc(R_R)$ is a Boolean ring. By a clean ring I mean a ring each of whose elements is a sum of a unit and an idempotent, and by Boolean ring I mean a ring each of whose elements is an idempotent.\n\nThanks for any help and suggestion!",
+  "lean": "theorem main :\n    ∃ (R : Type*) (s : Ring R),\n      letI : Ring R := s\n      (∃ x y : R, x * y ≠ y * x) ∧\n      (¬ ∀ x : R, ∃ u e : R, IsUnit u ∧ e * e = e ∧ x = u + e) ∧\n      (∀ x : R, MulOpposite.op (x * x - x) ∈\n        sSup {I : Ideal Rᵐᵒᵖ | IsAtom I})",
+  "solution": {
+    "problem_id": "mo-260353",
+    "handle": "intellicoins1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165705",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T21:53:51.476427+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:41Z"
+}

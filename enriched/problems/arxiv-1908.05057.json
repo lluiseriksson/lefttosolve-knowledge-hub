@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1908.05057",
+  "title": "Analytic Linear Lie rack Structures on Leibniz Algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1908.05057",
+  "module": "OMAStatements.S_arxiv_1908_05057",
+  "file": "statements/arxiv-1908.05057.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1908.05057.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that any simple Lie algebra is rigid as a left Leibniz algebra.\n\nA linear Lie rack structure on a finite dimensional vector space $V$ is a Lie rack operation $(x,y)\\mapsto x\\rhd y$ pointed at the origin and such that for any $x$, the left translation $\\mathrm{L}_x:y\\mapsto \\mathrm{L}_x(y)= x\\rhd y$ is linear. A linear Lie rack operation $\\rhd$ is called analytic if for any $x,y\\in V$, \\[ x\\rhd y=y+\\sum_{n=1}^\\infty A_{n,1}(x,\\ldots,x,y), \\]where $A_{n,1}:V\\times\\ldots\\times V\\Leftarrow V$ is an $n+1$-multilinear map symmetric in the $n$ first arguments. In this case, $A_{1,1}$ is exactly the left Leibniz product associated to $\\rhd$. Any left Leibniz algebra $(\\mathfrak{h},[\\;,\\;])$ has a canonical analytic linear Lie rack structure given by $x\\stackrel{c}{\\rhd} y=\\exp(\\mathrm{ad}_x)(y)$, where $\\mathrm{ad}_x(y)=[x,y]$. In this paper, we show that a sequence $(A_{n,1})_{n\\geq1}$ of $n+1$-multilinear maps on a vector space $V$ defines an analytic linear Lie rack structure if and only if $[\\;,\\;]:=A_{1,1}$ is a left Leibniz bracket, the $A_{n,1}$ are invariant for $(V,[\\;,\\;]:)$ and satisfy a sequence of multilinear equations. Some of these equations have a cohomological interpretation and can be solved when the zero and the 1-cohomology of the left Leibniz algebra $(V,[\\;,\\;])$ are trivial. On the other hand, given …",
+  "lean": "theorem main :\n    ∀ (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]\n      (B : V →L[ℝ] V →L[ℝ] V), IsSimpleBracket B →\n      ∀ L : V → V →L[ℝ] V, IsAnalyticRack L → HasTangentBracket L B →\n        ∃ (p : ℕ) (P : MultilinearMap ℝ (fun _ : Fin p => V) ℝ) (F : ℝ → ℝ),\n          InvariantSymmetric B P ∧ AnalyticOnNhd ℝ F Set.univ ∧ F 0 = 1 ∧\n          ∀ x : V, L x = exp (F (P (fun _ => x)) • B x)",
+  "solution": {
+    "problem_id": "arxiv-1908.05057",
+    "handle": "FelixGraeber",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174896#proofs/arxiv-1908.05057.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T21:56:44.223123+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:36Z"
+}

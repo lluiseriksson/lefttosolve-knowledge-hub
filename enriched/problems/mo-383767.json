@@ -1,0 +1,36 @@
+{
+  "id": "mo-383767",
+  "title": "Derived length in linear groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/383767",
+  "module": "OMAStatements.S_mo_383767",
+  "file": "statements/mo-383767.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383767.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $G$ is a group let $(G^{(m)})_{m \\geq 0}$ be the derived series.\nIf there is some $m$ such that $G^{(m+1)} = G^{(m)}$, call the smallest such $m$ the derived length of $G$.\nI am interested in conditions which control the derived length of finitely generated $G \\leq \\mathrm{GL}_n(K)$, where $K$ is an arbitrary field. Here are a couple.\n\n• If $G$ is actually soluble, then the derived length is bounded in terms of $n$. This was proved by Zassenhaus and sharpened by Newman and others. The sharp bound has the form $O(\\log n)$.\n\n• Suppose $G$ is finite. Let $P$ be the last term in the derived series. Then any minimal subgroup $S \\leq G$ such that $G = PS$ must be soluble, and $G^{(m)} \\leq P S^{(m)}$ for each $m$. By 1 this implies that $P = G^{(m)}$ for some $m = O(\\log n)$.\n\nOn the other hand, any nonabelian free group has infinite derived length, and there are nonabelian free subgroups of $\\mathrm{GL}_2(\\mathbf{Q})$.\n\nHere are a couple specific questions, to make my question concrete. Let $G \\leq \\mathrm{GL}_n(K)$ be finitely generated.\n\n• If $G$ has finite derived length (aka perfect-by-soluble), must its derived length be bounded in terms of $n$?\n\n• If $G$ is soluble-by-perfect, …",
+  "lean": "theorem main :\n    ∀ n : ℕ, ∃ B : ℕ, ∀ (K : Type) [Field K],\n      ∀ G : Subgroup (Matrix.GeneralLinearGroup (Fin n) K),\n        Group.FG G → (∃ m : ℕ, StabilizesAt G m) →\n          ∃ m ≤ B, StabilizesAt G m",
+  "solution": {
+    "problem_id": "mo-383767",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165781",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T21:56:51.708059+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:41Z"
+}

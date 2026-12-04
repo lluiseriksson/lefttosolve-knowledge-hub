@@ -1,0 +1,36 @@
+{
+  "id": "mo-394525",
+  "title": "Is the composition of group quotients a group quotient?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/394525",
+  "module": "OMAStatements.S_mo_394525",
+  "file": "statements/mo-394525.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394525.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have two sets $X_1$, $X_2$ each with a corresponding group action $G_1$, $G_2$. Linking the two sets is $f:X_1\\to X_2$ that maps orbits of $G_1$ into the same point in $X_2$. In other words $X_1/G_1 \\simeq f(X_1)$. Thus, we can think of the group $G_2$ as acting on the orbits $X_1/G_1$, which gives rise to object I'm trying to understand, the quotient $(X_1/G_1)/G_2$. Is this an object commonly studied? What type of structure does it have?\n\nThe main question I care about is: Under what conditions there exist a group $H$ acting on $X_1$ s.t. $X_1/H \\simeq (X_1/G_1)/G_2$?\n\nAn example: $X_1=X_2=\\mathbb R^2$. The first group is the 4 reflections along the axis $G_1\\simeq C_2\\times C_2$. $f$ is just the component wise absolute value, mapping the whole plane into the positive quadrant. The second group $G_2$ is any line subset under addition (the kernel of a linear map $A:\\mathbb R^2 \\to \\mathbb R$).",
+  "lean": "theorem main :\n    ∀ (X G K : Type) [Group G] [Group K] [MulAction G X]\n      [MulAction K (Quotient (MulAction.orbitRel G X))],\n      ∃ H : Subgroup (Equiv.Perm X), ∀ x y : X,\n        (∃ h : H, (h : Equiv.Perm X) • x = y) ↔\n        Quotient.mk (MulAction.orbitRel K (Quotient (MulAction.orbitRel G X)))\n            (Quotient.mk (MulAction.orbitRel G X) x) =\n          Quotient.mk (MulAction.orbitRel K (Quotient (MulAction.orbitRel G X)))\n            (Quotient.mk (MulAction.orbitRel G X) y)",
+  "solution": {
+    "problem_id": "mo-394525",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165713",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T21:53:46.379104+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:48Z"
+}

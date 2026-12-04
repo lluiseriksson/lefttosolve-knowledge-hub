@@ -1,0 +1,37 @@
+{
+  "id": "mo-347538",
+  "title": "Completeness of discrete shifts in $\\mathbb{R}^n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/347538",
+  "module": "OMAStatements.S_mo_347538",
+  "file": "statements/mo-347538.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347538.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the space $L^2(\\mathbb{R})$. Let $(x_n)_n \\subset \\mathbb{R}$ be a sequence and $f \\in L^2(\\mathbb{R})$ a functions. It is well understood under which assumptions the span of the set\n$$\nS = \\{ f(\\cdot - x_n) : n \\in \\mathbb{N} \\}\n$$\nis dense in $L^2(\\mathbb{R})$. This goes into the theory of generators of $L^2(\\mathbb{R})$. In particular, one can show that if $f$ is a Gaussian then we can find a sequence $(x_n)_n$ such that the span of $S$ is dense. \n\nCan this be generalized to $L^2(\\mathbb{R}^d)$ where $d > 1$? In this case, $(x_n)_n$ would be a sequence in $\\mathbb{R}^d$. Is it again possible to choose $f$ to be a Gaussian? So far, I didn't find results on this question in the literature.",
+  "lean": "theorem main : ∀ d : ℕ, ∃ x : ℕ → EuclideanSpace ℝ (Fin d),\n    ∃ hG : ∀ n : ℕ, MeasureTheory.MemLp\n        (fun y : EuclideanSpace ℝ (Fin d) => ((Real.exp (-‖y - x n‖ ^ 2) : ℝ) : ℂ)) 2\n        MeasureTheory.volume,\n      (Submodule.span ℂ (Set.range fun n : ℕ => (hG n).toLp _)).topologicalClosure = ⊤",
+  "solution": {
+    "problem_id": "mo-347538",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165780",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T21:56:51.846789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:46Z"
+}

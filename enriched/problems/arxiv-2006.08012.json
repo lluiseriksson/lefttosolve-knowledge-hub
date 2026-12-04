@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2006.08012",
+  "title": "Wasserstein barycenters can be computed in polynomial time in fixed dimension",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 38,
+  "ref": "https://arxiv.org/abs/2006.08012",
+  "module": "OMAStatements.S_arxiv_2006_08012",
+  "file": "statements/arxiv-2006.08012.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2006.08012.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, it is unknown whether Wasserstein barycenters can be computed in polynomial time, either exactly or to high precision (i.e., with $\\textrm{polylog}(1/\\varepsilon)$ runtime dependence).\n\nComputing Wasserstein barycenters is a fundamental geometric problem with widespread applications in machine learning, statistics, and computer graphics. However, it is unknown whether Wasserstein barycenters can be computed in polynomial time, either exactly or to high precision (i.e., with $\\textrm{polylog}(1/\\varepsilon)$ runtime dependence). This paper answers these questions in the affirmative for any fixed dimension. Our approach is to solve an exponential-size linear programming formulation by efficiently implementing the corresponding separation oracle using techniques from computational geometry.",
+  "lean": "theorem main : ∀ (n k : ℕ) (μ : Fin k → Fin n → ℝ) (P : (Fin k → Fin n) → ℝ),\n    P ∈ (transportPolytope μ).extremePoints ℝ →\n      (Finset.univ.filter (fun j : Fin k → Fin n => P j ≠ 0)).card ≤ n * k - k + 1",
+  "solution": {
+    "problem_id": "arxiv-2006.08012",
+    "handle": "LeoLevenius",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165503",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-04T21:49:52.83144+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:38Z"
+}

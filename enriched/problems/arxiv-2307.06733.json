@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2307.06733",
+  "title": "Linear programming sensitivity measured by the optimal value worst-case analysis",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2307.06733",
+  "module": "OMAStatements.S_arxiv_2307_06733",
+  "file": "statements/arxiv-2307.06733.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2307.06733.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It remains an open problem how to efficiently and rigorously handle degenerate problems.\n\nThis paper introduces a concept of a derivative of the optimal value function in linear programming (LP). Basically, it is the the worst case optimal value of an interval LP problem when the nominal data the data are inflated to intervals according to given perturbation patterns. By definition, the derivative expresses how the optimal value can worsen when the data are subject to variation. In addition, it also gives a certain sensitivity measure or condition number of an LP problem. If the LP problem is nondegenerate, the derivatives are easy to calculate from the computed primal and dual optimal solutions. For degenerate problems, the computation is more difficult. We propose an upper bound and some kind of characterization, but there are many open problems remaining. We carried out numerical experiments with specific LP problems and with real LP data from Netlib repository. They show that the derivatives give a suitable sensitivity measure of LP problems. It remains an open problem how to efficiently and rigorously handle degenerate problems.",
+  "lean": "theorem main : ∀ (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ)\n    (c x : Fin n → ℝ), (∀ i, 0 ≤ c i) → x ∈ feasible A b →\n    (∀ y ∈ feasible A b, dotProduct c x ≤ dotProduct c y) →\n    (∀ α ≥ 0, worstValue A b c α = optimalValue A b ((1 + α) • c) ∧\n      worstValue A b c α = (((1 + α) * dotProduct c x : ℝ) : EReal)) ∧\n    HasDerivWithinAt (fun α => (worstValue A b c α).toReal) (dotProduct c x)\n      (Set.Ici 0) 0",
+  "solution": {
+    "problem_id": "arxiv-2307.06733",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145194",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T21:49:52.982131+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:43Z"
+}

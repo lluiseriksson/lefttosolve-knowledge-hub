@@ -1,0 +1,37 @@
+{
+  "id": "mo-340069",
+  "title": "Mackey theory application - semidirect product abelian-by-finite",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/340069",
+  "module": "OMAStatements.S_mo_340069",
+  "file": "statements/mo-340069.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-340069.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In order to advance my research I'm supposed to understand this fact:\n\nLet $A$ be an abelian group and $S$ a finite group acting on $A$.\nThis defines the semi-direct product $A\\rtimes S$:\n\nLet $\\chi$ be a character of $A$.\nDefine $S_\\chi = \\{s\\in S \\mid s\\chi = \\chi\\}$\n(Recall: $s\\chi = \\chi \\iff \\forall a\\in A, \\chi(sas^{-1}) = \\chi(a)$ ).\n\nNote this defines a subgroup of $A \\rtimes S> A \\rtimes S_\\chi$\n\nWe can extend each representation of $A$ to a representation of $A \\rtimes S_\\chi$ by:\n $\\chi: A \\rightarrow \\mathbb{C}, \\chi(as) := \\chi(a)$.\n\nLet $(\\sigma,V) \\in Irr (S_\\chi)$.\n Note $\\chi \\otimes \\sigma $ is a representation of $A \\rtimes S_\\chi$.\n Then:\n\n• $Ind_{A \\rtimes S_\\chi}^{A \\rtimes S} \\chi \\otimes \\sigma$ is irreducible\n\n• For any irreducible representation of $A \\rtimes S$, there are $\\chi \\in Irr(A)$ and $\\sigma \\in Irr(S_{\\chi})$ s.t. the representation is:\n $Ind_{A \\rtimes S_\\chi}^{A \\rtimes S} \\chi \\otimes \\sigma$\n\nIf I understand correctly the proof of this statement should be straight forward from Mackey theory, but I can't see the picture.\nMy instructor calls this statement Mackey theory - which is different from the statement I see in other textbooks (seems …",
+  "lean": "theorem main :\n    ∀ (A : Type u) (S : Type v) [CommGroup A] [Group S] [Finite S] (φ : S →* MulAut A),\n      (∀ (χ : A →* ℂ) (V : Type w) [AddCommGroup V] [Module ℂ V]\n          (σ : Representation ℂ (stab φ χ) V), σ.IsIrreducible →\n          (Representation.ind (bigStab φ χ).subtype (chiTensor φ χ σ)).IsIrreducible) ∧\n      (∀ (W : Type w) [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]\n          (ρ : Representation ℂ (A ⋊[φ] S) W), ρ.IsIrreducible →\n          ∃ (χ : A →* ℂ) (V : Type w) (_ : AddCommGroup V) (_ : Module ℂ V)\n            (σ : Representation ℂ (stab φ χ) V), σ.IsIrreducible ∧\n            Nonempty (ρ.Equiv\n              (Representation.ind (bigStab φ χ).subtype (chiTensor φ χ σ))))",
+  "solution": {
+    "problem_id": "mo-340069",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165637",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T21:49:56.705787+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:03:49Z"
+}
