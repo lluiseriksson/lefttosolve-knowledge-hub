@@ -1,0 +1,36 @@
+{
+  "id": "mo-202966",
+  "title": "How to handle a polynomial whose roots exhibit obvious symmetry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/202966",
+  "module": "OMAStatements.S_mo_202966",
+  "file": "statements/mo-202966.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-202966.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've got a sequence of polynomials, and for each of them the roots obviously follow a definite pattern. Here are the roots of the 34th one\n\nAll others have their roots arranged in a similar trident-like shape.\n\nThe Magma calculator says that for all of them the Galois group is the full symmetric group (well, I've checked some at random, including this one).\n\nAre there any general methods to deal with such cases? From the picture I would guess that there is (at least) some cyclic group of order 3 involved somehow, so I should be able to reduce the polynomial to some simpler pieces.\n\nIn case anybody needs it, here is the 34th polynomial itself:\n\n [code] \n\n$$\n8589934592 x^{34}+150323855360 x^{33}+1508607262720 x^{32}+11025181048833 x^{31}+64474270662688 x^{30}+316733973856726 x^{29}+1345771479765129 x^{28}+5039986223113741 x^{27}+16852561930994233 x^{26}+50768083784135219 x^{25}+138658742267629274 x^{24}+344842286920653399 x^{23}+783117607008746782 x^{22}+1626416851942385301 x^{21}+3090436418891829689 x^{20}+5369486377372114741 x^{19}+8516914887762136145 x^{18}+12301011609949474371 x^{17}+16118028554700214562 x^{16}+19066890500802679414 x^{15}+20236485734134957625 …",
+  "lean": "theorem main :\n    (∀ (p : ℂ[X]), 0 < p.natDegree → ∀ c u : ℂ, u ≠ 0 →\n      (p.roots.map (rotate c u) = p.roots ↔\n        u = 1 ∨ c = centroid p ∧ (∀ j : ℕ,\n          (p.comp (X + C c)).coeff j ≠ 0 → u ^ j = u ^ p.natDegree))) ∧\n    Irreducible (fromCoeffs ℚ coefficients) ∧\n    (∀ c u : ℂ, u ≠ 0 →\n      Set.MapsTo (rotate c u) {z | (fromCoeffs ℂ coefficients).IsRoot z}\n        {z | (fromCoeffs ℂ coefficients).IsRoot z} → u = 1)",
+  "solution": {
+    "problem_id": "mo-202966",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-202966.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:52:38.495883+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:06:57Z"
+}

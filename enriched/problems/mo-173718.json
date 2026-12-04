@@ -1,0 +1,36 @@
+{
+  "id": "mo-173718",
+  "title": "Symmetric function of residues",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/173718",
+  "module": "OMAStatements.S_mo_173718",
+  "file": "statements/mo-173718.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-173718.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth projective irreducible curve over an algebraically closed field $k$, and let $\\omega$ be a rational 1-form on $X$, so $\\sum_x {\\rm{res}}_x(\\omega) = 0$ (sum over $x \\in X(k)$). For the collection of residues ${\\rm{res}}_x(\\omega)$ indexed by the finite set of poles of $\\omega$, we can form the \"second symmetric function\" $$s_2(\\omega) = \\sum_{x,x'} {\\rm{res}}_x(\\omega){\\rm{res}}_{x'}(\\omega)$$\nof these residues, where the sum is indexed by unordered pairs of poles. Note that in characteristic 2 the contribution from the terms $x'=x$ is $\\sum {\\rm{res}}_x(\\omega)^2 = (\\sum {\\rm{res}}_x(\\omega))^2 = 0$, so if you prefer to omit the \"diagonal\" contribution then that's fine (as the motivating situation is in characteristic 2). One can just as well consider higher symmetric functions in the residues.\n\nThe question is: has such a construction been studied somewhere in the literature, or more specifically does $s_2(\\omega)$ have any interesting properties? The motivating case of interest is when ${\\rm{char}}(k)=2$ (in which case $p_1^{\\ast}(\\omega) \\wedge p_2^{\\ast}(\\omega)$ on $X \\times X$ descends to the 2nd symmetric power $X^{[2]}$of $X$, so perhaps in such cases …",
+  "lean": "theorem main : ∀ (K : Type*) [Field K] [CharP K 2] [IsAlgClosed K],\n    (∀ (m : ℕ) (a b : Fin m → K), (∑ i, a i) = 0 → (∑ i, b i) = 0 →\n      second (a+b) - second a - second b = dot a b) ∧\n    (∀ (m : ℕ) (a : Fin m → K) (t : K), second (t • a) = t^2 * second a) ∧\n    (∀ (m : ℕ) (a : Fin (m+1) → K), (∑ i, a i) = 0 →\n      ((∀ b : Fin (m+1) → K, (∑ i, b i) = 0 → dot a b = 0) ↔\n        ∃ c : K, ∀ i, a i = c)) ∧\n    (∀ (m : ℕ) (p a : Fin (m+1) → K), Function.Injective p →\n      (∀ i, simpleResidue p a i = a i) ∧\n      ((numerator p a).degree < (m : WithBot ℕ) ↔ (∑ i, a i) = 0)) ∧\n    (∀ P : K[X], P.Monic → P.nextCoeff = 0 →\n      ∃ a : Multiset K, a.card = P.natDegree ∧ a.sum = 0 ∧\n        P = (a.map (fun x => X - C x)).prod)",
+  "solution": {
+    "problem_id": "mo-173718",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-173718.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T02:50:59.722104+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:07:23Z"
+}

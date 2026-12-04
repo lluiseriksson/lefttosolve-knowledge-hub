@@ -1,0 +1,36 @@
+{
+  "id": "mo-235797",
+  "title": "Number of rooted spanning forests",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/235797",
+  "module": "OMAStatements.S_mo_235797",
+  "file": "statements/mo-235797.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235797.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a connected simple graph, and identify two vertices $s$ and $t$. Let $\\tau(G)$ be the number of spanning trees of $G$, and let $f(G)$ be the number of spanning forests of $G$ with $2$ components such that $s$ and $t$ are in different components.\n\nStarting from a spanning tree of $G$, one can delete any of its $n-1$ edges to form a spanning forest with $2$ components. This gives the upper bound $f(G) \\leq (n-1)\\, \\tau(G)$, which holds with equality if $G$ is simply an $st$-path.\n\nAre any other upper bounds known for $f(G)$ in terms of $\\tau(G)$ and other graph parameters?\n\nI suspect another bound can be derived from the answers about effective resistance here, but I'm having trouble working one out.",
+  "lean": "theorem main : ∀ (V : Type) [Finite V] (G : SimpleGraph V) (s t : V),\n    G.Connected → s ≠ t →\n    Nat.card (separatingForests G s t) ≤ G.dist s t * Nat.card (spanningTrees G)",
+  "solution": {
+    "problem_id": "mo-235797",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-235797.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:58:21.248108+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:07:03Z"
+}

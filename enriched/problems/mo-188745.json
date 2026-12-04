@@ -1,0 +1,36 @@
+{
+  "id": "mo-188745",
+  "title": "A monoid-structure on pairs of interlacing polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/188745",
+  "module": "OMAStatements.S_mo_188745",
+  "file": "statements/mo-188745.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-188745.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us call a pair of two real polynomials $(P,Q)$ interlacing if $\\deg(P)=\\deg(Q)+1$, both polynomials have strictly positive leading coefficients and $P,Q$ have only real roots which interlace weakly, ie.\n$$\\rho_1\\leq \\rho'_1\\leq \\rho_2\\leq \\dots\\leq \\rho'_{n-1}\\leq \\rho_n$$ where $\\rho_1,\\dots,\\rho_n$ are all roots (including multiple roots which are repeated)\nof $P$ and $\\rho'_1,\\dots,\\rho'_{n-1}$ are all roots of $Q$. We admit the pair\n$(\\lambda,0)$ as interlacing for $\\lambda>0$.\n\nIt is easy to show (use for example the fact that $(P,Q)$ is interlacing if and only if $Q/P$ has $n$ real poles and is decreasing on intervals without poles) that the set of all interlacing polynomials is a monoid\nfor the product given by \n$$(P_1,Q_1)\\cdot (P_2,Q_2)=(P_1P_2,P_1Q_2+P_2Q_1)\\ .$$\nThe identity is of course the degenerate pair $(1,0)$.\n\nI could find no mention of this structure in the literature on interlacing polynomials. Did it appear somewhere?\n\nRemarks: The usual definition of interlacing pairs is slightly different:\npositivity of leading coefficients is not required but roots have to \ninterlace strictly. The above definition is of course taylored for the monoid structure (which …",
+  "lean": "theorem main :\n    (∀ a b : ℝ, ∀ m n : Multiset ℝ, ∀ w v : ℝ → ℝ,\n      supported m w → supported n v →\n      combine (encode a m w) (encode b n v) = encode (a*b) (m+n) (w+v)) ∧\n    (∀ m n : Multiset ℝ, ∀ w v : ℝ → ℝ,\n      residueData m w → residueData n v → residueData (m+n) (w+v)) ∧\n    (∀ a b : ℝ, a ≠ 0 → b ≠ 0 → ∀ m n : Multiset ℝ, ∀ w v : ℝ → ℝ,\n      supported m w → supported n v → encode a m w = encode b n v →\n        a = b ∧ m = n ∧ w = v) ∧\n    (∀ (s : Finset ℝ) (p : ℝ[X]), p.degree < (s.card : WithBot ℕ) →\n      p = numerator s.val (fun t => p.eval t / (rootProduct (s.val.erase t)).eval t)) ∧\n    (∀ (s : Finset ℝ) (w : ℝ → ℝ), (∀ t ∈ s, 0 < w t) →\n      ∀ a ∈ s, ∀ b ∈ s, a < b → (∀ t ∈ s, t ≤ a ∨ b ≤ t) →\n      ∃! c : ℝ, c ∈ Ioo a b ∧ (numerator s.val w).eval c = 0)",
+  "solution": {
+    "problem_id": "mo-188745",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-188745.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T02:51:05.685888+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:07:00Z"
+}

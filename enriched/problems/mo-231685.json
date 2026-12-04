@@ -1,0 +1,37 @@
+{
+  "id": "mo-231685",
+  "title": "Calculating a Combinatorial Generalization of Planar Convex Hulls",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/231685",
+  "module": "OMAStatements.S_mo_231685",
+  "file": "statements/mo-231685.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231685.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this question I have suggested a generalization of the notion of a set of points in the Euclidean plane being in convex configuration to the set of vertices of symmetric weighted graphs via $k$-optimal tours.\n\nA natural follow-up question is how to generalize planar convex hulls accordingly.\n\nFrom the observation that the relative order of the points of the convex hull within the sequence of an arbitrary tour without crossing edges through the entire set of points is always the same (when w.l.o.g. traversed in positive orientation) and from the fact that simple polygons represent a set of tours that fulfill a certain optimality criterion comes the idea for the following generalization of planar convex hulls to the vertices of weighted symmetric graphs:\n\nThe k-hull of the vertices of a weighted symmetric graph is their maximal subset that is encountered in the same relative order on all k-optimal tours in the graph; the edges of the k-hull are those that remain, when shortcutting non-hull vertices on an arbitrary $k$-optimal tour.\n\nQuestion:\n\nhow can the $k$-hulls (as defined above) be calculated, i.e. can it be avoided to enumerate and \"intersect\" all $k$-optimal tours through …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (ok : Tour n → Prop),\n      (∀ s, compatible ok s ↔ independent (forbiddenQuartets ok) s) ∧\n      (∀ s, maximalCompatible ok s ↔ independent (forbiddenQuartets ok) s ∧\n        ∀ t, s ⊆ t → independent (forbiddenQuartets ok) t → t = s)) ∧\n    (∀ (k : ℕ) (s : Finset (Fin 4)),\n      maximalCompatible (kOptimal (fun _ _ => (0 : ℝ)) k) s ↔ s.card = 3)",
+  "solution": {
+    "problem_id": "mo-231685",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-231685.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:57:33.790699+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:07:03Z"
+}

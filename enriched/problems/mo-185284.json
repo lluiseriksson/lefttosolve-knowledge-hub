@@ -1,0 +1,36 @@
+{
+  "id": "mo-185284",
+  "title": "Polynomial (non-)embedding of a simplex in euclidean space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/185284",
+  "module": "OMAStatements.S_mo_185284",
+  "file": "statements/mo-185284.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-185284.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Delta$ be a standard $k$-simplex, and let $f:\\Delta\\to\\mathbb R^N$ be a polynomial map with known numerical coefficients. What sort of practical computational algorithms can be used to investigate whether $f$ has self-intersections, or, the limiting case of self-intersection, points $x\\in\\Delta$ where the derivative $f'(x):\\mathbb R^k\\to\\mathbb R^n$ has rank less than $k$? I'm not interested in the location of the points, and my wish is for a Yes/No answer.\n\nHowever, one can't hope for a Yes/No answer. For example, if one is looking at real curves in $\\mathbb R^3$, then changing one of the coefficients slightly will convert a near miss into an intersection, and floating point error will raise its ugly head. But one could hope for Yes/No/Near. It seems that one could do a brute force search, but this might take a long time. Can one do better than using one of the optimizing procedures for more general functions? I know little about this, but these general methods can miss the points one is looking for. Is there a method that takes advantage of the polynomial nature of $f$ to work faster and/or give better information? It seems fairly obvious that a brute force method could …",
+  "lean": "theorem main : ∀ (k n : ℕ) (p : Fin n → MvPolynomial (Fin k) ℝ),\n    Continuous (secant p) ∧\n    (∀ x v : Domain k, ∀ h : ℝ,\n      polyMap p (x + h • v) - polyMap p x = h • secant p (x,v,h)) ∧\n    (∀ (x v : Domain k) (i : Fin n),\n      HasDerivAt (fun h : ℝ => polyMap p (x + h • v) i) (secant p (x,v,0) i) 0) ∧\n    (∀ (x v : Domain k) (L : Domain k →L[ℝ] Values n),\n      HasFDerivAt (polyMap p) L x → secant p (x,v,0) = L v) ∧\n    (∀ (S : Set (Domain k)) (D : ℝ) (v₀ : Domain k),\n      IsCompact S → S.Nonempty → 0 ≤ D → ‖v₀‖ = 1 →\n      (∀ x ∈ S, ∀ y ∈ S, ‖y - x‖ ≤ D) →\n      ∃ δ : ℝ, 0 ≤ δ ∧\n        (∃ z ∈ secantDomain S D, δ = ‖secant p z‖) ∧\n        (∀ x ∈ S, ∀ y ∈ S, δ * ‖y - x‖ ≤ ‖polyMap p y - polyMap p x‖) ∧\n        (δ = 0 ↔\n          (∃ x ∈ S, ∃ y ∈ S, x ≠ y ∧ polyMap p x = polyMap p y) ∨\n          ∃ x ∈ S, ∃ v : Domain k, ‖v‖ = 1 ∧ secant p (x,v,0) = 0))",
+  "solution": {
+    "problem_id": "mo-185284",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-185284.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T02:51:02.182103+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:07:02Z"
+}

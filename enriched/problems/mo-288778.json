@@ -1,0 +1,37 @@
+{
+  "id": "mo-288778",
+  "title": "Can the 2-complex associated to a finitely presented group be triangulated?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/288778",
+  "module": "OMAStatements.S_mo_288778",
+  "file": "statements/mo-288778.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288778.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let G be a finitely presented group. K is the 2-complex associated to G which is constructed as taught in Algebraic Topology. That is , 1-cells corresponding to generators and 2-cells corresponding to relators. \n\nNow, My goal is to embed K in,to $R^5$. If K is triangulated, then K is 2-simplicial complex, thus, by [1], it can be embedded into $R^5$. However, not every 2-CW complex can be triangulated, as pointed in [2].\n\nSo, my question is, for the case of finitely presented group, Can I embed K to $R^5$?\n\n[1]explicitly embedding a simplicial $d$-complex into $\\mathbb{R}^{2d+1}$, or algorithms for doing so\n[2]https://link.springer.com/content/pdf/10.1007%2FBF01896472.pdf",
+  "lean": "theorem main : ∀ (n m : ℕ) (a : Fin m → C(Circle, Bouquet n)),\n    ∃ f : PresentationComplex a → (Fin 5 → ℝ), Topology.IsEmbedding f",
+  "solution": {
+    "problem_id": "mo-288778",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-288778.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:12:17.101348+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:07:13Z"
+}

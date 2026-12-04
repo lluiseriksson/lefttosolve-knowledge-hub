@@ -1,0 +1,37 @@
+{
+  "id": "mo-167926",
+  "title": "(When) is isomorphism on differentials enough to guarantee that a map is étale?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/167926",
+  "module": "OMAStatements.S_mo_167926",
+  "file": "statements/mo-167926.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-167926.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm sorry if this is too easy for MO.\n\nLet $S$ be a locally noetherian scheme, flat over $\\mathrm{Spec}\\,\\mathbb{Z}$, $X$ and $Y$ be flat $S$-schemes locally of finite presentation, and let $f:X\\to Y$ be a map over $S$. Suppose that the differential $df: f^* \\Omega^1_{Y/S}\\to \\Omega^1_{X/S}$ is an isomorphism. \n\n Can we conclude that $f$ is étale? \n\nThe answer is yes if $X$ is smooth over $S$ (because then $H_1(\\mathbb{L}_{X/S})=0$, hence the kernel of $df$ equals $H_1(\\mathbb{L}_{X/Y})$), or if $f$ is flat (because $df$ surjective means $f$ unramified, and étale means flat and unramified). \n\nThe assumption that $X$ and $Y$ are flat over $S$ are necessary, otherwise we can take $Y=S$, $f:X\\to Y$ a closed immersion, in which case $\\Omega^1_{Y/S} = 0$ and $\\Omega^1_{X/S} = 0$ (the original version of the question missed this point).\n\nThe assumption that the $S$ is flat over $Spec(\\mathbb{Z})$ is necessary: take $S=\\mathrm{Spec}\\,k$ with $k$ of characteristic $p>0$, $Y = \\mathrm{Spec}\\,k[x]$, $X = \\mathrm{Spec}\\,k[x]/(x^p)$. \n\nAlternatively, we might ask the same question without the flatness over $\\mathrm{Spec}\\,\\mathbb{Z}$ assumption, but assuming $X$ reduced. \n\nEDIT. Here is an …",
+  "lean": "theorem main : Algebra.FinitePresentation ℚ A₀ ∧ Algebra.FinitePresentation ℚ B₀ ∧\n    Module.Flat ℤ ℚ ∧ Module.Flat ℚ A₀ ∧ Module.Flat ℚ B₀ ∧\n    Function.Bijective (mapBaseChange ℚ A₀ B₀) ∧ ¬ Algebra.Etale A₀ B₀ ∧\n    Algebra.FinitePresentation K₂ A₂ ∧ Algebra.FinitePresentation K₂ B₂ ∧\n    Module.Flat K₂ A₂ ∧ Module.Flat K₂ B₂ ∧ IsReduced B₂ ∧\n    Function.Bijective (mapBaseChange K₂ A₂ B₂) ∧ ¬ Algebra.Etale A₂ B₂",
+  "solution": {
+    "problem_id": "mo-167926",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-167926.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-04T02:50:58.567822+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:07:24Z"
+}

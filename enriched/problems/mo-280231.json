@@ -1,0 +1,36 @@
+{
+  "id": "mo-280231",
+  "title": "For a mixed hodge structure, what is the exact condition on the graded pieces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/280231",
+  "module": "OMAStatements.S_mo_280231",
+  "file": "statements/mo-280231.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-280231.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A mixed ($\\mathbb{Q}$)-hodge structure is defined to be a vector space $V/\\mathbb{Q}$ with an increasing \"weight\" filtration of $\\mathbb{Q}$- vector spaces $0\\subset W_0\\subset \\dots$ and a decreasing \"Hodge\" Filtration of complex vector spaces $V=F^0\\supset F^1\\dots$ such that the following holds:\n\nOn the quotient pieces $W_{i+1}/W_i$ on gets an induced filtration \n$$F^p(W_{i}/W_{i-1}):=(W_{i}\\cap F^p + W_{i-1}\\otimes\\mathbb{C})/(W_{i-1}\\otimes\\mathbb{C})$$\nand everyone writes that this induced filtration is \"pure of weight $i$\".\n\nMy question is what precisely does this mean? Initially I thought it meant that (for the piece $W_{i}/W_{i-1}$ the relation $F^j\\oplus\\overline{F^{i+1-j}}=W_{i}/W_{i-1}$ holds, but this seems to be false for basic cases such as the limit mixed hodge structure on the nearby cycles of a family of elliptic curves degenerating to a nodal cubic.\n\nAny references to thorough and clear definitions would also be greatly appreciated!",
+  "lean": "theorem main : ∀ {V : Type*} [AddCommGroup V] [Module ℂ V] (n : ℤ)\n    (c : V ≃ₛₗ[starRingEnd ℂ] V), Function.Involutive c →\n    ∀ F : ℤ → Submodule ℂ V, Antitone F → (∃ a, F a = ⊤) → (∃ b, F b = ⊥) →\n    ((∀ p, IsCompl (F p) ((F (n-p+1)).comap c.toLinearMap)) ↔\n    ∃ H : ℤ → Submodule ℂ V, iSupIndep H ∧ (⨆ p, H p) = ⊤ ∧\n      (∀ p, (H p).comap c.toLinearMap = H (n-p)) ∧\n      ∀ p, F p = ⨆ i ≥ p, H i)",
+  "solution": {
+    "problem_id": "mo-280231",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-280231.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:12:08.101015+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:07:15Z"
+}

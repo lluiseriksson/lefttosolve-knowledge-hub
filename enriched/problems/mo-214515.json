@@ -1,0 +1,36 @@
+{
+  "id": "mo-214515",
+  "title": "Quasigroups extracted from the rational numbers and division",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/214515",
+  "module": "OMAStatements.S_mo_214515",
+  "file": "statements/mo-214515.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-214515.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a quasigroup $(Q,/)$, that is, Q is a set and for $\\forall a,b\\in Q$ there are unique solutions to the equations $x/a=b$ and $a/y=b$. How to find a maximal set of independent representants of identities of expressions formed by matching brackets, the sign / and variables, like\n\n• a/(b/c)=c/(b/a)\n\n• (a/b)/c=(c/b)/a\n\n• a/a=b/b\n\n• a/(b/b)=a\n\nfor all variables $a,b,c,\\dots \\in Q$ such that the identities are valid in the quasigroup $(Q_+,/)$ of positive rational numbers? Or more general, so that the identities are valid in the quasigroup associated with a certain group?\n\nA representant of an identity is a string of signs with matching brackets, and a single '=' placed in the string so that the expressions on the right and on the left of '=' represent elements in the quasigroup.\n\nA set of representants of identities is independent if it isn't possible to derive one of the identities from the other by modus ponens or substitution:\n\n ”The class of provable formulas is defined to be the smallest class of\n formulas that contains the axioms and is closed under the relation\n ’immediate consequence’, i.e. formula c of a and b is defined as an\n immediate consequence in terms of modus …",
+  "lean": "theorem main :\n    (diag positiveDiv ∧ unit positiveDiv ∧ medial positiveDiv) ∧\n    (∀ (n : ℕ) (s t : Expr n),\n      (∀ v : Fin n → PositiveRat, s.eval positiveDiv v = t.eval positiveDiv v) ↔\n      ∀ (D : Type) (d : D → D → D), diag d → unit d → medial d →\n        ∀ v : Fin n → D, s.eval d v = t.eval d v) ∧\n    (∃ (D : Type) (d : D → D → D), ¬ diag d ∧ unit d ∧ medial d) ∧\n    (∃ (D : Type) (d : D → D → D), diag d ∧ ¬ unit d ∧ medial d) ∧\n    (∃ (D : Type) (d : D → D → D), diag d ∧ unit d ∧ ¬ medial d)",
+  "solution": {
+    "problem_id": "mo-214515",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-214515.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:54:57.405208+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:07:06Z"
+}

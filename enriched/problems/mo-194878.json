@@ -1,0 +1,36 @@
+{
+  "id": "mo-194878",
+  "title": "Convergence in distribution of stochastic equation solutions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/194878",
+  "module": "OMAStatements.S_mo_194878",
+  "file": "statements/mo-194878.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194878.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I post this post en MSE (link) but I think that is more suitable for this site. \n\nI'm studying from Kurtz's book \"Markov Processes Characterization and convergence\" and I have a question about the convergence of processes in $\\mathbb{Z}^d$ that are solution of some equation. (see chapter 6 section 4).\n\nLet $X^n$ be the solution of the equation \n\n$$X^n(t) = X(0) + \\sum_{l\\in \\mathbb{Z}^d}l\\cdot N_l\\left(\\int_0^t \\beta^n_l(X^n(s))ds \\right)$$\nwhere $\\beta^n_l \\colon \\mathbb{Z}^d \\to [0,\\infty)$, $N_l$ are independent real valued poisson processes with rate parameter $1$ and $X(0)$ is a random variable independent from $(N_l)$.\n\nSuppose that $\\beta^n_l \\stackrel{n\\to \\infty}{\\longrightarrow} \\beta_l$ pointwise and that $(\\beta^n_l)_n$ is uniformly bounded. \n\nI want to prove that $$X^n \\Rightarrow X \\quad \\text{ in}\\quad D_{\\mathbb{Z}^d}[0,\\infty)$$\nwhere $X$ is the solution of \n$$X(t) = X(0) + \\sum_{l\\in \\mathbb{Z}^d}l\\cdot N_l\\left(\\int_0^t \\beta_l(X(s))ds \\right)$$\n\nThe most common approach to do this is to prove tightness of the family $X^n$ and then prove that every limit point is $X$.\n\nFor the tightness part the only thing that I could manage to do is to prove tightness of every …",
+  "lean": "theorem main :\n    ∀ (β : ℕ → ℤ → ℤ → ℝ≥0) (j : ℕ → ℤ),\n      (∀ n, j n ≠ 0) →\n      (∀ n l x, β n l x = if l = j n then 1 else 0) →\n      (∀ n l x, β n l x ≤ 1) →\n      (∀ l x, Tendsto (fun n => β n l x) atTop (𝓝 0)) →\n      ∀ f : BoundedContinuousFunction ℤ ℝ,\n        Tendsto (fun n => ∫ y, f y ∂((poissonMeasure 1).map\n          (fun k : ℕ => j n * (k : ℤ)))) atTop (𝓝 (f 0))",
+  "solution": {
+    "problem_id": "mo-194878",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-194878.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:14:11.349978+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:07:07Z"
+}

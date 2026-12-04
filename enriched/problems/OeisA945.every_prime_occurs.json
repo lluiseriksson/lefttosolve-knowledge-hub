@@ -1,0 +1,59 @@
+{
+  "id": "OeisA945.every_prime_occurs",
+  "title": "Euclid-Mullin sequence",
+  "source": "OEIS",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 52,
+  "fame": 42,
+  "points": 60,
+  "ref": "https://oeis.org/A000945",
+  "module": "FormalConjectures.OEIS.«945»",
+  "file": "FormalConjectures/OEIS/945.lean",
+  "line": 91,
+  "proofFile": "proofs/OeisA945.every_prime_occurs.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "\"Does the sequence ... contain every prime? ... [It] was considered by Guy and Nowakowski\nand later by Shanks, [Wagstaff93] computed the sequence through the 43rd term. The\ncomputational problem inherent in continuing the sequence further is the enormous size of the\nnumbers that must be factored. Already the number $a(1) \\cdots a(43) + 1$ has 180 digits.\"\n- [CrandallPomerance01]\n\nSee also [Mullin63].",
+  "lean": "theorem every_prime_occurs :\n    ∀ p, p.Prime → ∃ n ≥ 1, a n = p",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "OeisA945.every_prime_occurs.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "(∀ p : ℕ, p.Prime → 11 ≤ p → (p % 6 = 1 ∨ p % 6 = 5) →\n    p ≠ 13 → p ≠ 43 → p ≠ 53 →\n    ∃ m : ℕ, 7 ≤ m ∧ Nat.minFac (OeisA945.b m + 1) = p) →\n  (∀ p : ℕ, p.Prime → 7 < p → ∃ n ≥ 1, OeisA945.a n = p)"
+    },
+    {
+      "id": "OeisA945.every_prime_occurs.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ p : ℕ, p.Prime → 11 ≤ p → (p % 6 = 1 ∨ p % 6 = 5) →\n    p ≠ 13 → p ≠ 43 → p ≠ 53 →\n    ∃ m : ℕ, 7 ≤ m ∧ Nat.minFac (OeisA945.b m + 1) = p"
+    },
+    {
+      "id": "OeisA945.every_prime_occurs.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ p : ℕ, p.Prime → p ≤ 7 → ∃ n ≥ 1, OeisA945.a n = p"
+    },
+    {
+      "id": "OeisA945.every_prime_occurs.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ p : ℕ, p.Prime → 7 < p → ∃ n ≥ 1, OeisA945.a n = p"
+    }
+  ],
+  "enriched_utc": "2026-12-04T03:07:27Z"
+}

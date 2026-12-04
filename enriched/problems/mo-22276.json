@@ -1,0 +1,37 @@
+{
+  "id": "mo-22276",
+  "title": "How to write down the determinant of a quasi-isomorphism?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/22276",
+  "module": "OMAStatements.S_mo_22276",
+  "file": "statements/mo-22276.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-22276.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question about the determinant of a perfect complex reminded me of an old question that I had.\n\nThe construction of the determinant (as in MR1914072 or MR0437541) is a difficult piece of mathematics. However, the definition of the determinant of a single complex is easy. Indeed, Jonathan Wise wrote down the definition in his (2-sentence) question. I have read that the difficult part of the construction lies in defining the determinant of a quasi-isomorphism in a functorial way. Reading the papers, the construction certainly looks difficult, but it would be nice to have a concrete example to convince skeptics. \n\nRecall how functoriality works. To every quasi-isomorphism $f \\colon E_\\bullet \\to F_\\bullet$, one wants to assign an isomorphism $\\operatorname{det}(f) \\colon \\operatorname{det}(E_\\bullet) \\to \\operatorname{det}(F_{\\bullet})$ in such a way that $\\operatorname{det}$ preserves composition. I would like a concrete computation of $\\operatorname{det}(f)$ for a non-trivial example.\n\nTo make life easy, let's just work with complexes of vector spaces over $\\mathbb{C}$.\n\nHere are cases that I can work out:\n\n1) Both $E_{\\bullet}$ and $F_{\\bullet}$ are both concentrated in a …",
+  "lean": "theorem main :\n    (∀ {r s a b:ℕ} (dE:Diff r a b) (dF:Diff s a b) (f₀:MapAt s r a) (f₁:MapAt s r b)\n      (E₀:BasisChange r a) (E₁:BasisChange r b) (F₀:BasisChange s a) (F₁:BasisChange s b),\n      let e:=change E₀ E₁ dE\n      let f:=change F₀ F₁ dF\n      let A:=onCoker f (change F₀ E₀ f₀)\n      let B:=onKer e (change F₁ E₁ f₁)\n      f₀*dE=dF*f₁ → pivot e → pivot f → A.det≠0 → B.det≠0 →\n      represents dE dF f₀ f₁\n        ((volumeRatio F₀ F₁/volumeRatio E₀ E₁)*(f.toBlocks₁₁.det/e.toBlocks₁₁.det)*(A.det/B.det))) ∧\n    (∀ {r s t a b:ℕ} (dE:Diff r a b) (dF:Diff s a b) (dG:Diff t a b)\n      (f₀:MapAt s r a) (f₁:MapAt s r b) (g₀:MapAt t s a) (g₁:MapAt t s b) (z w:ℂ),\n      f₀*dE=dF*f₁ → g₀*dF=dG*g₁ → represents dE dF f₀ f₁ z → represents dF dG g₀ g₁ w →\n      represents dE dG (g₀*f₀) (g₁*f₁) (w*z))",
+  "solution": {
+    "problem_id": "mo-22276",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-22276.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T02:57:27.406106+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:07:22Z"
+}

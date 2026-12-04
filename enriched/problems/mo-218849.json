@@ -1,0 +1,36 @@
+{
+  "id": "mo-218849",
+  "title": "Closed form for Gaussian-like integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/218849",
+  "module": "OMAStatements.S_mo_218849",
+  "file": "statements/mo-218849.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218849.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a tall $M\\times N$ matrix with complex elements, i.e. $M >> N$, and $h$ an $N\\times 1$ complex vector. Furthermore, $c$ is an $M\\times 1$ vector, $\\Sigma_h$ an $N\\times N$ diagonal matrix with positive elements, $C_X$ an $MN\\times MN$ positive semidefinite matrix and $vec(X)$ denotes the vectorization of $X$. I am wondering if there is any closed form expression for the following integral\n\n$$\\int_X \\int_{h \\in A_{\\epsilon}(\\tau)} e^{-(1/2)(c - Xh)^H (c-Xh) - (1/2)h^H\\Sigma_h h - (1/2) vec(X)^H C_Xvec(X)} dX dh, $$\nwhere $A_{\\epsilon}(\\tau) = \\{ h | \\sum_{j=\\tau}^N |h_j|^2 < \\epsilon\\}$.\n\nFor example, I manage to evaluate the integral across the matrix $X$, but the final integral across $h$ then seems intractable. On the other hand, if I start by evaluating across $h$ first, then it seems that that integral has no closed form solution. Even if it can be expressed by some complicated functions, the final integral across $X$ then seems intractable.\n\nAny comments or ideas are welcome.\n\nThanks!",
+  "lean": "theorem main : ∀ (m n : ℕ) (c : Fin m → ℂ) (σ : Fin (n + 1) → ℝ)\n    (C : Matrix (XIndex m n) (XIndex m n) ℂ) (ε : ℝ),\n    Monotone (cutoffValue c σ C ε) ∧\n    (∀ τ, cutoffValue c σ C ε τ ≤ cutoffValue c σ C ε (Fin.last n)) ∧\n    (∀ τ υ : Fin (n + 1), τ < υ → 0 < ε → cutoffValue c σ C ε τ ≠ ∞ →\n      cutoffValue c σ C ε τ < cutoffValue c σ C ε υ)",
+  "solution": {
+    "problem_id": "mo-218849",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-218849.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:55:25.396879+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:07:04Z"
+}

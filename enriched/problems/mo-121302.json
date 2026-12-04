@@ -1,0 +1,36 @@
+{
+  "id": "mo-121302",
+  "title": "Perturbation analysis for three term recurrences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/121302",
+  "module": "OMAStatements.S_mo_121302",
+  "file": "statements/mo-121302.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-121302.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Jacobi polynomials, denoted by $J^{(\\alpha,\\beta)}_n$, on $[-1,1]$ satisfy a three term recurrence\n\n$$ J_{n+1}^{(\\alpha,\\beta)}(x) = (A_n+B_nx)J^{(\\alpha,\\beta)}_n + C_nJ_{n-1}^{(\\alpha,\\beta)}(x), \\qquad J^{(\\alpha,\\beta)}_0 = \\gamma_0,\\quad J_1^{(\\alpha,\\beta)}(x) = \\gamma_1x+\\alpha_1.$$\n\nI'm interested in the stability of the three term recurrence under small perturbations of its coefficients. For instance, if $\\tilde{X}$ denotes the quantity $X$ perturbed by $\\epsilon|X|$ where $|\\epsilon|\\ll 1$, and $\\tilde{J}^{(\\alpha,\\beta)}_n$ satisfies \n\n$$ \\tilde{J}_{n+1}^{(\\alpha,\\beta)}(x) = (\\tilde{A}_n+\\tilde{B}_n x)\\tilde{J}^{(\\alpha,\\beta)}_n + \\tilde{C}_n\\tilde{J}^{(\\alpha,\\beta)}(x), \\qquad \\tilde{J}^{(\\alpha,\\beta)}_0 = \\tilde{\\gamma}_0,\\quad \\tilde{J}_1^{(\\alpha,\\beta)}(x) = \\tilde{\\gamma}_1x+\\tilde{\\alpha}_1,$$\n\nthen is anything known about the magnitude of\n\n$$ | J_{n}^{(\\alpha,\\beta)}(x) - \\tilde{J}_{n}^{(\\alpha,\\beta)}(x)|$$\n\nor \n\n$$ || J_{n}^{(\\alpha,\\beta)}(x) - \\tilde{J}_{n}^{(\\alpha,\\beta)}(x) ||_2?$$\n\nNumerical observations on the Chebyshev polynomial $T_k(x) = \\cos(k\\cos^{-1}(x))$, $x\\in[-1,1]$ suggests that \n\n$$||J_{n}^{(\\alpha,\\beta)}(x) - …",
+  "lean": "theorem main :\n    ∀ (A B C At Bt Ct : ℕ → ℝ) (g₀ g₁ a₁ gt₀ gt₁ at₁ ε : ℝ)\n      (J Jt : ℕ → ℝ → ℝ),\n    0 ≤ ε →\n    (∀ k, |At k - A k| ≤ ε * |A k| ∧ |Bt k - B k| ≤ ε * |B k| ∧\n      |Ct k - C k| ≤ ε * |C k|) →\n    |gt₀ - g₀| ≤ ε * |g₀| → |gt₁ - g₁| ≤ ε * |g₁| → |at₁ - a₁| ≤ ε * |a₁| →\n    (∀ x, J 0 x = g₀ ∧ J 1 x = g₁ * x + a₁ ∧\n      Jt 0 x = gt₀ ∧ Jt 1 x = gt₁ * x + at₁) →\n    (∀ k x, J (k + 2) x = (A k + B k * x) * J (k + 1) x + C k * J k x) →\n    (∀ k x, Jt (k + 2) x = (At k + Bt k * x) * Jt (k + 1) x + Ct k * Jt k x) →\n    ∀ n, let E := ((1 + ε) ^ (n + 1) - 1) *\n      (max |g₀| (|g₁| + |a₁|) * gain A B C n)\n    (∀ x, x ∈ Set.Icc (-1 : ℝ) 1 → max |J n x - Jt n x| |J (n + 1) x - Jt (n + 1) x| ≤ E) ∧\n      (∀ m : ℕ, (m = n ∨ m = n + 1) →\n        (∫ x in (-1 : ℝ)..1, (J m x - Jt m x)^2) ≤ 2 * E^2)",
+  "solution": {
+    "problem_id": "mo-121302",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-121302.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:14:01.784362+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:07:09Z"
+}

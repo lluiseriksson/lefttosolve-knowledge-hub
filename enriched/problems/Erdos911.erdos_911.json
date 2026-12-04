@@ -1,0 +1,43 @@
+{
+  "id": "Erdos911.erdos_911",
+  "title": "Erdős Problem 911",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 63,
+  "points": 59,
+  "ref": "https://www.erdosproblems.com/911",
+  "module": "FormalConjectures.ErdosProblems.«911»",
+  "file": "FormalConjectures/ErdosProblems/911.lean",
+  "line": 47,
+  "proofFile": "proofs/Erdos911.erdos_911.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\hat{R}(G)$ denote the size Ramsey number, the minimal number of edges $m$ such that there is\na graph $H$ with $m$ edges that is Ramsey for $G$.\n\nIs there a function $f$ such that $f(x)/x\\to \\infty$ as $x\\to \\infty$ such that, for all large $C$,\nif $G$ is a graph with $n$ vertices and $e\\geq Cn$ edges then\n$$\\hat{R}(G) > f(C) e?$$\n\nHere $\\hat{R}(G)$ is `sizeRamsey G G`, and $G$ has at least one vertex (for $n = 0$ the\ninequality fails trivially).",
+  "lean": "theorem erdos_911 :\n    ∃ f : ℝ → ℝ, Tendsto (fun x ↦ f x / x) atTop atTop ∧\n      ∃ C₀ : ℝ, ∀ C ≥ C₀, ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 0 < n →\n        C * n ≤ (G.edgeSet.ncard : ℝ) →\n          f C * G.edgeSet.ncard < (sizeRamsey G G : ℝ)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos911.erdos_911.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 34,
+      "statement_preview": "(∀ M : ℕ, ∃ C₀ : ℕ, ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 0 < n →\n    C₀ * n ≤ G.edgeSet.ncard →\n    M * (G.edgeSet.ncard) ^ 2 < n * SimpleGraph.sizeRamsey G G) →\n  ∃ f : ℝ → ℝ, Tendsto (fun x => f x / x) atTop atTop ∧\n    ∃ C₀ : ℝ, ∀ C ≥ C₀"
+    },
+    {
+      "id": "Erdos911.erdos_911.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 34,
+      "statement_preview": "∀ M : ℕ, ∃ C₀ : ℕ, ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 0 < n →\n    C₀ * n ≤ G.edgeSet.ncard →\n    M * (G.edgeSet.ncard) ^ 2 < n * SimpleGraph.sizeRamsey G G"
+    }
+  ],
+  "enriched_utc": "2026-12-04T03:07:26Z"
+}

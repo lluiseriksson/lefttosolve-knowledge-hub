@@ -1,0 +1,37 @@
+{
+  "id": "mo-229725",
+  "title": "A Gaussian integral over complex variables by a defined Green's function for a Gaussian ensemble of random matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/229725",
+  "module": "OMAStatements.S_mo_229725",
+  "file": "statements/mo-229725.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-229725.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We construct an $N\\times N$ matrix $J$ whose elements are drawn from Gaussian distribution with zero mean and variance $\\frac{1}{N}$. Since we want to have different variances for different columns, so that we express the elements as $J_{ij}\\sigma_j$ such that the matrix satisfies $\\mathbb{Var}[J_{ij}\\sigma_j] = \\frac{\\sigma_j^2}{N}$. \n\nGiven a Green function (analogous electrostatic potential) $$\\Phi(\\omega) = -\\frac{1}{N}\\mathbb{E}_J\\big[ \\ln\\det((I\\omega^* - J^T)(I\\omega - J)) \\big]$$, where $\\omega\\in \\mathbb{C}$ and $J$ is an $N\\times N$ random matrix. Since $J$ is positive semi-definite, by adding diagonal matrix $\\epsilon\\delta_{ij}$, determinant can be represented by a Gaussian integral over complex variables, we have\n$$ \\Phi(\\omega) = \\frac{1}{N}\\ln\\mathbb{E}_J\\big[ \\int\\big( \\prod_i\\frac{d^2 z_i}{\\pi}\\big)\\exp\\big\\{ -\\epsilon\\sum_i|z_i|^2 - \\sum_{i, j, k} z_i^*(\\omega^*\\delta_{ik}-J_{ik}^T)(\\omega\\delta_{kj}-J_{kj})z_j \\big\\} \\big] $$\n\nThen the potential $\\phi$ is determined by\n\n$$ \\exp(-N\\Phi) = \\int\\prod_{i = 1}^N \\frac{dz_i^* dz_i}{\\pi}\\exp(-N\\hat{Q}) $$\nwith the average over the distribution of $J$ values given by\n$$ \\exp(-N\\hat{Q}) = \\int\\prod_{i,j = 1}^N …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (ω : ℂ) (σ : Fin n → ℝ) (ε : ℝ) (J : Matrix (Fin n) (Fin n) ℝ),\n      0 < ε → (hessian ω σ ε J).PosDef) ∧\n    (∀ (n : ℕ) (K : Matrix (Fin n) (Fin n) ℂ),\n      K.PosDef → complexIntegral K = (K.det.re)⁻¹) ∧\n    (∀ (n : ℕ) (ω : ℂ) (σ : Fin n → ℝ) (ε : ℝ) (J : Matrix (Fin n) (Fin n) ℝ)\n      (z : Fin n → ℂ), n ≠ 0 → (∀ i, σ i ≠ 0) →\n      let y : Fin n → ℂ := fun i => (σ i : ℂ) * z i\n      (n : ℝ) * Q ω σ ε J y =\n        (star z ⬝ᵥ (hessian ω σ ε J *ᵥ z)).re + (n : ℝ) / 2 * ∑ i, ∑ j, (J i j) ^ 2) ∧\n    (∀ (n : ℕ) (σ : Fin n → ℝ) (f : EuclideanSpace ℂ (Fin n) → ℝ), (∀ i, σ i ≠ 0) →\n      AEStronglyMeasurable f volume →\n      (∫ z : EuclideanSpace ℂ (Fin n), f ((colScale σ).toEuclideanLin z)) =\n        (∏ i, (σ i ^ 2)⁻¹) * ∫ y : EuclideanSpace ℂ (Fin n), f y) ∧\n    (∀ (n : ℕ) (ω : ℂ) (σ : Fin n → ℝ) (ε : ℝ), n ≠ 0 → (∀ i, σ i ≠ 0) →\n      (∫⁻ J : Fin n → Fin n → ℝ, matrixWeight J *\n        ∫⁻ z : EuclideanSpace ℂ (Fin n), ENNReal.ofReal (Real.exp\n          (-(star (WithLp.ofLp z) ⬝ᵥ (hessian ω σ ε J *ᵥ WithLp.ofLp z)).re))) =\n        ENNReal.ofReal (∏ i, (σ i ^ 2)⁻¹) * ∫⁻ y, hatWeight ω σ ε y) ∧\n    (∀ (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (f : Ω → ℝ), (∀ᵐ x ∂μ, 0 < f x) → Integrable f μ →\n      Integrable (fun x => Real.log (f x)) μ →\n      (∫ x, Real.log (f x) ∂μ) ≤ Real.log (∫ x, f x ∂μ) ∧\n      ((∫ x, Real.log (f x) ∂μ) = Real.log (∫ x, f x ∂μ) ↔\n        f =ᵐ[μ] fun _ => ∫ x, f x ∂μ))",
+  "solution": {
+    "problem_id": "mo-229725",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-229725.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T02:57:30.714192+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:06:53Z"
+}

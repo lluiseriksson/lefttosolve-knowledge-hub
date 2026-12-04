@@ -1,0 +1,36 @@
+{
+  "id": "mo-266593",
+  "title": "Specialization Theorem for function fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/266593",
+  "module": "OMAStatements.S_mo_266593",
+  "file": "statements/mo-266593.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266593.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I just want to know that whether the specialization theorem holds for multi variable function fields or not? i mean when we specialize over one function field to the other , can be sure that Mordell-Weil group doesn't becomes smaller or not?\nCause i only know that the theorem holds for number fields",
+  "lean": "theorem main : ∃ (W : WeierstrassCurve.Affine R) (x y x' y' : R),\n    (W.map gen).Δ ≠ 0 ∧ (W.map sp).Δ ≠ 0 ∧\n    ∃ (h : (W.map gen).Nonsingular (gen x) (gen y))\n      (h' : (W.map gen).Nonsingular (gen x') (gen y'))\n      (k : (W.map sp).Nonsingular (sp x) (sp y))\n      (k' : (W.map sp).Nonsingular (sp x') (sp y')),\n      Affine.Point.some _ _ h ≠ Affine.Point.some _ _ h' ∧\n      Affine.Point.some _ _ k = Affine.Point.some _ _ k'",
+  "solution": {
+    "problem_id": "mo-266593",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-266593.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:10:48.329655+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:07:19Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-270758",
+  "title": "Concentration of Reduced words",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/270758",
+  "module": "OMAStatements.S_mo_270758",
+  "file": "statements/mo-270758.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-270758.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This might be a rather broad question, and I'll be satisfied with some intuition and pointers to relevant literature. However, I'll certainly fill in more context and details based on any feedback. \n\nSuppose we have a finite group $G$ of size $n$ and a symmetric generating set $S$ of size $d$, consider the reduced words formed using $S$ and their images in $G$. I'd like to find a small enough subset $B \\subset G$ (say $|B|=n/d$) such that \"many\" reduced words of length $k$ not only evaluate to an element of $B$ but stay within $B$ at each step on the way. That is, suppose $s_1 s_2 \\dots s_k$ is a reduced word. Then\n$$s_1s_2 \\dots s_j \\in B$$\nfor every $1 \\leq j \\leq k$. \n\nThis can also be visualized as a reduced walk on the corresponding Cayley graph staying within a subset $B$. In that interpretation, we would be interested in the quality of sampling vertices using a random (reduced) walk on the graph. This is closely related to graph expansion and the Ramanujan property. \n\nAnyway, so given a group $G$ and generating set $S$, I am interested in the choice of $B \\subset G$ of small size so that there are as many reduced words of length $k$ entirely within $B$ as possible. Two …",
+  "lean": "theorem main : ∀ (n : ℕ) (hn : 4 ≤ n),\n    letI : NeZero n := ⟨by omega⟩\n    let S : Finset (ZMod n) := {1, -1}\n    S.card = 2 ∧\n    (∀ s ∈ S, -s ∈ S) ∧\n    AddSubgroup.closure (S : Set (ZMod n)) = ⊤ ∧\n    ∀ B : Finset (ZMod n), B.card ≤ n / 2 →\n    ¬ ∃ w : ℕ → ZMod n,\n      (∀ i, i < n - 1 → w i ∈ S) ∧\n      (∀ i, i + 1 < n - 1 → w (i + 1) ≠ -w i) ∧\n      (∀ j, j < n - 1 → ∑ i ∈ Finset.range (j + 1), w i ∈ B)",
+  "solution": {
+    "problem_id": "mo-270758",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-270758.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:11:17.721598+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:07:18Z"
+}

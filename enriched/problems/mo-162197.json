@@ -1,0 +1,36 @@
+{
+  "id": "mo-162197",
+  "title": "Simplex in convex polytope, pulling triangulation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/162197",
+  "module": "OMAStatements.S_mo_162197",
+  "file": "statements/mo-162197.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-162197.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P$ be a convex $d$-dimensional polytope. \nI have two questions, related to triangulations of $P$.\n\nQuestion 1:\nLet $p$ be in the interior of $P$. Can I always find a triangulation of $P$,\nsuch that the (or some, if not unique) $d$-dim simplex $S$ that contains $p$,\nhas the property that $S$ intersects the boundary of $P$, such that the intersection has same dimension as the boundary of the simplex.\n\nThe triangulation should not add any additional vertices:\neach simplex in the triangulation must have vertices in $P$.\n\nI think this is the property of the triangulation I wish to prove:\nA triangulation of $P$ is nice if every $k$-dim simplex in the triangulation has a $k-1$-dimensional intersection with a $k$-dimensional face of $P$.\n\nQuestion 2: There is the notion of \"pulling triangulation\",\nused here by Stanley, which is a special type of triangulation.\nI suspect that this triangulation is nice, but I dont know how to prove this.\n\nI suspect this property of the triangulation is very natural, and has most likely been studied before, so I seek some reference for this.\n\nEDIT: For the first question, it is the same as follows:\n\nWe know that since $P$ is convex, every $p \\in P$ can …",
+  "lean": "theorem main :\n    (∀ (d : ℕ) (V : Finset (Point d)) (cells : Set (Finset (Point d))),\n      (∀ S ∈ cells, conedCell V S) →\n      (∀ p ∈ hull V, ∃ S ∈ cells, p ∈ hull S) →\n      ∀ p ∈ hull V, ∃ S ∈ cells, p ∈ hull S ∧ hasBoundaryBase V S) ∧\n    (∀ (d m : ℕ) (V : Finset (Point d)) (ℓ : Fin m → Point d →ₗ[ℝ] ℝ) (c : Fin m → ℝ),\n      1 < V.card → facetPresentation V ℓ c →\n      ∀ p ∈ hull V, ∃ S : Finset (Point d), p ∈ hull S ∧ hasBoundaryBase V S) ∧\n    ((∀ n : Fin 7, cubeVertex n.val ∈ prefixFace n.val ∧\n      ∀ x ∈ prefixFace n.val, ∀ i, cubeVertex n.val i ≤ x i) ∧\n    (∀ i : Fin 6, prefixFace i.succ.val = prefixFace i.val ∩ {x | x i = 1} ∧\n      cubeVertex i.val ∉ prefixFace i.succ.val) ∧\n    (∀ n : Fin 7, Module.finrank ℝ (affineSpan ℝ (prefixFace n.val)).direction = 6 - n.val) ∧\n    AffineIndependent ℝ (fun n : Fin 7 => cubeVertex n.val) ∧\n    AffineIndependent ℝ middleTriangle ∧ Set.range middleTriangle ⊆ prefixSimplex ∧\n    ∀ fixed : Finset (Fin 6), fixed.card = 4 → ∀ value : Fin 6 → Bool,\n      (convexHull ℝ (Set.range middleTriangle) ∩ cubeFace fixed value).Subsingleton)",
+  "solution": {
+    "problem_id": "mo-162197",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-162197.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T02:50:45.47778+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:07:07Z"
+}

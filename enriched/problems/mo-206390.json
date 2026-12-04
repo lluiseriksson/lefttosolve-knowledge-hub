@@ -1,0 +1,37 @@
+{
+  "id": "mo-206390",
+  "title": "What is the trace of this operator in $L^\\infty$ (if this question make sense)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/206390",
+  "module": "OMAStatements.S_mo_206390",
+  "file": "statements/mo-206390.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-206390.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega$ be a closed domain in $\\mathbb{R}^N$, and $\\lambda$ the corresponding Lebesgue measure. We define in $(L^\\infty(\\Omega), \\Vert \\cdot \\Vert_\\infty)$ the following operator :\n\n\\begin{array}{rccc}\nA_f : &L^\\infty(\\Omega)&\\longrightarrow & L^\\infty(\\Omega) \\\\\n&g & \\longmapsto & f g \n\\end{array}\n\nwhere $f \\in L^\\infty(\\Omega)$ is fixed.\n\nThis operator is well-defined, and is continuous for the $\\Vert \\cdot \\Vert_\\infty$ topology, with $||| A_f |||=\\Vert f \\Vert_\\infty$.\n\nI have the two following questions :\n\n1) Can we define a trace for $A_f$? I know that in Hilbert space we can define the trace for the operators lying in the trace class, but here we face an operator in a non-relexive non-separable Banach space. So I have no idea of if it is a well-posed question.\n\n2) If the trace of $A_f$ does have a sense, what is it? I feel that we should have $tr(A_f)=\\int_\\Omega f(x) \\ dx$. \n\nWhat do you think? This operator looks really simple, so if the trace can be defined in arbitrary Banach spaces for a class of nice operators, I have some hope that $A_f$ lives therein.\n\nIn the particular case of $\\Omega$ being bounded (i.e. of finite measure), by using the inclusion …",
+  "lean": "theorem main : ∀ {X:Type*} [MetricSpace X] [SecondCountableTopology X] [MeasurableSpace X]\n    [BorelSpace X] (μ:Measure X) [NullSingletonClass μ],\n    (∀ f:Linf μ, (∀ K:Linf μ→L[ℝ]Linf μ,IsCompactOperator K → ‖f‖≤‖mulOp μ f-K‖) ∧\n      (IsCompactOperator (mulOp μ f) ↔ f=0) ∧ (nuclear (mulOp μ f) ↔ f=0)) ∧\n    (∀ [IsFiniteMeasure μ], ∃ τ:Linf μ→L[ℝ]ℝ,\n      (∀ f,τ f=∫ x,f x ∂μ) ∧ (∀ f:Linf μ,(∀ᵐ x ∂μ,0≤f x) → 0≤τ f) ∧\n      ∀ f g,τ (mulOp μ f g)=τ (mulOp μ g f))",
+  "solution": {
+    "problem_id": "mo-206390",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-206390.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:53:22.085388+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:06:52Z"
+}

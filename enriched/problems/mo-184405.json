@@ -1,0 +1,37 @@
+{
+  "id": "mo-184405",
+  "title": "Uniform bounds for a coupled parabolic system of PDE (linear)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/184405",
+  "module": "OMAStatements.S_mo_184405",
+  "file": "statements/mo-184405.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-184405.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V=H^1(\\Omega)$ and $H=L^2(\\Omega)$ where $\\Omega$ is a compact Riemannian manifold. Define $W = \\{ w \\in L^2(0,T;V) : w_t \\in L^2(0,T;V^*)\\}$.\n\nConsider the system, with $u^\\epsilon, v^\\epsilon \\in W,$\n$$u^\\epsilon_t + Au^\\epsilon + Bu^\\epsilon +\\epsilon v^\\epsilon = f$$\n$$v^\\epsilon_t - Av^\\epsilon + \\epsilon u^\\epsilon = g$$\n$$u^\\epsilon(0) = u^\\epsilon(T) - l(u^\\epsilon(T))$$\n$$v^\\epsilon(T) = v^\\epsilon(0) - l(v^\\epsilon(0))$$\n$$\\text{Condition (1)}$$\nwhere $A:L^2(0,T;V) \\to L^2(0,T;V^*)$ is a bounded self-adjoint linear map such that $\\langle Aw,w\\rangle \\geq C_1\\int_0^T|w|^2_{V} - C_2\\int_0^T|w|^2_H$, $B:L^2(0,T;V) \\to L^2(0,T;V^*)$ is a bounded linear map, where $l \\in H^*$ and $f$ and $g$ are given in $L^2(0,T;V^*)$ and the equation is considered in $L^2(0,T;V^*)$ and Condition (1) an extra condition involving $l(u^\\epsilon(0))$ and $l(v^\\epsilon(T))$ which happens to imply that\n$$\\int_0^T\\frac{d}{dt}\\int_\\Omega u(t)v(t) = 0.$$\n\nQuestion : Is it possible to obtain any estimates on $u^\\epsilon$ and $v^\\epsilon$ in any norms (eg. $|u^\\epsilon|_{L^2(0,T;V)}$ or $|u^\\epsilon_t|_{L^2(0,T;V^*)}$) that are independent of $\\epsilon$? \n\n• The aim is to send $\\epsilon \\to 0$ …",
+  "lean": "theorem main :\n    ∃ (a b c C₁ C₂ f g : ℝ),\n      0 < C₁ ∧ 0 ≤ C₂ ∧\n      (∀ x : ℝ, a * x ^ 2 ≥ C₁ * x ^ 2 - C₂ * x ^ 2) ∧\n      ∃ (u v : ℝ → ℝ → ℝ),\n        (∀ ε : ℝ, 0 < ε →\n          ContDiff ℝ ⊤ (u ε) ∧ ContDiff ℝ ⊤ (v ε) ∧\n          (∀ t : ℝ,\n            deriv (u ε) t + a * u ε t + b * u ε t + ε * v ε t = f ∧\n            deriv (v ε) t - a * v ε t + ε * u ε t = g) ∧\n          u ε 0 = u ε 1 - c * u ε 1 ∧\n          v ε 1 = v ε 0 - c * v ε 0 ∧\n          (∫ t in (0 : ℝ)..1, deriv (fun s => u ε s * v ε s) t) = 0) ∧\n        (∀ M δ : ℝ, 0 < δ → ∃ ε : ℝ, 0 < ε ∧ ε < δ ∧\n          M < (∫ t in (0 : ℝ)..1, (u ε t) ^ 2) ∧\n          M < (∫ t in (0 : ℝ)..1, (v ε t) ^ 2))",
+  "solution": {
+    "problem_id": "mo-184405",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-184405.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:14:08.549256+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:07:08Z"
+}
