@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-04T10:37:43Z",
-  "cycle": 103,
-  "count": 2118,
+  "updated_utc": "2026-12-04T10:47:06Z",
+  "cycle": 104,
+  "count": 2133,
   "items": [
     {
       "problem_id": "mo-328687",
@@ -303,79 +303,6 @@
       "matched_repos": [],
       "top_repo_score": 0,
       "priority_score": 25
-    },
-    {
-      "problem_id": "RamseyNumbers.ramsey_number_four_five",
-      "title": "Ramsey numbers — ramsey number four five",
-      "outcome": "known",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-04T10:21:11.000Z",
-      "pr_url": "",
-      "fields": [
-        "Combinatorics"
-      ],
-      "difficulty": 42,
-      "module": "FormalConjectures.Wikipedia.RamseyNumbers",
-      "proofFile": "proofs/RamseyNumbers.ramsey_number_four_five.lean",
-      "lean_preview": "theorem ramsey_number_four_five : R(4, 5) = 25",
-      "open_steps_remaining": [
-        "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H1",
-        "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H2",
-        "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H3",
-        "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H4",
-        "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H1",
-        "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H2",
-        "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H3",
-        "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H4",
-        "RamseyNumbers.ramsey_number_four_five.R1.H3.R1.H1",
-        "RamseyNumbers.ramsey_number_four_five.R1.H3.R1.H2",
-        "RamseyNumbers.ramsey_number_four_five.R1.H3.R1.H3",
-        "RamseyNumbers.ramsey_number_four_five.R1.H3.R1.H4",
-        "RamseyNumbers.ramsey_number_four_five.R2.H2.R1.H1",
-        "RamseyNumbers.ramsey_number_four_five.R2.H2.R1.H2",
-        "RamseyNumbers.ramsey_number_four_five.R2.H2.R1.H3",
-        "RamseyNumbers.ramsey_number_four_five.R2.H2.R1.H4",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H1",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H2",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H3",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H3.R1.H1",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H3.R1.H2",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H3.R1.H3",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H3.R1.H4",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H3.R1.H1",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H3.R1.H2",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H3.R1.H3",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H3.R1.H4",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H2.R1.H1",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H2.R1.H2",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H2.R1.H3",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H2.R1.H4",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H4.R1.H1",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H4.R1.H2",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H4.R1.H3",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H4.R1.H4",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H2",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H3",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H2.R1.H1",
-        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H2.R1.H2"
-      ],
-      "domains": [
-        "erdos_combinatorics_graphs"
-      ],
-      "matched_keywords": [
-        "ramsey"
-      ],
-      "matched_repos": [
-        "envy-free-five-agent-certificates",
-        "offdiag-ramsey-multiplicity-k4-k5",
-        "ramsey-multiplicity-k4-k5",
-        "ramsey-multiplicity-k6",
-        "green-problem-22-certified-ramsey-v2",
-        "ramsey-multiplicity-k7"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 81
     },
     {
       "problem_id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H3",
@@ -62246,6 +62173,38 @@
       "priority_score": 112
     },
     {
+      "problem_id": "mo-514628",
+      "title": "Area of a union of parallelograms determined by a permutation",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T19:02:41.643235+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/100953",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_514628",
+      "proofFile": "proofs/mo-514628.lean",
+      "lean_preview": "theorem main :\n    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, 2 ≤ N ∧ ∀ n ≥ N,\n      ∃ p : Equiv.Perm (Fin n), area p ≤ C / Real.log (n : ℝ)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "heisenberg-large-davenport",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "null-cone-gravity-sharp-resummation-tauberian",
+        "null-cone-quantum-gravity-certificates",
+        "vinogradov-two-source-extractors-certificates",
+        "aqft-split-inclusion-series"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 96
+    },
+    {
       "problem_id": "mo-139457",
       "title": "Diophantine approximations by norms of quadratic irrrationalities",
       "outcome": "pending",
@@ -62345,6 +62304,34 @@
       "priority_score": 114
     },
     {
+      "problem_id": "arxiv-2605.04810",
+      "title": "Non-uniqueness for a differential equation",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T18:55:08.731912+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/107690",
+      "fields": [
+        "PDEs"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2605_04810",
+      "proofFile": "proofs/arxiv-2605.04810.lean",
+      "lean_preview": "theorem main :\n    ∃ M f : ℝ × ℝ → ℝ,\n      ContDiffOn ℝ ∞ M square ∧ ContDiffOn ℝ ∞ f square ∧\n      (∀ p ∈ square, 0 < M p) ∧ SatisfiesEquation M f ∧\n      (∃ t ∈ interval, f (t, 0) ≠ 0) ∧\n      (∀ x ∈ interval, f (0, x) = 0 ∧ f (1, x) = 0)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "differential-spectral-isoperimetric-geometry",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 85
+    },
+    {
       "problem_id": "arxiv-2405.18079",
       "title": "On the (growing) gap between Dirichlet and Neumann eigenvalues",
       "outcome": "pending",
@@ -62380,6 +62367,39 @@
       ],
       "top_repo_score": 7,
       "priority_score": 118
+    },
+    {
+      "problem_id": "mo-92710",
+      "title": "Alternate Definition(s) for (Ir)regular Primes",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T18:53:25.671636+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/101355",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_92710",
+      "proofFile": "proofs/mo-92710.lean",
+      "lean_preview": "theorem main : ∀ p : ℕ, p.Prime → 3 ≤ p →\n    (Irregular p ↔ ∃ n, Even n ∧ 2 ≤ n ∧ n ≤ p - 3 ∧ p ^ 2 ∣ ∑ j ∈ Finset.Icc 1 p, j ^ n)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "bernoulli",
+        "class number",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "nearly-optimal-integer-roots-certificates",
+        "openai-simple-polytope-diameter-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
     },
     {
       "problem_id": "oeis-a360753",
@@ -62516,6 +62536,41 @@
       "priority_score": 108
     },
     {
+      "problem_id": "arxiv-2311.00075",
+      "title": "The maximum number of connected sets in regular graphs",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T18:43:22.492011+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99452",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2311_00075",
+      "proofFile": "proofs/arxiv-2311.00075.lean",
+      "lean_preview": "theorem main : ∀ d n : ℕ, d + 1 ≤ n → n ≤ 2 * d →\n    MaximizersHaveForm n d numIndep ∧ MaximizersHaveForm n d numConn ∧\n      MaximizersHaveForm n d numConnDom",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "graph",
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "spectral-graph-extremal-geometry",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "graph-slepian-area-laws",
+        "hypercube-vertex-q5-q5"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
+    },
+    {
       "problem_id": "mo-404249",
       "title": "Can the relation between count of commuting pairs and conjugacy classes for finite groups be generalized to semigroups?",
       "outcome": "pending",
@@ -62551,6 +62606,31 @@
       ],
       "top_repo_score": 7,
       "priority_score": 114
+    },
+    {
+      "problem_id": "mo-469677",
+      "title": "stochastic process and integral",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T18:39:46.556469+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104504",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_469677",
+      "proofFile": "proofs/mo-469677.lean",
+      "lean_preview": "theorem main : ∀ (Ω : Type) [m : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (F : Filtration ℝ m) (X : ℕ → ℝ → Ω → ℝ≥0∞),\n    (∀ (n : ℕ) (_ : 1 ≤ n), ∀ t ≥ (1 : ℝ), ∀ ω, X n t ω ≠ ⊤) →\n    (∀ (n : ℕ) (_ : 1 ≤ n), ∀ t ≥ (1 : ℝ), Measurable[F ((n : ℝ) / t)] (X n t)) →\n    (∀ (n : ℕ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "openai-tape-int-mult-certificates",
+        "stochastic-martingale-markov-geometry",
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
     },
     {
       "problem_id": "mo-311275",
@@ -64756,6 +64836,323 @@
       ],
       "top_repo_score": 7,
       "priority_score": 97
+    },
+    {
+      "problem_id": "mo-359303",
+      "title": "Is $\\Delta \\phi$ monotone operator on $H^1(\\mathbb{R}^d)$ for monotone $\\phi$",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T13:38:07.524606+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118464",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_359303",
+      "proofFile": "proofs/mo-359303.lean",
+      "lean_preview": "theorem main :\n    ∀ φ : ℝ → ℝ, Monotone φ → (∃ K, LipschitzWith K φ) → φ 0 = 0 →\n      (∀ u u' v v' gu gv : ℝ → ℝ, InH1 u u' → InH1 v v' → InH1 (φ ∘ u) gu → InH1 (φ ∘ v) gv →\n          0 ≤ pairing gu gv u' v') ∨\n      (∀ u u' v v' gu gv : ℝ → ℝ, InH1 u u' → InH1 v v' → InH1 (φ ∘ u) gu → InH1 (φ ∘ v",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "lipschitz",
+        "monotone",
+        "operator",
+        "ring",
+        "sobolev"
+      ],
+      "matched_repos": [
+        "monotone-splitting-cayley-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "paper152-monotone-crossing-extremality-rydberg",
+        "functional-operator-fredholm-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-207215",
+      "title": "Weakly correlated Bernoulli field",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T13:38:00.578816+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88953",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_207215",
+      "proofFile": "proofs/mo-207215.lean",
+      "lean_preview": "theorem main : ∀ (d : ℕ) (Λ : Finset (Sites d)) (p : Law Λ) (c C : ℝ),\n    (∀ x, 0 ≤ p x) → (∑ x, p x) = 1 → 0 < c → 0 < C →\n    (∀ i j : Λ, mean p (fun x => bit x i * bit x j) -\n      mean p (fun x => bit x i) * mean p (fun x => bit x j) ≤\n      c * Real.exp (-C * separation i.val j.val)) →\n    ∀ (",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "bernoulli",
+        "ideal"
+      ],
+      "matched_repos": [
+        "openai-vp-vnp-separation-certificates",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "fourier-sqrtlog-certificates",
+        "paper151-sharp-low-degree-spectral-tests",
+        "respaldo-lean-gaussian-field"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-144545",
+      "title": "Is every Artinian local ring a quotient of a nilpotent algebra over a field?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T13:27:41.933332+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114029",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_144545",
+      "proofFile": "proofs/mo-144545.lean",
+      "lean_preview": "theorem main :\n    ¬ ∀ (R : Type) [CommRing R] [IsArtinianRing R] [IsLocalRing R],\n      ∃ (k : Type) (_ : Field k) (n : ℕ) (a : Fin n → ℕ)\n        (φ : (MvPolynomial (Fin n) k ⧸\n          Ideal.span (Set.range fun i => (MvPolynomial.X i : MvPolynomial (Fin n) k) ^ a i)) →+* R),\n        Function.Sur",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "ideal",
+        "polynomial",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "point-span-tangent-absorption",
+        "respaldo-point-span-tangent-absorption",
+        "respaldo-riemann-prime-resolvent",
+        "border-vp-vnp-residue-certificates",
+        "riemann-prime-resolvent",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "oeis-a307764",
+      "title": "A307764: Numbers m whose distinct prime factors are exactly the same as the distinct prime factors of each of the numbers obtained by delet",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T13:08:09.786286+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111387",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a307764",
+      "proofFile": "proofs/oeis-a307764.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    a (3 * n - 2) = 25 * 10 ^ (n + 1) ∧ a (3 * n - 1) = 36 * 10 ^ (n + 1) ∧\n      a (3 * n) = 96 * 10 ^ (n + 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "oeis-a398545",
+      "title": "A398545: Least prime that congruence conditions permit as the n-th smallest prime in a Goldbach partition of an even number.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T13:08:09.08011+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/109719",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a398545",
+      "proofFile": "proofs/oeis-a398545.lean",
+      "lean_preview": "theorem main :\n    PrimeTuplesConjecture →\n      ∀ n : ℕ, 1 ≤ n → Set.Infinite {N : ℕ | Even N ∧ goldbachPrime N n = a n}",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "goldbach",
+        "hardy",
+        "littlewood",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "analytic-slice-partition-rank-separations-finite-fields"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "mo-514277",
+      "title": "Vertex and minor critical graph",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T12:58:36.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106740",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_514277",
+      "proofFile": "proofs/mo-514277.lean",
+      "lean_preview": "theorem main :\n    ∃ (n h : ℕ) (G : SimpleGraph (Fin n)),\n      (∃ u v, u ≠ v ∧ ¬ G.Adj u v) ∧\n      (∀ v : Fin n,\n        (G.induce {u : Fin n | u ≠ v}).chromaticNumber < G.chromaticNumber) ∧\n      IsGreatest (cliqueMinorOrders G) h ∧\n      ∀ u v, u ≠ v → ¬ G.Adj u v →\n        ∃ h' ∈ cliqueMinorOrd",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "chromatic",
+        "clique",
+        "graph"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "graph-slepian-area-laws",
+        "hypercube-edge-c6-q4",
+        "hypercube-vertex-turan-q5",
+        "psd-graph-positivity-clifford-chasm"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-360058",
+      "title": "Are there perfect DTI-groups which are not simple?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T12:58:35.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106508",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_360058",
+      "proofFile": "proofs/mo-360058.lean",
+      "lean_preview": "theorem main : ∀ (G : Type) [Group G] [Finite G], Nontrivial G → commutator G = ⊤ →\n    IsDTI G → IsSimpleGroup G",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "openai-simple-polytope-diameter-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "nonabelian-su2-ade-ricci-curvature-chasms",
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "oeis-a077220",
+      "title": "A077220: a(1) = 1; thereafter a(n) is smallest number not occurring earlier such that a(n-1)+a(n) is a triangular number.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T12:51:21.248767+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105153",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a077220",
+      "proofFile": "proofs/oeis-a077220.lean",
+      "lean_preview": "theorem main :\n    ∀ m : ℕ, 1 ≤ m → ∃! n : ℕ, a n = m",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 89
+    },
+    {
+      "problem_id": "oeis-a393317",
+      "title": "A393317: Maximum halting time for any of the 4096 Wolfram 2-state 2-symbol Turing machines across all n-bit inputs.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T12:51:20.24753+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104355",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_oeis_a393317",
+      "proofFile": "proofs/oeis-a393317.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 0 < n →\n    allOnesWorst 378 n (2^(n+2)-3) ∧\n    allOnesWorst 1351 n (2^(n+2)-3) ∧\n    allOnesWorst 1447 n (2*(n+2)^2-1) ∧\n    IsGreatest (haltingTimes n) (if n < 5 then 2*(n+2)^2-1 else 2^(n+2)-3)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "ring"
+      ],
+      "matched_repos": [
+        "hitting-time-index-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-445049",
+      "title": "Bounding the difference of mutual information between input-output pairs",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T12:51:19.915082+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104759",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_445049",
+      "proofFile": "proofs/mo-445049.lean",
+      "lean_preview": "theorem main : ∀ δ : ℝ, 0 < δ → ∃ B : ℝ≥0, boundsGap δ B",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "information",
+        "np"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "paper144-pythagorean-hl-pairs",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
     },
     {
       "problem_id": "mo-504574",
@@ -68012,6 +68409,79 @@
         "polynomial-decomposition-reconfig-certificates"
       ],
       "top_repo_score": 8,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "RamseyNumbers.ramsey_number_four_five",
+      "title": "Ramsey numbers — ramsey number four five",
+      "outcome": "known",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 42,
+      "module": "FormalConjectures.Wikipedia.RamseyNumbers",
+      "proofFile": "proofs/RamseyNumbers.ramsey_number_four_five.lean",
+      "lean_preview": "theorem ramsey_number_four_five : R(4, 5) = 25",
+      "open_steps_remaining": [
+        "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H1",
+        "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H2",
+        "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H3",
+        "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H4",
+        "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H1",
+        "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H2",
+        "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H3",
+        "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H4",
+        "RamseyNumbers.ramsey_number_four_five.R1.H3.R1.H1",
+        "RamseyNumbers.ramsey_number_four_five.R1.H3.R1.H2",
+        "RamseyNumbers.ramsey_number_four_five.R1.H3.R1.H3",
+        "RamseyNumbers.ramsey_number_four_five.R1.H3.R1.H4",
+        "RamseyNumbers.ramsey_number_four_five.R2.H2.R1.H1",
+        "RamseyNumbers.ramsey_number_four_five.R2.H2.R1.H2",
+        "RamseyNumbers.ramsey_number_four_five.R2.H2.R1.H3",
+        "RamseyNumbers.ramsey_number_four_five.R2.H2.R1.H4",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H1",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H2",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H3",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H3.R1.H1",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H3.R1.H2",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H3.R1.H3",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H3.R1.H4",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H3.R1.H1",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H3.R1.H2",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H3.R1.H3",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H3.R1.H4",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H2.R1.H1",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H2.R1.H2",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H2.R1.H3",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H2.R1.H4",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H4.R1.H1",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H4.R1.H2",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H4.R1.H3",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H4.R1.H4",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H2",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H3",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H2.R1.H1",
+        "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H2.R1.H2"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "ramsey"
+      ],
+      "matched_repos": [
+        "envy-free-five-agent-certificates",
+        "offdiag-ramsey-multiplicity-k4-k5",
+        "ramsey-multiplicity-k4-k5",
+        "ramsey-multiplicity-k6",
+        "green-problem-22-certified-ramsey-v2",
+        "ramsey-multiplicity-k7"
+      ],
+      "top_repo_score": 7,
       "priority_score": 81
     },
     {

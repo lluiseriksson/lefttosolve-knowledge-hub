@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a077220",
+  "title": "A077220: a(1) = 1; thereafter a(n) is smallest number not occurring earlier such that a(n-1)+a(n) is a triangular number.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 24,
+  "points": 24,
+  "ref": "https://oeis.org/A077220",
+  "module": "OMAStatements.S_oeis_a077220",
+  "file": "statements/oeis-a077220.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a077220.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectured to be a permutation of the natural numbers (cf. A099130). The first few fixed points are: 1, 2, 19, 92, 220, 467, 556, 616, 690, 842.",
+  "lean": "theorem main :\n    ∀ m : ℕ, 1 ≤ m → ∃! n : ℕ, a n = m",
+  "solution": {
+    "problem_id": "oeis-a077220",
+    "handle": "rleshner",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105153",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-01T12:51:21.248767+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:46:58Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-514628",
+  "title": "Area of a union of parallelograms determined by a permutation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/514628",
+  "module": "OMAStatements.S_mo_514628",
+  "file": "statements/mo-514628.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-514628.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Split the top and bottom sides of the unit square into the intervals $I_i=\\left[\\frac{i-1}{n},\\frac{i}{n}\\right]$, where $1\\leq i\\leq n$. A permutation $\\sigma\\in S_n$ matches the interval $I_i$ on the bottom with $I_{\\sigma(i)}$ on the top. For each $i$, take the parallelogram having these two intervals as its horizontal sides, and let $T_\\sigma$ be the union of the resulting $n$ parallelograms.\n\nEach parallelogram has area $\\frac1n$, so their total area counted with multiplicity is $1$. The question is how much overlap a permutation can create. Put $\\alpha_n=\\min_{\\sigma\\in S_n}\\operatorname{area}(T_\\sigma)$.\n\nThis is the permutation version considered by Parker Kuklinski in An uncountable union of line segments with null two-dimensional measure, arXiv:2311.16210 (2023), based on a slightly more general problem from a letter of T. J. Kaczynski dated 8 October 1998, reproduced in Ted Kaczynski, Math Tutor, pp. 27–29. Kuklinski proves that $\\alpha_n\\ll(\\log n)^{-p}$ for some $p>0$, and conjectures that the correct order is $\\frac1{\\log n}$.\n\nIs there an absolute constant $C$ such that $\\alpha_n\\leq\\frac{C}{\\log n}$ for all sufficiently large $n$? I am interested in any progress …",
+  "lean": "theorem main :\n    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, 2 ≤ N ∧ ∀ n ≥ N,\n      ∃ p : Equiv.Perm (Fin n), area p ≤ C / Real.log (n : ℝ)",
+  "solution": {
+    "problem_id": "mo-514628",
+    "handle": "Solfanbtc",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/100953",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T19:02:41.643235+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:47:01Z"
+}

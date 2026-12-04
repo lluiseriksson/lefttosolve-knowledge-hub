@@ -1,0 +1,36 @@
+{
+  "id": "mo-359303",
+  "title": "Is $\\Delta \\phi$ monotone operator on $H^1(\\mathbb{R}^d)$ for monotone $\\phi$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/359303",
+  "module": "OMAStatements.S_mo_359303",
+  "file": "statements/mo-359303.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359303.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H^1(\\mathbb{R}^d)$ be the usual Sobolev space and let $\\phi: \\mathbb{R} \\to \\mathbb{R}$ be a non decreasing Lipschitz function with $\\phi(0)=0$. Is the operator $\\Delta \\phi $ on $H^1(\\mathbb{R}^d)$ monotone? i.e. Do we have $\\langle \\Delta \\phi(u) -\\Delta \\phi(v) , u -v \\rangle \\ge 0$( or $\\le$) for $u,v \\in H^1(\\mathbb{R}^d)$?\n\nThis is easily verified for $\\phi(x)=x$, but I'm not able to conclude anything for general $\\phi$.\n$$\\langle \\Delta \\phi(u) -\\Delta \\phi(v) , u -v \\rangle = -\\langle \\nabla \\phi(u)-\\nabla \\phi(v), \\nabla u -\\nabla v \\rangle = -\\langle \\phi'(u)\\nabla u-\\phi'(v)\\nabla v, \\nabla u -\\nabla v \\rangle$$\nIf $\\phi'$ is constant then we are done, otherwise I'm not sure where the above equality leads us.",
+  "lean": "theorem main :\n    ∀ φ : ℝ → ℝ, Monotone φ → (∃ K, LipschitzWith K φ) → φ 0 = 0 →\n      (∀ u u' v v' gu gv : ℝ → ℝ, InH1 u u' → InH1 v v' → InH1 (φ ∘ u) gu → InH1 (φ ∘ v) gv →\n          0 ≤ pairing gu gv u' v') ∨\n      (∀ u u' v v' gu gv : ℝ → ℝ, InH1 u u' → InH1 v v' → InH1 (φ ∘ u) gu → InH1 (φ ∘ v) gv →\n          pairing gu gv u' v' ≤ 0)",
+  "solution": {
+    "problem_id": "mo-359303",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118464",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T13:38:07.524606+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:46:50Z"
+}

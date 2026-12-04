@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-04T10:37:43Z` (Cycle #103). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-04T10:47:06Z` (Cycle #104). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (998 enriched items)
+## Domain: `algebra_complexity_coding_info` (1005 enriched items)
 
 - **`mo-378906`** (`pending` / `disproof`, 2026-12-04) — Nonlinear system of integral equations
   - Repos: `functional-operator-fredholm-geometry`, `dynamical-contraction-symplectic-geometry`, `polynomial-master-equations-certificates`, `quantum-hedetniemi-operator-calculus` | Detail: `enriched/problems/mo-378906.json`
@@ -64,7 +64,7 @@ Updated `2026-12-04T10:37:43Z` (Cycle #103). Each entry includes the Lean 4 theo
   - Repos: `psd-graph-positivity-clifford-chasm`, `boolean-fourier-arrow-geometry`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `extremal-spectral-graph-envelopes` | Detail: `enriched/problems/arxiv-2106.06496.json`
   - Lean: `theorem main : ∀ {V A : Type*} (src dst : A → V),     (∀ a, ∃ C : ChordlessCycle src dst, a ∈ Set.range C.arrow) →     ∀ a b, src a = src b → dst a = dst b → a = b`
 
-## Domain: `analytic_number_theory_arithmetic` (628 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (633 enriched items)
 
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4
   - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H1.json`
@@ -117,7 +117,7 @@ Updated `2026-12-04T10:37:43Z` (Cycle #103). Each entry includes the Lean 4 theo
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H3.R1.H2.R41.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H3.R1.H2
   - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H3.R1.H2.R41.H3.json`
 
-## Domain: `erdos_combinatorics_graphs` (417 enriched items)
+## Domain: `erdos_combinatorics_graphs` (419 enriched items)
 
 - **`Erdos349.erdos_349.variants.floor_3_halves_odd.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos349 — floor 3 halves odd
   - Repos: `erdos-128-sparse-halves`, `erdos-128-one-fortieth`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos349.erdos_349.variants.floor_3_halves_odd.R1.H1.json`
@@ -132,10 +132,6 @@ Updated `2026-12-04T10:37:43Z` (Cycle #103). Each entry includes the Lean 4 theo
 - **`oeis-a321728`** (`pending` / `disproof`, 2026-12-04) — A321728: Number of integer partitions of n whose Young diagram cannot be partitioned into vertical sections of the same sizes as the parts 
   - Repos: `hypercube-vertex-turan-q5`, `spectral-graph-extremal-geometry`, `erdos86-c4-full-q4`, `hypercube-edge-c6-q4` | Detail: `enriched/problems/oeis-a321728.json`
   - Lean: `theorem main : ∀ n : ℕ,     (Finset.univ.filter (fun p : Nat.Partition n => ¬ CanSection p)).card =       (Finset.univ.filter (fun p : Nat.Partition n => ¬ IsHalfLoopGraphical p)).`
-- **`RamseyNumbers.ramsey_number_four_five`** (`known` / `reduction_root`, 2026-12-04) — Ramsey numbers — ramsey number four five
-  - Repos: `envy-free-five-agent-certificates`, `offdiag-ramsey-multiplicity-k4-k5`, `ramsey-multiplicity-k4-k5`, `ramsey-multiplicity-k6` | Detail: `enriched/problems/RamseyNumbers.ramsey_number_four_five.json`
-  - Lean: `theorem ramsey_number_four_five : R(4, 5) = 25`
-  - **Open reduction steps remaining (40):** `RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H1, RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H2, RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H3, RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H4, RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H1`
 - **`RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4
   - Repos: `envy-free-five-agent-certificates`, `offdiag-ramsey-multiplicity-k4-k5`, `ramsey-multiplicity-k4-k5`, `ramsey-multiplicity-k6` | Detail: `enriched/problems/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H3.json`
 - **`RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H3.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H3
@@ -169,8 +165,10 @@ Updated `2026-12-04T10:37:43Z` (Cycle #103). Each entry includes the Lean 4 theo
 - **`mo-180297`** (`pending` / `proof`, 2026-12-04) — Quandle colorings under Reidemeister moves
   - Repos: `envy-free-five-agent-certificates`, `erdos-128-one-fortieth`, `vinogradov-two-source-extractors-certificates`, `mathlib-plane-tree-catalan` | Detail: `enriched/problems/mo-180297.json`
   - Lean: `theorem main :     (Finset.univ.filter IsColoring).card = 9 ∧     (Finset.univ.filter (fun v : Fin 3 → ZMod 3 => IsColoring v ∧ v 0 = v 1 ∧ v 1 = v 2)).card = 3 ∧     (Finset.univ.`
+- **`mo-100816.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Maximal class of simple graphs of order $n$ with mutually distinct numbers of spanning trees
+  - Repos: `asymptotic-spectrum-sharp-spanning-and-poly-mult`, `openai-simple-polytope-diameter-certificates` | Detail: `enriched/problems/mo-100816.R1.H1.json`
 
-## Domain: `general` (367 enriched items)
+## Domain: `general` (369 enriched items)
 
 - **`mo-328687`** (`pending` / `proof`, 2026-12-04) — On decomposition of polytopes
   - Repos: `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `submodular-base-polytope-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-328687.json`
@@ -226,7 +224,7 @@ Updated `2026-12-04T10:37:43Z` (Cycle #103). Each entry includes the Lean 4 theo
   - Repos: `extensive-form-nfce-sharp-gap-and-hardness`, `nearly-optimal-integer-roots-certificates`, `nfce-extensive-form-sharp-gap-and-support`, `paper135-geodesic-flow-loglip` | Detail: `enriched/problems/arxiv-2608.11378.json`
   - Lean: `theorem main : ∀ (n : ℕ) (Ω : Type) [MeasurableSpace Ω]     (μ : Measure Ω) [IsProbabilityMeasure μ] (w : Ω → ℝ), Measurable w →     ∀ p q, p ∈ paths n → q ∈ paths n → Smoother p q`
 
-## Domain: `spectral_matrix_operator_pde` (619 enriched items)
+## Domain: `spectral_matrix_operator_pde` (622 enriched items)
 
 - **`mo-378906`** (`pending` / `disproof`, 2026-12-04) — Nonlinear system of integral equations
   - Repos: `functional-operator-fredholm-geometry`, `dynamical-contraction-symplectic-geometry`, `polynomial-master-equations-certificates`, `quantum-hedetniemi-operator-calculus` | Detail: `enriched/problems/mo-378906.json`

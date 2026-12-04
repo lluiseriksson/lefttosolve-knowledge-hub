@@ -1,0 +1,36 @@
+{
+  "id": "mo-144545",
+  "title": "Is every Artinian local ring a quotient of a nilpotent algebra over a field?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/144545",
+  "module": "OMAStatements.S_mo_144545",
+  "file": "statements/mo-144545.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-144545.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question arose from a conversation with a friend where we tried to classify all one-point-schemes. Apologies if it's a totally stupid question. \n\nIf $R$ is a Noetherian commutative ring with identity and $\\text{Spec } R$ has $1$ point, what is $R$? Since $R$ has exactly $1$ prime ideal, the ideal must be maximal: call it $\\mathfrak{m}$ and let $k:= R/\\mathfrak{m}$. Pick generators $u_1,u_2,\\ldots,u_n$ of $\\mathfrak{m}$ - they are obviously nilpotent and so we can choose $a_1, a_2, \\ldots, a_n$ minimally so that $u_i^{a_i} = 0$. \n\nI'm trying to construct a surjective map from $\\displaystyle\\frac{k[x_1,\\ldots,x_n]}{(x_1^{a_1},x_2^{a_2},\\ldots,x_n^{a_n})}$ to $R$ by sending $x_i$ to $u_i$, but I don't know if $R$ is a $k$-algebra. Obviously local rings don't have to be algebras over their residue fields (mixed characteristic being the natural example) but is this true in our more restricted setting? If not, can somebody come up with a counterexample?\n\nNote: $R$ doesn't have to be Noetherian since we can consider $\\text{ Spec } \\displaystyle\\frac{k[x_1,\\ldots,x_n, \\ldots]}{(x_1^{2},x_2^{2},\\ldots,x_n^{2}, \\ldots)}$. I'd be curious if people can address the non-Noetherian …",
+  "lean": "theorem main :\n    ¬ ∀ (R : Type) [CommRing R] [IsArtinianRing R] [IsLocalRing R],\n      ∃ (k : Type) (_ : Field k) (n : ℕ) (a : Fin n → ℕ)\n        (φ : (MvPolynomial (Fin n) k ⧸\n          Ideal.span (Set.range fun i => (MvPolynomial.X i : MvPolynomial (Fin n) k) ^ a i)) →+* R),\n        Function.Surjective φ",
+  "solution": {
+    "problem_id": "mo-144545",
+    "handle": "gertjanvdgoot",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114029",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T13:27:41.933332+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:46:52Z"
+}

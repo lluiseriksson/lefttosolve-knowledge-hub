@@ -1,0 +1,36 @@
+{
+  "id": "mo-207215",
+  "title": "Weakly correlated Bernoulli field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/207215",
+  "module": "OMAStatements.S_mo_207215",
+  "file": "statements/mo-207215.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207215.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Lambda\\subset\\mathbb{Z}^{d}$ ($\\Lambda$\n is finite). Let $\\left\\{ \\eta_{x}\\right\\} _{x\\in\\Lambda}$\n be a field of dependent Bernoulli random variables. I assume that their correlation decays fast i.e.\n$$\\text{Cov}(\\eta_{x},\\eta_{y})\\leq ce^{-C|x-y|}.$$\n\nI need a bound from below for:\n\n$$\\mathbb{E}\\exp\\left(\\sum_{x\\in\\Lambda}f_{x}\\eta_{x}\\right),$$\nwhere $f_{x}\\in\\mathbb{R}$ (I can assume that these are bounded if needed). Ideally it would be some comparison with the i.i.d. case. For example:\n$$\\mathbb{E}\\exp\\left(\\sum_{x\\in\\Lambda}f_{x}\\eta_{x}\\right)\\geq \\prod_{x\\in\\Lambda}\\mathbb{E}\\exp\\left(f_{x}\\eta_{x}\\right) - \\text{\"covariance term\"}.$$\n\nOr at least \n$$\\mathbb{E}\\exp\\left(\\sum_{x\\in\\Lambda}f_{x}\\eta_{x}\\right)\\geq \\mathbb{E}\\exp\\left(\\sum_{x\\in\\Lambda_1}f_{x}\\eta_{x}\\right) \\mathbb{E}\\exp\\left(\\sum_{x\\in\\Lambda_2}f_{x}\\eta_{x}\\right)-\\text{sth},$$\nfor some partition $\\Lambda_1 \\cup \\Lambda_2 = \\Lambda$.",
+  "lean": "theorem main : ∀ (d : ℕ) (Λ : Finset (Sites d)) (p : Law Λ) (c C : ℝ),\n    (∀ x, 0 ≤ p x) → (∑ x, p x) = 1 → 0 < c → 0 < C →\n    (∀ i j : Λ, mean p (fun x => bit x i * bit x j) -\n      mean p (fun x => bit x i) * mean p (fun x => bit x j) ≤\n      c * Real.exp (-C * separation i.val j.val)) →\n    ∀ (f : Λ → ℝ) (S : Finset Λ),\n      let T := Finset.univ \\ S\n      let a := mean p (block S f)\n      let b := mean p (block T f)\n      a * b - min ((a - low S f) * (b - low T f)) ((high S f - a) * (high T f - b))\n        ≤ mean p (block Finset.univ f)",
+  "solution": {
+    "problem_id": "mo-207215",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88953",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T13:38:00.578816+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:46:58Z"
+}

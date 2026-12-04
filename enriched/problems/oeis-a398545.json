@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a398545",
+  "title": "A398545: Least prime that congruence conditions permit as the n-th smallest prime in a Goldbach partition of an even number.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A398545",
+  "module": "OMAStatements.S_oeis_a398545",
+  "file": "statements/oeis-a398545.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a398545.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Under the Hardy-Littlewood prime k-tuple conjecture, a(n) is attained as an n-th smallest Goldbach prime for infinitely many even N. Attainment is verified for n <= 9, first at N = 6, 10, 22, 114, 114, 120, 44286, 90, 120. For n = 10, 11, 12 the least attained value below 10^7 is 47, 53, 59 respectively.",
+  "lean": "theorem main :\n    PrimeTuplesConjecture →\n      ∀ n : ℕ, 1 ≤ n → Set.Infinite {N : ℕ | Even N ∧ goldbachPrime N n = a n}",
+  "solution": {
+    "problem_id": "oeis-a398545",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/109719",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T13:08:09.08011+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:46:55Z"
+}

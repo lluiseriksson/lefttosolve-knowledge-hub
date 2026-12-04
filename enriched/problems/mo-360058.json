@@ -1,0 +1,36 @@
+{
+  "id": "mo-360058",
+  "title": "Are there perfect DTI-groups which are not simple?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/360058",
+  "module": "OMAStatements.S_mo_360058",
+  "file": "statements/mo-360058.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360058.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a subgroup $H$ of a group $G$ is called a TI-subgroup\nif for every $g \\in G$ it is $H \\cap H^g \\in \\{1,H\\}$.\nWe say that a group $G$ is a DTI-group if the derived subgroups of all\nof its subgroups are TI-subgroups.\n\nQuestion: Is it true that a non-trivial finite perfect DTI-group\nis necessarily simple?\n\nRemark: I know that -- provided that it exists -- a non-trivial finite\nnon-simple perfect DTI-group necessarily is minimal non-solvable.\n\nRelated question: References on a certain generalization of Dedekind groups",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Finite G], Nontrivial G → commutator G = ⊤ →\n    IsDTI G → IsSimpleGroup G",
+  "solution": {
+    "problem_id": "mo-360058",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106508",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T12:58:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:46:57Z"
+}

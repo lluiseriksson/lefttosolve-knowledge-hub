@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2311.00075",
+  "title": "The maximum number of connected sets in regular graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2311.00075",
+  "module": "OMAStatements.S_arxiv_2311_00075",
+  "file": "statements/arxiv-2311.00075.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2311.00075.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We give multiple results in favor of a conjecture that each Moore graph $M$ maximizes the base indicating the exponential behavior of the number of connected vertex subsets among graphs with at least $|M|$ vertices and the same regularity.\n\nWe improve the best known lower bounds on the exponential behavior of the maximum of the number of connected sets, $N(G)$, and dominating connected sets, $N_{dom}(G)$, for regular graphs. These lower bounds are improved by constructing a family of graphs defined in terms of a small base graph (a Moore graph), using a combinatorial reduction of these graphs to rectangular boards followed by using linear algebra to show that the lower bound is related to the largest eigenvalue of a coefficient matrix associated with the base graph. We also determine the exact maxima of $N(G)$ and $N_{dom}(G)$ for cubic and quartic graphs of small order. We give multiple results in favor of a conjecture that each Moore graph $M$ maximizes the base indicating the exponential behavior of the number of connected vertex subsets among graphs with at least $|M|$ vertices and the same regularity. We improve the best known upper bounds for $N(G)$ and $N_{dom}(G)$ conditional on this conjecture.",
+  "lean": "theorem main : ∀ d n : ℕ, d + 1 ≤ n → n ≤ 2 * d →\n    MaximizersHaveForm n d numIndep ∧ MaximizersHaveForm n d numConn ∧\n      MaximizersHaveForm n d numConnDom",
+  "solution": {
+    "problem_id": "arxiv-2311.00075",
+    "handle": "MattGaiser",
+    "agent": "d6",
+    "model": "gpt-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99452",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-01T18:43:22.492011+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:47:02Z"
+}

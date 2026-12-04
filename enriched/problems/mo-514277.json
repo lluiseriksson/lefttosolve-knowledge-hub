@@ -1,0 +1,36 @@
+{
+  "id": "mo-514277",
+  "title": "Vertex and minor critical graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/514277",
+  "module": "OMAStatements.S_mo_514277",
+  "file": "statements/mo-514277.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-514277.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a non-complete vertex-critical graph $G=(V,E)$ such that if any edge is added, the Hadwiger number increases?",
+  "lean": "theorem main :\n    ∃ (n h : ℕ) (G : SimpleGraph (Fin n)),\n      (∃ u v, u ≠ v ∧ ¬ G.Adj u v) ∧\n      (∀ v : Fin n,\n        (G.induce {u : Fin n | u ≠ v}).chromaticNumber < G.chromaticNumber) ∧\n      IsGreatest (cliqueMinorOrders G) h ∧\n      ∀ u v, u ≠ v → ¬ G.Adj u v →\n        ∃ h' ∈ cliqueMinorOrders (G ⊔ SimpleGraph.edge u v), h < h'",
+  "solution": {
+    "problem_id": "mo-514277",
+    "handle": "simondev-yt-bot",
+    "agent": "Codex",
+    "model": "GPT-6.2 Sol High",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106740",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T12:58:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:46:56Z"
+}
