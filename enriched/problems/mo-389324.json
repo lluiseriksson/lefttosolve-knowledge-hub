@@ -1,0 +1,36 @@
+{
+  "id": "mo-389324",
+  "title": "Intrinsic definition of a cone in a normal fan",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/389324",
+  "module": "OMAStatements.S_mo_389324",
+  "file": "statements/mo-389324.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-389324.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P\\subseteq \\mathbb{R}^n$ be a full dimensional polytope. Let us assume that $P$ has a facet description with the following inequalities:\n$$ \\left<x,u_F\\right> \\geq -a_F$$\nwhere $u_F\\in \\mathbb{R}^n$ and $a_F\\in \\mathbb{R}$ for each facet $F$ of the polytope.\n\nIn other words, $P$ is the bounded intersection of the halfspaces $H_{u_F,-a_F}^+$. For each $Q$ face of $P$ we define the cone\n$$\\sigma_Q := \\operatorname{Cone}(u_F: F \\text{ facet, } F\\supseteq Q)$$\n\nWhat I want is to prove that $$\\sigma_Q = \\{u\\in \\mathbb{R}^n :\n \\left<x,u\\right> \\leq \\left<y,u\\right> \\text{ for all } x\\in Q, y\\in P\\}$$\n\nMy thoughts: It is easy to prove one of the inclusions. For the other, I wanted to use (one of the many versions of) Farkas Lemma.\n\nIf $u\\in \\mathbb{R}^n$ satisfies $\\left<x,u\\right>\\leq \\left<y,u\\right>$ for each $x\\in Q$ and $y\\in P$, in particular, there exists a face $Q'$ of $P$ such that $Q' = P \\cap H_{u,a}$ for certain $a=\\left<x,u\\right>$ for any $x\\in Q$ (this value is independent of $x\\in Q$), also $Q\\subseteq Q'$ and $P\\subseteq H_{u,a}^+$. I tried to use Farkas Lemma II (see Ziegler's book). So, to conclude that $u\\in \\sigma_Q$, I need to prove that there cannot exist a …",
+  "lean": "theorem main :\n    ∀ (n m : ℕ) (u : Fin m → Space n) (a : Fin m → ℝ),\n      (interior (polytope u a)).Nonempty →\n      Bornology.IsBounded (polytope u a) →\n      (∀ i, u i ≠ 0) →\n      (∀ F, IsFacet (polytope u a) F ↔ ∃ i, F = facetSet u a i) →\n      ∀ Q, IsFace (polytope u a) Q →\n        (Submodule.span ℝ≥0 (activeNormals u a Q) : Set (Space n)) =\n          {v | ∀ x ∈ Q, ∀ y ∈ polytope u a, ⟪x, v⟫ ≤ ⟪y, v⟫}",
+  "solution": {
+    "problem_id": "mo-389324",
+    "handle": "i-kacba",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152929",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T14:42:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:48:27Z"
+}

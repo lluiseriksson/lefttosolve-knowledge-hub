@@ -1,0 +1,37 @@
+{
+  "id": "mo-482456",
+  "title": "Colimits in commutative Banach algebras?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/482456",
+  "module": "OMAStatements.S_mo_482456",
+  "file": "statements/mo-482456.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482456.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a complete non-Archimedean field. It is known that the category $\\mathrm{Ban}_K$ of $K$-Banach spaces with bounded linear maps does not have infinite colimits. The usual argument for $\\mathrm{Ban}_K$ not having infinite coproducts of non-zero objects requires rescaling an infinite family of bounded linear maps so that the norms ranging across the family is unbounded.\n\nBut does the category $\\mathrm{CAlg}\\,\\mathrm{Ban}_K$ of commutative unital $K$-Banach algebras with bounded $K$-algebra maps have arbitrary colimits? The above argument fails for commutative unital algebras because one cannot rescale algebra maps preserving 1.",
+  "lean": "theorem main : ∀ (K : Type u) [NormedField K] [CompleteSpace K] [IsUltrametricDist K],\n    ¬ HasColimitsOfSize.{0, 0} (BanachAlg K)",
+  "solution": {
+    "problem_id": "mo-482456",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83267",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T05:11:58.626358+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:48:24Z"
+}

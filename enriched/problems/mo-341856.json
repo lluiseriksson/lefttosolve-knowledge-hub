@@ -1,0 +1,37 @@
+{
+  "id": "mo-341856",
+  "title": "Algebraic language of fundamental results in operator algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/341856",
+  "module": "OMAStatements.S_mo_341856",
+  "file": "statements/mo-341856.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-341856.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Ignoring topological structures of von Neumann algebras, the larger category of Baer $*$-rings was emerged. In the unique text written by Sterling K. Berberian (1), some concepts and results in von Neumann algebras are algebraically given so that they extend to Baer *-rings. \n\nRecently, in two successful attempts (2), fundamental decomposition theorems of Wold, Halmos-Wallen and, Nagy-Fiaos-Langer have been algebraically proved so that one may conclude them in Baer *-rings. \n\nQ. List any fundamental result in von Neumann algebras that can be stated algebraically. They can be reassessed to see whether they can proved algebraically! \n\nExample. Putnam-Fuglede theorem.",
+  "lean": "theorem main :\n    (∀ (A : Type*) [NonUnitalCStarAlgebra A] (a b x : A),\n      star a * a = a * star a → star b * b = b * star b →\n      x * a = b * x → x * star a = star b * x) ∧\n    (∀ (R : Type*) [Ring R] [StarRing R], IsBaerStarRing R →\n      ∀ S : Set R, (∀ p ∈ S, IsStarProjection p) →\n        ∃ q : R, IsStarProjection q ∧ (∀ p ∈ S, p * q = p) ∧\n          ∀ r : R, IsStarProjection r → (∀ p ∈ S, p * r = p) → q * r = q)",
+  "solution": {
+    "problem_id": "mo-341856",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82647",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T05:11:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:48:26Z"
+}

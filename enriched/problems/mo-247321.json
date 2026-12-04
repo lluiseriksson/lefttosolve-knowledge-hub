@@ -1,0 +1,36 @@
+{
+  "id": "mo-247321",
+  "title": "Increasing derivatives of recursively defined polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/247321",
+  "module": "OMAStatements.S_mo_247321",
+  "file": "statements/mo-247321.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247321.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider recursively defined polynomials $f_0(x)=x$ and $f_{n+1}(x)=f_n(x)−f_n'(x) x (1−x)$.\n\nThese polynomials have some special properties, for example $f_n(0)=0$, $f_n(1)=1$, and all $n+1$ roots of $f_n$ are in $[0,1)$. Let $x_n$ denote the largest root of $f_n$. Then $f_n(x_n)=0$, and $f_n'(x_n)>0$. Moreover, $0=x_1 < x_2 < \\dots < x_n < 1$.\n\nI want to prove the following conjecture: $f_n'(x)>f_{n-1}'(x)$ for all $x \\in [x_{n+1},1)$.\n\nSome of the first polynomials are:\n\n• $f_1(x)=x^2$, $f_1'(x)=2x$, $x_1=0$\n\n• $f_2(x)=2 x^3−x^2$, $f_2'(x)=6 x^2−2$, $x_2=\\frac{1}{2}$\n\n• $f_3(x)=6x^4−6x^3+x^2$, $f_3'(x)=24 x^3−18x^2+2x$, $x_3 \\approx 0.7887$\n\n• $f_4(x)=24x^5−36x^4+14x^3−x^2$, $f_4'(x)=120x^4−144x^3+42x^2−2x$, $x_4 \\approx 0.9082$\n\n• $f_5(x)=120 x^6-240 x^5+ 150 x^4-30 x^3 +x^2$, $f_5'(x) =720x^5-1200 x^4+600 x^3-90 x^2+ 2 x$, $x_5 = 0.9587$ \n\nTherefore \n\n• $f_2'(x)−f_1'(x)=6x^2−4x \\geq 0$ for all $x \\geq \\frac{2}{3}$. Note that, $x_2<\\frac{2}{3} < x3$.\n\n• $f_3'(x)−f_2'(x)=24 x^3−24x^2+4x \\geq 0$ for all $x \\geq 0.7887 = x_3 < x_4$.\n\n• $f_4'(x)-f_3'(x)=120 x^4-168x^3+60 x^2-4x \\geq 0$ for all $x \\geq 0.8685 < x_5$",
+  "lean": "theorem main :\n    ∀ (f : ℕ → Polynomial ℝ) (h0 : f 0 = Polynomial.X)\n      (hrec : ∀ n, f (n + 1) = f n - Polynomial.derivative (f n) * Polynomial.X * (1 - Polynomial.X))\n      (n : ℕ) (hn : 2 ≤ n) (x : ℝ) (hx1 : x < 1) (hx : ∀ y : ℝ, (f (n + 1)).IsRoot y → y ≤ x),\n    (Polynomial.derivative (f (n - 1))).eval x < (Polynomial.derivative (f n)).eval x",
+  "solution": {
+    "problem_id": "mo-247321",
+    "handle": "KoaOkano",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/41783",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T13:19:02.602783+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:48:31Z"
+}

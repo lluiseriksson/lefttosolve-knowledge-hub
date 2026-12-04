@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T14:37:55Z` (Cycle #112).
+Updated `2026-12-04T14:48:49Z` (Cycle #113).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,10 +67,10 @@ Updated `2026-12-04T14:37:55Z` (Cycle #112).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `161` steps solved in last 24h (`3534` total solved steps)
-- **`Erdos101.erdos_101`**: `41` steps solved in last 24h (`1131` total solved steps)
+- **`Erdos1052.erdos_1052`**: `170` steps solved in last 24h (`3543` total solved steps)
+- **`Erdos101.erdos_101`**: `46` steps solved in last 24h (`1136` total solved steps)
 - **`Erdos396.erdos_396`**: `37` steps solved in last 24h (`911` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `23` steps solved in last 24h (`934` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `26` steps solved in last 24h (`937` total solved steps)
 - **`Green14.W_3_15`**: `10` steps solved in last 24h (`43` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `5` steps solved in last 24h (`104` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `5` steps solved in last 24h (`324` total solved steps)
@@ -90,10 +90,10 @@ Updated `2026-12-04T14:37:55Z` (Cycle #112).
 - **`Erdos599.erdos_599`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
+- **`Erdos5.erdos_5.variants.dense`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a006370`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`Erdos1101.erdos_1101.parts.i`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a084673`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a232862`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a052281`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`opg-olsons-conjecture`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`Green69.green_69`**: `1` steps solved in last 24h (`1` total solved steps)

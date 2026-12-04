@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a314772",
+  "title": "A314772: Coordination sequence Gal.4.126.3 where Gal.u.t.v denotes the coordination sequence for a vertex of type v in tiling number t in t",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 8,
+  "points": 24,
+  "ref": "https://oeis.org/A314772",
+  "module": "OMAStatements.S_oeis_a314772",
+  "file": "statements/oeis-a314772.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a314772.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectures from Chai Wah Wu, Apr 15 2025: a(n) = 2*a(n-5) - a(n-10) for n > 13. G.f.: (-2*x^13 - 2*x^12 + x^10 + 7*x^9 + 13*x^8 + 17*x^7 + 21*x^6 + 24*x^5 + 19*x^4 + 13*x^3 + 9*x^2 + 5*x + 1)/(x^10 - 2*x^5 + 1).",
+  "lean": "theorem main :\n    PowerSeries.mk (fun n => (a n : ℚ)) * (X ^ 10 - 2 * X ^ 5 + 1) =\n      -2 * X ^ 13 - 2 * X ^ 12 + X ^ 10 + 7 * X ^ 9 + 13 * X ^ 8 + 17 * X ^ 7 + 21 * X ^ 6 + 24 * X ^ 5 + 19 * X ^ 4 + 13 * X ^ 3 + 9 * X ^ 2 + 5 * X + 1 ∧\n    ∀ n : ℕ, 13 < n → (a n : ℤ) = 2 * a (n - 5) - a (n - 10)",
+  "solution": {
+    "problem_id": "oeis-a314772",
+    "handle": "jleguina",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/40445",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-01T13:08:33.838691+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:48:32Z"
+}

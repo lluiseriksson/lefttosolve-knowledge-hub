@@ -1,0 +1,36 @@
+{
+  "id": "mo-182628",
+  "title": "Polynomials orthogonal w.r.t. the logarithmic weight",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/182628",
+  "module": "OMAStatements.S_mo_182628",
+  "file": "statements/mo-182628.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-182628.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently, I have encountered the family of orthogonal polynomials $p_{n}(x)$ which is orthogonal w.r.t. the function $-\\ln(x)$ on $(0,1)$. This means we have\n$$\\int_{0}^{1}p_{n}(x)p_{m}(x)\\ln(1/x)dx=\\delta_{mn}, \\quad \\forall m,n\\geq0.$$\n\nMost likely, this family of orthogonal polynomials have been studied in past since the weight function is very simple. Nevertheless, I found no really useful information about them till now. Primarily, I am interested in the coefficients from the three-term recurrence relation but any other properties related to $p_{n}(x)$ would be valuable. It seems this family does to match any of the well known and described family of orthogonal polynomials (belonging to the Askey scheme).\n\nAny relevant information on literature is desirable. Thank you.",
+  "lean": "theorem main : ∀ (p : ℕ → Polynomial ℝ) (a b : ℕ → ℝ),\n    p 0 = 1 → b 0 = 0 → (∀ n, 0 < b (n + 1)) →\n    (∀ n m, moment (p n * p m) = if n = m then 1 else 0) →\n    (∀ n, X * p n = b (n + 1) • p (n + 1) + a n • p n + b n • p (n - 1)) →\n    ∀ n, a n = diagonal (polynomials n).2 ∧ b (n + 1) = offDiagonal (polynomials n)",
+  "solution": {
+    "problem_id": "mo-182628",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82293",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T05:11:58.439153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:48:25Z"
+}

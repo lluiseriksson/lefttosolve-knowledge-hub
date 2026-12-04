@@ -1,0 +1,37 @@
+{
+  "id": "mo-336294",
+  "title": "Martingales and intersection of random walks",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/336294",
+  "module": "OMAStatements.S_mo_336294",
+  "file": "statements/mo-336294.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336294.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G=(V,E)$ be a graph with $n$ vertices. Consider a pair of independent simple random walks $(X,Y)$ on the graph, each of length $L$ starting from a node $v \\in V$. We denote a length-$L$ random walk $X$ as a tuple in $V^L$, as $(X_1,\\ldots, X_L)$. Now consider an estimate of number of intersections in such a pair of random walks, given by \n\\begin{align}\nT (X,Y)= \\sum_{j=1}^L \\sum_{k=1}^L \\mathbb{I}_{\\{ X_j = Y_k\\}}\n\\end{align}\nwhere $\\mathbb{I}_{\\{\\cdot\\}}$ is the indicator function of the event $\\{\\cdot\\}$. My question is can the random variable $T(X,Y)$ be represented as a martingale (plus some reminder terms) ?",
+  "lean": "theorem main : ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (v : Fin n),\n    ∃ M : History n → ℚ, ∀ h, Valid G v h →\n      intersections v h = M h + compensator G v h ∧\n      (∑ z ∈ successors G v h, M (z :: h)) / (successors G v h).card = M h",
+  "solution": {
+    "problem_id": "mo-336294",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84920",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T05:12:00.99743+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:48:26Z"
+}

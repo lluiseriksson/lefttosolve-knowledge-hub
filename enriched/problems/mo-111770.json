@@ -1,0 +1,36 @@
+{
+  "id": "mo-111770",
+  "title": "Cycling through the Zeta Garden: Zeta functions for graphs, cycle index polynomials, and determinants",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/111770",
+  "module": "OMAStatements.S_mo_111770",
+  "file": "statements/mo-111770.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-111770.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Zeta functions abound in mathematics. Audrey Terras describes in Zeta Functions and Chaos three zeta functions--the zeta fct. of a projective non-singular algebraic variety; the Artin-Mazur zeta function; and a special Reulle (aka dynamical systems or Smale) zeta function, the Ihara zeta function for a graph $G$--all can be expressed in the same basic form:\n\n$$\\zeta(u)=\\exp\\left ( \\sum_{m\\geq 1} \\frac{N_mu^m}{m} \\right ).$$\n\nFor graph zeta functions $\\zeta(u,G_n)$ typically $N_m$ is the number of closed walks of $m$ steps (with some qualifications) on the graph $G$ with $n$ vertices and is related to the trace of the power of an edge adjacency matrix. For a vertex adjacency matrix $A_n$, also $N_m = \\operatorname{tr}[A_n^m]$ (e.g., A054878 and A092297). (Edited per draks' comment.)\n\nYou can use the general heuristic $O=KPK^{-1}\\Leftrightarrow P=K^{-1}OK$ to obtain \n\n$$\\operatorname{tr}(A)=\\ln[\\operatorname{det}[\\exp(A)]] \\Leftrightarrow \\operatorname{det}(A)=\\exp[\\operatorname{tr}[\\ln(A)]]$$\n\nand then\n\n$$\\operatorname{det}(I-uA_n)=\\exp[\\operatorname{tr}[\\ln(I-uA_n)]]=\\exp\\left( -\\sum_{m\\geq 1} \\frac{\\operatorname{tr}(A_n^m)u^m}{m} \\right)$$\n$$=\\exp\\left (-\\sum_{m\\geq 1} …",
+  "lean": "theorem main : ∀ (n : ℕ) (z : ℂ), appell n z =\n    ∑ σ : Equiv.Perm (Fin n),\n      (((Equiv.Perm.sign σ : ℤˣ) : ℤ) : ℂ) *\n      (z + Real.eulerMascheroniConstant) ^ (Fintype.card (Function.fixedPoints σ)) *\n      (σ.cycleType.map fun j => riemannZeta (j : ℂ)).prod",
+  "solution": {
+    "problem_id": "mo-111770",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82204",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-01T05:11:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:48:21Z"
+}

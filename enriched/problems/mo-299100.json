@@ -1,0 +1,36 @@
+{
+  "id": "mo-299100",
+  "title": "Eigenvalues of special sum of Hermitian matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/299100",
+  "module": "OMAStatements.S_mo_299100",
+  "file": "statements/mo-299100.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-299100.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In my research on linear algebra and its applications, I have come across the following problem which has stumped me:\n\n Let $ A $ be a positive definite matrix and let $ D $ be a positive diagonal matrix with entries on the main diagonal: $ d_1,d_2,...,d_n $, both $ A $ and $ D $ have the same dimension $ n \\times n $. I was interested in understanding how the eigenvalues of the sum $ A + ADA $ qualitatively behave with respect to the eigenvalues of $ A $ and the entries $ d_1,...,d_n $.\n\nI thought since this sum has a special form, one could hopefully say a bit more analytically than by exclusively using the fact that the two summands are Hermitian. I thought about using some other techniques, perhaps expressing the product of $A$ and $ D $ as a polynomial of $ A $, but unfortunately, I am stuck. I certainly appreciate all help on this.",
+  "lean": "theorem main : ∀ (n : ℕ) [NeZero n] (A : Matrix (Fin n) (Fin n) ℂ) (hA : A.PosDef)\n    (d : Fin n → ℝ) (_hd : ∀ i, 0 < d i),\n    ∃ hB : (augmented A d).IsHermitian, ∀ i : Fin n,\n      let a := orderedEigenvalues hA.isHermitian i\n      let b := orderedEigenvalues hB i\n      let dMin := Finset.univ.inf' Finset.univ_nonempty d\n      let dMax := Finset.univ.sup' Finset.univ_nonempty d\n      a + dMin * a ^ 2 ≤ b ∧ b ≤ a + dMax * a ^ 2",
+  "solution": {
+    "problem_id": "mo-299100",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119005",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T13:40:02.751199+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:48:30Z"
+}
