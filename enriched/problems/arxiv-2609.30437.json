@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.30437",
+  "title": "Sharp critical Strichartz estimates for a resonant hyperbolic Schrödinger flow on the 3D waveguide",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.30437",
+  "module": "OMAStatements.S_arxiv_2609_30437",
+  "file": "statements/arxiv-2609.30437.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.30437.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The precise dependence on $T$ in the intermediate regime $N^{-1}<T<1$ remains open.\n\nWe study critical Strichartz estimates for the resonant hyperbolic Schrödinger flow on the waveguide $\\mathbb{R} \\times \\mathbb{T}^2$. For initial data localized to frequencies at most $N$, we prove that the unit-time $L^2\\to L^{10/3}$ operator norm has sharp order $N^{1/5}$. We further track its dependence on the observation length, obtaining sharp estimates in the short- and long-time regimes and characterizing the frequency-dependent intervals on which the critical estimate remains lossless. The precise dependence on $T$ in the intermediate regime $N^{-1}<T<1$ remains open. The upper bounds are obtained by lifting the global endpoint estimate on the elliptic cylinder $\\mathbb{R} \\times \\mathbb{T}$ to Hilbert-valued data, preserving its time summability, and combining this with periodic Bernstein and interpolation. The lower bounds exploit an exact integer null direction in the periodic frequency lattice together with a suitably scaled Euclidean wave packet. Finally, using a Bloch--Floquet transference argument, we recover the known elliptic unit-time estimate from compact torus theory and obtain a lossless elliptic estimate on frequency-dependent short time intervals.",
+  "lean": "theorem main :\n    ∀ χ : ℝ → ℝ, IsCutoff χ → ∃ c C : ℝ, 0 < c ∧ 0 < C ∧\n      ∀ j : ℕ, 1 ≤ j →\n        let N : ℕ := 2 ^ j\n        let growth : ℝ := (N : ℝ) ^ (1 / 5 : ℝ)\n        (∀ f : Frequency → ℂ, MemLp f 2 frequencyMeasure →\n          outputNorm χ N f ≤ ENNReal.ofReal (C * growth) * eLpNorm f 2 frequencyMeasure) ∧\n        ∃ f : Frequency → ℂ, MemLp f 2 frequencyMeasure ∧ eLpNorm f 2 frequencyMeasure = 1 ∧\n          ENNReal.ofReal (c * growth) ≤ outputNorm χ N f",
+  "solution": {
+    "problem_id": "arxiv-2609.30437",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129709",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T06:00:50.310624+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:57:00Z"
+}

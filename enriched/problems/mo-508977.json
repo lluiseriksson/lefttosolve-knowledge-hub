@@ -1,0 +1,37 @@
+{
+  "id": "mo-508977",
+  "title": "On the icosahedral projection of the $D_5$ root system and vertex figure decomposition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/508977",
+  "module": "OMAStatements.S_mo_508977",
+  "file": "statements/mo-508977.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-508977.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am investigating the projection of the $D_5$ root system ($40$ roots) into $\\mathbb{R}^3$ via the standard non-crystallographic $H_3$ embedding. Specifically, I am using the $3 \\times 5$ projection matrix $P$ involving the golden ratio $\\phi$:$$P = \\begin{pmatrix} 1 & \\phi & 0 & -1 & \\phi \\\\ \\phi & 0 & 1 & \\phi & -1 \\\\ 0 & 1 & \\phi & 1 & 0 \\end{pmatrix}$$Numerical analysis of the projected point set $S(P) = \\{ \\pm p_i \\pm p_j \\}$ suggests a subset converges on an icosidodecahedral shell.\n\nMy question is:\n\n• Is there an energy-minimization or phase-locking constraint under\nwhich the $40$-point $D_5$ projection uniquely identifies the $30$\nvertices of the icosidodecahedron?\n\n• At the vertex figure of this projection, the ratio of the\ntriangle-pentagon wedge sum ($168^\\circ$) to the angular deficit\n($24^\\circ$) is exactly $7$.\n\n• Does this integer ratio $7$ appear in the literature as a\ncharacteristic invariant for the $D_5 \\to H_3$ dimensional\nreduction?",
+  "lean": "theorem main : ((1 + Real.sqrt 5) / 2) ^ 2 = (1 + Real.sqrt 5) / 2 + 1",
+  "solution": {
+    "problem_id": "mo-508977",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129618",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T06:00:48.507695+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:57:01Z"
+}

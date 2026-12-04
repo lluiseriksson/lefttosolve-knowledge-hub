@@ -1,0 +1,37 @@
+{
+  "id": "mo-340006",
+  "title": "Under what conditions on $A$ and $v$ is the size of the sumset $v \\cdot A + A$ over $\\mathbb{F}_p$ equal or close to $|A|^2$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/340006",
+  "module": "OMAStatements.S_mo_340006",
+  "file": "statements/mo-340006.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-340006.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be a prime, let $A$ be a subset of $\\mathbb{F}_p$, and let $v \\in \\mathbb{F}_p \\setminus \\{0\\}$.\n\nUnder what conditions is $|v \\cdot A + A|$ (that is, $|\\{ va + b : a \\in A,\\ b \\in A \\}|$) equal to or close to $|A|^2$?\n\nI'm particularly interested in the case where $A = [0, 2^k)$, $p > 2^{2k}$, and $v$ is an element of multiplicative order $3$ in $\\mathbb{F}_p^\\times$ (so typically close to $p$ in bit length).\n\nProgress so far\n\nObviously, if $A = [0, 2^k)$, $p > 2^{2k}$, and $v$ were instead equal to $2^k$, then $|v \\cdot A + A|$ would trivially be equal to $|A|^2$. And if $v$ were a random element of $\\mathbb{F}_p$, heuristically I think we'd expect $|v \\cdot A + A| \\approx |A|^2$. The actual problem is nontrivial because the length of $v$ is within $k$ bits of $p$, so $v \\cdot A$ \"wraps around\", potentially leading to multiple ways of obtaining the same element.\n\nCauchy–Davenport says that $|v \\cdot A + A| > 2|A| - 1$, but that is not helpful.\n\nOne approach is to try to determine whether $v \\cdot A$ has a nonempty intersection with $(-2^k, 2^k)$; if that intersection is empty then there cannot be two ways to obtain an element, and so we will have $|v \\cdot A + A| = …",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (v : ZMod p), v ≠ 0 →\n    (∀ A : Finset (ZMod p), (pairSums A v).card = A.card^2 ↔\n      ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, ∀ d ∈ A, a ≠ c → v*(a-c) ≠ d-b) ∧\n    (v^3 = 1 → v ≠ 1 → ∀ m : ℕ, 0 < m → m^2 < p →\n      m^2 ≤ 2 * (intervalSums p m v).card ∧\n      (3*(m-1)^2 < p → (intervalSums p m v).card = m^2) ∧\n      (tripleSums p m v).card ≤ (2*m-1)^2)",
+  "solution": {
+    "problem_id": "mo-340006",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145947",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T05:44:29.207328+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:57:04Z"
+}

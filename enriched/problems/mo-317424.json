@@ -1,0 +1,36 @@
+{
+  "id": "mo-317424",
+  "title": "Local well-posedness of the quadratic NLS on the 1D torus",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/317424",
+  "module": "OMAStatements.S_mo_317424",
+  "file": "statements/mo-317424.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-317424.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the proof of the local well-posedness of the quadratic nonlinear Schrödinger equation\n$\\mathrm{i} \\,\\partial_t u + \\Delta u \\pm \\left|u\\right| u = 0$\non the 1D torus in $H^s$ for $s > 1$ (a good reference would suffice)?\n\n$H^s(\\mathbb{T})$ is an algebra, but $\\left|u\\right| u$ is not of\nthe form $u^2$, $\\overline{u}u$ or $\\overline{u}^2$ and so the LWP doest not immediately follow from the Banach contraction mapping principle.\n\nThe LWP should hold according to Tao's webpage (even for $s > 0$). However, the above problem is not covered by Theorem I in [Bo1993] (reference as on Tao's webpage) and in fact Remark (ii) after Proposition 5.73 states that uniqueness of the solutions is unclear.",
+  "lean": "theorem main : ∀ (X : Type) [MetricSpace X] [CompleteSpace X] [Nonempty X] (K : NNReal) (f : X → X),\n    ContractingWith K f → ∃! x, f x = x",
+  "solution": {
+    "problem_id": "mo-317424",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129315",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T05:57:13.7677+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:57:03Z"
+}

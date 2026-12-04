@@ -1,10 +1,10 @@
 {
-  "updated_utc": "2026-12-04T05:47:10Z",
-  "cycle": 76,
+  "updated_utc": "2026-12-04T05:57:10Z",
+  "cycle": 77,
   "active_frontiers": [
     {
       "root_problem": "Erdos1052.erdos_1052",
-      "solved_steps_count": 3457,
+      "solved_steps_count": 3459,
       "solved_last_24h": 61,
       "latest_step_utc": "2026-12-04T05:31:32.293475+00:00",
       "sample_latest_steps": [
@@ -17,7 +17,7 @@
     },
     {
       "root_problem": "Erdos101.erdos_101",
-      "solved_steps_count": 1111,
+      "solved_steps_count": 1112,
       "solved_last_24h": 21,
       "latest_step_utc": "2026-12-04T04:24:24.92262+00:00",
       "sample_latest_steps": [
@@ -31,14 +31,27 @@
     {
       "root_problem": "Erdos396.erdos_396",
       "solved_steps_count": 906,
-      "solved_last_24h": 16,
-      "latest_step_utc": "2026-12-04T05:31:40.406767+00:00",
+      "solved_last_24h": 17,
+      "latest_step_utc": "2026-12-04T05:38:24.78175+00:00",
       "sample_latest_steps": [
+        "Erdos396.erdos_396.R1.H2.R1.H3.R1.H1.R3.H3.R1.H1",
         "Erdos396.erdos_396.R1.H2.R2.H2.R2.H2.R1.H2.R3.H2",
         "Erdos396.erdos_396.R1.H2.R1.H3.R2.H1.R3.H3.R2.H1",
         "Erdos396.erdos_396.R1.H2.R1.H3.R2.H1.R2.H3.R1.H1",
-        "Erdos396.erdos_396.R2.H2.R3.H2.R1.H3.R3.H3.R1.H1",
-        "Erdos396.erdos_396.R1.H2.R3.H2.R2.H2.R1.H3.R1.H1.R1.H1"
+        "Erdos396.erdos_396.R2.H2.R3.H2.R1.H3.R3.H3.R1.H1"
+      ]
+    },
+    {
+      "root_problem": "Erdos142.erdos_142.variants.lower",
+      "solved_steps_count": 933,
+      "solved_last_24h": 9,
+      "latest_step_utc": "2026-12-04T05:38:18.390127+00:00",
+      "sample_latest_steps": [
+        "Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1",
+        "Erdos142.erdos_142.variants.lower.R4.H1.R6.H2.R1.H1.R1.H1.R1.H1.R1.H1",
+        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R1.H1.R2.H2.R1.H1",
+        "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H3.R1.H1.R2.H3.R1.H1.R1.H2",
+        "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R3.H1.R3.H2.R1.H1.R1.H1"
       ]
     },
     {
@@ -52,19 +65,6 @@
         "arxiv-2509.07792.R1.H1.R1.H2",
         "arxiv-2509.07792.R1.H1.R1.H4",
         "arxiv-2509.07792.R1.H1"
-      ]
-    },
-    {
-      "root_problem": "Erdos142.erdos_142.variants.lower",
-      "solved_steps_count": 932,
-      "solved_last_24h": 7,
-      "latest_step_utc": "2026-12-04T05:07:18.154547+00:00",
-      "sample_latest_steps": [
-        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R1.H1.R2.H2.R1.H1",
-        "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H3.R1.H1.R2.H3.R1.H1.R1.H2",
-        "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R3.H1.R3.H2.R1.H1.R1.H1",
-        "Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1.R1.H4",
-        "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H1.R2.H2"
       ]
     },
     {
@@ -127,8 +127,8 @@
       "sample_latest_steps": [
         "Erdos599.erdos_599.R2.H1.R1.H2",
         "Erdos599.erdos_599.R2.H1",
-        "Erdos599.erdos_599.R1.H2",
         "Erdos599.erdos_599.R1.H2.R1.H1",
+        "Erdos599.erdos_599.R1.H2",
         "Erdos599.erdos_599.R2.H1.R1.H1"
       ]
     },
@@ -176,16 +176,36 @@
       "sample_latest_steps": [
         "Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H2.R1.H1",
         "Erdos5.erdos_5.variants.goldston_pintz_yildirim.R1.H3.R1.H1",
-        "Erdos5.erdos_5.variants.goldston_pintz_yildirim.R2.H1.R1.H3",
         "Erdos5.erdos_5.variants.goldston_pintz_yildirim.R2.H1",
+        "Erdos5.erdos_5.variants.goldston_pintz_yildirim.R2.H1.R1.H3",
         "Erdos5.erdos_5.variants.goldston_pintz_yildirim.R2.H2"
+      ]
+    },
+    {
+      "root_problem": "Erdos1159.erdos_1159",
+      "solved_steps_count": 2,
+      "solved_last_24h": 1,
+      "latest_step_utc": "2026-12-04T05:44:34.259381+00:00",
+      "sample_latest_steps": [
+        "Erdos1159.erdos_1159.R2.H2",
+        "Erdos1159.erdos_1159.R1.H1"
+      ]
+    },
+    {
+      "root_problem": "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast",
+      "solved_steps_count": 2,
+      "solved_last_24h": 1,
+      "latest_step_utc": "2026-12-04T05:44:31.103683+00:00",
+      "sample_latest_steps": [
+        "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R1.H3",
+        "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H1"
       ]
     },
     {
       "root_problem": "oeis-a335360",
       "solved_steps_count": 1,
       "solved_last_24h": 1,
-      "latest_step_utc": "2026-12-04T05:39:40.000Z",
+      "latest_step_utc": "2026-12-04T05:39:43.478446+00:00",
       "sample_latest_steps": [
         "oeis-a335360.R1.H1"
       ]
@@ -784,29 +804,6 @@
       "latest_step_utc": "2026-12-03T16:10:40.83178+00:00",
       "sample_latest_steps": [
         "oeis-a271644.R1.H1"
-      ]
-    },
-    {
-      "root_problem": "opg-unfriendly-partitions",
-      "solved_steps_count": 2,
-      "solved_last_24h": 1,
-      "latest_step_utc": "2026-12-03T12:56:52.016269+00:00",
-      "sample_latest_steps": [
-        "opg-unfriendly-partitions.R1.H2.R1.H1",
-        "opg-unfriendly-partitions.R1.H1"
-      ]
-    },
-    {
-      "root_problem": "WeierstrassCurve.Affine.NumberField.weakBSD",
-      "solved_steps_count": 30,
-      "solved_last_24h": 1,
-      "latest_step_utc": "2026-12-03T12:54:27.000Z",
-      "sample_latest_steps": [
-        "WeierstrassCurve.Affine.NumberField.weakBSD.R1.H3.R2.H2",
-        "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H2.R1.H2.R1.H2.R1.H1",
-        "WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H2.R1.H1",
-        "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R2.H2.R2.H1.R1.H2",
-        "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R1.H1.R2.H3"
       ]
     }
   ]

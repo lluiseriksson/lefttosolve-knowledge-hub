@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1810.02425",
+  "title": "Limit Theorems for Descents in Permutations and Arithmetic Progressions in $\\mathbb{Z}/p\\mathbb{Z}$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1810.02425",
+  "module": "OMAStatements.S_arxiv_1810_02425",
+  "file": "statements/arxiv-1810.02425.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1810.02425.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that there is no local limit theorem for 3-APs, but a proof of this remains elusive.\n\nWe prove a quantitative local limit theorem for the number of descents in a random permutation. Our proof uses a conditioning argument and is based on bounding the characteristic function $φ(t)$ of the number of descents. We also establish a central limit theorem for the number of 3-term arithmetic progressions (3-APs) in a random subset of $\\mathbb{Z}/p\\mathbb{Z}$. We conjecture that there is no local limit theorem for 3-APs, but a proof of this remains elusive. A promising avenue of proof is to condition on the size of the subset and show that the resulting distributions are too far apart for different sizes. This has proven difficult because the distances between these conditioned distributions on are the same order as their standard deviations such that the constant multiple between them is not very large.",
+  "lean": "theorem main :\n    ∃ ε : ℝ, 0 < ε ∧ ∀ N : ℕ,\n      ∃ (p : ℕ) (hp : Nat.Prime p) (x : ℤ), 5 ≤ p ∧ N ≤ p ∧\n        letI : NeZero p := ⟨hp.ne_zero⟩\n        ε ≤ |deviation p * pointMass p x - normalDensity (((x : ℝ) - mean p) / deviation p)|",
+  "solution": {
+    "problem_id": "arxiv-1810.02425",
+    "handle": "Air-crypto",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130133",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-02T06:24:02.443871+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:56:56Z"
+}

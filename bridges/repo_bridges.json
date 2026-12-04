@@ -1,14 +1,110 @@
 {
-  "updated_utc": "2026-12-04T05:47:10Z",
-  "cycle": 76,
-  "count": 1458,
+  "updated_utc": "2026-12-04T05:57:10Z",
+  "cycle": 77,
+  "count": 1481,
   "items": [
+    {
+      "problem_id": "Erdos1159.erdos_1159",
+      "title": "Erdős Problem 1159",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-04T05:44:34.259381+00:00",
+      "pr_url": "",
+      "fields": [
+        "Combinatorics",
+        "Geometry"
+      ],
+      "difficulty": 60,
+      "module": "FormalConjectures.ErdosProblems.«1159»",
+      "proofFile": "proofs/Erdos1159.erdos_1159.lean",
+      "lean_preview": "theorem erdos_1159 :\n    ∃ C : ℕ, 1 < C ∧\n      ∀ (P L : Type) (_ : Membership P L) (_ : Fintype P) (_ : Fintype L),\n        ∀ _ : ProjectivePlane P L, ∃ S : Set P, ∀ l : L,\n          1 ≤ (S ∩ {p : P | p ∈ l}).ncard ∧ (S ∩ {p : P | p ∈ l}).ncard ≤ C",
+      "open_steps_remaining": [
+        "Erdos1159.erdos_1159.R2.H1"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős"
+      ],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers",
+        "erdos-36-minimum-overlap"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 125
+    },
+    {
+      "problem_id": "Erdos1159.erdos_1159.R2.H2",
+      "title": "Step H2 of Erdős Problem 1159",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T05:44:34.259381+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145941",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1159_erdos_1159_R2",
+      "proofFile": "proofs/Erdos1159.erdos_1159.R2.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a386921",
+      "title": "A386921: Numerators of the partial sums of 1/d(prime(k)+1), where d is the number of divisors function.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T05:44:32.013342+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/146046",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a386921",
+      "proofFile": "proofs/oeis-a386921.lean",
+      "lean_preview": "theorem main : Asymptotics.IsEquivalent Filter.atTop\n    (fun n : ℕ => ((S n : ℚ) : ℝ))\n    (fun n : ℕ => K * (n : ℝ) / Real.log n ^ ((3 : ℝ) / 2))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "det-matrix-product-verification-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 95
+    },
     {
       "problem_id": "mo-437980",
       "title": "Can a billiard rack be a square, for every number of balls?",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-04T05:44:30.000Z",
+      "created_at": "2026-12-04T05:44:31.939802+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/146075",
       "fields": [
         "Convex & Discrete Geometry"
@@ -36,19 +132,91 @@
       "priority_score": 108
     },
     {
-      "problem_id": "oeis-a386921",
-      "title": "A386921: Numerators of the partial sums of 1/d(prime(k)+1), where d is the number of divisors function.",
+      "problem_id": "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast",
+      "title": "Becher and Hoffmann's question",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-04T05:44:31.103683+00:00",
+      "pr_url": "",
+      "fields": [
+        "Associative Rings",
+        "Field Theory",
+        "K-Theory"
+      ],
+      "difficulty": 47,
+      "module": "FormalConjectures.Other.SymbolLengthMilnorKTheory",
+      "proofFile": "proofs/SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.lean",
+      "lean_preview": "theorem symbol_length_problem.variants.degree_two_isLeast :\n    ∀ m p : ℕ, 1 ≤ m → p.Prime →\n      IsLeast (symbolLengthBounds (MvRatFunc (Fin m) ℂ) p 2) (m - 1)",
+      "open_steps_remaining": [
+        "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R2.H1",
+        "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R2.H2",
+        "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R1.H1",
+        "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R1.H2",
+        "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2",
+        "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1",
+        "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H2",
+        "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H3"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "group",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "unary-tracker-t-count-lower-bounds",
+        "erdos-1033-triangle-degree-sum",
+        "legendre-symbol-determinants-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 130
+    },
+    {
+      "problem_id": "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R1.H3",
+      "title": "Step H3 of SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T05:44:31.103683+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145992",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_SymbolLengthMilnorKTheory_symbol_length_problem_variants_degree_two_isLeast_R1_H1_R1_H2_R1",
+      "proofFile": "proofs/SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R1.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "paper151-sharp-low-degree-spectral-tests",
+        "point-span-tangent-absorption",
+        "respaldo-point-span-tangent-absorption",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "oeis-a214785",
+      "title": "A214785: Numbers k such that k + 6 = A214783(k).",
       "outcome": "pending",
-      "polarity": "disproof",
-      "created_at": "2026-12-04T05:44:30.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/146046",
+      "polarity": "proof",
+      "created_at": "2026-12-04T05:44:30.098806+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145951",
       "fields": [
         "Number Theory"
       ],
-      "difficulty": 37,
-      "module": "OMAStatements.S_oeis_a386921",
-      "proofFile": "proofs/oeis-a386921.lean",
-      "lean_preview": "theorem main : Asymptotics.IsEquivalent Filter.atTop\n    (fun n : ℕ => ((S n : ℚ) : ℝ))\n    (fun n : ℕ => K * (n : ℝ) / Real.log n ^ ((3 : ℝ) / 2))",
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a214785",
+      "proofFile": "proofs/oeis-a214785.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, IsTerm n → n.Prime",
       "open_steps_remaining": [],
       "domains": [
         "analytic_number_theory_arithmetic"
@@ -58,47 +226,87 @@
       ],
       "matched_repos": [
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "det-matrix-product-verification-certificates"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
-      "priority_score": 95
+      "priority_score": 97
     },
     {
-      "problem_id": "oeis-a335360",
-      "title": "A335360: Numbers m such that the number of unordered Goldbach partitions of 2m is greater than the number of unordered Goldbach partitions ",
-      "outcome": "open",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-04T05:39:40.000Z",
-      "pr_url": "",
+      "problem_id": "mo-340006",
+      "title": "Under what conditions on $A$ and $v$ is the size of the sumset $v \\cdot A + A$ over $\\mathbb{F}_p$ equal or close to $|A|^2$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T05:44:29.207328+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145947",
       "fields": [
+        "Number Theory",
         "Combinatorics"
       ],
-      "difficulty": 45,
-      "module": "OMAStatements.S_oeis_a335360",
-      "proofFile": "proofs/oeis-a335360.lean",
-      "lean_preview": "theorem main : IsGreatest {m : ℕ | 1 ≤ m ∧ G (4 * m) < G (2 * m)} 353",
-      "open_steps_remaining": [
-        "oeis-a335360.R1.H2"
-      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_340006",
+      "proofFile": "proofs/mo-340006.lean",
+      "lean_preview": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (v : ZMod p), v ≠ 0 →\n    (∀ A : Finset (ZMod p), (pairSums A v).card = A.card^2 ↔\n      ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, ∀ d ∈ A, a ≠ c → v*(a-c) ≠ d-b) ∧\n    (v^3 = 1 → v ≠ 1 → ∀ m : ℕ, 0 < m → m^2 < p →\n      m^2 ≤ 2 * (intervalSums p m v).card ∧\n      (3*(m-1)^2",
+      "open_steps_remaining": [],
       "domains": [
-        "analytic_number_theory_arithmetic"
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
       ],
       "matched_keywords": [
-        "goldbach"
+        "np",
+        "prime"
       ],
       "matched_repos": [
-        "paper150-higher-dim-partitions"
+        "riemann-prime-resolvent",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "heisenberg-large-davenport",
+        "respaldo-riemann-prime-resolvent",
+        "unitary-multiplicative-finite-free-info",
+        "vinogradov-two-source-extractors-certificates"
       ],
-      "top_repo_score": 5,
-      "priority_score": 106
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-480340",
+      "title": "Asymptotic dimension of graph families representing each finite group",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T05:42:45.038405+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/mo-480340.lean",
+      "fields": [
+        "Combinatorics",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_480340",
+      "proofFile": "proofs/mo-480340.lean",
+      "lean_preview": "theorem main :\n    ∀ C : GraphClass, closedUnderContractions C → realizesAllFiniteGroups C →\n      ∀ d : ℕ, ¬ hasAsymptoticDimensionAtMost C d",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "group"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "openai-simple-polytope-diameter-certificates",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "erdos-1033-triangle-degree-sum",
+        "graph-slepian-area-laws",
+        "npt-bound-entanglement-sharp-dimension-family"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
     },
     {
       "problem_id": "oeis-a335360.R1.H1",
       "title": "Step H1 of A335360: Numbers m such that the number of unordered Goldbach partitions of 2m is greater than the number of unordered Goldbach partitions ",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-04T05:39:40.000Z",
+      "created_at": "2026-12-04T05:39:43.478446+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145916",
       "fields": [],
       "difficulty": null,
@@ -123,7 +331,7 @@
       "title": "Characters and weights of Hilbert modular forms",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-04T05:39:36.000Z",
+      "created_at": "2026-12-04T05:39:38.883269+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145851",
       "fields": [
         "Number Theory",
@@ -157,6 +365,70 @@
       ],
       "top_repo_score": 7,
       "priority_score": 129
+    },
+    {
+      "problem_id": "oeis-a099155",
+      "title": "A099155: Maximum length of a simple path with no chords in the n-dimensional hypercube, also known as snake-in-the-box problem.",
+      "outcome": "known",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T05:38:41.851333+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/73973",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_oeis_a099155",
+      "proofFile": "proofs/oeis-a099155.lean",
+      "lean_preview": "theorem main : a 8 = 97",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "hypercube"
+      ],
+      "matched_repos": [
+        "hypercube-edge-c6-q4",
+        "hypercube-generalized-turan-q4",
+        "nonabelian-hypercube-plaquette-curvature",
+        "erdos-86-hypercube-c4",
+        "hypercube-edge-q3-q4",
+        "hypercube-vertex-q4-q5"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 84
+    },
+    {
+      "problem_id": "Erdos396.erdos_396.R1.H2.R1.H3.R1.H1.R3.H3.R1.H1",
+      "title": "Step H1 of Erdos396.erdos_396.R1.H2.R1.H3.R1.H1.R3.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T05:38:24.78175+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/73962",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos396_erdos_396_R1_H2_R1_H3_R1_H1_R3_H3_R1",
+      "proofFile": "proofs/Erdos396.erdos_396.R1.H2.R1.H3.R1.H1.R3.H3.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "prime"
+      ],
+      "matched_repos": [
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "erdos-1033-triangle-degree-sum"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
     },
     {
       "problem_id": "mo-364052",
@@ -221,48 +493,6 @@
       ],
       "top_repo_score": 6,
       "priority_score": 81
-    },
-    {
-      "problem_id": "oeis-a350520",
-      "title": "A350520: The number of degree-n^2 polynomials over Z/2Z that can be written as f(f(x)) where f is a polynomial.",
-      "outcome": "open",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-04T05:35:17.450937+00:00",
-      "pr_url": "",
-      "fields": [
-        "General Algebra"
-      ],
-      "difficulty": 45,
-      "module": "OMAStatements.S_oeis_a350520",
-      "proofFile": "proofs/oeis-a350520.lean",
-      "lean_preview": "theorem main : ∀ n : ℕ, 2 ≤ n → 8 * a n = a156232 (n + 4)",
-      "open_steps_remaining": [
-        "oeis-a350520.R1.H2.R4.H1",
-        "oeis-a350520.R1.H2.R4.H2",
-        "oeis-a350520.R1.H2.R3.H1",
-        "oeis-a350520.R1.H2.R3.H2",
-        "oeis-a350520.R1.H2.R1.H1",
-        "oeis-a350520.R1.H2.R1.H2",
-        "oeis-a350520.R1.H2"
-      ],
-      "domains": [
-        "analytic_number_theory_arithmetic",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "artin",
-        "polynomial"
-      ],
-      "matched_repos": [
-        "openai-strongly-polynomial-lp-certificates",
-        "polynomial-master-equations-certificates",
-        "complex-polynomial-szego-mahler-geometry",
-        "polynomial-decomposition-reconfig-certificates",
-        "polynomial-heat-collapse",
-        "erdos-1033-triangle-degree-sum"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 127
     },
     {
       "problem_id": "oeis-a350520.R1.H1",
@@ -37251,6 +37481,39 @@
       "priority_score": 102
     },
     {
+      "problem_id": "mo-42387",
+      "title": "If the series Σ pᵃ⁽ʷ⁾·xᴵʷᴵ is rational, is Σ a(w)·xᴵʷᴵ  also rational (summation over words w in a regular language)?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T06:24:03.996616+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128397",
+      "fields": [
+        "Combinatorics",
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_42387",
+      "proofFile": "proofs/mo-42387.lean",
+      "lean_preview": "theorem main : ∀ p : ℕ, p.Prime → ∀ (α : Type) [Finite α] (L : Language α), L.IsRegular →\n    ∀ a : List α → ℕ,\n    IsRationalSeries (PowerSeries.mk fun n =>\n      ∑ᶠ w ∈ {w : List α | w ∈ L ∧ w.length = n}, (p : ℚ) ^ a w) →\n    IsRationalSeries (PowerSeries.mk fun n =>\n      ∑ᶠ w ∈ {w : List α | w ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "paper150-higher-dim-partitions",
+        "aqft-split-inclusion-series"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "oeis-a351124",
       "title": "A351124: a(n) is the least k > 0 such that the set { prime(n), ..., prime(n+k-1) } can be partitioned into two disjoint sets with equal sum",
       "outcome": "pending",
@@ -37279,6 +37542,41 @@
       ],
       "top_repo_score": 7,
       "priority_score": 97
+    },
+    {
+      "problem_id": "arxiv-1810.02425",
+      "title": "Limit Theorems for Descents in Permutations and Arithmetic Progressions in $\\mathbb{Z}/p\\mathbb{Z}$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T06:24:02.443871+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130133",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1810_02425",
+      "proofFile": "proofs/arxiv-1810.02425.lean",
+      "lean_preview": "theorem main :\n    ∃ ε : ℝ, 0 < ε ∧ ∀ N : ℕ,\n      ∃ (p : ℕ) (hp : Nat.Prime p) (x : ℤ), 5 ≤ p ∧ N ≤ p ∧\n        letI : NeZero p := ⟨hp.ne_zero⟩\n        ε ≤ |deviation p * pointMass p x - normalDensity (((x : ℝ) - mean p) / deviation p)|",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "3-ap",
+        "arithmetic progression",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "heisenberg-large-davenport",
+        "local-certification-phase-boundary",
+        "hadwiger-3d-quantitative-stability-and-sharp-regimes"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
     },
     {
       "problem_id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable",
@@ -37419,6 +37717,34 @@
       "priority_score": 139
     },
     {
+      "problem_id": "mo-239192",
+      "title": "lower bound for sum of (squared) distances under a minimum distance restriction",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T06:16:21.807219+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129973",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_239192",
+      "proofFile": "proofs/mo-239192.lean",
+      "lean_preview": "theorem main : IsLeast (sums 2) 8 ∧ IsLeast (sums 1) (5 + Real.sqrt 3)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "coding-krawtchouk-chi2-geometry",
+        "quantum-entropic-metric-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "erdos-1033-triangle-degree-sum"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 93
+    },
+    {
       "problem_id": "mo-191451",
       "title": "Nearly injective Banach spaces",
       "outcome": "pending",
@@ -37518,6 +37844,36 @@
       "priority_score": 106
     },
     {
+      "problem_id": "mo-315784",
+      "title": "Is $\\ell_2(A)$ a Hilbert C$^*$-module with Opial property?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T06:12:33.468079+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129880",
+      "fields": [
+        "Operator Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_315784",
+      "proofFile": "proofs/mo-315784.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (x : ℕ → ℕ → A n), (∀ m, Mem n (x m)) →\n      (∀ y, Mem n y → Tendsto (fun m => ip n y (x m)) atTop (𝓝 0)) →\n      ∀ y, Mem n y → y ≠ 0 →\n        liminf (fun m => nrm n (x m)) atTop < liminf (fun m => nrm n (x m - y)) atTop",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "hilbert",
+        "operator"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "erdos-1120",
       "title": "Erdős Problem 1120",
       "outcome": "known",
@@ -37551,6 +37907,102 @@
       "priority_score": 86
     },
     {
+      "problem_id": "mo-234014",
+      "title": "Braid group: Can a left-twist increase the number of right twists?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T06:05:00.332757+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129477",
+      "fields": [
+        "Combinatorics",
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_234014",
+      "proofFile": "proofs/mo-234014.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (u w : Braid n), RT (u * w) ≤ RT u + RT w",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "openai-fft-logarithmic-exponent-certificates",
+        "respaldo-p-vs-np-research-front",
+        "vinogradov-two-source-extractors-certificates",
+        "hodge-conjecture-research-front",
+        "p-vs-np-research-front",
+        "p-vs-np-research-front-respaldo"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-357570",
+      "title": "Fractional moments of multivariate normal distributions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T06:00:50.60912+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129604",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_357570",
+      "proofFile": "proofs/mo-357570.lean",
+      "lean_preview": "theorem main : ∫ x : ℝ, Real.exp (-x ^ 2) = Real.sqrt Real.pi",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "qmbs-dicke-sharp-moments-routing"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "arxiv-2609.30437",
+      "title": "Sharp critical Strichartz estimates for a resonant hyperbolic Schrödinger flow on the 3D waveguide",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T06:00:50.310624+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129709",
+      "fields": [
+        "PDEs"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2609_30437",
+      "proofFile": "proofs/arxiv-2609.30437.lean",
+      "lean_preview": "theorem main :\n    ∀ χ : ℝ → ℝ, IsCutoff χ → ∃ c C : ℝ, 0 < c ∧ 0 < C ∧\n      ∀ j : ℕ, 1 ≤ j →\n        let N : ℕ := 2 ^ j\n        let growth : ℝ := (N : ℝ) ^ (1 / 5 : ℝ)\n        (∀ f : Frequency → ℂ, MemLp f 2 frequencyMeasure →\n          outputNorm χ N f ≤ ENNReal.ofReal (C * growth) * eLpNorm f 2 ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "elliptic",
+        "hilbert",
+        "operator",
+        "rack"
+      ],
+      "matched_repos": [
+        "paper138-pinwheel-pspace-density-gate-lifting",
+        "quantum-hedetniemi-operator-calculus",
+        "unary-tracker-t-count-lower-bounds",
+        "abundant-factoring-sharp-exponents-and-endpoint",
+        "critical-steering-certificates",
+        "openai-omega-nine-fourths-lower-bound-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 136
+    },
+    {
       "problem_id": "mo-247422",
       "title": "Gamma function in terms of a linear function",
       "outcome": "pending",
@@ -37578,6 +38030,136 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "mo-508977",
+      "title": "On the icosahedral projection of the $D_5$ root system and vertex figure decomposition",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T06:00:48.507695+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129618",
+      "fields": [
+        "Combinatorics",
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_508977",
+      "proofFile": "proofs/mo-508977.lean",
+      "lean_preview": "theorem main : ((1 + Real.sqrt 5) / 2) ^ 2 = (1 + Real.sqrt 5) / 2 + 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "graph",
+        "matrix"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "pde-spectral-energy-cfl-geometry",
+        "nearly-optimal-integer-roots-certificates",
+        "differential-spectral-isoperimetric-geometry",
+        "symplectic-shadow-energy-geometry",
+        "entropic-games-qre-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-507666",
+      "title": "A series related to $\\log192-\\sqrt{3}\\pi$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T06:00:47.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129695",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_507666",
+      "proofFile": "proofs/mo-507666.lean",
+      "lean_preview": "theorem main : HasSum\n    (fun k : ℕ => (((2 * k).choose k : ℝ) ^ 2 * ((3 * k).choose k : ℝ)) / (-192 : ℝ) ^ k *\n      (3 * (harmonic (3 * k) : ℝ) + 2 * (harmonic (2 * k) : ℝ) - 5 * (harmonic k : ℝ)))\n    (Real.Gamma (1 / 3) ^ 6 / (4 * Real.pi ^ 4) *\n      (Real.log 192 - Real.sqrt 3 * Real.pi))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "aqft-split-inclusion-series",
+        "harmonic-uncertainty-frame-geometry",
+        "respaldo-aqft-split-inclusion-series"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "mo-20713",
+      "title": "Localization of power series and module structure",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T05:57:17.078134+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129647",
+      "fields": [
+        "Number Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_20713",
+      "proofFile": "proofs/mo-20713.lean",
+      "lean_preview": "theorem main :\n    ∃ m : Module R ModConstants, letI := m\n      ∀ (p : R) (z : Localized),\n        QuotientAddGroup.mk' constants (polyMap p * z) =\n          p • QuotientAddGroup.mk' constants z",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier",
+        "group",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "choi-tensor-power-positivity-and-indecomposability",
+        "openai-strongly-polynomial-lp-certificates",
+        "vinogradov-two-source-extractors-certificates",
+        "polynomial-master-equations-certificates",
+        "unitary-multiplicative-finite-free-info",
+        "boolean-fourier-arrow-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-317424",
+      "title": "Local well-posedness of the quadratic NLS on the 1D torus",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T05:57:13.7677+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129315",
+      "fields": [
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_317424",
+      "proofFile": "proofs/mo-317424.lean",
+      "lean_preview": "theorem main : ∀ (X : Type) [MetricSpace X] [CompleteSpace X] [Nonempty X] (K : NNReal) (f : X → X),\n    ContractingWith K f → ∃! x, f x = x",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "csp"
+      ],
+      "matched_repos": [
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "dynamical-contraction-symplectic-geometry",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "functional-numradius-mercer-banach-lp",
+        "local-certification-phase-boundary"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
     },
     {
       "problem_id": "mo-361432",
@@ -44823,6 +45405,108 @@
       "priority_score": 139
     },
     {
+      "problem_id": "arxiv-2308.11005",
+      "title": "Entropic Niebrzydowski Tribrackets",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T20:28:12.265393+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90839",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2308_11005",
+      "proofFile": "proofs/arxiv-2308.11005.lean",
+      "lean_preview": "theorem main : ∃ (k : ℕ) (T : Table k) (n m : ℕ) (v : Word n) (w : Word m),\n    (colorings T v).card = (colorings T w).card ∧ ¬ isomorphic T v w",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "coloring",
+        "rack",
+        "ring"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "quantum-entropic-metric-geometry",
+        "ancilla-collapse-entropic-bakry-emery",
+        "entropic-games-qre-geometry",
+        "queueing-network-entropic-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
+    },
+    {
+      "problem_id": "arxiv-2512.04523",
+      "title": "An accelerated proximal bundle method for convex optimization",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T20:28:11.88011+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94572",
+      "fields": [
+        "Approximation"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2512_04523",
+      "proofFile": "proofs/arxiv-2512.04523.lean",
+      "lean_preview": "theorem main :\n    ∃ (A a : ℕ → ℝ) (β : ℝ), A 0 = 0 ∧ 0 < β ∧ β < 1 ∧\n    (∀ k, 0 < a k ∧ A (k+1) = A k + a k) ∧\n    ∀ (n : ℕ) (f : Space n → ℝ) (g : Space n → Space n) (M : ℝ), 0 < M → SmoothConvex f g M →\n    ∀ (x₀ : Space n) (model : ℕ → Space n → Space n → ℝ), (∀ k y, ModelAt f g y (model k y)) ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity"
+      ],
+      "matched_repos": [
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "optimal-cnot-hardness-certificates",
+        "convex-variational-ball-geometry",
+        "openai-simple-polytope-diameter-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 106
+    },
+    {
+      "problem_id": "mo-82501",
+      "title": "expected number of overlapping edges from k cycles in a graph",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T20:28:11.506284+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90791",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_82501",
+      "proofFile": "proofs/mo-82501.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (h : G.IsTree) (p : ℕ),\n    0 < p → p ≤ (chords G).card →\n    let Ω := (chords G).powersetCard p\n    let denom : ℚ := ((chords G).card.choose p : ℚ)\n    (∀ k : ℕ, ((Ω.filter (fun B => (common h B).card = k)).card : ℚ) / denom =\n      (∑ A ∈ G.edgeFi",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "matrix",
+        "ring"
+      ],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "spectral-graph-extremal-geometry",
+        "extremal-spectral-graph-envelopes",
+        "psd-graph-positivity-clifford-chasm",
+        "qst-resolvent-monotones-complete-convertibility",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 138
+    },
+    {
       "problem_id": "mo-504574",
       "title": "Minimal number of variables needed to parametrize $\\operatorname{SL}_2(\\mathbb{Z})$",
       "outcome": "open",
@@ -45252,36 +45936,34 @@
       "priority_score": 46
     },
     {
-      "problem_id": "Erdos396.erdos_396.R1.H2.R1.H3.R1.H1.R3.H3.R1.H1",
-      "title": "Step H1 of Erdos396.erdos_396.R1.H2.R1.H3.R1.H1.R3.H3",
+      "problem_id": "Erdos101.erdos_101.R1.H2.R1.H1.R2.H2.R1.H3.R1.H2.R1.H2",
+      "title": "Step H2 of Erdos101.erdos_101.R1.H2.R1.H1.R2.H2.R1.H3.R1.H2",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-11-29T13:22:54.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/73962",
+      "created_at": "2026-11-29T13:51:08.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75113",
       "fields": [],
       "difficulty": null,
-      "module": "OMAReductions.R_Erdos396_erdos_396_R1_H2_R1_H3_R1_H1_R3_H3_R1",
-      "proofFile": "proofs/Erdos396.erdos_396.R1.H2.R1.H3.R1.H1.R3.H3.R1.H1.lean",
+      "module": "OMAReductions.R_Erdos101_erdos_101_R1_H2_R1_H1_R2_H2_R1_H3_R1_H2_R1",
+      "proofFile": "proofs/Erdos101.erdos_101.R1.H2.R1.H1.R2.H2.R1.H3.R1.H2.R1.H2.lean",
       "lean_preview": "",
       "open_steps_remaining": [],
       "domains": [
-        "erdos_combinatorics_graphs",
-        "analytic_number_theory_arithmetic"
+        "erdos_combinatorics_graphs"
       ],
       "matched_keywords": [
-        "erdos",
-        "prime"
+        "erdos"
       ],
       "matched_repos": [
         "erdos-128-sparse-halves",
         "erdos-36-minimum-overlap",
         "erdos-86-hypercube-c4",
-        "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "erdos-1033-triangle-degree-sum"
+        "erdos-1033-triangle-degree-sum",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers"
       ],
       "top_repo_score": 7,
-      "priority_score": 61
+      "priority_score": 46
     },
     {
       "problem_id": "Erdos1052.erdos_1052.R2.H1.R2.H1.R1.H2.R2.H2.R2.H1",
@@ -45970,6 +46652,48 @@
       "matched_repos": [
         "respaldo-riemann-prime-resolvent",
         "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 127
+    },
+    {
+      "problem_id": "oeis-a350520",
+      "title": "A350520: The number of degree-n^2 polynomials over Z/2Z that can be written as f(f(x)) where f is a polynomial.",
+      "outcome": "open",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a350520",
+      "proofFile": "proofs/oeis-a350520.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 2 ≤ n → 8 * a n = a156232 (n + 4)",
+      "open_steps_remaining": [
+        "oeis-a350520.R1.H2.R4.H1",
+        "oeis-a350520.R1.H2.R4.H2",
+        "oeis-a350520.R1.H2.R3.H1",
+        "oeis-a350520.R1.H2.R3.H2",
+        "oeis-a350520.R1.H2.R1.H1",
+        "oeis-a350520.R1.H2.R1.H2",
+        "oeis-a350520.R1.H2"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-decomposition-reconfig-certificates",
+        "polynomial-heat-collapse",
+        "erdos-1033-triangle-degree-sum"
       ],
       "top_repo_score": 7,
       "priority_score": 127
@@ -46800,6 +47524,35 @@
         "ac0-not-in-bqac0-qpoly-certificates",
         "submodular-base-polytope-geometry",
         "sunflower-base-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 106
+    },
+    {
+      "problem_id": "oeis-a335360",
+      "title": "A335360: Numbers m such that the number of unordered Goldbach partitions of 2m is greater than the number of unordered Goldbach partitions ",
+      "outcome": "open",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a335360",
+      "proofFile": "proofs/oeis-a335360.lean",
+      "lean_preview": "theorem main : IsGreatest {m : ℕ | 1 ≤ m ∧ G (4 * m) < G (2 * m)} 353",
+      "open_steps_remaining": [
+        "oeis-a335360.R1.H2"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "goldbach"
+      ],
+      "matched_repos": [
+        "paper150-higher-dim-partitions"
       ],
       "top_repo_score": 5,
       "priority_score": 106

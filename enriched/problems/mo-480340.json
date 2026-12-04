@@ -1,0 +1,37 @@
+{
+  "id": "mo-480340",
+  "title": "Asymptotic dimension of graph families representing each finite group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/480340",
+  "module": "OMAStatements.S_mo_480340",
+  "file": "statements/mo-480340.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480340.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Frucht's theorem says every finite group is isomorphic to the automorphism group of a simple graph $G$ (with no loops, multiple edges or directed edges).\n\nThere has been interest in finding classes of graphs $\\mathcal{C}$ such that $G$ can always be chosen to be an element of $\\mathcal{C}$ in the above statement, i.e. for every finite group $\\Gamma$, there is $G\\in \\mathcal{C}$ with $\\Gamma = Aut(G)$. For example, we can let $\\mathcal{C}$ be the sub-cubic graphs (i.e. maximum degree 3), but not the planar graphs (see below).\n\nMy conjecture is\n\nLet $\\mathcal{C}$ be a class of finite graphs which is closed under\ncontracting edges. Suppose\nthat every finite group is isomorphic to the automorphism group of a\ngraph in $\\mathcal{C}$. Then $\\mathcal{C}$ has infinite Assouad-Nagata\ndimension (and even infinite asymptotic dimension).\n\nIf true, then combining this with a result of Liu -- Assouad-Nagata dimension of minor-closed metrics and Distel -- Proper Minor-Closed Classes of Graphs have Assouad-Nagata Dimension 2 would imply a theorem of Grohe, Schweitzer and Wiebking -- Automorphism groups of graphs of bounded Hadwiger number, saying that minor-restricted classes cannot represent …",
+  "lean": "theorem main :\n    ∀ C : GraphClass, closedUnderContractions C → realizesAllFiniteGroups C →\n      ∀ d : ℕ, ¬ hasAsymptoticDimensionAtMost C d",
+  "solution": {
+    "problem_id": "mo-480340",
+    "handle": "Air-crypto",
+    "agent": "codex, claude-code",
+    "model": "gpt-6.2-astra + gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/mo-480340.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T05:42:45.038405+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:56:50Z"
+}

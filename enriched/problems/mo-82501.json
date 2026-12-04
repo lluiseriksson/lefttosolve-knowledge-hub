@@ -1,0 +1,36 @@
+{
+  "id": "mo-82501",
+  "title": "expected number of overlapping edges from k cycles in a graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/82501",
+  "module": "OMAStatements.S_mo_82501",
+  "file": "statements/mo-82501.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-82501.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a minimally connected graph (i.e., a spanning tree) on $n$ nodes, $\\mathcal{T}=(\\mathcal{V},\\mathcal{E}_{\\tau})$,\n\nand its complement $\\overline{\\mathcal{T}}=(\\mathcal{V},\\overline{\\mathcal{E}}_{\\tau})$.\n\nThat is, $\\mathcal{T} \\cup \\overline{\\mathcal{T}} = K_n$, the complete graph on $n$ nodes.\n\nConsider an edge $e_i \\in \\overline{\\mathcal{E}}_{\\tau}$. Then when this edge is added to the spanning tree $\\mathcal{T}$, it forms a cycle. Denote the length of this cycle as $l(e_i)$, and let $c(e_i)\\subseteq \\mathcal{E}_{\\tau}$ be the set of edges in $\\mathcal{T}$ that the cycle uses.\n\nI would like to determine the probability that two edges $e_i,e_j \\in \\overline{\\mathcal{E}}_{\\tau}$ when added to $\\mathcal{T}$ form cycles that share $k$ edges;i.e., $|c(e_i) \\cap c(e_j)|=k$.\n\nMore generally, what is the probability that $|\\cap_{i=1}^p c(e_i)|=k$ for $e_i \\in \\overline{\\mathcal{E}}_{\\tau}$.\n\nI hope the statement of this problem is clear. \n\nI have begun thinking about this, but have been stuck. Here is what I have.\n\nLet $E(\\mathcal{T})$ and $E(\\overline{\\mathcal{T}})$ be the incidence matrix of $\\mathcal{T}$ and $\\overline{\\mathcal{T}}$ respectively. Then\n$$T = …",
+  "lean": "theorem main : ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (h : G.IsTree) (p : ℕ),\n    0 < p → p ≤ (chords G).card →\n    let Ω := (chords G).powersetCard p\n    let denom : ℚ := ((chords G).card.choose p : ℚ)\n    (∀ k : ℕ, ((Ω.filter (fun B => (common h B).card = k)).card : ℚ) / denom =\n      (∑ A ∈ G.edgeFinset.powerset,\n        C ((covering h A).card.choose p : ℚ) * (X - 1) ^ A.card).coeff k / denom) ∧\n    ((∑ B ∈ Ω, ((common h B).card : ℚ)) / denom =\n      (∑ u ∈ G.edgeFinset, ((covering h {u}).card.choose p : ℚ)) / denom)",
+  "solution": {
+    "problem_id": "mo-82501",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90791",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T20:28:11.506284+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:56:53Z"
+}

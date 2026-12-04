@@ -1,0 +1,44 @@
+{
+  "id": "Erdos1159.erdos_1159",
+  "title": "Erdős Problem 1159",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Combinatorics",
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 62,
+  "points": 59,
+  "ref": "https://www.erdosproblems.com/1159",
+  "module": "FormalConjectures.ErdosProblems.«1159»",
+  "file": "FormalConjectures/ErdosProblems/1159.lean",
+  "line": 43,
+  "proofFile": "proofs/Erdos1159.erdos_1159.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Determine whether there exists a constant $C>1$ such that the following holds.\n\nLet $P$ be a finite [projective plane](https://en.wikipedia.org/wiki/Projective_plane). Must there exist a set of points $S$ such that $1\\leq \\lvert S\\cap \\ell\\rvert \\leq C$ for all lines $\\ell$?",
+  "lean": "theorem erdos_1159 :\n    ∃ C : ℕ, 1 < C ∧\n      ∀ (P L : Type) (_ : Membership P L) (_ : Fintype P) (_ : Fintype L),\n        ∀ _ : ProjectivePlane P L, ∃ S : Set P, ∀ l : L,\n          1 ≤ (S ∩ {p : P | p ∈ l}).ncard ∧ (S ∩ {p : P | p ∈ l}).ncard ≤ C",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos1159.erdos_1159.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 29,
+      "statement_preview": "∃ K s A N : ℕ, ∀ (P L : Type) [Membership P L] [Fintype P] [Fintype L] [ProjectivePlane P L],\n    N ≤ ProjectivePlane.order P L → ∃ X : Finset P, (∀ l : L, (X.filter (·∈l)).card ≤ K) ∧\n      (univ.filter (fun l : L => (X.filter (·∈l)).card "
+    },
+    {
+      "id": "Erdos1159.erdos_1159.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 29,
+      "statement_preview": "∀ (P L : Type) [Membership P L] [Fintype P] [Fintype L] [ProjectivePlane P L]\n    (s A : ℕ) (H : Finset L), 4^(2*s+2)*A^2 ≤ ProjectivePlane.order P L →\n    H.card^(s+1) ≤ A*(ProjectivePlane.order P L)^s →\n    ∃ B : Finset P, B.card=H.card ∧"
+    }
+  ],
+  "enriched_utc": "2026-12-04T05:57:09Z"
+}

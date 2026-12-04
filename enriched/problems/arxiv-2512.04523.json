@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2512.04523",
+  "title": "An accelerated proximal bundle method for convex optimization",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2512.04523",
+  "module": "OMAStatements.S_arxiv_2512_04523",
+  "file": "statements/arxiv-2512.04523.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2512.04523.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, for smooth objectives, its best-known convergence rate remains suboptimal, and whether PBM can be accelerated remains open.\n\nThe proximal bundle method (PBM) is a powerful and widely used approach for minimizing nonsmooth convex functions. However, for smooth objectives, its best-known convergence rate remains suboptimal, and whether PBM can be accelerated remains open. In this work, we present the first accelerated proximal bundle method that achieves the optimal $\\mathscr{O}(1/\\sqrtε)$ iteration complexity for obtaining an $ε$-accurate solution in smooth convex optimization. The proposed method is conceptually simple, which differs from Nesterov's accelerated gradient descent by only a single line and retains all key structural properties of the classical PBM. In particular, it relies on the same minimal assumptions on model approximations and preserves the standard bundle testing criterion. Numerical experiments confirm the accelerated $\\mathscr{O}(1/\\sqrtε)$ convergence rate predicted by our theory.",
+  "lean": "theorem main :\n    ∃ (A a : ℕ → ℝ) (β : ℝ), A 0 = 0 ∧ 0 < β ∧ β < 1 ∧\n    (∀ k, 0 < a k ∧ A (k+1) = A k + a k) ∧\n    ∀ (n : ℕ) (f : Space n → ℝ) (g : Space n → Space n) (M : ℝ), 0 < M → SmoothConvex f g M →\n    ∀ (x₀ : Space n) (model : ℕ → Space n → Space n → ℝ), (∀ k y, ModelAt f g y (model k y)) →\n    ∃ (x z y : ℕ → Space n), x 0 = x₀ ∧ z 0 = x₀ ∧\n      (∀ k, y k = (A k / A (k+1)) • x k + (a k / A (k+1)) • z k ∧\n        SeriousStep f (model k (y k)) M β (y k) (x (k+1)) ∧\n        z (k+1) = z k - a k • (y k - x (k+1))) ∧\n      ∀ u, (∀ v, f u ≤ f v) → ∀ k : ℕ, 0 < k →\n        (k : ℝ)^2 * (f (x k) - f u) ≤ 2 * M * ‖x₀ - u‖^2",
+  "solution": {
+    "problem_id": "arxiv-2512.04523",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94572",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-01T20:28:11.88011+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:56:55Z"
+}

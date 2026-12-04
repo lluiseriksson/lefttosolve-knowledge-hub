@@ -1,0 +1,109 @@
+{
+  "id": "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast",
+  "title": "Becher and Hoffmann's question",
+  "source": "Other",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Associative Rings",
+    "Field Theory",
+    "K-Theory"
+  ],
+  "tags": [],
+  "difficulty": 47,
+  "fame": 42,
+  "points": 39,
+  "ref": "https://www.ias.edu/sites/default/files/pcmi-2024-07-24%20krashen.pdf",
+  "module": "FormalConjectures.Other.SymbolLengthMilnorKTheory",
+  "file": "FormalConjectures/Other/SymbolLengthMilnorKTheory.lean",
+  "line": 206,
+  "proofFile": "proofs/SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "**Becher and Hoffmann's question** [BecherHoffmann2004, Question 4.6]: is the symbol length of\n$K^M_2(\\mathbb{C}(x_1, \\dots, x_m))/p$ exactly $m - 1$? Their Proposition 4.5 gives the lower\nbound (`symbol_length_problem.variants.degree_two_ge`), and Matzri's theorem the much weaker upper\nbound $p^{m-1} - 1$ (`symbol_length_problem.variants.degree_two`). For $m \\le 1$ the group\nvanishes and the answer is $0$; for $m = 2$ the question is whether every class is a single\nsymbol, which holds for $p \\le 3$ by a theorem of Artin and is open for $p \\ge 5$. Since $m - 1$\ndoes not involve $p$, an affirmative answer would settle\n`symbol_length_problem.variants.uniform` in degree $2$.",
+  "lean": "theorem symbol_length_problem.variants.degree_two_isLeast :\n    ∀ m p : ℕ, 1 ≤ m → p.Prime →\n      IsLeast (symbolLengthBounds (MvRatFunc (Fin m) ℂ) p 2) (m - 1)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "let F := MvRatFunc (Fin 2) ℂ\n  ∀ x ∈ MilnorK.grade F 3 2, x ≠ 0 →\n    ∃ (E : Type) (_ : Field E) (_ : Algebra F E), IsGalois F E ∧ Module.finrank F E = 3 ∧\n      ∀ r : MilnorK F 3 →+* MilnorK E 3,\n        (∀ a : Fˣ, r (MilnorK.of 3 a) =\n   "
+    },
+    {
+      "id": "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "let F := MvRatFunc (Fin 2) ℂ\n  ∀ (E : Type) [Field E] [Algebra F E], IsGalois F E → Module.finrank F E = 3 →\n    ∀ r : MilnorK F 3 →+* MilnorK E 3,\n      (∀ a : Fˣ, r (MilnorK.of 3 a) =\n        MilnorK.of 3 (Units.map (algebraMap F E).toMon"
+    },
+    {
+      "id": "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "let F := MvRatFunc (Fin 2) ℂ\n  ∃ ζ : F, IsPrimitiveRoot ζ 3 ∧\n    ∃ f : MilnorK.grade F 3 2 → BrauerGroup.{0, 0} F,\n      Function.Injective f ∧\n      (∀ z, ∃ A : CSA.{0, 0} F, f z = Quotient.mk (Brauer.CSA_Setoid F) A ∧\n        ∃ d : ℕ, 0 "
+    },
+    {
+      "id": "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "let F := MvRatFunc (Fin 2) ℂ\n  ∀ A : CSA.{0, 0} F,\n    (∃ d : ℕ, 0 < d ∧\n      Nonempty (((A ⊗[F] A) ⊗[F] A) ≃ₐ[F] Matrix (Fin d) (Fin d) F)) →\n    ∃ B : CSA.{0, 0} F, Module.finrank F B = 9 ∧ IsBrauerEquivalent A B"
+    },
+    {
+      "id": "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "let F := MvRatFunc (Fin 2) ℂ\n  ∀ (ζ : F), IsPrimitiveRoot ζ 3 →\n    ∀ B : CSA.{0, 0} F, Module.finrank F B = 9 →\n      ∃ (a b : Fˣ) (u v : B),\n        u ^ 3 = algebraMap F B (a : F) ∧\n        v ^ 3 = algebraMap F B (b : F) ∧\n        v * u ="
+    },
+    {
+      "id": "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "1 ∈ MilnorK.symbolLengthBounds (MvRatFunc (Fin 2) ℂ) 2 2"
+    },
+    {
+      "id": "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "1 ∈ MilnorK.symbolLengthBounds (MvRatFunc (Fin 2) ℂ) 3 2"
+    },
+    {
+      "id": "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ p : ℕ, p.Prime → p ≤ 3 →\n  1 ∈ MilnorK.symbolLengthBounds (MvRatFunc (Fin 2) ℂ) p 2"
+    },
+    {
+      "id": "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ p : ℕ, p.Prime → 5 ≤ p →\n  1 ∈ MilnorK.symbolLengthBounds (MvRatFunc (Fin 2) ℂ) p 2"
+    },
+    {
+      "id": "SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ m p : ℕ, 3 ≤ m → p.Prime →\n  m - 1 ∈ MilnorK.symbolLengthBounds (MvRatFunc (Fin m) ℂ) p 2"
+    }
+  ],
+  "enriched_utc": "2026-12-04T05:57:09Z"
+}

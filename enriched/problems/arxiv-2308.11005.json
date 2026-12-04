@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2308.11005",
+  "title": "Entropic Niebrzydowski Tribrackets",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2308.11005",
+  "module": "OMAStatements.S_arxiv_2308_11005",
+  "file": "statements/arxiv-2308.11005.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2308.11005.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that this structure can be used to distinguish links which have the same counting invariant with respect to a chosen entropic coloring tribracket X.\n\nWe introduce the notion of entropic Niebrzydowski tribrackets or just entropic tribrackets, analogous to entropic (also known as abelian or medial ) quandles and biquandles. We show that if X is a finite entropic tribracket then for any tribracket T , the homset Hom(T, X) (and in particular, for any oriented link L, the homset Hom(T (L), X)) also has the structure of an entropic tribracket. This operation yields a product on the category of entropic tribrackets; we compute the operation table for entropic tribrackets of small cardinality and prove a few results. We conjecture that this structure can be used to distinguish links which have the same counting invariant with respect to a chosen entropic coloring tribracket X.",
+  "lean": "theorem main : ∃ (k : ℕ) (T : Table k) (n m : ℕ) (v : Word n) (w : Word m),\n    (colorings T v).card = (colorings T w).card ∧ ¬ isomorphic T v w",
+  "solution": {
+    "problem_id": "arxiv-2308.11005",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90839",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-01T20:28:12.265393+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:56:52Z"
+}
