@@ -1,0 +1,37 @@
+{
+  "id": "mo-417174",
+  "title": "Grade is not equal to injective dimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/417174",
+  "module": "OMAStatements.S_mo_417174",
+  "file": "statements/mo-417174.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-417174.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be commutative Noetherian ring but not necessary local ring, and $I$ be proper ideal of $R$. I want to find an example of ring such that\n\n$\\operatorname{Ext}_R^i(R/I,R)\\neq 0$ is not zero at least in two point and finite time. on the other hand $\\operatorname{grade}(R/I,R)\\neq \\operatorname{injdim}(R)$, and $\\operatorname{injdim}(R)$ is finite.",
+  "lean": "theorem main :\n    ∃ (R : Type) (_ : CommRing R) (_ : IsNoetherianRing R) (I : Ideal R),\n      I ≠ ⊤ ∧\n      (∃ i j : ℕ, i ≠ j ∧\n        Nontrivial (Ext (ModuleCat.of R (R ⧸ I)) (ModuleCat.of R R) i) ∧\n        Nontrivial (Ext (ModuleCat.of R (R ⧸ I)) (ModuleCat.of R R) j)) ∧\n      {i : ℕ | Nontrivial (Ext (ModuleCat.of R (R ⧸ I)) (ModuleCat.of R R) i)}.Finite ∧\n      grade R I ≠ injectiveDimension (ModuleCat.of R R) ∧\n      injectiveDimension (ModuleCat.of R R) ≠ ⊤",
+  "solution": {
+    "problem_id": "mo-417174",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-417174.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:14.682632+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:54:49Z"
+}

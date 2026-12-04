@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a225130",
+  "title": "A225130: Numerators of the convolutory inverse of the primes of the form 6m-1.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A225130",
+  "module": "OMAStatements.S_oeis_a225130",
+  "file": "statements/oeis-a225130.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a225130.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Coefficients in 1/(1+g(x)), where g is the generating functions of the sequence of primes (5,11,17,23,29,...) of primes congruent to -1 mod 6. For the convolutory inverse of the primes, see A030018. Conjecture: a(n+1)/a(n) -> -1.24066....",
+  "lean": "theorem main :\n    ∃ L : ℝ, -1.24067 < L ∧ L ≤ -1.24066 ∧\n      Filter.Tendsto (fun n : ℕ => ((b (n + 1) / b n : ℚ) : ℝ)) Filter.atTop (nhds L)",
+  "solution": {
+    "problem_id": "oeis-a225130",
+    "handle": "Mapika",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120820",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-01T12:04:15.207174+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a225130.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "let P : PowerSeries ℚ := PowerSeries.mk fun n => (OMA.S_oeis_a225130.q n : ℚ)\n  ∃ L : ℝ, -1.24067 < L ∧ L ≤ -1.24066 ∧ ∃ D : PowerSeries ℝ,\n    (1 - X) * D = rescale L⁻¹ (PowerSeries.map (Rat.castHom ℝ) P) ∧\n    Summable (fun n => ‖coeff n "
+    },
+    {
+      "id": "oeis-a225130.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "let P : PowerSeries ℚ := PowerSeries.mk fun n => (OMA.S_oeis_a225130.q n : ℚ)\n  ∀ L : ℝ, -1.24067 < L → L ≤ -1.24066 → ∀ D : PowerSeries ℝ,\n    (1 - X) * D = rescale L⁻¹ (PowerSeries.map (Rat.castHom ℝ) P) →\n    Summable (fun n => ‖coeff n "
+    }
+  ],
+  "enriched_utc": "2026-12-04T13:54:48Z"
+}

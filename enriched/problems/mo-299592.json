@@ -1,0 +1,37 @@
+{
+  "id": "mo-299592",
+  "title": "A lattice ordered by inclusion and isomorphic to the lattice of quotient groups of a finite group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/299592",
+  "module": "OMAStatements.S_mo_299592",
+  "file": "statements/mo-299592.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-299592.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group. Consider the lattice $$L=\\{ G/N:\\text{$ N $ is a normal subgroup of $G $}\\},$$ where $G/N \\leq G/K$ if and only if $K\\leq N$. The lattice operations ∧ and ∨ on quotient groups $G/N, G/K$ are just $G/(NK)$ and $G/(N \\cap K)$ respectively.\n\nIs there a lattice $L^{1}$ ordered by inclusion and isomorphic to $L$ such that the cardinality of the corresponding elements of $L$ and $L^{1}$ are equal?",
+  "lean": "theorem main : ∀ (G : Type*) [Group G] [Finite G],\n    ∃ (α : Type) (f : {N : Subgroup G // N.Normal} → Finset α),\n      (∀ N K : {N : Subgroup G // N.Normal}, f N ⊆ f K ↔ K.1 ≤ N.1) ∧\n      ∀ N : {N : Subgroup G // N.Normal}, (f N).card = Nat.card (G ⧸ N.1)",
+  "solution": {
+    "problem_id": "mo-299592",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/85526",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T12:15:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:54:46Z"
+}

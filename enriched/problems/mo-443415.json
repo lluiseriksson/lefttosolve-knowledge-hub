@@ -1,0 +1,36 @@
+{
+  "id": "mo-443415",
+  "title": "Subharmonic distributions on the plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/443415",
+  "module": "OMAStatements.S_mo_443415",
+  "file": "statements/mo-443415.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-443415.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A subharmonic (Schwartz) distribution on $\\mathbf R^n$ is a distribution $u$ satisfying $\\Delta u\\ge0$. This implies $\\Delta u$ is a positive Radon measure $\\mu$, thus for any ball $B$ the convolution of $\\chi_B\\mu$ with the fundamental solution of the Laplacian $E_n$ gives a locally integrable function $U(x)=\\int_B E_n(x-y)d\\mu(y)$. The difference $u-U$ is harmonic on $B$, and in this way we obtain the Riesz representation $u=h+U$. In dimension $n\\ge3$ the fundamental solution $E_n$ is negative, so that $U$ is upper semicontinuous by a standard application of Fatou.\n\nMy question is about the regularity of $U$ in dimension $n=2$. We have $E_2=\\frac{1}{2\\pi}\\log\\lvert x\\rvert$ which changes sign. The previous argument shows that $U$ can be written as the difference of two upper semicontinuous functions. Is it possible to do better than this? I am quite sure that this is very well known stuff but it is somehow difficult to find good references about this.\n\n(My question is spurred by the standard definition of a subharmonic function, which is assumed to be upper semicontinuous regardless of the dimension. If $n\\ge3$ there is perfect conincidence with subharmonic distributions, but on …",
+  "lean": "theorem main :\n    ∀ (u : PlaneDistribution) (μ : Measure Plane) [IsLocallyFiniteMeasure μ],\n      IsLaplacian u μ → ∀ (c : Plane) (r : ℝ), 0 < r →\n      UpperSemicontinuous (potential μ c r)",
+  "solution": {
+    "problem_id": "mo-443415",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-443415.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:16.031859+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:54:49Z"
+}

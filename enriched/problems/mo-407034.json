@@ -1,0 +1,36 @@
+{
+  "id": "mo-407034",
+  "title": "$L^2$-convergence of a series of translates $\\sum_{n=-\\infty}^\\infty a_n f(\\cdot - n)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/407034",
+  "module": "OMAStatements.S_mo_407034",
+  "file": "statements/mo-407034.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407034.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $f \\in L^2(\\mathbb R)$ is an arbitrary square integrable function and $(a_n)_{n \\in \\mathbb Z}$ is a sequence which is square summable, i.e. $(a_n)_{n \\in \\mathbb Z} \\in \\ell^2(\\mathbb Z)$. Does the series of translates of $f$,\n$$\n\\sum_{n=-\\infty}^\\infty a_n f(\\cdot - n)\n$$\nalways converges in $L^2(\\mathbb R)$ to a square integrable function? If yes, does it converge unconditionally? If no, can we make additional properties on the sequence $(a_n)_n$ so that the series converges? References to papers are very welcome",
+  "lean": "theorem main :\n    ∀ (f : MeasureTheory.Lp ℝ 2 (MeasureTheory.volume : MeasureTheory.Measure ℝ))\n      (a : ℤ → ℝ), Summable (fun n : ℤ => (a n) ^ 2) →\n      ∃ g : MeasureTheory.Lp ℝ 2 (MeasureTheory.volume : MeasureTheory.Measure ℝ),\n        Filter.Tendsto\n          (fun N : ℕ => ∑ n ∈ Finset.Icc (-(N : ℤ)) (N : ℤ), a n • translateLp n f)\n          Filter.atTop (nhds g)",
+  "solution": {
+    "problem_id": "mo-407034",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-407034.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:12.667171+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:54:50Z"
+}

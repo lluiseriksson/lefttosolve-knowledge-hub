@@ -1,0 +1,37 @@
+{
+  "id": "mo-314606",
+  "title": "tangent space to a (not necessarily algebraic/Lie/..) group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/314606",
+  "module": "OMAStatements.S_mo_314606",
+  "file": "statements/mo-314606.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314606.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Are there some standard ways to define the tangent space to a group $G$ at its unit element, $e$, when the group is not (pro)algebraic/(pro)Lie, not necessarily over a field, does not have the ``classical\" topology? \nMore precisely, I would like to have (for some large class of groups) the structure: $T_{(G,e)}\\rightleftarrows G$, where $T_{(G,e)}$ is in some sense linear, and the arrows are some substitutions for the standard ln/exp maps.\n\nFor example, for a local ring $R$ (not necessarily complete), consider the group of automorphisms, $Aut(R)$. Its tangent space is expected to be the $R$-module of derivations, $Der(R)$. The traditional ln/exp are impossible in the general case (both because of non-convergence and because of e.g. positive characteristic). But some substitutions can be cooked up, at least when $R$ is a local ring with some minimal restrictions.\n\nWe have defined the tangent space (with some substitutions of ln/exp) in a particular case, when the group is filtered and acts on a filtered module, here. As always, I do not want to reinvent the wheel.\n\n(A related question)",
+  "lean": "theorem main :\n    (∀ (G : Type u) [Group G],\n      (∀ x y : G, commutatorElement.bracket x y ∈ Subgroup.center G) →\n      Function.Bijective (fun c : Subgroup.center G => c ^ 2) → HasBaerLog G) ∧\n    (∀ (k : Type v) (A : Type w) [CommRing k] [CommRing A] [Algebra k A],\n      ∃ exp : Derivation k A A ≃ InfAut k A,\n        (∀ (D : Derivation k A A) (z : DualNumber A),\n          ((exp D).val z).snd = z.snd + D z.fst) ∧\n        ∀ D E, (exp (D + E)).val = (exp D).val * (exp E).val)",
+  "solution": {
+    "problem_id": "mo-314606",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82469",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T12:09:49.734095+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:54:47Z"
+}

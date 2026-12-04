@@ -1,0 +1,37 @@
+{
+  "id": "mo-377997",
+  "title": "Is the outer automorphism group of a finite poset finite when the Coxeter matrix has finite order?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/377997",
+  "module": "OMAStatements.S_mo_377997",
+  "file": "statements/mo-377997.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377997.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P$ be a finite connected poset.\nThe Cartan matrix $C_P$ of $P$ is defined as the matrix with entries $c_{i,j}=1$ if $i \\leq j$ and $c_{i,j}=0$ else for $i,j \\in P$.\nThe Coxeter matrix of $P$ is defined as $M_P\\mathrel{:=}-C_P^{-1}C_P^T$. The order of a matrix $M$ is defined as the smallest $k$ such that $M^k=\\operatorname{id}$.\n\nQuestion: When the Coxeter matrix $M_P$ of a poset has finite order, does it follow that the incidence algebra $A_P$ of $P$ has finite outer automorphism group (over any field)?\n\nThis is true for all posets with at most 7 points.",
+  "lean": "theorem main :\n    ∀ (P : Type) [PartialOrder P] [Fintype P] [DecidableEq P] [DecidableLE P]\n      [LocallyFiniteOrder P], IsConnectedPoset P → (∃ k : ℕ, 0 < k ∧ coxeter P ^ k = 1) →\n      ∀ (K : Type) [Field K], FiniteOuterAut K (IncidenceAlgebra K P)",
+  "solution": {
+    "problem_id": "mo-377997",
+    "handle": "nijv",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99770",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T12:21:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:54:39Z"
+}

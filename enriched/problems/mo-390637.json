@@ -1,0 +1,36 @@
+{
+  "id": "mo-390637",
+  "title": "Generalization of Bernstein’s inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/390637",
+  "module": "OMAStatements.S_mo_390637",
+  "file": "statements/mo-390637.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390637.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm using Muscalu and Schlag's textbook to study harmonic analysis and I encountered the following claim:\n\nGiven some function $f \\in \\mathcal{S}(\\mathbb{R}^{d})$, where $\\mathcal{S}(\\mathbb{R}^{d})$ denotes the Schwartz space of functions. Let $\\hat{f}$ denote the Fourier transform of $f$. Assume that there exists some measurable set $E$, such that $\\text{supp}(\\hat{f}) \\subset E \\subset \\mathbb{R}^d$. Then for any $1 \\leq p \\leq q \\leq \\infty$, we have the following inequality: ($|E|$ below denotes the Lebesgue measure of $E$)\n$$||f||_{L^q} \\leq |E|^{\\frac{1}{p}-\\frac{1}{q}}||f||_{L^p}$$\nI have managed to show the special case when $q=+\\infty$ and $p=2$ by using Young's inequality and Plancherel identity. However, the hint says that we still need to use duality and interpolation to deduce the general conclusion. Any ideas on this?\n\nMoreover, how might this estimate be related to the probability version of Bernstein inequality? Thanks in advance!",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 0 < d →\n      ∀ (f : SchwartzMap (EuclideanSpace ℝ (Fin d)) ℂ)\n        (E : Set (EuclideanSpace ℝ (Fin d))),\n        MeasurableSet E →\n        tsupport (𝓕 (f : EuclideanSpace ℝ (Fin d) → ℂ)) ⊆ E →\n        ∀ (p q : ℝ≥0∞), 1 ≤ p → p ≤ q →\n          eLpNorm (f : EuclideanSpace ℝ (Fin d) → ℂ) q volume ≤\n            (volume E) ^ (1 / p.toReal - 1 / q.toReal) *\n              eLpNorm (f : EuclideanSpace ℝ (Fin d) → ℂ) p volume",
+  "solution": {
+    "problem_id": "mo-390637",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-390637.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:01.972772+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:54:52Z"
+}

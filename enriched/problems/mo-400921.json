@@ -1,0 +1,36 @@
+{
+  "id": "mo-400921",
+  "title": "A question about sequences of bounded variation and series convergence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/400921",
+  "module": "OMAStatements.S_mo_400921",
+  "file": "statements/mo-400921.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-400921.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is a conclusion:\nFor any $x\\in \\mathbb R^\\mathbb N$, we denote by $A_x$ the set $$A_x= \\{a\\in \\mathbb R^\\mathbb N:\\sum_n x(n)\\alpha(n)~\\text{converges}\\},$$\nthen for $y,x_1,x_2,\\dots,x_k \\in \\mathbb R^\\mathbb N$ we have:\n$$\n\\bigcap_{n=1}^k A_{x_n} \\subset A_y~ \\Leftrightarrow ~ y(n)=\\sum_{m=1}^k x_m(n)L_m(n) \\quad(n\\geq N_0)\n$$\nwhere $L_m \\in \\mathbb R^\\mathbb N $ is a sequence of bounded variation ($\\sum_n |L_m(n+1)-L_m(n)| < \\infty$) for any $m=1,2,\\dots,k$ and $N_0$ is a large enough constant.\n\nActually, I think this conclusion has already been proved by someone; who has seen anything related to this conclusion?? Thanks.",
+  "lean": "theorem main :\n    ∀ (k : ℕ) (xs : Fin k → ℕ → ℝ) (y : ℕ → ℝ),\n      (⋂ m : Fin k, A (xs m)) ⊆ A y ↔\n        ∃ (N₀ : ℕ) (L : Fin k → ℕ → ℝ),\n          (∀ m : Fin k, Summable (fun n : ℕ => |L m (n + 1) - L m n|)) ∧\n            ∀ n : ℕ, N₀ ≤ n → y n = ∑ m : Fin k, xs m n * L m n",
+  "solution": {
+    "problem_id": "mo-400921",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-400921.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:07.848636+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:54:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-427859",
+  "title": "Showing a 2-by-2 matrix is a contraction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/427859",
+  "module": "OMAStatements.S_mo_427859",
+  "file": "statements/mo-427859.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427859.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S\\subseteq\\mathbb{T}:=\\{z\\in\\mathbb{C}:\\vert z\\vert=1\\}$ be a compact set such that $\\operatorname{conv}S\\supseteq\\{z\\in\\mathbb{C}:\\vert z\\vert\\leq\\frac{1}{\\sqrt{2}}\\}$ and $B\\in M_2(\\mathbb{C})$. Suppose $I_2+\\lambda B+\\overline{\\lambda}B^*\\geq 0$ for all $\\lambda\\in S$. Is $B$ a contraction?\n\nComments: I can see this question has an affirmative answer for some particular choice of $S$. So I am hoping this may be true. But I am unable to prove it in general.\n\nI apologize that I forgot to mention $S\\subseteq\\mathbb{T}$ before.\n\nAny comment is highly appreciated.",
+  "lean": "theorem main : ∀ (S : Set ℂ) (B : Matrix (Fin 2) (Fin 2) ℂ)\n    (hS : IsCompact S) (hcircle : S ⊆ {z : ℂ | ‖z‖ = 1})\n    (hdisk : {z : ℂ | ‖z‖ ≤ 1 / Real.sqrt 2} ⊆ convexHull ℝ S)\n    (hpos : ∀ z ∈ S, ((1 : Matrix (Fin 2) (Fin 2) ℂ) + z • B +\n      (star z) • B.conjTranspose).PosSemidef),\n    ∀ v : Fin 2 → ℂ, (∑ i : Fin 2, ‖(B.mulVec v) i‖ ^ 2) ≤\n      ∑ i : Fin 2, ‖v i‖ ^ 2",
+  "solution": {
+    "problem_id": "mo-427859",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/87352",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T12:15:29.232771+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:54:41Z"
+}

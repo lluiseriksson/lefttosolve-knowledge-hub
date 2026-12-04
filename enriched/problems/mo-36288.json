@@ -1,0 +1,37 @@
+{
+  "id": "mo-36288",
+  "title": "nilpotent matrices over polynomial rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/36288",
+  "module": "OMAStatements.S_mo_36288",
+  "file": "statements/mo-36288.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-36288.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for an analogue of the Jordan normal form for nilpotent matrices over the \npolynomial ring ${\\mathbb Z}[x_1, \\dots, x_n]$. More precisely, is there a description for the orbits of action by conjugation of $GL_m({\\mathbb Z}[x_1, \\dots, x_n])$ on $M_{m \\times m}({\\mathbb Z}[x_1, \\dots, x_n])$?",
+  "lean": "theorem main :\n    (∀ (n m : ℕ) (A B : Mat m (CoeffRing n)),\n      IsConj A B ↔ Nonempty (MatrixModule A ≃ₗ[Polynomial (CoeffRing n)] MatrixModule B)) ∧\n    (∀ (n m : ℕ) (M : Type*) [AddCommGroup M] [Module (CoeffRing n) M]\n        [Module (Polynomial (CoeffRing n)) M] [IsScalarTower (CoeffRing n) (Polynomial (CoeffRing n)) M],\n      (∃ A : Mat m (CoeffRing n), IsNilpotent A ∧\n        Nonempty (MatrixModule A ≃ₗ[Polynomial (CoeffRing n)] M)) ↔\n      Nonempty ((Fin m → CoeffRing n) ≃ₗ[CoeffRing n] M) ∧\n        (X ^ m : Polynomial (CoeffRing n)) ∈ Module.annihilator (Polynomial (CoeffRing n)) M) ∧\n    (∀ (S : Type*) [CommRing S] (m : ℕ) (A B : Mat m S),\n      (Commute A B → IsNilpotent A → IsNilpotent B → IsNilpotent (pencil A B)) ∧\n      ∀ A' B' : Mat m S, IsConj (pencil A B) (pencil A' B') ↔\n        ∃ g : (Mat m S)ˣ, SemiconjBy (↑g) A A' ∧ SemiconjBy (↑g) B B')",
+  "solution": {
+    "problem_id": "mo-36288",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81326",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T12:09:48.241128+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:54:44Z"
+}
