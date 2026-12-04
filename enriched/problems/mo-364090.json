@@ -1,0 +1,36 @@
+{
+  "id": "mo-364090",
+  "title": "Can an abelian group have multiple different actions of $\\mathbb{Z}_p$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/364090",
+  "module": "OMAStatements.S_mo_364090",
+  "file": "statements/mo-364090.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364090.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is perhaps a trivial question, but I've asked a few colleagues and they couldn't answer. For a given abelian group $M$, is it possible to have several different actions of the ring of $p$-adic numbers $\\mathbb{Z}_p$? Or is it necessarily unique when it exists?\n\nIf the action were continuous of some sort then it would have to be unique: integers are dense in $\\mathbb{Z}_p$, and for $n \\in \\mathbb{Z}$ one has $n \\cdot x = x + \\dots + x$ ($n$ times) so the action (if it exists) cannot be changed. But what if there are no assumptions about continuity?\n\n(To be completely precise: by an action, I just mean a bilinear map $\\mathbb{Z}_p \\otimes_{\\mathbb{Z}} M \\to M$ satisfying $a \\cdot (b \\cdot m) = ab \\cdot m$.)",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime], ∃ (M : Type) (_ : AddCommGroup M)\n    (act₁ act₂ : ℤ_[p] → M → M), IsAction p M act₁ ∧ IsAction p M act₂ ∧ act₁ ≠ act₂",
+  "solution": {
+    "problem_id": "mo-364090",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74472",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-04T07:34:22.270659+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:06:22Z"
+}

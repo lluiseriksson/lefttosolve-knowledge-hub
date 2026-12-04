@@ -1,0 +1,37 @@
+{
+  "id": "mo-397528",
+  "title": "Finiteness of almost maximal submonoids in positive braids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/397528",
+  "module": "OMAStatements.S_mo_397528",
+  "file": "statements/mo-397528.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-397528.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A numerical semigroup of genus $g$ is a submonoid $S=S+S$ of $\\mathbb N$ missing $g$ elements (gaps) of $\\mathbb N$. It is not hard to show that\nthere are only finitely many numerical semigroups of given genus. Finiteness is easily seen to persist for the obvious generalisation to $\\mathbb N^d$ for all natural integers $d$.\n\nI wonder if this finiteness condition persists when generalising $\\mathbb N$ noncommutatively by working with braid-groups on more than two strands:\nDoes the monoid of all positive braids (with respect to the Dehornoy order) on $n\\geq 3$ strands admit only a finite number of submonoids missing exactly $g$ positive elements?\n(The braid group on two strands is the abelian group $\\mathbb Z$ with positive braids\ndefining the monoid $\\mathbb N$ giving rise to\nnumerical semigroups.) I ignore the answer already for the braid group $B_3$ (a central extension of\n$PSL_2(\\mathbb Z)$) on $3$ strands.\n\nIf I understand correctly my glimpses at a few quickly googled references, positive monoids in braid groups are finitely generated (clearly a necessary condition for finiteness). Moreover there seems to be more generally a notion of Garside monoids\n(generalising monoids of …",
+  "lean": "theorem main :\n    ∀ g : ℕ, {S : AddSubmonoid ℕ | ((S : Set ℕ)ᶜ).encard = g}.Finite",
+  "solution": {
+    "problem_id": "mo-397528",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154169",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T15:58:23.436358+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:06:14Z"
+}

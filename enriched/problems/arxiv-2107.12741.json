@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2107.12741",
+  "title": "Partitioning all $k$-subsets into $r$-wise intersecting families",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 38,
+  "ref": "https://arxiv.org/abs/2107.12741",
+  "module": "OMAStatements.S_arxiv_2107_12741",
+  "file": "statements/arxiv-2107.12741.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2107.12741.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the original arXiv version of this note we suggested a conjecture that the family of all $k$-subsets of an $n$-set cannot be partitioned into fewer than $\\lceil n-\\frac{r}{r-1}(k-1) \\rceil$ $r$-wise intersecting families.\n\nLet $r \\geq 2$, $n$ and $k$ be integers satisfying $k \\leq \\frac{r-1}{r}n$. In the original arXiv version of this note we suggested a conjecture that the family of all $k$-subsets of an $n$-set cannot be partitioned into fewer than $\\lceil n-\\frac{r}{r-1}(k-1) \\rceil$ $r$-wise intersecting families. We noted that if true this is tight for all values of the parameters, that the case $r=2$ is Kneser's conjecture, proved by Lovász, and observed that the assertion also holds provided $r$ is either a prime number or a power of $2$. We have recently learned, however, that the assertion of the conjecture for all values of the parameters follows from a recent result of Azarpendar and Jafari \\cite{AJ}.",
+  "lean": "theorem main : ∀ r n k m : ℕ, 2 ≤ r → r * k ≤ (r - 1) * n →\n    (∃ c : Finset (Fin n) → Fin m, IsGoodColoring r n k m c) →\n    (n : ℚ) - (r : ℚ) / ((r : ℚ) - 1) * ((k : ℚ) - 1) ≤ (m : ℚ)",
+  "solution": {
+    "problem_id": "arxiv-2107.12741",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74259",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-04T06:20:37.033426+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:06:24Z"
+}

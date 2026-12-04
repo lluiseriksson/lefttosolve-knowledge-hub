@@ -1,0 +1,36 @@
+{
+  "id": "mo-408254",
+  "title": "Rank of matrix coming from cobordism computations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/408254",
+  "module": "OMAStatements.S_mo_408254",
+  "file": "statements/mo-408254.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408254.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a computation of Pontryagin-numbers of certain manifolds (see the appendix of https://arxiv.org/pdf/2109.10306.pdf for more context) we came across the following elementary problem:\n\nConsider the matrix $A^m = (A^m_{ij})_{i=6\\dots m,\\ j=0\\dots\\lfloor\\frac{m}{2}\\rfloor}$\nwith\n$$A^m_{ij}:=\\sum_{n=0}^{\\lfloor{\\frac i2}\\rfloor} 2^{m-n}\\ i^{n}\\ \\binom{j}{n}\\binom{m-2j}{i-(j+n)}$$\nQuestion: For for $m\\ge13$, does this matrix have full rank $= \\lfloor\\frac{m}{2}\\rfloor+1$?\n\nThe matrix $A^m$ looks intimidating, but for $j>i$, we have $\\binom{m-2j}{i-(j+n)}=0$ and hence $A^m_{ij}=0$. Therefore, $A^m$ has the following form, where the asterisks represent non-zero entries.\n$$A = \\begin{pmatrix}\n * &\\dots & * & 0 & \\dots & 0\\\\\n & & & \\ddots & \\ddots & \\vdots\\\\\n \\vdots & & & & * & 0\\\\\n & & & & & * \\\\\n \\vdots & & & & & \\vdots \\\\\n * & & \\dots & \\dots & & *\n \\end{pmatrix}$$\n\nIn the first row, there are $7$ non-zero entries, so the rank of $A$ is at least $\\lfloor\\frac{m}{2}\\rfloor-5$.\n\nComputer calculations have shown, that $A^m$ has actually full rank for $m\\le500$. Even more, the square matrix given by the rows $i=6\\dots\\lfloor\\frac{m}{2}\\rfloor+6$ is invertible.",
+  "lean": "theorem main : ∀ m : ℕ, 13 ≤ m → (A m).rank = m / 2 + 1",
+  "solution": {
+    "problem_id": "mo-408254",
+    "handle": "dtcrb",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110168",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-11-30T22:54:44.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:06:13Z"
+}

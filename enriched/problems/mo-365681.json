@@ -1,0 +1,37 @@
+{
+  "id": "mo-365681",
+  "title": "Have you seen this PDE before?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/365681",
+  "module": "OMAStatements.S_mo_365681",
+  "file": "statements/mo-365681.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365681.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the second-order nonlinear PDE\n\n$$(\\partial_x\\partial_y\\varphi)\\cdot\\varphi = \\partial_x\\varphi\\,\\partial_y\\varphi.$$\n\nThis PDE is solved by all ('separable') functions $\\varphi\\in C^2(\\Omega)$ of the form $\\varphi(x,y) = \\ell(x)\\cdot r(y)$ (any $\\Omega\\subseteq\\mathbb{R}^2$ open).\n\nI'd like to know whether each (classical) solution of the PDE is of this form.\n\nAre you aware of any 'uniqueness' results for the above PDE which might (dis)prove this?",
+  "lean": "theorem main :\n    ∀ Ω : Set (ℝ × ℝ), IsOpen Ω → ∀ φ : ℝ × ℝ → ℝ, ContDiffOn ℝ 2 φ Ω →\n      (∀ p ∈ Ω, dx (dy φ) p * φ p = dx φ p * dy φ p) →\n      ∃ ℓ r : ℝ → ℝ, ∀ p ∈ Ω, φ p = ℓ p.1 * r p.2",
+  "solution": {
+    "problem_id": "mo-365681",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74308",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-04T06:39:37.510534+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:06:23Z"
+}

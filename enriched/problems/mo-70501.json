@@ -1,0 +1,37 @@
+{
+  "id": "mo-70501",
+  "title": "Covering the integers by two kinds of three-element sets (IMO Shortlist 2001 problem C4): extensions and generalizations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/70501",
+  "module": "OMAStatements.S_mo_70501",
+  "file": "statements/mo-70501.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-70501.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As a straightforward generalization of IMO Shortlist 2001 problem C4, we can show the following fact:\n\nLet $u$ and $v$ be two positive integers. A set of three integers $\\left\\lbrace x,y,z\\right\\rbrace $ with $x < y < z$ is called historic if $\\left\\lbrace z-y,y-x\\right\\rbrace =\\left\\lbrace u,v\\right\\rbrace$. Then, the set of all nonnegative integers can be written as a union of pairwise disjoint historic sets.\n\nThis is considered a medium-difficulty exercise, and the solutions avaliable online are basically one solution in different writeups (ok, 3 and 4 aren't even different).\n\nAs far as I understand, this solution doesn't answer any of the following\n\nQuestions:\n\n(1) Is there a periodic way to write the set of all nonnegative integers as a union of pairwise disjoint historic sets? Equivalently, is there a function $f:\\left\\lbrace 0,1,2,...\\right\\rbrace \\rightarrow\\mathbb{N}$ such that $\\left\\lbrace x\\in\\left\\lbrace 0,1,2,...\\right\\rbrace \\mid f\\left( x\\right) =d\\right\\rbrace $ is a historic set for every $d\\in\\mathbb{N}$, and such that $f\\left(x+u\\right)=f\\left(x\\right)+v$ for some fixed positive integers $u$ and $v$ and all sufficiently large $x$ ? Actually, I believe that the …",
+  "lean": "theorem main :\n    ∀ u v : ℕ, 0 < u → 0 < v → ∃ n : ℕ, 0 < n ∧ ∃ P : Finset (Finset ℕ),\n      (∀ T ∈ P, IsHistoric u v T) ∧ (P : Set (Finset ℕ)).PairwiseDisjoint id ∧\n      P.biUnion id = Finset.range (n + 1)",
+  "solution": {
+    "problem_id": "mo-70501",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77240",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-11-30T23:20:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:06:16Z"
+}
