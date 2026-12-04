@@ -1,0 +1,36 @@
+{
+  "id": "mo-492262",
+  "title": "Separation in perfect compactifications",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/492262",
+  "module": "OMAStatements.S_mo_492262",
+  "file": "statements/mo-492262.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492262.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I refer to the book Isbell, Uniform spaces, 1970.\n\np.97. Definition. A set $C$ separates $A$ and $B$ in a space $X$ if $X\\setminus C=M\\cup N$ where $M,N$ are separated sets containing $A,B$. And $M,N$ are called separated if they have disjoint neighborhoods.\n\np.100. LEMMA 7. If a closed set $C$ separates $A, B$ in $X$ then in $βX$, the Cech compactification of $X$, the closure $cl_{βΧ} C$ separates $A, B$.\n\nHe proceeds to the PROOF by saying $X\\setminus C$ is the union of two separated disjoint open sets $U \\supset A, V\\supset B$ and proving that a point not in the closure $cl_{βΧ} C$ cannot be a common point of $cl_{βX}U, cl_{βX}V$.\n\nThat means we have a disjoint decomposition\n\n$βΧ= cl_{βΧ} C\\cup (cl_{βX}U \\setminus cl_{βΧ} C)\\cup (cl_{βX}V\\setminus cl_{βΧ} C)$\n\nand of course $A\\subset U\\subset (cl_{βX}U \\setminus cl_{βΧ} C)$ and $B\\subset V\\subset (cl_{βX}V\\setminus cl_{βΧ} C)$.\n\nMy concern is the following\n\np.115. DEFINITION. A compactification $Y$ of $X$ is called perfect if when a closed set $C$ separates $A, B$ in $X$ then in $Y$ the closure $cl_{Y} C$ separates $A, B$. So the Cech compactification is perfect by Lemma 7.\n\np.115. PROP. 38. The following conditions on a …",
+  "lean": "theorem main : ∀ (X : Type*) [TopologicalSpace X] [T35Space X] (A B C U V : Set X),\n    IsClosed C → IsOpen U → IsOpen V → Disjoint U V → Cᶜ = U ∪ V →\n    A ⊆ U → B ⊆ V →\n    IsOpen (closure (stoneCechUnit '' U) \\ closure (stoneCechUnit '' C)) ∧\n      IsOpen (closure (stoneCechUnit '' V) \\ closure (stoneCechUnit '' C))",
+  "solution": {
+    "problem_id": "mo-492262",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/153598",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T15:21:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:32:08Z"
+}

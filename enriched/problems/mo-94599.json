@@ -1,0 +1,36 @@
+{
+  "id": "mo-94599",
+  "title": "elliptic system;  bounds on $v$ when $u$ is small",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/94599",
+  "module": "OMAStatements.S_mo_94599",
+  "file": "statements/mo-94599.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-94599.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in the following system \n\n$-\\Delta u = f(u,v) $ \n$-\\Delta v = g(u,v)$ in $ \\Omega$ a bounded domain in $ R^N$ with $ u=v=0$ on the boundary. \n\nThe solutions are smooth and positive. I have various integral estimates on the solutions. \n\nSet ' $ \\Omega_{\\epsilon} = ( x \\in \\Omega: u(x)<\\epsilon ) $'. I want to show that for $ \\epsilon >0$ small that $v$ must be bounded by some constant $ C=C(\\Omega, f,g)$ on $ \\Omega_\\epsilon$. \\\n\nI have tried various methods but usually end up using some Harnack inequality in $v$ on $ \\Omega_\\epsilon$ but this will have depencence on the set $ \\Omega_\\epsilon$. \\\n\nI realize without saying what conditions are on $f$ and $g$ and which integral estimates I have this is somewhat illposed. In any case , any suggestions would be helpful. thanks",
+  "lean": "theorem main :\n    (∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n      (Ω : Set E) (F G : ℝ → ℝ → ℝ), Domain Ω → ∀ u v, Solves Ω F G u v →\n      ∀ C : ℝ, 0 < C → ∃ ε : ℝ, 0 < ε ∧ Bound Ω u v ε C) ∧\n    ¬ (∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n      (Ω : Set E) (F G : ℝ → ℝ → ℝ), Domain Ω →\n      ∃ C ε : ℝ, 0 < C ∧ 0 < ε ∧ ∀ u v, Solves Ω F G u v → Bound Ω u v ε C)",
+  "solution": {
+    "problem_id": "mo-94599",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/153547",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T15:21:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:32:08Z"
+}

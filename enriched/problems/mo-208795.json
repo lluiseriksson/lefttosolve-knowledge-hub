@@ -1,0 +1,37 @@
+{
+  "id": "mo-208795",
+  "title": "Normed space that is sigma-totally-bounded but is not sigma-compact",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/208795",
+  "module": "OMAStatements.S_mo_208795",
+  "file": "statements/mo-208795.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208795.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Q1: Is there a separable normed space that is not sigma-compact, but is a countable union of \n totally bounded closed subsets?\n\nA test case is the space $C^1(I)$ with the $C^0$ norm where $I=[0,1]$. The space is the countable union of closed subsets $\\{f: ||f||_{C^1}\\le n\\}$ which are totally bounded by Ascoli's theorem but I have trouble seeing if the space is sigma-compact.\n\nHere is the difficulty. The usual proof of non-sigma-compactness invokes the following fact: a sigma-compact space is a countable union of nowhere dense subsets if and only if it is nowhere locally compact. For example, if a normed space $X$ contains a closed infinite dimensional Banach subspace $Y$,\nthen $X$ is not sigma-compact because if it were, then $Y$ would be sigma-compact, nowhere locally compact, and complete contradicting the Baire category theorem.\nFor normed spaces (and probably in general) this italised statement holds with \"compact\" replaced by \"closed totally bounded\". Thus in the setting of Q1 there seems to be lack of tools to prove non-sigma-compactness. \n\n Q2: Is there another method to prove non-sigma-compactness for separable normed spaces?",
+  "lean": "theorem main :\n    (TopologicalSpace.SeparableSpace cOne ∧\n    (∃ A : ℕ → Set cOne, (∀ n, IsClosed (A n) ∧ TotallyBounded (A n)) ∧\n      ⋃ n, A n = univ) ∧\n    ¬ SigmaCompactSpace cOne) ∧\n    (∀ {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n        [NormedAddCommGroup F] [NormedSpace ℝ F] (V : Submodule ℝ F) (T : E →L[ℝ] F),\n      (∀ x, T x ∈ V) → (∃ y ∈ closure (T '' Metric.closedBall 0 1), y ∉ V) →\n        ¬ SigmaCompactSpace V)",
+  "solution": {
+    "problem_id": "mo-208795",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81102",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T04:34:52.825285+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:32:17Z"
+}

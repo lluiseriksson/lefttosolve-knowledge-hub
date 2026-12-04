@@ -1,0 +1,37 @@
+{
+  "id": "mo-64383",
+  "title": "Characterization of infinite paths in graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/64383",
+  "module": "OMAStatements.S_mo_64383",
+  "file": "statements/mo-64383.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-64383.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First an introduction.\n\nA directed graph we all know what is, and a graph is serial whenever\nevery vertex has a successor. I do not consider the empty graph. A\npair $(\\mathcal{G},s)$ is called a rooted graph when $s \\in\n\\mathcal{G}$ and $\\mathcal{G}$ is a directed serial graph.\n\nGiven a rooted graph $(\\mathcal{G},s)$, a $(\\mathcal{G},s)$-path is a\nfunction $\\lambda: \\mathbb{N} \\rightarrow V(\\mathcal{G})$ such that\n$\\lambda(0) = s$ and for all $i \\in \\mathbb{N}$,\n$(\\lambda(i),\\lambda(i+1)) \\in E(\\mathcal{G})$. Given any rooted graph\n$(\\mathcal{G},s)$, we define the set $N(\\mathcal{G},s)$ as follows:\n$$N(\\mathcal{G},s) = \\{ X \\subseteq V(\\mathcal{G}) \\mid \\text{ exists\na $(\\mathcal{G},s)$-path $\\lambda$ s.t. for all $i \\in \\mathbb{N}$, }\n\\lambda(i) \\in X \\}$$\n\nMy question is, for what sets $N$ does there exist a rooted directed\ngraph $(\\mathcal{G},s)$ such that $N = N(\\mathcal{G},s)$?\nI am looking for a way of describing (possibly infinite) directed\nserial graphs by giving a set of sets of vertices, each of which\ncorresponds to an infinite path starting in a specific start vertex\n$s$. I call these sets neighbourhood sets (a slightly unfortunately\nname in graphs, I agree, but it …",
+  "lean": "theorem main : ∀ (V : Type*) (N : Set (Set V)),\n    (∃ (s : V) (E : V → V → Prop),\n      (∀ v, ∃ w, E v w) ∧ ∀ X, X ∈ N ↔ HasPath E s X) ↔\n    (∀ X ∈ N, ∀ Y, X ⊆ Y → Y ∈ N) ∧\n    ∃ (s : V) (c : Rejected N s → V),\n      (∀ U, c U ∈ U.val) ∧ (∀ v, ∃ w, w ∉ forbidden c v) ∧\n      ∀ X ∈ N, ∃ T : Set V, T ⊆ X ∧ s ∈ T ∧\n        ∀ v ∈ T, ∃ w ∈ T, w ∉ forbidden c v",
+  "solution": {
+    "problem_id": "mo-64383",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94418",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T05:18:47.094599+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:32:14Z"
+}

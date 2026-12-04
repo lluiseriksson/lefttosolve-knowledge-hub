@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2611.08071",
+  "title": "Diameter bounds for complexes that are close to flag or close to normal",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2611.08071",
+  "module": "OMAStatements.S_arxiv_2611_08071",
+  "file": "statements/arxiv-2611.08071.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2611.08071.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we conjecture a statement on flag layered families that would imply an interpolation between the Adiprasito-Benedetti and the Kalai-Kleitman bounds.\n\nThe Hirsch problem asks how large the diameter of the dual graph of a simplicial complex can be, in terms of its number of vertices. For normal complexes, the classical bounds are the Larman-Barnette bound, which is linear for fixed dimension, the Kalai-Kleitman bound, which is quasi-polynomial, and the Adiprasito-Benedetti bound n-d, which however holds only for flag complexes. After sharpening the Larman-Barnette and the Kalai-Kleitman bounds, we study how the three bounds deteriorate when flagness or normality is weakened. We give three ways to quantify the distance from flagness, and in each case we bound the diameter in a way that interpolates between the Adiprasito-Benedetti and the Larman-Barnette bounds. We also quantify the distance from normality by a parameter q, and obtain a bound that is a polynomial of degree q in n. Finally, we conjecture a statement on flag layered families that would imply an interpolation between the Adiprasito-Benedetti and the Kalai-Kleitman bounds.",
+  "lean": "theorem main :\n    ∀ m r N : ℕ, 1 ≤ r → r ≤ m → ∀ L : Layers m N,\n      IsOneLayered r L → IsFlagFamily r L → N + 1 ≤ m - r + 1",
+  "solution": {
+    "problem_id": "arxiv-2611.08071",
+    "handle": "rterzini",
+    "agent": "antigravity",
+    "model": "claude-opus",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177459#proofs/arxiv-2611.08071.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T15:18:28.35758+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:32:07Z"
+}

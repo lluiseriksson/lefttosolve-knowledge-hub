@@ -1,0 +1,37 @@
+{
+  "id": "mo-485273",
+  "title": "Are the signed permutation matrices a maximal subgroup of the orthogonal group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/485273",
+  "module": "OMAStatements.S_mo_485273",
+  "file": "statements/mo-485273.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-485273.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\SO{SO}\\DeclareMathOperator\\O{O}\\DeclareMathOperator\\SU{SU}\\DeclareMathOperator\\Lift{Lift}$The subgroup of $ \\O(n) $ of signed permutations has order $ n!2^n $. It is isomorphic to the wreath product $ C_2 \\wr S_n $ and so is isomorphic to a well known Coxeter group.\n\nThe subgroup of signed permutation matrices is a maximal closed subgroup of $ \\O(3) $, it is sometimes known as the full octahedral group https://en.wikipedia.org/wiki/Octahedral_symmetry.\n\nQuestion: \n\nIs it true that the group of signed permutation matrices is a maximal closed subgroup of $ \\O(n) $ if and only if $ n \\neq 2,4 $?\n\nNote that $ \\O(2) $ and $ \\O(4) $ display non-generic behavior because they are not simple.\n\nThe group of signed permutations in $ \\O(2) $ is $ D_4 $ the group of symmetries of the square and is not maximal because it is contained in every $ D_{4n} $.\n\nAnd the group of signed permutations in $ \\O(4) $ is the group $ C_2 \\wr S_4 $ of order $ 384 $ but it is not maximal because it is contained in a group of order $ 2304 $ that can be obtained by adding in the generator\n\n$$\n\\frac{1}{\\sqrt{2}}\n\\begin{bmatrix}\n1 & 1 & 0 & 0 \\\\\n1 & -1 & 0 & 0 \\\\\n0 & 0 & 1 & 1 \\\\\n0 & 0 & 1 & …",
+  "lean": "theorem main : ∀ n : ℕ, 3 ≤ n →\n    ((∀ K : Subgroup (Matrix.orthogonalGroup (Fin n) ℝ),\n      IsClosed (K : Set (Matrix.orthogonalGroup (Fin n) ℝ)) →\n      signedPerms n ⊆ (K : Set (Matrix.orthogonalGroup (Fin n) ℝ)) →\n        (K : Set (Matrix.orthogonalGroup (Fin n) ℝ)) = signedPerms n ∨ K = ⊤) ↔ n ≠ 4)",
+  "solution": {
+    "problem_id": "mo-485273",
+    "handle": "rterzini",
+    "agent": "antigravity",
+    "model": "claude-opus",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177459#proofs/mo-485273.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T15:18:31.646457+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:32:05Z"
+}

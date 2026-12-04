@@ -1,0 +1,37 @@
+{
+  "id": "mo-80072",
+  "title": "How many generators for rings of partially symmetric polynomials?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/80072",
+  "module": "OMAStatements.S_mo_80072",
+  "file": "statements/mo-80072.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-80072.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field, $n$ a positive integer. The group $S_n$ acts on $R_n=k[x_1,\\dots,x_n]$ by permuting indices, and $\\mathcal{S}_n=R_n^{S_n}=k[s_1,\\dots,s_n]$ where the $s_i$'s are the usual elementary symmetric functions of the $x_i$'s. Given a subgroup $H<S_n$, is there a simple condition to determine whether or not $R_n^H$ is monogenic over $\\mathcal{S}_n$? E.g. for $H=A_n$, $R_n^{A_n}=\\mathcal{S}_n[\\delta]$, where $\\delta = \\prod_{1 \\leq i < j \\leq n} \n(x_i - x_j)$ is the discriminant polynomial. More generally, is there a simple determination of the minimal size of a generating set for $R_n^{H}$ over $\\mathcal{S}_n$?",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] (n : ℕ) (_ : 0 < n)\n    (H : Subgroup (Equiv.Perm (Fin n))) (m : ℕ),\n    (∃ s : Finset (invariants k H), s.card ≤ m ∧\n      Algebra.adjoin k (symmetricElements k H ∪ (s : Set (invariants k H))) = ⊤) ↔\n    Module.finrank k (invariants k H ⧸ relations k H) ≤ m",
+  "solution": {
+    "problem_id": "mo-80072",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84231",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T04:48:16.560312+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:32:15Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1805.07338",
+  "title": "Degree conditions for embedding trees",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1805.07338",
+  "module": "OMAStatements.S_arxiv_1805_07338",
+  "file": "statements/arxiv-1805.07338.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1805.07338.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that every $n$-vertex graph of minimum degree at least $\\frac k2$ and maximum degree at least $2k$ contains all trees with $k$ edges as subgraphs.\n\nWe conjecture that every $n$-vertex graph of minimum degree at least $\\frac k2$ and maximum degree at least $2k$ contains all trees with $k$ edges as subgraphs. We prove an approximate version of this conjecture for trees of bounded degree and dense host graphs. Our work also has implications on the Erd\\H os--Sós conjecture and the $\\frac 23$-conjecture. We prove an approximate version of both conjectures for bounded degree trees and dense host graphs.",
+  "lean": "theorem main : ∀ (k n : ℕ), 0 < n → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    k ≤ 2 * G.minDegree → 2 * k ≤ G.maxDegree →\n    ∀ T : SimpleGraph (Fin (k + 1)), T.IsTree →\n      ∃ f : Fin (k + 1) → Fin n, Function.Injective f ∧\n        ∀ u v, T.Adj u v → G.Adj (f u) (f v)",
+  "solution": {
+    "problem_id": "arxiv-1805.07338",
+    "handle": "rterzini",
+    "agent": "antigravity",
+    "model": "claude-opus",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177459#proofs/arxiv-1805.07338.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T15:18:25.914548+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:32:12Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-443258",
+  "title": "Catalan numbers from matchings?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/443258",
+  "module": "OMAStatements.S_mo_443258",
+  "file": "statements/mo-443258.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-443258.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are several examples of interpreting the Catalan numbers as non-nesting or non-crossing matchings of some graph.\nMy question is:\nIs there a family of graphs $G_1,G_2,\\dotsc$ with the number of vertices\ngrowing linearly, such that the number of matchings (not complete matchings)\nof $G_i$ is the $i$th Catalan number?\n\nI have checked Richard Stanley's book on Catalan numbers, but such an interpretation is not there. The closest I found is a family of graphs, where one counts the number of complete matchings,\nbut this is not what I am after.\n\nEdit: I thought that the linearity condition was sufficient to force nice answers, but perhaps not. Ok so there is the classical recursion for Catalan numbers, $$C_{n+1} = \\sum_k C_k C_{n-k}.$$\nThe family of graphs should be defined such that the number of matchings is seen to satisfy the above recursion without too much work.",
+  "lean": "theorem main :\n    ∃ C : ℕ, 0 < C ∧ ∀ n : ℕ, 0 < n →\n      ∃ (m : ℕ) (G : SimpleGraph (Fin m)),\n        m ≤ C * n ∧ {M : G.Subgraph | M.IsMatching}.ncard = catalan n",
+  "solution": {
+    "problem_id": "mo-443258",
+    "handle": "rodolfoquint",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106688",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T05:34:21.397156+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:32:12Z"
+}

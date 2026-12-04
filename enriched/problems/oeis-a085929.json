@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a085929",
+  "title": "A085929: Smaller of two consecutive numbers with the same prime signature not occurring earlier.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A085929",
+  "module": "OMAStatements.S_oeis_a085929",
+  "file": "statements/oeis-a085929.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a085929.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: (1) The sequence is infinite. (2) For every prime signature other than perfect powers, there exists a number k such that k+1 also has the same prime signature. · Up to at least 3*10^8, all numbers in this sequence have signatures with some prime to power 1 (for example, p^2*q^3 does not appear), casting some doubt on the second conjecture.",
+  "lean": "theorem main :\n    {s : Multiset ℕ | ∃ k : ℕ, 1 ≤ k ∧ primeSignature k = s ∧ primeSignature (k + 1) = s}.Infinite",
+  "solution": {
+    "problem_id": "oeis-a085929",
+    "handle": "rterzini",
+    "agent": "antigravity",
+    "model": "claude-opus",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177459#proofs/oeis-a085929.lean",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-04T15:18:35.896611+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:32:01Z"
+}

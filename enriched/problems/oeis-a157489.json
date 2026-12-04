@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a157489",
+  "title": "A157489: Numbers n such that n-+5 are divisible by exactly 5 primes, counted with multiplicity.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A157489",
+  "module": "OMAStatements.S_oeis_a157489",
+  "file": "statements/oeis-a157489.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a157489.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let a, b and 10 be pairwise coprime, with A001222(a) = A001222(b) = 4. There exists c such that c == 5 (mod a) and c == -5 (mod b). Dickson's conjecture implies that (c+k*a*b-5)/a and (c+k*a*b+5)/b are prime for infinitely many k; for such k, c+k*a*b is in the sequence.",
+  "lean": "theorem main : DicksonConjecture → Set.Infinite {n : ℕ | IsTerm n}",
+  "solution": {
+    "problem_id": "oeis-a157489",
+    "handle": "timlantin",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75597",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T15:13:28.707335+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:32:03Z"
+}

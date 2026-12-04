@@ -1,0 +1,36 @@
+{
+  "id": "mo-477118",
+  "title": "Are two notions of power-associativity equivalent for loops?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/477118",
+  "module": "OMAStatements.S_mo_477118",
+  "file": "statements/mo-477118.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477118.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "According to Groupprops, a magma $X$ is called power-associative if for every element $x\\in X$ there exists a sequence $(x^n)_{n\\in\\mathbb N}$ of elements of $X$ such that $x^1=x$ and $x^m\\cdot x^n=x^{m+n}$ for every positive integer numbers $n,m\\in\\mathbb N$.\n\nOn the other hand, by Groupprops a loop $X$ is called power-associative if for every element $x\\in X$ there exists a sequence $(x^n)_{n\\in\\mathbb Z}$ of elements of $X$ such that $x^1=x$ and $x^m\\cdot x^n=x^{m+n}$ for every integer numbers $n,m\\in\\mathbb Z$.\n\nIt is clear that every power-associative loop is a power-associative magma.\n\nQuestion 1. Is a loop $X$ power-associative if it is power-associative as a magma?\n\nThe question actually asks where the two notions of power-associativity are equivalent for loops?\n\nIt is easy to see that every power-associative loop $X$ has two-sided inverses. The latter means that for every $x\\in X$ there exists a unique element $x^{-1}\\in X$ such that $x\\cdot x^{-1}=e=x^{-1}\\cdot x$, where $e$ is the identity of the loop $X$.\n\nQuestion 2. Is a loop power-associative if it has two-sided inverses and is a power-associative magma?",
+  "lean": "theorem main : ¬ (∀ (L : Type) [Mul L] [One L], IsLoop L → HasTwoSidedInverses L →\n    MagmaPowAssoc L → LoopPowAssoc L)",
+  "solution": {
+    "problem_id": "mo-477118",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/85132",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T05:11:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:32:15Z"
+}

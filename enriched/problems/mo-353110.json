@@ -1,0 +1,36 @@
+{
+  "id": "mo-353110",
+  "title": "The mean along the eccentric anomaly of an ellipse log distance to a point within the ellipse",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/353110",
+  "module": "OMAStatements.S_mo_353110",
+  "file": "statements/mo-353110.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353110.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture.\nLet \n$$ f(r,\\alpha,p, \\theta) = \\ln\\left(\\left(r\\sin\\alpha-\\sin\\theta\\right)^{2}\\left(1-p\\right)^{2}+\\left(r\\cos\\alpha-\\cos\\theta\\right)^{2}\\left(1+p\\right)^{2}\\right). $$\nThen for any real $|r|<1,\\ |p|<1$ and $\\alpha$\n$$ \\int_{0}^{2\\pi}f(r,\\alpha,p, \\theta)d\\theta\\ =\\ 0 .$$\n\nThe picture is the following: we have an ellipse with center in $(0,0)$ and semi-axes adding up to two and we have a point $P = \\left((1-p)r\\sin\\alpha,\\ (1+p)r\\cos\\alpha\\right)$ within this ellipse. Then we measure the distance from from a point on the ellipse $\\left((1-p)\\sin\\theta,\\ (1+p)\\cos\\theta\\right)$ to the point $P$ and realize that on average the log of this distance is zero. \nAlso here is my sketch on desmos.\nThis fact sounds so simple to me that I'd thought that someone else has already proven it. \n\nSome of my thoughts on this:\n\nFor $r=p=0$ this is trivial. \n\nFor just $r=0$ I could prove it the following way: consider the derivative $\\int_{0}^{2\\pi}\\partial_pf(0,\\alpha,p, \\theta)d\\theta$ and through the substitution $t= \\tan\\theta$ get an integral of a rational function\n\n$$\n\\int\\limits_{-\\infty}^\\infty \\frac{1+p-(1-p)t^2}{((1+p)^2+(1-p)^2t^2)(1+t^2)}dt\n$$\nthat one can show to be 0 for …",
+  "lean": "theorem main : ∀ r α p : ℝ, |r| < 1 → |p| < 1 → ∫ θ in (0 : ℝ)..(2 * Real.pi), f r α p θ = 0",
+  "solution": {
+    "problem_id": "mo-353110",
+    "handle": "timlantin",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82388",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T05:28:34.014756+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:32:13Z"
+}

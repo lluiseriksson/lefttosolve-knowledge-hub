@@ -1,0 +1,67 @@
+{
+  "id": "erdos-970",
+  "title": "Erdős Problem 970",
+  "source": "Erdős Problems (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 28,
+  "points": 56,
+  "ref": "https://www.erdosproblems.com/970",
+  "module": "OMAStatements.S_erdos_970",
+  "file": "statements/erdos-970.lean",
+  "line": 0,
+  "proofFile": "proofs/erdos-970.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    ∃ C : ℝ, ∀ k : ℕ, 1 ≤ k → ∀ n : ℕ, 0 < n → n.primeFactors.card ≤ k →\n      ∀ x : ℤ, ∃ y : ℤ, x ≤ y ∧ (y : ℝ) < x + C * (k : ℝ) ^ 2 ∧ Int.gcd y n = 1",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "erdos-970.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∃ c : ℝ, 0 < c ∧ Asymptotics.IsBigO Filter.atTop (fun x : ℝ => Chebyshev.theta x - x)\n    (fun x : ℝ => x * Real.exp (-c * Real.sqrt (Real.log x)))"
+    },
+    {
+      "id": "erdos-970.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "Filter.Tendsto (fun w : ℝ => Real.exp (-Real.eulerMascheroniConstant) /\n    (Real.log w * ∏ p ∈ Finset.Ioc 0 ⌊w⌋₊ with p.Prime, (1 - (1 : ℝ) / p))) Filter.atTop (nhds 1)"
+    },
+    {
+      "id": "erdos-970.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "(∃ c : ℝ, 0 < c ∧ Asymptotics.IsBigO Filter.atTop (fun x : ℝ => Chebyshev.theta x - x)\n    (fun x : ℝ => x * Real.exp (-c * Real.sqrt (Real.log x)))) →\n  Filter.Tendsto (fun w : ℝ => Real.exp (-Real.eulerMascheroniConstant) /\n    (Real.log "
+    },
+    {
+      "id": "erdos-970.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 34,
+      "statement_preview": "∃ C : ℝ, 0 < C ∧ ∃ K : ℕ, ∀ k : ℕ, K ≤ k → 0 < k →\n    ∃ Y z : ℕ, (Y : ℝ) ≤ C * (k : ℝ) ^ 2 ∧ Y / (z + 1) + 1 ≤ z ∧\n      ∀ r : ℕ → ℤ, (k : ℝ) * (255 * (1 + ((Y / (z + 1) + 1 : ℕ) : ℝ) / Real.log ((Y / (z + 1) + 1 : ℕ) : ℝ))) <\n        ((@F"
+    },
+    {
+      "id": "erdos-970.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 34,
+      "statement_preview": "∀ J z : ℕ, J ≤ z → ∀ r : ℕ → ℤ,\n    ((@Finset.filter ℕ (fun i : ℕ => ∀ p : ℕ, p.Prime → p ≤ z → ¬ (p : ℤ) ∣ (i : ℤ) - r p)\n          (fun _ => Classical.propDecidable _) (Finset.range J)).card : ℝ) ≤\n      255 * (1 + (J : ℝ) / Real.log J)"
+    }
+  ],
+  "enriched_utc": "2026-12-04T15:32:30Z"
+}

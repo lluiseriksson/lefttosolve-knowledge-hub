@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a249120",
+  "title": "A249120: Triangle read by rows: T(n,k), n>=1, k>=1, in which column k lists the numbers of A210843 multiplied by A000330(k), and the first ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A249120",
+  "module": "OMAStatements.S_oeis_a249120",
+  "file": "statements/oeis-a249120.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a249120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: gives an identity for the sum of all divisors of all positive integers <= n. Alternating sum of row n equals A024916(n), i.e., Sum_{k=1..A003056(n)} (-1)^(k-1)*T(n,k) = A024916(n).",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    ∑ k ∈ Finset.Icc 1 (a003056 n), (-1 : ℤ) ^ (k - 1) * T n k = (a024916 n : ℤ)",
+  "solution": {
+    "problem_id": "oeis-a249120",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/80369",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T04:42:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:32:16Z"
+}

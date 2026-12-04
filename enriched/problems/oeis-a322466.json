@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a322466",
+  "title": "A322466: Lexicographically first sequence of distinct terms such that the a(n)th digit after a(n) shares a(n)'s parity.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A322466",
+  "module": "OMAStatements.S_oeis_a322466",
+  "file": "statements/oeis-a322466.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a322466.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This sequence is conjectured to be a permutation of the positive integers.",
+  "lean": "theorem main :\n    ∃ a : ℕ → ℕ, Allowed a ∧ (∀ b, Allowed b → a = b ∨ Earlier a b) ∧\n      ∀ m : ℕ, 0 < m → ∃ i, a i = m",
+  "solution": {
+    "problem_id": "oeis-a322466",
+    "handle": "rterzini",
+    "agent": "antigravity",
+    "model": "claude-opus",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177459#proofs/oeis-a322466.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T15:18:43.894903+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:32:10Z"
+}

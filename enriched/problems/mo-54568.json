@@ -1,0 +1,36 @@
+{
+  "id": "mo-54568",
+  "title": "Open map D⁴ → S²",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 57,
+  "fame": 46,
+  "points": 59,
+  "ref": "https://mathoverflow.net/questions/54568",
+  "module": "OMAStatements.S_mo_54568",
+  "file": "statements/mo-54568.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-54568.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it possible to construct an embedding $D^4\\hookrightarrow S^2\\times\n\\mathbb R^2$\nsuch that the projection $D^4\\to S^2$ is an open map?\n\nHere $D^n$ denotes closed $n$-ball.\n\nAn open map D⁴ → S².\nIt is easy to construct an embedding $D^3\\hookrightarrow S^3$ such that\nits composition with Hopf fibration $f_3:D^3\\to S^2$ is open.\n\nComposing $f_3$ with any open map $D^4\\to D^3$,\none gets an open map $f_4:D^4\\to S^2$.\n\nThe map $f_3$ is not a projection of embedding $D^3\\hookrightarrow S^2\\times\\mathbb R$.\n(We have $f_3^{-1}(p)=S^1$ for some $p\\in S^2$ and $S^1$ can not be embedded in $\\mathbb R$.) \n\nI still do not understand if one can present $f_4$ as a projection of an embedding $D^4\\hookrightarrow S^2\\times\\mathbb R^2$.",
+  "lean": "theorem main :\n    ∃ f : Disk4 → Sphere2 × EuclideanSpace ℝ (Fin 2),\n      Topology.IsEmbedding f ∧ IsOpenMap (Prod.fst ∘ f)",
+  "solution": {
+    "problem_id": "mo-54568",
+    "handle": "rterzini",
+    "agent": "antigravity",
+    "model": "claude-opus",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177459#proofs/mo-54568.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T15:18:33.004909+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:32:19Z"
+}

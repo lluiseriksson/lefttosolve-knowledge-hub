@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2207.02271",
+  "title": "Maximum size of a triangle-free graph with bounded maximum degree and matching number",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 38,
+  "ref": "https://arxiv.org/abs/2207.02271",
+  "module": "OMAStatements.S_arxiv_2207_02271",
+  "file": "statements/arxiv-2207.02271.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2207.02271.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also provide an integer programming formulation for the remaining cases and as a result of further discussion on this formulation, we conjecture that our formula giving the size of triangle-free extremal graphs is also valid for these open cases.\n\nDetermining the maximum number of edges under degree and matching number constraints have been solved for general graphs by Chvátal and Hanson (1976), and by Balachandran and Khare (2009). It follows from the structure of those extremal graphs that deciding whether this maximum number decreases or not when restricted to claw-free graphs, to $C_4$-free graphs or to triangle-free graphs are separately interesting research questions. The first two cases being already settled, respectively by Dibek, Ekim and Heggernes (2017), and by Blair, Heggernes, Lima and D.Lokshtanov (2020). In this paper we focus on triangle-free graphs. We show that unlike most cases for claw-free graphs and $C_4$-free graphs, forbidding triangles from extremal graphs causes a strict decrease in the number of edges and adds to the hardness of the problem. We provide a formula giving the maximum number of edges in a triangle-free graph with degree at most $d$ and matching number at most $m$ for all cases where $d\\geq m$, and for the cases where $d<m$ with either $d\\leq 6$ or $Z(d)\\leq m < 2d$ where $Z(d)$ is a …",
+  "lean": "theorem main : ∀ m : ℕ,\n    (∀ (V : Type) [Finite V] (G : SimpleGraph V),\n      admissible G m → G.edgeSet.ncard ≤ m) ∧\n    ∃ G : SimpleGraph (Fin m × Bool), admissible G m ∧ G.edgeSet.ncard = m",
+  "solution": {
+    "problem_id": "arxiv-2207.02271",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118594",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-01T01:46:46.121294+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:32:05Z"
+}
