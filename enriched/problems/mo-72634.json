@@ -1,0 +1,36 @@
+{
+  "id": "mo-72634",
+  "title": "How small can intervals be and still contain a prime times a power of 2?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/72634",
+  "module": "OMAStatements.S_mo_72634",
+  "file": "statements/mo-72634.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-72634.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There was a question on MathOverflow which has since disappeared,\nthat was on sums of at most $M$ B-smooth numbers. It asked\nseveral questions related to how many B-smooth numbers could be found in the\ninterval $[N-d,N]$, where $N$ was given and $d$ was some parameter\nof size to be determined, but a starting guess for $d$ was\n $O( \\log N)$. I can't refer to it, but I can refer to another\nquestion on factoring some number in an interval, namely\nthis question.\n\nThese questions and others, and my thinking about the Jacobsthal function, lead me to present the following.\nRecall a positive integer $N$ is B-smooth if every prime factor\nwhich divides $N$ is less than $B$, i.e. $p \\mid N\n \\implies p\\le B$. Let me call $M$ B-factorable (there may be standard terminology but I do not recall it) if $M=PN$, where $N$ is B-smooth\nand $P$ is either $1$ or a prime larger than $B$.\n\nI suggested that for $B$ not large there were likely to be occurrences of B-factorable numbers in an interval of the form $[N-d,N]$ as above, and that if a probabilistic algorithm to find one was wanted, a simple one could be devised using trial factorization, Fermat tests, and other handy ingredients. Also, if $d$ …",
+  "lean": "theorem main :\n    ∀ N : ℕ, 1 < N → ∃ m : ℕ, N - Nat.clog 2 N ≤ m ∧ m ≤ N ∧ IsFactorable 2 m",
+  "solution": {
+    "problem_id": "mo-72634",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163069",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T20:58:18.421941+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:08:53Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-499711",
+  "title": "Regularity of the gradient for elliptic equations set in a bounded open set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/499711",
+  "module": "OMAStatements.S_mo_499711",
+  "file": "statements/mo-499711.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499711.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega$ be a bounded open set (no regularity assumptions), and let $f \\in L^{\\infty}(\\Omega)$. It is well-known that there exists a unique solution $u \\in H_0^1(\\Omega)$ of $-\\Delta u = f$. In particular, we have automatically that $\\nabla u \\in L^2(\\Omega)$.\n\nDoes there exists $p>2$ such that $\\nabla u \\in L^p(\\Omega)$?",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n      [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [Measure.IsAddHaarMeasure μ],\n      ∀ Ω : Set E, IsOpen Ω → Bornology.IsBounded Ω →\n        ∀ f : E → ℝ, MemLp f ⊤ (μ.restrict Ω) →\n          ∃ (u : E → ℝ) (G : E → E), ZeroTrace μ Ω u G ∧ WeakPoisson μ Ω f G ∧\n            ∃ p : ℝ, 2 < p ∧ MemLp G (ENNReal.ofReal p) (μ.restrict Ω)",
+  "solution": {
+    "problem_id": "mo-499711",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161713",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T20:50:44.370743+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:08:58Z"
+}

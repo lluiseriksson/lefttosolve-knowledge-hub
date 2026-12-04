@@ -1,0 +1,37 @@
+{
+  "id": "mo-141774",
+  "title": "What natural numbers can be considered as the product of orders of elements of a finite (abelian) group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/141774",
+  "module": "OMAStatements.S_mo_141774",
+  "file": "statements/mo-141774.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-141774.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Problem A5 from putname's competition 2009 asks to prove that there is no finite abelian group such that the product of order of its elements is equal to $2^{2009}$. Starting from this problem, for any group $G$ let $P(G)$ be the product of order of elements of $G$, i.e., $\\prod_{x\\in G}\\mbox{O}(x)$. And consider the sets \n$$ A := \\{ P(G) \\; | \\; G \\mbox{ is a finite group } \\} \\mbox{ and } B := \\{ P(G) \\; | \\; \nG \\mbox{ is a finite abelian group } \\}$$\n(e.g., $2^{2009} \\not \\in B$ and clearly $3,5,7... \\not \\in A$ ) \n\nI have tried to describe $A,B$ in terms of their elements but it gets nowhere. So my goal is to find necessary or sufficient conditions for a nutural number to be an element of $A$ (or $B$). Even calculating $P(S_n)$ would be something! So any suggestion or ideal would be helpful.",
+  "lean": "theorem main : ∀ (G : Type*) [CommGroup G] [Fintype G], ∏ x : G, orderOf x ≠ 2 ^ 2009",
+  "solution": {
+    "problem_id": "mo-141774",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162205",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T20:55:01.411054+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:08:54Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-355340",
+  "title": "Hyperbolic system with no zero eigenvalue",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/355340",
+  "module": "OMAStatements.S_mo_355340",
+  "file": "statements/mo-355340.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355340.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the $n \\times n$ hyperbolic system \n$$u_t + A(u)u_x = F(u)$$\nwhat's the name of the assumption that $A$ has no zero eigenvalues?\n\nNote that if the eigenvalues are all real and distinct the system is called strictly hyperbolic.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ),\n      ¬ Module.End.HasEigenvalue (Matrix.toLin' A) 0 ↔ IsUnit A",
+  "solution": {
+    "problem_id": "mo-355340",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162458",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:54:57.594378+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:09:06Z"
+}

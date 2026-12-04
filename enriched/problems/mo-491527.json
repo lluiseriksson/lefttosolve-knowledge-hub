@@ -1,0 +1,37 @@
+{
+  "id": "mo-491527",
+  "title": "Transforming general square root equations into polynomial equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/491527",
+  "module": "OMAStatements.S_mo_491527",
+  "file": "statements/mo-491527.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491527.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently, I have encountered the following type equation\n$$\n\\frac{f_{1}(x)}{g_{1}(x)\\sqrt{h_{1}(x)}}+\\frac{f_{2}(x)}{g_{2}(x)\\sqrt{h_{2}(x)}}+\\dotsb\\frac{f_{n}(x)}{g_{n}(x)\\sqrt{h_{n}(x)}}=\\phi(x)\n$$\nwhere $f_{i}, g_{i}, h_{i}$ ($i=1,2,\\dotsc,n)$ and $\\phi(x)$ are multivariable polynomials of $x\\in\\mathbb{R}^{n}$.\n I wonder whether it can be transformed into a nontrivial polynomial equation. Does there exist a general theory? What if some square roots are replaced by cubic roots?",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (cube : Fin n → Bool)\n      (f g h : Fin n → MvPolynomial (Fin n) ℝ) (φ : MvPolynomial (Fin n) ℝ)\n      (x : Fin n → ℝ),\n      (∃ r : Fin n → ℝ,\n        (∀ i, IsRadical (cube i) ((h i).eval x) (r i) ∧ (g i).eval x * r i ≠ 0) ∧\n        ∑ i, (f i).eval x / ((g i).eval x * r i) = φ.eval x) ↔\n      (∃ r v z : Fin n → ℝ,\n        (∀ i, if cube i then r i ^ 3 = (h i).eval x\n          else r i ^ 2 = (h i).eval x ∧ r i = z i ^ 2) ∧\n        (∀ i, (g i).eval x * r i * v i = 1) ∧\n        ∑ i, (f i).eval x * v i = φ.eval x)) ∧\n    (∃ f g h φ : Polynomial ℝ,\n      (∃ x : ℝ, 0 < h.eval x ∧ g.eval x ≠ 0 ∧\n        f.eval x / (g.eval x * Real.sqrt (h.eval x)) ≠ φ.eval x) ∧\n      ∀ P : Polynomial ℝ,\n        (∀ x : ℝ, 0 < h.eval x → g.eval x ≠ 0 →\n          f.eval x / (g.eval x * Real.sqrt (h.eval x)) = φ.eval x → P.eval x = 0) →\n        P = 0)",
+  "solution": {
+    "problem_id": "mo-491527",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161760",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:50:44.670082+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:08:47Z"
+}

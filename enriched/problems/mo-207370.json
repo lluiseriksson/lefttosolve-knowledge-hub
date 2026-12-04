@@ -1,0 +1,36 @@
+{
+  "id": "mo-207370",
+  "title": "solution uniqueness of non-linear Fredholm equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/207370",
+  "module": "OMAStatements.S_mo_207370",
+  "file": "statements/mo-207370.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207370.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "the equation is \n\n$F(x)=G\\left(\\int k(x,y)f(y)dy\\right)$ $(*)$\n\nwhere $f(x)=\\frac{dF(x)}{dx}$ is unknown and it's required to be non-negative. With integration by parts we'll have the form of a non-linear Fredholm equation. \n\nIn addition, k(x,y)>0 is square integrable, $k_x=\\frac{dk(x,y)}{dx}<0$, $k_y=\\frac{dk(x,y)}{dy}<0$; And $G$ is a differentiable, weakly increasing function ranging in $[0,1]$. \n\nI can prove uniqueness for the case when $k_{xy}>0$ and $G$ is convex (or conversely $k_{xy}<0$ while $G$ is concave). Yet I believe the result should hold more generally.",
+  "lean": "theorem main : ∀ (I : Set ℝ), Convex ℝ I → ∀ (k : ℝ → ℝ → ℝ) (G : ℝ → ℝ),\n    (∀ x ∈ I, ∀ y ∈ I, 0 < k x y) →\n    MemLp (fun p : ℝ × ℝ => k p.1 p.2) 2\n      ((volume.restrict I).prod (volume.restrict I)) →\n    (∀ y ∈ I, DifferentiableOn ℝ (fun x => k x y) I ∧\n      ∀ x ∈ I, derivWithin (fun z => k z y) I x < 0) →\n    (∀ x ∈ I, DifferentiableOn ℝ (k x) I ∧ ∀ y ∈ I, derivWithin (k x) I y < 0) →\n    Differentiable ℝ G → Monotone G → MapsTo G univ (Icc 0 1) →\n    ∀ (F₁ F₂ : ℝ → ℝ), IsSolution I k G F₁ → IsSolution I k G F₂ → EqOn F₁ F₂ I",
+  "solution": {
+    "problem_id": "mo-207370",
+    "handle": "ember-lab-admin",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162874",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:54:57.697041+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:09:06Z"
+}

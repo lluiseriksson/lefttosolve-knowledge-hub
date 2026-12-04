@@ -1,0 +1,37 @@
+{
+  "id": "mo-328681",
+  "title": "A Banach or $C^*$ algebraic analogy of a classical fact in real analysis",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/328681",
+  "module": "OMAStatements.S_mo_328681",
+  "file": "statements/mo-328681.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-328681.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a commutative unital Banach algebra.The maximal ideal space of $A$ is denoted by $\\hat A$.\nAssume that $D:A \\to A$ is a derivation. Fix an element $a\\in A$.\n\nAssume that for every $\\phi\\in \\hat A$ there exist a natural number $n$ such that $\\phi (D^n(a))=0$. Does this impliy that $D^k(a)=0$ for some $k$?\n\nOne can consider the same question for a $C^*$ algebra $A$ by replacing the maximal ideal space with the space of irreducible representations.\n\nThe motivation comes from the following classical fact which I learned it from the book ofR.P Boas \"A primer of real functions\"\n\nFact: Assume that $f:\\mathbb{R} \\to \\mathbb{R}$ is smooth function duch that for every $x\\in \\mathbb{R}$ there exist a natural number $n$ with $f^{(n)}(x)=0$.Then $f$ is a polynomial.",
+  "lean": "theorem main :\n    ¬ (∀ (A : Type u) [NormedCommRing A] [NormedAlgebra ℂ A] [CompleteSpace A]\n        (D : Derivation ℂ A A) (a : A),\n        (∀ φ : A →ₐ[ℂ] ℂ, Continuous (fun b : A => φ b) →\n          ∃ n : ℕ, φ (((fun b : A => D b)^[n]) a) = 0) →\n        ∃ k : ℕ, ((fun b : A => D b)^[k]) a = 0)",
+  "solution": {
+    "problem_id": "mo-328681",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161686",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T20:50:51.884482+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:08:55Z"
+}

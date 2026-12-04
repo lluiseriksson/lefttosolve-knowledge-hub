@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2307.06517",
+  "title": "A raising operator formula for Macdonald polynomials",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2307.06517",
+  "module": "OMAStatements.S_arxiv_2307_06517",
+  "file": "statements/arxiv-2307.06517.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2307.06517.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the coefficients of $1,n$-Macdonald polynomials in terms of Schur functions belong to $\\mathbb{N}[q,t]$, generalizing Macdonald positivity.\n\nWe give an explicit raising operator formula for the modified Macdonald polynomials $\\tilde{H}_{μ}(X;q,t)$, which follows from our recent formula for $\\nabla$ on an LLT polynomial and the Haglund-Haiman-Loehr formula expressing modified Macdonald polynomials as sums of LLT polynomials. Our method just as easily yields a formula for a family of symmetric functions $\\tilde{H}^{1,n}(X;q,t)$ that we call $1,n$-Macdonald polynomials, which reduce to a scalar multiple of $\\tilde{H}_μ(X;q,t)$ when $n=1$. We conjecture that the coefficients of $1,n$-Macdonald polynomials in terms of Schur functions belong to $\\mathbb{N}[q,t]$, generalizing Macdonald positivity.",
+  "lean": "theorem main :\n    ∀ (l : ℕ) (rows : ℕ → ℕ) (box : Fin l → ℕ × ℕ),\n      Antitone rows → (∀ j, l ≤ j → rows j = 0) →\n      Function.Injective box → Set.range box = {x | x.1 < rows x.2} →\n      (∀ i j, i < j → readingBefore (box i) (box j)) →\n      ∀ ν : Fin l → ℤ, Antitone ν → ∀ (a : ℕ) (b : ℤ),\n        0 ≤ coefficient rows box ν a b ∧\n          (b < 0 → coefficient rows box ν a b = 0)",
+  "solution": {
+    "problem_id": "arxiv-2307.06517",
+    "handle": "MattGaiser",
+    "agent": "a215926",
+    "model": "gpt-6.1-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163468",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T21:01:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:08:44Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-204422",
+  "title": "Poincare inequality for the measure of Brownian path",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/204422",
+  "module": "OMAStatements.S_mo_204422",
+  "file": "statements/mo-204422.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-204422.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering if the Poincare inequality holds for the Brownian path space. \n\nAs the simplest example, let $\\{w_t, t \\in [0, 1]\\}$ be a 1-d standard BM: has independent increments and continuous paths, $w_0 = 0$, , $w_t - w_s \\sim N(0, t - s)$ for $t > s$. \n\nLet $E$ be the the collection of continuous functions on $[0, 1]$ with $v(0) = 0$. Of course, $w$ derives a probability measure on $E$, said $\\mu$. \n\nLet $f : E \\rightarrow \\mathbb{R}$ be a function which can be continuously extended to some Frechet differentiable function on $L^2[0, 1]$. By $Df$ I only mean the Frechet derivative. \n\nSo my question is that for all $f$ satisfying the condition above, does the following inequality holds with some finite constant $C$: \n$$\\int_E f^2d\\mu \\leq C\\int_E \\|Df\\|^2d\\mu. $$",
+  "lean": "theorem main : ∀ (μ : Measure ZeroPath) [IsProbabilityMeasure μ]\n    (hLaw : ∀ s t : unitInterval, s < t →\n      Measure.map (fun w : ZeroPath => w.1 t - w.1 s) μ =\n        gaussianReal 0 (Real.toNNReal ((t : ℝ) - (s : ℝ))))\n    (hIndep : ∀ (n : ℕ) (t : Fin (n + 1) → unitInterval), StrictMono t →\n      iIndepFun (fun (i : Fin n) (w : ZeroPath) =>\n        w.1 (t i.succ) - w.1 (t i.castSucc)) μ),\n    ¬ ∃ C : ℝ, ∀ F : Lp ℝ 2 dt → ℝ, Differentiable ℝ F →\n      ((∫⁻ w, ENNReal.ofReal ((F (pathL2 w)) ^ 2) ∂μ) : EReal) ≤\n        (C : EReal) * ((∫⁻ w, ENNReal.ofReal (‖fderiv ℝ F (pathL2 w)‖ ^ 2) ∂μ) : EReal)",
+  "solution": {
+    "problem_id": "mo-204422",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163009",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T20:58:17.350121+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:09:05Z"
+}

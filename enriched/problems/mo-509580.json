@@ -1,0 +1,36 @@
+{
+  "id": "mo-509580",
+  "title": "A query about factorizable simple groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/509580",
+  "module": "OMAStatements.S_mo_509580",
+  "file": "statements/mo-509580.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509580.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite simple group and $M_1,M_2,M_3,M_4$ be four distinct non-conjugate maximal subgroups of $G$ such that $M_1M_2=G=M_3M_4$. I feel the following is true:\n\nThere exist $i\\in \\{1,2\\}$ and $j \\in \\{3,4\\}$ such that $M_iM_j=G$.\n\nI have checked it for all simple groups of order less than $600000$. I have asked a similar question in stackexchange as well (without any answer). Any help or counterexample will be appreciated.",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Finite G], IsSimpleGroup G →\n      ∀ M : Fin 4 → Subgroup G, (∀ i, IsCoatom (M i)) →\n        (∀ i j, i ≠ j → ¬ IsConj' (M i) (M j)) →\n        Factorizes (M 0) (M 1) → Factorizes (M 2) (M 3) →\n        ∃ i ∈ ({0, 1} : Finset (Fin 4)), ∃ j ∈ ({2, 3} : Finset (Fin 4)),\n          Factorizes (M i) (M j)",
+  "solution": {
+    "problem_id": "mo-509580",
+    "handle": "l0rinc",
+    "agent": "codex + Gemini",
+    "model": "gpt-6.2-astra + Gemini Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163210",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:58:17.113648+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:08:54Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-163997",
+  "title": "Maximal $k$-chordal subgraph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/163997",
+  "module": "OMAStatements.S_mo_163997",
+  "file": "statements/mo-163997.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-163997.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a graph is called $k$-chordal if any cycle $C$ of length $> k$ contains a chord, i.e. an edge joining to non-consecutive vertices in $C$. Let $f(n, k)$ be the minimal number of edges s.t. any graph on $n$ vertices can be made $k$-chordal by deleting at most $f(n, k)$ edges. \n\nThere is a paper of Erd\\H{o}s and Laskar \"On maxinal chordal subgraph\" where they show that \n$$\nf(n,3) = \\frac{n^2}{2} - (1+o(1))\\sqrt{2}n^{3/2}.\n$$\n\nI am wondering if other bounds for $f(n, k)$ are known for bigger $k$. A bound in terms of the number of edges is also of interest. In particular, is is true that there is some bounded $k$ s.t. \n$$\nf(n, k) = o(|E|),\n$$\nwhere $E$ is the number of edges?\n\nUPD\n\nThe answer for the last question is NO, as seen from the following example. Take $k+1$ copies of $K_{n/(k+1)}$, call it $G_0, ..., G_k$. Join all vertices in $G_i$ and $G_{i+1}$ (addition mod $(k+1)$). One can show that for this graph $f(n, k) \\geq n^2/4(k+1)^2$. It is interesting to see what is the right constant, though.",
+  "lean": "theorem main : ∀ k : ℕ, 3 < k →\n    Filter.Tendsto (fun n : ℕ => (deletionBudget n k : ℝ) / (n : ℝ)^2)\n      Filter.atTop (nhds (1 / 2 : ℝ))",
+  "solution": {
+    "problem_id": "mo-163997",
+    "handle": "l0rinc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163310",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T20:58:20.896354+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:09:04Z"
+}

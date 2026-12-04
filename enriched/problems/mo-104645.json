@@ -1,0 +1,53 @@
+{
+  "id": "mo-104645",
+  "title": "Descartes rule of signs for a noncommutative polynomial in matrix variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/104645",
+  "module": "OMAStatements.S_mo_104645",
+  "file": "statements/mo-104645.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-104645.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently, while studying certain notions of \"averaging\" a set of input matrices, I obtained a nonlinear polynomial in matrix variables. A simple example is\n\n\\begin{equation*}\n\\mathcal{G}(X) := X^n - \\sum_{i=0}^{n-1} (C_iX^i + X^iC_i),\n\\end{equation*}\n\nwhere the $C_i$ are symmetric positive definite matrices. \n\nIf all the terms above were scalars, then Descartes' Rule of Signs tells us that $\\mathcal G$ has exactly one positive root. This led me to wonder if a similar \"rule\" is also known for the above case.\n\n Does there exist a unique symmetric positive definite solution to $\\mathcal{G}(X)=0$? \n\nEDIT If the $C_i$ commute with each other, we can simplify matters as follows. Since the $C_i$ commute, they can be simultaneously diagonalized by the same orthogonal matrix $U$; thus, let $C_i=U\\Lambda_i U^T$. Suppose for a moment that $\\mathcal{G}(X)=0$ does have a solution. Then, pre and post multiplying by $U^T$ and $U$, respectively, we see that this solution must satisfy\n\n\\begin{eqnarray*}\n U^TX^nU &=& \\sum_{i=0}^{n-1} (U^TC_iUU^TX^iU + U^TX^iUU^TC_iU),\\\\\\\\\n Y^n &=& \\sum_{i=0}^{n-1} (\\Lambda_iY^i + Y^i\\Lambda_i),\n\\end{eqnarray*}\nwhere $Y=U^TXU$. Now, if we pick $Y$ to be diagonal, …",
+  "lean": "theorem main : ∀ d n : ℕ, 0 < d → 0 < n →\n    ∀ C : Fin n → Matrix (Fin d) (Fin d) ℝ, (∀ i, (C i).PosDef) →\n      ∃! X : Matrix (Fin d) (Fin d) ℝ, X.PosDef ∧ G C X = 0",
+  "solution": {
+    "problem_id": "mo-104645",
+    "handle": "l0rinc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163428",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T21:01:21.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-104645.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 24,
+      "statement_preview": "∀ d n : ℕ, 0 < d → 3 ≤ n →\n  ∀ C : Fin n → Matrix (Fin d) (Fin d) ℝ, (∀ i, (C i).PosDef) →\n    ¬ Pairwise (Commute on C) → ∃ X, X.PosDef ∧ G C X = 0"
+    },
+    {
+      "id": "mo-104645.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 24,
+      "statement_preview": "∀ d n : ℕ, 0 < d → 3 ≤ n →\n  ∀ C : Fin n → Matrix (Fin d) (Fin d) ℝ, (∀ i, (C i).PosDef) →\n    ¬ Pairwise (Commute on C) →\n    ∀ X Y, X.PosDef → Y.PosDef → G C X = 0 → G C Y = 0 → X = Y"
+    }
+  ],
+  "enriched_utc": "2026-12-04T21:08:45Z"
+}

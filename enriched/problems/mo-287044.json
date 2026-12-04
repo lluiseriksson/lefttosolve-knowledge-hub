@@ -1,0 +1,36 @@
+{
+  "id": "mo-287044",
+  "title": "compact Zariski-dense subgroups of p-adic groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/287044",
+  "module": "OMAStatements.S_mo_287044",
+  "file": "statements/mo-287044.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287044.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given an algebraic group $G$ defined over a $\\mathbb Q_p$. It has two topologies: one is induced by the $p$-adic metric, the other is the Zariski topology. Let $C$ be a compact (w.r.t. the $p$-adic topology on $G(\\mathbb Q_p)$), Zariski-dense subgroup of $G(\\mathbb Q_p)$, must $C$ contain an open compact subgroup of $G(\\mathbb Q_p)$? \n\nFor example, let $G$ be the affine line over $\\mathbb Q_p$, the question in this case is equivalent to whether any infinite compact subgroup of $\\mathbb Q_p$ is of the form $p^n\\mathbb Z_p$.\n\nSorry if the question is not appropriate here but I'd appreciate any comments.",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (C : Subgroup (ℚ_[p]ˣ × ℚ_[p]ˣ)),\n    IsCompact (C : Set (ℚ_[p]ˣ × ℚ_[p]ˣ)) → ZariskiDense p (C : Set _) →\n    ∃ U : Subgroup (ℚ_[p]ˣ × ℚ_[p]ˣ),\n      IsOpen (U : Set (ℚ_[p]ˣ × ℚ_[p]ˣ)) ∧ IsCompact (U : Set (ℚ_[p]ˣ × ℚ_[p]ˣ)) ∧ U ≤ C",
+  "solution": {
+    "problem_id": "mo-287044",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162253",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:55:01.067637+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:09:00Z"
+}

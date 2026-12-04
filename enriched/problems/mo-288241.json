@@ -1,0 +1,36 @@
+{
+  "id": "mo-288241",
+  "title": "Automorphisms of the modular product of graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/288241",
+  "module": "OMAStatements.S_mo_288241",
+  "file": "statements/mo-288241.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288241.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given graphs $X$ and $Y$, their modular product, which I will denote by $X \\diamond Y$, has vertex set $V(X) \\times V(Y)$ where two vertices $(x,y)$ and $(x',y')$ are adjacent if ($xx' \\in E(X)$ and $yy' \\in E(Y)$) or ($xx' \\in E(\\overline{X})$ and $yy' \\in E(\\overline{Y})$), where $\\overline{X}$ and $\\overline{Y}$ are the complements of $X$ and $Y$. Probably the most well known property of this product is that the cliques correspond to common induced subgraphs of $X$ and $Y$, but I am interested in the automorphisms of this product.\n\nIf $\\sigma_1$ and $\\sigma_2$ are automorphisms of $X$ and $Y$ respectively, then it is not difficult to see that the map $(x,y) \\mapsto (\\sigma_1(x), \\sigma_2(y))$ is an automorphism of $X \\diamond Y$. Let's call this the \"Simple Construction\". I am wondering when the only automorphisms of $X \\diamond Y$ are those from the Simple Construction.\n\nA necessary condition for this is that the graphs are not isomorphic. This is because if $\\varphi_1 : V(X) \\to V(Y)$ and $\\varphi_2 : V(Y) \\to V(X)$ are isomorphisms of $X$ and $Y$, then the map $(x,y) \\mapsto (\\varphi_2(y), \\varphi_1(x))$ will be an automorphism of $X \\diamond Y$, and this cannot be obtained …",
+  "lean": "theorem main :\n    ∀ (n m : ℕ) (X : SimpleGraph (Fin n)) (Y : SimpleGraph (Fin m)),\n      X.Connected → Y.Connected → Xᶜ.Connected → Yᶜ.Connected →\n      IsEmpty (X ≃g Y) → IsEmpty (X ≃g Yᶜ) →\n      ∀ φ : modularProduct X Y ≃g modularProduct X Y,\n        ∃ σ₁ : X ≃g X, ∃ σ₂ : Y ≃g Y, ∀ x y, φ (x, y) = (σ₁ x, σ₂ y)",
+  "solution": {
+    "problem_id": "mo-288241",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163375",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:58:21.498142+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:08:59Z"
+}

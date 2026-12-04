@@ -1,0 +1,36 @@
+{
+  "id": "mo-95938",
+  "title": "Are all henselian fields algebraic over complete fields?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/95938",
+  "module": "OMAStatements.S_mo_95938",
+  "file": "statements/mo-95938.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-95938.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivations and Terminology\n\nThe term \"henselian field\" is ambiguous. What I mean when I say that $K$ is a henselian field is that there exists a henselian DVR $R$, such that $K=Frac(R)$. What I mean when I say that $L$ is a complete field is that there exists a complete DVR $S$ such that $L=Frac(S)$.\n\nNote that every complete field is henselian. Examples of complete fields are $\\mathbb{Q}((t))$ (the field of formal Laurent series with coefficients in $\\mathbb{Q}$), $\\mathbb{Q}_p$ (the $p$-adics), and so forth.\n\nWhen I try to think of henselian fields that are not complete, the ones that immediately come to mind are algebraic over some complete field. For example $\\mathbb{Q}((t))(\\sqrt{2})$, $\\mathbb{Q}_p^{un}$ (the maximal unramified extension of $\\mathbb{Q}_p$), and so forth.\n\nQuestion\n\nIs it true that for every henselian field $K$ there exists a subfield $L\\subset K$ such that $L$ is complete and such that $K/L$ is an algebraic extension?\n\nEDIT: I've re-emphasized this in the comments, but I think it is important to put this in the body of the question: both the term \"henselian field\" and \"complete field\" are used in many different contexts to mean different things.\n\nNote that …",
+  "lean": "theorem main : ∀ (K : Type) [Field K], IsHenselianField K →\n    ∃ L : Subfield K, IsCompleteField L ∧ Algebra.IsAlgebraic L K",
+  "solution": {
+    "problem_id": "mo-95938",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162168",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:55:01.588425+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:08:59Z"
+}

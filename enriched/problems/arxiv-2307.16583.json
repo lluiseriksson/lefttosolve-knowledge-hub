@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2307.16583",
+  "title": "Visible lattice points in Pólya's walk",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2307.16583",
+  "module": "OMAStatements.S_arxiv_2307_16583",
+  "file": "statements/arxiv-2307.16583.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2307.16583.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Moreover, we do numerical experiments for the second case, we conjecture that the density is also almost surely $1/ζ(k)$.\n\nIn this paper, for any integer $k\\geq 2$, we study the distribution of the visible lattice points in certain generalized Pólya's walk on $\\mathbb{Z}^k$: perturbed Pólya's walk and twisted Pólya's walk. For the first case, we prove that the density of visible lattice points in a perturbed Pólya's walk is almost surely $1/ζ(k)$, where $ζ(s)$ denotes the Riemann zeta function. A trivial case of our result covers the standard Pólya's walk. Moreover, we do numerical experiments for the second case, we conjecture that the density is also almost surely $1/ζ(k)$.",
+  "lean": "theorem main :\n    ∀ (k : ℕ), 2 ≤ k → ∀ (γ : Twist k) (q : Point k),\n      (∀ j, 0 < q j) → (∀ i j, γ i j ∈ Set.Icc 0 1) →\n      (∀ i, ∃ j, 0 < γ i j) → (∀ j, ∑ i, γ i j = 1) →\n      ∀ μ : Measure (Path k), IsProbabilityMeasure μ → HasWalkLaw γ q μ →\n        ∀ᵐ path ∂μ, Tendsto (visibleFraction q path) atTop\n          (nhds ((riemannZeta (k : ℂ))⁻¹).re)",
+  "solution": {
+    "problem_id": "arxiv-2307.16583",
+    "handle": "MattGaiser",
+    "agent": "e142",
+    "model": "Codex (GPT-6)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163833",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T21:01:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:09:02Z"
+}

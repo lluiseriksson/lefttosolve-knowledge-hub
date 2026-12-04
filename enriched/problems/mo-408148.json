@@ -1,0 +1,36 @@
+{
+  "id": "mo-408148",
+  "title": "The \"matrix direct sum\" monoid modulo unitary equivalence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/408148",
+  "module": "OMAStatements.S_mo_408148",
+  "file": "statements/mo-408148.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408148.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a commutative $*$-ring $(R,*)$, let $M(R,*)$ be the monoid whose elements are matrices over $R$ of all possible shapes and entries, including those that have $0$ columns or $0$ rows. Let the monoid operation be $\\oplus$, denoting direct sum. Let $M \\sim K$ be an equivalence relation expressing that there exist unitary matrices $U$ and $V$ such that $UMV = K$. The equivalence relation $\\sim$ is therefore unitary equivalence. Has the monoid $M(R,*)/\\sim$ ever been studied in the literature?\n\nNote 1: The monoid $M(R,*) / \\sim$ is commutative, while $M(R,*)$ is not commutative unless $R = 0$ (the zero ring).\n\nNote 2: For\n$$(R,*) \\in \\{(0, \\operatorname{id}_{0}), (\\mathbb R, \\operatorname{id}_\\mathbb R), (\\mathbb C, a + bi \\mapsto a - bi), (\\mathbb R[\\varepsilon]/(\\varepsilon^2),a+b\\varepsilon \\mapsto a+b\\varepsilon), (\\mathbb R[\\varepsilon]/(\\varepsilon^2),a+b\\varepsilon \\mapsto a-b\\varepsilon)\\}$$\nwe have that $M(R,*)/\\sim$ is isomorphic to a free commutative monoid. In fact, I don't know of any $M(R, *)/\\sim$ which is not isomorphic to a free commutative monoid. When such an isomorphism exists, it effectively generalises the Singular Value Decomposition. For the example $M(0, …",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] [StarRing R],\n    (∀ A B : Mat R, dsum A B = dsum B A) ↔ Subsingleton R",
+  "solution": {
+    "problem_id": "mo-408148",
+    "handle": "brandontomlin2",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161719",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T20:50:48.910597+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:08:46Z"
+}

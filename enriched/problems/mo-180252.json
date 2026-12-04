@@ -1,0 +1,36 @@
+{
+  "id": "mo-180252",
+  "title": "Fixed points and universal maps for posets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/180252",
+  "module": "OMAStatements.S_mo_180252",
+  "file": "statements/mo-180252.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180252.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a recent post about f.p.p. for poset products, @M.Mirabi brought back an old-standing problem about the fixed point property of the product of two arbitrary posets which already enjoy the fixed point property. Thus it may be useful to shake up the topic by asking related questions.\n\nThe notion of a universal mapping applies to posets too. Thus in the context of posets, given two posets $\\ X\\ Y,\\ $ and their order-preserving function $\\ u : X\\rightarrow Y,\\ $ function $\\ u\\ $ is universal $\\ \\Leftarrow:\\Rightarrow\\ $ for every order-preserving $\\ f:X\\rightarrow Y\\ $ there exists $\\ x\\in X\\ $ such that $\\ f(x) = u(x)$.\n\nWe see that $\\ X\\ $ has the fixed point property $\\ \\Leftrightarrow\\ $ identity $I_X:X\\rightarrow X$ is universal. Also, if $\\ u:X\\rightarrow Y\\ $ is universal then $\\ Y\\ $ has the fixed point property. More generally, if $\\ v\\circ u\\ $ is universal then so is $\\ v$.\n\nQUESTIONS:\n\nQ1.   Given universal order-preserving $\\ f : X\\rightarrow Y\\ $ and $\\ g : Y\\rightarrow Z$, is the composition $\\ g\\circ f:X\\rightarrow Z\\ $ universal too?\n\nQ2.   Given universal order-preserving $\\ f : X\\rightarrow Y\\ $ and $\\ f' : X'\\rightarrow Y'$, is the cartesian product $\\ f\\times …",
+  "lean": "theorem main :\n    ¬ (∀ (X : Type u) (Y : Type v) (Z : Type w)\n        [PartialOrder X] [PartialOrder Y] [PartialOrder Z]\n        (f : X →o Y) (g : Y →o Z),\n        Universal f → Universal g → Universal (g.comp f))",
+  "solution": {
+    "problem_id": "mo-180252",
+    "handle": "l0rinc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163958",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T21:01:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:09:01Z"
+}

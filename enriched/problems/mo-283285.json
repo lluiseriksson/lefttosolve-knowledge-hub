@@ -1,0 +1,36 @@
+{
+  "id": "mo-283285",
+  "title": "Eigenvalues of a block matrix composed of Toeplitz matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/283285",
+  "module": "OMAStatements.S_mo_283285",
+  "file": "statements/mo-283285.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283285.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If I have a block matrix of the form \n\n$$\nM = \\begin{pmatrix} \n A &B \\\\[6pt]\n -B & C\n \\end{pmatrix} \n $$\nand if $A$ is invertible I can write determinant in terms of the Schur complement as\n$$\ndet(M) = det(A)det(C+B A^{-1} B)\n$$\n\nand as such the characteristic equation is\n$$\ndet(M-\\lambda I) = det(A-\\lambda I)det(C+B(A-\\lambda I)^{-1} B) = 0\n$$\nIf all the blocks are Toeplitz matrices, and non-zero only on and around the primary diagonal, is there some way to get at the eigenvalues of $M$ in terms of the eigenvalues of $A$,$B$, and $C$ without resorting to this characteristic equation? \n\nEssentially I would like to put upper bounds on the max eigenvalue of $M$. I could use the Gershgorin circle theorem directly on $M$, however given that, even though the block components of $M$ are non-zero only near their primary diagonal, this is of course not true of $M$ itself. As such I would expect the circle theorem to put rather poor bounds on it's eigenvalues. I was hoping to get around this by moving instead to look at the block components and applying the circle theorem to them instead, as they really will be populated only near their primary diagonals.\n\nAny and all help/comments …",
+  "lean": "theorem main : ∃ (n : ℕ) (A B C D : Square n) (s t : ℝ),\n    TridiagonalToeplitz A ∧ TridiagonalToeplitz B ∧\n    TridiagonalToeplitz C ∧ TridiagonalToeplitz D ∧ A.det ≠ 0 ∧\n    Commute A B ∧ Commute A C ∧ Commute B C ∧ Commute A D ∧ Commute B D ∧\n    (∀ x, detAt C x = detAt D x) ∧\n    IsGreatest {x | detAt (block A B C) x = 0} s ∧\n    IsGreatest {x | detAt (block A B D) x = 0} t ∧ s ≠ t",
+  "solution": {
+    "problem_id": "mo-283285",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163615",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T21:01:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:08:51Z"
+}

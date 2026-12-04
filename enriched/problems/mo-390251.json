@@ -1,0 +1,36 @@
+{
+  "id": "mo-390251",
+  "title": "Effective Hilbert's Irreducibility Theorem and Irreducibility of $f(x)+1$, $f(x)\\in\\mathbb{Q}[x]$ reducible",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/390251",
+  "module": "OMAStatements.S_mo_390251",
+  "file": "statements/mo-390251.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390251.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Take a reducible polynomial $f(x)\\in\\mathbb{Q}[x]$. I am interested in the question: is $f(x)+1$ irreducible over $\\mathbb{Q}$?\n\nFor $f (x) = (x −a_1) · · · (x −a_m)$ with distinct $a_1,\\ldots, a_m\\in \\mathbb{Z}$ this is a question raised by Schur. For further examples in this direction see e.g. Györy, Hajdu, Tijdeman \"Irreducibility criteria of Schur-type and Pólya-type\".\n\nLooking in a different direction, the question reminds me somewhat of Hilbert's irreducibility theorem. Take $F(x,t)=f(x)+t \\in \\mathbb{Q}[x,t]$ and then specialize the variable $t$ to $t_0=1$. But then, this needs an effective version of Hilbert's irreducibility theorem allowing one to show that $t_0=1$ belongs to the set of specializations where $F(x,t_0)$ remains irreducible.\n\nMy question: what about literature, known examples (single polynomials or whole families) in this direction?",
+  "lean": "theorem main :\n    ∀ f : Polynomial ℚ, ReduciblePoly f →\n      Irreducible (f + 1)",
+  "solution": {
+    "problem_id": "mo-390251",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163292",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T20:58:21.435782+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:09:03Z"
+}

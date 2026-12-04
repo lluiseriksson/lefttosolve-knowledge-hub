@@ -1,0 +1,36 @@
+{
+  "id": "mo-310887",
+  "title": "Level sets of strongly convex and smooth functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/310887",
+  "module": "OMAStatements.S_mo_310887",
+  "file": "statements/mo-310887.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-310887.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f: \\mathbb{R}^N \\to \\mathbb{R}$ be a $\\alpha$-strongly convex and $\\beta$-strongly smooth function, i.e.,\n$$ f(x) + \\langle\\nabla f(x), y- x\\rangle + \\frac{\\alpha}{2}\\|y-x\\|^2\n\\leq f(y) \\leq f(x) + \\langle\\nabla f(x), y- x\\rangle + \\frac{\\beta}{2}\\|y-x\\|^2$$\nwhere the norm is Euclidean norm. Let $x^*$ be the unique global optimum of $f$.\n\nNow let $x_1, y_1, x_2, y_2$ be such that $f(x_1) = f(x_2) < f(y_1) = f(y_2)$, and $y_1 - x^* = k_1(x_1 - x^*)$ and $y_2 = k(x_2 - x^*)$ for some real numbers $k_1$ and $k_2$. Diagram to help you understand the setup.\n\nThen, $\\|x_1 - x^*\\| / \\|x_2 - x^*\\|$ and $\\|y_1 - x^*\\| / \\|y_2 - x^*\\|$ are within the factor of $\\beta / \\alpha$. It is easy to show this because for any two points $x_1, x_2$ such that $f(x_1) = f(x_2)$, we have that\n$$\\sqrt{\\frac{\\alpha}{\\beta}} \\leq \\frac{\\|x_1 - x^*\\|}{\\|x_2 - x^*\\|} \\leq \\sqrt{\\frac{\\beta}{\\alpha}}.$$\n\nNow I want to relate $\\|y_1 - x_1\\| / \\|y_1 - x^*\\|$ and $\\|y_2 - x_2\\| / \\|y_2 - x^*\\|$. For the simple case of ellipsoids, this is also within factor of $\\beta / \\alpha$, and I believe that it should generalize to all strongly convex smooth functions. However, I cannot prove it or find the result in …",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]\n      (f : E → ℝ) (p : E → E →L[ℝ] ℝ) (α β : ℝ),\n      0 < α → α ≤ β → (∀ x, f 0 ≤ f x) → (∀ x, HasFDerivAt f (p x) x) →\n      (∀ x y,\n        f x + p x (y - x) + α / 2 * ‖y - x‖ ^ 2 ≤ f y ∧\n        f y ≤ f x + p x (y - x) + β / 2 * ‖y - x‖ ^ 2) →\n      ∀ (y₁ y₂ : E) (r₁ r₂ : ℝ),\n        y₁ ≠ 0 → y₂ ≠ 0 → r₁ ∈ Set.Icc 0 1 → r₂ ∈ Set.Icc 0 1 →\n        f (r₁ • y₁) = f (r₂ • y₂) → f y₁ = f y₂ →\n        let g₁ := ‖y₁ - r₁ • y₁‖ / ‖y₁‖\n        let g₂ := ‖y₂ - r₂ • y₂‖ / ‖y₂‖\n        g₁ ≤ (β / α) * g₂ ∧ g₂ ≤ (β / α) * g₁",
+  "solution": {
+    "problem_id": "mo-310887",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163872",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T21:01:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:09:00Z"
+}

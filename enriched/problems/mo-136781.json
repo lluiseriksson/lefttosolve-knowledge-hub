@@ -1,0 +1,37 @@
+{
+  "id": "mo-136781",
+  "title": "Quickly finding optimal subset of pairs of numerator and denominator terms for special objective functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/136781",
+  "module": "OMAStatements.S_mo_136781",
+  "file": "statements/mo-136781.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-136781.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a multi-set of pairs $((a_i,b_i))_{i \\in Y}$ of positive numerator and denominator terms (i.e. each pair has one numerator term and one denominator term), my general problem is to find the optimal combination of pairs defined by $I^* \\subseteq Y$, which maximizes an objective of the form\n\n$\\max_{I \\subseteq Y} F(\\sum_{i \\in I} a_i) / G(\\sum_{i \\in I} b_i)$\n\nwhere $F,G$ are positive strictly increasing for positive inputs. I have some specific examples I've encountered in my past research. One is\n\n$F(x) = x, G(x) = x + A$\n\nwhere $A$ is positive. For this, it is very easy to show that there is a fast solution, namely sort all pairs $(a,b)$ according to $a/b$ in decreasing order, and then try all subsets of the first $k$ pairs in sorted order, for all $k$. Whatever $k$ gives the best solution gives the global optimal combination of pairs.\n\nInterestingly, in another application I found that the exact same algorithm works for a more complicated case:\n\n$F(x) = x, G(x) = \\sqrt{x}$\n\nand the proof is a bit harder, but not too bad, and it's surprising (at least to me) that you sort pairs $(a,b)$ according to $a/b$ even though the denominator function is non-linear (my original …",
+  "lean": "theorem main :\n    ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]\n      (a b : ι → ℝ) (γ : ℝ),\n      0 < γ → γ < 1 → (∀ i, 0 < a i) → (∀ i, 0 < b i) →\n      ∃ S : Finset ι,\n        S.Nonempty ∧\n        (∀ T : Finset ι, T.Nonempty → score a b γ T ≤ score a b γ S) ∧\n        ∀ i ∈ S, ∀ j ∉ S, a j / b j ≤ a i / b i",
+  "solution": {
+    "problem_id": "mo-136781",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163073",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T20:58:17.651818+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:09:01Z"
+}

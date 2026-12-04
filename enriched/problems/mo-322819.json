@@ -1,0 +1,36 @@
+{
+  "id": "mo-322819",
+  "title": "Smoothed Weyl sum inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/322819",
+  "module": "OMAStatements.S_mo_322819",
+  "file": "statements/mo-322819.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322819.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One version of Weyl's inequality states that for any $\\alpha\\in\\mathbb{R}$ and $(a, q) = 1$ such that $|\\alpha - a/q|\\le 1/q^2$, we have that \n$$\\sum_{n\\le X} e(n^k\\alpha)\\ll X^{1 + \\varepsilon}(q^{-1} + X^{-1} + qX^{-k})^{2^{-k}}, e(\\alpha) = e^{2\\pi i\\alpha}.$$\n\nThe proof uses Weyl differencing and proceeds by induction on $k$ and for the case $k = 1$, it uses the fact that $\\sum_{n\\le X} e(n\\alpha) \\ll \\min(X, \\lVert\\alpha\\rVert^{-1})$, where $\\lVert\\alpha\\rVert$ is the smallest distance from an integer to $\\alpha$. The proof of this fact very quickly follows by noting that this is juts a geometric series. This ceases to be the fact however if one considers instead the sum \n$\\sum_{n\\le X} e(n\\alpha)w(n/X)$ for some smooth, quickly decaying, function $w$, though I think it is reasonable to expect the same bounds to still hold. Is it possible to obtain these bounds for this sum?",
+  "lean": "theorem main : ∀ w : ℝ → ℂ, ContDiff ℝ ⊤ w →\n    (∀ k : ℕ, ∃ M : ℝ, ∀ x : ℝ, |x| ^ k * ‖w x‖ ≤ M) →\n    ∃ C : ℝ, 0 < C ∧ ∀ α X : ℝ, 0 < X →\n      ‖∑ j ∈ Finset.range ⌊X⌋₊,\n        w (((j : ℝ) + 1) / X) * phase α ^ (j + 1)‖ ≤\n        C * (if distanceToInt α = 0 then X else min X (distanceToInt α)⁻¹)",
+  "solution": {
+    "problem_id": "mo-322819",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162408",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:54:57.490887+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:09:07Z"
+}

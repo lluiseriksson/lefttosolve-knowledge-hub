@@ -1,0 +1,37 @@
+{
+  "id": "mo-260740",
+  "title": "Closed formula for some dimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/260740",
+  "module": "OMAStatements.S_mo_260740",
+  "file": "statements/mo-260740.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260740.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question has a background from representation theory/homological algebra, but I state everything in elementary terms here:\n\nCall an n-CNak an n-tupel $[c_0,c_1,...,c_{n-1}]$ where $c_0=c_1=...=c_{i-1}=a \\geq 2$ and $c_i=c_{i+1}=...=c_{n-1}=a+1$ for some $i$ with $1 \\leq i \\leq n-1$, furthermore $a \\leq n+1$.\n\nExample all $3$-CNaks:\n{ [ 2, 2, 3 ], [ 2, 3, 3 ], [ 3, 3, 4 ], [ 3, 4, 4 ], [ 4, 4, 5 ], [ 4, 5, 5 ] }.\n\nWe can write CNaks $[a,a,a,....,a+1,a+1,...,a+1]$ for short as $[a,i]$ when $n$ is clear. Here the first $a+1$ appears in position $i$ (note that we start at counting by zero for positions). We view the indices of the $c_i$ mod $n$ so that they are defined for all integers.\n\nA module of an n-CNak is a 2-tupel $(x,y) \\in \\mathbb{Z}/\\mathbb{Z}n \\times \\{1,2,...,c_{x} \\}$. Example: All modules of the 4-Cnak [2,2,2,3] are $(0,1),(0,2),(1,1),(1,2),(2,1),(2,2),(3,1),(3,2),(3,3)$.\n\nDefine the first syzygy $O^1(x,y)$of a module $(x,y)$ as $O^1(x,y)=(x+y,c_x-y)$ and the $n$-syzygy $O^n(x,y)$ as $O^n(x,y)=O^1(O^{n-1}(x,y))$ (the zeroth syzygy is the module itself).\n\nDefine the dominant dimension $dd(x,y)$ of a module $(x,y)$ as $\\inf \\{ i \\geq 0 | O^i(x,y)=(0,z)$ for some $z …",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → countAtLeastTwo n = (n - 1)^2",
+  "solution": {
+    "problem_id": "mo-260740",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163353",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:58:21.222484+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:09:03Z"
+}

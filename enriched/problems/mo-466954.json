@@ -1,0 +1,36 @@
+{
+  "id": "mo-466954",
+  "title": "Is the extension field by zeros of $x^{2m}-p^{2(m-1)}=0$ over $\\mathbb Q_p$ totally ramified?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/466954",
+  "module": "OMAStatements.S_mo_466954",
+  "file": "statements/mo-466954.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466954.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $m \\geq 2$ be an integer. Consider the polynomial $f(x)=x^{2m}-p^{2(m-1)} \\in \\mathbb{Q}_p[x]$.\n\nI want to study the field extension by the zeros of $f(x)$ over $\\mathbb{Q}_p$.\n\nWhat is the degree extension? Is it totally ramified?\n\nMy approach is not complete but I have tried as follows.\n\n$m=2$ case: The polynomial becomes $f(x)=x^{4}-p^{2} \\in \\mathbb{Q}_p[x]$.\n\nNote $\\sqrt p$ doesn't exist in $\\mathbb{Q}_p$. Write $f(x)=f_1(x)f_2(x)=(x^2+p)(x^2-p)$; its zeros are $\\pm \\sqrt{p}, \\pm \\sqrt{-p}$. It is a degree-two extension. Both $f_1$ and $f_2$ are Eisenstein polynomials, so they define a total ramified extension. Each individual ramification index is $2$. Thus, if $\\pi_1, \\pi_2$ be the ramification index of $\\mathbb{Q}_p(f_1(x)=0)$ and $\\mathbb{Q}_p(f_1(x)=0)$ respectively, then $v_p(\\pi_1)=\\frac{1}{2}=v_p(\\pi_2)$. Thus, we can take $\\pi_1=\\pi_2=u \\sqrt{p}$, where $u$ is a unit. Since the uniformizers are equal, the compositum is also totally ramified, I think. That is, the zeros of $f(x)$ give a degree-two totally ramified extension.\n\nGeneral case: Write $f(x)=(x^m+p^{m-1})(x^m+p^{m-1})=f_1(x)f_2(x)$. Since $\\gcd(m,m-1)=1$, both $f_1(x)$ and $f_2(x)$ are irreducible over …",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (m : ℕ), 2 ≤ m →\n      IsTotallyRamified p\n        (X ^ (2 * m) - C ((p : ℚ_[p]) ^ (2 * (m - 1))) : ℚ_[p][X]).SplittingField",
+  "solution": {
+    "problem_id": "mo-466954",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163278",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T20:58:16.469065+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:09:05Z"
+}
