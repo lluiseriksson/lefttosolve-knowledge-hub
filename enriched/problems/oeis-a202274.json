@@ -1,0 +1,43 @@
+{
+  "id": "oeis-a202274",
+  "title": "A202274: Numbers k for which sigma(k) = 2^m - 1 for some m.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A202274",
+  "module": "OMAStatements.S_oeis_a202274",
+  "file": "statements/oeis-a202274.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a202274.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Numbers k such that A000203(k) is in A000225. If Goormaghtigh conjecture is valid, then it is certain that 25 is the only odd prime power (after 1) in this sequence.",
+  "lean": "theorem main : ∀ p e m : ℕ, p.Prime → Odd p → 0 < e →\n    ArithmeticFunction.sigma 1 (p ^ e) = 2 ^ m - 1 → p ^ e = 25",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a202274.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ p m : ℕ, p.Prime → Odd p →\n    ArithmeticFunction.sigma 1 (p ^ 2) = 2 ^ m - 1 → p = 5"
+    },
+    {
+      "id": "oeis-a202274.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ p e m : ℕ, p.Prime → Odd p → Even e → 4 ≤ e →\n    ArithmeticFunction.sigma 1 (p ^ e) ≠ 2 ^ m - 1"
+    }
+  ],
+  "enriched_utc": "2026-12-04T04:17:02Z"
+}

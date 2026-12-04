@@ -1,0 +1,75 @@
+{
+  "id": "oeis-a064097",
+  "title": "A064097: A quasi-logarithm defined inductively by a(1) = 0 and a(p) = 1 + a(p-1) if p is prime and a(n*m) = a(n) + a(m) if m,n > 1.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 25,
+  "points": 32,
+  "ref": "https://oeis.org/A064097",
+  "module": "OMAStatements.S_oeis_a064097",
+  "file": "statements/oeis-a064097.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a064097.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectures: for n>1, log(n) < a(n) < (5/2)*log(n); lim n ->infinity sum(k=1, n, a(k))/(n*log(n)-n) = C = 1.8(4)... · Conjecture: for n>1, floor(log_2(n)) <= a(n) < (5/2)*log(n).",
+  "lean": "theorem main :\n    ∀ a : ℕ → ℕ, a 1 = 0 → (∀ p : ℕ, p.Prime → a p = 1 + a (p - 1)) →\n      (∀ n m : ℕ, 1 < n → 1 < m → a (n * m) = a n + a m) →\n      ∀ n : ℕ, 1 < n → Nat.log 2 n ≤ a n ∧ (a n : ℝ) < 5 / 2 * log n",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a064097.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ a : ℕ → ℕ, (∀ p : ℕ, p.Prime → a p = 1 + a (p - 1)) →\n    ∀ p : ℕ, p.Prime → (∀ m : ℕ, 1 < m → m < p → (a m : ℝ) < 5 / 2 * log m) →\n      (a p : ℝ) < 5 / 2 * log p"
+    },
+    {
+      "id": "oeis-a064097.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ a : ℕ → ℕ, (∀ n m : ℕ, 1 < n → 1 < m → a (n * m) = a n + a m) →\n    ∀ u v : ℕ, 1 < u → 1 < v → (a u : ℝ) < 5 / 2 * log u → (a v : ℝ) < 5 / 2 * log v →\n      (a (u * v) : ℝ) < 5 / 2 * log (u * v)"
+    },
+    {
+      "id": "oeis-a064097.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ a : ℕ → ℕ, a 1 = 0 →\n  (∀ p : ℕ, p.Prime → a p = 1 + a (p - 1)) →\n  (∀ n m : ℕ, 1 < n → 1 < m → a (n*m) = a n + a m) →\n  ∀ q : ℕ, q.Prime → q ≤ 2000000 →\n    1 + (a (2*q) : ℝ) ≤ (5/2 : ℝ) * log ((2*q : ℕ) : ℝ)"
+    },
+    {
+      "id": "oeis-a064097.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ a : ℕ → ℕ, a 1 = 0 →\n  (∀ p : ℕ, p.Prime → a p = 1 + a (p - 1)) →\n  (∀ n m : ℕ, 1 < n → 1 < m → a (n*m) = a n + a m) →\n  ∀ p : ℕ, p.Prime → (∀ q : ℕ, q.Prime → q ≤ 2000000 → ¬ 2*q ∣ p-1) →\n    (a p : ℝ) < (5/2 : ℝ) * log (p : ℝ)"
+    },
+    {
+      "id": "oeis-a064097.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ a : ℕ → ℕ, a 1 = 0 → (∀ p : ℕ, p.Prime → a p = 1 + a (p - 1)) →\n    (∀ n m : ℕ, 1 < n → 1 < m → a (n * m) = a n + a m) →\n    ∀ n : ℕ, 1 < n → Nat.log 2 n ≤ a n"
+    },
+    {
+      "id": "oeis-a064097.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ a : ℕ → ℕ, a 1 = 0 → (∀ p : ℕ, p.Prime → a p = 1 + a (p - 1)) →\n    (∀ n m : ℕ, 1 < n → 1 < m → a (n * m) = a n + a m) →\n    ∀ n : ℕ, 1 < n → (a n : ℝ) < 5 / 2 * log n"
+    }
+  ],
+  "enriched_utc": "2026-12-04T04:17:03Z"
+}

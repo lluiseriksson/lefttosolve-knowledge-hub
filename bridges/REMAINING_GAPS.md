@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T04:07:10Z` (Cycle #66).
+Updated `2026-12-04T04:17:03Z` (Cycle #67).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -12,6 +12,8 @@ Updated `2026-12-04T04:07:10Z` (Cycle #66).
   - Open step: `Erdos911.erdos_911.R1.H2`
 - **`wpc-illumination-conjecture`** (1 open steps remaining; repos: coding-discrete-information-geometry, convex-variational-ball-geometry, curve-isoperimetric-csf-geometry, paper133-hadwiger-4d-polytopes-and-shadow-peeling, pde-spectral-energy-cfl-geometry, symplectic-shadow-energy-geometry)
   - Open step: `wpc-illumination-conjecture.R1.H2`
+- **`oeis-a202274`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
+  - Open step: `oeis-a202274.R1.H2`
 - **`oeis-a232463`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, ac0-not-in-bqac0-qpoly-certificates)
   - Open step: `oeis-a232463.R1.H2`
 - **`oeis-a375215`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, choi-tensor-power-positivity-and-indecomposability, extensive-form-nfce-sharp-gap-and-hardness, nfce-extensive-form-sharp-gap-and-support, vinogradov-two-source-extractors-certificates)
@@ -73,26 +75,25 @@ Updated `2026-12-04T04:07:10Z` (Cycle #66).
 - **`oeis-a356430`** (2 open steps remaining; repos: heisenberg-large-davenport, ac0-not-in-bqac0-qpoly-certificates, equiangular-lines-sharp-fixed-angle-families, jordan-spin-factor-and-lie-border-rank, positive-grassmannian-plucker-chasm)
   - Open step: `oeis-a356430.R1.H1`
   - Open step: `oeis-a356430.R1.H2`
-- **`oeis-a033235`** (2 open steps remaining; repos: extensive-form-nfce-sharp-gap-and-hardness, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, nfce-extensive-form-sharp-gap-and-support, positive-grassmannian-plucker-chasm)
-  - Open step: `oeis-a033235.R1.H1`
-  - Open step: `oeis-a033235.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `55` steps solved in last 24h (`3451` total solved steps)
-- **`Erdos101.erdos_101`**: `16` steps solved in last 24h (`1110` total solved steps)
+- **`Erdos1052.erdos_1052`**: `56` steps solved in last 24h (`3453` total solved steps)
+- **`Erdos101.erdos_101`**: `20` steps solved in last 24h (`1111` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `6` steps solved in last 24h (`933` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `6` steps solved in last 24h (`323` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `5` steps solved in last 24h (`932` total solved steps)
 - **`RiemannHypothesis.lagarias_criterion`**: `5` steps solved in last 24h (`11` total solved steps)
+- **`Erdos396.erdos_396`**: `3` steps solved in last 24h (`905` total solved steps)
 - **`Erdos1135.erdos_1135`**: `3` steps solved in last 24h (`30` total solved steps)
-- **`Erdos396.erdos_396`**: `2` steps solved in last 24h (`903` total solved steps)
 - **`ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable`**: `2` steps solved in last 24h (`11` total solved steps)
 - **`Erdos599.erdos_599`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `2` steps solved in last 24h (`102` total solved steps)
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `2` steps solved in last 24h (`8` total solved steps)
+- **`oeis-a202274`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`oeis-a064097`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`Erdos665.erdos_665`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a232463`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a286341`**: `1` steps solved in last 24h (`1` total solved steps)
@@ -107,5 +108,3 @@ Updated `2026-12-04T04:07:10Z` (Cycle #66).
 - **`oeis-a282318`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`Erdos1056.erdos_1056.variants.noll_simmons`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a338139`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`oeis-a262956`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`oeis-a396363`**: `1` steps solved in last 24h (`1` total solved steps)

@@ -1,0 +1,36 @@
+{
+  "id": "mo-381781",
+  "title": "Partitions of convex planar regions into zonogons",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/381781",
+  "module": "OMAStatements.S_mo_381781",
+  "file": "statements/mo-381781.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381781.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A zonogon is a centrally symmetric convex polygon.\n\n• Are there convex non-zonogons that can be partitioned into a finite number of (convex) zonogons?\n\n• Same as 1 with the pieces allowed to be nonconvex but centrally symmetric polygons.",
+  "lean": "theorem main : ∃ P : Set (ℝ × ℝ), Convex ℝ P ∧ (interior P).Nonempty ∧ ¬ IsZonogon P ∧\n    ∃ (n : ℕ) (Q : Fin n → Set (ℝ × ℝ)), (∀ i, IsZonogon (Q i)) ∧ (⋃ i, Q i) = P ∧\n      Pairwise fun i j => Disjoint (interior (Q i)) (interior (Q j))",
+  "solution": {
+    "problem_id": "mo-381781",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171217#proofs/mo-381781.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-02T16:43:16.592164+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:16:46Z"
+}

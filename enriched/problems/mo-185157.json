@@ -1,0 +1,37 @@
+{
+  "id": "mo-185157",
+  "title": "Probability that a sum of intependent random variables hits a point",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/185157",
+  "module": "OMAStatements.S_mo_185157",
+  "file": "statements/mo-185157.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-185157.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_1,\\ldots,X_n$ be independent random elements of a normed space $X$. Suppose that $\\sup_{x\\in X}\\mathbb{P}(X_i=x)=p_i$. What is the best known upper bound for \n$$\\sup_{x\\in X} \\mathbb{P}(X_1+\\cdots+X_n=x)?$$\n\nComments:\n\n• If $p_i$ are all bounded away from $0$ and $1$ independently of $i$ and $n$ then, of course, the maximum is at most $C/\\sqrt{n}$, where $C$ depends on how far the $p_i$'s are from $0$. Are there bounds that are good when the $p_i$'s are non homogeneous? Like, say, $p_i=1/i$ or even $p_i=c/n$?\n\n• Are there any precise results known? Then is, can one in general obtain the exact result in some key situations? Say $p_i=1/2$?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (Ω : Type) [Fintype Ω] [DecidableEq Ω]\n      (w : Fin n → Ω → ℝ) (X : Fin n → Ω → ℤ)\n      (p : Fin n → ℝ),\n      (∀ i, (∀ ω, 0 ≤ w i ω) ∧ (∑ ω : Ω, w i ω) = 1) →\n      (∀ i, IsModal (w i) (X i) (p i)) →\n      ∀ z : ℤ, sumMass w X z ≤ ∏ i : Fin n, p i",
+  "solution": {
+    "problem_id": "mo-185157",
+    "handle": "pramakaisar",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136501",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-02T14:45:52.684785+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:16:51Z"
+}

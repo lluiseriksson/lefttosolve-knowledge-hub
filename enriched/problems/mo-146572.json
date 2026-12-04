@@ -1,0 +1,36 @@
+{
+  "id": "mo-146572",
+  "title": "Has this curiously simple result led to any non-trivial results?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/146572",
+  "module": "OMAStatements.S_mo_146572",
+  "file": "statements/mo-146572.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-146572.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was flipping through an old algebra textbook (used during my time as an undergrad) and found an exercise: prove that for all positive integers $n$ and $a$, that $n | \\phi(a^n - 1)$, where $\\phi$ is the Euler totient function. The proof is deceivingly simple. First note that $\\gcd(a, a^n - 1) = 1$ for $a > 1$ (the case $a = 1$ is trivial), and so $a^k \\equiv 1 \\pmod{a^n - 1}$ has a solution. In particular, it is plain that $n$ is the order of $a$ modulo $a^n - 1$ (no smaller $k$ will do just by size comparisons). Thus, $n | \\phi(a^n - 1)$, by definition.\n\nHowever, there is more than meets the eye with this simple exercise. For instance, one can prove that for any $n > 1$, that $n \\nmid 2^n - 1$. The fact that the prime decomposition of $m$ and $\\phi(m)$ are intimately related for $m$ not square-free makes this a curious relation.\n\nThis compelled me to believe that there is likely some other curious and not-so-easy to see facts that can be deduced by this exercise. Am I correct in this belief? \n\nThank you for any contributions.",
+  "lean": "theorem main : ∀ n a : ℕ, 0 < n → 0 < a → n ∣ Nat.totient (a ^ n - 1)",
+  "solution": {
+    "problem_id": "mo-146572",
+    "handle": "pramakaisar",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136088",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T14:03:02.158309+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:16:53Z"
+}

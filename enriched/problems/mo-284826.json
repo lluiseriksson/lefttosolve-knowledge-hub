@@ -1,0 +1,37 @@
+{
+  "id": "mo-284826",
+  "title": "Generalization of supersymmetry to dimension 3",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/284826",
+  "module": "OMAStatements.S_mo_284826",
+  "file": "statements/mo-284826.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284826.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "in two dimensions there is a simple trick to study the spectrum of operators of the form\n\n$$\\textbf{A}:=\\left( \\begin{matrix}0 && A^* \\\\ A && 0 \\end{matrix}\\right)$$\n\nThe trick is to square the matrix to get \n$$\\textbf{A}^2=\\left( \\begin{matrix}A^*A && 0 \\\\ 0 && AA^* \\end{matrix}\\right).$$\n\nThis matrix is now in very simple form, we may study the operators on the diagonal and recover the spectrum of $\\textbf{A}$ by taking $\\pm$ the square root of the spectrum of the operators on the diagonal (spectral mapping theorem).\n\nThis is a very common method that is successfully applied for example to Dirac operators.\n\nI ask: Is there a way to generalize this method to dimension $3$ when studying operators of the form\n\n$$\\textbf{D}:=\\left( \\begin{matrix}0 && A^* &&B^* \\\\ A && 0 && C^* \\\\ B && C && 0\\end{matrix}\\right)?$$\n\nWould it help if $A,B,C \\in \\mathbb{C}$?",
+  "lean": "theorem main :\n  ∀ (a b c : ℂ),\n    Matrix.charpoly (scalarThreeBlock a b c) =\n      Polynomial.X ^ 3 -\n        Polynomial.C (star a * a + star b * b + star c * c) * Polynomial.X -\n        Polynomial.C (star a * star c * b + star b * a * c)",
+  "solution": {
+    "problem_id": "mo-284826",
+    "handle": "pramakaisar",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136957",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T15:32:34.477118+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:16:48Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-291092",
+  "title": "Stopping time property",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/291092",
+  "module": "OMAStatements.S_mo_291092",
+  "file": "statements/mo-291092.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291092.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi, I am reading a textbook about SDE, and am very confused about the transition\n\n$$X_T 1_{T\\lt t} + E\\{X_T 1_{T\\geq t} | F_{t\\wedge T}\\}$$\n\n$$= X_T 1_{T\\lt t} + E\\{X_T | F_t\\} 1_{T\\geq t}$$\n\nI understand how does the sentence \"However for ...\" goes but I can't see how this is applied in this transition. Would greatly appreciate if someone could explain this to me.",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [m : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : Filtration ℝ≥0∞ m) (X : ℝ≥0∞ → Ω → ℝ)\n    (_hm : Martingale X F μ) (_hu : UniformIntegrable X 1 μ)\n    (_hc : ∀ᵐ ω ∂μ, ∀ s, ContinuousWithinAt (fun u => X u ω) (Set.Ici s) s)\n    (T : Ω → ℝ≥0∞) (hT : IsStoppingTime F (fun ω => (T ω : WithTop ℝ≥0∞)))\n    (hX : Integrable (fun ω => X (T ω) ω) μ) (t : ℝ≥0∞),\n    let Y := fun ω => X (T ω) ω\n    let B := {ω | T ω < t}\n    let A := {ω | t ≤ T ω}\n    (fun ω => B.indicator Y ω + (condExp (hT.min_const t).measurableSpace μ (A.indicator Y)) ω)\n      =ᵐ[μ] (fun ω => B.indicator Y ω + A.indicator (condExp (F t) μ Y) ω)",
+  "solution": {
+    "problem_id": "mo-291092",
+    "handle": "gallak87",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136018",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T14:03:00.818911+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:16:54Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-98899",
+  "title": "A Conjecture About Directed Graphs that are the Union of Two Trees",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/98899",
+  "module": "OMAStatements.S_mo_98899",
+  "file": "statements/mo-98899.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-98899.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let D=(V,E) be a directed graph that is the union of two edge-disjoint directed\nspanning trees. Suppose that\n\nThere no subset X of vertices so that\nthere is precisely one directed edge\nfrom X to its complement and one\ndirected edge from the complement of X\nto X.\n\nIs it true that D has\na directed spanning tree T, T is a subset of E, such that E-T is also a\ndirected spanning tree and reversing the orientation of each edge of T results in a strongly connected digraph?\n\nupdate:\n\nThe answer is NO as pointed out by an example by Maria Chudnovsky and Paul Seymour, who also pointed out additional necessary conditions. A remaining question is:\n\nProblem: Find a characterization of directed graphs $D$ that has\na spanning tree $T$, such that $E-T$ is also a\nspanning tree and reversing the orientation of each edge of $T$ results in a strongly connected digraph",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] [DecidableEq V] (E : Finset (V × V)),\n    (∃ T₁ T₂ : Finset (V × V), Disjoint T₁ T₂ ∧ T₁ ∪ T₂ = E ∧\n      IsSpanningTree T₁ ∧ IsSpanningTree T₂) →\n    (¬ ∃ X : Finset V,\n      (E.filter (fun e => e.1 ∈ X ∧ e.2 ∉ X)).card = 1 ∧\n      (E.filter (fun e => e.1 ∉ X ∧ e.2 ∈ X)).card = 1) →\n    ∃ T ⊆ E, IsSpanningTree T ∧ IsSpanningTree (E \\ T) ∧ StrongAfterReversing E T",
+  "solution": {
+    "problem_id": "mo-98899",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136731",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T15:04:25.597557+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:16:48Z"
+}

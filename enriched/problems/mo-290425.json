@@ -1,0 +1,37 @@
+{
+  "id": "mo-290425",
+  "title": "Is this concrete set generically Haar-null?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/290425",
+  "module": "OMAStatements.S_mo_290425",
+  "file": "statements/mo-290425.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290425.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is related to this problem on MO about generically Haar-null sets in locally compact Polish groups but is more concrete.\n\nFirst we recall the definition of a generically Haar-null set in a Polish group. \n\nLet $2^\\omega=\\{0,1\\}^\\omega$ be the Cantor cube and $\\lambda$ be the standard product measure on $2^\\omega$ (or any other atomless strictly positive probability Borel $\\sigma$-additive measure on $2^\\omega$).\n\nLet $\\mathcal N_\\lambda$ be the $\\sigma$-ideal of subsets of $\\lambda$-measure zero in $2^\\omega$.\n\nA subset $A$ of a Polish group $X$ is called \n\n$\\bullet$ Haar-null if there exists a continuous map $f:2^\\omega\\to X$ such that $f^{-1}(A+x)\\in\\mathcal N_\\lambda$ for all $x\\in X$;\n\n$\\bullet$ generically Haar-null if the set $\\{f\\in C(2^\\omega,X):\\forall x\\in X\\;f^{-1}(A+x)\\in\\mathcal N_\\lambda\\}$ is comeager in the function space $C(2^\\omega,X)$.\n\nHere $C(2^\\omega,X)$ is the (Polish) space of continuous maps from $2^\\omega$ to $X$, endowed with the compact-open topology.\n\nIt can be shown that the above definitions of (generically) Haar-null set are equivalent to those given in this MO-post. \n\nI cannot check if the following concrete Haar-null set in …",
+  "lean": "theorem main : GenericallyHaarNull B",
+  "solution": {
+    "problem_id": "mo-290425",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137383",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T16:25:17.361369+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:16:47Z"
+}

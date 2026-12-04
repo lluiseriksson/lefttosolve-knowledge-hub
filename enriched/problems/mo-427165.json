@@ -1,0 +1,36 @@
+{
+  "id": "mo-427165",
+  "title": "Is there a hereditarily disconnected space which is not the union of countably many totally disconnected subspaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/427165",
+  "module": "OMAStatements.S_mo_427165",
+  "file": "statements/mo-427165.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427165.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A topological space $X$ is called\n\n$\\bullet$ totally disconnected if for any distinct points $x,y\\in X$ there exists a clopen set $U\\subseteq X$ such that $x\\in U$ and $y\\notin U$;\n\n$\\bullet$ hereditarily disconnected if every connected subspace of $X$ has cardinality $\\le 1$;\n\n$\\bullet$ punctiform if every connected compact subset of $X$ has cardinality $\\le 1$.\n\nIt is well-known that $$\\mbox{zero-dimensional}\\Rightarrow\\mbox{totally disconnected}\\Rightarrow\\mbox{hereditarily disconnected}\\Rightarrow\\mbox{punctiform}$$\nand none of these implications can be reversed even in the class of separable metrizable spaces.\n\nIn this paper Roman Pol constructed his famous example of a Polish totally disconnected space, which is not a countable union of zero-dimensional spaces.\n\nProblem 1. Is there a hereditarily disconnected metrizable separable (desirably Polish) space which is not a countable union of totally disconnected spaces?\n\nRemark. By Main Lemma in this paper, the Hilbert cube $Q=[0,1]^\\omega$ is not a countable union of hereditarily disconnected spaces. On the other hand, for any Bernstein set $B$ in $Q$ both spaces $B$ and $Q\\setminus B$ are punctiform and hence one of them is …",
+  "lean": "theorem main :\n    ∃ (X : Type) (_ : TopologicalSpace X),\n      TopologicalSpace.MetrizableSpace X ∧ TopologicalSpace.SeparableSpace X ∧\n      HereditarilyDisconnected X ∧\n      ¬ ∃ A : ℕ → Set X, (⋃ n, A n) = Set.univ ∧ ∀ n, TotallyDisconnected (A n)",
+  "solution": {
+    "problem_id": "mo-427165",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172986#proofs/mo-427165.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T17:02:59.537914+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:16:44Z"
+}
