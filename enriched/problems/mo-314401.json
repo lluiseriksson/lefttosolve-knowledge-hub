@@ -1,0 +1,36 @@
+{
+  "id": "mo-314401",
+  "title": "Support of Matlis dual",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/314401",
+  "module": "OMAStatements.S_mo_314401",
+  "file": "statements/mo-314401.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314401.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(A,m)$ be a commutative noetherian local ring,\n$E$ the injective hull of $A/m$, and $M$ a finitely generated $A$-module.\n\nWhat is the connection between the support of $M$ and the support of the Matlis dual $M^* = Hom_A(M,E)$? are they the same? do they have the same Krull dimension?",
+  "lean": "theorem main :\n    ∀ {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]\n      {E : Type u} [AddCommGroup E] [Module A E] (ι : ResidueField A →ₗ[A] E),\n      IsInjectiveHullOfResidueField ι →\n      ∀ (M : Type u) [AddCommGroup M] [Module A M] [Module.Finite A M],\n        (Nontrivial M → Module.support A (M →ₗ[A] E) = {closedPoint A}) ∧\n        (Subsingleton M → Module.support A (M →ₗ[A] E) = ∅) ∧\n        (Module.support A (M →ₗ[A] E) = Module.support A M ↔\n          Module.support A M ⊆ {closedPoint A}) ∧\n        (Module.supportDim A (M →ₗ[A] E) = Module.supportDim A M ↔\n          Module.supportDim A M ≤ 0)",
+  "solution": {
+    "problem_id": "mo-314401",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132367",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T08:34:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:06:55Z"
+}

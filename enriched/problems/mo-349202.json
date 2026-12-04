@@ -1,0 +1,36 @@
+{
+  "id": "mo-349202",
+  "title": "Only discrete topology gives trivial topos?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/349202",
+  "module": "OMAStatements.S_mo_349202",
+  "file": "statements/mo-349202.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349202.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a Grothendieck site $\\mathsf{(C,\\tau)}$, if the associated Grothendieck topos $\\mathsf{Shv(C,\\tau)}$ is trivial, i.e. $\\mathsf{Shv(C,\\tau)}$ consists of the terminal sheaf $*$ only, can we conclude that the topology $\\tau$ is the discrete topology—the finest topology on $\\mathsf{C}$, namely for every object $X$, every sieve is a covering sieve?\n\nNote that the converse is true by applying the sheaf condition to the empty covering sieve of $X$. And to show the above to be true (if it is), one only needs to show the empty sieve of $X$ is a covering for every $X$.\n\nEven more generally, does a strict refinement of a topology give strictly less sheaves?\n\nRemark: It's not hard to show on the other extreme that, every presheaf on $\\mathsf{C}$ is a sheaf iff the topology $\\tau$ is the chaotic topology (or indiscrete topology), i.e. the only covering sieve of any $X$ is $h_X$.",
+  "lean": "theorem main : ∀ (C : Type u) [Category.{v} C],\n    (∀ J : GrothendieckTopology C,\n      (∀ F : Sheaf J (Type (max u v)), Nonempty (IsTerminal F)) ↔ J = ⊤) ∧\n    (∀ J K : GrothendieckTopology C, J < K →\n      (∀ P : Cᵒᵖ ⥤ Type (max u v), Presheaf.IsSheaf K P → Presheaf.IsSheaf J P) ∧\n      (∃ P : Cᵒᵖ ⥤ Type (max u v), Presheaf.IsSheaf J P ∧ ¬ Presheaf.IsSheaf K P)) ∧\n    (∀ J : GrothendieckTopology C,\n      (∀ P : Cᵒᵖ ⥤ Type (max u v), Presheaf.IsSheaf J P) ↔ J = ⊥)",
+  "solution": {
+    "problem_id": "mo-349202",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132035",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T08:12:24.362072+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:07:02Z"
+}

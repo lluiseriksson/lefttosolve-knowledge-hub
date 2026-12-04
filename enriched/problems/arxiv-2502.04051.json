@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2502.04051",
+  "title": "The higher-order hom-associative Weyl algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Associative Rings"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2502.04051",
+  "module": "OMAStatements.S_arxiv_2502_04051",
+  "file": "statements/arxiv-2502.04051.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2502.04051.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Last, we classify all hom-associative Weyl algebras up to isomorphism and conjecture that all nonzero homomorphisms between any two isomorphic hom-associative Weyl algebras are isomorphisms.\n\nWe show that the higher-order Weyl algebras over a field of characteristic zero, which are formally rigid as associative algebras, can be formally deformed in a nontrivial way as hom-associative algebras. We also show that these hom-associative Weyl algebras arise naturally as hom-associative iterated differential polynomial rings, that they contain no zero divisors, are power-associative only when associative, and that they are simple. We then determine their commuters, nuclei, centers, and derivations. Last, we classify all hom-associative Weyl algebras up to isomorphism and conjecture that all nonzero homomorphisms between any two isomorphic hom-associative Weyl algebras are isomorphisms. The latter conjecture turns out to be stably equivalent to the Dixmier Conjecture, and hence also to the Jacobian Conjecture.",
+  "lean": "theorem main : ∀ {V : Type} [AddCommGroup V] [Module ℚ V]\n    (maps : List (Module.End ℚ V)), maps.Pairwise Commute →\n    (∀ f ∈ maps, LocallyNilpotent f) →\n    LocallyNilpotent maps.sum ∧\n      ∀ x, localExp maps.sum x = maps.foldr localExp x",
+  "solution": {
+    "problem_id": "arxiv-2502.04051",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132042",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T08:12:26.395065+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:07:01Z"
+}

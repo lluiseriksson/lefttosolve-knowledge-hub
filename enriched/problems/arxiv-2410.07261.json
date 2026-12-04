@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2410.07261",
+  "title": "On the Average Resistance of n-circuits",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2410.07261",
+  "module": "OMAStatements.S_arxiv_2410_07261",
+  "file": "statements/arxiv-2410.07261.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2410.07261.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We ultimately conjecture that $M_n$ converges to $1.25$ as $n$ grows, based on computational analysis and other intuitive arguments.\n\n$n$-circuits are series-parallel networks composed of exactly $n$ unit resistors. This paper is focused on evaluating the mean resistance of all $n$-circuits, $M_n$, establishing that it lies between $1$ and $4.3954$ for all $n$. We ultimately conjecture that $M_n$ converges to $1.25$ as $n$ grows, based on computational analysis and other intuitive arguments. Although the number of $n$-circuits has been explored quite thoroughly, this paper also provides complete proofs of some important results.",
+  "lean": "theorem main : ∀ n : ℕ,\n    (resistances n).sum / (resistances n).length = 3 / 2 - 1 / (2 : ℚ)^(n + 1) ∧\n    ((resistances n).map series).sum / (resistances n).length =\n      5 / 2 - 1 / (2 : ℚ)^(n + 1) ∧\n    ((resistances n).map parallel).sum / (resistances n).length = 1 / 2",
+  "solution": {
+    "problem_id": "arxiv-2410.07261",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132295",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-02T08:24:53.748958+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:06:58Z"
+}

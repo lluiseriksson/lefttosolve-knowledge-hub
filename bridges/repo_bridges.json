@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-04T04:59:25Z",
-  "cycle": 71,
-  "count": 1365,
+  "updated_utc": "2026-12-04T05:07:05Z",
+  "cycle": 72,
+  "count": 1380,
   "items": [
     {
       "problem_id": "oeis-a368945",
@@ -33551,6 +33551,73 @@
       "priority_score": 102
     },
     {
+      "problem_id": "mo-460433",
+      "title": "Seeking insights on bounded set positive solutions for a set of linear systems in $\\mathbb{R}^n$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:39:28.554795+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132470",
+      "fields": [
+        "General Algebra",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_460433",
+      "proofFile": "proofs/mo-460433.lean",
+      "lean_preview": "theorem main : ∀ (k m n : ℕ) (f : (Fin k → ℝ) → (Fin m → ℝ))\n    (B : Set (Fin k → ℝ)) (A : Matrix (Fin m) (Fin n) ℝ),\n    Continuous f → IsCompact B → (feasibleParameters A f B).Nonempty →\n    ∃ Y : Set (Fin n → ℝ), Bornology.IsBounded Y ∧ Y ⊆ nonnegativeOrthant n ∧\n      ∀ b ∈ feasibleParameters A",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "ternary-cap-set-growth-certificates",
+        "curve-isoperimetric-csf-geometry",
+        "det-matrix-product-verification-certificates",
+        "differential-spectral-isoperimetric-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "oeis-a373650",
+      "title": "A373650: Integers k such that there are i groups of order k+i up to isomorphism, for i=1,2,3,4.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T08:39:27.222757+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132436",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a373650",
+      "proofFile": "proofs/oeis-a373650.lean",
+      "lean_preview": "theorem main : ∀ k p : ℕ, isTerm k → p.Prime → 3 < p → k % p ≠ p - 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "pde-semigroup-robin-blowup-timestepping",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 112
+    },
+    {
       "problem_id": "oeis-a269905",
       "title": "A269905: Smallest of n^2 primes in an arithmetic progression that form an n X n magic square with the least magic sum, or 0 if no such magi",
       "outcome": "pending",
@@ -33585,6 +33652,140 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-370799",
+      "title": "Is there a $(\\mathfrak{c},\\mathfrak{c})$-gap in $\\omega^{\\mathfrak{c}}$?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T08:39:26.865072+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132432",
+      "fields": [
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_370799",
+      "proofFile": "proofs/mo-370799.lean",
+      "lean_preview": "theorem main : HasGap (Cardinal.aleph 1) ∨ HasGap Cardinal.continuum",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "shannon-capacity-polar-haemers-schrijver-gaps",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "ym-continuum-architecture-v2",
+        "beyond-gap-gibbs-certificates",
+        "continuum-edge-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-314401",
+      "title": "Support of Matlis dual",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:34:25.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132367",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_314401",
+      "proofFile": "proofs/mo-314401.lean",
+      "lean_preview": "theorem main :\n    ∀ {A : Type u} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]\n      {E : Type u} [AddCommGroup E] [Module A E] (ι : ResidueField A →ₗ[A] E),\n      IsInjectiveHullOfResidueField ι →\n      ∀ (M : Type u) [AddCommGroup M] [Module A M] [Module.Finite A M],\n        (Nontrivial M → M",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "npt-bound-entanglement-sharp-dimension-family",
+        "primal-dual-2ecss-certificates",
+        "local-certification-phase-boundary",
+        "hypercube-vertex-q5-q5",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "pauli-weyl-quantum-ricci-curvature"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-310108",
+      "title": "Interior of fundamental domains of lattices in locally compact groups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:29:09.694455+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132348",
+      "fields": [
+        "Harmonic Analysis",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_310108",
+      "proofFile": "proofs/mo-310108.lean",
+      "lean_preview": "theorem main :\n    ∀ (G : Type*) [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]\n      [LocallyCompactSpace G] (Λ : Subgroup G) [CompactSpace (G ⧸ Λ)],\n      IsDiscrete (Λ : Set G) →\n      ∃ B : Set G, MeasurableSet[borel G] B ∧ (interior B).Nonempty ∧\n        ∀ x : G, ∃! p : B",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "lie group"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "coding-discrete-information-geometry",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "q-deformed-discrete-ricci-curvature",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "mo-339875",
+      "title": "On a special continuous extension of Sylvester's Theorem",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T08:29:08.671244+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132323",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_339875",
+      "proofFile": "proofs/mo-339875.lean",
+      "lean_preview": "theorem main :\n    ∀ (m q : ℕ) (α : ℝ) (φ a : Fin (m + 1) → ℝ),\n      1 ≤ m → 1 ≤ q → 0 < α → α < 1 → StrictMono φ → (∀ j, a j ≠ 0) →\n        ({u : ℝ | p q α φ a u = 0}).encard ≤ (signChanges a : ℕ∞)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "operator",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "extension-complexity-nonadditivity-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "extension-complexity-cartesian-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
       "problem_id": "mo-501443",
       "title": "What does the automorphism group of a norm cone look like in general?",
       "outcome": "pending",
@@ -33615,6 +33816,184 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "arxiv-2410.07261",
+      "title": "On the Average Resistance of n-circuits",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:24:53.748958+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132295",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2410_07261",
+      "proofFile": "proofs/arxiv-2410.07261.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ,\n    (resistances n).sum / (resistances n).length = 3 / 2 - 1 / (2 : ℚ)^(n + 1) ∧\n    ((resistances n).map series).sum / (resistances n).length =\n      5 / 2 - 1 / (2 : ℚ)^(n + 1) ∧\n    ((resistances n).map parallel).sum / (resistances n).length = 1 / 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "circuit"
+      ],
+      "matched_repos": [
+        "qst-resolvent-monotones-complete-convertibility",
+        "aqft-split-inclusion-series",
+        "respaldo-aqft-split-inclusion-series"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 103
+    },
+    {
+      "problem_id": "oeis-a379819",
+      "title": "A379819: Irregular triangle T(n, k), n >= 0, k >= 0, read by rows such that T(n,k) = f(n,k)/f(2^k-1,k) where f(n,k) is defined in Comments.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:21:10.580479+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132179",
+      "fields": [
+        "Geometry"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a379819",
+      "proofFile": "proofs/oeis-a379819.lean",
+      "lean_preview": "theorem main :\n    (∀ k : ℕ, ∃! r : Fin k → ℚ, Fits k r) ∧\n    (∀ k (r : Fin k → ℚ), Fits k r →\n      residual k r (2 ^ k - 1) = ((k : ℚ) + 1) * scale k) ∧\n    (∀ n k (r : Fin k → ℚ), k ≤ n → Fits k r →\n      residual k r (2 ^ n - 1) / residual k r (2 ^ k - 1) = Nat.stirlingSecond (n + 1) (k + 1)) ∧",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "frame-erasure-grassmannian-geometry"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 79
+    },
+    {
+      "problem_id": "mo-101301",
+      "title": "Continuous positive-definite function with prescribed support",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:21:07.236657+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132218",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_101301",
+      "proofFile": "proofs/mo-101301.lean",
+      "lean_preview": "theorem main : ∀ (G : Type*) [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]\n    [T2Space G] [LocallyCompactSpace G] [MeasurableSpace G] [BorelSpace G]\n    (μ : Measure G) [μ.IsAddHaarMeasure] [μ.Regular] (C : Set G),\n    IsCompact C → C ∈ 𝓝 (0 : G) →\n      (∃ φ : G → ℂ, Qualifies μ ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "ternary-cap-set-growth-certificates",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "aqft-split-inclusion-series"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-206528",
+      "title": "Some continued fractions for transcendental numbers",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:21:06.914121+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132187",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_206528",
+      "proofFile": "proofs/mo-206528.lean",
+      "lean_preview": "theorem main : ∀ (p q c : ℤ → ℤ) (r : ℤ → ℝ),\n    p 0 = 1 → p (-1) = 1 → q 0 = 1 → q (-1) = 0 →\n    (∀ h : ℤ, 1 ≤ h → p h = c h * p (h - 1) + p (h - 2)) →\n    (∀ h : ℤ, 1 ≤ h → q h = c h * q (h - 1) + q (h - 2)) →\n    (∀ h : ℤ, r h = (p h : ℝ) / (q h : ℝ)) →\n    (∀ h : ℕ, c ((h : ℤ) + 1) =\n      ⌊(-",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "continued fraction"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "arxiv-2506.09285",
+      "title": "The Dixmier problem for skew PBW extensions and rings",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:16:35.362157+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132121",
+      "fields": [
+        "Associative Rings"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2506_09285",
+      "proofFile": "proofs/arxiv-2506.09285.lean",
+      "lean_preview": "theorem main :\n    ∀ (K A B : Type*) [CommRing K] [Ring A] [Ring B] [Algebra K A] [Algebra K B]\n      (n : ℕ), 0 < n →\n      (Dixmier K (Matrix (Fin n) (Fin n) A) → Dixmier K A) ∧\n      (WeaklyDixmier K (Matrix (Fin n) (Fin n) A) → WeaklyDixmier K A) ∧\n      (Dixmier K (A × B) → Dixmier K A ∧ Dixmie",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "polynomial",
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "extension-complexity-nonadditivity-certificates",
+        "functional-operator-fredholm-geometry",
+        "pauli-weyl-quantum-ricci-curvature"
+      ],
+      "top_repo_score": 14,
+      "priority_score": 127
+    },
+    {
+      "problem_id": "mo-404781",
+      "title": "Does there exist a regular $P$-space which is strongly star-Lindelof but not star-Menger?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T08:16:32.811715+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132157",
+      "fields": [
+        "Logic & Foundations",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_404781",
+      "proofFile": "proofs/mo-404781.lean",
+      "lean_preview": "theorem main :\n    ∃ (X : Type u) (_ : TopologicalSpace X),\n      T1Space X ∧ RegularSpace X ∧ PSpace X ∧ StronglyStarLindelof X ∧ ¬ StarMenger X",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "erdos128-matching-intersection",
+        "openai-strongly-polynomial-lp-certificates",
+        "paper138-pinwheel-pspace-density-gate-lifting",
+        "strongly-poly-lp-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
     },
     {
       "problem_id": "mo-344326",
@@ -33687,6 +34066,40 @@
       "priority_score": 127
     },
     {
+      "problem_id": "arxiv-2502.04051",
+      "title": "The higher-order hom-associative Weyl algebras",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:12:26.395065+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132042",
+      "fields": [
+        "Associative Rings"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2502_04051",
+      "proofFile": "proofs/arxiv-2502.04051.lean",
+      "lean_preview": "theorem main : ∀ {V : Type} [AddCommGroup V] [Module ℚ V]\n    (maps : List (Module.End ℚ V)), maps.Pairwise Commute →\n    (∀ f ∈ maps, LocallyNilpotent f) →\n    LocallyNilpotent maps.sum ∧\n      ∀ x, localExp maps.sum x = maps.foldr localExp x",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "openai-simple-polytope-diameter-certificates",
+        "openai-strongly-polynomial-lp-certificates",
+        "pauli-weyl-quantum-ricci-curvature",
+        "polynomial-master-equations-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 112
+    },
+    {
       "problem_id": "mo-412509",
       "title": "Analysis proof of dual number spectral theorem",
       "outcome": "pending",
@@ -33720,6 +34133,38 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "mo-349202",
+      "title": "Only discrete topology gives trivial topos?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:12:24.362072+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132035",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_349202",
+      "proofFile": "proofs/mo-349202.lean",
+      "lean_preview": "theorem main : ∀ (C : Type u) [Category.{v} C],\n    (∀ J : GrothendieckTopology C,\n      (∀ F : Sheaf J (Type (max u v)), Nonempty (IsTerminal F)) ↔ J = ⊤) ∧\n    (∀ J K : GrothendieckTopology C, J < K →\n      (∀ P : Cᵒᵖ ⥤ Type (max u v), Presheaf.IsSheaf K P → Presheaf.IsSheaf J P) ∧\n      (∃ P : Cᵒ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring",
+        "sieve"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "respaldo-mi-economia-site"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
     },
     {
       "problem_id": "mo-457508",
@@ -33756,6 +34201,43 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "arxiv-2412.17320",
+      "title": "Ideal transition systems",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T08:08:40.537907+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131998",
+      "fields": [
+        "Commutative Algebra"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2412_17320",
+      "proofFile": "proofs/arxiv-2412.17320.lean",
+      "lean_preview": "theorem main : ∀ (G R : Type) [Group G] [CommRing R],\n    ∀ (ρ : G →* (R ≃+* R)) (I : Ideal R),\n      Stable ρ (orbitCore ρ I) ∧\n      orbitCore ρ (orbitCore ρ I) = orbitCore ρ I ∧\n      orbitCore ρ I = sSup {J : Ideal R | J ≤ I ∧ Stable ρ J} ∧\n      (I.IsRadical → (orbitCore ρ I).IsRadical)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ideal",
+        "matrix",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "det-matrix-product-verification-certificates",
+        "polynomial-master-equations-certificates",
+        "cartan-symmetric-space-synchronization",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "lean-transfer-matrix"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 127
     },
     {
       "problem_id": "arxiv-2206.10115",

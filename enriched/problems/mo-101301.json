@@ -1,0 +1,36 @@
+{
+  "id": "mo-101301",
+  "title": "Continuous positive-definite function with prescribed support",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/101301",
+  "module": "OMAStatements.S_mo_101301",
+  "file": "statements/mo-101301.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-101301.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a (locally) compact Abelian group G and a compact neighborhood $C$ of the identity ($0$) of $G$. Is it possible to find a non-trivial (i.e., $\\phi(0)\\neq 0$) continuous, positive (with real non-negative image), positive-definite and absolutely integrable function $\\phi :G\\to \\mathbb C$ (in symbols $\\phi\\in L^1(G)^+\\cap P(G)$) whose support (the closure in $G$ of the set of points with non-zero image) is contained in $C$?\n\nAs I do not need a solution for all the compact neighborhoods but only for a cofinal subset of the family of such neighborhoods (ordered by inclusion) we can restrict to symmetric neighborhoods (i.e., $C=-C$). For such $C$, my idea was to find a compact symmetric neighborhood $C'\\subseteq C$ such that $C'+C'\\subseteq C$ and take as $\\phi$ the convolution of $\\chi_{C'}$ with itself. Since $\\chi_{C'}(x)=\\overline{\\chi_{C'}(-x)}$, one easily obtains that $\\phi$ is positive-definite. It is also easily verified that $\\phi$ is absolutely integrable and positive. What about continuity? Does this work?",
+  "lean": "theorem main : ∀ (G : Type*) [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]\n    [T2Space G] [LocallyCompactSpace G] [MeasurableSpace G] [BorelSpace G]\n    (μ : Measure G) [μ.IsAddHaarMeasure] [μ.Regular] (C : Set G),\n    IsCompact C → C ∈ 𝓝 (0 : G) →\n      (∃ φ : G → ℂ, Qualifies μ C φ) ∧\n      (∃ K : Set G, Admissible C K) ∧\n      (∀ K : Set G, Admissible C K → Qualifies μ C (indicatorConvolution μ K))",
+  "solution": {
+    "problem_id": "mo-101301",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132218",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T08:21:07.236657+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:06:59Z"
+}

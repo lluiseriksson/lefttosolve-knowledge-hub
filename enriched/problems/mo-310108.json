@@ -1,0 +1,37 @@
+{
+  "id": "mo-310108",
+  "title": "Interior of fundamental domains of lattices in locally compact groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/310108",
+  "module": "OMAStatements.S_mo_310108",
+  "file": "statements/mo-310108.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-310108.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a locally compact abelian group, and let $\\Lambda$ be a lattice in $G$, i.e. a discrete subgroup such that the quotient group $G/\\Lambda$ is compact.\n\nA fundamental domain for $\\Lambda$ in $G$ is a Borel set $B$ such that every $x \\in G$ can be written uniquely as $x = b \\lambda$ where $b \\in B$ and $\\lambda \\in \\Lambda$. A relatively compact fundamental domain will always exist (Lemma 2 of \"Zeros of the Zak transform on locally compact abelian groups\" by Kaniuth and Kutyniok).\n\nMy questions are the following:\n\n• Given $G$ and $\\Lambda$ as above, can we find always find a fundamental domain for $B$ in $\\Lambda$ with non-empty interior?\n\n• If 1 is not true in general, what kind of (preferably as general as possible) conditions can we place on $G$ and $\\Lambda$ for it to hold?\n\nOne answer to 2 is that 1 is true in the case that $G$ is $\\sigma$-compact and $\\Lambda$ is countable (e.g. if $G$ is second countable). Since $G$ is $\\sigma$-compact, page 35 of Margulis \"Discrete subgroups of semisimple Lie groups\" ensures the existence of a fundamental domain $B$ with $\\mu(\\partial B) = 0$. Since $\\Lambda$ is countable, the identity $G = \\bigcup_{\\lambda \\in \\Lambda} \\lambda B$ …",
+  "lean": "theorem main :\n    ∀ (G : Type*) [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]\n      [LocallyCompactSpace G] (Λ : Subgroup G) [CompactSpace (G ⧸ Λ)],\n      IsDiscrete (Λ : Set G) →\n      ∃ B : Set G, MeasurableSet[borel G] B ∧ (interior B).Nonempty ∧\n        ∀ x : G, ∃! p : B × Λ, x = (p.1 : G) * (p.2 : G)",
+  "solution": {
+    "problem_id": "mo-310108",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132348",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T08:29:09.694455+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:06:57Z"
+}

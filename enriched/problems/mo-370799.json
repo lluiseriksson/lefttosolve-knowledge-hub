@@ -1,0 +1,36 @@
+{
+  "id": "mo-370799",
+  "title": "Is there a $(\\mathfrak{c},\\mathfrak{c})$-gap in $\\omega^{\\mathfrak{c}}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/370799",
+  "module": "OMAStatements.S_mo_370799",
+  "file": "statements/mo-370799.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-370799.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On page 580 of Jech there is a section on functions from $\\omega_1$ to $\\omega$. I am interested in families of these functions, and also families in the set $\\omega^{\\mathfrak{c}}$. Do $(\\omega_1, \\omega_1)$-gaps exist in $ \\omega^{\\omega_1} $? Similarly, do $(\\mathfrak{c},\\mathfrak{c})$-gaps exist in $\\omega^{\\mathfrak{c}} $? I am thinking that the definition of gaps would slightly change in this context, as the function which fills a pregap is in $\\omega^{\\omega_1}$ and $\\omega^{\\mathfrak{c}} $, respectively.\n\nMy general question is: does making the length of the individual members of the families ''longer'' have an effect on Hausdorff gap results?\n\nBy the way, my definition of ordering is this (which seems different from the ordering in Jech for functions from $\\omega$ to $\\omega_1$) :\n\nFor $f: \\mathfrak{c} \\to \\omega$ and $g: \\mathfrak{c} \\to \\omega$ define $f < g$ if $f(\\alpha) < g(\\alpha)$ for all but countably many $\\alpha < \\mathfrak{c}$.\n\nFor example, let $f(\\alpha)=1$ when $\\alpha$ is even and less than $\\omega$, let $f(\\alpha) = 0$ when $\\alpha$ is odd and less than $\\omega$ and define $f(\\alpha) = 2$ for all $\\alpha$ greater than or equal to $\\omega$. And let …",
+  "lean": "theorem main : HasGap (Cardinal.aleph 1) ∨ HasGap Cardinal.continuum",
+  "solution": {
+    "problem_id": "mo-370799",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132432",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T08:39:26.865072+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:06:53Z"
+}

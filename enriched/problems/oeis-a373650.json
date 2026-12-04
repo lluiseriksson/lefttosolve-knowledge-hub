@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a373650",
+  "title": "A373650: Integers k such that there are i groups of order k+i up to isomorphism, for i=1,2,3,4.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A373650",
+  "module": "OMAStatements.S_oeis_a373650",
+  "file": "statements/oeis-a373650.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a373650.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Comment from Robin Jones, May 05 2025: Each term is a multiple of 24. No terms are multiples of 48. That is, each term is congruent to 24 mod 48. Equivalently, 8 divides a(n), 3 divides a(n), but 16 does not divide a(n), for all n. Each term is congruent to 0, 2 or 4 modulo 5. Terms can't be congruent to 5 modulo 7. Conjectures (verified to 783 terms): Terms are never 3 mod 7. Terms are never 5 or 9 mod 11. Terms are never 9 or 11 mod 13. Terms are never 13 or 15 mod 17. Terms are never 17 mod 19. Terms are never 19 or 21 mod 23. In fact it looks like it could be true that for any prime p > 3, terms are never congruent to p-2 mod p. If n = p-2 mod p, then n+2 = 2pm for some m, since n is even. Then if m > 1, one can show that this will always have 4 or more groups. Thus m=1 and n=2p-2. One must show that n can never be of the form 2p-2 if this conjecture is true. It looks like the terms ",
+  "lean": "theorem main : ∀ k p : ℕ, isTerm k → p.Prime → 3 < p → k % p ≠ p - 2",
+  "solution": {
+    "problem_id": "oeis-a373650",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132436",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T08:39:27.222757+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:06:52Z"
+}

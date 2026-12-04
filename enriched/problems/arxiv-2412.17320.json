@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2412.17320",
+  "title": "Ideal transition systems",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2412.17320",
+  "module": "OMAStatements.S_arxiv_2412_17320",
+  "file": "statements/arxiv-2412.17320.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2412.17320.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Despite many formal similarities with these examples, for the symmetric versions of matrix Schubert varieties, it is an open problem to construct the same kind of transition system.\n\nWe study an inductive method of computing initial ideals and Gröbner bases for families of ideals in a polynomial ring. This method starts from a given set of pairs $(I,J)$ where $I$ is any ideal and $J$ is a monomial ideal contained in the initial ideal of $I$. These containments become a system of equalities if one can establish a particular transition recurrence among the chosen ideals. We describe explicit constructions of such systems in two motivating cases -- namely, for the ideals of matrix Schubert varieties and their skew-symmetric analogues. Despite many formal similarities with these examples, for the symmetric versions of matrix Schubert varieties, it is an open problem to construct the same kind of transition system. We present several conjectures that would follow from such a construction, while also discussing the special obstructions arising in the symmetric case.",
+  "lean": "theorem main : ∀ (G R : Type) [Group G] [CommRing R],\n    ∀ (ρ : G →* (R ≃+* R)) (I : Ideal R),\n      Stable ρ (orbitCore ρ I) ∧\n      orbitCore ρ (orbitCore ρ I) = orbitCore ρ I ∧\n      orbitCore ρ I = sSup {J : Ideal R | J ≤ I ∧ Stable ρ J} ∧\n      (I.IsRadical → (orbitCore ρ I).IsRadical)",
+  "solution": {
+    "problem_id": "arxiv-2412.17320",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131998",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-02T08:08:40.537907+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:07:03Z"
+}

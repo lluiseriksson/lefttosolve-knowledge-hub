@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a379819",
+  "title": "A379819: Irregular triangle T(n, k), n >= 0, k >= 0, read by rows such that T(n,k) = f(n,k)/f(2^k-1,k) where f(n,k) is defined in Comments.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A379819",
+  "module": "OMAStatements.S_oeis_a379819",
+  "file": "statements/oeis-a379819.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a379819.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectures: f(2^k-1,k) = (k+1)*A130032(k+1) for k >= 0. T(2^n-1, k) = Stirling2(n+1, k+1) for n >= 0, 0 <= k <= n. T(n,k) = c(n,wt(n)-k) for n >= 0, 0 <= k <= wt(n) where c(2n+1,k) = c(n,k) + (wt(n)-k+2)*c(n,k-1), c(2n,k) = (wt(n)-k+1)*c(2n+1,k) + [(wt(n)-k+1) > 0]*c(n,k-1) for n > 0, k > 0 with c(n,0) = A341392(n) for n >= 0, c(0,k) = 0 for k > 0 and where wt(n) = A000120(n).",
+  "lean": "theorem main :\n    (∀ k : ℕ, ∃! r : Fin k → ℚ, Fits k r) ∧\n    (∀ k (r : Fin k → ℚ), Fits k r →\n      residual k r (2 ^ k - 1) = ((k : ℚ) + 1) * scale k) ∧\n    (∀ n k (r : Fin k → ℚ), k ≤ n → Fits k r →\n      residual k r (2 ^ n - 1) / residual k r (2 ^ k - 1) = Nat.stirlingSecond (n + 1) (k + 1)) ∧\n    (∀ n k (r : Fin k → ℚ), k ≤ weight n → Fits k r →\n      residual k r n / residual k r (2 ^ k - 1) = c n (weight n - k))",
+  "solution": {
+    "problem_id": "oeis-a379819",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132179",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T08:21:10.580479+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:06:59Z"
+}

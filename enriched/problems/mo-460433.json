@@ -1,0 +1,37 @@
+{
+  "id": "mo-460433",
+  "title": "Seeking insights on bounded set positive solutions for a set of linear systems in $\\mathbb{R}^n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/460433",
+  "module": "OMAStatements.S_mo_460433",
+  "file": "statements/mo-460433.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460433.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Before delving into my query, I'd like to provide some context. Consider a continuous function $f:\\mathbb{R}^{k}\\rightarrow\\mathbb{R}^{m}$ and a compact set $\\mathcal{B}\\subset \\mathbb{R}^{k}$ (meaning it is closed and bounded).\n\nAdditionally, let's take a matrix $A$ of dimensions $m\\times n$. We define $\\mathcal{B}_{A}:=\\{b\\in \\mathcal{B} : \\exists y\\in\\mathbb{R}^{n}_{+} \\text{ such that } Ay=f(b) \\}$, which is the set of vectors $b$ for which the linear system $Ay=f(b)$ has a positive solution. Furthermore, for each $b\\in \\mathcal{B}_{A}$, we define $\\mathcal{Y}_{b}:=\\{y\\in \\mathbb{R}^{n}_{+} : Ay=f(b)\\}$, representing the positive solution set of the linear system $Ay=f(b)$. Lastly, $\\mathcal{Y}_{\\mathcal{B}_{A}}:=\\bigcup_{b\\in\\mathcal{B}_{A}}\\mathcal{Y}_{b}$.\n\nConjecture $\\ddagger$: Assuming $\\mathcal{B}_{A}\\neq\\emptyset$, there should exist a bounded set $\\mathcal{Y}\\subset\\mathbb{R}^{n}_{+}$ such that $\\mathcal{Y}\\cap \\mathcal{Y}_{b}\\neq\\emptyset$ for every $b\\in\\mathcal{B}_{A}$.\n\nMy request:\nI'm working to prove Conjecture $\\ddagger$. Initially uncertain of its veracity, I now believe I have a proof. I'm respectfully requesting assistance in one or more of the following …",
+  "lean": "theorem main : ∀ (k m n : ℕ) (f : (Fin k → ℝ) → (Fin m → ℝ))\n    (B : Set (Fin k → ℝ)) (A : Matrix (Fin m) (Fin n) ℝ),\n    Continuous f → IsCompact B → (feasibleParameters A f B).Nonempty →\n    ∃ Y : Set (Fin n → ℝ), Bornology.IsBounded Y ∧ Y ⊆ nonnegativeOrthant n ∧\n      ∀ b ∈ feasibleParameters A f B, (Y ∩ solutionFiber A f b).Nonempty",
+  "solution": {
+    "problem_id": "mo-460433",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132470",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T08:39:28.554795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:06:52Z"
+}

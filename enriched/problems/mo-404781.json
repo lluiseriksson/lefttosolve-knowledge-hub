@@ -1,0 +1,37 @@
+{
+  "id": "mo-404781",
+  "title": "Does there exist a regular $P$-space which is strongly star-Lindelof but not star-Menger?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/404781",
+  "module": "OMAStatements.S_mo_404781",
+  "file": "statements/mo-404781.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-404781.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "• A space $X$ is said to be star-Menger if for every sequence $(\\mathcal{U}_n)$ of open covers of $X$ there exists a sequence $(\\mathcal{V}_n)$ such that for each $n$ $\\mathcal{V}_n$ is a finite subset of $\\mathcal{U}_n$ and $\\cup_{n\\in\\mathbb N}\\{St(V,\\mathcal{U}_n) : V\\in\\mathcal{V}_n\\}$ is an open cover of $X$.\n\n• A space $X$ is said to be strongly star-Lindelof if for every open cover $\\mathcal U$ of $X$ there exists a countable subset $A$ of $X$ such that $St(A,\\mathcal U)=X$.\n\n• A $P$-space is a space in which every countable intersection of open sets is open.\n\nGive an example of a regular $P$-space which is strongly star-Lindelof but not star-Menger.",
+  "lean": "theorem main :\n    ∃ (X : Type u) (_ : TopologicalSpace X),\n      T1Space X ∧ RegularSpace X ∧ PSpace X ∧ StronglyStarLindelof X ∧ ¬ StarMenger X",
+  "solution": {
+    "problem_id": "mo-404781",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132157",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T08:16:32.811715+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:07:01Z"
+}

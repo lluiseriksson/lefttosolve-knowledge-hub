@@ -1,0 +1,36 @@
+{
+  "id": "mo-339875",
+  "title": "On a special continuous extension of Sylvester's Theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/339875",
+  "module": "OMAStatements.S_mo_339875",
+  "file": "statements/mo-339875.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339875.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Notations. Denote by $S^{-}\\left\\{a_0,a_1,\\ldots,a_m\\right\\}$ the number of strict sign changes in the indicated sequence $\\left\\{a_j\\right\\}_{j=0}^{m}$ of real numbers (i.e., when counting the sign changes, zero terms are discarded). Let $Z\\left(f\\right)$ be the number of zeros (counting their multiplicities as well) of a $C^{\\infty}$ real-valued real function $f$ over its definition domain $\\operatorname{Dom}\\left(f\\right)$.\n\nOne of J. J. Sylvesters's results can be formulated in the next\n\n Theorem (Sylvester's classic result). Let $\\left\\{\\varphi_{j}\\right\\}_{j=0}^{m}$ be a sequence of strictly increasing real numbers and assume that the polynomial\n \\begin{equation}\np\\left(u\\right) = \\sum_{j=0}^{m} a_j \\left(u - \\varphi_{j}\\right)^{q},~u \\in \\mathbb{R}\n\\label{eq:q_polynomial}\n\\end{equation}\n does not vanish identically, where $q\\in\\mathbb{N}_{\\geq 1}$ and the sequence $\\left\\{a_j\\right\\}_{j=0}^{m}$ consists of non-zero real numbers. Then,\n \\begin{equation}\nZ\\left(p\\right)\n\\leq\nS^{-}\\left\\{a_0, a_1, \\ldots, a_{m},\\left(-1\\right)^{q}a_0\\right\\}.\n\\label{eq:Sylvester_s_classic_inequality}\n\\end{equation}\n\nThe theorem above can be found, e.g., in: \n\n• [J. J. Sylvester, 1908. …",
+  "lean": "theorem main :\n    ∀ (m q : ℕ) (α : ℝ) (φ a : Fin (m + 1) → ℝ),\n      1 ≤ m → 1 ≤ q → 0 < α → α < 1 → StrictMono φ → (∀ j, a j ≠ 0) →\n        ({u : ℝ | p q α φ a u = 0}).encard ≤ (signChanges a : ℕ∞)",
+  "solution": {
+    "problem_id": "mo-339875",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132323",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T08:29:08.671244+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:06:58Z"
+}
