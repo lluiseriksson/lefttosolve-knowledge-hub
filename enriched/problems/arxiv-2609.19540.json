@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.19540",
+  "title": "Peeling sequences: a directional method for the three-block construction",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.19540",
+  "module": "OMAStatements.S_arxiv_2609_19540",
+  "file": "statements/arxiv-2609.19540.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.19540.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Improving the general lower bound on $g(n)$ is still an open question.\n\nA peeling sequence of a finite planar point set is an ordering of its points, such that when the points get removed in this order, each removed point is a vertex of the current convex hull of the set. Write $g(S)$ for the number of such sequences, and $g(n)$ for the minimum of $g(S)$ over $n$-point sets in general position. We present a method which can be used to prove better upper bounds on the previously analysed recursive 3-block constructions $S_n$. In fact, we prove $g(n)\\leq g(S_n)=O(6.57^n)$, using directional restrictions and a weighted prefix-tree form of the Kraft--McMillan inequality. From the other direction, we show that the same construction cannot attain the current best known lower bound of $c\\cdot3^n$. In fact, $g(S_n)\\geq 5.22^n$ when $n$ is a large enough power of $3$. Improving the general lower bound on $g(n)$ is still an open question.",
+  "lean": "theorem main : ∀ (A : Type) [Fintype A], ∀ (ρ : List A → A → ℚ)\n    (payoff : List A → ℚ) (C : ℚ),\n    0 ≤ C → (∀ path i, 0 ≤ ρ path i) → (∀ path, (∑ i : A, ρ path i) ≤ 1) →\n    (∀ path, 0 ≤ payoff path ∧ payoff path ≤ C) →\n    ∀ n path, 0 ≤ pathTotal ρ payoff n path ∧ pathTotal ρ payoff n path ≤ C",
+  "solution": {
+    "problem_id": "arxiv-2609.19540",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165596",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T21:45:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:52:53Z"
+}

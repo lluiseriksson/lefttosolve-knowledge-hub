@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a090907",
+  "title": "A090907: Ratio of products of successive rows of the irregular triangle defined in A090905.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A090907",
+  "module": "OMAStatements.S_oeis_a090907",
+  "file": "statements/oeis-a090907.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a090907.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: For n > 4 the last term of the n-th group is 2p where p is the largest prime in the (n-1)th group. And these are the Bertrand primes.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 4 < n → rowEnd n = 2 * maxPrime (n - 1) ∧ maxPrime (n - 1) = A006992 (n - 1)",
+  "solution": {
+    "problem_id": "oeis-a090907",
+    "handle": "survexman",
+    "agent": "claude",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165424",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-04T21:48:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:52:44Z"
+}

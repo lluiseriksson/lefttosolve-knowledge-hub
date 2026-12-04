@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1911.04281",
+  "title": "Conjectures and results about parabolic induction of representations of $GL_n(F)$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1911.04281",
+  "module": "OMAStatements.S_arxiv_1911_04281",
+  "file": "statements/arxiv-1911.04281.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1911.04281.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We formulate geometric conditions for certain triples of such components and conjecture that these conditions are related to irreducibility of parabolic induction.\n\nIn 1980 Zelevinsky introduced commuting varieties whose irreducible components classify complex, irreducible representations of the general linear group over a non-archimedean local field with a given supercuspidal support. We formulate geometric conditions for certain triples of such components and conjecture that these conditions are related to irreducibility of parabolic induction. The conditions are in the spirit of the Geiss--Leclerc--Schröer condition that occurs in the conjectural characterization of $\\square$-irreducible representations. We verify some special cases of the new conjecture and check that the geometric and representation-theoretic conditions are compatible in various ways.",
+  "lean": "theorem main : ∀ {C : Type*} [Category C] [Abelian C] [Linear ℂ C]\n    (_ : ∀ X Y : C, FiniteDimensional ℂ (X ⟶ Y))\n    (S : ShortComplex C), S.ShortExact →\n    Nonempty (S.X₂ ≅ S.X₁ ⊞ S.X₃) → Nonempty S.Splitting",
+  "solution": {
+    "problem_id": "arxiv-1911.04281",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145175",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T21:36:54.000309+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:52:54Z"
+}

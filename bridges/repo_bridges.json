@@ -1,14 +1,280 @@
 {
-  "updated_utc": "2026-12-04T21:42:17Z",
-  "cycle": 150,
-  "count": 3349,
+  "updated_utc": "2026-12-04T21:53:01Z",
+  "cycle": 151,
+  "count": 3359,
   "items": [
+    {
+      "problem_id": "oeis-a090907",
+      "title": "A090907: Ratio of products of successive rows of the irregular triangle defined in A090905.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T21:48:04.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165424",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a090907",
+      "proofFile": "proofs/oeis-a090907.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, 4 < n → rowEnd n = 2 * maxPrime (n - 1) ∧ maxPrime (n - 1) = A006992 (n - 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "erdos-1033-triangle-degree-sum"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 112
+    },
+    {
+      "problem_id": "mo-178711",
+      "title": "How to solve such an optimization problem",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T21:47:24.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165612",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_178711",
+      "proofFile": "proofs/mo-178711.lean",
+      "lean_preview": "theorem main :\n    ∀ (N K : ℕ), 1 ≤ K → K ≤ N →\n      ∀ (x : Fin N → ℝ), admissible N x →\n        (∀ y : Fin N → ℝ, admissible N y → value N K y ≤ value N K x) →\n        ((Finset.univ : Finset (Fin N)).image x).card ≤ K",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix"
+      ],
+      "matched_repos": [
+        "nearly-optimal-integer-roots-certificates",
+        "det-matrix-product-verification-certificates",
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
+        "heisenberg-large-davenport",
+        "lean-transfer-matrix",
+        "optimal-cnot-hardness-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "oeis-a370740.R1.H4",
+      "title": "Step H4 of A370740: a(1) = 1. Thereafter a(n) is the least novel k such that A007947(k*a(n-1)) is the smallest number in A002110 which is not already ",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T21:46:40.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165587",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a370740_R1",
+      "proofFile": "proofs/oeis-a370740.R1.H4.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "arxiv-2609.19540",
+      "title": "Peeling sequences: a directional method for the three-block construction",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T21:45:18.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165596",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2609_19540",
+      "proofFile": "proofs/arxiv-2609.19540.lean",
+      "lean_preview": "theorem main : ∀ (A : Type) [Fintype A], ∀ (ρ : List A → A → ℚ)\n    (payoff : List A → ℚ) (C : ℚ),\n    0 ≤ C → (∀ path i, 0 ≤ ρ path i) → (∀ path, (∑ i : A, ρ path i) ≤ 1) →\n    (∀ path, 0 ≤ payoff path ∧ payoff path ≤ C) →\n    ∀ n path, 0 ≤ pathTotal ρ payoff n path ∧ pathTotal ρ payoff n path ≤ C",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "unary-tracker-t-count-lower-bounds",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "heisenberg-large-davenport",
+        "hypercube-vertex-q4-q5",
+        "hypercube-vertex-q5-q5",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 106
+    },
+    {
+      "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R3.H2.R2.H2.R41.H3",
+      "title": "Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R3.H2.R2.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T21:41:16.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165567",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H1_R2_H4_R3_H2_R2_H2_R41",
+      "proofFile": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R3.H2.R2.H2.R41.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "prime"
+      ],
+      "matched_repos": [
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-1052-unitary-perfect-obstructions"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "mo-121036",
+      "title": "Do ergodic isometries have discrete spectrum?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T21:41:14.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165562",
+      "fields": [
+        "Dynamical Systems"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_121036",
+      "proofFile": "proofs/mo-121036.lean",
+      "lean_preview": "theorem main :\n    ∀ (X : Type) [MetricSpace X] [SecondCountableTopology X]\n      [MeasurableSpace X] [BorelSpace X]\n      (μ : Measure X) [IsProbabilityMeasure μ]\n      (T : X → X) (_ : Isometry T) (hErg : Ergodic T μ),\n      HasDiscreteSpectrum hErg.toMeasurePreserving ∧\n      ∃ (K : Type) (_ : Me",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp"
+      ],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "coding-discrete-information-geometry",
+        "openai-tensor-asymptotic-spectrum-certificates",
+        "quantum-entropic-metric-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "oeis-a285766",
+      "title": "A285766: Maximum spillway height for a zero or one bend minimal area lake in a number square.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T21:41:14.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165561",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a285766",
+      "proofFile": "proofs/oeis-a285766.lean",
+      "lean_preview": "theorem main :\n    (∀ (n : ℕ), 2 < n → (highestSpill n : ℤ) = (n:ℤ)^2-2*n+7) ∧\n    (∀ (n : ℕ), 5 < n → (highestSpill n : ℤ) =\n      3*(highestSpill (n-1):ℤ)-3*(highestSpill (n-2):ℤ)+highestSpill (n-3)) ∧\n    series highestSpill*(1-X)^3 = X^2*(6-8*X+3*X^2+X^3)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "aqft-split-inclusion-series",
+        "graph-slepian-area-laws",
+        "respaldo-aqft-split-inclusion-series"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "oeis-a193065",
+      "title": "A193065: Odd numbers N for which numerator(sigma(N)/N) is a prime.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T21:40:56.942895+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76861",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a193065",
+      "proofFile": "proofs/oeis-a193065.lean",
+      "lean_preview": "theorem main : PomeranceConjecture → ∀ N : ℕ, IsTerm N → IsA401382 N",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "arxiv-1911.04281",
+      "title": "Conjectures and results about parabolic induction of representations of $GL_n(F)$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T21:36:54.000309+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145175",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1911_04281",
+      "proofFile": "proofs/arxiv-1911.04281.lean",
+      "lean_preview": "theorem main : ∀ {C : Type*} [Category C] [Abelian C] [Linear ℂ C]\n    (_ : ∀ X Y : C, FiniteDimensional ℂ (X ⟶ Y))\n    (S : ShortComplex C), S.ShortExact →\n    Nonempty (S.X₂ ≅ S.X₁ ⊞ S.X₃) → Nonempty S.Splitting",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "monotone-splitting-cayley-geometry",
+        "grh-lean-linear-window-sharp-bounds",
+        "linear-swap-regret-polyhedral-certificates",
+        "local-certification-phase-boundary",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 112
+    },
     {
       "problem_id": "oeis-a214794.R1.H2",
       "title": "Step H2 of A214794: Numbers n such that n-5=A214793(n).",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-04T21:36:33.000Z",
+      "created_at": "2026-12-04T21:36:34.151785+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165441",
       "fields": [],
       "difficulty": null,
@@ -29,7 +295,7 @@
       "title": "Are Stochastic Process Characterized by Their conditional Moments",
       "outcome": "pending",
       "polarity": "disproof",
-      "created_at": "2026-12-04T21:35:23.000Z",
+      "created_at": "2026-12-04T21:35:25.040037+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165439",
       "fields": [
         "Probability",
@@ -62,7 +328,7 @@
       "title": "Step H1 of A236374: a(n) = |{0 < k < n: m = phi(k)/2 + phi(n-k)/8 is an integer with 2^(m-1)*phi(m) - 1 prime}|, where phi(.) is Euler's totient funct",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-04T21:34:36.000Z",
+      "created_at": "2026-12-04T21:34:37.989421+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165444",
       "fields": [],
       "difficulty": null,
@@ -90,7 +356,7 @@
       "title": "Step H1 of Erdos604.erdos_604.variants.sqrt_log.R1.H2",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-04T21:33:23.000Z",
+      "created_at": "2026-12-04T21:33:27.463103+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165454",
       "fields": [],
       "difficulty": null,
@@ -120,7 +386,7 @@
       "title": "Step H1 of Extension of Bressoud's generalization of Borwein's conjecture and some exact results",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-04T21:32:39.000Z",
+      "created_at": "2026-12-04T21:32:40.786051+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165471",
       "fields": [],
       "difficulty": null,
@@ -140,6 +406,40 @@
       ],
       "top_repo_score": 6,
       "priority_score": 28
+    },
+    {
+      "problem_id": "mo-234266",
+      "title": "Periodic strings",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-04T21:31:41.745719+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76783",
+      "fields": [
+        "Combinatorics",
+        "Computational Complexity"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_234266",
+      "proofFile": "proofs/mo-234266.lean",
+      "lean_preview": "theorem main :\n    ∃ (a c b : List ℕ) (t s : ℕ),\n      1 < a.length ∧ 1 < t ∧\n      (∀ (w : List ℕ) (r : ℕ), rep w r = rep a t → a.length ≤ w.length) ∧\n      c ≠ [] ∧ c.length < a.length ∧ (∀ v : ℕ, c ≠ rep a v) ∧\n      1 < b.length ∧ 1 < s ∧ (∀ x ∈ b, x ∈ a) ∧\n      rep a t ++ c = rep b s",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "ring"
+      ],
+      "matched_repos": [
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "alphabet-lens-lab-registry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "alphabet-lens",
+        "alphabet-lens-lab"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 84
     },
     {
       "problem_id": "oeis-a324018",
@@ -16749,7 +17049,7 @@
     },
     {
       "problem_id": "Erdos1052.erdos_1052.R3.H2.R2.H2.R1.H3.R3.H2.R2.H2.R1.H1",
-      "title": "Step H1 of Erdos1052.erdos_1052.R3.H2.R2.H2.R1.H3.R3.H2.R2.H2",
+      "title": "",
       "outcome": "step",
       "polarity": "proof",
       "created_at": "2026-12-04T16:18:13.000Z",
@@ -16775,7 +17075,7 @@
         "erdos-1052-unitary-perfect-obstructions"
       ],
       "top_repo_score": 7,
-      "priority_score": 46
+      "priority_score": 61
     },
     {
       "problem_id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R2.H2.R4.H2",
@@ -103196,7 +103496,7 @@
     },
     {
       "problem_id": "Erdos396.erdos_396.R1.H2.R2.H2.R3.H2.R1.H2.R3.H4.R1.H2.R1.H2.R1.H1",
-      "title": "",
+      "title": "Step H1 of Erdos396.erdos_396.R1.H2.R2.H2.R3.H2.R1.H2.R3.H4.R1.H2.R1.H2",
       "outcome": "step",
       "polarity": "proof",
       "created_at": "2026-11-30T01:17:29.000Z",
@@ -103222,7 +103522,7 @@
         "erdos-1052-unitary-perfect-obstructions"
       ],
       "top_repo_score": 7,
-      "priority_score": 61
+      "priority_score": 46
     },
     {
       "problem_id": "Erdos396.erdos_396.R3.H2.R2.H2.R2.H3.R1.H2.R1.H2.R3.H2.R1.H2.R1.H1",

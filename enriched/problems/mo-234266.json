@@ -1,0 +1,37 @@
+{
+  "id": "mo-234266",
+  "title": "Periodic strings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/234266",
+  "module": "OMAStatements.S_mo_234266",
+  "file": "statements/mo-234266.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-234266.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I wish to ask a problem in periodic strings, it might be well-known but I am a beginner in this subject, so I am very glad if someones can show me. My problem is that can we add some string to the end of a periodic string ($S$) to have a new periodic string ($S'$)? If yes, what are the conditions?\n\nMore formally, given\n$$S = [a_1 a_2 ... a_n]_t$$​\n- S is a periodic string (a string of $t$ repeated string $a_1 a_2 ... a_n$​), where $n > 1$ and $t > 1$ and $a_i∈ A$ where $A$ is the alphabet (here we only consider the minimal $n$ such that $S$ is a period string - there does not exist $n'<n$ such that $S$ is a period string of consecutive strings of length $n'$). Suppose that if we concatenate a string [$c_1 c_2...c_k$] to $S$ ($c_j∈ A$​ for all $j = 1,...,k$), then we have:\n$$S' = [a_1 a_2 ... a_n]_t [c_1 c_2...c_k].$$​\nSo, does there exist the positive integers $m, s (m>1,s>1)$ such that $S' = [a_{\\pi(1)}...a_{π(m)}]_s$​ - another periodic string, where $π$ is some permutation from $\\mathbf N$ to $\\mathbf N$? If yes, what are the conditions? And are there some good algorithms to test this problem?\n\nWe see a trivial case when $[c_1 c_2...c_k] = [a_1 a_2 ... a_n]_v$ for any $v \\in …",
+  "lean": "theorem main :\n    ∃ (a c b : List ℕ) (t s : ℕ),\n      1 < a.length ∧ 1 < t ∧\n      (∀ (w : List ℕ) (r : ℕ), rep w r = rep a t → a.length ≤ w.length) ∧\n      c ≠ [] ∧ c.length < a.length ∧ (∀ v : ℕ, c ≠ rep a v) ∧\n      1 < b.length ∧ 1 < s ∧ (∀ x ∈ b, x ∈ a) ∧\n      rep a t ++ c = rep b s",
+  "solution": {
+    "problem_id": "mo-234266",
+    "handle": "marcusbuffett",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76783",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-04T21:31:41.745719+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:52:54Z"
+}
