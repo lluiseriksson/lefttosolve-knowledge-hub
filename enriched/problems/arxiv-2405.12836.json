@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2405.12836",
+  "title": "Aircraft Conflict Resolution: A Benchmark Generator",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2405.12836",
+  "module": "OMAStatements.S_arxiv_2405_12836",
+  "file": "statements/arxiv-2405.12836.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2405.12836.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, the question of testing the different mathematical optimization approaches against each other is still open.\n\nAircraft conflict resolution is one of the major tasks of computer-aided air traffic management and represents a challenging optimization problem. Many models and methods have been proposed to assist trajectory regulation to avoid conflicts. However, the question of testing the different mathematical optimization approaches against each other is still open. Standard benchmarks include unrealistic scenarios in which all the flights move toward a common point or completely random generated instances. There is a lack of a common set of test instances that allows comparison of the available methods under a variety of heterogeneous and representative scenarios. We present a flight deconfliction benchmark generator that allows the user to choose between (i) different predefined scenario inspired by existing benchmarks in the literature; (ii) pseudo-random traffic meeting certain congestion measurements; (iii) and randomly generated traffic. The proposed setting can account for different levels of difficulty in the deconfliction of the aircraft and allows to explore and compare the real limitations of optimization approaches for aircraft conflict resolution.",
+  "lean": "theorem main : ∀ {n d : ℕ}, (d = 2 ∨ d = 3) →\n    ∀ (p v : Fin n → EuclideanSpace ℝ (Fin d)) (D : ℝ), 0 < D →\n    ∀ (maxc : ℕ), (∀ i, (conflictGraph p v D).degree i ≤ maxc) →\n      (conflictGraph p v D).edgeFinset.card ≤ n * maxc / 2",
+  "solution": {
+    "problem_id": "arxiv-2405.12836",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144804",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T03:18:25.108251+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:27:02Z"
+}

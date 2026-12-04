@@ -1,0 +1,36 @@
+{
+  "id": "mo-287040",
+  "title": "Number of solutions to $n^ 2 = x^2 + y^2 + 2z^2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/287040",
+  "module": "OMAStatements.S_mo_287040",
+  "file": "statements/mo-287040.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287040.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was intrigued by this result in Journal of Number Theory from 2013. Let $n = 2^{\\lambda_2}\\prod p^{\\lambda_p}$.\n\n Theorem The number of $(x,y,z) \\in \\mathbb{Z}^3$ such that $n^ 2 = x^2 + y^2 + 2z^2$ is given by\n $$ b(\\lambda_2) \\prod_p \\left[ \\frac{p^{\\lambda_p+1}-1}{p-1} - \\left( \\frac{-2}{p}\\right)\\frac{p^{\\lambda_p}-1}{p-1} \\right]$$\n the symbol $b$ is a variant of the Legendre symbol are given by \n $$ b(\\lambda_2) = \\left\\{ \\begin{array}{cl} 1 & \\lambda_2 = 0 \\\\\n3 & \\lambda_2 \\geq 1\\end{array} \\right.$$\n and the necessary values of the classical Legendre symbol are given by\n $$ \\left( \\frac{-2}{p}\\right) = \\left\\{ \\begin{array}{cl} 1 &p \\equiv 1,3 \\pmod 8 \\\\\n-1&p \\equiv 5,7 \\pmod 8 \\end{array} \\right.$$\n\nI think this problem is slightly difficult because you have to sieve out the squares, but otherwise, shouldn't this result fall out of Hasse principle or a theta function of some kind? I could solve this equation possibly over each prime (as well as $p=2$) and then multiply the result.\n\n$$ p^2 = x^2 + y^2 + 2z^2 $$\n\nThere's no guarantee even of one solution here, but for this enumerative result we're simply stating that we could multiply the result from all places.\n\nWas it …",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → (Nat.card (Representations n) : ℚ) = claimedCount n",
+  "solution": {
+    "problem_id": "mo-287040",
+    "handle": "kenja-b",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139766",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T03:18:28.244368+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:26:59Z"
+}

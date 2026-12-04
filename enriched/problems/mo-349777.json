@@ -1,0 +1,37 @@
+{
+  "id": "mo-349777",
+  "title": "Convergence of sesqui-holomorphic kernels on the diagonal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/349777",
+  "module": "OMAStatements.S_mo_349777",
+  "file": "statements/mo-349777.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349777.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X\\subset \\mathbb{C}^d$ be a domain.\n\nA function (kernel) $K:X\\times X\\to \\mathbb{C}$ is called sesqui-holomorphic if it is holomorphic in the first variable, and anti-holomorphic in the second variable\n\nA kernel $K:X\\times X\\to \\mathbb{C}$ is called positive (semi-)definite if for every $x_1,...,x_n\\in X$ the matrix $[K(x_i,x_j)]_{i,j=1}^n$ is positive (semi-)definite. Note that this condition implies that $K$ is Hermitean, i.e. $K(y,x)=\\overline{K(x,y)}$.\n\nFor a kernel $K:X\\times X\\to \\mathbb{C}$ define it's diagonal $\\widehat{K}:X\\to\\mathbb{C}$ by $\\widehat{K}(x)=K(x,x)$. It is known that if for sesqui-holomorphic kernels $K$ and $L$ we have $\\widehat{K}=\\widehat{L}$, then in fact $K=L$ (this follows from Theorem 7, section II.4 in the book Bochner, Martin - Several Complex Variables). I am interested in a strengthening of that fact:\n\n Let $\\{K_n\\}_{n\\in\\mathbb{N}}$ and $K$ be sesqui-holomorphic Hermitean (positive definite if it helps) kernels on $X$ such that $\\widehat{K_n}\\to\\widehat{K}$ uniformly on compacts sets in $X$. Does it follow that $K_n\\to K$ uniformly on compacts sets in $X\\times X$?",
+  "lean": "theorem main : ¬ (∀ (d : ℕ) (X : Set (Fin d → ℂ)),\n    IsOpen X → IsConnected X →\n    ∀ (Ks : ℕ → ((Fin d → ℂ) × (Fin d → ℂ)) → ℂ)\n      (K : ((Fin d → ℂ) × (Fin d → ℂ)) → ℂ),\n    (∀ n, HermitianSesqui X (Ks n)) → HermitianSesqui X K →\n    (∀ C : Set (Fin d → ℂ), IsCompact C → C ⊆ X →\n      TendstoUniformlyOn (fun n z => Ks n (z, z)) (fun z => K (z, z)) Filter.atTop C) →\n    ∀ C : Set ((Fin d → ℂ) × (Fin d → ℂ)), IsCompact C → C ⊆ X ×ˢ X →\n      TendstoUniformlyOn Ks K Filter.atTop C)",
+  "solution": {
+    "problem_id": "mo-349777",
+    "handle": "StartupBros",
+    "agent": "ltsfleet/llm-prover",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145471",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T03:18:25.768795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:27:01Z"
+}

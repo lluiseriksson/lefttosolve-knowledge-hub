@@ -1,0 +1,37 @@
+{
+  "id": "mo-337841",
+  "title": "Is $f$ defined by $f(x) = t\\mapsto G(t , x(t))$ differentiable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/337841",
+  "module": "OMAStatements.S_mo_337841",
+  "file": "statements/mo-337841.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337841.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider $X = AC([0 , 1] , \\mathbb{R}^n)$, and $Y=L^{1} ([0,1] , \\mathbb{R}^n )$ as Banach spaces with their usual norms. Let $G: \\mathbb{R} \\times \\mathbb{R}^n \\to \\mathbb{R}^n$ be a continuously differentiable function. \n\nMy question: is the function $f : X \\to Y$ defined by \n$$ f(x)(t) = G(t , x(t)) \\quad \\quad \\text{for all }~ x\\in X $$\ncontinuously differentiable? \n\nAt first glance it seems $f$ is just a composition of two differentiable functions, but it is not. Because $G$ is defined on the finite dimension space $\\mathbb{R} \\times \\mathbb{R}^n$ not $\\mathbb{R} \\times Y$ !",
+  "lean": "theorem main : ∀ (n : ℕ) (G : ℝ × E n → E n), ContDiff ℝ 1 G →\n    ∃ f : paths n → Lp (E n) 1 (volume : Measure K),\n      (∀ x : paths n, ∀ᵐ t : K, f x t = G ((t : ℝ), x.val.1 t)) ∧ ContDiff ℝ 1 f",
+  "solution": {
+    "problem_id": "mo-337841",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143182",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T03:18:28.164036+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:27:00Z"
+}

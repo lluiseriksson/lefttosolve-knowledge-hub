@@ -1,0 +1,36 @@
+{
+  "id": "mo-175754",
+  "title": "Measure theoretic entropy",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/175754",
+  "module": "OMAStatements.S_mo_175754",
+  "file": "statements/mo-175754.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-175754.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I don't know if this is an elementary question or not. In what follows all maps are continuous\n\nSuppose that $P:\\mathbb{C}\\rightarrow\\mathbb{C}$ is a complex polynomial of degree $d>1$ and let $\\mu$ be its invariant ergodic measure of maximal entropy. Now let $\\Phi:\\mathbb{C}\\rightarrow S$ be a surjective map (also injective outside some real algebraic set) where $S\\subset\\mathbb{R}^n$ and take $Q:S\\rightarrow S$. Let $\\nu=\\Phi_*(\\mu)$ and let $\\Psi:S\\rightarrow\\mathbb{C}$ be injective such that $\\Phi\\circ\\Psi=Id_S$. \n\nSuppose we have following relations\n$$\\Phi\\circ P=Q\\circ\\Phi,$$\nand \n$$\\Psi\\circ Q=P\\circ\\Psi.$$ \n\nSo my qestion is: Does it hold $h_{\\mu}(P)=h_{\\nu}(Q)$?\n\nIt is basic fact that $h_{\\mu}(P)\\geq h_{\\nu}(Q)$, so proving other way around is trickier.",
+  "lean": "theorem main : ∀ (P : Polynomial ℂ), 1 < P.natDegree → ∀ (μ : Measure ℂ),\n    IsProbabilityMeasure μ → Ergodic P.eval μ →\n    (∀ ν : Measure ℂ, IsProbabilityMeasure ν → MeasurePreserving P.eval ν ν →\n      entropy P.eval ν ≤ entropy P.eval μ) →\n    ∀ (n : ℕ) (S : Set (Fin n → ℝ)) (Φ : ℂ → S) (Q : S → S) (Ψ : S → ℂ),\n    Continuous Φ → Continuous Q → Continuous Ψ → Function.Surjective Φ → Function.Injective Ψ →\n    (∃ (A : Set ℂ) (p : Polynomial (Polynomial ℝ)), IsClosed A ∧ p ≠ 0 ∧\n      (∀ z ∈ A, planeEval p z = 0) ∧ InjOn Φ Aᶜ) →\n    Function.RightInverse Ψ Φ → Function.Semiconj Φ P.eval Q → Function.Semiconj Ψ Q P.eval →\n    entropy P.eval μ = entropy Q (Measure.map Φ μ)",
+  "solution": {
+    "problem_id": "mo-175754",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141849",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T03:18:27.898523+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:26:53Z"
+}

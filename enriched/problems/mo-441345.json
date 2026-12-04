@@ -1,0 +1,37 @@
+{
+  "id": "mo-441345",
+  "title": "n-ary (polyadic) group \"defined for tuples\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/441345",
+  "module": "OMAStatements.S_mo_441345",
+  "file": "statements/mo-441345.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-441345.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider an n-ary (polyadic) group, which is a generalization of the \"usual\" (\"binary\") groups to n-tuples. The definition requires appropriate standard generalizations of associativity and existence of inverse. Can this (or has this?) been generalized to arbitrary tuples? In other words, can the number of factors in the product be made arbitrary (but finite)? What \"mathematical object\" would this be? Does it have to be induced by some n-ary group or are there examples that are not?\n\n( A useful classical paper with the relevant definitions is Polyadic Groups by Emil Leon Post from 1935: https://www.ams.org/journals/tran/1940-048-02/S0002-9947-1940-0002894-7/S0002-9947-1940-0002894-7.pdf )",
+  "lean": "theorem main : ∀ (G : Type*) [Nonempty G] (p : List G → G),\n    HasGroupProducts p ↔ ∃ group : Group G,\n      letI : Group G := group\n      ∀ xs : List G, xs ≠ [] → p xs = xs.prod",
+  "solution": {
+    "problem_id": "mo-441345",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139121",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T03:13:30.949572+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:26:59Z"
+}

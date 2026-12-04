@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.32065",
+  "title": "Recovering curves from isogeny classes of Prym varieties",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.32065",
+  "module": "OMAStatements.S_arxiv_2609_32065",
+  "file": "statements/arxiv-2609.32065.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.32065.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We propose a conjecture on how to recover an algebraic curve from the isogeny classes of its Prym varieties.\n\nWe propose a conjecture on how to recover an algebraic curve from the isogeny classes of its Prym varieties. Motivated by this conjecture, we analyze constructions of pairs of curves with isogenous Jacobians and several isogenous Pryms.",
+  "lean": "theorem main : ∀ r : ℕ,\n    ((Finset.univ : Finset (Finset (Fin r × Fin 4))).filter (fun S =>\n      S.Nonempty ∧ (S.image tAct = S ∨ S.image rtAct = S))).card = 2 * 4 ^ r - 2 ^ r - 1",
+  "solution": {
+    "problem_id": "arxiv-2609.32065",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139207",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T03:18:27.821213+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:26:54Z"
+}

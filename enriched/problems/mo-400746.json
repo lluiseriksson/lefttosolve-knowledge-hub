@@ -1,0 +1,37 @@
+{
+  "id": "mo-400746",
+  "title": "If the Frobenius endomorphism of a characteristic $p$ ring is epimorphic, is it surjective?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/400746",
+  "module": "OMAStatements.S_mo_400746",
+  "file": "statements/mo-400746.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-400746.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "MO question 19282 is about integral epimorphisms of commutative rings, and a counterexample is given to surjectivity. What about the case of the Frobenius endomorphism of a commutative, characteristic $p$ ring $R$: if it is epimorphic, is it surjective ?\n\nThis comes up naturally when one considers the Frobenius twist functor on $R$-algebras, its right adjoint, and especially the question whether the unit and counit of this adjunction are isomorphisms.",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (R : Type) [CommRing R] [CharP R p],\n      CategoryTheory.Epi (CommRingCat.ofHom (frobenius R p)) →\n        Function.Surjective (frobenius R p)",
+  "solution": {
+    "problem_id": "mo-400746",
+    "handle": "Laren-Hagen",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145384",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T03:13:32.868999+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:26:46Z"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "oeis-a038667",
+  "title": "A038667: Minimal value of |product(A) - product(B)| where A and B are a partition of {1,2,3,...,n}.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 28,
+  "points": 33,
+  "ref": "https://oeis.org/A038667",
+  "module": "OMAStatements.S_oeis_a038667",
+  "file": "statements/oeis-a038667.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a038667.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: The sequence of rational numbers A061057(n)/a(n) has 1 as a limit point. Question: What other limit points does the sequence have?",
+  "lean": "theorem main : ∀ ε : ℝ, 0 < ε → ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ 2 ≤ n ∧\n    |(b n : ℝ) / (a n : ℝ) - 1| < ε",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a038667.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "(∀ k N : ℕ, ∃ n : ℕ, N ≤ n ∧ 2 ≤ n ∧\n      ((k : ℤ) + 1) * |1 * ((OMA.S_oeis_a038667.b n : ℕ) : ℤ) - 1 * ((OMA.S_oeis_a038667.a n : ℕ) : ℤ)| < 1 * ((OMA.S_oeis_a038667.a n : ℕ) : ℤ)) →\n    ∀ ε : ℝ, 0 < ε → ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ 2 ≤ n ∧\n"
+    },
+    {
+      "id": "oeis-a038667.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ k N : ℕ, ∃ n : ℕ, N ≤ n ∧ 2 ≤ n ∧\n      ((k : ℤ) + 1) * |1 * ((OMA.S_oeis_a038667.b n : ℕ) : ℤ) - 1 * ((OMA.S_oeis_a038667.a n : ℕ) : ℤ)| < 1 * ((OMA.S_oeis_a038667.a n : ℕ) : ℤ)"
+    }
+  ],
+  "enriched_utc": "2026-12-04T03:27:18Z"
+}

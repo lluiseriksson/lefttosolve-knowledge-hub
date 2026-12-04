@@ -1,0 +1,37 @@
+{
+  "id": "mo-247580",
+  "title": "Question about circulants and association schemes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/247580",
+  "module": "OMAStatements.S_mo_247580",
+  "file": "statements/mo-247580.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247580.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $X$ and $Y$ are two $n$-circulants (Cayley graphs for $\\mathbb{Z}_n$) with adjacency matrices $A_X$ and $A_Y$. Since they are circulants, both $X$ and $Y$ lie in some symmetric association schemes (details below). Let $\\mathcal{C}_X$ and $\\mathcal{C}_Y$ be the smallest association schemes containing $A_X$ and $A_Y$ respectively. Suppose that $\\phi: \\mathcal{C}_X \\to \\mathcal{C}_Y$ is an isomorphism of association schemes (bijective linear map that preserves matrix multiplication, entrywise multiplication, and transposition) that also satisfies $\\phi(A_X) = A_Y$. Under these conditions, is it possible for $X$ and $Y$ to be NOT isomorphic? By the results of this paper, it seems that this cannot happen if one of the graphs (and thus also the other) is distance regular.\n\nIf I understand correctly, the condition imposed on $X$ and $Y$ is equivalent to the Weisfeiler-Lehman algorithm NOT being able to distinguish them.\n\nDetails on association schemes:\n\nA symmetric association scheme $\\mathcal{C}$ is a matrix subalgebra of the real $n \\times n$ matrices that contains identity and the all ones matrix, is closed under entrywise mutliplication and transposition, and contains only …",
+  "lean": "theorem main :\n    ∃ (n : ℕ) (hn : NeZero n) (S T : Set (ZMod n))\n      (hS0 : 0 ∉ S) (hT0 : 0 ∉ T)\n      (hS : ∀ t, t ∈ S ↔ -t ∈ S) (hT : ∀ t, t ∈ T ↔ -t ∈ T),\n      letI := hn\n      let X := circulant S hS0 hS\n      let Y := circulant T hT0 hT\n      let AX := adjacency X\n      let AY := adjacency Y\n      SymmetricScheme (minimalScheme AX) ∧ SymmetricScheme (minimalScheme AY) ∧\n      (∃ φ : minimalScheme AX ≃ₐ[ℝ] minimalScheme AY,\n        PreservesSchemeOperations φ ∧ φ (markedAdjacency AX) = markedAdjacency AY) ∧\n      ¬ Nonempty (X ≃g Y)",
+  "solution": {
+    "problem_id": "mo-247580",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136176",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T03:18:27.368095+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:27:01Z"
+}

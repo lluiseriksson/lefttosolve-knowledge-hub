@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T03:17:42Z` (Cycle #61).
+Updated `2026-12-04T03:27:18Z` (Cycle #62).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -22,6 +22,8 @@ Updated `2026-12-04T03:17:42Z` (Cycle #61).
   - Open step: `oeis-a374613.R1.H1`
 - **`oeis-a217564`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `oeis-a217564.R1.H1`
+- **`oeis-a038667`** (1 open steps remaining; repos: analytic-slice-partition-rank-separations-finite-fields, det-matrix-product-verification-certificates, point-span-tangent-absorption, respaldo-point-span-tangent-absorption)
+  - Open step: `oeis-a038667.R1.H2`
 - **`oeis-a272084`** (1 open steps remaining; repos: openai-tape-int-mult-certificates)
   - Open step: `oeis-a272084.R1.H2`
 - **`oeis-a338139`** (1 open steps remaining; repos: choi-tensor-power-positivity-and-indecomposability, nearly-optimal-integer-roots-certificates, positive-grassmannian-plucker-chasm, vinogradov-two-source-extractors-certificates)
@@ -57,6 +59,9 @@ Updated `2026-12-04T03:17:42Z` (Cycle #61).
 - **`oeis-a182084`** (2 open steps remaining; repos: spectral-graph-extremal-geometry, erdos-1033-triangle-degree-sum, graph-slepian-area-laws, non-tracial-kms-ancilla-collapse-ricci, psd-graph-positivity-clifford-chasm, respaldo-riemann-prime-resolvent)
   - Open step: `oeis-a182084.R1.H1`
   - Open step: `oeis-a182084.R1.H2`
+- **`oeis-a363381`** (2 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, ac0-not-in-bqac0-qpoly-certificates, nearly-optimal-integer-roots-certificates, vinogradov-two-source-extractors-certificates)
+  - Open step: `oeis-a363381.R1.H2`
+  - Open step: `oeis-a363381.R1.H3`
 - **`mo-218521`** (2 open steps remaining; repos: openai-fft-logarithmic-exponent-certificates, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, hypercube-generalized-turan-q4)
   - Open step: `mo-218521.R1.H1`
   - Open step: `mo-218521.R1.H2`
@@ -72,28 +77,26 @@ Updated `2026-12-04T03:17:42Z` (Cycle #61).
 - **`Erdos876.erdos_876.parts.i`** (2 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, envy-free-five-agent-certificates, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap)
   - Open step: `Erdos876.erdos_876.parts.i.R1.H1`
   - Open step: `Erdos876.erdos_876.parts.i.R1.H2`
-- **`mo-188657`** (2 open steps remaining; repos: coding-discrete-information-geometry, quantum-entropic-metric-geometry, convex-variational-ball-geometry, finite-free-heatflow-geometry, curve-isoperimetric-csf-geometry, harmonic-uncertainty-frame-geometry)
-  - Open step: `mo-188657.R1.H1`
-  - Open step: `mo-188657.R1.H2`
-- **`oeis-a374645`** (2 open steps remaining; repos: equiangular-lines-sharp-fixed-angle-families, equiangular-lines-dim18-20-certificates, openai-omega-nine-fourths-lower-bound-certificates, positive-grassmannian-plucker-chasm, real-equiangular-lines-18-20-certificates, unary-tracker-t-count-lower-bounds)
-  - Open step: `oeis-a374645.R1.H1`
-  - Open step: `oeis-a374645.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `63` steps solved in last 24h (`3453` total solved steps)
-- **`Erdos101.erdos_101`**: `11` steps solved in last 24h (`1104` total solved steps)
+- **`Erdos1052.erdos_1052`**: `63` steps solved in last 24h (`3451` total solved steps)
+- **`Erdos101.erdos_101`**: `16` steps solved in last 24h (`1109` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `6` steps solved in last 24h (`323` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `5` steps solved in last 24h (`935` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `5` steps solved in last 24h (`934` total solved steps)
 - **`RiemannHypothesis.lagarias_criterion`**: `5` steps solved in last 24h (`11` total solved steps)
 - **`Erdos1135.erdos_1135`**: `3` steps solved in last 24h (`30` total solved steps)
+- **`ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable`**: `2` steps solved in last 24h (`11` total solved steps)
 - **`Erdos599.erdos_599`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `2` steps solved in last 24h (`102` total solved steps)
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`Green14.W_3_13`**: `2` steps solved in last 24h (`47` total solved steps)
+- **`oeis-a363381`**: `1` steps solved in last 24h (`2` total solved steps)
+- **`oeis-a038667`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`oeis-a291855`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a164734`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`Erdos99.erdos_99`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`Erdos911.erdos_911`**: `1` steps solved in last 24h (`1` total solved steps)
@@ -107,7 +110,3 @@ Updated `2026-12-04T03:17:42Z` (Cycle #61).
 - **`Erdos667.erdos_667`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`PartitionParity.bellaiche_nicolas.even`**: `1` steps solved in last 24h (`3` total solved steps)
 - **`oeis-a281977`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`oeis-a350577`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`oeis-a099120`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`oeis-a275598`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`oeis-a337082`**: `1` steps solved in last 24h (`1` total solved steps)

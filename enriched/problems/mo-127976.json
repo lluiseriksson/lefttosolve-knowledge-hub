@@ -1,0 +1,36 @@
+{
+  "id": "mo-127976",
+  "title": "The maximum in the Poisson problem on the cube with constant source",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/127976",
+  "module": "OMAStatements.S_mo_127976",
+  "file": "statements/mo-127976.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-127976.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question:\nLet us consider the Poisson problem on the square with constant source $1$\n$$\n\\begin{cases}\n - \\Delta u &= 1, \\qquad \\text{ in } (0,1)^n \\\\\\\\\n u &= 0, \\qquad \\text{ on } \\partial (0,1)^n \n\\end{cases}\n$$\nBy symmetry the maximum is attained in $x_0:=(1/2,\\dots,1/2)$. Does there exist a formula or precise estimate for\n$$\n \\max u((0,1)^n) = u(x_0) \\quad ? \n$$\nHow does this value scale in $n$? Can one recover some bound $o(1)$, for $n\\to \\infty$? \n\nBackground:\nIt is easy by comparison with $1/8-(x-x_0)^2/(2n)$ and the maximum principle to deduce the bound\n$$\n u(1/2, \\dots, 1/2 ) \\leq 1/8 ,\n$$\nwhich is also sharp for $n=1$, where $u(x) = 1/2 \\; x (1-x)$ is the solution. By the same method one finds for the solution of the Poisson problem on the unit ball the bound $1/(2n)$, which is the second part of the question.\n\nStrategy so far: By the product-ansatz one can deduce an explicit solution for $u$, given by\n$$\n u(x) = \\frac{4^n}{\\pi^{n+2}}\\sum_{\\alpha\\in (2 \\mathbb{N}+1)^n} \\frac{1}{\\sum_{i=1}^n \\alpha_i^2} \\prod_{j=1}^n \\frac{\\sin(\\pi \\alpha_j x_j)}{\\alpha_j} .\n$$\nHereby, I denote with $2\\mathbb{N}+1$ the odd integers starting with $1$, hence $\\alpha\\in (2\\mathbb{N}+1)^n$ is …",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ u : (Fin n → ℝ) → ℝ,\n    ContinuousOn u (closedCube n) → ContDiffOn ℝ 2 u (openCube n) →\n    (∀ x ∈ closedCube n \\ openCube n, u x = 0) →\n    (∀ x ∈ openCube n, -cubeLaplacian u x = 1) →\n    1 / (32 * Real.log (2 * n)) ≤ u (fun _ => 1 / 2) ∧\n    ∀ x ∈ closedCube n, u x ≤ 3 / (2 * Real.log (2 * n))",
+  "solution": {
+    "problem_id": "mo-127976",
+    "handle": "kenja-b",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (high)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139147",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T03:13:31.619538+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:26:58Z"
+}

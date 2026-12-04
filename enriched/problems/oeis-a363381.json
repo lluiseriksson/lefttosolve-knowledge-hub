@@ -1,0 +1,51 @@
+{
+  "id": "oeis-a363381",
+  "title": "A363381: a(n) is the number of distinct n-cell patterns (or quasi-polyominoes) that tile an n X n square.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 21,
+  "points": 39,
+  "ref": "https://oeis.org/A363381",
+  "module": "OMAStatements.S_oeis_a363381",
+  "file": "statements/oeis-a363381.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a363381.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture by Andrew Young: For an n X n square, where n is an odd prime, there is only one n-cell pattern. · Conjecture by Andrew Young and Thomas Young: An odd integer n>=3 is prime iff there exists only one n-cell pattern for an n X n square. · The second conjecture is a Corollary of the first: If n = p*q is not prime, then there is always a second tiling using rectangles, as explained above. Since the second conjecture implies the first, the two conjectures are actually equivalent.",
+  "lean": "theorem main : ∀ n : ℕ, Odd n → 3 ≤ n →\n    (Nat.Prime n ↔ ∃ P : Finset Cell,\n      IsPattern n P ∧ ∀ Q : Finset Cell, IsPattern n Q → Congruent P Q)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a363381.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ n : ℕ, IsPattern n ((Finset.range n).image (fun i : ℕ => ((i : ℤ), (0 : ℤ))))"
+    },
+    {
+      "id": "oeis-a363381.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ p : ℕ, p.Prime → Odd p → ∀ Q : Finset Cell, IsPattern p Q →\n    Congruent ((Finset.range p).image (fun i : ℕ => ((i : ℤ), (0 : ℤ)))) Q"
+    },
+    {
+      "id": "oeis-a363381.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ n : ℕ, Odd n → 3 ≤ n → ¬ n.Prime → ∃ Q : Finset Cell, IsPattern n Q ∧\n    ¬ Congruent ((Finset.range n).image (fun i : ℕ => ((i : ℤ), (0 : ℤ)))) Q"
+    }
+  ],
+  "enriched_utc": "2026-12-04T03:27:17Z"
+}

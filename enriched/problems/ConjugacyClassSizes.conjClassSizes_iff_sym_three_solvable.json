@@ -1,0 +1,185 @@
+{
+  "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable",
+  "title": "The $S_3$-conjecture (conjugacy classes of distinct sizes)",
+  "source": "Papers",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 43,
+  "fame": 50,
+  "points": 28,
+  "ref": "https://arxiv.org/abs/2606.22244",
+  "module": "FormalConjectures.Paper.ConjugacyClassSizes",
+  "file": "FormalConjectures/Paper/ConjugacyClassSizes.lean",
+  "line": 147,
+  "proofFile": "proofs/ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The $S_3$-conjecture holds for solvable groups: every nontrivial *solvable* finite ah-group is\nisomorphic to $S_3$. This was proved independently by Zhang (1994) and by\nKnörr–Lempken–Thielcke (1995).",
+  "lean": "theorem conjClassSizes_iff_sym_three_solvable\n    (G : Type) [Group G] [Fintype G] [Group.IsSolvable G] [Nontrivial G]\n    (h : HasDistinctConjClassSizes (G := G)) :\n    Nonempty (G ≃* Equiv.Perm (Fin 3))",
+  "solution": {
+    "problem_id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable",
+    "handle": "yooeonwoo",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/37327#closed",
+    "points": 2,
+    "contributors": [
+      "CameronTofer",
+      "Narden91",
+      "ppleskov"
+    ],
+    "created_at": "2026-12-02T06:20:11.397155+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R2.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (G : Type) [Group G] [Fintype G] [Group.IsSolvable G] [Nontrivial G],\n    ConjugacyClassSizes.HasDistinctConjClassSizes (G := G) →\n    (∀ (K : Type) [Group K] [Fintype K] [Group.IsSolvable K] [Nontrivial K],\n      Nat.card K < Nat.card G "
+    },
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R2.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (G : Type) [Group G] [Fintype G] [Group.IsSolvable G] [Nontrivial G],\n    ConjugacyClassSizes.HasDistinctConjClassSizes (G := G) →\n    (∀ (K : Type) [Group K] [Fintype K] [Group.IsSolvable K] [Nontrivial K],\n      Nat.card K < Nat.card G "
+    },
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R2.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (G : Type) [Group G] [Fintype G] [Group.IsSolvable G],\n    ConjugacyClassSizes.HasDistinctConjClassSizes (G := G) →\n    ∀ (x : G) (k : ℕ), Nat.card (Subgroup.centralizer ({x} : Set G)) ≠ 3 ^ (k + 1) * 5"
+    },
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R2.H4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (G : Type) [Group G] [Fintype G] [Group.IsSolvable G] [Nontrivial G],\n    HasDistinctConjClassSizes G →\n    (∀ (K : Type) [Group K] [Fintype K] [Group.IsSolvable K] [Nontrivial K],\n      Nat.card K < Nat.card G → HasDistinctConjClassSizes"
+    },
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R2.H4.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (G : Type) [Group G] [Fintype G] [Group.IsSolvable G] [Nontrivial G],\n    HasDistinctConjClassSizes G →\n    (∀ (K : Type) [Group K] [Fintype K] [Group.IsSolvable K] [Nontrivial K],\n      Nat.card K < Nat.card G → HasDistinctConjClassSizes"
+    },
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (G : Type) [Group G] [Fintype G] [Group.IsSolvable G],\n    (∀ (x : G) (n : ℕ), (Nat.card G).Coprime n → IsConj x (x ^ n)) →\n    ∀ p : ℕ, p.Prime → p ∣ Nat.card G → p = 2 ∨ p = 3 ∨ p = 5"
+    },
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (G : Type) [Group G] [Fintype G] [Group.IsSolvable G] [Nontrivial G],\n    ConjugacyClassSizes.HasDistinctConjClassSizes (G := G) →\n    (∀ (K : Type) [Group K] [Fintype K] [Group.IsSolvable K] [Nontrivial K],\n      Nat.card K < Nat.card G "
+    },
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R2.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (G : Type) [Group G] [Fintype G] [Group.IsSolvable G] [Nontrivial G],\n    ConjugacyClassSizes.HasDistinctConjClassSizes (G := G) →\n    (∀ (K : Type) [Group K] [Fintype K] [Group.IsSolvable K] [Nontrivial K],\n      Nat.card K < Nat.card G "
+    },
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R2.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (G : Type) [Group G] [Fintype G] [Group.IsSolvable G] [Nontrivial G],\n    ConjugacyClassSizes.HasDistinctConjClassSizes (G := G) →\n    (∀ (K : Type) [Group K] [Fintype K] [Group.IsSolvable K] [Nontrivial K],\n      Nat.card K < Nat.card G "
+    },
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (G : Type) [Group G] [Fintype G] [Nontrivial G] (a b c : ℕ),\n    3 ≤ a → 0 < b → 0 < c → Nat.card G = 2^a*3^b*5^c → HasDistinctConjClassSizes G →\n    a = 3 → (∃ x : G, Nat.card (centralizer ({x} : Set G)) = 4) → False"
+    },
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (G : Type) [Group G] [Fintype G] [Nontrivial G] (a b c : ℕ),\n    3 ≤ a → 0 < b → 0 < c → Nat.card G = 2^a*3^b*5^c → HasDistinctConjClassSizes G →\n    (∃ x : G, orderOf x = 6 ∧ Nat.card (centralizer ({x} : Set G)) = 6) → False"
+    },
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (G : Type) [Group G] [Fintype G] [Nontrivial G] (a b c : ℕ),\n    3 ≤ a → 0 < b → 0 < c → Nat.card G = 2^a*3^b*5^c → HasDistinctConjClassSizes G →\n    (∃ x : G, Nat.card (centralizer ({x} : Set G)) ∈ ({8,9} : Finset ℕ)) → False"
+    },
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (G : Type) [Group G] [Fintype G] [Nontrivial G] (a b c : ℕ),\n    3 ≤ a → 0 < b → 0 < c → Nat.card G = 2^a*3^b*5^c → HasDistinctConjClassSizes G →\n    (∃ x : G, orderOf x = 10 ∧ Nat.card (centralizer ({x} : Set G)) = 10) →\n    (∃ y : G, or"
+    },
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (p : ℕ) [Fact p.Prime] (_ : 7 ≤ p) (d : ℕ) (_ : Nat.totient (p - 1) ≤ d)\n    (H : Type) [Group H] [Fintype H] [Group.IsSolvable H]\n    (_ : ∀ q : ℕ, q.Prime → q ∣ Nat.card H → q = 2 ∨ q = 3 ∨ q = 5)\n    (_ : ∀ (x : H) (n : ℕ), (Nat.card H"
+    },
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (p : ℕ) [Fact p.Prime] (_ : 7 ≤ p) (_ : p % 3 = 2) (d : ℕ) (_ : Nat.totient (p - 1) ≤ d)\n    (H : Type) [Group H] [Fintype H] [Group.IsSolvable H]\n    (_ : ∀ q : ℕ, q.Prime → q ∣ Nat.card H → q = 2 ∨ q = 3 ∨ q = 5)\n    (_ : ∀ (x : H) (n :"
+    },
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (p : ℕ) [Fact p.Prime] (_ : 7 ≤ p) (d : ℕ) (_ : Nat.totient (p - 1) ≤ d)\n    (H : Type) [Group H] [Fintype H] [Group.IsSolvable H]\n    (_ : ∀ q : ℕ, q.Prime → q ∣ Nat.card H → q = 2 ∨ q = 3 ∨ q = 5)\n    (_ : ∀ (x : H) (n : ℕ), (Nat.card H"
+    },
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (G : Type) [Group G] [Fintype G] [Group.IsSolvable G],\n    (∀ (x : G) (n : ℕ), (Nat.card G).Coprime n → IsConj x (x ^ n)) →\n    ∀ p : ℕ, p.Prime → p ∣ Nat.card G → p = 2 ∨ p = 3 ∨ p = 5\n\n-- Order consequence of the classification of anti-"
+    },
+    {
+      "id": "ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (G : Type) [Group G] [Fintype G] [Nontrivial G],\n    (∀ p : ℕ, p.Prime → p ∣ Nat.card G → p = 2 ∨ p = 3 ∨ p = 5) →\n    HasDistinctConjClassSizes G → Nat.card G = 6"
+    }
+  ],
+  "enriched_utc": "2026-12-04T03:27:16Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a179290",
+  "title": "A179290: Decimal expansion of length of edge of a regular icosahedron with radius of circumscribed sphere = 1.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 22,
+  "points": 24,
+  "ref": "https://oeis.org/A179290",
+  "module": "OMAStatements.S_oeis_a179290",
+  "file": "statements/oeis-a179290.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a179290.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(10/3)*(this constant)=3.504874080794224... is the volume of the polyhedron with 32 edges with conjectured maximum volume inscribed in a sphere of radius 1. It has 60 congruent triangular faces and the symmetry group of the regular icosahedron. See Pfoertner links for visualizations.",
+  "lean": "theorem main : (List.range 30).map (fun n => a (n + 1)) =\n    [1,0,5,1,4,6,2,2,2,4,2,3,8,2,6,7,2,1,2,0,5,1,3,3,8,1,6,9,6,9]",
+  "solution": {
+    "problem_id": "oeis-a179290",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131144",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-04T03:13:36.573723+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:26:56Z"
+}

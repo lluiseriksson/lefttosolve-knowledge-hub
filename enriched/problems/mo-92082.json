@@ -1,0 +1,36 @@
+{
+  "id": "mo-92082",
+  "title": "faces of a polytope",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/92082",
+  "module": "OMAStatements.S_mo_92082",
+  "file": "statements/mo-92082.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-92082.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $a_1,a_2,..,a_n\\in\\mathbb{R}^m$, $n>m$ and the points are in general position meaning, no hyperplane contains more than $m$ points. Define a polyhedron $$P=\\{x\\in\\mathbb{R}^m:a_1'x\\leq0, a_2'x\\leq0,.., a_k'x\\leq0, a_{k+1}'x\\leq1,.., a_n'x\\leq1\\} \\; .$$ Notice that $k$ inequalities are with $0$ and $n-k$ inequalities are with $1$. Assume that $ k < m$ and $P$ is bounded so that $P$ is a polytope. My question is how do I characterize all the faces of this polytope? Is the information given enough to do that? \n\nMore Info: I have a function that I want to optimize but it depends only on certain variables. So I thought, info should help than hinder. Incorporating the info in the problem brings me to the polytope above. Also I don't need all the faces. some face of this polytope whose dimension includes this $k$ some how does the job.\n What have I tried: \nLet $$Q=Conv\\{a_1, a_2,.., a_n\\} \\; .$$ The polar of $Q$ turns out to be $$Q^*=\\{x\\in\\mathbb{R}^m:a_1'x\\leq1, a_2'x\\leq1,.., a_n'x\\leq1\\} \\; .$$ and If $0\\in Q$ then \n$Q^*$ is also a polytope which is also dual to $Q$ and hence faces are related by dual relationship. The polytope $P$ above, is a face of this polar polytope right? …",
+  "lean": "theorem main :\n    ∀ (m n k : ℕ) (a : Fin n → Fin m → ℝ), m < n → k < m →\n      (∀ (c : Fin m → ℝ) (r : ℝ), c ≠ 0 →\n        {i : Fin n | dotProduct c (a i) = r}.ncard ≤ m) →\n      Bornology.IsBounded (polyhedron k a) →\n      ∀ F : Set (Fin m → ℝ),\n        (Convex ℝ F ∧ IsExtreme ℝ (polyhedron k a) F) ↔\n          F = ∅ ∨ ∃ I : Finset (Fin n),\n            F = {x ∈ polyhedron k a | ∀ i ∈ I, dotProduct (a i) x = bound k i}",
+  "solution": {
+    "problem_id": "mo-92082",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142468",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T03:13:38.104464+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:26:56Z"
+}

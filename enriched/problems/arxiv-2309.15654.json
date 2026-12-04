@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.15654",
+  "title": "The Complexity of Resilience Problems via Valued Constraint Satisfaction",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.15654",
+  "module": "OMAStatements.S_arxiv_2309_15654",
+  "file": "statements/arxiv-2309.15654.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.15654.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that our hardness and tractability conditions match for resilience problems for UCQs.\n\nValued constraint satisfaction problems (VCSPs) constitute a large class of computational optimization problems. It was shown recently that, over finite domains, every VCSP is in P or NP-complete, depending on the admitted cost functions. In this article, we study cost functions over countably infinite domains whose automorphisms form an oligomorphic permutation group. Our results include a hardness condition based on a generalization of pp-constructability as known from classical CSPs and a polynomial-time tractability condition based on the concept of fractional polymorphisms. We then observe that the resilience problem for unions of conjunctive queries (UCQs) studied in database theory, under bag semantics, may be viewed as a special case of the VCSPs that we consider. We obtain a complexity dichotomy for the case of incidence-acyclic UCQs and exemplarily use our methods to determine the complexity of a conjunctive query that has been stated as an open problem in the literature. We conjecture that our hardness and tractability conditions match for resilience problems for UCQs. Further, we obtain a complete dichotomy for resilience problems for two-way regular path queries, under bag semantics.",
+  "lean": "theorem main :\n    ∀ {S C : Type*} [Finite S] [Countable C] [Nonempty C]\n    (arity : S → ℕ) (value : (r : S) → (Fin (arity r) → C) → WithTop ℚ)\n    (oligomorphic : ∀ n, Finite (Quotient (tupleOrbits value n)))\n    (n m : ℕ) (atoms : Fin m → Atom arity n),\n    ∃ a : Fin n → C,\n      IsLeast (Set.range fun b : Fin n → C => ∑ i, atomicCost value b (atoms i))\n        (∑ i, atomicCost value a (atoms i))",
+  "solution": {
+    "problem_id": "arxiv-2309.15654",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144880",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T03:18:25.719794+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:26:47Z"
+}

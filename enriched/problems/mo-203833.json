@@ -1,0 +1,37 @@
+{
+  "id": "mo-203833",
+  "title": "Expected number of leaf nodes in some theoretical graph models",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/203833",
+  "module": "OMAStatements.S_mo_203833",
+  "file": "statements/mo-203833.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-203833.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If a leaf node of a graph refers to a node having the degree of 1, how can one compute the expected number of leaf nodes of:\n\n(A) a random graph (e.g., Erdos-Renyi graph),\n\n(B) a small-world graph (e.g., Watts and Stragatz model) and\n\n(C) a scale-free graph (e.g., Barabasi model)?\n\nAssume I know the parameters related to the construction of the graphs (e.g., knowing the size of the graph, edge probability in ER graph, rewiring probability of small-world graph, the preferential attachment probability etc).\n\nIf any such results have been published somewhere, please point me to the right resources as well.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (p : ℝ), 2 ≤ n → 0 ≤ p → p ≤ 1 →\n      ∑ G : SimpleGraph (Fin n), erProb n p G * (leafCount G : ℝ) =\n        (n : ℝ) * ((n : ℝ) - 1) * p * (1 - p) ^ (n - 2)",
+  "solution": {
+    "problem_id": "mo-203833",
+    "handle": "pankajarm",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137435",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T03:13:36.028457+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:26:50Z"
+}

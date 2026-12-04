@@ -1,0 +1,36 @@
+{
+  "id": "mo-167671",
+  "title": "Covering fat objects with fat objects",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/167671",
+  "module": "OMAStatements.S_mo_167671",
+  "file": "statements/mo-167671.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-167671.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The family of rectangles has the cover property, i.e.:\n\nFor every $R\\geq 1$, $k\\geq 1$: every rectangle with aspect ratio $kR$ can be exactly covered by $\\lceil k\\rceil$ (possibly overlapping) rectangles of aspect ratio at most $R$.\n\nI am trying to generalize this property to arbitrary convex shapes, using the following natural generalization of the aspect ratio concept:\n\n(side length of smallest containing square) / (side length of largest contained square)\n\nThis factor can be termed slimness factor, as many papers define an \"$R$-fat shape\" as a shape for which this factor is at most $R$. So, for example, the slimness factor of a square is 1, the slimness factor of a circle is $\\sqrt 2$, etc.\n\nThe slimness factor of a rectangle is identical to its aspect ratio, so this is indeed a proper generalization of the aspect ratio concept. However, the cover property is not true when the slimness factor is used instead of the aspect ratio.\n\nFor example, taking $R=1$, the only shape with slimness factor 1 is a square, but obviously most convex shapes cannot be exactly covered by a finite number of squares.\n\nSo, my question is: Does there exist an $R$ such that every convex shape with …",
+  "lean": "theorem main :\n    ∃ R : ℝ, 1 ≤ R ∧\n      ∀ k : ℝ, 1 ≤ k →\n        ∀ C : Set (ℝ × ℝ),\n          Convex ℝ C → IsSquareBounded C → 0 < maxInSide C →\n          minOutSide C / maxInSide C = k * R →\n          ∃ F : Fin (Nat.ceil k) → Set (ℝ × ℝ),\n            (∀ i, Convex ℝ (F i) ∧ IsRFat R (F i)) ∧\n            (⋃ i, F i) = C",
+  "solution": {
+    "problem_id": "mo-167671",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133318",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T03:18:25.376231+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:26:55Z"
+}
