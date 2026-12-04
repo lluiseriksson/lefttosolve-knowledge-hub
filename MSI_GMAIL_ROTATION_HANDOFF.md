@@ -1,6 +1,6 @@
 # MSI Gmail Account Rotation & Continuity Handoff
 
-**Updated (UTC):** `2026-12-04T15:45Z`  
+**Updated (UTC):** `2026-12-04T16:18Z`  
 **Host Node:** `MSI` (`192.168.8.116`)  
 **Knowledge Hub Repo:** `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub` (`lluiseriksson/lefttosolve-knowledge-hub`)
 
@@ -21,9 +21,9 @@
 
 ---
 
-## 2. Completed & Pushed Breakthrough Repositories (Wave 1–4)
+## 2. Completed & Pushed Breakthrough Repositories (Wave 1–5)
 
-All four monographs are **100% pushed cleanly (`## main...origin/main`)** to GitHub under `lluiseriksson/`:
+All five monographs are **100% pushed cleanly (`## main...origin/main`)** to GitHub under `lluiseriksson/`:
 
 1. **`https://github.com/lluiseriksson/orth-matrix-rep-phase-transition`** (`mo-45330`)
    - Lean 4.36.0 (`-DwarningAsError=true`): **28 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind`.
@@ -41,6 +41,10 @@ All four monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
    - Lean 4.36.0 (`-DwarningAsError=true`): **15 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind`.
    - Exact-$\mathbb{Q}/\mathbb{Q}(\sqrt{2})$ (`verify_signed_perm_maximality.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean.
    - Tests: **56/56** `pytest` checks; **3** 300-DPI inspected figures; **4-page** Tectonic PDF (`0 Overfull \hbox`).
+5. **`https://github.com/lluiseriksson/kneser-xor-power-cliques`** (`arxiv-2510.01509`)
+   - Lean 4.36.0 (`-DwarningAsError=true`): **23 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind`.
+   - Exact-$\mathbb{Q}/\mathbb{Z}$ (`verify_kneser_xor_cliques.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean.
+   - Tests: **60/60** `pytest` checks; **3** 300-DPI inspected figures; **4-page** Tectonic PDF (`0 Overfull \hbox`).
 
 ---
 
@@ -56,12 +60,13 @@ All four monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
 
 ---
 
-## 4. High-Leverage Wave 4 Targets Already Absorbed & Ready to Launch
+## 4. High-Leverage Wave 6 Targets Already Absorbed & Ready to Launch
 
 Check `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub\LATEST_DIGEST.md` and `bridges/REMAINING_GAPS.md` first, or pick immediately from these open/partial frontier targets:
-- **`arxiv-2510.01509`**: Kneser-graph XOR-power independence / Shannon-capacity bridges (connects directly to `shannon-capacity-polar-haemers-schrijver-gaps` + Breakthrough #1).
-- **`mo-481367` / `erdos-1056`**: Exact algebraic/extremal number-theoretic barriers & open reduction trees in `enriched/problems/`.
-- **AIRR Site Publication**: Run isolated dual-model screening (`Google/hydrogen` + `Google/carbon`) per `airr-frontier-24x7` skill to publish Breakthroughs #1–#3 as AIRR Waves on `arr-research/arr-research.github.io`.
+- **`mo-512924` ($\mathbb{F}_p$-nullity of Ramanujan graphs):** Direct bridge to `covering-spectral-gap-dichotomy` & `orth-matrix-rep-phase-transition` (`1 open step remaining: mo-512924.R1.H2`).
+- **`arxiv-2107.05744` (Structure of dense Sidon sets):** `1 open step remaining: arxiv-2107.05744.R3.H1`.
+- **`Erdos1056.erdos_1056.variants.noll_simmons` / `Erdos1159`:** Near-completion reduction trees in `bridges/REMAINING_GAPS.md`.
+- **AIRR Site Publication:** Run isolated dual-model screening (`Google/hydrogen` + `Google/carbon`) per `airr-frontier-24x7` skill to publish Waves from our 5 completed repos on `arr-research/arr-research.github.io`.
 
 ---
 
@@ -70,5 +75,5 @@ Check `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub\LATE
 ```text
 Lee primero C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub\MSI_GMAIL_ROTATION_HANDOFF.md y C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub\LATEST_DIGEST.md.
 Verifica en 1 comando que run_absorber_loop.ps1, bridge_server.py (:8765) y quota_node_agent.ps1 estén corriendo (relanza si hiciera falta).
-Luego elige el mejor objetivo abierto o árbol de reducción en lefttosolve-knowledge-hub (por ejemplo arxiv-2510.01509, mo-481367, erdos-1056, o publicación AIRR Wave de nuestros 3 repos nuevos) y sigue construyendo y publicando avances con Lean 4.36.0 + exact-Q AST-puro + pytest + 3 figuras + Tectonic PDF. No toques msi-scout-qa\frontier-knowledge-hub ni interrumpas a lenovo-ym.
+Luego elige el mejor objetivo abierto o árbol de reducción en lefttosolve-knowledge-hub (por ejemplo mo-512924, arxiv-2107.05744, Erdos1056, o publicación AIRR Wave de nuestros 5 repos nuevos) y sigue construyendo y publicando avances con Lean 4.36.0 + exact-Q AST-puro + pytest + 3 figuras + Tectonic PDF. No toques msi-scout-qa\frontier-knowledge-hub ni interrumpas a lenovo-ym.
 ```
