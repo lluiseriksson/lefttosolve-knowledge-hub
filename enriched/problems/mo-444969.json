@@ -1,0 +1,36 @@
+{
+  "id": "mo-444969",
+  "title": "Intersection of two modules (and sub-modules) under tensors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/444969",
+  "module": "OMAStatements.S_mo_444969",
+  "file": "statements/mo-444969.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444969.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a (hopefully quick) question regarding an intersection of two tensor modules. Let $K$ be a field and $A, B$ finitely-generated modules over the Laurent series $K((X))$. Let $\\tilde{A}$ be a (finitely-generated) $K[[X]]$-submodule of $A$, and similarly let $\\tilde{B}$ be a (finitely-generated) $K[[X]]$-submodule of $B$. I am wondering if the following equality holds:\n\n$$(A \\otimes \\tilde{B})\\cap (\\tilde{A} \\otimes B) = \\tilde{A} \\otimes \\tilde{B}.$$\n\nI am aware of this statement holding in the case of algebras and vector spaces (e.g. Lemma 1.4.5 in Hopf Algbera: an introduction by Dascalescu et al.), but it is not exactly clear to me how the proofs in this context would generalise since the generators/basis for these tensors become unwieldly, so a similar approach does not seem intuitive to me. As sets, this statement seems more or less clear, but I am struggling to prove it for myself.\n\nThank you very much in advance for any help in this direction! M.",
+  "lean": "theorem main :\n    ∀ (K : Type u) [Field K] (A B : Type u) [AddCommGroup A] [AddCommGroup B]\n      [Module (LaurentSeries K) A] [Module (LaurentSeries K) B]\n      [Module.Finite (LaurentSeries K) A] [Module.Finite (LaurentSeries K) B]\n      [Module (PowerSeries K) A] [Module (PowerSeries K) B]\n      [IsScalarTower (PowerSeries K) (LaurentSeries K) A]\n      [IsScalarTower (PowerSeries K) (LaurentSeries K) B]\n      (A₀ : Submodule (PowerSeries K) A) (B₀ : Submodule (PowerSeries K) B),\n      A₀.FG → B₀.FG →\n        (B₀.subtype.lTensor A).range ⊓ (A₀.subtype.rTensor B).range =\n          (TensorProduct.mapIncl A₀ B₀).range",
+  "solution": {
+    "problem_id": "mo-444969",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83072",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T05:11:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:59:19Z"
+}

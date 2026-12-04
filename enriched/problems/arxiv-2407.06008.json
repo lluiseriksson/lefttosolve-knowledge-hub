@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2407.06008",
+  "title": "An Intersection Matrix for Affine Hyperplane Arrangements",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2407.06008",
+  "module": "OMAStatements.S_arxiv_2407_06008",
+  "file": "statements/arxiv-2407.06008.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2407.06008.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture an analogous formula for its $q$-deformation.\n\nFor a real affine hyperplane arrangement, we define an integer intersection matrix with a natural $q$-deformation related to the intersections of bounded chambers of the arrangement. By connecting the integer matrix to a bilinear form of Schechtman-Varchenko, we show that there is a closed formula for its determinant that only depends on the combinatorics of the underlying matroid. We conjecture an analogous formula for its $q$-deformation. Our work also applies more generally in the setting of affine oriented matroids. Additionally, we give a representation-theoretic interpretation of our $q$-intersection matrix using Braden-Licata-Proudfoot-Websters's hypertoric category $\\mathcal{O}$ (or more generally Kowalenko-Mautner's category $\\mathcal{O}$ for oriented matroid programs). This paper is part of a broader program to categorify matroidal Schur algebras defined by Braden-Mautner.",
+  "lean": "theorem main : ∀ n : ℕ,\n    (qIntersectionMatrix n).det = ∑ k ∈ Finset.range (n + 1), (X : Polynomial ℤ) ^ (2 * k)",
+  "solution": {
+    "problem_id": "arxiv-2407.06008",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89571",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-01T04:48:16.209297+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:59:18Z"
+}

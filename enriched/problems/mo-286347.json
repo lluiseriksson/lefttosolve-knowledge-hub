@@ -1,0 +1,36 @@
+{
+  "id": "mo-286347",
+  "title": "Are there nondiagonal ring homomorphisms $f:R\\rightarrow M_n(R)$ for an integral domain R?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/286347",
+  "module": "OMAStatements.S_mo_286347",
+  "file": "statements/mo-286347.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-286347.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be an integral domain and $M_n(R)$ the ring of $n\\times n$ matrices over $R$.\n\nQuestion 1: Is there a ring homomorphism $f:R\\rightarrow M_n(R)$ such that $f(r)$ is a nondiagonal matrix for some $r\\in R$?\n\nQuestion 2: Can such a homomorphism be chosen injective?\n\nClearly, both answers are \"no\" for $R=\\mathbb{Z}$ (the only homomorphism is $f: z\\mapsto zI$ where $I$ is the identity matrix).\n\nThere is an example where both answers are \"yes\":\nLet $R=\\mathbb{Q}[x]$.\nLet us write elements of $R$ (uniquely) in the form $p+q$ where $p$ is in the ideal $(x)$ of $R$ and $q\\in \\mathbb{Q}$.\nDefine $f:p+q\\mapsto pX+qI$ where $X\\neq I$ is a fixed idempotent matrix over $\\mathbb{Q}$ (e.g. $X=\\frac{1}{n}J$ where $J$ is the all-ones matrix). Then it is easy to see that $f$ is an injective ring homomorphism and $f(x)=xX$ is nondiagonal.\n\nCan the questions be answered (positively or negatively) for some larger classes of integral domains?\n\nMy special interest is in rings $R$ that are models of (Peano or weaker) arithmetic. For this purpose one can assume some additional properties of $R$, e.g. $\\pm 1$ are the only invertible elements, prime decompositions are unique when they exist (but they …",
+  "lean": "theorem main :\n    ∃ (R : Type) (_ : CommRing R) (_ : IsDomain R) (n : ℕ)\n      (f : R →+* Matrix (Fin n) (Fin n) R),\n      Function.Injective f ∧ ∃ r : R, ¬ (f r).IsDiag",
+  "solution": {
+    "problem_id": "mo-286347",
+    "handle": "PrimordialAA",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/101527",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T12:21:31.453002+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:59:28Z"
+}

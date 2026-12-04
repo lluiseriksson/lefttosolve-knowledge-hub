@@ -1,0 +1,37 @@
+{
+  "id": "mo-416564",
+  "title": "Residue field of a ring does not depend upon the maximal ideal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/416564",
+  "module": "OMAStatements.S_mo_416564",
+  "file": "statements/mo-416564.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416564.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{K}$ be a field and let $A$ be a $\\mathbb{K}$-algebra. We will say that $A$ is residually $\\mathbb{K}$ if for every maximal ideal $\\mathfrak{m}$ we have that the structural morphism $\\mathbb{K} \\to {A}/{\\mathfrak{m}}$ coming from the $\\mathbb{K}$-algebra structure of $A$ is an isomorphism\n\n(Of course this definition is not very interesting when $A$ is a local ring….)\n\nFor example:\n\n• The Hilbert Nullstellensatz says that every finitely generated algebra over an algebraically closed field $\\mathbb{K}$ is residually $\\mathbb{K}$.\n\n• If $X$ is a compact topological space then the ring of continuous functions $X \\to \\mathbb{R}$ is residually $\\mathbb{R}$.\n\nOn can also view this definition geometrically: If $X=\\operatorname{Spec}(A)$ then $A$ is residually $\\mathbb{K}$ iff every closed point of $X$ is $\\mathbb{K}$-rational.\n\nMy question is: Is there any classification of residually $\\mathbb{K}$ rings? (Or any partial result on the concept.)",
+  "lean": "theorem main : ∀ (K A : Type*) [Field K] [CommRing A] [Algebra K A],\n    (Residually K A ↔ ∀ (a : A) (b : K → A),\n      Ideal.span (Set.range fun c : K ↦ 1 - (a - algebraMap K A c) * b c) = ⊤) ∧\n    (Algebra.FiniteType K A → (Residually K A ↔\n      IsAlgClosed K ∨ ∃ n : ℕ, Nonempty ((A ⧸ nilradical A) ≃ₐ[K] (Fin n → K))))",
+  "solution": {
+    "problem_id": "mo-416564",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/80462",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T04:42:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:59:21Z"
+}

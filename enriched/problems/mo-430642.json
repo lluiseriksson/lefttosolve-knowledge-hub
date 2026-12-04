@@ -1,0 +1,36 @@
+{
+  "id": "mo-430642",
+  "title": "Recursive differences of Cantor set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/430642",
+  "module": "OMAStatements.S_mo_430642",
+  "file": "statements/mo-430642.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430642.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be the Cantor ternary set obtained by repeatedly deleting the middle thirds of the interval $[0,1].$ Now define\n$$E_1=C$$\nand $$E_{i+1}=\\{ |x-y|,x \\neq y\\text{ and } \\,x,y \\in E_i \\}$$\nI wonder what we can say about the properties of $E$ where $$ E=\\lim_{n \\to \\infty} E_n .$$\nIs $E$ a set of zero or nonzero measure? Can it include some rational number? I have no idea but the question seems interesting to me.\n I would be highly obliged for any insights/observations/hints/answers.",
+  "lean": "theorem main : 0 < MeasureTheory.volume limitSet ∧ ∃ q : ℚ, (q : ℝ) ∈ limitSet",
+  "solution": {
+    "problem_id": "mo-430642",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/153113",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T14:56:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:59:30Z"
+}

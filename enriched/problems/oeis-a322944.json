@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a322944",
+  "title": "A322944: Coefficients of a family of orthogonal polynomials. Triangle read by rows, T(n, k) for 0 <= k <= n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A322944",
+  "module": "OMAStatements.S_oeis_a322944",
+  "file": "statements/oeis-a322944.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a322944.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the polynomials have only negative and simple real roots.",
+  "lean": "theorem main : ∀ (n : ℕ) (z : ℂ), (poly n).eval z = 0 →\n    z.im = 0 ∧ z.re < 0 ∧ (poly n).derivative.eval z ≠ 0",
+  "solution": {
+    "problem_id": "oeis-a322944",
+    "handle": "julianibarz",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83029",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T04:48:18.481806+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:59:20Z"
+}

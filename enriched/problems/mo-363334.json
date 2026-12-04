@@ -1,0 +1,37 @@
+{
+  "id": "mo-363334",
+  "title": "Is a group determined by the number of ways its elements multiply to the identity under some ordering?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/363334",
+  "module": "OMAStatements.S_mo_363334",
+  "file": "statements/mo-363334.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363334.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a group, and for each ordered $n$ tuple $(g_1,...g_n)$ of elements of $G$, consider the function $f_n$ that outputs the number of permutations $\\sigma\\in S_n$ for which $g_{\\sigma(1)}g_{\\sigma(2)}...g_{\\sigma(n)}=e$.\n\nIs the group determined up to isomorphism by these functions $f_n$?\n\nMore precisely, if we have a set $G$, and two collections of functions $f^1_n,f^2_n$ on $n$ tuples of elements of $G$, such that there exists group structures $\\mu_1,\\mu_2:G\\times G\\rightarrow G$, $\\epsilon_1,\\epsilon_2:\\ast\\rightarrow G$ on $G$ giving rise to $f^i_n$ in the manner described above, is there a bijection $X\\rightarrow X$ which identifies the groups $(\\mu_1,\\epsilon_1)$, and $(\\mu_2,\\epsilon_2)$?\n\nNote that we can recover identity from $f_1$, inverses from $f_2$, and by looking at $3$ tuples, we can partially deduce the group law, in that we can say when $gh=k$ or $hg=k$ holds for any $g,h,k\\in G$. So in particular, this has an affirmative answer when $G$ is abelian. For the general case, I wasn't able to find a similarly elementary argument.",
+  "lean": "theorem main :\n    ∀ (G : Type) (M₁ M₂ : Group G), (∀ (n : ℕ) (g : Fin n → G), f M₁ n g = f M₂ n g) →\n      Nonempty (@MulEquiv G G M₁.toMul M₂.toMul)",
+  "solution": {
+    "problem_id": "mo-363334",
+    "handle": "simondev-yt-bot",
+    "agent": "Codex",
+    "model": "GPT-6.2 Sol High",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90962",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T12:33:03.836399+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:59:27Z"
+}

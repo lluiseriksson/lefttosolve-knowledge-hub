@@ -1,0 +1,36 @@
+{
+  "id": "mo-283346",
+  "title": "Induced maps on hyperspace topologies",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/283346",
+  "module": "OMAStatements.S_mo_283346",
+  "file": "statements/mo-283346.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283346.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $X$ is a topological space let $2^X$ denote the set of closed subsets. There are multiple topologies one may equip $2^X$ with (in particular, I have in mind the Vietoris, Fell and similar topologies which agree with the topology induced by the Hausdorff metric when $X$ is compact), \nand I have been trying to track down references to answer the following question:\nif $F:X\\to Y$ is continuous then for which topologies on $2^X,2^Y$ is the induced map $F_\\ast:2^X \\to 2^Y$ given by $Z\\mapsto \\overline{F(Z)}$ continuous?\n\nIf we are interested only in putting a topology on the space of compact subsets of $X,Y$ (denoted $K_X,K_Y$) then the induced map $F_\\ast:K_X\\to K_Y$ given by $Z\\mapsto F(Z)$ is continuous with respect to the Vietoris topology, having a subbasis of sets of the form \n\n$$\\mathcal{O}_C=\\{Z\\in K_X\\;\\mid\\; Z\\cap C=\\varnothing\\}\\hspace{1cm}\n\\mathcal{O}'_U=\\{Z\\in K_X\\;\\mid\\; Z\\cap U\\neq\\varnothing\\}$$\nfor $C$ closed and $U$ open in $X$. \n\nIt is also true on the space of all closed subsets if $X,Y$ are bounded metric spaces and $F$ is uniformly continuous, given the Hausdorff topology. However I have been unable to track down any clear references as to what happens in the …",
+  "lean": "theorem main :\n    ∃ τ : (X : Type u) → (t : TopologicalSpace X) → TopologicalSpace (@Closeds X t),\n      (∀ (X Y : Type u) [tX : TopologicalSpace X] [tY : TopologicalSpace Y]\n        (f : C(X, Y)), Continuous[τ X tX, τ Y tY] (closureImage f)) ∧\n      (∀ (X : Type u) [MetricSpace X] [CompactSpace X],\n        τ X (inferInstance : TopologicalSpace X) =\n          (@Closeds.uniformSpace X (inferInstance : UniformSpace X)).toTopologicalSpace)",
+  "solution": {
+    "problem_id": "mo-283346",
+    "handle": "i-kacba",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152997",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T14:52:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:59:30Z"
+}

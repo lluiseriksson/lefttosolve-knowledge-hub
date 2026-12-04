@@ -1,0 +1,37 @@
+{
+  "id": "mo-507754",
+  "title": "Can this \"character-like\" proof of the cyclicity be generalized to every finite multiplicative subgroup of a field?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/507754",
+  "module": "OMAStatements.S_mo_507754",
+  "file": "statements/mo-507754.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507754.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow up question from this answer. Let:\n\n• $F$ be a field of characteristic $\\mathfrak c$ (zero or positive);\n\n• $G=\\{g_1(=1),g_2,\\dots,g_n\\}\\le F^\\times$ (hence $|G|=n$);\n\n• $K$ a finite group;\n\n• $f\\colon K\\to G$ a group homomorphism.\n\nLet's define $s_f:=\\sum_{k\\in K}f(k)$. If $f$ is trivial, then $s_f=\\sum_{k\\in K}1=|K|\\pmod{\\mathfrak c}$; otherwise, there is $\\tilde k\\in K$ such that $f(\\tilde k)\\ne 1$; but since $f(\\tilde k)s_f=s_f$$^{[1]}$, then $s_f=0$$^{[2]}$. All in all, provided that $|K|\\ne 0\\pmod{\\mathfrak c}$:\n$$s_f\\ne0\\space(\\text{and }s_f=|K|\\pmod{\\mathfrak c})\\iff f\\text{ is trivial}\\tag1$$\n\nNow take $K=(\\mathbb Z/n\\mathbb Z,+)$ and $K=G$ for the two families of homomorphisms, respectively:\n\\begin{alignat}{1}\n&\\varphi_k\\colon i\\mapsto g_k^i&\\space\\text{ for }\\space k=1,\\dots,n\\tag2 \\\\\n&\\psi_i\\colon g_k\\mapsto g_k^i&\\space\\text{ for }\\space i=0,\\dots,n-1\\tag3 \\\\\n\\end{alignat}\nFor the family $(2)$, the general result $(1)$ reads:\n\\begin{alignat}{}\n\\sigma_k:=\\sum_{i=0}^{n-1}g_k^i=n\\space(\\stackrel{[3]}{\\ne}0)\\space\\text{ if }k=1 \\\\\n\\text{else }\\sigma_k=0 \\\\\n\\tag4\n\\end{alignat}\nOn the other hand, denoted with $m_k$ the multiplicative order of $g_k\\in G$, …",
+  "lean": "theorem main : ∀ (F : Type*) [Field F] (G : Subgroup Fˣ) [Fintype G],\n    ∃ t : G, orderOf t = Fintype.card G ∧\n      ∀ i : ℕ, (∑ g : G, (g.val.val : F) ^ i) =\n        if Fintype.card G ∣ i then (Fintype.card G : F) else 0",
+  "solution": {
+    "problem_id": "mo-507754",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/78455",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T05:01:01.932107+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:59:24Z"
+}

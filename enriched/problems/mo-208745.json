@@ -1,0 +1,37 @@
+{
+  "id": "mo-208745",
+  "title": "Furtwangler's Principal ideal theorem in number fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/208745",
+  "module": "OMAStatements.S_mo_208745",
+  "file": "statements/mo-208745.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208745.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does anyone know a simple proof, using cohomological method of the fact that the verlagerung from a finite group G. to its commutator subgroup G', i.e. $$G/G'->(G')^{ab}$$ vanishes?\nThe simplest proof I know appears in Witt, Proc. International Congress of Mathematicians, Amsterdam, 1954, Vol 2, pp71–73.\nThe main Lemma there can be easily restated by cohomolological means, as describing the Verlagerung map, as $$res_{-2}:H_1(G,Z)=H_T^{-2}(G,Z)\\rightarrow H_T^{-2}(H,Z)=H_1(H,Z)$$\nand using dimension shifting to reinterpret it as $$res_{-1}:H_T^{-1}(G,I_G)\\rightarrow H_T^{-1}(H,I_G).$$\nHowever, I was not able to prove the theorem purely in cohomological means.\nWill appreciate any other refereneces or ideas.",
+  "lean": "theorem main : ∀ (G : Type*) [Group G] [Finite G],\n    Abelianization.lift (MonoidHom.transfer\n      (Abelianization.of : commutator G →* Abelianization (commutator G))) = 1",
+  "solution": {
+    "problem_id": "mo-208745",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82233",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T04:34:56.25498+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:59:22Z"
+}

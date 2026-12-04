@@ -1,0 +1,37 @@
+{
+  "id": "mo-395612",
+  "title": "For R a ring, if $x^n=x$ for all x∈R then R is commutative",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/395612",
+  "module": "OMAStatements.S_mo_395612",
+  "file": "statements/mo-395612.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-395612.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I came across the following Theorem on a paper I'm reading:\n\n\"If $R$ is a ring and $x^n=x$ for all $x\\in R$ then $R$ is commutative\"\n\nHowever I have no idea of how to prove it. May I get some hints?",
+  "lean": "theorem main :\n    ∀ (R : Type) [Ring R] (n : ℕ), 1 < n →\n      (∀ x : R, x ^ n = x) → ∀ x y : R, x * y = y * x",
+  "solution": {
+    "problem_id": "mo-395612",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/100604",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T12:45:25.554671+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:59:26Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-413681",
+  "title": "A question about infinite product of Baire and meager spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/413681",
+  "module": "OMAStatements.S_mo_413681",
+  "file": "statements/mo-413681.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-413681.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Proposition 1: For any space $X$ and an infinite cardinal $\\kappa$, the product $X^{\\kappa}$ is either meager or a Baire space.\n\nDoes anyone have any suggestions to demonstrate Proposition 1?\n\nI was trying using topological games in the following way, suppose that $X^{\\kappa}$ is not a Baire space, then $X^{\\omega}$ is not a Baire space (Theorem 2, Barely Baire Spaces - W. Fleissner and K. Kunen), then, using the Banach-Mazur game, Player I has a winning strategy in $\\textsf{BM}(X^{\\omega})$. I was trying to show that Player I has a winning strategy in the game $\\textsf{MB}(X^{\\kappa})$, but unfortunately I still haven't got it.\n\nCould someone tell me if I am on the right path for the proof of the proposition? Otherwise, someone has another idea for the proof.\n\nThanks",
+  "lean": "theorem main : ∀ (X : Type*) (ι : Type*) [TopologicalSpace X] [Infinite ι],\n    IsMeagre (Set.univ : Set (ι → X)) ∨ BaireSpace (ι → X)",
+  "solution": {
+    "problem_id": "mo-413681",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/100199",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T12:45:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:59:27Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-307217",
+  "title": "When does $S \\cap GL_4(\\mathbb R)$ have precisely two connected components where $S \\subset M_4(\\mathbb R)$ is a linear subspace?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/307217",
+  "module": "OMAStatements.S_mo_307217",
+  "file": "statements/mo-307217.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-307217.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a cross-post to the question I asked at MSE.\n\nLet $A \\in M_4(\\mathbb R)$ and $A = (e_2, x, e_4, y)$ where $e_2, e_4$ are standard basis in $\\mathbb R^4$ and $x,y$ are undetermined variables. Let $\\phi, \\psi: M_4(\\mathbb R) \\to \\mathbb R^4$ be linear maps defined by\n\\begin{align*}\n&\\phi: B \\mapsto (AB-BA) e_1, \\\\\n&\\psi: B \\mapsto (AB-BA)e_3.\n\\end{align*}\nLet $S$ be the intersection of kernels of the two linear maps, i.e., $S :=\\text{ker}(\\phi) \\cap \\text{ker}{\\psi}$. In other words, the elements in $S \\cap GL_4(\\mathbb R)$ would preserve the structure of first and third columns of $A$ by conjugation, i.e., $(B^{-1}AB) e_1 = e_2, (B^{-1}AB)e_3 = e_4$ for $B \\in S \\cap GL_4(\\mathbb R)$. I would like to determine:\n\n• whether there exists $A$ (we can freely choose $x, y$) such that $S \\cap GL_4(\\mathbb R)$ has precisely two connected components or precisely one component. \n\n• If there exists $A$, such that $\\{V^{-1} A V: V \\in S \\cap GL_4(\\mathbb R)\\}$ is connected.\n\nEdit: If the intersection only have one component, then the $2^{\\text{nd}}$ question is immediate. Or if $A$ has two components but with a real eigenvalue, then $2$ should hold too. However, it is possible question …",
+  "lean": "theorem main : ∃ x y : Fin 4 → ℝ,\n    Nat.card (ConnectedComponents ↥(S x y ∩ {B : Matrix (Fin 4) (Fin 4) ℝ | B.det ≠ 0})) = 1 ∨\n    Nat.card (ConnectedComponents ↥(S x y ∩ {B : Matrix (Fin 4) (Fin 4) ℝ | B.det ≠ 0})) = 2",
+  "solution": {
+    "problem_id": "mo-307217",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/87946",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T12:21:30.075626+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:59:29Z"
+}

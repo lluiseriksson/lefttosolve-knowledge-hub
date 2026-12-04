@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a291545",
+  "title": "A291545: a(n) is the smallest integer k > n such that (k+1)(k+2)...(2k-n)/(k(k-1)...(k-n+1)) is an integer.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 8,
+  "points": 24,
+  "ref": "https://oeis.org/A291545",
+  "module": "OMAStatements.S_oeis_a291545",
+  "file": "statements/oeis-a291545.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a291545.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Jon E. Schoenfield, Aug 29 2017: Observations up through a(294)=2010880 (and a lower bound on a(295)): - for even n (except at n=4), a(n) = a(n-1); - for odd n > 1, a(n) = a(n-1) + 1 except at n = 3, 5, 7, 11, 15, 27, 35, 39, 43, 67, 71, 87, 103, 143, 171, 191, 223, 227, 235, 263, 295, ... A lower bound is given by a(n) >= A104138(j) + j where j = floor((n+1)/2) and A104138(j) is the smallest prime that is followed by j or more nonprimes. Conjecture: this bound is tight for all n > 6.",
+  "lean": "theorem main : ∀ n : ℕ, 6 < n →\n    IsLeast {k : ℕ | Admissible n k} (A104138 ((n + 1) / 2) + (n + 1) / 2)",
+  "solution": {
+    "problem_id": "oeis-a291545",
+    "handle": "RoaringRagnar",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/96374",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-01T12:27:10.733171+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:59:28Z"
+}
