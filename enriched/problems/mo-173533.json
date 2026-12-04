@@ -1,0 +1,36 @@
+{
+  "id": "mo-173533",
+  "title": "Is the universal constant in Caccioppoli's inequality one?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/173533",
+  "module": "OMAStatements.S_mo_173533",
+  "file": "statements/mo-173533.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-173533.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If you go through the classical proof of the fact that if $\\Delta u= 0$ on $B_R$, then for every $R^\\prime<R$ there holds\n$$\n\\int_{B_{R^\\prime}}|\\nabla u|^2 \\leq \\frac{C}{(R-R^\\prime)^2}\\int_{B_{R}\\setminus B_{R^\\prime}}u^2\n$$\nI just don't see why it is not commonly written with $C=1$, as it is very easy to show. \n\n Am I wrong thinking $C=1$ is true (and possibly optimal)?\n\nI remind the reader that proof is simply to integrate $\\Delta u$ against $u\\chi^2$, and write\n\n$$\n\\int_{B_{R^\\prime}}|\\nabla u|^2 \\leq \\int_{B_{R}}|\\nabla (u\\chi)|^2 = \\int_{B_{R}}|\\nabla \\chi|^2 u^2 \\leq \\int_{B_{R}\\setminus B_{R^\\prime}}|\\nabla \\chi|^2 u^2 \n$$ \nfor a radial cut-off such that $\\chi(t)=1$ when $t<R^\\prime$ and $\\chi(R)=0$. Any $C^2$ approximation of the function $$\\max\\left(0,\\min\\left(1,1-\\frac{t-R^\\prime}{R-R^\\prime}\\right)\\right)$$ works, and then taking a limit gives the result. The proofs I see googling online typically use $2$ instead of $1$, or in Guiaquinta's 1985 PUP monograph '$c$', for reasons that elude me. \n\nIt could just be of course that no one wants to know if it is $1$ or $\\sqrt{17}$, but $1$ takes as long to write as $2$.",
+  "lean": "theorem main :\n    ∃ C : ℝ, 0 < C ∧ C < 1 ∧\n      ∀ (R R' : ℝ), 0 < R' → R' < R →\n      ∀ (u : ℝ × ℝ → ℝ),\n        ContDiffOn ℝ ∞ u (ball2 R) →\n        (∀ p ∈ ball2 R, laplacian u p = 0) →\n        IntegrableOn (fun p => (u p) ^ 2) (ball2 R \\ ball2 R') →\n        ∫ p in ball2 R', gradSq u p ≤\n          (C / (R - R') ^ 2) * ∫ p in ball2 R \\ ball2 R', (u p) ^ 2",
+  "solution": {
+    "problem_id": "mo-173533",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/158621",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T19:49:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:59:09Z"
+}

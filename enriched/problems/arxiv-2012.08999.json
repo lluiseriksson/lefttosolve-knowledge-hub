@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2012.08999",
+  "title": "Volume and macroscopic scalar curvature",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2012.08999",
+  "module": "OMAStatements.S_arxiv_2012_08999",
+  "file": "statements/arxiv-2012.08999.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2012.08999.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We prove the macroscopic cousins of three conjectures: 1) a conjectural bound of the simplicial volume of a Riemannian manifold in the presence of a lower scalar curvature bound, 2) the conjecture that rationally essential manifolds do not admit metrics of positive scalar curvature, 3) a conjectural bound of $L^2$-Betti numbers of aspherical Riemannian manifolds in the presence of a lower scalar curvature bound.\n\nWe prove the macroscopic cousins of three conjectures: 1) a conjectural bound of the simplicial volume of a Riemannian manifold in the presence of a lower scalar curvature bound, 2) the conjecture that rationally essential manifolds do not admit metrics of positive scalar curvature, 3) a conjectural bound of $L^2$-Betti numbers of aspherical Riemannian manifolds in the presence of a lower scalar curvature bound. The macroscopic cousin is the statement one obtains by replacing a lower scalar curvature bound by an upper bound on the volumes of $1$-balls in the universal cover.",
+  "lean": "theorem main : ∀ {X J : Type*} [MetricSpace X] {n : ℕ}\n    (center : J → X) (radius : J → ℝ) (layer : J → Fin n)\n    (_cover : (⋃ j, ball (center j) (radius j)) = univ)\n    (h : IsVitaliLayering center radius layer) (i : Fin n),\n    (⋃ j, ⋃ (_ : i ≤ layer j), ball (center j) (radius j)) ⊆\n      ⋃ k, ⋃ (_ : layer k = i), ball (center k) (3 * radius k)",
+  "solution": {
+    "problem_id": "arxiv-2012.08999",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144497",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T19:49:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:59:10Z"
+}

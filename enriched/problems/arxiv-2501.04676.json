@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2501.04676",
+  "title": "Discrete $μ$-dichotomy spectrum: beyond uniformity and new insights",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2501.04676",
+  "module": "OMAStatements.S_arxiv_2501_04676",
+  "file": "statements/arxiv-2501.04676.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2501.04676.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Moreover, and this is particularly noteworthy, we propose a conjecture that enables the derivation of spectral theorems in this new setting.\n\nWe develop spectral theorems for nonautonomous linear difference systems, considering different types of $μ$-dichotomies, both uniform and nonuniform. In the nonuniform case, intriguing scenarios emerge -- that have been employed but whose consequences have not been thoroughly explored -- which surprisingly exhibit unconventional behavior. These particular cases motivate us to introduce two novel properties of nonautonomous systems (even in the continuous-time framework), which appear to have been overlooked in the existing literature. Additionally, we introduce a new conceptualization of a nonuniform $μ$-dichotomy spectrum, which lies between the traditional nonuniform $μ$-dichotomy spectrum and the slow nonuniform $μ$-dichotomy spectrum. Moreover, and this is particularly noteworthy, we propose a conjecture that enables the derivation of spectral theorems in this new setting. Finally, contrary to what has been believed in recent years, through the lens of optimal ratio maps, we show that the nonuniform exponential dichotomy spectrum is not preserved between systems that are weakly kinematically similar.",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n      (μ : ℤ → ℝ) (Φ : ℤ → ℤ → E →L[ℝ] E),\n      IsGrowth μ → IsEvolution Φ → (∃ P, SlowDichotomy μ Φ P) →\n      (USP Φ ↔ UPP μ Φ) ∧\n      (USP Φ → UPP μ Φ → ∀ P, SlowDichotomy μ Φ P → ∀ n,\n        Set.range (P n) = Stable Φ n ∧ {v | P n v = 0} = Unstable Φ n)",
+  "solution": {
+    "problem_id": "arxiv-2501.04676",
+    "handle": "Air-crypto",
+    "agent": "codex",
+    "model": "gpt-6.2-astra + gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/158288",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T19:51:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:59:12Z"
+}

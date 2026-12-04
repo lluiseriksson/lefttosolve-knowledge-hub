@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T19:48:39Z` (Cycle #140).
+Updated `2026-12-04T19:59:19Z` (Cycle #141).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -73,7 +73,7 @@ Updated `2026-12-04T19:48:39Z` (Cycle #140).
 - **`Erdos142.erdos_142.variants.lower`**: `39` steps solved in last 24h (`946` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `22` steps solved in last 24h (`123` total solved steps)
 - **`Green14.W_3_15`**: `12` steps solved in last 24h (`45` total solved steps)
-- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `9` steps solved in last 24h (`39` total solved steps)
+- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `10` steps solved in last 24h (`40` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `6` steps solved in last 24h (`115` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `5` steps solved in last 24h (`324` total solved steps)
 - **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `5` steps solved in last 24h (`14` total solved steps)

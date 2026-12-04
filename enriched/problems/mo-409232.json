@@ -1,0 +1,37 @@
+{
+  "id": "mo-409232",
+  "title": "When are nodal lines on a sphere geodesics?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/409232",
+  "module": "OMAStatements.S_mo_409232",
+  "file": "statements/mo-409232.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409232.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(S^2, g)$ be a Riemannian sphere and let $L := \\Delta_{S^2} + q$ be a Schrödinger operator on $S^2$. Suppose that $L$ has index equal to one and that $u \\in C^{\\infty}(S^2)$ ($u \\neq 0$) lies in the kernel of $L$. Since $u$ changes sign, it has exactly $2$ nodal domains, and Theorem 2.5 by Shiu-Yuen Cheng in \"Eigenfunctions and Nodal Sets\" shows that the nodal set $$C = \\{ x \\in S^2 : u(x) = 0 \\}$$ must be a $C^2$ immersed circle. Can we expect that $C$ is in fact a closed geodesic of $(S^2,g)$?",
+  "lean": "theorem main :\n    ∀ (q u : ℝ × ℝ × ℝ → ℝ),\n      ContDiff ℝ ∞ q →\n      ContDiff ℝ ∞ u →\n      (∃ p ∈ S2, u p ≠ 0) →\n      (∀ p ∈ S2, sphereLaplacian u p + q p * u p = 0) →\n      HasMorseIndexOne q →\n      IsGreatCircle {p ∈ S2 | u p = 0}",
+  "solution": {
+    "problem_id": "mo-409232",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/158972",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T19:46:26.562516+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:59:13Z"
+}

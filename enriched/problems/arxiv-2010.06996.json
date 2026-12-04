@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2010.06996",
+  "title": "Representations of shifted quantum affine algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2010.06996",
+  "module": "OMAStatements.S_arxiv_2010_06996",
+  "file": "statements/arxiv-2010.06996.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2010.06996.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Eventually, we state a conjecture on the parametrization of simple modules of a non simply-laced truncation in terms of the Langlands dual Lie algebra.\n\nWe develop the representation theory of shifted quantum affine algebras $\\mathcal{U}_q^μ(\\hat{\\mathfrak{g}})$ and of their truncations which appeared in the study of quantized K-theoretic Coulomb branches of 3d $N = 4$ SUSY quiver gauge theories. Our approach is based on novel techniques, which are new in the cases of shifted Yangians or ordinary quantum affine algebras as well : realization in terms of asymptotical subalgebras of the quantum affine algebra $\\mathcal{U}_q(\\hat{\\mathfrak{g}})$, induction and restriction functors to the category $\\mathcal{O}$ of representations of the Borel subalgebra $\\mathcal{U}_q(\\hat{\\mathfrak{b}})$ of $\\mathcal{U}_q(\\hat{\\mathfrak{g}})$, relations between truncations and Baxter polynomiality in quantum integrable models, parametrization of simple modules via Langlands dual interpolation. We first introduce the category $\\mathcal{O}_μ$ of representations of $\\mathcal{U}_q^μ(\\hat{\\mathfrak{g}})$ and we classify its simple objects. Then we establish the existence of fusion products and we get a ring structure on the sum of the Grothendieck groups $K_0(\\mathcal{O}_μ)$. We classify simple finite-dimensional representations of …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (i : Fin n) (C : Fin n → ℤ) (r : ℤ) (q a : ℂˣ),\n    C i = 2 → 0 < r →\n    (∀ j, j ≠ i → C j = 0 ∨ C j = -1 ∨ C j = -2 ∨ C j = -3) →\n    (∀ j, C j = -2 ∨ C j = -3 → r = 1) →\n    (∀ m : ℕ, 0 < m → q ^ m ≠ 1) →\n    (fun j => rootMonomial q a r (C j)) =\n      (fun j => rootConstant q (r * C j) *\n        (cartanDrinfeld q a r (C j) (-r) / cartanDrinfeld q a r (C j) r))",
+  "solution": {
+    "problem_id": "arxiv-2010.06996",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145436",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T19:48:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:59:12Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-290906",
+  "title": "abundance of \"full\" couples",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/290906",
+  "module": "OMAStatements.S_mo_290906",
+  "file": "statements/mo-290906.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290906.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite set, and let $\\mathcal A$ be a subset of $\\mathcal P(G)$, we denote by $max(\\mathcal A)$ the set of maximal elements of $\\mathcal A$ (for inclusion)\n\nFor any $A\\in \\mathcal A$ we denote by $\\mathcal A_A=\\left\\{X\\in \\mathcal A,\\, X\\subsetneq A\\right\\}$ \n\nWe say that $a\\in G$ is full in $Y\\in \\mathcal A$, (or that $(a,Y)$ is a full couple) and write $F_{\\mathcal A}(a,Y)$ if $a\\in \\bigcap max(\\mathcal A_Y)$ \n\nand we define $F_{\\mathcal A}(a,.):=\\left\\{Y\\in \\mathcal A,\\,\\, F_{\\mathcal A}(a,Y)\\right\\}$\n\nQuestion\n\n Does there exists a constant $C<1$ such that for any finite set $G$ and any $\\mathcal A\\subset \\mathcal P(G)$ there exists $a\\in G$, such that \n $|F_{\\mathcal A}(a,.)|/|\\mathcal A|\\leq C$ \n ?\n\nFor example if $G_1=\\left\\{a,b,c,d\\right\\}$, and $\\mathcal A_1= \\left\\{\\emptyset,\\left\\{a\\right\\},\\left\\{a,b\\right\\},\\left\\{a,b,c\\right\\},G_1\\right\\}$ then, for any $x\\in G_1$ and any non empty $Y\\in \\mathcal A_1$, $x$ is full in $Y$ iff $Y\\triangle \\left\\{x\\right\\}\\notin \\mathcal A_1$ (fulls are one side off the \"diagonal\")\n\nOther example : if $\\mathcal A_2$\n is a finite down-set with ground set $G_2$, then $F_{\\mathcal A_2}(x,.)$ is empty for any $x\\in G_2$.\n\nOne …",
+  "lean": "theorem main :\n    ∃ C : ℝ, C < 1 ∧\n      ∀ (G : Type) [Fintype G] [Nonempty G] (A : Finset (Finset G)), A.Nonempty →\n        ∃ a : G, ((fullSet A a).card : ℝ) / (A.card : ℝ) ≤ C",
+  "solution": {
+    "problem_id": "mo-290906",
+    "handle": "sobrien032",
+    "agent": "agy",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/158704",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T19:46:28.107187+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:59:13Z"
+}

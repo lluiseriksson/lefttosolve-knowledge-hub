@@ -1,14 +1,238 @@
 {
-  "updated_utc": "2026-12-04T19:48:39Z",
-  "cycle": 140,
-  "count": 3044,
+  "updated_utc": "2026-12-04T19:59:19Z",
+  "cycle": 141,
+  "count": 3055,
   "items": [
+    {
+      "problem_id": "WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R2.H2.R2.H1.R3.H1",
+      "title": "Step H1 of WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R2.H2.R2.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T19:54:45.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/158674",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_WeierstrassCurve_Affine_NumberField_weakBSD_R2_H1_R2_H2_R2_H1_R3",
+      "proofFile": "proofs/WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R2.H2.R2.H1.R3.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "mo-494956",
+      "title": "Division rings of infinite dimension over the center, and finite dimension over a maximal subfield",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T19:53:22.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/158125",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_494956",
+      "proofFile": "proofs/mo-494956.lean",
+      "lean_preview": "theorem main :\n    ∃ b : ℕ, 0 < b ∧\n      ∃ (D : Type u) (d : DivisionRing D),\n        letI := d\n        ∃ F : Subfield D, IsMaximalSubfield F ∧\n          ((Module.Finite F D ∧ Module.finrank F D = b) ∨\n            (Module.Finite (oppositeSubfield F) Dᵐᵒᵖ ∧\n              Module.finrank (oppositeSubf",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "npt-bound-entanglement-sharp-dimension-family",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "delegation-downward-closed-certificates",
+        "nearly-optimal-integer-roots-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "arxiv-2107.02037.R1.H1",
+      "title": "Step H1 of The Hybrid Euler-Hadamard Product Formula for Dirichlet $L$-functions in $\\mathbb{F}_q [T]$",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T19:52:33.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/158220",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_arxiv_2107_02037_R1",
+      "proofFile": "proofs/arxiv-2107.02037.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "euler",
+        "hadamard",
+        "prime"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "respaldo-lean-gaussian-field"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 64
+    },
+    {
+      "problem_id": "arxiv-2501.04676",
+      "title": "Discrete $μ$-dichotomy spectrum: beyond uniformity and new insights",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T19:51:21.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/158288",
+      "fields": [
+        "Dynamical Systems"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2501_04676",
+      "proofFile": "proofs/arxiv-2501.04676.lean",
+      "lean_preview": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n      (μ : ℤ → ℝ) (Φ : ℤ → ℤ → E →L[ℝ] E),\n      IsGrowth μ → IsEvolution Φ → (∃ P, SlowDichotomy μ Φ P) →\n      (USP Φ ↔ UPP μ Φ) ∧\n      (USP Φ → UPP μ Φ → ∀ P, SlowDichotomy μ Φ P → ∀ n,\n        Set.r",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "frame",
+        "group",
+        "ring",
+        "spectral"
+      ],
+      "matched_repos": [
+        "optimal-cnot-hardness-certificates",
+        "beyond-gap-gibbs-certificates",
+        "dynamical-contraction-symplectic-geometry",
+        "ising-hubbard-spectral-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 124
+    },
+    {
+      "problem_id": "mo-173533",
+      "title": "Is the universal constant in Caccioppoli's inequality one?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T19:49:45.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/158621",
+      "fields": [
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_173533",
+      "proofFile": "proofs/mo-173533.lean",
+      "lean_preview": "theorem main :\n    ∃ C : ℝ, 0 < C ∧ C < 1 ∧\n      ∀ (R R' : ℝ), 0 < R' → R' < R →\n      ∀ (u : ℝ × ℝ → ℝ),\n        ContDiffOn ℝ ∞ u (ball2 R) →\n        (∀ p ∈ ball2 R, laplacian u p = 0) →\n        IntegrableOn (fun p => (u p) ^ 2) (ball2 R \\ ball2 R') →\n        ∫ p in ball2 R', gradSq u p ≤\n        ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "graph",
+        "laplacian",
+        "prime"
+      ],
+      "matched_repos": [
+        "universal-extraction-sharp-constants",
+        "gowers-long-certified-v2",
+        "optimal-transport-sinkhorn-geometry",
+        "pinwheel-pspace-sharp-gadgets-and-slack",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 135
+    },
+    {
+      "problem_id": "arxiv-2012.08999",
+      "title": "Volume and macroscopic scalar curvature",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T19:49:05.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144497",
+      "fields": [
+        "Manifolds"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2012_08999",
+      "proofFile": "proofs/arxiv-2012.08999.lean",
+      "lean_preview": "theorem main : ∀ {X J : Type*} [MetricSpace X] {n : ℕ}\n    (center : J → X) (radius : J → ℝ) (layer : J → Fin n)\n    (_cover : (⋃ j, ball (center j) (radius j)) = univ)\n    (h : IsVitaliLayering center radius layer) (i : Fin n),\n    (⋃ j, ⋃ (_ : i ≤ layer j), ball (center j) (radius j)) ⊆\n      ⋃ k,",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp",
+        "riemann",
+        "ring"
+      ],
+      "matched_repos": [
+        "positive-curvature-clique-exclusion-certificates",
+        "universal-ancilla-collapse-ricci-curvature",
+        "unary-tracker-t-count-lower-bounds",
+        "heisenberg-su3-ricci-curvature-chasms",
+        "nonabelian-hypercube-plaquette-curvature",
+        "nonabelian-su2-ade-ricci-curvature-chasms"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 127
+    },
+    {
+      "problem_id": "arxiv-2010.06996",
+      "title": "Representations of shifted quantum affine algebras",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T19:48:38.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145436",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2010_06996",
+      "proofFile": "proofs/arxiv-2010.06996.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (i : Fin n) (C : Fin n → ℤ) (r : ℤ) (q a : ℂˣ),\n    C i = 2 → 0 < r →\n    (∀ j, j ≠ i → C j = 0 ∨ C j = -1 ∨ C j = -2 ∨ C j = -3) →\n    (∀ j, C j = -2 ∨ C j = -3 → r = 1) →\n    (∀ m : ℕ, 0 < m → q ^ m ≠ 1) →\n    (fun j => rootMonomial q a r (C j)) =\n      (fun j => rootC",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "gauge",
+        "group",
+        "lie algebra",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "magnetic-holonomy-gauge-qms-ricci-collapse",
+        "pauli-weyl-quantum-ricci-curvature",
+        "quantum-cmlsi-reverse-kl",
+        "lie-algebra-trainability-certificates",
+        "paper146-quantum-texture-barriers",
+        "quantum-hedetniemi-operator-calculus"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 124
+    },
     {
       "problem_id": "arxiv-2006.01257",
       "title": "Steinberg homology, modular forms, and real quadratic fields",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-04T19:46:25.000Z",
+      "created_at": "2026-12-04T19:46:28.311383+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145629",
       "fields": [
         "Number Theory"
@@ -43,6 +267,136 @@
       "priority_score": 148
     },
     {
+      "problem_id": "mo-290906",
+      "title": "abundance of \"full\" couples",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T19:46:28.107187+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/158704",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_290906",
+      "proofFile": "proofs/mo-290906.lean",
+      "lean_preview": "theorem main :\n    ∃ C : ℝ, C < 1 ∧\n      ∀ (G : Type) [Fintype G] [Nonempty G] (A : Finset (Finset G)), A.Nonempty →\n        ∃ a : G, ((fullSet A a).card : ℝ) / (A.card : ℝ) ≤ C",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "aqft-split-inclusion-series",
+        "erdos-1033-triangle-degree-sum",
+        "erdos86-c4-full-q4",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "paper153-sample-abundance-sharp-thresholds"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-409232",
+      "title": "When are nodal lines on a sphere geodesics?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T19:46:26.562516+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/158972",
+      "fields": [
+        "Differential Geometry",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_409232",
+      "proofFile": "proofs/mo-409232.lean",
+      "lean_preview": "theorem main :\n    ∀ (q u : ℝ × ℝ × ℝ → ℝ),\n      ContDiff ℝ ∞ q →\n      ContDiff ℝ ∞ u →\n      (∃ p ∈ S2, u p ≠ 0) →\n      (∀ p ∈ S2, sphereLaplacian u p + q p * u p = 0) →\n      HasMorseIndexOne q →\n      IsGreatCircle {p ∈ S2 | u p = 0}",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "laplacian",
+        "operator",
+        "riemann"
+      ],
+      "matched_repos": [
+        "differential-spectral-isoperimetric-geometry",
+        "functional-operator-fredholm-geometry",
+        "monotone-splitting-cayley-geometry",
+        "paper135-geodesic-flow-loglip",
+        "curve-isoperimetric-csf-geometry",
+        "equiangular-lines-dim18-20-certificates"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-39255",
+      "title": "Determinant of a sum of a diagonal matrix, a dyadic product matrix, and a Hermitian Toeplitz matrix",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T19:46:23.28301+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/158917",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_39255",
+      "proofFile": "proofs/mo-39255.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (B : Matrix (Fin n) (Fin n) ℂ) (v : Fin n → ℂ) (hB : IsUnit B.det),\n    (B + Matrix.replicateCol Unit (fun _ : Fin n => (1 : ℂ)) * Matrix.replicateRow Unit v).det =\n    B.det * ((1 : Matrix Unit Unit ℂ) + Matrix.replicateRow Unit v * B⁻¹ *\n      Matrix.replicateCol Unit (fun",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "ym-continuum-architecture-v2",
+        "continuum-edge-certificates",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron"
+      ],
+      "top_repo_score": 16,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "arxiv-1901.08393",
+      "title": "Adaptive boundary element methods for the computation of the electrostatic capacity on complex polyhedra",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T19:46:23.054633+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145039",
+      "fields": [
+        "Approximation"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1901_08393",
+      "proofFile": "proofs/arxiv-1901.08393.lean",
+      "lean_preview": "theorem main :\n    ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n      (energy : LinearMap.BilinForm ℝ E) (load : E →ₗ[ℝ] ℝ)\n      (trial : Submodule ℝ E) (exactDensity discreteDensity : E)\n      (c C : ℝ) (hc : 0 < c) (hC : 0 < C)\n      (hsym : ∀ u v, energy u v = energy v u)\n      (henerg",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "operator"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "pde-spectral-energy-cfl-geometry",
+        "shannon-capacity-polar-haemers-schrijver-gaps",
+        "constructive-approximation-extremals",
+        "functional-operator-fredholm-geometry",
+        "local-certification-phase-boundary"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
+    },
+    {
       "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.R3.H1.R1.H2.R3.H2",
       "title": "Step H2 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.R3.H1.R1.H2",
       "outcome": "step",
@@ -73,45 +427,11 @@
       "priority_score": 46
     },
     {
-      "problem_id": "arxiv-1901.08393",
-      "title": "Adaptive boundary element methods for the computation of the electrostatic capacity on complex polyhedra",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-04T19:46:22.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145039",
-      "fields": [
-        "Approximation"
-      ],
-      "difficulty": 70,
-      "module": "OMAStatements.S_arxiv_1901_08393",
-      "proofFile": "proofs/arxiv-1901.08393.lean",
-      "lean_preview": "theorem main :\n    ∀ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n      (energy : LinearMap.BilinForm ℝ E) (load : E →ₗ[ℝ] ℝ)\n      (trial : Submodule ℝ E) (exactDensity discreteDensity : E)\n      (c C : ℝ) (hc : 0 < c) (hC : 0 < C)\n      (hsym : ∀ u v, energy u v = energy v u)\n      (henerg",
-      "open_steps_remaining": [],
-      "domains": [
-        "spectral_matrix_operator_pde",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "group",
-        "operator"
-      ],
-      "matched_repos": [
-        "quantum-hedetniemi-operator-calculus",
-        "pde-spectral-energy-cfl-geometry",
-        "shannon-capacity-polar-haemers-schrijver-gaps",
-        "constructive-approximation-extremals",
-        "functional-operator-fredholm-geometry",
-        "local-certification-phase-boundary"
-      ],
-      "top_repo_score": 8,
-      "priority_score": 121
-    },
-    {
       "problem_id": "Erdos101.erdos_101.R1.H2.R2.H2.R3.H2.R3.H3.R2.H2",
       "title": "Step H2 of Erdos101.erdos_101.R1.H2.R2.H2.R3.H2.R3.H3",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-04T19:42:10.000Z",
+      "created_at": "2026-12-04T19:42:12.771138+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/157795",
       "fields": [],
       "difficulty": null,
@@ -137,6 +457,39 @@
       ],
       "top_repo_score": 7,
       "priority_score": 61
+    },
+    {
+      "problem_id": "mo-98025",
+      "title": "concentration for eigenvectors",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T19:39:07.006477+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76224",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_98025",
+      "proofFile": "proofs/mo-98025.lean",
+      "lean_preview": "theorem main :\n    ∀ B : ℝ, ∃ (A : Matrix (Fin 2) (Fin 2) ℝ) (v : Fin 2 → ℝ),\n      (∀ i j, 0 < A i j) ∧ (∀ i, 0 < v i) ∧ A *ᵥ v = v ∧\n      v 1 ≤ v 0 ∧ B < v 0 / v 1 ∧\n      (∀ (z : ℂ) (w : Fin 2 → ℂ), w ≠ 0 →\n        A.map (algebraMap ℝ ℂ) *ᵥ w = z • w → z = 0 ∨ z = 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "eigenvector",
+        "matrix"
+      ],
+      "matched_repos": [
+        "matrix-logdet-means-resolvent-perron",
+        "statistical-learning-concentration-geometry",
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "orth-matrix-rep-phase-transition"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
     },
     {
       "problem_id": "Erdos1052.erdos_1052.R2.H2.R1.H2.R3.H1.R3.H2.R2.H1",
