@@ -1,0 +1,37 @@
+{
+  "id": "mo-175836",
+  "title": "Algorithm to compute a common denominator of a finite set of rational numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/175836",
+  "module": "OMAStatements.S_mo_175836",
+  "file": "statements/mo-175836.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-175836.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $x_1,\\dots,x_n \\in \\mathbb{Q} \\cap (0,1)$ be fixed, but unknown, and assume that we know a number $K \\in \\mathbb{N}$ such that there is a number $N \\in \\{1,\\dots,K\\}$ such that $x_1 N,\\dots,x_n N \\in \\mathbb{Z}$. Let $q \\in \\mathbb{N}_{\\geq 2}$, and assume that we have an algorithm which can compute any finite initial segment of the q-adic representation of $x_1,\\dots,x_n$. Then do we have an efficient algorithm to actually compute a number $N \\in \\{1,\\dots,K\\}$ with $x_1 N,\\dots,x_n N \\in \\mathbb{Z}$?",
+  "lean": "theorem main :\n    ∀ (n q K m : ℕ) (x : Fin n → ℚ),\n      2 ≤ q → 2 * K^2 < q^m → (∀ i, 0 < x i ∧ x i < 1) →\n      (∃ N, 0 < N ∧ N ≤ K ∧ ∀ i, (x i).den ∣ N) →\n      ∀ a : Fin n → ℤ, (∀ i, a i = ⌊(q : ℚ)^m * x i⌋) →\n      let b := fun i => (a i : ℚ) / (q : ℚ)^m\n      (∀ i, (∃ j, ((b i : ℚ) : ℝ).convergent j = x i) ∧\n        (∀ r : ℚ, r.den ≤ K → b i ≤ r → r < b i + 1 / (q : ℚ)^m → r = x i)) ∧\n      let N := Finset.univ.lcm (fun i => (x i).den)\n      0 < N ∧ N ≤ K ∧ (∀ i, (x i).den ∣ N) ∧\n        ∀ M : ℕ, (∀ i, (x i).den ∣ M) → N ∣ M",
+  "solution": {
+    "problem_id": "mo-175836",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165950",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:04:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:14:33Z"
+}

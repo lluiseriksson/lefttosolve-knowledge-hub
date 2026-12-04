@@ -1,0 +1,36 @@
+{
+  "id": "mo-62581",
+  "title": "Special linear group of a quotient",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/62581",
+  "module": "OMAStatements.S_mo_62581",
+  "file": "statements/mo-62581.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-62581.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let J be a non-trivial ideal of a commutative ring A. The canonical map from A to the quotient A/J induces a homomorphism $\\varphi : SL_n(A) \\to SL_n(A/J)$. In general $\\varphi$ is not surjective (for an example you can look here, comment 7 octobre 2010). \n\nQuestion: Is there an example of non-surjectiveness using only basics known to an undergrad?",
+  "lean": "theorem main :\n    ∃ (A : Type) (_ : CommRing A) (J : Ideal A) (n : ℕ),\n      J ≠ ⊥ ∧ J ≠ ⊤ ∧\n        ¬ Function.Surjective\n          (Matrix.SpecialLinearGroup.map (n := Fin n) (Ideal.Quotient.mk J))",
+  "solution": {
+    "problem_id": "mo-62581",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166052",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:07:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:14:23Z"
+}

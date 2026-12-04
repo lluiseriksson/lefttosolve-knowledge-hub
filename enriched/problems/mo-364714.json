@@ -1,0 +1,36 @@
+{
+  "id": "mo-364714",
+  "title": "Dimensions of the intersection of 8 quadrics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/364714",
+  "module": "OMAStatements.S_mo_364714",
+  "file": "statements/mo-364714.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364714.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $e_i,q_i \\in \\mathbb{R}^3$, $1\\leq i \\leq 3$ with $\\Vert e_i \\Vert=1$ are known.\n\nDefine the projection on the plane orthogonal to $e_i$\n$$\nP_i= I-e_i e_i^T\n$$\nwhere $I$ is the $\\mathbb{R}^{3\\times 3}$ identity matrix.\n\nSuppose to have the unknowns $k \\in \\mathbb{R}$, $u,v \\in \\mathbb{R}^3$, $e_i^T u \\neq 0$, and the following system of equations\n$$\n\\begin{cases}\nu^T v=0\\\\\n\\Vert u \\Vert= 1\\\\\nk e_i \\times u + P_i v e_i^T u -q_i e_i^T u =0 \\text{ for $1\\leq i \\leq 3$.}\n\\end{cases}\n$$\nEach $k e_i \\times u + P_i v e_i^T u -q_i e_i^T u =0 $ provides three equations, but only two are linearly independent. The system has therefore 8 equations (8 quadrics).\n\nThere are clearly sets of $q_i$ for which the system has no solution (it is sufficient to take any $q_i$ such that $e_i^T q_i \\neq 0$). Is there any choice of the $q_i$ such that the system has multiple solutions in $k$,$u$,$v$?\n\nAnother way of formulating the question is the following. Given constants $e_i, e_i\\in \\mathbb{R}^3$ and $P_i= I-e_i e_i^T$, is the following function $(k,u,v) \\rightarrow (q_1,q_2,q_3)$ injective?\n\nHere\n$$\n\\displaystyle q_i = k \\frac{e_i \\times u}{e_i^T u} + P_i v.\n$$",
+  "lean": "theorem main : ∀ e : Fin 3 → Vec, (∀ i, dotProduct (e i) (e i) = 1) →\n    ∃ (q : Fin 3 → Vec) (x y : ℝ × Vec × Vec),\n      x ≠ y ∧ IsSolution e q x ∧ IsSolution e q y",
+  "solution": {
+    "problem_id": "mo-364714",
+    "handle": "MattGaiser",
+    "agent": "farm-f17",
+    "model": "gpt-6.1-terra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165949",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:03:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:14:30Z"
+}

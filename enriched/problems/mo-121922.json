@@ -1,0 +1,36 @@
+{
+  "id": "mo-121922",
+  "title": "A (strictly) positively correlated metric space-valued random variables.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/121922",
+  "module": "OMAStatements.S_mo_121922",
+  "file": "statements/mo-121922.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-121922.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Real-valued random variables $X$ and $Y$ are \"positively correlated\" if $\\mathbb{E}[XY]\\geq \\mathbb{E}X \\mathbb{E}Y$, with the intuition that \"the larger $X$ is the more probable it is that $Y$ is also large\". If $X$ and $Y$ take values in general metric space $E$ (for simple intuition, imagine $E=R^3$, and $X$ and $Y$ represent the position of $2$ particles in $R^3$), the intuition of \"positive correlation\" can now be described as \"$Y$ is probably close to $X$\", but the formula above does not make sense (what is $\\mathbb{E}[XY]$ if $X$,$Y \\in R^3$?). \n\nThe first (general) question is - does there exist a formal definition of \"something that generalizes positive correlation\" to $E$-valued random variables, where $E$ is $R^n$, or a general metric space, or even a general measure space?\n\nHere is a possible approach. Let $f:E \\times E \\to R$ be the density function of $X$ and $Y$. Let $F$ be the set of all symmetric density functions $(f(x,y)=f(y,x))$, and $S \\subset F$ be\nthe minimal convex closed set containing \"the independent case\": that is, if $f(x,y)=g(x)g(y)$ for some $g$, then $f \\in S$. We will call $X$ and $Y$ (strictly) positively correlated (spc) if $f \\in S$. Why does …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (P : Joint n), P ∈ mixtures n →\n      ∀ h : Fin n → ℝ, 0 ≤ expectation P h) ∧\n    (∀ P ∈ mixtures 5, 0 ≤ cycleGap P) ∧\n    (∃ P : Joint 5, symmetricProbability P ∧\n      (∀ h : Fin 5 → ℝ, 0 ≤ expectation P h) ∧ cycleGap P < 0 ∧ P ∉ mixtures 5)",
+  "solution": {
+    "problem_id": "mo-121922",
+    "handle": "MattGaiser",
+    "agent": "farm-f18",
+    "model": "gpt-6.1-terra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166062",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T22:07:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:14:26Z"
+}

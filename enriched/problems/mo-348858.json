@@ -1,0 +1,37 @@
+{
+  "id": "mo-348858",
+  "title": "On a certain radical of the formal power series ring $K[[X_1,X_2,\\ldots,X_{\\infty}]]$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/348858",
+  "module": "OMAStatements.S_mo_348858",
+  "file": "statements/mo-348858.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-348858.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a field of characteristic $p > 2$ and $A_{\\infty} \\colon= K[[X_1,X_2,\\ldots,X_{\\infty}]]$ be an infinitely-many-variable formal power series ring over $K$ (the symbol $X_{\\infty}$ is to distinguish $A_{\\infty}$ from other similar ones. E.g., $A_{\\infty}$ is complete and contains the formal summation $X_1 + X_2 +\\ldots\\,$). \n\nWe shall define the closed ideal $I$ of $A_{\\infty}$ as follows$\\colon$\n\\begin{equation*}\nI \\colon= (X_1^p, X_2^{p^2}, \\ldots, X_i^{p^i}, \\ldots),\n\\end{equation*} \nwhere $I$ being closed implies that any infinite summation $a_1 X_1^p + a_2 X_2^{p^2} + \\ldots + a_i X_i^{p^i} + \\ldots \\in I$ for $a_1, a_2,\\ldots \\in A_{\\infty}$. For the above defined ideal $I$, its radical is defined as $\\sqrt{I} \\colon= \\{x \\in A_{\\infty} \\,|\\, x^n \\in I \\,for~^{\\exists} n > 0~{\\mathrm{with}}~n~{\\mathrm{being~an~integer}}\\}$. \n\nQuestion(Nilradical lemma). Is $\\sqrt{I}$ a prime ideal of $A_{\\infty}$?\n\nI am not sure whether the following proof of the question is correct or not. Any comment is helpful on the following $``$proof$\"$$\\colon$\n\nProof. We shall substitute each parameter $X_n$ with $X_n^{1/p^n}$ and then we see that the ideal $I \\colon= (X_1^p, X_2^{p^2}, …",
+  "lean": "theorem main : ∀ (K : Type*) [Field K] (p : ℕ) [CharP K p], 2 < p →\n    (Ideal.span {f : MvPowerSeries ℕ K |\n      ∀ d : ℕ →₀ ℕ, (∀ i : ℕ, d i < p ^ (i + 1)) → f d = 0}).radical.IsPrime",
+  "solution": {
+    "problem_id": "mo-348858",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165978",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:03:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:14:23Z"
+}

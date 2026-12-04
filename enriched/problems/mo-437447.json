@@ -1,0 +1,37 @@
+{
+  "id": "mo-437447",
+  "title": "Closed form for the sum of the integer coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/437447",
+  "module": "OMAStatements.S_mo_437447",
+  "file": "statements/mo-437447.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437447.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $a(n)$ be A002720, i.e., number of partial permutations of an $n$-set; number of $n \\times n$ binary matrices with at most one $1$ in each row and column.\n$$a(n)=\\sum\\limits_{k=0}^{n} k!\\binom{n}{k}^2$$\nNow we need to introduce some functions which are related to binary expansion of $n$:\n\nLet $\\operatorname{wt}(n)$ be A000120, i.e., number of $1$'s in binary expansion of $n$ (or the binary weight of $n$). Here\n$$\\operatorname{wt}(2n+1)=\\operatorname{wt}(n)+1,\\operatorname{wt}(2n)=\\operatorname{wt}(n),\\operatorname{wt}(0)=0$$\nLet\n$$\\ell(n)=\\left\\lfloor\\log_2 n\\right\\rfloor$$\nLet\n$$f(n)=n-2^{\\ell(n)}$$\nLet\n$$g(2^k)=k, g(n)=g(\\left\\lfloor\\frac{n}{2}\\right\\rfloor)$$\nLet\n$$h(2^k-1)=0, h(n)=h(\\left\\lfloor\\frac{n}{2}\\right\\rfloor)+1$$\nLet\n$$s(n)=n+[h(n)>0]2^{h(n)-1}$$\nThen we have an integer coefficients $T(n,k)$ given by\n$$T(0,1)=T(0,2)=1$$\n$$T(0,k)=0, k>2$$\n$$T(n,1)=1, n>0$$\n$$T(n,k)=(\\operatorname{wt}(f(n))+2)(g(n)+1)T(f(n),k-1)+T(s(f(n)),k)$$\nI conjecture that\n$$\\sum\\limits_{k=0}^{2^n-1}\\sum\\limits_{j=1}^{\\operatorname{wt}(k)+2}T(k,j)=2(n+1)a(n)$$\nIs there a way to prove it?",
+  "lean": "theorem main : ∀ n : ℕ,\n    ∑ k ∈ Finset.range (2 ^ n), ∑ j ∈ Finset.Icc 1 (wt k + 2), T k j =\n      2 * (n + 1) * a n",
+  "solution": {
+    "problem_id": "mo-437447",
+    "handle": "shalunov",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166137",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:07:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:14:28Z"
+}

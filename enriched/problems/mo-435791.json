@@ -1,0 +1,36 @@
+{
+  "id": "mo-435791",
+  "title": "Algorithm for generalized Hilbert's Theorem 90 over $\\Bbb R$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/435791",
+  "module": "OMAStatements.S_mo_435791",
+  "file": "statements/mo-435791.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-435791.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\GL}{\\operatorname{GL}}\n\\newcommand{\\R}{{\\Bbb R}}\n\\newcommand{\\C}{{\\Bbb C}}\n$For a natural number $n$, let $z\\in \\GL(n,\\C)$ be a 1-cocycle\nof $G=\\GL_{n,\\R}\\,$, that is,\nan invertible complex matrix such that\n$$z\\cdot\\bar z=1$$\nwhere the bar denotes complex conjugation.\nBy a generalization of Hilbert's Theorem 90,\nwe have $H^1(k,\\GL_n)=1$ for any field $k$, and in particular,\n$H^1(\\R, \\GL_n)=1$.\nIt follows that there exists an element\n$g\\in\\GL(n,\\C)$ such that\n\\begin{equation}\\label{e:1}\n g^{-1}\\cdot \\bar g =z,\\quad\\text{that is,}\\quad \\bar g =g\\cdot z.\\tag{$*$}\n\\end{equation}\n\nFor example, let $n=2$, $z=\\begin{pmatrix} 0&1\\\\1&0\\end{pmatrix}$.\nWrite $g=\\begin{pmatrix} a&b\\\\c&d\\end{pmatrix}$.\nThen \\eqref{e:1} gives\n$$ \\begin{pmatrix} \\bar a&\\bar b\\\\ \\bar c&\\bar d\\end{pmatrix}=\n\\begin{pmatrix} b&a\\\\d&c\\end{pmatrix},$$ that is, $b=\\bar a$ and $c=\\bar d$. Thus\n$$ g=\\begin{pmatrix} a&\\bar a\\\\ \\bar d&d\\end{pmatrix}.$$\nWe choose $a=1$, $d=i$, and we obtain\n\\begin{equation}\\label{e:2}\n g= \\begin{pmatrix} 1& 1\\\\ -i&i\\end{pmatrix}.\\tag{$**$}\n\\end{equation}\n\nQuestion. I need an algorithm that, for given $n$ and\na 1-cocycle $z\\in \\GL(n,\\C)$, will give $g\\in\\GL(n,\\C)$ satisfying …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (z : Matrix (Fin n) (Fin n) ℂ), z * entryConj n z = 1 →\n      ∃ s : Finset (Fin n), (rowCandidate z s).det ≠ 0 ∧\n        entryConj n (rowCandidate z s) = rowCandidate z s * z) ∧\n    rowCandidate (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℂ) {0} =\n      !![1, 1; -Complex.I, Complex.I]",
+  "solution": {
+    "problem_id": "mo-435791",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166079",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:07:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:14:24Z"
+}

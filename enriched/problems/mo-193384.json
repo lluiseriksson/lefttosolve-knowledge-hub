@@ -1,0 +1,37 @@
+{
+  "id": "mo-193384",
+  "title": "Can you always find a regular sequence consisting of monomials?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/193384",
+  "module": "OMAStatements.S_mo_193384",
+  "file": "statements/mo-193384.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-193384.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{k}$ be a field, and let $S=\\mathbb{k}[x_1,x_2,\\ldots,x_n]$. Let $M$ be an $S$-module. A sequence $$f_1,f_2,\\ldots,f_r$$ of polynomials in the maximal ideal $\\langle x_1,\\ldots,x_n\\rangle$ of $S$ is said to be a regular M-sequence if $M/\\langle f_1,\\ldots,f_r\\rangle M\\neq0$ and $f_i$ is a nonzerodivisor on $$M/\\langle f_1,\\ldots,f_{i-1}\\rangle M$$ for each $1\\leq i\\leq r$. The depth of an $S$-module is the common length of the longest regular $M$-sequence. \n\nNow, if $M$ is an $\\mathbb{Z}$-graded $S$-module, one may assume that the polynomials $f_i$ in a regular $I$-sequence are homogeneous. In other words, it is always possible to find a regular sequence of length $depth\\;M$ consisting of homogeneous polynomials. \n\nHowever, when $M$ is $\\mathbb{Z}^n$-graded, it is not always possible to find a regular $M$-sequence consisting of monomials - contrary to what one would perhaps expect from the homogeneous case. \n\nFor example, consider $S=\\mathbb{k}[x,y,z]$ and $M=S/\\langle xyz\\rangle$. Here $depth\\; M=2$ but every monomial is a zerodivisor. \n\nMy question is: If you restrict yourself to the case when $M$ is not only a $\\mathbb{Z}^n$-graded module but actually a monomial …",
+  "lean": "theorem main : ∀ (k : Type) [Field k] (n : ℕ) (A : Set (Fin n →₀ ℕ)),\n    (∀ s ∈ A, ∀ i, s i ≤ 1) → ∀ r : ℕ,\n    (∃ fs : List (MvPolynomial (Fin n) k), fs.length = r ∧\n      (∀ f ∈ fs, f ∈ Ideal.span (Set.range (X : Fin n → MvPolynomial (Fin n) k))) ∧\n      RingTheory.Sequence.IsRegular (monomialIdeal k n A) fs) →\n    ∃ ms : List (MvPolynomial (Fin n) k), ms.length = r ∧\n      (∀ f ∈ ms, ∃ (s : Fin n →₀ ℕ) (c : k), s ≠ 0 ∧ c ≠ 0 ∧ f = monomial s c) ∧\n      RingTheory.Sequence.IsRegular (monomialIdeal k n A) ms",
+  "solution": {
+    "problem_id": "mo-193384",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166136",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:07:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:14:31Z"
+}

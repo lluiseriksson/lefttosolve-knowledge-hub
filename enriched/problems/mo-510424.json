@@ -1,0 +1,36 @@
+{
+  "id": "mo-510424",
+  "title": "Representing integers as sums of binomial coefficients and relative primeness of remainders",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/510424",
+  "module": "OMAStatements.S_mo_510424",
+  "file": "statements/mo-510424.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510424.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivation: This question arose from studying an open problem in ergodic theory. Is the Pascal adic transformation weakly mixing? I tried boiling the problem down to a question about paths through Pascal's triangle and potentially new properties of binomial coefficients.\n\nSetting up the problem\n\nHere is a known formula (sometimes called the hockey-stick identity) involving binomial coefficients. For positive integers $N>k$,\n$$\\binom{N}{k}=\\sum_{n=k-1}^{N-1}\\binom{n}{k-1}.$$\nUsing this formula repeatedly, we will describe an algorithm for encoding any positive integer $x<\\binom{N}{k}$ such that\n$$x=\\sum_{i=1}^{\\ell_x}\\binom{n_i}{k_i}$$\nwhere $N>n_1>n_2>\\ldots>n_{\\ell_x}$ and $k_i\\geq k_{i+1}$.\n\nHere's the algorithm for representing $x$\n\nBegin by letting\n$$j_1=\\min{\\{ j\\in \\mathbb{N}\\cup \\{0\\}: \\binom{N-1-j}{k-1-j}<x\\}}.$$\nLet $N_1=N-1-j_1$ and $k_1=k-1-j_1$.\nDefine the remainder\n$$r_1=x-\\binom{N_1}{k_1}.$$\nFor the inductive step, given $r_i=r_{i-1}-\\binom{N_i}{k_i}$, define $j_{i+1}$ as\n$$j_{i+1}=\\min{\\{ j\\in \\mathbb{N}\\cup \\{0\\}: \\binom{N_i-1-j}{k_i-j}<r_i\\}}.$$\nIf $r_i=1$, set $N_{i+1}=N_i-1-k_i$ and $k_{i+1}=0$, otherwise let\n$N_{i+1}=N_i-1-j_{i+1}$ and …",
+  "lean": "theorem main : ∃ α β : ℝ, 0 < α ∧ 0 < β ∧\n    Set.Infinite {M : ℕ | 0 < M ∧ ∃ (N x : ℕ), M < N ∧ N < x ∧\n      ∃ (φ : Equiv.Perm (Fin (N+1))) (K : Finset (Fin (N+1))),\n        Disjoint K (K.image φ) ∧ α < min (mass N K) (mass N (K.image φ)) ∧\n        ∀ k ∈ K, x < N.choose k.val ∧ x < N.choose (φ k).val ∧\n          |((φ k).val : ℝ) - k.val| < β ∧\n          ∃ c d : ℤ, c ≠ 0 ∧ d ≠ 0 ∧ |(c : ℝ) - d| < β ∧\n            (c : ℝ) * remainder N k.val M x + (d : ℝ) * remainder N (φ k).val M x < β}",
+  "solution": {
+    "problem_id": "mo-510424",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166020",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:03:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:14:29Z"
+}

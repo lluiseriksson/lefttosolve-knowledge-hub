@@ -1,0 +1,37 @@
+{
+  "id": "mo-224397",
+  "title": "Cartesian square root of a measure preserving action",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/224397",
+  "module": "OMAStatements.S_mo_224397",
+  "file": "statements/mo-224397.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-224397.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G \\curvearrowright (X,\\nu)$ be probability measure preserving action of a countable discrete group. When does there exist a probability measure preserving action $G \\curvearrowright (Y,\\mu)$ such that $G \\curvearrowright (X,\\nu)$ is isomorphic to the diagonal action $G \\curvearrowright (Y \\times Y, \\mu \\times \\mu)$?",
+  "lean": "theorem main :\n    ∀ {G : Type v} [Group G] [Countable G] {X : Type u} [MeasurableSpace X]\n      [MulAction G X] (ν : Measure X) [IsProbabilityMeasure ν],\n      PreservesMeasure (G := G) ν →\n        (HasCartesianRoot (G := G) ν ↔ HasIndependentFlip (G := G) ν)",
+  "solution": {
+    "problem_id": "mo-224397",
+    "handle": "pankajarm",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166010",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:04:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:14:33Z"
+}

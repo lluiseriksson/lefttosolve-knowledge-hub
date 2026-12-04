@@ -1,0 +1,37 @@
+{
+  "id": "mo-254235",
+  "title": "The Matrix form of the Van der Pol equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/254235",
+  "module": "OMAStatements.S_mo_254235",
+  "file": "statements/mo-254235.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254235.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivated by the classical Van der Pol equation which has a unique periodic attractor, we consider the following differential equation on $M_{2}(\\mathbb{R})\\times M_{2}(\\mathbb{R}):$\n\n$$(*)\\;\\;\\;\\begin{cases} X'=Y-(X^{3}-X)\\\\\nY'=-X\\end{cases}$$\n\n • Is there a periodic attractor for this 8 dimensional dynamical system? \n\n 2.Does $(*)$ have a periodic orbit which do not enter the diagonal space $$\\{(A,B)\\in M_{2}(\\mathbb{R})\\times M_{2}(\\mathbb{R})\\mid A, B \\;\\;\\text{are diagonal matrices }\\}$$ \n\n • Is it true to say that, similar as the classical 2 dimensional case, the infinity of $\\mathbb{R}^{8}\\simeq M_{2}(\\mathbb{R})\\times M_{2}(\\mathbb{R})$ is structurally unstable , in the following sense?:\n\n\"For every compact set $K\\subset \\mathbb{R}^{8}$, there is a compact set $\\tilde{K} \\supseteq K$ such that whenever $p \\in \\tilde{K}^{c}$ we have $\\phi_{t}(p)\\in K^{c},\\;\\;\\forall t \\leq 0$.\"\n\nHere $\\phi_{t}$ is the flow of the corresponding vector field $(*)$.",
+  "lean": "theorem main : ∃ (X Y : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (T : ℝ),\n    0 < T ∧ Function.Periodic X T ∧ Function.Periodic Y T ∧\n    (∃ s t, (X s, Y s) ≠ (X t, Y t)) ∧\n    (∀ t i j,\n      HasDerivAt (fun s => X s i j) ((Y t - (X t ^ 3 - X t)) i j) t ∧\n      HasDerivAt (fun s => Y s i j) ((-X t) i j) t) ∧\n    ∀ t, ¬ ((X t).IsDiag ∧ (Y t).IsDiag)",
+  "solution": {
+    "problem_id": "mo-254235",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166084",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:07:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:14:20Z"
+}

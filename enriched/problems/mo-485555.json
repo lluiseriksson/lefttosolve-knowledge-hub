@@ -1,0 +1,37 @@
+{
+  "id": "mo-485555",
+  "title": "Mean first passage time upper bounded by transition rates and stationary distribution (continuous-time Markov)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/485555",
+  "module": "OMAStatements.S_mo_485555",
+  "file": "statements/mo-485555.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-485555.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm working on proving an interesting inequality involving traffic and mean first passage times (MFPT) in continuous-time Markov chains. Let me describe the setup and what I've tried so far.\n\nConsider a continuous-time Markov chain with $N$ states, where:\n\n• $\\pi$ is the steady state distribution ($\\pi_k$ is the probability of finding the system in state $k$)\n\n• $W_{ji}$ is the transition rate from state $i$ to state $j$\n\n• The traffic from state $i$ to state $j$ is defined as $T_{ji}=W_{ji}\\pi_i$\n\nFor any two states $m$ and $n$, numerical evidence suggests the following inequalities:\n\n$$T_{nm}(\\langle t_{nm}\\rangle+\\langle t_{mn}\\rangle)\\leq 1$$\n$$T_{mn}(\\langle t_{nm}\\rangle+\\langle t_{mn}\\rangle)\\leq 1$$\n\nwhere $\\langle t_{mn}\\rangle $ is the mean first passage time from state $n$ to state $m$, and $\\langle t_{nm}\\rangle$ is the MFPT from state $m$ to $n$.\n\nMy Attempt\n\nI'm trying to prove these inequalities using the Drazin pseudoinverse expression for the mean first passage time:\n\n$$t_{mn}=\\frac{W^D_{mn}-W^D_{mm}}{\\pi_m}\\geq 0$$\n\nwhere $W^D$ is the Drazin pseudoinverse of the transition rate matrix $W$. A key property of the Drazin pseudoinverse is:\n\n$$W^DW=WW^D=I-\\pi …",
+  "lean": "theorem main :\n    ∀ (ι : Type*) [Fintype ι] (rate : ι → ι → ℝ) (π : ι → ℝ) (t : ι → ι → ℝ),\n      (∀ i j, i ≠ j → 0 ≤ rate i j) →\n      (∀ i j, Relation.ReflTransGen (fun i j => i ≠ j ∧ 0 < rate i j) i j) →\n      (∀ i, 0 < π i) → (∑ i, π i) = 1 →\n      (∀ f : ι → ℝ, (∑ i, π i * generator rate f i) = 0) →\n      HittingTimes rate t →\n      ∀ m n, m ≠ n →\n        π m * rate m n * (t n m + t m n) ≤ 1 ∧\n        π n * rate n m * (t n m + t m n) ≤ 1",
+  "solution": {
+    "problem_id": "mo-485555",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165947",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:03:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:14:25Z"
+}

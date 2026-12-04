@@ -1,0 +1,37 @@
+{
+  "id": "mo-444674",
+  "title": "When is the solution to a linear system of ODEs an algebraic variety?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/444674",
+  "module": "OMAStatements.S_mo_444674",
+  "file": "statements/mo-444674.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444674.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question: Are the following observations well known, and in what general context?\n\nLet $A$ be a diagonalizable $n\\times n$ matrix over $\\mathbb{C}$ and consider the following system of differential equations: $$\\mathbf{x}'(t)=A\\mathbf{x}(t).$$ For a given initial condition $\\mathbf{x}(0)$ the (complex) solution is $$\\mathcal{V}=\\{e^{At}\\mathbf{x}(0): t\\in\\mathbb{C}\\}\\subseteq\\mathbb{C}^n.$$\n\nSometimes the set $\\mathcal{V}$ is a variety. To see this, let $\\mathbf{v}_1,\\ldots,\\mathbf{v}_n$ be a basis of eigenvectors with $A\\mathbf{v}_i=\\lambda_i\\mathbf{v}_i$. Let $V$ be the $n\\times n$ matrix with columns $\\mathbf{v}_1,\\ldots,\\mathbf{v}_n$ and let $\\Lambda$ be the diagonal matrix with diagonal entries $\\lambda_1,\\ldots,\\lambda_n$, so that $$\\begin{align} A &=V\\Lambda V^{-1}\\\\ e^{At}&=Ve^{\\Lambda t}V^{-1} \\\\\n e^{At}\\mathbf{x}(0) &=Ve^{\\Lambda t}V^{-1}\\mathbf{x}(0) \\\\\n \\mathbf{x}(t) &=Ve^{\\Lambda t}V^{-1}\\mathbf{x}(0)\\\\\n V^{-1}\\mathbf{x}(t) &=e^{\\Lambda t}V^{-1}\\mathbf{x}(0).\n\\end{align}$$\nLet $\\mathbf{u}_1^T,\\ldots,\\mathbf{u}_n^T$ be the rows of $S^{-1}$, i.e., the dual basis of $\\mathbf{v}_1,\\ldots,\\mathbf{v}_n$. It follows from the previous equation that …",
+  "lean": "theorem main : ∀ z₀ : Fin 2 → ℂ, cubic z₀ ≠ 0 →\n    Set.range (fun t : ℂ => NormedSpace.exp (t • systemMatrix) *ᵥ z₀) =\n      {z | cubic z = cubic z₀}",
+  "solution": {
+    "problem_id": "mo-444674",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166065",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:07:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:14:27Z"
+}

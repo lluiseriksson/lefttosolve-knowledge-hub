@@ -1,0 +1,36 @@
+{
+  "id": "mo-463479",
+  "title": "Non-adjacent permutations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/463479",
+  "module": "OMAStatements.S_mo_463479",
+  "file": "statements/mo-463479.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463479.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have an $N$ by $M$ table. Suppose that $x=(a,b)$ and $y=(c,d)$ are two locations in the table, specified by their row and column indexes. We say that (x,y) is horizontally adjacent if $c=a$ and $d=b+1$ and vertically adjacent if $c=a+1$ and $d=b$. Note that order matters; for instance, if $(x,y)$ is horizontally adjacent, then $(y,x)$ cannot be horizontally adjacent.\n\nSuppose we permute the $N \\times M$ cells of the table by some permutation $\\pi\\in S_{N\\times M}$. If there exists $(x,y)$ such that both $(x,y)$ and $(\\pi(x), \\pi(y))$ are horizontally adjacent, we say that $\\pi$ is a horizontally adjacent permutation; similarly for vertically adjacent permutations. If $\\pi$ is neither horizontally adjacent nor vertically adjacent, we say that it is a non-adjacent permutation.\n\nLet $f(N,M)$ be the probability that a permutation chosen uniformly at random from $S_{N \\times M}$ is non-adjacent. Can we estimate $f(N,M)$ as $N,M$ grow, or at least provide some non-trivial bounds?\n\nFor what it's worth, it's straightforward to produce a Monte Carlo estimate of $f(N,N)$; the credulous might believe that the following graph is converging to $e^{-2}$.\n\nJudging by the comments, my …",
+  "lean": "theorem main :\n    Tendsto (fun N : ℕ => f N N) atTop (𝓝 (Real.exp (-2)))",
+  "solution": {
+    "problem_id": "mo-463479",
+    "handle": "eoin-or",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165934",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T22:04:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:14:28Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-188290",
+  "title": "How to test if the power of some algebraic number is the rational combination of two specific algebraic numbers?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/188290",
+  "module": "OMAStatements.S_mo_188290",
+  "file": "statements/mo-188290.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-188290.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we are given three algebraic numbers $\\alpha,\\beta,\\gamma$ by presenting their minimal polynomial (degree less than $m$), the goal is to compute all positive integers $n$ such that $\\alpha^n$ lies in the rational combination of $\\beta,\\gamma$.\n\nDoes there exist polynomial time algorithm for this problem?",
+  "lean": "theorem main :\n    ∃ solve : Input → Output,\n      (∃ machine : Turing.TM2ComputableInPolyTime encodeInput encodeOutput solve,\n        ∀ k : machine.tm.K, Finite (machine.tm.Γ k)) ∧\n      ∀ (m : ℕ) (α β γ : ℂ) (ha : HasDegreeBound m α) (hb : HasDegreeBound m β)\n        (hc : HasDegreeBound m γ),\n        ∀ n : ℕ,\n          (solve (inputOf m ha hb hc)).Contains n ↔\n            0 < n ∧ ∃ r s : ℚ, α ^ n = (r : ℂ) * β + (s : ℂ) * γ",
+  "solution": {
+    "problem_id": "mo-188290",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166029",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T22:03:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:14:30Z"
+}
