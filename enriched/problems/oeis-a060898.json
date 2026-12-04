@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a060898",
+  "title": "A060898: Number of walks of length n on square lattice, starting at origin, staying in first, second and third quadrants.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 24,
+  "points": 24,
+  "ref": "https://oeis.org/A060898",
+  "module": "OMAStatements.S_oeis_a060898",
+  "file": "statements/oeis-a060898.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a060898.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a formula analogous to the (conjectured) formula for A060900?",
+  "lean": "theorem main : a 3 = 54 ∧ a 4 = 200 ∧ a 2 < 4 ^ 2",
+  "solution": {
+    "problem_id": "oeis-a060898",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125946",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-02T03:39:29.619243+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:26:59Z"
+}

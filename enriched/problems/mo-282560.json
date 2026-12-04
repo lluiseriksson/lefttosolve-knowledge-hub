@@ -1,0 +1,37 @@
+{
+  "id": "mo-282560",
+  "title": "Can C*/W*-algebras be realized as (involutive?) monoid/co-monoid objects?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282560",
+  "module": "OMAStatements.S_mo_282560",
+  "file": "statements/mo-282560.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282560.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to know how close one can get to realizing the category of C*-algebras as a category of monoid objects. Related (almost, but not quite, duplicate) questions are: \n\n• \"Recovering a monoidal category from its category of monoids\" (second half of question); see Yemen Choi's answer. \n\n• \"Which W*-algebras are the duals of C*-coalgebras?\". In particular Dmitri Pavlov's Comment.\n\nJ.M. Egger attempted to do this in the category of operator spaces using the Haagerup tensor product: http://www.mscs.dal.ca/~jegger/ioa.pdf (also available at: http://cheng.staff.shef.ac.uk/pssl85/egger.pdf) . The $*$-operation complicates things a bit; one must deal with \"involutive monoids\". He writes down a nice category of involutive monoids that C*-algebras are are included in, but not every such involutive monoid is C*-algebraic (c.f. example 4.6).\n\nThis reference is from 2007, and I'm not familiar with the operator systems literature, so perhaps someone else has something written down. Here is a subquestion:\n\n Is it possible to reproduce what Egger does in the category of operator systems and completely positive maps instead of operator spaces and completely bounded maps? \n\nMy superficial …",
+  "lean": "theorem main :\n    ∀ (A : Type) [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A],\n     \n    ((∃ x y : A, x * y ≠ y * x) →\n      ∀ C : Set (A ⊗[ℂ] A), ContainsPositiveTensors A C → ¬ MulIsPositiveOn A C) ∧\n    ((∀ x y : A, x * y = y * x) →\n      MulIsPositiveOn A\n        (AddSubmonoid.closure {t | ∃ a b : A, 0 ≤ a ∧ 0 ≤ b ∧ t = a ⊗ₜ[ℂ] b}))",
+  "solution": {
+    "problem_id": "mo-282560",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126734",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T03:39:31.333473+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:26:59Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-351552",
+  "title": "Convergence of Quasi-Newton method with fixed derivative",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/351552",
+  "module": "OMAStatements.S_mo_351552",
+  "file": "statements/mo-351552.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351552.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the Newton iteration \n\n$x^{(k+1)} = x^{(k)} - DF( x^{(k)} )^{-1} \\cdot F( x^{(k)} )$\n\nto find a zero of a function $F : \\mathbb R^k \\rightarrow \\mathbb R^k$. If we freeze the first derivative, we get the quasi-Newton method\n\n$x^{(k+1)} = x^{(k)} - DF( x^{(1)} )^{-1} \\cdot F( x^{(k)} )$\n\nThis way, we do not need to invert a matrix at every step, at the cost of possibly worse convergence. \n\nQuestion: What is known about the convergence of the second iteration? This trick seems to be quite common in practical computations, but I have had a hard time finding any discussion of its convergence. Even a non-optimal estimate would interest me.",
+  "lean": "theorem main : ∀ (d : ℕ) (F : E d → E d) (root start : E d)\n    (A : E d ≃L[ℝ] E d) (r q : ℝ),\n    0 ≤ r → 0 ≤ q → q < 1 → F root = 0 → start ∈ Metric.closedBall root r →\n    HasFDerivAt F A.toContinuousLinearMap start →\n    (∀ x ∈ Metric.closedBall root r, DifferentiableAt ℝ F x ∧\n      ‖ContinuousLinearMap.id ℝ (E d) - A.symm.toContinuousLinearMap.comp (fderiv ℝ F x)‖ ≤ q) →\n    let step := fun x : E d ↦ x - A.symm (F x)\n    (∀ n : ℕ, dist (step^[n] start) root ≤ q ^ n * dist start root) ∧\n      Tendsto (fun n : ℕ ↦ step^[n] start) atTop (nhds root)",
+  "solution": {
+    "problem_id": "mo-351552",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74391",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T07:11:31.802238+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:26:53Z"
+}

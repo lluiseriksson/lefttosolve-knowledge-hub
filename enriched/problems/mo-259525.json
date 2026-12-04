@@ -1,0 +1,36 @@
+{
+  "id": "mo-259525",
+  "title": "Isbell duality for profunctors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/259525",
+  "module": "OMAStatements.S_mo_259525",
+  "file": "statements/mo-259525.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259525.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\def\\L{\\mathfrak{L}}\\def\\Prof{\\mathsf{Prof}}$Let $A,B$ be two $\\cal V$-categories, and define the functor\n$$\n\\L : \\Prof(A,B) \\to \\Prof(B,A)\n$$\nsending $K : A^° \\times B \\to \\cal V$ into $\\L(K) : (b,a)\\mapsto {\\cal V}^{A^°}(K(-,b), \\hom(-,a))$. $\\L(K)$ is defined by the \"deduction\"\n$$\n\\begin{array}{c}\nA^° \\otimes B \\overset{K}{\\rightarrow} {\\cal V} \\qquad A^°\\otimes C \\overset{F}{\\rightarrow}{\\cal V} \\\\ \\hline\nB^° \\otimes A \\overset{L(K)}{\\rightarrow} {\\cal V} \\qquad A^°\\otimes C \\overset{F}{\\rightarrow}{\\cal V} \\\\\\hline\nB^° \\otimes A \\otimes A^° \\otimes C \\overset{(L(K),F)}{\\rightarrow} {\\cal V}\\otimes {\\cal V} \\to {\\cal V}\\\\\\hline\nB^°\\otimes C \\overset{\\int^{A}L(K)\\otimes F}{\\rightarrow} {\\cal V}\n\\end{array}\n$$\n\n• Given $K : A^°\\times B\\to \\cal V$ and $F : A^°\\times C \\to \\cal V$, the coend\n$$\n\\int^a \\L(K)(-,a) \\otimes F(a,-)\n$$\ndefines a profunctor $B^°\\times C \\to \\cal V$; does it have a manifest universal property?\n\n• It is a matter of computation that $\\L(\\hom(1,F)) = \\hom(F,1)$ and hence\n$$\n\\L(\\hom(1,F)) \\dashv \\hom(1,F)\n$$ \nare there other examples of nonrepresentable profunctors $P$ such that $\\L(P) \\dashv P$?\n\n• There is a dual construction of a functor $\\mathfrak{R}$. …",
+  "lean": "theorem main :\n    ∃ (X : Type) (_ : SmallCategory X) (Y : Type) (_ : SmallCategory Y) (P : Prof X Y),\n      (¬ ∃ F : Y ⥤ X, Nonempty (ProfIso P (homL F))) ∧\n      (¬ ∃ G : X ⥤ Y, Nonempty (ProfIso P (homR G))) ∧\n      IsAdj (isbellL P) P",
+  "solution": {
+    "problem_id": "mo-259525",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126720",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T03:39:28.86304+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:27:01Z"
+}

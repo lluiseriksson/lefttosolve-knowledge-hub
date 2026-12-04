@@ -1,0 +1,36 @@
+{
+  "id": "mo-311275",
+  "title": "Direct proof of Closed Graph Theorem (or Bounded Inverse Theorem) from Uniform Boundedness Principle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/311275",
+  "module": "OMAStatements.S_mo_311275",
+  "file": "statements/mo-311275.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311275.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking for a direct proof of the Closed Graph Theorem (or Bounded Inverse Theorem) from the Uniform Boundedness Principle. But I can't find one in the literature. \n\nI'm hoping there's a nice proof of the Closed Graph Theorem of the following form. Let $T:X \\to Y$ be a closed linear map between Banach spaces. \nDefine a family $\\{T_{\\alpha}\\}_{\\alpha \\in A}$ of bounded linear maps from $X$ to $Y$ (or from $X$ to another normed space $Z$) such that $\\sup_{\\alpha \\in A} \\| T_{\\alpha}(x) \\| < \\infty$ for all $x \\in X$ and $\\| T \\| \\leq \\sup_{\\alpha \\in A} \\| T_{\\alpha}\\|$. Conclude using Uniform Boundedness Principle. Of course, coming up with the family $\\{T_{\\alpha}\\}_{\\alpha \\in A}$ is the hard part. \n\nSimilarly/Alternatively, I'd be very happy to see a proof of the Bounded Inverse Theorem of the following form. Let $T:X \\to Y$ be a bounded linear bijection between Banach spaces. \nDefine a family $\\{S_{\\alpha}\\}_{\\alpha \\in A}$ of bounded linear maps from $Y$ to $X$ such that $\\sup_{\\alpha \\in A} \\| S_{\\alpha}(y) \\| < \\infty$ for all $y \\in Y$ and $\\| T^{-1} \\| \\leq \\sup_{\\alpha \\in A} \\| S_{\\alpha}\\|$. Conclude using Uniform Boundedness Principle. \n\nI was inspired by this …",
+  "lean": "theorem main : ∀ (𝕜 : Type*) [RCLike 𝕜] (X Y : Type*) [NormedAddCommGroup X] [NormedSpace 𝕜 X]\n    [CompleteSpace X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [CompleteSpace Y] (T : X →ₗ[𝕜] Y),\n    IsClosed (T.graph : Set (X × Y)) → Continuous T",
+  "solution": {
+    "problem_id": "mo-311275",
+    "handle": "peyton-thalman",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/109244",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T18:31:12.314787+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:26:50Z"
+}

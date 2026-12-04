@@ -1,0 +1,36 @@
+{
+  "id": "mo-421137",
+  "title": "Karamata's Abelian/Tauberian Theorem in the complex plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/421137",
+  "module": "OMAStatements.S_mo_421137",
+  "file": "statements/mo-421137.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421137.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following result is well known (a particular case of Karamata's Tauberian Theorem for Power Series in Corollary 1.7.3 of Regular variation by Bingham, Goldie & Teugels):\n\nFix $c, \\rho>0$. If $(a_n)_{n \\geq 1}$ is a sequence of nonnegative real numbers and the power-series $A(s)=\\sum_{n=0}^{\\infty}a_n s^n$ converges for $s \\in [0,1)$, then the following are equivalent:\n\n(i) $\\sum_{k=0}^n a_k \\sim c n^\\rho / \\Gamma(1+\\rho)$ as $n \\to \\infty$\n\n(ii) $A(s) \\sim c /(1-s)^\\rho$ as $s \\uparrow 1$.\n\nQuestion. Assume that (i) and (ii) above are in force. Is it true that\n$$\\label{1}\\tag{1} A(z) \\sim c/(1-z)^\\rho \\qquad \\textrm{as} \\qquad z \\in \\mathbb{C}, |z|<1?$$\n\nIt is not too difficult to check that when $z \\to 1$ in a Stolz region (i.e. in a cone) we indeed have $A(z) \\sim c/(1-z)^\\rho$. The question is whether this also holds along tangential limits.\n\nI am aware that in the somewhat related context of Abel-Stolz's theorem, there are counterexamples where tangential limits do not exist. But in these counterexamples the coefficients do not satisfy the nonnegativity condition, so I am wondering if the condition $a_n \\geq 0$ implies \\eqref{1}.\n\nEdit: Question': Does \\eqref{1} hold if …",
+  "lean": "theorem main : ¬ ∀ (c ρ : ℝ), 0 < c → 0 < ρ → ∀ a : ℕ → ℝ, (∀ n, 0 ≤ a n) →\n    (∀ s : ℝ, 0 ≤ s → s < 1 → Summable fun n => a n * s ^ n) →\n    (fun n : ℕ => ∑ k ∈ Finset.range (n + 1), a k) ~[atTop]\n      (fun n : ℕ => c * (n : ℝ) ^ ρ / Real.Gamma (1 + ρ)) →\n    (fun s : ℝ => ∑' n, a n * s ^ n) ~[𝓝[<] 1] (fun s : ℝ => c / (1 - s) ^ ρ) →\n    (fun z : ℂ => ∑' n, (a n : ℂ) * z ^ n) ~[𝓝[Metric.ball 0 1] 1]\n      (fun z : ℂ => (c : ℂ) / (1 - z) ^ (ρ : ℂ))",
+  "solution": {
+    "problem_id": "mo-421137",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126229",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T03:39:31.550468+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:26:58Z"
+}

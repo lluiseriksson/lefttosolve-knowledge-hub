@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a241922",
+  "title": "A241922: Smallest k^2>=0 such that n-k^2 is semiprime, or a(n)=2 if there is no such k^2.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A241922",
+  "module": "OMAStatements.S_oeis_a241922",
+  "file": "statements/oeis-a241922.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a241922.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If n = m^2, m>=2, then the condition {a(n) differs from 2} is equivalent to the Goldbach binary conjecture. Indeed, if m^2 - k^2 is semiprime, then (m-k)*(m+k) = p*q, where p<=q are primes. Here we consider two possible cases. 1) m-k=1, m+k=p*q and 2) m-k=p, m+k=q. But in the first case k=m-1>m-p, i.e., more than k in the second case. In view of the minimality k, we only have to consider case 2). In this case we have m-/+k both are primes p<=q (with equality in case k=0) and thus 2*m = p + q. Conversely, let the Goldbach conjecture be true. Then for a perfect square n>=4, we have 2*sqrt(n)=p+q (p<=q are both primes). Thus n=((p+q)/2)^2 and n-((p-q)/2)^2=p*q is semiprime. Hence a(n) is a square not exceeding ((p-q)/2)^2. · All these numbers are in A100570. Thus the Goldbach binary conjecture is true if and only if A100570 does not contain perfect squares. · The largest term found in the f",
+  "lean": "theorem main : ∀ m : ℕ, 2 ≤ m →\n    ((a (m ^ 2) ≠ 2 ↔\n        (∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p + q = 2 * m) ∨ Nat.IsSemiprime (2 * m - 1)) ∧\n      ∀ p q : ℕ, p.Prime → q.Prime → p ≤ q → p + q = 2 * m → a (m ^ 2) ≤ ((q - p) / 2) ^ 2)",
+  "solution": {
+    "problem_id": "oeis-a241922",
+    "handle": "ignaciobernardo",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124976",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T03:28:31.539754+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:27:04Z"
+}

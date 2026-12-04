@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1806.04220",
+  "title": "Proof of the path localization conjecture for directed polymers",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1806.04220",
+  "module": "OMAStatements.S_arxiv_1806_04220",
+  "file": "statements/arxiv-1806.04220.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1806.04220.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is a well-known open problem in the literature on random polymers to show that a directed polymer in random environment localizes around a favorite path at low temperature.\n\nIt is a well-known open problem in the literature on random polymers to show that a directed polymer in random environment localizes around a favorite path at low temperature. A precise statement of this conjecture is formulated and proved in this article.",
+  "lean": "theorem main : ∀ (d n : ℕ) (μ : LatticePath d n → ℝ), (∀ p, 0 ≤ μ p) → ∑ p, μ p = 1 →\n    ell μ ^ 2 ≤ rho μ ∧ rho μ ≤ ell μ",
+  "solution": {
+    "problem_id": "arxiv-1806.04220",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126491",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-02T03:32:11.112357+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:27:02Z"
+}

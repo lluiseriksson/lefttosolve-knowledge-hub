@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T07:17:15Z` (Cycle #85).
+Updated `2026-12-04T07:27:13Z` (Cycle #86).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -71,9 +71,9 @@ Updated `2026-12-04T07:17:15Z` (Cycle #85).
 ## Top Active Reduction Trees (Last 24h Surge)
 
 - **`Erdos1052.erdos_1052`**: `84` steps solved in last 24h (`3462` total solved steps)
-- **`Erdos396.erdos_396`**: `22` steps solved in last 24h (`908` total solved steps)
+- **`Erdos396.erdos_396`**: `22` steps solved in last 24h (`910` total solved steps)
 - **`Erdos101.erdos_101`**: `21` steps solved in last 24h (`1112` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `13` steps solved in last 24h (`934` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `14` steps solved in last 24h (`934` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `6` steps solved in last 24h (`323` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `4` steps solved in last 24h (`103` total solved steps)
@@ -87,6 +87,7 @@ Updated `2026-12-04T07:17:15Z` (Cycle #85).
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `2` steps solved in last 24h (`8` total solved steps)
+- **`Erdos19.erdos_19`**: `1` steps solved in last 24h (`6` total solved steps)
 - **`Erdos393.erdos_393.variants.bui_pratt_zaharescu`**: `1` steps solved in last 24h (`5` total solved steps)
 - **`arxiv-1804.07104`**: `1` steps solved in last 24h (`4` total solved steps)
 - **`oeis-a127441`**: `1` steps solved in last 24h (`1` total solved steps)
@@ -99,4 +100,3 @@ Updated `2026-12-04T07:17:15Z` (Cycle #85).
 - **`Erdos642.erdos_642`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`Erdos643.erdos_643.variants.exact_t_ge_four`**: `1` steps solved in last 24h (`4` total solved steps)
 - **`oeis-a293659`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`Erdos1159.erdos_1159`**: `1` steps solved in last 24h (`2` total solved steps)

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1901.05276",
+  "title": "Spiders' webs in the punctured plane",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1901.05276",
+  "module": "OMAStatements.S_arxiv_1901_05276",
+  "file": "statements/arxiv-1901.05276.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1901.05276.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By way of contrast with transcendental entire functions, we conjecture that there is no transcendental self-map of $\\mathbb{C}^*$ for which the fast escaping set $A(f)$ is such a spider's web.\n\nMany authors have studied sets, associated with the dynamics of a transcendental entire function, which have the topological property of being a spider's web. In this paper we adapt the definition of a spider's web to the punctured plane. We give several characterisations of this topological structure, and study the connection with the usual spider's web in $\\mathbb{C}$. We show that there are many transcendental self-maps of $\\mathbb{C}^*$ for which the Julia set is such a spider's web, and we construct a transcendental self-map of $\\mathbb{C}^*$ for which the escaping set $I(f)$ has this structure and hence is connected. By way of contrast with transcendental entire functions, we conjecture that there is no transcendental self-map of $\\mathbb{C}^*$ for which the fast escaping set $A(f)$ is such a spider's web.",
+  "lean": "theorem main : ∀ (lam : ℝ) (z : ℂ), 2 ≤ lam → 2 ≤ z.re →\n    0.7 * lam * z.re ≤ (f lam z).re",
+  "solution": {
+    "problem_id": "arxiv-1901.05276",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126509",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-02T03:36:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:27:01Z"
+}

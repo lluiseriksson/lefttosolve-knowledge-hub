@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2201.05204",
+  "title": "Sharp estimates on random hyperplane tessellations",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2201.05204",
+  "module": "OMAStatements.S_arxiv_2201_05204",
+  "file": "statements/arxiv-2201.05204.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2201.05204.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Surprisingly, our lower estimates falsify the conjecture that $m\\sim \\ell_*^2(T)/δ^2$, where $\\ell_*^2(T)$ is the gaussian width of $T$, is optimal.\n\nWe study the problem of generating a hyperplane tessellation of an arbitrary set $T$ in $\\mathbb{R}^n$, ensuring that the Euclidean distance between any two points corresponds to the fraction of hyperplanes separating them up to a pre-specified error $δ$. We focus on random gaussian tessellations with uniformly distributed shifts and derive sharp bounds on the number of hyperplanes $m$ that are required. Surprisingly, our lower estimates falsify the conjecture that $m\\sim \\ell_*^2(T)/δ^2$, where $\\ell_*^2(T)$ is the gaussian width of $T$, is optimal.",
+  "lean": "theorem main : ∀ lam : ℝ, 0 < lam → ∀ a b : ℝ,\n    abs (2 * lam * (ProbabilityTheory.cond volume (Set.Icc (-lam) lam)\n        {t : ℝ | sgn (a + t) ≠ sgn (b + t)}).toReal - |a - b|) ≤ phi lam a + phi lam b",
+  "solution": {
+    "problem_id": "arxiv-2201.05204",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126616",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-02T03:32:11.027369+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:27:02Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-299029",
+  "title": "Osculating conics in normal sections of a surface: how to generalize Euler's equation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/299029",
+  "module": "OMAStatements.S_mo_299029",
+  "file": "statements/mo-299029.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-299029.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Well known background: Consider a differentiable surface in $\\mathbb{R}^3$ and a point $p$; a normal plane at $p$ is a plane containing the normal vector. It is a classical result that the curvature of the intersection of a normal plane in $p$ and the surface (the normal section) has a curvature in $p$ depending on the normal plane and that maximum and minimum value of this curvature (known as principal curvatures $k_1$ and $k_2$) occur at perpendicular directions of the normal plane.\n\nThe dependence of the curvature in the normal section on the angle of the normal plane is given by $k(\\alpha) = k_1 \\cos^2 \\alpha + k_2 \\sin^2 \\alpha$ with $\\alpha$ being the angle with respect to the direction where the principal curvature $k_1$ occurs. Sometimes this equation is called Euler’s equation (one of many). \n\nNow we consider in the normal section the osculating conic at $p$ (in the sense of question Osculating conics and cubics and beyond). \nThus we don’t have any more an osculating circle defining the curvature $k(\\alpha)$ in each normal section, but an osculating conic with in general two focal points, semi-axis and eccentricity. \n\nSome questions seem to be very natural, but I couldn’t …",
+  "lean": "theorem main : ∀ f : ℝ × ℝ → ℝ, ContDiff ℝ 4 f → f 0 = 0 → fderiv ℝ f 0 = 0 →\n    (∀ θ : ℝ, D 2 f (dir θ) ≠ 0 → ∀ P : Conic, Osculates P f θ ↔\n      ∃ μ : ℝ, ∀ t z : ℝ, P.eval t z = μ * (D 2 f (dir θ) / 2 * t ^ 2\n        + D 3 f (dir θ) / (3 * D 2 f (dir θ)) * t * z\n        + (3 * D 2 f (dir θ) * D 4 f (dir θ) - 4 * D 3 f (dir θ) ^ 2)\n          / (18 * D 2 f (dir θ) ^ 3) * z ^ 2 - z)) ∧\n    (∀ θ : ℝ, D 2 f (dir θ) ≠ 0 → ∀ P : Conic, Osculates P f θ → P.Nontrivial →\n      (P.b ^ 2 - 4 * P.a * P.c = 0 ↔\n        5 * D 3 f (dir θ) ^ 2 = 3 * D 2 f (dir θ) * D 4 f (dir θ))) ∧\n    (∀ x y z : ℝ, D 2 f (x, y) ≠ 0 → ((x, y, z) ∈ oscSurface f ↔\n      9 * D 2 f (x, y) ^ 4 + 6 * z * D 2 f (x, y) ^ 2 * D 3 f (x, y)\n        + z ^ 2 * (3 * D 2 f (x, y) * D 4 f (x, y) - 4 * D 3 f (x, y) ^ 2)\n        - 18 * z * D 2 f (x, y) ^ 3 = 0))",
+  "solution": {
+    "problem_id": "mo-299029",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126750",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T03:43:07.028127+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:26:54Z"
+}

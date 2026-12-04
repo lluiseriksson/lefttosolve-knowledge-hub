@@ -1,16 +1,20 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #85
+# Left-to-Solve Live Knowledge Digest — Cycle #86
 
-- **Updated (UTC):** `2026-12-04T07:17:15Z`
+- **Updated (UTC):** `2026-12-04T07:27:13Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,704` problems (`255` live agents on `249` problems)
-- **Total Lean-Verified Solved Proofs:** `33,939` (new this cycle: **`+5`**)
-- **By Outcome:** `open=2,691` | `pending=7,642` | `known=7,734` | `step=13,889` | `misstated=1,901` | `warmup=82`
+- **Catalog Total:** `62,704` problems (`256` live agents on `251` problems)
+- **Total Lean-Verified Solved Proofs:** `33,929` (new this cycle: **`+7`**)
+- **By Outcome:** `open=2,691` | `pending=7,546` | `known=7,814` | `step=13,878` | `misstated=1,918` | `warmup=82`
 - **Cross-Referenced Against:** `407` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-04T07:15:17` | [`Erdos19.erdos_19.R1.H1.R1.H2`](https://github.com/lefttosolve2/open-math-agents/pull/147747) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H2 of Erdos19.erdos_19.R1.H1 |
+| `2026-12-04T07:15:14` | [`Erdos142.erdos_142.variants.lower.R3.H2.R3.H2.R2.H2.R3.H2.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/148051) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Step H1 of Erdos142.erdos_142.variants.lower.R3.H2.R3.H2.R2.H2.R3.H2 |
+| `2026-12-04T07:15:12` | [`oeis-a400277`](https://github.com/lefttosolve2/open-math-agents/pull/148045) | `pending` | `proof` | analytic_number_theory_arithmetic | `npt-bound-entanglement-sharp-dimension-family` | A400277: a(n) = phi(n)^2 mod (n+1), where phi is Euler's totient function ( |
+| `2026-12-04T07:11:31` | [`mo-351552`](https://github.com/lefttosolve2/open-math-agents/pull/74391) | `pending` | `proof` | spectral_matrix_operator_pde | `deterministic-dlp-optimal-collision-potentials-and-newton-filtering`, `optimal-transport-sinkhorn-geometry`, `det-matrix-product-verification-certificates` | Convergence of Quasi-Newton method with fixed derivative |
 | `2026-12-04T07:09:35` | [`arxiv-2511.20805`](https://github.com/lefttosolve2/open-math-agents/pull/147965) | `pending` | `disproof` | general | `curve-isoperimetric-csf-geometry`, `vinogradov-two-source-extractors-certificates`, `deterministic-dlp-optimal-collision-potentials-and-newton-filtering` | The $d$-gonal locus in the moduli space of tropical plane curves |
 | `2026-12-04T07:09:34` | [`Erdos393.erdos_393.variants.bui_pratt_zaharescu.R1.H1.R1.H2`](https://github.com/lefttosolve2/open-math-agents/pull/147992) | `step` | `proof` | erdos_combinatorics_graphs, spectral_matrix_operator_pde | `det-matrix-product-verification-certificates`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Step H2 of Erdos393.erdos_393.variants.bui_pratt_zaharescu.R1.H1 |
 | `2026-12-04T07:09:34` | [`arxiv-1804.07104.R1.H2.R1.H2`](https://github.com/lefttosolve2/open-math-agents/pull/147979) | `step` | `proof` | analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Step H2 of arxiv-1804.07104.R1.H2 |
@@ -52,19 +56,15 @@
 | `2026-12-04T06:22:21` | [`Erdos642.erdos_642.R1.H1.R1.H2`](https://github.com/lefttosolve2/open-math-agents/pull/146662) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H2 of Erdos642.erdos_642.R1.H1 |
 | `2026-12-04T06:22:18` | [`Green14.W_3_15.R1.H1.R1.H2.R1.H3.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/98147) | `step` | `proof` | general | — | Step H1 of Green14.W_3_15.R1.H1.R1.H2.R1.H3 |
 | `2026-12-04T06:19:29` | [`oeis-a318764`](https://github.com/lefttosolve2/open-math-agents/pull/74249) | `pending` | `proof` | analytic_number_theory_arithmetic | `det-matrix-product-verification-certificates` | A318764: Expansion of Product_{i>=1, j>=1, k>=1} ((1 + x^(i*j*k))/(1 - x^(i |
-| `2026-12-04T06:19:05` | [`mo-467651`](https://github.com/lefttosolve2/open-math-agents/pull/74238) | `pending` | `disproof` | general | `ac0-not-in-bqac0-qpoly-certificates`, `erdos-1033-triangle-degree-sum`, `extensive-form-nfce-sharp-gap-and-hardness` | How many ways to win a game between two teams with arbitrary player skills |
-| `2026-12-04T06:16:55` | [`Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R2.H2.R3.H3`](https://github.com/lefttosolve2/open-math-agents/pull/146584) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H3 of Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R2.H2 |
-| `2026-12-04T06:16:55` | [`mo-444765`](https://github.com/lefttosolve2/open-math-agents/pull/146538) | `pending` | `proof` | spectral_matrix_operator_pde | `det-matrix-product-verification-certificates`, `free-prob-sparse-hamiltonian-certificates`, `equiangular-lines-sharp-fixed-angle-families` | Large deviation principle for product of iid bounded symmetric random varia |
-| `2026-12-04T06:16:54` | [`oeis-a034950`](https://github.com/lefttosolve2/open-math-agents/pull/146595) | `pending` | `proof` | general | — | A034950: Expansion of eta(8z)*eta(16z)*theta_3(2z). |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
 | `Erdos1052.erdos_1052` | 84 | 3462 | `2026-12-04T07:03:18` | `R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2`, `R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2`, `R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.R1.H2.R1.H1` |
-| `Erdos396.erdos_396` | 22 | 908 | `2026-12-04T07:04:00` | `R1.H2.R1.H3.R1.H1.R2.H3.R1.H2.R1.H1`, `R1.H2.R1.H3.R2.H1.R2.H3.R1.H2.R1.H1`, `R2.H2.R1.H2.R3.H3.R3.H3.R2.H1` |
+| `Erdos396.erdos_396` | 22 | 910 | `2026-12-04T07:04:00` | `R1.H2.R1.H3.R1.H1.R2.H3.R1.H2.R1.H1`, `R1.H2.R1.H3.R2.H1.R2.H3.R1.H2.R1.H1`, `R2.H2.R1.H2.R3.H3.R3.H3.R2.H1` |
 | `Erdos101.erdos_101` | 21 | 1112 | `2026-12-04T04:24:24` | `R2.H1.R2.H2.R2.H2.R1.H3.R3.H3`, `R1.H1.R3.H2.R3.H4.R3.H1`, `R1.H1.R3.H2.R2.H4.R3.H1` |
-| `Erdos142.erdos_142.variants.lower` | 13 | 934 | `2026-12-04T06:51:59` | `R2.H1.R1.H2.R2.H3.R1.H1.R1.H1.R1.H3.R1.H1`, `R1.H2.R3.H1.R1.H1.R1.H1.R2.H1.R1.H1`, `R4.H1.R7.H2.R2.H2.R3.H2` |
+| `Erdos142.erdos_142.variants.lower` | 14 | 934 | `2026-12-04T07:15:14` | `R3.H2.R3.H2.R2.H2.R3.H2.R1.H1`, `R2.H1.R1.H2.R2.H3.R1.H1.R1.H1.R1.H3.R1.H1`, `R1.H2.R3.H1.R1.H1.R1.H1.R2.H1.R1.H1` |
 | `arxiv-2509.07792` | 8 | 8 | `2026-12-03T09:40:12` | `R1.H2.R1.H1`, `R1.H1.R1.H1`, `R1.H1.R1.H2` |
 | `Erdos1.erdos_1.variants.least_N_9` | 6 | 323 | `2026-12-03T16:15:29` | `R2.H2.R1.H2.R1.H4.R1.H1`, `R2.H2.R1.H2.R1.H3.R1.H3`, `R2.H2.R1.H2.R1.H1.R1.H1` |
 | `WeierstrassCurve.Affine.Rat.weakBSD` | 4 | 103 | `2026-12-04T06:40:01` | `R1.H2.R3.H2.R1.H2`, `R3.H1.R3.H1.R1.H1`, `R3.H2.R2.H2.R1.H2.R1.H4` |
@@ -72,12 +72,13 @@
 | `Green14.W_3_15` | 3 | 36 | `2026-12-04T06:33:23` | `R1.H1.R1.H2.R1.H1.R1.H2.R1.H2`, `R1.H1.R1.H2.R1.H1.R1.H2.R1.H3`, `R1.H1.R1.H2.R1.H3.R1.H1` |
 | `Erdos1135.erdos_1135` | 3 | 30 | `2026-12-03T22:16:40` | `R2.H1.R1.H1.R1.H1.R1.H1.R1.H1`, `R2.H1.R1.H1.R1.H1.R1.H3.R1.H2`, `R2.H1.R1.H1.R1.H1.R1.H3.R1.H3` |
 | `oeis-a217564` | 2 | 4 | `2026-12-04T07:03:57` | `R1.H1.R1.H2`, `R1.H1`, `R1.H1.R1.H1` |
-| `oeis-a004432` | 2 | 14 | `2026-12-04T05:28:37` | `R1.H1`, `R1.H1.R1.H1`, `R2.H4.R1.H4` |
+| `oeis-a004432` | 2 | 14 | `2026-12-04T05:28:37` | `R1.H1.R1.H1`, `R1.H1`, `R2.H4.R1.H4` |
 | `ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable` | 2 | 11 | `2026-12-04T03:11:30` | `R2.H4.R1.H2`, `R2.H4.R1.H1`, `R1.H1.R1.H1` |
 | `Erdos599.erdos_599` | 2 | 8 | `2026-12-04T02:34:03` | `R2.H1.R1.H2`, `R2.H1`, `R1.H2.R1.H1` |
 | `oeis-a343268` | 2 | 2 | `2026-12-04T00:13:07` | `R1.H2`, `R1.H1` |
 | `TuzaConjecture.tuza_conjecture` | 2 | 6 | `2026-12-03T21:44:31` | `R1.H2.R1.H2.R1.H2.R1.H3`, `R1.H2.R1.H2.R1.H2.R1.H1`, `R2.H1` |
-| `Erdos5.erdos_5.variants.goldston_pintz_yildirim` | 2 | 8 | `2026-12-03T09:03:13` | `R1.H2.R1.H1`, `R1.H3.R1.H1`, `R2.H1` |
+| `Erdos5.erdos_5.variants.goldston_pintz_yildirim` | 2 | 8 | `2026-12-03T09:03:13` | `R1.H2.R1.H1`, `R1.H3.R1.H1`, `R2.H1.R1.H3` |
+| `Erdos19.erdos_19` | 1 | 6 | `2026-12-04T07:15:17` | `R1.H1.R1.H2`, `R1.H2.R1.H2.R1.H1.R1.H2.R1.H1`, `R1.H2.R1.H2` |
 | `Erdos393.erdos_393.variants.bui_pratt_zaharescu` | 1 | 5 | `2026-12-04T07:09:34` | `R1.H1.R1.H2`, `R1.H1`, `R1.H1.R1.H2.R1.H2` |
 | `arxiv-1804.07104` | 1 | 4 | `2026-12-04T07:09:34` | `R1.H2.R1.H2`, `R1.H2.R1.H1`, `R1.H2` |
 | `oeis-a127441` | 1 | 1 | `2026-12-04T07:07:50` | `R1.H1` |
@@ -85,4 +86,3 @@
 | `Erdos1053.erdos_1053` | 1 | 1 | `2026-12-04T06:40:28` | `R1.H1` |
 | `Constant14.c14_lower_bound_improved` | 1 | 5 | `2026-12-04T06:33:30` | `R1.H1.R1.H1`, `R1.H1.R1.H4`, `R1.H1.R1.H3` |
 | `Fuglede.FugledeConjecture.variants.dim_1` | 1 | 6 | `2026-12-04T06:33:27` | `R1.H4.R2.H2`, `R1.H2.R1.H1.R1.H1`, `R1.H2.R1.H2.R1.H1` |
-| `Erdos470.erdos_470.variants.odd_weird_10_pow_21` | 1 | 35 | `2026-12-04T06:33:25` | `R1.H1.R2.H4.R1.H2`, `R1.H1.R2.H3.R1.H1.R1.H1`, `R1.H2.R1.H2` |

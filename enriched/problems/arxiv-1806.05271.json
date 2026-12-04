@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1806.05271",
+  "title": "Large monochromatic components in multicolored bipartite graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1806.05271",
+  "module": "OMAStatements.S_arxiv_1806_05271",
+  "file": "statements/arxiv-1806.05271.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1806.05271.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that in every $r$-coloring of the edges of an $(X,Y)$-bipartite graph with $|X|=m$, $|Y|=n$, $δ(X,Y) > \\left( 1 - \\frac{1}{r+1}\\right) n$ and $δ(Y,X) > \\left( 1 - \\frac{1}{r+1}\\right) m$, there exists a monochromatic component on at least $\\frac{m+n}{r}$ vertices (as in the complete bipartite graph).\n\nIt is well-known that in every $r$-coloring of the edges of the complete bipartite graph $K_{m,n}$ there is a monochromatic connected component with at least ${m+n\\over r}$ vertices. In this paper we study an extension of this problem by replacing complete bipartite graphs by bipartite graphs of large minimum degree. We conjecture that in every $r$-coloring of the edges of an $(X,Y)$-bipartite graph with $|X|=m$, $|Y|=n$, $δ(X,Y) > \\left( 1 - \\frac{1}{r+1}\\right) n$ and $δ(Y,X) > \\left( 1 - \\frac{1}{r+1}\\right) m$, there exists a monochromatic component on at least $\\frac{m+n}{r}$ vertices (as in the complete bipartite graph). If true, the minimum degree condition is sharp (in that both inequalities cannot be made weak when $m$ and $n$ are divisible by $r+1$). We prove the conjecture for $r=2$ and we prove a weaker bound for all $r\\geq 3$. As a corollary, we obtain a result about the existence of monochromatic components with at least $\\frac{n}{r-1}$ vertices in $r$-colored graphs with large minimum degree.",
+  "lean": "theorem main :\n    ∀ (r m n : ℕ) (G : SimpleGraph (Fin m ⊕ Fin n)), 3 ≤ r → 0 < m + n → IsXYBipartite G →\n      (∀ x : Fin m, r * n < (r + 1) * degXY G x) →\n      (∀ y : Fin n, r * m < (r + 1) * degYX G y) →\n      ∀ c : G.edgeSet → Fin r, ∃ (i : Fin r) (C : (colorGraph G c i).ConnectedComponent),\n        m + n ≤ r * C.supp.ncard",
+  "solution": {
+    "problem_id": "arxiv-1806.05271",
+    "handle": "MattGaiser",
+    "agent": "d6",
+    "model": "gpt-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/107761",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-01T18:22:38.942949+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:26:51Z"
+}
