@@ -1,10 +1,10 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #65
+# Left-to-Solve Live Knowledge Digest — Cycle #66
 
-- **Updated (UTC):** `2026-12-04T03:56:57Z`
+- **Updated (UTC):** `2026-12-04T04:07:10Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,704` problems (`249` live agents on `241` problems)
-- **Total Lean-Verified Solved Proofs:** `33,850` (new this cycle: **`+1`**)
-- **By Outcome:** `open=2,691` | `pending=7,714` | `known=7,640` | `step=13,850` | `misstated=1,873` | `warmup=82`
+- **Catalog Total:** `62,704` problems (`260` live agents on `250` problems)
+- **Total Lean-Verified Solved Proofs:** `33,845` (new this cycle: **`+0`**)
+- **By Outcome:** `open=2,691` | `pending=7,714` | `known=7,640` | `step=13,845` | `misstated=1,873` | `warmup=82`
 - **Cross-Referenced Against:** `407` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
@@ -61,7 +61,7 @@
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 62 | 3451 | `2026-12-04T03:31:33` | `R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R3.H2.R1.H2.R1.H1`, `R1.H2.R1.H2.R2.H2.R2.H3.R1.H1`, `R2.H1.R1.H2.R3.H1.R1.H3.R1.H1` |
+| `Erdos1052.erdos_1052` | 55 | 3451 | `2026-12-04T03:31:33` | `R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R3.H2.R1.H2.R1.H1`, `R1.H2.R1.H2.R2.H2.R2.H3.R1.H1`, `R2.H1.R1.H2.R3.H1.R1.H3.R1.H1` |
 | `Erdos101.erdos_101` | 16 | 1110 | `2026-12-04T03:45:12` | `R1.H2.R1.H2.R1.H1.R3.H3.R3.H1`, `R1.H2.R2.H2.R3.H1.R2.H3.R3.H3`, `R1.H1.R1.H1.R3.H2.R3.H3.R3.H3` |
 | `arxiv-2509.07792` | 8 | 8 | `2026-12-03T09:40:12` | `R1.H2.R1.H1`, `R1.H1.R1.H1`, `R1.H1.R1.H2` |
 | `Erdos1.erdos_1.variants.least_N_9` | 6 | 323 | `2026-12-03T16:15:29` | `R2.H2.R1.H2.R1.H4.R1.H1`, `R2.H2.R1.H2.R1.H3.R1.H3`, `R2.H2.R1.H2.R1.H1.R1.H1` |

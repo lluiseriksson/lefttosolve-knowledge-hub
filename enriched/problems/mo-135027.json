@@ -1,0 +1,37 @@
+{
+  "id": "mo-135027",
+  "title": "Prohorov's theorem for random elements of Hilbert space: weak convergence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/135027",
+  "module": "OMAStatements.S_mo_135027",
+  "file": "statements/mo-135027.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-135027.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\Omega,\\mathcal{F},P)$ be a probability space and let $(E,\\mathcal{E})$ be a separable Hilbert space ($E$) with Borel $\\sigma$-algebra $\\mathcal{E}$. For concreteness let us set $E=L^{2}[a,b]$ with the usual inner product.\n\nFor a sequence of stochastic processes $\\{X_{N}(t)\\}_{N=1}^{\\infty}$ and $X(t)$ whose sample paths belong to $L^{2}[a,b]$, suppose I have shown that\n\n$a)$ Convergence of finite-dimensional distributions, i.e. that\n\n$$(X_{N}(t_{1}),\\ldots,X_{N}(t_{k})) \\to (X(t_{1}),\\ldots,X(t_{k})), \\qquad N \\to \\infty$$\n\nin distribution, for all $(t_{1},\\ldots,t_{k}) \\in [a,b]^{k}$, any $k \\in \\mathbb{N}$ and\n\n$b)$ Tightness of the family of random elements $\\{X_{N}(t)\\}_{N=1}^{\\infty}$ in $L^{2}[a,b]$, i.e. that for all $\\epsilon>0$ there is a compact $K \\subset L^{2}[a,b]$ such that\n\n$$\\mu_{N}(K) > 1-\\epsilon$$\n\nuniformly in $N$, where $\\mu_{N}$ is the probability measure on $L^{2}[a,b]$ induced by the $X_{N}$.\n\n$\\textbf{My question:}$ Are conditions $a)$ and $b)$ enough to conclude that for all bounded continuous functionals $f : L^{2}[a,b] \\to \\mathbb{R}$, one has the weak convergence\n\n$$\\mathbb{E}(f(X_{N})) \\to \\mathbb{E}(f(X)), \\qquad N \\to \\infty.$$\n\nFrom what I …",
+  "lean": "theorem main :\n    ¬ (∀ (Ω : Type) [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n        (a b : ℝ),\n        let μ : Measure ℝ := volume.restrict (Set.Icc a b)\n        let E := Lp ℝ 2 μ\n        ∀ (xN : PNat → Ω → ℝ → ℝ) (x : Ω → ℝ → ℝ)\n          (YN : PNat → Ω → E) (Y : Ω → E),\n          (∀ n, @Measurable Ω E mΩ (borel E) (YN n)) →\n          @Measurable Ω E mΩ (borel E) Y →\n          (∀ n t, t ∈ Set.Icc a b → Measurable (fun ω => xN n ω t)) →\n          (∀ t, t ∈ Set.Icc a b → Measurable (fun ω => x ω t)) →\n          (∀ n ω, (fun t => (YN n ω) t) =ᵐ[μ] xN n ω) →\n          (∀ ω, (fun t => (Y ω) t) =ᵐ[μ] x ω) →\n          (∀ (k : ℕ) (t : Fin k → Set.Icc a b)\n              (g : BoundedContinuousFunction (Fin k → ℝ) ℝ),\n            Tendsto (fun n => ∫ ω, g (fun i => xN n ω (t i : ℝ)) ∂P)\n              atTop (𝓝 (∫ ω, g (fun i => x ω (t i : ℝ)) ∂P))) →\n          (∀ ε : ℝ, 0 < ε → ∃ K : Set E, IsCompact K ∧\n            ∀ n, 1 - ε < (P ((YN n) ⁻¹' K)).toReal) →\n          ∀ f : BoundedContinuousFunction E ℝ,\n            Tendsto (fun n => ∫ ω, f (YN n ω) ∂P) atTop\n              (𝓝 (∫ ω, f (Y ω) ∂P)))",
+  "solution": {
+    "problem_id": "mo-135027",
+    "handle": "Laren-Hagen",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/138797",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T22:45:19.650318+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:07:02Z"
+}

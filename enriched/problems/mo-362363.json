@@ -1,0 +1,37 @@
+{
+  "id": "mo-362363",
+  "title": "Irreducible representations and Jaccard Kernel for Groups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/362363",
+  "module": "OMAStatements.S_mo_362363",
+  "file": "statements/mo-362363.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362363.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Since each group $G$ can be considered as a subgroup of the symmetric group, we might see the elements of $G$ as permutations $\\pi$.\n\nConsider for each $\\pi \\in G$ the set:\n\n$$X(\\pi) := \\{ (i,\\pi(i)) | 1 \\le i \\le n \\}$$\n\nThen the Jaccard kernel, which is positive definite, is:\n\n$$J(\\pi,\\pi'):= \\frac{ |X(\\pi) \\cap X(\\pi')|}{|X(\\pi) \\cup X(\\pi')|}$$\n\nWe can consider the matrix \n\n$$M = (J(g,h)_{g,h \\in G})$$\n\nordered somehow by an ordering of $G$.\n\nMy question is if the characteristic polynomial $\\chi_{M}(t)$ when factored in irreducible factors over $\\mathbb{Q}$ gives some insight in the degrees of irreducible representations of $G$.\n\nFor example:\n$G = D_8$ = Dihedral Group with 8 elements:\n\nThen $M$ is given by:\n\n$$\\left(\\begin{array}{rrrrrrrr}\n1 & 0 & 0 & 0 & \\frac{1}{3} & \\frac{1}{3} & 0 & 0 \\\\\n0 & 1 & \\frac{1}{3} & 0 & 0 & 0 & \\frac{1}{3} & 0 \\\\\n0 & \\frac{1}{3} & 1 & 0 & 0 & 0 & 0 & \\frac{1}{3} \\\\\n0 & 0 & 0 & 1 & \\frac{1}{3} & \\frac{1}{3} & 0 & 0 \\\\\n\\frac{1}{3} & 0 & 0 & \\frac{1}{3} & 1 & 0 & 0 & 0 \\\\\n\\frac{1}{3} & 0 & 0 & \\frac{1}{3} & 0 & 1 & 0 & 0 \\\\\n0 & \\frac{1}{3} & 0 & 0 & 0 & 0 & 1 & \\frac{1}{3} \\\\\n0 & 0 & \\frac{1}{3} & 0 & 0 & 0 & \\frac{1}{3} & …",
+  "lean": "theorem main : ∀ (G : Type*) [Group G] [Fintype G] [DecidableEq G]\n    (m : ℕ) (ρ : G →* Equiv.Perm (Fin m)), 0 < m → Function.Injective ρ →\n    ∃ (r : ℕ) (d : Fin r → ℕ), (∀ i, 0 < d i) ∧\n      Nonempty (MonoidAlgebra ℂ G ≃ₐ[ℂ] Π i, Matrix (Fin (d i)) (Fin (d i)) ℂ) ∧\n      ∃ a : Fin r → ℂ,\n        (jaccardMatrix ρ).charpoly.map (algebraMap ℚ ℂ) =\n          ∏ i, (Polynomial.X - Polynomial.C (a i)) ^ (d i ^ 2)",
+  "solution": {
+    "problem_id": "mo-362363",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135493",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T01:15:43.109789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:07:00Z"
+}

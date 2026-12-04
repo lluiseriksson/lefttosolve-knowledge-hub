@@ -1,0 +1,36 @@
+{
+  "id": "mo-301162",
+  "title": "p-group of maximal class",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/301162",
+  "module": "OMAStatements.S_mo_301162",
+  "file": "statements/mo-301162.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301162.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to prove that if $G$ is a $p$-group of maximal class and order $p^4$ ($p$ odd), then its unique two-step centraliser $G_1=C_G([G,G])$ is of the form $C_{p^2}\\times C_p$. It is clear from Burnside's classification theorem that $G_1$ is not cyclic. How can I rule out the case $G_1$ is not elementary abelian. I checked in GAP this is true for the case $p=3$.",
+  "lean": "theorem main :\n    ∀ (p : ℕ), p.Prime → p ≠ 2 →\n      ∀ (G : Type) [Group G] [Finite G], Nat.card G = p ^ 4 →\n        (⊤ : Subgroup G).lowerCentralSeries 3 = ⊥ →\n          (⊤ : Subgroup G).lowerCentralSeries 2 ≠ ⊥ →\n          Nonempty (Subgroup.centralizer ((commutator G : Subgroup G) : Set G) ≃*\n            (Multiplicative (ZMod (p ^ 2)) × Multiplicative (ZMod p)))",
+  "solution": {
+    "problem_id": "mo-301162",
+    "handle": "harryxo",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/138005",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T20:35:24.0286+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:07:05Z"
+}

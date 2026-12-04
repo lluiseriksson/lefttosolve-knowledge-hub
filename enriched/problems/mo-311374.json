@@ -1,0 +1,37 @@
+{
+  "id": "mo-311374",
+  "title": "A problem on real analysis related to Hilbert's fourth problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/311374",
+  "module": "OMAStatements.S_mo_311374",
+  "file": "statements/mo-311374.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311374.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is an extensive re-write of a question I deleted and which had basically the same title. \n\nIdentify the cylinder $S^1 \\times \\mathbb{R}$ with the space of (co)oriented lines in the plane by associating to a point \n$(\\mathbf{u},p) \\in S^1 \\times \\mathbb{R}$ the (co)oriented line $\\mathbf{u} \\cdot \\mathbf{x} = p$. \n\nBy the work of Busemann, Pogorelov, Alexander, and Ambartzumian, it is known that continuous distance functions on the plane for which geodesics are straight lines are in a simple geometric correspondence with Borel measures on $S^1 \\times \\mathbb{R}$ satisfying the following properties.\n\n• The measure is bundleless: the measure of all lines passing through a point in zero. This is the same as asking that the sets\n$$\n\\{(\\mathbf{u}, \\langle \\mathbf{u},\\mathbf{x} \\rangle) : \\mathbf{u} \\in S^1 \\} \\subset S^1 \\times \\mathbb{R}\n$$\nhave measure zero for all $\\mathbf{x} \\in \\mathbb{R}^2 $.\n\n• The measure of any open set is positive.\n\n• The measure of any compact set is finite.\n\nIf we have such a measure, then we define the distance between two points as the measure of all lines separating them and that gives us a metric whose geodesics are straight lines. \n\nIf we want to …",
+  "lean": "theorem main : ∃ μ : Measure Cylinder,\n    μ.MutuallySingular volume ∧\n    (∀ x y : ℝ, μ (pencil x y) = 0) ∧\n    (∀ K : Set Cylinder, IsCompact K → μ K < ⊤) ∧\n    (∀ m n : ℤ, μ.map (translate m n) = μ) ∧\n    ¬ listedSum μ",
+  "solution": {
+    "problem_id": "mo-311374",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135390",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T01:15:41.970397+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:07:01Z"
+}

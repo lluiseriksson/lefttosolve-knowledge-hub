@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-04T03:56:57Z` (Cycle #65). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-04T04:07:10Z` (Cycle #66). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (633 enriched items)
+## Domain: `algebra_complexity_coding_info` (635 enriched items)
 
 - **`oeis-a077128`** (`pending` / `proof`, 2026-12-04) — A077128: Smallest number greater than the previous term which is relatively prime to each of the group of the next n numbers.
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a077128.json`
@@ -61,7 +61,7 @@ Updated `2026-12-04T03:56:57Z` (Cycle #65). Each entry includes the Lean 4 theor
 - **`oeis-a291855.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A291855: Numbers k such that gpf(2^k - 1) - 1 is not divisible by k.
   - Repos: `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `complex-polynomial-szego-mahler-geometry`, `polynomial-decomposition-reconfig-certificates` | Detail: `enriched/problems/oeis-a291855.R1.H1.json`
 
-## Domain: `analytic_number_theory_arithmetic` (358 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (361 enriched items)
 
 - **`oeis-a077128`** (`pending` / `proof`, 2026-12-04) — A077128: Smallest number greater than the previous term which is relatively prime to each of the group of the next n numbers.
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a077128.json`
@@ -175,7 +175,7 @@ Updated `2026-12-04T03:56:57Z` (Cycle #65). Each entry includes the Lean 4 theor
   - Repos: `paper151-sharp-low-degree-spectral-tests`, `det-matrix-product-verification-certificates`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-433613.json`
   - Lean: `theorem main :     LeadingLine (0, 0) (1, 0) ∧     (∀ z : ℝ × ℝ, z ≠ 0 → LeadingLine z z ∧       ∀ w : ℝ × ℝ, LeadingLine z w → ∃ c : ℝ, c ≠ 0 ∧ w = (c * z.1, c * z.2)) ∧     ∀ σ :`
 
-## Domain: `general` (193 enriched items)
+## Domain: `general` (200 enriched items)
 
 - **`oeis-a299640`** (`pending` / `proof`, 2026-12-04) — A299640: a(0) = 0, and for n > 0, (a(n)) gives the indices n for which d(n) < d(k) for k < n, where d is the difference sequence of (cos k 
   - Repos: none | Detail: `enriched/problems/oeis-a299640.json`
@@ -235,7 +235,7 @@ Updated `2026-12-04T03:56:57Z` (Cycle #65). Each entry includes the Lean 4 theor
   - Repos: `erdos-1033-triangle-degree-sum`, `openai-simple-polytope-diameter-certificates`, `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ` | Detail: `enriched/problems/oeis-a333852.json`
   - Lean: `theorem main :   ∀ (m : ℕ) (D : Finset (ZMod (m*m + m + 1))),     0 < m →     (∀ c : ZMod (m*m + m + 1), c ≠ 0 →       ∃! p : ZMod (m*m + m + 1) × ZMod (m*m + m + 1),         p.1 ∈`
 
-## Domain: `spectral_matrix_operator_pde` (404 enriched items)
+## Domain: `spectral_matrix_operator_pde` (409 enriched items)
 
 - **`mo-442265`** (`pending` / `disproof`, 2026-12-04) — Comparison principle for Elliptic PDE with exponential nonlinearity
   - Repos: `pde-semigroup-robin-blowup-timestepping`, `pde-spectral-energy-cfl-geometry`, `magnetic-laplacian-frustration-geometry`, `sdpi-bhattacharyya-laplacian` | Detail: `enriched/problems/mo-442265.json`

@@ -1,0 +1,37 @@
+{
+  "id": "mo-419856",
+  "title": "Concentration bound on additive functions with constraints",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/419856",
+  "module": "OMAStatements.S_mo_419856",
+  "file": "statements/mo-419856.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419856.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a family of sets $F \\subseteq P(\\{1,\\ldots,n\\})$. I define the function $f_F:[0,1]^n \\rightarrow R$ to be $f_F(x_1,\\ldots,x_n)= \\max_{S \\in F} \\sum_{j \\in S} x_j$.\n\nGiven a series of independent random variables $X_1,\\ldots,X_n$ with the support $[0,1]$, and a specific family $F$ such that $E[f_F(X_1,\\ldots,X_n)] \\geq c_1$, can I deduce that:\n\n$$\\mathrm{Pr}\\big[\\mid f_F(X_1,\\ldots,X_n)-E[f_F(X_1,\\ldots,X_n)] \\mid > E[f_F(X_1,\\ldots,X_n)]/2\\big] \\leq c_2 \\cdot e^{-\\frac{c_1}{c_3}}$$\nfor some constants $c_2,c_3>0$ that does not depend on the distributions nor $c_1,n$, and $F$?",
+  "lean": "theorem main :\n    ∃ c₂ > (0 : ℝ), ∃ c₃ > (0 : ℝ),\n      ∀ (n : ℕ) (F : Finset (Finset (Fin n))) (hF : F.Nonempty)\n        {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n        (X : Fin n → Ω → ℝ),\n        (∀ i, Measurable (X i)) →\n        iIndepFun X μ →\n        (∀ i ω, X i ω ∈ Set.Icc (0 : ℝ) 1) →\n        ∀ c₁ : ℝ,\n          c₁ ≤ ∫ ω, maxSubsetSum F hF (fun i => X i ω) ∂μ →\n          (μ {ω | |maxSubsetSum F hF (fun i => X i ω) -\n              ∫ ω', maxSubsetSum F hF (fun i => X i ω') ∂μ| >\n            (∫ ω', maxSubsetSum F hF (fun i => X i ω') ∂μ) / 2}).toReal ≤\n            c₂ * Real.exp (-c₁ / c₃)",
+  "solution": {
+    "problem_id": "mo-419856",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136816",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T01:15:43.839198+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:06:59Z"
+}

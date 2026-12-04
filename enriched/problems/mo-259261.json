@@ -1,0 +1,36 @@
+{
+  "id": "mo-259261",
+  "title": "Free functors having a left adjoint",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/259261",
+  "module": "OMAStatements.S_mo_259261",
+  "file": "statements/mo-259261.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259261.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $(T,\\eta,\\mu)$ is a monad over $C$ and $C^T$ is the category of $T$-algebras, is well known that the forgetful functor $U:C^T\\to C$ has a left adjoint $F:C\\to C^T$. Moreover, under certain conditions (for example that $T$ has a right adjoint), $U$ has a right adjoint too. So my question is if there are known conditions for which $F$ has a left adjoint.\n\nThanks in advance",
+  "lean": "theorem main : ∀ {C : Type u} [Category.{v} C] (T : Monad C),\n    (T.free.IsRightAdjoint → (T : C ⥤ C).IsRightAdjoint) ∧\n    (HasCoequalizers C → (T : C ⥤ C).IsRightAdjoint → T.free.IsRightAdjoint)",
+  "solution": {
+    "problem_id": "mo-259261",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134417",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T01:15:39.02384+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:07:01Z"
+}
