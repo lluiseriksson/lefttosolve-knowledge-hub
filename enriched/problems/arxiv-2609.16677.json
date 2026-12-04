@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.16677",
+  "title": "Newton geometry of Bogdanov-Takens degeneracies in integrable dilatonic models: invariant divisors and boundary multiplicity",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.16677",
+  "module": "OMAStatements.S_arxiv_2609_16677",
+  "file": "statements/arxiv-2609.16677.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.16677.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Both multiplicities have a mixed-covolume interpretation, with $\\operatorname{Covol}=\\sum_{k,i}\\min(p_kq_i',p_i'q_k)$ on convenient diagrams; the corresponding general theorem for the non-convenient diagrams arising here remains open.\n\nThe Kantowski--Sachs interior of Grumiller's two-dimensional dilaton gravity model reduces to $\\dot H=\\tfrac12(Λ-3H^2-u^2)+Qu$, $\\dot u=-Hu$, where $H$ is the expansion rate of the orbit two-spheres, $u$ their inverse areal radius, and $Q$ is minus twice the Rindler acceleration. For $Q\\neq0$ it has two distinct rank-one nilpotent equilibria with complementary Bogdanov--Takens (BT) degeneracies: $(a,b)=(0,\\neq0)$ with multiplicity $μ=3$, and $(a,b)=(\\neq0,0)$ with $μ=2$. We show that this complementarity is forced by a single divisor-organized structure. The system is Darboux integrable, $X=\\tfrac12u^4X_I$, where $I$ is the mass function and $u^4$ is an inverse integrating factor whose zero divisor is the invariant axis $\\{u=0\\}$. Off the divisor, every nilpotent equilibrium of $RX_I$ with $R(p)\\neq0$ has $b=0$, from $b=D_{q_0}\\operatorname{tr}DX$. On the divisor, invariance of the coordinate axis forces $a=0$ because $\\det DX|_{u=0}=Φ_xG$ and both factors vanish at the corner. Hence $ab=0$ throughout the class, so a versal two-parameter BT unfolding is impossible. The Bernstein--Kushnirenko …",
+  "lean": "theorem main :\n    ∀ (m : ℝ) (Φ : ℝ → ℝ → ℝ),\n      (∀ y > 0, Differentiable ℝ (fun x => Φ x y)) →\n      ((∀ x y : ℝ, 0 < y → weightedDivergence m Φ x y = 0) ↔\n        ∃ ψ : ℝ → ℝ, ∀ x y : ℝ, 0 < y → Φ x y = (1 - m) / 2 * x ^ 2 + ψ y) ∧\n      ∀ (ψ : ℝ → ℝ), ContinuousOn ψ (Set.Ioi 0) →\n        ∀ x y : ℝ, 0 < y →\n          let I := fun u v : ℝ => u ^ 2 / 2 * v ^ (1 - m) +\n            ∫ s in (1 : ℝ)..v, ψ s * s ^ (-m)\n          HasDerivAt (fun u => I u y) (x * y / y ^ m) x ∧\n          HasDerivAt (fun v => I x v) (((1 - m) / 2 * x ^ 2 + ψ y) / y ^ m) y",
+  "solution": {
+    "problem_id": "arxiv-2609.16677",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156680",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T19:00:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:05:06Z"
+}

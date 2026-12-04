@@ -1,0 +1,37 @@
+{
+  "id": "mo-486866",
+  "title": "When can we cancel in direct sum (or direct product) isomorphisms for algebraic structures?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/486866",
+  "module": "OMAStatements.S_mo_486866",
+  "file": "statements/mo-486866.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the context of finite groups and vector spaces, cancellation in direct sum (or direct product) isomorphisms is well-understood: i.e for finite dimensional vector space if $V \\oplus W \\cong V \\oplus W^\\prime$, then $W \\cong W^\\prime$ and for any finite groups $G,H,K$ if $G \\times H \\cong G\\times K$ then $H \\cong K$. However, I am interested in understanding when cancellation is possible in other algebraic structures, particularly for:\n\n• In which algebraic structures is cancellation possible? Specifically, under what conditions can we cancel a factor $A$ in isomorphisms of the form $A \\oplus X \\cong A \\oplus Y$?\n\n• In which algebraic structures is cancellation not possible? Are there known counterexamples or conditions that prevent cancellation from working?\n\nI would appreciate references to general results, theorems, or counterexamples related to the cancellation of terms in direct sum (or direct product) isomorphisms in contexts beyond finite groups and vector spaces.\n\nIt would be helpful to have both examples of cancellation working in various structures and counterexamples where cancellation does not hold.",
+  "lean": "theorem main :\n    ∃ (f g : Bool → Bool),\n      UnaryIsomorphic (UnaryProduct f g) (UnaryProduct g g) ∧\n      ¬ UnaryIsomorphic f g",
+  "solution": {
+    "problem_id": "mo-486866",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156594",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T18:55:22.982767+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:05:10Z"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "Erdos101.erdos_101.R1.H2.R3.H2.R1.H2.R2.H3",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 3,
+  "ref": null,
+  "module": "OMAReductions.R_Erdos101_erdos_101_R1_H2_R3_H2_R1_H2_R2",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/Erdos101.erdos_101.R1.H2.R3.H2.R1.H2.R2.H3.lean",
+  "parent": "Erdos101.erdos_101.R1.H2.R3.H2.R1.H2",
+  "reduction": "Erdos101.erdos_101.R1.H2.R3.H2.R1.H2.R2",
+  "statement": "(∀ (S : Finset ℝ²) (A : Finset (AffineSubspace ℝ ℝ²)),\n  (∀ L ∈ A, L ∈ linesWithPointsFor 4 (S : Set ℝ²)) →\n  12 * A.card ≤ S.card * S.card - S.card) →\n  (∀ (S : Finset ℝ²) (A : Finset (AffineSubspace ℝ ℝ²)),\n  (∀ L ∈ A, L ∈ linesWithPointsFor 4 (S : Set ℝ²)) →\n  (∑ p ∈ S, (A.filter (fun L => p ∈ L)).card = 4 * A.card) ∧\n  (∀ p ∈ S, 3 * (A.filter (fun L => p ∈ L)).card ≤ S.card - 1)) →\n  ∀ d : ℕ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n  ∀ S : Finset ℝ², S.card ≤ n → NonCollinearFor 5 (S : Set ℝ²) →\n  ∀ F : MvPolynomial (Fin 2) ℝ, F ≠ 0 → 4 ≤ F.totalDegree → F.totalDegree ≤ d →\n  (∀ p ∈ S, eval (fun i => p i) F = 0) →\n  (∀ p ∈ S, ¬ ∃ x y : ℝ², x ≠ y ∧ p ∈ line[ℝ, x, y] ∧\n  ∀ q : ℝ², q ∈ line[ℝ, x, y] → eval (fun i => q i) F = 0) →\n  ∀ A : Finset (AffineSubspace ℝ ℝ²),\n  (∀ L ∈ A, L ∈ linesWithPointsFor 4 (S : Set ℝ²) ∧\n  ∀ p ∈ S, ∀ q ∈ S, p ∈ L → q ∈ L → p ≠ q → p 0 ≠ q 0) →\n  (A.card : ℝ) ≤ ε * (n : ℝ) ^ 2",
+  "lean": "",
+  "solution": {
+    "problem_id": "Erdos101.erdos_101.R1.H2.R3.H2.R1.H2.R2.H3",
+    "handle": "DPS0340",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84308#closed",
+    "points": 0,
+    "contributors": [
+      "BobAlex1234",
+      "JordiPosthumus",
+      "dogaozden",
+      "julianibarz"
+    ],
+    "created_at": "2026-12-04T18:57:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:05:20Z"
+}

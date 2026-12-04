@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2308.08907",
+  "title": "On $p$-adic denseness of quotients of values of integral forms",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2308.08907",
+  "module": "OMAStatements.S_arxiv_2308_08907",
+  "file": "statements/arxiv-2308.08907.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2308.08907.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is an open problem to study the denseness of $R(A)$ in the $p$-adic numbers when $A$ is the set of values attained by an integral form. We conjecture that we cannot find such examples with forms of prime degree having sufficiently many variables, which is indeed the case when the degree is 2, 3, or 5.\n\nGiven $A\\subseteq \\Z$, the ratio set or the quotient set of $A$ is defined by $R(A):=\\{a/b: a, b\\in A, b\\neq 0\\}$. It is an open problem to study the denseness of $R(A)$ in the $p$-adic numbers when $A$ is the set of values attained by an integral form. For a given form, we investigate whether this happens for all but finitely many $p$. We consider the more general question when forms have coefficients in Dedekind domains, and, under certain conditions, we prove that the analogous statement holds. However, we also give examples of integral forms for which the answer is negative, and it is crucial that the degree of such forms is composite. We conjecture that we cannot find such examples with forms of prime degree having sufficiently many variables, which is indeed the case when the degree is 2, 3, or 5. Our innovation is to consider the problem in terms of varieties defined by forms, thereby using the tools from algebraic geometry, making their first appearance in this setting. We construct integral forms such that the ratio …",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] (f : Polynomial (Polynomial K)), 0 < f.natDegree →\n      Set.Infinite {p : Polynomial K | p.Monic ∧ Irreducible p ∧\n        ∃ a : Polynomial K, p ∣ f.eval a}",
+  "solution": {
+    "problem_id": "arxiv-2308.08907",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156573",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T19:00:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:05:11Z"
+}

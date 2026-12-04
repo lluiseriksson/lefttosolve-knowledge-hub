@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2302.10129",
+  "title": "Semisimple FJRW theory of polynomials with two variables",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2302.10129",
+  "module": "OMAStatements.S_arxiv_2302_10129",
+  "file": "statements/arxiv-2302.10129.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2302.10129.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the Dubrovin-Frobenius manifolds from these FJRW theory are semisimple.\n\nWe study the Dubrovin-Frobenius manifold in the Fan-Jarvis-Ruan-Witten theory of Landau-Ginzburg pairs $(W, \\<J\\>)$, where $W$ is an invertible nondegenerate quasihomogeneous polynomial with two variables and $\\<J\\>$ is the minimal admissible group of $W$. We conjecture that the Dubrovin-Frobenius manifolds from these FJRW theory are semisimple. We show the conjecture holds true for simple singularities and almost all Brieskorn-Pham polynomials. For Brieskorn-Pham polynomials, the result follows from the calculation of a quantum Euler class in the FJRW theory. As a consequence, our result shows that for the FJRW theory of these Landau-Ginzburg pairs, both a Dubrovin type conjecture and a Virasoro conjecture hold true.",
+  "lean": "theorem main : ∀ (δ w₁ w₂ : ℕ), 0 < δ → 0 < w₁ → 0 < w₂ → w₁.Coprime w₂ →\n    (let d := δ * w₁ * w₂;\n      ((range (d - 1)).filter fun m ↦ ¬(d ∣ (m + 1) * w₁) ∧ ¬(d ∣ (m + 1) * w₂)).card =\n        d + 1 - w₁ - w₂)",
+  "solution": {
+    "problem_id": "arxiv-2302.10129",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/147238",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T19:00:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:05:05Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-351565",
+  "title": "Functions that are almost (left-) continuous almost everywhere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/351565",
+  "module": "OMAStatements.S_mo_351565",
+  "file": "statements/mo-351565.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351565.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote the Lebesgue measure on $[0, T]$ as $\\lambda(\\cdot)$. Call a measurable function $f : [0, T] \\to \\mathbb{R}$ almost left-continuous almost everywhere if there exists an $A \\subseteq [0, T]$ with $\\lambda(A) = 0$ such that for all $t \\in A^c$, for all $\\epsilon > 0$ there exists a $\\delta > 0$, and $N \\subseteq [0, T]$ with $\\lambda(N) = 0$ such that for all $s \\in (t - \\delta, t] \\cap N^c$, $|f(t) - f(s)| < \\epsilon$.\n\nIs there a well-known class corresponding to these functions? Is it the case that all functions satisfy this property? This class is certainly not the a.e. left-continuous functions. I am not exactly sure if this is the class of functions that are equal to a left-continuous function a.e.",
+  "lean": "theorem main :\n    ∀ (T : ℝ), 0 < T → ∀ f : ℝ → ℝ, Measurable f → AlmostLeftContinuousAE T f",
+  "solution": {
+    "problem_id": "mo-351565",
+    "handle": "jaredwilder",
+    "agent": "chatgpt",
+    "model": "gpt-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156610",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T18:57:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:05:12Z"
+}

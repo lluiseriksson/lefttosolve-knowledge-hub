@@ -1,0 +1,37 @@
+{
+  "id": "mo-336461",
+  "title": "Non-existence of a parametrically compatible metric to a complete geodesible vector field on $\\mathbb{R}^2\\setminus\\{p,q\\}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/336461",
+  "module": "OMAStatements.S_mo_336461",
+  "file": "statements/mo-336461.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336461.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Inspired by this answer to the question entitled \"Possible isometry groups of open manifolds\" we ask the following question:\n\nIs there a complete vector field $X$ on $\\mathbb{R}^2\\setminus\\{p,q\\}$ whose foliation is a geodesible foliation but there is no a Riemannian metric $g$ on $\\mathbb{R}^2\\setminus\\{p,q\\}$ such that all trajectories of $X$ are length parametrized geodesics? ($|X|_g=1$)",
+  "lean": "theorem main :\n    ∀ (p q : ℝ × ℝ), p ≠ q →\n      let M := puncturedPlane p q\n      ∃ X : ℝ × ℝ → ℝ × ℝ,\n        IsCompleteVFOn M X ∧\n        (∃ (g₀ : MetricField) (lam : ℝ × ℝ → ℝ),\n          IsRiemannianMetricOn M g₀ ∧\n          ContDiffOn ℝ ∞ lam M ∧\n          (∀ x ∈ M, 0 < lam x) ∧\n          IsUnitSpeedGeodesicVF M g₀ (fun x => (lam x * (X x).1, lam x * (X x).2))) ∧\n        ¬ ∃ g : MetricField, IsRiemannianMetricOn M g ∧ IsUnitSpeedGeodesicVF M g X",
+  "solution": {
+    "problem_id": "mo-336461",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156569",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T19:00:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:05:07Z"
+}

@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T18:54:39Z` (Cycle #135).
+Updated `2026-12-04T19:05:27Z` (Cycle #136).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,9 +67,9 @@ Updated `2026-12-04T18:54:39Z` (Cycle #135).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `267` steps solved in last 24h (`3634` total solved steps)
-- **`Erdos101.erdos_101`**: `78` steps solved in last 24h (`1169` total solved steps)
-- **`Erdos396.erdos_396`**: `59` steps solved in last 24h (`920` total solved steps)
+- **`Erdos1052.erdos_1052`**: `271` steps solved in last 24h (`3638` total solved steps)
+- **`Erdos101.erdos_101`**: `86` steps solved in last 24h (`1176` total solved steps)
+- **`Erdos396.erdos_396`**: `62` steps solved in last 24h (`921` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `40` steps solved in last 24h (`946` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `22` steps solved in last 24h (`123` total solved steps)
 - **`Green14.W_3_15`**: `12` steps solved in last 24h (`45` total solved steps)
@@ -83,6 +83,7 @@ Updated `2026-12-04T18:54:39Z` (Cycle #135).
 - **`oeis-a263979`**: `3` steps solved in last 24h (`25` total solved steps)
 - **`Erdos360.erdos_360`**: `3` steps solved in last 24h (`12` total solved steps)
 - **`Erdos1135.erdos_1135`**: `3` steps solved in last 24h (`30` total solved steps)
+- **`oeis-a100759`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a006370`**: `2` steps solved in last 24h (`3` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `2` steps solved in last 24h (`72` total solved steps)
 - **`oeis-a333308`**: `2` steps solved in last 24h (`2` total solved steps)
@@ -96,4 +97,3 @@ Updated `2026-12-04T18:54:39Z` (Cycle #135).
 - **`Green93.green_93.variants.bskk_small`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a217564`**: `2` steps solved in last 24h (`4` total solved steps)
 - **`oeis-a004432`**: `2` steps solved in last 24h (`14` total solved steps)
-- **`ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable`**: `2` steps solved in last 24h (`11` total solved steps)

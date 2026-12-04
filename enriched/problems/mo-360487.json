@@ -1,0 +1,36 @@
+{
+  "id": "mo-360487",
+  "title": "$\\varepsilon$-net of a $d$-dimensional unit ball formed by power set of $V = \\{+1, 0 -1\\}^d$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/360487",
+  "module": "OMAStatements.S_mo_360487",
+  "file": "statements/mo-360487.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360487.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a set of $d$-dimensional vectors $V = \\{+1, 0, -1\\}^d $. Then $P(V)$ constitutes the power set of $V$. I now construct a set of unit vectors $V_{\\mathrm{sum}}$ from the power set $P(V)$ such that\n$$\nV_{\\mathrm{sum}} = \\left\\{\\frac{\\bar{v}}{\\|\\bar{v}\\|} \\quad \\Bigg| \\quad \\bar{v} = \\sum_{v \\in S} v, \\quad \\forall S \\in P(V)\\right\\}\n$$ \nThat is, each subset $S \\in P(V)$ contributes to a vector in $V_{\\mathrm{sum}}$ formed as a sum of all the vectors in the subset $S$ and then taking the unit vector in that direction.\n\nNote that there could be duplicates. For example, for $d = 3$, the vector $(\\frac{1}{\\sqrt{3}},\\frac{1}{\\sqrt{3}},\\frac{1}{\\sqrt{3}})$ can be formed as a sum of vectors of any of the following subsets $$S_1 = \\{(1,0,0),(0,1,0),(0,0,1)\\},\\\\ S_2 = \\{(1,1,0\n),(1,0,1),(0,1,1)\\},\\\\ S_3 = \\{(1,1,1)\\}.$$\n\nand many more possibilities. \n\nNow I want to find the maximal isolation of a vector from $\\,V_{\\mathrm{sum}}\\,$ from the remaining vectors of $\\,V_{\\mathrm{sum}},\\,$ i.e. the maximum of Euclidean distance between any vector in $V_{\\mathrm{sum}}$ to its closest vector in $V_{\\mathrm{sum}}$. Is there an easy way to upper bound this max distance?\n\nIn other words, if I …",
+  "lean": "theorem main :\n    ∀ d : ℕ, 2 ≤ d →\n      (∀ z : Fin d → ℤ, (∀ i : Fin d, |z i| ≤ ((2 ^ (d - 2) + 1 : ℕ) : ℤ)) →\n        z ∈ subsetSums d) ∧\n      (∀ x : Fin d → ℝ, norm2 x = 1 →\n        ∃ u ∈ Vsum d, norm2 (x - u) ≤ Real.sqrt (d : ℝ) / ((2 ^ (d - 2) + 1 : ℕ) : ℝ)) ∧\n      (∀ u ∈ Vsum d,\n        ∃ u' ∈ Vsum d, u' ≠ u ∧\n          norm2 (u - u') ≤ 3 * Real.sqrt (d : ℝ) / ((2 ^ (d - 2) + 1 : ℕ) : ℝ)) ∧\n      (∀ z ∈ subsetSums d, ∀ i : Fin d, |z i| ≤ ((3 ^ (d - 1) : ℕ) : ℤ)) ∧\n      (∃ z ∈ subsetSums d, ∃ i : Fin d, z i = ((3 ^ (d - 1) : ℕ) : ℤ))",
+  "solution": {
+    "problem_id": "mo-360487",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139773",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T19:00:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:05:11Z"
+}
