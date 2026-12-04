@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2512.10676",
+  "title": "On Neutral Edge Sets in Anti-Ramsey Numbers",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2512.10676",
+  "module": "OMAStatements.S_arxiv_2512_10676",
+  "file": "statements/arxiv-2512.10676.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2512.10676.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Based on our findings, we conjecture that this neutrality may extend to the general case $t \\geq 1$, $k \\geq 1$, and $n \\geq 4k + 2t$, but not when $t = 0$, $k \\geq 2$, and $n \\geq 4k$.\n\nThe anti-Ramsey number of a graph $G$, introduced by Erdős et al.\\ in 1975, is the maximum number of colors in an edge-coloring of the complete graph $K_n$ that avoids a rainbow copy of $G$. We call a subset of edges of $G$ \\emph{neutral} for the anti-Ramsey number if removing them does not alter the anti-Ramsey number of $G$. Let $k$, $t$, and $n$ be positive integers, and consider $G = kP_4 \\cup tP_2$. Assume $S \\subseteq E(G)$ consists of internal edges of the $P_4$ components in $G$. It is known that $S$ is neutral when $t \\geq k+1 \\geq 2$ and $n \\geq 8k + 2t - 4$. In this paper, we identify values of $k \\geq t$ such that, for all $n$ in a specific subinterval of $[8k + 2t - 4, \\infty)$, $S$ remains neutral. Since the anti-Ramsey numbers for matchings are well understood, our results provide a complete determination of the anti-Ramsey number for $G$ under these conditions. Based on our findings, we conjecture that this neutrality may extend to the general case $t \\geq 1$, $k \\geq 1$, and $n \\geq 4k + 2t$, but not when $t = 0$, $k \\geq 2$, and $n \\geq 4k$.",
+  "lean": "theorem main :\n    ∀ n k t : ℕ, 1 ≤ k → 1 ≤ t → 4 * k + 2 * t ≤ n →\n      ∀ S : Finset (Fin k), antiRamsey n k t S = antiRamsey n k t ∅",
+  "solution": {
+    "problem_id": "arxiv-2512.10676",
+    "handle": "mattk7",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156136",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T18:02:15.982774+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:09:09Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-437730",
+  "title": "How to define the limit of an infinite sequence of Newton polytopes rigorously?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/437730",
+  "module": "OMAStatements.S_mo_437730",
+  "file": "statements/mo-437730.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437730.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A_1 \\subset A_2 \\subset \\cdots$ and each $A_i$ is a finite set of polynomials over variables $x_1, \\ldots, x_n$. For each $i$, let $N_i$ be the Newton polytope of $A_i$. Since $A_{\\infty}$ has infinite many polynomials, maybe we cannot define $N_{\\infty}$ to be the Newton polytope of $A_{\\infty}$ directly. Is there some way to define $N_{\\infty}$ rigorously? Thank you very much.",
+  "lean": "theorem main : ∀ (d : ℕ) (A : ℕ → Set (Fin d → ℝ)) (hA : Monotone A),\n    (⋃ n, convexHull ℝ (A n)) = convexHull ℝ (⋃ n, A n)",
+  "solution": {
+    "problem_id": "mo-437730",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156233",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T18:05:14.540643+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:09:21Z"
+}

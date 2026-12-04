@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2408.09059",
+  "title": "Proper edge colorings of planar graphs with rainbow $C_4$-s",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 39,
+  "ref": "https://arxiv.org/abs/2408.09059",
+  "module": "OMAStatements.S_arxiv_2408_09059",
+  "file": "statements/arxiv-2408.09059.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2408.09059.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that, for $Δ$ sufficiently large, $q_B(G)\\le 2Δ(G)$ for planar $G$ and $q_B(G)\\le Δ(G)$ for outerplanar $G$.\n\nWe call a proper edge coloring of a graph $G$ a B-coloring if every 4-cycle of $G$ is colored with four different colors. Let $q_B(G)$ denote the smallest number of colors needed for a B-coloring of $G$. Motivated by earlier papers on B-colorings, here we consider $q_B(G)$ for planar and outerplanar graphs in terms of the maximum degree $Δ= Δ(G)$. We prove that $q_B(G)\\le 2Δ+8$ for planar graphs, $q_B(G)\\le 2Δ$ for bipartite planar graphs and $q_B(G)\\le Δ+1$ for outerplanar graphs with $Δ\\ge 4$. We conjecture that, for $Δ$ sufficiently large, $q_B(G)\\le 2Δ(G)$ for planar $G$ and $q_B(G)\\le Δ(G)$ for outerplanar $G$.",
+  "lean": "theorem main :\n    qB (SimpleGraph.cycleGraph 4) = 4 ∧\n    qB ((⊤ : SimpleGraph (Fin 4)).deleteEdges {s(2, 3)}) = 5 ∧\n    ∀ n : ℕ, 2 ≤ n → qB (completeBipartiteGraph (Fin 2) (Fin n)) = 2 * n",
+  "solution": {
+    "problem_id": "arxiv-2408.09059",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89735",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-11-30T14:30:07.029059+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:09:12Z"
+}

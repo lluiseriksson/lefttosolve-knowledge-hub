@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a366105",
+  "title": "A366105: a(n) is the number of parts in the n-th partition of n when the partitions are listed in graded reverse lexicographic order (cf. A",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A366105",
+  "module": "OMAStatements.S_oeis_a366105",
+  "file": "statements/oeis-a366105.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a366105.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture 1. Every integer m > 1 occurs infinitely many times. (For example, 2 occurs for n = 2,8,13,20,31,46,68,....) · Conjecture 2. Let f(n) be the greatest (i.e., the first) part in the n-th partition of n. Then for every integer m, there exists an index i such that f(i+1), f(i+2), ..., f(i+m) are consecutive integers.",
+  "lean": "theorem main :\n    (∀ m : ℕ, 1 < m → Set.Infinite {n : ℕ | 1 ≤ n ∧ a n = m}) ∧\n      (∀ m : ℕ, 1 ≤ m → ∃ i : ℕ, ∀ j : ℕ, 1 ≤ j → j ≤ m → f (i + j) = f (i + 1) + (j - 1))",
+  "solution": {
+    "problem_id": "oeis-a366105",
+    "handle": "jeanibarz",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/100805",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-11-30T14:25:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:09:16Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2304.01306",
+  "title": "Rigidity expander graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2304.01306",
+  "module": "OMAStatements.S_arxiv_2304_01306",
+  "file": "statements/arxiv-2304.01306.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2304.01306.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Second, we show that $a_d(K_n)\\geq \\frac{1}{2}\\left\\lfloor\\frac{n}{d}\\right\\rfloor$, which we conjecture to be essentially tight.\n\nJordán and Tanigawa recently introduced the $d$-dimensional algebraic connectivity $a_d(G)$ of a graph $G$. This is a quantitative measure of the $d$-dimensional rigidity of $G$ which generalizes the well-studied notion of spectral expansion of graphs. We present a new lower bound for $a_d(G)$ defined in terms of the spectral expansion of certain subgraphs of $G$ associated with a partition of its vertices into $d$ parts. In particular, we obtain a new sufficient condition for the rigidity of a graph $G$. As a first application, we prove the existence of an infinite family of $k$-regular $d$-rigidity-expander graphs for every $d\\ge 2$ and $k\\ge 2d+1$. Conjecturally, no such family of $2d$-regular graphs exists. Second, we show that $a_d(K_n)\\geq \\frac{1}{2}\\left\\lfloor\\frac{n}{d}\\right\\rfloor$, which we conjecture to be essentially tight. In addition, we study the extremal values $a_d(G)$ attained if $G$ is a minimally $d$-rigid graph.",
+  "lean": "theorem main :\n    ∀ (d n : ℕ), 3 ≤ d → d + 1 ≤ n →\n      completeConnectivity n d = if n ≤ 2 * d then 1 else (n : ℝ) / (2 * d)",
+  "solution": {
+    "problem_id": "arxiv-2304.01306",
+    "handle": "zhoubobby",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156070",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T17:56:00.943056+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:09:08Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a229608",
+  "title": "A229608: Square array read by antidiagonals downwards: each row starts with the least prime not in a previous row, and each prime p in a ro",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 19,
+  "ref": "https://oeis.org/A229608",
+  "module": "OMAStatements.S_oeis_a229608",
+  "file": "statements/oeis-a229608.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a229608.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectures: (row 1) = A055496, (column 1) = A193507, and for each row r(k), the limit of r(k)/2^k exists. For rows 1 to 4, the respective limits are 1.569985..., 2.677285..., 8.230592..., 10.709142...; see Franklin T. Adams-Watters's comment at A055496. · The above conjecture row 1 = A055496 is true; additionally, row 2 = A065545; row 3 = A065546; the first 5 terms of row 6 are a contiguous subsequence of A064934; and column 1 = A194598. - Bob Selcoe, Oct 27 2015; corrected by Peter Munn, Jul 30 2017 · The conjecture for column 1 is true iff A194598 and A193507 are equivalent. Is this the case?",
+  "lean": "theorem main :\n    (∀ k : ℕ, 1 ≤ k → T 1 k = A055496 k) ∧\n    (∀ m : ℕ, 1 ≤ m → T m 1 = A193507 m) ∧\n    (∀ m : ℕ, 1 ≤ m → ∃ L : ℝ, Tendsto (fun k : ℕ => (T m k : ℝ) / 2 ^ k) atTop (𝓝 L))",
+  "solution": {
+    "problem_id": "oeis-a229608",
+    "handle": "weizj99",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/72443",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-11-30T14:29:11.759956+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:09:17Z"
+}

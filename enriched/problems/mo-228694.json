@@ -1,0 +1,36 @@
+{
+  "id": "mo-228694",
+  "title": "Expectation of a specific random variable on the probability space of $n\\times n$ matrices over $\\{0,1\\}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/228694",
+  "module": "OMAStatements.S_mo_228694",
+  "file": "statements/mo-228694.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-228694.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{G}_{n,\\frac{1}{2}}$ be the probability space of $n\\times n$ matrices over $\\{0,1\\}$ and each entry of the matrix is independently equal to 1 with probability $\\frac{1}{2}$ and equal to 0 otherwise.\n\nDefine a real-valued random variable $X$:\n$$X(M)=\\prod\\limits_{1\\leq i,j\\leq n}(\\sum\\limits_{k=1}^na_{ik}-\\sum\\limits_{k=1}^na_{kj}),\\ M=(a_{ij})\\in \\mathcal{G}_{n,\\frac{1}{2}}.$$\n\nIt is easy to see that $E(X)=0$ when $n$ is odd. \n\nI am interested in the case when $n$ is even. I computed up to $n=2,4,6$ roughly and observed that for most $M$ with no row sum equal to a column sum, $X(M)>0.$\n\nSo I guess $E(X)>0$ when $n$ is even, is that right?",
+  "lean": "theorem main :\n    ∀ n : ℕ, Odd n →\n      ∑ M : Fin n → Fin n → Bool, ∏ i : Fin n, ∏ j : Fin n,\n        ((∑ k : Fin n, if M i k then (1 : ℤ) else 0) -\n          ∑ k : Fin n, if M k j then (1 : ℤ) else 0) = 0",
+  "solution": {
+    "problem_id": "mo-228694",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/155832",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T17:54:16.483908+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:09:27Z"
+}
