@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2203.14627",
+  "title": "Composite Anderson acceleration method with dynamic window-sizes and optimized damping",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2203.14627",
+  "module": "OMAStatements.S_arxiv_2203_14627",
+  "file": "statements/arxiv-2203.14627.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2203.14627.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The behavior and potential of the non-stationary version of Anderson acceleration methods remain an open question.\n\nIn this paper, we propose and analyze a set of fully non-stationary Anderson acceleration algorithms with dynamic window sizes and optimized damping. Although Anderson acceleration (AA) has been used for decades to speed up nonlinear solvers in many applications, most authors are simply using and analyzing the stationary version of Anderson acceleration (sAA) with fixed window size and a constant damping factor. The behavior and potential of the non-stationary version of Anderson acceleration methods remain an open question. Since most efficient linear solvers use composable algorithmic components. Similar ideas can be used for AA to solve nonlinear systems. Thus in the present work, to develop non-stationary Anderson acceleration algorithms, we first propose two systematic ways to dynamically alternate the window size $m$ by composition. One simple way to package sAA(m) with sAA(n) in each iteration is applying sAA(m) and sAA(n) separately and then average their results. It is an additive composite combination. The other more important way is the multiplicative composite combination, which means we apply sAA(m) in the outer loop and apply sAA(n) in the inner loop. By doing this, significant gains can be achieved. …",
+  "lean": "theorem main : ∀ (m n : ℕ) (r : Fin (m + 1) → EuclideanSpace ℝ (Fin n)),\n    {v : ℝ | ∃ a : Fin (m + 1) → ℝ, (∑ i, a i) = 1 ∧\n      v = ‖∑ i, a i • r i‖} =\n    Set.range (fun w : Fin m → ℝ =>\n      ‖r 0 + ∑ i, w i • (r i.succ - r 0)‖)",
+  "solution": {
+    "problem_id": "arxiv-2203.14627",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144441",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T20:24:02.309189+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:34:05Z"
+}

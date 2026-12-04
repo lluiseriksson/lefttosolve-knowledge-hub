@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T20:23:10Z` (Cycle #143).
+Updated `2026-12-04T20:34:31Z` (Cycle #144).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,10 +67,10 @@ Updated `2026-12-04T20:23:10Z` (Cycle #143).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `308` steps solved in last 24h (`3669` total solved steps)
-- **`Erdos101.erdos_101`**: `104` steps solved in last 24h (`1194` total solved steps)
-- **`Erdos396.erdos_396`**: `77` steps solved in last 24h (`932` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `42` steps solved in last 24h (`949` total solved steps)
+- **`Erdos1052.erdos_1052`**: `316` steps solved in last 24h (`3676` total solved steps)
+- **`Erdos101.erdos_101`**: `106` steps solved in last 24h (`1196` total solved steps)
+- **`Erdos396.erdos_396`**: `80` steps solved in last 24h (`932` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `44` steps solved in last 24h (`951` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `22` steps solved in last 24h (`123` total solved steps)
 - **`Green14.W_3_15`**: `12` steps solved in last 24h (`45` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `10` steps solved in last 24h (`40` total solved steps)
@@ -83,6 +83,7 @@ Updated `2026-12-04T20:23:10Z` (Cycle #143).
 - **`oeis-a263979`**: `3` steps solved in last 24h (`25` total solved steps)
 - **`Erdos360.erdos_360`**: `3` steps solved in last 24h (`12` total solved steps)
 - **`Erdos1135.erdos_1135`**: `3` steps solved in last 24h (`30` total solved steps)
+- **`Erdos642.erdos_642`**: `2` steps solved in last 24h (`3` total solved steps)
 - **`oeis-a399659`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a073409`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a100759`**: `2` steps solved in last 24h (`2` total solved steps)
@@ -96,4 +97,3 @@ Updated `2026-12-04T20:23:10Z` (Cycle #143).
 - **`oeis-a243977`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`RiemannHypothesis.beurling_nyman_criterion`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a014701`**: `2` steps solved in last 24h (`2` total solved steps)
-- **`Green93.green_93.variants.bskk_small`**: `2` steps solved in last 24h (`2` total solved steps)

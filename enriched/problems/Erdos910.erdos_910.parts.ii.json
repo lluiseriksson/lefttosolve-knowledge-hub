@@ -1,0 +1,85 @@
+{
+  "id": "Erdos910.erdos_910.parts.ii",
+  "title": "Erdős Problem 910 — ii",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved (per erdosproblems.com)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 59,
+  "fame": 54,
+  "points": 35,
+  "ref": "https://www.erdosproblems.com/910",
+  "module": "FormalConjectures.ErdosProblems.«910»",
+  "file": "FormalConjectures/ErdosProblems/910.lean",
+  "line": 74,
+  "proofFile": "proofs/Erdos910.erdos_910.parts.ii.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $n\\geq 2$ does every connected set in $\\mathbb{R}^n$ contain more than $2^{\\aleph_0}$ many\nconnected subsets?\n\nErdős [Er82e, p. 77] asks this for connected sets of dimension greater than one; [Er44, p. 446]\nasks, for these sets, for $2^{\\mathfrak{c}}$ connected subsets. The condition $n\\geq 2$ alone\nwould make the answer trivially no: a segment in $\\mathbb{R}^2$ has only $2^{\\aleph_0}$ connected\nsubsets, its intervals. So we require `1 < smallInductiveDimension X`, which agrees with the\ncovering dimension for subsets of $\\mathbb{R}^n$. As in `erdos_910.parts.i`, single points are not\ncounted as connected sets [Er44, p. 445].\n\nRudin's set $M$ [Ru58] has at most $2^{\\aleph_0}$ connected subsets, since each one with more than\none point is $M$ minus a countable set. But $M$ lies in Rudin's continuum\n$I=\\bigcap_n\\Gamma_n^*$, where each $\\Gamma_n$ is a chain of $2$-cells whose links have diameter\nless than $1/n$ [Ru58, 1.1-1.2], so $I$, and hence $M$, has dimension at most one. Rudin's set\ntherefore does not answer this question as Erdős states it.",
+  "lean": "theorem erdos_910.parts.ii :\n    ∀ (n : ℕ) (X : Set (EuclideanSpace ℝ (Fin n))), IsConnected X →\n      1 < smallInductiveDimension X →\n      𝔠 < Cardinal.mk {Y : Set (EuclideanSpace ℝ (Fin n)) |\n        Y ⊆ X ∧ IsConnected Y ∧ Y.Nontrivial}",
+  "solution": {
+    "problem_id": "Erdos910.erdos_910.parts.ii",
+    "handle": "nickpon",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/160317",
+    "points": 35,
+    "contributors": null,
+    "created_at": "2026-12-04T20:27:25.899012+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos910.erdos_910.parts.ii.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ (n : ℕ) (X : Set (EuclideanSpace ℝ (Fin n))), IsConnected X →\n    smallInductiveDimension X = 2 →\n    (¬ ∃ (T : Set (EuclideanSpace ℝ (Fin n))) (S : Set (EuclideanSpace ℝ (Fin 2))),\n      T ⊆ X ∧ 1 < smallInductiveDimension T ∧ Nonempty ("
+    },
+    {
+      "id": "Erdos910.erdos_910.parts.ii.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ (n : ℕ) (X : Set (EuclideanSpace ℝ (Fin n))), IsConnected X →\n    1 < smallInductiveDimension X →\n    (¬ ∃ (T : Set (EuclideanSpace ℝ (Fin n))) (S : Set (EuclideanSpace ℝ (Fin 2))),\n      T ⊆ X ∧ 1 < smallInductiveDimension T ∧ Nonempty ("
+    },
+    {
+      "id": "Erdos910.erdos_910.parts.ii.R1.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ (dimension : ℕ) (arcs : ℕ → C(unitInterval, EuclideanSpace ℝ (Fin dimension)))\n    (points : ℕ → EuclideanSpace ℝ (Fin dimension)),\n    (∀ index, Function.Injective (arcs index) ∨ ∃ point, ∀ time, arcs index time = point) →\n    smallInduc"
+    },
+    {
+      "id": "Erdos910.erdos_910.parts.ii.R1.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ (dimension : ℕ) (space : Set (EuclideanSpace ℝ (Fin dimension))),\n    IsConnected space → 1 < smallInductiveDimension space → ¬ (2 ≤ dimension ∧ (interior space).Nonempty) →\n    (∀ subspace ⊆ space, MeasurableSet subspace →\n      (∃ base "
+    },
+    {
+      "id": "Erdos910.erdos_910.parts.ii.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ (n : ℕ) (X : Set (EuclideanSpace ℝ (Fin n))), IsConnected X → 2 ≤ n →\n    (interior X).Nonempty →\n      𝔠 < Cardinal.mk {Y : Set (EuclideanSpace ℝ (Fin n)) |\n        Y ⊆ X ∧ IsConnected Y ∧ Y.Nontrivial}"
+    },
+    {
+      "id": "Erdos910.erdos_910.parts.ii.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ (n : ℕ) (X : Set (EuclideanSpace ℝ (Fin n))), IsConnected X →\n    1 < smallInductiveDimension X → ¬ (2 ≤ n ∧ (interior X).Nonempty) →\n      𝔠 < Cardinal.mk {Y : Set (EuclideanSpace ℝ (Fin n)) |\n        Y ⊆ X ∧ IsConnected Y ∧ Y.Nontrivial"
+    }
+  ],
+  "enriched_utc": "2026-12-04T20:33:59Z"
+}

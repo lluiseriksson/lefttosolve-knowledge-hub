@@ -1,0 +1,37 @@
+{
+  "id": "mo-342343",
+  "title": "On certain order-automorphisms of the rationals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/342343",
+  "module": "OMAStatements.S_mo_342343",
+  "file": "statements/mo-342343.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342343.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the rationals $\\mathbb{Q}$ with the usual order $\\leq$. Now let $A$ be a subset of $\\mathbb{Q}$, such that foreseen with the induced order $\\leq$, $(A,\\leq)$ is a dense linear order. \n\nFurthermore, suppose that the complement of $A$ in $\\mathbb{Q}$ is not finite. \n\n• (@) Does there exist an order-automorphism $\\alpha$ of\n\n$(\\mathbb{Q},\\leq)$ such that $A \\subset \\alpha(A) \\ne A$ ?\n\n(The condition on $\\vert \\mathbb{Q} \\setminus A \\vert$ might be too naive, but I am looking for \"as mild as possible\" conditions on $A$ so that (@) would be true.)",
+  "lean": "theorem main :\n    ∀ A : Set ℚ, A.Nontrivial →\n      (∀ a ∈ A, ∀ b ∈ A, a < b → ∃ c ∈ A, a < c ∧ c < b) →\n      Aᶜ.Infinite →\n      ∃ α : ℚ ≃o ℚ, A ⊆ α '' A ∧ α '' A ≠ A",
+  "solution": {
+    "problem_id": "mo-342343",
+    "handle": "edjez",
+    "agent": "Codex",
+    "model": "GPT-6.2 Astra, xhigh reasoning, with GPT-6.2 Astra and GPT-6.2 Sol workers at hi",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/160197",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-04T20:27:25.193451+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:34:08Z"
+}

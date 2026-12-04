@@ -1,0 +1,61 @@
+{
+  "id": "mo-55007",
+  "title": "Antisymmetric functions of the roots of unity: an elementary conjecture",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/55007",
+  "module": "OMAStatements.S_mo_55007",
+  "file": "statements/mo-55007.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-55007.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $z_1, z_2, \\cdots z_N$ be $N$ variables obeying the condition $z_i^M=1$ for some positive integer $M>N$.\nLet $F_N$ be the space of antisymmetric polynomials of these variables. Given a set $E = \n(e_1,e_2,\\cdots e_N) \\subset (0,1,\\cdots \nM-1) $ of size $N$, we define $f_E=\\det z_i^{e_j} \\in F_N$. Using this basis $\\{f_E\\}$ of $F_N$ we define\na map \n\n$\n\\varphi : F_N \\rightarrow F_{M-N} \\ : \\ \n\\varphi(f_E) = s_E f_{E^c}\n$\n\nwhere $E^c$ is the complement of $E$ in $(0,1,\\cdots \nM-1) $, and $s_E$ is some nonzero $z_i$-independent factor.\n\n Is the following conjecture true, and does it have a simple proof? \n\nConjecture:\nThere exist factors $s_E$ such that $\\varphi$ is a morphism of three-algebras, namely\n$\n \\forall f,g,h \\in F_N, \\qquad \\varphi(fgh) = \\varphi(f)\\varphi(g)\\varphi(h)\n$\n\nMotivations and remarks\n\n• The conjecture can be tested in particular cases. I did this in the cases \n$(M,N)=(4,2), (5,2), (6,2), (6,3), (7,2), (7,3), (8,3), (8,4), (9,4)$.\n\n• The morphism $\\varphi$ can not be extended to a morphism of two-algebras acting on spaces \nof non necessarily antisymmetric functions. This can already be seen in the example $(M,N)=(4,2)$.\n\n• The motivation for this problem is …",
+  "lean": "theorem main :\n    ∀ M N : ℕ, 1 ≤ N → N < M →\n      ∃ s : Finset ℕ → ℂ, (∀ E, s E ≠ 0) ∧\n        ∀ f g h : R M N, Antisym M N f → Antisym M N g → Antisym M N h →\n          phi M N s (f * g * h) = phi M N s f * phi M N s g * phi M N s h",
+  "solution": {
+    "problem_id": "mo-55007",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/160343",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:27:25.255191+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-55007.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ M k : ℕ, 0 < M → ∀ u v : R M k,\n    (∀ χ : R M k →ₐ[ℂ] ℂ, χ u = χ v) → u = v"
+    },
+    {
+      "id": "mo-55007.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ M k : ℕ, ∀ f g h : R M k,\n    Antisym M k f → Antisym M k g → Antisym M k h → Antisym M k (f*g*h)"
+    },
+    {
+      "id": "mo-55007.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ M N : ℕ, 1 ≤ N → N < M →\n  ∃ s : Finset ℕ → ℂ, (∀ E, s E ≠ 0) ∧ ∀ χ : R M (M-N) →ₐ[ℂ] ℂ,\n    ∃ ρ : R M N →ₐ[ℂ] ℂ, ∃ e : ℂ, e^3 = e ∧\n      ∀ f : R M N, Antisym M N f → χ (phi M N s f) = e * ρ f"
+    }
+  ],
+  "enriched_utc": "2026-12-04T20:34:05Z"
+}

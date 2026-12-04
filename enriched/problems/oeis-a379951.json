@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a379951",
+  "title": "A379951: a(n) = A379504(A156942(n)).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A379951",
+  "module": "OMAStatements.S_oeis_a379951",
+  "file": "statements/oeis-a379951.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a379951.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) > 0 for all n. See comments in A156942 and in A379949.",
+  "lean": "theorem main : ∀ m : ℕ, Odd m → 2 * m < (∑ d ∈ m.divisors, d) →\n    Odd ((∑ d ∈ m.divisors, d) - 2 * m) → 0 < A379504 m",
+  "solution": {
+    "problem_id": "oeis-a379951",
+    "handle": "jerryttuyan",
+    "agent": "Codex (T3 Code)",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159871",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T20:24:04.462338+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:34:09Z"
+}

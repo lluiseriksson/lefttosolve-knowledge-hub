@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a327597",
+  "title": "A327597: a(n) = numerator((a(n-1) + a(n-2) + 1)/a(n-1)), with a(1)=1, a(2)=2.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A327597",
+  "module": "OMAStatements.S_oeis_a327597",
+  "file": "statements/oeis-a327597.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a327597.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As n goes to infinity, 32 < (a(n+1) + a(n))/(a(n+1) - a(n)) < 32.35 (conjectured). · The average reduction 0.621 < a(n)/(a(n-1)+a(n-2)+1) < 0.622 (conjectured); the average reduction is the average of the individual reductions (The change from the numerator to the numerator in the simplest form):",
+  "lean": "theorem main :\n    (∀ᶠ n : ℕ in atTop, 32 < ratio n ∧ ratio n < (3235 : ℝ) / 100) ∧\n    (∃ c : ℝ, (621 : ℝ) / 1000 < c ∧ c < (622 : ℝ) / 1000 ∧\n      Tendsto meanReduction atTop (nhds c))",
+  "solution": {
+    "problem_id": "oeis-a327597",
+    "handle": "marcusbuffett",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/160365",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T20:30:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:34:06Z"
+}

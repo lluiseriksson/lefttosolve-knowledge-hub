@@ -1,0 +1,36 @@
+{
+  "id": "mo-24431",
+  "title": "Generalized quadratic Gauss sums",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/24431",
+  "module": "OMAStatements.S_mo_24431",
+  "file": "statements/mo-24431.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-24431.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was wondering whether anyone knows how to approach the following two\ngeneralizations of the quadratic Gauss sum:\n\nGiven integers r,s with gcd(r,s)=1 and integers a,b,N\n\n$F(r,s,N,a,b) = \\sum_{w = 0}^{rsa}(-1)^{b w}(\\sin\\frac{\\pi w}{s}) \\exp(\\pi i w^2\\frac{N}{2 rs}) $\n\n$G(r,s,N,a,b) = \\sum_{w = 0}^{rsa}(-1)^{b w}(\\sin\\frac{\\pi w}{r})(\\sin\\frac{\\pi w}{s}) \\exp(\\pi i w^2\\frac{N}{2 rs}) $\n\nNote that removing the sine terms and the sign, setting a = 2, N = 4, r = 1 and s = prime gives the classical quadratic Gauss sum.\n\nSome experimentation suggests that\n\n$F(r,s,N,a,b) = 0$ for all integers b,N, r,s if a is even and (r,s) =1 and\n\n$G(r,s,N,a,b) = 0$ for all a,b,N and r,s with (r,s) =1\n\nIs there a good reason for these sums to vanish? Or a clean proof/reference?\n\nIs it possible to evaluate F in the case a = 1? It seems to be non-zero then.\n\nI tried reducing to the original Gauss sum by completing the square but \nthis seems to get quite ugly.\n\nMore generally, do such Gauss-like sums have a more natural generalization\nthat turns up somewhere?\n\nThanks",
+  "lean": "theorem main :\n    (∀ r s N a b : ℤ, r ≠ 0 → s ≠ 0 → Int.gcd r s = 1 → Even a → F r s N a b = 0) ∧\n    (∀ r s N a b : ℤ, r ≠ 0 → s ≠ 0 → Int.gcd r s = 1 → G r s N a b = 0)",
+  "solution": {
+    "problem_id": "mo-24431",
+    "handle": "Aryan-Poonacha",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76449",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T20:28:13.84079+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:34:02Z"
+}

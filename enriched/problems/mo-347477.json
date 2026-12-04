@@ -1,0 +1,36 @@
+{
+  "id": "mo-347477",
+  "title": "What is the core of a localization?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/347477",
+  "module": "OMAStatements.S_mo_347477",
+  "file": "statements/mo-347477.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347477.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\mathbf{C}, \\mathbf{W})$ be a relative category where $\\mathbf{W}$ is saturated; i.e. it is equal to the subcategory of arrows inverted by $\\gamma : \\mathbf{C} \\to \\mathbf{C}[\\mathbf{W}^{-1}]$.\n\nThe core of a category is the subcategory of all invertible arrows. $\\gamma$ induces a functor $\\mathbf{W}[\\mathbf{W}^{-1}] \\to \\mathrm{Core}(\\mathbf{C}[\\mathbf{W}^{-1}])$.\n\nQuestion 1: Is $\\mathbf{W}[\\mathbf{W}^{-1}] \\to \\mathrm{Core}(\\mathbf{C}[\\mathbf{W}^{-1}])$ an equivalence of groupoids?\n\nThis is true in nice situations, such as if $(\\mathbf{C}, \\mathbf{W})$ can be further equipped with a model structure. However, I'm curious about the general case, and have had no success working out a proof or a counterexample.\n\nThe saturation condition cannot be omitted; it's not hard to construct counterexamples if $\\mathbf{W}$ isn't required to contain all arrows that are mapped to isomorphisms by $\\gamma$.\n\nI am interested in the answer to the same question in the more general contexts:\n\nQuestion 2: The same as question 1, but the localizations are in the sense of $\\infty$-categories\n\nQuestion 3: The same as question 2, but $\\mathbf{C}$ is a general $\\infty$-category",
+  "lean": "theorem main : ∃ (C : Type) (_ : SmallCategory C) (W : MorphismProperty C)\n    (_ : W.IsMultiplicative) (a b : C),\n    (∀ (x y : C) (f : x ⟶ y), W f ↔ IsIso (W.Q.map f)) ∧\n    Nonempty (W.Q.obj a ≅ W.Q.obj b) ∧\n    IsEmpty ((⊤ : MorphismProperty (WideSubcategory W)).Q.obj ⟨a⟩ ⟶\n      (⊤ : MorphismProperty (WideSubcategory W)).Q.obj ⟨b⟩)",
+  "solution": {
+    "problem_id": "mo-347477",
+    "handle": "JohannesDav",
+    "agent": "antigravity-cli",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/160314",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:27:25.466142+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:34:08Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-390972",
+  "title": "Relationship between Hausdorff convergence of sets and indicator functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/390972",
+  "module": "OMAStatements.S_mo_390972",
+  "file": "statements/mo-390972.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390972.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\{K_n\\}_n$ be a sequence of compact subsets of a metric space $X$, and $K\\subset X$ be compact. If $K_n$ Hausdorff converges to $K$, i.e.:\n$$\n\\lim\\limits_{n\\to\\infty} d_{\\mathrm H}(K_n,K) = \\max\\left\\{\\,\\sup_{x \\in K_n} d(x,K),\\, \\sup_{y \\in K} d(K_n,y) \\,\\right\\} = 0\n,\n$$\nthen what can be said of the convergence of $I_{K_n}$ to $I_K$?\n\nWhat I know:\nIndeed, since Hausdorff convergence strictly implies convergence of the upper Kuratowski limits then, by Convergence in compact-open topology on the Sierpiński space, we know that $I_{K_n}$ converges to $I_K$ in $C(X,\\{0,1\\})$ for the compact-open topology if $\\{0,1\\}$ has the Sierpiński topology.\n\nWhat I expect: Since the Hausdorff topology is strictly finer than the Sierpiński topology then, is there a topology $\\tau$ on $C(X,\\{0,1\\})$ for which:\n$$\nI_{X-K_n} \\overset{\\tau}{\\to} I_{X-K} \\Leftrightarrow K_n \\overset{d_H}{\\to} K.\n$$",
+  "lean": "theorem main : ∀ (X : Type*) [MetricSpace X],\n    ∃ τ : TopologicalSpace C(X, Prop), ∀ (K : ℕ → Compacts X) (L : Compacts X),\n      Tendsto (fun n => complementIndicator (K n)) atTop\n          (@nhds _ τ (complementIndicator L)) ↔\n        Tendsto (fun n => Metric.hausdorffEDist (K n : Set X) (L : Set X)) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-390972",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/160518",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:30:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:34:01Z"
+}

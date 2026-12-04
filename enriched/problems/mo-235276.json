@@ -1,0 +1,36 @@
+{
+  "id": "mo-235276",
+  "title": "Multidimensional integrals that diverge by oscillation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/235276",
+  "module": "OMAStatements.S_mo_235276",
+  "file": "statements/mo-235276.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235276.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It's not hard to extend the theory of integration over ${\\bf R}$ so that the integral of any compactly supported function is its usual value, while the integral of $f(t) = \\cos (at+b)$ (with $a \\neq 0$) or $f(t) = \\sin (at+b)$ (or any finite superposition of such functions, even with incommensurable periods) is $0$; for instance, introduce a suitable kernel $g(t)$ such as $\\exp(-t^2)$ and define $\\int_{\\bf R} f$ to be $\\lim_{s \\rightarrow \\infty} \\int_{-\\infty}^{\\infty} f(t) \\: g(t/s) \\: dt$. But I have trouble when I try to do this for integrals over ${\\bf R}^2$, and things go seriously amiss over ${\\bf R}^3$. It seems that all mollifiers fail, basically because the surface measure of bodies in ${\\bf R}^d$ is \"too big\" compared to the interior measure when $d > 1$ (a problem that gets worse and worse as $d$ increases).\n\nWhat I want is a theory of generalized integration over ${\\bf R}^d$ such that compactly supported functions integrate to their usual value, while periodic functions with mean value $0$ integrate to $0$; and I want this theory to apply to a vector space of functions (that is, I want arbitrary linear combinations of finitely many generalized-integrable functions to …",
+  "lean": "theorem main :\n    ∀ d : ℕ, 0 < d →\n      ∃ (S : Submodule ℝ (Coordinates d → ℝ)) (J : S →ₗ[ℝ] ℝ),\n        (∀ f : Coordinates d → ℝ, HasCompactSupport f → Integrable f →\n          ∃ h : f ∈ S, J ⟨f, h⟩ = ∫ x, f x) ∧\n        (∀ f : Coordinates d → ℝ, PeriodicMeanZero f →\n          ∃ h : f ∈ S, J ⟨f, h⟩ = 0)",
+  "solution": {
+    "problem_id": "mo-235276",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/160380",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T20:30:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:34:07Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2209.09277",
+  "title": "Box-ball systems and RSK recording tableaux",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2209.09277",
+  "module": "OMAStatements.S_arxiv_2209_09277",
+  "file": "statements/arxiv-2209.09277.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2209.09277.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Second, we make partial progress on the conjecture that every permutation on n objects reaches steady state after at most n-3 BBS moves. Furthermore, we study the permutations whose soliton decompositions coincide with standard tableaux; we conjecture that they are closed under consecutive pattern containment and that the RS recording tableaux belonging to such permutations are counted by the Motzkin numbers.\n\nA box-ball system (BBS) is a discrete dynamical system consisting of n balls in an infinite strip of boxes. During each BBS move, the balls take turns jumping to the first empty box, beginning with the smallest-numbered ball. The one-line notation of a permutation can be used to define a BBS state. This paper proves that the Robinson--Schensted (RS) recording tableau of a permutation completely determines the dynamics of the box-ball system containing the permutation. Every box-ball system eventually reaches steady state, decomposing into solitons. We prove that the rightmost soliton is equal to the first row of the RS insertion tableau and it is formed after at most one BBS move. This fact helps us compute the number of BBS moves required to form the rest of the solitons. First, we prove that if a permutation has an L-shaped soliton decomposition then it reaches steady state after at most one BBS move. Permutations with …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (hn : 5 ≤ n) (w : Equiv.Perm (Fin n)),\n   \n    SteadyState (move^[n - 3] (initial w))",
+  "solution": {
+    "problem_id": "arxiv-2209.09277",
+    "handle": "tmarkovich",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/160481",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T20:30:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:34:07Z"
+}

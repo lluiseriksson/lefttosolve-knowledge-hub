@@ -1,0 +1,53 @@
+{
+  "id": "arxiv-2010.11112",
+  "title": "Unique maximum independent sets in graphs on monomials of a fixed degree",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2010.11112",
+  "module": "OMAStatements.S_arxiv_2010_11112",
+  "file": "statements/arxiv-2010.11112.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2010.11112.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Domination in these graphs is also considered, and we conjecture that there is equality of the domination number and independent domination number in all cases.\n\nWe consider graphs on monomials in $n$ variables of a fixed degree $d$ where two monomials are adjacent if and only if their least common multiple has degree $d+1$. We prove that when $n = 3$ and $d$ is divisible by $3$ as well as when $n=4$ and $d$ is even that these graphs have a unique maximum independent set. Domination in these graphs is also considered, and we conjecture that there is equality of the domination number and independent domination number in all cases.",
+  "lean": "theorem main : ∀ n d : ℕ, 1 ≤ n → indDom n d = gamma n d",
+  "solution": {
+    "problem_id": "arxiv-2010.11112",
+    "handle": "mattk7",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/160214",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T20:27:26.126656+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "arxiv-2010.11112.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 28,
+      "statement_preview": "∀ d : ℕ, indDom 2 d = gamma 2 d"
+    },
+    {
+      "id": "arxiv-2010.11112.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 28,
+      "statement_preview": "∀ n d : ℕ, 3 ≤ n → 1 ≤ d → indDom n d = gamma n d"
+    }
+  ],
+  "enriched_utc": "2026-12-04T20:33:57Z"
+}
