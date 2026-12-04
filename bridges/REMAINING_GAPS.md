@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T18:31:43Z` (Cycle #133).
+Updated `2026-12-04T18:42:44Z` (Cycle #134).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,16 +67,16 @@ Updated `2026-12-04T18:31:43Z` (Cycle #133).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `263` steps solved in last 24h (`3632` total solved steps)
-- **`Erdos101.erdos_101`**: `64` steps solved in last 24h (`1155` total solved steps)
-- **`Erdos396.erdos_396`**: `57` steps solved in last 24h (`921` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `40` steps solved in last 24h (`947` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `19` steps solved in last 24h (`120` total solved steps)
-- **`Green14.W_3_15`**: `11` steps solved in last 24h (`44` total solved steps)
+- **`Erdos1052.erdos_1052`**: `267` steps solved in last 24h (`3636` total solved steps)
+- **`Erdos101.erdos_101`**: `76` steps solved in last 24h (`1167` total solved steps)
+- **`Erdos396.erdos_396`**: `58` steps solved in last 24h (`921` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `40` steps solved in last 24h (`946` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `21` steps solved in last 24h (`122` total solved steps)
+- **`Green14.W_3_15`**: `12` steps solved in last 24h (`45` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `9` steps solved in last 24h (`39` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `6` steps solved in last 24h (`115` total solved steps)
+- **`Erdos1.erdos_1.variants.least_N_9`**: `5` steps solved in last 24h (`324` total solved steps)
 - **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `5` steps solved in last 24h (`14` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `4` steps solved in last 24h (`113` total solved steps)
-- **`Erdos1.erdos_1.variants.least_N_9`**: `4` steps solved in last 24h (`324` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `4` steps solved in last 24h (`38` total solved steps)
 - **`Erdos1182.erdos_1182.variants.small_values`**: `3` steps solved in last 24h (`24` total solved steps)
 - **`Erdos687.erdos_687.variants.maier_pomerance`**: `3` steps solved in last 24h (`28` total solved steps)

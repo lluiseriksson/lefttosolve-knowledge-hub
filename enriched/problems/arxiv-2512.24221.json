@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2512.24221",
+  "title": "Grundy Values of Node-Kayles on Level-Regular Trees",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2512.24221",
+  "module": "OMAStatements.S_arxiv_2512_24221",
+  "file": "statements/arxiv-2512.24221.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2512.24221.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, supported by computations, we conjecture that the Grundy values are eventually periodic, with period $2$, in each branching parameter, and eventually periodic in the length of every run of ones.\n\nNode-Kayles is an impartial combinatorial game played on graphs, in which the two players alternately select a vertex and remove it together with all of its neighbours. By the Sprague--Grundy theorem, every position has a Grundy value that determines its outcome under optimal play. In this paper we study the Grundy values of Node-Kayles on level-regular trees $\\T{a}$, $a=(a_1,\\dots,a_d)$, in which every vertex at level $i-1$ has exactly $a_i$ children. We determine the Grundy values of all level-regular trees of depth at most two, show that $\\G(\\T{a})\\le d+1$, and prove that $\\G(\\T{a})>0$ whenever $a_1a_2a_3$ is even, using an explicit mirror strategy. We prove a Leaf-Pair Lemma, which shows that the last branching parameter $a_d$ matters only through its parity, and a Twin Lemma for subgraphs that come in isomorphic pairs; as a consequence, $\\G(\\T{1,2k,s})=1$ for every $k\\ge1$ and every finite sequence $s$. For trees containing a long run of ones, we give a general periodicity criterion: if the Grundy values of a tree with a pendant path of length $h$ are $34$-periodic on a finite window, then they are $34$-periodic for all …",
+  "lean": "theorem main :\n    (∀ n : ℕ, 0 < n → starValue n = if n % 2 = 0 then 2 else 1) ∧\n    ∀ n m : ℕ, 0 < n → 0 < m →\n      treeValue m n = if m % 2 = 0 then 1 else if n % 2 = 0 then 3 else 2",
+  "solution": {
+    "problem_id": "arxiv-2512.24221",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156458",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T18:34:29.734438+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:42:15Z"
+}

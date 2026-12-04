@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2103.08831",
+  "title": "Regular saturated graphs and sum-free sets",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2103.08831",
+  "module": "OMAStatements.S_arxiv_2103_08831",
+  "file": "statements/arxiv-2103.08831.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2103.08831.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Studying the sum-free sets that give rise to $C_{2k+1}$-saturated graphs is an interesting problem on its own and we state an open problem in this direction.\n\nIn a recent paper, Gerbner, Patkós, Tuza and Vizer studied regular $F$-saturated graphs. One of the essential questions is given $F$, for which $n$ does a regular $n$-vertex $F$-saturated graph exist. They proved that for all sufficiently large $n$, there is a regular $K_3$-saturated graph with $n$ vertices. We extend this result to both $K_4$ and $K_5$ and prove some partial results for larger complete graphs. Using a variation of sum-free sets from additive combinatorics, we prove that for all $k \\geq 2$, there is a regular $C_{2k+1}$-saturated with $n$ vertices for infinitely many $n$. Studying the sum-free sets that give rise to $C_{2k+1}$-saturated graphs is an interesting problem on its own and we state an open problem in this direction.",
+  "lean": "theorem main : ∀ n : ℕ, ∀ [NeZero n],\n    (20 ≤ n ∨ n ∈ ({5, 8, 10, 11, 13, 14, 16, 17} : Finset ℕ)) →\n    RegularSaturated n (n / 3 + n % 3 - 1)",
+  "solution": {
+    "problem_id": "arxiv-2103.08831",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156413",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T18:29:24.415619+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:42:11Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-140219",
+  "title": "A Balog-Szemeredi-Gowers-type question",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/140219",
+  "module": "OMAStatements.S_mo_140219",
+  "file": "statements/mo-140219.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-140219.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A nice Lemma due to Konyagin asserts that for any subset $B \\subset \\mathbb{F}_p$ holds\n$$\n|B.B - B.B + B.B - B.B + B.B - B.B| \\geq \\frac{1}{2}\\min\\{p, |B|^2 \\},\n$$\nwhere the standard notation for the product set $B.B$ is used. Now suppose that instead of $B.B$ we have a partial productset $B\\stackrel{G}{.}B$ along the edges of a graph $G$ of edge density $\\epsilon$ (meaning that $b_1b_2 \\in B\\stackrel{G}{.}B$ if only if $b_1, b_2 \\in B$ are adjacent in $G$).\n\nIs it true that if $B < \\sqrt{p}$ a similar estimate\n$$\n |B\\stackrel{G}{.}B + B\\stackrel{G}{.}B + B\\stackrel{G}{.}B - B\\stackrel{G}{.}B - B\\stackrel{G}{.}B - B\\stackrel{G}{.}B| \\gg_{\\epsilon} |B|^2 \n$$\nholds?\n\nUPD\nSorry for sloppy notation. So what it means. $B.B = \\{b_ib_j |b_i, b_j \\in B \\}$, \n$B.B-B.B = \\{b_ib_j - b_kb_l |b_i, b_j, b_k, b_k \\in B\\}$, and $B.B+B.B$ etc. being defined the same way.",
+  "lean": "theorem main : ∀ ε : ℝ, 0 < ε → ∃ c : ℝ, 0 < c ∧ ∀ p : ℕ, p.Prime →\n    ∀ B : Finset (ZMod p), ((B.card : ℝ) ^ 2 < p) →\n    ∀ G : SimpleGraph (ZMod p),\n      ε * (B.card : ℝ) ^ 2 ≤\n        ({x : ZMod p × ZMod p | x.1 ∈ B ∧ x.2 ∈ B ∧ G.Adj x.1 x.2}.ncard : ℝ) →\n      c * (B.card : ℝ) ^ 2 ≤ ((sixfold p B G).ncard : ℝ)",
+  "solution": {
+    "problem_id": "mo-140219",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75907",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T18:26:39.02153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:42:09Z"
+}
