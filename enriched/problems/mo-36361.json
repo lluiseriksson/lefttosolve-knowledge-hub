@@ -1,0 +1,37 @@
+{
+  "id": "mo-36361",
+  "title": "Behavior of the projective dimension of modules in a continuous chain of extensions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/36361",
+  "module": "OMAStatements.S_mo_36361",
+  "file": "statements/mo-36361.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-36361.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be an arbitrary ring. Let $D$ be the class of $R$-modules of projective dimension less than or equal to a natural number $n$. If $L$ is the direct union of a continuous chain of submodules ${L_{\\alpha},\\alpha < \\lambda}$ for some ordinal number $\\lambda$ (this means that $L=\\bigcup_{\\alpha}L_{\\alpha},\\ L_{\\alpha}\\subseteq L_{\\alpha'}$ if $\\alpha \\leq \\alpha' <\\lambda$ and $\\ L_{\\beta}=\\bigcup_{\\alpha <\\beta} L_\\alpha$ when $\\beta < \\lambda $ is a limit ordinal) with $L_{0}\\in D$ and $L_{\\alpha +1}/L_{\\alpha}\\in D, \\forall \\alpha<\\lambda,$ can one show that $L \\in D$?\n\nPS: We know that when $R$ is a perfect ring, then $D$ is closed under direct limits, then we can prove the above by transfinite induction. But if $R$ is not perfect, how can we show that?",
+  "lean": "theorem main :\n    ∀ (R L : Type u) [Ring R] [AddCommGroup L] [Module R L]\n      (n : ℕ) (len : Ordinal.{v}), 0 < len →\n    ∀ (A : Ordinal.{v} → Submodule R L),\n      (∀ ⦃α β⦄, α ≤ β → β < len → A α ≤ A β) →\n      (∀ β, β < len → Order.IsSuccLimit β → A β = ⨆ α : Set.Iio β, A α.val) →\n      (⨆ α : Set.Iio len, A α.val) = ⊤ →\n      HasProjectiveDimensionLE (ModuleCat.of R (A 0)) n →\n      (∀ α, Order.succ α < len →\n        HasProjectiveDimensionLE (chainQuot (A α) (A (Order.succ α))) n) →\n      HasProjectiveDimensionLE (ModuleCat.of R L) n",
+  "solution": {
+    "problem_id": "mo-36361",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-36361.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:59.756786+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:05:17Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-330529",
+  "title": "Generalization of du Bois-Reymond Lemma into dimension 2?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/330529",
+  "module": "OMAStatements.S_mo_330529",
+  "file": "statements/mo-330529.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330529.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The du Bois-Reymond lemma reads as follows:\n\n Let $ f \\in L^1 (a,b) $ satisfies \n \\begin{equation*}\n\\int^b_a f(t) \\varphi'(t) dt =0, \\ \\ \\forall \\varphi \\in C^{\\infty}_0(a,b),\n\\end{equation*}\n then $ f(t) = c, \\ a.e. \\ t \\in (a,b)$.\n\nNow we consider to generalize it into case of dimension $ 2 $ with mixed partial derivatives:\n\n Assume that $ g \\in L^1((a,b)\\times(a,b))$ and satifies\n \\begin{equation*} \n\\int^b_a\\int^b_a g \\frac{\\partial^2\n \\varphi}{\\partial x \\partial y} dxdy =0, \\ \\ \\forall \\varphi \\in\nC^{\\infty}_0((a,b)\\times(a,b)). \n\\end{equation*} \n Can we claim that $ g =\nc_0 p (x) +c_1 q(y) +c_2, \\ a.e. \\ (x,y) \\in (a,b) \\times (a,b) $?",
+  "lean": "theorem main :\n    ∀ a b : ℝ, a < b →\n    ∀ g : ℝ × ℝ → ℝ,\n      Integrable g ((intervalMeasure a b).prod (intervalMeasure a b)) →\n      (∀ φ : ℝ × ℝ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →\n        tsupport φ ⊆ Ioo a b ×ˢ Ioo a b →\n        (∫ z, g z * mixedPartial φ z ∂((intervalMeasure a b).prod (intervalMeasure a b))) = 0) →\n      ∃ (p q : ℝ → ℝ) (c₀ c₁ c₂ : ℝ),\n        ∀ᵐ z ∂((intervalMeasure a b).prod (intervalMeasure a b)),\n          g z = c₀ * p z.1 + c₁ * q z.2 + c₂",
+  "solution": {
+    "problem_id": "mo-330529",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-330529.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:46.681512+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:05:20Z"
+}

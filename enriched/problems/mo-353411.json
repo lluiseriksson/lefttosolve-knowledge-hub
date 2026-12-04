@@ -1,0 +1,37 @@
+{
+  "id": "mo-353411",
+  "title": "Discrete superharmonicity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/353411",
+  "module": "OMAStatements.S_mo_353411",
+  "file": "statements/mo-353411.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353411.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The value at $(n,m)$ of the “Discrete Laplace operator” (see wikipedia) of a function $f$ in $\\Bbb Z\\times \\Bbb Z$ is $\\Delta f(n,m)= \\frac{1}{4}( f(n+1,m)+f(n,m+1)+f(n-1,m)+f(n,m-1))-f(n,m)$:\n\nthe difference between the average of $f$ at the $4$ next points and the value of f at $(n,m)$.\n\nIf $g\\in C^2(\\Bbb R^2)$ we can set\n$f_\\varepsilon (n,m)=g(x+n\\varepsilon,y+n\\varepsilon)$, then when $\\varepsilon\\downarrow 0$, $ f_\\varepsilon\\to g$ and $\\Delta f_\\varepsilon\\to\\Delta g$ the usual Laplacian. Usual harmonic ($\\Delta g=0$) and subharmonic\n($\\Delta g\\geq 0$) functions in $g\\in C^2(\\Bbb R^2)$ when upper-bounded are constant.\n\nQuestion 1 Upper-bounded discrete harmonic functions $f$ in $\\Bbb Z\\times \\Bbb Z$ are constant? (I have done that)\n\nQuestion 2 Is that still true for discrete sub-harmonics? (I could not do that but might be in some paper).\n\nJudgments about the banality of the questions are welcome if preceded by their solutions or references.",
+  "lean": "theorem main : ∀ f : ℤ × ℤ → ℝ,\n    (∀ n m : ℤ, 0 ≤ (f (n + 1, m) + f (n, m + 1) + f (n - 1, m) + f (n, m - 1)) / 4 - f (n, m)) →\n    (∃ C : ℝ, ∀ p, f p ≤ C) →\n    ∃ c : ℝ, ∀ p, f p = c",
+  "solution": {
+    "problem_id": "mo-353411",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-353411.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:56.919315+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:05:18Z"
+}

@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 108,
-  "last_cycle_utc": "2026-12-04T13:54:56Z",
-  "last_total_solved": 34253,
+  "cycles_run": 109,
+  "last_cycle_utc": "2026-12-04T14:05:34Z",
+  "last_total_solved": 34259,
   "last_by_outcome": {
     "open": 2693,
-    "pending": 7726,
+    "pending": 7729,
     "misstated": 1918,
     "known": 7816,
     "warmup": 82,
-    "step": 14018
+    "step": 14021
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -3653,6 +3653,7 @@
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R2.H2.R1.H2.R1.H1.R1.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R2.H2.R1.H2.R1.H2",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R2.H2.R1.H3.R1.H1",
+    "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R3.H1.R2.H2.R1.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R3.H2.R1.H2.R1.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R3.H2.R1.H3.R1.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R3.H2.R2.H1.R41.H3",
@@ -3889,6 +3890,7 @@
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H1.R1.H1.R1.H2.R3.H3",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H1.R1.H1.R2.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H1.R1.H1.R3.H1",
+    "Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H1.R1.H1.R3.H2.R1.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H1.R1.H2.R2.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H1.R1.H2.R3.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H1.R1.H2.R3.H2",
@@ -13970,6 +13972,7 @@
     "RiemannHypothesis.beurling_nyman_criterion.R1.H1",
     "RiemannHypothesis.beurling_nyman_criterion.R1.H1.R1.H1",
     "RiemannHypothesis.beurling_nyman_criterion.R1.H1.R1.H1.R1.H1",
+    "RiemannHypothesis.beurling_nyman_criterion.R1.H1.R1.H1.R1.H1.R1.H1",
     "RiemannHypothesis.beurling_nyman_criterion.R1.H1.R1.H1.R1.H1.R1.H2",
     "RiemannHypothesis.beurling_nyman_criterion.R1.H1.R1.H1.R1.H2",
     "RiemannHypothesis.beurling_nyman_criterion.R1.H1.R1.H2",
@@ -16494,6 +16497,7 @@
     "mo-193429",
     "mo-193467",
     "mo-193596",
+    "mo-193710",
     "mo-193712",
     "mo-193974",
     "mo-194000",
@@ -17830,6 +17834,7 @@
     "mo-298064",
     "mo-298147",
     "mo-298182",
+    "mo-298359",
     "mo-298447",
     "mo-29849",
     "mo-298541",
@@ -26384,6 +26389,7 @@
     "oeis-a213899",
     "oeis-a213978",
     "oeis-a214028",
+    "oeis-a214033",
     "oeis-a214074",
     "oeis-a214123",
     "oeis-a214160",
@@ -34337,21 +34343,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 9,
-      "utc": "2026-12-03T15:14:58Z",
-      "total_solved": 32914,
-      "new_absorbed": 1,
-      "enriched_now": 11,
-      "by_outcome": {
-        "open": 2691,
-        "pending": 6939,
-        "misstated": 1855,
-        "known": 7582,
-        "warmup": 82,
-        "step": 13765
-      }
-    },
-    {
       "cycle": 10,
       "utc": "2026-12-03T15:24:52Z",
       "total_solved": 32914,
@@ -35834,6 +35825,21 @@
         "known": 7816,
         "warmup": 82,
         "step": 14018
+      }
+    },
+    {
+      "cycle": 109,
+      "utc": "2026-12-04T14:05:34Z",
+      "total_solved": 34259,
+      "new_absorbed": 6,
+      "enriched_now": 22,
+      "by_outcome": {
+        "open": 2693,
+        "pending": 7729,
+        "misstated": 1918,
+        "known": 7816,
+        "warmup": 82,
+        "step": 14021
       }
     }
   ]

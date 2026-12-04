@@ -1,0 +1,37 @@
+{
+  "id": "mo-264313",
+  "title": "How many lines can a hypersurface contain before containing their span?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/264313",
+  "module": "OMAStatements.S_mo_264313",
+  "file": "statements/mo-264313.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264313.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $X$ is the zero locus of a degree $d$ polynomial $f$ in $n$ variables over a field of characteristic 0. Fix an $m < n$ dimensional plane $H$ in $k^n$ and suppose that for some nonsingular $x \\in X$, $X$ contains lines $\\ell_1, \\dots, \\ell_N$ in $H$ passing through $x$.\n\nHow big can $N$ be before $X$ contains $H$? Arbitrarily large? Or is there some bound in terms of $n$ and $d$?",
+  "lean": "theorem main :\n    ∀ (n d : ℕ), ∃ (N₀ : ℕ), ∀ (N : ℕ), N₀ ≤ N →\n      ∀ (k : Type) [Field k] [CharZero k]\n        (f : MvPolynomial (Fin n) k), f.totalDegree = d →\n        ∀ (W : Submodule k (Fin n → k)), Module.finrank k W < n →\n        ∀ (x : Fin n → k),\n          MvPolynomial.eval x f = 0 →\n          (∃ i : Fin n, MvPolynomial.eval x (MvPolynomial.pderiv i f) ≠ 0) →\n        ∀ (v : Fin N → (Fin n → k)),\n          (∀ j, v j ≠ 0) →\n          (∀ i j, i ≠ j → ∀ c : k, v i ≠ c • v j) →\n          (∀ j (t : k), t • v j ∈ W ∧ MvPolynomial.eval (x + t • v j) f = 0) →\n          Submodule.span k (Set.range v) = W →\n          ∀ w ∈ W, MvPolynomial.eval (x + w) f = 0",
+  "solution": {
+    "problem_id": "mo-264313",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-264313.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:31.635948+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:05:22Z"
+}

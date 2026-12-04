@@ -1,0 +1,36 @@
+{
+  "id": "mo-298359",
+  "title": "Does the set of operator monotone functions become larger if we restrict ourselves to real symmetric matrices?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/298359",
+  "module": "OMAStatements.S_mo_298359",
+  "file": "statements/mo-298359.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-298359.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$f$ is operator monotone if for all (Hermitian) matrices $X,Y\\ge 0$ which satisfy $X\\ge Y$ we have $f(X)\\ge f(Y)$. \n\nThere is a nice characterisation of the set of all operator monotone functions (defined on the positive half-line) given by $$f(t)=\\int _0 ^1 \\frac{t}{\\lambda + (1-\\lambda)t} d\\mu (\\lambda) $$ for a suitable measure $\\mu$ (Löwner’s theorem).\n\nIf we only require the functions $f$ to satisfy the aforesaid contraints for real symmetric matrices, does the resultant set remain the same or does it enlarge? (obviously since we have weakened our requirement the set can't shrink). In case of the latter, is there a known characterisation thereof?\n\nPS: I must admit that I have not looked at the proof myself yet but I ask because it may be obvious to the experts.",
+  "lean": "theorem main : ∀ f : ℝ≥0 → ℝ, OperatorMonotone ℝ f ↔ OperatorMonotone ℂ f",
+  "solution": {
+    "problem_id": "mo-298359",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152408",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T13:59:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:05:09Z"
+}

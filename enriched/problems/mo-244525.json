@@ -1,0 +1,36 @@
+{
+  "id": "mo-244525",
+  "title": "Uniform Concentration Bounds on Weighted Sum of i.i.d. Bernoulli Random Variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/244525",
+  "module": "OMAStatements.S_mo_244525",
+  "file": "statements/mo-244525.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244525.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\delta_1,...,\\delta_n$ be $n$ independent identically distributed Bernoulli random variables with $\\mathbb{P}(\\delta_1=1)=p$. We consider a set $\\Omega = \\{\\mathbf{a}:=(a_1,...,a_n)~|~a_i\\in [0,c/n],~\\sum_{i}a_i=1\\}$, where $c$ is a generic constant. What is the best upper bound for the following probability?\n\\begin{align*}\n\\mathbb{P}\\left(\\sup_{\\mathbf{a}\\in\\Omega}\\left|\\frac{1}{p}\\sum_{i}\\delta_ia_i-1\\right| \\geq t \\right)\n\\end{align*}",
+  "lean": "theorem main :\n    (∀ (n : ℕ), 1 ≤ n → ∀ (c p : ℝ), 1 ≤ c → 0 < p → p < 1 →\n      ∀ (d : Fin n → ℝ), (∀ i, d i = 0 ∨ d i = 1) →\n        supDev n c p d = exactSupDev n c p (∑ i, d i) ∧\n        ∃ a ∈ admissibleWeights n c,\n          |(∑ i, d i * a i) / p - 1| = exactSupDev n c p (∑ i, d i)) ∧\n    (∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (n : ℕ), 1 ≤ n → ∀ (c p t : ℝ), 1 ≤ c → 0 < p → p < 1 →\n      ∀ (δ : Fin n → Ω → ℝ), (∀ i, Measurable (δ i)) →\n      (∀ i ω, δ i ω = 0 ∨ δ i ω = 1) → iIndepFun δ P →\n      (∀ i, P {ω | δ i ω = 1} = ENNReal.ofReal p) →\n      ((0 ≤ t ∧ t ≤ 1 ∧ t ≤ (1 - p) / p →\n        P {ω | t ≤ supDev n c p (fun i => δ i ω)} =\n          1 - P {ω | (1 - t) * p + c - 1 < c * (∑ i, δ i ω) / n ∧\n            c * (∑ i, δ i ω) / n < (1 + t) * p}) ∧\n      (0 ≤ t ∧ t ≤ 1 ∧ t ≤ (1 - p) / p ∧ t ≤ (c - 1) / (2 * p) →\n        P {ω | ∃ a ∈ admissibleWeights n c, t ≤ |(∑ i, δ i ω * a i) / p - 1|} = 1) ∧\n      (0 ≤ t ∧ t ≤ 1 ∧ t ≤ ((c - 1) / (c + 1)) * (1 / p - 1) →\n        P {ω | ∃ a ∈ admissibleWeights n c, t ≤ |(∑ i, δ i ω * a i) / p - 1|} = 1)))",
+  "solution": {
+    "problem_id": "mo-244525",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-244525.lean",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:27.802267+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:05:24Z"
+}

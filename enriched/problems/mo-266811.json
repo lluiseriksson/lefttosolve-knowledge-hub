@@ -1,0 +1,37 @@
+{
+  "id": "mo-266811",
+  "title": "Extending a positive linear functional on the vector space of ternary quartics to the integral against a Borel probability measure on $x^4+y^4+z^4=1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/266811",
+  "module": "OMAStatements.S_mo_266811",
+  "file": "statements/mo-266811.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266811.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T$ be a linear functional on the real vector space $\\mathbb{R}[x, y, z]_4$ of ternary quartics (i.e. homogeneous polynomials of degree $4$ in the variables $x$, $y$ and $z$). Suppose that $T(g) > 0$ whenever $0 \\neq g \\in \\mathbb{R}[x,y,z]_4$ is nonnegative on $\\mathbb{R}^3$, and that $T(x^4 + y^4 + z^4) = 1$. Does there exist a Borel probability measure $\\mu$ on the the hypersurface $X$ defined by $x^4 + y^4 + z^4 = 1$ such that $\\int_X g \\, \\mathrm{d} \\mu = T(g)$ whenever $g \\in \\mathbb{R}[x, y, z]_4$ is a ternary quartic?",
+  "lean": "theorem main :\n    ∀ T : Quartic →ₗ[ℝ] ℝ,\n      (∀ g : Quartic, g ≠ 0 →\n        (∀ p : Fin 3 → ℝ, 0 ≤ eval p (g : MvPolynomial (Fin 3) ℝ)) → 0 < T g) →\n      (∀ g : Quartic, (g : MvPolynomial (Fin 3) ℝ) = X 0 ^ 4 + X 1 ^ 4 + X 2 ^ 4 → T g = 1) →\n      ∃ μ : Measure (Fin 3 → ℝ), IsProbabilityMeasure μ ∧ μ fermatQuarticᶜ = 0 ∧\n        ∀ g : Quartic, ∫ p, eval p (g : MvPolynomial (Fin 3) ℝ) ∂μ = T g",
+  "solution": {
+    "problem_id": "mo-266811",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-266811.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:33.422514+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:05:22Z"
+}

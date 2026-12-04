@@ -1,0 +1,37 @@
+{
+  "id": "mo-262592",
+  "title": "On finding simpler symmetries to differential equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/262592",
+  "module": "OMAStatements.S_mo_262592",
+  "file": "statements/mo-262592.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262592.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have developed a differential equation for the variation of a star's semi-major axis with respect to its eccentricity. \nIt is as follows:\n\n$$\\frac{dy}{dx}=\\frac{12}{19}\\frac{y\\left(1+\\left(\\frac{73}{24}x^2\\right)+\\left(\\frac{37}{26}x^4\\right)\\right)}{x\\left(1+\\left(\\frac{121}{304}x^2\\right)\\right)}$$\n\nWhere $y$ is the semi-major axis and $x$ is the eccentricity. The 3-D plots of this equation can be found here\n\nAnd this is the solution to the above DE: here\n\nMy question is this: There is a well defined symmetry for the above equation from the plot. Hence, is it possible to express this in terms of other special function (which have different symmetries). The decay time of stars can be found by solving the following integral:\n$$T(a_{0},e_{0})=\\frac{12(c_{0}^4)}{19\\gamma}\\int_{0}^{e_0}{\\frac{e^{29/19}[1+(121/304)e^2]^{1181/2299}}{(1-e^2)^{3/2}}}de\\tag1$$\nWhere $$\\gamma=\\frac{64G^3}{5c^5}m_{1}m_{2}(m_{1}+m_{2})$$\nFor $e_{0}$ close to $1$ the equation becomes:\n$$T(a_{0},e_{0})\\approx\\frac{768}{425}T_{f}a_{0}(1-e_{0}^2)^{7/2}\\tag2$$\nWhere $$T_{f}=\\frac{a_{0}^4}{4\\gamma}$$\n\nI used Appell's hypergeometric functions to solve integral (1), but is there any way in which I can express the …",
+  "lean": "theorem main :\n    (∀ x c : ℝ, x ≠ 0 →\n      HasDerivAt (fun t => c * orbit t) (slope x (c * orbit x)) x) ∧\n    (∀ x y c : ℝ, slope (-x) (c * y) = -(c * slope x y)) ∧\n    (∀ y : ℝ → ℝ, (∀ x ∈ Set.Ioi (0 : ℝ), HasDerivAt y (slope x (y x)) x) →\n      ∃ c : ℝ, ∀ x ∈ Set.Ioi (0 : ℝ), y x = c * orbit x) ∧\n    (∃ w : ℝ → ℝ, regularHeun w ∧\n      (∀ e ∈ Set.Ico (0 : ℝ) 1, decay e = (e^2) ^ a / (2 * a) * w (e^2)) ∧\n      ∀ v : ℝ → ℝ, regularHeun v → Set.EqOn v w (Set.Ico 0 1))",
+  "solution": {
+    "problem_id": "mo-262592",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-262592.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:30.958131+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:05:23Z"
+}

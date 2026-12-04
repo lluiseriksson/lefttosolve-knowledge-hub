@@ -1,0 +1,36 @@
+{
+  "id": "mo-345080",
+  "title": "Number of tree walks of bounded degree",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/345080",
+  "module": "OMAStatements.S_mo_345080",
+  "file": "statements/mo-345080.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345080.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define a tree walk to be a walk $w$ on some tree starting and ending at the origin. Its support $\\text{supp}(w)$ is the subtree consisting of the vertices and edges it traverses. Define the maximal degree of a walk $w$ to be the maximal degree of $\\text{supp}(w)$. Identify two tree walks $w_1$, $w_2$ if there is a tree isomorphism $\\text{supp}(w_1)\\to \\text{supp}(w_2)$ that takes one walk to the other. \n\nHow many tree walks of length $2 k$ and maximal degree $\\leq d$ are there? Is it $\\leq (C \\max(d, \\log k))^{k}$ or thereabouts?\n\n(And is there a more standard name than \"tree walk\"?)",
+  "lean": "theorem main :\n    ∀ (k d : ℕ),\n      Finite (Quotient (treeWalkSetoid k d)) ∧\n      Nat.card (Quotient (treeWalkSetoid k d)) ≤ Nat.choose (2 * k) k * d ^ k ∧\n      Nat.card (Quotient (treeWalkSetoid k d)) ≤ (4 * d) ^ k ∧\n      (Nat.card (Quotient (treeWalkSetoid k d)) : ℝ) ≤\n        (4 * max (d : ℝ) (Real.log k)) ^ k",
+  "solution": {
+    "problem_id": "mo-345080",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-345080.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:51.39065+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:05:19Z"
+}

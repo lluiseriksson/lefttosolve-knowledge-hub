@@ -1,8 +1,196 @@
 {
-  "updated_utc": "2026-12-04T13:54:56Z",
-  "cycle": 108,
-  "count": 2268,
+  "updated_utc": "2026-12-04T14:05:34Z",
+  "cycle": 109,
+  "count": 2290,
   "items": [
+    {
+      "problem_id": "mo-193710",
+      "title": "Rook polynomial of quasi-Ferrers board?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T13:59:50.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145040",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_193710",
+      "proofFile": "proofs/mo-193710.lean",
+      "lean_preview": "theorem main :\n    ∀ (m n k : ℕ) (lower upper : Fin n → Fin (m + 1)),\n      (∀ i, lower i ≤ upper i) →\n      (∑ s ∈ (univ : Finset (Fin n)).powersetCard k,\n        fullRookCount (m := m) s fun i r => (lower i).val ≤ r.val ∧ r.val < (upper i).val) =\n      ∑ s ∈ (univ : Finset (Fin n)).powersetCard k,",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "unary-tracker-t-count-lower-bounds",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-decomposition-reconfig-certificates",
+        "polynomial-heat-collapse"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R3.H1.R2.H2.R1.H1",
+      "title": "Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R3.H1.R2.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T13:59:50.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152533",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H1_R2_H4_R3_H1_R2_H2_R1",
+      "proofFile": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R3.H1.R2.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "prime"
+      ],
+      "matched_repos": [
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-170-autocorrelation"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H1.R1.H1.R3.H2.R1.H1",
+      "title": "Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H1.R1.H1.R3.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T13:59:49.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152535",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R2_H1_R1_H1_R3_H2_R1",
+      "proofFile": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H1.R1.H1.R3.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "prime"
+      ],
+      "matched_repos": [
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-170-autocorrelation"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "mo-298359",
+      "title": "Does the set of operator monotone functions become larger if we restrict ourselves to real symmetric matrices?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T13:59:47.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152408",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_298359",
+      "proofFile": "proofs/mo-298359.lean",
+      "lean_preview": "theorem main : ∀ f : ℝ≥0 → ℝ, OperatorMonotone ℝ f ↔ OperatorMonotone ℂ f",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "monotone",
+        "operator"
+      ],
+      "matched_repos": [
+        "monotone-splitting-cayley-geometry",
+        "cartan-symmetric-space-synchronization",
+        "paper152-monotone-crossing-extremality-rydberg",
+        "positive-grassmannian-plucker-chasm",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "oeis-a214033",
+      "title": "A214033: Places n where A214030(n) = n or A214030(n) = n-2.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T13:59:47.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152401",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a214033",
+      "proofFile": "proofs/oeis-a214033.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 2 ≤ n → (A030 n = n ∨ A030 n = n - 2) → Nat.Prime n",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "paper138-pinwheel-pspace-density-gate-lifting",
+        "respaldo-riemann-resolvent-programme",
+        "riemann-resolvent-programme",
+        "erdos-128-one-fortieth"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 106
+    },
+    {
+      "problem_id": "RiemannHypothesis.beurling_nyman_criterion.R1.H1.R1.H1.R1.H1.R1.H1",
+      "title": "Step H1 of RiemannHypothesis.beurling_nyman_criterion.R1.H1.R1.H1.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T13:55:44.38988+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152333",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_RiemannHypothesis_beurling_nyman_criterion_R1_H1_R1_H1_R1_H1_R1",
+      "proofFile": "proofs/RiemannHypothesis.beurling_nyman_criterion.R1.H1.R1.H1.R1.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "moebius",
+        "riemann",
+        "zeta"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 25
+    },
     {
       "problem_id": "mo-507023",
       "title": "Tighter bounds on the Expectation of a Supremum over all Markov Kernels",
@@ -67501,6 +67689,74 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-36361",
+      "title": "Behavior of the projective dimension of modules in a continuous chain of extensions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:50:59.756786+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-36361.lean",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_36361",
+      "proofFile": "proofs/mo-36361.lean",
+      "lean_preview": "theorem main :\n    ∀ (R L : Type u) [Ring R] [AddCommGroup L] [Module R L]\n      (n : ℕ) (len : Ordinal.{v}), 0 < len →\n    ∀ (A : Ordinal.{v} → Submodule R L),\n      (∀ ⦃α β⦄, α ≤ β → β < len → A α ≤ A β) →\n      (∀ β, β < len → Order.IsSuccLimit β → A β = ⨆ α : Set.Iio β, A α.val) →\n      (⨆ α : S",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "matrix-logdet-means-resolvent-perron",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "delegation-downward-closed-certificates",
+        "erdos-128-one-fortieth",
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-353411",
+      "title": "Discrete superharmonicity",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:50:56.919315+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-353411.lean",
+      "fields": [
+        "Operator Theory",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_353411",
+      "proofFile": "proofs/mo-353411.lean",
+      "lean_preview": "theorem main : ∀ f : ℤ × ℤ → ℝ,\n    (∀ n m : ℤ, 0 ≤ (f (n + 1, m) + f (n, m + 1) + f (n - 1, m) + f (n, m - 1)) / 4 - f (n, m)) →\n    (∃ C : ℝ, ∀ p, f p ≤ C) →\n    ∃ c : ℝ, ∀ p, f p = c",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "laplacian",
+        "operator"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry",
+        "magnetic-laplacian-frustration-geometry",
+        "matrix-verification-sharp-constant-and-nonscalar"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "mo-347595",
       "title": "Positive part of Cauchy sequence of Sobolev functions is again Cauchy",
       "outcome": "pending",
@@ -67560,6 +67816,100 @@
       ],
       "top_repo_score": 6,
       "priority_score": 81
+    },
+    {
+      "problem_id": "mo-345080",
+      "title": "Number of tree walks of bounded degree",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:50:51.39065+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-345080.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_345080",
+      "proofFile": "proofs/mo-345080.lean",
+      "lean_preview": "theorem main :\n    ∀ (k d : ℕ),\n      Finite (Quotient (treeWalkSetoid k d)) ∧\n      Nat.card (Quotient (treeWalkSetoid k d)) ≤ Nat.choose (2 * k) k * d ^ k ∧\n      Nat.card (Quotient (treeWalkSetoid k d)) ≤ (4 * d) ^ k ∧\n      (Nat.card (Quotient (treeWalkSetoid k d)) : ℝ) ≤\n        (4 * max (d : ℝ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "artin"
+      ],
+      "matched_repos": [
+        "nfce-extensive-form-sharp-gap-and-support",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
+        "lean-rooted-tree-polymer-expansion",
+        "paper151-sharp-low-degree-spectral-tests",
+        "respaldo-physmath-knowledge-tree"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 96
+    },
+    {
+      "problem_id": "mo-33507",
+      "title": "Denominators in the solution to Hilbert's XVII",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T16:50:48.509572+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-33507.lean",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_33507",
+      "proofFile": "proofs/mo-33507.lean",
+      "lean_preview": "theorem main :\n    ∀ n d : ℕ, 0 < n → ∃ q : ℕ → Forms n,\n      (∀ i, q i ≠ 0 ∧ ∃ e : ℕ, (q i).IsHomogeneous e) ∧\n      ∀ p : Forms n, p.IsHomogeneous d → (∀ x : Fin n → ℝ, 0 ≤ MvPolynomial.eval x p) →\n        ∃ i, IsSumOfSquares (q i ^ 2 * p)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "hardy",
+        "hilbert",
+        "littlewood",
+        "polynomial",
+        "positive semidefinite"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "harmonic-uncertainty-frame-geometry",
+        "polynomial-master-equations-certificates",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "openai-strongly-polynomial-lp-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 135
+    },
+    {
+      "problem_id": "mo-330529",
+      "title": "Generalization of du Bois-Reymond Lemma into dimension 2?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:50:46.681512+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-330529.lean",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_330529",
+      "proofFile": "proofs/mo-330529.lean",
+      "lean_preview": "theorem main :\n    ∀ a b : ℝ, a < b →\n    ∀ g : ℝ × ℝ → ℝ,\n      Integrable g ((intervalMeasure a b).prod (intervalMeasure a b)) →\n      (∀ φ : ℝ × ℝ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →\n        tsupport φ ⊆ Ioo a b ×ˢ Ioo a b →\n        (∫ z, g z * mixedPartial φ z ∂((intervalMeasure a b).pro",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "npt-bound-entanglement-sharp-dimension-family",
+        "openai-tape-int-mult-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
     },
     {
       "problem_id": "mo-326935",
@@ -67627,6 +67977,32 @@
       "priority_score": 99
     },
     {
+      "problem_id": "mo-284601",
+      "title": "The correlation between a Gaussian random variable and its multiplication with another random variable",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:50:38.270578+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-284601.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_284601",
+      "proofFile": "proofs/mo-284601.lean",
+      "lean_preview": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n      [MeasureTheory.IsProbabilityMeasure P]\n      (X Y : Ω → ℝ)\n      (_ : ProbabilityTheory.HasLaw X (ProbabilityTheory.gaussianReal 0 1) P)\n      (_ : AEMeasurable Y P)\n      (_ : ProbabilityTheory.IndepFun X Y P)\n",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "lean-gaussian-field",
+        "respaldo-lean-gaussian-field",
+        "tape-multiplication-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
       "problem_id": "mo-268478",
       "title": "Bounding a graph invariant",
       "outcome": "pending",
@@ -67658,6 +68034,102 @@
       ],
       "top_repo_score": 10,
       "priority_score": 108
+    },
+    {
+      "problem_id": "mo-266811",
+      "title": "Extending a positive linear functional on the vector space of ternary quartics to the integral against a Borel probability measure on $x^4+y^4+z^4=1$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:50:33.422514+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-266811.lean",
+      "fields": [
+        "General Algebra",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_266811",
+      "proofFile": "proofs/mo-266811.lean",
+      "lean_preview": "theorem main :\n    ∀ T : Quartic →ₗ[ℝ] ℝ,\n      (∀ g : Quartic, g ≠ 0 →\n        (∀ p : Fin 3 → ℝ, 0 ≤ eval p (g : MvPolynomial (Fin 3) ℝ)) → 0 < T g) →\n      (∀ g : Quartic, (g : MvPolynomial (Fin 3) ℝ) = X 0 ^ 4 + X 1 ^ 4 + X 2 ^ 4 → T g = 1) →\n      ∃ μ : Measure (Fin 3 → ℝ), IsProbabilityMeasure ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fermat",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "functional-operator-fredholm-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "coding-krawtchouk-chi2-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-264313",
+      "title": "How many lines can a hypersurface contain before containing their span?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T16:50:31.635948+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-264313.lean",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_264313",
+      "proofFile": "proofs/mo-264313.lean",
+      "lean_preview": "theorem main :\n    ∀ (n d : ℕ), ∃ (N₀ : ℕ), ∀ (N : ℕ), N₀ ≤ N →\n      ∀ (k : Type) [Field k] [CharZero k]\n        (f : MvPolynomial (Fin n) k), f.totalDegree = d →\n        ∀ (W : Submodule k (Fin n → k)), Module.finrank k W < n →\n        ∀ (x : Fin n → k),\n          MvPolynomial.eval x f = 0 →\n     ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "complex-polynomial-szego-mahler-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "quantum-entropic-metric-geometry",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-262592",
+      "title": "On finding simpler symmetries to differential equations",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:50:30.958131+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-262592.lean",
+      "fields": [
+        "Harmonic Analysis",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_262592",
+      "proofFile": "proofs/mo-262592.lean",
+      "lean_preview": "theorem main :\n    (∀ x c : ℝ, x ≠ 0 →\n      HasDerivAt (fun t => c * orbit t) (slope x (c * orbit x)) x) ∧\n    (∀ x y c : ℝ, slope (-x) (c * y) = -(c * slope x y)) ∧\n    (∀ y : ℝ → ℝ, (∀ x ∈ Set.Ioi (0 : ℝ), HasDerivAt y (slope x (y x)) x) →\n      ∃ c : ℝ, ∀ x ∈ Set.Ioi (0 : ℝ), y x = c * orbit x) ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "hitting-time-index-certificates",
+        "openai-tape-int-mult-certificates",
+        "polynomial-master-equations-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
     },
     {
       "problem_id": "mo-244746",
@@ -67693,6 +68165,69 @@
       ],
       "top_repo_score": 10,
       "priority_score": 123
+    },
+    {
+      "problem_id": "mo-244525",
+      "title": "Uniform Concentration Bounds on Weighted Sum of i.i.d. Bernoulli Random Variables",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:50:27.802267+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-244525.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_244525",
+      "proofFile": "proofs/mo-244525.lean",
+      "lean_preview": "theorem main :\n    (∀ (n : ℕ), 1 ≤ n → ∀ (c p : ℝ), 1 ≤ c → 0 < p → p < 1 →\n      ∀ (d : Fin n → ℝ), (∀ i, d i = 0 ∨ d i = 1) →\n        supDev n c p d = exactSupDev n c p (∑ i, d i) ∧\n        ∃ a ∈ admissibleWeights n c,\n          |(∑ i, d i * a i) / p - 1| = exactSupDev n c p (∑ i, d i)) ∧\n    (∀ {",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "bernoulli"
+      ],
+      "matched_repos": [
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "statistical-learning-concentration-geometry"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "mo-235386",
+      "title": "Topologies with the same convex closed sets",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T16:50:24.949508+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-235386.lean",
+      "fields": [
+        "Operator Theory",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_235386",
+      "proofFile": "proofs/mo-235386.lean",
+      "lean_preview": "theorem main : ∀ (X : Type) [AddCommGroup X] [Module ℝ X] (τ₁ τ₂ : TopologicalSpace X),\n    @T2Space X τ₁ → @T2Space X τ₂ →\n    @IsTopologicalAddGroup X τ₁ _ → @ContinuousSMul ℝ X _ _ τ₁ →\n    @IsTopologicalAddGroup X τ₂ _ → @ContinuousSMul ℝ X _ _ τ₂ →\n    (∀ f : X →ₗ[ℝ] ℝ, @Continuous X ℝ τ₁ _ f ↔",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "operator"
+      ],
+      "matched_repos": [
+        "hausdorff-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "convex-variational-ball-geometry",
+        "delegation-downward-closed-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
     },
     {
       "problem_id": "mo-209502",
@@ -69406,6 +69941,138 @@
       "priority_score": 89
     },
     {
+      "problem_id": "oeis-a225128",
+      "title": "A225128: Numerators of the convolutory inverse of the primes of the form 4m+3.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T12:03:03.855932+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120810",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a225128",
+      "proofFile": "proofs/oeis-a225128.lean",
+      "lean_preview": "theorem main :\n    ∃ L : ℝ, -1.370819406 < L ∧ L ≤ -1.370819405 ∧\n      Filter.Tendsto (fun n : ℕ => ((b (n + 1) / b n : ℚ) : ℝ)) Filter.atTop (nhds L)",
+      "open_steps_remaining": [
+        "oeis-a225128.R1.H1",
+        "oeis-a225128.R1.H2"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 89
+    },
+    {
+      "problem_id": "mo-362340",
+      "title": "Is there a $3\\times 3$ matrix over a Dedekind domain not similar to a matrix with zero top right entry?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T11:59:09.518171+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120685",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_362340",
+      "proofFile": "proofs/mo-362340.lean",
+      "lean_preview": "theorem main :\n    ∃ A : Matrix (Fin 3) (Fin 3) R,\n      ∀ g : Matrix.GeneralLinearGroup (Fin 3) R, (g.val * A * g.inv) 0 2 ≠ 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix",
+        "ring"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "respaldo-lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "arxiv-2405.12013",
+      "title": "Fully graphic degree sequences and P-stable degree sequences",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T11:53:52.114162+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120527",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2405_12013",
+      "proofFile": "proofs/arxiv-2405.12013.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (c₁ c₂ : ℤ) (d : ℕ → ℤ),\n    0 ≤ c₂ → c₂ ≤ c₁ → c₁ < (n : ℤ) →\n    (∀ i < n, c₂ ≤ d i ∧ d i ≤ c₁) →\n    (c₁ - c₂ + 1) ^ 2 ≤ 4 * c₂ * ((n : ℤ) - c₁ - 1) →\n    ∀ k : ℕ, 1 ≤ k → k ≤ n →\n      (∑ i ∈ Finset.range k, d i) ≤\n        (k : ℤ) * ((k : ℤ) - 1) +\n          ∑ i ∈ Finset",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-36-minimum-overlap",
+        "erdos86-c4-full-q4",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "ternary-cap-set-growth-certificates",
+        "equiangular-lines-sharp-fixed-angle-families"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 112
+    },
+    {
+      "problem_id": "oeis-a333093",
+      "title": "A333093: a(n) is equal to the n-th order Taylor polynomial (centered at 0) of c(x)^n evaluated at x = 1, where c(x) = (1 - sqrt(1 - 4*x))/(",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T10:46:13.438781+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120609",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a333093",
+      "proofFile": "proofs/oeis-a333093.lean",
+      "lean_preview": "theorem main : ∀ p : ℕ, p.Prime → 5 ≤ p → ∀ n k : ℕ, 1 ≤ n → 1 ≤ k →\n    (p : ℤ) ^ (3 * k) ∣ a (n * p ^ k) - a (n * p ^ (k - 1))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "prime"
+      ],
+      "matched_repos": [
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-decomposition-reconfig-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 110
+    },
+    {
       "problem_id": "mo-504574",
       "title": "Minimal number of variables needed to parametrize $\\operatorname{SL}_2(\\mathbb{Z})$",
       "outcome": "open",
@@ -70421,6 +71088,39 @@
       ],
       "top_repo_score": 5,
       "priority_score": 88
+    },
+    {
+      "problem_id": "RiemannHypothesis.beurling_nyman_criterion",
+      "title": "Beurling-Nyman Criterion",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-11-28T10:36:14.491588+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/10298",
+      "fields": [
+        "Measure & Integration",
+        "Number Theory"
+      ],
+      "difficulty": 43,
+      "module": "FormalConjectures.Paper.RiemannHypothesisEquivalents",
+      "proofFile": "proofs/RiemannHypothesis.beurling_nyman_criterion.lean",
+      "lean_preview": "theorem beurling_nyman_criterion : RiemannHypothesis ↔\n    Dense { fractScalarInvSumL2 n c θ | (n) (c) (θ)\n      (hθ : ∀ ν, θ ν ∈ Set.Ioc 0 1) (h : ∑ ν, c ν * θ ν = 0) }",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "respaldo-riemann-resolvent-programme",
+        "riemann-prime-resolvent",
+        "riemann-resolvent-programme",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "grh-lean-linear-window-sharp-bounds"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 81
     },
     {
       "problem_id": "Green3.green_3",

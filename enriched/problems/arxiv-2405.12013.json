@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2405.12013",
+  "title": "Fully graphic degree sequences and P-stable degree sequences",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2405.12013",
+  "module": "OMAStatements.S_arxiv_2405_12013",
+  "file": "statements/arxiv-2405.12013.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2405.12013.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Furthermore we conjecture that similar equivalences occur in cases if $Σ$ also part of the defining inequality.\n\nThe notion of $P$-stability of an infinite set of degree sequences plays influential role in approximating the permanents, rapidly sampling the realizations of graphic degree sequences, or even studying and improving network privacy. While there exist several known sufficient conditions for $P$-stability, we don't know any useful necessary condition for it. We also do not have good insight of possible structure of $P$-stable degree sequence families. At first we will show that every known infinite $P$-stable degree sequence set, described by inequalities of the parameters $n, c_1, c_2, Σ$ (the sequence length, the maximum and minimum degrees and the sum of the degrees) is ,,fully graphic\" meaning that every degree sequence from the region with an even degree sum, is graphic. Furthermore, if $Σ$ does not occur in the determining inequality, then the notions of $P$-stability and full graphicality will be proved equivalent. In turns, this equality provides a strengthening of the well-known theorem of Jerrum, McKay and Sinclair about $P$-stability, describing the maximal $P$-stable sequence set by $n, c_1, c_2$. Furthermore we conjecture that similar equivalences occur in cases if $Σ$ also part of the defining inequality.",
+  "lean": "theorem main : ∀ (n : ℕ) (c₁ c₂ : ℤ) (d : ℕ → ℤ),\n    0 ≤ c₂ → c₂ ≤ c₁ → c₁ < (n : ℤ) →\n    (∀ i < n, c₂ ≤ d i ∧ d i ≤ c₁) →\n    (c₁ - c₂ + 1) ^ 2 ≤ 4 * c₂ * ((n : ℤ) - c₁ - 1) →\n    ∀ k : ℕ, 1 ≤ k → k ≤ n →\n      (∑ i ∈ Finset.range k, d i) ≤\n        (k : ℤ) * ((k : ℤ) - 1) +\n          ∑ i ∈ Finset.range (n - k), min (d (k + i)) (k : ℤ)",
+  "solution": {
+    "problem_id": "arxiv-2405.12013",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120527",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-01T11:53:52.114162+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:05:13Z"
+}
