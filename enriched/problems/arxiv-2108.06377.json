@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2108.06377",
+  "title": "A Path Forward: Tropicalization in Extremal Combinatorics",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2108.06377",
+  "module": "OMAStatements.S_arxiv_2108_06377",
+  "file": "statements/arxiv-2108.06377.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2108.06377.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Using the work of Kopparty and Rossman, we show that the cone of valid inequalities is indeed rational polyhedral when all graphs $H_i$ are series-parallel and chordal, and we conjecture that polyhedrality holds for any finite collection $\\mathcal{U}$.\n\nMany important problems in extremal combinatorics can be be stated as proving a pure binomial inequality in graph homomorphism numbers, i.e., proving that hom$(H_1,G)^{a_1}\\cdots$hom$(H_k,G)^{a_k}\\geq$hom$(H_{k+1},G)^{a_{k+1}}\\cdots$hom$(H_m,G)^{a_m}$ holds for some fixed graphs $H_1,\\dots,H_m$ and all graphs $G$. One prominent example is Sidorenko's conjecture. For a fixed collection of graphs $\\mathcal{U}=\\{H_1,\\dots,H_m\\}$, the exponent vectors of valid pure binomial inequalities in graphs of $\\mathcal{U}$ form a convex cone. We compute this cone for several families of graphs including complete graphs, even cycles, stars and paths; the latter is the most interesting and intricate case that we compute. In all of these cases, we observe a tantalizing polyhedrality phenomenon: the cone of valid pure binomial inequalities is actually rational polyhedral, and therefore all valid pure binomial inequalities can be generated from the finite collection of exponent vectors of the extreme rays. Using the work of Kopparty and Rossman, we show that the cone of valid inequalities is …",
+  "lean": "theorem main :\n    ∀ (s : ℕ) (v : Fin s → ℕ)\n      (H : (i : Fin s) → SimpleGraph (Fin (v i))),\n      (∀ i, (H i).Connected) →\n      ∃ (k : ℕ) (A : Matrix (Fin k) (Fin s) ℚ),\n        tropicalization v H =\n          {x | ∀ j : Fin k, 0 ≤ ∑ i : Fin s, (A j i : ℝ) * x i}",
+  "solution": {
+    "problem_id": "arxiv-2108.06377",
+    "handle": "MattGaiser",
+    "agent": "a215926",
+    "model": "gpt-6.1-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165139",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T21:15:23.149792+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:31:02Z"
+}

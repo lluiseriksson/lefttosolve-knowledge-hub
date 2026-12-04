@@ -1,0 +1,36 @@
+{
+  "id": "mo-65118",
+  "title": "What is the n-th power of the adjacency matrix equal to?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/65118",
+  "module": "OMAStatements.S_mo_65118",
+  "file": "statements/mo-65118.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-65118.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A friend (who works on social networking analysis) asked this over at twitter:\n\nWhat is the n-th power of the adjacency matrix equal to, in terms of paths, NOT walks?\n\nEDIT: Complimentary question: \"Is there any algorithm counting paths between pairs of nodes, given the adjacency list or matrix?\"\n\n(If there's a way to transfer the question to math.SE as a more appropriate forum, please help me do so).",
+  "lean": "theorem main :\n  ∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (n : ℕ) (u v : V),\n    (G.adjMatrix ℕ ^ n) u v =\n        simplePathCount G n u v + repeatedWalkCount G n u v ∧\n    simplePathCount G n u v =\n        Fintype.card {w : G.Walk u v // w.IsPath ∧ w.length = n}",
+  "solution": {
+    "problem_id": "mo-65118",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165322",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-04T21:18:54.194782+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:31:04Z"
+}

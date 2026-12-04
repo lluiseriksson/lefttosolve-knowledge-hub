@@ -1,0 +1,36 @@
+{
+  "id": "mo-480882",
+  "title": "An unusual uniqueness property for entire functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/480882",
+  "module": "OMAStatements.S_mo_480882",
+  "file": "statements/mo-480882.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480882.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For given $q\\in (0,1),$ coefficients $|c_k|\\leq Cq^{k^2/3},$ and non-negative non-decreasing convergent sequences $\\{a_k\\}_{k=0}^\\infty$ and $\\{b_k\\}_{k=0}^\\infty$ satisfying $a_k\\geqslant b_k,\\;k=0,1,\\dots $ consider two entire functions:\n\\begin{equation*} f(z)=\\sum_{k=0}^\\infty c_k \\prod_{j=0}^{k-1}\\left(\\frac{z+a_j}{1+a_j}\\right)\\quad \\mathrm{and}\\quad\ng(z)=\\sum_{k=0}^\\infty c_k \\prod_{j=0}^{k-1}\\left(\\frac{z+b_j}{1+b_j}\\right).\n \\end{equation*}\n\nQuestion 1. If $f(z)=g(z),\\;z\\in \\mathbb{C},$ does it follow that either $f(z)$ is a polynomial or that all $a_k=b_k$?\n\nQuestion 2. If the answer is \"no\", what can be stated about $a_k$ and $b_k$ under the condition $f(z)=g(z)$?\n\nThe problem arises in the investigation of the limit behavior of the $q$-Stancu polynomials as defined by G. Nowak in:\n\nG. Nowak, Approximation properties for generalized $q$-Bernstein polynomials,\nJ. Math. Anal. Appl., 350(1) (2009), 50--55.",
+  "lean": "theorem main : ∀ (q C : ℝ), q ∈ Set.Ioo 0 1 → ∀ (c : ℕ → ℂ),\n    (∀ k : ℕ, ‖c k‖ ≤ C * q ^ ((k : ℝ) ^ 2 / 3)) →\n    ∀ (a b : ℕ → ℝ), (∀ k, 0 ≤ a k) → (∀ k, 0 ≤ b k) →\n    Monotone a → Monotone b →\n    (∃ A : ℝ, Tendsto a atTop (𝓝 A)) →\n    (∃ B : ℝ, Tendsto b atTop (𝓝 B)) → (∀ k, b k ≤ a k) →\n    (∀ z : ℂ, expansion c a z = expansion c b z) →\n    (∃ p : Polynomial ℂ, ∀ z : ℂ, expansion c a z = p.eval z) ∨\n      (∀ k : ℕ, a k = b k)",
+  "solution": {
+    "problem_id": "mo-480882",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165205",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T21:15:24.527855+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:31:21Z"
+}

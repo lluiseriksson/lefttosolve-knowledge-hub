@@ -1,0 +1,102 @@
+{
+  "id": "Erdos865.erdos_865.variants.sos",
+  "title": "Erdős Problem 865 — sos",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 49,
+  "fame": 56,
+  "points": 51,
+  "ref": "https://www.erdosproblems.com/865",
+  "module": "FormalConjectures.ErdosProblems.«865»",
+  "file": "FormalConjectures/ErdosProblems/865.lean",
+  "line": 112,
+  "proofFile": "proofs/Erdos865.erdos_865.variants.sos.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Erdős and Sós conjectured that\n$f_k(N)\\sim \\frac{1}{2}\\left(1+\\sum_{1\\leq r\\leq k-2}\\frac{1}{4^r}\\right) N$,\nwhere $f_k(N)$ is the minimal size of a subset of $\\{1, \\dots, N\\}$ guaranteeing $k$ elements\nhave all pairwise sums in the set.",
+  "lean": "theorem erdos_865.variants.sos :\n    ∀ᵉ (k : ℕ) (hk : 2 ≤ k),\n    (fun N ↦ (f N k : ℝ)) ~[atTop] (fun N ↦ (1 / 2 : ℝ) * (1 + ∑ r ∈ Icc 1 (k - 2),\n      (1 / 4 : ℝ) ^ r) * N)",
+  "solution": {
+    "problem_id": "Erdos865.erdos_865.variants.sos",
+    "handle": "gityosnax",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5, claude-fable-5-2, gpt-6-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165025",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-04T21:15:24.543427+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos865.erdos_865.variants.sos.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ k : ℕ, 4 ≤ k → ∀ δ : ℝ, 0 < δ → ∀ᶠ (N : ℕ) in atTop,\n    ∀ A ⊆ Icc 1 N,\n      δ * (N : ℝ) ≤ ((A.filter (fun a => 2 * a ≤ N ∧ 2 * a ∈ A)).card : ℝ) →\n      ∃ S ⊆ A, S.card = k + 1 ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → x + y ∈ A"
+    },
+    {
+      "id": "Erdos865.erdos_865.variants.sos.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ k : ℕ, 4 ≤ k →\n    (∀ ε : ℝ, 0 < ε → ∀ᶠ (N : ℕ) in atTop,\n      ∀ A ⊆ Icc 1 N,\n        ((1 / 2 : ℝ) * (1 + ∑ r ∈ Icc 1 (k - 2), (1 / 4 : ℝ) ^ r) + ε) * N ≤ A.card →\n        ∃ S ⊆ A, S.card = k ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → x + y ∈ A) →\n    "
+    },
+    {
+      "id": "Erdos865.erdos_865.variants.sos.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 25,
+      "statement_preview": "(∀ k : ℕ, 2 ≤ k → ∀ j : ℕ, 1 ≤ j → ∃ N₀ : ℕ, ∀ N ≥ N₀,\n      j * (2 * 4 ^ (k - 2) * Erdos865.f N k) ≤\n        (j + 1) * ((4 ^ (k - 2) + ∑ r ∈ Icc 1 (k - 2), 4 ^ (k - 2 - r)) * N) ∧\n      (j - 1) * ((4 ^ (k - 2) + ∑ r ∈ Icc 1 (k - 2), 4 ^ (k"
+    },
+    {
+      "id": "Erdos865.erdos_865.variants.sos.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 25,
+      "statement_preview": "∀ k : ℕ, 2 ≤ k → ∀ j : ℕ, 1 ≤ j → ∃ N₀ : ℕ, ∀ N ≥ N₀,\n    j * (2 * 4 ^ (k - 2) * Erdos865.f N k) ≤\n      (j + 1) * ((4 ^ (k - 2) + ∑ r ∈ Icc 1 (k - 2), 4 ^ (k - 2 - r)) * N) ∧\n    (j - 1) * ((4 ^ (k - 2) + ∑ r ∈ Icc 1 (k - 2), 4 ^ (k - 2 - "
+    },
+    {
+      "id": "Erdos865.erdos_865.variants.sos.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ ε : ℝ, 0 < ε → ∀ᶠ (N : ℕ) in atTop,\n    ∀ A ⊆ Icc 1 N,\n      ((1 / 2 : ℝ) * (1 + ∑ r ∈ Icc 1 (4 - 2), (1 / 4 : ℝ) ^ r) + ε) * N ≤ A.card →\n      ∃ S ⊆ A, S.card = 4 ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → x + y ∈ A"
+    },
+    {
+      "id": "Erdos865.erdos_865.variants.sos.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ k : ℕ, 4 ≤ k →\n    (∀ ε : ℝ, 0 < ε → ∀ᶠ (N : ℕ) in atTop,\n      ∀ A ⊆ Icc 1 N,\n        ((1 / 2 : ℝ) * (1 + ∑ r ∈ Icc 1 (k - 2), (1 / 4 : ℝ) ^ r) + ε) * N ≤ A.card →\n        ∃ S ⊆ A, S.card = k ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → x + y ∈ A) →\n    "
+    },
+    {
+      "id": "Erdos865.erdos_865.variants.sos.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 25,
+      "statement_preview": "∃ C > 0, ∀ᶠ (N : ℕ) in atTop,\n    ∀ A ⊆ Icc 1 N, A.card ≥ (5 / 8 : ℝ) * N + C →\n    ∃ a ∈ A, ∃ b ∈ A, ∃ c ∈ A, a ≠ b ∧ a ≠ c ∧ b ≠ c ∧\n    a + b ∈ A ∧ a + c ∈ A ∧ b + c ∈ A"
+    },
+    {
+      "id": "Erdos865.erdos_865.variants.sos.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 25,
+      "statement_preview": "∀ k : ℕ, 4 ≤ k → ∀ ε : ℝ, 0 < ε → ∀ᶠ (N : ℕ) in atTop,\n    ∀ A ⊆ Icc 1 N,\n      ((1 / 2 : ℝ) * (1 + ∑ r ∈ Icc 1 (k - 2), (1 / 4 : ℝ) ^ r) + ε) * N ≤ A.card →\n      ∃ S ⊆ A, S.card = k ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → x + y ∈ A"
+    }
+  ],
+  "enriched_utc": "2026-12-04T21:31:01Z"
+}

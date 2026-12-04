@@ -1,0 +1,36 @@
+{
+  "id": "mo-388887",
+  "title": "Passing to torsion of an exact sequence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/388887",
+  "module": "OMAStatements.S_mo_388887",
+  "file": "statements/mo-388887.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-388887.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If\n$$\n\\Theta\\colon\\quad 0\\to A\\to B\\to C\\to 0\n$$\nis an exact sequence of abelian groups, and $n$ is an integer, then one obtains an exact sequence $$\n0\\to A[n] \\to B[n] \\to C[n] \\stackrel{\\delta_n(\\Theta)}{\\to} A/nA,\n$$\ne.g. by applying the snake lemma to the diagram with exact rows given by $\\Theta$ and with vertical maps given by multiplication by $n$; or alternatively by applying the functor ${\\rm Hom}(\\mathbb{Z}/n\\mathbb{Z},\\bullet)$ to $\\Theta$. One can verify by hand, using Baer sums, that the map\n$$\n\\delta_n\\colon {\\rm Ext}^1(C,A) \\to {\\rm Hom}(C[n],A/nA),\\quad\\quad \\Theta\\mapsto \\delta_n(\\Theta)\n$$\nis a surjective group homomorphism, but it feels to me like messing with Baer sums is not \"the right\" kind of proof for such a fact.\n\nCan one define the map $\\delta_n$ and prove that it's a surjective group homomorphism purely by using the definition of ${\\rm Ext}$ as the derived functor of ${\\rm Hom}$, without using the interpretation in terms of exact sequences, and in particular without explicit computations with Baer sums?\n\nThe surjectivity is not true for modules over more interesting rings, and I am also hoping that \"the right proof\" will have something to say about the …",
+  "lean": "theorem main : (∀ f : F →+ F, Realized f → f = 0) ∧\n    ¬ Realized (AddMonoidHom.id F)",
+  "solution": {
+    "problem_id": "mo-388887",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "oai-agent-gpt-6-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165007",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T21:15:25.633165+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:31:20Z"
+}

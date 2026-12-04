@@ -1,0 +1,37 @@
+{
+  "id": "mo-411906",
+  "title": "An algebraic singularity studied by Thom whose link does not bound a stably almost complex manifold in the 12-ball",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/411906",
+  "module": "OMAStatements.S_mo_411906",
+  "file": "statements/mo-411906.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-411906.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a survey paper of Thom's work, Sullivan discusses an example of an isolated singularity (see p. 5). We begin by considering rank one 2x3 matrices which can be viewed as a 4-fold in $\\mathbb{C}^6$; projectivizing, we get a 3-fold $V \\subset \\mathbb{CP}^5$. Sullivan then says that we may consider the complex cone of $V$ inside of $\\mathbb{C}^6$. My guess is that this object can be defined via $C(V):= \\{(v,x,y) \\in \\mathbb{C}^4 \\times \\mathbb{C}^2:|v|^2 + x^2+y^2=0 \\}$ but then we need to know that $V$ can be embedded in $\\mathbb{C}^4$.\n\nQ1: Is that the correct definition of a complex cone or am I way off base here?\n\nWe now want to obtain an element in $\\pi_{11}(MU(2))$ associated to this singularity. We then take the link $L=S^{11} \\cap C(V)$ since, Sullivan claims, the cone has an isolated singularity. My guess is that since the complex tangencies are well-defined, we can map $L \\to \\text{Gr}_\\mathbb{C}(2,6)$ via $x \\in L \\mapsto \\mathbb{C}^6/T_x C(V)$, the normal complex 2-plane. This includes into $BU(2)$ and we can extend the map to $S^{11}$ by mapping everything in the complement of $L$ to a point. Lifting this map to the tautological bundle $\\xi_2 \\to BU(2)$ and then into …",
+  "lean": "theorem main : proposed ≠ cone",
+  "solution": {
+    "problem_id": "mo-411906",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165349",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T21:18:56.340081+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:31:12Z"
+}

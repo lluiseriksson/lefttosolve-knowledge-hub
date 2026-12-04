@@ -1,0 +1,36 @@
+{
+  "id": "mo-348817",
+  "title": "Families that can arise as compacts wrt a topology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/348817",
+  "module": "OMAStatements.S_mo_348817",
+  "file": "statements/mo-348817.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-348817.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was thinking to the following problem.\nTake a set $X$. If you take a compact topology T (non necessarily Hausdorff) you get the subposet $K_T$ of $\\mathcal{P}(X)$ made of compact sets with respect to $T$.\n\nOne can list simple properties that $K_T $ respect: it is stable for union, it contains finite sets, it contains X and the empty set. But I don't think these are sufficient. \n\nOne possibly useful reformulation is that there exist a \"core\" $k_T \\subset K_T$, which are the closed sets of the topology, with the following property. \n\n$A \\in K_T$ iff for every $C_i \\in k_T$ with $\\bigcap C_i \\cap A = \\emptyset$, then there exist a finite number of indices $S$ such that $\\bigcap_{i \\in S} C_i \\cap A = \\emptyset$. \n\nIf you pass to the complement, this is equivalent to the compactness. I was thinking on conditions that ensure that such a \"core\" exist. \n\nAnother observation is the following. If you take the cofinite topology and the indiscrete topology, they both make everything compact. So this core we are searching for could be not unique!",
+  "lean": "theorem main :\n    (∀ (X : Type*) (K : Set (Set X)), univ ∈ K →\n      ((∃ t : TopologicalSpace X, ∀ A, @IsCompact X t A ↔ A ∈ K) ↔\n        ∃ C ⊆ K, ClosedCore C ∧ ∀ A, A ∈ K ↔ FiniteWitness C A)) ∧\n    (∀ (X : Type*) (t : TopologicalSpace X),\n      @IsCompact X t univ →\n      (∀ A : Set X, @IsCompact X t A → A.Finite ∨ A = univ) →\n      ∀ A : Set X, @IsCompact X t A) ∧\n    (¬ ∃ t : TopologicalSpace ℕ, ∀ A : Set ℕ, @IsCompact ℕ t A ↔ A.Finite ∨ A = univ) ∧\n    (∀ (X : Type*) (t : TopologicalSpace X), ∃ t' : TopologicalSpace (Option X),\n      ∀ A : Set (Option X),\n        @IsCompact (Option X) t' A ↔ none ∈ A ∨ @IsCompact X t (Option.some ⁻¹' A))",
+  "solution": {
+    "problem_id": "mo-348817",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165332",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T21:18:53.883366+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:31:14Z"
+}

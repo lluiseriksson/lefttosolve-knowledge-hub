@@ -1,0 +1,36 @@
+{
+  "id": "mo-412664",
+  "title": "The size of maximal antichain for a given partial order",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/412664",
+  "module": "OMAStatements.S_mo_412664",
+  "file": "statements/mo-412664.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412664.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Now I have a partial order relation among elements in $\\mathbb{Z}_2^{n}$, where $\\mathbb{Z}_2=\\{0,1\\}$.\nFor $x, y \\in \\mathbb{Z}_2^n$, denote\n\\begin{equation*}\n \\begin{aligned}\n \\text{supp}(x) &= \\{i \\ | \\ x[i] = 1, 0\\le i\\le n-1\\} = \\{i_1, i_2, \\cdots, i_s\\},\\\\\n \\text{supp}(y) &= \\{j \\ | \\ x[j] = 1, 0\\le j\\le n-1\\} = \\{j_1, j_2, \\cdots, j_t\\},\n \\end{aligned}\n \\end{equation*}\nwhere $s$ and $t$ are positive integers, $i_1 < i_2 < \\cdots < i_s$, $j_1 < j_2 < \\cdots < j_t$.\nSay $x \\preceq y$ if $s \\leq t$ and $i_{s-k} \\leq j_{t-k}$ for all $0 \\leq k \\leq s - 1$.\n\nI want to know the formula of the size of maximal antichain according to $n$, the maximal cardinality of set in which any two distinct elements are incomparable.\n\nHere are some conclusions I have obtained. Denote $S_n$ as the size of maximal antichain, then $S_n\\leq \\tbinom{n}{\\lfloor n / 2\\rfloor}$ since the partial order in Sperner’s theorem is weaker. However I can't fix out the exact formula for $S_n$. I wonder if there exist some conclusions or references.\n\nThanks a lot!",
+  "lean": "theorem main : ∀ n : ℕ, ∀ A : Finset (Finset (Fin n)),\n    IsAntichain prec (A : Set (Finset (Fin n))) → A.card ≤ n.choose (n / 2)",
+  "solution": {
+    "problem_id": "mo-412664",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165326",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T21:15:25.6665+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:31:20Z"
+}

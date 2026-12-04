@@ -1,0 +1,36 @@
+{
+  "id": "mo-504129",
+  "title": "Regular sequences on piecewise polynomial algebra (or Stanley-Reisner rings)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/504129",
+  "module": "OMAStatements.S_mo_504129",
+  "file": "statements/mo-504129.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504129.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the fan $\\Sigma$ consisting of two maximal cones: $\\langle e_1, e_2, e_3\\rangle$ and $\\langle -e_1, -e_2, e_3 \\rangle$. (Notice that $e_3$ is special as the fan doesn't have its negative as a ray, and $e_3$ forms a cone with every other ray. This will be important later.) We number the rays from 0 to 4 as follows: $e_1$, $e_2$, $e_3$, $-e_1$ and $-e_2$. The underlying simplicial complex is the \"bow tie\" consisting of two triangles joined at a vertex. The piecewise polynomial algebra of $\\Sigma$, is isomorphic (as a ring) to the Stanley-Reisner ring,\n$k[\\Sigma] = \\cfrac{k[x_0,...,x_4]}{( x_0x_3, x_0x_4, x_1x_3, x_1x_4 )}$, where $x_i$ is the 'Courant function' along the i-th ray.\nMoreover, $k[\\Sigma]$ has a module structure over the polynomial ring $k[t_1, t_2, t_3]$ given by the map $k[t_1, t_2, t_3] \\to k[\\Sigma]$,\n$$\nt_1 \\mapsto x_0 - x_3\n$$\n$$\nt_2 \\mapsto x_1 - x_4\n$$\n$$\nt_3 \\mapsto x_2.\n$$\n\nI am interested in computing sequences in $k[t_1, t_2, t_3]$ that are $k[\\Sigma]$-regular. (I am only interested in linear (homogeneous degree 1) sequences). I conjecture that the $e_3$ line is the only 'problematic' line, meaning, a sequence of linearly independent forms in …",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] (m : ℕ) (v : Fin m → Fin 3 → k), LinearIndependent k v →\n      (RingTheory.Sequence.IsRegular (SR k) (List.ofFn fun i => formImage (v i)) ↔\n        ¬ LocusInE3Line v)",
+  "solution": {
+    "problem_id": "mo-504129",
+    "handle": "Taboneluca",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2 with claude-opus-5-5 subagents",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165226",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T21:15:26.759237+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:31:07Z"
+}

@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T21:20:28Z` (Cycle #148).
+Updated `2026-12-04T21:31:35Z` (Cycle #149).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,9 +67,9 @@ Updated `2026-12-04T21:20:28Z` (Cycle #148).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `331` steps solved in last 24h (`3689` total solved steps)
+- **`Erdos1052.erdos_1052`**: `336` steps solved in last 24h (`3692` total solved steps)
 - **`Erdos101.erdos_101`**: `115` steps solved in last 24h (`1205` total solved steps)
-- **`Erdos396.erdos_396`**: `83` steps solved in last 24h (`944` total solved steps)
+- **`Erdos396.erdos_396`**: `83` steps solved in last 24h (`945` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `47` steps solved in last 24h (`954` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `22` steps solved in last 24h (`123` total solved steps)
 - **`Green14.W_3_15`**: `12` steps solved in last 24h (`45` total solved steps)
@@ -83,6 +83,7 @@ Updated `2026-12-04T21:20:28Z` (Cycle #148).
 - **`oeis-a263979`**: `3` steps solved in last 24h (`25` total solved steps)
 - **`Erdos360.erdos_360`**: `3` steps solved in last 24h (`12` total solved steps)
 - **`Erdos1135.erdos_1135`**: `3` steps solved in last 24h (`30` total solved steps)
+- **`Erdos238.erdos_238`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a265402`**: `2` steps solved in last 24h (`4` total solved steps)
 - **`Erdos642.erdos_642`**: `2` steps solved in last 24h (`3` total solved steps)
 - **`oeis-a399659`**: `2` steps solved in last 24h (`2` total solved steps)
@@ -96,4 +97,3 @@ Updated `2026-12-04T21:20:28Z` (Cycle #148).
 - **`erdos-970`**: `2` steps solved in last 24h (`3` total solved steps)
 - **`wp-kusner-conjecture`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a243977`**: `2` steps solved in last 24h (`2` total solved steps)
-- **`RiemannHypothesis.beurling_nyman_criterion`**: `2` steps solved in last 24h (`8` total solved steps)

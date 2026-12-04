@@ -1,0 +1,36 @@
+{
+  "id": "mo-401707",
+  "title": "Continuity of surface integrals on level sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/401707",
+  "module": "OMAStatements.S_mo_401707",
+  "file": "statements/mo-401707.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401707.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\phi:\\mathbb{R}^2\\to\\mathbb{R}$ such that $\\phi^{-1}(0)\\neq\\emptyset$ and $\\phi\\in C^1(W)$ where $W$ is a compact neighborhood of $\\phi^{-1}(0)$, with $\\nabla\\phi\\neq 0$ in $W$. So there is some $t_0>0$ such that for all $|t|<t_0$ we have that the set $\\{\\phi=t\\}\\subset W$ (even compact inclusion can be assumed). How can we prove that for any $f\\in L^1(\\mathbb{R}^2)$ the following relation holds:\n\n$$\\lim\\limits_{t\\to 0} \\int_{\\{\\phi=t\\}} f(x)\\ d\\mathcal{H}^1=\\int_{\\{\\phi=0\\}} f(x)\\ d\\mathcal{H}^1 $$\n\n?\n\nI found this result proved in the appendix of the article of G.H.Cottet, E. Maitre - A level set method for fluid-structure interaction with immersed surface (that can be downloaded from here for free https://www.researchgate.net/publication/229059739_A_level_set_method_for_fluid-structure_interactions_with_immersed_surfaces). But the proof uses a $C^2$ regularity for $\\phi$. The idea of the proof used there (to generate a family of diffeomorphisms that push $\\phi=t$ to $\\phi=0$ using orthogonal trajectories) cannot be extended to $C^1$ regularity. The same idea is posted also on …",
+  "lean": "theorem main :\n    ¬ (∀ (φ : EuclideanSpace ℝ (Fin 2) → ℝ) (W : Set (EuclideanSpace ℝ (Fin 2))),\n        (φ ⁻¹' ({0} : Set ℝ)).Nonempty →\n        IsCompact W →\n        φ ⁻¹' ({0} : Set ℝ) ⊆ interior W →\n        ContDiffOn ℝ 1 φ W →\n        (∀ x ∈ W, fderiv ℝ φ x ≠ 0) →\n        (∃ t₀ : ℝ, 0 < t₀ ∧ ∀ t : ℝ, |t| < t₀ → φ ⁻¹' {t} ⊆ W) →\n        ∀ f : EuclideanSpace ℝ (Fin 2) → ℝ, Integrable f →\n          Tendsto (fun t : ℝ => ∫ x in φ ⁻¹' {t}, f x ∂(μH[1]))\n            (𝓝[≠] (0 : ℝ)) (𝓝 (∫ x in φ ⁻¹' ({0} : Set ℝ), f x ∂(μH[1]))))",
+  "solution": {
+    "problem_id": "mo-401707",
+    "handle": "brandontomlin2",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165225",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T21:15:27.062316+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:31:19Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-280023",
+  "title": "Is there a finite number of supersingular genus 2 curves?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/280023",
+  "module": "OMAStatements.S_mo_280023",
+  "file": "statements/mo-280023.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-280023.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider an algebraically closed field $k$ of prime characteristic. It is widely known that up to $k$-isomorphism there is a finite number of supersingular elliptic curves over $k$. Let $C$ be a projective reduced irreducible smooth genus 2 curve over $k$. It is called supersingular if the Jacobian $J_C$ is supersingular.\n\nIs there a finite number of supersingular genus 2 curves over $k$ up to $k$-isomorphism?",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharP k p] [IsAlgClosed k],\n    ∃ R : Finset ((Fin 4 → k) × (Fin 7 → k)),\n      ∀ c : (Fin 4 → k) × (Fin 7 → k),\n        IsSmooth c.1 c.2 → IsSupersingular p c.1 c.2 →\n          ∃ c' ∈ R, IsIso c'.1 c'.2 c.1 c.2",
+  "solution": {
+    "problem_id": "mo-280023",
+    "handle": "LordMike",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165209",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T21:15:28.049192+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:31:18Z"
+}

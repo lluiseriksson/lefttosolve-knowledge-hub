@@ -1,0 +1,37 @@
+{
+  "id": "mo-414211",
+  "title": "How many convex or concave subsets are contained in an arbitrary set of $n$ real numbers?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/414211",
+  "module": "OMAStatements.S_mo_414211",
+  "file": "statements/mo-414211.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414211.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is closely related to this post. A set $A=\\{a_1<a_2<\\dots<a_n\\} \\subset \\mathbb R$ is said to be convex if the consecutive differences are non-decreasing, i.e. if $a_{j+1} - a_j \\geq a_j - a_{j-1}$ for all $2 \\leq j \\leq n-1 $. The set is concave if the consecutive differences are non-increasing. Let us say a set is monotone if it is either convex or concave. Given an arbitrary set $A$ of $n$ real numbers, the post asked about the size of the largest subset of $A$ which is monotone. A very nice answer was given, which implies that any set contains a monotone subset of size approximately $\\log_4 n$, and that this bound is tight (a much more precise answer is given in the post, where the problem is posed slightly differently).\n\nMy question (together with colleagues here) is the following: given an arbitrary set $A \\subset \\mathbb R$ with cardinality $n$, what can we say about the number of subset of $A$ which are monotone?\n\nI just have a couple of simple observations as a starting point. One is that any set of 3 or less elements is monotone, and so an arbitrary set of size $n$ must contain at least\n$$\n\\binom{n}{3}\n$$\nmonotone subsets. On the other hand, for the …",
+  "lean": "theorem main :\n    ∀ A : Finset ℝ,\n      A.card.choose 7 ≤ countFour false A * A.card.choose 3 ∧\n      A.card.choose 79 ≤ countFour true A * A.card.choose 75",
+  "solution": {
+    "problem_id": "mo-414211",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165155",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T21:15:27.766839+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:31:17Z"
+}

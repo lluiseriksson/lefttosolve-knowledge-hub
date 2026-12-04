@@ -1,0 +1,36 @@
+{
+  "id": "mo-408532",
+  "title": "Nonzero idempotents in compact semitopological semigroups with zero",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/408532",
+  "module": "OMAStatements.S_mo_408532",
+  "file": "statements/mo-408532.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408532.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a compact semitopological semigroup. Then, $S$ contains minimal idempotents by Ellis' theorem.\n\nEllis' Theorem: In a compact left-topological (resp. right-topological) semigroup, every right (resp. left) ideal contains a minimal right (resp. left) ideal, which contains an idempotent.\n\nIf $S$ contains a zero element $0$, then $0$ is the sole minimal idempotent that Ellis' theorem provides.\n\nQuestion: Is there a variant of Ellis' theorem for compact semitopological semigroups with $0$, which guarantees the existence of $0$-minimal idempotents, especially when $S$ is not $0$-simple?\n\nLet's assume that no left, right, two-sided ideal $I\\subseteq S$ with more than $2$ elements satisfies $I^2=\\{0\\}$.\n\nTerminology: If $p,q\\in S$ are two idempotents, then $p\\leq q$ if $qp=p=pq$. An idempotent $p\\in S$ is minimal if $q\\leq p\\Rightarrow q=p$ for all idempotents $q\\in S$, $p$ is $0$-minimal if $p\\neq 0$ and $0\\neq q\\leq p\\Rightarrow q=p$ for all idempotents $q\\in S$.\n\nNote: We cannot expect a verbatim similar version of Ellis' theorem. Indeed, let $A=L^{\\infty}([0,1])$ and $S=\\{f\\in A: \\|f\\|\\leq 1\\}$ be the unit ball of $A$ equipped with the pointwise multiplication of functions …",
+  "lean": "theorem main :\n    ∀ (S : Type) [SemigroupWithZero S] [TopologicalSpace S] [T2Space S] [CompactSpace S],\n      (∀ a : S, Continuous (fun b : S => a * b) ∧ Continuous (fun b : S => b * a)) →\n      (∀ I : Set S,\n        ((∀ a b : S, b ∈ I → a * b ∈ I) ∨ (∀ a b : S, a ∈ I → a * b ∈ I)) →\n        image2 (· * ·) I I = {0} → I.encard ≤ 2) →\n      ∃ e : S, e ≠ 0 ∧ e * e = e ∧\n        ∀ f : S, f ≠ 0 → f * f = f → e * f = f → f * e = f → f = e",
+  "solution": {
+    "problem_id": "mo-408532",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165389",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T21:18:54.39266+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:31:13Z"
+}

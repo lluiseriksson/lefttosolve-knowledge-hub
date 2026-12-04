@@ -1,0 +1,37 @@
+{
+  "id": "mo-183158",
+  "title": "Surfaces ruled through a subset of points",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/183158",
+  "module": "OMAStatements.S_mo_183158",
+  "file": "statements/mo-183158.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-183158.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One common definition of a\nruled surface\n$S$ is that, through every point $p \\in S$, there passes a line $L(p)$ that lies\nin $S$: $L(p) \\subset S$.\nMy question is:\n\n Q0. Is there any loosening of \"through every point $p$\" that leads to the conclusion\n that $S$ is\n nevertheless still ruled?\n\n(Added:) Let us assume $S$ is smooth and $L(p)$ is an infinite line (not a segment).\nMore specifically:\n\nQ1. Is there a surface $S$ through which all but a finite set of\nexceptional points, passes a line that lies in $S$? So it is not ruled, but there are only finite exceptions?\n\nQ2. Is there a surface $S$ through which all but a countably infinite set of exceptional points, passes a line that lies in $S$?\n\nQ3. If a set of points $P$ is dense on $S$, and through every $p\\in P$ \nthere passes a line that lies in $S$, does that imply that $S$ ruled?\n\nImage from Univ Arizona Math Teaching Tools\n\n(Added 14Oct14).\nHere is Robert Bryant's example surface $S$ that shows the answer to\nQ1 is—remarkably—Yes.\nFrom $z=xy$ he removes the four red points\n$$(1,0,0),\\; (−1,0,0),\\; (0,−1,0),\\; (0,1,0)\\;,$$\nand then there is no complete line through the five yellow points:\n$$(0,0,0),\\; (1,1,1),\\; (1,−1,−1),\\; …",
+  "lean": "theorem main : ∃ S : Set Point, SmoothSurface S ∧\n    (Exceptional S).Countable ∧ (Exceptional S).Infinite",
+  "solution": {
+    "problem_id": "mo-183158",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165305",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T21:18:50.257365+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:31:18Z"
+}
