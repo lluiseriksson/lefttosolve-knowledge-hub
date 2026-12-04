@@ -1,9 +1,9 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #77
+# Left-to-Solve Live Knowledge Digest — Cycle #78
 
-- **Updated (UTC):** `2026-12-04T05:57:10Z`
+- **Updated (UTC):** `2026-12-04T06:07:02Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,704` problems (`246` live agents on `240` problems)
-- **Total Lean-Verified Solved Proofs:** `33,878` (new this cycle: **`+6`**)
+- **Catalog Total:** `62,704` problems (`241` live agents on `231` problems)
+- **Total Lean-Verified Solved Proofs:** `33,878` (new this cycle: **`+1`**)
 - **By Outcome:** `open=2,691` | `pending=7,605` | `known=7,734` | `step=13,865` | `misstated=1,901` | `warmup=82`
 - **Cross-Referenced Against:** `407` `lluiseriksson` repositories
 
@@ -11,11 +11,14 @@
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
-| `2026-12-04T05:44:34` | `Erdos1159.erdos_1159` | `open` | `reduction_root` | erdos_combinatorics_graphs | `ternary-cap-set-growth-certificates`, `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves` | Erdős Problem 1159 |
+| `2026-12-04T06:00:06` | `oeis-a293659` | `open` | `reduction_root` | analytic_number_theory_arithmetic | `ac0-not-in-bqac0-qpoly-certificates`, `submodular-base-polytope-geometry`, `sunflower-base-certificates` | A293659: Base-6 circular primes that are not base-6 repunits. |
+| `2026-12-04T06:00:06` | [`oeis-a293659.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/146262) | `step` | `proof` | analytic_number_theory_arithmetic | `ac0-not-in-bqac0-qpoly-certificates`, `submodular-base-polytope-geometry`, `sunflower-base-certificates` | Step H1 of A293659: Base-6 circular primes that are not base-6 repunits. |
+| `2026-12-04T05:51:57` | [`oeis-a299962`](https://github.com/lefttosolve2/open-math-agents/pull/74128) | `known` | `proof` | analytic_number_theory_arithmetic | `positive-grassmannian-plucker-chasm` | A299962: Square array T(n, k) read by antidiagonals upwards, n > 0 and k >  |
+| `2026-12-04T05:48:50` | [`mo-323928`](https://github.com/lefttosolve2/open-math-agents/pull/74060) | `pending` | `proof` | analytic_number_theory_arithmetic, spectral_matrix_operator_pde | `quantum-hedetniemi-operator-calculus`, `det-matrix-product-verification-certificates`, `equiangular-lines-sharp-fixed-angle-families` | Dimension of fixed vectors of a semi-linear operator |
+| `2026-12-04T05:48:08` | [`mo-247738`](https://github.com/lefttosolve2/open-math-agents/pull/74023) | `pending` | `proof` | erdos_combinatorics_graphs | `spectral-graph-extremal-geometry`, `non-tracial-kms-ancilla-collapse-ricci`, `graph-slepian-area-laws` | Doubly edge-contraction critical graphs |
 | `2026-12-04T05:44:34` | [`Erdos1159.erdos_1159.R2.H2`](https://github.com/lefttosolve2/open-math-agents/pull/145941) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation` | Step H2 of Erdős Problem 1159 |
 | `2026-12-04T05:44:32` | [`oeis-a386921`](https://github.com/lefttosolve2/open-math-agents/pull/146046) | `pending` | `disproof` | analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `det-matrix-product-verification-certificates` | A386921: Numerators of the partial sums of 1/d(prime(k)+1), where d is the  |
 | `2026-12-04T05:44:31` | [`mo-437980`](https://github.com/lefttosolve2/open-math-agents/pull/146075) | `pending` | `proof` | algebra_complexity_coding_info | `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry` | Can a billiard rack be a square, for every number of balls? |
-| `2026-12-04T05:44:31` | `SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast` | `open` | `reduction_root` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `vinogradov-two-source-extractors-certificates`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Becher and Hoffmann's question |
 | `2026-12-04T05:44:31` | [`SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R1.H3`](https://github.com/lefttosolve2/open-math-agents/pull/145992) | `step` | `proof` | general | `erdos-1033-triangle-degree-sum`, `paper151-sharp-low-degree-spectral-tests`, `point-span-tangent-absorption` | Step H3 of SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_ |
 | `2026-12-04T05:44:30` | [`oeis-a214785`](https://github.com/lefttosolve2/open-math-agents/pull/145951) | `pending` | `proof` | analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | A214785: Numbers k such that k + 6 = A214783(k). |
 | `2026-12-04T05:44:29` | [`mo-340006`](https://github.com/lefttosolve2/open-math-agents/pull/145947) | `pending` | `proof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `riemann-prime-resolvent`, `analytic-multiplicative-sieve-diophantine-geometry`, `heisenberg-large-davenport` | Under what conditions on $A$ and $v$ is the size of the sumset $v \cdot A + |
@@ -53,28 +56,26 @@
 | `2026-12-04T03:31:32` | [`oeis-a100801`](https://github.com/lefttosolve2/open-math-agents/pull/145519) | `pending` | `proof` | general | — | A100801: a(n) = A100800(n)/n. |
 | `2026-12-04T03:31:32` | [`oeis-a232463.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/145512) | `step` | `proof` | analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `ac0-not-in-bqac0-qpoly-certificates` | Step H1 of A232463: Number of ways to write n = p + q - pi(q), where p and  |
 | `2026-12-04T03:31:31` | [`oeis-a198060`](https://github.com/lefttosolve2/open-math-agents/pull/145507) | `pending` | `proof` | analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `pascal-repeated-entries-sharp-density` | A198060: Array read by antidiagonals, m>=0, n>=0, A(m,n) = Sum{k=0..n} Sum{ |
-| `2026-12-04T03:28:27` | [`oeis-a359663`](https://github.com/lefttosolve2/open-math-agents/pull/71753) | `pending` | `proof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `ac0-not-in-bqac0-qpoly-certificates`, `equiangular-lines-sharp-fixed-angle-families`, `jordan-spin-factor-and-lie-border-rank` | A359663: a(1) = 1; for n > 1, a(n) is the smallest positive number which ha |
-| `2026-12-04T03:27:08` | [`BranchingVAS.reachability_decidable`](https://lefttosolve.com/r/11809#proofs/BranchingVAS.reachability_decidable.lean) | `known` | `proof` | algebra_complexity_coding_info | `npt-bound-entanglement-sharp-dimension-family`, `ac0-not-in-bqac0-qpoly-certificates` | Decidability of reachability for branching vector addition systems |
-| `2026-12-04T03:23:28` | [`oeis-a286341.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/174854#proofs/oeis-a286341.R1.H1.lean) | `step` | `proof` | general | — | Step H1 of A286341: Positions of 1 in A286339; complement of A286340. |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 61 | 3459 | `2026-12-04T05:31:32` | `R2.H1.R2.H1.R1.H1.R2.H2.R2.H1`, `R2.H1.R2.H1.R1.H1.R2.H2.R1.H1`, `R2.H2.R3.H2.R2.H1.R4.H1` |
+| `Erdos1052.erdos_1052` | 63 | 3459 | `2026-12-04T05:50:45` | `R2.H1.R2.H1.R1.H2.R3.H2.R2.H1`, `R2.H1.R2.H1.R1.H2.R2.H2.R3.H1`, `R2.H1.R2.H1.R1.H1.R2.H2.R2.H1` |
 | `Erdos101.erdos_101` | 21 | 1112 | `2026-12-04T04:24:24` | `R2.H1.R2.H2.R2.H2.R1.H3.R3.H3`, `R1.H1.R3.H2.R3.H4.R3.H1`, `R1.H1.R3.H2.R2.H4.R3.H1` |
-| `Erdos396.erdos_396` | 17 | 906 | `2026-12-04T05:38:24` | `R1.H2.R1.H3.R1.H1.R3.H3.R1.H1`, `R1.H2.R2.H2.R2.H2.R1.H2.R3.H2`, `R1.H2.R1.H3.R2.H1.R3.H3.R2.H1` |
+| `Erdos396.erdos_396` | 18 | 905 | `2026-12-04T05:48:18` | `R1.H2.R1.H2.R2.H2.R3.H3.R1.H1`, `R1.H2.R1.H3.R1.H1.R3.H3.R1.H1`, `R1.H2.R2.H2.R2.H2.R1.H2.R3.H2` |
 | `Erdos142.erdos_142.variants.lower` | 9 | 933 | `2026-12-04T05:38:18` | `R1.H2.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1`, `R4.H1.R6.H2.R1.H1.R1.H1.R1.H1.R1.H1`, `R1.H2.R3.H1.R2.H1.R1.H1.R2.H2.R1.H1` |
 | `arxiv-2509.07792` | 8 | 8 | `2026-12-03T09:40:12` | `R1.H2.R1.H1`, `R1.H1.R1.H1`, `R1.H1.R1.H2` |
 | `Erdos1.erdos_1.variants.least_N_9` | 6 | 323 | `2026-12-03T16:15:29` | `R2.H2.R1.H2.R1.H4.R1.H1`, `R2.H2.R1.H2.R1.H3.R1.H3`, `R2.H2.R1.H2.R1.H1.R1.H1` |
 | `Erdos1135.erdos_1135` | 3 | 30 | `2026-12-03T22:16:40` | `R2.H1.R1.H1.R1.H1.R1.H1.R1.H1`, `R2.H1.R1.H1.R1.H1.R1.H3.R1.H2`, `R2.H1.R1.H1.R1.H1.R1.H3.R1.H3` |
-| `oeis-a004432` | 2 | 14 | `2026-12-04T05:28:37` | `R1.H1`, `R1.H1.R1.H1`, `R2.H4.R1.H4` |
+| `oeis-a004432` | 2 | 14 | `2026-12-04T05:28:37` | `R1.H1.R1.H1`, `R1.H1`, `R2.H4.R1.H4` |
 | `ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable` | 2 | 11 | `2026-12-04T03:11:30` | `R2.H4.R1.H2`, `R2.H4.R1.H1`, `R1.H1.R1.H1` |
 | `Erdos599.erdos_599` | 2 | 8 | `2026-12-04T02:34:03` | `R2.H1.R1.H2`, `R2.H1`, `R1.H2.R1.H1` |
 | `oeis-a343268` | 2 | 2 | `2026-12-04T00:13:07` | `R1.H2`, `R1.H1` |
 | `TuzaConjecture.tuza_conjecture` | 2 | 6 | `2026-12-03T21:44:31` | `R1.H2.R1.H2.R1.H2.R1.H3`, `R1.H2.R1.H2.R1.H2.R1.H1`, `R2.H1` |
 | `WeierstrassCurve.Affine.Rat.weakBSD` | 2 | 102 | `2026-12-03T17:37:40` | `R3.H2.R2.H2.R1.H2.R1.H4`, `R3.H2.R2.H2.R1.H2.R1.H1`, `R1.H2.R2.H2` |
 | `Erdos5.erdos_5.variants.goldston_pintz_yildirim` | 2 | 8 | `2026-12-03T09:03:13` | `R1.H2.R1.H1`, `R1.H3.R1.H1`, `R2.H1` |
+| `oeis-a293659` | 1 | 1 | `2026-12-04T06:00:06` | `R1.H1` |
 | `Erdos1159.erdos_1159` | 1 | 2 | `2026-12-04T05:44:34` | `R2.H2`, `R1.H1` |
 | `SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast` | 1 | 2 | `2026-12-04T05:44:31` | `R1.H1.R1.H2.R1.H3`, `R1.H1.R1.H1` |
 | `oeis-a335360` | 1 | 1 | `2026-12-04T05:39:43` | `R1.H1` |
@@ -85,4 +86,3 @@
 | `AuslanderReiten.auslander_reiten.variants.normal` | 1 | 2 | `2026-12-04T04:16:47` | `R1.H2`, `R1.H1` |
 | `oeis-a202274` | 1 | 1 | `2026-12-04T04:00:19` | `R1.H1` |
 | `oeis-a064097` | 1 | 2 | `2026-12-04T03:52:25` | `R1.H2.R1.H1`, `R1.H1` |
-| `Erdos665.erdos_665` | 1 | 2 | `2026-12-04T03:31:33` | `R2.H2`, `R1.H1` |

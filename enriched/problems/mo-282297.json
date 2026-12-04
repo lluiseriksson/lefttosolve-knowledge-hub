@@ -1,0 +1,36 @@
+{
+  "id": "mo-282297",
+  "title": "A question about retracts of a group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282297",
+  "module": "OMAStatements.S_mo_282297",
+  "file": "statements/mo-282297.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282297.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A group $H$ is called a retract of a group $G$ if there exist homomorphisms $f:H\\longrightarrow G$ and $g:G\\longrightarrow H$ such that $g\\circ f=id_H$. By a trivial retract of $G$, I just mean the trivial group and $G$ itslef. \n\nMy question is that: \n\nIs there a group admitting non-trivial retracts, and which is a retract of all its non-trivial retracts\"? \n\nThanks in advance.",
+  "lean": "theorem main :\n    ∃ (G : Type) (_ : Group G),\n      (∃ (H : Type) (_ : Group H), IsNontrivialRetract H G) ∧\n      ∀ (H : Type) [Group H], IsNontrivialRetract H G → IsRetract G H",
+  "solution": {
+    "problem_id": "mo-282297",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129657",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T05:57:12.747201+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:06:53Z"
+}

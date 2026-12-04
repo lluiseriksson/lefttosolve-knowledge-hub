@@ -1,0 +1,37 @@
+{
+  "id": "mo-427464",
+  "title": "G graph connections for finite groups G",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/427464",
+  "module": "OMAStatements.S_mo_427464",
+  "file": "statements/mo-427464.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427464.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In my research, I have seen G graph connections usually when G is a Lie group and the graph is the fatgraph of a (punctured) surface. This is usually in a physics context. However, I am curious to know whether there is research on the problem of classifying G graph connections for finite graphs and finite groups, in a completely combinatorial setting, removing all physics and geometry contexts.",
+  "lean": "theorem main : ∀ (V E G : Type) [Fintype V] [Fintype E] [Fintype G] [Group G]\n    (s t : E → V) (A B : E → G),\n    (∃ g : V → G, ∀ e, B e = (g (s e))⁻¹ * A e * g (t e)) ↔\n    ∀ v : V, ∃ c : G, ∀ p : Walk s t v v, hol B p = c⁻¹ * hol A p * c",
+  "solution": {
+    "problem_id": "mo-427464",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104427",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T20:20:23.085408+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:06:45Z"
+}

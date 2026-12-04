@@ -1,0 +1,37 @@
+{
+  "id": "mo-323928",
+  "title": "Dimension of fixed vectors of a semi-linear operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/323928",
+  "module": "OMAStatements.S_mo_323928",
+  "file": "statements/mo-323928.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323928.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L$ be a field with a field embedding $\\sigma:L \\rightarrow L$, and $K=L^{\\sigma}$ be the fixed field of $\\sigma$. For $A \\in M_n(L)$ a matrix, consider the set $X=\\{x \\in L^n|Ax=\\sigma(x) \\}$ which is a $K$-vector space where the action of $\\sigma$ on $L^n$ is just applying $\\sigma$ on each coordinate.\n\nDo we always have $\\dim_{K}X \\leq n$ (at least in the case $L/K$ is algebraic)? When is $\\dim_{K}X = n$? \n\nThe case $n=1$ is clear. If $a \\not =0 $, then if $ax_1=\\sigma(x_1)$ and $ax_2=\\sigma(x_2)$ for non-zero $x_1, x_2$, we get $\\sigma(x_1/x_2)=x_1/x_2$ hence $x_1 \\in Kx_2$ so the dimension is no bigger than $1$. And the dimension is $1$ iff $a=\\sigma(x)/x$ for some no-zero $x \\in L$. If $L/K$ is finite cyclic, then this is equivalent to the norm $Na=1$.\n\nThe case $char L=p>0$ and $\\sigma=(x \\rightarrow x^p)$, the dimension is $n$ when $L$ is large enough (separably closed) and $A \\in GL_n(L)$, which can be proved using Jacobian criterion for smooth morphisms. This is a classical lemma used in the theory of $p$-adic Galois representations.\n\nHow about the case $L=\\mathbb C$ and $\\sigma$ is the complex conjugation?",
+  "lean": "theorem main : ∀ (L : Type) [Field L] (σ : L →+* L) (n m : ℕ)\n    (A : Matrix (Fin n) (Fin n) L) (v : Fin m → Fin n → L),\n    (∀ i, A.mulVec (v i) = fun k => σ (v i k)) →\n    LinearIndependent (fixedField σ) v → m ≤ n",
+  "solution": {
+    "problem_id": "mo-323928",
+    "handle": "ivillar",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74060",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T05:48:50.479343+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:06:46Z"
+}

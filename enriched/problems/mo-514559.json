@@ -1,0 +1,36 @@
+{
+  "id": "mo-514559",
+  "title": "Closed form for the nimbers of this \"mesh\" game?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/514559",
+  "module": "OMAStatements.S_mo_514559",
+  "file": "statements/mo-514559.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-514559.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\alpha, \\beta, \\gamma$ be ordinals. Let $t(\\alpha, \\beta, \\gamma)$ be the nimber of the following impartial game: There are three piles of stones of size $\\alpha, \\beta, \\gamma$. Players can take away any number of stones from exactly two piles. That is, exactly one pile must remain the same size. I was studying $t$ with a friend and she nicknamed it the \"mesh\" operation because of how its values look when plotted:\n\nThis is a table of values for $t(x, y, 9)$ as $x, y$ range from $0$ to $24$. Notably, there is clearly a pattern, it starts out looking similar to addition tables but then the contour lines start looking like corners truncated at 45° angles.\n\nIs there a closed form for $t$? (Either for finite values or all ordinal values?)",
+  "lean": "theorem main : ∀ g : ℕ → ℕ → ℕ → ℕ, IsNimberFunction g ↔\n    ∀ x y z, g x y z = min (min (x + y) (x + z)) (min (y + z) ((x + y + z) / 2))",
+  "solution": {
+    "problem_id": "mo-514559",
+    "handle": "nijv",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129612",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T05:48:50.956272+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:06:53Z"
+}

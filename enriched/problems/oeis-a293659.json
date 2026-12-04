@@ -1,0 +1,43 @@
+{
+  "id": "oeis-a293659",
+  "title": "A293659: Base-6 circular primes that are not base-6 repunits.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A293659",
+  "module": "OMAStatements.S_oeis_a293659",
+  "file": "statements/oeis-a293659.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a293659.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: The sequence is finite, with 211 being the last term (see A293142).",
+  "lean": "theorem main : IsGreatest {n : ℕ | IsCircularPrime n ∧ ¬ HasEqualDigits n} 211",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a293659.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "211 ∈ {n : ℕ | IsCircularPrime n ∧ ¬ HasEqualDigits n}"
+    },
+    {
+      "id": "oeis-a293659.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n ∈ {n : ℕ | IsCircularPrime n ∧ ¬ HasEqualDigits n}, n ≤ 211"
+    }
+  ],
+  "enriched_utc": "2026-12-04T06:07:01Z"
+}

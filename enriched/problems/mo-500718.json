@@ -1,0 +1,37 @@
+{
+  "id": "mo-500718",
+  "title": "Vandermonde-type closed form for products of $3\\times3$ minors?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/500718",
+  "module": "OMAStatements.S_mo_500718",
+  "file": "statements/mo-500718.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500718.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question. The classical Vandermonde identity says\n$$\n\\prod_{1\\le i<j\\le n}(t_i-t_j)=\n\\det\\!\\begin{pmatrix}\n1 & \\cdots & 1\\\\\nt_1 & \\cdots & t_n\\\\\n\\vdots & \\ddots & \\vdots\\\\\nt_1^{\\,n-1} & \\cdots & t_n^{\\,n-1}\n\\end{pmatrix}.\n$$\nHere each difference can be written as a $2\\times2$ determinant:\n$$\nt_i-t_j=\\det\\!\\begin{pmatrix} t_i & 1 \\\\ t_j & 1 \\end{pmatrix}.\n$$\n\nDefine\n$$\n\\Delta_{ijk}\n=\\det\\begin{pmatrix}\ns_i&t_i&1\\\\\ns_j&t_j&1\\\\\ns_k&t_k&1\n\\end{pmatrix}\\!,\n\\qquad 1\\le i<j<k\\le n .\n$$\nConsider the product\n$$\n P_n=\\prod_{1\\le i<j<k\\le n}\\Delta_{ijk}.\n$$\n\nQuestion. Is there a compact, canonical expression (e.g. a single determinant, Pfaffian/hyperpfaffian, resultant, or Chow form) for $P_n$ analogous to the Vandermonde formula above?\n\nVariant. For each pairs $(s_i,t_i)$, one also considers\n$$\n\\det\\!\\begin{pmatrix}\ns_j & t_j & 1 & 0\\\\\ns_i & t_i & 1 & 0\\\\\n0 & s_j & t_j & 1\\\\\n0 & s_i & t_i & 1\n\\end{pmatrix},\n$$\nwith a product over indices similar to $ P_n$.\n\nDoes an analogous compact expression exist in this setting as well?",
+  "lean": "theorem main : ∀ (n : ℕ) (v : Fin n → ℂ),\n    (Matrix.vandermonde v).det = ∏ i : Fin n, ∏ j ∈ Finset.Ioi i, (v j - v i)",
+  "solution": {
+    "problem_id": "mo-500718",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129093",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-02T05:30:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:06:56Z"
+}

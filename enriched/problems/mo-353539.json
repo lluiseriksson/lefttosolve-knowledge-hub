@@ -1,0 +1,37 @@
+{
+  "id": "mo-353539",
+  "title": "About generalized binomial theorem and Grünwald-Letnikov fractional derivative",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/353539",
+  "module": "OMAStatements.S_mo_353539",
+  "file": "statements/mo-353539.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353539.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have run into a problem while computing the fractional derivatives of order $\\alpha$ for the Riemann zeta function. My Theorem states\n\nLet $s\\in\\mathbb{C}$, $\\mathfrak{Re}(s)>1$, then the fractional derivative of order $\\alpha$ of the Riemann zeta function is given by\n $$\\zeta^{(\\alpha)}(s)\\equiv\\sum_{k=2}^{\\infty}\\frac{e^{i \\pi \\alpha}\\log^{\\alpha}(k)}{k^s}\\text{ .} $$\n\nResearch by Guariglia showed that this is indeed the desired expression for the frac. der. of zeta. I tried to prove it the following way:\n\nProof. We proceed by employing the fact that $| \\hspace{0.5mm}.\\hspace{0.5mm} |$ is a metric in $\\mathbb{R}$. Let $\\zeta_N(s)=\\sum\\limits_{k=1}^{N}\\dfrac{1}{k^s}$, where $\\lim\\limits_{N\\rightarrow\\infty}\\zeta_N(s)=\\zeta(s)$, then \n \\begin{align*}\n |\\zeta^{(\\alpha)}(s)-\\mathfrak{D}_{s}^{\\alpha}\\zeta_N(s)|&=\\Big| \\zeta^{(\\alpha)}(s) - \\lim _{h \\rightarrow 0^+} \\frac{1}{h^\\alpha}\\sum_{m = 0}^{\\infty}(-1)^{m}{\\alpha\\choose m} \\zeta_N(s-m h) \\Big|\\\\\n &=\\Big| \\zeta^{(\\alpha)}(s) - \\lim _{h \\rightarrow 0^+} \\frac{1}{h^\\alpha}\\sum_{m = 0}^{\\infty}(-1)^{m}{\\alpha\\choose m} \\sum_{k=1}^{N}\\frac{1}{k^{s-m h}} \\Big|\\\\\n &=\\Big| \\zeta^{(\\alpha)}(s) -\\sum_{k=1}^{N}\\frac{1}{k^{s}}\\left[\\lim …",
+  "lean": "theorem main : ∀ (x y : ℂ) (n : ℕ),\n    (x + y) ^ n = ∑ m ∈ Finset.range (n + 1), x ^ m * y ^ (n - m) * (n.choose m : ℂ)",
+  "solution": {
+    "problem_id": "mo-353539",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129134",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T05:34:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:06:55Z"
+}

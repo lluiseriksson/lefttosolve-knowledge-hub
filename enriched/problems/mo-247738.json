@@ -1,0 +1,37 @@
+{
+  "id": "mo-247738",
+  "title": "Doubly edge-contraction critical graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/247738",
+  "module": "OMAStatements.S_mo_247738",
+  "file": "statements/mo-247738.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247738.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a simple undirected, connected, non-complete graph $G=(V,E)$ with at least $2$ edges, such that the following condition holds?\n\n Whenever you contract $1$ or $2$ edges, the resulting graph has chromatic number strictly smaller than $\\chi(G).$\n\nEDIT: Added connectedness, otherwise $K_n$ plus an isolated point is an uninteresting solution for $n>2$.",
+  "lean": "theorem main : ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n    G.Connected ∧ G ≠ ⊤ ∧ 2 ≤ G.edgeSet.ncard ∧\n    ∀ S : Finset (Sym2 (Fin n)), (↑S : Set (Sym2 (Fin n))) ⊆ G.edgeSet →\n      1 ≤ S.card → S.card ≤ 2 →\n      (contract G (↑S : Set (Sym2 (Fin n)))).chromaticNumber < G.chromaticNumber",
+  "solution": {
+    "problem_id": "mo-247738",
+    "handle": "survexman",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74023",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T05:48:08.727933+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:06:47Z"
+}

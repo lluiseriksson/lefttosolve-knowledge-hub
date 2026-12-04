@@ -1,16 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-04T05:57:10Z` (Cycle #77). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-04T06:07:02Z` (Cycle #78). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (736 enriched items)
+## Domain: `algebra_complexity_coding_info` (744 enriched items)
 
 - **`mo-437980`** (`pending` / `proof`, 2026-12-04) — Can a billiard rack be a square, for every number of balls?
   - Repos: `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry`, `coding-krawtchouk-chi2-geometry` | Detail: `enriched/problems/mo-437980.json`
   - Lean: `theorem main :     ∀ n : ℕ, 0 < n → ∃ (L : ℝ) (p : Centers n),       2 ≤ L ∧ Packing L p ∧ Rigid L p`
-- **`SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast`** (`open` / `reduction_root`, 2026-12-04) — Becher and Hoffmann's question
-  - Repos: `vinogradov-two-source-extractors-certificates`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `unary-tracker-t-count-lower-bounds` | Detail: `enriched/problems/SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.json`
-  - Lean: `theorem symbol_length_problem.variants.degree_two_isLeast :     ∀ m p : ℕ, 1 ≤ m → p.Prime →       IsLeast (symbolLengthBounds (MvRatFunc (Fin m) ℂ) p 2) (m - 1)`
-  - **Open reduction steps remaining (8):** `SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R2.H1, SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R2.H2, SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R1.H1, SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R1.H2, SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2`
 - **`mo-340006`** (`pending` / `proof`, 2026-12-04) — Under what conditions on $A$ and $v$ is the size of the sumset $v \cdot A + A$ over $\mathbb{F}_p$ equal or close to $|A|^2$?
   - Repos: `riemann-prime-resolvent`, `analytic-multiplicative-sieve-diophantine-geometry`, `heisenberg-large-davenport`, `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/mo-340006.json`
   - Lean: `theorem main : ∀ (p : ℕ) [Fact p.Prime] (v : ZMod p), v ≠ 0 →     (∀ A : Finset (ZMod p), (pairSums A v).card = A.card^2 ↔       ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, ∀ d ∈ A, a ≠ c → v*(a-c)`
@@ -62,16 +58,26 @@ Updated `2026-12-04T05:57:10Z` (Cycle #77). Each entry includes the Lean 4 theor
   - Lean: `theorem main : ∀ r : ℕ,     ((Finset.univ : Finset (Finset (Fin r × Fin 4))).filter (fun S =>       S.Nonempty ∧ (S.image tAct = S ∨ S.image rtAct = S))).card = 2 * 4 ^ r - 2 ^ r -`
 - **`Erdos101.erdos_101.R1.H2.R2.H2.R3.H1.R2.H3.R3.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos101.erdos_101.R1.H2.R2.H2.R3.H1.R2.H3
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R1.H2.R2.H2.R3.H1.R2.H3.R3.H3.json`
+- **`Erdos101.erdos_101.R1.H1.R1.H1.R3.H2.R3.H3.R3.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos101.erdos_101.R1.H1.R1.H1.R3.H2.R3.H3
+  - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R1.H1.R1.H1.R3.H2.R3.H3.R3.H3.json`
 
-## Domain: `analytic_number_theory_arithmetic` (430 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (438 enriched items)
 
+- **`oeis-a293659`** (`open` / `reduction_root`, 2026-12-04) — A293659: Base-6 circular primes that are not base-6 repunits.
+  - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `submodular-base-polytope-geometry`, `sunflower-base-certificates` | Detail: `enriched/problems/oeis-a293659.json`
+  - Lean: `theorem main : IsGreatest {n : ℕ | IsCircularPrime n ∧ ¬ HasEqualDigits n} 211`
+  - **Open reduction steps remaining (1):** `oeis-a293659.R1.H2`
+- **`oeis-a293659.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A293659: Base-6 circular primes that are not base-6 repunits.
+  - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `submodular-base-polytope-geometry`, `sunflower-base-certificates` | Detail: `enriched/problems/oeis-a293659.R1.H1.json`
+- **`oeis-a299962`** (`known` / `proof`, 2026-12-04) — A299962: Square array T(n, k) read by antidiagonals upwards, n > 0 and k > 0: T(n, k) is the k-th positive number whose Collatz sequence co
+  - Repos: `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a299962.json`
+  - Lean: `theorem main :     (∀ m : ℕ, 0 < m → ∃ j : ℕ, (collatzStep^[j]) m = 1) →     (∀ k : ℕ, 0 < k → T 1 k = k) ∧     (∀ k : ℕ, 0 < k → T 2 k = k + 1)`
+- **`mo-323928`** (`pending` / `proof`, 2026-12-04) — Dimension of fixed vectors of a semi-linear operator
+  - Repos: `quantum-hedetniemi-operator-calculus`, `det-matrix-product-verification-certificates`, `equiangular-lines-sharp-fixed-angle-families`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-323928.json`
+  - Lean: `theorem main : ∀ (L : Type) [Field L] (σ : L →+* L) (n m : ℕ)     (A : Matrix (Fin n) (Fin n) L) (v : Fin m → Fin n → L),     (∀ i, A.mulVec (v i) = fun k => σ (v i k)) →     Linea`
 - **`oeis-a386921`** (`pending` / `disproof`, 2026-12-04) — A386921: Numerators of the partial sums of 1/d(prime(k)+1), where d is the number of divisors function.
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `det-matrix-product-verification-certificates` | Detail: `enriched/problems/oeis-a386921.json`
   - Lean: `theorem main : Asymptotics.IsEquivalent Filter.atTop     (fun n : ℕ => ((S n : ℚ) : ℝ))     (fun n : ℕ => K * (n : ℝ) / Real.log n ^ ((3 : ℝ) / 2))`
-- **`SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast`** (`open` / `reduction_root`, 2026-12-04) — Becher and Hoffmann's question
-  - Repos: `vinogradov-two-source-extractors-certificates`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `unary-tracker-t-count-lower-bounds` | Detail: `enriched/problems/SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.json`
-  - Lean: `theorem symbol_length_problem.variants.degree_two_isLeast :     ∀ m p : ℕ, 1 ≤ m → p.Prime →       IsLeast (symbolLengthBounds (MvRatFunc (Fin m) ℂ) p 2) (m - 1)`
-  - **Open reduction steps remaining (8):** `SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R2.H1, SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R2.H2, SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R1.H1, SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R1.H2, SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2`
 - **`oeis-a214785`** (`pending` / `proof`, 2026-12-04) — A214785: Numbers k such that k + 6 = A214783(k).
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a214785.json`
   - Lean: `theorem main : ∀ n : ℕ, IsTerm n → n.Prime`
@@ -110,20 +116,12 @@ Updated `2026-12-04T05:57:10Z` (Cycle #77). Each entry includes the Lean 4 theor
 - **`mo-442265`** (`pending` / `disproof`, 2026-12-04) — Comparison principle for Elliptic PDE with exponential nonlinearity
   - Repos: `pde-semigroup-robin-blowup-timestepping`, `pde-spectral-energy-cfl-geometry`, `magnetic-laplacian-frustration-geometry`, `sdpi-bhattacharyya-laplacian` | Detail: `enriched/problems/mo-442265.json`
   - Lean: `theorem main :     ∀ (n : ℕ), 2 ≤ n →     ∀ (R : ℝ), 0 < R →     ∀ (φ_rad ψ_rad : ℝ → ℝ),       let φ : EuclideanSpace ℝ (Fin n) → ℝ := fun x => φ_rad ‖x‖       let ψ : EuclideanSp`
-- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R3.H2.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R3.H2.R1.H2
-  - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R3.H2.R1.H2.R1.H1.json`
-- **`oeis-a232463.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A232463: Number of ways to write n = p + q - pi(q), where p and q are odd primes not exceeding n, and pi(q) is the number of primes not exc
-  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/oeis-a232463.R1.H1.json`
-- **`oeis-a198060`** (`pending` / `proof`, 2026-12-04) — A198060: Array read by antidiagonals, m>=0, n>=0, A(m,n) = Sum{k=0..n} Sum{j=0..m} Sum_{i=0..m} (-1)^(j+i)*C(i,j)*C(n,k)^(m+1)*(n+1)^j*(k+1
-  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `pascal-repeated-entries-sharp-density`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a198060.json`
-  - Lean: `theorem main :     (∀ m p n r : ℕ, p.Prime → 3 ≤ p → 1 ≤ n → 1 ≤ r →       ∃ z : ℤ, T m (n * p ^ r - 1) - T m (n * p ^ (r - 1) - 1) = (z : ℚ) * (p : ℚ) ^ r) ∧     (∀ m p r : ℕ, Eve`
 
-## Domain: `erdos_combinatorics_graphs` (269 enriched items)
+## Domain: `erdos_combinatorics_graphs` (273 enriched items)
 
-- **`Erdos1159.erdos_1159`** (`open` / `reduction_root`, 2026-12-04) — Erdős Problem 1159
-  - Repos: `ternary-cap-set-growth-certificates`, `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation` | Detail: `enriched/problems/Erdos1159.erdos_1159.json`
-  - Lean: `theorem erdos_1159 :     ∃ C : ℕ, 1 < C ∧       ∀ (P L : Type) (_ : Membership P L) (_ : Fintype P) (_ : Fintype L),         ∀ _ : ProjectivePlane P L, ∃ S : Set P, ∀ l : L,       `
-  - **Open reduction steps remaining (1):** `Erdos1159.erdos_1159.R2.H1`
+- **`mo-247738`** (`pending` / `proof`, 2026-12-04) — Doubly edge-contraction critical graphs
+  - Repos: `spectral-graph-extremal-geometry`, `non-tracial-kms-ancilla-collapse-ricci`, `graph-slepian-area-laws`, `hypercube-edge-c6-q4` | Detail: `enriched/problems/mo-247738.json`
+  - Lean: `theorem main : ∃ (n : ℕ) (G : SimpleGraph (Fin n)),     G.Connected ∧ G ≠ ⊤ ∧ 2 ≤ G.edgeSet.ncard ∧     ∀ S : Finset (Sym2 (Fin n)), (↑S : Set (Sym2 (Fin n))) ⊆ G.edgeSet →       1`
 - **`Erdos1159.erdos_1159.R2.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Erdős Problem 1159
   - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation`, `erdos-170-sparse-rulers` | Detail: `enriched/problems/Erdos1159.erdos_1159.R2.H2.json`
 - **`mo-480340`** (`pending` / `disproof`, 2026-12-04) — Asymptotic dimension of graph families representing each finite group
@@ -169,7 +167,7 @@ Updated `2026-12-04T05:57:10Z` (Cycle #77). Each entry includes the Lean 4 theor
   - Repos: `erdos-1033-triangle-degree-sum`, `constructive-approximation-extremals`, `ternary-cap-set-growth-certificates`, `paper151-sharp-low-degree-spectral-tests` | Detail: `enriched/problems/arxiv-2405.12836.json`
   - Lean: `theorem main : ∀ {n d : ℕ}, (d = 2 ∨ d = 3) →     ∀ (p v : Fin n → EuclideanSpace ℝ (Fin d)) (D : ℝ), 0 < D →     ∀ (maxc : ℕ), (∀ i, (conflictGraph p v D).degree i ≤ maxc) →      `
 
-## Domain: `general` (244 enriched items)
+## Domain: `general` (246 enriched items)
 
 - **`SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R1.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2
   - Repos: `erdos-1033-triangle-degree-sum`, `paper151-sharp-low-degree-spectral-tests`, `point-span-tangent-absorption`, `respaldo-point-span-tangent-absorption` | Detail: `enriched/problems/SymbolLengthMilnorKTheory.symbol_length_problem.variants.degree_two_isLeast.R1.H1.R1.H2.R1.H3.json`
@@ -227,8 +225,11 @@ Updated `2026-12-04T05:57:10Z` (Cycle #77). Each entry includes the Lean 4 theor
   - Repos: `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `submodular-base-polytope-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-162197.json`
   - Lean: `theorem main :     (∀ (d : ℕ) (V : Finset (Point d)) (cells : Set (Finset (Point d))),       (∀ S ∈ cells, conedCell V S) →       (∀ p ∈ hull V, ∃ S ∈ cells, p ∈ hull S) →       ∀ `
 
-## Domain: `spectral_matrix_operator_pde` (464 enriched items)
+## Domain: `spectral_matrix_operator_pde` (468 enriched items)
 
+- **`mo-323928`** (`pending` / `proof`, 2026-12-04) — Dimension of fixed vectors of a semi-linear operator
+  - Repos: `quantum-hedetniemi-operator-calculus`, `det-matrix-product-verification-certificates`, `equiangular-lines-sharp-fixed-angle-families`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-323928.json`
+  - Lean: `theorem main : ∀ (L : Type) [Field L] (σ : L →+* L) (n m : ℕ)     (A : Matrix (Fin n) (Fin n) L) (v : Fin m → Fin n → L),     (∀ i, A.mulVec (v i) = fun k => σ (v i k)) →     Linea`
 - **`mo-341756`** (`pending` / `proof`, 2026-12-04) — Characters and weights of Hilbert modular forms
   - Repos: `quantum-modular-divergence-geometry`, `radical-turnpike-galois-barriers-and-sdp`, `non-tracial-kms-ancilla-collapse-ricci`, `submodular-base-polytope-geometry` | Detail: `enriched/problems/mo-341756.json`
   - Lean: `theorem main : ∀ (F : Type u) [Field F] [NumberField F] [IsGalois ℚ F]     (_ : ∀ (σ : F →+* ℂ) (x : F), (σ x).im = 0)     (ι : F →ₐ[ℚ] ℝ) (k : (F →ₐ[ℚ] ℝ) → ℤ) (_ : ∃ σ τ, k σ ≠ k`
@@ -285,11 +286,8 @@ Updated `2026-12-04T05:57:10Z` (Cycle #77). Each entry includes the Lean 4 theor
 - **`mo-206390`** (`pending` / `proof`, 2026-12-04) — What is the trace of this operator in $L^\infty$ (if this question make sense)?
   - Repos: `quantum-hedetniemi-operator-calculus`, `functional-numradius-mercer-banach-lp`, `openai-omega-nine-fourths-lower-bound-certificates`, `openai-simple-polytope-diameter-certificates` | Detail: `enriched/problems/mo-206390.json`
   - Lean: `theorem main : ∀ {X:Type*} [MetricSpace X] [SecondCountableTopology X] [MeasurableSpace X]     [BorelSpace X] (μ:Measure X) [NullSingletonClass μ],     (∀ f:Linf μ, (∀ K:Linf μ→L[ℝ`
-- **`mo-199537`** (`pending` / `proof`, 2026-12-04) — Deforming a basis of a polynomial ring
-  - Repos: `npt-bound-entanglement-sharp-dimension-family`, `unitary-multiplicative-finite-free-info`, `finite-free-otto-villani`, `free-prob-sparse-hamiltonian-certificates` | Detail: `enriched/problems/mo-199537.json`
-  - Lean: `theorem main :     Module.Free Parameter (AdjoinRoot familyPolynomial) ∧     Nonempty (AdjoinRoot (fiberPolynomial 0) ≃+* SymmetricFunctionRing) ∧     ¬ Nonempty (AdjoinRoot (fiber`
 
-## Domain: `yang_mills_lattice_qft` (60 enriched items)
+## Domain: `yang_mills_lattice_qft` (61 enriched items)
 
 - **`mo-364052`** (`pending` / `proof`, 2026-12-04) — Average of product of matrix elements in the special orthogonal group
   - Repos: `det-matrix-product-verification-certificates`, `extensive-form-nfce-sharp-gap-and-hardness`, `orthogonal-minimax-coherence-and-conference-rigidity`, `dynamical-contraction-symplectic-geometry` | Detail: `enriched/problems/mo-364052.json`

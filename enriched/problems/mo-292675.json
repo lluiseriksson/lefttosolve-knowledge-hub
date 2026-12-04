@@ -1,0 +1,37 @@
+{
+  "id": "mo-292675",
+  "title": "Region of attraction of simple ODE with perturbation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/292675",
+  "module": "OMAStatements.S_mo_292675",
+  "file": "statements/mo-292675.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292675.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following simplest example: \n\n$$\\dot{x} = x(x-1)(x+1)$$ $[-1,1]$ is the ROA. \n\nNow consider the two dimensional case: \n\n\\begin{equation}\n\\begin{aligned}\n&\\dot{x} = x(x-1)(x+1)\\\\\n&\\dot{y} = y(y-1)(y+1)\n\\end{aligned} \n\\end{equation}Obviously, ROA is a square. However, if I consider the following coupled ODE: \n\n\\begin{equation}\n\\begin{aligned}\n&\\dot{x} = x(x-1)(x+1) + \\epsilon (y-x)\\\\\n&\\dot{y} = y(y-1)(y+1) + \\epsilon (x-y)\n\\end{aligned} \n\\end{equation} where $\\epsilon$ is a very small number. Or \n\n\\begin{equation}\n\\begin{aligned}\n&\\dot{x} = x(x-1)(x+1) + \\epsilon (-y+x)\\\\\n&\\dot{y} = y(y-1)(y+1) + \\epsilon (-x+y)\n\\end{aligned} \n\\end{equation} Then I have the following ROAs: (blue line-case three, black line-case two, red line-case one)\n\n My questions are: \n\n• \n There are two different tilt directions for case two and three. I know this is because of the slope of the coupling term (for case two, the slope of $x$ and $y$ in the coupling terms are $-1$). But how could I analyze this formally? \n\n• \n Is it a good way to analyze 1. by perturbation method? (observe the sign of the leading order term of the solution obtained from perturbation method?) and how could I proceed it …",
+  "lean": "theorem main :\n    (∀ a b : ℝ, -(1 / 2 : ℝ) < a → a < b → basin a ⊂ basin b) ∧\n    (∀ k : ℝ, -(1 / 2 : ℝ) < k → ∀ r : ℝ,\n      ((r, r) ∈ basin k ↔ r ^ 2 < 1) ∧\n      ((r, -r) ∈ basin k ↔ r ^ 2 < 1 + 2 * k))",
+  "solution": {
+    "problem_id": "mo-292675",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129340",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T05:37:54.400027+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:06:55Z"
+}

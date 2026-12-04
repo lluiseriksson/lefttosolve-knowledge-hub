@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a263563",
+  "title": "A263563: A self-describing sequence: when the sequence is read as a string of decimal digits, a(n) can be read from position n (ignoring le",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 32,
+  "points": 36,
+  "ref": "https://oeis.org/A263563",
+  "module": "OMAStatements.S_oeis_a263563",
+  "file": "statements/oeis-a263563.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a263563.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This sequence is conjectured to be a permutation of natural numbers, with putative inverse A263564.",
+  "lean": "theorem main :\n    ∀ b : ℕ → ℕ, SelfDescribing b → (∀ c, SelfDescribing c → ¬ LexLt c b) →\n      ∀ m : ℕ, 0 < m → ∃ k, b k = m",
+  "solution": {
+    "problem_id": "oeis-a263563",
+    "handle": "xor2k",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129118",
+    "points": 36,
+    "contributors": null,
+    "created_at": "2026-12-02T05:22:54.993295+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:06:58Z"
+}
