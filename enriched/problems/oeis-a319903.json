@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a319903",
+  "title": "A319903: Number of ordered pairs (i,j) with 0 < i < j < prime(n)/2 such that (i^8 mod prime(n)) > (j^8 mod prime(n)).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A319903",
+  "module": "OMAStatements.S_oeis_a319903",
+  "file": "statements/oeis-a319903.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a319903.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture 1: Let p be an odd prime, and let N be the number of ordered pairs (i,j) with 0 < i < j < p/2 and (i^8 mod p) > (j^8 mod p). When p == 1 (mod 8), we have 2 | N if and only if 2 is a quartic residue modulo p. Also, N is even if p == 3 (mod 8). When p == 5 (mod 8), we have N == (p-5)/8 (mod 2). If p == 7 (mod 8) then N == (h(-p)+1)/2 (mod 2), where h(-p) is the class number of the imaginary quadratic field Q(sqrt(-p)). · Conjecture 2: Let p be an odd prime, and let N' be the number of ordered pairs (i,j) with 0 < i < j < p/2 and R(i^8,p) > R(j^8,p), where R(k,p) denotes the unique integer r among 0,...,(p-1)/2 with k congruent to r or -r modulo p. When p == 9 (mod 16), we have 2 | N' if and only if 2 is a quartic residue modulo p. Also, N' == floor((p+1)/8) (mod 2) if p is not congruent to 9 modulo 16.",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → p ≠ 2 →\n    ((p % 8 = 1 → (N p % 2 = 0 ↔ ∃ x : ℤ, x ^ 4 ≡ 2 [ZMOD p])) ∧\n      (p % 8 = 3 → N p % 2 = 0) ∧\n      (p % 8 = 5 → N p % 2 = (p - 5) / 8 % 2) ∧\n      (p % 8 = 7 → N p % 2 = (h p + 1) / 2 % 2)) ∧\n    ((p % 16 = 9 → (N' p % 2 = 0 ↔ ∃ x : ℤ, x ^ 4 ≡ 2 [ZMOD p])) ∧\n      (p % 16 ≠ 9 → N' p % 2 = (p + 1) / 8 % 2))",
+  "solution": {
+    "problem_id": "oeis-a319903",
+    "handle": "l0rinc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161167",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T20:41:50.008387+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:56:20Z"
+}

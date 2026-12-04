@@ -1,0 +1,37 @@
+{
+  "id": "mo-402809",
+  "title": "Matrix equation and spherical harmonics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/402809",
+  "module": "OMAStatements.S_mo_402809",
+  "file": "statements/mo-402809.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402809.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a set of functions expanded in a finite number of spherical harmonics (up to degree $L$),\n$$\n\\eta_k^n(\\theta,\\phi) = \\sum_{l=0}^L \\sum_{m=-l}^l d_{kl}^{nm} Y_l^m(\\theta,\\phi)\n$$\nSimilar to the spherical harmonics, my $\\eta_k^n$ functions satisfy the condition\n$$\n\\eta_k^{-n} = (-1)^n (\\eta_k^n)^{*}\n$$\nWritten in vector form, we have\n$$\n\\boldsymbol{\\eta} = D \\mathbf{Y}\n$$\nwhere $\\boldsymbol{\\eta}$ and $\\mathbf{Y}$ are vectors of length $(L+1)^2$ and $D$ is a square matrix of size $(L+1)^2 \\times (L+1)^2$ with elements $d_{kl}^{nm}$. My functions $\\eta_k^n$ do not satisfy an orthogonality condition, and so I would like to define a new set of functions\n$$\nu_k^n = \\sum_{lm} b_{kl}^{nm} \\eta_l^m\n$$\nor\n$$\n\\mathbf{u} = B \\boldsymbol{\\eta}\n$$\nsuch that the $u_k^n$ are orthonormal with respect to the usual inner product over the unit sphere,\n$$\n<f,g> = \\int d\\Omega f g^{*}\n$$\nThe coupling matrix for the $u_k^n$ is given by\n\\begin{align}\nC_{\\mathbf{u}} &= \\int d\\Omega \\mathbf{u} \\mathbf{u}^{\\dagger} \\\\\n&= \\int d\\Omega B \\boldsymbol{\\eta} \\boldsymbol{\\eta}^{\\dagger} B^{\\dagger} \\\\\n&= B C_{\\boldsymbol{\\eta}} B^{\\dagger}\n\\end{align}\nwhere $C_{\\boldsymbol{\\eta}} = D D^{\\dagger}$ is the …",
+  "lean": "theorem main : ∀ (L : ℕ) (D : HarmonicMatrix L),\n    PreservesConjugation D → (D * Dᴴ).PosDef →\n    ∃ B : HarmonicMatrix L, B * (D * Dᴴ) * Bᴴ = 1 ∧ PreservesConjugation B",
+  "solution": {
+    "problem_id": "mo-402809",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161432",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T20:46:34.695879+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:56:18Z"
+}

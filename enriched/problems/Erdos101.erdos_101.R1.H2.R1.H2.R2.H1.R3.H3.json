@@ -1,0 +1,39 @@
+{
+  "id": "Erdos101.erdos_101.R1.H2.R1.H2.R2.H1.R3.H3",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 3,
+  "ref": null,
+  "module": "OMAReductions.R_Erdos101_erdos_101_R1_H2_R1_H2_R2_H1_R3",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/Erdos101.erdos_101.R1.H2.R1.H2.R2.H1.R3.H3.lean",
+  "parent": "Erdos101.erdos_101.R1.H2.R1.H2.R2.H1",
+  "reduction": "Erdos101.erdos_101.R1.H2.R1.H2.R2.H1.R3",
+  "statement": "∀ d : ℕ, ∀ η : ℝ, 0 < η → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∀ S X Y Z : Finset ℝ², S.card ≤ n → NonCollinearFor 5 (S : Set ℝ²) →\n      X ⊆ S → Y ⊆ S → Z ⊆ S →\n      η * (n : ℝ) ≤ X.card → η * (n : ℝ) ≤ Y.card → η * (n : ℝ) ≤ Z.card →\n      ∀ F G : MvPolynomial (Fin 2) ℝ,\n        Irreducible F → Irreducible G → ¬ Associated F G →\n        2 ≤ F.totalDegree → 2 ≤ G.totalDegree →\n        F.totalDegree ≤ d → G.totalDegree ≤ d →\n        (∀ p ∈ X, eval (fun i => p i) F = 0) →\n        (∀ p ∈ Y, eval (fun i => p i) G = 0) →\n        (∀ p ∈ Z, eval (fun i => p i) F = 0) →\n        ∀ B : Finset (AffineSubspace ℝ ℝ²),\n          (∀ L ∈ B, ∃ x ∈ X, ∃ y ∈ Y, ∃ z ∈ Z,\n            x ≠ y ∧ z ≠ x ∧ z ≠ y ∧ line[ℝ, x, y] = L ∧ z ∈ L) →\n          (∀ p ∈ X, η * (n : ℝ) ≤ (B.filter (fun L => p ∈ L)).card) →\n          (∀ p ∈ Y, η * (n : ℝ) ≤ (B.filter (fun L => p ∈ L)).card) →\n          (∀ p ∈ Z, η * (n : ℝ) ≤ (B.filter (fun L => p ∈ L)).card) →\n          η * (n : ℝ) ^ 2 < (B.card : ℝ) →\n          (∃ x₀ ∈ X, η * (n : ℝ) < ((B.filter (fun L => x₀ ∈ L)).card : ℝ)) →\n          (∃ y₀ ∈ Y, η * (n : ℝ) < ((B.filter (fun L => y₀ ∈ L)).card : ℝ)) →\n          (∃ z₀ ∈ Z, η * (n : ℝ) < ((B.filter (fun L => z₀ ∈ L)).card : ℝ)) →\n          False",
+  "lean": "",
+  "solution": {
+    "problem_id": "Erdos101.erdos_101.R1.H2.R1.H2.R2.H1.R3.H3",
+    "handle": "DPS0340",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83465#closed",
+    "points": 0,
+    "contributors": [
+      "JordiPosthumus",
+      "TLCSglobal",
+      "dogaozden",
+      "julianibarz"
+    ],
+    "created_at": "2026-12-04T20:46:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:56:43Z"
+}

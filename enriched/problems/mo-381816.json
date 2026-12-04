@@ -1,0 +1,36 @@
+{
+  "id": "mo-381816",
+  "title": "Meagre sets with measure zero",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/381816",
+  "module": "OMAStatements.S_mo_381816",
+  "file": "statements/mo-381816.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381816.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that meagre sets (in topology theory) and sets of measure zero (in measure theory) are generally not the same things ([O], see also a related question on MO). A set that is small in one sense may be large in the other sense. But surely, from the names suggested, should the opposite be true at least for some common regular measures? In particular, let $X$ be a locally convex metrizable space, I would like to know\n\n(i) If $A$ is a set of the first category of $X$, does there exist a (probability) regular measure $\\mu$ on $X$ such that $\\mu(A) = 0$? \n\n(ii) Would the Gaussian measure on $X$ be a positive answer for (i)? \n\nReference:\n[O] Oxtoby, J. C., Measure and category. A survey of the analogies between topological and measure spaces, Graduate Texts in Mathematics. 2. New York-Heidelberg-Berlin: Springer- Verlag. VIII, 95 p. (1971). ZBL0217.09201.",
+  "lean": "theorem main :\n    (∀ (X : Type) [TopologicalSpace X] [T1Space X] [MeasurableSpace X] [BorelSpace X]\n      (A : Set X), A ≠ univ →\n      ∃ μ : Measure X, IsProbabilityMeasure μ ∧ μ.Regular ∧ μ A = 0) ∧\n    (∃ (X : Type) (_ : TopologicalSpace X) (_ : MetrizableSpace X)\n      (_ : AddCommGroup X) (_ : Module ℝ X)\n      (_ : ContinuousAdd X) (_ : ContinuousSMul ℝ X) (_ : LocallyConvexSpace ℝ X)\n      (_ : MeasurableSpace X) (_ : BorelSpace X),\n      IsMeagre (univ : Set X) ∧\n        ¬ (∃ μ : Measure X, IsProbabilityMeasure μ ∧ μ.Regular ∧ μ univ = 0)) ∧\n    (∃ A : Set ℝ, IsClosed A ∧ IsMeagre A ∧ 0 < gaussianReal 0 1 A)",
+  "solution": {
+    "problem_id": "mo-381816",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161648",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T20:46:34.934624+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:56:35Z"
+}

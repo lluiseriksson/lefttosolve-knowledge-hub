@@ -1,0 +1,36 @@
+{
+  "id": "mo-401827",
+  "title": "In a constructive order/lattice theory are the arbitrary join and the weak suprema the same?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/401827",
+  "module": "OMAStatements.S_mo_401827",
+  "file": "statements/mo-401827.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401827.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a poset $X$ we define an upperbound $w \\in X$ of a subset $S \\subseteq X$ to be a weak-supremum if\n\n$(\\forall a \\in S (a \\leq b)) \\implies w \\leq b$.\n\nWhile a supremum is defined more carefully (in terms of an excess relation $\\not\\leq$ on $X$). That is, we define and upperbound $s \\in X$ of an inhabited subset $S \\subseteq X$ to be a supremum if\n\n$\\forall x \\in X(s \\not\\leq x \\implies \\exists a \\in S (a \\not\\leq x))$,\n\nThis differentiation between suprema primarily comes up in constructive analysis when the poset $X = \\mathbb{R}$. But, I am currently studying lattice theory constructively and the question began to arise. Given a poset $X$ and a subset $S \\subseteq X$ how do we define the join of $S$, $\\bigvee S$?",
+  "lean": "theorem main :\n    (∀ (X : Type) [Preorder X] (S : Set X) (w : X), weakSup S w ↔ IsLUB S w) ∧\n    (∀ p : Prop, (weakSup (conditionalSet p) true ↔ ¬¬p) ∧\n      (witnessSup (conditionalSet p) true ↔ p))",
+  "solution": {
+    "problem_id": "mo-401827",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161105",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T20:41:49.907405+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:56:37Z"
+}

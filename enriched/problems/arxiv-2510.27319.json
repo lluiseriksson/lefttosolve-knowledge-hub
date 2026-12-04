@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2510.27319",
+  "title": "Adaptive Algorithms for Infinitely Many-Armed Bandits: A Unified Framework",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2510.27319",
+  "module": "OMAStatements.S_arxiv_2510_27319",
+  "file": "statements/arxiv-2510.27319.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2510.27319.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We additionally identify new transition regimes depending on the noise level relative to $α$, which we conjecture to be nearly optimal.\n\nWe consider a bandit problem where the buget is smaller than the number of arms, which may be infinite. In this regime, the usual objective in the literature is to minimize simple regret. To analyze broad classes of distributions with potentially unbounded support, where simple regret may not be well-defined, we take a slightly different approach and seek to maximize the expected simple reward of the recommended arm, providing anytime guarantees. To that end, we introduce a distribution-free algorithm, OSE, that adapts to the distribution of arm means and achieves near-optimal rates for several distribution classes. We characterize the sample complexity through the rank-corrected inverse squared gap function. In particular, we recover known upper bounds and transition regimes for $α$ less or greater than $1/2$ when the quantile function is $λ_η= 1-η^α$. We additionally identify new transition regimes depending on the noise level relative to $α$, which we conjecture to be nearly optimal. Additionally, we introduce an enhanced practical version, PROSE, that achieves state-of-the-art empirical performance for the main distribution classes considered in the literature.",
+  "lean": "theorem main : ∀ (play : ℕ → ℕ) (arm t : ℕ) (scope : Finset ℕ)\n    (β ζ ψ ρ ν qρ qν : ℝ),\n    1 / 4 ≤ β → 0 ≤ ζ → 1 ≤ ψ → ψ ≤ ρ * t → ρ < ν → ν ≤ 1 → qν < qρ →\n    qν + ζ * Real.sqrt (ν * ψ / (ρ * t)) ≤ qρ →\n    (∀ s ∈ scopedPulls play arm t scope, 0 < priorPulls play arm s →\n      qρ ≤ qν + 2 * Real.sqrt (ζ ^ 2 * β / priorPulls play arm s)) →\n    ((scopedPulls play arm t scope).card : ℝ) ≤ 4 * ζ ^ 2 * β / (qρ - qν) ^ 2 + 1 ∧\n    ((scopedPulls play arm t scope).card : ℝ) ≤ 4 * β * (ρ * t) / (ψ * ν) + 1 ∧\n    ((scopedPulls play arm t scope).card : ℝ) ≤ 8 * β * (ρ * t) / (ψ * ν)",
+  "solution": {
+    "problem_id": "arxiv-2510.27319",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144794",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T20:46:32.29881+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:56:23Z"
+}

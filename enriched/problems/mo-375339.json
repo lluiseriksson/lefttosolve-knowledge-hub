@@ -1,0 +1,36 @@
+{
+  "id": "mo-375339",
+  "title": "Which subsets of the plane are similar to all their affine images?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/375339",
+  "module": "OMAStatements.S_mo_375339",
+  "file": "statements/mo-375339.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375339.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A parabola P in the plane has the nice property that the image of P under any affine transformation is similar to P itself.\n\nWhich other subsets of the plane have this property?\n\nI wondered aloud about this on Twitter, where Zeno Rogue gave some additional examples:\n\n• The complement of a parabola;\n\n• One connected component of the complement of a parabola;\n\nThere are also “degenerate” examples that in some sense vary in only one dimension:\n\n• Any subset of a line;\n\n• Any superset of the complement of a line;\n\n• An open half-plane together with any subset of its boundary;\n\n• The product of a line with any subset of a line.\n\nAre there other examples? I’m especially interested in examples that don’t fall into the degenerate category.\n\nAdded: In the comments, YCor asks which subgroup of $\\mbox{Aff}(\\mathbb{R}^2)$ preserves the graph of $y=x^2$. If my calculations are correct, this group consists of the transformations of the form\n$$\\tau(s, t) := \\left(\\begin{array}{cc|c}s & 0 & t \\\\ 2st & s^2 & t^2\\end{array}\\right)$$\nfor $s\\neq 0$. Note that $\\tau(s,t).\\tau(s',t') = \\tau(ss', t + st')$.\n\nHere’s an animation demonstrating the effect of these transformations for $s=1$ and $t\\in(-1,1)$:",
+  "lean": "theorem main :\n    (∀ a b c d e f : ℝ, a * d - b * c ≠ 0 →\n      (aff a b c d e f '' P = P ↔ ∃ s t : ℝ, s ≠ 0 ∧ aff a b c d e f = tau s t)) ∧\n    ∀ s t s' t' : ℝ, tau s t ∘ tau s' t' = tau (s * s') (t + s * t')",
+  "solution": {
+    "problem_id": "mo-375339",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161402",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:46:35.295127+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:56:26Z"
+}

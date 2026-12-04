@@ -1,0 +1,36 @@
+{
+  "id": "mo-401809",
+  "title": "\"Proto prime\" subsequences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/401809",
+  "module": "OMAStatements.S_mo_401809",
+  "file": "statements/mo-401809.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401809.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S \\subset \\mathbb{N}$ be viewed as a sequence. We say $S^\\prime \\subset S$ is a proto-prime subsequence if the elements of $S^\\prime$ are increasing, pairwise co-prime, and $S^\\prime$ is infinite.\n\nThe motivation for this definition is the following result: if $\\mathbb{N}$ contains a proto-prime subsequence, then there are infinitely many prime numbers.\n\nProof of the claim: let $S = \\{s_n\\}_{n \\in \\mathbb{N}}$ be a proto-prime subsequence of $\\mathbb{N}$. Let $P = \\{p_1, \\cdots, p_k\\}$ be a finite set of primes. By the definition of proto-primitivity, each element of $P$ can divide at most one element of $S$, and since $|S| = \\infty$, it follows from the fundamental theorem of arithmetic that there exists a prime outside of $P$ which divides some element of $S$, and this proves the infinitude of primes.\n\nIndeed, this is really the spirit of Euclid's proof of the infinitude of primes: he really showed that starting from any finite set of primes, one can produce a proto-prime subsequence of the natural numbers.\n\nMy questions are:\n\n• what are some necessary and sufficient conditions for a subsequence $S \\subset \\mathbb{N}$ to have a proto-prime subsequence?\n\n• Are there any …",
+  "lean": "theorem main :\n    (∀ S : Set ℕ, (∃ f, ProtoPrime S f) ↔\n      ∀ B : ℕ, ∃ s ∈ S, 1 < s ∧ B < s.minFac) ∧\n    ProtoPrime squaresAndSuccessors primeSquare ∧\n    (∀ p : ℕ, p.Prime → (p ∈ squaresAndSuccessors ↔ ∃ n : ℕ, p = n ^ 2 + 1)) ∧\n    (∀ X : ℕ, countUpTo (Set.range primeSquare) X = X.sqrt.primeCounting) ∧\n    (∀ᶠ X : ℕ in atTop,\n      Real.log 2 * (Real.sqrt X / Real.log X) ≤ (countUpTo (Set.range primeSquare) X : ℝ) ∧\n      (countUpTo (Set.range primeSquare) X : ℝ) ≤\n        (2 * (Real.log 4 + 1)) * (Real.sqrt X / Real.log X))",
+  "solution": {
+    "problem_id": "mo-401809",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161066",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:41:50.649191+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:56:20Z"
+}

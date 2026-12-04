@@ -1,0 +1,37 @@
+{
+  "id": "mo-181604",
+  "title": "Coloring algorithm maximising color difference between neighbors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/181604",
+  "module": "OMAStatements.S_mo_181604",
+  "file": "statements/mo-181604.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181604.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a graph and a set of ordered colors ${\\cal C} = \\{1,2,\\cdots,C\\}$. I want to color each node $i$ with a color $c_i\\in{\\cal C}$ so as to maximize the minimum color difference between two neighbor nodes. That is, let two neighbor nodes $i$ and $j$ colored $c_i$ and $c_j$, let $\\delta_{ij}\\triangleq |c_i-c_j|$, I want to find a distributed coloring algorithm that maximises the minimum of $\\delta_{ij}$ of the graph. The difference between this problem with the classical distributed coloring problem is the ordered color set.",
+  "lean": "theorem main : ∀ (V : Type*) (G : SimpleGraph V) (C k : ℕ), 0 < C → 0 < k →\n    ((∃ c : V → Fin C, ∀ u v, G.Adj u v → k ≤ Nat.dist (c u).val (c v).val) ↔\n      G.Colorable ((C - 1) / k + 1))",
+  "solution": {
+    "problem_id": "mo-181604",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161146",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:41:50.878846+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:56:24Z"
+}
