@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2404.13717",
+  "title": "Invariant manifolds in a reversible Hamiltonian system: the tentacle-like geometry",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2404.13717",
+  "module": "OMAStatements.S_arxiv_2404_13717",
+  "file": "statements/arxiv-2404.13717.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2404.13717.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On the basis of these results, we conjecture the existence of heteroclinic cycles consisting of two orbits connecting the bifocus with a saddle node periodic orbit.\n\nWe study a one-parameter family of time-reversible Hamiltonian vector fields in $\\mathbb{R}^4$, which has received great attention in the literature. On the one hand, it is due to the role it plays in the context of certain applications in the field of Physics or Engineering and, on the other hand, we especially highlight its relevance within the framework of generic unfoldings of the four-dimensional nilpotent singularity of codimension four. The system exhibits a bifocal equilibrium point for a range of parameter values. The associated two-dimensional invariant manifolds, stable and unstable, fold into the phase space in such a way that they produce intricate patterns. This entangled geometry has previously been called \\textit{tentacular geometry}. We consider a three-dimensional level set containing the bifocal equilibrium point to gain insight into the folding behavior of these invariant manifolds. Our method consists of describing the traces left by invariant manifolds when crossing an invariant cross section by the reversibility map. With this new approach, we provide a better understanding of how tentacular geometry evolves with respect to the parameter. Our …",
+  "lean": "theorem main : ∀ η : ℝ,\n    -- (P1) reversibility\n    ((∀ x : Fin 4 → ℝ, R (R x) = x) ∧ ∀ x : Fin 4 → ℝ, F η (R x) = -R (F η x)) ∧\n    -- (P2) first integral\n    (∀ x : Fin 4 → ℝ, fderiv ℝ (H η) x (F η x) = 0) ∧\n    -- (P3) equilibria and their levels\n    ((∀ x : Fin 4 → ℝ, F η x = 0 ↔ x = ![0, 0, 0, 0] ∨ x = ![1, 0, 0, 0]) ∧\n      H η ![0, 0, 0, 0] = 0 ∧ H η ![1, 0, 0, 0] = 1 / 6 ∧\n      H η ![0, 0, 0, 0] ≠ H η ![1, 0, 0, 0])",
+  "solution": {
+    "problem_id": "arxiv-2404.13717",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127316",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-02T04:09:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:07:02Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-444763",
+  "title": "Proof of $\\Re\\int_0^{\\infty}\\exp(-ik-k/\\sqrt{1-4ik})dk=\\Im\\int_0^{1/4}\\exp(-k+ik/\\sqrt{1-4k})dk$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/444763",
+  "module": "OMAStatements.S_mo_444763",
+  "file": "statements/mo-444763.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444763.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As mentioned in the title, I want to show that\n$$\n\\Re\\int_0^{\\infty}\\exp\\left(-ik-\\frac{k}{\\sqrt{1-4ik}}\\right)dk=\\Im\\int_0^{1/4}\\exp\\left(-k+\\frac{ik}{\\sqrt{1-4k}}\\right)dk.\n$$\nI try to proof this equation by firstly closed the contour in the lower-half plane with a $1/4$ circle with radius $R\\to \\infty$, and the integral contour from $-i\\infty$ to $0$ that avoids the singlarity at $1/(4i)$. According to the Jordan’s lemma, the integral contribution from the $1/4$ circle equals to $0$. Now I have to deal with a essential singlarity and have no any idea to proceed.",
+  "lean": "theorem main :\n    MeasureTheory.IntegrableOn lhsIntegrand (Set.Ioi 0) ∧\n      IntervalIntegrable rhsIntegrand MeasureTheory.volume 0 (1 / 4) ∧\n      (∫ k in Set.Ioi (0 : ℝ), lhsIntegrand k).re = (∫ k in (0 : ℝ)..(1 / 4), rhsIntegrand k).im",
+  "solution": {
+    "problem_id": "mo-444763",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127059",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T04:09:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:07:03Z"
+}

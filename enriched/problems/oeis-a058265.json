@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a058265",
+  "title": "A058265: Decimal expansion of the tribonacci constant t, the real root of x^3 - x^2 - x - 1.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 17,
+  "points": 27,
+  "ref": "https://oeis.org/A058265",
+  "module": "OMAStatements.S_oeis_a058265",
+  "file": "statements/oeis-a058265.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a058265.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: equals ( A(exp(Pi*sqrt(11))*A(exp(Pi/sqrt(11))) )/sqrt(2), where A(x) = Product_{n >= 0} (1 + x^(2*n+1))/(1 - x^(2*n+1)) is the g.f. of A080054.",
+  "lean": "theorem main :\n    ∀ t : ℝ, t ^ 3 - t ^ 2 - t - 1 = 0 →\n      t = A (Real.exp (-(Real.pi * Real.sqrt 11))) * A (Real.exp (-(Real.pi / Real.sqrt 11))) /\n        Real.sqrt 2",
+  "solution": {
+    "problem_id": "oeis-a058265",
+    "handle": "nijv",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/147861",
+    "points": 27,
+    "contributors": null,
+    "created_at": "2026-12-04T07:03:56.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a058265.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ t : ℝ, 0 < t →\n  let a := A (Real.exp (-(Real.pi*t)))\n  let b := A (Real.exp (-(Real.pi/t)))\n  a^8 + b^8 = a^8*b^8"
+    },
+    {
+      "id": "oeis-a058265.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ q : ℝ, 0 < q → q < 1 →\n  let a := A q\n  let b := A (q^11)\n  ∀ c d : ℝ, 0 < c → 0 < d →\n    c^4*a^8*b^8 = (a^8-1)*(b^8-1) → d^4*a^8*b^8 = 1 →\n    (1-c-d)^3 = 16*c*d"
+    }
+  ],
+  "enriched_utc": "2026-12-04T07:07:08Z"
+}

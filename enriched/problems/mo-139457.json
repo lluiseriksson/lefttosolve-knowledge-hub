@@ -1,0 +1,36 @@
+{
+  "id": "mo-139457",
+  "title": "Diophantine approximations by norms of quadratic irrrationalities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/139457",
+  "module": "OMAStatements.S_mo_139457",
+  "file": "statements/mo-139457.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-139457.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following problem came up on a mailing list that I subscribe to:\n\nIf $\\alpha$ is irrational we can find (using continued fractions) infinitely many rational fractions $p/q$ such that $|q \\alpha - p| \\le C q^{-1}$ for some absolute constant $C >0$. However, suppose that one also restricts $p/q$ to be the norm of an algebraic number in $\\mathbb{Q}(\\sqrt{-1})$, is the statement still true? If so, is there a good algorithm to find all such?\n\nOf course one can ask this where $\\mathbb{Q}(\\sqrt{-1})$ is replaced by any number field. I know that there a number of results about approximation by elements of $\\Gamma$ a finitely generated subgroup of $\\mathbb{C}$ but that doesn't apply here.",
+  "lean": "theorem main :\n    ∃ C : ℝ, 0 < C ∧ ∀ α : ℝ, Irrational α → 0 < α →\n      {r : ℚ | IsGaussNorm r ∧ |(r.den : ℝ) * α - r.num| ≤ C / r.den}.Infinite",
+  "solution": {
+    "problem_id": "mo-139457",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/97141",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T19:02:40.982591+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:06:59Z"
+}

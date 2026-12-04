@@ -1,0 +1,36 @@
+{
+  "id": "mo-289153",
+  "title": "a new proof of a square matrix is similar to its transpose (not completed)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/289153",
+  "module": "OMAStatements.S_mo_289153",
+  "file": "statements/mo-289153.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289153.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know there exist a classical way to prove that a square matrix is similar to its transpose in $C$ using jordan matrices.\n\nI would like to prove it in another way but i have some difficulities to overcome.\n\nHere is my proof.\n\nFirst, the result is trivial for a diagonalisable matrix. One only need to take the transpose of the transformation matrix.\n\nnow we want to prove the case when our matrix $M$ is not diagonalisable.\nIt is known that the set of diagonalisable matrices is in fact dense in the space $M_{C}(n \\times n)$. Therefore, there exist a sequence of diagonalisable $M_{n}$ that converges to $M$. We know $M_n$ are all similar to their transpose which means $P_{n}^{-1}M_n P_{n}=M_{n}^{T}$.\n\nAs $M_n$ converge to $M$, $M_{n}^{T}$ converge to $M^{T}$. Now the only problem remains is to find a convergent sub-sequence of $P_n$ that converges to a invertible matrix $P$. Then we prove $PMP^{-1}=M^{T}$.\n\nIn fact, by setting an upper bound of $||P_n||$ and the théoreme of Bolzano-Weierstrass one can prove that there exist a convergent sub-sequence of $P_n$. The problem is this sub-sequence could converge to a singular matrix. I can not set an upper bound of $||P_n||$ and a lower …",
+  "lean": "theorem main : ∀ (n : ℕ) (M : Matrix (Fin n) (Fin n) ℂ),\n    ∃ P : Matrix (Fin n) (Fin n) ℂ, IsUnit P ∧ P * M * P⁻¹ = M.transpose",
+  "solution": {
+    "problem_id": "mo-289153",
+    "handle": "moyaseenn",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/107906",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T19:02:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:06:57Z"
+}

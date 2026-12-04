@@ -1,0 +1,37 @@
+{
+  "id": "mo-271076",
+  "title": "Keep doing it: generalized Catalan",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/271076",
+  "module": "OMAStatements.S_mo_271076",
+  "file": "statements/mo-271076.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-271076.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One more time, let us see how else the Catalan numbers $C_n=\\frac1{n+1}\\binom{2n}n$ can be generalized. First recall the generating function\n$$C(x):=\\frac{1-\\sqrt{1-4x}}x=\\sum_{n\\geq0}C_n\\,x^n.$$\nAdopting multivariate conventions: let $\\pmb{a}=(a_1,\\dots,a_k)\\in\\mathbb{Z}_{\\geq0}^k$ and $\\pmb{x}=(x_1,\\dots,x_k)$ be indeterminates, $\\pmb{x}^{\\pmb{a}}=x_1^{a_1}\\cdots x_k^{a_k}$. \n\nDefinition. The multi-indexed Catalan numbers, denoted by $C(T_{\\pmb{a}})$ or $C(T_{a_1,\\dots,a_k})$, is defined by\n$$\\sum_{\\pmb{a}\\geq\\pmb{0}}C(T_{\\pmb{a}})\\,\\pmb{x}^{\\pmb{a}}\n=\\frac{\\prod_{j=1}^kC(x_j)}{1-\\sum_{j=1}^kx_j\\,C(x_j)}.$$\n\n Question. What do the numbers $C(T_{\\pmb{a}})$ mean?\n\nTo get some insight, you may take a look at page 7 of this paper by A. Postnikov describing $T_{a_1,a_2,a_3}$ as the graph that has a central node with $3$ attached chains of $a_1, a_2$ and $a_3$ vertices.",
+  "lean": "theorem main : ∀ n : ℕ, catalan n = (2 * n).choose n / (n + 1)",
+  "solution": {
+    "problem_id": "mo-271076",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127244",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T04:09:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:07:02Z"
+}

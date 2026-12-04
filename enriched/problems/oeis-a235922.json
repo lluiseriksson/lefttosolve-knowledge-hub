@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a235922",
+  "title": "A235922: Minimal k > 1 such that the base-k representation of the n-th palindrome in A002113, read in decimal, is also palindrome.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A235922",
+  "module": "OMAStatements.S_oeis_a235922",
+  "file": "statements/oeis-a235922.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a235922.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that limit of average (a(1)+...+a(n))/n exists and equals 10.",
+  "lean": "theorem main :\n    Filter.Tendsto (fun n : ℕ => (∑ i ∈ Finset.Icc 1 n, (a i : ℝ)) / (n : ℝ)) Filter.atTop\n      (nhds 10)",
+  "solution": {
+    "problem_id": "oeis-a235922",
+    "handle": "weizj99",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126976",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T03:50:37.417535+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:07:07Z"
+}

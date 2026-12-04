@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2403.10926",
+  "title": "The distance problem on measured metric spaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2403.10926",
+  "module": "OMAStatements.S_arxiv_2403_10926",
+  "file": "statements/arxiv-2403.10926.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2403.10926.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that every distribution with a density function whose support contains $0$ does arise in this way, and give some partial results in that direction.\n\nWhat distributions arise as the distribution of the distance between two typical points in some measured metric space? This seems to be a surprisingly subtle problem. We conjecture that every distribution with a density function whose support contains $0$ does arise in this way, and give some partial results in that direction.",
+  "lean": "theorem main :\n    ∀ f : ℝ → ENNReal, Measurable f → (∀ x < 0, f x = 0) → ∫⁻ x, f x = 1 →\n      (∀ ε > 0, 0 < ∫⁻ x in Set.Ico (0 : ℝ) ε, f x) →\n      ∃ (S : Type) (_ : MetricSpace S) (_ : CompleteSpace S)\n        (_ : TopologicalSpace.SeparableSpace S) (_ : MeasurableSpace S) (_ : BorelSpace S)\n        (μ : Measure S), IsProbabilityMeasure μ ∧\n          (μ.prod μ).map (fun q : S × S => dist q.1 q.2) = volume.withDensity f",
+  "solution": {
+    "problem_id": "arxiv-2403.10926",
+    "handle": "ASamSam",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/147668",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T06:52:22.965557+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:07:00Z"
+}

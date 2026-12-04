@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2209.06667",
+  "title": "The potential roles of transacylation in intracellular lipolysis and related QSSA approximations",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2209.06667",
+  "module": "OMAStatements.S_arxiv_2209_06667",
+  "file": "statements/arxiv-2209.06667.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2209.06667.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "To date, it is unknown whether DG transacylation is a coincidental byproduct of ATGL-mediated lipolysis or whether it is physiologically relevant.\n\nFatty acids (FAs) are crucial energy metabolites, signalling molecules, and membrane building blocks for a wide range of organisms. Adipose triglyceride lipase (ATGL) is the first and presumingly most crucial regulator of FA release from triacylglycerols (TGs) stored within cytosolic lipid droplets. However, besides the function of releasing FAs by hydrolysing TGs into diacylglycerols (DGs), ATGL also promotes the transacylation reaction of two DG molecules into one TG and one monoacylglycerol molecule. To date, it is unknown whether DG transacylation is a coincidental byproduct of ATGL-mediated lipolysis or whether it is physiologically relevant. Experimental evidence is scarce since both, hydrolysis and transacylation, rely on the same active site of ATGL and always occur in parallel in an ensemble of molecules. This paper illustrates the potential roles of transacylation. It shows that, depending on the kinetic parameters but also on the state of the hydrolytic machinery, transacylation can increase or decrease downstream products up to 50\\% and more. We provide an extensive asymptotic analysis including quasi-steady-state approximations (QSSA) with higher order correction terms …",
+  "lean": "theorem main : ∀ V κ K s q : ℝ, 0 < V → 0 ≤ κ → 0 < K → 0 ≤ s → 0 ≤ q →\n    4 / (1 + 2 * κ) ≤ V →\n    2 * κ * q ^ 2 + q / (1 + q) = (s / (K + s)) / V →\n    q ≤ 1 / 2",
+  "solution": {
+    "problem_id": "arxiv-2209.06667",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127290",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-02T04:04:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:07:04Z"
+}

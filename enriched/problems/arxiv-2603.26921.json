@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2603.26921",
+  "title": "Comparing Physics-Informed and Neural ODE Approaches for Modeling Nonlinear Biological Systems: A Case Study Based on the Morris-Lecar Model",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2603.26921",
+  "module": "OMAStatements.S_arxiv_2603_26921",
+  "file": "statements/arxiv-2603.26921.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2603.26921.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Although advanced variants of NODEs (e.g., ANODEs, latent NODEs) aim to mitigate such limitations, their performance under stiff dynamics remains an open question.\n\nPhysics-Informed Neural Networks (PINNs) and Neural Ordinary Differential Equations (NODEs) represent two distinct machine learning frameworks for modeling nonlinear neuronal dynamics. This study systematically evaluates their performance on the two-dimensional Morris-Lecar model across three canonical bifurcation regimes: Hopf, Saddle-Node on Limit Cycle, and homoclinic orbit. Synthetic time-series data are generated via numerical integration under controlled conditions, and training is performed using collocation points for PINNs and adaptive solvers for NODEs (Dormand-Prince method). PINNs incorporate the governing differential equations into the loss function using automatic differentiation, which enforces physical consistency during training. In contrast, NODEs learn the system's vector field directly from data, without prior structural assumptions or inductive bias toward physical laws. Model performance is assessed using standard regression metrics, including Mean Squared Error (MSE), Mean Absolute Error (MAE), Mean Absolute Percentage Error (MAPE), and the coefficient of determination. Results indicate that PINNs tend to achieve higher accuracy and …",
+  "lean": "theorem main : ∀ C φ gCa gK gL VCa VK VL V₁ V₂ V₃ V₄ I : ℝ,\n    C ≠ 0 → 0 < gCa → 0 < gK → 0 < gL → V₂ ≠ 0 → V₄ ≠ 0 →\n    ∃ V N : ℝ, dV C gCa gK gL VCa VK VL V₁ V₂ I V N = 0 ∧ dN φ V₃ V₄ V N = 0",
+  "solution": {
+    "problem_id": "arxiv-2603.26921",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126888",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T03:57:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:07:05Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a139250",
+  "title": "A139250: The toothpick sequence (see Comments lines for definition).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 46,
+  "points": 45,
+  "ref": "https://oeis.org/A139250",
+  "module": "OMAStatements.S_oeis_a139250",
+  "file": "statements/oeis-a139250.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a139250.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: Consider the rectangles in the sieve (including the squares). The area of each rectangle (A = b*c) and the edges (b and c) are powers of 2, but at least one of the edges (b or c) is <= 2. · From Omar E. Pol, May 20 2010: Observation about the arrangement of rectangles: It appears there is a nice pattern formed by distinct modular substructures: a central cross surrounded by asymmetrical crosses (or \"hidden crosses\") of distinct sizes and also by \"nuclei\" of crosses. Conjectures: after 2^k stages, for k >= 2, and for m = 1 to k - 1, there are 4^(m-1) substructures of size s = k - m, where every substructure has 4*s rectangles. The total number of substructures is equal to (4^(k-1)-1)/3 = A002450(k-1). For example: If k = 5 (after 32 stages) we can see that: a) There is a central cross, of size 4, with 16 rectangles. b) There are four hidden crosses, of size 3, where every cros",
+  "lean": "theorem main :\n    (∀ n b, face n b → (∃ u : ℕ, width b = 2^u) ∧ (∃ v : ℕ, height b = 2^v) ∧\n      (∃ w : ℕ, width b * height b = 2^w) ∧ (width b ≤ 2 ∨ height b ≤ 2)) ∧\n    (∀ k : ℕ, 2 ≤ k → ∃ groups : Finset (Finset Box), CrossDecomposition k groups ∧\n      (∀ m : ℕ, 1 ≤ m → m ≤ k-1 →\n        (groups.filter fun g => g.card = 4*(k-m)).card = 4^(m-1)) ∧\n      groups.card = (4^(k-1)-1)/3)",
+  "solution": {
+    "problem_id": "oeis-a139250",
+    "handle": "k-sandhu",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon (High)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127146",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T03:57:40.306187+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:07:05Z"
+}

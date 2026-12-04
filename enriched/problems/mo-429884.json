@@ -1,0 +1,37 @@
+{
+  "id": "mo-429884",
+  "title": "Happy ending problem - why not a proof by induction? (cont)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/429884",
+  "module": "OMAStatements.S_mo_429884",
+  "file": "statements/mo-429884.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429884.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "After sharing ideas on this post, I have been thinking for some time on the problem, and I think that a possible way to prove the Erdös-Szekeres conjecture could be structured as follows:\n\nConsider some set $X$ of $2^{n-2}$ points in general position in the plane. We can introduce a coordinate system $\\left(x,y\\right)$ in the plane, such that $X=\\left\\{ (x_1,y_1),(x_2,y_2),\\ldots,\\left(x_{2^{n-2}}, y_{2^{n-2}}\\right)\\right\\}$, with $x_i \\neq x_j \\space \\forall i,j$ and $x_{1}<x_{2}<\\cdots<x_{2^{n-2}}$.\n\nIn [1], a subset of points $\\left\\{(x_{i_1},y_{i_1}), (x_{i_2},y_{i_2}), \\ldots, (x_{i_r},y_{i_r})\\right\\}$ is called an $r$-cup if $x_{i_1}<x_{i_2}<\\cdots<x_{i_r}$ and $\\frac{y_{i_1}-y_{i_2}}{x_{i_1}-x_{i_2}}<\\frac{y_{i_2}-y_{i_3}}{x_{i_2}-x_{i_3}}< \\cdots < \\frac{y_{i_{r-1}}-y_{i_r}}{x_{i_{r-1}}-x_{i_r}}$, and an $r$-cap if $x_{i_1}<x_{i_2}< \\cdots <x_{i_r}$ and $\\frac{y_{i_1}-y_{i_2}}{x_{i_1}-x_{i_2}}>\\frac{y_{i_2}-y_{i_3}}{x_{i_2}-x_{i_{3}}}> \\cdots >\\frac{y_{i_{r-1}}-y_{i_r}}{x_{i_{r-1}}-x_{i_r}}$.\n\nMoving forward, we will consider a cup or cap indifferently as a \"structure\".\n\nI believe that a proof by induction can be constructed based on the following\n\nConjecture\n\nEvery set …",
+  "lean": "theorem main : IncidenceConjecture ∧ InductionSketch",
+  "solution": {
+    "problem_id": "mo-429884",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127460",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T04:09:09.502905+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:07:01Z"
+}

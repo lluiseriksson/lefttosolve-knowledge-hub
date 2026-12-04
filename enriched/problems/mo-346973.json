@@ -1,0 +1,36 @@
+{
+  "id": "mo-346973",
+  "title": "Effective bounds for Fermat's Last Theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/346973",
+  "module": "OMAStatements.S_mo_346973",
+  "file": "statements/mo-346973.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346973.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $n>2$. By Fermat's Last Theorem, we know that $a^{n}+b^{n}=c^{n}$\nhas no non-trivial solutions. Can we quantify it more? \n\nMore specifically, given $a,b,c,n\\in\\mathbb{N}$ with $n>2$ and $a^{n}+b^{n}\\neq c^{n}$, can we prove lower bounds on $\\lvert a^{n}+b^{n}-c^{n}\\rvert$ in\nterms of $a,b,c,n$? Also assume that $a,b,c$ are distinct.",
+  "lean": "theorem main : ∀ a b c : ℕ, 0 < a → 0 < b → 0 < c → 1 ≤ |((a : ℤ) ^ 3 + (b : ℤ) ^ 3 - (c : ℤ) ^ 3)|",
+  "solution": {
+    "problem_id": "mo-346973",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127180",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T04:04:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:07:03Z"
+}
