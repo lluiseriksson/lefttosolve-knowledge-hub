@@ -1,0 +1,37 @@
+{
+  "id": "mo-237748",
+  "title": "Question about continuity in the \"complete Skorohod Topology\"?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/237748",
+  "module": "OMAStatements.S_mo_237748",
+  "file": "statements/mo-237748.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-237748.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading the book in progress of Timo Seppäläinen about the \"Translation Invariant Exclusion Process\"\n\nhttps://www.math.wisc.edu/~seppalai/excl-book/ajo.pdf \n\nIn one of the exercises, exercise 8.9 in page 133, it is asked to prove continuity on $D_{M}$ for the function defined for paths $\\alpha \\in D_{M}$ as:\n\n$G(\\alpha )= \\sup_{t \\geq 0} e^{-t} d_{M} (\\alpha(t), \\alpha(t-) ) $\n\nI already have a couple of weeks thinking about it, and even though there is a hint for this exercise I have been unable to solve this. Any recommendation ? My silly approach goes as follows:\nTake $\\alpha \\in D_{M}$ and a sequence $\\alpha_{n} \\in D_{M}$ such that $s (\\alpha_{n}, \\alpha ) \\rightarrow 0$. Then Assuming that the path $\\alpha$ is not continuos:\n\\begin{align}\n& \\quad | \\sup_{t \\geq 0} e^{-t} d_{M} (\\alpha(t), \\alpha(t-) ) - \\sup_{t \\geq 0} e^{-t} d_{M} (\\alpha_{n}(t), \\alpha_{n}(t-) ) | \\\\\n&= |e^{-T}d_{M} (\\alpha(T), \\alpha(T-) ) - e^{-T_{2}} d_{M} (\\alpha_{n}(T_{2}), \\alpha_{n}(T_{2}-) ) | \\\\\n&\\leq |e^{-T}d_{M} (\\alpha(T), \\alpha(T-) ) - e^{-T} d_{M} (\\alpha_{n}(T), \\alpha_{n}(T-) ) | \\\\\n&= e^{-T} |d_{M} (\\alpha(T), \\alpha(T-) ) - d_{M} (\\alpha_{n}(T), \\alpha_{n}(T-) ) | \n\\end{align}\n\nI …",
+  "lean": "theorem main :\n    ∀ (M : Type*) [MetricSpace M] (C : ℝ), (∀ a b : M, dist a b ≤ C) →\n      ∀ (x : ℕ → Cadlag M) (y : Cadlag M), SkorohodTendsto x y →\n        Tendsto (fun n => G (x n)) atTop (𝓝 (G y))",
+  "solution": {
+    "problem_id": "mo-237748",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125502",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T02:25:10.820287+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:06:59Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2204.04976",
+  "title": "Anticanonical models of smoothings of cyclic quotient singularities",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2204.04976",
+  "module": "OMAStatements.S_arxiv_2204_04976",
+  "file": "statements/arxiv-2204.04976.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2204.04976.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a surface cyclic quotient singularity $Q\\in Y$, it is an open problem to determine all smoothings of $Y$ that admit an anticanonical model and to compute it.\n\nGiven a surface cyclic quotient singularity $Q\\in Y$, it is an open problem to determine all smoothings of $Y$ that admit an anticanonical model and to compute it. In [HTU], Hacking, Tevelev, and Urzúa studied certain irreducible components of the versal deformation space of $Y$, and within these components, they found one parameter smoothings $\\mathcal{Y} \\to \\mathbb{A}^1$ that admit an anticanonical model and proved that they have canonical singularities. Moreover, they compute explicitly the anticanonical models that have terminal singularities using Mori's division algorithm [M02]. We study one parameter smoothings in these components that admit an anticanonical model with canonical but non-terminal singularities with the goal of classifying them completely. We identify certain class of \"diagonal\" smoothings where the total space is a toric threefold and we construct the anticanonical model explicitly using the toric MMP.",
+  "lean": "theorem main : ∀ c m₁ m₂ a₁ a₂ : ℕ, 1 ≤ c →\r\n    ((m₁ = 1 ∧ a₁ = 1) ∨ (1 < m₁ ∧ 1 ≤ a₁ ∧ a₁ < m₁)) →\r\n    ((m₂ = 1 ∧ a₂ = 1) ∨ (1 < m₂ ∧ 1 ≤ a₂ ∧ a₂ < m₂)) →\r\n    Nat.Coprime m₁ a₁ → Nat.Coprime m₂ a₂ → m₁ ≤ m₂ →\r\n    (c : ℤ) * m₁ * m₂ - m₁ * a₂ - m₂ * a₁ = 2 →\r\n    Even (m₁ + m₂) ∧\r\n    (m₁ = 1 → m₂ = 1 → c = 4) ∧\r\n    (m₁ = 1 → 1 < m₂ → c = 2 ∧ ∃ k : ℕ, 1 ≤ k ∧ m₂ = 2 * k + 1 ∧ a₂ = 2 * k - 1) ∧\r\n    (1 < m₁ → c = 1)",
+  "solution": {
+    "problem_id": "arxiv-2204.04976",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140708",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T07:58:48.468018+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:07:03Z"
+}

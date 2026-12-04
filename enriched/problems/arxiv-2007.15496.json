@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2007.15496",
+  "title": "Fully distribution-free center-outward rank tests for multiple-output regression and MANOVA",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2007.15496",
+  "module": "OMAStatements.S_arxiv_2007_15496",
+  "file": "statements/arxiv-2007.15496.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2007.15496.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Extending rank-based inference to a multivariate setting such as multiple-output regression or MANOVA with unspecified d-dimensional error density has remained an open problem for more than half a century.\n\nExtending rank-based inference to a multivariate setting such as multiple-output regression or MANOVA with unspecified d-dimensional error density has remained an open problem for more than half a century. None of the many solutions proposed so far is enjoying the combination of distribution-freeness and efficiency that makes rank-based inference a successful tool in the univariate setting. A concept of center-outward multivariate ranks and signs based on measure transportation ideas has been introduced recently. Center-outward ranks and signs are not only distribution-free but achieve in dimension d > 1 the (essential) maximal ancillarity property of traditional univariate ranks, hence carry all the \"distribution-free information\" available in the sample. We derive here the Hájek representation and asymptotic normality results required in the construction of center-outward rank tests for multiple-output regression and MANOVA. When based on appropriate spherical scores, these fully distribution-free tests achieve parametric efficiency in the corresponding models.",
+  "lean": "theorem main :\n    ∀ (n d nR : ℕ) (z grid : Fin n → Point d) (μ : Point d)\n      (O : Point d ≃ₗᵢ[ℝ] Point d) (p : Equiv.Perm (Fin n)),\n      (IsAssignment (fun i ↦ μ + O (z i)) (fun i ↦ O (grid i)) p ↔ IsAssignment z grid p) ∧\n      (∀ i, rank nR (O (grid (p i))) = rank nR (grid (p i))) ∧\n      ∀ i j, inner ℝ (direction (O (grid (p i)))) (direction (O (grid (p j)))) =\n        inner ℝ (direction (grid (p i))) (direction (grid (p j)))",
+  "solution": {
+    "problem_id": "arxiv-2007.15496",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144462",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T07:53:07.848962+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:06:53Z"
+}

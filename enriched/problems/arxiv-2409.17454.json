@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2409.17454",
+  "title": "Semi-p-abelian group",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2409.17454",
+  "module": "OMAStatements.S_arxiv_2409_17454",
+  "file": "statements/arxiv-2409.17454.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2409.17454.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The conjecture that semi-p-abelian groups is strongly semi-p-abelian is flase for p=3.And it's true for metabelian semi-p-abelian groups.",
+  "lean": "theorem main : ∀ (G : Type*) [Group G] (p i : ℕ), Nat.Prime p → IsPGroup p G →\n    SemiAbelian G (p^i) →\n    (∀ H : Subgroup G, IsPGroup p H ∧ SemiAbelian H (p^i)) ∧\n    ∀ a b : G, comm (a^(p^i)) b = 1 ↔ (comm a b)^(p^i) = 1",
+  "solution": {
+    "problem_id": "arxiv-2409.17454",
+    "handle": "ceejcake",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125630",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-02T02:33:10.018273+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:06:57Z"
+}

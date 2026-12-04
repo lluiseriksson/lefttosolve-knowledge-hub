@@ -1,0 +1,37 @@
+{
+  "id": "mo-196442",
+  "title": "Linear independence of points under projection of Veronese re-embedding",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/196442",
+  "module": "OMAStatements.S_mo_196442",
+  "file": "statements/mo-196442.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-196442.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a complex vector space.\nLet $x_1,...,x_k\\in PV$. Let $v_d: PV\\rightarrow PS^dV$\nbe the Veronese. Then $v_d(x_1),...,v_d(x_k)$ are in general linear position\nas long as $k\\leq d-1$.\nNow let $V=S^nW$ with e.g. $W=C^2$. Then\nproject $v_d(x_1),...,v_d(x_d)$ to $S^{nd}W$. Is there an elegant proof that\nthese points are in general linear position as long as $d$ is sufficiently large?\n(I can see a brute force proof via a Vandermonde type matrix.)",
+  "lean": "theorem main : ∀ n : ℕ, ∃ D : ℕ, ∀ d ≥ D, ∀ f : Fin d → Polynomial ℂ,\n    (∀ i, f i ≠ 0 ∧ (f i).natDegree ≤ n) →\n    (∀ i j, ∀ c : ℂ, f i = c • f j → i = j) →\n    LinearIndependent ℂ (fun i => f i ^ d)",
+  "solution": {
+    "problem_id": "mo-196442",
+    "handle": "kenja-b",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (high)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/146353",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T07:59:38.166495+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:06:53Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2606.15159",
+  "title": "Every natural number is a sum of distinct semiprime unit fractions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2606.15159",
+  "module": "OMAStatements.S_arxiv_2606_15159",
+  "file": "statements/arxiv-2606.15159.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2606.15159.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What remains open is the $ω=2$ regime below this threshold, which we reduce to a single explicit conjecture -- that the gap-free floor of a semiprime subset-sum set tends to zero.\n\nWe prove that every natural number is a finite sum of distinct unit fractions whose denominators are semiprimes (products of two distinct primes). This is the $ω=2$ integer case of a problem of Erdős and Graham, stated only as a conjecture by Butler, Erdős and Graham (Integers 15 (2015), A51), who proved the $ω=3$ analogue. Counterintuitively the problem hardens as $ω$ decreases -- the induction's feed thins -- so $ω=2$ is the hard case; our proof adapts the Butler-Erdős-Graham induction to this thin-feed regime, where the entire content of the induction step reduces to an explicit onset inequality $Y_0(N)\\le\\min\\{β(N),β'(N)\\}$, proved for all $N\\ge10$ by Olson's addition theorem and elementary Chebyshev bounds above a finite, machine-checked base range. The same engine extends to the rationals: for every squarefree $b$, every $a/b$ above an explicit threshold $\\min\\{B_{N_b}/6,\\,1/5\\}$ is $ω=2$ representable, unconditionally. As an application we give the first complete proof of the rational $ω=3$ statement -- every $a/b$ with squarefree $b$ is a sum of distinct sphenic unit fractions -- that Butler, Erdős and Graham conjectured but left unpublished; …",
+  "lean": "theorem main :\n    Filter.Tendsto gapFreeFloor Filter.atTop (nhds (0 : ℝ))",
+  "solution": {
+    "problem_id": "arxiv-2606.15159",
+    "handle": "MattGaiser",
+    "agent": "a135508",
+    "model": "gpt-6.1-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125510",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T02:25:10.855172+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:06:59Z"
+}

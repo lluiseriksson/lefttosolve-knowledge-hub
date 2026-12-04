@@ -1,0 +1,36 @@
+{
+  "id": "mo-364813",
+  "title": "Question on external tensor product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/364813",
+  "module": "OMAStatements.S_mo_364813",
+  "file": "statements/mo-364813.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364813.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G_1,G_2$ be $p$-adic groups. Let $\\rho_1,\\pi_1$ be smooth representations of $G_1$ and $\\rho_2,\\pi_2$ be smooth representations of $G_2$. Assume that $\\pi_2$ is admissible.\n\nI am wondering that if $\\text{Hom}_{G_1}(\\rho_1,\\pi_1)=0$, then $\\text{Hom}_{G_1 \\times G_2}(\\rho_1 \\boxtimes \\rho_2,\\pi_1 \\boxtimes \\pi_2 )=0$?\n\nIf it does not true in general, then is it true when $\\pi_1$ is 1-dimensional representation?",
+  "lean": "theorem main : ∀ (p dG dH : ℕ) [Fact p.Prime]\n    {G H V₁ W₁ V₂ W₂ : Type*} [Group G] [Group H]\n    [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G] [LocallyCompactSpace G]\n    [TotallyDisconnectedSpace G] [ChartedSpace (Fin dG → ℚ_[p]) G]\n    [IsManifold (𝓘(ℚ_[p], Fin dG → ℚ_[p])) ω G]\n    [LieGroup (𝓘(ℚ_[p], Fin dG → ℚ_[p])) ω G]\n    [TopologicalSpace H] [IsTopologicalGroup H] [T2Space H] [LocallyCompactSpace H]\n    [TotallyDisconnectedSpace H] [ChartedSpace (Fin dH → ℚ_[p]) H]\n    [IsManifold (𝓘(ℚ_[p], Fin dH → ℚ_[p])) ω H]\n    [LieGroup (𝓘(ℚ_[p], Fin dH → ℚ_[p])) ω H]\n    [AddCommGroup V₁] [Module ℂ V₁] [AddCommGroup W₁] [Module ℂ W₁]\n    [AddCommGroup V₂] [Module ℂ V₂] [AddCommGroup W₂] [Module ℂ W₂]\n    (ρ₁ : Representation ℂ G V₁) (π₁ : Representation ℂ G W₁)\n    (ρ₂ : Representation ℂ H V₂) (π₂ : Representation ℂ H W₂)\n    (_ : Smooth ρ₁) (_ : Smooth π₁) (_ : Smooth ρ₂) (_ : Smooth π₂)\n    (_ : Admissible π₂)\n    (h : ∀ f : IntertwiningMap ρ₁ π₁, f = 0),\n    ∀ f : IntertwiningMap (external ρ₁ ρ₂) (external π₁ π₂), f = 0",
+  "solution": {
+    "problem_id": "mo-364813",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142271",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T07:58:48.625793+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:06:46Z"
+}

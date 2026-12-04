@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2411.15522",
+  "title": "On the magnetic Dirichlet to Neumann operator on the disk -- strong diamagnetism and strong magnetic field limit--",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2411.15522",
+  "module": "OMAStatements.S_arxiv_2411_15522",
+  "file": "statements/arxiv-2411.15522.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2411.15522.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Peyerimhoff, we analyze their conjecture that the ground state energy of the magnetic Dirichlet-to-Neumann operator on the disk tends to $+\\infty$ as the magnetic field tends to $+\\infty$.\n\nInspired by a paper by T. Chakradhar, K. Gittins, G. Habib and N. Peyerimhoff, we analyze their conjecture that the ground state energy of the magnetic Dirichlet-to-Neumann operator on the disk tends to $+\\infty$ as the magnetic field tends to $+\\infty$. This is an important step towards the analysis of the curvature effect in the case of general domains in $\\mathbb R^2$.",
+  "lean": "theorem main : Tendsto diskGroundEnergy atTop atTop",
+  "solution": {
+    "problem_id": "arxiv-2411.15522",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104918",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-01T17:37:25.550383+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:06:44Z"
+}

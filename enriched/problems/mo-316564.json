@@ -1,0 +1,36 @@
+{
+  "id": "mo-316564",
+  "title": "Can the ABC conjecture be expanded?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/316564",
+  "module": "OMAStatements.S_mo_316564",
+  "file": "statements/mo-316564.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316564.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Has anyone considered expanding the range of terms $a$ and $b$ for each $c$?\n\nI have generated triples $(a, b, c)$ that form integer triangles including the degenerate case of $a + b = c$ such that $a \\le b \\le c$, all terms are pairwise coprime and $a + b \\ge c$. I have tested the Quality $q$ (see Wikipedia for definition: https://en.wikipedia.org/wiki/Abc_conjecture) of all these triples (~ 1.5M) for $c$ up to 400 and found that $q < 2$.\n\nI conjecture that all such triples extend the terms of the ABC conjecture. Has anyone got the computing power to test if true for $c \\ge 1000$?\n\n(Added as a post script following counter example comment) - The set of integer triangles can be reduced to just obtuse (C angle) triangles by setting a further\n constraint that $a^2+b^2 \\le c^2$. However this is still not sufficient to exclude the family of counter examples commented by @Gerry Myerson\n ($c = 2^x \\cdot 3^y \\cdot 5^z$ for some x, y, z). Only by setting the further constraint to $a^u+b^u \\le c^u$, where $u=1+\\frac{1}{\\log{(a*b*c)}}$ is there a chance of\n satisfying the ABC conjecture with additional terms $a$ and $b$ other than $a+b = c$.\n\nFor $c$ up to 200 the additional integer …",
+  "lean": "theorem main :\n    (¬ ∀ a b c : ℕ, 0 < a → a ≤ b → b ≤ c →\n        Nat.Coprime a b → Nat.Coprime a c → Nat.Coprime b c → c ≤ a + b →\n        Real.log c / Real.log (∏ p ∈ (a * b * c).primeFactors, p) < 2) ∧\n    (¬ ∀ a b c : ℕ, 0 < a → a ≤ b → b ≤ c →\n        Nat.Coprime a b → Nat.Coprime a c → Nat.Coprime b c → c ≤ a + b →\n        a ^ 2 + b ^ 2 ≤ c ^ 2 →\n        Real.log c / Real.log (∏ p ∈ (a * b * c).primeFactors, p) < 2)",
+  "solution": {
+    "problem_id": "mo-316564",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125638",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T02:33:12.331012+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:06:56Z"
+}

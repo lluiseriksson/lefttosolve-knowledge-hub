@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a272916",
+  "title": "A272916: Numbers that are a product of two Fibonacci (A000045) numbers or a product of two Lucas (A000032) numbers.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A272916",
+  "module": "OMAStatements.S_oeis_a272916",
+  "file": "statements/oeis-a272916.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a272916.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: if c and d are consecutive terms, then d - c is a term.",
+  "lean": "theorem main : ∀ n : ℕ, IsTerm (b (n + 1) - b n)",
+  "solution": {
+    "problem_id": "oeis-a272916",
+    "handle": "JinhyeokYun",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125533",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-02T02:29:23.391404+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:06:58Z"
+}

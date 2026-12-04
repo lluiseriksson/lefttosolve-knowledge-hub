@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a277161",
+  "title": "A277161: Lexicographically least sequence of nonnegative integers that avoids 15/8-powers.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A277161",
+  "module": "OMAStatements.S_oeis_a277161",
+  "file": "statements/oeis-a277161.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a277161.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This sequence is conjecturally 22763-regular. · Conjecture: a(22763 n + 22850) = a(n) + 2.",
+  "lean": "theorem main : ∀ n : ℕ, a (22763 * n + 22850) = a n + 2",
+  "solution": {
+    "problem_id": "oeis-a277161",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "codex-router/gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125614",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T02:33:13.219492+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:06:56Z"
+}

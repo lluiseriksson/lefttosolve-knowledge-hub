@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2304.12869",
+  "title": "The Field of Values of the Height Zero Characters",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2304.12869",
+  "module": "OMAStatements.S_arxiv_2304_12869",
+  "file": "statements/arxiv-2304.12869.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2304.12869.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We determine what are the fields of values of the irreducible $p$-height zero characters of all finite groups for $p=2$; we conjecture what they should be for odd primes, and reduce this statement to a problem on blocks of quasi-simple groups.",
+  "lean": "theorem main : ∀ {G H V W : Type*} [Group G] [Finite G] [Group H] [Finite H]\n    [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]\n    [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]\n    (ρ : Representation ℂ G V) (σ : Representation ℂ H W)\n    (p n m : ℕ) (hp : p.Prime) (hn : 0 < n) (hm : 0 < m)\n    (hpn : ¬ p ∣ n) (hnm : n ∣ m)\n    (h : cyclotomic (p * n) ⊔ characterField ρ =\n      cyclotomic (p * n) ⊔ characterField σ),\n    cyclotomic (p * m) ⊔ characterField ρ =\n      cyclotomic (p * m) ⊔ characterField σ",
+  "solution": {
+    "problem_id": "arxiv-2304.12869",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144489",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T07:58:48.653698+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:06:54Z"
+}
