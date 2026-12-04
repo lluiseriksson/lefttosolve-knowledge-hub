@@ -1,0 +1,37 @@
+{
+  "id": "mo-188609",
+  "title": "Cores of infinite graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/188609",
+  "module": "OMAStatements.S_mo_188609",
+  "file": "statements/mo-188609.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-188609.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\kappa$ be a cardinal and let $\\textrm{Grph}(\\kappa)$ be the set of graphs $G = (V,E)$ such that $V \\subseteq \\kappa$ and $E \\subseteq \\mathcal{P}_2(V) := \\{\\{a,b\\} \\subseteq V: a\\neq b\\}$.\n\nWe define a pre-ordering relation $\\to$ on $\\text{Grph}(\\kappa)$ by \\begin{eqnarray}G\\to H :\\Leftrightarrow \\textrm{ there is a graph homomorphism } f:G\\to H.\\end{eqnarray}\n\nWe write $G \\leftrightarrow H$ if $G\\to H$ and $H\\to G$. Note that $\\leftrightarrow$ is an equivalence relation and call the equivalence classes the homomorphism equivalence (hom-eq) classes. For finite $\\kappa$ the following statements can be proved (see Propositions 2.1. and 2.2. of this): \n\n• Every hom-eq class contains a unique (up to isomorphism) element of smallest cardinality, called the core of that hom-eq class;\n\n• If $G$ is a core of a hom-eq class, then every graph homomorphism $f:G\\to G$ is an isomorphism.\n\nDo these statements stay valid in $\\textrm{Grph}(\\kappa)$ for infinite $\\kappa$?",
+  "lean": "theorem main :\n    (¬ ∀ (K : Type) [Infinite K], Statement1 K) ∧ (¬ ∀ (K : Type) [Infinite K], Statement2 K)",
+  "solution": {
+    "problem_id": "mo-188609",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118144",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T04:22:31.750699+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:34:59Z"
+}

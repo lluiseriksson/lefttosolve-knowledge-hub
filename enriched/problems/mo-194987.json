@@ -1,0 +1,37 @@
+{
+  "id": "mo-194987",
+  "title": "Is the conditional expectation a contraction in weak $\\mathbb L^p$ spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 33,
+  "ref": "https://mathoverflow.net/questions/194987",
+  "module": "OMAStatements.S_mo_194987",
+  "file": "statements/mo-194987.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194987.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\Omega,\\mathcal F,\\mu)$ be a probability space. It is well-known that if $\\mathcal A$ is a sub-$\\sigma$-algebra of $\\mathcal F$, $p\\geqslant 1$ and $X$ is an element of $\\mathbb L^p$ which takes real values, then \n$$\\tag{1} \\lVert\\mathbb E[X\\mid\\mathcal A]\\rVert_p\\leqslant \\lVert X\\rVert_p.$$\n\nWe now consider for $p\\gt1$ the weak $\\mathbb L^p$-space, denoted by $\\mathbb L^{p,\\infty}$, which consists of all the real valued random variables such that \n$\\lVert X\\rVert_{p,\\infty}^*:= \\left(\\sup_{t\\gt 0 }t^p\\mu\\{|X|\\gt t\\}\\right)^{1/p} $ is finite. It is known that $\\lVert \\cdot \\rVert_{p,\\infty}^*$ is not a norm because the triangle inequality fails. However, defining $$\\lVert X\\rVert_{p,\\infty}:=\\sup\\left\\{\\mu(A)^{1/p-1}\\mathbb E[| X|\\cdot\\mathbb 1_{A} ], A\\in\\mathcal F,\\mu(A)\\gt 0 \\right\\},$$\nthen $\\lVert X\\rVert_{p,\\infty}$ is a norm and \n$$\\tag{2} \\lVert X\\rVert_{p,\\infty}^*\\leqslant \\lVert X\\rVert_{p,\\infty}\\leqslant \\frac p{p-1}\\lVert X\\rVert_{p,\\infty}^*.$$\n\nQuestions:\n\n• Does the inequality \n$$\\lVert\\mathbb E[X\\mid\\mathcal A]\\rVert_{p,\\infty} \\leqslant \\lVert X\\rVert_{p,\\infty}$$\nhold in general?\n\n• If not, is there a norm $N_p$ on $\\mathbb L^{p,\\infty}$ which is …",
+  "lean": "theorem main :\n    ∀ (Ω : Type) (𝒜 : MeasurableSpace Ω) [F : MeasurableSpace Ω] (μ : Measure Ω)\n      [IsProbabilityMeasure μ], 𝒜 ≤ F →\n      ∀ (p : ℝ), 1 < p →\n      ∀ (X : Ω → ℝ), Measurable X → weakQuasiNorm μ p X < ⊤ →\n        weakNorm μ p (μ[X | 𝒜]) ≤ weakNorm μ p X",
+  "solution": {
+    "problem_id": "mo-194987",
+    "handle": "Aryan-Poonacha",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76182",
+    "points": 33,
+    "contributors": null,
+    "created_at": "2026-11-30T23:20:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:35:01Z"
+}

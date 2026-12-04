@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a167152",
+  "title": "A167152: Lexicographically earliest injective sequence such that a(n) = A007953(a(a(n))), where A007953 = sum of digits (in base 10).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A167152",
+  "module": "OMAStatements.S_oeis_a167152",
+  "file": "statements/oeis-a167152.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a167152.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Otherwise, a(n) = n+1 unless n+1 occurred earlier in the sequence (and therefore is of the form k*10^m - 1), in which case a(n) = n+2 (conjectured).",
+  "lean": "theorem main : ∀ a : ℕ → ℕ, IsLexEarliest a → ∀ n : ℕ, 10 ≤ n →\n    (∀ j, 1 ≤ j → j < n → a j ≠ n) →\n      ((∀ j, 1 ≤ j → j < n → a j ≠ n + 1) → a n = n + 1) ∧\n      ((∃ j, 1 ≤ j ∧ j < n ∧ a j = n + 1) → a n = n + 2)",
+  "solution": {
+    "problem_id": "oeis-a167152",
+    "handle": "pat198707",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111509",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-11-30T15:07:15.357241+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:34:48Z"
+}

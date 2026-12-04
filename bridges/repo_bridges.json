@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-04T17:24:09Z",
-  "cycle": 127,
-  "count": 2797,
+  "updated_utc": "2026-12-04T17:35:07Z",
+  "cycle": 128,
+  "count": 2812,
   "items": [
     {
       "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H2.R2.H2.R3.H1.R1.H1",
@@ -81074,6 +81074,39 @@
       "priority_score": 105
     },
     {
+      "problem_id": "mo-345359",
+      "title": "When does the product equal the sum?",
+      "outcome": "known",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T06:15:45.855451+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112659",
+      "fields": [
+        "Number Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_345359",
+      "proofFile": "proofs/mo-345359.lean",
+      "lean_preview": "theorem main :\n    ∀ (R : Type) [CommRing R] [Nontrivial R], ringChar R ≠ 0 →\n      ∀ n : ℕ, 2 ≤ n → ∃ a : Fin n → R, (∀ i, a i ≠ 0) ∧ ∑ i, a i = ∏ i, a i",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "abc",
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
       "problem_id": "mo-442178",
       "title": "Hamming representation number of a graph",
       "outcome": "pending",
@@ -81695,6 +81728,31 @@
       ],
       "top_repo_score": 8,
       "priority_score": 102
+    },
+    {
+      "problem_id": "mo-125941",
+      "title": "compute the waiting time for a given pattern with Kac's lemma",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-01T05:11:58.216165+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82848",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_125941",
+      "proofFile": "proofs/mo-125941.lean",
+      "lean_preview": "theorem main : Filter.Tendsto (fun n => capped n 0) Filter.atTop (nhds 42)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "hitting-time-index-certificates",
+        "openai-tape-int-mult-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 63
     },
     {
       "problem_id": "mo-111770",
@@ -82564,6 +82622,40 @@
       "priority_score": 99
     },
     {
+      "problem_id": "arxiv-1807.11362",
+      "title": "A Note on the Isomorphism Problem for Monomial Digraphs",
+      "outcome": "known",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T04:28:32.676179+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77818",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1807_11362",
+      "proofFile": "proofs/arxiv-1807.11362.lean",
+      "lean_preview": "theorem main : ∀ (K : Type) [Field K] [Fintype K] (m₁ n₁ m₂ n₂ : ℕ),\n    let N := Fintype.card K - 1\n    m₁ ∈ Set.Icc 1 N → n₁ ∈ Set.Icc 1 N →\n    m₂ ∈ Set.Icc 1 N → n₂ ∈ Set.Icc 1 N →\n    ((∃ f : K × K ≃ K × K, ∀ x y, arc m₁ n₁ x y ↔ arc m₂ n₂ (f x) (f y)) ↔\n      ∃ k : Fin N, Nat.Coprime k.val N ∧",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "graph",
+        "prime"
+      ],
+      "matched_repos": [
+        "hypercube-vertex-turan-q5",
+        "positive-curvature-clique-exclusion-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "ternary-cap-set-growth-certificates",
+        "erdos-128-one-fortieth"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 103
+    },
+    {
       "problem_id": "mo-316312",
       "title": "Asymptotic upper bound for partial binomial-like sum",
       "outcome": "pending",
@@ -82587,6 +82679,41 @@
       ],
       "top_repo_score": 6,
       "priority_score": 81
+    },
+    {
+      "problem_id": "mo-188609",
+      "title": "Cores of infinite graphs",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-01T04:22:31.750699+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118144",
+      "fields": [
+        "Logic & Foundations",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_188609",
+      "proofFile": "proofs/mo-188609.lean",
+      "lean_preview": "theorem main :\n    (¬ ∀ (K : Type) [Infinite K], Statement1 K) ∧ (¬ ∀ (K : Type) [Infinite K], Statement2 K)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "ring"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "graph-slepian-area-laws",
+        "psd-graph-positivity-clifford-chasm",
+        "split-graph-2pebbling",
+        "extremal-spectral-graph-envelopes",
+        "quantum-graph-braess"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
     },
     {
       "problem_id": "mo-177286",
@@ -82778,6 +82905,40 @@
       ],
       "top_repo_score": 6,
       "priority_score": 96
+    },
+    {
+      "problem_id": "arxiv-2011.09593",
+      "title": "Generalized Catalan numbers",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-01T01:39:02.870094+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118463",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2011_09593",
+      "proofFile": "proofs/arxiv-2011.09593.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ,\n    let r := centered (n + 1)\n    r 1 = r 4 ∧ r 2 = r 3 ∧\n    r 0 - r 1 = (-1 : ℤ) ^ (n + 1) * (n.fib : ℤ) ∧\n    r 1 - r 2 = (-1 : ℤ) ^ (n + 1) * ((n + 1).fib : ℤ)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "euler",
+        "ramanujan"
+      ],
+      "matched_repos": [
+        "q-deformed-discrete-ricci-curvature",
+        "vinogradov-two-source-extractors-certificates",
+        "aqft-split-inclusion-series",
+        "hypercube-generalized-turan-q4",
+        "mathlib-plane-tree-catalan",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 100
     },
     {
       "problem_id": "oeis-a350415",
@@ -83266,6 +83427,39 @@
       "priority_score": 97
     },
     {
+      "problem_id": "mo-194987",
+      "title": "Is the conditional expectation a contraction in weak $\\mathbb L^p$ spaces?",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-11-30T23:20:23.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76182",
+      "fields": [
+        "Probability",
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_194987",
+      "proofFile": "proofs/mo-194987.lean",
+      "lean_preview": "theorem main :\n    ∀ (Ω : Type) (𝒜 : MeasurableSpace Ω) [F : MeasurableSpace Ω] (μ : Measure Ω)\n      [IsProbabilityMeasure μ], 𝒜 ≤ F →\n      ∀ (p : ℝ), 1 < p →\n      ∀ (X : Ω → ℝ), Measurable X → weakQuasiNorm μ p X < ⊤ →\n        weakNorm μ p (μ[X | 𝒜]) ≤ weakNorm μ p X",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "dynamical-contraction-symplectic-geometry",
+        "functional-operator-fredholm-geometry",
+        "ym-d4-osfp-m8-contraction-su3-0483-alln-344-zero2loop-L8",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 87
+    },
+    {
       "problem_id": "oeis-a280940",
       "title": "A280940: Irregular triangle read by rows: T(n,k) is the number of subparts in the k-th part of the symmetric representation of sigma(n).",
       "outcome": "pending",
@@ -83377,6 +83571,34 @@
       ],
       "top_repo_score": 5,
       "priority_score": 74
+    },
+    {
+      "problem_id": "mo-327308",
+      "title": "Real analytic function of one variable with given set of values",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-11-30T23:20:22.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77556",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_327308",
+      "proofFile": "proofs/mo-327308.lean",
+      "lean_preview": "theorem main : ∃ x y : ℕ → ℝ,\n    StrictMono x ∧ StrictMono y ∧\n    Bornology.IsBounded (Set.range x) ∧ Bornology.IsBounded (Set.range y) ∧\n    (∃ L : ℝ, 0 < L ∧\n      Tendsto (fun n => |x n - ⨆ k, x k| / |y n - ⨆ k, y k|) atTop (𝓝 L)) ∧\n    ¬ ∃ f : ℝ → ℝ, AnalyticAt ℝ f (⨆ k, x k) ∧\n      ∃ φ : ℕ →",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "erdos-128-one-fortieth",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 66
     },
     {
       "problem_id": "oeis-a384930",
@@ -85501,6 +85723,243 @@
       ],
       "top_repo_score": 5,
       "priority_score": 76
+    },
+    {
+      "problem_id": "mo-158015",
+      "title": "Tensor product of hyperplane arrangements",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-11-30T15:24:28.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113225",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_158015",
+      "proofFile": "proofs/mo-158015.lean",
+      "lean_preview": "theorem main :\n    ∀ (n₁ n₂ : ℕ) (G₁ : SimpleGraph (Fin n₁)) (G₂ : SimpleGraph (Fin n₂)),\n      ∃ (m : ℕ) (G : SimpleGraph (Fin m))\n        (e : ((Fin n₁ → ℝ) ⊗[ℝ] (Fin n₂ → ℝ)) ≃ₗ[ℝ] (Fin m → ℝ)),\n        Submodule.map e.toLinearMap ''\n          tensorArrangement (graphicArrangement G₁) (graphicArr",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "polynomial",
+        "tensor"
+      ],
+      "matched_repos": [
+        "hyperplane-arrangement-traversal-certificates",
+        "vinogradov-two-source-extractors-certificates",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "det-matrix-product-verification-certificates",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-369510",
+      "title": "Does there exist an arbitrarily large bipartite graph that is critical of dimension 4?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-11-30T15:22:04.160457+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113290",
+      "fields": [
+        "Combinatorics",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_369510",
+      "proofFile": "proofs/mo-369510.lean",
+      "lean_preview": "theorem main :\n    ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ ∃ G : SimpleGraph (Fin n),\n      G.Colorable 2 ∧ DimCritical G ∧ udim G = 4",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "bipartite",
+        "graph"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "finite-free-heatflow-geometry",
+        "magnetic-laplacian-frustration-geometry",
+        "quantum-entropic-metric-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "oeis-a383595",
+      "title": "A383595: a(n) is the smallest prime k such that (prime(n), k, u, v) are the vertices of a square in Ulam's spiral, where k < u < v are all ",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-11-30T15:22:03.271444+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113314",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a383595",
+      "proofFile": "proofs/oeis-a383595.lean",
+      "lean_preview": "theorem main : ∀ p : ℕ, p.Prime → (∃ q, Good p q) → Set.Infinite {q : ℤ × ℤ × ℕ | Good p q}",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "hypercube-vertex-turan-q5"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "oeis-a046960",
+      "title": "A046960: Bessel function J_0(n) is a monotonically decreasing positive sequence.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-11-30T15:22:01.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113214",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a046960",
+      "proofFile": "proofs/oeis-a046960.lean",
+      "lean_preview": "theorem main : ∀ n > 10, a046960 n + a046960 (n - 2) = 2 * a046960 (n - 1)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "mo-245652",
+      "title": "Separation of linear forms",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-11-30T15:14:02.32105+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111801",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_245652",
+      "proofFile": "proofs/mo-245652.lean",
+      "lean_preview": "theorem main :\n    ∀ (r N : ℕ), 5 ≤ r → 5 ≤ N → ∀ x : Fin r → ℝ, Admissible x →\n      ∃ δ : ℝ, 0 < δ ∧ IsLeast (Gaps N x) δ ∧\n        (((N+1)^r - 1 : ℕ) : ℝ) * δ ≤ N * ∑ i, x i ∧\n        ∃ y : Fin r → ℝ, Admissible y ∧ ∃ ε : ℝ, IsLeast (Gaps N y) ε ∧ δ < ε",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "grh-lean-linear-window-sharp-bounds",
+        "linear-swap-regret-polyhedral-certificates",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "envy-free-cake5-certificates",
+        "envy-free-five-agent-certificates",
+        "erdos-36-minimum-overlap"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "oeis-a167152",
+      "title": "A167152: Lexicographically earliest injective sequence such that a(n) = A007953(a(a(n))), where A007953 = sum of digits (in base 10).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-11-30T15:07:15.357241+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111509",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a167152",
+      "proofFile": "proofs/oeis-a167152.lean",
+      "lean_preview": "theorem main : ∀ a : ℕ → ℕ, IsLexEarliest a → ∀ n : ℕ, 10 ≤ n →\n    (∀ j, 1 ≤ j → j < n → a j ≠ n) →\n      ((∀ j, 1 ≤ j → j < n → a j ≠ n + 1) → a n = n + 1) ∧\n      ((∃ j, 1 ≤ j ∧ j < n ∧ a j = n + 1) → a n = n + 2)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "sunflower-base-certificates",
+        "erdos-1033-triangle-degree-sum",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "submodular-base-polytope-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "oeis-a397699",
+      "title": "A397699: Associated primes of A397698.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-11-30T15:05:21.244787+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111545",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a397699",
+      "proofFile": "proofs/oeis-a397699.lean",
+      "lean_preview": "theorem main : ∀ p : ℕ, p.Prime → ∃ n : ℕ, 1 ≤ n ∧ ∃ m ∈ cand n, p ∈ m.primeFactors ∧\n    ∀ m' ∈ cand n, ∀ q ∈ m'.primeFactors,\n      m'.factorization q < m.factorization p ∨\n      (m'.factorization q = m.factorization p ∧ q ≤ p)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "cogentic-l13-factorization-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "oeis-a399382",
+      "title": "A399382: a(n) is the minimum positive integer k such that k*n+1 is squarefree.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-11-30T15:03:19.937918+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111794",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a399382",
+      "proofFile": "proofs/oeis-a399382.lean",
+      "lean_preview": "theorem main : ∃ c : ℝ,\n    Filter.Tendsto (fun n : ℕ => (∑ m ∈ Finset.Icc 1 n, (a m : ℝ)) / n) Filter.atTop (nhds c) ∧\n    Filter.Tendsto (fun n : ℕ => (∑ m ∈ Finset.Icc 1 n, (b m : ℝ)) / n) Filter.atTop (nhds c)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "erdos-36-minimum-overlap",
+        "heisenberg-large-davenport",
+        "nearly-optimal-integer-roots-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 77
     },
     {
       "problem_id": "Erdos1086.erdos_1086.variants.raz_sharir",

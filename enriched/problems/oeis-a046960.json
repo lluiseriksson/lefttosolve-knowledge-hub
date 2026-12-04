@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a046960",
+  "title": "A046960: Bessel function J_0(n) is a monotonically decreasing positive sequence.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 16,
+  "points": 27,
+  "ref": "https://oeis.org/A046960",
+  "module": "OMAStatements.S_oeis_a046960",
+  "file": "statements/oeis-a046960.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a046960.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectures from Chai Wah Wu, Mar 05 2021: a(n) = 2*a(n-1) - a(n-2) for n > 10. G.f.: (666*x^10 + 41*x^7 - 13*x^6 + 7*x^5 + 3*x^4 + 2*x^3 + 3*x^2 + 1)/(x - 1)^2.",
+  "lean": "theorem main : ∀ n > 10, a046960 n + a046960 (n - 2) = 2 * a046960 (n - 1)",
+  "solution": {
+    "problem_id": "oeis-a046960",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113214",
+    "points": 27,
+    "contributors": null,
+    "created_at": "2026-11-30T15:22:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:34:52Z"
+}

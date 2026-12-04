@@ -1,0 +1,36 @@
+{
+  "id": "mo-245652",
+  "title": "Separation of linear forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/245652",
+  "module": "OMAStatements.S_mo_245652",
+  "file": "statements/mo-245652.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-245652.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $r\\ge5$ and $0<x_1<x_2<\\dots<x_{r-1}<x_r<1$ be independent over $\\mathbb Q$. Fix some $N\\ge 5$ and consider the linear forms\n$$\nf({\\bf a})=\\sum_{i=1}^r a_i x_i,\\quad {\\bf a}\\in \\{0,1,\\dots,N\\}^r,\n$$ \nwhere ${\\bf a}=(a_1,\\dots, a_r)$.\n\nQuestion. What is known about\n$$\n\\min\\{ |f({\\bf a})-f({\\bf b})| : {\\bf a}\\neq{\\bf b}\\}?\n$$\nMore specifically, if we were free to choose $x_1,\\dots, x_r$ as we please (given $r$), how should be do it in such a way that this minimum would be as large as possible? (\"maximum separation\")",
+  "lean": "theorem main :\n    ∀ (r N : ℕ), 5 ≤ r → 5 ≤ N → ∀ x : Fin r → ℝ, Admissible x →\n      ∃ δ : ℝ, 0 < δ ∧ IsLeast (Gaps N x) δ ∧\n        (((N+1)^r - 1 : ℕ) : ℝ) * δ ≤ N * ∑ i, x i ∧\n        ∃ y : Fin r → ℝ, Admissible y ∧ ∃ ε : ℝ, IsLeast (Gaps N y) ε ∧ δ < ε",
+  "solution": {
+    "problem_id": "mo-245652",
+    "handle": "JinhyeokYun",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111801",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-11-30T15:14:02.32105+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:34:49Z"
+}

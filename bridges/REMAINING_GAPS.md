@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T17:24:10Z` (Cycle #127).
+Updated `2026-12-04T17:35:07Z` (Cycle #128).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -91,9 +91,9 @@ Updated `2026-12-04T17:24:10Z` (Cycle #127).
 - **`wp-kusner-conjecture`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a243977`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`RiemannHypothesis.beurling_nyman_criterion`**: `2` steps solved in last 24h (`8` total solved steps)
-- **`Erdos1086.erdos_1086.variants.raz_sharir`**: `2` steps solved in last 24h (`3` total solved steps)
 - **`oeis-a014701`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`Green93.green_93.variants.bskk_small`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a217564`**: `2` steps solved in last 24h (`4` total solved steps)
 - **`oeis-a004432`**: `2` steps solved in last 24h (`14` total solved steps)
 - **`ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable`**: `2` steps solved in last 24h (`11` total solved steps)
+- **`Erdos599.erdos_599`**: `2` steps solved in last 24h (`8` total solved steps)

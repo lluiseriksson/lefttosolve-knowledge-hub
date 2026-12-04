@@ -1,0 +1,36 @@
+{
+  "id": "mo-327308",
+  "title": "Real analytic function of one variable with given set of values",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/327308",
+  "module": "OMAStatements.S_mo_327308",
+  "file": "statements/mo-327308.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327308.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two strictly increasing bounded sequences of reals $x_n$ and $y_n$. What is known about existence of real analytic function $f$ with property $f(x_{n_k})=y_{n_k}$ for some subsequence $x_{n_k}$ ?\n\nEdit 1: Of course, $y_n$ can't increase too slow or too fast relative to $x_n$ as it was shown in counterexamples below. So, we can additionally assume the following ($x=\\sup x_n,~y=\\sup y_n$): \n\n$0<\\underline\\lim\\limits_{n\\to\\infty}\\frac{|x_n-x|}{|y_n-y|},~ \\overline\\lim\\limits_{n\\to\\infty}\\frac{|x_n-x|}{|y_n-y|}<\\infty$\n\nor even:\n$0<\\lim\\limits_{n\\to\\infty}\\frac{|x_n-x|}{|y_n-y|}<\\infty$ if needed.\n\nEdit 2: Clear counterexample is given below. Can one suggest any sufficient conditions on $x_n, y_n$ for existence of $f$ ?",
+  "lean": "theorem main : ∃ x y : ℕ → ℝ,\n    StrictMono x ∧ StrictMono y ∧\n    Bornology.IsBounded (Set.range x) ∧ Bornology.IsBounded (Set.range y) ∧\n    (∃ L : ℝ, 0 < L ∧\n      Tendsto (fun n => |x n - ⨆ k, x k| / |y n - ⨆ k, y k|) atTop (𝓝 L)) ∧\n    ¬ ∃ f : ℝ → ℝ, AnalyticAt ℝ f (⨆ k, x k) ∧\n      ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ k, f (x (φ k)) = y (φ k)",
+  "solution": {
+    "problem_id": "mo-327308",
+    "handle": "timlantin",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77556",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-11-30T23:20:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:35:03Z"
+}

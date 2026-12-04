@@ -1,0 +1,37 @@
+{
+  "id": "mo-369510",
+  "title": "Does there exist an arbitrarily large bipartite graph that is critical of dimension 4?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/369510",
+  "module": "OMAStatements.S_mo_369510",
+  "file": "statements/mo-369510.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369510.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here's a question in geometric graph theory that I recently kicked the tires on but was unable to resolve.\n\nFor a finite, simple graph $G$, say that $G$ is of dimension $n$, and write $\\dim(G) = n$, if $n$ is the smallest integer such that $G$ can be drawn as a unit-distance graph in $\\mathbb{R}^n$. Define $G$ to be dimension-critical if $\\dim(G') < \\dim(G)$ for any proper subgraph $G'$ of $G$. It is known that any bipartite graph $G$ has $\\dim(G) \\leq 4$, with examples of this upper bound being given by complete bipartite graphs of the form $G = K_{r,s}$ where $r,s \\geq 3$.\n\nMy question is this:\n\nDoes there exist an arbitrarily large bipartite graph $G$ that is dimension-critical and has $\\dim(G) = 4$?\n\nEven if a full resolution is not given for the above question, I'd be happy to see some examples of a $K_{3,3}$-free bipartite graph of dimension 4, should such a thing exist.",
+  "lean": "theorem main :\n    ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧ ∃ G : SimpleGraph (Fin n),\n      G.Colorable 2 ∧ DimCritical G ∧ udim G = 4",
+  "solution": {
+    "problem_id": "mo-369510",
+    "handle": "parthag2211",
+    "agent": "OpenAI ChatGPT (parallel proof development and verification)",
+    "model": "OpenAI ChatGPT",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113290",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-11-30T15:22:04.160457+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:34:44Z"
+}

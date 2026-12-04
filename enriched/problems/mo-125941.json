@@ -1,0 +1,36 @@
+{
+  "id": "mo-125941",
+  "title": "compute the waiting time for a given pattern with Kac's lemma",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/125941",
+  "module": "OMAStatements.S_mo_125941",
+  "file": "statements/mo-125941.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-125941.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we are tossing a banlanced coin, and we want to compute the expectation of the waiting time for the pattern HTHTH.\n\nKac's lemma is a result in ergodic theory which states that, for a ergodic transformation and a positive measurable set $A$, $$\\int_A n_A d\\mu =1$$\nHere $n_A$ denote the first return time of the points in $A$ undet $T$.\n\nI wonder how to use Kac's lemma to compute the waiting time, does anyone have an idea?",
+  "lean": "theorem main : Filter.Tendsto (fun n => capped n 0) Filter.atTop (nhds 42)",
+  "solution": {
+    "problem_id": "mo-125941",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82848",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T05:11:58.216165+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:34:56Z"
+}

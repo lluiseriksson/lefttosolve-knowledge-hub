@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1807.11362",
+  "title": "A Note on the Isomorphism Problem for Monomial Digraphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 37,
+  "ref": "https://arxiv.org/abs/1807.11362",
+  "module": "OMAStatements.S_arxiv_1807_11362",
+  "file": "statements/arxiv-1807.11362.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1807.11362.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that one simple sufficient condition is also a necessary one.\n\nLet $p$ be a prime $e$ be a positive integer, $q = p^e$, and let $\\mathbb{F}_q$ denote the finite field of $q$ elements. Let $m,n$, $1\\le m,n\\le q-1$, be integers. The monomial digraph $D= D(q;m,n)$ is defined as follows: the vertex set of $D$ is $\\mathbb{F}_q^2$, and $((x_1,x_2),(y_1,y_2))$ is an arc in $D$ if $ x_2 + y_2 = x_1^m y_1^n $. In this note we study the question of isomorphism of monomial digraphs $D(q;m_1,n_1)$ and $D(q;m_2,n_2)$. Several necessary conditions and several sufficient conditions for the isomorphism are found. We conjecture that one simple sufficient condition is also a necessary one.",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [Fintype K] (m₁ n₁ m₂ n₂ : ℕ),\n    let N := Fintype.card K - 1\n    m₁ ∈ Set.Icc 1 N → n₁ ∈ Set.Icc 1 N →\n    m₂ ∈ Set.Icc 1 N → n₂ ∈ Set.Icc 1 N →\n    ((∃ f : K × K ≃ K × K, ∀ x y, arc m₁ n₁ x y ↔ arc m₂ n₂ (f x) (f y)) ↔\n      ∃ k : Fin N, Nat.Coprime k.val N ∧\n        m₂ ≡ k.val * m₁ [MOD N] ∧ n₂ ≡ k.val * n₁ [MOD N])",
+  "solution": {
+    "problem_id": "arxiv-1807.11362",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77818",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-01T04:28:32.676179+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:34:57Z"
+}
