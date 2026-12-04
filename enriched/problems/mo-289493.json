@@ -1,0 +1,37 @@
+{
+  "id": "mo-289493",
+  "title": "Stochastic Approximation in Reproducing Kernel Hilbert Space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/289493",
+  "module": "OMAStatements.S_mo_289493",
+  "file": "statements/mo-289493.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289493.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider an iterative algorithm with incremental updates\n\\begin{align}\nx_{t+1} = x_t + \\alpha_t \\cdot [ h(x_t) + M_{t+1}],\n\\end{align}\nwhere $\\{x_t \\}_{t \\geq 0}$ is in a reproducing kernel Hilbert space (RKHS) $\\mathcal{H}$, $\\alpha_t>0$ is the stepsize, $h \\colon \\mathcal{H} \\rightarrow \\mathcal{H}$ is a Lipschitz continuous mapping, and $\\{ M_{t+1} \\}$ is a Martingale difference sequence. \n\nIn classical stochastic approximation theory (e.g.,[1]), if $\\mathcal{H}$ is the $n$-dimensional Euclidean space $\\mathbb{R}^n$ equipped with the Euclidean norm, it is well known that $\\{ x_t\\}_{t\\geq 0}$ converges almost surely to the stable equilibria of an ordinary differential equation (ODE)\n\\begin{align}\n\\dot{x} = h(x).\n\\end{align}\n\nI was wondering if the theory in classical ODE approximation theory can be readily extended to RKHS by replacing the Euclidean norm in $\\mathbb{R}^n$ by the RKHS norm $\\| \\cdot \\|_{\\mathcal{H} } $ in $\\mathcal{H}$. Any pointer to relevant works of literature would be appreciated.\n\n[1]. Stochastic Approximation: A Dynamical Systems Viewpoint. The basic theory for stochastic approximation in $\\mathbb{R}^n$ is in Chapter 2.",
+  "lean": "theorem main : ∀ (I H Ω : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n    [CompleteSpace H] [m : MeasurableSpace Ω]\n    (ev : I → H →L[ℝ] ℝ) (k : I → H),\n    (∀ i u, ev i u = inner ℝ (k i) u) →\n    Function.Injective (fun u : H => fun i => ev i u) →\n    ∀ (μ : Measure Ω) [IsProbabilityMeasure μ] (F : Filtration ℕ m)\n      (x M : ℕ → Ω → H) (α : ℕ → ℝ) (h : H → H),\n    (∃ L, LipschitzWith L h) →\n    (∀ t, 0 < α t) →\n    StronglyAdapted F x → StronglyAdapted F M →\n    (∀ t, Integrable (M t) μ) →\n    (∀ t, μ[M (t + 1) | F t] =ᵐ[μ] 0) →\n    (∀ t, ∀ᵐ ω ∂μ, x (t + 1) ω = x t ω + α t • (h (x t ω) + M (t + 1) ω)) →\n    (∀ᵐ ω ∂μ, ∃ l : H, Tendsto (fun t => x t ω) atTop (𝓝 l))",
+  "solution": {
+    "problem_id": "mo-289493",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-289493.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:12:56.219287+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:39Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-462730",
+  "title": "Representation theory of reductive lie algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/462730",
+  "module": "OMAStatements.S_mo_462730",
+  "file": "statements/mo-462730.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462730.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have studied Lie algebras at the level of Humphrey's Introduction to Lie Algebras and Representation Theory. This only really includes representation theory of semisimple lie algebras. In the context of representations and in particular crystals I was wondering how do the representations of $\\mathfrak{gl_n}$ relate to those of $\\mathfrak{sl_n}$. Is there any suggested books or references I could look at?",
+  "lean": "theorem main : ∀ {n : ℕ} {K A : Type*} [Field K] [CharZero K]\n    [Ring A] [Algebra K A] (hn : (n : K) ≠ 0)\n    (f : Matrix (Fin n) (Fin n) K →ₗ[K] A),\n    ((∀ X Y, f (X * Y - Y * X) = f X * f Y - f Y * f X) ↔\n      (∀ X Y, Matrix.trace X = 0 → Matrix.trace Y = 0 →\n        f (X * Y - Y * X) = f X * f Y - f Y * f X) ∧\n      (∀ X, Matrix.trace X = 0 → f X * f 1 = f 1 * f X)) ∧\n    (∀ X : Matrix (Fin n) (Fin n) K,\n      Matrix.trace (X - (Matrix.trace X / (n : K)) • 1) = 0 ∧\n      f X = f (X - (Matrix.trace X / (n : K)) • 1) +\n        (Matrix.trace X / (n : K)) • f 1)",
+  "solution": {
+    "problem_id": "mo-462730",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-462730.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:24:36.628863+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:46Z"
+}

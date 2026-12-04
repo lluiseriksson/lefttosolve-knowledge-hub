@@ -1,0 +1,36 @@
+{
+  "id": "mo-215830",
+  "title": "For $K/E$ a number fields extension and $F/E$ a finite Galois extension, how is the ramification in $F\\cdot K/K$ related to the one in $F/E$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/215830",
+  "module": "OMAStatements.S_mo_215830",
+  "file": "statements/mo-215830.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-215830.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Studying class field theory, I have come across the following Proposition:\n\nProposition. Let $K/E$ be an extension of number fields so that there is no nontrivial unramified subextension $F/E$ with $Gal(F/E)$ abelian. Then $h_E$ divides $h_K$.\n\nIn the proof, $H$ denotes the Hilbert class field of $E$ and it is derived that $Gal(HK/K)\\cong Gal(H/E)$, which I was able to understand why it holds. Then the author says that this isomorphism also gives that $Gal(HK/K)$ is an unramified abelian extension of $K$. \n\nEdit: Following KConrad's suggestion in the comments, I started looking in the more general context, when $K/E$ a number fields extension and $F/E$ a finite Galois extension, how is the ramification in $F\\cdot K/K$ related to the one in $F/E$. Unfortunately, I do not know how to start off. \n\nI am familiar with the notions of Decomposition group, Inertia group and Frobenius element, in case any of these are relevant to the answer.",
+  "lean": "theorem main : ∀ {E K F L : Type*} [Field E] [Field K] [Field F] [Field L] [NumberField E] [NumberField K] [NumberField F] [NumberField L] [Algebra E K] [Algebra E F] [Algebra K L] [Algebra F L] [Algebra E L] [IsScalarTower E K L] [IsScalarTower E F L] [IsGalois E F],\n  IntermediateField.adjoin K (Set.range (algebraMap F L)) = ⊤ →\n  ∃ r : (L ≃ₐ[K] L) →* (F ≃ₐ[E] F), Function.Injective r ∧\n    (∀ s x, algebraMap F L (r s x) = s (algebraMap F L x)) ∧\n    ∀ (P : Ideal (𝓞 L)), P.IsMaximal → ∀ s, Inert P s → Inert (P.comap (algebraMap (𝓞 F) (𝓞 L))) (r s)",
+  "solution": {
+    "problem_id": "mo-215830",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-215830.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:08:40.693447+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:16Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-80960",
+  "title": "tensor/hypermatrix analogues of $GL(n,\\mathbb{C})$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/80960",
+  "module": "OMAStatements.S_mo_80960",
+  "file": "statements/mo-80960.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-80960.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Please excuse me if this question turns out to be incredibly silly for one reason or another.\n\nAre there tensor/hypermatrix analogues of $GL(n,\\mathbb{C})$ that are interesting? What I'm mainly thinking of here is the following: characters of finite abelian groups are homomorphisms to $\\mathbb{C}^{\\times}$ which are $0$-dimensional arrays, but for nonabelian groups one can get more representations by introducing homomorphisms to $GL(n,\\mathbb{C})$ which are second order tensors. \n\nIs there an analogue of $GL(n,\\mathbb{C})$ for higher order tensors and a corresponding analogue of ``representation theory of finite groups\" for such objects as well?\n\nAnd if not, is there some simple reason why there isn't - such as maybe that such things might all reduce to homomorphisms to $GL(n,\\mathbb{C})$ after all? \n\nI understand that there are things like hyperdeterminants of hypermatrices. Are there also things that can act like the trace to give analogues of characters for these things? Basically, very generally, I'm just wondering if one can get more things from finite groups by introducing tensors/hypermatrices that one cannot get from homomorphisms to $GL(n,\\mathbb{C})$. (I suppose this …",
+  "lean": "theorem main :\n    (∀ (n k : ℕ) [NeZero k], FiniteDimensional ℂ (ArrayAlgebra n k)) ∧\n    (∀ (A : Type) [Ring A] [Algebra ℂ A] [FiniteDimensional ℂ A],\n      ∃ L : Aˣ →* (Module.End ℂ A)ˣ,\n        Function.Injective L ∧\n        (∀ (u : Aˣ) (a : A), (L u).val a = u.val * a) ∧\n        (∀ (G : Type) [Group G] [Finite G] (ρ : G →* Aˣ),\n          ∃ σ : G →* (Module.End ℂ A)ˣ,\n            (∀ g, σ g = L (ρ g)) ∧\n            (∀ g h, LinearMap.trace ℂ A (σ (h * g * h⁻¹)).val =\n              LinearMap.trace ℂ A (σ g).val)))",
+  "solution": {
+    "problem_id": "mo-80960",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-80960.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:03:14.086563+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:13:56Z"
+}

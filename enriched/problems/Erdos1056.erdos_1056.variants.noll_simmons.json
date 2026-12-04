@@ -1,0 +1,43 @@
+{
+  "id": "Erdos1056.erdos_1056.variants.noll_simmons",
+  "title": "Erdős Problem 1056 — noll simmons",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 49,
+  "fame": 56,
+  "points": 35,
+  "ref": "https://www.erdosproblems.com/1056",
+  "module": "FormalConjectures.ErdosProblems.«1056»",
+  "file": "FormalConjectures/ErdosProblems/1056.lean",
+  "line": 74,
+  "proofFile": "proofs/Erdos1056.erdos_1056.variants.noll_simmons.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Noll and Simmons asked, more generally, whether there are solutions to\n$q_1! \\equiv \\dots \\equiv q_k! \\mod p$ for arbitrarily large $k$ (with $q_1 < \\dots < q_k$).",
+  "lean": "theorem erdos_1056.variants.noll_simmons :\n    ∀ᶠ k in Filter.atTop,\n    ∃ (p : ℕ) (_ : p.Prime) (Q : Fin k → ℕ) (_ : StrictMono Q) (_ : ∀ i, Q i < p),\n    ∀ i j : Fin k, (Q i)! ≡ (Q j)! [MOD p]",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos1056.erdos_1056.variants.noll_simmons.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "(∀ k ≥ 1, ∃ (p : ℕ) (_ : p.Prime) (b : Fin (k + 1) → ℕ) (_ : StrictMono b),\n    1 ≤ b ⟨0, Nat.zero_lt_succ k⟩ ∧ b ⟨k, Nat.lt_succ_self k⟩ ≤ p ∧\n    Erdos1056.AllModProdEqualsOne p b) →\n  ∀ᶠ k in Filter.atTop,\n    ∃ (p : ℕ) (_ : p.Prime) (Q "
+    },
+    {
+      "id": "Erdos1056.erdos_1056.variants.noll_simmons.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ k ≥ 1, ∃ (p : ℕ) (_ : p.Prime) (b : Fin (k + 1) → ℕ) (_ : StrictMono b),\n    1 ≤ b ⟨0, Nat.zero_lt_succ k⟩ ∧ b ⟨k, Nat.lt_succ_self k⟩ ≤ p ∧\n    Erdos1056.AllModProdEqualsOne p b"
+    }
+  ],
+  "enriched_utc": "2026-12-04T02:15:21Z"
+}

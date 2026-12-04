@@ -1,0 +1,37 @@
+{
+  "id": "mo-164593",
+  "title": "Banach space interpolation theory in terms of categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/164593",
+  "module": "OMAStatements.S_mo_164593",
+  "file": "statements/mo-164593.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-164593.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have recently learned a bit about higher category theory.\nAnd there is a question I would like to ask. Can we enrich banach space interpolation theory by using higher category theory? \n\nIs it possible to get new insight into this theory using higher categories? \n\nIn particular, it seems interesting to me to reformulate banach space interpolation theorems in categorical language. \n\nFor example, how can I rewrite the reiteration theorem in terms of a functor acting in one category?\n Here, reiteration theorem is a theorem in banach space interpolation theory which states that there is no use of applying the interpolation functor twice.\n\nI know my questions may seem vague or fuzzy. But anyway,I hope to hear to get an answer soon.",
+  "lean": "theorem main : ∀ (I : Method.{u}),\n  (∀ X a b t, a < b → Same (I.atP ((restrict I a b).obj X) t) (I.atP X (mix a b t))) ↔\n  (∀ a b c d : Param, a < b → c < d → ∃ η : (restrict I a b ⋙ restrict I c d) ≅ restrict I (mix a b c) (mix a b d),\n    ∀ X, (η.hom.app X).val = LinearMap.id ∧ (η.inv.app X).val = LinearMap.id)",
+  "solution": {
+    "problem_id": "mo-164593",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-164593.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:35:40.62293+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:33Z"
+}

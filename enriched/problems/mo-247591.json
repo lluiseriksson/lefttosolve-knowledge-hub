@@ -1,0 +1,36 @@
+{
+  "id": "mo-247591",
+  "title": "Computing higher dimensional intersection numbers for complete intersections of $\\mathbb P^n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/247591",
+  "module": "OMAStatements.S_mo_247591",
+  "file": "statements/mo-247591.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247591.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_1,X_2$ be two smooth hypersurfaces of degree $d$ in $\\mathbb P^{n}$. Let $B=X_1\\cap X_2$. Assume $B$ is smooth. Let $\\mathcal N_{B/\\mathbb P^n}$ be the normal bundle to $B$. Let $H$ be the class of a hyperplane in $\\mathbb P^n$. Denote by $s_i$ the $i$-th Segre class of a line bundle.\n\nTrying to generalize this example to higher dimensions, I am interested in computing\n$$s_{i-\\mathrm{codim}(B,\\mathbb P^{n})}(\\mathcal N_{B/\\mathbb P^{n}})(H\\cdot B)^{n-i},$$\nwhich should be an integer, for all $2=\\mathrm{codim}(B,\\mathbb P^n)<i\\leqslant n$.\n\nI am no expert in intersection theory, but it seems to me that this must be somewhat doable and I should be able to come up with explicit formulas depending on $d$ and $n$. My biggest trouble at the moment is understanding how to effectively compute the Segre classes and their intersection with subvarieties of the correct dimension.\n\nAny comment or specific reference is appreciated, especially if it deals with similar examples for $n>3$. I have spent a considerable amount of time looking at Fulton's book in intersection theory as well as the notes by Einsenbud and Harris 'Intersection theory and all that' and Vakil's course in …",
+  "lean": "theorem main : ∀ (n d : ℕ) (S : PowerSeries ℤ),\n    (1 + C (d : ℤ) * X)^2 * S = 1 →\n    ∀ i : ℕ, 2 < i → i ≤ n →\n      coeff n ((C (d : ℤ) * X)^2 * X^(n-i) *\n        (C (coeff (i-2) S) * X^(i-2))) =\n      (-1 : ℤ)^(i-2) * ((i : ℤ)-1) * (d : ℤ)^i",
+  "solution": {
+    "problem_id": "mo-247591",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-247591.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:39:16.3859+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:15:04Z"
+}

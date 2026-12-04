@@ -1,0 +1,37 @@
+{
+  "id": "mo-133842",
+  "title": "Second eigenvalue of a weighted tree",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/133842",
+  "module": "OMAStatements.S_mo_133842",
+  "file": "statements/mo-133842.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133842.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello,\n\nI am interested in upper bounding the second largest eigenvalue of the adjacency matrix of a graph $T$ with the following property:\n1. $T$ contains self loops.\n2. $T$ contains multiple edges (of, alternatively, is a weighted graph).\n3. $T$ has a structure of a perfect binary tree (with self loops in every vertex).\n\nThe eigenvalue bounds that arise from edge expansion and vertex expansion are too weak for the bound I am trying to prove. How would you suggest dealing with weighted binary trees? \n\nThank you.",
+  "lean": "theorem main : ∀ (h : ℕ), 0 < h → ∀ (A : Matrix (V h) (V h) ℝ),\n    A.IsSymm → (∀ i j, 0 ≤ A i j) →\n    (∀ i j, 0 < A i j ↔ i = j ∨ (i.val < j.val ∧ i.val = (j.val-1)/2) ∨ (j.val < i.val ∧ j.val = (i.val-1)/2)) →\n    ∀ (p x : V h → ℝ) (ρ t B : ℝ), (∀ i, 0 < p i) →\n    A.mulVec p = ρ • p → A.mulVec x = t • x → x ≠ 0 →\n    (∑ i, p i * x i = 0) →\n    (∀ i : V h, i.val ≠ 0 → ∑ j : V h, (if j.val = 0 then 0 else A i j) ≤ B) → t ≤ B",
+  "solution": {
+    "problem_id": "mo-133842",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-133842.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:06:07.441637+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:52Z"
+}

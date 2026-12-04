@@ -1,0 +1,36 @@
+{
+  "id": "mo-91560",
+  "title": "Growth of the recurrence coefficients of orthogonal polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/91560",
+  "module": "OMAStatements.S_mo_91560",
+  "file": "statements/mo-91560.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-91560.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the sequence of measures $$d\\mu_N(x)=e^{-NV(x)}dx$$ on the real axis, where $V$ is continuous and satisfies the growth assumption $$\\lim_{|x|\\rightarrow\\infty}(V(x)-2\\log|x|)=+\\infty.$$ \n\nThen, denote $P_{k,N}$ the $k$-th orthonormal polynomial associated to $\\mu_N$, which is known to satisfy a three-terms recurrence relation $$xP_{k,N}=a_{k+1,N}P_{k+1,N}+b_{k,N}P_{k,N}+a_{k,N}P_{k-1,N}.$$\n\nIf we take for example the ($N$-independent) Gaussian case, $\\mu_N=e^{-x^2/2}$, where is known that $$a_{k,N}=\\sqrt{k},\\qquad b_{k,N}=0,$$ \n\nit then follows by change of variable that for its renormalized version, $\\mu_N=e^{-Nx^2/2}$, we have $$a_{k,N}=\\sqrt{k/N}, \\qquad b_{k,N}=0.$$\nThus, there exists $\\epsilon>0$ such that as $N\\rightarrow\\infty$ \n\n$$ \\max_{k\\geq 0 \\; :\\;\\left|\\frac{k}{N}-1\\right|\\leq \\epsilon} |a_{k,N}|=O(1),$$\nand of course a similar statement holds for $b_{k,N}$.\n\nThe same observation can be done when considering renormalized Laguerre weights, where this time the $b_{k,N}$'s are not identically zero. \n\nI'm looking for a (relatively simple) proof of such statement for general $\\mu_N$ as introduced above. \n\nIn fact, it can be proved as a consequence of a …",
+  "lean": "theorem main :\n    ∀ V : ℝ → ℝ, Continuous V →\n      Tendsto (fun x => V x - 2 * Real.log |x|) (comap abs atTop) atTop →\n      ∃ ε M : ℝ, 0 < ε ∧ ∀ᶠ N : ℕ in atTop,\n        ∃ (P : ℕ → ℝ[X]) (a b : ℕ → ℝ),\n          ∀ k : ℕ, |(k : ℝ) / N - 1| ≤ ε →\n            OrthonormalThrough V N (k + 1) P ∧\n            X * P k = C (a (k + 1)) * P (k + 1) + C (b k) * P k + C (a k) * P (k - 1) ∧\n            |a k| ≤ M ∧ |b k| ≤ M",
+  "solution": {
+    "problem_id": "mo-91560",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-91560.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:27:40.940832+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:43Z"
+}

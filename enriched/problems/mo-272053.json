@@ -1,0 +1,36 @@
+{
+  "id": "mo-272053",
+  "title": "Maslov canonical operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/272053",
+  "module": "OMAStatements.S_mo_272053",
+  "file": "statements/mo-272053.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272053.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\Lambda$ is a Lagrangian submainfold of $M=T^*\\mathbb{R}^n$. Let $x_i$ be the standard coordinate on the base manifold $\\mathbb{R}^n$ and $\\eta_j$ the coordinate on the dual. According to a lemma of Arnol'd, for any given point $p$ on $\\Lambda$, there is a neighborhood $U_p$ of it that projects diffeomorphically onto an open set of one of the Lagrangian planes $\\{x^{(1)}=0,\\eta^{(2)}=0\\}$ where $x^{(1)}$ and $\\eta^{(2)}$ are subsets of $\\{x_i\\}$ and $\\{\\eta_j\\}$.\n\nThe pre-canonical Maslov operator on $U_p$ is the operator $K$ that maps $\\varphi\\in C_0^\\infty(U_p)$ to a function on $\\mathbb{R}^n\\times \\mathbb{R}^+$ $$K_{U_p}\\varphi= u(x,\\hbar)=(-\\frac{\\hbar}{2\\pi i})^k\\int J(x^{(2)},\\eta^{(1)})\\exp[i\\hbar (S(x^{(2)},\\eta^{(1)})+x^{(2)}\\cdot \\eta^{(2)})]\\varphi(r(x^{(2)},\\eta^{(1)}))d\\eta^{(1)} $$ where $k$ is the number of elements in $\\eta^{(1)}$, $J$ is a Jacobian factor, $S$ is the generating function, and $r$ is the inverse of the projection of $U_p$ to $\\{x^{(1)}=0,\\eta^{(2)}=0\\}$. \n\nThe idea of the operator is of course to take a partial Fourier transform. However, the functions in question $S$, $J$ and $\\varphi$ are only defined on $U_p$, and pulls back to a …",
+  "lean": "theorem main :\n    ∀ (m k : ℕ) (V : Set (E m × E k)) (C : Set (E m × E k)),\n    IsOpen V → IsCompact C → C ⊆ V →\n    ∀ (J : E m × E k → ℂ) (S : E m × E k → ℝ) (φ : E m × E k → ℂ),\n    ContDiffOn ℝ ∞ J V → ContDiffOn ℝ ∞ S V → ContDiffOn ℝ ∞ φ V →\n    (∀ z ∈ V \\ C, φ z = 0) →\n    ∀ h : ℝ,\n      ContDiff ℝ ∞ (amplitude V J S φ h) ∧\n      tsupport (amplitude V J S φ h) ⊆ C ∧\n      ∀ (a : E m) (b : E k),\n        Integrable (fun p => amplitude V J S φ h (a,p) * kernel b h p) ∧\n        (∫ p, amplitude V J S φ h (a,p) * kernel b h p) =\n          ∫ p in {p | (a,p) ∈ V},\n            J (a,p) * Complex.exp (Complex.I * ↑(h * S (a,p))) * φ (a,p) * kernel b h p",
+  "solution": {
+    "problem_id": "mo-272053",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-272053.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:11:21.217285+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:15Z"
+}

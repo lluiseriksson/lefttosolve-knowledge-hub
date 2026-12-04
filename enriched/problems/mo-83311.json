@@ -1,0 +1,36 @@
+{
+  "id": "mo-83311",
+  "title": "Self-similarity of Riemann's \"non-differentiable\" function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/83311",
+  "module": "OMAStatements.S_mo_83311",
+  "file": "statements/mo-83311.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-83311.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I hope it doesn't seem inappropriate for me to raise on MO an unanswered question from MSE, indeed a question actually posed there by someone other than myself. \n\nI want to ask the following:\n\n1) Consider the function $$f(z)=\\sum^{\\infty}_{n=1}\\frac{z^{n^{2}}}{n^{2}}.$$ By the original post it is highly likely that it has fractal behavior on the circle $|z|=1$. Lacking access to Maple, I do not have the means to generate such a graph so that I may enlarge it myself to check. The commentators found the following:\n\nA: This \"fractal\" behavior seems to appear in a wide range of complex functions. Alex Jordan noted this holds for any function of the type $\\sum^{\\infty}_{n=1}\\frac{z^{g(n)}}{g(n)}$ where $g$ grows fast enough. \n\nB: The imaginary part is essentially the Weierstrass function. And Riemann's \"nowhere differentiable\" function appears as well. \n\nC: Slight modification (consider $f(z)=z$ [???], etc) generates similar fractal behavior. \n\nD: $f'(z)$ seems to be essentially the well-studied Jacobi elliptic function $f(z)=\\frac{1}{2}+\\frac{1}{2}\\theta_{3}(0,z)$. \n\n2) I know that complex dynamics has been well studied over the past two decades, but it is not my specialty and my …",
+  "lean": "theorem main :\n    let f : ℂ → ℂ := fun z => ∑' n : ℕ, z ^ (n ^ 2) / (n : ℂ) ^ 2\n    ∀ z : ℂ, ‖z‖ ≤ 1 →\n      f (-z) + f z = (1 / 2 : ℂ) * f (z ^ 4) ∧\n      f (Complex.I * z) = Complex.I * f z + (1 - Complex.I) / 4 * f (z ^ 4) ∧\n      (f z - f 1) + (f (-z) - f (-1)) = (1 / 2 : ℂ) * (f (z ^ 4) - f 1)",
+  "solution": {
+    "problem_id": "mo-83311",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-83311.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:03:18.063362+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:21Z"
+}

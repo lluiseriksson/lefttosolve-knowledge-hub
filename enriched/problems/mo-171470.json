@@ -1,0 +1,37 @@
+{
+  "id": "mo-171470",
+  "title": "Can the affine sieve be used to sieve for $k$-free values?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/171470",
+  "module": "OMAStatements.S_mo_171470",
+  "file": "statements/mo-171470.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-171470.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The affine sieve, developed initially by Bourgain-Gamburd-Sarnak in the paper \"Affine linear sieve, expanders, and sum-product\" published in Inventiones Mathematicae in 2010, deals generally with the following problem: given a subgroup $\\Lambda \\subset \\text{GL}_n$ and a point $b \\in \\text{GL}_n$, let $\\mathcal{O} = \\mathcal{O}_b = b \\cdot \\Lambda$ be the orbit of $b$ under $\\Lambda$. If $f \\in \\mathbb{Z}[x_{jk}]$ satisfies the condition that for all $q \\geq 1$ there exists $x \\in \\mathcal{O}$ such that $\\gcd(f(x), q) = 1$m then we say that $f$ is primitive. Let $r_0(\\mathcal{O}, f)$ be the least positive integer $r$ such that the set $\\{x \\in \\mathcal{O} : f(x) \\text{ has at most } r \\text{ prime factors}\\}$ is Zariski dense in the Zariski closure of $\\mathcal{O}$. If no such integer exists, then we say $r_0(\\mathcal{O}, f) = \\infty$. \n\nI want to ask if it is possible to use the affine sieve to prove a result of the following shape: Define $k_0(\\mathcal{O}, f)$ to be the least positive integer $k \\geq 2$ such that the set\n$$\\displaystyle \\{x \\in \\mathcal{O} : f(x) \\text{ is } k\\text{-free}\\}$$\nis Zariski dense in the Zariski closure of $\\mathcal{O}$. An integer $n$ is said to be …",
+  "lean": "theorem main : ∀ (n : ℕ) (L : Subgroup (G n)) (b : G n) (f : Poly n) (r : ℕ), 0 < r →\n  let O := (fun x => b * x) '' (L : Set (G n))\n  denseIn {x ∈ O | val f x ≠ 0 ∧ (val f x).natAbs.primeFactorsList.length ≤ r} O →\n  ∃ k, 2 ≤ k ∧ k ≤ r+1 ∧ denseIn {x ∈ O | ∀ p : ℕ, p.Prime → ¬ p^k ∣ (val f x).natAbs} O",
+  "solution": {
+    "problem_id": "mo-171470",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-171470.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:36:12.859989+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:42Z"
+}

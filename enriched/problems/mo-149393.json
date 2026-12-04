@@ -1,0 +1,37 @@
+{
+  "id": "mo-149393",
+  "title": "Subordination identity and heat operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/149393",
+  "module": "OMAStatements.S_mo_149393",
+  "file": "statements/mo-149393.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-149393.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was reading the so-called subordination identity that allows one to derive estimates on the Poisson operator $e^{-t\\sqrt{-\\Delta}}$ from estimates on the heat diffusion operator $e^{t\\Delta}$. I am a bit curious as to how (if at all) one can go the other way, that is, from some estimate on the Poisson operator (which can sometimes be derived through independent means, for example, through properties of the corresponding elliptic equation) one can derive estimates on the operator $e^{t\\Delta}$. I realize that my question is a bit vague, but it so happens that I am just curious to learn more on these stuff, I am not exactly stuck on any particular problem. Thanks a lot in advance!",
+  "lean": "theorem main : ∀ {X E : Type*} [MeasurableSpace X] [NormedAddCommGroup E]\n    (μ : Measure X) (a : X → ℝ), Measurable a → (∀ x, 0 ≤ a x) →\n    ∀ (T : (X → ℂ) → E) (s t C : ℝ), 0 < s → 0 < t → 0 ≤ C →\n    (∀ f : X → ℂ, AEStronglyMeasurable f μ → Integrable (fun x => ‖f x‖^2) μ →\n      ‖T (fun x => (Real.exp (-s * a x) : ℂ) * f x)‖ ≤ C * Real.sqrt (∫ x, ‖f x‖^2 ∂μ)) →\n    ∀ f : X → ℂ, AEStronglyMeasurable f μ → Integrable (fun x => ‖f x‖^2) μ →\n      ‖T (fun x => (Real.exp (-t * (a x)^2) : ℂ) * f x)‖ ≤\n      C * Real.exp (s^2 / (4*t)) * Real.sqrt (∫ x, ‖f x‖^2 ∂μ)",
+  "solution": {
+    "problem_id": "mo-149393",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-149393.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:33:36.517213+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:35Z"
+}

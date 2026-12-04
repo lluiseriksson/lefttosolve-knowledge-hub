@@ -1,0 +1,37 @@
+{
+  "id": "mo-235432",
+  "title": "How many linear independent vector fields can be constructed on a general manifold with $\\chi(M)=0$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/235432",
+  "module": "OMAStatements.S_mo_235432",
+  "file": "statements/mo-235432.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235432.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We have known how many linear independent vector fields can be constructed on $S^n$:https://en.wikipedia.org/wiki/Vector_fields_on_spheres\n\nSo how many linear independent vector fields can be constructed on a general other manifold with $\\chi(M)=0$? Is there any progress on this area?",
+  "lean": "theorem main :\n    euler false = 0 ∧ euler true = 0 ∧\n    HasFields false 2 ∧ ¬ HasFields false 3 ∧\n    HasFields true 1 ∧ ¬ HasFields true 2",
+  "solution": {
+    "problem_id": "mo-235432",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-235432.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:05:31.5241+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:15:07Z"
+}

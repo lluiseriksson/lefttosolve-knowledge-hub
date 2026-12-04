@@ -1,0 +1,36 @@
+{
+  "id": "mo-271015",
+  "title": "Relation between pseudo-dimension and Rademacher complexity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/271015",
+  "module": "OMAStatements.S_mo_271015",
+  "file": "statements/mo-271015.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-271015.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "With techniques of Dudley's entropy bound and Haussler's upper bound one can show that there exists a constant $C$ such that any class of $\\{0,1\\}$ indicator functions with Vapnik-Chervonenkis dimension $d$ has Rademacher complexity upper-bounded by $C\\sqrt{\\frac{d}{m}}$, where $m$ is the number of points. (source e.g. https://en.wikipedia.org/wiki/Rademacher_complexity)\n\nDoes similar hold for bounded interval $[0,1]$-valued functions with pseudo-dimension $d$? For definition of pseudo-dimension I'm following these lecture notes.\n(The reason I think so is that with the same Dudley's integral bound and then bounding the covering number with fat shattering dimension, which in turn is upper bounded by the pseudo-dimension)",
+  "lean": "theorem main : ∀ C : ℝ, 0 ≤ C →\n    (∀ (α : Type) (G : Set (α → ℝ)) (d m : ℕ), G.Nonempty → (∀ g ∈ G, ∀ a, g a = 0 ∨ g a = 1) → VCBound G d → 0 < m → ∀ x : Fin m → α, rad x G ≤ C * Real.sqrt ((d : ℝ) / m)) →\n    ∀ (α : Type) (F : Set (α → ℝ)) (d m : ℕ), F.Nonempty → (∀ f ∈ F, ∀ a, f a ∈ Set.Icc (0 : ℝ) 1) → PseudoBound F d → 0 < m → ∀ x : Fin m → α, rad x F ≤ C * Real.sqrt ((d : ℝ) / m)",
+  "solution": {
+    "problem_id": "mo-271015",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-271015.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:44:20.833714+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:31Z"
+}

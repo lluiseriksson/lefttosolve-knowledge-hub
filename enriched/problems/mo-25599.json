@@ -1,0 +1,36 @@
+{
+  "id": "mo-25599",
+  "title": "Quotient of variety by additive group separated?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/25599",
+  "module": "OMAStatements.S_mo_25599",
+  "file": "statements/mo-25599.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-25599.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have some sub variety of a complex flag variety and I want to take the quotient by a free action of $\\mathbb{C}$.\nI know that this quotient exists locally as a variety. My question is whether there are general results or criteria, which guarantee, that if I patch the local quotients together the result is again separated. \nI know that this is true for reductive groups.",
+  "lean": "theorem main :\n    (∀ p : X, act 0 p = p) ∧\n    (∀ t s : ℂ, ∀ p : X, act t (act s p) = act (t+s) p) ∧\n    (∀ t : ℂ, ∀ p : X, act t p = p → t = 0) ∧\n    (∀ p : X, p ∈ U false ∨ p ∈ U true) ∧\n    (∀ i : Bool,\n      Function.Injective (fun q : ℂ × ℂ => chart i q.1 q.2) ∧\n      Set.range (fun q : ℂ × ℂ => chart i q.1 q.2) = U i ∧\n      (∀ a u t : ℂ, act t (chart i a u) = chart i a (u+t)) ∧\n      (∀ p ∈ U i, x p ≠ 0 ∨ z p + sign i ≠ 0) ∧\n      (∀ a u : ℂ,\n        (a ≠ 0 → (z (chart i a u) - sign i) / a = u) ∧\n        (z (chart i a u) + sign i ≠ 0 →\n          y (chart i a u) / (z (chart i a u) + sign i) = u))) ∧\n    (U false ∩ U true = {p | x p ≠ 0}) ∧\n    (mixedDiagonal = {q | q.1 = q.2 ∧ q.1 ≠ 0}) ∧\n    ¬ ZariskiClosedPlane mixedDiagonal",
+  "solution": {
+    "problem_id": "mo-25599",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-25599.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:10:33.786387+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:50Z"
+}

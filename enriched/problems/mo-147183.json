@@ -1,0 +1,37 @@
+{
+  "id": "mo-147183",
+  "title": "Quantifying the “flatness” of functions which are the Fourier transforms of positive functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/147183",
+  "module": "OMAStatements.S_mo_147183",
+  "file": "statements/mo-147183.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-147183.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Short version of question: I'm trying to understand the extent to which a function is prevented from being \"flat\" as a result of being the Fourier transform of a positive function. That is, the extent to which it is prevented from exhibiting regions of slow, smooth oscillation around a central average value. One of the issues is that I don't have a very good quantitative definition of what I mean by \"flat,\" which is part of what I'm trying to resolve. Ultimately what I am trying to do is find a good quantitative definition for the \"flatness\" of a function over some region, and then impose some constraint on this flatness based on the fact that the function is the Fourier transform of a strictly non-negative function.\n\nLong version of question with more details: For reasons involving some physics research I've been working on, I've been dealing with a function $f \\left ( t\\right )$ which is the Fourier transform of a real, non-negative, and even function,\n\n$f \\left ( t \\right ) = \\int_{-\\infty}^{\\infty}d \\omega ~g \\left ( \\omega \\right )e^{i \\omega t}$\n\nThat is, the function $g$ has the property of being real, even in $\\omega$, and strictly non-negative. I'm aware of some basic …",
+  "lean": "theorem main : ∀ R ε : ℝ, 0 < R → 0 < ε → ∃ g : ℝ → ℝ, Integrable g ∧ (∀ w, 0 ≤ g w) ∧ (∀ w, g (-w) = g w) ∧ ft g 0 = 1 ∧ ∀ t : ℝ, |t| ≤ R → ‖ft g t - 1‖ < ε",
+  "solution": {
+    "problem_id": "mo-147183",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-147183.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:33:13.798596+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:42Z"
+}

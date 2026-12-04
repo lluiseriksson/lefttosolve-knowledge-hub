@@ -1,0 +1,37 @@
+{
+  "id": "mo-135826",
+  "title": "A microlocal representation for quantum operator dynamics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/135826",
+  "module": "OMAStatements.S_mo_135826",
+  "file": "statements/mo-135826.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-135826.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Maciej Zworski's book $\\textit{Semiclassical Analysis}$, an important step in proving $L^p$ bounds on quasimodes is deriving a microlocal oscillatory integral representation formula for families of operators $U(t)$ solving:\n\n$$(hD_t+P(t))U(t)u=O_{L^2}(h^\\infty)$$\n\n$$U(0)=u$$\n\nfor appropriately microlocalised $u$.\n\nI am failing to understand what Zworski means by his final statement before Theorem 10.4 in which he proceeds from having a $b(0,x,\\eta)\\in\\mathcal{C}_c^\\infty(\\mathbb{R}^{2n})$ with $b(0,x,hD)u=u+O_{L^2}(h^\\infty)$ to losing the error term. Is anyone with a copy of this book able to point out what I am missing?",
+  "lean": "theorem main :\n    ∀ {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n      [NormedAddCommGroup F] [NormedSpace ℝ F]\n      (T : Set ℝ) (u : ℝ → E) (A : ℝ → ℝ → E)\n      (V : ℝ → ℝ → (E →L[ℝ] E))\n      (R : ℝ → ((ℝ → E) →ₗ[ℝ] (ℝ → F))) (M : ℝ),\n      0 ≤ M →\n      (∀ h t : ℝ, t ∈ T → ‖V h t‖ ≤ M) →\n      (∀ h : ℝ, V h 0 = ContinuousLinearMap.id ℝ E) →\n      (∀ h : ℝ, R h (fun t => V h t (u h - A h 0)) = 0) →\n      negligible T (fun h => R h (A h)) →\n      (∀ N : ℕ, ∃ K : ℝ, 0 ≤ K ∧ ∀ h : ℝ, 0 < h → h ≤ 1 →\n        ‖u h - A h 0‖ ≤ K * h ^ N) →\n      let C : ℝ → ℝ → E := fun h t => A h t + V h t (u h - A h 0)\n      (∀ h, C h 0 = u h) ∧\n      (∀ h, R h (C h) = R h (A h)) ∧\n      negligible T (fun h => R h (C h)) ∧\n      negligible T (fun h t => C h t - A h t)",
+  "solution": {
+    "problem_id": "mo-135826",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-135826.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:06:14.777591+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:02Z"
+}

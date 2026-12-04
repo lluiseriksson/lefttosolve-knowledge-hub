@@ -1,0 +1,36 @@
+{
+  "id": "mo-374226",
+  "title": "Creation and annihilation operators as operator-valued distributions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/374226",
+  "module": "OMAStatements.S_mo_374226",
+  "file": "statements/mo-374226.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374226.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In QFT, one usually talks about operator-valued distributions. But let's take, for instance, $L^{2}(\\mathbb{R}^{3})$ and its associated Fock space $\\mathcal{F} = \\bigoplus_{n=0}^{\\infty}L^{2}(\\mathbb{R}^{3n})$. Creation and annihilation operators, respectivelly denoted by $a^{*}(h)$ and $a(h)$, $h \\in L^{2}(\\mathbb{R}^{3})$ are treated as operator-valued distributions on $\\mathcal{F}$ as follows. First, one restricts $a^{*}(h)$ and $a(h)$ to a dense subspace $\\mathcal{D}_{\\mathscr{S}}$, given by:\n$$\\mathcal{D}_{\\mathscr{S}}:= \\{\\psi \\in D_{0}: \\psi_{n} \\in \\mathscr{S}(\\mathbb{R}^{3n}), \\forall n\\}$$\nwith $D_{0}=\\{\\psi \\in \\mathcal{F}: \\mbox{$\\exists N$ such that $\\psi_{n} = 0$ if $n\\ge N$}\\}$ and, since $\\mathscr{S}(\\mathbb{R}^{3}) \\subset L^{2}(\\mathbb{R}^{3})$, one thinks of $a^{*}(h)$ and $a(h)$ as functions $\\mathscr{S}(\\mathbb{R}^{3}) \\ni h \\mapsto a^{\\#}(h)$. However, a distribution is characterized as being a linear map and $a(h)$ is an anti-linear in $h$. We could, however, define $h \\mapsto a(h^{*})$, where $h^{*}$ is the complex conjugate of $h$, but this seems to mess up all results about $a(h)$, since the theory is described in terms of $a(h)$ instead of $a(h^{*})$. …",
+  "lean": "theorem main : ∀ (V : Type*) [AddCommGroup V] [Module ℂ V] [TopologicalSpace V],\n    ∃ C : Test →L⋆[ℂ] Test, (∀ h x, C h x = star (h x)) ∧\n      Function.Involutive C ∧\n      ∃ e : (Test →L⋆[ℂ] V) ≃ (Test →L[ℂ] V),\n        (∀ a h, e a h = a (C h)) ∧ (∀ a h, e a (C h) = a h)",
+  "solution": {
+    "problem_id": "mo-374226",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-374226.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:56:23.00317+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:26Z"
+}

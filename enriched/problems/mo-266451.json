@@ -1,0 +1,36 @@
+{
+  "id": "mo-266451",
+  "title": "Pushforward of tensor product of holomorphic vector bundles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/266451",
+  "module": "OMAStatements.S_mo_266451",
+  "file": "statements/mo-266451.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266451.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a complex manifold, $\\Sigma$ a Riemann surface of genus $g$, and $E, F$ holomorphic vector bundles on $M\\times\\Sigma$. If $\\pi: M\\times \\Sigma\\to M$ is the projection map, is it possible to express the pushforward $\\pi_!(E\\otimes F)$ in terms $\\pi_!(E)$ and $\\pi_!(F)$?",
+  "lean": "theorem main : ¬ (∃ f : (ℕ × ℕ) → (ℕ × ℕ) → ℤ, ∀ a b : List ℤ,\n    f (cohom a) (cohom b) = index (tensorDegrees a b))",
+  "solution": {
+    "problem_id": "mo-266451",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-266451.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:43:37.298319+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:32Z"
+}

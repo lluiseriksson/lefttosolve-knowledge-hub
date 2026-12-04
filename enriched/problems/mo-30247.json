@@ -1,0 +1,36 @@
+{
+  "id": "mo-30247",
+  "title": "elliptic curves with CM and hecke L-series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/30247",
+  "module": "OMAStatements.S_mo_30247",
+  "file": "statements/mo-30247.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-30247.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know that if you have an elliptic curve E with complex multiplication, then the Hasse Weil L-series attached to it can be expressed in terms of Hecke L-series. Is there anything that can be said when the curve doesn't necessarily have CM or any reason why a similar fact would not hold?\n\nOn a related note, any basic facts/discussions of elliptic curves or Hecke L-series that you think is interesting or good to know would be greatly appreciated!",
+  "lean": "theorem main : curve.Δ ≠ 0 ∧ ¬ ∃ d : ℕ, 0 < d ∧ Squarefree d ∧\n    (∀ p : ℕ, p.Prime → p ∣ d → (p : ℤ) ∣ curve.Δ) ∧\n    (∀ p : ℕ, p.Prime → p ≠ 2 → ¬ (p : ℤ) ∣ curve.Δ → ¬ p ∣ d →\n      (¬ ∃ x : ZMod p, x ^ 2 = -(d : ZMod p)) → affineCount p = p)",
+  "solution": {
+    "problem_id": "mo-30247",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-30247.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:49:44.909073+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:54Z"
+}

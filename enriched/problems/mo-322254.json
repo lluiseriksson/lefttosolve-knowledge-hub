@@ -1,0 +1,36 @@
+{
+  "id": "mo-322254",
+  "title": "Inverse theorems for Gowers norms for unbounded functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/322254",
+  "module": "OMAStatements.S_mo_322254",
+  "file": "statements/mo-322254.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322254.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The inverse theorem for Gowers norm over finite fields says that if a bounded function $f: V \\to C$ where $V$ is a vector space over the finite field $\\mathbb{F}$, has large Gowers uniformity norm $\\|f\\|_{U^{s+1}(V)}$, then there exists a non-classical polynomial $P: V \\to T$ of degree at most $s$ such that $f$ has high correlation with the phase $e^{2 \\pi i P}$.\n\nMy question is whether or not the condition that $f$ be bounded can be relaxed, if so to what extent?\n\nFor example, in the case of $s = 2$, it seems to me that it is enough to assume that $\\mathbb{E}[f^2]$ is bounded, by some slight modifications to the proof presented in Ben Green's notes here - https://arxiv.org/abs/math/0604089.\nBecause the proofs for $s > 2$ are so different, it's not clear to me if the same should hold for these cases.\nAdditionally, I don't see much discussion about this requirement that $f$ be bounded in the literature, so I'm not sure if I'm missing something obvious.",
+  "lean": "theorem main : ∀ ε : ℝ, 0 < ε → ∃ n : ℕ, ∃ f : V n → ℝ,\n    (∀ x, 0 ≤ f x) ∧ moment f = 1 ∧ cube f = 1 ∧\n    ∀ p : V n → ℂ, (∀ x, ‖p x‖ = 1) → correlation f p < ε",
+  "solution": {
+    "problem_id": "mo-322254",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-322254.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:08:58.39659+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:15:05Z"
+}

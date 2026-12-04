@@ -1,0 +1,37 @@
+{
+  "id": "mo-368054",
+  "title": "Absolute Galois group of Q and stratification of moduli space of curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368054",
+  "module": "OMAStatements.S_mo_368054",
+  "file": "statements/mo-368054.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368054.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is slightly related, but distinct from, a question I asked earlier.\n\nThe moduli space of ribbon graphs with metric (with all vertices having degree at least 3) is isomorphic to the moduli space of (decorated) smooth complex curves of genus g with n marked points. (cf. Kontsevich's \"Feynman diagrams and low-dimensional topology).\n\nBut this moduli space of ribbon graphs with metric is naturally stratified by the underlying combinatorial type of ribbon graph (i.e \"it breaks up into pieces\" where each piece corresponds to exactly one underlying ribbon graph). By Grothendieck's dessin correspondence (and extensions thereof), isomorphism classes of ribbon graphs are in one-to-one correspondence with isomorphism classes of algebraic curves defined over $\\overline{\\mathbb{Q}}$ (cf. https://arxiv.org/abs/math-ph/9811024).\nThis means that the moduli space of curves can be partitioned into pieces where each piece corresponds to a unique $\\overline{\\mathbb{Q}}$ curve.\n\n• How well-studied is this?\n\n• Given a $\\overline{\\mathbb{Q}}$ curve, can we explicitly say which other complex curves correspond to the same piece of the partition?\n\n• Can this partition be given a group/ring/etc …",
+  "lean": "theorem main : ∀ N D M E : P, CellMap N D → CellMap M E → N.natDegree = M.natDegree",
+  "solution": {
+    "problem_id": "mo-368054",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-368054.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:54:58.108682+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:13:59Z"
+}

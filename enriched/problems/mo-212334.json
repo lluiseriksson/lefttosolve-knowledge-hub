@@ -1,0 +1,36 @@
+{
+  "id": "mo-212334",
+  "title": "Is any blow-up of smooth subvarieties always an extremal contraction?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/212334",
+  "module": "OMAStatements.S_mo_212334",
+  "file": "statements/mo-212334.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-212334.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth complex projective variety and $Z$ be a smooth subvariety of $X$. \nTake the blow-up $\\pi: Y \\to X$ of $X$ along $Z$. \nThen I want to know whether $\\pi$ is the contraction of an extremal face of \n$\\bar{\\mathrm{NE}}(Y)$.\n\nIn particular, is the exceptional locus $\\mathrm{Exc}(\\pi)$ covered by curves which \nhave negative intersection numbers with $K_Y$?",
+  "lean": "theorem main :\n    ∀ {P Q C I V : Type} [AddCommGroup V] [Module ℝ V]\n      [TopologicalSpace V] [IsTopologicalAddGroup V] [ContinuousSMul ℝ V]\n      [T2Space V] [FiniteDimensional ℝ V]\n      (π : P → Q) (pts : C → Set P) (v : C → V)\n      (r : I → ℕ) (Z : I → Set Q) (Line : I → P → C → Prop)\n      (H K Kpull : V →ₗ[ℝ] ℝ) (E : I → V →ₗ[ℝ] ℝ),\n      (∀ i, 1 ≤ r i) →\n      (∀ c, ∃ p, p ∈ pts c) →\n      (∀ c, (∃ q, ∀ p ∈ pts c, π p = q) → H (v c) = 0) →\n      (∀ c, ¬ (∃ q, ∀ p ∈ pts c, π p = q) →\n        ∃ (d : ℕ) (b : ℝ), 0 < d ∧ 0 < b ∧ H (v c) = (d : ℝ) * b) →\n      (∀ i p, 2 ≤ r i → π p ∈ Z i → ∃ c, Line i p c) →\n      (∀ i p c, Line i p c → p ∈ pts c ∧\n        (∀ p' ∈ pts c, π p' = π p) ∧ Kpull (v c) = 0 ∧ E i (v c) = -1) →\n      (∀ i p c, Line i p c → K (v c) = Kpull (v c) + ((r i : ℝ) - 1) * E i (v c)) →\n      let NE := closure (effectiveCone v)\n      ∃ F : Set V,\n        (∃ L : V →ₗ[ℝ] ℝ, (∀ x ∈ NE, 0 ≤ L x) ∧\n          F = {x ∈ NE | L x = 0}) ∧\n        (∀ x ∈ NE, ∀ y ∈ NE, x + y ∈ F → x ∈ F ∧ y ∈ F) ∧\n        (∀ c, v c ∈ F ↔ ∃ q, ∀ p ∈ pts c, π p = q) ∧\n        (∀ p, (∃ i, 2 ≤ r i ∧ π p ∈ Z i) →\n          ∃ c, p ∈ pts c ∧ (∀ p' ∈ pts c, π p' = π p) ∧\n            v c ∈ F ∧ K (v c) < 0)",
+  "solution": {
+    "problem_id": "mo-212334",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-212334.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:08:23.08333+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:18Z"
+}

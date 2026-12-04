@@ -1,0 +1,36 @@
+{
+  "id": "mo-409175",
+  "title": "Matrix logarithm of unitary factor from polar decomposition of product of positive definite matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/409175",
+  "module": "OMAStatements.S_mo_409175",
+  "file": "statements/mo-409175.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409175.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is crossposted from Math Stackexchange here. I crosspost without much edits as I think this is the best way to phrase the question and because I received no feedback on the original post in Stackexchange.\n\nLet $ \\mathcal H = \\mathbb{C}^d$ be a finite dimensional Hilbert space and let $X, Y \\in \\text{Pd}(\\mathcal H)$ be two Hermitian positive definite matrices. Let $A = XY$, let $A = UDV^*$ be its SVD, and let\n\n$$\nA = PW = (UDU^*)(UV^*), \\\\\nA = WQ = (UV^*)(VDV^*).\n$$\nbe the left and right polar decompositions of $A$. Also note that $ Q = |A| = \\sqrt{A^*A} = VDV^*$ and $P = |A^*| = \\sqrt{AA^*} = UDU^*$. We have $U,V,W$ to be unitary matrices.\n\nIf $X$ and $Y$ commute, then we have $A$ to be normal or $[A,A^*] = 0$. Then the SVD of $A$ reduces to its eigendecomposition with $U=V$ and thereby $A = UDU^*$. Moreover, the unitary $W = UV^*$ from the Polar decomposition would reduce to the identity matrix $\\mathbb{I}$. Succinctly,\n$$[X,Y] = 0 \\quad \\Rightarrow \\quad [A,A^*] = 0 \\quad \\Rightarrow \\quad W = UV^* = \\mathbb I. $$\nI think it should also hold that\n$$[X,Y] \\to 0 \\quad \\Rightarrow \\quad [A,A^*] \\to 0 \\quad \\Rightarrow W = UV^* \\to \\mathbb I. $$\n\nI am interested in …",
+  "lean": "theorem main :\n    (∃ (X Y : ℕ → M) (W : M), W ≠ 1 ∧\n      (∀ n, (X n).PosDef ∧ (Y n).PosDef ∧ IsPolarFactor W (X n * Y n)) ∧\n      Tendsto (fun n => matrixComm (X n) (Y n)) atTop (𝓝 0) ∧\n      Tendsto (fun n => normalComm (X n * Y n)) atTop (𝓝 0) ∧\n      ¬ Tendsto (fun _ : ℕ => W) atTop (𝓝 1) ∧\n      (∃ H₀ : M, H₀.IsHermitian ∧ NormedSpace.exp (Complex.I • H₀) = W) ∧\n      ∀ H : ℕ → M, (∀ n, NormedSpace.exp (Complex.I • H n) = W) →\n        ¬ Tendsto H atTop (𝓝 0)) ∧\n    (∃ X Y : ℕ → M, (∀ n, (X n).PosDef ∧ (Y n).PosDef) ∧\n      Tendsto (fun n => matrixComm (X n) (Y n)) atTop (𝓝 0) ∧\n      ¬ Tendsto (fun n => normalComm (X n * Y n)) atTop (𝓝 0)) ∧\n    TwoDimensionalFormula ∧ ThreeDimensionalFailure",
+  "solution": {
+    "problem_id": "mo-409175",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144385",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T23:32:24.436187+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:04Z"
+}

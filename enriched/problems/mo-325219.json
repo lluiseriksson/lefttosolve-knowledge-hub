@@ -1,0 +1,37 @@
+{
+  "id": "mo-325219",
+  "title": "Succinct circuits and NEXPTIME-complete problems",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/325219",
+  "module": "OMAStatements.S_mo_325219",
+  "file": "statements/mo-325219.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325219.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am fascinated by a recent fact I was reading: Succinct Circuits are simple machines used to descibe graphs in exponentially less space, which leads to the downside that solving a problem on that graph, which is NP-complete, is NEXPTIME-complete.\n\nI have two concrete questions:\n\n 1) Are there more examples where one can trade an smaller space/memory representation for a slower algorithm? Is there a specific term for this tradeoff?\n\n 2) Are there examples where the opposite can be achieved, namely having an exponentially faster algorithm given an exponentially larger encoding of the problem?",
+  "lean": "theorem main : ∀ k : Nat, ∃ table : Fin (2^k) → Nat,\n    (∀ i, table i = 2^i.val) ∧\n    (∀ i, ∃ r, Registers i.val r ∧ table i ∈ r) ∧\n    (∀ (i : Fin (2^k)) (n : Nat) (r : List Nat), Registers n r → table i ∈ r → i.val ≤ n) ∧\n    (∃ i, i.val + 1 = 2^k ∧ ∀ n r, Registers n r → table i ∈ r → 2^k ≤ n+1)",
+  "solution": {
+    "problem_id": "mo-325219",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-325219.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T01:48:05.075787+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:10Z"
+}

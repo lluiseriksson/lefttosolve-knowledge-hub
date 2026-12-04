@@ -1,0 +1,37 @@
+{
+  "id": "mo-278852",
+  "title": "Center of a split unipotent group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/278852",
+  "module": "OMAStatements.S_mo_278852",
+  "file": "statements/mo-278852.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278852.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $N$ be a unipotent algebraic group over a field $k$ of characteristic $p>0$.\nAssume that $N$ is split (i.e. it admits a filtration whose quotients are isomorphic to the additive group).\nIn particular, it is smooth and connected (since the additive group is smooth and connected and these two properties are stable under passing to extensions).\n\nThen which of the following subgroups of $N$ are split?\n\n• the (scheme-theoretic) center of $N$ (or its identity component)\n• the maximal smooth central $k$-subgroup of $N$ (or its identity component)\n• the cc$kp$-kernel of $N$ (i.e. the maximal smooth connected central $p$-torsion $k$-subgroup of $N$)",
+  "lean": "theorem main :\n (∀ (R : Type) [CommRing R] [CharP R 2] (c : R),\n (∀ a b d : V R, op c (op c a b) d = op c a (op c b d)) ∧\n (∀ a : V R, op c 0 a = a ∧ op c a 0 = a ∧ ∃ b, op c a b = 0 ∧ op c b a = 0) ∧\n (∀ a : V R, (∀ b, op c a b = op c b a) ↔ P c a.1 a.2.1 = 0 ∧ a.2.2.1 = 0) ∧\n (∀ a b : V R, P c a.1 a.2.1 = 0 → op c a b = a+b) ∧\n (∀ r : R, r^2=c → ∀ x y : R, P c x y = 0 ↔ ∃ u, x=u+r*u^2 ∧ y=u^2)) ∧\n (∀ x y : K[X], P (C s) x y = 0 → x.natDegree = 0 ∧ y.natDegree = 0) ∧\n (∃ x y : K, P s x y = 0 ∧ y ≠ 0)",
+  "solution": {
+    "problem_id": "mo-278852",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-278852.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:46:19.091631+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:57Z"
+}

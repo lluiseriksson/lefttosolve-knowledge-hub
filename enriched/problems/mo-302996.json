@@ -1,0 +1,36 @@
+{
+  "id": "mo-302996",
+  "title": "What is the consistency limit of accumulative typing below $\\omega_1^{CK}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/302996",
+  "module": "OMAStatements.S_mo_302996",
+  "file": "statements/mo-302996.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302996.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Th_\\zeta$ be a Mono-sorted first order theory with $\\zeta$ representing some recursive ordinal notation system.\n\nPrimitives: =, $\\in$, $T_0, T_1, ..,T_i,..$ where i is an $\\zeta$ ordinal, and each $T_i$ is a unary predicate symbol.\n\nAxioms: those of first order identity theory +\n\n• Extensionality: $\\forall a,b [\\forall x (x \\in a \\leftrightarrow x \\in b) \\to a=b]$\n\n• Comprehension: if $\\phi(y)$ is a formula in which symbol $``y\"$ occurs free, and only free, and symbol $``x\"$ never occurrs, then all closures of:\n\n$$\\exists x [T_{i+1}(x) \\wedge \\forall y (y \\in x \\leftrightarrow T_i(y) \\wedge \\phi(y))]$$, \nare axioms.\n\n• Membership: $\\forall x,y \\ [y \\in x \\to ( T_{i+1}(x) \\leftrightarrow T_i(y))] $\n\n• Accumulation: if $i<j$, then $\\forall x [T_i(x) \\to T_j(x)]$\n\n• Ground: $\\forall x [T_0(x) \\to \\forall y (y \\not \\in x)]$\n\nThis is a simple theory of sets with accumulative typing that are indexed below the limit of all $\\zeta$ ordinals. \n\nObviously we can have many theories of that kind, so we can have $Th_\\eta$, $Th_\\delta$, .. etc where $\\eta, \\delta,..$ are recursive ordinal notation systems, in general we can have a theory $Th_\\alpha$ for each $\\alpha \\in \\mathcal{O}$, where …",
+  "lean": "theorem main : ∀ a : Ordinal, (∃ (D : Type) (_ : Nonempty D) (m : D → D → Prop) (t : Ordinal → D → Prop), Models a D m t) ↔ a ≤ 3",
+  "solution": {
+    "problem_id": "mo-302996",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-302996.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:08:32.852355+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:15:06Z"
+}

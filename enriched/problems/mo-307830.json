@@ -1,0 +1,37 @@
+{
+  "id": "mo-307830",
+  "title": "Is singular Cauchy operator bounded in Morrey spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/307830",
+  "module": "OMAStatements.S_mo_307830",
+  "file": "statements/mo-307830.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-307830.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The singular Cauchy operator is defined by\n$$S_\\Gamma :f \\to \\int_\\Gamma \\frac{f(\\xi)}{\\xi-z} d\\xi , z\\in \\Gamma.$$\nIs this operator bounded in Morrey spaces and weighted Morrey spaces? i.e.\nis there a constant $c$ such for any $f$ belongs to Morrey space the following inequality is true\n$$|| S_\\Gamma f|| < c ||f\\|$$",
+  "lean": "theorem main : ∃ C : ℝ, ∀ f : ℝ → ℝ, Integrable f → ∃ g : ℝ → ℝ, Integrable g ∧ (∀ᵐ x ∂volume, Tendsto (trunc f x) (𝓝[>] 0) (𝓝 (g x))) ∧ (∫ x, |g x|) ≤ C * ∫ x, |f x|",
+  "solution": {
+    "problem_id": "mo-307830",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-307830.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:50:39.873156+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:29Z"
+}

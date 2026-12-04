@@ -1,0 +1,37 @@
+{
+  "id": "mo-424029",
+  "title": "The Weyl dimension formula for fundamental weights",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/424029",
+  "module": "OMAStatements.S_mo_424029",
+  "file": "statements/mo-424029.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424029.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Weyl dimension formula is an equation to calculate the dimension of a simple $\\frak{g}$-module $V_{\\lambda}$, of highest weight $\\lambda$, for $\\frak{g}$ a complex semisimple Lie algebra. Explicitly it says\n$$\n\\frac{\\prod _{\\alpha \\in \\Delta ^{+}}(\\varpi_x +\\rho ,\\alpha )}{\\prod _{\\alpha \\in \\Delta ^{+}}(\\rho ,\\alpha )},\n$$\nwhere $\\rho$ is the half-sum of positive roots. Is there a simplification of this formula when $\\lambda$ is a fundamental weight? Where can I find some basic explicit determinations of this formula for concrete fundamemtal weights?",
+  "lean": "theorem main :\n    (∀ {R I : Type} [Fintype R] [Fintype I] [DecidableEq I]\n      (c : R → I → ℕ) (x : I),\n      let h := fun a : R => ∑ i : I, (c a i : ℚ)\n      (∀ a, h a ≠ 0) →\n      (∏ a : R, ∑ i : I, (c a i : ℚ) * (1 + if i = x then 1 else 0)) /\n        (∏ a : R, h a) =\n      ∏ a ∈ Finset.univ.filter (fun a => c a x ≠ 0), (h a + c a x) / h a) ∧\n    (∀ k m : ℕ,\n      (∏ i ∈ Finset.range k, ∏ j ∈ Finset.range m,\n        ((i : ℚ) + j + 2) / ((i : ℚ) + j + 1)) = ((k + m).choose k : ℚ))",
+  "solution": {
+    "problem_id": "mo-424029",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-424029.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:00:43.473248+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:15:03Z"
+}

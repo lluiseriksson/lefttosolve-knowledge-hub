@@ -1,0 +1,37 @@
+{
+  "id": "mo-207666",
+  "title": "On Abelian Galois Covering",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/207666",
+  "module": "OMAStatements.S_mo_207666",
+  "file": "statements/mo-207666.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207666.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a complete quadrangle $\\Delta$ in $\\mathbb{CP}^2$ (i.e. the union of the six\nlines through points $P_1$, $P_2$, $P_3$ and $P_4$ in general position). Let $f: Y := \\hat{\\mathbb{CP}^2}(P_1, \\dots, P_4) \\rightarrow \\mathbb{CP}^2$ be the Del Pezzo surface of degree $5$. For $j = 1, 2, 3$, let $L'_{j} := H - E_{j} - E_{4}$ and $L_{j} := H - (E_{1} + E_{2} + E_{3}) + E_{j}$, where $H$ is the strict total transform of the line on $\\mathbb{CP}^2$, and $E_{1}, \\dots, E_{4}$ are the exceptional curves resulting from the blowups. Consider a normal crossing divisor $D := L_1 + L_2 + L_3 + L'_{1} + L'_{2} + L'_{3} + E_{1} + E_{2} + E_{3} + E_{4}$ on $Y$. It is known that there is a smooth Galois cover $p: S \\rightarrow Y$ with Galois group $(\\mathbb{Z}/5\\mathbb{Z})^2$ and with $q = 2$. \n\nI have the following question:\n\nQuestion. \n\nLet $c_3$ and $c_4$ be the generic lines through points $P_3$ and $P_4$ of $\\Delta$ (i.e. it do not belong to the branch locus). Let $C_{3}$, $C_{4}$ and $C_{E}$ denote the lifts of the curves $H - E_{3}$, $H - E_{4}$, and $E_{4}$ in $S$. How to compute the intersection numbers $C_{3} \\cdot C_{4}$ and $C_{4} \\cdot C_{E}$? \n\nIt seems to me the curves $C_{4}$ …",
+  "lean": "theorem main :\n    ∀ (DivS : Type) [AddCommGroup DivS]\n      (intersectionS : DivS →+ DivS →+ ℤ) (pull : DivY →+ DivS)\n      (C₃ C₄ C_E : DivS),\n      (∀ a b, intersectionS (pull a) (pull b) = 25 * intersectionY a b) →\n      pull (basisDiv 0 - basisDiv 3) = C₃ →\n      pull (basisDiv 0 - basisDiv 4) = C₄ →\n      pull (basisDiv 4) = 5 • C_E →\n      intersectionS C₃ C₄ = 25 ∧ intersectionS C₄ C_E = 5",
+  "solution": {
+    "problem_id": "mo-207666",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-207666.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:08:12.99996+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:13:54Z"
+}

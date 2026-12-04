@@ -1,0 +1,37 @@
+{
+  "id": "mo-321490",
+  "title": "Index of the congruence subgroups of $PGL_2(\\mathbb{Z}_p)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/321490",
+  "module": "OMAStatements.S_mo_321490",
+  "file": "statements/mo-321490.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321490.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Gamma_n$ be the $n$-th congruence subgroup of $GL(2,\\mathbb{Z}_p)$. So $\\Gamma_n$ consists of matrices in $GL(2,\\mathbb{Z}_p)$ which are congruent to the identity matrix modulo $p^n$. Let $Z(\\Gamma_n)$ the the center of $\\Gamma_n$. \n\nMy question is to compute the index $[\\Gamma_n/Z(\\Gamma_n):\\Gamma_{n+1}/Z(\\Gamma_{n+1})]$\n\nI know that the index of $[\\Gamma_n:\\Gamma_{n+1}]=p^4$. I also know that if $G_n$ is the $n$-th congruence subgroup of $SL(2,\\mathbb{Z}_p)$, then the index of $[G_n:G_{n+1}]$ is probably $p^3$ \n\n(because the topological generators of $G_n$ are $1+p^nE_{2,1}, 1+p^nE_{1,2} $ and $ (1+p^n)E_{1,1}+(1+p^n)^{-1}E_{2,2}$).\n\nHere $E_{i,j}$ is the elementary matrix having $1$ at $(i,j)$-th place and $0$ elsewhere.\n\nI can't figure out the the index $[\\Gamma_n/Z(\\Gamma_n):\\Gamma_{n+1}/Z(\\Gamma_{n+1})]$, that is the index of the congruence subgroups of $PGL_2(\\mathbb{Z}_p)$. \n\nAny help is welcome. Thanks in advance.",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (n : ℕ), 0 < n →\n    ∃ h : congruence p (n + 1) ≤ congruence p n,\n      let f := (QuotientGroup.mk' (Subgroup.center ↥(congruence p n))).comp (Subgroup.inclusion h)\n      f.ker = Subgroup.center ↥(congruence p (n + 1)) ∧ f.range.index = p ^ 3",
+  "solution": {
+    "problem_id": "mo-321490",
+    "handle": "AndreaCicca",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144445",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T23:38:42.153673+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:58Z"
+}

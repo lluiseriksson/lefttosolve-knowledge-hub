@@ -1,0 +1,36 @@
+{
+  "id": "mo-392856",
+  "title": "Galois-action on spectral sequence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/392856",
+  "module": "OMAStatements.S_mo_392856",
+  "file": "statements/mo-392856.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392856.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_\\bullet\\to S$ be a proper surjective hypercover of a $k$-scheme by smooth proper $k$-schemes. This gives a proper surjective hypercover $X'_\\bullet\\to S_{\\bar{k}}$ where $X'_n:=X_n\\times_k \\bar{k}$ and thus for a (pro-)étale sheaf $\\mathcal{F}$ on $S_\\bar{k}$ we get a spectral sequence\n$$E_1^{p,q}:H^{q}(X'_p,\\mathcal{F}\\vert_{X'_p})\\Rightarrow H^{p+q}(S_\\bar{k},\\mathcal{F}).$$\nMy question is if this is Galois-equivariant. I'd naively would think so, but it is not explicitly mentioned in sources I've seen, which makes me sceptical. This would be quite convenient even if we don't care for the Galois-action per se, but would also give \"early\" degeneration since there are only trival morphisms between representations of unequal weight, right? If the spectral sequence is not Galois-equivariant, can we fix it by Tate-twists (which is what we have to do to for the Hodge-Tate decomposition)?",
+  "lean": "theorem main : ∀ (k L K : Type) [Field k] [Field L] [Field K] [Algebra k L]\n    [FiniteDimensional k L] [Algebra.IsSeparable k L] [Algebra k K] [IsAlgClosure k K]\n    (F : (L →ₐ[k] K) → AddCommGrpCat.{0}),\n    ∃ T : (L →ₐ[k] K) → AddCommGrpCat.{0},\n      (∀ x, Nonempty (F x ≃+ T x)) ∧\n      ∀ (g : K ≃ₐ[k] K) x, Nonempty (T x ≃+ T (g.toAlgHom.comp x))",
+  "solution": {
+    "problem_id": "mo-392856",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-392856.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:19:32.201472+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:13:52Z"
+}

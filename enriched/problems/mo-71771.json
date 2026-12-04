@@ -1,0 +1,37 @@
+{
+  "id": "mo-71771",
+  "title": "Can I recognize the quotient of a group by a closed subgroup? (for example the standard representation of S3 in GL(2,C))",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/71771",
+  "module": "OMAStatements.S_mo_71771",
+  "file": "statements/mo-71771.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-71771.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The first question might be too much in general.\n\nThe cases I'd like to understand in practice are quotients (as algebraic varieties) of GL(n,C) (or SL(n,C) if you prefer) by finite subgroups.\nIs there anything I can say about the quotient (set of cosets)?\n\nThe babiest case would be the standard rep of the dihedral/symmetric group $S_3$.\nWhat is $GL(2,C)/S_3$? Or $SL(2,C)/S_3$ if it makes things easier?\n\nEssentially what I'm trying to do is embed a finite group in a special group (in the technical sense) and understanding what the quotient is.\n\nAny ideas or references?",
+  "lean": "theorem main : ∃ E : (Plane →ₗ[ℂ] V) ≃ₗ[ℂ] Centered,\n  (∀ (f : Plane →ₗ[ℂ] V) (i : Fin 3), (E f).1 i = f (vertex i)) ∧\n  (∀ (f : Plane →ₗ[ℂ] V), Function.Bijective f ↔ Submodule.span ℂ (Set.range (E f).1) = ⊤) ∧\n  (∀ (f g : Plane →ₗ[ℂ] V), (∃ σ : Equiv.Perm (Fin 3), ∀ x, g x = f (permPlane σ x)) ↔\n    (∃ σ : Equiv.Perm (Fin 3), ∀ i, (E g).1 i = (E f).1 (σ i)))",
+  "solution": {
+    "problem_id": "mo-71771",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-71771.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:25:57.374786+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:45Z"
+}

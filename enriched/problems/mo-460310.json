@@ -1,0 +1,36 @@
+{
+  "id": "mo-460310",
+  "title": "Differentials in the Atiyah-Hirzebruch spectral sequence for a bounded generalized cohomology theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/460310",
+  "module": "OMAStatements.S_mo_460310",
+  "file": "statements/mo-460310.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460310.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\res}{\\mathrm{res}}$Let $X$ be a connected finite CW complex, and let $E$ be a bounded spectrum. For simplicity, let me assume that it has homotopy groups concentrated in degrees 0,1,2.\n\nThen, one can consider the associated Atiyah-Hirzebruch spectral sequence to compute the cohomology groups $E^n(X)$ with $E_2$ page given by $$E_2^{p,q}=H^p(X;E^q(\\mathrm{pt}))=H^p(X;\\pi_{-q}E)\\Rightarrow E^{p+q}(X).$$ Now, the $d_2$ differentials correspond to the $k$-invariants of $E$. More precisely, if $\\psi_0:HE_0\\rightarrow\\Sigma^2HE_1$ denotes the first $k$-invariant of $E$, then $d_2:E_2^{p,0}\\rightarrow E_2^{p+2,-1}$ is the stable cohomology operation corresponding to $\\psi_0$. Likewise, if if $\\psi^{\\res}_1:HE_1\\rightarrow\\Sigma^2HE_2$ denotes the (restriction of) the second $k$-invariant of $E$, then $d_2:E_2^{p,-1}\\rightarrow E_2^{p+2,-2}$ is the stable cohomology operation corresponding to $\\psi^{\\res}_1$.\n\nAssuming that I completely understand the second $k$-invariant $\\psi_1$ of $E$, i.e. not only its restriction $\\psi^{\\res}_1$, is there is a similar description of the $d_3$ differential of this spectral sequence? More specifically, what would I need to know about …",
+  "lean": "theorem main :\n    ∀ (B T A U V C : Type*) [AddCommGroup B] [AddCommGroup T]\n      [AddCommGroup A] [AddCommGroup U] [AddCommGroup V] [AddCommGroup C]\n      (incl : B →+ T) (proj : T →+ A) (k₀ : A →+ U)\n      (forget : V →+ T) (k₁ : T →+ C),\n      Function.Exact incl proj → Function.Exact proj k₀ →\n      Function.Exact forget k₁ →\n      ∃! d₃ : k₀.ker →+ C ⧸ (k₁.comp incl).range,\n        (∀ (x : k₀.ker) (c : C),\n          d₃ x = (c : C ⧸ (k₁.comp incl).range) ↔\n            ∃ t, proj t = x.val ∧ k₁ t = c) ∧\n        (∀ x : k₀.ker, d₃ x = 0 ↔\n          ∃ v, proj (forget v) = x.val)",
+  "solution": {
+    "problem_id": "mo-460310",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-460310.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:23:50.980804+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:12Z"
+}

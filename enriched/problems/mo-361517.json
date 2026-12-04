@@ -1,0 +1,37 @@
+{
+  "id": "mo-361517",
+  "title": "Schrodinger operator with matrix potential",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/361517",
+  "module": "OMAStatements.S_mo_361517",
+  "file": "statements/mo-361517.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361517.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is inspired by attempts to extend in some way Shen's 1999 \"On fundamental solutions of generalized Schrödinger operators\" to Schrödinger operators $- \\Delta + V $ with some matrix potential $V : \\mathbb{R}^d \\rightarrow \\mathbb{M}^{n \\times n}$ that is symmetric and positive definite a.e. on $\\mathbb{R}^d$.\n\nSuppose we have some matrix function $M : \\mathbb{R}^d \\rightarrow \\mathbb{M}^{n \\times n}$ that is symmetric and positive definite a.e. on $\\mathbb{R}^d$ (intuitively, some sort of \"Agmon function\" on $\\mathbb{R}^d$ related to our matrix potential). If we are lucky and have $n = d$ then $M$ canonically induces a metric on $\\mathbb{R}^d$. Namely, just define \\begin{equation} d(x, y) = \\inf_\\gamma \\int_0^1 \\langle M(\\gamma(t)) \\gamma '(t), \\gamma'(t) \\rangle_{ \\mathbb{R}^d} ^\\frac12 \\, dt \\tag{1}\\label{Metric}\\end{equation} where the infimum is over all absolutely continuous curves $\\gamma : [0, 1] \\rightarrow \\mathbb{R}^d$ where $\\gamma(0) = x$ and $\\gamma(1) = y$. \n\nIf $n \\neq d$ then there seems no natural way to do this while \"preserving\" the matrix structure of $M$. That is, I don't want to look at something like $$d(x, y) = \\inf_\\gamma \\int_0^1 …",
+  "lean": "theorem main : ¬ ∃ D : (d n : ℕ) → MatField d n → X d → X d → ℝ,\n (∀ d n, 0 < d → 0 < n → ∀ (M : MatField d n), (∀ᵐ z ∂volume, (M z).PosDef) → ∀ x y, x ≠ y → 0 < D d n M x y) ∧\n (∀ d, 0 < d → ∀ (M : MatField d d), (∀ᵐ z ∂volume, (M z).PosDef) → ∀ x y, D d d M x y = pathDist M x y)",
+  "solution": {
+    "problem_id": "mo-361517",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-361517.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:54:53.009756+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:27Z"
+}

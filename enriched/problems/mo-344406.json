@@ -1,0 +1,36 @@
+{
+  "id": "mo-344406",
+  "title": "Is the Lie algebra of a flat group scheme still flat?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/344406",
+  "module": "OMAStatements.S_mo_344406",
+  "file": "statements/mo-344406.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344406.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{O}$ be a discrete valuation ring, and $\\mathcal{G}$ is a flat group scheme over $\\mathcal{O}$, we may assume the generic fiber is reductive. Then can we define its Lie algebra, and whether it is flat?\n\nPS: given a reductive group $G$ and a parabolic subgroup $P$, we can construct a groups scheme over $\\mathcal{O}$ with generic fiber $G$ and special fiber $P$, it seems not to be flat group scheme",
+  "lean": "theorem main : ∀ (R C : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]\n    [AddCommGroup C] [Module R C], Module.Flat R (Module.Dual R C)",
+  "solution": {
+    "problem_id": "mo-344406",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-344406.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:16:18.213952+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:13:51Z"
+}

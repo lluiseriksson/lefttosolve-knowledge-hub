@@ -1,0 +1,37 @@
+{
+  "id": "mo-271427",
+  "title": "Questions about cluster $\\mathcal{X}$-varieties and amalgamation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/271427",
+  "module": "OMAStatements.S_mo_271427",
+  "file": "statements/mo-271427.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-271427.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to learn the amalgamation of two cluster seeds and I am reading the paper https://arxiv.org/pdf/math/0508408.pdf written by V.V. Fock and A. B. Goncharov. I am at a loss for the Lemma 2.2. on page 9.\n\nMy question is (a) I don't find a function $c$ on $K$.\n\n(b) I don't understand the proof of Lemma 2.2, who can explain it clearly? Or offer me some relative papers. Any help will be appreciated.",
+  "lean": "theorem main : ∀ {K : Type} [Fintype K] [DecidableEq K] (S T F : Set K) (_ : S ∪ T = Set.univ) (_ : S ∩ T ⊆ F) (a b : K → K → ℚ) (_ : Supported S a) (_ : Supported T b) (d : K → ℚ) (_ : ∀ i, 0 < d i) (_ : ∀ i j, a i j / d j = -(a j i / d i)) (_ : ∀ i j, b i j / d j = -(b j i / d i)) (x y : K → ℝ) (_ : ∀ i, 0 < x i ∧ 0 < y i) (_ : ∀ i, i ∉ S → x i = 1) (_ : ∀ i, i ∉ T → y i = 1),\n let c := fun i j => a i j + b i j\n let z := fun i => x i * y i\n (∀ i j, c i j / d j = a i j / d j + b i j / d j) ∧\n (∀ k, k ∈ S → k ∉ F → (∀ i j, mutate c k i j = mutate a k i j + b i j) ∧ (∀ i, xm c z k i = xm a x k i * y i)) ∧\n (∀ k, k ∈ T → k ∉ F → (∀ i j, mutate c k i j = a i j + mutate b k i j) ∧ (∀ i, xm c z k i = x i * xm b y k i))",
+  "solution": {
+    "problem_id": "mo-271427",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-271427.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T01:55:40.706801+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:15:08Z"
+}

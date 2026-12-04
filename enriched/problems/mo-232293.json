@@ -1,0 +1,37 @@
+{
+  "id": "mo-232293",
+  "title": "A functor on the category of rings, algebras or compact Hausdorff topological space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/232293",
+  "module": "OMAStatements.S_mo_232293",
+  "file": "statements/mo-232293.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-232293.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $R$ is a unital ring or a complex or real (Banach or $C^{*}$) algebra.\n\nWe define a relation $M$ on $R$ as follows: $$a\\;M b \\;\\;\\; \\text{iff}\\;\\; a=xy,\\;b=yx \\;\\; \\text{for some}\\;\\; x,y\\in R$$ It is a reflexive and symmetric (but not transitive ) relation. We define an equivalent relation $\\simeq$ on $R$ as follows:\n\n$a\\simeq b$ if there are $p_{i}\\in R,\\;i=0,1,\\ldots,n$ with $$\\begin{cases}a=p_{0},\\;\\; b=p_{n},&\\\\ p_{i} \\; M\\; p_{i+1}\\end{cases}$$\n\nThe space of nilpotent elements of $R$, denoted by $N(R)$, is a saturated subset of $R$, with respect to this equivalent relation, while the space of idempotent elements is not necessarily a saturated subset.\n\nNotation: $M_{n}(R)$ is the space of $n\\times n$ matrices with entries in $R$.\n\nThe natural mapping $M_{n}(R) \\to M_{n+1} (R)$ with $A \\mapsto A\\oplus 0$ sends nilpotent elements to nilpotent elements. Moreover the above equivalent relation is preserved under this map. \n\nWe consider $\\bigcup_{n=1}^{\\infty} N(M_{n}(R))$, the union of all nilpotent matrices of all size. The equivalent relation $\\simeq$ has a natural extension to the later space: $A\\simeq B$ if there are natural numbers $k,p$ such that $A\\oplus 0_{k} …",
+  "lean": "theorem main :\n    (∀ (R : Type u) [Ring R] (a b : R), Chain a b → (IsNilpotent a ↔ IsNilpotent b)) ∧\n    ∃ F : ∀ {R S : Type u} [Ring R] [Ring S], (R →+* S) → Classes R → Classes S,\n      (∀ (R S : Type u) [Ring R] [Ring S] (f : R →+* S) (a : Rep R),\n        F f (Quot.mk Stable a) = Quot.mk Stable (image f a)) ∧\n      (∀ (R : Type u) [Ring R] (a : Classes R), F (RingHom.id R) a = a) ∧\n      (∀ (R S T : Type u) [Ring R] [Ring S] [Ring T] (f : R →+* S) (g : S →+* T) (a : Classes R),\n        F (g.comp f) a = F g (F f a))",
+  "solution": {
+    "problem_id": "mo-232293",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-232293.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:09:24.086255+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-116306",
+  "title": "Transforming the Dirac Operator on $S^1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/116306",
+  "module": "OMAStatements.S_mo_116306",
+  "file": "statements/mo-116306.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-116306.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is related to my question https://math.stackexchange.com/questions/252742/transforming-the-dirac-operator-on-s1 on stack exchange which has not yet received an answer. For the purposes of this question, fix the spin structure over $S^1$ to be given by the connected double cover. \n\nSections of the bundle of spinors on $S^1$ can be thought of in two ways. First, by trivializing the bundle over $U_1 = S^1 \\setminus \\{i\\}$ and $U_2 = S^1 \\setminus \\{-i\\},$ sections can be considered as pairs of real valued functions $f_1, f_2$ defined on $\\mathbb{R}$ such that $f_1(\\frac{1}{x}) = f_2(x)$ when $x> 0,$ and $f_1(\\frac{1}{x}) = -f_2(x)$ when $x< 0.$ Following Lawson/Michelson's \"Spin Geometry,\" we can compute the Dirac operator locally. For example, $ f_1 \\rightarrow i\\frac{df_1}{dx}.$\n\nWe can also identify the sections as function $f: S^1 \\rightarrow \\mathbb{C}$ such that $f(-\\theta) = -f(\\theta)$ by the procedure described here https://math.stackexchange.com/questions/250835/expressing-the-sections-of-the-mobius-bundle-on-s1-as-globally-defined-real-v. When we identify sections this way, I have seen the Dirac operator expressed as $f \\rightarrow -i\\frac{df}{d\\theta}.$ However I …",
+  "lean": "theorem main : ∀ (f : ℝ → ℂ), Differentiable ℝ f →\n    (∀ t : ℝ, f (t + 2 * Real.pi) = -f t) →\n    let a : ℝ → ℝ := fun x => 2 * Real.arctan x - Real.pi / 2\n    let b : ℝ → ℝ := fun x => Real.pi / 2 - 2 * Real.arctan x\n    let D : (ℝ → ℂ) → ℝ → ℂ := fun g t => -Complex.I * deriv g t\n    (∀ t, D f (t + 2 * Real.pi) = -D f t) ∧\n    (∀ x, D f (a x) = -Complex.I * ((1 + (x : ℂ)^2) / 2) * deriv (f ∘ a) x) ∧\n    (∀ x, D f (b x) = Complex.I * ((1 + (x : ℂ)^2) / 2) * deriv (f ∘ b) x) ∧\n    (∀ x > 0, (f ∘ a) (1/x) = (f ∘ b) x ∧ (D f ∘ a) (1/x) = (D f ∘ b) x) ∧\n    (∀ x < 0, (f ∘ a) (1/x) = -(f ∘ b) x ∧ (D f ∘ a) (1/x) = -(D f ∘ b) x)",
+  "solution": {
+    "problem_id": "mo-116306",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-116306.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:30:15.275741+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:37Z"
+}

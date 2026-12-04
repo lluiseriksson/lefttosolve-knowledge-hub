@@ -1,0 +1,37 @@
+{
+  "id": "mo-383780",
+  "title": "symplectic Runge-Kutta for matrix differential equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/383780",
+  "module": "OMAStatements.S_mo_383780",
+  "file": "statements/mo-383780.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383780.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to solve, for $t>0$ the following matrix differential equation:\n\n$$U'(t)=H(t)U(t)$$\n\nwith initial condition $U(t=0)=U_0$ ($2N\\times2N$, symplectic and unitary matrix) and $H(t=0)=H_0$ ($2N\\times2N$, Hamiltonian and skew-Hermitian matrix). Both the matrices $H(t)$ and $U(t)$ are supposed to be smooth on the $t$ parameter.\n\nI searched though the literature for some Runge-Kutta methods that preserve the symplectic structure of this problem and I could find few references dealing with this problem. However they do not provide details about the implementation such as, for example, the coefficients of the Runge-Kutta method.\n\nDo you know any reference that could help me? Or, even better, can anyone directly help me with this problem?",
+  "lean": "theorem main :\n    ∀ (N : ℕ) (H : ℝ → Mat N),\n      (∀ i j, ContDiff ℝ ⊤ (fun t => H t i j)) →\n      (∀ t : ℝ, 0 ≤ t → (H t).conjTranspose = -H t ∧\n        (H t).transpose * J N + J N * H t = 0) →\n      ∀ (t h : ℝ), 0 ≤ t → 0 < h → ∀ U : Mat N,\n        let A : Mat N := (↑(h / 2) : ℂ) • H (t + h / 2)\n        let Y := (1 - A)⁻¹ * U\n        let V := (1 + A) * Y\n        IsUnit (1 - A) ∧\n        (∃! W : Mat N, W = U + A * W) ∧\n        Y = U + A * Y ∧\n        V = U + (↑h : ℂ) • (H (t + h / 2) * Y) ∧\n        V.conjTranspose * V = U.conjTranspose * U ∧\n        V.transpose * J N * V = U.transpose * J N * U",
+  "solution": {
+    "problem_id": "mo-383780",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-383780.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:18:25.947452+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:14:14Z"
+}

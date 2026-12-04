@@ -1,0 +1,43 @@
+{
+  "id": "oeis-a338139",
+  "title": "A338139: Number of ways to write n as x^2 + y^2 + z^2 + w^2 with x^2 + 26*y^2 - 11*x*y a power of two (including 2^0 = 1), where x, y, z, w",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A338139",
+  "module": "OMAStatements.S_oeis_a338139",
+  "file": "statements/oeis-a338139.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a338139.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) > 0 for all n > 0. Moreover, any positive integer n congruent to 1 or 2 modulo 4 can be written as x^2 + y^2 + z^2 + w^2 with x, y, z, w nonnegative integers such that x^2 + 26*y^2 - 11*x*y = 4^k for some nonnegative integer k.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ x y z w k : ℕ, z ≤ w ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n      (x ^ 2 + 26 * y ^ 2 - 11 * x * y : ℤ) = 2 ^ k",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a338139.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, n ≤ 300 →\n    (0 < n → ∃ x y z w k : ℕ, z ≤ w ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n    (x ^ 2 + 26 * y ^ 2 - 11 * x * y : ℤ) = 2 ^ k)"
+    },
+    {
+      "id": "oeis-a338139.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 300 < n →\n    (0 < n → ∃ x y z w k : ℕ, z ≤ w ∧ n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧\n    (x ^ 2 + 26 * y ^ 2 - 11 * x * y : ℤ) = 2 ^ k)"
+    }
+  ],
+  "enriched_utc": "2026-12-04T02:15:23Z"
+}
