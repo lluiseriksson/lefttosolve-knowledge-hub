@@ -1,0 +1,37 @@
+{
+  "id": "mo-402202",
+  "title": "Projective resolution of a dual coefficient system",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/402202",
+  "module": "OMAStatements.S_mo_402202",
+  "file": "statements/mo-402202.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402202.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was trying to read the paper \"Equivariant minimal models\" by G. Triantafillou(1982) and was trying to compute cohomology of a system of DGA with rational coefficient system. Given a finite group $G,$ let $\\mathcal{O}_G$ be the category of canonical orbits. Let $\\underline{V}$ be a dual rational coefficient system which is a covariant functor from $\\mathcal{O}_G$ to rational vector spaces (denote this category by $Vec^*_G$). If I have a system of $DGA$, say $U$, then $$H^*(U;\\underline{V})\\cong H^*(Hom(\\underline{V},U)).$$ Here, $Hom$ means of morphism in $Vec^*_G.$ By a spectral sequence $$E_2^{s,t}=Ext^s(\\underline{V},\\underline{H}^t(U)) \\implies H^{s+t}(U,\\underline{V}).$$ This is constructed by taking a projective resolution $\\underline{V}^*$ of $\\underline{V}$ and the double complex $Hom(\\underline{V}^*,U).$ Here is my question:\n\nHow to take a projective resolution of $\\underline{V}$?\n\nFrom her paper, I could only see the existence of projective cover of a rational coefficient system $M$ which are contravariant functors from $\\mathcal{O}_G$ to rational vector spaces (in this category she proved the existence of projective cover for every such functor). Since $\\underline{V}$ …",
+  "lean": "theorem main : ∀ (C : Type) [SmallCategory C] (V : C ⥤ ModuleCat.{0} ℚ),\n    Nonempty (ProjectiveResolution V)",
+  "solution": {
+    "problem_id": "mo-402202",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-402202.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:32:05.219996+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:47:02Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-433742",
+  "title": "Product decomposition for intersection of a parabolic with a mirabolic of a closed subgroup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/433742",
+  "module": "OMAStatements.S_mo_433742",
+  "file": "statements/mo-433742.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-433742.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a reductive group defined over $\\mathbb{Z}_{p}$ and let $H$ be a closed reductive subgroup of $G$. Let $Q_{G}$ be a parabolic subgroup of $G$ with Levi decomposition $Q_{G} = L_{G} \\ltimes N_{G}$ and let $Q_{H}$ be a parabolic subgroup of $H$ with Levi decomposition $Q_{H} = L_{H} \\ltimes N_{H}$. Let $M_{H}$ be a mirabolic subgroup of $Q_{H}$ i.e. there is a normal subgroup $L_{M} \\subset L_{H}$ such that $M_{H} = L_{H} \\ltimes N_{H}$.\n\nSuppose that the pair $(G, M_{H})$ is spherical i.e. $M_{H}$ has an open orbit on the (parabolic) flag variety $\\mathcal{F}_{G} := G/\\bar{Q}_{G}$ where $\\bar{Q}_{G}$ is the conjugate of $Q_{G}$ under the long Weyl element. Suppose that this orbit contains the image of $1$ for simplicity.\n\nIs it the case that the $M_{H}$-stabiliser of the image of $1$ in $\\mathcal{F}_{G}$ is compatible with the Levi decomposition of $\\bar{Q}_{G}$ i.e. $M_{H} \\cap \\bar{Q}_{G}$, decomposes as a product $(M_{H} \\cap L_{G}) \\ltimes (M_{H} \\cap N_{G})$? If not, are there conditions on $G, H$ which would make this true?",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R],\n (∀ fix, ∀ x y : R, (∃ g : Mat R, mir fix g ∧ g 0 1 = x ∧ g 1 1 = y) ↔ IsUnit (y-x)) ∧\n (∀ [CharZero R], ∀ fix, ∃ g : Mat R, mir fix g ∧ g 0 1 = 0 ∧ ¬ ∃ l n : Mat R, mir fix l ∧ diagM l ∧ mir fix n ∧ uni n ∧ g = l*n) ∧\n (∀ (S L N : Subgroup (GL (Fin 2) R)), (∀ g ∈ S, ∀ l ∈ L, ∀ n ∈ N, g = l*n → l ∈ S) → ∀ g ∈ S, (∃ l ∈ L, ∃ n ∈ N, g = l*n) → ∃ l ∈ S ⊓ L, ∃ n ∈ S ⊓ N, g = l*n)",
+  "solution": {
+    "problem_id": "mo-433742",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-433742.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:32:29.663408+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:46:50Z"
+}

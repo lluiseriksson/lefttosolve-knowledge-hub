@@ -1,0 +1,36 @@
+{
+  "id": "mo-510329",
+  "title": "About colimit-preserving approximation of functors from precubical sets to a cocomplete category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/510329",
+  "module": "OMAStatements.S_mo_510329",
+  "file": "statements/mo-510329.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510329.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\square^{\\text{op}}\\mathbf{Set}$ denote the category of precubical sets (only cubical face maps, no degeneracies), and let $F \\colon \\square^{\\text{op}}\\mathbf{Set} \\to \\mathcal{C}$ be a functor into a cocomplete category $\\mathcal{C}$. Consider the functor ($\\square[n]$ is the $n$-cube as a precubical set)\n$$\n\\widehat{F}(K) = \\int^{[n] \\in \\square} K_n \\cdot F(\\square[n]).\n$$\nThe functor $\\widehat{F}$ is colimit-preserving, and there is a natural transformation $\\widehat{F} \\Rightarrow F$. Moreover, if $F$ itself preserves colimits, then $\\widehat{F} \\cong F$.\n\nAre there general results, possibly under the assumption that\n$\\mathcal{C}$ is locally presentable, that characterize the class of\nprecubical sets $K$ for which the canonical map $\\widehat{F}(K) \\to F(K)$ is an isomorphism ? (class wich contains all $\\square[n]$)\n\nThe question above (in which precubical sets can be replaced by any presheaf category) is motivated by curiosity: I am interested in whether there are general criteria that characterize such precubical sets for a general functor $F$. Any references, partial results, or related work would be greatly appreciated.\n\nI give two examples now.\n\nGeometric …",
+  "lean": "theorem main :\n    ∀ (F : (Aᵒᵖ ⥤ Type u) ⥤ C) (K : Aᵒᵖ ⥤ Type u),\n      IsIso (colimit.desc _ (F.mapCocone (Presheaf.tautologicalCocone K))) ↔\n        PreservesColimit (CostructuredArrow.proj yoneda K ⋙ yoneda) F",
+  "solution": {
+    "problem_id": "mo-510329",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-510329.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:36:33.851691+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:47:04Z"
+}

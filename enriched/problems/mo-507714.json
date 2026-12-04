@@ -1,0 +1,37 @@
+{
+  "id": "mo-507714",
+  "title": "Asymptotic dominance of the origin singularity vs. arithmetic variance in heat-kernel traces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/507714",
+  "module": "OMAStatements.S_mo_507714",
+  "file": "statements/mo-507714.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507714.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am estimating the $L^2$ asymptotics of a prime fluctuation operator.\n\nLet $k_\\varepsilon(u) = e^{-u^2/4\\varepsilon}$ be a kernel with width $\\sqrt{\\varepsilon}$.\n\nConsider the distribution $D$:\n$$D(u) = \\sum_{n \\ge 2} \\Lambda(n) \\delta(u - \\log n) - e^u.$$\n\nI am looking at the Hilbert-Schmidt norm of the convolution as $\\varepsilon \\to 0^+$:\n$$\\mathcal{N}(\\varepsilon) = \\int_{\\mathbb{R}} \\left| (k_\\varepsilon * D)(u) \\right|^2 du$$\n\nStandard heuristics for linear statistics suggest the arithmetic variance (the diagonal sum $\\sum \\Lambda(n)^2$) should provide a leading-order contribution.\n\nHowever, the kernel $k_\\varepsilon$ is concentrated at $0$. The support of the discrete part of $D$ is strictly bounded away from the origin by $\\log 2$.\n\nMy Question:\nDoes the gap at $\\log 2$ force the arithmetic contribution to be exponentially suppressed in the limit $\\varepsilon \\to 0^+$?\n\nNaively, the pointwise bound gives an overlap of order $O(e^{-(\\log 2)^2/4\\varepsilon})$. I suspect the trace is dominated entirely by the singularity at the origin, but standard variance arguments would suggest a polynomial term. Does the cutoff width $\\sqrt{\\varepsilon}$ invalidate the variance …",
+  "lean": "theorem main :\n    (∀ ε > 0, ∀ u : ℝ, Summable (fun n : ℕ => ArithmeticFunction.vonMangoldt n *\n      Real.exp (-((u - Real.log (n : ℝ)) ^ 2) / (4 * ε)))) ∧\n    (∃ c δ : ℝ, 0 < c ∧ 0 < δ ∧ ∀ ε : ℝ, 0 < ε → ε < δ →\n      ENNReal.ofReal (c * Real.sqrt ε) ≤ ∫⁻ u : ℝ, ENNReal.ofReal (arithmetic ε u ^ 2)) ∧\n    (∃ c δ : ℝ, 0 < c ∧ 0 < δ ∧ ∀ ε : ℝ, 0 < ε → ε < δ →\n      ENNReal.ofReal (c * Real.sqrt ε) ≤ ∫⁻ u : ℝ, ENNReal.ofReal (fluctuation ε u ^ 2))",
+  "solution": {
+    "problem_id": "mo-507714",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-507714.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:35:55.063997+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:46:51Z"
+}

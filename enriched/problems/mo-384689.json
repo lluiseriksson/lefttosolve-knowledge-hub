@@ -1,0 +1,36 @@
+{
+  "id": "mo-384689",
+  "title": "Stability in coefficients for the rescaled radiative tranport equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/384689",
+  "module": "OMAStatements.S_mo_384689",
+  "file": "statements/mo-384689.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384689.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One form of the radiative transport equation is as follows:\n$$ v\\cdot \\nabla_x u + \\left(\\epsilon \\sigma_a(x) + \\frac{1}{\\epsilon}\\sigma_s(x)\\right) u - \\frac{1}{\\epsilon}\\sigma_a(x)\\int_{S^{n-1}} p(v,v')u(x,v')\\,dv'= 0$$\nHere $u = u(x,v)$, $x\\in X\\subset\\mathbb{R}^n$ for some convex domain $X$ with smooth boundary, $v\\in S^{n-1}$. The coefficients $\\sigma_a$ and $\\sigma_s$ are the absorbing and scattering coefficients respectively, which we assume to be in $L^\\infty$. We also assume $p(v,v') = p(v\\cdot v')$ integrates to 1 in the sense that $\\int p(v,v')dv' = 1$.\n\nWe also have the following boundary condition: define\n$$\\Gamma_- = \\{(x,v)\\in \\partial X\\times S^{n-1}: \\nu(x)\\cdot v < 0\\},$$\nwhere $\\nu(x)$ is the outer unit normal. Then we prescribe $u|_{\\Gamma_-} = g(x,v)$. It is known that in this case, solutions exist and live in the space\n$$W = \\{u\\in L^1(X\\times S^{n-1}): v\\cdot \\nabla_x u\\in L^1(X\\times S^{n-1}\\}$$\n\nMy question is this: Let $0<\\epsilon\\ll 1$ and $v$ solve the same equation, but with the $\\epsilon\\sigma_a(x)$ coefficient dropped from the integro-differential equation. Then can we say something along the lines of $\\|u - v\\|_{L^\\infty(X\\times S^{n-1})} = …",
+  "lean": "theorem main :\n    ∃ (a s : ℝ) (p : ℝ → ℝ) (u w : ℝ → Bool → ℝ → ℝ),\n      0 < a ∧ 0 < s ∧ (∀ t, 0 ≤ p t) ∧ p 1 + p (-1) = 1 ∧\n      (∀ ε : ℝ, 0 < ε → ∀ b : Bool,\n        let speed : ℝ := if b then 1 else -1\n        let inflow : ℝ := if b then 0 else 1\n        ContDiff ℝ ⊤ (u ε b) ∧ ContDiff ℝ ⊤ (w ε b) ∧\n        u ε b inflow = 1 ∧ w ε b inflow = 1 ∧\n        ∀ x ∈ Set.Ioo (0 : ℝ) 1,\n          speed * deriv (u ε b) x + (ε * a + s / ε) * u ε b x -\n            (a / ε) * (p 1 * u ε b x + p (-1) * u ε (!b) x) = 0 ∧\n          speed * deriv (w ε b) x + (s / ε) * w ε b x -\n            (a / ε) * (p 1 * w ε b x + p (-1) * w ε (!b) x) = 0) ∧\n      ∀ C δ : ℝ, 0 < δ → ∃ ε : ℝ, 0 < ε ∧ ε < δ ∧\n        ¬ (∀ᵐ x ∂(MeasureTheory.volume.restrict (Set.Ioo (0 : ℝ) 1)),\n          |u ε true x - w ε true x| ≤ C)",
+  "solution": {
+    "problem_id": "mo-384689",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-384689.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:31:22.115327+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:46:50Z"
+}

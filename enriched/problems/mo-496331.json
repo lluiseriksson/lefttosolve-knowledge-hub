@@ -1,0 +1,36 @@
+{
+  "id": "mo-496331",
+  "title": "What is the derivative of a Killing field-valued function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/496331",
+  "module": "OMAStatements.S_mo_496331",
+  "file": "statements/mo-496331.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496331.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a symmetric space and let $\\mathfrak g$ be its Lie algebra. We have a natural bundle homomorphism\n$$\\alpha: M \\times \\mathfrak g \\to TM.$$\nSpecifically, given $\\xi \\in \\mathfrak g$, we can think of $\\xi$ as a Killing field, and $\\alpha(x, \\xi)$ is the corresponding Killing vector at $T_x M$. By tensoring with $T^* M$ we can think of $\\alpha$ as a map $C^\\infty(M, T^* M \\otimes \\mathfrak g) \\to C^\\infty(M, T^* M \\otimes TM)$. What I'd like is a nice characterization of\n$$\\alpha \\circ d: C^\\infty(M, \\mathfrak g) \\to C^\\infty(M, T^* M \\otimes TM).$$\nIt is implicit in Section 3.4, and especially the proof of Theorem 3.10, of Analytic properties of stretch maps and geodesic laminations that if $M$ is the hyperbolic plane then\n$$\\nabla \\circ \\alpha = \\alpha \\circ d$$\nwhere $\\nabla$ is the Levi-Civita connection (suppressing the pullback by $u$ and the PDEs studied there, $\\phi \\in C^\\infty(M, \\mathfrak g)$ and $\\phi u$ is what we call $\\alpha(\\phi)$). In that case you can check it by writing everything in terms of the action of $SO(2, 1)$ on Minkowski spacetime explicitly.\n\nIs the equation $\\nabla \\circ \\alpha = \\alpha \\circ d$ true for general symmetric spaces? If it is, I …",
+  "lean": "theorem main :\n    (∀ p x y : Plane, dot ((2 • p - x) - (2 • p - y))\n      ((2 • p - x) - (2 • p - y)) = dot (x-y) (x-y)) ∧\n    ContDiff ℝ ⊤ (fun x : Plane => alpha x (u x)) ∧\n    (∀ x : Plane, HasFDerivAt (fun y => alpha y (u y)) J x) ∧\n    (∀ v w : Plane, dot (J v) w + dot v (J w) = 0) ∧\n    (∀ x : Plane, fderiv ℝ (fun y => alpha y (u y)) x (1,0) ≠\n      alpha x (fderiv ℝ u x (1,0)))",
+  "solution": {
+    "problem_id": "mo-496331",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-496331.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:35:17.332012+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:46:57Z"
+}

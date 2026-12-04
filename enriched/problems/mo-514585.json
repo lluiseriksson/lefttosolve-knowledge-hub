@@ -1,0 +1,36 @@
+{
+  "id": "mo-514585",
+  "title": "The Conway Normal Form and decreasing indices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/514585",
+  "module": "OMAStatements.S_mo_514585",
+  "file": "statements/mo-514585.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-514585.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Need help with proving Theorem 21 in Conway's On Numbers and Games.\n\nBackground\n\nConway comes up with a clever inductive definition of a transfinite summation. The following is paraphrased from On Numbers and Games, Chapter 3, pg. 32-33.\n\nSupposing we have the $\\beta$ term defined for every $\\beta<\\alpha$ (where $\\beta$ and $\\alpha$ are ordinals), we define the sum $$\\sum_{\\beta<\\alpha} r_{\\beta} \\omega^{y_\\beta}$$ as the simplest number with those terms. Then the next term, the $\\alpha$ term, is defined using\n$$ x_\\alpha \\equiv x-\\sum_{\\beta<\\alpha} r_{\\beta} \\omega^{y_\\beta} $$\nAnd $\\left| x_\\alpha \\right|$ is either zero or \"commensurate\" to some $\\omega^{y_\\alpha}$ by Theorem 29, and then there is some closest real multiple of that term to $x_\\alpha$. which gives the next term, $r_\\alpha \\omega^{y_\\alpha}$, such that $\\left| x_\\alpha - r_\\alpha \\omega^{y_\\alpha}\\right|$ is \"small compared to\" $\\left| x_\\alpha \\right|$. To be more precise, Conway groups real numbers $r$ in L if $r\\omega^{y_\\alpha} \\leq x_\\alpha$ or in R if $r\\omega^{y_\\alpha}>x_\\alpha$, then defines $r_\\alpha$ as the extremal point of one of these two sets.\n\nHere, \"$|x|$ small compared to $|y|$\" means any …",
+  "lean": "theorem main :\n    ∀ {K E I : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]\n      [LinearOrder E] [LinearOrder I] (e : ℝ →+* K) (w : E → K)\n      (simpler : K → K → Prop) (x : K) (p : I → K) (c : I → ℝ) (y : I → E),\n      StrictMono e → (∀ a, 0 < w a) →\n      (∀ a b, a < b → Small e (w a) (w b)) →\n      (∀ i, ∃ l u : ℝ, 0 < l ∧ e l * w (y i) ≤ |x - p i| ∧\n        |x - p i| ≤ e u * w (y i)) →\n      (∀ i, c i = sSup (Lower e (x - p i) (w (y i)))) →\n      (∀ i, p i ∈ Prefix e p c (w ∘ y) i ∧\n        ∀ z ∈ Prefix e p c (w ∘ y) i, simpler (p i) z) →\n      (∀ i, x ∈ Prefix e p c (w ∘ y) i) ∧\n      (∀ i, Small e (x - p i - e (c i) * w (y i)) (w (y i))) ∧\n      StrictAnti y",
+  "solution": {
+    "problem_id": "mo-514585",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-514585.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:36:57.622648+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:46:56Z"
+}

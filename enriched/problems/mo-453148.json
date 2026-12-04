@@ -1,0 +1,37 @@
+{
+  "id": "mo-453148",
+  "title": "Extension of averaged nonexpansiveness for mappings that are not self maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/453148",
+  "module": "OMAStatements.S_mo_453148",
+  "file": "statements/mo-453148.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453148.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{H}$ be a Hilbert space and let $\\alpha \\in (0,1)$. We say that an operator $f:\\mathcal{H} \\rightarrow \\mathcal{H}$ is\n\n• Nonexpansive if $\\|f(x)-f(y)\\|_{\\mathcal{H}} \\le \\|x - y\\|_{\\mathcal{H}}$ holds for every $x,y \\in \\mathcal{H}$.\n\n• $\\alpha$-averaged if it can be written as $(1-\\alpha)\\text{Id} +\\alpha g$, where $g:\\mathcal{H} \\rightarrow \\mathcal{H}$ is nonexpansive and $\\text{id}:\\mathcal{H} \\rightarrow \\mathcal{H}$ is the identity operator.\n\nRemarkably, averaged operators behave well under composition and convex combination. Also, the iteration of an averaged operator is known to converge weakly to a fixed point under the assumption that such a point exists.\n\nCan we extend this definition for mappings that are not necessarily self maps while preserving the essence of its properties? That is, can we define $\\alpha$-averaged mappings of the form $f:\\mathcal{H} \\rightarrow \\mathcal{G}$, where $\\mathcal{G}$ is another Hilbert space?",
+  "lean": "theorem main : ∀ {H G : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n    [NormedAddCommGroup G] [InnerProductSpace ℝ G] (D : Set H) (i f : D → G)\n    (_hi : ∀ x y : D, ‖i x - i y‖ = ‖(x : H) - y‖)\n    (a : ℝ) (_ha : 0 < a) (_hb : a < 1),\n    (∃ g : D → G, (∀ x y : D, ‖g x - g y‖ ≤ ‖(x : H) - y‖) ∧\n      ∀ x, f x = (1-a) • i x + a • g x) ↔\n    ∀ x y : D, ‖f x - f y‖ ^ 2 + ((1-a)/a) * ‖(i x - f x) - (i y - f y)‖ ^ 2 ≤\n      ‖(x : H) - y‖ ^ 2",
+  "solution": {
+    "problem_id": "mo-453148",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-453148.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:33:32.614322+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:47:00Z"
+}

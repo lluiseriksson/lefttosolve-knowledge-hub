@@ -1,0 +1,37 @@
+{
+  "id": "mo-466926",
+  "title": "Growth/Decay of conformal Killing fields in cone metrics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/466926",
+  "module": "OMAStatements.S_mo_466926",
+  "file": "statements/mo-466926.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466926.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\gamma$ be a smooth metric on $S^2$ of positive curvature. Consider the metric\n$$g= dr^2 + r^2 \\gamma$$\non $[1,\\infty) \\times S^2$.\n\nDoes there exist a nontrivial conformal Killing field vanishing at infinity? Does anyone know an explicit example?\n\nIf $\\gamma$ is the standard metric $\\gamma_{S^2}$ on the unit sphere, then the metric $g$ is the Euclidean metric, and we know that the conformal Killing fields are translations, dilations, and rotations, none of which vanish at infinity.\n\nHere is what I have managed to do. After some work, I show that there exists a constant $C>0$ such that for any conformal Killing field $X$ going to infinity faster than $r^{-\\tau}$, $\\tau>0$,\n\n$$\\int r^{2\\tau -1} (|X|^2 + r^2 |\\nabla X|^2) dV \\leq C \\sup_{S^2}(|R_{\\gamma}-2|, | D R_{\\gamma}|)\\int r^{2\\tau -1} (|X|^2 + r^2 |\\nabla X|^2) dV$$\n\nwhere $dV$ is the volume form with respect to $g$ and $D$ is the connection on $(S^2,\\gamma)$. In particular, if $\\gamma$ is close enough to $\\gamma_{S^2}$ in the $C^3$ norm, then we get that $X=0$. This will then imply that there does not exist a nontrivial conformal Killing field vanishing at infinity in the case that $\\gamma$ is close enough to …",
+  "lean": "theorem main :\n    (∀ p u v : E, ‖p‖ = 1 / 2 → ⟪p,u⟫_ℝ = 0 → ⟪p,v⟫_ℝ = 0 →\n      ‖u‖ = 1 → ‖v‖ = 1 → ⟪u,v⟫_ℝ = 0 → 0 < linkCurvature p u v) ∧\n    ∃ (X : E → E) (σ : E → ℝ), ContDiff ℝ ⊤ X ∧\n      (∃ y, 1 ≤ ‖y‖ ∧ X y ≠ 0) ∧\n      (∀ y u v, 1 ≤ ‖y‖ →\n        HasDerivAt (fun t : ℝ => cone (y + t • X y) u v)\n          (2 * σ y * cone y u v - cone y (fderiv ℝ X y u) v -\n            cone y u (fderiv ℝ X y v)) 0) ∧\n      Tendsto (fun y => √(cone y (X y) (X y))) (comap (fun y : E => ‖y‖) atTop) (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-466926",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-466926.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:33:47.608434+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:46:59Z"
+}

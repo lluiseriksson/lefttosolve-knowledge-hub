@@ -1,0 +1,36 @@
+{
+  "id": "mo-469831",
+  "title": "De Rham product decomposition theorem in a particular setting",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/469831",
+  "module": "OMAStatements.S_mo_469831",
+  "file": "statements/mo-469831.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-469831.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a Lie group, and $H$ a Lie subgroup of $G$ such that $G/H\\sim \\mathcal M$ is a homogeneous space diffeomorphic to $\\mathbb{R}^n$, equipped with an invariant Riemannian metric $g$. If this help, $\\mathcal M$ can be assumed to be a Riemannian symmetric space.\n\nAssume that:\n\n• there is a diffeomorphism $\\pi = (\\pi_A,\\pi_B) : \\mathcal M \\to A \\times B$ where $A$ and $B$ are $2$ manifolds, such that submanifolds of the type $S^A_y = \\pi^{-1}(A,y)$ and $S^B_y = \\pi^{-1}(x,B)$ are totally geodesic submanifolds of $\\mathcal M$.\n\n• the action of $G$ on $\\mathcal M$ can be turned into a transitive action on slices $S^A_y$, and a transitive action on slices $S^B_x$\n\nLet $o\\in \\mathcal M$. The metric $g$ on $\\mathcal M$ induces a metric on the slice $S^{A}_{\\pi_B(o)}$ which can be pushed by $\\pi_A$ to a metric $g_A$ on $A$. Similarly we get a metric $g_B$ on $B$.\n\nCan we show that $\\pi$ is an isometry between $(\\mathcal M,g)$ and $(A\\times B,g_A \\oplus g_B)$ ?\n\nI am pretty convinced that it is true, but I struggle to put all the pieces together. Using the De Rham product decomposition theorem, I believe that we can prove that $(\\mathcal M,g)$ and $(A\\times B,g_A \\oplus g_B)$ are …",
+  "lean": "theorem main : ∃ e : P ≃ P, e 0 = 0 ∧ (∀ n : ℕ, ContDiff ℝ n (e : P → P) ∧ ContDiff ℝ n (e.symm : P → P)) ∧\n geodesicSlices (fun p => (e p).1) ∧ geodesicSlices (fun p => (e p).2) ∧\n sliceAction (fun p => (e p).1) ∧ sliceAction (fun p => (e p).2) ∧\n ∃ w : P, sq (fderiv ℝ (e.symm : P → P) 0 w) ≠ sq (fderiv ℝ (e.symm : P → P) 0 (w.1,0)) + sq (fderiv ℝ (e.symm : P → P) 0 (0,w.2))",
+  "solution": {
+    "problem_id": "mo-469831",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-469831.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:34:34.003187+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:46:58Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-469935",
+  "title": "Regularity of solutions to an elliptic boundary value problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/469935",
+  "module": "OMAStatements.S_mo_469935",
+  "file": "statements/mo-469935.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-469935.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M = [1,\\infty)\\times S^2$. For an integer $k \\geq 2$ and number $\\tau<0$, define the space $L^2_{\\tau}([1,\\infty);H^k(S^2))$ to be all $H^k(S^2)$-valued functions $u$ on $[1,\\infty)$ with $\\lVert u \\rVert_{\\tau, k} < \\infty$, where\n$$\\lVert u \\rVert_{\\tau, k}^2 := \\int_{1}^{\\infty} r^{-2\\tau-1} \\lVert u(r)\\rVert_{H^k(S^2)}^2 dr$$\n\nLet $g \\in H^k(S^2)$ and $F \\in L^2_{\\delta-2}([1,\\infty); H^{k-2}(S^2)$ for $\\delta \\in (-1,0)$. Suppose that a function $u$ on $M$ satisfies\n\n$$\\Delta u = F, \\quad \\text{on $M$}$$\n$$u|_{\\partial M} = g$$\n\nWhat is the best regularity that we can expect for $u$? If $k=2$, then $F\\in L^2_{\\delta-2}(M)$ and so $u$ lives in the weighted Sobolev space $H^{2+1/2}_{\\delta}(M)$.\n\nFor arbitrary $k$, I have managed to show that $u$ will satisfy\n\n$$ u \\in L^2_{\\delta}([1,\\infty);H^{k}(S^2)),\\quad \\partial_r u \\in L^2_{\\delta-1}([1,\\infty);H^{k-1}(S^2)) , \\quad \\partial^2_{r} u \\in L^2_{\\delta-2}([1,\\infty); H^{k-2}(S^2))$$\n\nCan we say more? In particular, is the following inequality true?\n\n$$\\sup_{r\\geq 1}{r^{-\\delta} \\lVert u \\rVert_{H^k(S^2)}} + \\sup_{r\\geq 1}{r^{-\\delta+1} \\lVert \\partial_r u(r) \\rVert_{H^{k-1}(S^2)}} \\leq C( \\lVert F \\rVert_{\\delta-2, …",
+  "lean": "theorem main : ∀ k : ℕ, 2 ≤ k → ∀ δ ∈ Ioo (-1 : ℝ) 0,\n    ∃ u F g : E → ℝ, ContDiff ℝ ⊤ u ∧ ContDiff ℝ ⊤ F ∧ ContDiff ℝ ⊤ g ∧\n      (∀ x, 1 < ‖x‖ → lap u x = F x) ∧ (∀ x, ‖x‖ = 1 → u x = g x) ∧\n      weightedMem (δ - 2) (k - 2) (radial F 0) ∧\n      ¬ weightedMem δ k (radial u 0) ∧\n      ∀ C : ℝ, 0 ≤ C → ∃ r : ℝ, 1 ≤ r ∧\n        C * (weightedNorm (δ - 2) (k - 2) (radial F 0) + Real.sqrt (angularSq k g)) <\n          r ^ (-δ) * Real.sqrt (angularSq k (radial u 0 r)) +\n          r ^ (-δ + 1) * Real.sqrt (angularSq (k - 1) (radial u 1 r))",
+  "solution": {
+    "problem_id": "mo-469935",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-469935.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:35:02.953465+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:46:52Z"
+}

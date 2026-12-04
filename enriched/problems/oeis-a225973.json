@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a225973",
+  "title": "A225973: Number of union-closed partitions of weight n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A225973",
+  "module": "OMAStatements.S_oeis_a225973",
+  "file": "statements/oeis-a225973.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a225973.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The sequence is related to Frankl's notorious union-closed sets conjecture, see the Wikipedia link.",
+  "lean": "theorem main : ∀ n : ℕ, {p | Realized n p} = ↑(enumerate n) ∧\n    Set.ncard {p | Realized n p} = (enumerate n).card",
+  "solution": {
+    "problem_id": "oeis-a225973",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/oeis-a225973.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T02:39:55.400568+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:46:54Z"
+}

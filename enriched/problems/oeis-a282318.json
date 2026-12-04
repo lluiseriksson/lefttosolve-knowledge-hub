@@ -1,0 +1,67 @@
+{
+  "id": "oeis-a282318",
+  "title": "A282318: Number of ways of writing n as a sum of a prime and a nonprime squarefree number.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A282318",
+  "module": "OMAStatements.S_oeis_a282318",
+  "file": "statements/oeis-a282318.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a282318.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) > 0 for all n > 10.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 10 < n → ∃ p m : ℕ, p.Prime ∧ Squarefree m ∧ ¬ m.Prime ∧ n = p + m",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a282318.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ n : ℕ, 300<n → n<8000000000 →\r\n    ∃ p m : ℕ, p.Prime ∧ Squarefree m ∧ ¬m.Prime ∧ n=p+m"
+    },
+    {
+      "id": "oeis-a282318.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ n d a : ℕ, 3 ≤ d → a.Coprime d → 8000000000 ≤ n →\r\n    (100000 < d → 0.03 * Real.sqrt (d:ℝ) * (Real.log d)^3 ≤ Real.log n) →\r\n    |(fun (n d a : ℕ) => ∑ p ∈ (Finset.range (n+1)).filter (fun p => p.Prime ∧ p ≡ a [MOD d]), Real.log p) n d a"
+    },
+    {
+      "id": "oeis-a282318.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ n d a : ℕ, 0 < d → d < n → a.Coprime d →\r\n    (((Finset.range (n+1)).filter (fun p => p.Prime ∧ p ≡ a [MOD d])).card : ℝ)\r\n      ≤ 2*n / ((d.totient : ℝ)*Real.log ((n:ℝ)/d))"
+    },
+    {
+      "id": "oeis-a282318.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, n ≤ 300 →\n    (10 < n → ∃ p m : ℕ, p.Prime ∧ Squarefree m ∧ ¬ m.Prime ∧ n = p + m)"
+    },
+    {
+      "id": "oeis-a282318.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 300 < n →\n    (10 < n → ∃ p m : ℕ, p.Prime ∧ Squarefree m ∧ ¬ m.Prime ∧ n = p + m)"
+    }
+  ],
+  "enriched_utc": "2026-12-04T02:47:12Z"
+}

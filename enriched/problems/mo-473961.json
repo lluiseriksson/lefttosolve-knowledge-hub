@@ -1,0 +1,36 @@
+{
+  "id": "mo-473961",
+  "title": "Metropolis-Hastings in mini-batch setting",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/473961",
+  "module": "OMAStatements.S_mo_473961",
+  "file": "statements/mo-473961.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473961.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to ask the following question : I have seen papers such as Stochastic gradient Langevin dynamics (link) and Stochastic gradient Hamiltonian monte-carlo (link) which could be used to train EBM models (in the log-likelihood context where these methods could be used to estimate the expectation term that requires sampling from the model itself). My question is why can't we use metropolis-hastings in mini-batch settings; like why do we need to iterate over the whole dataset to generate a single sample from the EBM in MH context ?\n\nI highly appreciate your answer.",
+  "lean": "theorem main :\n    (∀ (S : Type) [Fintype S] (E : S → ℝ) (q : S → S → ℝ),\n      (∀ x y, 0 < q x y) → (∀ x, ∑ y, q x y = 1) →\n      ∀ y, step (fun x => Real.exp (-E x)) q\n        (fun x z => min 1 (Real.exp (E x - E z) * q z x / q x z)) y =\n          Real.exp (-E y)) ∧\n    (∀ (D : Type) [Fintype D] (batch : Finset D), batch ⊂ Finset.univ →\n      ∃ r s : D → ℝ, (∀ i, 0 < r i ∧ 0 < s i) ∧ (∀ i ∈ batch, r i = s i) ∧\n        min 1 (∏ i, r i) ≠ min 1 (∏ i, s i)) ∧\n    (∀ (S D : Type) [Fintype S] [Fintype D]\n      (l : D → S → ℝ), (∀ i x, 0 < l i x) →\n      ∀ (q : S → S → ℝ), (∀ x y, 0 ≤ q x y) → (∀ x, ∑ y, q x y = 1) →\n      let w := fun x => ∏ i, l i x\n      ∀ y, step w q (fun x z => accept (w x * q x z) (w z * q z x)) y = w y) ∧\n    (∃ (l : Fin 3 → Bool → ℝ), (∀ i x, 0 < l i x) ∧\n      (∏ i, l i false) = (∏ i, l i true) ∧\n      let q : Bool → Bool → ℝ := fun x y => if x = y then 0 else 1\n      let a : Bool → Bool → ℝ := fun x y =>\n        (∑ i, min 1 ((l i y / l i x) ^ 3)) / 3\n      step (fun x => ∏ i, l i x) q a false ≠ ∏ i, l i false) ∧\n    (∀ (S D : Type) [Fintype S] [Fintype D]\n      (l : D → S → ℝ), (∀ i x, 0 < l i x) →\n      ∀ (q : S → S → ℝ), (∀ x y, 0 ≤ q x y) → (∀ x, ∑ y, q x y = 1) →\n      (∀ x y, q x y = q y x) →\n      let w := fun x => ∏ i, l i x\n      ∀ y, step w q (fun x z => ∏ i, min 1 (l i z / l i x)) y = w y)",
+  "solution": {
+    "problem_id": "mo-473961",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-473961.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:35:11.406129+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:47:05Z"
+}

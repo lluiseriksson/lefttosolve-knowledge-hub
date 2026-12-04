@@ -1,0 +1,36 @@
+{
+  "id": "mo-515635",
+  "title": "Is there a general framework/definition for extended FO by recursively defined predicates?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/515635",
+  "module": "OMAStatements.S_mo_515635",
+  "file": "statements/mo-515635.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-515635.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in extensions of first-order logic obtained by adding predicates whose interpretations are defined recursively (or inductively).\n\nseveral familiar extensions of FO seem to fit this general idea:\nFO(TC), where the transitive closure of a definable binary relation can be introduced;\nFO(RPR), with relational primitive recursion;\nFO(PFP/LFP), with partial fixed-point operators;\nmore generally, various fixed-point and inductive-definition extensions of FO.\n\nMy question is whether there is a general formal framework or syntax for “first-order logic with recursively defined predicates” that contains these logics as special cases.\n\nlike something along the following lines. Given an FO vocabulary $( \\tau )$, allow new predicate symbols $(R_1,\\ldots,R_n)$ to be introduced by definitions of the form\n$\nR_i(\\bar{x}) ;:=; \\varphi_i(R_1,\\ldots,R_n,\\bar{x}),\n$\n\nwhere the $ \\varphi_i $ may contain FO formulas together with occurrences of the recursively defined predicates. One would then specify suitable conditions on these definitions (monotonicity, positivity, well-foundedness, partiality, etc.) and give a semantics for the resulting predicates.\n\nCan there be even a framework …",
+  "lean": "theorem main :\n  (∀ (L : FirstOrder.Language) (P : ℕ → Type*) (M : Type*) [L.Structure M] (φ : Rules L P),\n    let F := update (M := M) φ\n    (Monotone F → ∃ s, F s = s ∧ ∀ t, F t ≤ t → s ≤ t) ∧\n    (∀ n : ℕ, F (F^[n] ⊥) = F^[n] ⊥ → partialFP F = F^[n] ⊥) ∧\n    ((¬ ∃ n : ℕ, F (F^[n] ⊥) = F^[n] ⊥) → partialFP F = ⊥)) ∧\n  (∀ (M : Type*) (E : M → M → Prop), edgeStep E (Relation.TransGen E) = Relation.TransGen E ∧\n    ∀ s, edgeStep E s ≤ s → Relation.TransGen E ≤ s) ∧\n  (∀ (A : Type*) (step : (n : ℕ) → ((i : Fin n) → A) → A), ∃! s : ℕ → A, ∀ n, s n = step n (fun i => s i))",
+  "solution": {
+    "problem_id": "mo-515635",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-515635.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:37:42.913399+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:46:56Z"
+}

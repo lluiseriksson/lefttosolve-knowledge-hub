@@ -1,0 +1,36 @@
+{
+  "id": "mo-354759",
+  "title": "Lie groupoid $G$ extensions and principal $\\text{Out}(G)$ bundles over Lie groupoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/354759",
+  "module": "OMAStatements.S_mo_354759",
+  "file": "statements/mo-354759.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354759.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading the paper Non abelian differentiable gerbes by C. Laurent-Gengoux et.al.\n\nThe definition $3.4$ of the paper goes as follows:\n\n Definition : Let $X_1\\xrightarrow{\\phi} Y_1\\rightrightarrows M$ be a Lie groupoid $G$-extension with kernel $\\mathcal{K}$. Then $\\text{Out}(\\mathcal{K},G)\\rightarrow M$, considered as an $\\text{Out}(G)$-torsor (principal bundle) over the Lie groupoid $[Y\\rightrightarrows M]$, is called the band of the $G$-extension $\\phi$.\n\nQuestion : Fix a Lie group $G$ and a Lie groupoid $[Y_1\\rightrightarrows M]$. Suppose $P\\rightarrow M$ is a principal $\\text{Out}(G)$-bundle over the Lie groupoid $[Y_1\\rightrightarrows M]$, does there exist a Lie groupoid $G$-extension $X_1\\rightarrow Y_1\\rightrightarrows M$, such that, the associated band is isomorphic, as principal $\\text{Out}(G)$ bundles, to the principal bundle $P\\rightarrow M$?",
+  "lean": "theorem main :\n    ∃ ρ : B → MulAut G,\n      ρ 1 = 1 ∧\n      (∀ b c : B, ∃ k : G, ∀ g : G,\n        ρ b (ρ c g) = k * ρ (b * c) g * k⁻¹) ∧\n      ¬ ∃ (X : Type) (_ : Group X) (i : G →* X) (p : X →* B),\n        Function.Injective i ∧ Function.Surjective p ∧\n        (∀ x : X, p x = 1 ↔ ∃ g : G, i g = x) ∧\n        (∀ x : X, ∃ k : G, ∀ g : G,\n          x * i g * x⁻¹ = i (k * ρ (p x) g * k⁻¹))",
+  "solution": {
+    "problem_id": "mo-354759",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-354759.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:29:56.441889+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:46:52Z"
+}

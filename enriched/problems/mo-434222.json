@@ -1,0 +1,37 @@
+{
+  "id": "mo-434222",
+  "title": "Has the nodal map been studied?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/434222",
+  "module": "OMAStatements.S_mo_434222",
+  "file": "statements/mo-434222.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434222.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $D \\subset \\mathbf{R}^n$ be the unit disc, and $\\alpha \\in (0,1)$. Let $f \\in C^{0,\\alpha}(\\partial D)$, and $u \\in C^{2,\\alpha}(D)$ be the harmonic function with $u = f$ on the boundary.\n\nDefine the 'nodal map'\n\\begin{equation}\nf \\in C^{0,\\alpha}(\\partial D) \\mapsto \n\\{ u = 0 \\} \\in \\mathcal{Z}_{n-1}(D;\\mathbf{Z}_2),\n\\end{equation}\nwith image in the flat cycles modulo two.\n\nThis is continuous because of elliptic estimates. It also passes to the 'projectivized' function space $C^{0,\\alpha}(\\partial D) / \\sim$ where\n$f_1 \\sim f_2$ if there is $\\lambda \\in \\mathbf{R} \\setminus \\{ 0 \\}$ so that $f_1 = \\lambda f_2$.\n\nQuestion. Has this map been studied in the literature?",
+  "lean": "theorem main :\n    ∀ α : ℝ, 0 < α → α < 1 →\n    ∀ (Z : Type) [TopologicalSpace Z] [T2Space Z]\n      (empty diameter : Z), empty ≠ diameter →\n    ∀ N : (BoundaryCircle → ℝ) → Z,\n      (∀ (u : ℝ × ℝ → ℝ), Continuous u → Harmonic u →\n        ∀ f : BoundaryCircle → ℝ, HolderData α f → (∃ x, f x ≠ 0) →\n          (∀ x : BoundaryCircle, u x.val = f x) →\n          (Nodes u = ∅ → N f = empty) ∧\n            (Nodes u = Diameter → N f = diameter)) →\n      ¬ (∀ f : ℕ → BoundaryCircle → ℝ, (∀ n, HolderData α (f n)) →\n        HolderNull α f → Tendsto (fun n => N (f n)) atTop (𝓝 (N 0)))",
+  "solution": {
+    "problem_id": "mo-434222",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-434222.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:32:31.359799+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:47:06Z"
+}

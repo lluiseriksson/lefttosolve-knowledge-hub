@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a135406",
+  "title": "A135406: Sum of squares of gaps between consecutive semiprimes.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 24,
+  "points": 24,
+  "ref": "https://oeis.org/A135406",
+  "module": "OMAStatements.S_oeis_a135406",
+  "file": "statements/oeis-a135406.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a135406.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is to semiprimes A001358 as A074741 is to primes A000040. What is the semiprime analog of D. R. Heath-Brown's conjecture: Sum{prime(n)<=N} (prime(n)-prime(n-1))^2 ~ 2*N*log(N) and Marek Wolf's conjecture: Sum{prime(n)<N} (prime(n)-prime(n-1))^2 = 2*N^2/pi(N) + error term(N), pi(N)=A000720(n).",
+  "lean": "theorem main :\n    (semiprimeCount ~[atTop] countingScale) →\n    ((fun n => gapSum (n + 1)) ~[atTop] heathBrownScale ↔\n      ∃ error : ℕ → ℝ, error =o[atTop] wolfScale ∧\n        ∀ n, gapSum n = wolfScale n + error n)",
+  "solution": {
+    "problem_id": "oeis-a135406",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/oeis-a135406.lean",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-04T02:38:56.310468+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:46:54Z"
+}

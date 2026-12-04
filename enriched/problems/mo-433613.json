@@ -1,0 +1,36 @@
+{
+  "id": "mo-433613",
+  "title": "Robustness of largest singular vectors with respect to noise",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/433613",
+  "module": "OMAStatements.S_mo_433613",
+  "file": "statements/mo-433613.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-433613.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to find a result that shows that the largest right-singular vectors of a data matrix are in some sense robust with respect to low-variance noise perturbations. Specifically, let $X = U D V^{\\top}$ be the design matrix (each row $X_i$ is a data point). Now consider $\\tilde{X}_i$ with $\\tilde{X}_i := X_i + \\epsilon$, where $\\epsilon \\sim \\mathcal{N}(0, I\\sigma^2)$, i.i.d., for small $\\sigma^2$. I could find plenty of literature which approximates the first few columns of $V$ by the first few columns of $\\tilde{V}$ (e.g. this is what we do when using the PCA components of our data matrix to approximate the singular vectors of the true covariance matrix), yet none of these works I found seem to provide with theoretical results on why this is reasonable. I also see a link of my problem to approximating the factors in a linear factor analysis by the principal components of the data, but I get the same problem here.",
+  "lean": "theorem main :\n    LeadingLine (0, 0) (1, 0) ∧\n    (∀ z : ℝ × ℝ, z ≠ 0 → LeadingLine z z ∧\n      ∀ w : ℝ × ℝ, LeadingLine z w → ∃ c : ℝ, c ≠ 0 ∧ w = (c * z.1, c * z.2)) ∧\n    ∀ σ : ℝ, 0 < σ →\n      let g := gaussianReal 0 (⟨σ^2, sq_nonneg σ⟩ : NNReal)\n      (g.prod g) {z : ℝ × ℝ | LeadingLine z z ∧ z.1^2 < z.2^2} =\n        (1 / 2 : ENNReal)",
+  "solution": {
+    "problem_id": "mo-433613",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-433613.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:32:19.993294+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:47:07Z"
+}

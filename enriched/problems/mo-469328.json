@@ -1,0 +1,36 @@
+{
+  "id": "mo-469328",
+  "title": "Connection vs Exponential preserving maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/469328",
+  "module": "OMAStatements.S_mo_469328",
+  "file": "statements/mo-469328.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-469328.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Connection Preserving Diffeomorphisms\n\nThe setting is a manifold $M$ equipped with a linear connection $\\nabla$. Kobayashi & Nomizu [K&N §VI.1] define a connection preserving diffeomorphism (called affine transformation) as follows. The condition for the diffeomorphism $\\Phi$ is that if $\\Phi$ sends the vector fields $X$ and $Y$ to $\\bar{X}$ and $\\bar{Y}$, then $\\nabla_{\\bar{X}}\\bar{Y} = \\nabla_X Y$ (this holds for any vector fields $X$ and $Y$).\n\nInfinitesimal Connection Preservation\n\nThey further investigate the infinitesimal condition for preserving a connection [KN §VI.2].\n\nFirst condition [KN Prop. VI.2.5]\n\nDefine the torsion and curvature as usual by $T(X,Y) := \\nabla_Y X - ∇_Y X - [X,Y]$, where $[\\cdot,\\cdot]$ is the Lie bracket of vector fields, and $R(X,Y) := [\\nabla_X, \\nabla_Y] - \\nabla _{[X,Y]}$ where $[\\cdot,\\cdot]$ denotes the commutator and the Lie bracket respectively. Define the dual connection as $\\bar{\\nabla}_X Y := \\nabla_X Y - T(X,Y)$. The condition on the vector field $X$ to be connection preserving is\n$$\\nabla_V (\\bar{∇}_W X) - \\bar{∇}_{\\nabla_V W} X = R(V, X) W$$\n\nSecond condition [KN Prop. VI.2.2]\n\nAnother condition is that the lift in the frame bundle of …",
+  "lean": "theorem main :\n    ∀ (Γ : E →ₗ[ℝ] E →ₗ[ℝ] E) (A : E ≃L[ℝ] E)\n      (exp : E → E → E),\n      (∀ p v, ∃! c : ℝ → E, Geodesic Γ c ∧ c 0 = p ∧ deriv c 0 = v) →\n      (∀ p v c, Geodesic Γ c → c 0 = p → deriv c 0 = v → c 1 = exp p v) →\n      (∀ p v, A (exp p v) = exp (A p) (A v)) →\n      ∀ X Y : E → E, ContDiff ℝ ⊤ X → ContDiff ℝ ⊤ Y →\n        ∀ p, A (Cov Γ X Y p) = Cov Γ (Push A X) (Push A Y) (A p)",
+  "solution": {
+    "problem_id": "mo-469328",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-469328.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:34:09.938865+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:47:05Z"
+}

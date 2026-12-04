@@ -1,0 +1,60 @@
+{
+  "id": "Kourovka.1.74.kourovka_1_74.variants.tarski_monster",
+  "title": "Conjecture 1.74 (Minimal topological groups) — tarski monster",
+  "source": "Kourovka Notebook",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Group Theory",
+    "Topological Groups"
+  ],
+  "tags": [],
+  "difficulty": 31,
+  "fame": 52,
+  "points": 15,
+  "ref": "https://arxiv.org/abs/1401.0300v40",
+  "module": "FormalConjectures.Kourovka.«1_74»",
+  "file": "FormalConjectures/Kourovka/1_74.lean",
+  "line": 83,
+  "proofFile": "proofs/Kourovka.1.74.kourovka_1_74.variants.tarski_monster.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There exists a Tarski monster group that admits a non-discrete Hausdorff group\ntopology. This follows from Theorem 1.4 of Klyachko, Olshanskii and Osin, which\ngives a topologizable Tarski monster of every sufficiently large odd exponent $n$;\ntaking $n$ to be a prime $p$ makes every non-trivial proper subgroup cyclic of\norder $p$. Any such group is a minimal topological group.",
+  "lean": "theorem kourovka_1_74.variants.tarski_monster :\n    ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G),\n      IsTarskiMonster G ∧ IsTopologicalGroup G ∧ T2Space G ∧\n      ¬ DiscreteTopology G",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Kourovka.1.74.kourovka_1_74.variants.tarski_monster.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ (G : Type) [Group G], Countable G →\n    (∀ S : Finset (FreeGroup (Option G)),\n      (∀ w ∈ S, FreeGroup.lift (fun o : Option G => o.getD 1) w ≠ 1) →\n      ∃ g : G, g ≠ 1 ∧ ∀ w ∈ S, FreeGroup.lift (fun o : Option G => o.getD g) w ≠ 1) →\n  "
+    },
+    {
+      "id": "Kourovka.1.74.kourovka_1_74.variants.tarski_monster.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∃ (p : ℕ), p.Prime ∧\n    ∃ (G : (ℕ → Bool) → Type) (_ : ∀ J, Group (G J))\n      (π : ∀ J, FreeGroup (Fin 2) →* G J),\n      (∀ J, Function.Surjective (π J)) ∧\n      (∀ J (g : G J), g ^ p = 1) ∧\n      (∀ J, Infinite (G J)) ∧\n      (∀ w : Free"
+    },
+    {
+      "id": "Kourovka.1.74.kourovka_1_74.variants.tarski_monster.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∃ (G : Type) (_ : Group G), Kourovka.«1.74».IsTarskiMonster G ∧\n    ∃ 𝓕 : Filter G,\n      (∀ U ∈ 𝓕, (1 : G) ∈ U) ∧\n      (∀ U ∈ 𝓕, ∃ V ∈ 𝓕, ∀ x ∈ V, ∀ y ∈ V, x * y ∈ U) ∧\n      (∀ U ∈ 𝓕, (fun x : G => x⁻¹) ⁻¹' U ∈ 𝓕) ∧\n      (∀ g : G, ∀ U ∈"
+    },
+    {
+      "id": "Kourovka.1.74.kourovka_1_74.variants.tarski_monster.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ (G : Type) [Group G] (𝓕 : Filter G),\n    (∀ U ∈ 𝓕, (1 : G) ∈ U) →\n    (∀ U ∈ 𝓕, ∃ V ∈ 𝓕, ∀ x ∈ V, ∀ y ∈ V, x * y ∈ U) →\n    (∀ U ∈ 𝓕, (fun x : G => x⁻¹) ⁻¹' U ∈ 𝓕) →\n    (∀ g : G, ∀ U ∈ 𝓕, (fun x : G => g * x * g⁻¹) ⁻¹' U ∈ 𝓕) →\n    𝓕 ≠ p"
+    }
+  ],
+  "enriched_utc": "2026-12-04T02:47:11Z"
+}

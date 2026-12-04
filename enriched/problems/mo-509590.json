@@ -1,0 +1,36 @@
+{
+  "id": "mo-509590",
+  "title": "Is this controlled invariance problem with unspecified dynamics well-posed?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/509590",
+  "module": "OMAStatements.S_mo_509590",
+  "file": "statements/mo-509590.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509590.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working on a problem that comes up in a broader research context, and I want to make sure this is actually a well-posed problem before going further.\n\nLet $K = K_S \\times K_M \\subset [0,2]^n \\times \\mathbb{R}_+$ be a given closed constraint set. Consider a system of the form:\n\n$$\\dot{S} = F(S, M)$$\n$$\\dot{M} = u - \\lambda_s \\cdot M - \\lambda_t \\cdot T(S, M)$$\n\nwhere:\n\n• $T(S, M)$ is a fixed and continuous transaction flow function,\n\n• $(\\lambda_s, \\lambda_t) \\in [\\lambda_{\\min}, \\lambda_{\\max}]^2$ are not fixed in advance but are part of what is to be characterized,\n\n• $F$ is not specified in advance. Instead, $F$ is allowed to vary within some class $\\mathcal{F}$ (say continuous and locally Lipschitz).\n\nThe control is also constrained: it has the form\n\n$$u = \\Phi(\\mathrm{IED}(S))$$\n\nwhere $\\mathrm{IED} : [0,2]^n \\to \\mathbb{R}$ is a given continuous scalar function, so the feedback only depends on a one-dimensional summary of $S$, not on the full state. The control $u$ represents a quantity emitted per period — it acts directly on $\\dot{M}$, and affects $S$ only indirectly through the coupling $F(S, M)$.\n\nWhat I would like to study is the following: for which quadruples $(F, …",
+  "lean": "theorem main : ∀ lo hi a b : ℝ, a ∈ Icc lo hi → b ∈ Icc lo hi →\n    ∀ ied : ℝ → ℝ, Continuous ied →\n    ¬ ∃ criterion : Prop, ∀ F : ℝ × ℝ → ℝ, LocallyLipschitz F →\n      (Viable (Icc (0 : ℝ) 2) ({0} : Set ℝ) (fun _ => 0) ied a b\n        (fun _ => 0) F ↔ criterion)",
+  "solution": {
+    "problem_id": "mo-509590",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-509590.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:36:31.285057+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:47:04Z"
+}
