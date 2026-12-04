@@ -1,0 +1,36 @@
+{
+  "id": "mo-154783",
+  "title": "Improving a bound from Taylor's Theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/154783",
+  "module": "OMAStatements.S_mo_154783",
+  "file": "statements/mo-154783.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154783.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For this problem, suppose $g:\\mathbb{R}\\rightarrow\\mathbb{R}$ is such that $g\\in\\mathcal{C}^{k}(\\mathbb{R})$, and there exists $\\epsilon>0$ such that \n\n\\begin{align*} \\epsilon<|g^{(k)}(x)|<\\epsilon^{-1}, \\ \\forall x\\in\\mathbb{R}.\\end{align*}\n\nNotice in the case $k=1$, $g$ necessarily has a unique root. Call this root $z_{1}$. By the Fundamental Theorem of Calculus, we may write \n\n\\begin{align*}g(x)=(x-z_{1})\\int_{0}^{1}g'(z_{1}+(x-z_{1})t)dt.\\end{align*}Using our regularity condition on $g'$, we may conclude that\n\n\\begin{align}C|x-z_{1}|\\le |g(x)|\\le C^{-1}|x-z_{1}|,\\end{align}where $C$ depends only on $\\epsilon$. \n\nIn the case general case $k\\ge 2$, we are no longer guaranteed $g$ has a specific number of roots, merely that the number of roots does not exceed $k$. Nonetheless, if there are any, we may play a similar game with the FTC: let $z_{1},...,z_{N}$ denote the roots, where $N\\le k$. Then generalizing the equation above,we can show\n\n\\begin{align*}g(x)=\\prod_{j=1}^{N}(x-z_{j})\\int_{[0,1]^{N}}g^{(N)}(z_{1}+(z_{2}-z_{1})t_{1}+(z_{3}-z_{2})t_{1}t_{2}+...+(z_{N}-z_{N-1})t_{1}...t_{N-1}+(x-z_{N})t_{1}...t_{N})t_{1}^{N-1}t_{2}^{N-2}...t_{N-1}dt_{1}...dt_{N}.\\end{align*}\n\nIf $k=N$, …",
+  "lean": "theorem main :\n    ∀ (k : ℕ) (g : ℝ → ℝ) (ε : ℝ), 2 ≤ k → 0 < ε → ContDiff ℝ k g →\n      (∀ x, ε < |iteratedDeriv k g x| ∧ |iteratedDeriv k g x| < ε⁻¹) →\n      Set.ncard {x | g x = 0} < k →\n      ∃ (centers : List ℝ) (C : ℝ), 0 < C ∧\n        (∀ z ∈ centers, ∃ j < k, iteratedDeriv j g z = 0) ∧\n        ∀ x ∉ centers,\n          C * (centers.map (fun z => |x - z|)).prod ≤ |g x| ∧\n          |g x| ≤ C⁻¹ * (centers.map (fun z => |x - z|)).prod",
+  "solution": {
+    "problem_id": "mo-154783",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176859#proofs/mo-154783.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:33:13.207523+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:59:34Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-235585",
+  "title": "Batched coupon collector with quota",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/235585",
+  "module": "OMAStatements.S_mo_235585",
+  "file": "statements/mo-235585.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235585.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that you draw coupons uniformly at random from a collection of $n$ coupons and you want to collect $m_i$ coupons of type $i$. This is referred to as the coupon collector with quota (http://www.combinatorics.org/ojs/index.php/eljc/article/download/v15i1n31/pdf)\n\nAssume now that you draw your coupon by batches of $k\\le n$ distinct coupons and let $T_{\\vec{m},k})$ be the number of coupons that one has to buy in order to collect $m_i$ coupons of type $i$ (for each $i$). \n\nIntuitively (and numerically), the expectation $\\mathbb{E}[T_{\\vec{m},k}]$ is decreasing in $k$ but I am not able to find a reference (or a proof for general $k$).\n\nMy questions are:\n\n• does anyone know a reference? \n\n• is it still true if the batches are of random size or if the coupons have non uniform probabilities? \n\nNote that the $T_{\\vec{m},k}$ are not stochastically ordered. For example when $\\vec{m}=(2,0)$, we have $T_{\\vec{m},1}$ and $T_{\\vec{m},2}$ have the same mean but none of them is stochastically greater than the other one. \n\nEdit: answer for $k=2$ (11 april)\n\nFor $k=1$, the function $E(m,k)=\\mathbb{E}[T_{k,m}]$ is uniquely defined by:\n$$ E(x,1) = \\left\\{\n\\begin{array}{ll}\n0 & if x …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (m : Fin n → ℕ) (k k' : ℕ), 1 ≤ k → k ≤ k' → k' ≤ n →\n      ∀ (Ω Ω' : Type) [MeasureSpace Ω] [MeasureSpace Ω']\n        [IsProbabilityMeasure (ℙ : Measure Ω)] [IsProbabilityMeasure (ℙ : Measure Ω')]\n        (B : ℕ → Ω → Fin n → Bool) (B' : ℕ → Ω' → Fin n → Bool),\n        IsUniformBatches n k B → IsUniformBatches n k' B' →\n          ∫⁻ ω', (k' : ℝ≥0∞) * (batchesNeeded m B' ω' : ℝ≥0∞) ≤\n            ∫⁻ ω, (k : ℝ≥0∞) * (batchesNeeded m B ω : ℝ≥0∞)",
+  "solution": {
+    "problem_id": "mo-235585",
+    "handle": "ECqwq",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177107#proofs/mo-235585.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:36:41.176592+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:59:34Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-249889",
+  "title": "The complexity of an optimization problem involving sum of binomial coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/249889",
+  "module": "OMAStatements.S_mo_249889",
+  "file": "statements/mo-249889.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249889.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm just new to this community. So please forgive me if the question is not properly asked.\n\nI would like to get the natural number e such that the following function can be minimized:\n\n$f(e)=\\frac{b}{(e+a)\\cdot (e+n)}\\cdot \\sum_{i=e}^{n+e}\\begin{pmatrix}\nn+e\\\\ i \n\\end{pmatrix}\n\\cdot (1-p)^i\\cdot p^{n+e-i} +g(e)$,\n\nwhere a, b are positive constants, p represents some probability, and n is a given natural number. g(e) is a linear function which monotonically increases along with e.\n\nThe shape of the function could be \n(Shape 1) or (Shape 2) depends on a, b, p, n and g(e) (The function is discrete, but it is drawn continuously for convenience.). Note that the function is non-convex and there are some oscillations around the minimum point.\n\nI intend to apply a computational algorithm to search the optimal e. But don't know what algorithm can efficiently solve it. When I tried to figure out the the complexity of the problem is. I can only see: \n1) the problem is non-linear / non-quadratic;\n2) the problem is non-convex;\n3) the function is non-derivable, since the function is discrete.\n\nIf the problem is too complex to be solved within polynomial time, is there any approximation …",
+  "lean": "theorem main : ∀ (a b p s c : ℝ) (n L k : ℕ), 0 < a → 0 < b → 0 ≤ p → p ≤ 1 →\n    0 < s → 0 < L + n → 0 < k →\n    let F := cost a b p s c n\n    let U := L + ⌊charge a b p n L / s⌋₊\n    let d := Nat.log 2 U + 1\n    (∃ m ∈ Finset.Icc L U, ∀ e ≥ L, F m ≤ F e) ∧\n    (∀ e > U, F L < F e) ∧\n    (grid k d).card ≤ (d + 1) * (2 * k + 2) ∧\n    (∃ r ∈ grid k d, L ≤ r ∧ ∀ e ≥ L,\n      F r - c ≤ (1 + 1 / (k : ℝ)) * (F e - c))",
+  "solution": {
+    "problem_id": "mo-249889",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177403#proofs/mo-249889.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:45:15.355431+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:59:18Z"
+}

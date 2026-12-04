@@ -1,0 +1,37 @@
+{
+  "id": "mo-285263",
+  "title": "A spin extension of a Coxeter group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/285263",
+  "module": "OMAStatements.S_mo_285263",
+  "file": "statements/mo-285263.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-285263.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a Coxeter group $W$ with simple generators $S$ and Coxeter matrix $\\left( m_{s,t}\\right) _{\\left( s,t\\right) \\in S\\times S}$.\n\nLet $\\mathfrak{M}$ be the set of all pairs $\\left(s, t\\right) \\in S^2$ satisfying $s \\neq t$ and $m_{s,t} < \\infty$.\n\nFor every $\\left( s,t\\right) \\in \\mathfrak{M}$, let\n$c_{s,t}$ be an element of $\\left\\{ 1,-1\\right\\} $. Assume that:\n\n• We have $c_{s,t}=c_{s^{\\prime},t^{\\prime}}$ for any two elements $\\left( s,t\\right) $ and $\\left( s^{\\prime},t^{\\prime}\\right) $ of $\\mathfrak{M}$ for which there exists some $q \\in W$ satisfying $s^\\prime = qsq^{-1}$ and $t^\\prime = qtq^{-1}$.\n\n• We have $c_{s,t}=c_{t,s}$ for each $\\left( s,t\\right) \\in \\mathfrak{M}$.\n\nLet $W^{\\prime}$ be the group with the following generators and relations:\n\nGenerators: the elements $s\\in S$ and an extra generator $q$.\n\nRelations:\n\\begin{align*}\ns^{2} & =1\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\text{for every }s\\in S;\\\\\nq^{2} & =1;\\\\\nqs & =sq\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\text{for every }s\\in S;\\\\\n\\left( st\\right) ^{m_{s,t}} & =1\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\text{for every\n}\\left( s,t\\right) \\in \\mathfrak{M} \\text{ satisfying } c_{s,t}=1;\\\\\n\\left( st\\right) ^{m_{s,t}} & =q\\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\text{for every\n}\\left( …",
+  "lean": "theorem main : ∀ (S : Type u) (M : CoxeterMatrix S) (neg : S → S → Bool),\n    (∀ s t, FinitePair M s t → neg s t = neg t s) →\n    (∀ s t s' t', FinitePair M s t → FinitePair M s' t' → ∀ g : M.Group,\n      M.simple s' = g * M.simple s * g⁻¹ → M.simple t' = g * M.simple t * g⁻¹ →\n        neg s t = neg s' t') →\n    centralGenerator M neg ≠ 1",
+  "solution": {
+    "problem_id": "mo-285263",
+    "handle": "mwbimh",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176901#proofs/mo-285263.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-04T22:35:44.745972+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:59:23Z"
+}

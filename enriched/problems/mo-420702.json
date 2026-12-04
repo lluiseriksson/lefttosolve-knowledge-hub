@@ -1,0 +1,36 @@
+{
+  "id": "mo-420702",
+  "title": "Codimension inequality of prime ideal in a regular local ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/420702",
+  "module": "OMAStatements.S_mo_420702",
+  "file": "statements/mo-420702.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420702.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Exercise 10.6 of Eisenbud's Commutative Algebra, there is the following statement (not required to prove):\n\n$(*)$ If $P$ is a prime ideal in a regular local ring $R$ and if $R\\to S$ is a map of Noetherian local rings, then $\\operatorname{codim} PS\\leq \\operatorname{codim} P$.\n\nActually Serre (1957) proved the following statement, which generalizes $(*)$:\n\nTheorem. If $P$ is a prime ideal in a regular ring, then the superheight of $P$ is equal to $\\operatorname{codim}P$.\n\nThe definition of superheight is:\n\nDefinition. Let $I$ be an ideal of a ring $R$. The superheight of $I$ is the supremum of $\\operatorname{codim} \\varphi(I)S$, where $\\varphi:R\\to S$ is a ring homomorphism such that $\\varphi(I)S\\neq S$.\n\nHowever Serre's theorem uses quite complicated materials, so I am looking for a direct proof for $(*)$.\n\n(I asked this in mathstack https://math.stackexchange.com/questions/4428223 and in a comment I'm suggested to ask it here.)",
+  "lean": "theorem main :\n    ∀ (R S : Type) [CommRing R] [IsRegularLocalRing R]\n      [CommRing S] [IsLocalRing S] [IsNoetherianRing S]\n      (f : R →+* S) [IsLocalHom f] (P : Ideal R) [P.IsPrime],\n      P.map f ≠ ⊤ → (P.map f).height ≤ P.height",
+  "solution": {
+    "problem_id": "mo-420702",
+    "handle": "CoyStan",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/15530#proofs/mo-420702.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:39:55.85262+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:59:17Z"
+}

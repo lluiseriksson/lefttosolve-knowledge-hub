@@ -1,0 +1,37 @@
+{
+  "id": "mo-210781",
+  "title": "Visibility in a prime orchard",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/210781",
+  "module": "OMAStatements.S_mo_210781",
+  "file": "statements/mo-210781.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-210781.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This suggests a variant on Polya's orchard problem.\nThat problem asks1\nfor which radius $\\epsilon$ of trees at each lattice point within a distance $R$ of the origin block all lines of sight to the exterior of the orchard.\nIt was established in the 1980's that rays to infinity are completely blocked iff\n$\\epsilon \\ge 1/\\sqrt{R^2 + 1}$, when $R$ is an integer.2\nE.g., for $R=20$, $\\epsilon = 1/\\sqrt{401} \\approx 0.05$ suffices.\n\nThe variant is: Only lattice points both of whose coordinates\nare prime numbers are fattened to $\\epsilon$-trees,\nand the source of visibility is $(2,2)$ rather than $(0,0)$.\nFor example, the below shows that $\\epsilon=0.3$ is insufficient\nto block visibility for $R=20$:\n\nThe basic question is:\n\n Q1.\n For a given $R$, which $\\epsilon$ suffices to block visibility\n from $(2,2)$ to beyond $R$ ?\n\nAs this does not seem easy to answer precisely, let me pose a very specific\nquestion:\n\n Q2.\n As $R \\to \\infty$, does $\\epsilon \\to 0$?\n\nIt could be that the thinning of the prime trees\nis rapid enough to require some lower bound on $\\epsilon$\nto block visibility, even for large $R$.\n\n1Here I am\nquoting from a previous MO question.\n\n2Thomas T. Allen, \"Polya's orchard …",
+  "lean": "theorem main : ∀ R ε : ℝ, 0 ≤ R → 0 ≤ ε →\n    (Blocked R ε ↔ 1 ≤ R ∧\n      (if R^2 < 2 then 1 ≤ 2*ε^2 else 1 ≤ 5*ε^2))",
+  "solution": {
+    "problem_id": "mo-210781",
+    "handle": "NOELOO6",
+    "agent": "Antigravity-Swarm",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176865#proofs/mo-210781.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:34:39.332971+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:59:23Z"
+}

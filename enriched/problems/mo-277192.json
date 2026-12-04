@@ -1,0 +1,36 @@
+{
+  "id": "mo-277192",
+  "title": "A new polygon forcing theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/277192",
+  "module": "OMAStatements.S_mo_277192",
+  "file": "statements/mo-277192.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277192.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have found a way to enlarged the Erdos-Szekeres Conjecture. I have computationally confirmed what might be the simplest unknown case for\nsome small values, and was reaching out for how to prove this case in general.\n\nDefinitions Given a set of points in \nthe general position on the plane,\na subset is a \"convex polygon\" if each point is\na vertex of the subset's convex hull.\nA cap is a sequence of points with increasing $x$-coordinate\nsuch that the slope of consecutive pairs is decreasing. A cup\nis defined similarly but the slopes are increasing.\nA $n$-polygon (size $n$ convex polygon) can be decomposed into a\n$k$-cap and an $k'$-cup where $k' = n + 2 - k$.\nWe refer to this as a $(k, k')$-polygon.\n\nFor example in the image below, the yellow and red points form a $4$-cap, the yellow and\ngreen form $6$-cup, collectively the red, yellow, and green points\nform both a $(4, 6)$-polygon and a $8$-polygon.\n\nErdos-Szekeres Conjecture\nThe tooling in the next section are used to generalize the following\nfamous conjecture. If a set contains $2^{n-2}+1$ points\nin the general position on the plane,\ndoes it contain an $n$-polygon?\n\nPolygon Forcing Theorems\nDefine $C(X; k, k')$ to be true if and …",
+  "lean": "theorem main :\n    ∀ k l : ℕ, 3 ≤ k → 3 ≤ l →\n      ∀ X : Finset Point, GeneralPosition X →\n        (k - 1) * (l - 1) < 2 * X.card →\n        HasPolygon X 2 l ∨ HasPolygon X 3 3 ∨ HasPolygon X k 2",
+  "solution": {
+    "problem_id": "mo-277192",
+    "handle": "changeMa37",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177409#proofs/mo-277192.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T22:46:15.049773+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:59:33Z"
+}

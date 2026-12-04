@@ -1,0 +1,37 @@
+{
+  "id": "mo-250634",
+  "title": "uniform bounds on Weyl Equidistribution theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/250634",
+  "module": "OMAStatements.S_mo_250634",
+  "file": "statements/mo-250634.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250634.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $\\theta \\notin \\mathbb{Q}$ the sequence $\\{ n \\theta\\}$ is equidstributed mod 1. If we let $f \\in L^2 ([0,1])$ and $T: x \\mapsto x + \\theta $ this could be phrased a special case of the ergodic theorem:\n\n$$ \\frac{1}{N} \\big[ \\, f(x) + f(T_\\theta \\,x) + \\dots + f(T_\\theta^{N-1}\\,x) \\,\\big] = \\int_0^1 f(x) \\, dx $$\n\nIt is possible to ask for quantitative equidstribution theorems, do we have estimates of the error\n\n$$ \\bigg| \\frac{1}{N} \\big[ \\, f(x) + f(T_\\theta \\,x) + \\dots + f(T_\\theta^{N-1}\\,x) \\,\\big] - \\int_0^1 f(x) \\, dx \\bigg| <_{N, f} \\hspace{0.125in} ???$$\nthat are uniform in $\\theta \\in [0,1]$ almost everywhere or set of measure $1 - \\epsilon$ ?\n\nPut another way, are there variants of the ergodic theorem that work for families of maps $T_\\theta: X \\to X$ rather than just a single map?",
+  "lean": "theorem main : ∀ f : ℝ → ℝ, Continuous f → Function.Periodic f 1 →\n    ∀ x : ℝ, ∃ b : ℕ → ℝ, Tendsto b atTop (nhds 0) ∧\n      ∀ N : ℕ, 0 < N →\n        ∀ᵐ θ ∂(volume.restrict (Icc (0 : ℝ) 1)),\n          |rotationAverage f N θ x - ∫ t in (0 : ℝ)..1, f t| ≤ b N",
+  "solution": {
+    "problem_id": "mo-250634",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code + codex",
+    "model": "gpt-6.2-astra (some files: claude-opus-5-5)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177571#proofs/mo-250634.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:51:31.417868+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:59:28Z"
+}

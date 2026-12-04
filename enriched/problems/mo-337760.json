@@ -1,0 +1,37 @@
+{
+  "id": "mo-337760",
+  "title": "A question on a result of Imre Ruzsa concerning sum-sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/337760",
+  "module": "OMAStatements.S_mo_337760",
+  "file": "statements/mo-337760.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337760.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Th main result of this preprint of Imre Ruzsa implies the following\n\n Corollary (Ruzsa): For every $r\\in\\mathbb N$ there exists a real number $\\alpha<1$ and a positive integer $m$ such that for every integer $q\\ge m$ the cyclic group $C_q$ of order $q$ contains a subset $A$ such that $A-A=C_q$ but the sum-set $A^{+r}:=\\{x_1+\\dots+x_r:x_1,\\dots,x_r\\in A\\}$ has cardinality $|A^{+r}|<q^\\alpha<|C_q|$.\n\nOn the other hand, Nathanson citing the result of Ruzsa mentions only a weaker version of the above corollary, which was proved earlier by Haight:\n\n Theorem (Haight): For every $r\\in\\mathbb N$ there exists a finite cyclic group $G$ containing a subset $A\\subset G$ such that $A-A=G$ and $A^{+r}\\ne G$.\n\nAt the end of his preprint, Nathanson asks the following \n\n Problem (Nathanson): Let $r$ be a positive integer and $\\varepsilon>0$. Is there a cyclic group $G$ of prime order and a set $A\\subset G$ such that $A-A=G$ and $|A^{+r}|<\\varepsilon |G|$? Do such sets exist for all\n cyclic group of sufficiently large prime cardinality?\n\nIt seems that the mentioned Corollary of Ruzsa answers this question of Nathanson. So, why then Nathanson asked this question? And why the preprint of Ruzsa (of …",
+  "lean": "theorem main : ∀ r : ℕ, ∃ m : ℕ, 0 < m ∧ ∀ q : ℕ, m ≤ q → ∃ A : Finset (ZMod q), IsWitness r A",
+  "solution": {
+    "problem_id": "mo-337760",
+    "handle": "grigiq",
+    "agent": "claude-code",
+    "model": "opus",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177431#proofs/mo-337760.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:49:40.754982+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:59:31Z"
+}

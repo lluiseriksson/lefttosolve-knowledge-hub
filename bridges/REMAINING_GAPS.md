@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T22:48:47Z` (Cycle #156).
+Updated `2026-12-04T22:59:48Z` (Cycle #157).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,10 +67,10 @@ Updated `2026-12-04T22:48:47Z` (Cycle #156).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `379` steps solved in last 24h (`3727` total solved steps)
+- **`Erdos1052.erdos_1052`**: `384` steps solved in last 24h (`3729` total solved steps)
 - **`Erdos101.erdos_101`**: `120` steps solved in last 24h (`1210` total solved steps)
-- **`Erdos396.erdos_396`**: `93` steps solved in last 24h (`954` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `54` steps solved in last 24h (`956` total solved steps)
+- **`Erdos396.erdos_396`**: `96` steps solved in last 24h (`958` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `55` steps solved in last 24h (`957` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `22` steps solved in last 24h (`123` total solved steps)
 - **`Green14.W_3_15`**: `12` steps solved in last 24h (`45` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `10` steps solved in last 24h (`40` total solved steps)
@@ -86,6 +86,7 @@ Updated `2026-12-04T22:48:47Z` (Cycle #156).
 - **`oeis-a263979`**: `3` steps solved in last 24h (`25` total solved steps)
 - **`Erdos360.erdos_360`**: `3` steps solved in last 24h (`12` total solved steps)
 - **`opg-a-nowhere-zero-point-in-a-linear-mapping`**: `2` steps solved in last 24h (`8` total solved steps)
+- **`WrittenOnTheWallII.GraphConjecture189.conjecture189`**: `2` steps solved in last 24h (`23` total solved steps)
 - **`oeis-a093328`**: `2` steps solved in last 24h (`6` total solved steps)
 - **`oeis-a364118`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`Erdos951.erdos_951`**: `2` steps solved in last 24h (`4` total solved steps)
@@ -96,4 +97,3 @@ Updated `2026-12-04T22:48:47Z` (Cycle #156).
 - **`Erdos642.erdos_642`**: `2` steps solved in last 24h (`3` total solved steps)
 - **`oeis-a399659`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a073409`**: `2` steps solved in last 24h (`2` total solved steps)
-- **`oeis-a100759`**: `2` steps solved in last 24h (`2` total solved steps)
