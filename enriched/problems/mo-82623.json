@@ -1,0 +1,36 @@
+{
+  "id": "mo-82623",
+  "title": "Continuity/measurability of a complicated extension of a family of continuous functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/82623",
+  "module": "OMAStatements.S_mo_82623",
+  "file": "statements/mo-82623.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-82623.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Bonjour/bonsoir à tous et à toutes. \n\nI've two questions related to something on which I'm working. I've already tried to discuss about them elsewhere, but it hasn't been fruitful so far.\n\nEdit (4 Dic 2011). Let me simplify the original text according to the comments of fedja and Michael Greinecker.\n\nLet $\\mathcal{X} \\equiv (X,\\mathcal{O}_X)$ and $\\mathcal{Y} \\equiv (Y,\\mathcal{O}_Y)$ be topological spaces, $I \\ne \\emptyset$ an index set, $\\{X_i\\}_{i \\in I}$ a chain of $(2^X, \\subseteq)$ such that $\\textstyle \\bigcup_{ i \\in I} X_i = X$ and $X_i$ is dense in $\\mathcal{X}$ for all $i \\in I$, $\\{f_i\\}_{i \\in I}$ a family of continuous functions $(X_i, X_i \\cap \\mathcal{O}_X) \\to \\mathcal{Y}$ such that $f_j$ extends $f_i$, for $i,j \\in I$, if $X_i \\subseteq X_j$. Then, set $f := \\textstyle\\bigcup_{i \\in I} f_i$ (identifying each $f_i$ with its graph). Now come the questions.\n\n Question 1. Is $f$ a continuous function $(X, X \\cap \\mathcal{O}_X)\n> \\to \\mathcal{Y}$?\n\nI've some clues that the answer to Question 1 may be negative, but so far I wasn't able to find out any counterexample by myself. In any case, if the answer is really \"No\", it will make still sense to ask for the …",
+  "lean": "theorem main :\n    ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (I : Type) [Nonempty I]\n      (A : I → Set X) (f : X → Y),\n      (∀ i j, A i ⊆ A j ∨ A j ⊆ A i) → (⋃ i, A i) = Set.univ → (∀ i, Dense (A i)) →\n      (∀ i, ContinuousOn f (A i)) → Continuous f",
+  "solution": {
+    "problem_id": "mo-82623",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75422",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-04T14:09:28.820142+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:55:23Z"
+}

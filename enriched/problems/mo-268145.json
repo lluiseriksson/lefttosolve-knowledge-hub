@@ -1,0 +1,36 @@
+{
+  "id": "mo-268145",
+  "title": "A general form of a maximal totally isotropic subspace in the split octonion algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/268145",
+  "module": "OMAStatements.S_mo_268145",
+  "file": "statements/mo-268145.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-268145.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Ker{Ker}$Let $\\mathbb O'$ be the split octonion algebra over $\\mathbb R$. For each nonzero divisor of zero $x\\in \\mathbb O'$ ($x \\neq 0$, $N(x)=0$) the kernel of the left multiplication by $x$, $\\Ker L_x=\\{y\\in \\mathbb O': xy=0\\}$ is a maximal totally isotropic subspace in $\\mathbb O'$ and is equal to $\\overline{x} \\mathbb O'$ (since both $\\Ker L_x$, $\\overline{x} \\mathbb O'$ are totally isotropic (hence with dimension $\\leq 4$) and $\\dim \\Ker L_x+\\operatorname{Im} L_x=8$).\nSimilarly, $\\Ker R_x=\\{y\\in \\mathbb O': yx=0\\}=\\mathbb O' \\overline{x}$ is maximal totally isotropic, where $R_x(y)=yx$ for $y\\in \\mathbb O'$.\n\nMy question: is it maybe true that for each maximally totally isotropic $V\\subset \\mathbb O'$ there is a nonzero zero's divisor $x$ in $\\mathbb O'$ such that $V=x\\mathbb O'$ or $V=\\mathbb O' x$? Is $x$ unique up to nonzero real constant?",
+  "lean": "theorem main :\n    (∀ V : Submodule ℝ SplitOctonion, IsMaxTotallyIsotropic V →\n      ∃ x : SplitOctonion, x ≠ 0 ∧ octNorm x = 0 ∧\n        (((V : Set SplitOctonion) = leftMulSet x ∧\n            ∀ y : SplitOctonion, y ≠ 0 → octNorm y = 0 →\n              (V : Set SplitOctonion) = leftMulSet y → ∃ c : ℝ, c ≠ 0 ∧ y = c • x) ∨\n         ((V : Set SplitOctonion) = rightMulSet x ∧\n            ∀ y : SplitOctonion, y ≠ 0 → octNorm y = 0 →\n              (V : Set SplitOctonion) = rightMulSet y → ∃ c : ℝ, c ≠ 0 ∧ y = c • x))) ∧\n    (∀ x y : SplitOctonion, x ≠ 0 → octNorm x = 0 → y ≠ 0 → octNorm y = 0 →\n      leftMulSet x ≠ rightMulSet y)",
+  "solution": {
+    "problem_id": "mo-268145",
+    "handle": "xor2k",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76584",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-11-30T23:20:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:55:17Z"
+}

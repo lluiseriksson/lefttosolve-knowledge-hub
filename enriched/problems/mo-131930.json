@@ -1,0 +1,36 @@
+{
+  "id": "mo-131930",
+  "title": "Generalisations of Petersen's 2-factor theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/131930",
+  "module": "OMAStatements.S_mo_131930",
+  "file": "statements/mo-131930.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-131930.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Petersen's 2-Factor Theorem (1891): A $(2r)$-regular graph can be decomposed into $r$ edge-disjoint $2$-factors.\n\nI'd like to use this theorem (or a more general version of this theorem) to imply the existence of cycles with various properties in arbitrary graphs.\n\nQuestion: How can Petersen's 2-Factor Theorem be extended e.g. to include non-regular graphs or regular graphs of odd degree?\n\nPerhaps any graph contains $\\lfloor d/2 \\rfloor$ edge-disjoint $2$-factors, where $d$ is the minimum degree?",
+  "lean": "theorem main : ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    ∃ F : Fin (G.minDegree / 2) → SimpleGraph (Fin n),\n      (∀ i, F i ≤ G ∧ IsTwoFactor (F i)) ∧ (∀ i j, i ≠ j → Disjoint (F i) (F j))",
+  "solution": {
+    "problem_id": "mo-131930",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74556",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-04T08:19:13.853344+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:55:25Z"
+}

@@ -1,0 +1,75 @@
+{
+  "id": "Erdos687.erdos_687.variants.maier_pomerance",
+  "title": "Erdős Problem 687 — maier pomerance",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 65,
+  "fame": 66,
+  "points": 83,
+  "ref": "https://www.erdosproblems.com/687",
+  "module": "FormalConjectures.ErdosProblems.«687»",
+  "file": "FormalConjectures/ErdosProblems/687.lean",
+  "line": 219,
+  "proofFile": "proofs/Erdos687.erdos_687.variants.maier_pomerance.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Maier and Pomerance [MaPo90] conjectured that $Y(x) \\ll x(\\log x)^{2+o(1)}$ (in this form it is\nstated in [FGKMT18]).\n\nWe read this as $Y(x) = O(x(\\log x)^{2+\\varepsilon})$ for every fixed $\\varepsilon > 0$.",
+  "lean": "theorem erdos_687.variants.maier_pomerance :\n    ∀ ε > (0 : ℝ), (fun x : ℕ ↦ (Y x : ℝ)) =O[atTop]\n      (fun x : ℕ ↦ (x : ℝ) * Real.log x ^ (2 + ε))",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos687.erdos_687.variants.maier_pomerance.R3.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 41,
+      "statement_preview": "(∀ k : ℕ, 0 < k → ∃ C N : ℕ, ∀ x : ℕ, N ≤ x →\n      Erdos687.Y x ^ k ≤ C ^ k * x ^ k * Nat.log 2 x ^ (2 * k + 1)) →\n    ∀ ε > (0 : ℝ), (fun x : ℕ ↦ (Erdos687.Y x : ℝ)) =O[atTop]\n      (fun x : ℕ ↦ (x : ℝ) * Real.log x ^ (2 + ε))"
+    },
+    {
+      "id": "Erdos687.erdos_687.variants.maier_pomerance.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 41,
+      "statement_preview": "∀ k : ℕ, 0 < k → ∃ C N : ℕ, ∀ x : ℕ, N ≤ x →\n    Erdos687.Y x ^ k ≤ C ^ k * x ^ k * Nat.log 2 x ^ (2 * k + 1)"
+    },
+    {
+      "id": "Erdos687.erdos_687.variants.maier_pomerance.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 39,
+      "statement_preview": "∀ ε : ℝ, 0 < ε →\n    ∀ᶠ x : ℕ in atTop, ∀ a : ℕ → ℕ,\n      let y := ⌊(x : ℝ) * Real.log x ^ (2 + ε)⌋₊ + 1\n      let z := min x y.sqrt\n      let survivors := (Icc 1 y).filter fun m =>\n        ∀ p ≤ z, p.Prime → ¬ (m ≡ a p [MOD p])\n      let "
+    },
+    {
+      "id": "Erdos687.erdos_687.variants.maier_pomerance.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 39,
+      "statement_preview": "∀ ε : ℝ, 0 < ε →\n    ∀ᶠ x : ℕ in atTop, ∀ a : ℕ → ℕ,\n      let y := ⌊(x : ℝ) * Real.log x ^ (2 + ε)⌋₊ + 1\n      let z := min x y.sqrt\n      let survivors := (Icc 1 y).filter fun m =>\n        ∀ p ≤ z, p.Prime → ¬ (m ≡ a p [MOD p])\n      let "
+    },
+    {
+      "id": "Erdos687.erdos_687.variants.maier_pomerance.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 39,
+      "statement_preview": "∃ C : ℝ, 0 ≤ C ∧\n    (fun x : ℕ ↦ (Y x : ℝ)) =O[atTop]\n      (fun x : ℕ ↦ (x : ℝ) * Real.log x ^ (2 : ℝ) * Real.log (Real.log x) ^ C)\n\n/-- Analytic comparison: any fixed power of `log log x` is eventually dominated\nby an arbitrary fixed ext"
+    },
+    {
+      "id": "Erdos687.erdos_687.variants.maier_pomerance.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 39,
+      "statement_preview": "∀ C ε : ℝ, 0 < ε →\n    (fun x : ℕ ↦ (x : ℝ) * Real.log x ^ (2 : ℝ) * Real.log (Real.log x) ^ C)\n      =O[atTop] (fun x : ℕ ↦ (x : ℝ) * Real.log x ^ (2 + ε))"
+    }
+  ],
+  "enriched_utc": "2026-12-04T15:55:41Z"
+}

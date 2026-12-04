@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T15:44:37Z` (Cycle #118).
+Updated `2026-12-04T15:55:42Z` (Cycle #119).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,19 +67,21 @@ Updated `2026-12-04T15:44:37Z` (Cycle #118).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `220` steps solved in last 24h (`3591` total solved steps)
+- **`Erdos1052.erdos_1052`**: `222` steps solved in last 24h (`3592` total solved steps)
 - **`Erdos101.erdos_101`**: `54` steps solved in last 24h (`1144` total solved steps)
-- **`Erdos396.erdos_396`**: `41` steps solved in last 24h (`914` total solved steps)
+- **`Erdos396.erdos_396`**: `42` steps solved in last 24h (`914` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `33` steps solved in last 24h (`943` total solved steps)
 - **`Green14.W_3_15`**: `10` steps solved in last 24h (`43` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `8` steps solved in last 24h (`107` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `7` steps solved in last 24h (`324` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `7` steps solved in last 24h (`106` total solved steps)
 - **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `5` steps solved in last 24h (`14` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `4` steps solved in last 24h (`38` total solved steps)
+- **`Erdos687.erdos_687.variants.maier_pomerance`**: `3` steps solved in last 24h (`28` total solved steps)
 - **`oeis-a263979`**: `3` steps solved in last 24h (`25` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `3` steps solved in last 24h (`112` total solved steps)
 - **`Erdos360.erdos_360`**: `3` steps solved in last 24h (`12` total solved steps)
 - **`Erdos1135.erdos_1135`**: `3` steps solved in last 24h (`30` total solved steps)
+- **`mo-132182`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`Erdos813.erdos_813.variants.upper`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `2` steps solved in last 24h (`32` total solved steps)
 - **`erdos-970`**: `2` steps solved in last 24h (`3` total solved steps)
@@ -95,5 +97,3 @@ Updated `2026-12-04T15:44:37Z` (Cycle #118).
 - **`Erdos599.erdos_599`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
-- **`Arxiv.2607.27197.maxwell_conjecture.variants.three_charges`**: `1` steps solved in last 24h (`3` total solved steps)
-- **`Erdos247.erdos_247`**: `1` steps solved in last 24h (`2` total solved steps)

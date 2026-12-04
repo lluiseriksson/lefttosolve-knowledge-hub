@@ -1,0 +1,36 @@
+{
+  "id": "mo-335193",
+  "title": "What's the full assumption for Laplacian matrix $L=BB^T=\\Delta-A$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/335193",
+  "module": "OMAStatements.S_mo_335193",
+  "file": "statements/mo-335193.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-335193.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Graph with no-selfloop, no-multi-edges, unweighted.\n\ndirected\n\nFor directed graph Adjacency matrix is a non-symmetric matrix $A_{in}$ considering indegree or $A_{out}$ considering outdegree. Degree matrix $\\Delta$ is diagonal matrix $\\Delta=\\Delta_{in}+\\Delta_{out}$. The diagonal elements are sum of indegree and outdegree. The oriented incidence matrix $B_{oriented}$, $N\\times M$. $b_{im}=1$ if edge $m$ start from $i$. $b_{im}=−1$ if edge $m$ ended to $i$. $b_{im}=0$ otherwise.\n\n$\\Delta-A_{in}\\neq\\Delta-A_{out}\\neq B_{oriented}B_{oriented}^T$\n\nundirected\n\nFor undirected graph and oriented incidence matrix $B_{oriented}$ have dimension $N\\times 2M$. $B_{oriented}B_{oriented}^T=2\\Delta-2A$.\n\nunoriented incidence matrix: $b_{im}=1$ if link $m$ incident -- start from $i$ or end to $i$. $b_{im}=0$ otherwise. $B_{unoriented}B_{unoriented}^T=\\Delta+A$.\n\nProblem\n\nWhen Laplacian matrix $L=BB^T=\\Delta-A$? Many definitions I saw do not give clear assumption in the context. Say, undirected or directed, oriented or unoriented, $A_{in}$ or $A_{out}$ or $A$? or whatever ... ?\n\nAny references would be greatly appreciated. Thank you.\n\nEDIT\n\nThe reference which make me confused is 2011, P.V. …",
+  "lean": "theorem main :\n    ∀ {V : Type*} [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],\n      orientedIncidence G * (orientedIncidence G)ᵀ = G.lapMatrix ℤ",
+  "solution": {
+    "problem_id": "mo-335193",
+    "handle": "vivanpoddar",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154112",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T15:44:55.020947+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:55:12Z"
+}

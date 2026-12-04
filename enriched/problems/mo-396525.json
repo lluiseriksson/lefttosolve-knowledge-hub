@@ -1,0 +1,36 @@
+{
+  "id": "mo-396525",
+  "title": "How quickly can irreducible aperiodic convex combinations of permutation matrices converge to the stationary distribution?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/396525",
+  "module": "OMAStatements.S_mo_396525",
+  "file": "statements/mo-396525.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396525.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a doubly stochastic matrix is a square matrix with non-negative entries where the sum of each row and the sum of each column is 1. The Birkhoff-von Neumann theorem states that every doubly stochastic matrix is a linear combination of permutation matrices. By combining the Birkhoff-von Neumann theorem with Caratheodory's theorem, we conclude that every $n\\times n$-doubly stochastic matrix is a convex combination of at most $(n-1)^{2}+1$ many permutation matrices.\n\nNow, let $N_{n}=(1/n)_{i=1,j=1}^{n}$. In other words, $N_{n}$ is the matrix where every entry is $1/n$.\n\nSuppose that $A$ is the aperiodic and irreducible convex combination of $r$ many $n\\times n$ permutation matrices. Then I want to know how quickly can the Markov chain that corresponds to $A$ can converge to the stationary distribution. Said differently, I want to know how quickly can the sequence $(A^{k})_{k}$ converge to $N_{n}$.\n\nTo make this more precise, if $A$ is an aperiodic and irreducible doubly stochastic matrix, then\nlet $$\\lambda_{\\star,A}=\\max\\{|\\lambda|:\\lambda\\,\\text{is an eigenvalue of $A$},\\lambda\\neq 1\\}.$$ If $A$ is a periodic irreducible doubly stochastic matrix, then $(1,\\dots,1)$ is …",
+  "lean": "theorem main : ∀ (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ),\n    (∀ i j, 0 ≤ M i j) → (∀ i, ∑ j, M i j = 1) → (∀ j, ∑ i, M i j = 1) →\n    ∃ (k : ℕ) (w : Fin k → ℝ) (σ : Fin k → Equiv.Perm (Fin n)),\n      (k : ℤ) ≤ ((n : ℤ) - 1) ^ 2 + 1 ∧ (∀ i, 0 ≤ w i) ∧ ∑ i, w i = 1 ∧\n      ∑ i, w i • (σ i).permMatrix ℝ = M",
+  "solution": {
+    "problem_id": "mo-396525",
+    "handle": "zarnab222-dev",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154051",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T15:44:54.714768+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:55:15Z"
+}

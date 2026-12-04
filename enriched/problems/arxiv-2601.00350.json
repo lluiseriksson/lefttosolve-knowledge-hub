@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2601.00350",
+  "title": "The true detection probability versus the subjective detection probability of a uniformly optimal search plan",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 40,
+  "ref": "https://arxiv.org/abs/2601.00350",
+  "module": "OMAStatements.S_arxiv_2601_00350",
+  "file": "statements/arxiv-2601.00350.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2601.00350.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Next, it argues that an open problem is unsolvable.\n\nThis article investigates the difference between the true detection probability and the subjective probability of a uniformly optimal search plan. Its main contributions are multi-fold. First, it provides a set of examples to show that, in terms of the true detection probability, the uniformly optimal search plan may or may not be optimal. Secondly, it establishes that the true detection probability of the uniformly optimal search plan based on a composite prior can be less than that of the composite uniformly search plan based on different priors. Next, it argues that an open problem is unsolvable. Finally, it shows that the true detection probability of the uniformly optimal search plan converges to one as the search time approaches infinity.",
+  "lean": "theorem main :\n    (∀ X : Type, Countable X → Nontrivial X → search X cellCost) ∧\n    (∀ (n : ℕ) (_ : 0 < n) (π : Measure (Fin n → ℝ)), IsProbabilityMeasure π →\n      Measure.AbsolutelyContinuous π volume → ¬ π.support.Countable →\n      search π.support (densityCost (Measure.comap ((↑) : π.support → (Fin n → ℝ)) volume)))",
+  "solution": {
+    "problem_id": "arxiv-2601.00350",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/arxiv-2601.00350.lean",
+    "points": 40,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:02.964299+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:55:22Z"
+}

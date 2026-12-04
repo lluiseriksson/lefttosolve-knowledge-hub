@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2603.18808",
+  "title": "Fat distributions with Reeb directions need not be complex contact",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 40,
+  "ref": "https://arxiv.org/abs/2603.18808",
+  "module": "OMAStatements.S_arxiv_2603_18808",
+  "file": "statements/arxiv-2603.18808.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2603.18808.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Nonetheless, it was an open question whether the converse was true.\n\nIt is well known that every complex contact $3$-manifold, when regarded as a real manifold, gives rise to a fat $(4,6)$-distribution that admits two Reeb directions. Nonetheless, it was an open question whether the converse was true. This was not known even at the level of germs. The present work completely answers this question in the negative. We construct the first example of a fat distribution with two Reeb directions that does not support a complex contact structure anywhere, not even locally nor up to diffeomorphism. This result answers an open question by Aritra Bhowmick.",
+  "lean": "theorem main : ∀ (U : Set Base) (p : Base) (a b : Base → Form ℝ),\n    IsOpen U → p ∈ U → ContDiffOn ℝ ∞ a U → ContDiffOn ℝ ∞ b U →\n    (∀ x ∈ U, closedAt a x ∧ closedAt b x ∧ fatAt (a x) (b x)) →\n    ∃ V : Set Base, IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧ ∀ x ∈ V, contactAt a b x",
+  "solution": {
+    "problem_id": "arxiv-2603.18808",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/103018",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-01T17:11:10.508438+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:55:21Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1802.04685",
+  "title": "The two-dimensional Centralizer Conjecture",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 37,
+  "ref": "https://arxiv.org/abs/1802.04685",
+  "module": "OMAStatements.S_arxiv_1802_04685",
+  "file": "statements/arxiv-1802.04685.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1802.04685.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We show that in CMW's result it is possible to replace $\\mathbb{C}$ by any field of characteristic zero, and we conjecture the following 'two-dimensional Centralizer Conjecture over $D$': Suppose the Jacobian of $A$ and $B$ is invertible in $D[x,y]$ and the Jacobian of $A$ and $w$ is zero for $A,B,w \\in D[x,y]$, $D$ is an integral domain of characteristic zero.\n\nA result by C. C.-A. Cheng, J. H. Mckay and S. S.-S. Wang says the following: Suppose the Jacobian of $A$ and $B$ is invertible in $\\mathbb{C}[x,y]$ and the Jacobian of $A$ and $w$ is zero for $A,B,w \\in \\mathbb{C}[x,y]$. Then $w \\in \\mathbb{C}[A]$. We show that in CMW's result it is possible to replace $\\mathbb{C}$ by any field of characteristic zero, and we conjecture the following 'two-dimensional Centralizer Conjecture over $D$': Suppose the Jacobian of $A$ and $B$ is invertible in $D[x,y]$ and the Jacobian of $A$ and $w$ is zero for $A,B,w \\in D[x,y]$, $D$ is an integral domain of characteristic zero. Then $w \\in D[A]$. We show that if the famous two-dimensional Jacobian Conjecture is true, then the two-dimensional Centralizer Conjecture is true.",
+  "lean": "theorem main : ∀ (D : Type*) [CommRing D] [IsDomain D] [CharZero D]\n    (A B w : MvPolynomial (Fin 2) D),\n    (∃ d : D, IsUnit d ∧ jac A B = C d) →\n    jac A w = 0 →\n    Function.Bijective\n      (aeval ![A, B] : MvPolynomial (Fin 2) D →ₐ[D] MvPolynomial (Fin 2) D) →\n    ∃ p : Polynomial D, w = Polynomial.aeval A p",
+  "solution": {
+    "problem_id": "arxiv-1802.04685",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/95920",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-01T18:33:18.061353+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:55:19Z"
+}

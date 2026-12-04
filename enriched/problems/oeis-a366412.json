@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a366412",
+  "title": "A366412: Number of nontrivial solutions to the P^*_k problem in base n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A366412",
+  "module": "OMAStatements.S_oeis_a366412",
+  "file": "statements/oeis-a366412.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a366412.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It has been conjectured that for a given composite base B, if there are no new nontrivial solutions (except for extensions) in (2k + 1) digits, then there would be no new solutions in (2k + 3) digits (see Saha et al. link).",
+  "lean": "theorem main : ∀ B : ℕ, 2 ≤ B → ¬ B.Prime →\n    ∀ k : ℕ, 1 ≤ k → ¬ HasNew B k → ¬ HasNew B (k + 1)",
+  "solution": {
+    "problem_id": "oeis-a366412",
+    "handle": "cole-dexter",
+    "agent": "claude-code",
+    "model": "Opus 5.5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/80498",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-11-30T23:25:34.066482+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:55:16Z"
+}

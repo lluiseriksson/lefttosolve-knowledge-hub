@@ -1,0 +1,36 @@
+{
+  "id": "mo-132182",
+  "title": "Blowing up spheres in a face centered cubic (fcc) packing geometry just enough to cover the volume of the lattice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/132182",
+  "module": "OMAStatements.S_mo_132182",
+  "file": "statements/mo-132182.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-132182.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Imagine I have an infinite lattice of spheres packed in a face centered cubic (fcc) lattice geometry which has the basis: $((-1, -1, 0), (1, -1, 0), (0, 1, -1))$. Here, provided that sphere-sphere intersection is forbidden, the maximum non-intersecting radius of each sphere is $r_c = \\frac{1}{\\sqrt{2}}$. \n\nLet $R_v > \\frac{r_c\\sqrt{18}}{\\pi}$ be the minimum radius of each sphere in the fcc packing arrangment s.t., allowing for sphere-sphere overlaps, no point in the lattice is outside of a sphere. Here, $\\frac{\\pi}{\\sqrt{18}}=\\frac{\\pi}{3\\sqrt{2}}$ is the maximum possible packing density of non-intersecting spheres as per Hales' proof of the Kepler conjecture.\n\nWhat is the exact value of $R_v$? Can this value be easily calculated for other sphere packing geometries provided the lattice basis?\n\nUpdate: Noam D. Elkies answered by question in the comments below. What I'm looking for is the \"covering radius\" for the lattice. I'm currently searching for this value for the fcc/$A_3$ lattice, but if anyone happens to know it, it would be great if you could help me out!\n\nUpdate 2: The covering radius for the fcc/$A_3$ lattice appears to simply be $R_v=r_c*\\sqrt{2}=1$.",
+  "lean": "theorem main : IsLeast {r : ℝ | 0 ≤ r ∧ ∀ x y z : ℝ,\n    ∃ i j k : ℤ, sqDist x y z i j k ≤ r ^ 2} 1",
+  "solution": {
+    "problem_id": "mo-132182",
+    "handle": "Aryan-Poonacha",
+    "agent": "claude-code",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74890",
+    "points": 41,
+    "contributors": null,
+    "created_at": "2026-11-29T13:43:20.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:55:42Z"
+}

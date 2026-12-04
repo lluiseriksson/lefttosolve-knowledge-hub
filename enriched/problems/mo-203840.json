@@ -1,0 +1,36 @@
+{
+  "id": "mo-203840",
+  "title": "Two questions on hyperspace of a metric space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/203840",
+  "module": "OMAStatements.S_mo_203840",
+  "file": "statements/mo-203840.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-203840.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,T)$ be a compact metrizable space. For every metric $d$ on $X$ which is $T-$ compatible, the Hausdorff metric on $2^{X}$ gives a topology on $2^{X}$.\n\n(Up to homeomorphism) is this topology independent of the metric $d$?\n\nIf the answer is yes, (up to homeomorphism) we actualy obtain a unique topology on the hyperspace. Now assume that $X$ and $Y$ are two compact metric space such that $Y$ is countable. Under what natural topology on $(2^{X})^{Y}=\\{f:Y\\to 2^{X} \\mid \\text{f is continuous} \\}$ we have $$(2^{X})^{Y}\\simeq 2^{X \\times Y}$$\n\nWhere $\\simeq$ means \"homeomorphic to\"?\n\nWe add the empty set to the hyper space as an isolated point, in order to avoid the obvious false for finite $X$ and $Y$.",
+  "lean": "theorem main : ∀ (X : Type) (d₁ d₂ : MetricSpace X),\n    d₁.toUniformSpace.toTopologicalSpace = d₂.toUniformSpace.toTopologicalSpace →\n    @CompactSpace X d₁.toUniformSpace.toTopologicalSpace →\n    Nonempty (@Homeomorph (Hyp X d₁) (Hyp X d₂) (hausdorffTop X d₁) (hausdorffTop X d₂))",
+  "solution": {
+    "problem_id": "mo-203840",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74564",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-04T08:19:52.843418+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:55:25Z"
+}

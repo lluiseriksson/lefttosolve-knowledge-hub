@@ -1,0 +1,36 @@
+{
+  "id": "mo-416854",
+  "title": "A certain Lie algebra associated to a bialgebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/416854",
+  "module": "OMAStatements.S_mo_416854",
+  "file": "statements/mo-416854.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416854.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a bialgebra over a field $k$. The space $A^* = \\operatorname{Hom}(A, k)$ possesses an algebra structure, given by the convolution product $f*g = f \\otimes g \\circ \\Delta$.\nLet $\\gamma \\in A^*$ be an idempotent, i.e. $\\gamma * \\gamma = \\gamma$, i.e. $\\gamma$ is a comultiplicative map from $A$ to $k$ (but not necessarily counital).\n\nWe could call $\\delta \\in \\operatorname{End}_k(A)$ satisfying\n\\begin{align*}\n\\delta(ab) = \\delta(a)b + \\gamma(a_1) a_2 \\delta(b)\n\\end{align*}\na \"derivation up to $\\gamma$\" or something like that.\nHere I'm using a sumless Sweedler-type notation.\n\nNow I want to put another condition $(P_\\gamma)$, which is: $\\delta$ should satisfy\n$$\n\\gamma(a_1) \\delta(a_2) = \\gamma(\\delta(a_1)) \\delta(a_2)\\ .\n$$\n\nWith these conditions one computes:\n\nLemma. The usual commutator turns the space of derivations up to $\\gamma$\nsatisfying condition $(P_\\gamma)$ into a Lie-algebra\n\nI have two (dependent) questions:\n\n• Is this trivial? I've only checked in one example, namely the group Hopf algebra of the cyclic group of order 2. There is one non-trivial choice for $\\gamma$, and then there's only one endomorphism satisfying $(P_\\gamma)$, but it is not a \"derivation up …",
+  "lean": "theorem main : ∃ (k A : Type) (kF : Field k) (aR : Ring A),\n    letI := kF\n    letI := aR\n    ∃ ba : Bialgebra k A, letI := ba\n      ∃ (g : A →ₗ[k] k) (D : A →ₗ[k] A),\n        (∀ a : A, g (slice g a) = g a) ∧\n        (∀ a b : A, D (a*b) = D a*b + slice g a * D b) ∧\n        (∀ a : A, D (slice g a) = D (slice (g.comp D) a)) ∧ D ≠ 0",
+  "solution": {
+    "problem_id": "mo-416854",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154086",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T15:44:59.202073+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:55:10Z"
+}

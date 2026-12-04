@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a026225",
+  "title": "A026225: Numbers of the form 3^i * (3k+1).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 28,
+  "points": 27,
+  "ref": "https://oeis.org/A026225",
+  "module": "OMAStatements.S_oeis_a026225",
+  "file": "statements/oeis-a026225.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a026225.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectures based on old name: these are numbers of the form (3*i+1)*3^j; see A182828, and they comprise the complement of A026179, except for the initial 1 in A026179.",
+  "lean": "theorem main : ∀ m : ℕ, 1 ≤ m → (IsRecord m ↔ (m = 1 ∨ ¬ InA026225 m))",
+  "solution": {
+    "problem_id": "oeis-a026225",
+    "handle": "Genbox",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76813",
+    "points": 27,
+    "contributors": null,
+    "created_at": "2026-11-30T23:20:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:55:18Z"
+}
