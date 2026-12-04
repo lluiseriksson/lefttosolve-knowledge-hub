@@ -1,0 +1,36 @@
+{
+  "id": "mo-315293",
+  "title": "Efficient eigen-decomposition of a real matrix with all real eigenvalues",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/315293",
+  "module": "OMAStatements.S_mo_315293",
+  "file": "statements/mo-315293.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-315293.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm optimising a radar algorithm that results in real matrices which are not symmetric but which are guaranteed to have real eigenvalues. Each matrix is therefore similar to a symmetric matrix. I am solving for the eigenvalues using the LAPACK general real eigensolver SGEEV which produces the correct eigenvalues with zero imaginary component within numerical accuracy. This is obviously inefficient. What I want to do is apply a similarity transformation to these special real matrices to reduce them to symmetric form (or tri-diagonal symmetric) and then call a symmetric eigensolver. Any ideas how to do this? Thanks",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ),\n    ¬ A.IsSymm → A.charpoly.Splits →\n    ∃ P : (Matrix (Fin n) (Fin n) ℝ)ˣ,\n      (P.val * A * (P⁻¹).val).IsSymm",
+  "solution": {
+    "problem_id": "mo-315293",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94178",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T20:52:06.74013+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:36:55Z"
+}

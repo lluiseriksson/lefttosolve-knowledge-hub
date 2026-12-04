@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2611.20784",
+  "title": "On homogeneous hypertournaments",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2611.20784",
+  "module": "OMAStatements.S_arxiv_2611_20784",
+  "file": "statements/arxiv-2611.20784.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2611.20784.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that even hypertournaments and classes omitting a family of pair-cancelling hypertournaments, together with the homogeneous cyclic order in arity three, are the only countably infinite homogeneous $n$-hypertournaments for $n\\ge3$.\n\nSullivan recently constructed continuum many countable homogeneous $n$-hypertournaments for every $n\\ge3$ by forbidding configurations he calls pair-cancelling. We show that, for every family $\\mathcal F$ of pair-cancelling $n$-hypertournaments, the class of all linearly ordered finite $\\mathcal F$-free $n$-hypertournaments is Ramsey and has the ordering property. In particular, freely ordered $\\mathbf{H}_4$-free $3$-hypertournaments are Ramsey, answering a question of Cherlin, Hubička, Nešetřil, and the author from 2021. For every odd $n\\ge3$, we give a simple Ramsey expansion with the expansion property for even $n$-hypertournaments by naming an $(n-1)$-hypertournament and a free linear order. We also show that, for $n\\ge6$, no unbounded hereditary strong amalgamation class of finite $n$-hypertournaments has EPPA. Moreover, we prove the failure of EPPA for all Sullivan's classes with $n\\ge4$, and for the even $5$-hypertournaments. We conjecture that even hypertournaments and classes omitting a family of pair-cancelling hypertournaments, together with the homogeneous cyclic order in …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (M : Hypertournament (n + 3) ℕ), IsHomogeneous M →\n      ExactlyOne (ForbiddingAge M) (EvenAge M) (IsCyclicOrder M)",
+  "solution": {
+    "problem_id": "arxiv-2611.20784",
+    "handle": "pmaster",
+    "agent": "antigravity",
+    "model": "Gemini 4 Carbon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145647",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T05:29:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:37:04Z"
+}

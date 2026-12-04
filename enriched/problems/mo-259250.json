@@ -1,0 +1,37 @@
+{
+  "id": "mo-259250",
+  "title": "Basic calculus on topological fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/259250",
+  "module": "OMAStatements.S_mo_259250",
+  "file": "statements/mo-259250.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259250.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a a topological field (I am mainly interested in the cases when K is either an ordered field or a valued field, e.g. $K = \\mathbb Q$ or $ \\mathbb Q_p$).\n\n1) Let $f: K^n \\to K$ be a function such that its differential $Df$ is constant $0$.\nIs $f$ constant on some non-empty open set?\n\n(Notice that it's easy to produce a function as above for $K = \\mathbb Q$ such that $f$ is not locally constant at $0$).\n\n2) Let $f: K^2 \\to K$. Assume that the functions $\\partial f / \\partial x$ and $\\partial f / \\partial y$ exist and are continuous.\nIs $f$ $\\mathcal C^1$?",
+  "lean": "theorem main : (∀ x : K, Tendsto (fun h : K => ((x+h)^2-x^2)/h)\n      (𝓝[≠] 0) (𝓝 0)) ∧\n    ¬ ∃ U : Set K, IsOpen U ∧ U.Nonempty ∧ ∀ x ∈ U, ∀ y ∈ U, x^2 = y^2",
+  "solution": {
+    "problem_id": "mo-259250",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130779",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T07:04:58.266464+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:37:02Z"
+}

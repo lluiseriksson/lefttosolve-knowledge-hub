@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a386840",
+  "title": "A386840: Number of fundamental one-dimensional discrete statistical models with rational maximum likelihood estimator supported on n states",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 20,
+  "points": 38,
+  "ref": "https://oeis.org/A386840",
+  "module": "OMAStatements.S_oeis_a386840",
+  "file": "statements/oeis-a386840.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a386840.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Unlike A143107 and A143108 (and conjecturally A143109), there are infinitely many polynomials in H(2,d) of degree 2n-6. Nevertheless, this sequence consists of finite numbers.",
+  "lean": "theorem main : a 5 = 82 ∧ a 6 = 254 ∧ a 7 = 643 ∧ a 8 = 1442",
+  "solution": {
+    "problem_id": "oeis-a386840",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130246",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-02T07:04:56.463429+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:37:03Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-199456",
+  "title": "Multivariate ML inequality and holomorphic functions on the closed unit ball",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/199456",
+  "module": "OMAStatements.S_mo_199456",
+  "file": "statements/mo-199456.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-199456.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There exists a dimensional constant $C_n$ such that, for each holomorphic function $f:\\overline{B(1)}\\to \\mathbb{C}$ on the closed unit ball centered at the origin of $\\mathbb{C}^n$ and each multi-index $\\alpha=(\\alpha_1,\\ldots, \\alpha_n)$,\n$$\\frac{1}{\\alpha!}\\left|\\frac{\\partial^{|\\alpha|f}}{\\partial z^\\alpha}(0)\\right|\\le C_n^{|\\alpha|} \\sup_{\\overline{B(1)} } |f|.$$\nHere $|\\alpha| := \\alpha_1+ \\cdots + \\alpha_n$, $z^\\alpha = z_1^{\\alpha_1} \\cdots z_n^{\\alpha_n}$ and $\\alpha! = \\alpha_1! \\cdots \\alpha_n!$.\n\nIndeed $C_n$ can be taken to be $\\sqrt{n}$. This is because the closed polydisc $\\overline{\\Delta(1/\\sqrt{n})} := \\{z\\in \\mathbb{C}^n: \\, |z_1|,\\ldots, |z_n| < 1/\\sqrt{n}\\}$ is contained in the closed unit ball $\\overline{B(1)}$, so that, by the multivariate Cauchy integral formula for derivatives,\n$$\\frac{1}{\\alpha!}\\left|\\frac{\\partial^{|\\alpha|f}}{\\partial z^\\alpha}(0)\\right|\\le \\frac{\\sup_{\\overline{\\Delta(1/\\sqrt{n})} } |f|}{(1/\\sqrt{n})^{|\\alpha|}} = \\sqrt{n}^{|\\alpha|} \\sup_{\\overline{\\Delta(1/\\sqrt{n})} } |f|\n\\le \\sqrt{n}^{|\\alpha|} \\sup_{\\overline{B(1)} } |f|.$$\n\nCan the dimensional constant $C_n$ be improved?",
+  "lean": "theorem main : ∀ (n : ℕ), 1 ≤ n → ∀ (C : ℝ),\n    (∀ f : EuclideanSpace ℂ (Fin n) → ℂ,\n      (∃ U : Set (EuclideanSpace ℂ (Fin n)), IsOpen U ∧\n        Metric.closedBall (0 : EuclideanSpace ℂ (Fin n)) 1 ⊆ U ∧ DifferentiableOn ℂ f U) →\n      ∀ α : Fin n → ℕ,\n        ‖mpd n α f 0‖ / (∏ i, ((α i).factorial : ℝ)) ≤\n          C ^ (∑ i, α i : ℕ) *\n            sSup ((fun z => ‖f z‖) '' Metric.closedBall (0 : EuclideanSpace ℂ (Fin n)) 1)) →\n    Real.sqrt n ≤ C",
+  "solution": {
+    "problem_id": "mo-199456",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130824",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T07:05:03.624054+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:37:02Z"
+}

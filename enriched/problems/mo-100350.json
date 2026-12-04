@@ -1,0 +1,36 @@
+{
+  "id": "mo-100350",
+  "title": "Consistency of a system of linear equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/100350",
+  "module": "OMAStatements.S_mo_100350",
+  "file": "statements/mo-100350.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-100350.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a system of linear equations in form of $AX=b$ where $A_{m\\times n}$, $X_{n\\times 1}$ and $b_{m\\times 1}$. Coefficient matrix $A$ is quite sparse. However, using a practical LP solver like LINGO it is clear that after permutation of rows, it turns out to be like a lower triangular matrix. I do not know what the permutation function should be. Since the matrix dimension is not square, I cannot use the LU decomposition to solve the system efficiently. Can you please let me know an efficient method for linear systems with non-square coefficient matrix?",
+  "lean": "theorem main : ∀ {K : Type*} [Field K] [DecidableEq K] (m n : ℕ)\n    (A : Fin m → Fin n → K) (b : Fin m → K),\n    match solve n m A b with\n    | none => ¬ ∃ x, ∀ i, dot (A i) x = b i\n    | some x => ∀ i, dot (A i) x = b i",
+  "solution": {
+    "problem_id": "mo-100350",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-100350.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T05:24:01.475863+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:36:59Z"
+}

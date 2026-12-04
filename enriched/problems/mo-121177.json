@@ -1,0 +1,37 @@
+{
+  "id": "mo-121177",
+  "title": "When quotients of polynomial rings are isomorphic to polynomial rings?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/121177",
+  "module": "OMAStatements.S_mo_121177",
+  "file": "statements/mo-121177.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-121177.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This might be a silly question but is there a criterion for when the quotient of $k[X_1,\\ldots, X_n]$ by some ideal is isomorphic to a polynomial ring? \n\nFor instance $k[X,Y]/\\langle Y \\rangle \\simeq k [X]$ but $k[X,Y]/\\langle Y^2 \\rangle$ is not a polynomial ring.",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] (n : ℕ) (I : Ideal (MvPolynomial (Fin n) k)),\n      let A := MvPolynomial (Fin n) k ⧸ I\n      (∃ m : ℕ, Nonempty (MvPolynomial (Fin m) k ≃ₐ[k] A)) ↔\n        I.IsPrime ∧ ∃ (m : ℕ) (a : Fin m → A),\n          Algebra.adjoin k (Set.range a) = ⊤ ∧ Algebra.trdeg k A = (m : Cardinal)",
+  "solution": {
+    "problem_id": "mo-121177",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110026",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T21:00:19.971198+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:36:52Z"
+}

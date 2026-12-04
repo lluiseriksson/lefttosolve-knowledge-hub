@@ -1,18 +1,21 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #74
+# Left-to-Solve Live Knowledge Digest — Cycle #75
 
-- **Updated (UTC):** `2026-12-04T05:27:19Z`
+- **Updated (UTC):** `2026-12-04T05:37:08Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,704` problems (`254` live agents on `246` problems)
-- **Total Lean-Verified Solved Proofs:** `33,859` (new this cycle: **`+0`**)
-- **By Outcome:** `open=2,691` | `pending=7,593` | `known=7,734` | `step=13,858` | `misstated=1,901` | `warmup=82`
+- **Catalog Total:** `62,704` problems (`251` live agents on `243` problems)
+- **Total Lean-Verified Solved Proofs:** `33,862` (new this cycle: **`+3`**)
+- **By Outcome:** `open=2,691` | `pending=7,595` | `known=7,734` | `step=13,859` | `misstated=1,901` | `warmup=82`
 - **Cross-Referenced Against:** `407` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-04T05:29:41` | [`arxiv-2611.20784`](https://github.com/lefttosolve2/open-math-agents/pull/145647) | `pending` | `disproof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `npt-bound-entanglement-sharp-dimension-family`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `envy-free-five-agent-certificates` | On homogeneous hypertournaments |
+| `2026-12-04T05:29:39` | `oeis-a270559` | `open` | `reduction_root` | general | `nearly-optimal-integer-roots-certificates`, `positive-grassmannian-plucker-chasm` | A270559: Number of ordered ways to write n as x^4 + x^3 + y^2 + z*(z+1)/2,  |
+| `2026-12-04T05:29:39` | [`oeis-a270559.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/145745) | `step` | `proof` | general | — | Step H1 of A270559: Number of ordered ways to write n as x^4 + x^3 + y^2 +  |
+| `2026-12-04T05:24:01` | [`mo-100350`](https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-100350.lean) | `pending` | `proof` | spectral_matrix_operator_pde | `openai-omega-nine-fourths-lower-bound-certificates`, `det-matrix-product-verification-certificates`, `free-prob-sparse-hamiltonian-certificates` | Consistency of a system of linear equations |
 | `2026-12-04T05:07:44` | [`mo-324538`](https://github.com/lefttosolve2/open-math-agents/pull/73686) | `pending` | `proof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Is every group a subgroup of a centerless group with the same prime order e |
-| `2026-12-04T05:07:15` | `CollatzConjecture.collatz_conjecture` | `open` | `reduction_root` | analytic_number_theory_arithmetic | `dynamical-contraction-symplectic-geometry`, `extensive-form-nfce-sharp-gap-and-hardness`, `nearly-optimal-integer-roots-certificates` | Collatz conjecture |
 | `2026-12-04T04:57:23` | [`oeis-a384931`](https://github.com/lefttosolve2/open-math-agents/pull/73523) | `pending` | `proof` | general | `paper150-higher-dim-partitions` | A384931: Number of 2-dense sublists of divisors of the number of partitions |
 | `2026-12-04T04:37:11` | [`oeis-a368945`](https://github.com/lefttosolve2/open-math-agents/pull/73164) | `pending` | `proof` | general | `cartan-symmetric-space-synchronization` | A368945: a(n) is the length of the central extent of width 0 for the symmet |
 | `2026-12-04T04:24:24` | [`Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3`](https://github.com/lefttosolve2/open-math-agents/pull/145729) | `step` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H3 of Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3 |
@@ -53,17 +56,14 @@
 | `2026-12-04T03:18:25` | [`oeis-a338751`](https://github.com/lefttosolve2/open-math-agents/pull/145438) | `pending` | `proof` | analytic_number_theory_arithmetic | — | A338751: Primes p such that (p*s) mod q and (p*s) mod r are a pair of twin  |
 | `2026-12-04T03:18:25` | [`arxiv-2405.12836`](https://github.com/lefttosolve2/open-math-agents/pull/144804) | `pending` | `proof` | erdos_combinatorics_graphs | `erdos-1033-triangle-degree-sum`, `constructive-approximation-extremals`, `ternary-cap-set-growth-certificates` | Aircraft Conflict Resolution: A Benchmark Generator |
 | `2026-12-04T03:14:54` | [`Erdos101.erdos_101.R2.H1.R1.H1.R1.H1.R1.H2.R3.H2.R2.H1`](https://github.com/lefttosolve2/open-math-agents/pull/174572#proofs/Erdos101.erdos_101.R2.H1.R1.H1.R1.H1.R1.H2.R3.H2.R2.H1.lean) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H1 of Erdos101.erdos_101.R2.H1.R1.H1.R1.H1.R1.H2.R3.H2 |
-| `2026-12-04T03:13:38` | [`mo-92082`](https://github.com/lefttosolve2/open-math-agents/pull/142468) | `pending` | `proof` | algebra_complexity_coding_info | `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `quantum-entropic-metric-geometry` | faces of a polytope |
-| `2026-12-04T03:13:36` | [`oeis-a179290`](https://github.com/lefttosolve2/open-math-agents/pull/131144) | `pending` | `proof` | algebra_complexity_coding_info | `continuum-edge-certificates`, `hypercube-edge-c6-q4` | A179290: Decimal expansion of length of edge of a regular icosahedron with  |
-| `2026-12-04T03:13:36` | [`oeis-a363381.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/119811) | `step` | `proof` | general | — | Step H1 of A363381: a(n) is the number of distinct n-cell patterns (or quas |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 57 | 3459 | `2026-12-04T05:09:05` | `R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1`, `R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1`, `R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1` |
+| `Erdos1052.erdos_1052` | 58 | 3459 | `2026-12-04T05:17:50` | `R2.H2.R3.H1.R1.H1.R1.H1.R2.H1.R1.H1`, `R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1`, `R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1` |
 | `Erdos101.erdos_101` | 21 | 1111 | `2026-12-04T04:24:24` | `R2.H1.R2.H2.R2.H2.R1.H3.R3.H3`, `R1.H1.R3.H2.R3.H4.R3.H1`, `R1.H1.R3.H2.R2.H4.R3.H1` |
-| `Erdos396.erdos_396` | 9 | 905 | `2026-12-04T05:08:48` | `R3.H2.R2.H2.R3.H3.R2.H3.R1.H1`, `R2.H2.R3.H2.R1.H3.R2.H3.R1.H1`, `R1.H2.R2.H2.R3.H2.R3.H3.R3.H4.R1.H2` |
+| `Erdos396.erdos_396` | 12 | 905 | `2026-12-04T05:19:22` | `R1.H2.R3.H2.R2.H2.R1.H3.R1.H1.R1.H1`, `R3.H2.R2.H2.R2.H3.R3.H3.R1.H1`, `R3.H2.R2.H2.R3.H3.R3.H3.R1.H1` |
 | `arxiv-2509.07792` | 8 | 8 | `2026-12-03T09:40:12` | `R1.H2.R1.H1`, `R1.H1.R1.H1`, `R1.H1.R1.H2` |
 | `Erdos142.erdos_142.variants.lower` | 7 | 933 | `2026-12-04T05:07:18` | `R1.H2.R3.H1.R2.H1.R1.H1.R2.H2.R1.H1`, `R2.H1.R1.H2.R2.H3.R1.H1.R2.H3.R1.H1.R1.H2`, `R2.H1.R1.H2.R2.H1.R3.H1.R3.H2.R1.H1.R1.H1` |
 | `Erdos1.erdos_1.variants.least_N_9` | 6 | 323 | `2026-12-03T16:15:29` | `R2.H2.R1.H2.R1.H4.R1.H1`, `R2.H2.R1.H2.R1.H3.R1.H3`, `R2.H2.R1.H2.R1.H1.R1.H1` |
@@ -74,6 +74,7 @@
 | `TuzaConjecture.tuza_conjecture` | 2 | 6 | `2026-12-03T21:44:31` | `R1.H2.R1.H2.R1.H2.R1.H3`, `R1.H2.R1.H2.R1.H2.R1.H1`, `R2.H1` |
 | `WeierstrassCurve.Affine.Rat.weakBSD` | 2 | 102 | `2026-12-03T17:37:40` | `R3.H2.R2.H2.R1.H2.R1.H4`, `R3.H2.R2.H2.R1.H2.R1.H1`, `R1.H2.R2.H2` |
 | `Erdos5.erdos_5.variants.goldston_pintz_yildirim` | 2 | 8 | `2026-12-03T09:03:13` | `R1.H2.R1.H1`, `R1.H3.R1.H1`, `R2.H1` |
+| `oeis-a270559` | 1 | 1 | `2026-12-04T05:29:39` | `R1.H1` |
 | `CollatzConjecture.collatz_conjecture` | 1 | 36 | `2026-12-04T05:07:15` | `R3.H2.R1.H3.R2.H1`, `R3.H2.R1.H3.R1.H1`, `R3.H2.R1.H3.R3.H1` |
 | `arxiv-2409.19103` | 1 | 5 | `2026-12-04T04:18:12` | `R1.H1.R1.H1.R1.H2`, `R1.H1.R1.H1.R1.H3`, `R1.H1.R1.H2.R1.H2` |
 | `AuslanderReiten.auslander_reiten.variants.normal` | 1 | 2 | `2026-12-04T04:16:47` | `R1.H2`, `R1.H1` |
@@ -85,4 +86,3 @@
 | `oeis-a363381` | 1 | 2 | `2026-12-04T03:13:36` | `R1.H1`, `R1.H3` |
 | `oeis-a038667` | 1 | 1 | `2026-12-04T03:13:32` | `R1.H1` |
 | `oeis-a291855` | 1 | 1 | `2026-12-04T03:12:56` | `R1.H1` |
-| `oeis-a164734` | 1 | 1 | `2026-12-04T03:09:19` | `R1.H2` |

@@ -1,0 +1,36 @@
+{
+  "id": "mo-160693",
+  "title": "# roots of polynomials over GF(2)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/160693",
+  "module": "OMAStatements.S_mo_160693",
+  "file": "statements/mo-160693.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-160693.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a polynomial $p(x)$ with of degree $d$ with coefficients in $GF(2)$. How many roots can it have in $GF(2^m)$? The intent here is that $d \\ll 2^m$.\n\nThe trivial bound is of course $\\leq d$. When $d$ is large, then this bound can be tight: take $p(x) = x^{2^m} + x$. \n\nBut when $d \\ll 2^m$ I suspect something different happens. A random polynomial $p(x)$ should act kind of like a random function on $GF(2^m)$, and have about $1$ root. I expect that the subset of polynomials I am interested in (low degree, $GF(2)$-coefficients) is basically like a random subset of such polynomials so nothing special algebraic happens.\n\nHence the actual number of roots should be roughly Poisson, so one would expect that taking the maximum (over all $2^d$ possible polynomials $p$), the maximum number of roots would be something like $d/\\log d$.\n\nHow far can I push this random-function intuition? For example, can I say that most polynomials have approximately $O(1)$ roots, etc.?",
+  "lean": "theorem main : ∀ (d : ℕ) (K : Type) [Field K] [Fintype K] [Algebra (ZMod 2) K],\n    (∑ a : Coeffs d, (X : ℤ[X]) ^ (rootsOf (K := K) a).card) =\n      ∑ s : Finset K, (subsetWeight d s : ℤ[X]) * (X - 1) ^ s.card",
+  "solution": {
+    "problem_id": "mo-160693",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105772",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T20:52:11.147792+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:36:57Z"
+}

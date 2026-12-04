@@ -1,0 +1,36 @@
+{
+  "id": "mo-424644",
+  "title": "Is there a continuous function with finitely many local extrema which is arbitrarily hard to approximate by (trigonometric) polynomials?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/424644",
+  "module": "OMAStatements.S_mo_424644",
+  "file": "statements/mo-424644.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424644.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(\"Hard\" in the same way that $\\varphi=\\frac{1+\\sqrt 5}2$ is \"hard to approximate by rationals\".)\n\nI'll state the problem here and give the motivation below. Is there a continuous function $f$ defined on a compact interval, with finitely many local extrema, such that for all polynomials $P$ and all $n$ large,\n\n$$||f-P||_\\infty=\\sup_x |f(x)-P(x)|<\\frac 1n\\implies P\\text{ has degree }\\geq k(n)$$\n\nfor any function $k:\\mathbb N\\to\\mathbb N$? The answer is yes if $k$ grows polynomially and unknown otherwise.\n\nA professor asked me: for any function $k:\\mathbb N\\to\\mathbb N$ is there a continuous function $f:[0,1]\\to \\mathbb R$ such that if $P$ is a polynomial and\n\n$$||f-P||_\\infty=\\sup_{x\\in [0,1]}|f(x)-P(x)|<\\frac 1n$$\n\nthen the degree of $P$ is at least $k(n)$? I answered that the function\n\n$$f(x)=g(x)\\cos\\left(\\frac\\pi x\\right)$$\n\nwhere $g$ is continuous, increasing, and satisfies $\\lim_{x\\to 0}g(x)=0$ and $g\\left(\\frac 1{k(n)+2}\\right)>\\frac 1n$ for all $n$ satisfies the condition required. To prove that, notice that if $P$ is a polynomial and $||f-P||_\\infty<\\frac 1n$ then $|f\\left(\\frac 1h\\right)-P\\left(\\frac 1h\\right)|<\\frac 1n$ for all $h\\in\\{1,2,\\dots ,k(n)+2\\}$. And for each of …",
+  "lean": "theorem main : ∀ k : ℕ → ℕ, ∃ f : C(I, ℝ),\n    {x : I | IsLocalExtr f x}.Finite ∧\n    ∃ N : ℕ, ∀ n ≥ N, ∀ p : Polynomial ℝ,\n      ‖f - p.toContinuousMapOn (Set.Icc 0 1)‖ < 1 / (n : ℝ) →\n      k n ≤ p.natDegree",
+  "solution": {
+    "problem_id": "mo-424644",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89812",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T20:52:08.9988+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:36:57Z"
+}

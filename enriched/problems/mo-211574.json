@@ -1,0 +1,36 @@
+{
+  "id": "mo-211574",
+  "title": "Limits of complex projective varieties in the Hausdorff topology on closed subsets of CP^n",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/211574",
+  "module": "OMAStatements.S_mo_211574",
+  "file": "statements/mo-211574.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-211574.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this question a variety means any subset of complex projective space $\\mathbb CP^n$ that is the set of common zeroes of a set of homogeneous polynomials. Thus if $A,B\\subset{\\mathbb C}P^n$ are varieties so is $A\\cup B$. \n\nSuppose $V_k$ is a sequence of varieties that converge to a subset $V\\subset{\\mathbb C}P^n$ in the Hausdorff topology on closed subsets of ${\\mathbb C}P^n$. (This means after choosing a Riemannian metric on ${\\mathbb C}P^n$ that given $\\epsilon>0$ there is $K$ so that if $k>K$ then $V\\subset N_{\\epsilon}(V_k)$ and $V_k\\subset N_{\\epsilon}(V)$ where $N_{\\epsilon}(X)$ is an $\\epsilon$-neighborhood of $X$). \n\nAlso suppose that there is $d$ such that each $V_k$ is the set of common zeroes of some polynomials of degree at most $d$. \n\nIs it true that $V$ is always a variety ? \n\nThis is a theorem of Ed Bishop if the $V_k$ are pure-dimensional.",
+  "lean": "theorem main :\n    ∀ (n d r : ℕ) (p : Fin r → MvPolynomial (Fin (n + 1)) ℂ)\n      (q : ℕ → Fin r → MvPolynomial (Fin (n + 1)) ℂ),\n      (∀ i, (p i).IsHomogeneous d) →\n      (∀ k i, (q k i).IsHomogeneous d) →\n      LinearIndependent ℂ p →\n      (∀ i m, Filter.Tendsto (fun k => (q k i).coeff m) Filter.atTop\n        (nhds ((p i).coeff m))) →\n      ∀ ε : ℝ, 0 < ε → ∃ K : ℕ, ∀ k, K < k →\n        (∀ P ∈ zeroSet p, ∃ Q ∈ zeroSet (q k), fsDist P Q < ε) ∧\n        (∀ Q ∈ zeroSet (q k), ∃ P ∈ zeroSet p, fsDist Q P < ε)",
+  "solution": {
+    "problem_id": "mo-211574",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130175",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T07:01:21.328676+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:37:03Z"
+}

@@ -1,8 +1,119 @@
 {
-  "updated_utc": "2026-12-04T05:27:19Z",
-  "cycle": 74,
-  "count": 1411,
+  "updated_utc": "2026-12-04T05:37:08Z",
+  "cycle": 75,
+  "count": 1430,
   "items": [
+    {
+      "problem_id": "arxiv-2611.20784",
+      "title": "On homogeneous hypertournaments",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T05:29:41.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145647",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2611_20784",
+      "proofFile": "proofs/arxiv-2611.20784.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (M : Hypertournament (n + 3) ℕ), IsHomogeneous M →\n      ExactlyOne (ForbiddingAge M) (EvenAge M) (IsCyclicOrder M)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ramsey",
+        "ring"
+      ],
+      "matched_repos": [
+        "npt-bound-entanglement-sharp-dimension-family",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "envy-free-five-agent-certificates",
+        "offdiag-ramsey-multiplicity-k4-k5",
+        "openai-simple-polytope-diameter-certificates",
+        "ramsey-multiplicity-k4-k5"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
+    },
+    {
+      "problem_id": "oeis-a270559",
+      "title": "A270559: Number of ordered ways to write n as x^4 + x^3 + y^2 + z*(z+1)/2, where x, y and z are integers with x nonzero, y nonnegative and ",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-04T05:29:39.000Z",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a270559",
+      "proofFile": "proofs/oeis-a270559.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ x : ℤ, x ≠ 0 ∧ ∃ y z : ℕ, 0 < z ∧\n      (n : ℤ) = x ^ 4 + x ^ 3 + (y : ℤ) ^ 2 + (z * (z + 1) / 2 : ℕ)",
+      "open_steps_remaining": [
+        "oeis-a270559.R1.H2"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "nearly-optimal-integer-roots-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 91
+    },
+    {
+      "problem_id": "oeis-a270559.R1.H1",
+      "title": "Step H1 of A270559: Number of ordered ways to write n as x^4 + x^3 + y^2 + z*(z+1)/2, where x, y and z are integers with x nonzero, y nonnegative and ",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T05:29:39.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145745",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a270559_R1",
+      "proofFile": "proofs/oeis-a270559.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "mo-100350",
+      "title": "Consistency of a system of linear equations",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T05:24:01.475863+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-100350.lean",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_100350",
+      "proofFile": "proofs/mo-100350.lean",
+      "lean_preview": "theorem main : ∀ {K : Type*} [Field K] [DecidableEq K] (m n : ℕ)\n    (A : Fin m → Fin n → K) (b : Fin m → K),\n    match solve n m A b with\n    | none => ¬ ∃ x, ∀ i, dot (A i) x = b i\n    | some x => ∀ i, dot (A i) x = b i",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "det-matrix-product-verification-certificates",
+        "free-prob-sparse-hamiltonian-certificates",
+        "lean-transfer-matrix",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "respaldo-lean-transfer-matrix"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
     {
       "problem_id": "mo-324538",
       "title": "Is every group a subgroup of a centerless group with the same prime order elements?",
@@ -32,70 +143,6 @@
       ],
       "top_repo_score": 7,
       "priority_score": 114
-    },
-    {
-      "problem_id": "CollatzConjecture.collatz_conjecture",
-      "title": "Collatz conjecture",
-      "outcome": "open",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-04T05:07:15.441519+00:00",
-      "pr_url": "",
-      "fields": [
-        "Dynamical Systems",
-        "Number Theory"
-      ],
-      "difficulty": 58,
-      "module": "FormalConjectures.Wikipedia.CollatzConjecture",
-      "proofFile": "proofs/CollatzConjecture.collatz_conjecture.lean",
-      "lean_preview": "theorem collatz_conjecture (n : ℕ) (hn : n > 0) : ∃ m, collatzStep^[m] n = 1",
-      "open_steps_remaining": [
-        "CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R2.H2",
-        "CollatzConjecture.collatz_conjecture.R3.H1.R3.H2.R1.H1",
-        "CollatzConjecture.collatz_conjecture.R3.H1.R3.H2.R1.H2",
-        "CollatzConjecture.collatz_conjecture.R3.H1.R4.H2.R1.H1",
-        "CollatzConjecture.collatz_conjecture.R3.H1.R4.H2.R1.H2",
-        "CollatzConjecture.collatz_conjecture.R3.H1.R3.H1.R1.H1",
-        "CollatzConjecture.collatz_conjecture.R3.H1.R3.H1.R1.H2",
-        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R1.H2.R1.H3.R1.H1",
-        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R1.H2.R1.H3.R1.H2",
-        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R1.H2.R1.H3.R1.H3",
-        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R1.H2.R1.H3.R1.H4",
-        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1",
-        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2",
-        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3",
-        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4",
-        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1",
-        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2",
-        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3",
-        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4",
-        "CollatzConjecture.collatz_conjecture.R2.H2.R1.H3.R1.H3.R1.H1",
-        "CollatzConjecture.collatz_conjecture.R2.H2.R1.H3.R1.H3.R1.H2",
-        "CollatzConjecture.collatz_conjecture.R2.H2.R1.H3.R1.H3.R1.H3",
-        "CollatzConjecture.collatz_conjecture.R2.H2.R1.H3.R1.H3.R1.H4",
-        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R3.H3.R1.H2.R1.H3.R1.H1",
-        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R3.H3.R1.H2.R1.H3.R1.H2",
-        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R3.H3.R1.H2.R1.H3.R1.H3",
-        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R3.H3.R1.H2.R1.H3.R1.H4",
-        "CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R1.H2",
-        "CollatzConjecture.collatz_conjecture.R3.H1.R4.H2",
-        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R2.H3.R1.H3.R1.H3",
-        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R2.H3.R1.H3"
-      ],
-      "domains": [
-        "analytic_number_theory_arithmetic"
-      ],
-      "matched_keywords": [
-        "collatz"
-      ],
-      "matched_repos": [
-        "dynamical-contraction-symplectic-geometry",
-        "extensive-form-nfce-sharp-gap-and-hardness",
-        "nearly-optimal-integer-roots-certificates",
-        "nfce-extensive-form-sharp-gap-and-support",
-        "positive-grassmannian-plucker-chasm"
-      ],
-      "top_repo_score": 8,
-      "priority_score": 118
     },
     {
       "problem_id": "oeis-a384931",
@@ -35494,6 +35541,72 @@
       "priority_score": 97
     },
     {
+      "problem_id": "mo-127257",
+      "title": "Hodge structures as complex structures",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:18:29.500833+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130984",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_127257",
+      "proofFile": "proofs/mo-127257.lean",
+      "lean_preview": "theorem main : ∀ (H : Type*) [AddCommGroup H] [Module ℚ H] [FiniteDimensional ℚ H],\n    ∃ e : ComplexStructure (RSpace H) ≃ Hodge (RSpace H),\n      ∀ J x y, (x,y) ∈ (e J).val.1 ↔ y = -J.val x",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "group"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "frame-erasure-grassmannian-geometry",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-139958",
+      "title": "Irreducibility of trinomials over number fields",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:14:53.414882+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171609#proofs/mo-139958.lean",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_139958",
+      "proofFile": "proofs/mo-139958.lean",
+      "lean_preview": "theorem main : ∀ (K : Type) [Field K] [NumberField K] (α : K), α ≠ 0 →\n    ∃ n : ℕ, 1 < n ∧ Irreducible ((X : K[X]) ^ n + X + C (α ^ n))",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-decomposition-reconfig-certificates",
+        "polynomial-heat-collapse",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "mo-361651",
       "title": "Is the set $\\operatorname{Unif}(0,\\frac{1}{n})$ for odd and even $n$ a 2-alternating capacity?",
       "outcome": "pending",
@@ -35527,6 +35640,75 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-13479",
+      "title": "Which local homeos to numerical space are bijective?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:12:25.301486+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130921",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_13479",
+      "proofFile": "proofs/mo-13479.lean",
+      "lean_preview": "theorem main : ¬ ∀ (n : ℕ) (X : Type) [TopologicalSpace X] [ConnectedSpace X]\n    (f : X → EuclideanSpace ℝ (Fin n)), IsLocalHomeomorph f → Function.Surjective f →\n      IsCoveringMap f",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "galois",
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "radical-turnpike-galois-barriers-and-sdp",
+        "local-certification-phase-boundary"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-40590",
+      "title": "Does a quantitative version of Fredholm theory exist?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T07:08:44.95953+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129903",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_40590",
+      "proofFile": "proofs/mo-40590.lean",
+      "lean_preview": "theorem main :\n    ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]\n      (K : X →L[ℂ] X),\n      IsCompactOperator K →\n      Function.Injective (ContinuousLinearMap.id ℂ X + K) →\n      ∃ L : X →L[ℂ] X,\n        L.comp (ContinuousLinearMap.id ℂ X + K) = ContinuousLinearMap.id ℂ ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "eigenvalue",
+        "group",
+        "operator",
+        "ring",
+        "spectral"
+      ],
+      "matched_repos": [
+        "functional-operator-fredholm-geometry",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "matrix-logdet-means-resolvent-perron",
+        "quantum-hedetniemi-operator-calculus",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
+    },
+    {
       "problem_id": "mo-452045",
       "title": "Are there many self-complementary perfect graphs?",
       "outcome": "pending",
@@ -35557,6 +35739,120 @@
       ],
       "top_repo_score": 9,
       "priority_score": 105
+    },
+    {
+      "problem_id": "mo-199456",
+      "title": "Multivariate ML inequality and holomorphic functions on the closed unit ball",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:05:03.624054+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130824",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_199456",
+      "proofFile": "proofs/mo-199456.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ), 1 ≤ n → ∀ (C : ℝ),\n    (∀ f : EuclideanSpace ℂ (Fin n) → ℂ,\n      (∃ U : Set (EuclideanSpace ℂ (Fin n)), IsOpen U ∧\n        Metric.closedBall (0 : EuclideanSpace ℂ (Fin n)) 1 ⊆ U ∧ DifferentiableOn ℂ f U) →\n      ∀ α : Fin n → ℕ,\n        ‖mpd n α f 0‖ / (∏ i, ((α i).factori",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "delegation-downward-closed-certificates",
+        "hitting-time-index-certificates",
+        "quantum-entropic-metric-geometry"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-259250",
+      "title": "Basic calculus on topological fields",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:04:58.266464+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130779",
+      "fields": [
+        "General Topology",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_259250",
+      "proofFile": "proofs/mo-259250.lean",
+      "lean_preview": "theorem main : (∀ x : K, Tendsto (fun h : K => ((x+h)^2-x^2)/h)\n      (𝓝[≠] 0) (𝓝 0)) ∧\n    ¬ ∃ U : Set K, IsOpen U ∧ U.Nonempty ∧ ∀ x ∈ U, ∀ y ∈ U, x^2 = y^2",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "respaldo-lean-gaussian-field"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-376807",
+      "title": "A lemma from Jarden's and Lubotzky's paper 'Elementary equivalence of profinite groups'",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:04:56.861087+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130784",
+      "fields": [
+        "Group Theory",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_376807",
+      "proofFile": "proofs/mo-376807.lean",
+      "lean_preview": "theorem main :\n    ( ∀ (n : ℕ), 0 < n →\n      ∀ (A : Type u) [Group A] [Finite A], Nat.card A ∣ n →\n        ∃ θ : groupLanguage.Sentence,\n          ∀ (G : Type v) [Group G] [Finite G], Nat.card G = n →\n            (FirstOrder.Language.Sentence.Realize (M := G) θ ↔\n              ∃ (K : Subgroup G) (h",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "nearly-optimal-integer-roots-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "oeis-a386840",
+      "title": "A386840: Number of fundamental one-dimensional discrete statistical models with rational maximum likelihood estimator supported on n states",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:04:56.463429+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130246",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_oeis_a386840",
+      "proofFile": "proofs/oeis-a386840.lean",
+      "lean_preview": "theorem main : a 5 = 82 ∧ a 6 = 254 ∧ a 7 = 643 ∧ a 8 = 1442",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "paper151-sharp-low-degree-spectral-tests"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
     },
     {
       "problem_id": "mo-69419",
@@ -35685,6 +35981,40 @@
       ],
       "top_repo_score": 6,
       "priority_score": 94
+    },
+    {
+      "problem_id": "mo-211574",
+      "title": "Limits of complex projective varieties in the Hausdorff topology on closed subsets of CP^n",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T07:01:21.328676+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130175",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_211574",
+      "proofFile": "proofs/mo-211574.lean",
+      "lean_preview": "theorem main :\n    ∀ (n d r : ℕ) (p : Fin r → MvPolynomial (Fin (n + 1)) ℂ)\n      (q : ℕ → Fin r → MvPolynomial (Fin (n + 1)) ℂ),\n      (∀ i, (p i).IsHomogeneous d) →\n      (∀ k i, (q k i).IsHomogeneous d) →\n      LinearIndependent ℂ p →\n      (∀ i m, Filter.Tendsto (fun k => (q k i).coeff m) Filter",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "riemann"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "stochastic-martingale-markov-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
     },
     {
       "problem_id": "mo-504524",
@@ -43426,6 +43756,205 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-121177",
+      "title": "When quotients of polynomial rings are isomorphic to polynomial rings?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T21:00:19.971198+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110026",
+      "fields": [
+        "General Algebra",
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_121177",
+      "proofFile": "proofs/mo-121177.lean",
+      "lean_preview": "theorem main :\n    ∀ (k : Type) [Field k] (n : ℕ) (I : Ideal (MvPolynomial (Fin n) k)),\n      let A := MvPolynomial (Fin n) k ⧸ I\n      (∃ m : ℕ, Nonempty (MvPolynomial (Fin m) k ≃ₐ[k] A)) ↔\n        I.IsPrime ∧ ∃ (m : ℕ) (a : Fin m → A),\n          Algebra.adjoin k (Set.range a) = ⊤ ∧ Algebra.trdeg k",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "polynomial",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "complex-polynomial-szego-mahler-geometry",
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "openai-strongly-polynomial-lp-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-160693",
+      "title": "# roots of polynomials over GF(2)",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T20:52:11.147792+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105772",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_160693",
+      "proofFile": "proofs/mo-160693.lean",
+      "lean_preview": "theorem main : ∀ (d : ℕ) (K : Type) [Field K] [Fintype K] [Algebra (ZMod 2) K],\n    (∑ a : Coeffs d, (X : ℤ[X]) ^ (rootsOf (K := K) a).card) =\n      ∑ s : Finset K, (subsetWeight d s : ℤ[X]) * (X - 1) ^ s.card",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "paper151-sharp-low-degree-spectral-tests",
+        "complex-polynomial-szego-mahler-geometry",
+        "heisenberg-large-davenport",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-424644",
+      "title": "Is there a continuous function with finitely many local extrema which is arbitrarily hard to approximate by (trigonometric) polynomials?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T20:52:08.9988+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89812",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_424644",
+      "proofFile": "proofs/mo-424644.lean",
+      "lean_preview": "theorem main : ∀ k : ℕ → ℕ, ∃ f : C(I, ℝ),\n    {x : I | IsLocalExtr f x}.Finite ∧\n    ∃ N : ℕ, ∀ n ≥ N, ∀ p : Polynomial ℝ,\n      ‖f - p.toContinuousMapOn (Set.Icc 0 1)‖ < 1 / (n : ℝ) →\n      k n ≤ p.natDegree",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "heisenberg-large-davenport",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-decomposition-reconfig-certificates",
+        "polynomial-heat-collapse"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-165782",
+      "title": "A question on hyperplanes in partial linear spaces and hypergraphs",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T20:52:08.553186+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113905",
+      "fields": [
+        "Combinatorics",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_165782",
+      "proofFile": "proofs/mo-165782.lean",
+      "lean_preview": "theorem main :\n    ∀ (P L : Type*) [Fintype P] [DecidableEq P] [Fintype L] [DecidableEq L]\n      (line : L → Finset P) (h3 : ∀ l : L, (line l).card = 3) (H : Finset P),\n      IsHyperplane line H ↔\n        ∀ l : L, (Finset.sum (line l) (fun v => if v ∈ H then (0 : ZMod 2) else 1)) = 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "graph",
+        "hypergraph",
+        "matrix"
+      ],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "entropic-games-qre-geometry",
+        "hypercube-generalized-turan-q4",
+        "hypercube-vertex-q5-q5",
+        "spectral-graph-extremal-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "oeis-a330521",
+      "title": "A330521: Lexicographically earliest sequence of distinct positive terms such that the digitsum of a(n) ends a(n+1).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T20:52:08.493476+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/115032",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a330521",
+      "proofFile": "proofs/oeis-a330521.lean",
+      "lean_preview": "theorem main : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m}",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "positive-curvature-clique-exclusion-certificates",
+        "ternary-cap-set-growth-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 94
+    },
+    {
+      "problem_id": "mo-315293",
+      "title": "Efficient eigen-decomposition of a real matrix with all real eigenvalues",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T20:52:06.74013+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94178",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_315293",
+      "proofFile": "proofs/mo-315293.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ),\n    ¬ A.IsSymm → A.charpoly.Splits →\n    ∃ P : (Matrix (Fin n) (Fin n) ℝ)ˣ,\n      (P.val * A * (P⁻¹).val).IsSymm",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "respaldo-lean-transfer-matrix",
+        "cartan-symmetric-space-synchronization",
+        "matrix-logdet-means-resolvent-perron",
+        "matrix-verification-sharp-constant-and-nonscalar"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "mo-202861",
       "title": "3-colorings of the unit distance graph of $\\Bbb R^3$",
       "outcome": "open",
@@ -44777,6 +45306,70 @@
         "det-matrix-product-verification-certificates"
       ],
       "top_repo_score": 7,
+      "priority_score": 118
+    },
+    {
+      "problem_id": "CollatzConjecture.collatz_conjecture",
+      "title": "Collatz conjecture",
+      "outcome": "open",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Dynamical Systems",
+        "Number Theory"
+      ],
+      "difficulty": 58,
+      "module": "FormalConjectures.Wikipedia.CollatzConjecture",
+      "proofFile": "proofs/CollatzConjecture.collatz_conjecture.lean",
+      "lean_preview": "theorem collatz_conjecture (n : ℕ) (hn : n > 0) : ∃ m, collatzStep^[m] n = 1",
+      "open_steps_remaining": [
+        "CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R2.H2",
+        "CollatzConjecture.collatz_conjecture.R3.H1.R3.H2.R1.H1",
+        "CollatzConjecture.collatz_conjecture.R3.H1.R3.H2.R1.H2",
+        "CollatzConjecture.collatz_conjecture.R3.H1.R4.H2.R1.H1",
+        "CollatzConjecture.collatz_conjecture.R3.H1.R4.H2.R1.H2",
+        "CollatzConjecture.collatz_conjecture.R3.H1.R3.H1.R1.H1",
+        "CollatzConjecture.collatz_conjecture.R3.H1.R3.H1.R1.H2",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R1.H2.R1.H3.R1.H1",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R1.H2.R1.H3.R1.H2",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R1.H2.R1.H3.R1.H3",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R1.H2.R1.H3.R1.H4",
+        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1",
+        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2",
+        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3",
+        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4",
+        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1",
+        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2",
+        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3",
+        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4",
+        "CollatzConjecture.collatz_conjecture.R2.H2.R1.H3.R1.H3.R1.H1",
+        "CollatzConjecture.collatz_conjecture.R2.H2.R1.H3.R1.H3.R1.H2",
+        "CollatzConjecture.collatz_conjecture.R2.H2.R1.H3.R1.H3.R1.H3",
+        "CollatzConjecture.collatz_conjecture.R2.H2.R1.H3.R1.H3.R1.H4",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R3.H3.R1.H2.R1.H3.R1.H1",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R3.H3.R1.H2.R1.H3.R1.H2",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R3.H3.R1.H2.R1.H3.R1.H3",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R3.H3.R1.H2.R1.H3.R1.H4",
+        "CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R1.H2",
+        "CollatzConjecture.collatz_conjecture.R3.H1.R4.H2",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R2.H3.R1.H3.R1.H3",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R2.H3.R1.H3"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "collatz"
+      ],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nearly-optimal-integer-roots-certificates",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 8,
       "priority_score": 118
     },
     {

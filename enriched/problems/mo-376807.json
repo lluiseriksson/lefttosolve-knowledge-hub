@@ -1,0 +1,37 @@
+{
+  "id": "mo-376807",
+  "title": "A lemma from Jarden's and Lubotzky's paper 'Elementary equivalence of profinite groups'",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/376807",
+  "module": "OMAStatements.S_mo_376807",
+  "file": "statements/mo-376807.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376807.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question about a reduction argument from\nJarden's and Lubotzky's paper 'Elementary equivalence of\nprofinite groups' in Lemma 1.1 on page 3:\n\nLemma 1.1: For each positive integer $n$ and each finite group $A$ of\norder at most $n$ there exists a sentence $ \\theta $ of\n$\\mathcal{L} \\text{(group)} $\nsuch that for every group $G$ of order at most $n$\nthe sentence $ \\theta $ holds in $G$ if and only if $A$ is a quotient of $G$. $\\tag{L}$\n\nThe proof begins with a reduction step I\nnot understand:\n\nProof:\nIt suffices to prove that for every positive integer $n$ and\nfor every group $A$ of\norder $d$ dividing $n$ there exists a sentence $ \\theta $ of\n$\\mathcal{L} \\text{(group)} $ with the following property:\nfor every group $G$ of order $n$ the sentence $ \\theta $ holds in $G$\nif and only if $G$ has a normal\nsubgroup $M$ such that $G/M \\cong A$. [..] $\\tag{L'}$\n\nAssume we have proved (L'). Why the claim (L) of the lemma follows\nimmediately from (L'); in other words why is sufficient to show\nonly claim (L'), which is seemingly weaker as the claim (L)?\n\nI have already asked identical question in MathStackEx\nbut a comment by Noah Schweber stresses another important viewpoint:\nThat this …",
+  "lean": "theorem main :\n    ( ∀ (n : ℕ), 0 < n →\n      ∀ (A : Type u) [Group A] [Finite A], Nat.card A ∣ n →\n        ∃ θ : groupLanguage.Sentence,\n          ∀ (G : Type v) [Group G] [Finite G], Nat.card G = n →\n            (FirstOrder.Language.Sentence.Realize (M := G) θ ↔\n              ∃ (K : Subgroup G) (hK : K.Normal),\n                letI : K.Normal := hK\n                Nonempty ((G ⧸ K) ≃* A))) →\n    ∀ (n : ℕ), 0 < n →\n      ∀ (A : Type u) [Group A] [Finite A], Nat.card A ≤ n →\n        ∃ θ : groupLanguage.Sentence,\n          ∀ (G : Type v) [Group G] [Finite G], Nat.card G ≤ n →\n            (FirstOrder.Language.Sentence.Realize (M := G) θ ↔\n              ∃ π : G →* A, Function.Surjective π)",
+  "solution": {
+    "problem_id": "mo-376807",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130784",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T07:04:56.861087+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:37:02Z"
+}

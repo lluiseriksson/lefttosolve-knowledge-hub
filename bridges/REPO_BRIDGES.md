@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-04T05:27:19Z` (Cycle #74). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-04T05:37:08Z` (Cycle #75). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (698 enriched items)
+## Domain: `algebra_complexity_coding_info` (709 enriched items)
 
+- **`arxiv-2611.20784`** (`pending` / `disproof`, 2026-12-04) — On homogeneous hypertournaments
+  - Repos: `npt-bound-entanglement-sharp-dimension-family`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `envy-free-five-agent-certificates`, `offdiag-ramsey-multiplicity-k4-k5` | Detail: `enriched/problems/arxiv-2611.20784.json`
+  - Lean: `theorem main :     ∀ (n : ℕ) (M : Hypertournament (n + 3) ℕ), IsHomogeneous M →       ExactlyOne (ForbiddingAge M) (EvenAge M) (IsCyclicOrder M)`
 - **`mo-324538`** (`pending` / `proof`, 2026-12-04) — Is every group a subgroup of a centerless group with the same prime order elements?
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/mo-324538.json`
   - Lean: `theorem main : ∀ (G : Type u) [Group G], ∃ (H : Type u) (_ : Group H) (ι : G →* H),     Function.Injective ι ∧ Subgroup.center H = ⊥ ∧     ∀ (p : ℕ) (h : H), p.Prime → orderOf h = `
@@ -57,19 +60,12 @@ Updated `2026-12-04T05:27:19Z` (Cycle #74). Each entry includes the Lean 4 theor
 - **`mo-235933`** (`pending` / `disproof`, 2026-12-04) — Automorphism group of $\mathbf{C}$ over $\overline{\mathbf{Q}}$
   - Repos: `extension-complexity-nonadditivity-certificates`, `extension-complexity-cartesian-certificates`, `erdos-1033-triangle-degree-sum`, `paper151-sharp-low-degree-spectral-tests` | Detail: `enriched/problems/mo-235933.json`
   - Lean: `theorem main : ∃ (I : Type), Uncountable I ∧     Nonempty (ℂ ≃+* FractionRing (MvPolynomial I (AlgebraicClosure ℚ)))`
-- **`mo-400746`** (`pending` / `disproof`, 2026-12-04) — If the Frobenius endomorphism of a characteristic $p$ ring is epimorphic, is it surjective?
-  - Repos: `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry`, `curve-isoperimetric-csf-geometry`, `frame-erasure-grassmannian-geometry` | Detail: `enriched/problems/mo-400746.json`
-  - Lean: `theorem main :     ∀ (p : ℕ) [Fact p.Prime] (R : Type) [CommRing R] [CharP R p],       CategoryTheory.Epi (CommRingCat.ofHom (frobenius R p)) →         Function.Surjective (frobeni`
 
-## Domain: `analytic_number_theory_arithmetic` (409 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (412 enriched items)
 
 - **`mo-324538`** (`pending` / `proof`, 2026-12-04) — Is every group a subgroup of a centerless group with the same prime order elements?
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/mo-324538.json`
   - Lean: `theorem main : ∀ (G : Type u) [Group G], ∃ (H : Type u) (_ : Group H) (ι : G →* H),     Function.Injective ι ∧ Subgroup.center H = ⊥ ∧     ∀ (p : ℕ) (h : H), p.Prime → orderOf h = `
-- **`CollatzConjecture.collatz_conjecture`** (`open` / `reduction_root`, 2026-12-04) — Collatz conjecture
-  - Repos: `dynamical-contraction-symplectic-geometry`, `extensive-form-nfce-sharp-gap-and-hardness`, `nearly-optimal-integer-roots-certificates`, `nfce-extensive-form-sharp-gap-and-support` | Detail: `enriched/problems/CollatzConjecture.collatz_conjecture.json`
-  - Lean: `theorem collatz_conjecture (n : ℕ) (hn : n > 0) : ∃ m, collatzStep^[m] n = 1`
-  - **Open reduction steps remaining (31):** `CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R2.H2, CollatzConjecture.collatz_conjecture.R3.H1.R3.H2.R1.H1, CollatzConjecture.collatz_conjecture.R3.H1.R3.H2.R1.H2, CollatzConjecture.collatz_conjecture.R3.H1.R4.H2.R1.H1, CollatzConjecture.collatz_conjecture.R3.H1.R4.H2.R1.H2`
 - **`oeis-a179289`** (`pending` / `disproof`, 2026-12-04) — A179289: Smallest index k such that prime(k)*2^n-1 is prime, or zero if there is no prime.
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `hitting-time-index-certificates` | Detail: `enriched/problems/oeis-a179289.json`
   - Lean: `theorem main : a 42228 = 0 ∧ ∀ n : ℕ, 1 ≤ n → n < 42228 → a n ≠ 0`
@@ -118,9 +114,15 @@ Updated `2026-12-04T05:27:19Z` (Cycle #74). Each entry includes the Lean 4 theor
 - **`mo-127976`** (`pending` / `proof`, 2026-12-04) — The maximum in the Poisson problem on the cube with constant source
   - Repos: `det-matrix-product-verification-certificates`, `matrix-verification-sharp-constant-and-nonscalar`, `number-theory-explicit-envelopes`, `vinogradov-two-source-extractors-certificates` | Detail: `enriched/problems/mo-127976.json`
   - Lean: `theorem main : ∀ (n : ℕ), 0 < n → ∀ u : (Fin n → ℝ) → ℝ,     ContinuousOn u (closedCube n) → ContDiffOn ℝ 2 u (openCube n) →     (∀ x ∈ closedCube n \ openCube n, u x = 0) →     (∀`
+- **`mo-235797`** (`pending` / `proof`, 2026-12-04) — Number of rooted spanning forests
+  - Repos: `lean-rooted-tree-polymer-expansion`, `respaldo-rooted-tree-catalan-closure`, `spectral-graph-extremal-geometry`, `extremal-spectral-graph-envelopes` | Detail: `enriched/problems/mo-235797.json`
+  - Lean: `theorem main : ∀ (V : Type) [Finite V] (G : SimpleGraph V) (s t : V),     G.Connected → s ≠ t →     Nat.card (separatingForests G s t) ≤ G.dist s t * Nat.card (spanningTrees G)`
 
-## Domain: `erdos_combinatorics_graphs` (255 enriched items)
+## Domain: `erdos_combinatorics_graphs` (258 enriched items)
 
+- **`arxiv-2611.20784`** (`pending` / `disproof`, 2026-12-04) — On homogeneous hypertournaments
+  - Repos: `npt-bound-entanglement-sharp-dimension-family`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `envy-free-five-agent-certificates`, `offdiag-ramsey-multiplicity-k4-k5` | Detail: `enriched/problems/arxiv-2611.20784.json`
+  - Lean: `theorem main :     ∀ (n : ℕ) (M : Hypertournament (n + 3) ℕ), IsHomogeneous M →       ExactlyOne (ForbiddingAge M) (EvenAge M) (IsCyclicOrder M)`
 - **`Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3.json`
 - **`Erdos396.erdos_396.R3.H2.R1.H2.R2.H3.R3.H3.R2.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos396.erdos_396.R3.H2.R1.H2.R2.H3.R3.H3
@@ -163,12 +165,15 @@ Updated `2026-12-04T05:27:19Z` (Cycle #74). Each entry includes the Lean 4 theor
 - **`mo-235797`** (`pending` / `proof`, 2026-12-04) — Number of rooted spanning forests
   - Repos: `lean-rooted-tree-polymer-expansion`, `respaldo-rooted-tree-catalan-closure`, `spectral-graph-extremal-geometry`, `extremal-spectral-graph-envelopes` | Detail: `enriched/problems/mo-235797.json`
   - Lean: `theorem main : ∀ (V : Type) [Finite V] (G : SimpleGraph V) (s t : V),     G.Connected → s ≠ t →     Nat.card (separatingForests G s t) ≤ G.dist s t * Nat.card (spanningTrees G)`
-- **`mo-231685`** (`pending` / `proof`, 2026-12-04) — Calculating a Combinatorial Generalization of Planar Convex Hulls
-  - Repos: `spectral-graph-extremal-geometry`, `extension-complexity-nonadditivity-certificates`, `non-tracial-kms-ancilla-collapse-ricci`, `psd-graph-positivity-clifford-chasm` | Detail: `enriched/problems/mo-231685.json`
-  - Lean: `theorem main :     (∀ (n : ℕ) (ok : Tour n → Prop),       (∀ s, compatible ok s ↔ independent (forbiddenQuartets ok) s) ∧       (∀ s, maximalCompatible ok s ↔ independent (forbidde`
 
-## Domain: `general` (233 enriched items)
+## Domain: `general` (237 enriched items)
 
+- **`oeis-a270559`** (`open` / `reduction_root`, 2026-12-04) — A270559: Number of ordered ways to write n as x^4 + x^3 + y^2 + z*(z+1)/2, where x, y and z are integers with x nonzero, y nonnegative and 
+  - Repos: `nearly-optimal-integer-roots-certificates`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a270559.json`
+  - Lean: `theorem main :     ∀ n : ℕ, 0 < n → ∃ x : ℤ, x ≠ 0 ∧ ∃ y z : ℕ, 0 < z ∧       (n : ℤ) = x ^ 4 + x ^ 3 + (y : ℤ) ^ 2 + (z * (z + 1) / 2 : ℕ)`
+  - **Open reduction steps remaining (1):** `oeis-a270559.R1.H2`
+- **`oeis-a270559.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A270559: Number of ordered ways to write n as x^4 + x^3 + y^2 + z*(z+1)/2, where x, y and z are integers with x nonzero, y nonnegative and 
+  - Repos: none | Detail: `enriched/problems/oeis-a270559.R1.H1.json`
 - **`oeis-a384931`** (`pending` / `proof`, 2026-12-04) — A384931: Number of 2-dense sublists of divisors of the number of partitions of n.
   - Repos: `paper150-higher-dim-partitions` | Detail: `enriched/problems/oeis-a384931.json`
   - Lean: `theorem main : ∀ n : ℕ, a n = a237271 (a000041 n)`
@@ -220,15 +225,12 @@ Updated `2026-12-04T05:27:19Z` (Cycle #74). Each entry includes the Lean 4 theor
 - **`mo-154699`** (`pending` / `proof`, 2026-12-04) — What is the connection between direct/inverse image of set maps and direct/inverse image functors of sheaves?
   - Repos: `aqft-split-inclusion-series`, `respaldo-aqft-split-inclusion-series` | Detail: `enriched/problems/mo-154699.json`
   - Lean: `theorem main : ∀ {X : Type u} {Y : Type v} (f : X → Y),     (∀ (F : X → Type w) (G : Y → Type (max u w)),       Nonempty ((∀ y, fiberSum f F y → G y) ≃ (∀ x, F x → G (f x))) ∧     `
-- **`mo-154101`** (`pending` / `proof`, 2026-12-04) — How many regions are created by the set of all hyperplanes defined by a set of points?
-  - Repos: `hyperplane-arrangement-traversal-certificates`, `euclidean-diameter-streaming-certificates`, `point-span-tangent-absorption`, `respaldo-point-span-tangent-absorption` | Detail: `enriched/problems/mo-154101.json`
-  - Lean: `theorem main :     (∀ (d m : ℕ) (a : Fin m → Point d) (b : Fin m → ℝ),       (regions a b).Finite ∧ (regions a b).ncard = (feasibleSigns a b).card ∧       (feasibleSigns a b).card `
-- **`mo-132316`** (`pending` / `proof`, 2026-12-04) — Importance sampling of finite path of stochastic difference equation
-  - Repos: `coding-discrete-information-geometry`, `hitting-time-index-certificates`, `markov-perturbation-variance-geometry`, `openai-tape-int-mult-certificates` | Detail: `enriched/problems/mo-132316.json`
-  - Lean: `theorem main :     (∀ (E : Type*) [MeasurableSpace E] (μ ν : Measure E) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]       (P Q : ∀ n, Kernel (History E n) E) [∀ n, IsMarkovKe`
 
-## Domain: `spectral_matrix_operator_pde` (444 enriched items)
+## Domain: `spectral_matrix_operator_pde` (449 enriched items)
 
+- **`mo-100350`** (`pending` / `proof`, 2026-12-04) — Consistency of a system of linear equations
+  - Repos: `openai-omega-nine-fourths-lower-bound-certificates`, `det-matrix-product-verification-certificates`, `free-prob-sparse-hamiltonian-certificates`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-100350.json`
+  - Lean: `theorem main : ∀ {K : Type*} [Field K] [DecidableEq K] (m n : ℕ)     (A : Fin m → Fin n → K) (b : Fin m → K),     match solve n m A b with     | none => ¬ ∃ x, ∀ i, dot (A i) x = b`
 - **`Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1.R1.H4`** (`step` / `proof`, 2026-12-04) — Step H4 of Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1
   - Repos: `erdos-1033-triangle-degree-sum`, `monotone-splitting-cayley-geometry`, `paper152-monotone-crossing-extremality-rydberg`, `erdos-128-sparse-halves` | Detail: `enriched/problems/Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1.R1.H4.json`
 - **`mo-442265`** (`pending` / `disproof`, 2026-12-04) — Comparison principle for Elliptic PDE with exponential nonlinearity
@@ -285,9 +287,6 @@ Updated `2026-12-04T05:27:19Z` (Cycle #74). Each entry includes the Lean 4 theor
 - **`mo-116700`** (`pending` / `proof`, 2026-12-04) — The Fourier Transform of taking Eigenvalues
   - Repos: `det-matrix-product-verification-certificates`, `harmonic-uncertainty-frame-geometry`, `coding-discrete-information-geometry`, `gaussian-steering-analytic-saturation-and-chsh` | Detail: `enriched/problems/mo-116700.json`
   - Lean: `theorem main : ∀ n : ℕ,     (∀ (V : Type) [AddCommGroup V] [Module ℝ V] (F : (Edges n → Bool) → V),       (∀ x y, (signsMatrix x).charpoly = (signsMatrix y).charpoly → F x = F y) →`
-- **`mo-114275`** (`pending` / `proof`, 2026-12-04) — Generalization of Cauchy's identity
-  - Repos: `det-matrix-product-verification-certificates`, `equiangular-lines-dim18-20-certificates`, `extensive-form-nfce-sharp-gap-and-hardness`, `real-equiangular-lines-18-20-certificates` | Detail: `enriched/problems/mo-114275.json`
-  - Lean: `theorem main : (∀ (m : ℕ) (x y z : Fin m → ℝ),     alternant x base ≠ 0 → alternant y base ≠ 0 →     (∀ (p q : Equiv.Perm (Fin m)) j, |prefixWeight (fun i => z i*x (p i)*y (q i)) j`
 
 ## Domain: `yang_mills_lattice_qft` (56 enriched items)
 

@@ -1,0 +1,36 @@
+{
+  "id": "mo-13479",
+  "title": "Which local homeos to numerical space are bijective?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/13479",
+  "module": "OMAStatements.S_mo_13479",
+  "file": "statements/mo-13479.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-13479.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading T. Szamuely's book on Galois groups and fundamental groups.\nAs preparation to the algebraic case, he recalls the topological case.\nSo I am wondering if a surjective local homeomorphism $f$ from some connected space $X$ to $\\mathbb{R}^n$ is necessarily a covering, in which case it would be bijective since $\\mathbb{R}^n$ is simply connected.\n\nWhat about the differentiable case?",
+  "lean": "theorem main : ¬ ∀ (n : ℕ) (X : Type) [TopologicalSpace X] [ConnectedSpace X]\n    (f : X → EuclideanSpace ℝ (Fin n)), IsLocalHomeomorph f → Function.Surjective f →\n      IsCoveringMap f",
+  "solution": {
+    "problem_id": "mo-13479",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130921",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T07:12:25.301486+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:37:01Z"
+}
