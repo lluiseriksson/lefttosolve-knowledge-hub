@@ -1,0 +1,37 @@
+{
+  "id": "mo-285993",
+  "title": "About the eigenvectors of a matrix related to a Cayley graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/285993",
+  "module": "OMAStatements.S_mo_285993",
+  "file": "statements/mo-285993.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-285993.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In some papers about the cayley graphs of finite groups the behaviour of the eigenvalues and eigenvectors of $\\phi$ were discussed when $\\phi=\\sum_{g\\in G} \\lambda_G(g)$ and $\\lambda_G(g)$ is defined by $\\lambda_G(g)\\delta_v=\\delta_{gv}$ where $\\delta_g(a)=1$ if $g=a$ and for other elements of $G$ the value of $\\delta_g(a)=0$.\nIt is proved that $\\chi\\in Irr(G)$ satisfies the following relation and so $\\chi$ is an eigenvector of $\\phi$:\n\n$$\\phi(\\chi)=(\\sum_{i=1}^h {|K_i|\\chi(k_i)\\over \\chi(1)})\\chi$$\nwhen $K_i$ is a conjugacy class of $G$ and $k_i\\in K_i$. \n\nIt is stated that this result can proved by showing that $\\theta=\\phi(\\chi)$ satisfies 5.4 in \"Character theory: Feit\" as follows:\n$$\\theta(g)\\theta(h)={\\theta(1)\\over |G|}\\sum_{t\\in G} \\theta(gt^{-1}ht)$$\nfor each $g,h\\in G$. But I have no idea how we can show this result. \n\nCould you kindly help me for proving this result.",
+  "lean": "theorem main : ∀ (G V : Type*) [Group G] [Fintype G] [AddCommGroup V] [Module ℂ V]\n    [FiniteDimensional ℂ V] (ρ : Representation ℂ G V) [ρ.IsIrreducible]\n    (rep : (K : ConjClasses G) → K.carrier),\n    let χ := ρ.character\n    let θ := phi G χ\n    χ ≠ 0 ∧\n      θ = (∑ K : ConjClasses G, (Fintype.card K.carrier : ℂ) * χ (rep K) / χ 1) • χ ∧\n      ∀ g h : G, θ g * θ h =\n        θ 1 / (Fintype.card G : ℂ) * ∑ t : G, θ (g * t⁻¹ * h * t)",
+  "solution": {
+    "problem_id": "mo-285993",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81246",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T04:34:52.821891+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:10:17Z"
+}

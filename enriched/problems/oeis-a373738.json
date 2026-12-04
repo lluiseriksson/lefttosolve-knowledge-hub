@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a373738",
+  "title": "A373738: a(1) = 1, a(n) = floor((1/omega(n)!) * Product_{p | n} 1 + (log n)/(log p)), where omega = A001221.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A373738",
+  "module": "OMAStatements.S_oeis_a373738",
+  "file": "statements/oeis-a373738.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a373738.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: A010846(k) - a(k) approaches 0 as k increases toward infinity, for k with omega(k) > 1 that have the same squarefree kernel r. Therefore, the difference is most significant for composite squarefree k.",
+  "lean": "theorem main : ∀ ps : List ℕ, ps.Nodup → (∀ p ∈ ps, Nat.Prime p) → 2 ≤ ps.length →\n    ∃ N : ℕ, ∀ k : ℕ, N ≤ k → k.primeFactors = ps.toFinset →\n      (smoothCount ps k : ℤ) = ⌊volume ps k⌋",
+  "solution": {
+    "problem_id": "oeis-a373738",
+    "handle": "julianibarz",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120366",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T09:57:18.165289+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:10:28Z"
+}

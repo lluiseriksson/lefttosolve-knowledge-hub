@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2111.09037",
+  "title": "The Perron non-backtracking eigenvalue after node addition",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2111.09037",
+  "module": "OMAStatements.S_arxiv_2111_09037",
+  "file": "statements/arxiv-2111.09037.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2111.09037.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Practical experience says that this assumption is fairly mild in many families of graphs, though necessary and sufficient conditions for it remain an open question.\n\nConsider a finite undirected unweighted graph G and add a new node to it arbitrarily connecting it to pre-existing nodes. We study the behavior of the Perron eigenvalue of the non-backtracking matrix of G before and after such a node addition. We prove an interlacing-type result for said eigenvalue, namely, the Perron eigenvalue never decreases after node addition. Furthermore, our methods lead to bounds for the difference between the eigenvalue before and after node addition. These are the first known bounds that have been established in full rigor. Our results depend on the assumption of diagonalizability of the non-backtracking matrix. Practical experience says that this assumption is fairly mild in many families of graphs, though necessary and sufficient conditions for it remain an open question.",
+  "lean": "theorem main :\n    (∀ {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      ((⨆ z : ℂ, Module.End.eigenspace (((transition G).map (Nat.castRingHom ℂ)).toLin') z) = ⊤) ↔\n        (openCounts G).rank = (closedCounts G).rank) ∧\n    (∀ {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n      (H : SimpleGraph (Option V)) [DecidableRel G.Adj] [DecidableRel H.Adj],\n      (∀ u v, H.Adj (some u) (some v) ↔ G.Adj u v) →\n      perron G ≤ perron H ∧ ∀ k : ℕ, 0 < k →\n        perron H ≤ (↑(Finset.univ.sup (fun e : H.Dart => ∑ f : H.Dart, walks H k e f)) :\n          ℝ≥0∞) ^ (1 / (k : ℝ)))",
+  "solution": {
+    "problem_id": "arxiv-2111.09037",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/80970",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-01T04:28:34.325186+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:10:18Z"
+}

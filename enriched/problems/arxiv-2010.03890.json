@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2010.03890",
+  "title": "On the boundedness of infinite matrix products with alternating factors from two sets of matrices",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Associative Rings"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2010.03890",
+  "module": "OMAStatements.S_arxiv_2010_03890",
+  "file": "statements/arxiv-2010.03890.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2010.03890.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the general case, the question of the validity of the corresponding statement remains open.\n\nWe consider the question of the boundedness of matrix products $A_{n}B_{n}\\cdots A_{1}B_{1}$ with factors from two sets of matrices, $A_{i}\\in\\mathscr{A}$ and $B_{i}\\in\\mathscr{B}$, due to an appropriate choice of matrices $\\{B_{i}\\}$. It is assumed that for any sequence of matrices $\\{A_{i}\\}$ there is a sequence of matrices $\\{B_{i}\\}$ for which the sequence of matrix products $\\{A_{n}B_{n}\\cdots A_{1}B_{1}\\}_{n=1}^{\\infty}$ is norm bounded. Some situations are described in which in this case the norms of matrix products $A_{n}B_{n}\\cdots A_{1}B_{1}$ are uniformly bounded, that is, $\\|A_{n}B_{n}\\cdots A_{1}B_{1}\\|\\le C$ for all natural numbers $n$, where $C>0$ is some constant independent of the sequence $\\{A_{i}\\}$ and the corresponding sequence $\\{B_{i}\\}$. In the general case, the question of the validity of the corresponding statement remains open.",
+  "lean": "theorem main :\n    ∀ (d e : ℕ), 0 < d → 0 < e →\n    ∀ (A : Finset (Matrix (Fin d) (Fin e) ℝ)) (B : Finset (Matrix (Fin e) (Fin d) ℝ)),\n    (∀ a : ℕ → Matrix (Fin d) (Fin e) ℝ, (∀ k, a k ∈ A) →\n      ∃ C : ℝ, 0 < C ∧ HasResponse B a C) →\n    ∃ C : ℝ, 0 < C ∧ ∀ a : ℕ → Matrix (Fin d) (Fin e) ℝ,\n      (∀ k, a k ∈ A) → HasResponse B a C",
+  "solution": {
+    "problem_id": "arxiv-2010.03890",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81874",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-01T04:34:54.542786+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:10:19Z"
+}

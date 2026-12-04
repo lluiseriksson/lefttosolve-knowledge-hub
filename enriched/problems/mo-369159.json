@@ -1,0 +1,37 @@
+{
+  "id": "mo-369159",
+  "title": "adding one point from the Stone-Cech compactification",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/369159",
+  "module": "OMAStatements.S_mo_369159",
+  "file": "statements/mo-369159.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369159.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be any non-compact Tychonoff space and $\\beta X$ be its Stone-Čech compactification.\nThe following fact is known: any point $p$ from the reminder $\\beta X \\setminus X$ is not a $G_{\\delta}$-set in $\\beta X$. Consider a topological space $X^{\\ast}$ which is the space $X \\cup \\{p\\}$\nequipped with the topology induced from $\\beta X$. It is easy to see that if $X$ is a $\\sigma$-compact space, i.e. $X$ is a countable union of compact subspaces, then $p$ is $G_{\\delta}$ in $X^{\\ast}$.\nI ask the following question: is the converse true?\n\nIn other words a general question is: does there exist a non- $\\sigma$-compact Tychonoff\nspace $X$ such that $\\{p\\}$ is a $G_{\\delta}$-set in $X \\cup \\{p\\}$ for any point $p$\nfrom the reminder $\\beta X \\setminus X$?",
+  "lean": "theorem main : ∃ (X : Type) (_ : TopologicalSpace X), T35Space X ∧ ¬ SigmaCompactSpace X ∧\n    ∀ p : StoneCech X, p ∉ Set.range (stoneCechUnit : X → StoneCech X) →\n      IsGδ (Subtype.val ⁻¹' {p} :\n        Set ↥(Set.range (stoneCechUnit : X → StoneCech X) ∪ {p}))",
+  "solution": {
+    "problem_id": "mo-369159",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89098",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T12:15:29.991791+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:10:23Z"
+}

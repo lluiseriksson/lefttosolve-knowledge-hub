@@ -1,0 +1,36 @@
+{
+  "id": "mo-355624",
+  "title": "Comparing zeroth Hochschild homology and cohomology for algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/355624",
+  "module": "OMAStatements.S_mo_355624",
+  "file": "statements/mo-355624.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355624.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a finite dimensional algebra and $[A,A]$ its commutator and $Z(A)$ its center.\n\n Question 1: Do we have $dim(A/[A,A]) \\geq dim(Z(A))$?\n\nNote that A/[A,A] is the zeroth Hochschild homology of $A$ and $Z(A)$ the zeroth Hochschild cohomology.\n\n Question 2: In case $A$ is a Frobenius algebra, do we have equality $dim(A/[A,A]) = dim(Z(A))$ iff $A$ is a symmetric algebra (meaning $A \\cong D(A)$ as bidmodules)?\n\nNote that in case $A$ is symmetric we have $dim(A/[A,A]) =dim DHom_{A^e}(A,D(A))=dim Hom_{A^e}(A,A)= dim(Z(A))$ , where $A^e$ is the enveloping algebra of $A$. So one direction is clear, and at least for $A$ weakly symmetric, the computer gives good evidence that the other direction is also true. This would also have very practical use as testing whether an algebra is symmetric takes very long at the moment with qpa while the truth of the above criterion would give a much quicker test.\n\nQuestion 2 is not true for general algebras. For example we also have $dim(A/[A,A]) = dim(Z(A))$ for the representation-finite blocks of Schur algebras $A$.\n(this is a new formulation of a recent question)",
+  "lean": "theorem main : ¬ ∀ (K : Type) [Field K] (A : Type) [Ring A] [Algebra K A] [FiniteDimensional K A],\n    Module.finrank K (Subalgebra.center K A) ≤\n      Module.finrank K (A ⧸ Submodule.span K {x : A | ∃ a b : A, x = a * b - b * a})",
+  "solution": {
+    "problem_id": "mo-355624",
+    "handle": "Aryan-Poonacha",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/87696",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T12:21:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:10:22Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-262557",
+  "title": "Zappa-Szép products of the group of integers with itself",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/262557",
+  "module": "OMAStatements.S_mo_262557",
+  "file": "statements/mo-262557.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262557.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Since my previous question didn't get much attention and I couldn't make any relevant progress on it, I thought it would be a good idea to \"simplify\" it by replacing monoids by groups. That is:\n\nQuestion\n\n What are all the bijective functions $\\alpha , \\beta : \\mathbb{Z} \\to \\mathbb{Z}$ satisfying the following functional equations?\n\n $\\bullet ~~~~ \\alpha(0)=0, \\quad \\beta(0)=0\\\\\n\\bullet ~~~ \\alpha^n(m+m')=\\alpha^n(m) + \\alpha^{\\beta^m(n)}(m')\\\\\n\\bullet ~~~ \\beta^m(n+n') = \\beta^m(n) + \\beta^{\\alpha^n(m)}(n')$\n\nHere, $\\alpha^n$ denotes the $n$-fold composition of $\\alpha$. So far I have only found the following solutions:\n\n1) $\\alpha(n)=\\beta(n)=n$\n\n2) $\\alpha(n)=n$, $\\beta(n)=- n$ (and like\n\n2') $\\alpha(n)=- n$, $\\beta(n)=n$\n\n3) $\\alpha(n)=\\beta(n)=-n$\n\nI am not even sure if there are more solutions.\n\nBackground\n\nThis is not necessary to understand the question, but I hope that it shows why the question is interesting.\n\nThe Zappa-Szép product (aka bicrossed product) $A \\bowtie_{\\sigma} B$ of two groups $A,B$, written additively for our purposes, with respect to a map $\\sigma=(\\sigma_1,\\sigma_2) : U(B) \\times U(A) \\to U(A) \\times U(B)$ (here $U(A)$ denotes the underlying set of …",
+  "lean": "theorem main : ∃ α β : Equiv.Perm ℤ, IsSolution α β ∧ ¬ IsListed α β",
+  "solution": {
+    "problem_id": "mo-262557",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91498",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T12:15:29.916432+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:10:24Z"
+}

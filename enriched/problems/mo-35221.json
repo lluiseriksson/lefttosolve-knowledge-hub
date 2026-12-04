@@ -1,0 +1,36 @@
+{
+  "id": "mo-35221",
+  "title": "Slight question variant on \"order information enough to guarantee 1-isomorphism\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/35221",
+  "module": "OMAStatements.S_mo_35221",
+  "file": "statements/mo-35221.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-35221.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a very slight variant on the question order information enough to guarantee 1-isomorphism? that I asked a while back, with an answer in the negative.\n\nBackground repeated:\n\nI define a 1-isomorphism between two groups as a bijection that restricts to an isomorphism on every cyclic subgroup on either side. There are plenty of examples of 1-isomorphisms that are not isomorphisms. For instance, the exponential map from the additive group of strictly upper triangular matrices to the multiplicative group of unipotent upper triangular matrices is a 1-isomorphism. Many generalizations of this, such as the Baer and Lazard correspondences, also involve 1-isomorphisms between a group and the additive group of a Lie algebra/Lie ring.\n\nConsider the following function F associated to a finite group G. For divisors $d_1$, $d_2$ of G, define $F_G(d_1,d_2)$ as the number of elements of G that have order equal to $d_1$ and that can be expressed in the form $x^{d_2}$ for some $x \\in G$.\n\nNew question: If G is a finite abelian group and H is a finite (not necessarily abelian) group such that $F_G = F_H$, is it necessary that there is a 1-isomorphism between G and H.\n\nFor the original …",
+  "lean": "theorem main : ∀ (G H : Type) [CommGroup G] [Finite G] [Group H] [Finite H],\n    (∀ d₁ d₂ : ℕ, F G d₁ d₂ = F H d₁ d₂) → ∃ φ : G ≃ H, IsOneIso φ",
+  "solution": {
+    "problem_id": "mo-35221",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75528",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T14:51:49.148268+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:10:21Z"
+}

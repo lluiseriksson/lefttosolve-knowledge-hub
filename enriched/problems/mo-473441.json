@@ -1,0 +1,36 @@
+{
+  "id": "mo-473441",
+  "title": "Maximal bijection-dodging families on $\\mathbb{N}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/473441",
+  "module": "OMAStatements.S_mo_473441",
+  "file": "statements/mo-473441.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473441.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We say that a family ${\\cal S}\\subseteq{\\cal P}(\\mathbb{N})$ is bijection-dodging if there is a bijection $\\varphi:\\mathbb{N}\\to\\mathbb{N}$ with $\\varphi(T)\\notin {\\cal S}$ for all $T\\in{\\cal S}$.\n\nGiven a bijection-dodging family ${\\cal S}\\subseteq{\\cal P}(\\mathbb{N})$, is there necessarily a bijection-dodging ${\\cal S}_0\\subseteq{\\cal P}(\\mathbb{N})$ with ${\\cal S}\\subseteq{\\cal S}_0$, and for every $X\\in{\\cal P}(\\mathbb{N})\\setminus{\\cal S}_0$ we have that ${\\cal S}_0\\cup\\{X\\}$ is no longer bijection-dodging?\n\n(Of course, one reflex is to use Zorn's Lemma, but there is a chain of bijection-dodging families with their union no longer being bijection-dodging.)",
+  "lean": "theorem main :\n    ∀ S : Set (Set ℕ), Dodges S →\n      ∃ T : Set (Set ℕ), S ⊆ T ∧ Dodges T ∧\n        ∀ t : Set ℕ, t ∉ T → ¬ Dodges (insert t T)",
+  "solution": {
+    "problem_id": "mo-473441",
+    "handle": "yohann-bearzi",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120320",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T10:30:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:10:27Z"
+}

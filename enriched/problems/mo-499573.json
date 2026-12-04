@@ -1,0 +1,37 @@
+{
+  "id": "mo-499573",
+  "title": "Limit cycles with a globally real Jacobian spectrum?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/499573",
+  "module": "OMAStatements.S_mo_499573",
+  "file": "statements/mo-499573.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499573.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a smooth dynamical system $\\dot{x} = f(x)$ on $\\mathbb{R}^n$, with the strong condition that its Jacobian $Df(x)$ has only real eigenvalues for all $x \\in \\mathbb{R}^n$.\n\nCan such a system have a limit cycle?\n\nI'm thinking the answer is no. A limit cycle seems to be a global manifestation of rotation, while purely real eigenvalues imply the local dynamics are purely hyperbolic.\n\nIn the plane ($n=2$), the answer is proven by Poincaré-Bendixson. The argument gets open in $\\mathbb{R}^n$ for $n \\ge 3$, at least from my knowledge.\n\nSo I'm wondering:\n\nIs this a known result that I'm just not aware of? Does a counterexample exist in three or more dimensions where some kind of global topological mechanism can create a periodic orbit without any local infinitesimal rotation?\n\nAny references or insights would be much appreciated.",
+  "lean": "theorem main :\n    ∃ n : ℕ, 3 ≤ n ∧ ∃ F : Space n → Space n,\n      ContDiff ℝ ∞ F ∧ (∀ x, (jacobian F x).charpoly.Splits) ∧ HasLimitCycle F",
+  "solution": {
+    "problem_id": "mo-499573",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120683",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T11:59:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:10:25Z"
+}

@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T14:59:52Z` (Cycle #114).
+Updated `2026-12-04T15:10:38Z` (Cycle #115).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,9 +67,9 @@ Updated `2026-12-04T14:59:52Z` (Cycle #114).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `178` steps solved in last 24h (`3552` total solved steps)
+- **`Erdos1052.erdos_1052`**: `179` steps solved in last 24h (`3552` total solved steps)
 - **`Erdos101.erdos_101`**: `51` steps solved in last 24h (`1141` total solved steps)
-- **`Erdos396.erdos_396`**: `38` steps solved in last 24h (`912` total solved steps)
+- **`Erdos396.erdos_396`**: `39` steps solved in last 24h (`913` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `27` steps solved in last 24h (`938` total solved steps)
 - **`Green14.W_3_15`**: `10` steps solved in last 24h (`43` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `5` steps solved in last 24h (`104` total solved steps)
@@ -79,6 +79,7 @@ Updated `2026-12-04T14:59:52Z` (Cycle #114).
 - **`RamseyNumbers.ramsey_number_four_five`**: `3` steps solved in last 24h (`112` total solved steps)
 - **`Erdos360.erdos_360`**: `3` steps solved in last 24h (`12` total solved steps)
 - **`Erdos1135.erdos_1135`**: `3` steps solved in last 24h (`30` total solved steps)
+- **`wp-kusner-conjecture`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a243977`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`RiemannHypothesis.beurling_nyman_criterion`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`Erdos1086.erdos_1086.variants.raz_sharir`**: `2` steps solved in last 24h (`3` total solved steps)
@@ -90,10 +91,9 @@ Updated `2026-12-04T14:59:52Z` (Cycle #114).
 - **`Erdos599.erdos_599`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
+- **`oeis-a391205`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`Erdos5.erdos_5.variants.dense`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`wp-kusner-conjecture`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a006370`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`Erdos1101.erdos_1101.parts.i`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a084673`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a232862`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`oeis-a052281`**: `1` steps solved in last 24h (`1` total solved steps)

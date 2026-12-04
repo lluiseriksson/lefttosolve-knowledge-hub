@@ -1,0 +1,67 @@
+{
+  "id": "wp-kusner-conjecture",
+  "title": "Kusner conjecture",
+  "source": "Wikipedia list (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 80,
+  "points": 65,
+  "ref": "https://en.wikipedia.org/wiki/Kusner_conjecture",
+  "module": "OMAStatements.S_wp_kusner_conjecture",
+  "file": "statements/wp-kusner-conjecture.lean",
+  "line": 0,
+  "proofFile": "proofs/wp-kusner-conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "at most $2d$ points can be equidistant in $L^1$ spaces",
+  "lean": "theorem main : ∀ d : ℕ, 1 ≤ d → ∀ S : Finset (Fin d → ℝ),\n    (∃ r : ℝ, ∀ x ∈ S, ∀ y ∈ S, x ≠ y → l1dist x y = r) → S.card ≤ 2 * d",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "wp-kusner-conjecture.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 32,
+      "statement_preview": "∀ (d : ℕ) (S : Finset (Fin d → ℝ)),\n    (∃ r : ℝ, ∀ x ∈ S, ∀ y ∈ S, x ≠ y → l1dist x y = r) →\n    ∀ i : Fin d, S.card ≤ 2 +\n      ∑ j ∈ Finset.univ.erase i, ((S.image (fun x => x j)).card - 1)\n\n-- The remaining configurations have many cuts"
+    },
+    {
+      "id": "wp-kusner-conjecture.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 32,
+      "statement_preview": "∀ (d : ℕ), 1 ≤ d → ∀ S : Finset (Fin d → ℝ),\n    (∃ r : ℝ, ∀ x ∈ S, ∀ y ∈ S, x ≠ y → l1dist x y = r) →\n    (∀ i : Fin d, 2 * d < 2 +\n      ∑ j ∈ Finset.univ.erase i, ((S.image (fun x => x j)).card - 1)) →\n    S.card ≤ 2 * d"
+    },
+    {
+      "id": "wp-kusner-conjecture.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ S : Finset (Fin 3 → ℝ), (∃ r : ℝ, ∀ x ∈ S, ∀ y ∈ S, x ≠ y → l1dist x y = r) → S.card ≤ 6"
+    },
+    {
+      "id": "wp-kusner-conjecture.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ S : Finset (Fin 4 → ℝ), (∃ r : ℝ, ∀ x ∈ S, ∀ y ∈ S, x ≠ y → l1dist x y = r) → S.card ≤ 8"
+    },
+    {
+      "id": "wp-kusner-conjecture.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ d : ℕ, 5 ≤ d → ∀ S : Finset (Fin d → ℝ), (∃ r : ℝ, ∀ x ∈ S, ∀ y ∈ S, x ≠ y → l1dist x y = r) → S.card ≤ 2 * d"
+    }
+  ],
+  "enriched_utc": "2026-12-04T15:10:38Z"
+}

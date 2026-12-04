@@ -1,0 +1,37 @@
+{
+  "id": "mo-361459",
+  "title": "Base change of normalization map and scheme-theoretic surjectivity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/361459",
+  "module": "OMAStatements.S_mo_361459",
+  "file": "statements/mo-361459.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361459.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be an affine, integral curve and $f: \\widetilde{C} \\to C$ be its normalization. Let $g:D \\to C$ be a finite, affine, surjective morphism (note $D$ need not be reduced, but can assume generically reduced). Denote by $D'$ the base change of $\\widetilde{C}$ by the morphism $g$ and $g': D' \\to D$ the resulting morphism. Is the morphism $g'$ scheme-theoretically surjective i.e., the induced ring homomorphism \n$\\mathcal{O}_D \\to \\mathcal{O}_{D'}$ is injective?",
+  "lean": "theorem main :\n    ∀ (k A A' : Type) [Field k] [CommRing A] [IsDomain A] [Algebra k A]\n      [Algebra.FiniteType k A] [CommRing A'] [Algebra A A'] [Module.Finite A A'],\n      ringKrullDim A = 1 →\n      Function.Surjective (PrimeSpectrum.comap (algebraMap A A')) →\n      (∀ (P : Ideal A') [P.IsPrime], P ∈ minimalPrimes A' →\n        IsReduced (Localization.AtPrime P)) →\n      Function.Injective (algebraMap A' (A' ⊗[A] integralClosure A (FractionRing A)))",
+  "solution": {
+    "problem_id": "mo-361459",
+    "handle": "jeanfw",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120247",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T09:52:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:10:29Z"
+}
