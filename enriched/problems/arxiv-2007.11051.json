@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2007.11051",
+  "title": "Computing Volumes of Adjacency Polytopes via Draconian Sequences",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2007.11051",
+  "module": "OMAStatements.S_arxiv_2007_11051",
+  "file": "statements/arxiv-2007.11051.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2007.11051.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Together, these recurrences imply a simple, non-recursive formula for the normalized volume of $\\nabla^{\\mathrm{PQ}}_G$ when $G$ is part of a large class of outerplanar graphs; we conjecture that the formula holds for all outerplanar graphs.\n\nAdjacency polytopes appear naturally in the study of nonlinear emergent phenomena in complex networks. The \"PQ-type\" adjacency polytope, denoted $\\nabla^{\\mathrm{PQ}}_G$ and which is the focus of this work, encodes rich combinatorial information about power-flow solutions in sparse power networks that are studied in electric engineering. Of particular importance is the normalized volume of such an adjacency polytope, which provides an upper bound on the number of distinct power-flow solutions. In this article we show that the problem of computing normalized volumes for $\\nabla^{\\mathrm{PQ}}_G$ can be rephrased as counting $D(G)$-draconian sequences where $D(G)$ is a certain bipartite graph associated to the network. We prove recurrences for all networks with connectivity at most $1$ and, for $2$-connected graphs under certain restrictions, we give recurrences for subdividing an edge and taking the join of an edge with a new vertex. Together, these recurrences imply a simple, non-recursive formula for the normalized volume of $\\nabla^{\\mathrm{PQ}}_G$ when $G$ is part of a large class of …",
+  "lean": "theorem main : ∀ n : ℕ, 2 < n → ∀ m : Fin n → Fin n, Function.Involutive m →\n    Nat.card {s : Sym (Fin n) (n - 1) // Draconian m s} =\n      (2 * (n - 1)).choose (n - 1) -\n        (univ.filter fun v => m v ≠ v).card",
+  "solution": {
+    "problem_id": "arxiv-2007.11051",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156358",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T18:19:52.659652+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:31:06Z"
+}

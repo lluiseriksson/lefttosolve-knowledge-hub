@@ -1,0 +1,36 @@
+{
+  "id": "mo-145622",
+  "title": "Update the inverse of sum of two symmetric matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/145622",
+  "module": "OMAStatements.S_mo_145622",
+  "file": "statements/mo-145622.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-145622.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are two invertible symmetric matrices A and B, of which B is a block diagonal. A and B have the same dimensions. I need to iteratively calculate the inverse of M = s * A + B, where s is a positive scalar and will be changed during iterations.\n\nIs there a simple approach to update the inverse of M with respect to different values of s?\n\nMuch appreciated for your help.",
+  "lean": "theorem main : ∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℝ) (block : Fin n → Fin n),\n    A.IsSymm → B.IsSymm → IsUnit A → IsUnit B →\n    (∀ i j, block i ≠ block j → B i j = 0) →\n    let P : Matrix (Fin n) (Fin n) ℝ[X] := fun i j => X * C (A i j) + C (B i j)\n    ∀ s : ℝ, 0 < s →\n      (IsUnit (s • A + B) ↔ P.det.eval s ≠ 0) ∧\n      (P.det.eval s ≠ 0 → ∀ i j,\n        ((s • A + B)⁻¹) i j = (P.adjugate i j).eval s / P.det.eval s)",
+  "solution": {
+    "problem_id": "mo-145622",
+    "handle": "PrimordialAA",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/72274",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-11-30T14:09:13.105784+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:31:05Z"
+}

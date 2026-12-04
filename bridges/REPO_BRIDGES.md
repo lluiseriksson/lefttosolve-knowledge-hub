@@ -1,9 +1,19 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-04T18:20:30Z` (Cycle #132). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-04T18:31:43Z` (Cycle #133). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (1285 enriched items)
+## Domain: `algebra_complexity_coding_info` (1290 enriched items)
 
+- **`arxiv-2404.15200`** (`pending` / `proof`, 2026-12-04) — An algebraic-geometric construction of "lump" solutions of the KP1 equation
+  - Repos: `curve-isoperimetric-csf-geometry`, `complex-polynomial-szego-mahler-geometry`, `polynomial-master-equations-certificates`, `quantum-entropic-metric-geometry` | Detail: `enriched/problems/arxiv-2404.15200.json`
+  - Lean: `theorem main : ∀ x y t : ℝ, 0 < tau x y t`
+- **`arxiv-2007.11051`** (`pending` / `proof`, 2026-12-04) — Computing Volumes of Adjacency Polytopes via Draconian Sequences
+  - Repos: `openai-simple-polytope-diameter-certificates`, `spectral-graph-extremal-geometry`, `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ`, `coding-discrete-information-geometry` | Detail: `enriched/problems/arxiv-2007.11051.json`
+  - Lean: `theorem main : ∀ n : ℕ, 2 < n → ∀ m : Fin n → Fin n, Function.Involutive m →     Nat.card {s : Sym (Fin n) (n - 1) // Draconian m s} =       (2 * (n - 1)).choose (n - 1) -         `
+- **`Erdos101.erdos_101.R1.H2.R2.H2.R3.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Erdos101.erdos_101.R1.H2.R2.H2
+  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos101.erdos_101.R1.H2.R2.H2.R3.H2.json`
+- **`Erdos101.erdos_101.R1.H2.R2.H2.R3.H2.R3.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos101.erdos_101.R1.H2.R2.H2.R3.H2
+  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos101.erdos_101.R1.H2.R2.H2.R3.H2.R3.H3.json`
 - **`mo-466066`** (`pending` / `proof`, 2026-12-04) — Actual zeros of tropical Laurent polynomial
   - Repos: `complex-polynomial-szego-mahler-geometry`, `tropical-kleene-spectral-geometry`, `coding-theory-delsarte-ml-geometry`, `harmonic-uncertainty-frame-geometry` | Detail: `enriched/problems/mo-466066.json`
   - Lean: `theorem main : ∀ (d : ℕ) (ι : Type) [Fintype ι] [Nonempty ι]     (c : ι → ℝ) (e : ι → Fin d → ℤ),     let s := Finset.univ.image ∘ term c e     {x : Fin d → ℝ | (s x).max'       (F`
@@ -48,20 +58,18 @@ Updated `2026-12-04T18:20:30Z` (Cycle #132). Each entry includes the Lean 4 theo
 - **`mo-325460`** (`pending` / `proof`, 2026-12-04) — Can one enumerate the set partitions of the faces of a regular dodecahedron mathematically?
   - Repos: `erdos-128-one-fortieth`, `erdos86-c4-full-q4`, `hypercube-vertex-q4-q5`, `paper144-pythagorean-hl-pairs` | Detail: `enriched/problems/mo-325460.json`
   - Lean: `theorem main :     ∀ (G : Type) [Group G] [Fintype G] (ρ : G →* Equiv.Perm (Fin 12)),     (hasFaceCycleIndex ρ rotations →       partitionCounts ρ = [1, 55, 1561, 10517, 23425, 225`
-- **`mo-244453`** (`pending` / `disproof`, 2026-12-04) — Lie algebra of invariant polynomials or invariant smooth functions
-  - Repos: `dynamical-contraction-symplectic-geometry`, `differential-spectral-isoperimetric-geometry`, `symplectic-shadow-energy-geometry`, `coding-theory-delsarte-ml-geometry` | Detail: `enriched/problems/mo-244453.json`
-  - Lean: `theorem main :     ∀ n : ℕ, 0 < n → ∃ form : SymplecticForm n,       ∀ f g : Mat n → ℝ, Invariant f → Invariant g → Invariant (poissonBracket form f g)`
-- **`Erdos1057.erdos_1057.variants.harman_lower_bound.R2.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdős Problem 1057 — harman lower bound
-  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation` | Detail: `enriched/problems/Erdos1057.erdos_1057.variants.harman_lower_bound.R2.H1.json`
-- **`mo-76009`** (`pending` / `proof`, 2026-12-04) — Morphism of von Neumann Algebras
-  - Repos: `quantum-hedetniemi-operator-calculus`, `vinogradov-two-source-extractors-certificates`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-76009.json`
-  - Lean: `theorem main :     ¬ ∀ (A B A_pre B_pre : Type)       [CStarAlgebra A] [CStarAlgebra B]       [NormedAddCommGroup A_pre] [NormedSpace ℂ A_pre] [CompleteSpace A_pre]       [NormedAd`
-- **`mo-13136`** (`pending` / `disproof`, 2026-12-04) — Are closed subfunctors complementary to open subfunctors?
-  - Repos: `coding-theory-delsarte-ml-geometry`, `harmonic-uncertainty-frame-geometry`, `coding-discrete-information-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-13136.json`
-  - Lean: `theorem main :     ∀ (k : CommRingCat.{0}) (_ : IsField k) (F : Presheaf k) (U : Subfunctor F),       IsOpenSubfunctor U →       ∃ Z : Subfunctor F, IsClosedSubfunctor Z ∧         `
 
-## Domain: `analytic_number_theory_arithmetic` (869 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (876 enriched items)
 
+- **`arxiv-2404.15200`** (`pending` / `proof`, 2026-12-04) — An algebraic-geometric construction of "lump" solutions of the KP1 equation
+  - Repos: `curve-isoperimetric-csf-geometry`, `complex-polynomial-szego-mahler-geometry`, `polynomial-master-equations-certificates`, `quantum-entropic-metric-geometry` | Detail: `enriched/problems/arxiv-2404.15200.json`
+  - Lean: `theorem main : ∀ x y t : ℝ, 0 < tau x y t`
+- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R3.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1
+  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R3.H1.json`
+- **`WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R2.H2.R1.H2.R2.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R2.H2.R1.H2
+  - Repos: `respaldo-lean-gaussian-field` | Detail: `enriched/problems/WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R2.H2.R1.H2.R2.H1.json`
+- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2.R1.H2.R41.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2.R1.H2
+  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2.R1.H2.R41.H2.json`
 - **`WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R3.H3
   - Repos: `point-span-tangent-absorption`, `respaldo-point-span-tangent-absorption` | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R1.H2.json`
 - **`oeis-a006370.R1.H4.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of oeis-a006370.R1.H4
@@ -96,17 +104,26 @@ Updated `2026-12-04T18:20:30Z` (Cycle #132). Each entry includes the Lean 4 theo
   - Repos: `point-span-tangent-absorption`, `respaldo-lean-gaussian-field`, `respaldo-point-span-tangent-absorption` | Detail: `enriched/problems/WeierstrassCurve.Affine.NumberField.weakBSD.R2.H2.R3.H2.R1.H1.json`
 - **`oeis-a083414.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A083414: Write the numbers from 1 to n^2 consecutively in n rows of length n; let c(k) = number of primes in k-th column; a(n) = minimal c(
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a083414.R1.H1.json`
-- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.H3.R1.H1.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.H3.R1.H1.R1.H1
-  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.H3.R1.H1.R1.H1.R1.H1.json`
-- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H1.R1.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H1
-  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H1.R1.H3.json`
-- **`OeisA229969.conjecture_2.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of OeisA229969.conjecture_2.R1.H2
-  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/OeisA229969.conjecture_2.R1.H2.R1.H1.json`
-- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H2.R2.H1.R1.H1.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H2.R2.H1.R1.H1.R1.H2
-  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H2.R2.H1.R1.H1.R1.H2.R1.H1.json`
 
-## Domain: `erdos_combinatorics_graphs` (635 enriched items)
+## Domain: `erdos_combinatorics_graphs` (644 enriched items)
 
+- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R3.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1
+  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R3.H1.json`
+- **`arxiv-2007.11051`** (`pending` / `proof`, 2026-12-04) — Computing Volumes of Adjacency Polytopes via Draconian Sequences
+  - Repos: `openai-simple-polytope-diameter-certificates`, `spectral-graph-extremal-geometry`, `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ`, `coding-discrete-information-geometry` | Detail: `enriched/problems/arxiv-2007.11051.json`
+  - Lean: `theorem main : ∀ n : ℕ, 2 < n → ∀ m : Fin n → Fin n, Function.Involutive m →     Nat.card {s : Sym (Fin n) (n - 1) // Draconian m s} =       (2 * (n - 1)).choose (n - 1) -         `
+- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2.R1.H2.R41.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2.R1.H2
+  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2.R1.H2.R41.H2.json`
+- **`Erdos101.erdos_101.R1.H2.R2.H2.R3.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Erdos101.erdos_101.R1.H2.R2.H2
+  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos101.erdos_101.R1.H2.R2.H2.R3.H2.json`
+- **`Erdos101.erdos_101.R1.H2.R2.H2.R3.H2.R3.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos101.erdos_101.R1.H2.R2.H2.R3.H2
+  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos101.erdos_101.R1.H2.R2.H2.R3.H2.R3.H3.json`
+- **`Erdos101.erdos_101.R1.H2.R2.H2.R3.H2.R3.H3.R3.H4`** (`step` / `proof`, 2026-12-04) — Step H4 of Erdos101.erdos_101.R1.H2.R2.H2.R3.H2.R3.H3
+  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos101.erdos_101.R1.H2.R2.H2.R3.H2.R3.H3.R3.H4.json`
+- **`Erdos789.erdos_789.variants.sq_isBigO.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdős Problem 789 — sq isBigO
+  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation` | Detail: `enriched/problems/Erdos789.erdos_789.variants.sq_isBigO.R1.H1.json`
+- **`Erdos766.erdos_766.variants.minExtremalNumber_strictMonoOn.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdős Problem 766 — minExtremalNumber strictMonoOn
+  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation` | Detail: `enriched/problems/Erdos766.erdos_766.variants.minExtremalNumber_strictMonoOn.R1.H1.json`
 - **`Erdos396.erdos_396.R1.H2.R1.H3.R3.H1.R3.H3.R1.H2.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos396.erdos_396.R1.H2.R1.H3.R3.H1.R3.H3.R1.H2.R1.H2
   - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos396.erdos_396.R1.H2.R1.H3.R3.H1.R3.H3.R1.H2.R1.H2.R1.H1.json`
 - **`arxiv-2512.10676`** (`pending` / `proof`, 2026-12-04) — On Neutral Edge Sets in Anti-Ramsey Numbers
@@ -134,26 +151,23 @@ Updated `2026-12-04T18:20:30Z` (Cycle #132). Each entry includes the Lean 4 theo
   - Lean: `theorem main :     ∀ p c k : ℕ, p.Prime → 2 * k + 1 + c < p →       ∃ q : ℕ → ℕ, (∀ i j, 1 ≤ i → i < j → j ≤ k → q i < q j) ∧         ∀ i, 1 ≤ i → i ≤ k → (q i).Prime ∧ q i ≡ 2 * i`
 - **`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H2.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H2.R1.H2
   - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H2.R1.H2.R1.H1.json`
-- **`AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3
-  - Repos: `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H2.json`
-- **`Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H2.R2.H2.R3.H1.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H2.R2.H2.R3.H1
-  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H2.R2.H2.R3.H1.R1.H1.json`
-- **`RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H4`** (`step` / `proof`, 2026-12-04) — Step H4 of RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4
-  - Repos: `envy-free-five-agent-certificates`, `offdiag-ramsey-multiplicity-k4-k5`, `ramsey-multiplicity-k4-k5`, `ramsey-multiplicity-k6` | Detail: `enriched/problems/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H4.json`
-- **`oeis-a277147`** (`pending` / `disproof`, 2026-12-04) — A277147: Lexicographically least sequence of nonnegative integers that avoids 7/5-powers.
-  - Repos: none | Detail: `enriched/problems/oeis-a277147.json`
-  - Lean: `theorem main : ∀ n : ℕ, a (80874 * n + 173978) = a n + 1`
-- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.H3.R1.H1.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.H3.R1.H1.R1.H1
-  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H3.R1.H3.R1.H1.R1.H1.R1.H1.json`
-- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H1.R1.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H1
-  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R3.H3.R1.H1.R1.H3.json`
-- **`Erdos396.erdos_396.R2.H2.R3.H2.R4.H2.R2.H1.R3.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos396.erdos_396.R2.H2.R3.H2.R4.H2.R2.H1
-  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos396.erdos_396.R2.H2.R3.H2.R4.H2.R2.H1.R3.H1.json`
-- **`opg-monochromatic-reachability-vs-rainbow-triangles.R2.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Monochromatic reachability or rainbow triangles
-  - Repos: none | Detail: `enriched/problems/opg-monochromatic-reachability-vs-rainbow-triangles.R2.H1.json`
 
-## Domain: `general` (531 enriched items)
+## Domain: `general` (536 enriched items)
 
+- **`arxiv-2609.05358`** (`pending` / `proof`, 2026-12-04) — Purely Periodic Three-move Subtraction Games
+  - Repos: `delegation-downward-closed-certificates`, `online-learning-bandits-games-geometry`, `vinogradov-two-source-extractors-certificates`, `additive-gkls-leaky-boundary` | Detail: `enriched/problems/arxiv-2609.05358.json`
+  - Lean: `theorem main : ∀ a b c : ℕ, 2 ≤ a → a < b → b < c → Nat.gcd (Nat.gcd a b) c = 1 → c ≠ a + b →     (∃ p ≥ 1, ∀ x, grundy {a, b, c} (x + p) = grundy {a, b, c} x) →     T0 a b c ∨ T1 `
+  - **Open reduction steps remaining (3):** `arxiv-2609.05358.R2.H1, arxiv-2609.05358.R2.H2, arxiv-2609.05358.R1.H2`
+- **`oeis-a294115`** (`pending` / `proof`, 2026-12-04) — A294115: G.f.: exp( Sum{n>=1} L(n) * x^n/n ), where Sum{n>=1} L(n) * x^n/n! = Series_Reversion( log(1 + x/A(x)) ).
+  - Repos: `grh-lean-linear-window-sharp-bounds`, `aqft-split-inclusion-series`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `linear-swap-regret-polyhedral-certificates` | Detail: `enriched/problems/oeis-a294115.json`
+  - Lean: `theorem main : ∀ (m : ℕ) (G R : ℚ⟦X⟧),     G = 1 + X * G ^ m →     constantCoeff R = 0 →     (logOf G).subst R = X →     output R * linear ((m : ℚ) - 1) = linear m`
+- **`mo-227954`** (`pending` / `proof`, 2026-12-04) — Interchange of integral and infimum
+  - Repos: `grh-lean-linear-window-sharp-bounds`, `harmonic-uncertainty-frame-geometry`, `ac0-not-in-bqac0-qpoly-certificates`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds` | Detail: `enriched/problems/mo-227954.json`
+  - Lean: `theorem main : ∀ (n k : ℕ) (g : Fin n → Fin (k+1) → ℝ) (weight : Fin n → ℝ) (hw : ∀ t, 0 ≤ weight t),     ∃ u : Fin n → Fin (k+1),       (∀ t v, g t (u t) ≤ g t v) ∧       (∀ v : F`
+- **`Green14.W_3_15.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Green14.W_3_15.R1.H1.R1.H2.R1.H1.R1.H1
+  - Repos: none | Detail: `enriched/problems/Green14.W_3_15.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.json`
+- **`WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R2.H3.R1.H1.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R2.H3.R1.H1
+  - Repos: none | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R2.H3.R1.H1.R1.H2.json`
 - **`oeis-a357271`** (`pending` / `disproof`, 2026-12-04) — A357271: Lower bounds for the maximum number of stable matchings in the stable marriage problem based on composing smaller instances.
   - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `hitting-time-index-certificates`, `openai-omega-nine-fourths-lower-bound-certificates`, `unary-tracker-t-count-lower-bounds` | Detail: `enriched/problems/oeis-a357271.json`
   - Lean: `theorem main :     IsMaxStable 6 48 ∧ IsMaxStable 8 268 ∧ IsMaxStable 10 1000 ∧ IsMaxStable 12 6472 ∧       IsMaxStable 16 195472`
@@ -189,20 +203,12 @@ Updated `2026-12-04T18:20:30Z` (Cycle #132). Each entry includes the Lean 4 theo
 - **`oeis-a392107`** (`pending` / `disproof`, 2026-12-04) — A392107: a(n) = position of first occurrence of the n-th binary word (using letters 1 and 2 as in A392106) in the sequence of residues modu
   - Repos: `nearly-optimal-integer-roots-certificates`, `positive-grassmannian-plucker-chasm`, `ternary-cap-set-growth-certificates` | Detail: `enriched/problems/oeis-a392107.json`
   - Lean: `theorem main : ∀ k : ℕ, 0 < k → Set.Infinite {n : ℕ | 0 < n ∧ firstAt n k}`
-- **`WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H1.R1.H2.R1.H1.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H1.R1.H2.R1.H1
-  - Repos: none | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H1.R1.H2.R1.H1.R1.H2.json`
-- **`oeis-a373350.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of A373350: a(1) = 1, a(2) = 2; for n > 2, a(n) is the smallest unused positive number such that omega(a(n)) does not equal omega(a(n-1)) or o
-  - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `openai-omega-nine-fourths-lower-bound-certificates`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a373350.R1.H2.json`
-- **`oeis-a333308.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A333308: Numbers that are the sum of two distinct terms of A003622 (1st column of the Wythoff array, A035513).
-  - Repos: `vinogradov-two-source-extractors-certificates` | Detail: `enriched/problems/oeis-a333308.R1.H1.json`
-- **`mo-195442`** (`pending` / `proof`, 2026-12-04) — Convergence of random variables with hypergeometric distribution
-  - Repos: `heisenberg-large-davenport`, `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/mo-195442.json`
-  - Lean: `theorem main :     ∀ a : ℕ, 1 < a → ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ,       ∀ N : ℕ, N₀ ≤ N → ∀ x : ℕ, 0 < x → x + 1 < N →         |(x : ℝ) * ((x : ℝ) + 1) *           (reciprocalMean a N`
-- **`opg-a-game-on-an-n-x-n-grid.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Square achievement game on an n x n grid
-  - Repos: `game-equilibrium-offset-oscillation-geometry` | Detail: `enriched/problems/opg-a-game-on-an-n-x-n-grid.R1.H2.json`
 
-## Domain: `spectral_matrix_operator_pde` (765 enriched items)
+## Domain: `spectral_matrix_operator_pde` (768 enriched items)
 
+- **`mo-435098`** (`pending` / `proof`, 2026-12-04) — A new arranging of discrete sine transform
+  - Repos: `det-matrix-product-verification-certificates`, `harmonic-uncertainty-frame-geometry`, `harmonic-uncertainty-legendre-toeplitz`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-435098.json`
+  - Lean: `theorem main :     ∀ m : ℕ, 1 ≤ m →       (dstVSub m).det ≠ 0 ∧       ∃ v : Fin (2 * m) → ℝ,         (∀ j : Fin (2 * m), Even j.val →           v j = Real.sin (2 * ((j.val : ℝ) + 1`
 - **`mo-72250`** (`pending` / `proof`, 2026-12-04) — Update to SVD by changing 2 row vectors
   - Repos: `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `matrix-verification-sharp-constant-and-nonscalar`, `orth-matrix-rep-phase-transition` | Detail: `enriched/problems/mo-72250.json`
   - Lean: `theorem main : ∀ {m n : ℕ} (r s : Fin m) (v w : Fin n → ℝ),     Matrix.rank (fun i j => (if i = r then v j else 0) +       (if i = s then w j else 0) : Matrix (Fin m) (Fin n) ℝ) ≤ `
@@ -259,9 +265,6 @@ Updated `2026-12-04T18:20:30Z` (Cycle #132). Each entry includes the Lean 4 theo
 - **`mo-366379`** (`pending` / `proof`, 2026-12-04) — Uniqueness of solutions of Young differential equations
   - Repos: `harmonic-uncertainty-frame-geometry`, `differential-spectral-isoperimetric-geometry`, `quantum-hedetniemi-operator-calculus`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-366379.json`
   - Lean: `theorem main :     ∀ (X Y : ℝ → ℝ) (α β : ℝ), 0 < β → β < 1 / 2 → 1 - β < α →       (∃ M : ℝ, ∀ t ∈ Icc (0 : ℝ) 1, |X t| ≤ M) →       HolderUnit X β → HolderUnit Y α →       ((Y 0 `
-- **`mo-509120`** (`pending` / `proof`, 2026-12-04) — (Homological) interpretation of the Moore penrose number
-  - Repos: `unary-tracker-t-count-lower-bounds`, `openai-omega-nine-fourths-lower-bound-certificates`, `cartan-symmetric-space-synchronization`, `det-matrix-product-verification-certificates` | Detail: `enriched/problems/mo-509120.json`
-  - Lean: `theorem main :     ∀ M : Matrix (Fin 5) (Fin 5) ℝ,       M = !![0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 1, 0, 1, 0, 0; 0, 1, 1, 0, 0] →       ∀ N : Matrix (Fin 5) (Fin 5) ℝ,  `
 
 ## Domain: `yang_mills_lattice_qft` (86 enriched items)
 

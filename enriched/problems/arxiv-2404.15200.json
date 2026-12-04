@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2404.15200",
+  "title": "An algebraic-geometric construction of \"lump\" solutions of the KP1 equation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2404.15200",
+  "module": "OMAStatements.S_arxiv_2404_15200",
+  "file": "statements/arxiv-2404.15200.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2404.15200.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(In the theory of curve singularities, these are known as $A_4$ double points.) We conjecture that these ideas will generalize to give similar $M$-lump solutions with $M = \\frac{N(N+1)}{2}$ for $N > 2$ starting from rational curves with two singular points with semigroup $\\langle 2,2N+1\\rangle$ ($A_{2N}$ double points).\n\nIn this note, we show how certain everywhere-regular real rational function solutions of the KP1 equation (\"multi-lumps\") can be constructed via the polynomial analogs of theta functions from singular rational curves with cusps. We use two methods, one direct and the other producing a degeneration of the well-understood soliton solutions from nodal singular curves. The second approach can be seen as a variation on the long-wave limit technique of Ablowitz and Satsuma, as developed by Zhang, Yang, Li, Guo, and Stepanyants. We present an explicit example of a three-lump solution constructed via the polynomial analog of the theta function from a rational curve with two cuspidal singular points, each with semigroup $\\langle 2,5\\rangle$. (In the theory of curve singularities, these are known as $A_4$ double points.) We conjecture that these ideas will generalize to give similar $M$-lump solutions with $M = \\frac{N(N+1)}{2}$ for $N > 2$ starting from rational curves with two singular points with semigroup $\\langle …",
+  "lean": "theorem main : ∀ x y t : ℝ, 0 < tau x y t",
+  "solution": {
+    "problem_id": "arxiv-2404.15200",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/147202",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T18:23:04.224789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:31:02Z"
+}

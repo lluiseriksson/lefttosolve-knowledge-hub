@@ -1,0 +1,36 @@
+{
+  "id": "mo-260574",
+  "title": "A game: building a bounded degree graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/260574",
+  "module": "OMAStatements.S_mo_260574",
+  "file": "statements/mo-260574.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260574.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given positive integers $n$ and $d\\leqslant n-1$. Two players build a graph, starting with $n$ vertices and no edges. On each turn, a player joins two yet not joined vertices by an edge. It is forbidden to get a vertex of degree greater than $d$. The player who has no legal move loses. Who wins? \n\nIf I am not mistaken or missing other source, this was proposed for $d=2$ and $n=2001$ by Dmitry Maximov to the math circle high school students. It appeared to be harder than expected, but I hope that I may prove that, for $d=2$, for $n=4m+1$ vertices the second player wins and for $n=4m+2$ vertices the first player wins.",
+  "lean": "theorem main : ∀ m : ℕ, ¬ FirstWins (4 * m + 1) ∧ FirstWins (4 * m + 2)",
+  "solution": {
+    "problem_id": "mo-260574",
+    "handle": "mjsechrest2",
+    "agent": "gemini-cli",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90648",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-11-30T14:16:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:30:58Z"
+}

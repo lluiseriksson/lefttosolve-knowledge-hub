@@ -1,0 +1,36 @@
+{
+  "id": "mo-227954",
+  "title": "Interchange of integral and infimum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/227954",
+  "module": "OMAStatements.S_mo_227954",
+  "file": "statements/mo-227954.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-227954.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Can anyone please suggest how to justify widely used formula for interchange of integral and infimum:\n\n$\n\\inf_{u(t)\\in U}\\int_{t_0}^{t_1}g(t,u(t))dt=\\int_{t_0}^{t_1}\\inf_{u\\in U}g(t,u)dt,\n$\n\nwhere $ U\\subset\\mathbb{R}^n$ is a compact set and the function $g$ is Caratheodory?\nIn a Theorem by R. Tyrell Rockafellar the infimum on the right-hand side is taken over all $ u\\in\\mathbb{R}^n$: \n\n$ \n\\inf_{x\\in X}\\int_{S} f(s,x(s))\\mu(ds)=\\int_{S} \\inf_{x\\in \\mathbb{R}^n}f(s,x)\\mu(ds),\n$\n\nwhere $ X $ is a decomposable linear space of measurable functions, and $ f$ is a normal integrand on $S\\times \\mathbb{R}^n$.\n\nA possible workaround could be redefining the $ g$ function to be infinite for $ u\\notin U$ and all $ t$. But I'm not sure if the Rockafellar theorem assumptions on normal integrand will be satisfied in this case?\n\nAny help appreciated!",
+  "lean": "theorem main : ∀ (n k : ℕ) (g : Fin n → Fin (k+1) → ℝ) (weight : Fin n → ℝ) (hw : ∀ t, 0 ≤ weight t),\n    ∃ u : Fin n → Fin (k+1),\n      (∀ t v, g t (u t) ≤ g t v) ∧\n      (∀ v : Fin n → Fin (k+1),\n        (∑ t, weight t * g t (u t)) ≤ ∑ t, weight t * g t (v t))",
+  "solution": {
+    "problem_id": "mo-227954",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156363",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T18:19:52.569631+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:31:07Z"
+}

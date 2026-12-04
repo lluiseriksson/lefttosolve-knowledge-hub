@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a289631",
+  "title": "A289631: Prime powers P for which the number of modulo P residues among sums of two sixth powers is less than P.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A289631",
+  "module": "OMAStatements.S_oeis_a289631",
+  "file": "statements/oeis-a289631.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a289631.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: 223 is the final prime in this sequence. · From Jon E. Schoenfield, Jul 14 2017: If any prime power P = p^k (where p is prime and k >= 1) is in the sequence, then so is p^j for all j > k. Conjecture: the terms in this sequence that are the squares of primes are the squares of 13, 37, 61, 73, 109, and every prime not congruent to 1 mod 4.",
+  "lean": "theorem main :\n    (∀ p : ℕ, p.Prime → res p < p → p ≤ 223) ∧\n      (∀ p : ℕ, p.Prime →\n        (res (p ^ 2) < p ^ 2 ↔ p ∈ ({13, 37, 61, 73, 109} : Finset ℕ) ∨ p % 4 ≠ 1))",
+  "solution": {
+    "problem_id": "oeis-a289631",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90302",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-11-30T14:12:18.488844+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:30:59Z"
+}

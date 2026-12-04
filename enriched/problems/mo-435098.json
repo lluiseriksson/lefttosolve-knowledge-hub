@@ -1,0 +1,37 @@
+{
+  "id": "mo-435098",
+  "title": "A new arranging of discrete sine transform",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/435098",
+  "module": "OMAStatements.S_mo_435098",
+  "file": "statements/mo-435098.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-435098.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n$ be even and consider the discrete sine transform of type 5 which is the matrix\n\n$$S=\\left(\\sin(k+1)(l+1)\\frac{\\pi}{n+\\frac12}\\right)_{k,l=0}^{n-1}$$\n\nLet us denote by $s_{-,l}$ the $l^{\\text{th}}$-column of $S$. It can be considered as an $n$-tuple in $\\mathbb{R}^n$.\n\nQ. I am looking for $n$-tuples $v=(v_0,\\dotsc,v_{n-1})$ in $\\mathbb{R}^n$ satisfying the following conditions:\n\n• $v_j=\\sin2(j+1)\\frac{\\pi}{n+\\frac12}$ if $j$ is even.\n\n• The following are valid concerning inner products: $$\\langle v , s_{-,l} \\rangle=\\begin{cases}\n 1 & l=0 \\\\\n 0 & l\\neq 0~,~ \\text{$l$ is even.}\n \\end{cases}\n$$\n\nP.S. Let us consider only entries of $S$ which are located on the even columns and odd rows and say it $\\tilde{S}$. It is a submatrix of $S$. How can we prove that $\\tilde{S}$ is invertible? If we could prove this point, the above mentioned problem would be solved.",
+  "lean": "theorem main :\n    ∀ m : ℕ, 1 ≤ m →\n      (dstVSub m).det ≠ 0 ∧\n      ∃ v : Fin (2 * m) → ℝ,\n        (∀ j : Fin (2 * m), Even j.val →\n          v j = Real.sin (2 * ((j.val : ℝ) + 1) * Real.pi / ((2 * m : ℝ) + 1 / 2))) ∧\n        (∀ l : Fin (2 * m), Even l.val →\n          ∑ k : Fin (2 * m), v k * dstV (2 * m) k l = if l.val = 0 then 1 else 0)",
+  "solution": {
+    "problem_id": "mo-435098",
+    "handle": "brandontomlin2",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156405",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T18:23:03.202355+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:31:03Z"
+}
