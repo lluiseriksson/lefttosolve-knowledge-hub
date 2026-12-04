@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T15:10:38Z` (Cycle #115).
+Updated `2026-12-04T15:21:35Z` (Cycle #116).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,12 +67,12 @@ Updated `2026-12-04T15:10:38Z` (Cycle #115).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `179` steps solved in last 24h (`3552` total solved steps)
-- **`Erdos101.erdos_101`**: `51` steps solved in last 24h (`1141` total solved steps)
+- **`Erdos1052.erdos_1052`**: `196` steps solved in last 24h (`3569` total solved steps)
+- **`Erdos101.erdos_101`**: `52` steps solved in last 24h (`1142` total solved steps)
 - **`Erdos396.erdos_396`**: `39` steps solved in last 24h (`913` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `27` steps solved in last 24h (`938` total solved steps)
 - **`Green14.W_3_15`**: `10` steps solved in last 24h (`43` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `5` steps solved in last 24h (`104` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `7` steps solved in last 24h (`106` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `5` steps solved in last 24h (`324` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `4` steps solved in last 24h (`38` total solved steps)
 - **`oeis-a263979`**: `3` steps solved in last 24h (`25` total solved steps)
@@ -91,9 +91,9 @@ Updated `2026-12-04T15:10:38Z` (Cycle #115).
 - **`Erdos599.erdos_599`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
+- **`oeis-a082607`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`oeis-a372975`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`Erdos1004.erdos_1004`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a391205`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`Erdos5.erdos_5.variants.dense`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a006370`**: `1` steps solved in last 24h (`2` total solved steps)
-- **`Erdos1101.erdos_1101.parts.i`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`oeis-a084673`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`oeis-a232862`**: `1` steps solved in last 24h (`1` total solved steps)

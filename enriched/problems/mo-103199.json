@@ -1,0 +1,36 @@
+{
+  "id": "mo-103199",
+  "title": "measuring distance between probability measures only at the tail",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/103199",
+  "module": "OMAStatements.S_mo_103199",
+  "file": "statements/mo-103199.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-103199.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there any official (i.e., to be found in probability books) metric for the distance between two probability measures, defined only on a subset of their support?\n\nTake, for example, the total variation distance: $$TV(\\mu,\\nu) = \\sup_{A\\in\\mathcal{F}}|\\mu(A)-\\nu(A)|.$$\n\nIf $X$ and $Y$ are two real positive continuous random variables with densities $f_{X}$ and $f_{Y}$, then their total variation distance is, if I understand correctly: $$TV(\\mu_{X},\\mu_{Y}) = \\int_{0}^{\\infty} |f_{X}(z) - f_{Y}(z)|dz.$$\n\nWould it make any sense to calculate a quantity, for $\\tau > 0$, let's call it partial distance, like this:\n$$PV(\\mu_{X},\\mu_{Y};\\tau) = \\int_{\\tau}^{\\infty} |f_{X}(z) - f_{Y}(z)|dz\\;\\;\\;?$$\n\nIf this does not make any sense (sorry, I really cannot tell, as I am not that good with measure theory...), can anyone think of a measure that would make sense?\n\nWhat I want to use this for is to compare the closeness of two PDFs (or other functions describing a distribution: CDF, CCDF...) $f_{X}(t)$, $f_{Y}(t)$ to a third one $f_{Z}(t)$. I know that both $f_{X}$ and $f_{Y}$ \"eventually\" ($t\\to\\infty$) converge to $f_{Z}$, but I would like to show that one of them gets closer, sooner than …",
+  "lean": "theorem main : ∀ τ : ℝ, 0 < τ →\n    (∃ tail : Density → Lp ℝ 1 (volume.restrict (Ioi τ)),\n      (∀ f, (tail f : ℝ → ℝ) =ᵐ[volume.restrict (Ioi τ)] f.val) ∧\n      (∀ f g, dist (tail f) (tail g) = partialVariation τ f g)) ∧\n    ∃ f g : Density, ¬ (f.val =ᵐ[volume.restrict (Ioi (0 : ℝ))] g.val) ∧\n      partialVariation τ f g = 0",
+  "solution": {
+    "problem_id": "mo-103199",
+    "handle": "vivanpoddar",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/153218",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T15:04:00.07316+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:21:17Z"
+}

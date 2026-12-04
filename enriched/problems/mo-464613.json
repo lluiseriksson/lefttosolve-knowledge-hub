@@ -1,0 +1,37 @@
+{
+  "id": "mo-464613",
+  "title": "Subgroups of ${\\rm GL}_{2}(\\mathbb{Z}/2^{n} \\mathbb{Z})$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/464613",
+  "module": "OMAStatements.S_mo_464613",
+  "file": "statements/mo-464613.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-464613.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $n \\geq 3$. Is there a subgroup $H \\leq {\\rm GL}_{2}(\\mathbb{Z}/2^{n} \\mathbb{Z})$ whose order is a power of $2$ so that\n\n$\\bullet$ $\\det : H \\to (\\mathbb{Z}/2^{n} \\mathbb{Z})^{\\times}$ is surjective, and\n\n$\\bullet$ $H/\\Phi(H) \\cong (\\mathbb{Z}/2\\mathbb{Z})^{2}$, and\n\n$\\bullet$ $H$ contains $-I = \\begin{bmatrix} -1 & 0 \\\\ 0 & -1 \\end{bmatrix}$, and\n\n$\\bullet$ $H$ contains all matrices of the form $I + 2^{n-1} X$ for $X \\in M_{2}(\\mathbb{F}_{2})$?\n\nMotivation: Suppose that $E$ is an elliptic curve defined over a number field $K$, $E(K)$ contains a point of order $2$, and $K \\cap \\mathbb{Q}(\\zeta_{8}) = \\mathbb{Q}$. What is the smallest number of quadratic subextensions of $K(E[2^{n}])/K$? The smallest possible is $3$, namely $K(i)$, $K(\\sqrt{2})$ and $K(\\sqrt{-2})$. The elliptic curves for which this occurs have the property that for any positive integer $n$, the image of the mod $2^{n}$ Galois representation is a subgroup of ${\\rm GL}_{2}(\\mathbb{Z}/2^{n} \\mathbb{Z})$ that satisfies the first and second conditions above. If $E/K$ is non-CM, there is a positive integer $n$ for which this subgroup contains all matrices $\\equiv I \\pmod{2^{n-1}}$. For more detailed …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 3 ≤ n → ¬ ∃ H : Subgroup (Matrix.GeneralLinearGroup (Fin 2) (ZMod (2 ^ n))), Good n H",
+  "solution": {
+    "problem_id": "mo-464613",
+    "handle": "samuelkahessay",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119877",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T08:09:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:21:19Z"
+}

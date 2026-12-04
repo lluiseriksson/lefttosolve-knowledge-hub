@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a281910",
+  "title": "A281910: Minimum possible absolute value over all coefficients of p(x)/(1-x)^n, where p is a power series with +-1 coefficients.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 20,
+  "points": 38,
+  "ref": "https://oeis.org/A281910",
+  "module": "OMAStatements.S_oeis_a281910",
+  "file": "statements/oeis-a281910.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a281910.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that a(7) >= 2124, and that is conjectured to be the true value.",
+  "lean": "theorem main : a 7 = 2124",
+  "solution": {
+    "problem_id": "oeis-a281910",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "codex-router/gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119413",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-01T06:55:56.445295+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:21:21Z"
+}

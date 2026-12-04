@@ -1,0 +1,36 @@
+{
+  "id": "mo-463186",
+  "title": "Information inequality for Renyi divergences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/463186",
+  "module": "OMAStatements.S_mo_463186",
+  "file": "statements/mo-463186.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463186.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X^1 \\ldots X^n$ be random variables on $\\mathbb{R}^d$ with an arbitrary joint probability distribution $\\mu$ on $\\mathbb{R}^{n \\times d}$. Let $\\nu = \\nu^1 \\times \\ldots \\times \\nu^n$ be a product of $n$ distributions, where each $\\nu^i$ is a distribution on $\\mathbb{R}^d$. Finally let $\\mu^i$ denote the marginal distribution of $X^i$.\n\nThe following is well-known to hold by Csiszar [1]:\n\n$$\\sum_{i=1}^n \\mathsf{KL}(\\mu^i \\lVert \\nu^i) \\leq \\mathsf{KL}(\\mu \\lVert \\nu) $$\n\nDoes a variant of this inequality hold for the Renyi divergence? That is, define $\\mathsf{R}_\\alpha(\\mu \\Vert \\nu) = \\frac{1}{\\alpha-1} \\log \\int \\left(\\frac{\\text{d} \\mu}{\\text{d} \\nu}\\right)^{\\alpha}\\, \\nu$, then is it known whether\n$$ \\sum_{i=1}^n \\mathsf{R}_\\alpha(\\mu^i \\Vert \\nu^i) \\leq c \\mathsf{R}_\\alpha(\\mu \\Vert \\nu)$$\nfor some constant $c < \\infty$ that does not depend on $n$ (it may depend on $\\alpha$)?\n\nFor simplicity, we can also let $\\mu \\ll \\nu$, $\\mu^i \\ll \\nu^i$ as well.",
+  "lean": "theorem main :\n    ∀ (a : ℝ), 0 < a → a ≠ 1 → ∀ (d : ℕ), 0 < d →\n      ¬ ∃ c : ℝ, ∀ (n : ℕ), 0 < n →\n        ∀ (ν : Fin n → Measure (Fin d → ℝ)) (μ : Measure (Fin n → Fin d → ℝ)),\n          (∀ i, IsProbabilityMeasure (ν i)) →\n          IsProbabilityMeasure μ →\n          μ ≪ Measure.pi ν →\n          (∀ i, μ.map (fun x => x i) ≪ ν i) →\n          ∑ i : Fin n, renyiDiv a (μ.map (fun x => x i)) (ν i) ≤\n            c * renyiDiv a μ (Measure.pi ν)",
+  "solution": {
+    "problem_id": "mo-463186",
+    "handle": "xor2k",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75327",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T04:28:33.049038+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:21:09Z"
+}

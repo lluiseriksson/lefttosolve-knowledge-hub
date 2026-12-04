@@ -1,0 +1,37 @@
+{
+  "id": "mo-144853",
+  "title": "Hamiltonian circuit",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/144853",
+  "module": "OMAStatements.S_mo_144853",
+  "file": "statements/mo-144853.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-144853.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider a disk with one labelled point on the boundary and $n$ labelled points in the interior. \nLet T be a triangulation of the whole disk with vertices on the labelled points such that T contains no self-loops except the boundary of the disk, no multiple edges between two points in the interior of T, arcs of T can be curved. \n\n1) Does T have an Hamiltonian circuit ?\n\n2) If R is another triangulation of the same time, how many flips (as a function of $ n $ should one perform at most in order to get from R to T ?",
+  "lean": "theorem main :\n    ¬ ∀ (n : ℕ) (T : DiskTriangulation n), HasHamiltonianCircuit T",
+  "solution": {
+    "problem_id": "mo-144853",
+    "handle": "pankajarm",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141080",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T15:12:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:21:03Z"
+}

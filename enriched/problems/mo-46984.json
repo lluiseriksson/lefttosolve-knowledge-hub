@@ -1,0 +1,36 @@
+{
+  "id": "mo-46984",
+  "title": "Isomorphism types of subnormal subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/46984",
+  "module": "OMAStatements.S_mo_46984",
+  "file": "statements/mo-46984.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-46984.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a group. It may be that $G$ has a subgroup $H$ that is the only one of the given isomorphism type, or at least contains all others of that isomorphism type. Somewhat weaker, it may be that $H$ contains all (sub)normal subgroups isomorphic to $H$. For instance, this is true of the Fitting subgroup of a finite group, as it is nilpotent and contains all nilpotent subnormal subgroups of $G$.\n\nWhat I'm interested in is the opposite situation. What if, for every non-trivial subnormal subgroup $H$ of $G$, the subnormal subgroups of $G$ isomorphic to $H$ generate $G$? If $G$ is finite, then it's either characteristically simple or a $p$-group, I think (consider the generalised Fitting subgroup), and if it's a $p$-group then there's probably a lot more to be said. The question is also interesting in the context of residually finite groups because it has a natural link with questions about commensurators, especially if one restricts attention to subnormal subgroups of finite index. In particular, subnormal subgroups of finite index that are 'one of a kind' serve as obstacles to isomorphisms between subgroups of different finite indices.\n\nDoes anyone know of work done in this area …",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Finite G],\n    (∀ H : Subgroup G, H.IsSubnormal → H ≠ ⊥ →\n      sSup {K : Subgroup G | K.IsSubnormal ∧ Nonempty (K ≃* H)} = ⊤) →\n    CharSimple G ∨ ∃ p : ℕ, p.Prime ∧ IsPGroup p G",
+  "solution": {
+    "problem_id": "mo-46984",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116839",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T06:47:58.601815+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:21:22Z"
+}

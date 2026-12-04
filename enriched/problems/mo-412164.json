@@ -1,0 +1,36 @@
+{
+  "id": "mo-412164",
+  "title": "Properties of the orbit $Abx_0$ when $b$ is upper or lower triangular but not diagonal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/412164",
+  "module": "OMAStatements.S_mo_412164",
+  "file": "statements/mo-412164.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412164.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G=\\text{SL}(d,\\mathbb R)$ and $\\Gamma = \\text{SL}(d,\\mathbb Z)$. The homogeneous space is identified with the space of unimodular lattices, denoted $X_d$. Let $A$ denote the subgroup of $G$ consisting of all diagonal matrices of positive entries (of course, the determinant has to be one).\n\nLet $x_0$ be a point in $X_d$ with compact $A$-orbit. Namely $Ax_0$ is compact\n\nLet $b$ be an upper or lower triangular, but not diagonal, matrix in $G$. I have two speculations about the orbit $Abx_0$:\n\n(1) $Abx_0$ is not compact.\n\n(2) $\\overline{Abx_0}$ contains a compact orbit of $A$, say some $Ay$ (compact in $X_d$).\n\nHow do we prove these two properties rigorously?\n\nThe reason I am asking about these two properties is that in the case when $d=3$, we could use the corollary 1.4 here from the paper of Lindenstrauss and Weiss 2001 https://www.math.bgu.ac.il/~barakw/papers/lit.pdf#page=2#\nto conclude that $Abx_0$ is actually dense in $X_3$. Also see https://arxiv.org/pdf/0810.4289.pdf#page=8# (bottom of the paper), where this is actually used without proof.",
+  "lean": "theorem main : ∀ (d : ℕ) (x : Space d), IsCompact (orbit x) → ∀ b : G d,\n    (b.val.IsUpperTriangular ∨ b.val.IsLowerTriangular) → ¬ b.val.IsDiag →\n    ¬ IsCompact (orbit (b • x)) ∧\n      ∃ y : Space d, IsCompact (orbit y) ∧ orbit y ⊆ closure (orbit (b • x))",
+  "solution": {
+    "problem_id": "mo-412164",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/153409",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T15:12:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:21:16Z"
+}

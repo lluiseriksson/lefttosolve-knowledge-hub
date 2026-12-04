@@ -1,0 +1,37 @@
+{
+  "id": "mo-115369",
+  "title": "det(A)det(B) = det(AB+correction), Capelli identities, \"factorized\" representation of $\\mathfrak {gl}_n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/115369",
+  "module": "OMAStatements.S_mo_115369",
+  "file": "statements/mo-115369.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-115369.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Context: Some probably know that there are Capelli identities which state\n$$det(A)det(B) = det(AB+correction)$$ for some matrices with non-commuting elements, they go back to the 19-th century, but also investigated up to present due relations with representation theory, quantum integrable systems, etc. In a forthcoming paper I will discuss a more general question/conjecture on \n$det(A+correction)det(B+correction) = det(AB+correction)$. But I understand that\nthere is quite a simple question to ask, which seems to be open. So let me ask it here.\n\nNotation: Consider two finite sets of commuting variables, $\\{a_i\\}$ and another set $\\{b_j\\}$, but $[a_i, b_j] \\ne 0$, more precisely let us require the following commutation relations:\n\nDenote $E_{ij}:=a_i b_j$ and require that $$[E_{ij}, E_{kl} ] = \\delta_{jk}E_{il}-\\delta_{li}E_{kj},$$ i.e. the same relations as satisfied by the \"matrix units\" $e_{ij}$,\ni.e. matrices having 1 at position $(i,j)$ and zeros everywhere else.\n\nQuestion: Is it true that for $n>1$, $$det^{column}(E+diag(n-1,n-2, ..., 1,0)) = 0 \\ ?$$\n\nHere $E$ is the matrix with elements $E_{ij}$ at position $(i,j)$, and $det^{column}$ means that\nwe use the usual definition …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 1 < n → ∀ (R : Type) [Ring R] (a b : Fin n → R),\n      (∀ i k : Fin n, a i * a k = a k * a i) →\n      (∀ j l : Fin n, b j * b l = b l * b j) →\n      (∀ i j k l : Fin n,\n        (a i * b j) * (a k * b l) - (a k * b l) * (a i * b j)\n          = (if j = k then a i * b l else 0) - (if l = i then a k * b j else 0)) →\n      coldet (fun i j => a i * b j + if i = j then (((n - 1 - i.val : ℕ)) : R) else 0) = 0",
+  "solution": {
+    "problem_id": "mo-115369",
+    "handle": "dogaozden",
+    "agent": "sol-refute-c88411fd",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/153445",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T15:16:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:21:24Z"
+}

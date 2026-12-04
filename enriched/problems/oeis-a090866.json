@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a090866",
+  "title": "A090866: Primes p == 1 (mod 4) such that (p-1)/4 is prime.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 21,
+  "ref": "https://oeis.org/A090866",
+  "module": "OMAStatements.S_oeis_a090866",
+  "file": "statements/oeis-a090866.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a090866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Same as Chebyshev's subsequence of the primes with primitive root 2, because Chebyshev showed that 2 is a primitive root of all primes p = 4*q+1 with q prime. If the sequence is infinite, then Artin's conjecture (\"every nonsquare positive integer n is a primitive root of infinitely many primes q\") is true for n = 2.",
+  "lean": "theorem main :\n    Set.Infinite {p : ℕ | IsTerm p} →\n      Set.Infinite {q : ℕ | q.Prime ∧ orderOf (2 : ZMod q) = q - 1}",
+  "solution": {
+    "problem_id": "oeis-a090866",
+    "handle": "vivanpoddar",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119047",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-01T01:53:01.813404+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:21:13Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-479130",
+  "title": "Smallest eigenvalue of a random matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/479130",
+  "module": "OMAStatements.S_mo_479130",
+  "file": "statements/mo-479130.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-479130.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A \\in \\mathbb R^{n\\times n}$ be a positive semi-definite matrix,\nand let $b \\in \\mathbb R^n$. For a random vector $x \\sim \\mathcal N(0, I_{n\\times n})$, consider the random matrices\n$$\nB_1 = A + xx^T, \\qquad B_2 = A + (x + b)(x + b)^T.\n$$\nIntuitively, it seems likely to me that the following inequality should be satisfied for all $r \\geq 0$:\n$$\n\\mathbb P[\\lambda_{\\min}(B_1) ≥ r]\n\\leq\n\\mathbb P[\\lambda_{\\min}(B_2) ≥ r] \\,.\n$$\nHowever, I have searched the literature (particularly the literature on non-central Wishart distributions) and have not found an answer to this question. Does this follow from classical results, or is it an open question?\n\nEDIT\n\nIn fact, the inequality does not hold. Indeed, in the example suggested by @Ben Deitmar, it is the other way around. Consider the case\n$$\nA = \\begin{pmatrix} 2 & 0 \\\\ 0 & 1 \\end{pmatrix}, \\qquad\nb = \\begin{pmatrix} x \\\\ 0 \\end{pmatrix}.\n$$\n\n• For $x = 2$:\n\n• For $x = 5$, the difference is even more pronounced:\n\nIt looks as if, in the limit $x \\to \\infty$, the random varibale $\\lambda_{\\min}(B_2)$ tends to 1 in probability.\nThe Julia code, for reproducibility purposes:\n\n [code]",
+  "lean": "theorem main : ∀ (n : ℕ) (hn : 0 < n) (A : Matrix (Fin n) (Fin n) ℝ)\n    (hA : A.PosSemidef) (b : Fin n → ℝ) (r : ℝ), 0 ≤ r →\n    stdGaussian (EuclideanSpace ℝ (Fin n))\n        {x | r ≤ smallestEigenvalue hn (updateHermitian hA.isHermitian x.ofLp)} ≤\n    stdGaussian (EuclideanSpace ℝ (Fin n))\n        {x | r ≤ smallestEigenvalue hn (updateHermitian hA.isHermitian (x.ofLp + b))}",
+  "solution": {
+    "problem_id": "mo-479130",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/153488",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T15:16:20.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:21:08Z"
+}

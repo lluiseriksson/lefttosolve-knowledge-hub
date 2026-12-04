@@ -1,0 +1,36 @@
+{
+  "id": "mo-51182",
+  "title": "Central extension and direct sum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/51182",
+  "module": "OMAStatements.S_mo_51182",
+  "file": "statements/mo-51182.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-51182.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be an associative ring with 1 and suppose that $Q$ is a central extension of $R.$ I'd like to know how the ring structure of $Q$ and $R$ are related. For example, it's easy to see that if $Q$ is a prime ring, then $R$ is prime too. \nNow, suppose that $Q = I \\oplus J$ for some ideals $I, J$ of $Q$ where $I$ is a central prime ideal of $Q.$ Would this imply $R=(R \\cap I) \\oplus (R \\cap J)$? What if I also add this condition that $Q$ is the classical (left) quotient ring of $R$?\nThanks.",
+  "lean": "theorem main : ¬ ∀ (Q : Type) [Ring Q] (R : Subring Q) (I J : Ideal Q),\n    (∀ q : Q, ∃ r ∈ R, ∃ z : Q, (∀ y : Q, z * y = y * z) ∧ q = r * z) →\n    (∀ x ∈ I, ∀ y : Q, x * y ∈ I) →\n    (∀ x ∈ J, ∀ y : Q, x * y ∈ J) →\n    (1 : Q) ∉ I →\n    (∀ a b : Q, (∀ x : Q, a * x * b ∈ I) → a ∈ I ∨ b ∈ I) →\n    (∃ c : Q, (∀ y : Q, c * y = y * c) ∧ ∀ x : Q, x ∈ I ↔ ∃ q : Q, x = q * c) →\n    (∀ q : Q, ∃ a ∈ I, ∃ b ∈ J, q = a + b) →\n    (∀ x : Q, x ∈ I → x ∈ J → x = 0) →\n    ∀ r ∈ R, ∃ a ∈ R, a ∈ I ∧ ∃ b ∈ R, b ∈ J ∧ r = a + b",
+  "solution": {
+    "problem_id": "mo-51182",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120021",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T08:23:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:21:19Z"
+}

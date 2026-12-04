@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2508.12070",
+  "title": "The spectral Turán problem: Characterizing spectral-consistent graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 40,
+  "ref": "https://arxiv.org/abs/2508.12070",
+  "module": "OMAStatements.S_arxiv_2508_12070",
+  "file": "statements/arxiv-2508.12070.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2508.12070.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we propose an open problem to motivate future research in this area.\n\nLet ${\\rm EX}(n,H)$ and ${\\rm SPEX}(n,H)$ denote the families of $H$-free graphs of order $n$ with maximum size and maximum spectral radius, respectively. A graph $H$ is called spectral-consistent if ${\\rm SPEX}(n,H)\\subseteq {\\rm EX}(n,H)$ holds for all sufficiently large $n$. Cioabă, Desai, and Tait put forward the following conjecture: Let $H$ be a graph for which every graph in ${\\rm EX}(n,H)$ is a Turán graph plus $O(1)$ edges. Then $H$ is spectral-consistent. Wang, Kang, and Xue settled this conjecture. Recently, Liu and Ning raised a general problem in spectral extremal graph theory: Characterize all graphs that are spectral-consistent. In this paper, we establish that for any finite graph $H$, if its decomposition family is matching-good, then $H$ is necessarily spectral-consistent. Notably, this structural condition is strictly weaker than the condition for spectral-consistency established by Wang, Kang, and Xue in their earlier work, thereby broadening the class of graphs known to satisfy the spectral-consistency property. Our main result enables us to fully characterize spectral consistency for several important families of forbidden graphs $H$, including generalized color-critical graphs, odd-balloonings of nontrivial trees and complete …",
+  "lean": "theorem main : ∀ (V : Type) [Finite V], ∀ (family : Set (SimpleGraph V)) (p : ℕ),\n    (∃ H ∈ family, H.Colorable (p + 2)) →\n    ∃ M : SimpleGraph V, Minimal (AdmitsDecomposition family p) M ∧ M.IsBipartite",
+  "solution": {
+    "problem_id": "arxiv-2508.12070",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119306",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-01T01:53:01.547231+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:21:10Z"
+}
