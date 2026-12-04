@@ -1,0 +1,37 @@
+{
+  "id": "mo-223661",
+  "title": "Recurrence Formula for Zernike polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/223661",
+  "module": "OMAStatements.S_mo_223661",
+  "file": "statements/mo-223661.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-223661.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm not sure if this is research level, so if this result is known, please excuse the intrusion. I am trying to find a relation between solutions of the Laplacian equation in $4$ dimensions and those in $2$ dimensions, given the following:\n\nLet $n,l$ be integers with $n-l\\geq 0$. Set $\\alpha =\\frac{n-l}{2}$ and $\\beta =\\frac{n+l}{2}.\\ $Then the radial part of the Zernike polynomials in dimension 4 is given by\n\n$\\tag 1R_{n}^{(l)}(\\rho )=(-1)^{\\alpha }\\sqrt{2n+4}\\binom{\\beta +1}{\\alpha }\\rho ^l\\ _{2}F_{1}(-\\alpha ,\\beta +2;l+2;\\rho ^{2})$ \n\nwhenever $n-l$ is even; and zero otherwise. \n\nWe start with the following coordinates:\n\n$x_0=\\rho _1\\cos \\theta _1$\n\n$x_1=\\rho _1\\sin \\theta _1$\n\n$x_2=\\rho _2\\cos \\theta _2$\n\n$x_3=\\rho _2\\sin \\theta _2$ \n\nand introduce $\\rho \\ $ and $\\gamma \\ $ such that\n\n$\\rho _1=\\rho \\cos \\gamma $\n\n$\\rho _2=\\rho \\sin \\gamma ,\\ $ \n\nso that $\\rho ^{2}=\\rho_{1} ^{2}+\\rho_{2} ^{2}$ and therefore $0\\leq \\gamma \\leq \\pi /2\\ $and $0\\leq \\rho_1,\\rho _2\\leq 1\\ $.\n\nIt turns out that $(1)$ are the radial part of the solutions to the Laplacian equation in the coordinates $(\\rho ,\\theta _1,\\theta _2, \\gamma )$.\n\nNow I want to find a relation between $(1)$ and the radial …",
+  "lean": "theorem main :\n    ∀ (n l : ℕ), l ≤ n → Even (n - l) → ∀ (ρ : ℝ), ρ ≠ 0 →\n      zernike4 n l ρ = zernike2 (n + 1) (l + 1) ρ / ρ",
+  "solution": {
+    "problem_id": "mo-223661",
+    "handle": "Volkopat",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121170",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T22:08:32.489269+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:36:56Z"
+}

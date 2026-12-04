@@ -1,0 +1,37 @@
+{
+  "id": "mo-344592",
+  "title": "Completion of a ring and the canonical map",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/344592",
+  "module": "OMAStatements.S_mo_344592",
+  "file": "statements/mo-344592.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344592.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a noetherian ring $R$ and an ideal $I$.\n\nQuestions: Can $R$ be isomorphic to the $I$-adic complection $\\hat{R}$ of $R$ without the canonical map $R \\rightarrow \\hat{R}$ being an isomorphism?\n\nA non-noetherian example was found by Denis T., so I restricted the question to the noetherian case after an edit.\n\nPosted also on https://math.stackexchange.com/questions/3403968/completion-of-a-ring-and-the-canonical-map",
+  "lean": "theorem main :\n    ∃ (R : Type u) (_ : CommRing R) (_ : IsNoetherianRing R) (I : Ideal R),\n      Nonempty (R ≃+* AdicCompletion I R) ∧\n        ¬ Function.Bijective (algebraMap R (AdicCompletion I R))",
+  "solution": {
+    "problem_id": "mo-344592",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118706",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T22:33:25.049358+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:36:53Z"
+}

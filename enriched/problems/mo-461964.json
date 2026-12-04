@@ -1,0 +1,37 @@
+{
+  "id": "mo-461964",
+  "title": "Does integration by parts formula hold in $H^1(0,T,L^2(\\Omega))$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/461964",
+  "module": "OMAStatements.S_mo_461964",
+  "file": "statements/mo-461964.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461964.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega$ be an open set from $\\mathbb{R}^N$. How can we prove that if $u,v\\in H^1(0,T,L^2(\\Omega))$ (in Bochner sense) then $(u\\cdot v)'\\in L^2(0,T,L^1(\\Omega))$ with $(uv)'=u'v+v'u$ and the integration by parts formula holds:\n\n$$\\int_0^T u'v\\ dt=u(T)v(T)-u(0)v(0)-\\int_{0}^T uv'\\ dt $$\n\n?\n\nI see this formula applied in this context, but I found no proof for it.",
+  "lean": "theorem main : ∀ (n : ℕ) (Ω : Set (Space n)), IsOpen Ω →\n    ∀ T : ℝ, 0 < T →\n    ∀ (a b : SpatialLp 2 Ω) (du dv : ℝ → SpatialLp 2 Ω),\n      MemLp du 2 (volume.restrict (Ioc 0 T)) →\n      MemLp dv 2 (volume.restrict (Ioc 0 T)) →\n      let u := primitive a du\n      let v := primitive b dv\n      let B := spatialMul Ω\n      IsPrimitive T (fun t ↦ B (u t) (v t))\n        (fun t ↦ B (du t) (v t) + B (u t) (dv t)) ∧\n      (∫ t in 0..T, B (du t) (v t)) =\n        B (u T) (v T) - B (u 0) (v 0) - ∫ t in 0..T, B (u t) (dv t)",
+  "solution": {
+    "problem_id": "mo-461964",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119699",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T22:37:50.048245+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:36:50Z"
+}

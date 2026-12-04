@@ -1,0 +1,37 @@
+{
+  "id": "mo-269229",
+  "title": "The set of lengths of $nX$ gets larger and larger for every non-zero, non-empty, finite $X \\subseteq \\mathbf N$ with $0 \\in X$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/269229",
+  "module": "OMAStatements.S_mo_269229",
+  "file": "statements/mo-269229.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269229.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be a multiplicatively written monoid with identity $1_H$. Given $x \\in H$, we take ${\\sf L}_H(x) := \\{0\\}$ if $x = 1_H$; otherwise, ${\\sf L}_H(x)$ is the set of all $k \\in \\mathbf N^+$ for which there exist atoms $a_1, \\ldots, a_k \\in H$ such that $x = a_1 \\cdots a_k$ (let me recall that an atom of $H$ is an element $a \\in H \\setminus H^\\times$ with $a \\ne xy$ for all $x, y \\in H \\setminus H^\\times$, where $H^\\times$ is the group of units of $H$): In factorization theory, ${\\sf L}_H(x)$ is called the set of lengths of $x$ (relative to the atoms of $H$), and we drop the subscript '$H$' from these notations if $H$ is implied from the context. The following holds:\n\n Proposition 1.\n ${\\sf L}(x) + {\\sf L}(y) \\subseteq {\\sf L}(xy),$\n and hence $|{\\sf L}(xy)| \\ge| {\\sf L}(x)| + |{\\sf L}(y)| - 1$, for all $x, y \\in H$.\n\n Sketch of a proof. The second part is a consequence of the fact that $|X+Y| \\ge |X| + |Y| - 1$ for all non-empty $X, Y \\subseteq \\mathbf Z$ (this is a basic inequality in additive combinatorics), while the first part is subtler, insofar as it's first necessary to prove that $1_H \\ne xy$ for all non-units $x, y \\in H$, unless the set of atoms of $H$ is empty. …",
+  "lean": "theorem main : ∀ X : Finset ℕ, 0 ∈ X → X ≠ 0 →\n    ∀ K : ℕ, ∃ N : ℕ, ∀ n ≥ N, K ≤ Set.ncard {k | HasLength (n • X) k}",
+  "solution": {
+    "problem_id": "mo-269229",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114789",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T22:16:03.895855+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:36:55Z"
+}

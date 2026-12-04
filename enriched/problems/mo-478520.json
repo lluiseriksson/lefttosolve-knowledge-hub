@@ -1,0 +1,36 @@
+{
+  "id": "mo-478520",
+  "title": "Are the ranks of the following matrices given by these simple expressions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/478520",
+  "module": "OMAStatements.S_mo_478520",
+  "file": "statements/mo-478520.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478520.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question itself is formulated in the title, so below I specify the matrices and expressions mentioned there. In case if this is something known or can be easily deduced from something known, this question should be treated as a reference request. Anyway, any insights on the problem would be greatly appreciated.\n\nLet $N$ be a positive integer and $S(N)$ be the symmetric group on $N$ letters. Below we consider two rectangular matrices $A_N$ and $B_N$ of size $N^2\\times N!$ whose rows are indexed by pairs of integers from $1$ to $N$ and columns are indexed by the permutations from $S(N)$. The entries of the first matrix $A_N$ are either $0$ or $1$, and the entries of the second matrix could be also $-1$.\n\nThe first matrix is given by\n\n$$\n(A_N)_{(i,j),w}=\\begin{cases}\n1,\\ \\text{if}\\ w(i)=j,\\\\[5pt]\n0,\\ \\text{otherwise}.\n\\end{cases}\n$$\n\nSo, the entry corresponding to the pair $(i,j)$ and the permutation $w$ is $1$, if $w(i)=j$, and zero otherwise. For instance,\n\nIn this example we use the one row notation for permutations.\n\nNow we can compute ranks of matrices $\\{A_N\\}_{N\\geq 1}$ and obtain a sequence of integer numbers.\n\nConjecture 1: One has …",
+  "lean": "theorem main :\n    ∀ N : ℕ, 1 ≤ N →\n      (A N).rank = (N - 1) ^ 2 + 1 ∧ (B N).rank = (N - 2) * (N - 1) / 2",
+  "solution": {
+    "problem_id": "mo-478520",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74715",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T09:12:58.654917+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:36:49Z"
+}

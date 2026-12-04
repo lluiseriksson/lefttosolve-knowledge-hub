@@ -1,0 +1,37 @@
+{
+  "id": "mo-248234",
+  "title": "Involutions on power series $\\mathbb{C}[[X_1,\\ldots,X_n]]$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/248234",
+  "module": "OMAStatements.S_mo_248234",
+  "file": "statements/mo-248234.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-248234.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the ring of formal power series $\\mathbb{C}[[X_1,\\ldots,X_n]]$ over complex numbers,\nis it true that any automorphism of order $2$ is after change of co-ordinates\ngiven by $X_i\\mapsto \\pm X_i$?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (σ : MvPowerSeries (Fin n) ℂ ≃ₐ[ℂ] MvPowerSeries (Fin n) ℂ),\n      (∀ f, σ (σ f) = f) →\n      ∃ (φ : MvPowerSeries (Fin n) ℂ ≃ₐ[ℂ] MvPowerSeries (Fin n) ℂ) (ε : Fin n → ℂ),\n        (∀ i, ε i = 1 ∨ ε i = -1) ∧\n        ∀ f, φ.symm (σ (φ f)) =\n          MvPowerSeries.subst (fun i => ε i • MvPowerSeries.X i) f",
+  "solution": {
+    "problem_id": "mo-248234",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104523",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T22:37:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:36:51Z"
+}

@@ -1,8 +1,191 @@
 {
-  "updated_utc": "2026-12-04T09:26:57Z",
-  "cycle": 97,
-  "count": 1955,
+  "updated_utc": "2026-12-04T09:37:05Z",
+  "cycle": 98,
+  "count": 1975,
   "items": [
+    {
+      "problem_id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H3.R1.H2",
+      "title": "Step H2 of RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T09:30:01.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/150012",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_RamseyNumbers_ramsey_number_four_five_R1_H1_R1_H2_R1_H3_R1_H4_R1_H3_R1",
+      "proofFile": "proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H3.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "ramsey"
+      ],
+      "matched_repos": [
+        "envy-free-five-agent-certificates",
+        "offdiag-ramsey-multiplicity-k4-k5",
+        "ramsey-multiplicity-k4-k5",
+        "ramsey-multiplicity-k6",
+        "green-problem-22-certified-ramsey-v2",
+        "ramsey-multiplicity-k7"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a187467",
+      "title": "A187467: Least k > 1 such that prime(k)*2^n - 1 is prime, or zero if never prime.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T09:29:55.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149813",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a187467",
+      "proofFile": "proofs/oeis-a187467.lean",
+      "lean_preview": "theorem main : a 42228 = 0 ∧ ∀ n : ℕ, 1 ≤ n → n < 42228 → a n ≠ 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "wpc-separating-words",
+      "title": "Separating words problem",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T09:24:18.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149937",
+      "fields": [
+        "Computer Science"
+      ],
+      "difficulty": 72,
+      "module": "OMAStatements.S_wpc_separating_words",
+      "proofFile": "proofs/wpc-separating-words.lean",
+      "lean_preview": "theorem main : ∃ C : ℝ, ∀ n : ℕ, 2 ≤ n → ∀ u v : List Bool, u.length = n → v.length = n →\n    u ≠ v → (sep u v : ℝ) ≤ C * Real.log n",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "cogentic-deterministic-factoring-certificates",
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "erdos-128-one-fortieth",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "unary-tracker-t-count-lower-bounds"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 83
+    },
+    {
+      "problem_id": "oeis-a289760.R1.H1",
+      "title": "Step H1 of A289760: Prime powers P for which the number of modulo P residues among sums of four sixth powers is less than P.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T09:24:18.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149735",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a289760_R1",
+      "proofFile": "proofs/oeis-a289760.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "arxiv-2504.17202",
+      "title": "Graph Quasirandomness for Hypothesis Testing of Stochastic Block Models",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T09:24:15.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149730",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2504_17202",
+      "proofFile": "proofs/arxiv-2504.17202.lean",
+      "lean_preview": "theorem main :\n    ∀ P : Moments, FromGraphons P →\n      (PolynomialDistinguishes P ↔\n        (∃ t : ℕ, 0 < t ∧ Distinguishes P (signedCount (star t))) ∨\n        Distinguishes P (signedCount triangle) ∨\n        Distinguishes P (signedCount square))",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier",
+        "graph",
+        "polynomial",
+        "wilson"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "spectral-graph-extremal-geometry",
+        "unary-tracker-t-count-lower-bounds",
+        "vinogradov-two-source-extractors-certificates",
+        "psd-graph-positivity-clifford-chasm",
+        "split-graph-2pebbling"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 142
+    },
+    {
+      "problem_id": "mo-478520",
+      "title": "Are the ranks of the following matrices given by these simple expressions?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T09:12:58.654917+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74715",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_478520",
+      "proofFile": "proofs/mo-478520.lean",
+      "lean_preview": "theorem main :\n    ∀ N : ℕ, 1 ≤ N →\n      (A N).rank = (N - 1) ^ 2 + 1 ∧ (B N).rank = (N - 2) * (N - 1) / 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix"
+      ],
+      "matched_repos": [
+        "paper144-pythagorean-hl-pairs",
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "openai-simple-polytope-diameter-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
     {
       "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H1.R2.H4.R1.H1",
       "title": "Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H1.R2.H4",
@@ -55377,6 +55560,99 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-335539",
+      "title": "Coefficients of some infinite product power series",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T22:37:50.276667+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120554",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_335539",
+      "proofFile": "proofs/mo-335539.lean",
+      "lean_preview": "theorem main : ∀ N ≥ 9, ∀ k ≤ 9,\n    (∏ i ∈ Finset.Icc 1 N, (1 - X ^ i) ^ i : ℤ[X]).coeff k = claimed k",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "aqft-split-inclusion-series",
+        "det-matrix-product-verification-certificates",
+        "heisenberg-large-davenport",
+        "positive-grassmannian-plucker-chasm",
+        "respaldo-aqft-split-inclusion-series",
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "mo-461964",
+      "title": "Does integration by parts formula hold in $H^1(0,T,L^2(\\Omega))$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T22:37:50.048245+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119699",
+      "fields": [
+        "Real Functions",
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_461964",
+      "proofFile": "proofs/mo-461964.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (Ω : Set (Space n)), IsOpen Ω →\n    ∀ T : ℝ, 0 < T →\n    ∀ (a b : SpatialLp 2 Ω) (du dv : ℝ → SpatialLp 2 Ω),\n      MemLp du 2 (volume.restrict (Ioc 0 T)) →\n      MemLp dv 2 (volume.restrict (Ioc 0 T)) →\n      let u := primitive a du\n      let v := primitive b dv\n      let B",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry",
+        "openai-tape-int-mult-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-364759",
+      "title": "Let $T$ be a maximal torus of $SU(k+1)$. Who is the normalizer $N(T)$ of $T$ in $O(2k+2)$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T22:37:49.865051+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119796",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_364759",
+      "proofFile": "proofs/mo-364759.lean",
+      "lean_preview": "theorem main : ∀ k : ℕ, 2 ≤ k →\n    Subgroup.normalizer (torus (k + 1)) =\n      Subgroup.closure (fullTorus (k + 1) ∪ conjugation (k + 1) ∪ permutations (k + 1))",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "group"
+      ],
+      "matched_repos": [
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "grh-lean-linear-window-sharp-bounds",
+        "polynomial-decomposition-reconfig-certificates",
+        "linear-swap-regret-polyhedral-certificates",
+        "respaldo-rooted-tree-catalan-closure",
+        "torus-acc0-approximation-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
       "problem_id": "mo-485612",
       "title": "Representation theory applied to abstract harmonic analysis",
       "outcome": "pending",
@@ -55407,6 +55683,75 @@
       ],
       "top_repo_score": 8,
       "priority_score": 102
+    },
+    {
+      "problem_id": "mo-248234",
+      "title": "Involutions on power series $\\mathbb{C}[[X_1,\\ldots,X_n]]$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T22:37:47.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104523",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_248234",
+      "proofFile": "proofs/mo-248234.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (σ : MvPowerSeries (Fin n) ℂ ≃ₐ[ℂ] MvPowerSeries (Fin n) ℂ),\n      (∀ f, σ (σ f) = f) →\n      ∃ (φ : MvPowerSeries (Fin n) ℂ ≃ₐ[ℂ] MvPowerSeries (Fin n) ℂ) (ε : Fin n → ℂ),\n        (∀ i, ε i = 1 ∨ ε i = -1) ∧\n        ∀ f, φ.symm (σ (φ f)) =\n          MvPowerSeries.subst ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-entropic-metric-geometry",
+        "boolean-fourier-arrow-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-114434",
+      "title": "Derivative of Class number of real quadratic fields",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-01T22:33:27.302631+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118165",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 56,
+      "module": "OMAStatements.S_mo_114434",
+      "proofFile": "proofs/mo-114434.lean",
+      "lean_preview": "theorem main : ∀ N : ℕ, IsFundamentalDiscriminant (N : ℤ) →\n    ∑ a ∈ Finset.Ico 1 N, (a : ℤ) * ((a : ℤ) - 1) * kronecker (N : ℤ) a ≠ 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "class number",
+        "cyclotomic",
+        "kronecker",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-decomposition-reconfig-certificates",
+        "polynomial-heat-collapse",
+        "analytic-slice-partition-rank-separations-finite-fields"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 100
     },
     {
       "problem_id": "arxiv-2610.00275",
@@ -55479,6 +55824,35 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-344592",
+      "title": "Completion of a ring and the canonical map",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T22:33:25.049358+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118706",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_344592",
+      "proofFile": "proofs/mo-344592.lean",
+      "lean_preview": "theorem main :\n    ∃ (R : Type u) (_ : CommRing R) (_ : IsNoetherianRing R) (I : Ideal R),\n      Nonempty (R ≃+* AdicCompletion I R) ∧\n        ¬ Function.Bijective (algebraMap R (AdicCompletion I R))",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "ring"
+      ],
+      "matched_repos": [
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
+    },
+    {
       "problem_id": "mo-350532",
       "title": "Conditions on a ring which make the kernel of certain matrices over the power series ring trivial",
       "outcome": "pending",
@@ -55512,6 +55886,91 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "oeis-a206198",
+      "title": "A206198: Number of (n+1) X (n+1) 0..3 arrays with every 2 X 3 or 3 X 2 subblock having exactly one clockwise edge increases.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T22:28:36.952557+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/67363",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a206198",
+      "proofFile": "proofs/oeis-a206198.lean",
+      "lean_preview": "theorem main :\n    (PowerSeries.mk fun n => if n = 0 then (0 : ℚ) else (a n : ℚ)) * (1 - 100 * X ^ 3) =\n      4 * X * (64 + 265 * X + 1284 * X ^ 2 + 1830 * X ^ 3 + 3234 * X ^ 4 - 7224 * X ^ 5\n        - 5440 * X ^ 6) ∧\n    ∀ n > 7, (a n : ℤ) = 100 * a (n - 3)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "hypercube-edge-c6-q4"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "mo-114632",
+      "title": "Ideals generated by idempotent elements",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T22:28:34.398765+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106281",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_114632",
+      "proofFile": "proofs/mo-114632.lean",
+      "lean_preview": "theorem main :\n    ∀ (R : Type) [Ring R] (k : ℕ) (S : Set (Matrix (Fin (k + 1)) (Fin (k + 1)) R)),\n      (∀ e ∈ S, IsIdempotentElem e) →\n      ∃ T : Set R,\n        (∀ t ∈ T, IsIdempotentElem t) ∧\n          TwoSidedIdeal.span T =\n            (TwoSidedIdeal.equivMatrix (n := Fin (k + 1))).symm (TwoSid",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "matrix",
+        "ring"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "respaldo-lean-transfer-matrix",
+        "unitary-multiplicative-finite-free-info",
+        "matrix-logdet-means-resolvent-perron",
+        "matrix-verification-sharp-constant-and-nonscalar"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "oeis-a265740",
+      "title": "A265740: a(1)=1; a(n+1) is the smallest positive integer not yet used such that all the digits of a(n) and a(n+1) are present in the decima",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T22:28:32.89912+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111580",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a265740",
+      "proofFile": "proofs/oeis-a265740.lean",
+      "lean_preview": "theorem main : Set.BijOn a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m}",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "nearly-optimal-integer-roots-certificates",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "positive-grassmannian-plucker-chasm",
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
     },
     {
       "problem_id": "mo-218992",
@@ -55579,6 +56038,33 @@
       ],
       "top_repo_score": 10,
       "priority_score": 108
+    },
+    {
+      "problem_id": "oeis-a297573",
+      "title": "A297573: Least positive integer m such that m*n divides F(m+n), where F(k) denotes the k-th Fibonacci number A000045(k).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T22:23:52.772348+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/98014",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a297573",
+      "proofFile": "proofs/oeis-a297573.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 0 < n → ∃ m : ℕ, 0 < m ∧ m * n ∣ Nat.fib (m + n)",
+      "open_steps_remaining": [
+        "oeis-a297573.R1.H1",
+        "oeis-a297573.R1.H2"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "nearly-optimal-integer-roots-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
     },
     {
       "problem_id": "mo-208488",
@@ -55680,6 +56166,38 @@
       "priority_score": 105
     },
     {
+      "problem_id": "mo-269229",
+      "title": "The set of lengths of $nX$ gets larger and larger for every non-zero, non-empty, finite $X \\subseteq \\mathbf N$ with $0 \\in X$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T22:16:03.895855+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114789",
+      "fields": [
+        "Number Theory",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_269229",
+      "proofFile": "proofs/mo-269229.lean",
+      "lean_preview": "theorem main : ∀ X : Finset ℕ, 0 ∈ X → X ≠ 0 →\n    ∀ K : ℕ, ∃ N : ℕ, ∀ n ≥ N, K ≤ Set.ncard {k | HasLength (n • X) k}",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "monoid"
+      ],
+      "matched_repos": [
+        "additive-gkls-leaky-boundary",
+        "cogentic-l13-factorization-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "respaldo-additive-gkls-leaky-boundary"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
+    },
+    {
       "problem_id": "oeis-a333095",
       "title": "A333095: a(n) = the n-th order Taylor polynomial (centered at 0) of c(x)^(3*n) evaluated at x = 1, where c(x) = (1 - sqrt(1 - 4*x))/(2*x) i",
       "outcome": "pending",
@@ -55712,6 +56230,41 @@
       ],
       "top_repo_score": 7,
       "priority_score": 110
+    },
+    {
+      "problem_id": "mo-223661",
+      "title": "Recurrence Formula for Zernike polynomials",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T22:08:32.489269+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121170",
+      "fields": [
+        "General Algebra",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_223661",
+      "proofFile": "proofs/mo-223661.lean",
+      "lean_preview": "theorem main :\n    ∀ (n l : ℕ), l ≤ n → Even (n - l) → ∀ (ρ : ℝ), ρ ≠ 0 →\n      zernike4 n l ρ = zernike2 (n + 1) (l + 1) ρ / ρ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "laplacian",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "respaldo-p-vs-np-research-front",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "magnetic-laplacian-frustration-geometry",
+        "p-vs-np-research-front"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
     },
     {
       "problem_id": "oeis-a333094",
@@ -59700,6 +60253,67 @@
       ],
       "top_repo_score": 7,
       "priority_score": 114
+    },
+    {
+      "problem_id": "arxiv-2609.13926",
+      "title": "Can one regularizer reproduce posterior means at two noise levels?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T16:50:05.282377+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/arxiv-2609.13926.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2609_13926",
+      "proofFile": "proofs/arxiv-2609.13926.lean",
+      "lean_preview": "theorem main : ∀ (d : ℕ) [NeZero d] (μ : Measure (EuclideanSpace ℝ (Fin d))),\n    IsProbabilityMeasure μ →\n    (∃ K : Set (EuclideanSpace ℝ (Fin d)), IsCompact K ∧ μ Kᶜ = 0) →\n    (∀ x₀ : EuclideanSpace ℝ (Fin d), μ ≠ Measure.dirac x₀) →\n    ∀ (s t : ℝ), 0 < s → s < t →\n    ∃ R : EuclideanSpace ℝ (F",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "constructive-approximation-extremals",
+        "markov-perturbation-variance-geometry",
+        "unary-tracker-t-count-lower-bounds",
+        "vinogradov-two-source-extractors-certificates",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "erdos-128-one-fortieth"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 85
+    },
+    {
+      "problem_id": "mo-512461",
+      "title": "How many degree $n$ Littlewood polynomials are nonnegative on $[0,\\infty)$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:36:39.892368+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94304",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_512461",
+      "proofFile": "proofs/mo-512461.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ,\n    ({p : ℝ[X] | p ∈ family n ∧ ∀ x : ℝ, 0 ≤ x → 0 ≤ p.eval x}).ncard =\n      ∑ p ∈ endpointCandidates n, 0 ^ (badCriticalPoints p).card",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "littlewood",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "paper151-sharp-low-degree-spectral-tests",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
     },
     {
       "problem_id": "mo-504574",

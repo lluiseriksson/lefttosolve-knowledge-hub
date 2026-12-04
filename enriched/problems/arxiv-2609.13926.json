@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.13926",
+  "title": "Can one regularizer reproduce posterior means at two noise levels?",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.13926",
+  "module": "OMAStatements.S_arxiv_2609_13926",
+  "file": "statements/arxiv-2609.13926.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.13926.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We ask whether a fixed regularizer can also recover the posterior mean.\n\nConsider Gaussian denoising with a fixed prior and varying noise variance. When the prior has a density, maximum a posteriori estimation uses its negative logarithm as a fixed regularizer; only the weight of the quadratic data term changes with the noise variance. We ask whether a fixed regularizer can also recover the posterior mean. Although a suitable regularizer exists at each variance, we prove that no single regularizer works at two distinct positive variances for any compactly supported prior other than a point mass. This holds even for nonconvex and nonsmooth regularizers. A residual computed from two denoiser evaluations gives positive lower bounds on the uniform approximation error and excess mean squared error of estimators using a common regularizer. Numerical examples illustrate these bounds and the cost of reusing a regularizer across noise levels.",
+  "lean": "theorem main : ∀ (d : ℕ) [NeZero d] (μ : Measure (EuclideanSpace ℝ (Fin d))),\n    IsProbabilityMeasure μ →\n    (∃ K : Set (EuclideanSpace ℝ (Fin d)), IsCompact K ∧ μ Kᶜ = 0) →\n    (∀ x₀ : EuclideanSpace ℝ (Fin d), μ ≠ Measure.dirac x₀) →\n    ∀ (s t : ℝ), 0 < s → s < t →\n    ∃ R : EuclideanSpace ℝ (Fin d) → EReal, IsProper R ∧\n      ∀ y : EuclideanSpace ℝ (Fin d),\n        IsProxMinimizer R s y (posteriorMean μ s y) ∧\n        IsProxMinimizer R t y (posteriorMean μ t y)",
+  "solution": {
+    "problem_id": "arxiv-2609.13926",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/arxiv-2609.13926.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:05.282377+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:36:48Z"
+}

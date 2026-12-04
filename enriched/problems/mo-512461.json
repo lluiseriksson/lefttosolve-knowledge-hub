@@ -1,0 +1,36 @@
+{
+  "id": "mo-512461",
+  "title": "How many degree $n$ Littlewood polynomials are nonnegative on $[0,\\infty)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/512461",
+  "module": "OMAStatements.S_mo_512461",
+  "file": "statements/mo-512461.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512461.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L_n$ be the degree $n$ Littlewood polynomials\n\\begin{equation}\nL_n=\\{ a_nx^n+\\ldots+a_1x+a_0: a_i=1\\; \\text{or}\\; -1\\}.\n\\end{equation}\nQuestion: How many polynomials $P(x)\\in L_n$ are nonnegative in $[0,\\infty)$?\n\nLet $f(n)$ be the number of such polynomials. I use MATLAB to find\n\\begin{equation}\n\\{f(n)\\}_0^\\infty =\\{1,1,2,4,7,11,24,45,89,157,336,\\ldots\\}\n\\end{equation}\nThe sequence is not found at OEIS.\n\nIt suffices to consider $0\\leq x\\leq 2$ because $x^n$ dominates the sum of the other terms when $x\\geq 2$. Since $P(0),P(2)\\geq 0$, the $1$ and $x^n$ terms must be positive. Basic inequalities give\n\\begin{equation}\n1-x^m-x^n+x^{m+n}=(1-x^m)(1-x^n)\\geq 0;\\quad x^m-x^{m+d}+x^{m+2d}\\geq 0.\n\\end{equation}\nThey can stack up like this:\n\\begin{align*}\n&(1-x-x^2+x^3)-(x^4-x^5-x^6+x^7)-(x^8-x^9-x^{10}+x^{11})+(x^{12}-x^{13}-x^{14}+x^{15}) \\\\\n=&(1-x-x^2+x^3)(1-x^4-x^8+x^{12})=(1-x)^2(1+x)(1-x^4)^2(1+x^4)\\geq 0.\n\\end{align*}\nBut there are other nonnegative polynomials such as\n\\begin{equation}\n1-x-x^2+x^3-x^4+x^5+x^6\n\\end{equation}\nin which the negative terms cannot be controlled through basic inequalities. When $n=6$, among the $24$ nonnegative Littlewood polynomials, $16$ of them have …",
+  "lean": "theorem main : ∀ n : ℕ,\n    ({p : ℝ[X] | p ∈ family n ∧ ∀ x : ℝ, 0 ≤ x → 0 ≤ p.eval x}).ncard =\n      ∑ p ∈ endpointCandidates n, 0 ^ (badCriticalPoints p).card",
+  "solution": {
+    "problem_id": "mo-512461",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94304",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T16:36:39.892368+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:36:45Z"
+}

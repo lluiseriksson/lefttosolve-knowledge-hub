@@ -1,0 +1,36 @@
+{
+  "id": "mo-114434",
+  "title": "Derivative of Class number of real quadratic fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 40,
+  "points": 34,
+  "ref": "https://mathoverflow.net/questions/114434",
+  "module": "OMAStatements.S_mo_114434",
+  "file": "statements/mo-114434.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-114434.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Delta$ be a fundamental quadratic discriminant, set $N = |\\Delta|$,\nand define the Fekete polynomials \n$$ F_N(X) = \\sum_{a=1}^N \\Big(\\frac{\\Delta}a\\Big) X^a. $$\nDefine \n$$ f_N(X) = \\frac{F_N(X)}{X^N-1}. $$\n Canceling common factors it can be shown that \n$$ f_N(X) = \\frac{H_N(X)}{\\Phi_N(X)}, $$\nwhere $\\Phi_N$ is the $N$-th cyclotomic polynomial and $H$ has integral\ncoefficients. (These definitions seem rather ad hoc, but in fact the objects\nabove are all quite \"natural\".)\n\nIf $\\Delta < 0$, then $f_N(1) = \\frac{2h}w$, where $h$ is the class\nnumber of $\\Delta$ and $w$ the number of roots of unity in the \ncorresponding quadratic number fields. In fact we get\n$$ f_N(1) = - \\frac{\\sum_{a=1}^{N-1} a \\Big( \\frac{\\Delta}a\\Big)}N . $$\n\nIf $\\Delta > 0$, then $f_N(1) = 0$, which suggests looking at the \nfirst derivative. Here we find that $f_N'(1)$ is always even, so we \nset $f_N'(1) = - 2 h$ and get\n$$ h = \\frac{\\sum_{a=1}^{N-1} \n \\frac{a(a-1)}2 \\Big( \\frac{\\Delta}a\\Big)}N . $$\nHere is a small table:\n\n$ $ $ \\begin{array} {c|ccccccccccc}\n N & 12 & 13 & 17 & 21 & 24 & 28 & 29 & 33 & 37 & 41 & 44 \\\\ \\hline \n h & 1 & 1 & 2 & 2 & 3 & 4 & 3 & 6 & 5 & 8 & 7 \\end{array} $\n\nIt is quite …",
+  "lean": "theorem main : ∀ N : ℕ, IsFundamentalDiscriminant (N : ℤ) →\n    ∑ a ∈ Finset.Ico 1 N, (a : ℤ) * ((a : ℤ) - 1) * kronecker (N : ℤ) a ≠ 0",
+  "solution": {
+    "problem_id": "mo-114434",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118165",
+    "points": 34,
+    "contributors": null,
+    "created_at": "2026-12-01T22:33:27.302631+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:36:53Z"
+}
