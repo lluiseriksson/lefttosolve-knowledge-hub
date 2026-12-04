@@ -1,0 +1,36 @@
+{
+  "id": "mo-381004",
+  "title": "Counting the number of weakly separated pairs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/381004",
+  "module": "OMAStatements.S_mo_381004",
+  "file": "statements/mo-381004.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381004.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two $k$-subsets $I$ and $J$ of $\\{1 \\dots n\\}$, denote by $\\min(J)$ the minimal element in $J$ and by $\\max(I)$ the maximal element in $I$, we write $I \\prec J$ if $\\max(I)<\\min(J)$. The sets $I$ and $J$ are called weakly separated if at least one of the\nfollowing two conditions holds:\n\n(1) $J-I$ can be partitioned into a disjoint union $J-I = J' \\sqcup J''$ so that $J' \\prec I-J \\prec J''$;\n\n(2) $I-J$ can be partitioned into a disjoint union $I-J = I' \\sqcup I''$ so that $I' \\prec J-I \\prec I''$.\n\nThis condition is introduced in Leclerc and Zelevinsky's paper Quasi-commuting families of quantum minors.\n\nLet $N$ be the number of all weakly separated pairs $I, J$ where $|I|=|J|=k$ and $I, J \\subset {1, \\ldots, n}.\n\nI have counted certain special cases. In the case of $k=2$, $n$ arbitrary, $N$ is the number of diagonal dissections of an $n$-gon into two regions. In the case of $k=3, n=6$, $N=54$. In the case of $k=3, n=7$, $N=224$. In the case of $k=3,n=8$, $N=652$. In the case of $k=3,n=9$, $N=1557$.\n\nAre there some method in combinatorics to count the number $N$? Thank you very much.\n\nEdit: I forgot to say that I assume that $I \\ne J$, $I$ and $J$ are not of the form $a, …",
+  "lean": "theorem main : orderedCount 6 3 = 2 * 54",
+  "solution": {
+    "problem_id": "mo-381004",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165504",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T21:49:51.408862+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:36:40Z"
+}

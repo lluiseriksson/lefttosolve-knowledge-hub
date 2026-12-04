@@ -1,0 +1,36 @@
+{
+  "id": "mo-396186",
+  "title": "Analogue of Carlson's theorem for poles in the upperhalf plane?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/396186",
+  "module": "OMAStatements.S_mo_396186",
+  "file": "statements/mo-396186.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396186.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:\\mathbb{H}\\to \\mathbb{C}$ be a holomorphic function on the upper half plane. Even it is not defined on the real line, we will define $\\mathrm{ord}_{z=z_0}f(z)$ to be the unique value $\\xi\\in\\mathbb{R}$ such that $\\lim_{z\\to z_0}f(z)/(z-z_0)^{\\xi}$ exists and is non-zero; if there is no such number, then we will say that $\\mathrm{ord}_{z=z_0}f(z)$ is just not defined. Residue is defined analagously.\n\nWe now assume the following conditions on $f$:\n\n• $\\mathrm{ord}_{z=z_0}f(z)$ is a well defined integer for every $z_0\\in\\mathbb{R}$\n\n• $\\mathrm{ord}_{z=n}f(z)=\\mathrm{ord}_{z=1}f(z)<0$ and $\\mathrm{res}_{z=n}f(z)=\\mathrm{res}_{z=1}f(z)$ for all $n\\in\\mathbb{N}$\n\n• $\\lim_{|z|\\to\\infty, \\Im(z)\\geq1}f(z)/z^C=0$ for some $C>0$\n\nDo conditions 1-3 imply that $\\mathrm{ord}_{z=n}f(z)=\\mathrm{ord}_{z=1}f(z)$ and $\\mathrm{res}_{z=n}f(z)=\\mathrm{res}_{z=1}f(z)$ for negative integers $n$ as well?\n\nThis is very similar to Carlson's theorem, except that we are looking at poles with a given residue instead of zeros, and we have the extremely large added difficulty of working on the boundary of where our function is defined, so we cannot make contours around it; to make up for this added …",
+  "lean": "theorem main :\n    ¬ (∀ f : ℂ → ℂ, DifferentiableOn ℂ f upper →\n      (∀ x : ℝ, ∃ m : ℤ, hasOrder f x (m : ℝ) ∧\n        ∀ t : ℝ, hasOrder f x t → t = (m : ℝ)) →\n      (∃ C : ℝ, 0 < C ∧ Tendsto (fun z : ℂ => f z / z ^ (C : ℂ))\n        (Filter.comap (fun z : ℂ => ‖z‖) atTop ⊓\n          Filter.principal {z : ℂ | 1 ≤ z.im}) (𝓝 0)) →\n      ∀ (k : ℕ) (r : ℂ), (∀ n : ℕ, poleData f (n : ℝ) k r) →\n        ∀ n : ℤ, n < 0 → poleData f (n : ℝ) k r)",
+  "solution": {
+    "problem_id": "mo-396186",
+    "handle": "samuelkahessay",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165644",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T21:49:50.907791+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:36:41Z"
+}

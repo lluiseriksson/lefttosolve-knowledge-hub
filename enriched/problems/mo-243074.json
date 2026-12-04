@@ -1,0 +1,37 @@
+{
+  "id": "mo-243074",
+  "title": "Approximate unit in C*-algebra with additional properties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/243074",
+  "module": "OMAStatements.S_mo_243074",
+  "file": "statements/mo-243074.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-243074.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the book K-Theory and $C^*$-Algebras: A Friendly Approach by Niels Wegge-Olsen I came across the following notion: in Lemma 16.4 authors assume that the $C^*$-algebra $A$ possess \"(commuting) approximate unit $(a_n)_n$ so that $a_{n+1}a_n=a_n$\". In the next lemma the only assumption about $A$ is that $A$ is $\\sigma$-unital, which means that there is some countable approximate unit. However the authors claim that in this case we may assume that this approximate unit is as above.\n\nWhy we can assume that this approximate unit have this additional property (having assumed that $A$ is just $\\sigma$-unital?",
+  "lean": "theorem main : ∀ (A : Type u) [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A],\n    (∃ e : ℕ → A, (Filter.map e Filter.atTop).IsApproximateUnit) →\n    ∃ a : ℕ → A, (Filter.map a Filter.atTop).IsApproximateUnit ∧\n      (∀ n, 0 ≤ a n) ∧ (∀ n, ‖a n‖ ≤ 1) ∧ Monotone a ∧\n      (∀ m n, a m * a n = a n * a m) ∧ ∀ n, a (n + 1) * a n = a n",
+  "solution": {
+    "problem_id": "mo-243074",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166639",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:26:05.446855+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:36:33Z"
+}

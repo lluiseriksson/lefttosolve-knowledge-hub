@@ -1,0 +1,37 @@
+{
+  "id": "mo-313773",
+  "title": "Irreducible but not completely irreducible",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/313773",
+  "module": "OMAStatements.S_mo_313773",
+  "file": "statements/mo-313773.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313773.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a product of i.i.d. $d\\times d$ random matrices $A_{i}$\n(with $\\mathbb{E}\\log\\left\\Vert A_{i}\\right\\Vert <\\infty$).\n\nLet $F:M\\times \\mathbb R^d\\to M\\times \\mathbb R^d$ be a linear cocycle, i.e. $F(x,v):=(f(x),A(x)v)$, defined by a measurable function $A:M\\to GL(d)$ over a measurable map $f:M\\to M$ that preserves $\\mu.$ \n\nA cocycle is irreducible (resp. completely irreducible) if there is no nonzero proper vector subspace $L$ (resp. nonzero finite union $L$ of proper subspaces) such that $A(x)L=L$ for $\\mu$ a.e. point.\n\nQuestion could one give an example that is irreducible but not completely irreducible?",
+  "lean": "theorem main :\n    ∃ (k d : ℕ) (A : Fin k → Matrix (Fin d) (Fin d) ℝ),\n      (∀ i, IsUnit (A i)) ∧ IsIrreducible A ∧ ¬ IsCompletelyIrreducible A",
+  "solution": {
+    "problem_id": "mo-313773",
+    "handle": "marcusbuffett",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76899",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-04T21:48:18.770946+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:36:47Z"
+}

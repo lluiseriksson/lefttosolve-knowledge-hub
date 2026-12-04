@@ -1,0 +1,37 @@
+{
+  "id": "mo-260424",
+  "title": "A point concerning absolute value of functionals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/260424",
+  "module": "OMAStatements.S_mo_260424",
+  "file": "statements/mo-260424.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260424.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a von Neumann sub-algebra in $B(H)$. Let $\\phi$ be a normal functional on $M$. Assume $\\psi$ is a normal functional on $B(H)$ with $\\psi_{|_M}=\\phi$ (note that $\\phi$ and $\\psi$ may have different norms).\n\nQ. Can we conclude that $|\\phi|\\leq |\\psi|_{|_{M}}$ ?",
+  "lean": "theorem main :\n    ∃ (A B : Matrix (Fin 2) (Fin 2) ℂ), B.PosSemidef ∧\n      B * B = Aᴴ * A ∧ ∃ i : Fin 2, (B i i).re < ‖A i i‖",
+  "solution": {
+    "problem_id": "mo-260424",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175155#proofs/mo-260424.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:02:14.225808+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:36:37Z"
+}

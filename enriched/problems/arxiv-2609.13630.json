@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.13630",
+  "title": "Minimum central circles: an effective characterization of the global asymptotic constant",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.13630",
+  "module": "OMAStatements.S_arxiv_2609_13630",
+  "file": "statements/arxiv-2609.13630.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.13630.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The finite-word scheme establishes computability; efficient high-precision evaluation and the structure of global optimizers remain open.\n\nLet $R^\\ast(n)$ be the minimum radius of a central circle externally tangent to nonoverlapping circles of radii $1,\\ldots,n$. We prove that $R^\\ast(n)=C_\\ast n^2+o(n^2)$ and give finite linear programs that enclose $C_\\ast$ with prescribed error. An exact angular comparison reduces the problem to marked points on a line with separation at least the geometric mean of each pair of marks. Concatenation with bounded joining cost and reassignment to the prescribed normalized radii prove existence of the limit. Balanced finite-word programs give a bracket of width $(1/k+1/r)/π$, before directed arithmetic error, using $k$ types and words of length $r$. We also obtain explicit geometric bounds. For the upper bound, we recover finite and countable reflected-block constructions by actual permutations, retaining all pair constraints. A coupled terminal-subset argument gives an explicit lower bound strictly above $1/8$. Together these give $C_{\\rm term}+η_{\\rm width}\\le C_\\ast\\le U_4$. The lower endpoint comes from the terminal-subset argument, and the upper endpoint from the four-block construction; neither is asserted sharp. The finite-word scheme establishes computability; efficient high-precision …",
+  "lean": "theorem main : ∀ D₁ D₂ D₃ a b u₁ u₂ u₃ r μ ν : ℝ,\n    0 ≤ u₁ → 0 ≤ u₂ → 0 ≤ u₃ → 0 < r → 0 ≤ μ → 0 ≤ ν →\n    u₁ + u₂ = a → u₂ + u₃ = b →\n    gainNumerator D₁ D₂ D₃ u₁ u₂ u₃ = r * gainDenominator u₁ u₂ u₃ →\n    D₁ - 24*u₁^2 - 432*r = μ →\n    D₂ - 24*u₂^2 - 432*r = μ + ν →\n    D₃ - 24*u₃^2 - 432*r = ν →\n    ∀ h₁ h₂ h₃ : ℝ, 0 ≤ h₁ → 0 ≤ h₂ → 0 ≤ h₃ →\n      h₁ + h₂ ≤ a → h₂ + h₃ ≤ b →\n      let score := max (gainNumerator D₁ D₂ D₃ h₁ h₂ h₃) 0 /\n        (Real.pi * gainDenominator h₁ h₂ h₃)\n      score ≤ r / Real.pi ∧ (score = r / Real.pi ↔ h₁ = u₁ ∧ h₂ = u₂ ∧ h₃ = u₃)",
+  "solution": {
+    "problem_id": "arxiv-2609.13630",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166626",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T22:26:02.326822+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:36:33Z"
+}

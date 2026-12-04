@@ -1,0 +1,36 @@
+{
+  "id": "mo-356603",
+  "title": "Monomorphisms in homotopy categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/356603",
+  "module": "OMAStatements.S_mo_356603",
+  "file": "statements/mo-356603.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-356603.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In hTop, insertions into coproducts $i : X \\to X \\amalg Y$ are monomorphisms, since, for any $f,g : Z \\to X$ such that $if \\simeq ig$, the homotopy factors through $i$ and thus $f \\simeq g$.\n\nThis meshes well with the fact the monomorphisms in the $\\infty$-category of spaces are precisely those whose class in in hTop are of the above form. Or a similar statement for the homotopy monomorphisms of Top (or other model). This prompts the question\n\nQuestion 1: Are all of the monomorphisms in hTop in the form? (i.e. the insertion into a coproduct or equivalently the class of a homotopy monomorphism from Top or equivalently the class of a monomorphism in the $\\infty$-category of spaces)\n\nAssuming the answer is affirmative, my next question is when we can make similar assertions in the more general case:\n\nQuestion 2: For a model category M, when can we say the monomorphisms in Ho(M) are precisely the (classes of) homotopy monomorphisms in M?\n\nQuestion 3: For an $\\infty$-category M, when can we say the monomorphisms in Ho(M) are precisely the (classes of) monomorphisms in M?",
+  "lean": "theorem main :\n    ¬ (∀ (X Y : TopCat.{u}) (i : ContinuousMap X Y),\n      (∀ (Z : TopCat.{u}) (f g : ContinuousMap Z X),\n        ContinuousMap.Homotopic (i.comp f) (i.comp g) →\n          ContinuousMap.Homotopic f g) →\n      ∃ (W : TopCat.{u}) (e : ContinuousMap Y (X ⊕ W))\n          (r : ContinuousMap (X ⊕ W) Y),\n        ContinuousMap.Homotopic (r.comp e) (ContinuousMap.id Y) ∧\n        ContinuousMap.Homotopic (e.comp r) (ContinuousMap.id (X ⊕ W)) ∧\n        ContinuousMap.Homotopic (e.comp i)\n          (⟨Sum.inl, continuous_inl⟩ : ContinuousMap X (X ⊕ W)))",
+  "solution": {
+    "problem_id": "mo-356603",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166625",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:26:01.201749+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:36:46Z"
+}

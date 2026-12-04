@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a352098",
+  "title": "A352098: a(1) = 6, a(2) = 15; let i = a(n-2) and j = a(n-1); a(n) = least k not already in the sequence such that gcd(j, k) = 1 and gcd(i, ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A352098",
+  "module": "OMAStatements.S_oeis_a352098",
+  "file": "statements/oeis-a352098.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a352098.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: permutation of A024619.",
+  "lean": "theorem main :\n    (∀ m n : ℕ, 1 ≤ m → 1 ≤ n → a m = a n → m = n) ∧\n    (∀ k : ℕ, (∃ n : ℕ, 1 ≤ n ∧ a n = k) ↔ (1 < k ∧ ¬ IsPrimePow k))",
+  "solution": {
+    "problem_id": "oeis-a352098",
+    "handle": "Lavi246",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166666",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T22:26:02.056195+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a352098.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ S : Finset ℕ, (∀ p ∈ S, p.Prime) → S.card = 2 →\n  (∀ p ∈ S, {n : ℕ | p ∣ a (n+1)}.Infinite) →\n  {n : ℕ | Disjoint (a (n+2)).primeFactors S ∧\n    ((a (n+1)).primeFactors ∩ S).Nonempty ∧\n    ((a (n+1)).primeFactors ∩ S).card < om (a (n+1)) "
+    },
+    {
+      "id": "oeis-a352098.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ S : Finset ℕ, (∀ p ∈ S, p.Prime) → 3 ≤ S.card →\n  (∀ p ∈ S, {n : ℕ | p ∣ a (n+1)}.Infinite) →\n  {n : ℕ | Disjoint (a (n+2)).primeFactors S ∧\n    ((a (n+1)).primeFactors ∩ S).Nonempty ∧\n    ((a (n+1)).primeFactors ∩ S).card < om (a (n+1)) "
+    }
+  ],
+  "enriched_utc": "2026-12-04T22:36:34Z"
+}

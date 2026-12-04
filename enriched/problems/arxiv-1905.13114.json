@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1905.13114",
+  "title": "The Chern-Ricci flow on primary Hopf surfaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1905.13114",
+  "module": "OMAStatements.S_arxiv_1905_13114",
+  "file": "statements/arxiv-1905.13114.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1905.13114.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "These solutions reach a volume collapsing singularity in finite time, and we show that the metric tensor satisfies a uniform upper bound, supporting the conjecture that the Gromov-Hausdorff limit is isometric to a round $S^1$.\n\nThe Hopf surfaces provide a family of minimal non-Kähler surfaces of class VII on which little is known about the Chern-Ricci flow. We use a construction of Gauduchon-Ornea for locally conformally Kähler metrics on primary Hopf surfaces of class 1 to study solutions of the Chern-Ricci flow. These solutions reach a volume collapsing singularity in finite time, and we show that the metric tensor satisfies a uniform upper bound, supporting the conjecture that the Gromov-Hausdorff limit is isometric to a round $S^1$. Uniform $C^{1+β}$ estimates are also established for the potential. Previous results had only been known for the simplest examples of Hopf surfaces.",
+  "lean": "theorem main : ∀ (α β : ℂ), 1 < ‖α‖ → ‖α‖ ≤ ‖β‖ → ∀ z : ℂ × ℂ, z ≠ 0 →\r\n    ∃! s : ℝ, 0 < s ∧\r\n      ‖z.1‖ ^ 2 * s ^ (-2 * k₁ α β) + ‖z.2‖ ^ 2 * s ^ (-2 * k₂ α β) = 1",
+  "solution": {
+    "problem_id": "arxiv-1905.13114",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141366",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T21:49:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:36:41Z"
+}

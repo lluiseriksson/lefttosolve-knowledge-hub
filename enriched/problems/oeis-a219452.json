@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a219452",
+  "title": "A219452: First position of a plateau of length n in the product-of-exponents function A005361.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A219452",
+  "module": "OMAStatements.S_oeis_a219452",
+  "file": "statements/oeis-a219452.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a219452.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "a(8) is conjectured to be 1770019255373287038727484868192109228823.",
+  "lean": "theorem main : IsLeast (plateauPositions 8) 1770019255373287038727484868192109228823",
+  "solution": {
+    "problem_id": "oeis-a219452",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76974",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T21:59:19.981567+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:36:39Z"
+}

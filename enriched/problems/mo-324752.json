@@ -1,0 +1,36 @@
+{
+  "id": "mo-324752",
+  "title": "What is the $Ass(Ext^p_R(M,R))$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/324752",
+  "module": "OMAStatements.S_mo_324752",
+  "file": "statements/mo-324752.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324752.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a Noetherian commutative local ring, $M$ a finitely generated $R$-module with $p=pd M<\\infty$ (projective dimension of $M$). What is the relation between $Ass(Ext^p_R(M,R))$ and $Ass(M)$?\nThanks.",
+  "lean": "theorem main :\n    ∀ (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R]\n      (M : Type u) [AddCommGroup M] [Module R M] [Module.Finite R M] (p : ℕ),\n      projectiveDimension (ModuleCat.of R M) = (p : WithBot ℕ∞) →\n        associatedPrimes R M ⊆\n          associatedPrimes R (Ext (ModuleCat.of R M) (ModuleCat.of R R) p)",
+  "solution": {
+    "problem_id": "mo-324752",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166680",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:26:02.138572+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:36:45Z"
+}

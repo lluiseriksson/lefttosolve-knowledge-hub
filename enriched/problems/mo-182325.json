@@ -1,0 +1,36 @@
+{
+  "id": "mo-182325",
+  "title": "Does there exist a supersmooth non-polynomial function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/182325",
+  "module": "OMAStatements.S_mo_182325",
+  "file": "statements/mo-182325.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-182325.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's call a $C^{\\infty}$-function $f:\\mathbb{R}\\rightarrow\\mathbb{R}$ Lebesgue supersmooth if whenever $a_{n}\\in\\mathbb{R}$ for all $n$, then $\\lim_{n\\rightarrow\\infty}a_{n}f^{(n)}(x)\\rightarrow 0$ almost everywhere. Similarly, let's call $f:\\mathbb{R}\\rightarrow\\mathbb{R}$ Baire supersmooth if whenever $a_{n}\\in\\mathbb{R}$ for all $n$, then $\\lim_{n\\rightarrow\\infty}a_{n}f^{(n)}(x)\\rightarrow 0$ except on a meager set. \n\n• Is every Lebesgue supersmooth function a polynomial? $\\mathbf{No}$. Answered by Pietro Majer in the comments by referring to this question.\n\n• Is every Baire supersmooth function a polynomial? $\\mathbf{No}$. Answered by Pietro Majer in the comments by referring to this question.\n\n• Do we get the same solutions if we replace \"meager\" and \"measure zero\" with \"countable\"? \n\n• What happens in higher dimensions? \n\nI am asking this question mainly out of curiosity and because it seems like such a function would be a good example to have in mind if one exists.",
+  "lean": "theorem main :\n    (∃ f : ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f ∧ LebesgueSupersmooth f ∧\n      ¬ IsPolynomialFun f) ∧\n    (∃ f : ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f ∧ BaireSupersmooth f ∧\n      ¬ IsPolynomialFun f)",
+  "solution": {
+    "problem_id": "mo-182325",
+    "handle": "pankajarm",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166749",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:26:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:36:28Z"
+}
