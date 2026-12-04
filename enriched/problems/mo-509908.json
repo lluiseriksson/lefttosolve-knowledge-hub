@@ -1,0 +1,36 @@
+{
+  "id": "mo-509908",
+  "title": "Anti-twin primes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/509908",
+  "module": "OMAStatements.S_mo_509908",
+  "file": "statements/mo-509908.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509908.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By the twin prime conjecture, there are infinitely many primes of the form $p+2$, a sum of a prime and a primorial. In the opposite direction, one might ask If there are infinitely many primes that cannot be written as the sum of a prime and a primorial. An example is $1009$. There are a lot of related questions that can be asked in the context of so-called anti-twin primes (or anti-cluster primes).",
+  "lean": "theorem main :\n    {q : ℕ | q.Prime ∧ ¬ ∃ p r : ℕ, p.Prime ∧ r.Prime ∧ q = p + primorial r}.Infinite",
+  "solution": {
+    "problem_id": "mo-509908",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159525",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:11:49.232648+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:22:02Z"
+}

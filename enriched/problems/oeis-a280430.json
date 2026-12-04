@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a280430",
+  "title": "A280430: Longest word T from 2 equal length strings S using no breakpoint reuse.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A280430",
+  "module": "OMAStatements.S_oeis_a280430",
+  "file": "statements/oeis-a280430.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a280430.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: (2 +2*x +3*x^2 -7*x^3 -9*x^4 -6*x^5 +14*x^6 +12*x^7 +7*x^8 -7*x^9 -6*x^10 -3*x^11 +x^13+x^14)/ (1+x+x^2)/ (x-1)^2/ (x^6-3*x^3+1)^2 .",
+  "lean": "theorem main : ∀ j : ℕ,\n    (∑ i ∈ Finset.range 17, denominator i * (if i ≤ j then a (j - i) else 0)) =\n      numerator j",
+  "solution": {
+    "problem_id": "oeis-a280430",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159602",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T20:11:51.97134+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:22:01Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-512412",
+  "title": "A genericity criterion for an orbit of a semisimple group in a projective space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/512412",
+  "module": "OMAStatements.S_mo_512412",
+  "file": "statements/mo-512412.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512412.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\C}{{\\mathbb C}}\n\\newcommand{\\PGL}{{\\rm PGL}}\n$Let\n$\\quad V_6=\\C^6,\\ \\ V_4=\\C^4,\\ \\ W={\\rm Hom}(\\Lambda^2 V_6, V_4),\\quad$\nwhere $\\C$ denotes the field of complex numbers.\nLet\n$$ X= {\\mathbf P}(W),$$\nthe projectivization of the 60-dimensional vector space $W$.\nThe 50-dimensional linear algebraic $\\C$-group\n$$ G=\\PGL(6,\\C)\\times \\PGL(4,\\C)$$\nnaturally acts on the projective space $X$.\nIt follows from results of Elashvili (1972) and A. M. Popov (1978)\nthat this action is generically free, that is, there exists\na non-empty $G$-invariant Zariski-open subset $U\\subset X$\nsuch that for all $x\\in U$, the stabilizer $G_x$ of $x$ in $G$ is trivial,\nthat is, $G_x=\\{1\\}$;\nsee Proposition 3 in this preprint of Cyril Demarche.\n\nUsing a computer, we have constructed a random element $x\\in X$\nand checked that the Lie algebra stabilizer\n$${\\mathfrak g}_x=\\{A\\in {\\rm Lie}\\, G\\ |\\ A\\cdot x=0\\} $$\nis trivial, that is, ${\\mathfrak g}_x=\\{0\\}$.\n\nQuestion 1. Does it follow that $G_x=\\{1\\}$ ?\n\nQuestion 2. If not, then how should we proceed in order\nto check whether our specific $x$ is generic, that is, $G_x=1$ ?\n\nA computer calculation of $G_x$ using the Gröbner basis algorithm never ends...",
+  "lean": "theorem main :\n    ¬ (∀ F : Fin 4 → Mat 6, F ≠ 0 →\n      (∀ i, (F i).transpose = -(F i)) →\n      (∀ (A : Mat 6) (B : Mat 4),\n        (∀ i, A.transpose * F i + F i * A = mix B F i) →\n        ∃ a b : ℂ, A = a • (1 : Mat 6) ∧ B = b • (1 : Mat 4)) →\n      ∀ (A : Mat 6) (B : Mat 4), A.det ≠ 0 → B.det ≠ 0 →\n        (∀ i, A.transpose * F i * A = mix B F i) →\n        ∃ a b : ℂ, A = a • (1 : Mat 6) ∧ B = b • (1 : Mat 4))",
+  "solution": {
+    "problem_id": "mo-512412",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159742",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:19:14.030816+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:22:00Z"
+}

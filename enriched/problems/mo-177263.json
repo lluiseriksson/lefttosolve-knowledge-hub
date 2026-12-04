@@ -1,0 +1,37 @@
+{
+  "id": "mo-177263",
+  "title": "First return time in an interval for N particles rotating on the circle at constant random speeds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/177263",
+  "module": "OMAStatements.S_mo_177263",
+  "file": "statements/mo-177263.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-177263.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here is my problem: draw N velocities $v_1,v_2,\\dots,v_n$ in $[-\\pi,\\pi]^N$ from some measure (Haar measure of uniform independent for simplicity) and make $N$ particles rotate around the circle with these velocities: $\\theta_i=v_i \\,t$ corresponds to the position of the $i^{th}$ particle at time $t$. Define the arc interval $\\theta \\in [-\\epsilon,\\epsilon]$ around the point (1,0) (from which all particles start at $t=0$). My question is the following: do we have an estimate of the first return time for all particles in this interval, that is to say the first time when all N particles come back into $[-\\epsilon,\\epsilon]$?\nFor a given set of velocities, I know that this is a hard problem depending on the continuated fractions and Diophantine properties of the velocities (at least for $N=1$). But since I am only interested in the mean of such quantity (relatively to the measure used to draw the velocities), I was hoping that selecting randomly the velocities would only keep the generic set of velocities and hopefully give a simple answer. Numerics suggest that the first return time looks like an exponential distribution that would be consistent with the fact that for a generic set …",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n →\n    (∃ h > (0:ℝ), ∀ δ ∈ Ioo 0 h, mean n δ = ⊤) ∨\n    (∃ p : ℕ, ∃ c > (0:ℝ), ∃ C > (0:ℝ), ∃ h > (0:ℝ), ∀ δ ∈ Ioo 0 h,\n      ENNReal.ofReal (c / δ^p) ≤ mean n δ ∧ mean n δ ≤ ENNReal.ofReal (C / δ^p))",
+  "solution": {
+    "problem_id": "mo-177263",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159719",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:14:32.588783+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:22:00Z"
+}

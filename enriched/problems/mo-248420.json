@@ -1,0 +1,37 @@
+{
+  "id": "mo-248420",
+  "title": "Is there an countable amenable dense subgroup of $U(\\ell^2 \\mathbb N)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/248420",
+  "module": "OMAStatements.S_mo_248420",
+  "file": "statements/mo-248420.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-248420.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question: Does the unitary group $U(\\ell^2 \\mathbb N)$, equipped with the strong operator topology, contain a countable dense subgroup which is amenable as a discrete group?\n\nI would be also interested in answers to this for similar groups, such as for example for the Fredholm unitary group $U_C(\\ell^2 \\mathbb N)$ (with the uniform topology) or ${\\rm Aut}(\\mathbb Q)$ (with the topology of pointwise convergence). For ${\\rm Aut}(\\mathbb Q)$, this may be related (or even equivalent) to the question if Thompson's group $F$ is amenable; hence, this is probably a hard problem. For $U(\\ell^2 \\mathbb N)$, I do not even see a candidate for an amenable subgroup.\n\nIt is known that the set of pairs in $U(\\ell^2 \\mathbb N)$ which generate a finite subgroup is SOT-dense, so that there is no \"local\" obstruction to the generation of an amenable group; unlike for $U(\\ell^2 \\mathbb N)$ in the norm topology. Indeed, a pair of elements which is sufficiently norm-close to the generators of the left-regular representation of a non-abelian free group cannot generate an amenable group.\n\nFor $U(n)$, every amenable subgroup must be virtually solvable, so that it cannot be dense.",
+  "lean": "theorem main : ∃ Γ : Subgroup (unitary (H →L[ℂ] H)), Countable Γ ∧ Folner Γ ∧ SOTDense Γ",
+  "solution": {
+    "problem_id": "mo-248420",
+    "handle": "ilpoli",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159858",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:19:20.687107+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:21:58Z"
+}

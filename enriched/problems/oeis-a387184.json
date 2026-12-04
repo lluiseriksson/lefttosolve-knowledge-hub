@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a387184",
+  "title": "A387184: Numbers d such that a!*b!*c!*d! is a perfect square for some 1<=a<b<c<d.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A387184",
+  "module": "OMAStatements.S_oeis_a387184",
+  "file": "statements/oeis-a387184.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a387184.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Any number of the form n^2*m with n,m>1 lies in the sequence since (m-1)!*m!*(n^2*m-1)!*(n^2*m)! is a perfect square. Also, any number of the form p^2 with p an odd prime lies in the sequence since 3!*4!*(p^2-1)!*p^2! is a perfect square. Thus the sequence contains A013929 (except for 4), which is conjectured by Erdős and Graham to be the dominant portion of this sequence (see also Erdős problem 374).",
+  "lean": "theorem main : (∀ n m : ℕ, 1 < n → 1 < m → contains (n ^ 2 * m)) ∧\n    (∀ p : ℕ, Nat.Prime p → Odd p → contains (p ^ 2)) ∧\n    (∀ d : ℕ, 0 < d → ¬ Squarefree d → d ≠ 4 → contains d) ∧ ¬ contains 4",
+  "solution": {
+    "problem_id": "oeis-a387184",
+    "handle": "marcusbuffett",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159693",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T20:14:32.560941+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:22:01Z"
+}

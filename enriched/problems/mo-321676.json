@@ -1,0 +1,36 @@
+{
+  "id": "mo-321676",
+  "title": "On a maximum of a determinant with dependent variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/321676",
+  "module": "OMAStatements.S_mo_321676",
+  "file": "statements/mo-321676.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321676.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $x_1,\\ldots,x_n\\in [-1,1]^n$ and define the function\n$$f(x_1,\\ldots,x_n):= \\prod_{i=1}^n\\prod_{j=i}^n\\left(1-\\prod_{k=i}^j x_k\\right).$$\nThis is a positive function, and actually coincides with the determinant of a $(n+1)\\times (n+1)$ matrix $M:=(a_{ij})_{i,j=1}^{n+1}$ where:\n$$a_{i,i}=1, \\hspace{0.5cm}1\\leq i\\leq n+1,$$\n$$a_{i+1,i}=1, \\hspace{0.5cm} 1\\leq i\\leq n,$$\n$$a_{i,j}=x_i^{j-i} \\cdot x_{i+1}^{j-i-1}\\cdots x_{j-1}, \\hspace{0.5cm}j>i,$$\n$$a_{i,j}= x_{j+1}\\cdot x_{j+2}^2\\cdots x_{i-1}^{i-j-1}, \\hspace{0.5cm}j<i-1.$$\nAs an example, when $n=3$ the matrix $M$ has the form\n$$\\left(\\begin{matrix}\n1 &x_1 &x_1^2x_2 & x_1^3x_2^2x_3\\\\\n1 & 1 & x_2 & x_2^2x_3\\\\\nx_2 & 1 & 1 & x_3\\\\\nx_2x_3^2 & x_3 & 1 &1\n\\end{matrix}\\right).$$\n\nThanks to the definition of $M$, we immediately get $f\\leq (n+1)^{(n+1)/2}$ by Hadamard's Lemma. But actually it is possible to get sharper estimates.\n\nIn 1977 M. Pohst https://www.sciencedirect.com/science/article/pii/0022314X77900075 proved \n$$f(x_1,\\ldots,x_n)\\leq 2^{[(n+1)/2]}\\hspace{0.5cm}\\forall n\\leq 11,$$\nwhere the brackets denote the floor integer part. His result was improved in 1996 by M. J. Bertin http://matwbn.icm.edu.pl/ksiazki/aa/aa74/aa7444.pdf …",
+  "lean": "theorem main :\n    ∀ n : ℕ,\n      (∀ x : ℕ → ℝ, (∀ i < n, x i ∈ Set.Icc (-1 : ℝ) 1) →\n        pohstProduct n x ≤ 2 ^ ((n + 1) / 2)) ∧\n      ∃ x : ℕ → ℝ, (∀ i < n, x i = -1 ∨ x i = 0 ∨ x i = 1) ∧\n        pohstProduct n x = 2 ^ ((n + 1) / 2)",
+  "solution": {
+    "problem_id": "mo-321676",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159698",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T20:14:32.91791+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:22:05Z"
+}

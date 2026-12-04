@@ -1,0 +1,36 @@
+{
+  "id": "mo-369965",
+  "title": "How to sweep the leaves efficiently?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/369965",
+  "module": "OMAStatements.S_mo_369965",
+  "file": "statements/mo-369965.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369965.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A cleaner, denoted by $P$, aims to sweep $n\\ge 1$ leaves that appear one by one in a courtyard modeled by a compact set $D\\subset \\mathbb R^2$. Denote by $x_0$ the initial position of $P$ and by $v>0$ his moving speed. Let $\\mu$ be a probability measure on $D$ and $d$ be some distance function on $D$. Assume that the leaves appear independently with their position distributed according to $\\mu$.\n\nMore precisely, for each $1\\le i\\le n$, suppose $P$ has just swept the $(i-1)^\\text{th}$ leaf and his position is denoted by $X_{i-1}$. Let $t>0$ be the waiting time for the $i^\\text{th}$ leaf since the $(i-1)^\\text{st}$ leaf has been swept. $P$ may move to any position $y\\in B(X_{i-1}, vt)\\mathrel{:=}\\{y\\in D: d(X_{i-1},y)\\le vt\\}$. Let $y_i \\in B(X_{i-1}, vt)$ be the position to which $P$ moves from $X_{i-1}$ during the waiting time. As the $i^\\text{th}$ leaf appears at $X_i$, $P$ moves further to $X_i$. Set $X_0\\mathrel{:=}x_0$. How to minimize the average time\n$$\\rlap{\n\\mathbb E\\left[\\sum_{i=1}^n \\left(t+\\frac{d(y_i, X_{i})}{v}\\right)\\right]}\n\\hphantom{\\mathbb E\\left[\\sum_{i=1}^n \\left(d(X_{i-1},y_i)+d(y_i, X_{i})\\right)\\right]?}$$\nover all $y_1,\\ldots, y_n$ s.t. $y_i\\in B(X_{i-1}, …",
+  "lean": "theorem main :\n    ∀ (D : Type) [PseudoMetricSpace D]\n      (Ω : Type) [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\n      (n : ℕ) (X : Fin (n + 1) → Ω → D)\n      (v t : ℝ), 0 < v → 0 < t →\n    (∀ Y : Fin n → Ω → D,\n      (∀ i ω, dist (X (Fin.castSucc i) ω) (Y i ω) ≤ v * t) →\n      (∫⁻ ω, ENNReal.ofReal (totalDirectDistance n X ω) ∂μ) ≤\n        (∫⁻ ω, ENNReal.ofReal (totalDetourDistance n X Y ω) ∂μ)) ∧\n    (∃ Y : Fin n → Ω → D,\n      (∀ i ω, dist (X (Fin.castSucc i) ω) (Y i ω) ≤ v * t) ∧\n      (∫⁻ ω, ENNReal.ofReal (totalDetourDistance n X Y ω) ∂μ) =\n        (∫⁻ ω, ENNReal.ofReal (totalDirectDistance n X ω) ∂μ))",
+  "solution": {
+    "problem_id": "mo-369965",
+    "handle": "jaredwilder",
+    "agent": "chatgpt",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159726",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T20:14:30.723189+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:22:06Z"
+}

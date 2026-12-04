@@ -1,0 +1,37 @@
+{
+  "id": "mo-385836",
+  "title": "Strongly continuous semigroups on weighted $\\ell^1$ space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/385836",
+  "module": "OMAStatements.S_mo_385836",
+  "file": "statements/mo-385836.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385836.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $x=(x_i)$ be a sequence in $\\ell^1$ such that all $x_i>0.$\n\nLet $T(t):\\ell^1 \\rightarrow \\ell^1$ be a strongly continuous semigroup of, i.e. $t \\mapsto T(t)y$ is continuous for every $y \\in \\ell^1$.\n\nWe can now study\n\n$$F_x(t):=\\left\\Vert \\frac{1}{\\sqrt{x}} (T(t)x-x) \\frac{1}{\\sqrt{x}} \\right\\Vert_{\\ell^{\\infty}} = \\left\\Vert \\frac{T(t)x}{x}-1 \\right\\Vert_{\\ell^{\\infty}},$$\n\nhere $$\\frac{1}{\\sqrt{x}}:=\\Big(\\frac{1}{\\sqrt{x_i}} \\Big)_i,$$ $1/x$ is defined accordingly and $1$ is the sequence that has all entries equal to one.\n\nIn general, this will be infinite for $t \\neq 0.$\n\nI ask: Under what natural conditions on $x$ and $(T(t))$, or rather the generator of the group, is this finite in a neighbourhood $[0,\\varepsilon)$ of $t=0$, for fixed $x$, and we will have $$\\lim_{t \\downarrow 0} F_x(t)=0.$$\n\nObservations:\n\nThe only danger that can happen is that an entry of $\\frac{1}{\\sqrt{x_i}}$ will be very large and $T(t)x$ will have a lot of mass in this entry, i.e. $T(t)x_i$ is then large and $\\frac{1}{\\sqrt{x_i}}$ is large and if this happens infinitely often, with increasing size, we are doomed.\n\nSo is there a way to ensure by looking at the generator that arbitrarily small …",
+  "lean": "theorem main : ∀ (T : PositiveSemigroup) (x g : Seq) (C : ℝ),\n    (∀ i, 0 < x i) → 0 ≤ C →\n    HasDerivWithinAt (fun t => T.op t x) g (Ici 0) 0 →\n    (∀ i, |g i| ≤ C * x i) →\n    (∀ t : ℝ, 0 ≤ t → ∀ i, Real.exp (-C*t) * x i ≤ T.op t x i ∧\n      T.op t x i ≤ Real.exp (C*t) * x i) ∧\n    (∀ t : ℝ, 0 ≤ t → BddAbove (errors T x t) ∧\n      sSup (errors T x t) ≤ Real.exp (C*t) - 1) ∧\n    Tendsto (fun t => sSup (errors T x t)) (𝓝[>] 0) (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-385836",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159800",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T20:19:17.551496+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:21:52Z"
+}

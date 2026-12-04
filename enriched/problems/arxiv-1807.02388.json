@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1807.02388",
+  "title": "Quasitriangular coideal subalgebras of $U_q(\\mathfrak{g})$ in terms of generalized Satake diagrams",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1807.02388",
+  "module": "OMAStatements.S_arxiv_1807_02388",
+  "file": "statements/arxiv-1807.02388.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1807.02388.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that all such coideal subalgebras of $U_q(\\mathfrak{g})$ arise from generalized Satake diagrams in this way.\n\nLet $\\mathfrak{g}$ be a finite-dimensional semisimple complex Lie algebra and $θ$ an involutive automorphism of $\\mathfrak{g}$. According to G. Letzter, S. Kolb and M. Balagović the fixed-point subalgebra $\\mathfrak{k} = \\mathfrak{g}^θ$ has a quantum counterpart $B$, a coideal subalgebra of the Drinfeld-Jimbo quantum group $U_q(\\mathfrak{g})$ possessing a universal K-matrix $\\mathcal{K}$. The objects $θ$, $\\mathfrak{k}$, $B$ and $\\mathcal{K}$ can all be described in terms of Satake diagrams. In the present work we extend this construction to generalized Satake diagrams, combinatorial data first considered by A. Heck. A generalized Satake diagram naturally defines a semisimple automorphism $θ$ of $\\mathfrak{g}$ restricting to the standard Cartan subalgebra $\\mathfrak{h}$ as an involution. It also defines a subalgebra $\\mathfrak{k}\\subset \\mathfrak{g}$ satisfying $\\mathfrak{k} \\cap \\mathfrak{h} = \\mathfrak{h}^θ$, but not necessarily a fixed-point subalgebra. The subalgebra $\\mathfrak{k}$ can be quantized to a coideal subalgebra of $U_q(\\mathfrak{g})$ endowed with a universal K-matrix in the sense of Kolb and Balagović. We conjecture that all such coideal subalgebras of $U_q(\\mathfrak{g})$ arise from generalized Satake diagrams in this way.",
+  "lean": "theorem main :\n    ∀ {I L : Type} [LieRing L] [LieAlgebra ℂ L]\n      (X : Set I) [DecidablePred (· ∈ X)] (f : I → L)\n      (θ : L ≃ₗ⁅ℂ⁆ L) (γ : {i // i ∉ X} → ℂ)\n      (i j : I) (hi : i ∈ X) (hfix : θ (f i) = f i)\n      (m : ℕ), 1 ≤ m →\n      (fun x : L => ⁅decoratedGenerator X f θ γ i, x⁆)^[m]\n        (decoratedGenerator X f θ γ j) =\n        if hj : j ∈ X then (fun x : L => ⁅f i, x⁆)^[m] (f j)\n        else (fun x : L => ⁅f i, x⁆)^[m] (f j) +\n          γ ⟨j, hj⟩ • θ ((fun x : L => ⁅f i, x⁆)^[m] (f j))",
+  "solution": {
+    "problem_id": "arxiv-1807.02388",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144530",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T20:19:20.118716+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:21:53Z"
+}
