@@ -1,0 +1,37 @@
+{
+  "id": "mo-172788",
+  "title": "Symplectic Koopmanism",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/172788",
+  "module": "OMAStatements.S_mo_172788",
+  "file": "statements/mo-172788.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-172788.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M, \\omega)$ be a $2n$-dimensional symplectic manifold and let $L_2(M,|\\omega^n|)$ be the Hilbert space of complex-valued functions on $M$ that are square integrable with respect to the Liouville measure. \n\nA classical (but still wonderful) remark due to Koopman is that given a measure preserving map $\\phi: M \\rightarrow M$, the operator\n$$\nU_\\phi : L_2(M,|\\omega^n|) \\longrightarrow L_2(M,|\\omega^n|)\n$$\ndefined by $f \\mapsto f \\circ \\phi$ is unitary. The operator $U_\\phi$ is sometimes called the Koopman operator of the map $\\phi$. Since symplectomorphisms are measure preserving, it seems natural to ask the following\n\nVague question. Is there anything at all particular about Koopman operators of symplectomorphisms?",
+  "lean": "theorem main :\n    ∀ (M : SymplecticManifold) (φ : M.M → M.M), M.symplectomorphism φ →\n      ∀ (f g : M.SmoothFunctions),\n        M.poissonBracket (M.pullback φ f) (M.pullback φ g)\n          = M.pullback φ (M.poissonBracket f g)",
+  "solution": {
+    "problem_id": "mo-172788",
+    "handle": "Volkopat",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122484",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T23:15:20.816136+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:26:46Z"
+}

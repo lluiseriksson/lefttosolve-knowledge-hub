@@ -1,0 +1,37 @@
+{
+  "id": "mo-323355",
+  "title": "Shattering with sinusoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/323355",
+  "module": "OMAStatements.S_mo_323355",
+  "file": "statements/mo-323355.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323355.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $d \\geq 2$ and $K$ some positive integer. Consider distinct points $\\theta_1, \\ldots, \\theta_K\\in \\mathbb{T}^d$ and (not necessarily distinct) $z_1, \\ldots, z_K \\in \\{-1,1\\}$ such that $\\sum\\limits_{i=1}^K z_i = 0$, does there exist an eigenfunction of the Laplacian $f: \\mathbb{T}^d \\to \\mathbb{R}$ such that $sgn(f(\\theta_i)) = z_i$ for all $i$?\n\nHere sgn is signum function.\n\nInspired by this question",
+  "lean": "theorem main : ∀ d : ℕ, 2 ≤ d → ∀ K : ℕ, 0 < K →\n    ∀ (θ : Fin K → Fin d → Real.Angle) (z : Fin K → ℝ),\n    Function.Injective θ → (∀ i, z i = 1 ∨ z i = -1) → ∑ i, z i = 0 →\n    ∃ f : (Fin d → Real.Angle) → ℝ, IsLaplaceEigenfunction d f ∧\n      ∀ i, Real.sign (f (θ i)) = z i",
+  "solution": {
+    "problem_id": "mo-323355",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122333",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T23:05:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:26:47Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-162909",
+  "title": "Must distinct tree eigenvalues be relatively far apart?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/162909",
+  "module": "OMAStatements.S_mo_162909",
+  "file": "statements/mo-162909.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-162909.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How close to each other can two distinct eigenvalues of a tree be, as a function of the number $n$ of nodes ? \n\nFor example, the path $P_n$ exhibits a gap of order $\\frac{2\\pi^2}{n^2}$ asymptotically as $n\\to\\infty$. \n\nFollowing Aaron's suggestion, one may consider the tree on $n=4k-1$ formed by grafting together $4$ paths of respective lengths $k,k,k+1,k+1$. It is easy to see that $2\\cos\\left(\\frac{\\pi}{k-1}\\right)$ and $2\\cos\\left(\\frac{\\pi}{k}\\right)$ are eigenvalues, and the distance between them is of order $\\Theta\\left(\\frac{1}{n^3}\\right)$ as $n\\to\\infty$.\n\nCan the gap be significantly smaller, say exponentially small in $n$ ? \nDo we know anything on the trees that achieve the minimum ?",
+  "lean": "theorem main : ∃ c : ℝ, 0 < c ∧ ∀ N : ℕ, ∃ n ≥ N, ∃ (T : SimpleGraph (Fin n))\n    (_ : DecidableRel T.Adj), T.IsTree ∧ ∃ a b : ℝ, a ≠ b ∧\n      (T.adjMatrix ℝ).charpoly.eval a = 0 ∧ (T.adjMatrix ℝ).charpoly.eval b = 0 ∧\n      |a - b| < Real.exp (-(c * n))",
+  "solution": {
+    "problem_id": "mo-162909",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-162909.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:16.500698+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:26:45Z"
+}

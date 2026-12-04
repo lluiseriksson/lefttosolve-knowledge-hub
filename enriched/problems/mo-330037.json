@@ -1,0 +1,37 @@
+{
+  "id": "mo-330037",
+  "title": "How to detect if an element in a completed group algebra is a unit?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/330037",
+  "module": "OMAStatements.S_mo_330037",
+  "file": "statements/mo-330037.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330037.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Completed group algebras appear in Iwasawa theory and in many situations you want to know if an element is a unit. For example consider $K_n=\\mathbb{Q}(\\mu_{p^n})$ and $G=\\varprojlim \\mathrm{Gal}(K_n/\\mathbb{Q})$.\n\nConsider $g$ a primitive root of unity mod $p^2$: a natural number that generate $\\mathbb{Z}/p^n\\mathbb{Z}$ for all $n$. Also consider $\\sigma_g$ be the image of $g$ via the natural isomorphism between $\\mathbb{Z}_p^\\ast$ and $G$. I want to know if $g-\\sigma_g$ or $1-\\sigma_g$ is a unit in $Z_p[[G]]$. Here is my effort:\n\nWrite $G=\\Delta\\times\\Gamma$ where $\\Delta=(\\mathbb{Z}/p\\mathbb{Z})^\\ast,\\Gamma=1+p\\mathbb{Z}_p$ we have $$\\mathbb{Z}_p[[G]]=\\mathbb{Z}_p[\\Delta][[\\Gamma]]\\cong \\mathbb{Z}_p[\\Delta][[T-1]].$$\nNow if we write $\\sigma_g=\\sigma\\times\\gamma$ then $\\gamma$ is a topological generator of $\\Gamma$, so as an element of $\\mathbb{Z}_p[\\Delta][[T-1]]$, $1-\\sigma_g$ is $1-\\sigma.(T-1)$, which is a unit because if you consider $\\mathbb{Z}_p[\\Delta]$ as $\\mathbb{Z}_p[\\mu_{p-1}]$ then $1-u_{p-1}$ is a unit but $g-\\sigma_g$ isn't a unit because $g-\\mu_{p-1}$ isn't a unit.\n\nI doubted the last steps on my effort and I want to know if there are better ways to think about …",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (g : ℕ) (u : (PadicInt p)ˣ),\n    (u : PadicInt p) = (g : PadicInt p) →\n    (∀ n : ℕ, 0 < n → Subgroup.zpowers (unitResidue p n u) = ⊤) →\n    IsUnit ((g : CompletedGroupAlgebra p) - sigma p u) ∨ IsUnit (1 - sigma p u)",
+  "solution": {
+    "problem_id": "mo-330037",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120777",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T22:37:51.663308+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:26:51Z"
+}

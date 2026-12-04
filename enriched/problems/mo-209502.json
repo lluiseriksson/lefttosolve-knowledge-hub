@@ -1,0 +1,36 @@
+{
+  "id": "mo-209502",
+  "title": "counting complex roots which are root of unity times a real number",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/209502",
+  "module": "OMAStatements.S_mo_209502",
+  "file": "statements/mo-209502.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209502.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p(x)$ be a monic polynomial over the integers. I want to count the number of roots which have the form $\\zeta \\cdot r$ where $\\zeta$ is a root of unity and $r$ is a real number.\n\nTo count the number of real roots, one can use sturm sequence, so my idea is to take the polynomials $p_k(x)=\\prod (x-a_i^k)$ where the $a_i$ are the roots of $p(x)$ and then count the real roots. The polynomials $p_k(x)$ can be computed using only the coefficients of $p(x)$. The problem is to bound $k$.\n\nIf $\\zeta_k$ is a primitive $k$-th root of unity, $r$ is real and $\\zeta_k r$ is a root of $p(x)$, then so is $\\overline{\\zeta_k r}=\\zeta_k ^{-1}r$ so they both have algebraic degree at most $deg(p)$. It follows that $[\\mathbb{Q}(\\zeta_k r,\\zeta_k^{-1}r):\\mathbb{Q}]$ is at most $deg(p)^2$. The field $\\mathbb{Q}(\\zeta_k r,\\zeta_k^{-1}r)$ contains $\\zeta_k^2$, so we can add $\\zeta_k$ with a degree 2 extension. We conclude that $[\\mathbb{Q}[\\zeta_k]:\\mathbb{Q}]=\\varphi(k)\\leq 2deg(p)^2$, which gives an upper bound on $k$ (since $\\varphi$ goes to infinity).\n\nMy questions are\n\n• Is there an easier way to count this type of roots?\n\n• If not, is there a better upper bound for the order of the root of unity …",
+  "lean": "theorem main :\n    ∀ (p : Polynomial ℤ), p.Monic →\n      ∀ (k : ℕ), 0 < k →\n        ∀ (ζ : ℂ), IsPrimitiveRoot ζ k →\n          ∀ (r : ℝ), r ≠ 0 →\n            Polynomial.aeval (ζ * (r : ℂ)) p = 0 →\n              (3 ≤ k →\n                2 ≤ p.natDegree ∧\n                  (k / Nat.gcd k 2).totient ≤ p.natDegree * (p.natDegree - 1)) ∧\n              (3 ≤ k → ¬ (4 ∣ k) → k.totient ≤ p.natDegree * (p.natDegree - 1)) ∧\n              k.totient ≤ max 1 (2 * p.natDegree * (p.natDegree - 1))",
+  "solution": {
+    "problem_id": "mo-209502",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-209502.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:22.970146+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:26:45Z"
+}

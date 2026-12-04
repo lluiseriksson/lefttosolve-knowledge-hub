@@ -1,0 +1,37 @@
+{
+  "id": "mo-216034",
+  "title": "Perturbations to a vector field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/216034",
+  "module": "OMAStatements.S_mo_216034",
+  "file": "statements/mo-216034.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-216034.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I ran into some problems while working through a proof of the Poincare-Hopf theorem that essentially boiled down to the following question: given a smooth vector field $V$ on a (compact Riemannian) smooth manifold $M$ with a non-degenerate zero $p\\in M$, is it possible to find coordinates $y$ around a small neighbourhood of $p$ such that, on $U$, the coordinates of $V$ are given by $Ay$ for some constant matrix $A$?\n\nI cannot prove that this can be done, but neither can I think of a counter-example to show it definitely cannot be done. My question is two-fold, with the second part being more urgent. \n\n1) What, if any, is a counter-example to such a construction being possible?\n\n2) Is it always possible to perturb $V$ slightly so that each of the zeros of perturbed vector field is hyperbolic (in which case the Hartman-Grobman theorem could help), but without changing the sign of the index of the zero?\n\nAny comments would be greatly appreciated!",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (V : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))\n      (p : EuclideanSpace ℝ (Fin n)),\n      ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) V → V p = 0 → Function.Bijective (fderiv ℝ V p) →\n      ∃ (U : Set (EuclideanSpace ℝ (Fin n)))\n        (φ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))\n        (A : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)),\n        IsOpen U ∧ p ∈ U ∧ ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ U ∧\n          Function.Bijective (fderiv ℝ φ p) ∧\n          ∀ z ∈ U, fderiv ℝ φ z (V z) = A (φ z)",
+  "solution": {
+    "problem_id": "mo-216034",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119881",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T22:37:51.080085+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:26:52Z"
+}

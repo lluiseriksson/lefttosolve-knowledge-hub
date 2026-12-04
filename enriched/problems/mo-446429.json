@@ -1,0 +1,37 @@
+{
+  "id": "mo-446429",
+  "title": "Generalized Cones",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/446429",
+  "module": "OMAStatements.S_mo_446429",
+  "file": "statements/mo-446429.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446429.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a simplicial complex and $A$ be a subcomplex of $K$ such that $A$ is contractible. Suppose that for any simplex $\\sigma\\in K\\setminus A$ and any vertex $v\\in A$, $\\sigma\\cup \\{v\\}$ is a simplex in $K$. Is $K$ contractible? Is $K$ some kind of generalized cone? Any suggestion on reference or answer is highly appreciated. Thank you!",
+  "lean": "theorem main :\n    (∀ (V : Type) [DecidableEq V] (K A : PreAbstractSimplicialComplex V),\n      A ≤ K →\n      (∀ s ∈ K, s ∉ A → ∀ v : V, ({v} : Finset V) ∈ A → insert v s ∈ K) →\n      K = A ∨ ∀ v : V, ({v} : Finset V) ∈ A → ∀ s ∈ K, insert v s ∈ K) ∧\n    (∀ (E : Type) [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]\n      [ContinuousAdd E] [ContinuousSMul ℝ E] [DecidableEq E]\n      (K A : SimplicialComplex ℝ E),\n      A.faces ⊆ K.faces →\n      (∀ s ∈ K.faces, s ∉ A.faces → ∀ v ∈ A.vertices, insert v s ∈ K.faces) →\n      ContractibleSpace A.space → ContractibleSpace K.space)",
+  "solution": {
+    "problem_id": "mo-446429",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116822",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T22:42:30.566273+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:26:51Z"
+}

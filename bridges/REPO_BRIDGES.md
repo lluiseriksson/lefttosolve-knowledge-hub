@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-04T09:07:00Z` (Cycle #96). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-04T09:26:57Z` (Cycle #97). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (924 enriched items)
+## Domain: `algebra_complexity_coding_info` (938 enriched items)
 
+- **`mo-328013`** (`pending` / `proof`, 2026-12-04) — Positivity of q-analogs of central binomial coefficients?
+  - Repos: `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `choi-tensor-power-positivity-and-indecomposability`, `complex-polynomial-szego-mahler-geometry` | Detail: `enriched/problems/mo-328013.json`
+  - Lean: `theorem main :     ∀ n k : ℕ, 1 ≤ k →       (∃ P : ℚ[X], (∀ t, 0 ≤ P.coeff t) ∧ b n k 0 = algebraMap ℚ[X] (RatFunc ℚ) P) ∧       (∃ P : ℚ[X], (∀ t, 0 ≤ P.coeff t) ∧ b n k 2 = algeb`
 - **`mo-143577`** (`pending` / `proof`, 2026-12-04) — Non-elementary examples for closed discrete commensurated subgroups of locally compact groups
   - Repos: `ternary-cap-set-growth-certificates`, `coding-discrete-information-geometry`, `matrix-logdet-means-resolvent-perron`, `q-deformed-discrete-ricci-curvature` | Detail: `enriched/problems/mo-143577.json`
   - Lean: `theorem main :     ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G),       IsTopologicalGroup G ∧ T2Space G ∧ LocallyCompactSpace G ∧ ¬ DiscreteTopology G ∧       ∃ H : Subgroup`
@@ -59,12 +62,13 @@ Updated `2026-12-04T09:07:00Z` (Cycle #96). Each entry includes the Lean 4 theor
 - **`arxiv-2404.11393`** (`pending` / `proof`, 2026-12-04) — Acylindrical hyperbolicity for Artin groups with a visual splitting
   - Repos: `vinogradov-two-source-extractors-certificates`, `monotone-splitting-cayley-geometry`, `ternary-cap-set-growth-certificates` | Detail: `enriched/problems/arxiv-2404.11393.json`
   - Lean: `theorem main :     ∀ {V : Type*} (G : SimpleGraph V) (Ω : Set V), TwoConvex G Ω →     ∀ T : Finset V, T.Nonempty →       (↑T : Set V).Pairwise (fun x y ↦ G.Adj x y ∨ (x ∈ Ω ∧ y ∈ Ω`
-- **`arxiv-2608.01446`** (`pending` / `proof`, 2026-12-04) — Coarse nodal counts on sub-Riemannian manifolds
-  - Repos: `linear-swap-regret-polyhedral-certificates`, `quantum-entropic-metric-geometry`, `quantum-hedetniemi-operator-calculus`, `respaldo-riemann-resolvent-programme` | Detail: `enriched/problems/arxiv-2608.01446.json`
-  - Lean: `theorem main : ∀ (G N : Type*) [MetricSpace G] [TopologicalSpace N]     (π : G → N), IsCoveringMap π → ∀ (K : Set G), IsCompact K →     ∃ r₀ > (0 : ℝ), ∀ g ∈ K, ∀ r < r₀,       Top`
 
-## Domain: `analytic_number_theory_arithmetic` (578 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (586 enriched items)
 
+- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H1.R2.H4.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H1.R2.H4
+  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H1.R2.H4.R1.H1.json`
+- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R3.H3.R1.H1.R1.H2.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R3.H3.R1.H1.R1.H2.R1.H2
+  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R3.H3.R1.H1.R1.H2.R1.H2.R1.H1.json`
 - **`oeis-a327263`** (`pending` / `proof`, 2026-12-04) — A327263: Array T(n,k) in which the i-th row consists of numbers > 1 not in array U(i;n,k) = (i*n*k - (i-2)*A319929(n,k))/2 where i >= 1, n 
   - Repos: `paper144-pythagorean-hl-pairs`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/oeis-a327263.json`
   - Lean: `theorem main : ∀ x : ℕ, 2 < x → x % 2 = 0 →   (Row 3 x ↔ x % 6 = 4 ∧ ∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ x = p*q)`
@@ -111,14 +115,13 @@ Updated `2026-12-04T09:07:00Z` (Cycle #96). Each entry includes the Lean 4 theor
 - **`arxiv-2608.01446`** (`pending` / `proof`, 2026-12-04) — Coarse nodal counts on sub-Riemannian manifolds
   - Repos: `linear-swap-regret-polyhedral-certificates`, `quantum-entropic-metric-geometry`, `quantum-hedetniemi-operator-calculus`, `respaldo-riemann-resolvent-programme` | Detail: `enriched/problems/arxiv-2608.01446.json`
   - Lean: `theorem main : ∀ (G N : Type*) [MetricSpace G] [TopologicalSpace N]     (π : G → N), IsCoveringMap π → ∀ (K : Set G), IsCompact K →     ∃ r₀ > (0 : ℝ), ∀ g ∈ K, ∀ r < r₀,       Top`
-- **`mo-94368`** (`pending` / `proof`, 2026-12-04) — Genericity of sets without unique mean value
-  - Repos: `matrix-logdet-means-resolvent-perron`, `non-tracial-kms-ancilla-collapse-ricci`, `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/mo-94368.json`
-  - Lean: `theorem main :     ∀ᵐ A ∂setBernoulli (Set.univ : Set ℤ) ⟨1 / 2, by norm_num⟩,       ∃ m₁ m₂ : InvariantMean, m₁.value A ≠ m₂.value A`
-- **`oeis-a114786.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A114786: Smallest prime of the form: one or more 4's followed by prime(n) (or 0 if no such prime exists).
-  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `extensive-form-nfce-sharp-gap-and-hardness`, `nfce-extensive-form-sharp-gap-and-support` | Detail: `enriched/problems/oeis-a114786.R1.H1.json`
 
-## Domain: `erdos_combinatorics_graphs` (373 enriched items)
+## Domain: `erdos_combinatorics_graphs` (379 enriched items)
 
+- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H1.R2.H4.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H1.R2.H4
+  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H1.R2.H4.R1.H1.json`
+- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R3.H3.R1.H1.R1.H2.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R3.H3.R1.H1.R1.H2.R1.H2
+  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R3.H3.R1.H1.R1.H2.R1.H2.R1.H1.json`
 - **`oeis-a269904.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A269904: Smallest magic sum for any n X n magic square filled with primes in an arithmetic progression, or 0 if no such magic square exists
   - Repos: `symplectic-magic-certificates`, `erdos-1033-triangle-degree-sum`, `bound-magic-exact-threshold-arf-dichotomy`, `paper143-bound-magic-barriers` | Detail: `enriched/problems/oeis-a269904.R1.H1.json`
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H3.R1.H2.R41.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H3.R1.H2
@@ -164,12 +167,8 @@ Updated `2026-12-04T09:07:00Z` (Cycle #96). Each entry includes the Lean 4 theor
 - **`mo-482889`** (`pending` / `proof`, 2026-12-04) — Commutator of $A\otimes I$ and $I \otimes B$ vanishes?
   - Repos: `quantum-hedetniemi-operator-calculus`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `differential-spectral-isoperimetric-geometry`, `erdos-128-one-fortieth` | Detail: `enriched/problems/mo-482889.json`
   - Lean: `theorem main :     ∀ (𝕜 E F : Type*) [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]       [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace`
-- **`Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2.R3.H1.R1.H2.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2.R3.H1.R1.H2.R1.H2
-  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H2.R3.H1.R1.H2.R1.H2.R1.H2.json`
-- **`Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3
-  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H3.R1.H2.json`
 
-## Domain: `general` (328 enriched items)
+## Domain: `general` (329 enriched items)
 
 - **`mo-481027`** (`pending` / `proof`, 2026-12-04) — Stability of a nonlinear dynamical system with non-elementary dynamics
   - Repos: `dynamical-contraction-symplectic-geometry`, `cogentic-discrete-log-certificates`, `asymptotic-spectrum-sharp-spanning-and-poly-mult`, `q-deformed-discrete-ricci-curvature` | Detail: `enriched/problems/mo-481027.json`
@@ -225,7 +224,7 @@ Updated `2026-12-04T09:07:00Z` (Cycle #96). Each entry includes the Lean 4 theor
 - **`Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H2
   - Repos: none | Detail: `enriched/problems/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3.json`
 
-## Domain: `spectral_matrix_operator_pde` (572 enriched items)
+## Domain: `spectral_matrix_operator_pde` (580 enriched items)
 
 - **`mo-262444`** (`pending` / `proof`, 2026-12-04) — Interesting stipulation about completely monotone functions
   - Repos: `harmonic-uncertainty-frame-geometry`, `monotone-splitting-cayley-geometry`, `gaussian-steering-analytic-saturation-and-chsh`, `paper152-monotone-crossing-extremality-rydberg` | Detail: `enriched/problems/mo-262444.json`
@@ -288,7 +287,7 @@ Updated `2026-12-04T09:07:00Z` (Cycle #96). Each entry includes the Lean 4 theor
   - Repos: `complex-polynomial-szego-mahler-geometry`, `extensive-form-nfce-sharp-gap-and-hardness`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates` | Detail: `enriched/problems/mo-333839.json`
   - Lean: `theorem main : ∀ n : ℕ, 1 ≤ n →     (S (n - 1) ≡ 2 * 3 ^ ((n + 1) / 2) [ZMOD 4 * 3 ^ n - 1] ∨       S (n - 1) ≡ -(2 * 3 ^ ((n + 1) / 2)) [ZMOD 4 * 3 ^ n - 1]) →     ((4 * 3 ^ n - 1`
 
-## Domain: `yang_mills_lattice_qft` (68 enriched items)
+## Domain: `yang_mills_lattice_qft` (70 enriched items)
 
 - **`mo-235667`** (`pending` / `disproof`, 2026-12-04) — Getting an a priori energy estimate from PDE weak formulation
   - Repos: `pde-spectral-energy-cfl-geometry`, `openai-omega-nine-fourths-lower-bound-certificates`, `pde-semigroup-robin-blowup-timestepping`, `universal-extraction-sharp-constants` | Detail: `enriched/problems/mo-235667.json`

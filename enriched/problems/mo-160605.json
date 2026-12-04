@@ -1,0 +1,37 @@
+{
+  "id": "mo-160605",
+  "title": "Absolute convergence of logarithm of polynomial with positive coefficient ($\\ln G(z) = \\sum\\limits_{i = 0}^\\infty {{q_i}{z^i}} $)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/160605",
+  "module": "OMAStatements.S_mo_160605",
+  "file": "statements/mo-160605.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-160605.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Special problem: Let $G(z)$ be a probability generating function(pgf, the $z$ can be seen as real number or complex number), that is\n$$G(z) = \\sum\\limits_{i = 0}^\\infty {{p_i}{z^i}} ,(\\left| z \\right| \\leqslant 1;\\sum\\limits_{i = 0}^\\infty {{p_i} = 1;} 0 \\leqslant {p_i} \\leqslant 1).$$\nthe logarithm of $G(z)$ is\n$$\\ln G(z) = \\sum\\limits_{i = 0}^\\infty {{q_i}{z^i}} ,(\\left| z \\right| \\leqslant 1).$$\nIf ${p_0} > {p_1} > {p_2} > \\cdots$ , then show that ${{q_i}}$ is absolutely convergent, namely $\\sum\\limits_{i = 0}^\\infty {\\left| {{q_i}} \\right|} < \\infty $, or give a counterexample.\n\nI want to use Faa Di Bruno Formula (http://en.wikipedia.org/wiki/Faà_di_Bruno's_formula) to get the expression of $q_i$. then to estimate $\\sum\\limits_{i = 0}^\\infty {\\left| {{q_i}} \\right|}$.\n\nRemark: The problem above is a special case of my Problem which is connected to probability generating function：\n\nLet $G(z)$ be a probability generating function, that is\n$$G(z) = \\sum\\limits_{i = 0}^\\infty {{p_i}{z^i}} ,(\\left| z \\right| \\leqslant 1;\\sum\\limits_{i = 0}^\\infty {{p_i} = 1;} 0 \\leqslant {p_i} \\leqslant 1).$$\n\nProblem 1. Under which necessary and sufficient condition on $p_i$, the logarithm of …",
+  "lean": "theorem main :\n    ∀ p q : ℕ → ℝ, (∀ i, 0 ≤ p i ∧ p i ≤ 1) → HasSum p 1 → StrictAnti p →\n      IsLogCoeff p q → Summable (fun i => |q i|)",
+  "solution": {
+    "problem_id": "mo-160605",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-160605.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:13.937578+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:26:44Z"
+}

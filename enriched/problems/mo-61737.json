@@ -1,0 +1,36 @@
+{
+  "id": "mo-61737",
+  "title": "Boundary defining functions for hyperbolic surfaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/61737",
+  "module": "OMAStatements.S_mo_61737",
+  "file": "statements/mo-61737.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-61737.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a geometrically finite hyperbolic surface with one cuspidal end and one funnel end so that it can be divided into $C \\cup K \\cup F$ where $C$ is the cusp, $F$ the funnel and $K$ the compact core. \n\nFocus on the cusp with the following boundary defining function\n(due to David Borthwick: Spectral Theory of Infinite-Area Hyperbolic Surfaces)\n\nLet $\\rho (x)=e^{-r}$ where $r$ is the distance of $x$ to the compact core $K$.\nAs a boundary defining function it needs to have a non-vanishing\ndifferential on the boundary. How can this fact be seen for this\nfunction? \n\nIf I take the look back to the upper half plane the hyperbolic distance for distinct points $a$ and $b$ located on the y-axis is given by $log(a/b)$. I suppose that's the reason for choosing $e^{-r}$. If you take a point $c$ at the boundary its distance to the compact core is infinite, so $e^{-r(c)}$ is zero, clearly. But what's with the differential? Is there a direct way of calculating\nit in this case with the given information? I don't understand why is it not zero at the boundary.\n\nIn a discussion with others there was the idea to show it\nby relating the the boundary defining function for the cusp to a (maybe …",
+  "lean": "theorem main :\n    ∀ Y : ℝ, 0 < Y →\n      (∀ z : H, rho Y z = Y * u z) ∧\n      (∀ t : ℝ, 0 < t → rhoExt Y t = rho Y (boundaryCurve t)) ∧\n      (∀ t : ℝ, 0 < t → rhoExt Y t = Y * t) ∧\n      HasDerivAt (rhoExt Y) Y 0 ∧\n      Y ≠ 0",
+  "solution": {
+    "problem_id": "mo-61737",
+    "handle": "Volkopat",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121445",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T22:37:50.597777+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:26:53Z"
+}

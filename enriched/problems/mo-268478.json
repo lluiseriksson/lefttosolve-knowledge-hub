@@ -1,0 +1,36 @@
+{
+  "id": "mo-268478",
+  "title": "Bounding a graph invariant",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/268478",
+  "module": "OMAStatements.S_mo_268478",
+  "file": "statements/mo-268478.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-268478.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We are given a graph $G=(V,E)$, which has clique number $k$. The graph invariant in question is given by\n\n$$q_{\\mathrm{a}}(G)=\\min_T \\min_{A\\subset T} |T|-|A|$$\n\nwhere $T$ is a transversal of the maximum cliques of $G$; that is, a set with nonempty intersection with every $k$-clique, and $A$ a subset of $T$ that is an independent set in $G$. The question is: how large can $q_{\\mathrm{a}}(G)$ get compared to the number of vertices $|V|$? The key figure of merit is\n\n$$q_k= \\sup_{G, \\, \\omega(G)=k}q(G) ,$$\nwhere\n$$q(G)=\\frac{q_{\\mathrm{a}}(G)}{|G|}.$$\n\nBoth upper and lower bounds are of great interest.\n\nThis problem is motivated by quantum foundations considerations, that I could elucidate if helpful.",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (G : SimpleGraph (Fin n)), 0 < n → 0 ≤ q G ∧ q G < 1) ∧\n    (∀ k : ℕ, 1 ≤ k → 0 ≤ qSup k ∧ qSup k ≤ 1) ∧\n    qSup 1 = 0 ∧\n    qSup 2 = 1",
+  "solution": {
+    "problem_id": "mo-268478",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-268478.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:34.54926+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:26:44Z"
+}

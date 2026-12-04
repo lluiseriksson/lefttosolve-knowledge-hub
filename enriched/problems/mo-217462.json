@@ -1,0 +1,37 @@
+{
+  "id": "mo-217462",
+  "title": "Some counter examples in group theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/217462",
+  "module": "OMAStatements.S_mo_217462",
+  "file": "statements/mo-217462.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-217462.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this question, which we flag it as a community wiki question, we search for a big list of groups $G$ which can not be isomorphic to a structure mentioned in $i.$ for some $i \\in \\{1,2,\\ldots,6 \\}$\n\n• The homeomorphism group of a topological space $X$.\n\n• The automorphism group of a (not necessarily finite dimensional) Lie algebra.\n\n• The automorphism group of a coalgebra.\n\n• (Assuming $G$ is a Lie group) The isometry group of a Riemannian manifold.\n\n• The automorphism group of another group.\n\n• The automorphism group of a ring.",
+  "lean": "theorem main : ∃ (G : Type) (_ : Group G), ∀ (H : Type) [Group H], IsEmpty (MulAut H ≃* G)",
+  "solution": {
+    "problem_id": "mo-217462",
+    "handle": "harryxo",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122012",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T23:01:16.066199+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:26:48Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-244746",
+  "title": "Polynomial with subset of critical points and values prescribed",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/244746",
+  "module": "OMAStatements.S_mo_244746",
+  "file": "statements/mo-244746.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244746.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivated by this question I wish to pose the following question:\n\nGiven $k$ points $(x_1, y_1), \\ldots (x_k, y_k)$ with (WLOG) $x_i < x_{i+1}$, can we find a polynomial $p(x)\\in\\Bbb R[x]$ satisfying\n\n• $p(x_i) = y_i$\n\n• $p'(x_i) = 0$\n\n• For $x_1 < x < x_k$ we have $p'(x) = 0 \\iff x\\in \\{x_1, \\ldots, x_k\\}$\n\nNote the key difference with the linked problem in that we do not demand all of the critical points and values be prescribed, indeed the polynomial may have as many as we wish, and possibly a bunch of non-real roots. We simply demand that we know all of the real roots on some interval $[x_1, x_k]$. I am also willing to grant that $y_i=y_j\\implies i = j$ carte blanche in the setup, as this was an issue in the original problem.\n\nA \"stretch goal\" of sorts is that in an ideal world we would also have some control over the nature of the critical points, eg. prescribe a condition such as $p'(x_i)p'(x_{i+1})<0$ or possibly even greater control.\n\n What does it all mean? This would answer one of the so-called \"calculus superstition\" problems undergraduates often have, i.e. any snippet of a random graph is secretly a polynomial graph, we teaching them are just making them suffer …",
+  "lean": "theorem main : ∀ (n : ℕ) (x y : ℕ → ℝ), (∀ i < n, x i < x (i + 1)) →\n    (∀ i j, i ≤ n → j ≤ n → y i = y j → i = j) →\n    ∃ p : Polynomial ℝ,\n      (∀ i ≤ n, p.eval (x i) = y i ∧ p.derivative.eval (x i) = 0) ∧\n      ∀ t : ℝ, x 0 < t → t < x n →\n        (p.derivative.eval t = 0 ↔ ∃ i ≤ n, t = x i)",
+  "solution": {
+    "problem_id": "mo-244746",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-244746.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:29.501432+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:26:43Z"
+}

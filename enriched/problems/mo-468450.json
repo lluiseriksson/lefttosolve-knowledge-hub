@@ -1,0 +1,36 @@
+{
+  "id": "mo-468450",
+  "title": "Interpreting Yoneda as reducing categorical dimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/468450",
+  "module": "OMAStatements.S_mo_468450",
+  "file": "statements/mo-468450.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468450.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\dom{dom}$What follows is preamble to motivate the question; for users who prefer to just see the question, please scroll down to the end of the question.\n\nOne possible interpretation of the Yoneda lemma is that it is 'enough' to define things set theoretically if we want a definition of something in an arbitrary category:\n\nLet $\\mathcal{C}$ be a category, using the one hom-class definition. For each object $X\\in{\\bf Ob}_\\mathcal{C}$, we define $\\overline X$ to be the set of all arrows in $\\mathcal{C}$ with codomain $X$; that is, $$\\overline X = \\{f\\in{\\bf Hom}_\\mathcal{C}:\\operatorname{cod}(f)=X\\}.$$ For each arrow $f:X\\to Y\\in{\\bf Hom}_\\mathcal{C}$, we define a function $$f\\circ:\\overline X\\to\\overline Y$$ $$g\\mapsto f\\circ g.$$ More generally, we will say that a function $g:\\overline X\\to\\overline Y$ respects domains iff $g$ commutes with the domain selection function in $\\mathcal{C}$, so for all $f\\in\\overline X$ $$\\dom(g(f))=\\dom(f).$$ We will say that $g$ is precomposition linear iff for all objects $f\\in\\overline X$ and all objects $h\\in\\overline{\\dom(f)}$ we have that $$g(f\\circ h)=g(f)\\circ h.$$ Note that postcomposition functions trivially satisfy …",
+  "lean": "theorem main : ∀ {C : Type*} [Category C] (X Y : C)\n    (g : (Z : C) → (Z ⟶ X) → (Z ⟶ Y))\n    (hg : ∀ {W Z : C} (h : W ⟶ Z) (f : Z ⟶ X), g W (h ≫ f) = h ≫ g Z f),\n    ∃! f : X ⟶ Y, ∀ (Z : C) (h : Z ⟶ X), g Z h = h ≫ f",
+  "solution": {
+    "problem_id": "mo-468450",
+    "handle": "Volkopat",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121403",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T22:37:51.033813+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:26:52Z"
+}

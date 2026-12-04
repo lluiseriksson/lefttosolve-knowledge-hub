@@ -1,0 +1,36 @@
+{
+  "id": "mo-499217",
+  "title": "Solving an SDP that involves a decreasing sequence of circulant and skew-circulant matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/499217",
+  "module": "OMAStatements.S_mo_499217",
+  "file": "statements/mo-499217.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499217.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question. I would like to find an analytic solution of the following semidefinite program, where $e_0 = (1, 0, \\ldots, 0)^{\\top}$.\n\n$$\n\\begin{aligned}\ny = \\min &\\frac{1}{n} \\sum_{i,j=0}^{n-1} A[i,j] \\\\ \n\\text{s.t.}&\\quad A \\succeq B \\succeq e_0 e_0^{\\top} \\\\\n&\\quad A\\ \\text{is skew-circulant and}\\ B\\ \\text{is circulant} \\\\ \n&\\quad A, B \\in \\mathbb{R}^{n\\times n}\n\\end{aligned}\n$$\n\nMotivation. The optimal objective value of this program is the best success probability attainable by a certain class of quantum algorithms for searching an $n$-element ordered list using $2$ queries. A generalization (corresponding to $k$ query algorithms) of this program involves an alternating sequence of circulant and skew-circulant matrices that is decreasing in the Loewner order:\n\n$$A_0 \\succeq A_1 \\succeq \\ldots \\succeq A_{k-1} \\succeq e_0 e_0^{\\top}$$\n\nwhere $A_0, A_2, \\ldots$ are required to be skew-circulant, and $A_1, A_3, \\ldots$ are required to be circulant. The objective is to minimize the sum of the entries of $A_0$.\n\nProgress. Consider the program for $k=2$ as stated above. Let $F$ denote the $n \\times n$ Fourier matrix and let $\\chi = \\operatorname{diag}(\\omega_{2n}^0, \\ldots, …",
+  "lean": "theorem main :\n    ∀ {n : ℕ} (A B : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ),\n      Feasible A B →\n      (∀ A' B' : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ, Feasible A' B' → objective A ≤ objective A') →\n      (B⁻¹).trace = (n + 1 : ℕ)",
+  "solution": {
+    "problem_id": "mo-499217",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121250",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T22:37:50.976261+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:26:53Z"
+}
