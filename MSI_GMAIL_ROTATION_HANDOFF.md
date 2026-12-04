@@ -65,6 +65,10 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
    - Lean 4.36.0 (`-DwarningAsError=true`): **25 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind` (universal $c_4^3-c_6^2=1728\Delta$, long-Weierstrass negation, denominator-cleared $2$-isogeny morphism, Cremona `15a1` $\mathbb{Z}/4\times\mathbb{Z}/2$ mod-$p$ injection, CM $a_p=0$ supersingularity).
    - Exact-$\mathbb{Q}$ (`verify_weak_bsd.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (rank-$0..3$ Euler partial products, Tunnell $1\le n\le 39$, `37a1` quadratic height growth, sqrt-free Sato--Tate $M_2$).
    - Tests: **67/67** `pytest` checks; **3** 300-DPI inspected figures; **3-page** Tectonic PDF (`0 Overfull \hbox`).
+11. **`https://github.com/lluiseriksson/erdos-142-ap-free-behrend-barriers`** (`Erdos142.erdos_142.variants.lower`)
+   - Lean 4.36.0 (`-DwarningAsError=true`): **24 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind` (arbitrary-dimension Behrend sphere parallelogram theorem, carry-free base-$2M$ extraction, Cantor base-$3$ induction, $2N < p$ wrap-around threshold, Sidon-implies-3AP bridge).
+   - Exact-$\mathbb{Q}$ (`verify_erdos_142.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean ($r_3..r_5$ extremal DP, Behrend shells up to $N=46656$, additive energy collapse in $\mathbb{Z}/p\mathbb{Z}$, Varnavides supersaturation, $W(3,2)=9$).
+   - Tests: **62/62** `pytest` checks; **3** 300-DPI inspected figures; **3-page** Tectonic PDF (`0 Overfull \hbox`).
 
 ---
 
