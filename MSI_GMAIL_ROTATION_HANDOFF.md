@@ -53,6 +53,10 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
    - Lean 4.36.0 (`-DwarningAsError=true`): **23 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind`.
    - Exact-$\mathbb{Q}/\mathbb{F}_q$ (`verify_dense_sidon_projective.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (`q=3..11`, $\mathbb{F}_{27}^2$ Ganley separation, Singer/Bose–Chowla/Ruzsa).
    - Tests: **57/57** `pytest` checks; **3** 300-DPI inspected figures; **3-page** Tectonic PDF (`0 Overfull \hbox`).
+8. **`https://github.com/lluiseriksson/erdos-1056-factorial-block-products`** (`Erdos1056.erdos_1056.variants.noll_simmons`)
+   - Lean 4.36.0 (`-DwarningAsError=true`): **22 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind` ($O(\log n)$ binary-split `decide` up to $p=3011$).
+   - Exact-$\mathbb{Q}/\mathbb{F}_p$ (`verify_erdos_1056.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean ($p\le 10000$ minimal primes $k\le 10$, Wilson mirror duality, Legendre $(5/p)$ gap-2 dichotomy, $1-e^{-1}$ coverage).
+   - Tests: **59/59** `pytest` checks; **3** 300-DPI inspected figures; **3-page** Tectonic PDF (`0 Overfull \hbox`).
 
 ---
 
