@@ -1,0 +1,36 @@
+{
+  "id": "mo-422347",
+  "title": "Continuous analogue for Szpilrajn Theorem: complete preorder extends a continuous preorder",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/422347",
+  "module": "OMAStatements.S_mo_422347",
+  "file": "statements/mo-422347.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422347.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A corollary of Szpilrahn Theorem states:\n\nAny preorder on nonempty $X$ has a complete and transitive extension.\n\nI am thinking about the \"Szpilrahn Theorem\" for continuous preorder on nonempty $X$ with some suitable topological properties:\n\nAny continuous preorder has a continuous, complete and transitive extension.\n\nFor a simple example, consider $x,y\\in\\mathbb R^2$. Let $f$ be a continuous real function increasing on both arguments. Define a reflective and transitive relation $\\succsim$ (aka preorder) satisfying:\n\n• $x_i\\geq y_i$ for all $i$ implies $x\\succsim y$; $x_i\\geq y_i$ and $x_j>y_j$ implies $x\\succsim y$\n\n• $f(x)=0=f(y)\\implies x\\sim y$\n\n• $f(x)\\geq0\\geq f(y) \\implies x\\succsim y$; if one of the inequity is strict then $x\\succ y$.\n\n• $\\succsim$ satisfies some forms of continuity\n\nQuestion: does $\\succsim$ always has a continuous complete preorder extension? If so what are some continuity conditions or further topological structure needed?\n\nMotivation: The example is made by adding a \"0\" between $f(x)\\geq f(y).$ Note that if the \"0\" is removed, then the preoder becomes complete.\n\nRelated There are several works on the continuous version of Szpilrahn theorem but they …",
+  "lean": "theorem main : ∀ (X : Type*) [Nonempty X] [TopologicalSpace X] [DiscreteTopology X] [Preorder X],\n    ∃ s : X → X → Prop, IsPreorder X s ∧ (∀ x y, s x y ∨ s y x) ∧\n      (∀ x y : X, x ≤ y → s x y) ∧ (∀ x y : X, x < y → ¬ s y x) ∧\n      IsClopen {p : X × X | s p.1 p.2}",
+  "solution": {
+    "problem_id": "mo-422347",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-422347.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:00:38.087678+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:17:17Z"
+}

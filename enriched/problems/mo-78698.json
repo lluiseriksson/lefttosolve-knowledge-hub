@@ -1,0 +1,37 @@
+{
+  "id": "mo-78698",
+  "title": "Dissipative Hamiltonian System with a Periodic Force",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/78698",
+  "module": "OMAStatements.S_mo_78698",
+  "file": "statements/mo-78698.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-78698.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H:P \\to \\mathbb{R}$ be a Hamiltonian on a symplectic manifold $(\\omega,P)$ and let $X_H: P \\to TP$ be the Hamiltonian vector-field. Let $F:P \\to T^*P$ be a dissipative force field such that for $Y = \\omega^{\\sharp}(F)$ we have that $Y[H] < 0$ everywhere outside a point $x_0 \\in P$. This makes $x_0$ a stable point of the dissipative Hamiltonian system $(P,\\omega,H,F)$. Now let $f: \\mathbb{R} \\times P \\to T^*P$ be a time-periodic force. My question: Does there exists a periodic orbit (near $x_0$) for the periodically forced system $(P,\\omega,H, F + \\epsilon f)$ for sufficiently small $\\epsilon$ ? I'm sure the answer is yes, but how big can $\\epsilon$ be?",
+  "lean": "theorem main :\n    ∀ (H : Plane → ℝ) (F : Plane → Plane) (f : ℝ → Plane → Plane)\n      (x₀ : Plane) (T : ℝ),\n      ContDiff ℝ ⊤ H → ContDiff ℝ ⊤ F →\n      ContDiff ℝ ⊤ (fun z : ℝ × Plane => f z.1 z.2) →\n      0 < T → (∀ x, Function.Periodic (fun t => f t x) T) →\n      hamiltonianField H x₀ + sharp (F x₀) = 0 →\n      (∀ x ≠ x₀, fderiv ℝ H x (sharp (F x)) < 0) →\n      ∀ U : Set Plane, U ∈ nhds x₀ →\n      ∃ δ : ℝ, 0 < δ ∧ ∀ ε : ℝ, 0 < ε → ε < δ →\n        ∃ (γ : ℝ → Plane) (S : ℝ), 0 < S ∧ Function.Periodic γ S ∧\n          (∀ t, γ t ∈ U) ∧\n          ∀ t, HasDerivAt γ\n            (hamiltonianField H (γ t) + sharp (F (γ t) + ε • f t (γ t))) t",
+  "solution": {
+    "problem_id": "mo-78698",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-78698.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:02:47.246862+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:17:12Z"
+}

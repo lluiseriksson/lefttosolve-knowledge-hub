@@ -1,0 +1,36 @@
+{
+  "id": "mo-229258",
+  "title": "product of root multiplicities in Kac Moody Algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/229258",
+  "module": "OMAStatements.S_mo_229258",
+  "file": "statements/mo-229258.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-229258.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g}$ be a Kac-Moody Algebra with GCM $A$. Let $\\alpha$ and $\\beta$ be two roots not necessarily real and $g_\\alpha$ and $g_\\beta$ be the corresponding weight spaces of dimension $ \\text{mult}\\, \\alpha$ and $\\text{mult}\\, \\beta$.\n\nMy question is: Does the number $k = \\text{mult}\\, \\alpha \\times \\text{mult}\\, \\beta$ have 'any' interpretation in Lie theory? Like $k$ is also the dimension of some weight spaces of some other Lie algebras which are in some way connected to $\\mathfrak{g}$ or in some tensor products of $\\mathfrak{g}$ or something like that.\n\nI want to interpret this number $k$ in terms some Lie theory objects. Any suggestion is welcomed.\n\nThanks for your valuable time.",
+  "lean": "theorem main : ∀ (K : Type*) [Field K] (L : Type*) [LieRing L]\n    [LieAlgebra K L] (H : LieSubalgebra K L) (α β : H →ₗ[K] K)\n    [FiniteDimensional K (rootSpace K L H α)]\n    [FiniteDimensional K (rootSpace K L H β)],\n    let E := (TensorProduct.map (rootSpace K L H α).subtype\n      (rootSpace K L H β).subtype).range\n    Module.finrank K E = Module.finrank K (rootSpace K L H α) * Module.finrank K (rootSpace K L H β) ∧\n    ∀ z ∈ E, ∀ h : H,\n      (LieAlgebra.ad K L (h : L)).rTensor L z = α h • z ∧\n      (LieAlgebra.ad K L (h : L)).lTensor L z = β h • z",
+  "solution": {
+    "problem_id": "mo-229258",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-229258.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:09:19.081087+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:17:00Z"
+}

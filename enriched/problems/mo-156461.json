@@ -1,0 +1,36 @@
+{
+  "id": "mo-156461",
+  "title": "Can truncated/non-smooth distributions be used as priors/posteriors in Variational Bayesian methods?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/156461",
+  "module": "OMAStatements.S_mo_156461",
+  "file": "statements/mo-156461.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-156461.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Variational Bayesian methods can sometimes be a good alternative to Markov Chain Monte Carlo numerical evaluation of probability distributions. They do this, as I understand it, by approximating the priors and posteriors as products of distributions for each parameter (mean field approximation). If prior and posterior distributions are conjugate (as is the case for many exponential families of distribution) then the resulting integrals are tractable, and VB methods stand a chance of working.\n\nWould it be possible to use VB methods where some/all of my parameters are modelled by truncated distributions?\n\nSpecifically, I am interested in using truncated multivariate normal distributions, but anything with \"hard limits\" would be relevant. I want to know whether I could use VB methods instead of the MCMC methods I currently use for this.",
+  "lean": "theorem main :\n    ∀ {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]\n      (μ : Measure X) (ν : Measure Y) [IsProbabilityMeasure ν]\n      (s : Set X) (hs : MeasurableSet s) (L : X → Y → ℝ),\n      (∀ x ∈ s, Integrable (L x) ν) →\n      let g : X → ℝ := fun x => ∫ y, L x y ∂ν\n      let Z : ℝ := ∫ x in s, Real.exp (g x) ∂μ\n      IntegrableOn (fun x => Real.exp (g x)) s μ → 0 < Z →\n      let p : X → ℝ := s.indicator (fun x => Real.exp (g x) / Z)\n      (∀ x, 0 ≤ p x) ∧ (∀ x ∉ s, p x = 0) ∧ Integrable p μ ∧\n      (∫ x, p x ∂μ) = 1 ∧\n      Integrable (fun x => p x * (g x - Real.log (p x))) μ ∧\n      (∫ x, p x * (g x - Real.log (p x)) ∂μ) = Real.log Z ∧\n      ∀ q : X → ℝ, (∀ x, 0 ≤ q x) → (∀ x ∉ s, q x = 0) →\n        Integrable q μ → (∫ x, q x ∂μ) = 1 →\n        Integrable (fun x => q x * (g x - Real.log (q x))) μ →\n        (∫ x, q x * (g x - Real.log (q x)) ∂μ) ≤\n          ∫ x, p x * (g x - Real.log (p x)) ∂μ",
+  "solution": {
+    "problem_id": "mo-156461",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-156461.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:07:24.561452+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:17:04Z"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "oeis-a164734",
+  "title": "A164734: Number of n-digit cycles of length 2 under the Kaprekar map A151949.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 8,
+  "points": 16,
+  "ref": "https://oeis.org/A164734",
+  "module": "OMAStatements.S_oeis_a164734",
+  "file": "statements/oeis-a164734.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a164734.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectures from Chai Wah Wu, Apr 13 2024: a(n) = a(n-7) + a(n-9) + a(n-14) - a(n-16) - a(n-21) - a(n-23) + a(n-30) for n > 41. G.f.: x*(-x^40 - x^38 - x^36 + x^33 - x^32 + 2*x^31 - x^30 + 2*x^29 - x^28 + x^27 + x^25 - x^24 + 2*x^23 - x^22 + 2*x^21 - 2*x^20 + x^19 - x^16 - x^15 - x^14 + x^13 - x^12 + x^11 - x^4)/(x^30 - x^23 - x^21 - x^16 + x^14 + x^9 + x^7 - 1). · G.f.: x^5 + x^13/(1-x^2) + x^16/((1-x^7)*(1-x^9)*(1-x^14)). The three terms count the three families of 2-cycles described in the Comments. This g.f. equals the one conjectured by Chai Wah Wu above.",
+  "lean": "theorem main :\n    (∀ n : ℕ, 41 < n →\n      (a n : ℤ) = a (n - 7) + a (n - 9) + a (n - 14) - a (n - 16) - a (n - 21) - a (n - 23) +\n        a (n - 30)) ∧\n    (PowerSeries.mk fun n => (a n : ℚ)) *\n        (X ^ 30 - X ^ 23 - X ^ 21 - X ^ 16 + X ^ 14 + X ^ 9 + X ^ 7 - 1) =\n      X * (-X ^ 40 - X ^ 38 - X ^ 36 + X ^ 33 - X ^ 32 + 2 * X ^ 31 - X ^ 30 + 2 * X ^ 29 - X ^ 28 +\n        X ^ 27 + X ^ 25 - X ^ 24 + 2 * X ^ 23 - X ^ 22 + 2 * X ^ 21 - 2 * X ^ 20 + X ^ 19 - X ^ 16 -\n        X ^ 15 - X ^ 14 + X ^ 13 - X ^ 12 + X ^ 11 - X ^ 4) ∧\n    (PowerSeries.mk fun n => (a n : ℚ)) * ((1 - X ^ 2) * (1 - X ^ 7) * (1 - X ^ 9) * (1 - X ^ 14)) =\n      X ^ 5 * ((1 - X ^ 2) * (1 - X ^ 7) * (1 - X ^ 9) * (1 - X ^ 14)) +\n        X ^ 13 * ((1 - X ^ 7) * (1 - X ^ 9) * (1 - X ^ 14)) + X ^ 16 * (1 - X ^ 2)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a164734.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ n : ℕ, coeff n ((X : ℚ⟦X⟧) ^ 5 + X ^ 13 * (1 - X ^ 2)⁻¹ +\n      X ^ 16 * ((1 - X ^ 7) * (1 - X ^ 9) * (1 - X ^ 14))⁻¹) ≤ (a n : ℚ)"
+    },
+    {
+      "id": "oeis-a164734.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ n : ℕ, (a n : ℚ) ≤ coeff n ((X : ℚ⟦X⟧) ^ 5 + X ^ 13 * (1 - X ^ 2)⁻¹ +\n      X ^ 16 * ((1 - X ^ 7) * (1 - X ^ 9) * (1 - X ^ 14))⁻¹)"
+    }
+  ],
+  "enriched_utc": "2026-12-04T03:17:41Z"
+}

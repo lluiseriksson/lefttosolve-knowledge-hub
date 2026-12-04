@@ -1,0 +1,36 @@
+{
+  "id": "mo-438749",
+  "title": "Power series of the modified Bessel function of the second kind",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/438749",
+  "module": "OMAStatements.S_mo_438749",
+  "file": "statements/mo-438749.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-438749.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for a power series representation of\n$$ \\frac{1}{K_{\\nu}(x)}, $$\nwhere $K_{\\nu}$ denotes the modified Bessel function of the second kind and $\\nu>-1/2$ is not an integer.\nI know that such representations exist for the modified Bessel function of the first kind (e.g. here: https://www.sciencedirect.com/science/article/pii/S0893965910000546) and I know that one can express the modified Bessel function of the second kind as a double sum (https://arxiv.org/pdf/1506.04283.pdf).",
+  "lean": "theorem main :\n    ∀ ν : ℝ, -(1 / 2) < ν → (∀ k : ℤ, ν ≠ (k : ℝ)) →\n      ∃ (f : ℝ → ℝ) (a : ℕ → ℝ) (r : ENNReal),\n        HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars ℝ a) 0 r ∧\n        ∀ x : ℝ, 0 < x → x ∈ Metric.eball (0 : ℝ) r → f x = (besselK ν x)⁻¹",
+  "solution": {
+    "problem_id": "mo-438749",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-438749.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:01:06.465221+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:17:14Z"
+}

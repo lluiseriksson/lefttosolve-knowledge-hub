@@ -1,25 +1,29 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #60
+# Left-to-Solve Live Knowledge Digest — Cycle #61
 
-- **Updated (UTC):** `2026-12-04T03:07:27Z`
+- **Updated (UTC):** `2026-12-04T03:17:42Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,704` problems (`262` live agents on `248` problems)
-- **Total Lean-Verified Solved Proofs:** `33,807` (new this cycle: **`+21`**)
-- **By Outcome:** `open=2,691` | `pending=7,686` | `known=7,638` | `step=13,837` | `misstated=1,873` | `warmup=82`
+- **Catalog Total:** `62,704` problems (`261` live agents on `252` problems)
+- **Total Lean-Verified Solved Proofs:** `33,811` (new this cycle: **`+4`**)
+- **By Outcome:** `open=2,691` | `pending=7,687` | `known=7,639` | `step=13,839` | `misstated=1,873` | `warmup=82`
 - **Cross-Referenced Against:** `407` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-04T03:09:19` | `oeis-a164734` | `known` | `reduction_root` | general | `equiangular-lines-sharp-fixed-angle-families`, `unary-tracker-t-count-lower-bounds` | A164734: Number of n-digit cycles of length 2 under the Kaprekar map A15194 |
+| `2026-12-04T03:09:19` | [`oeis-a164734.R1.H2`](https://github.com/lefttosolve2/open-math-agents/pull/173562#proofs/oeis-a164734.R1.H2.lean) | `step` | `proof` | general | — | Step H2 of A164734: Number of n-digit cycles of length 2 under the Kaprekar |
+| `2026-12-04T03:07:58` | `Erdos99.erdos_99` | `open` | `reduction_root` | erdos_combinatorics_graphs | `erdos-1033-triangle-degree-sum`, `erdos-36-minimum-overlap`, `coding-discrete-information-geometry` | Erdős Problem 99 |
+| `2026-12-04T03:07:58` | [`Erdos99.erdos_99.R3.H1`](https://github.com/lefttosolve2/open-math-agents/pull/173486#proofs/Erdos99.erdos_99.R3.H1.lean) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation` | Step H1 of Erdős Problem 99 |
+| `2026-12-04T03:02:59` | [`oeis-a223541`](https://github.com/lefttosolve2/open-math-agents/pull/171626#proofs/oeis-a223541.lean) | `known` | `proof` | general | `det-matrix-product-verification-certificates` | A223541: Array T(m,n) = nim-product(2^m,2^n) (m>=0, n>=0) read by antidiago |
+| `2026-12-04T03:02:17` | [`mo-447066`](https://github.com/lefttosolve2/open-math-agents/pull/171626#proofs/mo-447066.lean) | `pending` | `proof` | general | `harmonic-uncertainty-frame-geometry`, `tape-multiplication-certificates` | Multiplication on the Schwartz space |
 | `2026-12-04T02:58:21` | [`mo-235797`](https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-235797.lean) | `pending` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `lean-rooted-tree-polymer-expansion`, `respaldo-rooted-tree-catalan-closure`, `spectral-graph-extremal-geometry` | Number of rooted spanning forests |
-| `2026-12-04T02:57:33` | `Erdos911.erdos_911` | `open` | `reduction_root` | erdos_combinatorics_graphs | `spectral-graph-extremal-geometry`, `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves` | Erdős Problem 911 |
 | `2026-12-04T02:57:33` | [`mo-231685`](https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-231685.lean) | `pending` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `spectral-graph-extremal-geometry`, `extension-complexity-nonadditivity-certificates`, `non-tracial-kms-ancilla-collapse-ricci` | Calculating a Combinatorial Generalization of Planar Convex Hulls |
 | `2026-12-04T02:57:30` | [`mo-229725`](https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-229725.lean) | `pending` | `proof` | spectral_matrix_operator_pde | `det-matrix-product-verification-certificates`, `harmonic-uncertainty-frame-geometry`, `matrix-logdet-means-resolvent-perron` | A Gaussian integral over complex variables by a defined Green's function fo |
 | `2026-12-04T02:57:29` | [`mo-224015`](https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-224015.lean) | `pending` | `proof` | general | `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry` | Boomerangs in Polya's orchard |
 | `2026-12-04T02:57:27` | [`mo-22276`](https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-22276.lean) | `pending` | `proof` | spectral_matrix_operator_pde | `det-matrix-product-verification-certificates`, `non-tracial-kms-ancilla-collapse-ricci`, `control-papers` | How to write down the determinant of a quasi-isomorphism? |
 | `2026-12-04T02:56:40` | [`mo-222477`](https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-222477.lean) | `pending` | `proof` | analytic_number_theory_arithmetic, spectral_matrix_operator_pde, algebra_complexity_coding_info | `matrix-verification-sharp-constant-and-nonscalar`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix` | Nonconvex function on the singular value vectors of projected matrix |
 | `2026-12-04T02:55:53` | [`mo-220348`](https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-220348.lean) | `pending` | `proof` | general | `quantum-entropic-metric-geometry`, `ac0-not-in-bqac0-qpoly-certificates`, `asymptotic-spectrum-geometry-certificates` | Determining N d-points yielding equal sums of Euclidean distances from M s- |
-| `2026-12-04T02:55:26` | `OeisA945.every_prime_occurs` | `open` | `reduction_root` | analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Euclid-Mullin sequence |
 | `2026-12-04T02:55:25` | [`mo-218849`](https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-218849.lean) | `pending` | `proof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `det-matrix-product-verification-certificates`, `extensive-form-nfce-sharp-gap-and-hardness`, `gaussian-steering-analytic-saturation-and-chsh` | Closed form for Gaussian-like integral |
 | `2026-12-04T02:55:22` | [`mo-218535`](https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-218535.lean) | `pending` | `proof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `gaussian-steering-analytic-saturation-and-chsh`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix` | Distribution of the RKHS norm of the posterior of a Gaussian process |
 | `2026-12-04T02:55:19` | [`mo-21482`](https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-21482.lean) | `pending` | `proof` | yang_mills_lattice_qft, algebra_complexity_coding_info | `vinogradov-two-source-extractors-certificates`, `pascal-repeated-entries-sharp-density`, `respaldo-lean-gaussian-field` | Haar measure on strictly upper triangular matrices |
@@ -52,16 +56,12 @@
 | `2026-12-04T02:41:23` | [`oeis-a363957`](https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/oeis-a363957.lean) | `pending` | `proof` | general | `erdos128-matching-intersection` | A363957: Intersection of A035046 and A226777. |
 | `2026-12-04T02:40:40` | [`oeis-a333852`](https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/oeis-a333852.lean) | `pending` | `proof` | general | `erdos-1033-triangle-degree-sum`, `openai-simple-polytope-diameter-certificates`, `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ` | A333852: Irregular triangle read by rows: representative simple difference  |
 | `2026-12-04T02:39:55` | [`oeis-a225973`](https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/oeis-a225973.lean) | `pending` | `proof` | general | `paper150-higher-dim-partitions`, `delegation-downward-closed-certificates` | A225973: Number of union-closed partitions of weight n. |
-| `2026-12-04T02:39:45` | [`oeis-a194828`](https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/oeis-a194828.lean) | `pending` | `proof` | analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | A194828: Odd numbers n>5 in the representation n=2*p+q, p, q prime, q minim |
-| `2026-12-04T02:39:01` | [`oeis-a173817`](https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/oeis-a173817.lean) | `pending` | `proof` | analytic_number_theory_arithmetic | `erdos-1033-triangle-degree-sum`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | A173817: The half of sum of the numbers in the n-th row of Gilbreath's tria |
-| `2026-12-04T02:38:56` | [`oeis-a135406`](https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/oeis-a135406.lean) | `pending` | `proof` | analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | A135406: Sum of squares of gaps between consecutive semiprimes. |
-| `2026-12-04T02:38:31` | [`mo-98511`](https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/mo-98511.lean) | `pending` | `proof` | algebra_complexity_coding_info | `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry` | Associating an ideal to a subdivision |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 70 | 3453 | `2026-12-04T02:26:32` | `R2.H1.R1.H2.R1.H2.R1.H2.R1.H1`, `R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R2.H1`, `R2.H1.R1.H1.R2.H2.R3.H3.R3.H1` |
+| `Erdos1052.erdos_1052` | 63 | 3453 | `2026-12-04T02:26:32` | `R2.H1.R1.H2.R1.H2.R1.H2.R1.H1`, `R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R2.H1`, `R2.H1.R1.H1.R2.H2.R3.H3.R3.H1` |
 | `Erdos101.erdos_101` | 11 | 1104 | `2026-12-04T02:45:07` | `R1.H2.R2.H2.R3.H2.R1.H3.R3.H3`, `R3.H2.R3.H2.R2.H2.R1.H3.R2.H3`, `R1.H2.R2.H2.R2.H2.R3.H3.R2.H3` |
 | `arxiv-2509.07792` | 8 | 8 | `2026-12-03T09:40:12` | `R1.H2.R1.H1`, `R1.H1.R1.H1`, `R1.H1.R1.H2` |
 | `Erdos1.erdos_1.variants.least_N_9` | 6 | 323 | `2026-12-03T16:15:29` | `R2.H2.R1.H2.R1.H4.R1.H1`, `R2.H2.R1.H2.R1.H3.R1.H3`, `R2.H2.R1.H2.R1.H1.R1.H1` |
@@ -74,6 +74,8 @@
 | `WeierstrassCurve.Affine.Rat.weakBSD` | 2 | 102 | `2026-12-03T17:37:40` | `R3.H2.R2.H2.R1.H2.R1.H4`, `R3.H2.R2.H2.R1.H2.R1.H1`, `R1.H2.R2.H2` |
 | `Erdos5.erdos_5.variants.goldston_pintz_yildirim` | 2 | 8 | `2026-12-03T09:03:13` | `R1.H2.R1.H1`, `R1.H3.R1.H1`, `R2.H1` |
 | `Green14.W_3_13` | 2 | 47 | `2026-12-03T04:17:41` | `R1.H1.R1.H2.R1.H3`, `R1.H1.R1.H2.R1.H4`, `R1.H1.R1.H2.R1.H1` |
+| `oeis-a164734` | 1 | 1 | `2026-12-04T03:09:19` | `R1.H2` |
+| `Erdos99.erdos_99` | 1 | 2 | `2026-12-04T03:07:58` | `R3.H1`, `R1.H1` |
 | `Erdos911.erdos_911` | 1 | 1 | `2026-12-04T02:57:33` | `R1.H1` |
 | `OeisA945.every_prime_occurs` | 1 | 1 | `2026-12-04T02:55:26` | `R1.H1` |
 | `Kourovka.1.74.kourovka_1_74.variants.tarski_monster` | 1 | 2 | `2026-12-04T02:34:03` | `R2.H1`, `R1.H2` |
@@ -84,5 +86,3 @@
 | `oeis-a396363` | 1 | 1 | `2026-12-04T00:22:54` | `R1.H1` |
 | `Erdos667.erdos_667` | 1 | 1 | `2026-12-04T00:22:54` | `R1.H1` |
 | `PartitionParity.bellaiche_nicolas.even` | 1 | 3 | `2026-12-04T00:13:06` | `R2.H2`, `R2.H1`, `R1.H2` |
-| `oeis-a281977` | 1 | 1 | `2026-12-04T00:00:47` | `R1.H1` |
-| `oeis-a350577` | 1 | 1 | `2026-12-04T00:00:45` | `R1.H2` |

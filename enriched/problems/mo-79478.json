@@ -1,0 +1,36 @@
+{
+  "id": "mo-79478",
+  "title": "Latent State and Parameter Learning in Kalman Filter",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/79478",
+  "module": "OMAStatements.S_mo_79478",
+  "file": "statements/mo-79478.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-79478.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to estimate the latent factor, evolution matrix and the observation matrix of a linear Kalman filter in a Gibbs sampling Framework.\n\nHowever, when I test my model on simulated data, the median of the posterior distribution fails to collapse to the \"true\" value.\n\nThe kalman filter takes the following form\n\n$Y_t = HX_t + \n\\epsilon_y $\n\n$ X_t = \\beta X_{t-1} + \\epsilon_x$\n\nWhere $X_t$ is a scalar and $Y_t$ is a $n*1$ vector. $\\epsilon_y$ are assumed to be multivariate normal and $\\epsilon_x$ is normal.\n\nThe prior is the simplest conjugate form possible. \n\n$\\epsilon_x \\sim N(0, \\sigma_x^2)$, $\\sigma_x^2$ distributed Inverse Gamma.\n\n$\\epsilon_y \\sim N(0, I\\sigma_y^2)$, $\\sigma_y^2$ distributed Inverse Gamma.\n\n$\\beta \\sim N(b, B\\sigma_x^2)$ \n\n$H \\sim N(b_H,B_H\\sigma_y^2)$ \n\nHere is my Gibbs scheme \n\n(a)Draw $X^*$ conditioning on all the parameters by forward filtering back ward smoothing (FFBS).\n\n(b) Update the posterior of the $\\epsilon _x, \\epsilon _y$ and draw new observations\n\n(c) Update the posterior of the $H, \\beta$ and draw new observations\n\nFor programming side, I unit test the FFBS algorithm and I implement the same Bayesian setup with the particle learning filter and …",
+  "lean": "theorem main :\n    ∀ (Ω : Type) (n : ℕ) (β : ℝ) (H : Fin n → ℝ)\n      (q : ℝ) (_ : 0 < q) (X U : ℕ → Ω → ℝ)\n      (V : ℕ → Ω → Fin n → ℝ)\n      (_ : ∀ t ω, X (t+1) ω = β * X t ω + U t ω)\n      (c : ℝ) (_ : c ≠ 0),\n      (∀ t ω, c * X (t+1) ω = β * (c * X t ω) + c * U t ω) ∧\n      (∀ t ω i, (H i / c) * (c * X t ω) + V t ω i = H i * X t ω + V t ω i) ∧\n      0 < c^2 * q ∧ (c^2 ≠ 1 → c^2 * q ≠ q)",
+  "solution": {
+    "problem_id": "mo-79478",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-79478.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:02:56.907796+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:17:11Z"
+}

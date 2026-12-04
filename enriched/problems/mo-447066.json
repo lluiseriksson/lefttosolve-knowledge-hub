@@ -1,0 +1,36 @@
+{
+  "id": "mo-447066",
+  "title": "Multiplication on the Schwartz space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/447066",
+  "module": "OMAStatements.S_mo_447066",
+  "file": "statements/mo-447066.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447066.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is $(f,g)\\mapsto fg: \\mathcal{S}^2\\to \\mathcal{S}$ surjective? Here, $\\mathcal{S}$ is the set of complex-valued Schwartz functions on $\\mathbb{R}$.",
+  "lean": "theorem main :\n    ∀ h : SchwartzMap ℝ ℂ, ∃ f g : SchwartzMap ℝ ℂ, ∀ x : ℝ, f x * g x = h x",
+  "solution": {
+    "problem_id": "mo-447066",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171626#proofs/mo-447066.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T03:02:17.37048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:16:56Z"
+}

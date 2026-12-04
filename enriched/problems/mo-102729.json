@@ -1,0 +1,37 @@
+{
+  "id": "mo-102729",
+  "title": "Axioms for zeta function of a scheme",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/102729",
+  "module": "OMAStatements.S_mo_102729",
+  "file": "statements/mo-102729.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-102729.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there any set of axioms that characterize completely the zeta function of a scheme over a finite field of characteristic $p$?",
+  "lean": "theorem main : ∀ (N : ℕ → ℕ) (Z : PowerSeries ℚ),\n    Z = zeta N ↔ PowerSeries.coeff 0 Z = 1 ∧\n      ∀ n : ℕ, (n + 1 : ℚ) * PowerSeries.coeff (n + 1) Z =\n        ∑ i ∈ Finset.range (n + 1), (N (i + 1) : ℚ) * PowerSeries.coeff (n - i) Z",
+  "solution": {
+    "problem_id": "mo-102729",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-102729.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:05:50.949615+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:17:07Z"
+}

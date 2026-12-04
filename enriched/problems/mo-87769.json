@@ -1,0 +1,36 @@
+{
+  "id": "mo-87769",
+  "title": "Variational Formulation of Boundary Value Problems With Unknown on the boundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/87769",
+  "module": "OMAStatements.S_mo_87769",
+  "file": "statements/mo-87769.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-87769.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that we have a linear operator equation on $\\Omega$ with Lipschitz boundary $\\partial \\Omega$,\n\n\\begin{eqnarray}\nLu &=& \\frac{\\partial u}{\\partial t}, \nu(x,0) &=& u_0 \\; \\; \\mbox{in}\\; \\Omega \\\\\n\\end{eqnarray}\n\nwhere $L$ is a Parabolic operator. Furthermore, we consider a situation whereby on a portion of the boundary, say $\\Gamma \\subset \\partial \\Omega$ we have Robin conditions with an unknown function $\\tilde{u} :\\partial \\Omega \\times [0,T] \\rightarrow \\mathbb{R}$ posed in the following way\n\n\\begin{equation}\n \\tilde{u}_t =\\frac{\\partial u}{\\partial \\nu} = cu + \\tilde{u}, \\; \\mbox{on}\\; \\partial \\Omega.\n\\end{equation}\n\nQuestion: Whats the best variational formulation for this problem?\n\nI have investigated a weak - strong formulation, whereby the main operator equation is transformed to its weak form using the second equality of the boundary condition and coupling that with a strong part( classical ) form of the first equality of the boundary condition. Moreover on $\\partial \\Omega \\cap \\Gamma^c$ we have Dirichlet boundary data.\nIt is worth noting that we assume suitable regularity for both unknown function.\n\nI have consulted literature on Free boundary problems …",
+  "lean": "theorem main :\n  ∀ {V H B D : Type*} [AddCommGroup V] [Module ℝ V]\n    [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n    [NormedAddCommGroup B] [InnerProductSpace ℝ B]\n    [AddCommGroup D] [Module ℝ D]\n    (j : V →ₗ[ℝ] H) (r : V →ₗ[ℝ] B) (d : V →ₗ[ℝ] D)\n    (L : V →ₗ[ℝ] H) (N : V →ₗ[ℝ] B) (C : B →ₗ[ℝ] B)\n    (a : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)\n    (green : ∀ z v, d v = 0 → inner ℝ (L z) (j v) = -a z v + inner ℝ (N z) (r v))\n    (interior : ∀ h : H, (∀ v, d v = 0 → r v = 0 → inner ℝ h (j v) = 0) → h = 0)\n    (traces : ∀ b : B, (∀ v, d v = 0 → inner ℝ b (r v) = 0) → b = 0)\n    (T : ℝ) (u : ℝ → V) (w : ℝ → B) (u0 : H) (g : ℝ → D)\n    (hu : DifferentiableOn ℝ (fun t => j (u t)) (Set.Ioo 0 T))\n    (hw : DifferentiableOn ℝ w (Set.Ioo 0 T)),\n    let p := deriv (fun t => j (u t)); let q := deriv w\n    (j (u 0) = u0 ∧ (∀ t ∈ Set.Icc 0 T, d (u t) = g t) ∧\n      ∀ t ∈ Set.Ioo 0 T, p t = L (u t) ∧ q t = N (u t) ∧\n        N (u t) = C (r (u t)) + w t) ↔\n    (j (u 0) = u0 ∧ (∀ t ∈ Set.Icc 0 T, d (u t) = g t) ∧\n      ∀ t ∈ Set.Ioo 0 T, ∀ v, d v = 0 → ∀ b : B,\n        inner ℝ (p t) (j v) + a (u t) v + inner ℝ (q t) b =\n          inner ℝ (C (r (u t)) + w t) (r v) + inner ℝ (C (r (u t)) + w t) b)",
+  "solution": {
+    "problem_id": "mo-87769",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-87769.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:03:23.992014+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:17:10Z"
+}

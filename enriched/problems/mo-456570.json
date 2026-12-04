@@ -1,0 +1,36 @@
+{
+  "id": "mo-456570",
+  "title": "Snakes on a plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 39,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/456570",
+  "module": "OMAStatements.S_mo_456570",
+  "file": "statements/mo-456570.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-456570.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A sleeping bag for a baby snake in $d$ dimensions (no, really) is a subset of $\\mathbb{R}^d$ which can cover (via translation and rotation) every (piecewise-smooth for concreteness) curve of unit length in $\\mathbb{R}^d$. For $d=2$ this was posed by Moser, and Stewart asked about the $d=3$ case; the above-linked paper by Hastad/Linusson/Wastlund constructs low-volume sleeping bags in all dimensions $\\ge 3$.\n\nA couple of my colleagues and I were talking about the relationship (if any) between the $d=2$ and $d=3$ versions of the problem. Roughly speaking, suppose $X$ is a \"reasonably small\" $3$-sleeping bag; must some cross section of $X$ be a $2$-sleeping bag? We discussed it for a bit, and it's not obvious to us which of the following (if either) is actually stringent: requiring that some cross section is a sleeping bag, or that no cross section is a sleeping bag.\n\nTo be precise:\n\nLet $v$ be the infimum of the volumes of $3$-sleeping bags. Is it the case that, for every $\\epsilon>0$,\n\n• there is some $3$-sleeping bag with volume $\\le v+\\epsilon$ which does contain a $2$-sleeping bag as a cross section? (EDIT: As Will Sawin points out below, in order to avoid a trivial answer to …",
+  "lean": "theorem main :\n    ∀ ε : NNReal, 0 < ε →\n      ∃ S : Set (Space 3),\n        IsSleepingBag S ∧ volume S ≤ infimumVolume + (ε : ℝ≥0∞) ∧\n          ¬ HasPlanarSleepingBag S",
+  "solution": {
+    "problem_id": "mo-456570",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144634",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-04T00:00:49.867074+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:17:16Z"
+}

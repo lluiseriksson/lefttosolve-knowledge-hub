@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T03:07:27Z` (Cycle #60).
+Updated `2026-12-04T03:17:42Z` (Cycle #61).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -34,6 +34,8 @@ Updated `2026-12-04T03:07:27Z` (Cycle #60).
   - Open step: `oeis-a282562.R1.H2`
 - **`oeis-a088508`** (1 open steps remaining; repos: general)
   - Open step: `oeis-a088508.R1.H2`
+- **`oeis-a164734`** (1 open steps remaining; repos: equiangular-lines-sharp-fixed-angle-families, unary-tracker-t-count-lower-bounds)
+  - Open step: `oeis-a164734.R1.H1`
 - **`mo-478499`** (2 open steps remaining; repos: choi-tensor-power-positivity-and-indecomposability, paper134-walled-brauer-classification-npt-bound-entanglement, qst-resolvent-monotones-complete-convertibility, border-vp-vnp-residue-certificates, non-tracial-kms-ancilla-collapse-ricci, positive-grassmannian-plucker-chasm)
   - Open step: `mo-478499.R1.H1`
   - Open step: `mo-478499.R1.H2`
@@ -76,13 +78,10 @@ Updated `2026-12-04T03:07:27Z` (Cycle #60).
 - **`oeis-a374645`** (2 open steps remaining; repos: equiangular-lines-sharp-fixed-angle-families, equiangular-lines-dim18-20-certificates, openai-omega-nine-fourths-lower-bound-certificates, positive-grassmannian-plucker-chasm, real-equiangular-lines-18-20-certificates, unary-tracker-t-count-lower-bounds)
   - Open step: `oeis-a374645.R1.H1`
   - Open step: `oeis-a374645.R1.H2`
-- **`mo-103359`** (2 open steps remaining; repos: dynamical-contraction-symplectic-geometry, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, non-tracial-kms-ancilla-collapse-ricci, paper135-geodesic-flow-loglip, point-span-tangent-absorption)
-  - Open step: `mo-103359.R1.H1`
-  - Open step: `mo-103359.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `70` steps solved in last 24h (`3453` total solved steps)
+- **`Erdos1052.erdos_1052`**: `63` steps solved in last 24h (`3453` total solved steps)
 - **`Erdos101.erdos_101`**: `11` steps solved in last 24h (`1104` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `6` steps solved in last 24h (`323` total solved steps)
@@ -95,6 +94,8 @@ Updated `2026-12-04T03:07:27Z` (Cycle #60).
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `2` steps solved in last 24h (`102` total solved steps)
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`Green14.W_3_13`**: `2` steps solved in last 24h (`47` total solved steps)
+- **`oeis-a164734`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`Erdos99.erdos_99`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`Erdos911.erdos_911`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`OeisA945.every_prime_occurs`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`Kourovka.1.74.kourovka_1_74.variants.tarski_monster`**: `1` steps solved in last 24h (`2` total solved steps)
@@ -110,5 +111,3 @@ Updated `2026-12-04T03:07:27Z` (Cycle #60).
 - **`oeis-a099120`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a275598`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a337082`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`oeis-a276290`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`oeis-a302983`**: `1` steps solved in last 24h (`1` total solved steps)

@@ -1,0 +1,37 @@
+{
+  "id": "mo-248407",
+  "title": "Local diffeomorphism (étale maps) in terms of infinitesimal tubular neighborhood?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/248407",
+  "module": "OMAStatements.S_mo_248407",
+  "file": "statements/mo-248407.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-248407.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this MO question I asked for some help with several definitions of formally etale maps. The definitions I'm asking about are 'isomorphism of tangent spaces', i.e the square below is a pullback\n$$\\require{AMScd} \\begin{CD}\n TM @>{df}>> TN\\\\ @V{\\pi}VV @VV{\\pi^\\prime}V\\\\\n M @>>{f}> N,\n \\end{CD}$$\nand the right lifting property against infinitesimal extensions, i.e for surjections with nilpotent kernel $\\hat R\\twoheadrightarrow R$ the existence of a unique diagonal filler\n$$\\array{\n \\operatorname{Spec}R &\\longrightarrow& \\operatorname{Spec}B\n \\\\\n \\downarrow &\\nearrow& \\downarrow\n \\\\\n \\operatorname{Spec}\\hat R &\\longrightarrow& \\operatorname{Spec}A.\n }$$\n\nThere's a comment I would really like to unravel. It says:\n\n ... you should think of $\\operatorname{Spec}\\hat R$ as some kind of tubular neighborhood of $\\operatorname{Spec}R$, so the property is saying that you can lift (small enough) tubular neighborhoods along local diffeomorphisms. If you think about it for a while you'll see that this is more or less equivalent to being a local diffeomorphism.\n\nI thought about this for a while but didn't really get anywhere. I'm looking for:\n\n• Geometric intuition (in the usual Euclidean …",
+  "lean": "theorem main : ∀ {A B : Type} [CommRing A] [CommRing B] (f : A →+* B),\n    (∀ (R : Type) [CommRing R], Lifts f (TrivSqZeroExt.fstHom R R R).toRingHom) ↔\n    (∀ {T R : Type} [CommRing T] [CommRing R] (p : T →+* R),\n      Function.Surjective p → (∃ n : ℕ, RingHom.ker p ^ n = ⊥) → Lifts f p)",
+  "solution": {
+    "problem_id": "mo-248407",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170815#proofs/mo-248407.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:10:17.498248+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:16:59Z"
+}
