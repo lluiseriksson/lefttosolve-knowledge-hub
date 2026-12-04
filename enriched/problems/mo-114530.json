@@ -1,0 +1,36 @@
+{
+  "id": "mo-114530",
+  "title": "How to implement linear constraints that include several absolute values",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/114530",
+  "module": "OMAStatements.S_mo_114530",
+  "file": "statements/mo-114530.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-114530.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Dear all,\n\nI am trying to implement a linear constraint that includes several absolute values in the form: Abs(A) + Abs(B) + Abs(C) + Abs(D) + ... = 1\n\nSince the minimization problem includes quite a lot of variables (~100) it is not feasible to implement a linear constraint for each potential +/- combination. Currently I am using ALGLIB with the MINBLEIC Function. Hence, I think it is also not possible to use additional 0/1 indicator variables (i) and to estimate sth. like (2*i-1)*A.\n\nEvery help is very much appreciated!\nHugo",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (hn : 0 < n) (m : ℕ) (S : LinearSystem n m),\n     \n    S.feasibleX ≠ AbsSumOne n",
+  "solution": {
+    "problem_id": "mo-114530",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125998",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T02:56:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:47:15Z"
+}

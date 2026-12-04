@@ -1,0 +1,36 @@
+{
+  "id": "mo-314156",
+  "title": "What is the trace of the integral operator $(\\mathcal{L}f)(x)=\\int_0^\\infty (x \\wedge y)f(y) \\, d \\pi(y)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/314156",
+  "module": "OMAStatements.S_mo_314156",
+  "file": "statements/mo-314156.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314156.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\pi$ denote a probability measure on $[0,+\\infty)$ and let us assume that\n\n$$m:=\\int_0^\\infty x \\, \\mathrm{d} \\, \\pi(x)<+\\infty.$$\n\nLet us consider the integral operator $\\mathcal{L}$ on $L_2(\\pi)$ defined by\n\n$$(\\mathcal{L}f)(x)=\\int_0^\\infty (x \\wedge y)f(y) \\, d \\pi(y)$$\n\nOne can show that $\\mathcal{L}$ is self-adjoint and positive semidefinite.\n\nWe can show that $\\mathcal{L}$ is in the trace class and that the trace of $\\mathcal{L}$ is less than or equal to $m$. \n\nIs it actually equal to $m$?\n\nWe could not find this in standard textbooks on functional analysis (Lax, Yoshida, Reed-Simon)",
+  "lean": "theorem main : ∀ (π : Measure ℝ≥0) [IsProbabilityMeasure π],\n    (∫⁻ x, (x : ℝ≥0∞) ∂π) < ∞ →\n    ∀ (ι : Type) (b : HilbertBasis ι ℝ (Lp ℝ 2 π)),\n      HasSum (fun i ↦ kernelDiagonal π (b i)) (∫ x, (x : ℝ) ∂π)",
+  "solution": {
+    "problem_id": "mo-314156",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-314156.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T17:39:03.758936+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:46:58Z"
+}

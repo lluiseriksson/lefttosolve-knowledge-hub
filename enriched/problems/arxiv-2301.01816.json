@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2301.01816",
+  "title": "Towards a classification of multi-faced independences: a combinatorial approach",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Functional Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2301.01816",
+  "module": "OMAStatements.S_arxiv_2301_01816",
+  "file": "statements/arxiv-2301.01816.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2301.01816.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We discover in this way four (three up to trivial face-swapping) previously unknown moment-cumulant relations that give rise to symmetric universal products; to decide whether they are positive, and thus give rise to independences which can be used in an operator algebraic framework, remains an open problem.\n\nWe determine a set of necessary conditions on a partition-indexed family of complex numbers to be the \"highest coefficients\" of a positive and symmetric multi-faced universal product; i.e. the product associated with a multi-faced version of noncommutative stochastic independence, such as bifreeness. The highest coefficients of a universal product are the weights of the moment-cumulant relation for its associated independence. We show that these conditions are almost sufficient, in the sense that whenever the conditions are satisfied, one can associate a (automatically unique) symmetric universal product with the prescribed highest coefficients. Furthermore, we give a quite explicit description of such families of coefficients, thereby producing a list of candidates that must contain all positive symmetric universal products. We discover in this way four (three up to trivial face-swapping) previously unknown moment-cumulant relations that give rise to symmetric universal products; to decide whether they are positive, and …",
+  "lean": "theorem main : ∀ (kind : Kind) (k : ℕ) (moment : Bool → List (Letter k) → ℂ),\n    (∀ b, Positive (moment b)) → Positive (mixedMoment kind moment)",
+  "solution": {
+    "problem_id": "arxiv-2301.01816",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2301.01816.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T07:38:27.587196+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:47:04Z"
+}

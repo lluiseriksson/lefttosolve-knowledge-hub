@@ -1,0 +1,36 @@
+{
+  "id": "mo-304377",
+  "title": "Pascal's theorem for spherical hexagon",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/304377",
+  "module": "OMAStatements.S_mo_304377",
+  "file": "statements/mo-304377.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304377.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I draw a cyclic spherical hexagon and I check by geogebra that Pascal's theorem is true in this case.\n\nMy question 1. Is there simple proof for this?\n\nMy question 2. Can we change the circle on sphere by the curve like \"conic\" in plane?\n\nMy question 3. If we use orthogonal projection to project this configuration onto a plane. Which do the plane problem we obtain?",
+  "lean": "theorem main : ∀ (v : Fin 6 → Fin 3 → ℝ) (u : Fin 3 → ℝ) (c : ℝ),\n    (∀ i, v i ⬝ᵥ v i = 1) → u ≠ 0 → (∀ i, u ⬝ᵥ v i = c) →\n    Matrix.det (Matrix.of ![(v 0 ⨯₃ v 1) ⨯₃ (v 3 ⨯₃ v 4), (v 1 ⨯₃ v 2) ⨯₃ (v 4 ⨯₃ v 5),\n      (v 2 ⨯₃ v 3) ⨯₃ (v 5 ⨯₃ v 0)]) = 0",
+  "solution": {
+    "problem_id": "mo-304377",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124424",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T02:41:02.429586+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:47:19Z"
+}

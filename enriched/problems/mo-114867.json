@@ -1,0 +1,36 @@
+{
+  "id": "mo-114867",
+  "title": "Closed irreducible subset",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/114867",
+  "module": "OMAStatements.S_mo_114867",
+  "file": "statements/mo-114867.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-114867.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A nonempty subset $A$ of a topological space $X$ is called irreducible if, if $A\\subset A_{1}\\cup A_{2}$ and $A_{1}, A_{2}$ are closed subsets of $X$, then $A\\subset A_{1}$ or $A\\subset A_{2}$. We know that in a Hausdorff space $X$ a closed subset is irreducible if and only if it is a singleton. \n\nQuestions: When is a closed subset of a $T_{1}$-space irreducible? Is there an equivalent condition for it?",
+  "lean": "theorem main : ∀ {X : Type*} [TopologicalSpace X] (A : Set X),\n    IsIrreducibleSubset A ↔\n      ∀ U V : Set X,\n        IsOpen U → IsOpen V →\n        (A ∩ U).Nonempty → (A ∩ V).Nonempty →\n        (A ∩ U ∩ V).Nonempty",
+  "solution": {
+    "problem_id": "mo-114867",
+    "handle": "Volkopat",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121021",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T03:06:55.632654+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:47:11Z"
+}

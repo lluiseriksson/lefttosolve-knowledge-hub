@@ -1,0 +1,36 @@
+{
+  "id": "mo-337829",
+  "title": "Criterion to construct a $\\mathbb{Z}$-basis of a free $\\mathbb{Z}$-Lie algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/337829",
+  "module": "OMAStatements.S_mo_337829",
+  "file": "statements/mo-337829.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337829.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L(\\mathbb{Z},n)$ (resp. $L(\\mathbb{Q},n)$) be the free Lie algebra over $\\mathbb{Z}$ (resp. over $\\mathbb{Q}$) with generating set $\\{x_1,\\dots,x_n\\}$. \n\nLet $\\mathcal B$ be a $\\mathbb{Q}$-basis of $L(\\mathbb{Q},n)$ consisting of elements of the form $[x_{i_1},[x_{i_2},\\dots,[x_{i_{r-1}},x_{i_r}]\\dots]]$ for some $i_1,\\dots,i_r\\in\\{1,\\dots,n\\}$. Is $\\mathcal B$ automatically a $\\mathbb{Z}$-basis of $L(\\mathbb{Z},n)$?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (ι : Type) (B : Basis ι ℚ (FreeLieAlgebra ℚ (Fin n))),\n      (∀ i, B i ∈ words ℚ n) →\n      ∃ C : Basis ι ℤ (FreeLieAlgebra ℤ (Fin n)), ∀ i, rationalize n (C i) = B i",
+  "solution": {
+    "problem_id": "mo-337829",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-337829.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T17:39:09.446454+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:46:55Z"
+}

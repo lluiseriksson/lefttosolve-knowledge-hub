@@ -1,0 +1,36 @@
+{
+  "id": "mo-150888",
+  "title": "Is a particular set of polynomials dense in a set of functions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/150888",
+  "module": "OMAStatements.S_mo_150888",
+  "file": "statements/mo-150888.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-150888.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider the set $\\mathcal{F}$ of strictly increasing continuous functions from $[0;1]$ on $[0,1]$ that cancel in $0$ and are equal to $1$ in $1$. So, if $f\\in \\mathcal{F}$ one has $f(0)=0$ and $f(1)=1$.\nThe function $h_{a}(x)=x+ax(1-x)$ is associated to each number $a\\in[-1,1]$.\nOne can see that for all $a\\in[-1,1]$, $h_{a}\\in \\mathcal{F}$.\n\nWe consider now\n$$\\mathcal{A}_{n}=\\left\\{\\varphi_{a^{n}}=h_{a_{n}}\\circ\\ldots\\circ h_{a_{1}},{\\rm with}\\;a^{n}=(a_{1},\\ldots a_{n})\\in[-1,1]^{n}\\right\\}$$\nthe set of polynomials obtained by composing the $n$ fonctions $h_{a_{1}},\\ldots,h_{a_{n}} $.\nClearly, for all $n$ we have $\\mathcal{A}_{n}\\subset \\mathcal{F}.$\nNow here is my question :\nConsider $f\\in \\mathcal{F}$, is it possible to find for large enough $n$ a $\\varphi_{a^{n}}\\in \\mathcal{A}_{n}$ that approaches $f$ uniformly? In other terms, is the set $\\bigcup\\mathcal{A}_{n}$ dense in $(\\mathcal{F},\\| \\|_{\\infty})$ ?",
+  "lean": "theorem main :\n    ¬ (∀ f : ℝ → ℝ,\n      ContinuousOn f (Set.Icc 0 1) → StrictMonoOn f (Set.Icc 0 1) →\n      Set.MapsTo f (Set.Icc 0 1) (Set.Icc 0 1) → f 0 = 0 → f 1 = 1 →\n      ∀ ε : ℝ, 0 < ε →\n        ∃ a : List (Set.Icc (-1 : ℝ) 1),\n          ∀ x ∈ Set.Icc (0 : ℝ) 1, |evalParams a x - f x| < ε)",
+  "solution": {
+    "problem_id": "mo-150888",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125892",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T02:52:22.887788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:47:17Z"
+}

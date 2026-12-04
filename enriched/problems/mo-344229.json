@@ -1,0 +1,37 @@
+{
+  "id": "mo-344229",
+  "title": "Is this function embeddable in Euclidean space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/344229",
+  "module": "OMAStatements.S_mo_344229",
+  "file": "statements/mo-344229.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344229.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X = \\{v_1,\\ldots,v_n\\}$ be a set of vectors non-zero vectors $v_i \\ge 0$ and such that the vectors are pairwise linear independent. Define a function on this set $X$:\n\n$$d(v,w) = 1-\\frac{2 \\langle v, w \\rangle ^3}{|v|^2|w|^2(|v|^2+|w|^2)}$$\n\nMy question is, if this function is embedabble in Euclidean space. I am searching for a mapping $\\phi : X \\rightarrow \\mathbb{R}^N$ for some $N$ such that, for each $i,j$ we have:\n\n$$|\\phi(v_i)-\\phi(v_j)| = d(v_i,v_j)$$\n\nwhere $|.|$ denotes the Euclidean norm.\n\nIs this possible?\n\n(This would answer the specific question about the embeddability of the abc-metric $d(a,b) = 1-\\frac{2 \\gcd(a,b)^3}{ab(a+b)}$ in Euclidean space in a positive way and would prove that $d$ as above is a metric for $X$.)\n\nThanks for your help!\n\nEdit:\nAs stated above, the question has a negative answer. There exist examples of vectors which violate Schoenbergs criterion of positive definiteness of the Gram matrix $\\frac{1}{2}(d(x_0,x_i)^2+d(x_0,x_j)^2-d(x_i,x_j)^2)$. Hence I am hoping that the construction below will work somehow:\n\nHere is an example for the application I have in mind:\nLet $X_a = \\{ a/k | 1 \\le k \\le a\\}$ for a natural number $a$. Then $X_a \\cap X_b …",
+  "lean": "theorem main : ∀ (m n : ℕ) (v : Fin n → Fin m → ℝ),\n    (∀ i, v i ≠ 0) → (∀ i k, 0 ≤ v i k) →\n    (∀ i j, i ≠ j → LinearIndependent ℝ ![v i, v j]) →\n    ∃ N : ℕ, ∃ φ : Fin n → EuclideanSpace ℝ (Fin N),\n      ∀ i j, ‖φ i - φ j‖ = d (v i) (v j)",
+  "solution": {
+    "problem_id": "mo-344229",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125438",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T03:10:29.244455+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:47:07Z"
+}

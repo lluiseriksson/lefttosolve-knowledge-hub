@@ -1,0 +1,36 @@
+{
+  "id": "mo-253019",
+  "title": "Methods to check if an ideal of a polynomial ring is prime",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/253019",
+  "module": "OMAStatements.S_mo_253019",
+  "file": "statements/mo-253019.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253019.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix $\\ell \\geq 3$, $r \\geq 2$ and $1 \\leq k \\leq \\ell - 1$ and $z_1, \\ldots, z_\\ell \\in \\mathbb{C}$ with $z_i \\neq 0$ for all $i$ and $z_i \\neq z_j$ for all $i \\neq j$. Now consider the (irreducible, non-homogeneous) polynomials\n\n$q_i = z_{\\ell}x_i^r - z_ix_{\\ell}^r - (z_{\\ell} - z_i)$ for $1 \\leq i < \\ell$ and\n\n$p = z_\\ell x_0^{r + k} - x_1\\cdots x_k(1 - x_{\\ell}^r)$\n\nin $R = \\mathbb{C}[x_0, \\ldots, x_{\\ell}]$. I am interested in the ideal $I = (q_1, \\ldots, q_{\\ell - 1}, p) \\subset R$. After having computed examples using Sage/Singular, I think that $I$ is prime, but I don't see how to prove this. Does anyone know some method which could be applied to this ideal to check if it is prime?",
+  "lean": "theorem main :\n    ∀ (ℓ r k : ℕ) (z : ℕ → ℂ), 3 ≤ ℓ → 2 ≤ r → 1 ≤ k → k ≤ ℓ - 1 →\n      (∀ i ∈ Finset.Icc 1 ℓ, z i ≠ 0) →\n      (∀ i ∈ Finset.Icc 1 ℓ, ∀ j ∈ Finset.Icc 1 ℓ, i ≠ j → z i ≠ z j) →\n      (I ℓ r k z).IsPrime",
+  "solution": {
+    "problem_id": "mo-253019",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-253019.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T17:38:48.366446+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:46:53Z"
+}

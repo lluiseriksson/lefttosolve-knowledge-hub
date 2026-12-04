@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a380038",
+  "title": "A380038: Triangle read by rows: T(n, k) = T(n-k, k) - T(n-k+1, k-1), T(n, 0) = A010815(n-1), and T(0, 0) = 1.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A380038",
+  "module": "OMAStatements.S_oeis_a380038",
+  "file": "statements/oeis-a380038.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a380038.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The initializing column T(n>0, 0) can be chosen at random. It is conjectured that T(n, 0) = A010815(n-1) minimizes the row-wise sum of absolute values for growing n.",
+  "lean": "theorem main : ∃ N : ℕ, ∀ n ≥ N, ∀ col : ℕ → ℤ,\n    rowNorm pentagonalCoefficient n ≤ rowNorm col n",
+  "solution": {
+    "problem_id": "oeis-a380038",
+    "handle": "marcusbuffett",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/115552",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T03:06:54.344354+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:47:13Z"
+}
