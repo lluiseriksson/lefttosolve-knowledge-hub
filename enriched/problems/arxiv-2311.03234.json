@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2311.03234",
+  "title": "Combinatorics of nondeterministic walks",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2311.03234",
+  "module": "OMAStatements.S_arxiv_2311_03234",
+  "file": "statements/arxiv-2311.03234.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2311.03234.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture the same is true for nondeterministic excursions, and we present python and Maple packages to support our conjecture.\n\nThis paper introduces nondeterministic walks, a new variant of one-dimensional discrete walks. The main difference to classical walks is that its nondeterministic steps consist of sets of steps from a predefined set such that all possible extensions are explored in parallel. We discuss in detail the most natural nondeterministic step sets (Dyck and Motzkin step sets), and show that several nondeterministic classes of lattice paths, such as nondeterministic bridges, excursions, and meanders are algebraic. The key concept is the generalization of the ending point of a walk to its reachable points, i.e., a set of ending points. We extend our results to general step sets: We show that nondeterministic bridges and several subclasses of nondeterministic meanders are always algebraic. We conjecture the same is true for nondeterministic excursions, and we present python and Maple packages to support our conjecture. This research is motivated by the study of networks involving encapsulation and decapsulation of protocols. Our results are obtained using generating functions, analytic combinatorics, and additive combinatorics. Keywords. Random walks, analytic combinatorics, generating functions, limit laws, networking, encapsulation.",
+  "lean": "theorem main :\n    ∀ (S : Finset (Finset ℤ)), (∀ s ∈ S, s.Nonempty) →\n      ∀ (hs : ∀ s ∈ S, s.image Neg.neg ∈ S) (R : Type) [CommSemiring R] (p : S → R) (n : ℕ),\n        excursionCoeff p n = excursionCoeff (fun s => p ⟨s.val.image Neg.neg, hs s.val s.property⟩) n",
+  "solution": {
+    "problem_id": "arxiv-2311.03234",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/157197",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T19:14:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:16:05Z"
+}

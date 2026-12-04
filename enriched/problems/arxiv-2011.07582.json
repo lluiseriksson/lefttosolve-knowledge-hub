@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2011.07582",
+  "title": "Factorials $\\pmod p$ and the average of modular mappings",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2011.07582",
+  "module": "OMAStatements.S_arxiv_2011_07582",
+  "file": "statements/arxiv-2011.07582.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2011.07582.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that this is the behavior of the factorial mapping modulo a prime and present a few supporting arguments.\n\nWe have known that most sequences in $\\mathcal{M}=\\{1,2,\\dots, M\\}$ with length $n$ will miss $Me^{-λ}$ of the total numbers of $\\{1,2,\\dots,M\\}$ as the ratio $n/M$ tends to $λ$. Now we consider a more general case where the numbers in $\\{1,2,\\dots,M\\}$ are achieved exactly k times by a 'random' sequence $f(1), f(2),\\dots,f(n)$. We show that if $n/M\\rightarrow λ$, then the limit has a Poisson distribution, that is, the proportion of sequences for which some number in $\\mathcal{M}$ is achieved exactly $k$ times has the limit $\\frac{λ^k}{k!}e^{-λ}$. We conjecture that this is the behavior of the factorial mapping modulo a prime and present a few supporting arguments.",
+  "lean": "theorem main : ∀ n M k : ℕ, ∀ s : Finset (Fin M), s.Nonempty →\n    ((∑ f : Fin n → Fin M, observed f s k : ℕ) : ℚ) /\n        ((s.card : ℚ) * (M : ℚ)^n) =\n      ((n.choose k : ℚ) * ((M-1 : ℕ) : ℚ)^(n-k)) / (M : ℚ)^n",
+  "solution": {
+    "problem_id": "arxiv-2011.07582",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156887",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T19:08:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:16:01Z"
+}

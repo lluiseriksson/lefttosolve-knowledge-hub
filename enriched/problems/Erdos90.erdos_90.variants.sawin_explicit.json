@@ -1,0 +1,221 @@
+{
+  "id": "Erdos90.erdos_90.variants.sawin_explicit",
+  "title": "Sawin's explicit exponent.",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 51,
+  "fame": 71,
+  "points": 43,
+  "ref": "https://www.erdosproblems.com/90",
+  "module": "FormalConjectures.ErdosProblems.«90»",
+  "file": "FormalConjectures/ErdosProblems/90.lean",
+  "line": 115,
+  "proofFile": "proofs/Erdos90.erdos_90.variants.sawin_explicit.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "**Sawin's explicit exponent.** The constructive disproof can be realised with $c \\ge 0.014114$\n(absorbing the implicit constant $C$ of Sawin's Theorem 1 into a slightly smaller exponent for\nall large enough $n$). Reference: Theorem 1 of Sawin, [arXiv:2605.20579](https://arxiv.org/abs/2605.20579)\n(2026).",
+  "lean": "theorem erdos_90.variants.sawin_explicit :\n    {n : ℕ | (n : ℝ) ^ (1.014114 : ℝ) ≤ (maxUnitDistances n : ℝ)}.Infinite",
+  "solution": {
+    "problem_id": "Erdos90.erdos_90.variants.sawin_explicit",
+    "handle": "LRC07",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/15043#proofs/Erdos90.erdos_90.variants.sawin_explicit.lean",
+    "points": 43,
+    "contributors": null,
+    "created_at": "2026-12-04T19:00:38.416438+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H3.R1.H3.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (F K : Type) [Field F] [NumberField F] [IsTotallyReal F] [Field K] [NumberField K]\r\n    [IsTotallyComplex K] [Algebra F K] [Algebra.IsQuadraticExtension F K],\r\n    let d := finrank ℚ F\r\n    let x := (|(discr K : ℝ)| / |(discr F : ℝ)|)^((d"
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H3.R1.H3.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (F K : Type) [Field F] [NumberField F] [IsTotallyReal F] [Field K] [NumberField K]\r\n    [IsTotallyComplex K] [Algebra F K] [Algebra.IsQuadraticExtension F K],\r\n    let d := finrank ℚ F\r\n    let x := (|(discr K : ℝ)| / |(discr F : ℝ)|)^((d"
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H3.R1.H3.R1.H2.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [IsCMField K],\n    let F := maximalRealSubfield K\n    let d := finrank ℚ F\n    2 ≤ d → IsAbelianGalois ℚ K →\n      ∃ (m : Fin d → ℕ) (χ : (i : Fin d) → DirichletCharacter ℂ (m i + 2)),\n        (∀ i, χ "
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H3.R1.H3.R1.H2.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [IsCMField K],\n    let F := maximalRealSubfield K\n    let d := finrank ℚ F\n    2 ≤ d → ¬ IsAbelianGalois ℚ K →\n      dedekindZeta_residue K ≤ dedekindZeta_residue F *\n        (2 * (exp 1 * log (|(discr"
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 21,
+      "statement_preview": "{n : ℕ | n ^ 1014114 ≤ Erdos90.maxUnitDistances n ^ 1000000}.Infinite →\n    {n : ℕ | (n : ℝ) ^ (1.014114 : ℝ) ≤ (Erdos90.maxUnitDistances n : ℝ)}.Infinite"
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 21,
+      "statement_preview": "{n : ℕ | n ^ 1014114 ≤ Erdos90.maxUnitDistances n ^ 1000000}.Infinite"
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H3.R1.H3.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [IsTotallyComplex K],\r\n    let m := finrank ℚ K\r\n    let B := (4/π)^nrComplexPlaces K *\r\n      ((m.factorial : ℝ) / (m : ℝ)^m * sqrt |(discr K : ℝ)|)\r\n    m ≤ 4 → (classNumber K : ℝ) ≤ B*(1+log B)^(m-1"
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H3.R1.H3.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [IsCMField K],\r\n    let F := maximalRealSubfield K\r\n    let d := finrank ℚ F\r\n    3 ≤ d → dedekindZeta_residue K ≤ dedekindZeta_residue F *\r\n      (2 * (exp 1 * log (|(discr K : ℝ)| / |(discr F : ℝ)|) "
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "let T : List ℕ := [3,5,7,11,13,17,19,23,29,31,37,41,43]\r\n  let S : List ℕ := [2,3,5,7,11,13,17,19,23,29,47,71,79,97,101,107,109,139,151,163,167,179]\r\n  ∃ (M : Type) (_ : Field M) (_ : NumberField M) (_ : IsTotallyReal M)\r\n    (r : {q : ℕ //"
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "let T : List ℕ := [3,5,7,11,13,17,19,23,29,31,37,41,43]\r\n  let S : List ℕ := [2,3,5,7,11,13,17,19,23,29,47,71,79,97,101,107,109,139,151,163,167,179]\r\n  ∀ (M : Type) [Field M] [NumberField M] [IsTotallyReal M] (r : {q : ℕ // q ∈ T} → M),\r\n  "
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H3.R1.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [IsCMField K],\n    let F := maximalRealSubfield K\n    let d := finrank ℚ F\n    d = 1 → ∀ ε : ℝ, 0 < ε → ∀ᶠ s : ℝ in 𝓝[>] 1,\n      ‖dedekindZeta K (s : ℂ)‖ ≤ ‖dedekindZeta F (s : ℂ)‖ *\n        ((2 * (ex"
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H3.R1.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [IsCMField K],\n    let F := maximalRealSubfield K\n    let d := finrank ℚ F\n    2 ≤ d → ∀ ε : ℝ, 0 < ε → ∀ᶠ s : ℝ in 𝓝[>] 1,\n      ‖dedekindZeta K (s : ℂ)‖ ≤ ‖dedekindZeta F (s : ℂ)‖ *\n        ((2 * (ex"
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H3.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (F K : Type) [Field F] [NumberField F] [Field K] [NumberField K]\n    [Algebra F K] [Algebra.IsQuadraticExtension F K] (lam : ℝ), 1 < lam →\n    |(discr K : ℝ)| / |(discr F : ℝ)| ≤ lam ^ finrank ℚ F →\n    (torsionOrder K : ℝ) ≤ 2*lam^2"
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H3.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (K : Type) [Field K] [NumberField K] [IsCMField K],\n    let F := maximalRealSubfield K\n    let d := finrank ℚ F\n    dedekindZeta_residue K ≤ dedekindZeta_residue F *\n      (2 * (exp 1 * log (|(discr K : ℝ)| / |(discr F : ℝ)|) / (2*(d : ℝ)"
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (F K : Type) [Field F] [NumberField F] [Field K] [NumberField K]\n    [Algebra F K] [Algebra.IsQuadraticExtension F K],\n    ∃ T : ClassGroup (𝓞 K) →* ClassGroup (𝓞 F),\n      (∀ I : (Ideal (𝓞 K))⁰, ∃ J : (Ideal (𝓞 F))⁰,\n        J.val = Idea"
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (F K : Type) [Field F] [NumberField F] [IsTotallyReal F]\n    [Field K] [NumberField K] [IsTotallyComplex K]\n    [Algebra F K] [Algebra.IsQuadraticExtension F K]\n    (T : ClassGroup (𝓞 K) →* ClassGroup (𝓞 F)),\n    (∀ I : (Ideal (𝓞 K))⁰, ∃ "
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (F K : Type) [Field F] [CharZero F] [NumberField F] [IsTotallyReal F]\n    [Field K] [CharZero K] [NumberField K] [IsTotallyComplex K]\n    [Algebra F K] [Algebra.IsQuadraticExtension F K] (lam : ℝ), 1 < lam →\n    |(discr K : ℝ)| / |(discr "
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "let S : Finset ℕ := {2,3,5,7,11,13,17,19,23,29,47,71,79,97,101,107,109,139,151,163,167,179}\n  let e (p : ℕ) : ℕ := if p ≤ 29 then 2 else 1\n  ∀ N : ℕ, ∃ (F K : Type) (_ : Field F) (_ : CharZero F) (_ : NumberField F)\n      (_ : IsTotallyReal"
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "(144 * (1536693083964091040728082154456834276093911662146051179936864069102495241494289589567448791791919045306707401383982104468598181722584775275543286684080110495294637897100381363760905317955585497142971654436957003527261108765797840584"
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ (d : ℕ), 1 ≤ d → ∀ (R : ℝ), 1 < R →\n    ∀ (Λ : Submodule ℤ (EuclideanSpace ℝ (Fin (2 * d))))\n      (ρ : ℝ), 0 < ρ → (∀ v : Λ, v ≠ 0 → ρ ≤ ‖(v : EuclideanSpace ℝ (Fin (2 * d)))‖) →\n      ∀ (π : Λ →+ ℝ²), Function.Injective π →\n        ∀ (S"
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∃ (S_Q : Finset ℕ) (e f k : ℕ → ℕ) (lam R : ℝ),\n    1 < lam ∧ 1 < R ∧\n    (∀ p ∈ S_Q, p.Prime ∧ 1 ≤ e p ∧ 1 ≤ f p ∧ 1 ≤ k p) ∧\n    (2 * R * ∏ p ∈ S_Q, (p : ℝ) ^ ((k p : ℝ) / (2 * (e p : ℝ))) + 1) ^ (0.014114 : ℝ) <\n      (1 - 1 / R) * Real."
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ (F K : Type) [Field F] [CharZero F] [NumberField F] [IsTotallyReal F]\n    [Field K] [CharZero K] [NumberField K] [IsTotallyComplex K]\n    [Algebra F K] [Algebra.IsQuadraticExtension F K] (lam : ℝ),\n    1 < lam →\n    |(NumberField.discr K "
+    },
+    {
+      "id": "Erdos90.erdos_90.variants.sawin_explicit.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ (F K : Type) [Field F] [CharZero F] [NumberField F] [IsTotallyReal F]\n    [Field K] [CharZero K] [NumberField K] [IsTotallyComplex K]\n    [Algebra F K] [Algebra.IsQuadraticExtension F K],\n    1 ≤ Module.finrank ℚ F →\n    ∀ (S_Q : Finset ℕ"
+    }
+  ],
+  "enriched_utc": "2026-12-04T19:15:57Z"
+}

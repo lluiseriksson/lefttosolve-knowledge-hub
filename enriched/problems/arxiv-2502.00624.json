@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2502.00624",
+  "title": "Expressing a difference between two Hurwitz zeta functions in terms of the Gauss hypergeometric functions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2502.00624",
+  "module": "OMAStatements.S_arxiv_2502_00624",
+  "file": "statements/arxiv-2502.00624.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2502.00624.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The case of non-integer $t$ in $2^t[ζ(-t,λz)-ζ(-t,λz+μ)]$ is left open.\n\nIn the paper, the author expresses the difference $2^m[ζ(-m,λz)-ζ(-m,λz+μ)]$ for $m\\in\\mathbb{N}_0$ and $\\Re(z)>0$ with $λ,μ>0$ in terms of the functions $Γ(j+1){\\,}_2F_1(-j,-z;1;2)$ for $0\\le j\\le m$ and $z\\in\\mathbb{C}$ in the form of matrix equations, where $Γ(z)$, $ζ(z,α)$, and ${}_2F_1(a,b;c;z)$ stand for the classical Euler gamma function, the Hurwitz zeta function, and the Gauss hypergeometric function, respectively. The case of non-integer $t$ in $2^t[ζ(-t,λz)-ζ(-t,λz+μ)]$ is left open. The coefficients are characterized by matrix formulas and by an explicit recursion; closed-form expressions for them are not obtained. This problem originates from the Landau level quantization in solid state materials.",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] (m : ℕ) (L : Matrix (Fin m) (Fin m) K) (d : Fin m → K),\n      (∀ i j, i ≤ j → L i j = 0) → (∀ i, d i ≠ 0) →\n      let D := diagonal d\n      (1 + L)⁻¹ = ∑ k ∈ Finset.range m, (-L) ^ k ∧\n        (D + L)⁻¹ = (∑ k ∈ Finset.range m, (-(D⁻¹ * L)) ^ k) * D⁻¹",
+  "solution": {
+    "problem_id": "arxiv-2502.00624",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/157218",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T19:14:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:15:56Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2207.08507",
+  "title": "634 vertex-transitive and more than $10^{103}$ non-vertex-transitive 27-vertex triangulations of manifolds like the octonionic projective plane",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2207.08507",
+  "module": "OMAStatements.S_arxiv_2207_08507",
+  "file": "statements/arxiv-2207.08507.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2207.08507.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that all the triangulations constructed are PL homeomorphic to the octonionic projective plane $\\mathbb{OP}^2$.\n\nIn 1987 Brehm and Kühnel showed that any combinatorial $d$-manifold with less than $3d/2+3$ vertices is PL homeomorphic to the sphere and any combinatorial $d$-manifold with exactly $3d/2+3$ vertices is PL homeomorphic to either the sphere or a manifold like a projective plane in the sense of Eells and Kuiper. The latter possibility may occur for $d\\in\\{2,4,8,16\\}$ only. There exist a unique $6$-vertex triangulation of $\\mathbb{RP}^2$, a unique $9$-vertex triangulation of $\\mathbb{CP}^2$, and at least three $15$-vertex triangulations of $\\mathbb{HP}^2$. However, until now, the question of whether there exists a $27$-vertex triangulation of a manifold like the octonionic projective plane has remained open. We solve this problem by constructing a lot of examples of such triangulations. Namely, we construct $634$ vertex-transitive $27$-vertex combinatorial $16$-manifolds like the octonionic projective plane. Four of them have symmetry group $\\mathrm{C}_3^3\\rtimes \\mathrm{C}_{13}$ of order $351$, and the other $630$ have symmetry group $\\mathrm{C}_3^3$ of order $27$. Further, we construct more than $10^{103}$ non-vertex-transitive $27$-vertex combinatorial $16$-manifolds like the octonionic projective …",
+  "lean": "theorem main : ∀ (F : Type) [Field F] [Fintype F] [DecidableEq F], Fintype.card F = 27 →\n    ∀ a b : F, a ≠ 0 → IsSquare a → (a ≠ 1 ∨ b ≠ 0) →\n      ∀ S : Finset F, S.card = 17 → S.image (fun x => a * x + b) ≠ S",
+  "solution": {
+    "problem_id": "arxiv-2207.08507",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/157095",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T19:14:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:16:00Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-409010",
+  "title": "Approximation of a linear functional by linear continuous functionals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/409010",
+  "module": "OMAStatements.S_mo_409010",
+  "file": "statements/mo-409010.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409010.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a locally convex space, $T$ a balanced convex compact set in $X$, and $f:X\\to\\mathbb{C}$ a linear functional which is (not necessarily continuous on $X$, but) continuous on $T$. It is not difficult to show that then for each $\\varepsilon>0$ there exists a linear continuous functional $f^\\varepsilon:X\\to\\mathbb{C}$ such that\n$$\n\\sup_{x\\in T}|f(x)-f^\\varepsilon(x)|<\\varepsilon.\n$$\n\nQuestion:\n\nIs the same true if in addition we require that $f$ belongs to the polar $B^\\circ$ of a barrel $B$ in $X$, and we want $f^\\varepsilon$ to belong to $B^\\circ$ as well?\n\nI.e. we take a linear functional $f:X\\to\\mathbb{C}$ which is continuous on $T$, and bounded by 1 on some barrel $B\\subseteq X$,\n$$\n\\sup_{x\\in B}|f(x)|\\le 1,\n$$\nand for a given $\\varepsilon>0$ we want to find a linear continuous functional\n$f^\\varepsilon:X\\to\\mathbb{C}$ such that\n$$\n\\sup_{x\\in B}|f^\\varepsilon(x)|\\le 1,\n$$\nand\n$$\n\\sup_{x\\in T}|f(x)-f^\\varepsilon(x)|<\\varepsilon.\n$$\nIs it possible?",
+  "lean": "theorem main :\n    ∀ (X : Type) [AddCommGroup X] [Module ℂ X] [TopologicalSpace X]\n      [IsTopologicalAddGroup X] [ContinuousSMul ℂ X] [LocallyConvexSpace ℝ X]\n      (T B : Set X) (f : X →ₗ[ℂ] ℂ),\n      Balanced ℂ T → Convex ℝ T → IsCompact T →\n      IsClosed B → Convex ℝ B → Balanced ℂ B → Absorbent ℂ B →\n      ContinuousOn f T →\n      (∀ x ∈ B, ‖f x‖ ≤ 1) →\n      ∀ ε : ℝ, 0 < ε →\n        ∃ g : X →L[ℂ] ℂ, (∀ x ∈ B, ‖g x‖ ≤ 1) ∧ ∀ x ∈ T, ‖f x - g x‖ < ε",
+  "solution": {
+    "problem_id": "mo-409010",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140245",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T19:04:57.302787+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:16:01Z"
+}
