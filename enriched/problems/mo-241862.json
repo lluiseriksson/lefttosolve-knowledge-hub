@@ -1,0 +1,36 @@
+{
+  "id": "mo-241862",
+  "title": "Radon-Nikodym for continuous time processes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/241862",
+  "module": "OMAStatements.S_mo_241862",
+  "file": "statements/mo-241862.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-241862.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Likelihood theory for statistical inference concerning stochastic processes in continuous time are well used. How ever i've found no real literature concerning the fundamentals.\n\nWhat is know from elementary stochastic\n\nLet $X$ be a random variable mapping to $(\\mathbb{R},\\mathcal{B}(\\mathbb{R})$ and $\\mathcal{F}^{X}=X^{-1}(\\mathcal{B}(\\mathbb{R})$.\nAssume there is a measure $Q$, such that \n$P_{|\\mathcal{F}^{X}}\\ll Q_{|\\mathcal{F}^{X}}$.\nwe define the radon nikodym density \n$$\nf(\\mathcal{F}^{X})=\\frac{dP_{|\\mathcal{F}^{X}}}{dQ_{|\\mathcal{F}^{X}}}\n$$\nIf this is case for the pushforward measures it holds $P^{X}\\ll Q^{X}$, where $Q^{X}(B)=Q(A)$ and $A:=X^{-1}(B)\\in \\mathcal{F}^{X}$.\nWe can define a randon nikodym density\n$$\nf(X)=\\frac{dP^{X}}{dQ^{X}}\n$$\nNow the transformation theorem states, that\n$$\nf(\\mathcal{F}^{X})(\\omega)=f(X(\\omega))\\quad Q-a.s.\n$$\n\nQuestion\n\nThis question is now concerning stochastic processes.\nLet $(X_t)_{t\\geq0}$ be defined $(\\Omega,\\mathcal{F},P)$ with $\\mathcal{F}_t=\\sigma(X_s:s\\leq t)$.\nAssume $P_{\\mathcal{F}_t}\\ll Q_{\\mathcal{F}_t}$.\nWe can define again\n$$\nf(\\mathcal{F}_t)=\\frac{dP_{|\\mathcal{F_t}}}{dQ_{|\\mathcal{F}_t}} \\tag1\n$$\nCan we conclude …",
+  "lean": "theorem main :\n    ∀ (Ω : Type*) [MeasurableSpace Ω] (P Q : Measure Ω) [IsProbabilityMeasure P]\n      (X : Set.Ici (0 : ℝ) → Ω → ℝ) (hX : ∀ s, Measurable (X s))\n      (t : ℝ), 0 ≤ t →\n      let Y := pathPrefix X t\n      let hY : Measurable Y := measurable_pi_lambda Y (fun s ↦ hX ⟨s.1, s.2.1⟩)\n      let Pt := P.trim hY.comap_le\n      let Qt := Q.trim hY.comap_le\n      let PY := P.map Y\n      let QY := Q.map Y\n      Pt ≪ Qt →\n      (∃ f : Ω → ℝ≥0∞, Measurable[MeasurableSpace.comap Y inferInstance] f ∧\n        Qt.withDensity f = Pt) →\n      (∀ B, MeasurableSet B → PY B = P (Y ⁻¹' B) ∧ QY B = Q (Y ⁻¹' B)) ∧\n      PY ≪ QY ∧\n      QY.withDensity (PY.rnDeriv QY) = PY ∧\n      (Pt.rnDeriv Qt =ᵐ[Q] fun ω ↦ PY.rnDeriv QY (Y ω))",
+  "solution": {
+    "problem_id": "mo-241862",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159129",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T19:57:21.237429+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:10:01Z"
+}

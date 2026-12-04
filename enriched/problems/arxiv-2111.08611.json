@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2111.08611",
+  "title": "Stochastic Extragradient: General Analysis and Improved Rates",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2111.08611",
+  "module": "OMAStatements.S_arxiv_2111_08611",
+  "file": "statements/arxiv-2111.08611.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2111.08611.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, several important questions regarding the convergence properties of SEG are still open, including the sampling of stochastic gradients, mini-batching, convergence guarantees for the monotone finite-sum variational inequalities with possibly non-monotone terms, and others.\n\nThe Stochastic Extragradient (SEG) method is one of the most popular algorithms for solving min-max optimization and variational inequalities problems (VIP) appearing in various machine learning tasks. However, several important questions regarding the convergence properties of SEG are still open, including the sampling of stochastic gradients, mini-batching, convergence guarantees for the monotone finite-sum variational inequalities with possibly non-monotone terms, and others. To address these questions, in this paper, we develop a novel theoretical framework that allows us to analyze several variants of SEG in a unified manner. Besides standard setups, like Same-Sample SEG under Lipschitzness and monotonicity or Independent-Samples SEG under uniformly bounded variance, our approach allows us to analyze variants of SEG that were never explicitly considered in the literature before. Notably, we analyze SEG with arbitrary sampling which includes importance sampling and various mini-batching strategies as special cases. Our rates for the new variants …",
+  "lean": "theorem main : ∀ {d n : ℕ}, 1 ≤ n →\n    ∀ (v : Fin n → EuclideanSpace ℝ (Fin d)) (a b : EuclideanSpace ℝ (Fin d)),\n    ‖∑ i, v i‖ ^ 2 ≤ (n : ℝ) * (∑ i, ‖v i‖ ^ 2) ∧\n      ‖a + b‖ ^ 2 ≥ (1 / 2 : ℝ) * ‖a‖ ^ 2 - ‖b‖ ^ 2 ∧\n      2 * ⟪a, b⟫ = ‖a‖ ^ 2 + ‖b‖ ^ 2 - ‖a - b‖ ^ 2",
+  "solution": {
+    "problem_id": "arxiv-2111.08611",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145791",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T19:57:21.040364+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:10:01Z"
+}

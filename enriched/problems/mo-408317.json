@@ -1,0 +1,37 @@
+{
+  "id": "mo-408317",
+  "title": "A sub-logarithmic complexity in Analysis and N.Th",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/408317",
+  "module": "OMAStatements.S_mo_408317",
+  "file": "statements/mo-408317.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408317.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question will be about complexity $\\ \\mathcal C(p)\\ $ being positive and the same for all primes $\\ p.$\n\nFunction $\\ \\mathcal Q\\ $ is defined in the set of finite sequences of positive rational numbers; and\n$\\ \\mathcal C:\\mathbb Q_{>0}\\to\\mathbb R,\\ $ where $ \\mathbb Q_{>0}\\ $\nis the set of all positive rational numbers.\n\nLet $\\ r=\\frac ab\\ > 0\\ $ be an arbitrary positive rational number where both $a$ and $b$ are positive integers.\n\n$$ \\mathcal Q(1)\\ :=\\ \\mathcal C(1)\\ := 0 $$\nand, for $\\ r\\ne 1,$\n$$ \\mathcal Q((r))\\ :=\n \\ \\frac 1{\\log(a+b)-\\log(|a-b|)} $$\n(this doesn't depend on the fractional representation of $r$) and\n$$ \\mathcal Q((r_k:\\ k=1\\ldots n))\n \\ =\\ \\sum_{k=1}^n\\,\\mathcal Q(r_k) $$\nand finally,\n$$\\ \\mathcal C(r)\\ :=\\ inf \\ \\sum_{k=1}^n\\,\\mathcal Q(r_k) $$\n\nwhere the inf is taken over all expressions:\n\n$$ r\\ =\\ \\prod r_k^{\\,t_k} $$\n\nand $\\ t_k\\ $ are natural numbers (equivalently, non-negative integers).\n\nThus, we have a sublogarithmic inequality:\n$$ \\mathcal C(r\\cdot s)\\ \\le\\ \\mathcal C(r) + \\mathcal C(s) $$\n\nExample: Since $\\ 3\\ =\n \\ \\left(\\frac98\\right)^2\\cdot\\left(\\frac43\\right)^3,\\ $ we get\n$$ \\mathcal C(3)\\,\\ \\le\\,\\ \\mathcal Q\\left(\\frac98\\right)\n +\\mathcal …",
+  "lean": "theorem main :\n    (∀ r : ℚ, 0 < r → r ≠ 1 → 0 < C r) ∧ (∀ p : ℕ, p.Prime → C (p : ℚ) = C 2)",
+  "solution": {
+    "problem_id": "mo-408317",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159330",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T20:00:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:09:48Z"
+}

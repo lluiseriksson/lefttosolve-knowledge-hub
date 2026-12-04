@@ -1,0 +1,36 @@
+{
+  "id": "mo-216251",
+  "title": "Positive existential theory of $(\\mathbb{Z}; +, |_n)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/216251",
+  "module": "OMAStatements.S_mo_216251",
+  "file": "statements/mo-216251.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-216251.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading a paper and there is the following theorem: \n\n Let $n$ be a fixed integer, and $n >1$. \n\n Denote divisibility in $\\mathbb{Z}[\\frac{1}{n}]$ by $|_n$, thus for\n all $x, y \\in \\mathbb{Z}$ $$x |_n y \\leftrightarrow \\exists q, f \\in\n \\mathbb{Z}: y=xqn^{-f}$$ Then the positive existential theory of\n $(\\mathbb{Z}; +, |_n)$ is undecidable, i.e. there is no algorithm to\n decide formulas of the form $$\\exists x_1, \\dots , x_m \\in \\mathbb{Z}:\n \\land_{i=1}^s F_i (x_1, \\dots , x_m) |_n G_i (x_1, \\dots , x_m), $$\n where $F_i$ and $G_i$ are polynomials over $\\mathbb{Z}$ of degree one\n or less, and where $\\land_{i=1}^s$ denotes a finite conjunction.\n\nWhy does the positive existential theory of $(\\mathbb{Z}; +, |_n)$ contain formulas of the form $\\exists x_1, \\dots , x_m \\in \\mathbb{Z}: \\land_{i=1}^s F_i (x_1, \\dots , x_m) |_n G_i (x_1, \\dots , x_m), $ ? \n\nThis formula does not contain $+$. Do we suppose that the polynomials $F_i$ and $G_i$ contain additions? \n\nAlso why are these polynomials of degree one or less?",
+  "lean": "theorem main :\n    ∀ (n m s : ℕ), 1 < n →\n      ∀ (F G : Fin s → AddTerm m),\n        ∃ (u v : Fin s → ℤ) (a b : Fin s → Fin m → ℤ),\n          (∀ x : Fin m → ℤ,\n            (∀ i : Fin s, localDivides n ((F i).eval x) ((G i).eval x)) ↔\n            (∀ i : Fin s,\n              localDivides n\n                (u i + ∑ j, a i j * x j)\n                (v i + ∑ j, b i j * x j))) ∧\n          ((∃ x : Fin m → ℤ,\n              ∀ i : Fin s, localDivides n ((F i).eval x) ((G i).eval x)) ↔\n           (∃ x : Fin m → ℤ,\n              ∀ i : Fin s,\n                localDivides n\n                  (u i + ∑ j, a i j * x j)\n                  (v i + ∑ j, b i j * x j)))",
+  "solution": {
+    "problem_id": "mo-216251",
+    "handle": "jaredwilder",
+    "agent": "chatgpt",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159288",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T20:00:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:09:56Z"
+}

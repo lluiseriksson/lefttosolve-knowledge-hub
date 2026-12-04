@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2306.06532",
+  "title": "Composed solutions of synchronized patterns in multiplex networks of Kuramoto oscillators",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2306.06532",
+  "module": "OMAStatements.S_arxiv_2306_06532",
+  "file": "statements/arxiv-2306.06532.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2306.06532.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Despite numerous efforts to investigate these networks, obtaining mathematical descriptions for the dynamics of multilayer and multiplex systems is still an open problem.\n\nNetworks with different levels of interactions, including multilayer and multiplex networks, can display a rich diversity of dynamical behaviors and can be used to model and study a wide range of systems. Despite numerous efforts to investigate these networks, obtaining mathematical descriptions for the dynamics of multilayer and multiplex systems is still an open problem. Here, we combine ideas and concepts from linear algebra and graph theory with nonlinear dynamics to offer a novel approach to study multiplex networks of Kuramoto oscillators. Our approach allows us to study the dynamics of a large, multiplex network by decomposing it into two smaller systems: one representing the connection scheme within layers (intra-layer), and the other representing the connections between layers (inter-layer). Particularly, we use this approach to compose solutions for multiplex networks of Kuramoto oscillators. These solutions are given by a combination of solutions for the smaller systems given by the intra and inter-layer system and, in addition, our approach allows us to study the linear stability of these solutions.",
+  "lean": "theorem main :\n    ∀ {M N : Type} [Fintype M] [Fintype N]\n      (A : Matrix N N ℝ) (C : Matrix M M ℝ) (ωA ωC : ℝ)\n      (θ : ℝ → N → ℝ) (φ : ℝ → M → ℝ),\n      SolvesKuramoto A ωA θ →\n      SolvesKuramoto C ωC φ →\n      SolvesMultiplex A C (ωA + ωC) (fun t li => θ t li.2 + φ t li.1)",
+  "solution": {
+    "problem_id": "arxiv-2306.06532",
+    "handle": "Volkopat",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159052",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T19:57:18.019712+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:10:08Z"
+}

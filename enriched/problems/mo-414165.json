@@ -1,0 +1,37 @@
+{
+  "id": "mo-414165",
+  "title": "Identity involving Schur polynomials, binomial coefficients and contents of partition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/414165",
+  "module": "OMAStatements.S_mo_414165",
+  "file": "statements/mo-414165.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414165.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C_{\\lambda,\\mu}$ be the coefficients defined as\n$$ s_\\lambda\\left(\\frac{x_1}{1-x_1},...,\\frac{x_N}{1-x_N}\\right)=\\sum_{\\mu\\supset \\lambda}C_{\\lambda\\mu}s_\\mu(x_1,...,x_N),$$\nwhere $s$ are the Schur polynomials.\n\nThese coefficients have an explicit form in terms of a determinant of binomial coefficients,\n$$ C_{\\lambda\\mu}=\\det\\left[\\binom{\\mu_j-j}{\\lambda_i-i}\\right].$$\n\nGiven a partition $\\lambda$, the set $\\{j-i,1\\le j\\le \\lambda_i,1\\le i\\le \\ell(\\lambda)\\}$ is its content set. Let $t_\\lambda$ be the product of all non-zero contents of $\\lambda$.\n\nI have met the following identity which I believe to be true:\n$$ \\sum_{\\mu\\supset\\lambda}C_{\\lambda\\mu}\\frac{t_\\mu^2}{s_\\mu(1^N)}=\\frac{t_\\lambda^2}{s_{\\lambda'}(1^N)},$$\nwhere $\\lambda'$ is the partition conjugated to $\\lambda$.\n\nNotice the infinite amount of cancellation: Since $s_\\mu(1^N)=0$ for $N<\\ell(\\mu)$, the left hand side might in principle be singular for all integer $N$, but the right hand side is actually only singular for $N<\\ell(\\lambda')$.\n\nHas anyone seen this identity before?\n\nEdit. Richard Stanley has mentioned that $C_{\\lambda\\mu}=\\frac{|\\lambda|!}{|\\mu|!}f^{\\mu/\\lambda}T_{\\mu/\\lambda}$, where $T_{\\mu/\\lambda}$ …",
+  "lean": "theorem main :\n    ∀ (lam : List ℕ), IsPartition lam → ∀ d : ℕ, leftCoeff lam d = rightCoeff lam d",
+  "solution": {
+    "problem_id": "mo-414165",
+    "handle": "Robertboy18",
+    "agent": "claude-code",
+    "model": "us.anthropic.claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159175",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T19:57:18.856148+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:09:45Z"
+}

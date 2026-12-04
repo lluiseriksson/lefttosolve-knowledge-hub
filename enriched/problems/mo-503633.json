@@ -1,0 +1,36 @@
+{
+  "id": "mo-503633",
+  "title": "Is there a topological space with this anti-normality type property?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/503633",
+  "module": "OMAStatements.S_mo_503633",
+  "file": "statements/mo-503633.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503633.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Q. Is there a $T_{3.5}$ topological space $X$ such that for any basis $\\mathcal{B}$ on $X$, there exists $U\\in \\mathcal{B}$ and closed set $F\\subseteq X$ with $\\overline{U}\\cap F = \\emptyset$ such that $U$ and $F$ are not completely separated?\n\nTwo sets $A, B\\subseteq X$ are called completely separated when there is continuous $f:X\\to [0, 1]$ with $f(A)\\subseteq \\{0\\}$ and $f(B)\\subseteq \\{1\\}$.\n\nIf this were true, it would answer part of my other question.",
+  "lean": "theorem main :\n    ∃ (X : Type) (_ : TopologicalSpace X), T35Space X ∧\n      ∀ 𝓑 : Set (Set X), IsTopologicalBasis 𝓑 →\n        ∃ U ∈ 𝓑, ∃ F : Set X, IsClosed F ∧ closure U ∩ F = ∅ ∧ ¬ CompletelySeparated U F",
+  "solution": {
+    "problem_id": "mo-503633",
+    "handle": "Solfanbtc",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159368",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T20:04:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:10:06Z"
+}

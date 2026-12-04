@@ -1,0 +1,37 @@
+{
+  "id": "mo-358376",
+  "title": "Is there an orbit map without path lifting property?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/358376",
+  "module": "OMAStatements.S_mo_358376",
+  "file": "statements/mo-358376.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358376.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for an example of a topological group $G$ acting by homeomorphisms on a metrizable space $X$ such that the orbit map $X\\to X/G$ doesn't have the path lifting property, that is, there is a path in $X/G$ that cannot be lifted to $X$. \n\nEDIT: Let's also assume that every $G$-orbit is a closed subset.\n\nNon-example: If $G$ is a compact Lie group, then the orbit map has the path lifting property (in fact, there is a a slice). Palais gave a generalization to proper Lie group actions.",
+  "lean": "theorem main :\n    ∃ (G X : Type) (_ : Group G) (_ : TopologicalSpace G) (_ : IsTopologicalGroup G)\n      (_ : TopologicalSpace X) (_ : TopologicalSpace.MetrizableSpace X) (_ : MulAction G X)\n      (_ : ContinuousSMul G X),\n      (∀ x : X, IsClosed (MulAction.orbit G x)) ∧\n      ∃ p : C(unitInterval, Quotient (MulAction.orbitRel G X)),\n        ¬ ∃ lift : C(unitInterval, X),\n          ∀ t, Quotient.mk (MulAction.orbitRel G X) (lift t) = p t",
+  "solution": {
+    "problem_id": "mo-358376",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159391",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:04:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:09:55Z"
+}

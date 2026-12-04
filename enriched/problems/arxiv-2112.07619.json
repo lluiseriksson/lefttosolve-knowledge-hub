@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2112.07619",
+  "title": "Topological Entropy of Surface Braids and Maximally Efficient Mixing",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2112.07619",
+  "module": "OMAStatements.S_arxiv_2112_07619",
+  "file": "statements/arxiv-2112.07619.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2112.07619.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We extensively search for a maximum mixing efficiency braid on planar lattice graphs and examine a novel candidate braid, which we conjecture to have this maximal property.\n\nThe deep connections between braids and dynamics by way of the Nielsen-Thurston classification theorem have led to a wide range of practical applications. Braids have been used to detect coherent structures and mixing regions in oceanic flows, drive the design of industrial mixing machines, contextualize the evolution of taffy pullers, and characterize the chaotic motion of topological defects in active nematics. Mixing plays a central role in each of these examples, and the braids naturally associated with each system come equipped with a useful measure of mixing efficiency, the topological entropy per operation (TEPO). This motivates the following questions. What is the maximum mixing efficiency for braids, and what braids realize this? The answer depends on how we define braids. For the standard Artin presentation, well-known braids with mixing efficiencies related to the golden and silver ratios have been proven to be maximal. However, it is fruitful to consider surface braids, a natural generalization of braids, with presentations constructed from Artin-like braid generators on embedded graphs. In this work, we introduce an efficient and elegant …",
+  "lean": "theorem main :\n    A.charpoly = X ^ 4 - 2 * X ^ 3 - 2 * X ^ 2 - 2 * X + 1 ∧\n    lam ^ 4 - 2 * lam ^ 3 - 2 * lam ^ 2 - 2 * lam + 1 = 0 ∧\n    ∀ z : ℂ, z ^ 4 - 2 * z ^ 3 - 2 * z ^ 2 - 2 * z + 1 = 0 → ‖z‖ ≤ lam",
+  "solution": {
+    "problem_id": "arxiv-2112.07619",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159254",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T20:00:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:09:54Z"
+}

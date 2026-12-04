@@ -1,0 +1,36 @@
+{
+  "id": "mo-395349",
+  "title": "Does there exist a “fat” Thomae’s function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/395349",
+  "module": "OMAStatements.S_mo_395349",
+  "file": "statements/mo-395349.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-395349.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definitions and some motivation:\n\nThomae’s function, also known as the raindrop function has several curious properties. One of which is the following - both its discontinuity set and continuity set are dense in $[0, 1]$, and also every discontinuity point is a removable discontinuity.\n\nCan this happen in a “measure theoretic“ sense as well? In the sense that all the above conditions hold modulo null sets, in a way that is made precise below.\n\nQuestion set up:\n\nFor a measurable function $f:\\mathbb [0, 1] \\to \\mathbb R$, we say that $x \\in \\mathbb R$ is a essentially removable discontinuity of $f$ if\n\ni) $f$ is not continuous at $x$,\n\nii) There exists a measure zero set $N$, and a measurable function $g: \\mathbb [0, 1] \\to \\mathbb R$ such that $g$ is continuous at $x$, and $g$ agrees with $f$ everywhere except possibly on $N$.\n\nNote that here both $N$ and $g$ are allowed to depend on $x$.\n\nQuestion: Denote by $\\mathcal E$ the set of essentially removable discontinuities of $f$, and $\\mathcal C$ the set of continuity points respectively. Does there exist a function f such that $[0, 1]= \\mathcal E \\cup \\mathcal C$ and such that both $\\mathcal E$ and $\\mathcal C$ have nonzero measure …",
+  "lean": "theorem main :\n    ∃ f : ℝ → ℝ, AEMeasurable f intervalVolume ∧\n      unitInterval = removablePoints f ∪ continuityPoints f ∧\n      ∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 →\n        0 < volume (Set.Ioo a b ∩ removablePoints f) ∧\n          0 < volume (Set.Ioo a b ∩ continuityPoints f)",
+  "solution": {
+    "problem_id": "mo-395349",
+    "handle": "caa1982",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159357",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T20:04:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:10:06Z"
+}

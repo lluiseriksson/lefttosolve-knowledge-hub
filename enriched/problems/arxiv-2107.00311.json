@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2107.00311",
+  "title": "Estimates for the covariant derivative of the heat semigroup on differential forms, and covariant Riesz transforms",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2107.00311",
+  "module": "OMAStatements.S_arxiv_2107_00311",
+  "file": "statements/arxiv-2107.00311.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2107.00311.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Based on these results, we formulate a conjecture on the boundedness of the covariant local Riesz-transform $\\nabla (\\vecΔ_j+κ)^{-1/2}$ in $L^p$ for all $1\\leq p<\\infty$ (which we prove for $1\\leq p\\leq 2$), and explain its implications to geometric analysis, such as the $L^p$-Calderón-Zygmund inequality.\n\nWith $\\vecΔ_j\\geq 0$ is the uniquely determined self-adjoint realization of the Laplace operator acting on $j$-forms on a geodesically complete Riemannian manifold $M$ and $\\nabla$ the Levi-Civita covariant derivative, we prove amongst other things a Li-Yau type heat kernel bound for $\\nabla \\mathrm{e}^{ -t\\vecΔ_j }$, if the curvature tensor of $M$ and its covariant derivative are bounded, an exponentially weighted $L^p$ bound for the heat kernel of $\\nabla \\mathrm{e}^{ -t\\vecΔ_j }$, if the curvature tensor of $M$ and its covariant derivative are bounded, that $\\nabla \\mathrm{e}^{ -t\\vecΔ_j }$ is bounded in $L^p$ for all $1\\leq p<\\infty$, if the curvature tensor of $M$ and its covariant derivative are bounded, and a second order Davies-Gaffney estimate (in terms of $\\nabla$ and $\\vecΔ_j$) for $\\mathrm{e}^{ -t\\vecΔ_j }$ for small times, if the $j$-th degree Bochner-Lichnerowicz potential $V_j=\\vecΔ_j-\\nabla^{\\dagger}\\nabla$ of $M$ is bounded from below (where $V_1=\\mathrm{Ric}$), which is shown to fail for large times if $V_j$ …",
+  "lean": "theorem main : ∀ (M : Type) [MetricSpace M] [SeparableSpace M],\n    ∀ r : ℝ, 0 < r →\n    ∃ S : Set M, Maximal (fun T : Set M => T.Pairwise (fun x y => r ≤ dist x y)) S ∧\n      S.Countable ∧ (⋃ x ∈ S, Metric.ball x r) = univ ∧\n      S.PairwiseDisjoint (fun x => Metric.ball x (r / 2))",
+  "solution": {
+    "problem_id": "arxiv-2107.00311",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145843",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T20:00:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:09:49Z"
+}

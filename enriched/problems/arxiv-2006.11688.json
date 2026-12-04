@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2006.11688",
+  "title": "Orbit and Orbit Closure Containments for Cubic Surfaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2006.11688",
+  "module": "OMAStatements.S_arxiv_2006_11688",
+  "file": "statements/arxiv-2006.11688.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2006.11688.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two elements of a vector space acted on by a reductive group, we ask whether they lie in the same orbit, and if not, whether one lies in the orbit closure of the other.\n\nGiven two elements of a vector space acted on by a reductive group, we ask whether they lie in the same orbit, and if not, whether one lies in the orbit closure of the other. We develop techniques to optimize the orbit and orbit closure algorithms and apply these to give a partial classification of orbit closure containments in the case of cubic surfaces with infinitely many singular points, which are known to fall into 13 normal forms. We also discuss the computational obstructions to completing this classification, and discuss tools for future work in this direction.",
+  "lean": "theorem main : ∀ {k A B D E : Type*} [Field k] [Finite A] [Finite B] [Finite D] [Finite E]\n    (I : Ideal (MvPolynomial (A ⊕ (B ⊕ (D ⊕ E))) k)) (a : A → k) (b : B → k),\n    let includeZ := (rename (keepWithoutZ (Y := B) (Z := D) (W := E))).toRingHom\n    let includeZA := (rename (Sum.map (id : A → A)\n      (keepWithoutZ (Y := B) (Z := D) (W := E)))).toRingHom\n    Ideal.map (specialize b) (Ideal.map (specialize a) (Ideal.comap includeZA I)) ≤\n      Ideal.map (specialize b) (Ideal.comap includeZ (Ideal.map (specialize a) I))",
+  "solution": {
+    "problem_id": "arxiv-2006.11688",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145846",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T19:57:20.814877+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:10:03Z"
+}

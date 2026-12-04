@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1905.04761",
+  "title": "Torus actions of complexity one in non-general position",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1905.04761",
+  "module": "OMAStatements.S_arxiv_1905_04761",
+  "file": "statements/arxiv-1905.04761.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1905.04761.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We pose the question: what can be said about the orbit space $X^{2n}/T^{n-1}$ if the action is cohomologically equivariantly formal (which essentially means that $H^{odd}(X^{2n};\\mathbb{Z})=0$).\n\nLet the compact torus $T^{n-1}$ act on a smooth compact manifold $X^{2n}$ effectively with nonempty finite set of fixed points. We pose the question: what can be said about the orbit space $X^{2n}/T^{n-1}$ if the action is cohomologically equivariantly formal (which essentially means that $H^{odd}(X^{2n};\\mathbb{Z})=0$). It happens that homology of the orbit space can be arbitrary in degrees $3$ and higher. For any finite simplicial complex $L$ we construct an equivariantly formal manifold $X^{2n}$ such that $X^{2n}/T^{n-1}$ is homotopy equivalent to $Σ^3L$. The constructed manifold $X^{2n}$ is the total space of the projective line bundle over the permutohedral variety hence the action on $X^{2n}$ is Hamiltonian and cohomologically equivariantly formal. We introduce the notion of the action in $j$-general position and prove that, for any simplicial complex $M$, there exists an equivariantly formal action of complexity one in $j$-general position such that its orbit space is homotopy equivalent to $Σ^{j+2}M$.",
+  "lean": "theorem main : ∀ {V : Type*} [Fintype V] [DecidableEq V] (L : AbstractSimplicialComplex V)\n    (_proper : Finset.univ ∉ L) {j : ℕ} (hj : 0 < j) (hjn : j ≤ Fintype.card V),\n    (∀ s : Finset V, s.card = j → s ∈ L) ↔\n    (∀ s ∈ dualFaces L, (s.card : ℤ) - 1 ≤ (Fintype.card V : ℤ) - 2 - j)",
+  "solution": {
+    "problem_id": "arxiv-1905.04761",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144796",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T19:57:16.880759+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:09:45Z"
+}

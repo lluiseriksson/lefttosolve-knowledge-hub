@@ -1,0 +1,36 @@
+{
+  "id": "mo-321885",
+  "title": "Baker map-like problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/321885",
+  "module": "OMAStatements.S_mo_321885",
+  "file": "statements/mo-321885.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321885.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S =[0, 1]^2$ denote the unit square in $\\mathbb R^{2}$. For any subset $A$ of $S$ let $A^{c}$ denote its complement in $S$, and $\\overline{A}$ its closure in $S$. Given a measurable map $g: W \\to V$ between measure spaces $(W, \\mu)$, $(V, \\phi)$, we say it is equally scaling if there exists some $r$ in $\\mathbb R$ such that for any measurable set $K$ in $V$, we have $\\phi(K) = r\\mu(g^{-1}(K))$.\n\nGiven any measurable bounded function $f: S \\to [0, \\infty]$ such that $\\int_{S} fd\\mu= 1$, does there exist\n\n• a sequence of measurable sets $A_n$ in $S$ such that for every $n$ in $\\mathbb N$, the closures $\\overline{A_n}$, $\\overline{A_n ^{c}}$ have Lebesgue measure $\\frac{1}{2}$ $\\overline{A_n}$, $\\overline{A_n ^{c}}$ and $S$ are homeomorphic;\n\n• and two sequences of equally scaling homeomorphisms $h_{n}:$ $\\overline{A_n} \\to $ $\\overline{A_n ^c}$, $s_n:A^c \\to S$ such that $$ \\lim_{n \\to \\infty} F_{n}...F_{0}(f) \\to 1$$ uniformly a.e.?\n\nHere $F_{n}: M(S) \\to M(S)$ is defined by $$F_{n}(f) (x) = \\frac{[fs_n^{-1}(x) + fh_n^{-1}s_n^{-1}(x)]}{2} $$ and $M(S)$ is the set of measurable functions on $S$.",
+  "lean": "theorem main :\n    ∀ f : Square → ℝ, AEMeasurable f volume → (∀ x, 0 ≤ f x) → (∃ M : ℝ, ∀ x, f x ≤ M) →\n      (∫ x, f x) = 1 → ∃ (A : ℕ → Set Square) (L R : ℕ → Square → Square),\n      (∀ n, Split (A n) (L n) (R n)) ∧\n      ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, ∀ᵐ x ∂volume, |iter L R f n x - 1| < ε",
+  "solution": {
+    "problem_id": "mo-321885",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159123",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T19:57:18.046648+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T20:10:07Z"
+}
