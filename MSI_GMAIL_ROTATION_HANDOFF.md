@@ -21,9 +21,9 @@
 
 ---
 
-## 2. Completed & Pushed Breakthrough Repositories (Wave 1–3)
+## 2. Completed & Pushed Breakthrough Repositories (Wave 1–4)
 
-All three monographs are **100% pushed cleanly (`## main...origin/main`)** to GitHub under `lluiseriksson/`:
+All four monographs are **100% pushed cleanly (`## main...origin/main`)** to GitHub under `lluiseriksson/`:
 
 1. **`https://github.com/lluiseriksson/orth-matrix-rep-phase-transition`** (`mo-45330`)
    - Lean 4.36.0 (`-DwarningAsError=true`): **28 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind`.
@@ -37,6 +37,10 @@ All three monographs are **100% pushed cleanly (`## main...origin/main`)** to Gi
    - Lean 4.36.0 (`-DwarningAsError=true`): **20 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind`.
    - Exact-$\mathbb{Q}$ (`verify_nahm_lax_weingarten.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean.
    - Tests: **59/59** `pytest` checks; **3** 300-DPI inspected figures; clean Tectonic PDF.
+4. **`https://github.com/lluiseriksson/signed-perm-maximality-f4-bridge`** (`mo-485273`)
+   - Lean 4.36.0 (`-DwarningAsError=true`): **15 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind`.
+   - Exact-$\mathbb{Q}/\mathbb{Q}(\sqrt{2})$ (`verify_signed_perm_maximality.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean.
+   - Tests: **56/56** `pytest` checks; **3** 300-DPI inspected figures; **4-page** Tectonic PDF (`0 Overfull \hbox`).
 
 ---
 
