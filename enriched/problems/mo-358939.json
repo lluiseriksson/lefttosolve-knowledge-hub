@@ -1,0 +1,37 @@
+{
+  "id": "mo-358939",
+  "title": "Local contractibility of group of symplectomorphisms for open manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/358939",
+  "module": "OMAStatements.S_mo_358939",
+  "file": "statements/mo-358939.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358939.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well know that for a closed symplectic manifold $(M, \\omega)$ the group of symplectomorphisms in locally contractible. The gist of this proof goes as follows. \n\nGiven a $\\psi \\in \\operatorname{Symp}(M,\\omega)$ that is sufficiently close to the identity in $C^1_{loc}$ topology, we look at the graph of $\\psi$ (denoted by $\\Gamma(\\psi)$) in $M \\times M$. And using Lagrangian neighbourhood theorem we can identify a neighbourhood of the diagonal in $M \\times M$ with a neighbourhood of the 0-section in $T^*M$. Then using that $\\psi$ is sufficiently close to the identity and the following facts:\n\nFact 1: If $\\alpha : M \\rightarrow T^*M$ is an embedding sufficiently close to the 0-section then $\\alpha$ is the graph of a 1-form.\n\nFact2: If $\\beta : M \\rightarrow M \\times M$ is an embedding sufficiently close to the diagonal then $\\beta$ is the graph of a diffeomorphism.\n\nwe get a correspondence between symplectomorphisms in a small enough neighbourhood of the identity and a neighbourhood of 0 in the vector space of closed forms thus giving us local contractibility. \n\nUnfortunately the proofs of both Fact 1 and Fact 2 that I know of seem to rely on compactness of $M$. So\n\n1) Does …",
+  "lean": "theorem main : ∀ s : Symp, ∀ U : Set Symp, U ∈ 𝓝 s → ∃ V : Set Symp, V ∈ 𝓝 s ∧ V ⊆ U ∧\n    ∃ h : C(unitInterval × V, U),\n      (∀ x : V, (h (0, x) : Symp) = x) ∧ ∃ c : U, ∀ x : V, h (1, x) = c",
+  "solution": {
+    "problem_id": "mo-358939",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-358939.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:15:28.028168+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:09Z"
+}

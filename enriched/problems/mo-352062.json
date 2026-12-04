@@ -1,0 +1,36 @@
+{
+  "id": "mo-352062",
+  "title": "Irreducibility of parabolic induction on unitary group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/352062",
+  "module": "OMAStatements.S_mo_352062",
+  "file": "statements/mo-352062.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352062.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a local field of characteristic 0.\n\nI know that $\\pi=\\text{Ind}_{B_k(F)}^{GL_k(F)}(\\chi_1 \\boxtimes \\cdots \\chi_k)$ for some unramified characters $\\chi_i$'s is irrducible if there is no $\\chi_i,\\chi_j$ such that $\\chi_i \\chi_j^{-1} = |\\cdot|$ or $|\\cdot|^{-1}$.\n\nI am wondering that something similar also holds in classical group.\n\nThat is, let $U(n)$ be the quasi-split unitary group and $B$ its Borel subgroup.\n\nLet $\\chi=(\\chi_1 \\boxtimes \\cdots \\boxtimes \\chi_{[\\frac{n}{2}]})$ character of $B$. Then $\\pi=\\text{Ind}_{B}^{U(n)} \\chi$ is irreducible if and only if there is no $\\chi_i,\\chi_j$ such that $\\chi_i \\chi_j^{-1} = |\\cdot|$ or $|\\cdot|^{-1}$?\n\nThank you very much!",
+  "lean": "theorem main :\n    (∀ (i j : Fin 1) (ε : Bool), ∃ a : ℂˣ,\n      ((fun _ : Fin 1 => chi) i) a.val / ((fun _ : Fin 1 => chi) j) a.val ≠\n        if ε then (↑(‖a.val‖ ^ 2) : ℂ) else (↑(‖a.val‖ ^ 2) : ℂ)⁻¹) ∧\n    ∃ W : Submodule ℂ (G → ℂ), W ≠ ⊥ ∧\n      (∀ f ∈ W, InInd f) ∧\n      (∀ f ∈ W, ∀ g : G, (fun h : G => f (h * g)) ∈ W) ∧\n      ∃ f : G → ℂ, InInd f ∧ f ∉ W",
+  "solution": {
+    "problem_id": "mo-352062",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-352062.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:15:19.581374+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:26:57Z"
+}

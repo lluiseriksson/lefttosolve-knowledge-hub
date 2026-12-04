@@ -1,0 +1,37 @@
+{
+  "id": "mo-238666",
+  "title": "Are affine maps (wrt to a connection), which preserve a tensor field, given by a PDE?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/238666",
+  "module": "OMAStatements.S_mo_238666",
+  "file": "statements/mo-238666.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238666.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M, \\nabla)$ be a manifold together with a connection on $TM$ and let $T$ be a tensor field on $M$. Suppose the pseudogroup $\\Gamma$ of locally defined smooth maps, that simultanously preserve the connection $\\nabla$ and the tensor field $T$ acts transitivily on $M$. Denote by $G$ the 1-jets of maps in $\\Gamma$: $G := \\lbrace j^1_p f \\, \\vert \\, f \\in \\Gamma, p \\in \\mathrm{dom}(f) \\rbrace$. \n\n Is $G \\subset J^1(M,M)$ a submanifold of the first jet manifold? In other words: Are the maps in $\\Gamma$ given as solutions of a PDE?\n\n(Note, that a PDE of order $k$ on a fibre bundle $E \\to M$ (in this case: $E = M \\times M$ with the projection on the first factor) is defined to be a closed submanifold of the jet bundle $J^k(E)$.)\n\nThis question is a spin-off of a much wider question I asked on MSE: https://math.stackexchange.com/questions/1761598/why-is-a-pde-a-submanifold-and-not-just-a-subset. There I basically wanted to understand why defining a PDE to be submanifold is a good choice and used this one here as an example. I.e. I asked, why it is not too restrictive, as for example $\\frac{\\partial u}{\\partial x} \\frac{\\partial u}{\\partial y} = 0$ is not a PDE for functins $u: \\Bbb …",
+  "lean": "theorem main :\n    (∀ x y : ℝ, ∃ f : ℝ → ℝ, Preserves Set.univ f ∧ f x = y) ∧\n    G = {j | j.2 1 ≠ 0} ∧ IsOpen G ∧ ¬ IsClosed G ∧\n    ¬ ∃ (k : ℕ) (P : Set (ℝ × (Fin (k+1) → ℝ))), IsClosed P ∧\n      ∀ (U : Set ℝ) (f : ℝ → ℝ), IsOpen U → ContDiffOn ℝ ∞ f U →\n        (Preserves U f ↔ ∀ x ∈ U, jet k f x ∈ P)",
+  "solution": {
+    "problem_id": "mo-238666",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-238666.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:14:22.759326+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:26:55Z"
+}

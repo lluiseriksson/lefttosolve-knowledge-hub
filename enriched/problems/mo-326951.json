@@ -1,0 +1,36 @@
+{
+  "id": "mo-326951",
+  "title": "NP - hardness of school scheduling problem with a restriction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/326951",
+  "module": "OMAStatements.S_mo_326951",
+  "file": "statements/mo-326951.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326951.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I do have a real-life scheduling problem for a special education school.\nBasically, i have a binary variable containing teachers, subject, time slot and rooms as indices.\n\nThe goal is to assign each teacher, needed subject and room such that the constraints all are fullfilled. The constraints are really heavy, so we thought that it might be NP-hard.\n\nWe were able to reduce it to a simple machine scheduling problem, but we ran accross an issue:\nOur time slots available are constant at 40 (5 days, 8 slots each day). I checked in the book \"Computers and Intractability\" for problems to reduce to for a proof, but all of them require to have a variable amount of time slots to be NP-hard.\n\nIs there anyone that can give a hint on a problem i could maybe reduce it to?",
+  "lean": "theorem main : ∀ (n : ℕ) (edges : List (Fin n × Fin n)),\n    (∃ c : Fin n → Fin 3, ∀ e ∈ edges, c e.1 ≠ c e.2) ↔ Feasible (reduce edges)",
+  "solution": {
+    "problem_id": "mo-326951",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-326951.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:15:12.763536+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:06Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-423357",
+  "title": "Choosing the derivative of a flow",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/423357",
+  "module": "OMAStatements.S_mo_423357",
+  "file": "statements/mo-423357.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423357.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for something like the Franks' Lemma for flows. The celebrated Franks' Lemma states that: Let $f:M \\rightarrow M$ be a $C^1$ diffeomorphism and $S=\\{p_1,...,p_k\\}$ be a finite set of points in $M$. Denote by $E=\\oplus_{i=1}^k T_{p_i}M$ and by $E'=\\oplus_{i=1}^k T_{f(p_i)}M$. So for $\\varepsilon>0$ small enough there exists $\\delta=\\delta(\\varepsilon)>0$ such that for any $L=(L_1,...,L_k): E\\rightarrow E'$ isomorphism such that\n$$||L_i-(Df)_{p_i}||<\\delta,$$\nfor all $i=1,...,k$, there exists a $C^1$ diffeomorphism, say $g:M\\rightarrow M$ such that\n\nA) $g(p_i)=f(p_i)$, for all $i=1,...,k$.\n\nB) $(Dg)_{p_i}=L_i$, for all $i=1,...,k$.\n\nC) $g$ is $\\varepsilon$-close to $f$ in the $C^1$ topology.\n\nMy situation is: Consider a $C^1-$flow $\\varphi^t:M\\rightarrow M$ and fix a real number $t_0>0$. I want to perturb the derivative $D\\varphi^{t_0}$ in a point $p$. It means to chose an linear transformation $L:T_pM\\rightarrow T_{\\varphi^{t_0}(p)}M$ near $(D\\varphi^{t_0})_p$ and find a new flow, say $\\psi^t$, such that for some real number $t_1>0$ we have\n\nA') $\\psi^{t_1}(p)=\\varphi^{t_0}(p)$.\n\nB') $(D\\psi^{t_1})_p=L$.\n\nC') The flow $\\psi^t$ is near the flow $\\varphi^t$ in the $C^1$ …",
+  "lean": "theorem main :\n  ∀ δ : ℝ, 0 < δ → ∃ L : ℝ, L ≠ 0 ∧ |L - 1| < δ ∧\n    ∀ (F : Flow ℝ ℝ),\n      (∀ (s x : ℝ) (n : ℤ), F s (x + n) = F s x + n) →\n      ∀ v : ℝ, HasDerivAt (fun s => F s 0) v 0 → |v - 1| < 1 / 2 →\n      ¬ ∃ (t : ℝ) (n : ℤ), 0 < t ∧ F t 0 = (n : ℝ) ∧\n        HasDerivAt (fun x => F t x) L 0",
+  "solution": {
+    "problem_id": "mo-423357",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-423357.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:16:45.709558+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:19Z"
+}

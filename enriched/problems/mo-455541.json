@@ -1,0 +1,37 @@
+{
+  "id": "mo-455541",
+  "title": "Two definitions for transverse $(p,p)$ form",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/455541",
+  "module": "OMAStatements.S_mo_455541",
+  "file": "statements/mo-455541.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455541.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a complex vector space of dimension $n$ and let $V^*$ be its dual. Fix any integer $1\\leq p\\leq {n-1}.$ A $(p,p)$-form $\\alpha\\in\\bigwedge^{p,p}V^*$ is said to be strictly weakly positive if for all linearly independent $\\tau_1,\\ldots,\\tau_q\\in V^*$, with $p+q=n$, the $(n,n)$-form\n$$\\alpha\\wedge i\\tau_1\\wedge\\overline\\tau_1\\wedge\\cdots\\wedge i\\tau_q\\wedge\\overline\\tau_q$$\nis strictly positive.\n\nNow, let $X$ be a complex manifold of dimension $n$.\n\nAlessandrini--Bassanelli give the following definition in Compact p-Kähler manifolds:\n\n(Definition 1) A smooth $(p,p)$-form $\\alpha$ is said to be strictly weakly positive/transverse if for every point $x\\in X$, $\\alpha(x)\\in \\bigwedge^{p,p}T_x^*X$ is a strictly weakly positive form on the holomorphic tangent space $T_x X$ to $X$ at $x$.\n\nSimilarly, we can also give the following definition:\n\n(Definition 2) A smooth $(p,p)$-form $\\alpha$ is said to be \"strictly weakly positive\" if for every (global) $\\tau_i\\in\\Gamma(\\bigwedge^{1,0}T^*X)$, $(1\\leq i\\leq q)$\n$$\\alpha\\wedge i\\tau_1\\wedge\\overline\\tau_1\\wedge\\cdots\\wedge i\\tau_q\\wedge\\overline\\tau_q$$\nis (global) strictly positive.\n\nIt seems to me that Definition 1 is more harsh …",
+  "lean": "theorem main : ∀ (p q : ℕ), 0 < p → 0 < q →\n    ∀ (X S : Type) (ev : S → X → Covector (p+q)) (z : S),\n      (∀ x, ev z x = 0) → ∀ A : X → Coeff p (p+q),\n      (DefTwo A ev ↔ IsEmpty X) ∧ (DefTwo A ev → DefOne A)",
+  "solution": {
+    "problem_id": "mo-455541",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-455541.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:17:55.913979+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:15Z"
+}

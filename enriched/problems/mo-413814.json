@@ -1,0 +1,36 @@
+{
+  "id": "mo-413814",
+  "title": "Best constant for Sobolev-type inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/413814",
+  "module": "OMAStatements.S_mo_413814",
+  "file": "statements/mo-413814.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-413814.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently reading a paper from Del Pino/Dolbeault about optimal constants of GNS inequalities (http://capde.cmm.uchile.cl/files/2015/06/pino2002.pdf).\n\nThe author wants to prove the following GNS inequality:\n$$\\lVert w\\rVert_{2p}\\leq A\\lVert \\nabla w\\rVert_{2}^{\\theta}\\lVert w\\rVert_{p+1}^{1-\\theta},$$\nwhere $\\theta$ is given and $A$ is the best possible constant.\n\nIn order to prove this, he states another theorem (Theorem 4 in the paper), which is actually equivalent to the theorem involving the GNS inequality above. This theorem now is about minimization of a certain linear functional with an additional constraint. The linear functional is: $$G(w)=\\frac{1}{2}\\int_{\\mathbb{R}^{d}}|\\nabla w|^2dx+\\frac{1}{p+1}\\int_{\\mathbb{R}^{d}}|w|^{p+1}dx$$ and the integral constraint is: $$\\frac{1}{2p}\\int_{\\mathbb{R}^{d}}|w|^{2p}dx=J_{\\infty},$$ where $J_{\\infty}$ is given.\n\nThe proof of this theorem and the way it implies the GNS inequality are fine for me.\n\nMy question is rather why exactly the author wants to minimize the above linear functional in a first place. Why exactly this approach? I know that it is hard to guess what someone else was thinking, but maybe someone can explain me …",
+  "lean": "theorem main : ∀ (d p J : ℝ), 0 < d → 1 < p → 0 < J →\n  let a := 2 - d + d / p\n  let b := d * (p - 1) / (2 * p)\n  0 < a →\n  let u := b / (a + b)\n  let v := a / (a + b)\n  let k := 2*u + (p+1)*v\n  let θ := 2*u/k\n  ∀ (S : Set (ℝ × ℝ × ℝ)),\n    (∀ x y z, (x,y,z) ∈ S → 0 < x ∧ 0 < y ∧ 0 < z) →\n    (∀ x y z, (x,y,z) ∈ S → ∀ s : ℝ, 0 < s →\n      (s ^ (2:ℝ) * x, s ^ (p+1) * y, s ^ (2*p) * z) ∈ S) →\n    (∀ x y z, (x,y,z) ∈ S → ∀ t : ℝ, 0 < t →\n      (t ^ a * x, t ^ (-b) * y, z) ∈ S) →\n    ∀ A : ℝ, 0 < A →\n    ((∀ x y z, (x,y,z) ∈ S → z ^ (1/(2*p)) ≤\n      A * (x ^ (1/2:ℝ)) ^ θ * (y ^ (1/(p+1))) ^ (1-θ)) ↔\n     (∀ x y z, (x,y,z) ∈ S → z = 2*p*J →\n       ((2*p*J) ^ (k/(2*p)) / (A ^ k * (2*u) ^ u * ((p+1)*v) ^ v)) ≤\n       x/2 + y/(p+1)))",
+  "solution": {
+    "problem_id": "mo-413814",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-413814.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:16:43.944971+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:05Z"
+}

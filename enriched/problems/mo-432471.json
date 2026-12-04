@@ -1,0 +1,36 @@
+{
+  "id": "mo-432471",
+  "title": "Generalization of the min-entropy that looks at the top $n$ probabilities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/432471",
+  "module": "OMAStatements.S_mo_432471",
+  "file": "statements/mo-432471.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432471.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The min-entropy of a random variable $X$ can often be much easier to compute than the Shannon entropy. This is because the min-entropy is simply a function of the most probable value, and sometimes, due to the structure of the sample space of $X$, it can be much easier to locate the mode of $X$ than to perform a sum over (possibly infinitely many) terms.\n\nWe may ask if there are similar generalizations of the Shannon entropy which look only at the top $k$ values, leading to a sequence of entropies $H_k(X)$ such that $H_1(X)$ is the min-entropy, and $H_{|X|}(X)$ is the Shannon entropy. This would be a different sequence of generalized entropies than the Rényi entropy, which also includes the Shannon and min-entropies. The benefit is that since we only look at the top $N$ values, these would also be relatively easy to compute. Are there any such generalized entropies that are well-known?\n\nLet's say that $p_n$ is the n'th largest entry in the probability vector. Then one simple idea I was playing with is the following:\n\n$$\nH_k(X) = \\frac{\\sum_{i=1}^k p_n \\log p_n}{\\sum_{i=1}^k p_n}\n$$\n\nIn other words, the numerator is the \"partial Shannon entropy\" of only the $k$ most probable terms, …",
+  "lean": "theorem main : ∀ (n : ℕ) (p : Fin (n+1) → ℝ), Antitone p → (∀ i, 0 ≤ p i) → (∑ i, p i) = 1 →\n  (∀ k, 0 < k → 0 < mass p k) ∧ entropy p 1 = -Real.log (p 0) ∧ entropy p (n+1) = -(∑ i, p i * Real.log (p i)) ∧\n  (∀ k (q : Fin (n+1) → ℝ), (∀ i, i.val < k → p i = q i) → entropy p k = entropy q k)",
+  "solution": {
+    "problem_id": "mo-432471",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-432471.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:16:55.760161+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:18Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-344405",
+  "title": "discrete Fourier transform for composition of differential operators on a grid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/344405",
+  "module": "OMAStatements.S_mo_344405",
+  "file": "statements/mo-344405.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344405.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question pertains to stability analysis of finite difference methods using the discrete Fourier transform.\n\nSuppose I have a convection diffusion equation of the form:\n\n(1) $\\hspace{.5in}u_t + \\nabla\\cdot(vu) = \\nabla\\cdot(k\\nabla u) + F(t)$\n\nwhich of course may be rewritten as\n\n(2) $\\hspace{.5in}u_t = \\mathcal{L}(\\nabla\\cdot(vu), \\nabla\\cdot(k\\nabla u)) + F(t).$\n\nProvided some reasonable assumptions on $F$ it will, of course, not affect the well-posedness of (2). Similarly, when we make our problem discrete via finite difference methods it will not affect the stability of the scheme provided those same assumptions. Thus, for our stability analysis we restrict our-selves to the homogeneous problem.\n\nTo illustrate my question I give the following example:\n\n(For relative simplicity of notation suppose that we have two spatial variables).\n\n (3) $\\hspace{.25in}\\begin{cases}D_+^tU_{i,j}^n = \\frac{3}{2}LU_{i,j}^n - \\frac{1}{2}LU_{i,j}^{n-1} & \\textrm{(predictor)} \\\\\nD_+^tU_{i,j}^n = \\frac{1}{2}(LU_{i,j}^p + LU_{i,j}^{n}) & \\textrm{(corrector)}\\end{cases} $\n\nwhere $L = \\mathcal{L}(\\nabla_{h,k}(V_{i,j}^n U_{i,j}^n), \\nabla_{h,k}\\cdot(K_{i,j}^n\\nabla_{h,k}U_{i,j}^n))$, and above are …",
+  "lean": "theorem main : ∀ (χ : G → ℂ), χ 0 = 1 → (∀ x y, χ (x+y) = χ x * χ y) →\n  (∀ c u, dft χ (stencil c u) = symbol c χ * dft χ u) ∧\n  (∀ c d u, dft χ (stencil c (stencil d u)) =\n    symbol c χ * symbol d χ * dft χ u) ∧\n  (∀ (K : G → G → ℂ) u, dft χ (gridStencil K u) =\n    ∑ a, ∑ y, χ (y-a) * K (y-a) a * u y) ∧\n  (∀ (A : (G → ℂ) → (G → ℂ)) (f u v : G → ℂ),\n    dft χ ((A u + f) - (A v + f)) = dft χ (A u - A v))",
+  "solution": {
+    "problem_id": "mo-344405",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-344405.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:15:17.475019+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:26:55Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-184882",
+  "title": "Properties of solutions of Parabolic type equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/184882",
+  "module": "OMAStatements.S_mo_184882",
+  "file": "statements/mo-184882.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-184882.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume $u\\in C([0,1],L^{2})$ satisfies the following Schrodinger equation\n$$\n\\partial_t u=i(\\Delta u+Vu), \\text{in} ~\\mathbb{R}^n\\times[0,1],\\\\\nu(0)=u_{0}.\n$$\nwith $V=V_1(x)+V_2(x,t)$, where $V_{1}$ is real valued and $\\|V_{1}\\|_{\\infty}\\leq M$, and\n $V_{2}$ satisfies that $\\sup_{t\\in[0,1]}\\|e^{\\frac{|x|^2}{\\alpha t+\\beta}}V(x,t)\\|_{\\infty}<\\infty$.\n\nIf we denote $H=\\Delta+V_{1}$, and $u_{\\epsilon}(t)=e^{\\epsilon t H}u(t)$, where $\\epsilon, t\\in [0,1]$. Then how to prove that \n$$\nu_{\\epsilon}\\in L^{\\infty}([0,1],L^{2}(\\mathbb{R}^n))\\cap L^{2}([0,1],H^{1}(\\mathbb{R}^n)) ?\n$$\nI came across this problem when reading the paper \"Hardy's uncertainty principle, convexity and schrodinger evolutions\" by Escauriaza, Kenig, Ponce and Vega. Since they stated it directly, I don't know if this is some standard results in PDE. \n\nWe know that $u_{\\epsilon}(t)$ satisfies a parabolic type equation, I think the energy method may be applied to prove $u_{\\epsilon}\\in L^{2}([0,1],H^{1}(\\mathbb{R}^n))$, but I don't know how to deal with the terms involved $V_{2}(x,t)$. Can some recommend me some references or show me how to prove the statement above?",
+  "lean": "theorem main : ∀ (f : ℝ → ℂ), (∀ t : ℝ, MemLp (free f t) 2 volume) →\n    (∀ s : ℝ, Tendsto (fun t : ℝ => ∫ x : ℝ, ‖free f t x - free f s x‖ ^ 2) (𝓝 s) (𝓝 0)) →\n    ∀ ε ∈ Icc (0 : ℝ) 1,\n      essSup (fun t => eLpNorm (smoothed f ε t) 2 volume) (volume.restrict (Icc (0 : ℝ) 1)) < ∞ ∧\n      (∫⁻ t in Icc (0 : ℝ) 1, ∫⁻ x : ℝ,\n        ENNReal.ofReal ((1 + freq x) * ‖smoothed f ε t x‖ ^ 2)) < ∞",
+  "solution": {
+    "problem_id": "mo-184882",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-184882.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:14:09.483768+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:14Z"
+}

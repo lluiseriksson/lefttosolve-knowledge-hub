@@ -1,0 +1,36 @@
+{
+  "id": "mo-12655",
+  "title": "Methods for constructing Frobenius structures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/12655",
+  "module": "OMAStatements.S_mo_12655",
+  "file": "statements/mo-12655.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-12655.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let ${\\mathbb F}:({\\mathcal A},{\\mathcal E}_{\\mathcal A})\\to({\\mathcal B},{\\mathcal E}_{\\mathcal B})$ be an exact functor between exact categories, and suppose ${\\mathbb F}$ has both a left adjoint ${\\mathbb F}_\\lambda$ and a right adjoint ${\\mathbb F}_\\rho$. Then the class\n\n${\\mathcal E} := \\{X\\to Y\\to Z\\in{\\mathcal E}_{\\mathcal A}\\ |\\ {\\mathbb F}X\\to{\\mathbb F}Y\\to{\\mathbb F}Z\\in{\\mathcal E}_{\\mathcal B}\\}$\n\ndefines another exact structure on ${\\mathcal A}$.\n\nIt is interesting to ask for criteria to decide when this exact structure is Frobenius. One such criterion is the following:\n\nSuppose ${\\mathcal E}_{\\mathcal B}$ is the split exact structure, and that for each $X\\in{\\mathcal A}$ the unit $\\eta_X: X\\to{\\mathbb F}_\\rho{\\mathbb F}X$ is an ${\\mathcal E}_{\\mathcal A}$-monomorphism, while the counit ${\\mathbb F}_\\lambda{\\mathbb F}X\\to X$ is an ${\\mathcal E}_{\\mathcal A}$-epimorphism. Then $({\\mathcal A},{\\mathcal E})$ has enough projectives and injectives, and the classes ${\\mathcal P}$/${\\mathcal I}$ of projective/injective objects in $({\\mathcal A},{\\mathcal E})$ are given by\n\n${\\mathcal P} = \\{X\\in{\\mathcal A}\\ |\\ X\\text{ is a summand of some }{\\mathbb F}_\\lambda , …",
+  "lean": "theorem main : ∀ {A : Type u₁} [Category A] {B : Type u₂} [Category B]\n    (F : A ⥤ B) (L R : B ⥤ A) (adjL : L ⊣ F) (adjR : F ⊣ R)\n    (D M : ∀ {X Y : A}, (X ⟶ Y) → Prop)\n    (D' M' : ∀ {X Y : B}, (X ⟶ Y) → Prop),\n    EnoughProjectives D' → EnoughInjectives M' →\n    (∀ {X Y Z} (f : X ⟶ Y) (g : Y ⟶ Z), D f → D g → D (f ≫ g)) →\n    (∀ {X Y Z} (f : X ⟶ Y) (g : Y ⟶ Z), M f → M g → M (f ≫ g)) →\n    (∀ {X Y} (f : X ⟶ Y), D f → D' (F.map f)) →\n    (∀ {X Y} (f : X ⟶ Y), M f → M' (F.map f)) →\n    (∀ {X Y} (f : X ⟶ Y), D' f → D (L.map f)) →\n    (∀ {X Y} (f : X ⟶ Y), M' f → M (R.map f)) →\n    (∀ X, D (adjL.counit.app X)) → (∀ X, M (adjR.unit.app X)) →\n    EnoughProjectives D ∧ EnoughInjectives M ∧\n    (∀ X, IsProjective D X ↔ RetractClosure L (IsProjective D') X) ∧\n    (∀ X, IsInjective M X ↔ RetractClosure R (IsInjective M') X) ∧\n    (Frobenius D M ↔ ∀ X, RetractClosure L (IsProjective D') X ↔ RetractClosure R (IsInjective M') X)",
+  "solution": {
+    "problem_id": "mo-12655",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-12655.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:14:02.962567+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:08Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-190854",
+  "title": "Moser's iteration for non homogeneous quasilinear elliptic PDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/190854",
+  "module": "OMAStatements.S_mo_190854",
+  "file": "statements/mo-190854.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-190854.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to know some reference of Moser's iteration for non homogeneous quasilinear uniformly elliptic PDE, in particular, $u_{ij}(\\delta_{ij}+u_iu_j|\\nabla u|^2)=0$. I want to know how to deal with the non homogeneous here and whether the Moser's iteration works for non uniformly elliptic PDE. Furthermore, some PDEs like $u_{ji}a_{ij}(x,u,\\nabla u)=0$, where $a_{ij}$ is only bounded from below.",
+  "lean": "theorem main : (∀ (n : ℕ) (M : ℝ) (p v : E n), ‖p‖ ≤ M → ‖v‖ ^ 2 ≤ Q p v ∧ Q p v ≤ (1+M^4)*‖v‖^2) ∧\n (∀ L : ℝ, ∃ p v : E 1, L*‖v‖^2 < Q p v) ∧\n (∀ C : ℝ, ∃ (a : ℝ) (u : ℝ → ℝ → ℝ), 1 ≤ a ∧ ContDiff ℝ ⊤ (fun z : ℝ × ℝ => u z.1 z.2) ∧ (∀ x y : ℝ, |x| < 1 → |y| < 1 → 0 < u x y ∧ xx u x y + a * yy u x y = 0) ∧ C * u 0 0 < u (1/4) 0)",
+  "solution": {
+    "problem_id": "mo-190854",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-190854.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:14:10.400718+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:07Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-371349",
+  "title": "Closed map of schemes and Frobenius reciprocity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/371349",
+  "module": "OMAStatements.S_mo_371349",
+  "file": "statements/mo-371349.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371349.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A map of locales $f : X \\rightarrow Y$ is closed if it satisfies the reciprocity relation $f_*(f^*(X) \\vee Y) \\cong X \\vee f_* (Y)$.\n\nHow can we express a that a map of schemes $f : X \\rightarrow Y$ is closed in terms of the direct image $f^*$ and inverse image $f_*$? Is this equivalent to the same reciprocity relation?\n\nIs there some tweaking of the setting for locales which gives rise to a similar reciprocity condition for schemes?\n\nNote: here $f_*$ and $f^*$ are the direct image and inverse image functors between categories of quasicoherent sheaves on $X$ and $Y$.\n\nAny insights are appreciated.\n\nThe map $f^*((f_* M) \\otimes N) \\rightarrow M \\otimes f_* (N)$ arises as the adjunct of the map\n$$ f^* ((f_* M ) \\otimes N) \\rightarrow (f^* f_* M) \\otimes (f^* N) \\rightarrow M \\otimes (f^* N)$$",
+  "lean": "theorem main :\n    (∀ (X Y : Scheme) (f : X ⟶ Y),\n      (IsClosedMap f → ∀ (V : Set Y) (U : Set X), IsOpen V → IsOpen U →\n        openPush f (f ⁻¹' V ∪ U) = V ∪ openPush f U) ∧\n      (IsClosedMap f ↔\n        (∀ U : Set X, IsOpen U → IsOpen (setPush f U)) ∧\n        (∀ (V : Set Y) (U : Set X),\n          setPush f (f ⁻¹' V ∪ U) = V ∪ setPush f U))) ∧\n    (∀ (R S : Type) [CommRing R] [CommRing S] [Algebra R S],\n      AffineProjectionFormula R S) ∧\n    (AffineProjectionFormula ℤ ℚ ∧\n      ¬ IsClosedMap (PrimeSpectrum.comap (algebraMap ℤ ℚ)))",
+  "solution": {
+    "problem_id": "mo-371349",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-371349.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:15:55.763499+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:06Z"
+}

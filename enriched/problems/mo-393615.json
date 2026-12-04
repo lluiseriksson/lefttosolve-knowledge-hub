@@ -1,0 +1,37 @@
+{
+  "id": "mo-393615",
+  "title": "Let $U \\in V$ be universes. Is $U-\\bf Sp$ always $V-$complete?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/393615",
+  "module": "OMAStatements.S_mo_393615",
+  "file": "statements/mo-393615.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393615.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\bf Spaces_*$ and $\\bf Sp$ denote the categories of pointed spaces and spectra.\n\nGiven two functors $F, G: \\bf Spaces_* \\to Sp$ I would like to define a spectrum of natural transformations. Usually this can be defined as $$\\mathrm{nat}(F, G) := \\text{lim}\\bigg(\\prod_{X}\\mathrm{map}(F(X), G(X)) \\rightrightarrows \\prod_{X_0 \\to X_1} \\mathrm{map}(F(X_0), G(X_1))\\bigg)$$\n\nbut in order to make sense, the requirement is that $\\bf Spaces_*$ is small and $\\bf Sp$ is complete. $\\bf Sp$ is complete but of course $\\bf Spaces_*$ is not small.\n\nI heard that for avoiding such problems one usually introduces Grothendieck universes. Up to my understanding, one fixes a universe $U$ and declares the objects of $\\bf Set$ to be the elements of $U$ and then constructs $\\bf Spaces_*$ and $\\bf Sp$ starting with this new category of sets. In $U$ the category $\\bf Spaces_*$ is not small, but there is a universe $V$ such that $U \\in V$ and in $V$ the category $\\bf Spaces_*$ is small because $U$ is now a set. So we gained the smallness of $\\bf Spaces_*$. But is $\\bf Sp$ still complete?\n\nQuestion. Let $U \\in V$ be universes. Is $U-\\bf Sp$ always $V-$complete?\n\nI hope this question is well-posed, I am …",
+  "lean": "theorem main : ∀ (C : Type w) [Category.{v} C] (S : C),\n    (∀ Y : C, Small.{u} (S ⟶ Y)) →\n    (∃ a b : S ⟶ S, a ≠ b) →\n    ¬ HasProduct (fun _ : (Σ i : Type u, i) => S)",
+  "solution": {
+    "problem_id": "mo-393615",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-393615.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:16:32.067888+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:20Z"
+}

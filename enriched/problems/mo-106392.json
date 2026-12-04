@@ -1,0 +1,36 @@
+{
+  "id": "mo-106392",
+  "title": "Lower bound on P(Y > 3/2 E(Y)) where Y = # of triangles in graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/106392",
+  "module": "OMAStatements.S_mo_106392",
+  "file": "statements/mo-106392.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-106392.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Context\n\nThis is exercise 1.7.1 of Tao/Vu's Additive Combinatorics, generally considered a graduate level math textbook.\n\nMy question is not \"How do I solve this exercise?\"\n\nMy question is \"What is this exercise even looking for?\"\n\nDefinition\n\nWe define a graph $G(n,p)$ as follows: for each pair of nodes, we independently decide, with probability $p=n^{-1+\\epsilon}$, whether to assign edge between the pair of nodes.\n\nLet $Y$ be the number of triangles in the graph.\n\nProblem:\n\nProvide upper and lower bonds for $P(Y > 3/2 E(Y))$.\n\nWhat I have so far (the upper bound):\n\nProving $P(Y > 3/2 E(Y)) < ... $ is fairly easy. This is a matter of calculating $E(Y)$, $E_1(Y)$, $E_2(Y)$, ... and applying theorem 1.37 (bounds on correlation of polynomials.) To avoid ruining the exercise, more will not be said about the upper bound.\n\nWhat I'm stuck on (the lower bound):\n\nI can't figure out what $...$ should look like in $P(Y > 3/2E(Y)) > ... $.\n\nEverything I've seen in the book so far deals with proving statements of the form:\n\n$P( | Y - E(Y) | > ... ) < ... $ -- it provides an upper bound on deviation from the mean.\n\nNow, however, I want to prove a lower bound on deviation from the …",
+  "lean": "theorem main : ∀ (n : ℕ) (p : ℝ), 0 ≤ p → p ≤ 1 →\n    ∀ (w : Config n → ℝ), (∀ g, 0 ≤ w g) →\n    (∀ F : Config n, F ⊆ (Finset.univ : Finset (Fin n)).powersetCard 2 →\n      prob w (fun g => F ⊆ g) = p ^ F.card) →\n    (∑ g : Config n, w g * triangles g) = (n.choose 3 : ℝ) * p^3 ∧\n    (0 < (n.choose 3 : ℝ) * p^3 →\n      prob w (fun g => (3/2 : ℝ) * ((n.choose 3 : ℝ) * p^3) < triangles g) ≤ 2/3) ∧\n    (∀ s : Finset (Fin n),\n      (3/2 : ℝ) * ((n.choose 3 : ℝ) * p^3) < (s.card.choose 3 : ℝ) →\n      p ^ (s.card.choose 2) ≤\n        prob w (fun g => (3/2 : ℝ) * ((n.choose 3 : ℝ) * p^3) < triangles g))",
+  "solution": {
+    "problem_id": "mo-106392",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-106392.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:13:56.256314+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:04Z"
+}

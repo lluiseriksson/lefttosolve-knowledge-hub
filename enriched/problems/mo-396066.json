@@ -1,0 +1,37 @@
+{
+  "id": "mo-396066",
+  "title": "Image of the pure braid group under the Artin presentation into the automorphism group of the nilpotent quotient of a free group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/396066",
+  "module": "OMAStatements.S_mo_396066",
+  "file": "statements/mo-396066.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396066.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As I know, it is unknown that the image of the mapping class group of the surface and its Johnson filtration under the higher Johnson homomorphisms.\n\nThere are a relationship between the mapping class group and the pure braid group, which the Johnson homomorphism corresponds to the Milnor's $\\bar\\mu$-invariant or the Artin representation into not $\\operatorname{Aut}(F)$ but the automorphism group of free nilpotent quotient $\\operatorname{Aut}(F/\\gamma_k(F))$ where the lower central series $\\gamma_k(F)$ of a free group.\n\n(It is known that the image of the pure braid group under the injective Artin presentation into $\\operatorname{Aut}(F)$.)\n\nThen, is it also unknown that what is the image of the pure braid group under the Artin presentations or the Milnor invariants?",
+  "lean": "theorem main : ∀ (n k : ℕ)\n    (r : (perm n).range → W n)\n    (hr : ∀ g, perm n (r g) = g.val),\n    (perm n).ker.map (artin n k) =\n      Subgroup.closure (Set.range (fun a : (perm n).range × Adj n =>\n        artin n k (r a.1 * FreeGroup.of a.2 *\n          (r (a.1 * ⟨perm n (FreeGroup.of a.2), ⟨FreeGroup.of a.2, rfl⟩⟩))⁻¹)))",
+  "solution": {
+    "problem_id": "mo-396066",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-396066.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:16:36.724183+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:26:53Z"
+}

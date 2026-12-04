@@ -1,0 +1,36 @@
+{
+  "id": "mo-209932",
+  "title": "Bounding distance between geodesics in manifolds with nonpositive curvature",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/209932",
+  "module": "OMAStatements.S_mo_209932",
+  "file": "statements/mo-209932.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209932.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a duplicate of a question at the stackexchange which was not answered. I've recently read (in some notes by Mark Pollicott) the following related claims, which, although quite intuitive, I would like to see proven (and clarified).\n\nLet $M$ be a compact, connected Riemannian manifold of nonpositive curvature and let $\\tilde{M}$ be its universal cover. Let $\\sigma,\\tau:[0,T]\\to \\tilde{M}$ be two unit speed geodesics. Then:\n\n(a) $d(\\sigma(t),\\tau(t))\\leq d(\\sigma(0),\\tau(0))+d(\\sigma(T),\\tau(T))$, for all $0\\leq t\\leq T$\n\n(b) $d(\\dot \\sigma(t),\\dot \\tau(t))\\leq d(\\dot \\sigma(0),\\dot \\tau(0))+d(\\dot\\sigma(T),\\dot\\tau(T))$, for all $0\\leq t\\leq T$\n\nNote: In item (a), $d$ refers to the shortest-path distance induced by the Riemannian metric. In (b) there is a distance $d$ on $T\\tilde{M}$, but there's no clarification for this on the notes I read, it might be the distance induced by the Sasaki metric or maybe $d(v,w)=\\sup\\{d(\\pi(\\phi_tv),\\pi(\\phi_tw)):\\ t\\in[0,1]\\}$ (where $\\phi_t$ is the geodesic flow on $T\\tilde{M}$ and $\\pi:T\\tilde{M}\\to\\tilde{M}$ is the projection).",
+  "lean": "theorem main :\n    ∀ {X : Type*} [MetricSpace X],\n    (∀ x y : X, ∀ s ∈ Set.Icc (0 : ℝ) 1, ∃ m : X,\n      dist x m = s * dist x y ∧ dist m y = (1-s) * dist x y) →\n    (∀ (x y m z : X) (s : ℝ), s ∈ Set.Icc 0 1 →\n      dist x m = s * dist x y → dist m y = (1-s) * dist x y →\n      dist z m ^ 2 ≤ (1-s) * dist z x ^ 2 + s * dist z y ^ 2 -\n        s * (1-s) * dist x y ^ 2) →\n    ∀ (σ τ : ℝ → X),\n      (∀ u v, dist (σ u) (σ v) = |u-v|) →\n      (∀ u v, dist (τ u) (τ v) = |u-v|) →\n      ∀ (T t : ℝ), t ∈ Set.Icc 0 T →\n        let D := fun a : ℝ => sSup ((fun r : ℝ => dist (σ (a+r)) (τ (a+r))) '' Set.Icc 0 1)\n        (dist (σ t) (τ t) ≤ dist (σ 0) (τ 0) + dist (σ T) (τ T)) ∧\n        (D t ≤ D 0 + D T)",
+  "solution": {
+    "problem_id": "mo-209932",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-209932.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:14:16.567753+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:02Z"
+}

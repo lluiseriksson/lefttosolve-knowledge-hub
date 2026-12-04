@@ -1,0 +1,37 @@
+{
+  "id": "mo-381096",
+  "title": "Complexity of polynomial inequalities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/381096",
+  "module": "OMAStatements.S_mo_381096",
+  "file": "statements/mo-381096.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381096.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is known about the complexity of deciding whether a finite set of polynomial inequalities in $n$ real variables with integer coefficients is satisfiable? Decidability is guaranteed by Tarski's theorem\n(see the answers to this related question), but his proof is nonconstructive and gives no complexity bound.",
+  "lean": "theorem main : ∀ (n : ℕ) (F : List (Clause n)), (reduce F).length = 2*n + F.length ∧ ((∃ a, ∀ c ∈ F, sat a c) ↔ ∃ x, ∀ p ∈ reduce F, 0 ≤ val x p)",
+  "solution": {
+    "problem_id": "mo-381096",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-381096.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:16:26.772438+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:26:56Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-397531",
+  "title": "Optimal/Stable/...? discretization of second (higher) order ODEs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/397531",
+  "module": "OMAStatements.S_mo_397531",
+  "file": "statements/mo-397531.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-397531.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I will phrase the question only for second order ODE's although the same question might come up for higher orders.\n\nODEs of the form\n\n$$\nf(t, x,\\dot{x}) = \\ddot{x}\n$$\n\nare usually converted to first order ODEs with the trick $y=(x,\\dot{x})$ which then results in an equivalent formulation\n\n$$\ng(t, y) = \\begin{pmatrix}\ny_2 \\\\\nf(t, y)\n\\end{pmatrix}\n=\\dot{y}\n$$\n\nBut while discretizations of first order ODE's are well studied with arbitrary convergence order being achieved by the family of Runge Kutta methods, I am not aware of any theory on higher order ODE discretizations. And I believe that the conversion to first order ODE's probably sacrifices a lot of potential (I will explain this belief in my motivation).\n\nMotivation\n\nWe will be looking at gradient decent with momentum on a loss function $L$. Instead of setting the velocity of the decent equal to the steepest decent\n\n$$\n\\dot{x} = -\\nabla L(x)\n$$\n\nwe instead want to set the acceleration to be equal to the steepest decent and add some decelerating force (\"friction\") proportional to the current velocity\n\n$$\n\\ddot{x} = -\\nabla L(x) - \\alpha\\dot{x}\n$$\n\nThe trick above and euler discretization yields\n\n$$\ny^{n+1} = y^n + …",
+  "lean": "theorem main :\n  ∀ (n : ℕ) (a : Fin n → Fin n → ℝ) (b c : Fin n → ℝ)\n    (t h x v : ℝ) (f : ℝ → ℝ → ℝ → ℝ) (K : Fin n → ℝ) (X V : ℝ),\n    (∃ U : Fin n → ℝ,\n      (∀ i, U i = v + h * ∑ j, a i j * K j) ∧\n      (∀ i, K i = f (t + h * c i) (x + h * ∑ j, a i j * U j) (U i)) ∧\n      X = x + h * ∑ i, b i * U i ∧ V = v + h * ∑ i, b i * K i) ↔\n    (∀ i, K i = f (t + h * c i)\n      (x + h * (∑ j, a i j) * v + h^2 * ∑ j, (∑ l, a i l * a l j) * K j)\n      (v + h * ∑ j, a i j * K j)) ∧\n    X = x + h * (∑ i, b i) * v + h^2 * ∑ j, (∑ i, b i * a i j) * K j ∧\n    V = v + h * ∑ i, b i * K i",
+  "solution": {
+    "problem_id": "mo-397531",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-397531.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:16:38.419725+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:13Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-423901",
+  "title": "Intersection of certain parabolic subgroups in $G$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/423901",
+  "module": "OMAStatements.S_mo_423901",
+  "file": "statements/mo-423901.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423901.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a simple (linear) algebraic group over $\\mathbb C$.\nLet us fix a maximal torus $H \\subset G$ and let $w_0 \\in N_G(H)=\\{g \\in G: gH=Hg\\}$ be such that\n\n• the class of $w_0$ in $N_G(H)/H$ is the longest element in the Weyl group,\n\n• $w_0^{-1}=w_0$ as an element of $N_G(H)$.\n\nConsider a maximal parabolic subgroup $P_- \\subset G$ such that its opposite parabolic subgroup $P_+$ is given by\n$$\nP_+=w_0P_-w_0.\n$$\nConsider also the isomorphism $L_{w_0}: G \\to G$ given by the left multiplication by $w_0$. We define\n$$\nL_{w_0}P_-:=\\operatorname{im}\\left(L_{w_0}|_{P_-}\\right).\n$$\nWhat can we say about the dimension, as an affine subvariety of $G$, of $P_+ \\cap L_{w_0}P_-$?",
+  "lean": "theorem main : ∀ {G : Type*} [Group G] (Pminus Pplus : Subgroup G) (w : G),\n    Pplus ≠ ⊤ → Pminus ⊔ Pplus = ⊤ → w⁻¹ = w →\n    (∀ g : G, g ∈ Pplus ↔ ∃ p ∈ Pminus, w * p * w = g) →\n    (Pplus : Set G) ∩ (fun p : G => w * p) '' (Pminus : Set G) = ∅",
+  "solution": {
+    "problem_id": "mo-423901",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-423901.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:16:49.48424+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:08Z"
+}

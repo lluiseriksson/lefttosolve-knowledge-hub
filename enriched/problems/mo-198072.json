@@ -1,0 +1,36 @@
+{
+  "id": "mo-198072",
+  "title": "Generalization of groups with non-connected prime graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/198072",
+  "module": "OMAStatements.S_mo_198072",
+  "file": "statements/mo-198072.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-198072.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $G$ is a non-abelian finite group and $\\pi(G)=\\pi_1(G)\\cup \\pi_2(G)$ is a disjoint union of all primes dividing $|G|$. Suppose further that for every two elements $g_1,g_2\\in G\\setminus Z(G)$ if the order of $g_1\\in \\pi_1(G)$ and $g_2\\in \\pi_2(G)$, then $g_1g_2\\neq g_2g_1$. Is there any result or idea about the structure of $G$?\n\nP.S. If $Z(G)=1$, then $G$ has disconnected prime graph and its structure has recognized in\nJ.S.Williams, Prime graph components of finite groups, Journal of Algebra\n69 (1981), 487-513.",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Finite G] (_ : ∃ a b : G, ¬ Commute a b)\n      (π₁ π₂ : Set ℕ), Disjoint π₁ π₂ →\n      π₁ ∪ π₂ = {p | Nat.Prime p ∧ p ∣ Nat.card G} →\n      ((∀ a b : G, a ∉ Subgroup.center G → b ∉ Subgroup.center G →\n        orderOf a ∈ π₁ → orderOf b ∈ π₂ → ¬ Commute a b) ↔\n      (∀ (x : G) (p q : ℕ), p ∈ π₁ → q ∈ π₂ → orderOf x = p * q →\n        x ^ p ∈ Subgroup.center G ∨ x ^ q ∈ Subgroup.center G))",
+  "solution": {
+    "problem_id": "mo-198072",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-198072.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:14:13.230702+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:26:53Z"
+}

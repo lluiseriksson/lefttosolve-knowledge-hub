@@ -1,0 +1,37 @@
+{
+  "id": "mo-434223",
+  "title": "Noether's theorem in the critical heat equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/434223",
+  "module": "OMAStatements.S_mo_434223",
+  "file": "statements/mo-434223.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434223.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I initially posted this question on Stackexchange Mathematics (see here) but as I got no answer, maybe someone here will be able to help me.\n\nI am watching a serie of lectures on \"Blow up solution for the energy critical heat equation\" from Monica Musso on YouTube and at some point she states a result I do not understand. Let met recall the setting.\n\nWe are studying the following system:\n$$u_t = \\Delta u + u^{N+2/N-2} \\quad \\text{in }\\Omega \\times (0,T), \\quad \\text{and} \\quad u = 0 \\quad \\text{on } \\partial \\Omega \\times (0,T).$$\nWe also require $u(\\cdot, 0) = u_0$ in $\\Omega$. Steady states are solutions of the problem that do not depend on time, i.e. they satisfy\n$$0 = \\Delta u + u^{N+2/N-2}.$$\nWe may show that, steady states are given by\n$$U_{\\lambda, \\xi}(x) = \\frac{1}{\\lambda^{N - 2/2}}U\\left(\\frac{x - \\xi}{\\lambda}\\right), \\quad\\text{where } U(y) = \\frac{\\alpha_N}{(1 + |y|^2)^{N - 2/2}}.$$\nWe linearized this equation around $U$ and we define\n$$L(\\varphi) = \\Delta \\varphi + \\frac{N + 2}{N - 2} U^{\\frac{N+2}{N-2} - 1}\\varphi.$$\nAt this point, she claimed that, by Noether's theorem, all the invariances of the solutions of the initial problem will generate an element of the …",
+  "lean": "theorem main : ∀ (N : ℕ), 2 < N → ∀ (F : ℝ × Space N → ℝ),\n    ContDiff ℝ 3 F → (∀ z, 0 < F z) →\n    (∀ t x, lap (fun y => F (t, y)) x + F (t, x) ^ exponent N = 0) →\n    ∀ x, let U := fun y => F (0, y)\n         let φ := fun y => deriv (fun t => F (t, y)) 0\n         lap φ x + exponent N * U x ^ (exponent N - 1) * φ x = 0",
+  "solution": {
+    "problem_id": "mo-434223",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-434223.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:16:59.037529+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:16Z"
+}

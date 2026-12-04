@@ -1,0 +1,36 @@
+{
+  "id": "mo-453571",
+  "title": "Gerstenhaber bracket for Hochschild cohomology with values in a module",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/453571",
+  "module": "OMAStatements.S_mo_453571",
+  "file": "statements/mo-453571.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453571.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently trying to compute obstructions in a Hochschild cohomology $\\mathrm{HH}^* (A,M)$ where $A$ is a $\\Bbbk$-algebra and $M$ an $A$-bimodule. The obstruction I am looking at looks a lot like a Gerstenhaber bracket. However, I did not find any good sources or references for a Gerstenhaber bracket from the right on $\\mathrm{HH}^*(A,M)$. So now I wanted to in particular ask here if something like that exists.\n\nAs I do not necessarily expect a full gerstenhaber bracket I maybe should add that in my case also $M$ has an $A_\\infty$-algebra structure, and so a \"Gerstenhaber\" action of $\\mathrm{HH}(A)$ respectively $\\mathrm{HH}^* (M)$ would help a lot.",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k],\n      (¬ ∃ act : k → Derivation k (Polynomial k) (Polynomial k) → k,\n        ∀ (p : Polynomial k) (D : Derivation k (Polynomial k) (Polynomial k)),\n          act (p.eval 0) D = (-D p).eval 0) ∧\n      (¬ ∃ act : Derivation k k (Polynomial k) → Polynomial k → Polynomial k,\n        ∀ (D : Derivation k (Polynomial k) (Polynomial k)) (p : Polynomial k),\n          ∀ (res : Derivation k k (Polynomial k)),\n            (∀ c : k, res c = D (algebraMap k (Polynomial k) c)) →\n            act res p = D p)",
+  "solution": {
+    "problem_id": "mo-453571",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-453571.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:17:51.534439+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:05Z"
+}

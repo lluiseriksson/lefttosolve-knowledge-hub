@@ -1,0 +1,37 @@
+{
+  "id": "mo-393640",
+  "title": "Linear forms and the second Voronoi decomposition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/393640",
+  "module": "OMAStatements.S_mo_393640",
+  "file": "statements/mo-393640.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393640.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is not my area of expertise, so forgive me if the question is a bit naive. Given a collection of vectors $v_1,\\ldots,v_d$ in $\\mathbb{R}^n$ (with $d\\geq n$), there is a corresponding set of quadratic forms given by $v_i\\cdot v_i^t$. One can show these quadratic forms span a cone of the 2nd-Voronoi decomposition exactly when the matrix whose columns are given by the $v_i$'s is totally unimodular (that is, every $n\\times n$ minor is either 0 or $\\pm 1$).  \n\nI wonder what is known when the matrix is not totally unimodular. In that case, we can still subdivide it into subcones of 2nd-Voronoi cones. Do the minors tell us anything about this union? For instance, if the minors are $\\pm 2,\\pm 1,0$, do we get a bound on the number of 2nd Voronoi cones?",
+  "lean": "theorem main : ∀ B : ℕ, ∃ u v : ℝ × ℝ, u.1 * v.2 - u.2 * v.1 = 2 ∧\n    ∃ a b : Fin B → ℝ, (∀ i, 0 < a i ∧ 0 < b i) ∧\n    Function.Injective (fun i => delaunay (fun x =>\n      a i * (u.1 * x.1 + u.2 * x.2)^2 + b i * (v.1 * x.1 + v.2 * x.2)^2))",
+  "solution": {
+    "problem_id": "mo-393640",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-393640.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:16:35.12178+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:20Z"
+}

@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T02:17:30Z` (Cycle #55).
+Updated `2026-12-04T02:27:22Z` (Cycle #56).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -83,7 +83,7 @@ Updated `2026-12-04T02:17:30Z` (Cycle #55).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `78` steps solved in last 24h (`3455` total solved steps)
+- **`Erdos1052.erdos_1052`**: `75` steps solved in last 24h (`3455` total solved steps)
 - **`Erdos101.erdos_101`**: `10` steps solved in last 24h (`1103` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `6` steps solved in last 24h (`936` total solved steps)
@@ -91,12 +91,12 @@ Updated `2026-12-04T02:17:30Z` (Cycle #55).
 - **`RiemannHypothesis.lagarias_criterion`**: `5` steps solved in last 24h (`11` total solved steps)
 - **`Erdos1135.erdos_1135`**: `3` steps solved in last 24h (`30` total solved steps)
 - **`Green14.W_3_13`**: `3` steps solved in last 24h (`47` total solved steps)
-- **`Erdos89.erdos_89.variants.n_dvd_log_n`**: `3` steps solved in last 24h (`4` total solved steps)
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `2` steps solved in last 24h (`102` total solved steps)
 - **`Erdos396.erdos_396`**: `2` steps solved in last 24h (`900` total solved steps)
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `2` steps solved in last 24h (`8` total solved steps)
+- **`Erdos89.erdos_89.variants.n_dvd_log_n`**: `2` steps solved in last 24h (`4` total solved steps)
 - **`Erdos1056.erdos_1056.variants.noll_simmons`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a338139`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a262956`**: `1` steps solved in last 24h (`1` total solved steps)

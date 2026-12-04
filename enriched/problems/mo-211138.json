@@ -1,0 +1,36 @@
+{
+  "id": "mo-211138",
+  "title": "Can we foliate the anti-de sitter space in 3 dimensions by Riemann surfaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/211138",
+  "module": "OMAStatements.S_mo_211138",
+  "file": "statements/mo-211138.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-211138.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Can we foliate the anti-de sitter spacetime in 3 dimensions by hyperbolic Riemann surfaces? -- I think this is possible, but got stuck at finding the particular projective mapping that does this. Can someone please help me?",
+  "lean": "theorem main : ∃ F G : Ambient → Ambient,\n    ContDiff ℝ ⊤ F ∧ ContDiff ℝ ⊤ G ∧\n    Set.MapsTo F (circle ×ˢ (Set.univ : Set Plane)) ads ∧\n    Set.MapsTo G ads (circle ×ˢ (Set.univ : Set Plane)) ∧\n    Set.LeftInvOn G F (circle ×ˢ (Set.univ : Set Plane)) ∧\n    Set.RightInvOn G F ads ∧\n    (∀ a ∈ circle, ∀ x v w : Plane,\n      adsForm (fderiv ℝ (fun y : Plane => F (a,y)) x v) (fderiv ℝ (fun y : Plane => F (a,y)) x w) = hyperbolicMetric x v w) ∧\n    (∀ x v : Plane, v ≠ 0 → 0 < hyperbolicMetric x v v)",
+  "solution": {
+    "problem_id": "mo-211138",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-211138.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:14:17.675468+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:01Z"
+}

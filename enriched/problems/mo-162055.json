@@ -1,0 +1,37 @@
+{
+  "id": "mo-162055",
+  "title": "Homomorphisms between groups of Hermitian type and Hodge type and orthogonality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/162055",
+  "module": "OMAStatements.S_mo_162055",
+  "file": "statements/mo-162055.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-162055.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By a group of Hermitian type I mean a real group $H$ with a maximal compact subgroup $K$ such that $H/K$ is Hermitan Symmetric domain. A real group $W$ is called of Hodge type if the associatd complex group $G$ admits an action of $\\mathbb{C}^{*}$ such that $W$ is preserved by $U(1)$ and the action of $-1$ on $G$ is a Cartan involution. These definitions can be found in Simpson's article \"Higgs bundles and local sytems\". Now let $h:H\\to G$ be a homomorphism of real algebraic groups where $H$ is a group of Hermitian type and $G$ is a group of Hodge type. Let $K$ be the maximal compact subgroup. Is it true that the tangent bundle of $H/K$ lies necessarily in the horizontal subbundle of the tangent bundle of $G/K$ and that it decomposes to an orthogonal direct sum? I will appreciste any Useful references on this problem.",
+  "lean": "theorem main :\n    (∀ z : ℂ, Complex.normSq z = 1 → ∀ g : M, diskGroup g → diskGroup (action z g)) ∧\n    (∀ g : M, diskGroup g → action (-1) g =\n      !![star (g 1 1), -star (g 1 0); -star (g 0 1), star (g 0 0)]) ∧\n    ∃ X : M, p X ∧ ¬ horizontal X",
+  "solution": {
+    "problem_id": "mo-162055",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-162055.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:14:07.572146+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:27:11Z"
+}
