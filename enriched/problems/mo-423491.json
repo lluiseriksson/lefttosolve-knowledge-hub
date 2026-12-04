@@ -1,0 +1,36 @@
+{
+  "id": "mo-423491",
+  "title": "Intersection of plane with Segre",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/423491",
+  "module": "OMAStatements.S_mo_423491",
+  "file": "statements/mo-423491.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423491.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\complex}{\\mathbb{C}}$ Let $Seg \\subseteq \\complex^M \\otimes \\complex^N$ be the set of elements of the form $v \\otimes w$. It is well-known that a general linear subspace of dimension $(M-1)(N-1)$ intersects $Seg$ only in the point $\\{0\\}$, as this is the codimension of the algebraic variety $Seg$, and that every linear subspace of dimension $(M-1)(N-1)+1$ intersects $Seg$ at some non-zero point.\n\nI would like to know if every linear subspace of dimension $(M-1)(N-1)+(M-1)$ contains in its intersection with $Seg$ a linear subspace of the form $H \\otimes v$, where $H\\subseteq \\complex^M$ is a hyperplane and $v \\in \\complex^N$ is a non-zero vector.\n\nMore generally for any $k \\in \\{1,...,M-1\\}$, does every linear subspace of dimension $(M-1)(N-1)+k$ contain in its intersection with $Seg$ a linear subspace of the form $H \\otimes v$, where $H\\subseteq \\complex^M$ is a linear subspace of dimension $k$?",
+  "lean": "theorem main :\n    (∀ M N : ℕ, 0 < M → 0 < N →\n      ∀ L : Submodule ℂ (Ambient M N),\n        Module.finrank ℂ L = (M - 1) * (N - 1) + (M - 1) →\n        ∃ (H : Submodule ℂ (CoordSpace M)) (v : CoordSpace N),\n          Module.finrank ℂ H + 1 = M ∧ v ≠ 0 ∧\n            ∀ x ∈ H, TensorProduct.tmul ℂ x v ∈ L) ∧\n    (∀ M N : ℕ, 0 < M → 0 < N →\n      ∀ k : ℕ, 1 ≤ k → k ≤ M - 1 →\n      ∀ L : Submodule ℂ (Ambient M N),\n        Module.finrank ℂ L = (M - 1) * (N - 1) + k →\n        ∃ (H : Submodule ℂ (CoordSpace M)) (v : CoordSpace N),\n          Module.finrank ℂ H = k ∧ v ≠ 0 ∧\n            ∀ x ∈ H, TensorProduct.tmul ℂ x v ∈ L)",
+  "solution": {
+    "problem_id": "mo-423491",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133371",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T09:29:55.939624+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:47:20Z"
+}

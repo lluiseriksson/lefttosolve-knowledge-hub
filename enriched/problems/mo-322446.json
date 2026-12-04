@@ -1,0 +1,37 @@
+{
+  "id": "mo-322446",
+  "title": "The imaginary exponential of a tangent field on a manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/322446",
+  "module": "OMAStatements.S_mo_322446",
+  "file": "statements/mo-322446.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322446.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $M$ is a compact Riemannian manifold and $X$ is a tangent field, I am seeking to define the object $\\exp {\\mathrm i t X}$ for $t \\in \\mathbb R$, and I do not know how to do it.\n\nOne option was to extend by analyticity the $1$-parameter group of diffeomorphisms $\\exp (t X)$. Unfortunately, the theorem that I know requires that $\\exp (t X)$ be self-adjoint and contraction in $L^2 (M)$ for all $t$, which is not possible.\n\nAnother approach would be to view $X$ as a bounded operator in some Banach space $B$, and consider the solution of the abstract Cauchy problem $U' (t) = \\mathrm i X U(t)$ with $U(0) = I$. Unfortunately, it is not clear who $B$ could be: Sobolev spaces of finite order are not good because $X$ decreases their order by $1$, and the Sobolev space of infinite order is not Banach.\n\nThe third option would be to use some form of functional calculus - but which one? Notice that $X$ is not even normal as a densely-defined operator in $L^2 (M)$.",
+  "lean": "theorem main : ∀ (M : Type*) [TopologicalSpace M] [CompactSpace M] (Φ : Flow ℝ M),\n    ∃ D : Submodule ℂ C(M, ℂ), Dense (D : Set C(M, ℂ)) ∧\n      ∃ U : ℂ → D →ₗ[ℂ] D,\n        (∀ f : D, U 0 f = f) ∧\n        (∀ (z w : ℂ) (f : D), U (z + w) f = U z (U w f)) ∧\n        (∀ f : D, Differentiable ℂ (fun z ↦ (U z f : C(M, ℂ)))) ∧\n        (∀ (t : ℝ) (f : D) (x : M), (U (t : ℂ) f : C(M, ℂ)) x = (f : C(M, ℂ)) (Φ t x))",
+  "solution": {
+    "problem_id": "mo-322446",
+    "handle": "unbowedgod",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133417",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T09:36:22.656527+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:47:16Z"
+}

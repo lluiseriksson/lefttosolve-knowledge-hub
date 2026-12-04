@@ -1,0 +1,78 @@
+{
+  "id": "mo-479729",
+  "title": "An inequality involving integer partitions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/479729",
+  "module": "OMAStatements.S_mo_479729",
+  "file": "statements/mo-479729.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-479729.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For integers $n\\ge k\\ge0$, let $p(n,k)$ denote the number of ways to write $n$ as a sum of $k$ positive integers (repetition allowed). For example, $p(6,3)=3$ since\n$$6=1+1+4=1+2+3=2+2+2.$$\n\nQUESTION. Is it true that the inequality\n$$p(n,k)^2>p(n,k-1)p(n,k+1)\\tag{1}$$\nholds whenever $1\\le k\\le n-26$?\n\nI conjecture that the answer is positive, this implies that for any integer $n\\ge27$ the integer sequence $(p(n,k))_{1\\le k\\le n-26}$ is log-concave. For $n=27,28,\\ldots,100$, I have verified the\ninequality $(1)$ for all $k=1,\\ldots,n-26$.\n\nYour comments are welcome! If you know that the question is not new, please provide me a reference.\n\nEdit. S. DeSalvo and I. Pak [Ramanujan J. 38 (2015), 61-73] proved the inequality $p(n)^2>p(n-1)p(n+1)$ for any integer $n\\ge 26$. Thus, in view of Fedor Petrov's helpful comments, for any integer $m\\ge26$ and $n\\ge 2m+2$ we have\n$$p(n,n-m)^2>p(n,n-m+1)p(n,n-m-1),\\ \\text{i.e.,}\\ p(m)^2>p(m-1)p(m+1).$$ This shows that $(1)$ holds if $n/2+1\\le k\\le n-26$.\nSo, it remains to prove that $(1)$ is valid when $1\\le k\\le\\min\\{(n+1)/2,n-26\\}$.",
+  "lean": "theorem main :\n    ∀ n k : ℕ, 27 ≤ n → 1 ≤ k → k ≤ n - 26 →\n      p n (k - 1) * p n (k + 1) < p n k ^ 2",
+  "solution": {
+    "problem_id": "mo-479729",
+    "handle": "evstki",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133048",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T09:13:07.223805+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-479729.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ K m : ℕ, 7 ≤ K → K < 40 → 38 ≤ m →\n  p ((m-1)+K) K * p ((m+1)+K) K < p (m+K) K^2"
+    },
+    {
+      "id": "mo-479729.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ K m : ℕ, 40 ≤ K → K ≤ 3200 → 38 ≤ m → m < 3200 →\n  p ((m-1)+K) K * p ((m+1)+K) K < p (m+K) K^2"
+    },
+    {
+      "id": "mo-479729.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ K m : ℕ, 40 ≤ K → 3200 ≤ m →\n  p ((m-1)+K) K * p ((m+1)+K) K < p (m+K) K^2"
+    },
+    {
+      "id": "mo-479729.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ m : ℕ, 26 ≤ m → Fintype.card (Nat.Partition (m-1)) * Fintype.card (Nat.Partition (m+1)) <\n    Fintype.card (Nat.Partition m)^2"
+    },
+    {
+      "id": "mo-479729.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ n k : ℕ, 226 ≤ n → 6 ≤ k → 3*k ≤ n → n ≤ (k+1)^4 →\n    p n (k-1)*p n (k+1) < p n k^2"
+    }
+  ],
+  "enriched_utc": "2026-12-04T04:47:35Z"
+}

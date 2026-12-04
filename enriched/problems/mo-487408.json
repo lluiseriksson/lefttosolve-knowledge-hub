@@ -1,0 +1,37 @@
+{
+  "id": "mo-487408",
+  "title": "A special convex cone of convex functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/487408",
+  "module": "OMAStatements.S_mo_487408",
+  "file": "statements/mo-487408.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487408.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is related to On the convex cone of convex functions\n\nLet $\\Omega \\subset \\mathbb R^d$ be a closed set. Define $\\mathcal F$ to be the set of (continuous) convex functions on $\\Omega$, and $\\mathcal F_1\\subset \\mathcal F$ to be the set of affine functions, i.e. $f\\in\\mathcal F_1$ if there exist $u\\in\\mathbb R^d$ and $b\\in\\mathbb R$ such that $f(x)=u\\cdot x +b$. For $f, g\\in \\mathcal F$, we denote $f\\sim g$ if $f-g\\in\\mathcal F_1$.\n\nFor every $n\\ge 2$, let $\\mathcal F_n\\subset\\mathcal F$ be the set consisting of elements\n$$f=\\max_{1\\le k\\le n}f_k,\\quad \\mbox{ where } f_k\\in\\mathcal F_1 \\mbox{ for every } 1\\le k\\le n.$$\nCan we prove (or disprove) $\\mathcal F_n\\subset \\overline{\\mathcal G}$ for all $n\\ge 1$? Here $\\mathcal G$ is defined by\n$$\\mathcal G :=\\left\\{g:\\Omega\\to\\mathbb R ~ \\Big| ~ \\exists ~ m\\ge 1,~ f_1,\\ldots, f_m\\in\\mathcal F_1, g(x) \\sim \\sum_{k=1}^m |f_k| \\right\\}$$\nand $\\overline{\\mathcal G}$ denotes its closure (with respect to the supremum norm). Note that $\\Omega$ can be assumed to be as good as possible.\n\nPS : When $n=1,2$, this is true in view of $2\\max(a,b)=|a-b|+(a+b)$. If $d=1$ and $\\Omega$ is an interval, this is also true using the fact that …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (Ω : Set (Fin d → ℝ)), IsClosed Ω → ∀ (n : ℕ) (hn : 0 < n),\n      maxAffine Ω n hn ⊆ uniformClosure (absAffineSums Ω)",
+  "solution": {
+    "problem_id": "mo-487408",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133068",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T09:13:04.275178+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:47:36Z"
+}

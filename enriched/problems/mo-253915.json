@@ -1,0 +1,37 @@
+{
+  "id": "mo-253915",
+  "title": "sub-group-schemes of order $p$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/253915",
+  "module": "OMAStatements.S_mo_253915",
+  "file": "statements/mo-253915.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253915.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be a prime.\n\nIf $G$ is an abelian $p$-torsion group and $X\\subset G$ is a subset of size $p$ that is stable under $\\mathbb{Z}/p\\mathbb{Z}\\subset \\mathrm{End}(G)$, then $X$ is a subgroup of $G$.\n\nMy question is about the group scheme version of this.\n\nLet $G$ be an abelian finite flat group scheme, over a Noetherian base, that is annihilated by $p$. Let $X$ be a closed subscheme of $G$ that is flat of rank $p$, and that is stable under $\\mathbb{Z}/p\\mathbb{Z}\\subset \\mathrm{End}(G)$. Is it true that $X$ must be a sub-group-scheme of $G$?\n\nNote that it is somewhat delicate because the \"size $p$\" hypothesis is crucial.",
+  "lean": "theorem main : ∀ (p : ℕ), p.Prime →\n    ∀ (S : Scheme.{w}) [IsNoetherian S] (G : Over S) [CommGrpObj G]\n      [IsFinite G.hom] [Flat G.hom] (X : Over S) [Flat X.hom] (i : X ⟶ G)\n      [IsClosedImmersion i.left],\n      (∀ s : S, X.hom.finrank s = p) →\n      (𝟙 G) ^ p = 1 →\n      (∀ m : Fin p, ∃ j : X ⟶ X, j ≫ i = i ^ m.val) →\n      ∃ hX : CommGrpObj X, letI := hX; IsMonHom i",
+  "solution": {
+    "problem_id": "mo-253915",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133507",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T09:40:20.546109+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:47:12Z"
+}

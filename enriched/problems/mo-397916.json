@@ -1,0 +1,36 @@
+{
+  "id": "mo-397916",
+  "title": "Torsors are geometric quotients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/397916",
+  "module": "OMAStatements.S_mo_397916",
+  "file": "statements/mo-397916.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-397916.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been reading lately a lot about torsors in algebraic geometry and some authors say that a torsor over a scheme $X$, which is defined as a faithfully flat map of finite type $f:P\\rightarrow X$ such that the natural morphism\n$$P\\times G\\simeq P\\times_{X}P$$\nis an isomorphism is a geometric quotient. I can prove the first three conditions of Mumford's definition, but I don't know how to prove that $O_{X}=f_{\\ast}\\mathcal{O}_{P}^{G}$. Can you help me or at least provide me with some references? Thank you very much for your time.",
+  "lean": "theorem main : ∀ (X P : Scheme) (f : P ⟶ X) [Flat f] [Surjective f]\n    [LocallyOfFiniteType f] [QuasiCompact f] (G : Over X),\n    letI : CartesianMonoidalCategory (Over X) := Over.cartesianMonoidalCategory X\n    ∀ [GrpObj G] [ModObj G (Over.mk f)],\n      let p := (CartesianMonoidalCategory.snd G (Over.mk f)).left\n      let a := (ModObj.smul (M := G) (X := Over.mk f)).left\n      let h : p ≫ f = a ≫ f :=\n        (CartesianMonoidalCategory.snd G (Over.mk f)).w.trans\n          (ModObj.smul (M := G) (X := Over.mk f)).w.symm\n      IsIso (pullback.lift p a h) → IsIso (invariantPullback f p a h)",
+  "solution": {
+    "problem_id": "mo-397916",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133320",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T09:25:51.289794+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:47:26Z"
+}

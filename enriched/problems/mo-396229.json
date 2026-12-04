@@ -1,0 +1,37 @@
+{
+  "id": "mo-396229",
+  "title": "Approximating rotations on a torus with irrational rotations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/396229",
+  "module": "OMAStatements.S_mo_396229",
+  "file": "statements/mo-396229.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396229.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a rotation of the form $x\\mapsto e^{i\\theta}x$, for $x$ on the unit circle. By iterating this rotation, one can approximate any other rotation $x\\mapsto e^{i\\phi}x$ arbitrarily well, as long as $\\theta/2\\pi$ is irrational. It is interesting to ask how many times this rotation must be iterated to attain a given accuracy. This is nicely explained in, e.g., Appendix A of this paper. Namely, let $\\theta/2\\pi$ be irrational with irrationality measure $\\mu$. Then for any $\\epsilon > 0$, for any $\\phi$ and any $\\delta > 0$, there is some $m$ with $|m\\theta - \\phi|\\leq \\delta$ and with\n$$\nm = O\\left(\\frac{1}{\\delta^{\\mu + \\epsilon}}\\right).\n$$\nThe absolute value signs denote distance on the circle.\n\nI would like to know the generalization of this result to the $n$-torus. Namely, consider a rotation $(e^{i\\phi_1}, \\ldots, e^{i\\phi_n})$ where $\\phi_1/2\\pi, \\ldots, \\phi_n/2\\pi$ are irrational with irrationality measures $\\mu_1, \\ldots, \\mu_n$. Suppose further that $\\phi_1/2\\pi, \\ldots, \\phi_n/2\\pi$ are linearly independent over $\\mathbb{Q}$, so that powers of this rotation are dense in the set of all rotations of the $n$-torus. For a given $\\delta$ and a given rotation …",
+  "lean": "theorem main : Deterministic ∨ Averaged",
+  "solution": {
+    "problem_id": "mo-396229",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133282",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T09:25:50.326134+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:47:28Z"
+}

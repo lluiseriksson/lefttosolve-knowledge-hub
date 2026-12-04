@@ -1,0 +1,37 @@
+{
+  "id": "mo-122593",
+  "title": "Bounding an integral transform ouside a circle (or inside a strip)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/122593",
+  "module": "OMAStatements.S_mo_122593",
+  "file": "statements/mo-122593.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-122593.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $g$ be a symmetric unimodal probability distribution and $H$ be the right half plane.\n\nWe call\n$$f(z) = \\int_{-\\infty}^\\infty \\frac{1}{z-i t}g(t)dt$$\nthe dispersion function of $g$.\n\nNow, one can relate $f$ to a variety of things; the Hilbert transform $g$, the Laplace transform of the associated characteristic function, etc.\nIt has also appeared in coupled oscillator problems here, here and in my current work on coupled oscillators.\n\nLet $L$ be a vertical line in the complex plane\n(without loss of generality, take the real part to be $1$)\nand consider the mapping $L\\rightarrow f(L) \\rightarrow 1/f(L)$ (see figure).\n\nAs you can see in the right hand figure (in this case, the Gaussian, but the picture is similar for the uniform and triangle) $1/f(L)$ seems to be bounded in a strip.\n\nThe heavy black line is the inequality\n$$ 1 \\le \\Re\\frac{1}{f(1+i y)}$$\nwhich is easy to prove. The dashed line, not so much.\n\nSo the question:\n\nIs it true for all dispersion functions of symmetric distributions that:\n$$\\Re\\left[\\frac{1}{f(1+i y)}\\right]\\le \\frac{1}{f(1)}$$\nwhich is equivalent to the following\n$$ \\left|f(1+iy) - \\frac{f(1)}{2}\\right|\\ge \\frac{f(1)}{2}$$ …",
+  "lean": "theorem main : ¬ ∀ g : ℝ → ℝ, (∀ t, 0 ≤ g t) → Integrable g → (∫ t, g t) = 1 →\n    (∀ t, g (-t) = g t) → AntitoneOn g (Set.Ici 0) →\n    ∀ y : ℝ, ((dispersion g (1 + (y : ℂ) * I))⁻¹).re ≤ ((dispersion g 1)⁻¹).re",
+  "solution": {
+    "problem_id": "mo-122593",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131381",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T09:05:29.447776+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:47:39Z"
+}

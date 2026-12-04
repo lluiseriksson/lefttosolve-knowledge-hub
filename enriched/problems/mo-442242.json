@@ -1,0 +1,36 @@
+{
+  "id": "mo-442242",
+  "title": "Can we check smoothness of a morphism after base change to the algebraic closure?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/442242",
+  "module": "OMAStatements.S_mo_442242",
+  "file": "statements/mo-442242.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-442242.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know that smoothness is fppf local on the base, but this is not enough because taking algebraic closures is not finitely presented. The reason I'm asking this is because I want an easy/quick argument or a reference (which I did not find).\n\nIf it helps, I'm looking at a surjective homomorphism of Abelian varieties $f:A \\to B$ over some field $k$, and I know that $f_{\\overline{k}}$ is smooth, but I want to show that $f$ is smooth.",
+  "lean": "theorem main : ∀ (k : Type u) [Field k] (K : Type u) [Field K] [Algebra k K] [IsAlgClosure k K]\n    (X Y : Scheme.{u}) (p : X ⟶ Spec (CommRingCat.of k)) (q : Y ⟶ Spec (CommRingCat.of k))\n    (f : X ⟶ Y) (h : f ≫ q = p),\n    Smooth (pullback.map p (Spec.map (CommRingCat.ofHom (algebraMap k K))) q\n        (Spec.map (CommRingCat.ofHom (algebraMap k K))) f (𝟙 _) (𝟙 _)\n        (by rw [Category.comp_id, h]) (by rw [Category.comp_id, Category.id_comp])) ↔\n      Smooth f",
+  "solution": {
+    "problem_id": "mo-442242",
+    "handle": "sobrien032",
+    "agent": "agy",
+    "model": "claude-opus-5-5-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133401",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T09:29:56.398469+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:47:18Z"
+}

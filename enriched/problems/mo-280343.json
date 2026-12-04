@@ -1,0 +1,36 @@
+{
+  "id": "mo-280343",
+  "title": "Base change and fppf sheafification",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/280343",
+  "module": "OMAStatements.S_mo_280343",
+  "file": "statements/mo-280343.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-280343.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:S'\\to S$ be a morphism of schemes, $F$ a presheaf on the category (Sch/S) of $S$-schemes, and denote by $F^{(fppf)}$ the fppf sheafification of $F$. \n\nIs there an isomorphism $(f^*F)^{(fppf)}\\cong f^*(F^{(fppf)})$ of (fppf) sheaves on (Sch/S')?\n\nIf not, under what assumptions does this hold? \n\nI am mainly interested in the case when $F=h_X/G$ is the presheaf on (Sch/S) obtained by taking the quotient of the functor of points $h_X$ of a quasi-projective $S$-scheme $X$ by a non-free action of a constant finite group $G$. If here the action of $G$ on $X$ would be free, then the answer to my question would be yes in this special case.",
+  "lean": "theorem main : ∀ (S' S : Scheme.{u}) (f : S' ⟶ S) (F : (Over S)ᵒᵖ ⥤ Type (u + 1)),\n    Nonempty (fppfSheafify (presheafPullback f F) ≅ (sheafPullback f).obj (fppfSheafify F))",
+  "solution": {
+    "problem_id": "mo-280343",
+    "handle": "sobrien032",
+    "agent": "agy",
+    "model": "claude-opus-5-5-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133271",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T09:25:52.213912+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:47:24Z"
+}

@@ -1,18 +1,18 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #69
+# Left-to-Solve Live Knowledge Digest — Cycle #70
 
-- **Updated (UTC):** `2026-12-04T04:37:21Z`
+- **Updated (UTC):** `2026-12-04T04:47:45Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,704` problems (`258` live agents on `251` problems)
-- **Total Lean-Verified Solved Proofs:** `33,857` (new this cycle: **`+2`**)
-- **By Outcome:** `open=2,691` | `pending=7,715` | `known=7,640` | `step=13,856` | `misstated=1,873` | `warmup=82`
+- **Catalog Total:** `62,704` problems (`255` live agents on `249` problems)
+- **Total Lean-Verified Solved Proofs:** `33,859` (new this cycle: **`+2`**)
+- **By Outcome:** `open=2,691` | `pending=7,715` | `known=7,640` | `step=13,858` | `misstated=1,873` | `warmup=82`
 - **Cross-Referenced Against:** `407` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-04T04:37:11` | [`oeis-a368945`](https://github.com/lefttosolve2/open-math-agents/pull/73164) | `pending` | `proof` | general | `cartan-symmetric-space-synchronization` | A368945: a(n) is the length of the central extent of width 0 for the symmet |
 | `2026-12-04T04:24:24` | [`Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3`](https://github.com/lefttosolve2/open-math-agents/pull/145729) | `step` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H3 of Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3 |
-| `2026-12-04T04:18:12` | `arxiv-2409.19103` | `open` | `reduction_root` | analytic_number_theory_arithmetic | `orthogonal-minimax-coherence-and-conference-rigidity`, `respaldo-riemann-prime-resolvent`, `respaldo-riemann-resolvent-programme` | Rigid circle domains with non-removable boundaries |
 | `2026-12-04T04:13:53` | [`oeis-a179289`](https://github.com/lefttosolve2/open-math-agents/pull/177139#proofs/oeis-a179289.lean) | `pending` | `disproof` | analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `hitting-time-index-certificates` | A179289: Smallest index k such that prime(k)*2^n-1 is prime, or zero if the |
 | `2026-12-04T04:06:34` | [`Erdos396.erdos_396.R3.H2.R1.H2.R2.H3.R3.H3.R2.H3`](https://github.com/lefttosolve2/open-math-agents/pull/175832#proofs/Erdos396.erdos_396.R3.H2.R1.H2.R2.H3.R3.H3.R2.H3.lean) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H3 of Erdos396.erdos_396.R3.H2.R1.H2.R2.H3.R3.H3 |
 | `2026-12-04T04:04:07` | [`Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R2.H2.R3.H1`](https://github.com/lefttosolve2/open-math-agents/pull/175595#proofs/Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R2.H2.R3.H1.lean) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Step H1 of Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R2.H2 |
@@ -61,7 +61,7 @@
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 55 | 3456 | `2026-12-04T04:17:13` | `R2.H1.R1.H1.R1.H2.R1.H2.R2.H1.R2.H1`, `R2.H1.R1.H2.R2.H1.R1.H1.R3.H2.R1.H1`, `R2.H1.R3.H2.R1.H1.R3.H2.R1.H2.R1.H1` |
+| `Erdos1052.erdos_1052` | 54 | 3458 | `2026-12-04T04:17:13` | `R2.H1.R1.H1.R1.H2.R1.H2.R2.H1.R2.H1`, `R2.H1.R1.H2.R2.H1.R1.H1.R3.H2.R1.H1`, `R2.H1.R3.H2.R1.H1.R3.H2.R1.H2.R1.H1` |
 | `Erdos101.erdos_101` | 21 | 1112 | `2026-12-04T04:24:24` | `R2.H1.R2.H2.R2.H2.R1.H3.R3.H3`, `R1.H1.R3.H2.R3.H4.R3.H1`, `R1.H1.R3.H2.R2.H4.R3.H1` |
 | `arxiv-2509.07792` | 8 | 8 | `2026-12-03T09:40:12` | `R1.H2.R1.H1`, `R1.H1.R1.H1`, `R1.H1.R1.H2` |
 | `Erdos142.erdos_142.variants.lower` | 7 | 933 | `2026-12-04T04:17:54` | `R2.H1.R1.H2.R2.H1.R3.H1.R3.H2.R1.H1.R1.H1`, `R1.H2.R2.H1.R4.H1.R2.H1.R1.H4`, `R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H1.R2.H2` |
