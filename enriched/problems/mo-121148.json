@@ -1,0 +1,36 @@
+{
+  "id": "mo-121148",
+  "title": "A zeta function using half of the primes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/121148",
+  "module": "OMAStatements.S_mo_121148",
+  "file": "statements/mo-121148.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-121148.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that the zeta function satisfies the Euler product formula. See this wikipedia article.\n\nEnumerate all primes by $p_1, p_2, \\ldots $ in ascending order.\nSet $S$ to be the set of all $p_i$ where $i$ is odd. If, for $s > 1$, you define\n$$\\zeta_0(s) = \\prod_{p \\in S} \\frac{1}{1-p^{-s}},$$ is it true that $(\\zeta_0(s))^2$ has a meromorphic continuation to the entire complex plane?",
+  "lean": "theorem main :\n    ∃ F : ℂ → ℂ, MeromorphicOn F Set.univ ∧ ∀ s : ℂ, 1 < s.re → F s = zeta0 s ^ 2",
+  "solution": {
+    "problem_id": "mo-121148",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128813",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T05:03:48.285336+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:27:01Z"
+}

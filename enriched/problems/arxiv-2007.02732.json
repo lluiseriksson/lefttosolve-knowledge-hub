@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2007.02732",
+  "title": "Frobenius W-algebras and traces of Frobenius Heisenberg categories",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2007.02732",
+  "module": "OMAStatements.S_arxiv_2007_02732",
+  "file": "statements/arxiv-2007.02732.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2007.02732.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that this is an isomorphism of graded superalgebras.\n\nTo each symmetric graded Frobenius superalgebra we associate a W-algebra. We then define a linear isomorphism between the trace of the Frobenius Heisenberg category and a central reduction of this W-algebra. We conjecture that this is an isomorphism of graded superalgebras.",
+  "lean": "theorem main : ∀ (𝕜 : Type*) [Field 𝕜] [CharZero 𝕜],\n    (∀ (f g : Polynomial 𝕜) (m n : ℤ), ∃ h : Polynomial (Polynomial 𝕜),\n      E f g m n = X * expand (Polynomial 𝕜) 2 h) ∧\n    (∀ (r s : ℕ) (m n : ℤ) (h : Polynomial (Polynomial 𝕜)),\n      E (X ^ r : Polynomial 𝕜) (X ^ s) m n = X * expand (Polynomial 𝕜) 2 h →\n      h.coeff 0 = C ((r : 𝕜) * n - s * m) * X ^ (r + s - 1))",
+  "solution": {
+    "problem_id": "arxiv-2007.02732",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113111",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-01T19:50:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:26:55Z"
+}

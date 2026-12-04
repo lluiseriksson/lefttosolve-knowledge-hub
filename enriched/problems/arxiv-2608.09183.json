@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2608.09183",
+  "title": "Degrees of Maps and Cohomological Rigidity of Partial Flag Manifolds",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2608.09183",
+  "module": "OMAStatements.S_arxiv_2608_09183",
+  "file": "statements/arxiv-2608.09183.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2608.09183.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that complex and quaternionic partial flag manifolds are homologically rigid.\n\nWe study the existence of continuous maps with nonzero Brouwer degree between partial flag manifolds. We prove that every continuous map between distinct complex or quaternionic partial flag manifolds has degree zero if either the domain or the codomain is not a Grassmannian. This establishes, for such partial flag manifolds, the analogue of the results of Ramani-Sankaran and Sankaran-Sarkar for complex and quaternionic Grassmannians, as well as an algebraic-geometric result of Paranjape and Srinivas for complex Grassmannians. As a consequence, we prove that complex and quaternionic partial flag manifolds are cohomologically rigid; that is, their rational cohomology rings determine their homeomorphism types. We conjecture that complex and quaternionic partial flag manifolds are homologically rigid.",
+  "lean": "theorem main : ∀ (n m : ℕ) (b c : ℕ → ℕ), BlockType n b → BlockType m c →\n    qFact n * denominator m c = qFact m * denominator n b →\n    Nonempty (Flag ℂ n b ≃ₜ Flag ℂ m c) ∧\n    Nonempty (Flag (Quaternion ℝ) n b ≃ₜ Flag (Quaternion ℝ) m c)",
+  "solution": {
+    "problem_id": "arxiv-2608.09183",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105419",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-01T19:50:03.77052+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:26:57Z"
+}

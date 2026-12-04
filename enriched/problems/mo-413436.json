@@ -1,0 +1,37 @@
+{
+  "id": "mo-413436",
+  "title": "Characters of finite groups with Sylow $p$-subgroups of order $p$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/413436",
+  "module": "OMAStatements.S_mo_413436",
+  "file": "statements/mo-413436.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-413436.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group, $p$ a prime, $P \\in Syl_p(G)$ with $|P| = p$ and $C_G(P) = P$. Let $H = N_G(P)$. Assume $H/P \\cong C_{p-1}$.\n\nLet $\\psi \\in \\text{Irr}(G)$ such that $\\psi_H = m \\mu$, $m \\in \\mathbb{N}, \\mu \\in \\text{Irr}(H)$ and $\\mu(1) = p-1$. From Brauer's characterization we know $m = 1$.\n\nIs there an \"elementary\" proof of this result without having to quote Brauer's theory or Dade's theory on cyclic defect groups?",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Finite G] (p : ℕ) [Fact p.Prime], Nonempty (Sylow p G)",
+  "solution": {
+    "problem_id": "mo-413436",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128243",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T04:56:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:27:02Z"
+}

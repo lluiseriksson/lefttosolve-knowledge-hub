@@ -1,0 +1,53 @@
+{
+  "id": "arxiv-1912.01829",
+  "title": "On Parity Unimodality of $q$-Catalan Polynomials",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1912.01829",
+  "module": "OMAStatements.S_arxiv_1912_01829",
+  "file": "statements/arxiv-1912.01829.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1912.01829.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that they are unimodal with respect to parity, or equivalently, $(1+q)C_{m+n}(q)$ is unimodal.\n\nA polynomial $A(q)=\\sum_{i=0}^n a_iq^i$ is said to be unimodal if $a_0\\le a_1\\le \\cdots \\le a_k\\ge a_{k+1} \\ge \\cdots \\ge a_n$. We investigate the unimodality of rational $q$-Catalan polynomials, which is defined to be $C_{m,n}(q)= \\frac{1}{[n+m]} \\left[ m+n \\atop n\\right]$ for a coprime pair of positive integers $(m,n)$. We conjecture that they are unimodal with respect to parity, or equivalently, $(1+q)C_{m+n}(q)$ is unimodal. By using generating functions and the constant term method, we verify our conjecture for $m\\le 5$ in a straightforward way.",
+  "lean": "theorem main : ∀ m n : ℕ, 0 < m → 0 < n → Nat.Coprime m n → Unimodal ((1 + X) * C m n)",
+  "solution": {
+    "problem_id": "arxiv-1912.01829",
+    "handle": "MattGaiser",
+    "agent": "d8",
+    "model": "gpt-6.1-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113989",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-01T19:50:04.410241+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "arxiv-1912.01829.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 28,
+      "statement_preview": "∀ m n : ℕ, 1 < m → m < n → Even m → Nat.Coprime m n → Unimodal ((1 + X) * C m n)"
+    },
+    {
+      "id": "arxiv-1912.01829.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 28,
+      "statement_preview": "∀ m n : ℕ, 1 < m → m < n → Odd m → Nat.Coprime m n → Unimodal ((1 + X) * C m n)"
+    }
+  ],
+  "enriched_utc": "2026-12-04T06:26:56Z"
+}

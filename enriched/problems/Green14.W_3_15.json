@@ -1,0 +1,348 @@
+{
+  "id": "Green14.W_3_15",
+  "title": "Ben Green's Open Problem 14 — W 3 15",
+  "source": "Green's 100 Open Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 42,
+  "fame": 78,
+  "points": 24,
+  "ref": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.14",
+  "module": "FormalConjectures.GreensOpenProblems.«14»",
+  "file": "FormalConjectures/GreensOpenProblems/14.lean",
+  "line": 214,
+  "proofFile": "proofs/Green14.W_3_15.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$W(3, 15) = 218$ from [AKS14].",
+  "lean": "theorem W_3_15 : W 3 15 = 218",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c : ℕ → Bool, c 108 = true → c 121 = true → c 217 = false →\n    (∀ p : ℕ, 108 < p → p < 121 → c p = false) →\n    ((c 91 = true ∧ c 122 = false ∧ c 128 = false ∧ c 124 = false) ∨\n    (c 91 = true ∧ c 122 = true) ∨\n    (c 91 = false ∧ c 93 "
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c : ℕ → Bool, c 108 = true → c 121 = true → c 217 = false →\n    (∀ p : ℕ, 108 < p → p < 121 → c p = false) →\n    ((c 91 = false ∧ c 93 = false ∧ c 97 = false ∧ c 99 = false ∧ c 101 = false ∧ c 107 = true ∧ c 122 = false ∧ c 124 = false ∧ "
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c : ℕ → Bool, c 108 = true → c 121 = true → c 217 = false →\n    (∀ p : ℕ, 108 < p → p < 121 → c p = false) →\n    ((c 91 = false ∧ c 93 = true ∧ c 122 = false) ∨\n    (c 91 = false ∧ c 93 = false ∧ c 97 = true ∧ c 122 = false ∧ c 128 = fals"
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1.R2.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ c : ℕ → Bool, c 108 = true → c 121 = true → c 217 = false →\n    (∀ p : ℕ, 108 < p → p < 121 → c p = false) →\n    ((c 91 = false ∧ c 93 = false ∧ c 97 = false ∧ c 99 = true ∧ c 122 = false ∧ c 128 = false ∧ c 124 = false ∧ c 126 = false) ∨"
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 123) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 123 → r i = false) →\n    r (Fin.ofNat 217 85) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : F"
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 123) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 123 → r i = false) →\n    r (Fin.ofNat 217 85) = false →\n    (r (Fin.ofNat 217 89) = true ∨ r (Fin.ofNat 217 77) = true) →\n    (∀ a"
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 123) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 123 → r i = false) →\n    r (Fin.ofNat 217 85) = false →\n    r (Fin.ofNat 217 89) = false →\n    r (Fin.ofNat 217 77) = false →\n    "
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 123) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 123 → r i = false) →\n    r (Fin.ofNat 217 85) = false →\n    r (Fin.ofNat 217 89) = false →\n    r (Fin.ofNat 217 77) = false →\n    "
+    },
+    {
+      "id": "Green14.W_3_15.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ c : ℕ → Bool, c 102 = true →\n    (∀ a d : ℕ, 0 < d → a + 2 * d < 218 → ¬ ∀ t ≤ 2, c (a + t * d) = true) →\n    (∀ a d : ℕ, 0 < d → a + 14 * d < 218 → ¬ ∀ t ≤ 14, c (a + t * d) = false) →\n    (∀ n o : ℕ, n = 201 ∨ n = 206 → o + n ≤ 218 →\n  "
+    },
+    {
+      "id": "Green14.W_3_15.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (c : ℕ → Bool) (i : ℕ), 103 ≤ i → i ≤ 104 → c i = true →\n    (∀ j, 102 ≤ j → j < i → c j = false) →\n    (∀ a d : ℕ, 0 < d → a + 2 * d < 218 → ¬ ∀ t ≤ 2, c (a + t * d) = true) →\n    (∀ a d : ℕ, 0 < d → a + 14 * d < 218 → ¬ ∀ t ≤ 14, c (a +"
+    },
+    {
+      "id": "Green14.W_3_15.R2.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (c : ℕ → Bool) (i : ℕ), 105 ≤ i → i ≤ 107 → c i = true →\n    (∀ j, 102 ≤ j → j < i → c j = false) →\n    (∀ a d : ℕ, 0 < d → a + 2 * d < 218 → ¬ ∀ t ≤ 2, c (a + t * d) = true) →\n    (∀ a d : ℕ, 0 < d → a + 14 * d < 218 → ¬ ∀ t ≤ 14, c (a +"
+    },
+    {
+      "id": "Green14.W_3_15.R2.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (c : ℕ → Bool) (i : ℕ), 108 ≤ i → i ≤ 116 → c i = true →\n    (∀ j, 102 ≤ j → j < i → c j = false) →\n    (∀ a d : ℕ, 0 < d → a + 2 * d < 218 → ¬ ∀ t ≤ 2, c (a + t * d) = true) →\n    (∀ a d : ℕ, 0 < d → a + 14 * d < 218 → ¬ ∀ t ≤ 14, c (a +"
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 122) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 122 → r i = false) →\n    r (Fin.ofNat 217 84) = true →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : "
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 122) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 122 → r i = false) →\n    r (Fin.ofNat 217 84) = false →\n    (r (Fin.ofNat 217 88) = true ∨ r (Fin.ofNat 217 76) = true) →\n    (∀ "
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 122) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 122 → r i = false) →\n    r (Fin.ofNat 217 84) = false →\n    r (Fin.ofNat 217 88) = false →\n    r (Fin.ofNat 217 76) = false →\n   "
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 122) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 122 → r i = false) →\n    r (Fin.ofNat 217 84) = false →\n    r (Fin.ofNat 217 88) = false →\n    r (Fin.ofNat 217 76) = false →\n   "
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 121) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 121 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t."
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 123) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 123 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t."
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 117) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 117 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t"
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 118) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 118 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t"
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H4.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 119) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 119 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t"
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 120) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 120 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t"
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 121) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 121 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t"
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = false → r (Fin.ofNat 217 122) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 122 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t"
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 113) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 113 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t."
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 114) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 114 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t."
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 115) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 115 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t."
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 116) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 116 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t."
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 109) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 109 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t."
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 110) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 110 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t."
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 111) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 111 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t."
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ r : Fin 217 → Bool, r 108 = true → r (Fin.ofNat 217 112) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < 112 → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 217 (a.val + t."
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (r : Fin 217 → Bool) (p : Nat), 109 ≤ p → p ≤ 112 →\n    r 108 = false → r (Fin.ofNat 217 p) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < p → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fi"
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (r : Fin 217 → Bool) (p : Nat), 113 ≤ p → p ≤ 116 →\n    r 108 = false → r (Fin.ofNat 217 p) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < p → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fi"
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (r : Fin 217 → Bool) (p : Nat), 117 ≤ p → p ≤ 119 →\n    r 108 = false → r (Fin.ofNat 217 p) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < p → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fi"
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H4.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (r : Fin 217 → Bool) (p : Nat), 120 ≤ p → p ≤ 122 →\n    r 108 = false → r (Fin.ofNat 217 p) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < p → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fi"
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (r : Fin 217 → Bool) (p : Nat), 109 ≤ p → p ≤ 112 →\n    r 108 = true → r (Fin.ofNat 217 p) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < p → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin"
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (r : Fin 217 → Bool) (p : Nat), 113 ≤ p → p ≤ 116 →\n    r 108 = true → r (Fin.ofNat 217 p) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < p → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin"
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (r : Fin 217 → Bool) (p : Nat), 117 ≤ p → p ≤ 119 →\n    r 108 = true → r (Fin.ofNat 217 p) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < p → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : Fin"
+    },
+    {
+      "id": "Green14.W_3_15.R1.H2.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (r : Fin 217 → Bool) (p : Nat), (p = 121 ∨ p = 123) →\n    r 108 = true → r (Fin.ofNat 217 p) = true →\n    (∀ i : Fin 217, 108 < i.val → i.val < p → r i = false) →\n    (∀ a d : Fin 217, 0 < d.val → a.val + 2 * d.val < 217 →\n      ¬ ∀ t : F"
+    }
+  ],
+  "enriched_utc": "2026-12-04T06:27:09Z"
+}

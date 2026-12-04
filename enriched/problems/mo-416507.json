@@ -1,0 +1,36 @@
+{
+  "id": "mo-416507",
+  "title": "Error term related to partial twin prime constant",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/416507",
+  "module": "OMAStatements.S_mo_416507",
+  "file": "statements/mo-416507.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416507.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The twin prime constant is defined as\n$$\n\\Pi_2 = \\prod_{\\substack{p\\in\\mathcal{P}\\\\p>2}}\\frac{p-2}{p-1}\\left(1-\\frac{1}{p}\\right)^{-1},\n$$\nwhere $\\mathcal{P}$ is the set of primes. I'm interested in the finite setting, where $P_k$ is the product of the $k$ first primes. The corresponding constant is then\n\n$$\n\\Pi_2(k) = \\prod_{\\substack{p>2\\\\p\\mid P_k}}\\frac{p-2}{p-1}\\left(1-\\frac{1}{p}\\right)^{-1} $$\nMy question concerns the related sum\n$$\n\\frac{1}{m}\\sum_{j=1}^{m} \\prod_{\\substack{p\\mid j \\\\ p\\mid P_k\\\\p>2}}\\frac{p-1}{p-2}.\n$$\nWhen $m=P_k$ this sum is exactly equal to $\\Pi_2(k)^{-1}$, but I would like to know how fast this sum converges.\n\nQuestion Is it possible to prove an estimate for the error\n$$\n\\epsilon_k(m)=\n\\frac{1}{m}\\sum_{j=1}^{m} \\prod_{\\substack{p\\mid j \\\\ p\\mid P_k\\\\p>2}}\\frac{p-1}{p-2}\n-\n\\Pi_2(k)^{-1}?\n$$\nThe numerics below (for $k=7$) suggest that $\\epsilon_k(m)=O(1/m)$, but I haven't been able to show this theoretically.",
+  "lean": "theorem main : ∀ k : ℕ, ∃ C : ℝ, ∀ m : ℕ, 0 < m → |eps k m| ≤ C / m",
+  "solution": {
+    "problem_id": "mo-416507",
+    "handle": "t1c1",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111919",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T19:44:15.696785+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:26:51Z"
+}

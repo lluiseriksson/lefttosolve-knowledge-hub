@@ -1,0 +1,291 @@
+{
+  "id": "Erdos982.erdos_982",
+  "title": "Erdős Problem 982",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 49,
+  "fame": 62,
+  "points": 47,
+  "ref": "https://www.erdosproblems.com/982",
+  "module": "FormalConjectures.ErdosProblems.«982»",
+  "file": "FormalConjectures/ErdosProblems/982.lean",
+  "line": 37,
+  "proofFile": "proofs/Erdos982.erdos_982.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $n$ distinct points in $\\mathbb{R}^2$ form a convex polygon then some vertex has at least\n$\\lfloor\\frac{n}{2}\\rfloor$ different distances to other vertices.",
+  "lean": "theorem erdos_982 (n : ℕ) (hn : 3 ≤ n) (p : Fin n → ℝ²) (hp : Function.Injective p)\n    (hp' : EuclideanGeometry.IsConvexPolygon p) :\n    ∃ (i : Fin n), { d : ℝ | ∃ j : Fin n, j ≠ i ∧ d = dist (p i) (p j) }.ncard ≥ n / 2",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos982.erdos_982.R1.H2.R1.H1.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "E982ThreeCaps.excluded [(E982C.Atom.L (4, 9) (0, 4), true), (E982C.Atom.E (0, 4) (4, 8), true), (E982C.Atom.L (5, 8) (3, 8), true)]"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H2.R1.H1.R1.H4.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "E982ThreeCaps.excluded [(E982C.Atom.L (4, 9) (0, 4), false), (E982C.Atom.E (0, 4) (4, 8), true), (E982C.Atom.L (5, 8) (3, 8), true)]"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H2.R1.H1.R1.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "E982ThreeCaps.excluded [(E982C.Atom.E (0, 4) (4, 8), false), (E982C.Atom.L (5, 8) (3, 8), true)]"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H2.R1.H1.R1.H4.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "E982ThreeCaps.excluded [(E982C.Atom.L (5, 8) (3, 8), false)]"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H2.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ p : Fin 12 → ℝ², Function.Injective p → IsCcwConvexPolygon p →\n  ∃ a b c : Fin 12, a < b ∧ b ≤ c ∧ ∀ x : Fin 12,\n    (a < x → x < b → inner ℝ (p a - p x) (p b - p x) ≤ 0) ∧\n    (b < x → x < c → inner ℝ (p b - p x) (p c - p x) ≤ 0) ∧\n    ("
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ bc ∈ ([(1,1), (2,2), (3,3), (4,4), (5,5), (6,6), (7,7), (8,8), (9,9), (10,10), (11,11), (1,2),\n    (1,3), (1,4), (1,5), (1,6), (1,7), (1,8), (1,9), (1,10), (2,4), (2,5), (2,6), (2,8), (2,9), (3,6)] :\n    List (Fin 12 × Fin 12)), (caseCnf "
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H2.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ bc ∈ ([(2,7), (3,7), (3,8)] : List (Fin 12 × Fin 12)), (caseCnf bc.1 bc.2).Unsat"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H2.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "(caseCnf 4 8).Unsat"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ p : Fin 12 → ℝ², Function.Injective p → IsCcwConvexPolygon p →\n  ∃ v : Fin 12, 6 ≤ {d : ℝ | ∃ j : Fin 12, j ≠ v ∧ d = dist (p v) (p j)}.ncard"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ m : ℕ, 7 ≤ m → ∀ [NeZero (2*m)] (p : Fin (2*m) → ℝ²),\n  Function.Injective p → IsCcwConvexPolygon p → p 0 = 0 →\n  (∀ v, ∃ r : ℝ, 2 < ((Finset.univ.erase v).filter (fun j => dist (p v) (p j) = r)).card) →\n  (E982C.genA (2*m) (m-1)).eval (E"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "C → Tgt"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(¬ C) → Tgt"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "claim.expect 9"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "claim.expect 17"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "claim.expect 33"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "claim.expect 3"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "claim.expect 5"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "claim.expect 35"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H4.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "claim.expect 74"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H4.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "claim.expect 69"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H4.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "claim.expect 290"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "claim.expect 515"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "claim.expect 832"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H3.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "claim.expect 19"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H3.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "claim.expect 42"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "normalized [3, 5]"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "normalized [9, 17, 33]"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "normalized [515, 832, 19, 42]"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "normalized [35, 74, 69, 290]"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ a : ℕ → Bool,\n  ((vs 10).filter (fun v => a (enc (acuteAtom v)))).length = 1 → (gen 10 4).eval a = false\n\n/-- The ten-vertex Boolean table has two or three marked acute angles. -/"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ a : ℕ → Bool,\n  let k := ((vs 10).filter (fun v => a (enc (acuteAtom v)))).length\n  2 ≤ k → k ≤ 3 → (gen 10 4).eval a = false\n\nset_option maxHeartbeats 3000000 in\nset_option maxRecDepth 80000 in"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 25,
+      "statement_preview": "(gen 8 3).Unsat ∧ (gen 10 4).Unsat\n\n/-- Exclude a realizable comparison table for an even polygon with at least\ntwelve vertices. The first point is the origin, the order is counterclockwise,\nand every vertex has a circle through three other"
+    },
+    {
+      "id": "Erdos982.erdos_982.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 25,
+      "statement_preview": "∀ m : ℕ, 6 ≤ m → ∀ [NeZero (2*m)] (p : Fin (2*m) → ℝ²),\n  Function.Injective p → IsCcwConvexPolygon p → p 0 = 0 →\n  (∀ v, ∃ r : ℝ, 2 < ((Finset.univ.erase v).filter (fun j => dist (p v) (p j) = r)).card) →\n  (genA (2*m) (m-1)).eval (asg p) "
+    }
+  ],
+  "enriched_utc": "2026-12-04T06:27:09Z"
+}

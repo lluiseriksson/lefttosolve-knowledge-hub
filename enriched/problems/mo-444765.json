@@ -1,0 +1,36 @@
+{
+  "id": "mo-444765",
+  "title": "Large deviation principle for product of iid bounded symmetric random variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/444765",
+  "module": "OMAStatements.S_mo_444765",
+  "file": "statements/mo-444765.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444765.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n$ and $k$ be positive integers. Let $X$ be the empirical mean of $n$ iid Rademacher random variables. Note that the distribution of $X$ is symmetric about 0, and also $|X| \\le 1$ w.p 1. Let $X_1,X_2,\\ldots,X_k$ be iid copies of $X$. Consider the random variable $Z_{n,k} := X_1X_2 \\ldots X_k$.\n\nQuestion.\n\n• (1) If $k$ is fixed an $n \\to \\infty$, is there a large deviation principle for $Z_{n,k}$ with explicit rate function $I(x)$ ?\n\n• (2) Same question when $k \\asymp n \\to \\infty$.\n\n• (3) Same question when $\\log k \\asymp n \\to \\infty$.\n\nI came across this paper \"Large deviation principle for random matrix products\", but I find it difficult to read for a non-expert.\n\nA related problem\n\nIf we instead define $Z_{n,k} = X^k$ with $k$ fixed and $n \\to \\infty$, then (apparently!) one has the large deviation inequality $\\mathbb P(Z_{n,k} \\ge a) \\le 2e^{-n I(a^{1/k})}$, for all $a \\in (0,1)$, with rate function $I(x) = \\int_0^x \\tanh^{-1}(t)\\mathrm{d}t$, the ordinary / natural entropy. See the computation just before (2.5) of this manuscript http://www.numdam.org/article/AIHPB_2005__41_4_807_0.pdf\n\nUpdate\n\nOne can obtain the following crude result. By standard Bernstein …",
+  "lean": "theorem main : ∀ (k : ℕ), 0 < k →\n    (∀ c : ℝ, 0 < c → IsCompact {x | c ≤ weight k x}) ∧\n    (∀ G : Set ℝ, IsOpen G → ∀ x ∈ G, ∀ r : ℝ, 0 < r → r < weight k x →\n      ∀ᶠ n : ℕ in atTop, r ^ n ≤ prob n k G) ∧\n    (∀ F : Set ℝ, IsClosed F → ∀ a b : ℝ, 0 ≤ a → a < b →\n      (∀ x ∈ F, weight k x ≤ a) → ∀ᶠ n : ℕ in atTop, prob n k F ≤ b ^ n)",
+  "solution": {
+    "problem_id": "mo-444765",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/146538",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T06:16:55.557051+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:26:59Z"
+}

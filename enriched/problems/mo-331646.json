@@ -1,0 +1,36 @@
+{
+  "id": "mo-331646",
+  "title": "Does an asymptotic component with large size in a minimal subshift always exist?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/331646",
+  "module": "OMAStatements.S_mo_331646",
+  "file": "statements/mo-331646.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331646.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X, T)$ be a minimal subshift, i.e. $X$ is a closed $T$-invariant subset of $A^\\mathbb{Z}$, where $T$ is the shift. A pair $x,y\\in X$ is asymptotic if $d(T^nx, T^ny)$ goes to zero as $n\\to\\infty$. Always exists such a pair when $X$ is infinite: for every $n\\geq1$ there exists $x^{(n)}, y^{(n)} \\in X$ such that $x^{(n)}_0\\not= y^{(n)}_0$ and $x^{(n)}_{[1,N]}= y^{(n)}_{[1,N]}$ (if not, for some $n$, $x_{[1,n]} = y_{[1,n]}$ implies $x_0=y_0$, i.e., $x_{[1,n]}$ determines $x_0$, and this forces $X$ to be periodic), and any pair of convergent subsequences of $x^{(n)}$ and $y^{(n)}$ will do the trick.\n\nMy question is: do exist $k$-tuples of asymptotic points, for every $k\\geq1$?\nMore precisely, is it true that for every $k\\geq1$ there exists $x_1,\\dots,x_k\\in X$ such that\n$$\\lim_{n\\to\\infty}d(T^nx_i, T^nx_j) = 0\\ \\forall i,j$$",
+  "lean": "theorem main : ∀ (m : ℕ) (X : Set (ℤ → Fin m)), IsMinimalSubshift X → X.Infinite →\n    ∀ k : ℕ, 1 ≤ k → ∃ x : Fin k → (ℤ → Fin m), Function.Injective x ∧ (∀ i, x i ∈ X) ∧\n      ∀ i j, Asymptotic (x i) (x j)",
+  "solution": {
+    "problem_id": "mo-331646",
+    "handle": "kenja-b",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5 (high)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127902",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T04:56:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:27:03Z"
+}

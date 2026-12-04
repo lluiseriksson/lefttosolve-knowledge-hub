@@ -1,0 +1,36 @@
+{
+  "id": "mo-413191",
+  "title": "Weierstrass-type approximation of a system of the form $\\{ x \\mapsto f(x)^{p_n} : n \\in \\mathbb N\\}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/413191",
+  "module": "OMAStatements.S_mo_413191",
+  "file": "statements/mo-413191.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-413191.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(p_n)_{n \\in \\mathbb N} \\subset (0,\\infty)$ be a sequence of distinct positive numbers such that their series of reciprocals diverges. By the theorem of Müntz-Szasz the closure of the span of the system $\\{ x \\mapsto x^{p_n} : n \\in \\mathbb N\\}$ with respect to the supremum norm is equal to $C[0,1]$, the space of continuous functions. I was wondering if an extension of this result of the following form is possible:\n\nSuppose that $f:[0,1] \\to (0,\\infty)$ is a smooth function which is strictly decreasing (or increasing). Then the closure of the span of system $\\{ x \\mapsto f(x)^{p_n} : n \\in \\mathbb N\\}$ with respect to the supremum norm is equal to $C[0,1]$.\n\nIf this is not the case, can we strengthen the conditions on $f$ so that a statement of the above type holds?",
+  "lean": "theorem main :\n    ∀ (p : ℕ → ℝ), Function.Injective p → (∀ n, 0 < p n) → ¬ Summable (fun n => (p n)⁻¹) →\n    ∀ (f : ℝ → ℝ), ContinuousOn f (Set.Icc 0 1) → (∀ x ∈ Set.Icc (0 : ℝ) 1, 0 < f x) →\n    (StrictMonoOn f (Set.Icc 0 1) ∨ StrictAntiOn f (Set.Icc 0 1)) →\n    ∀ (g : ℝ → ℝ), ContinuousOn g (Set.Icc 0 1) → ∀ ε : ℝ, 0 < ε →\n    ∃ (s : Finset ℕ) (c : ℕ → ℝ), ∀ x ∈ Set.Icc (0 : ℝ) 1,\n      |g x - ∑ n ∈ s, c n * f x ^ (p n)| < ε",
+  "solution": {
+    "problem_id": "mo-413191",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128345",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T05:15:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:26:59Z"
+}

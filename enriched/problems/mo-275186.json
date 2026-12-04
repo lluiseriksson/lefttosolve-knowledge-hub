@@ -1,0 +1,37 @@
+{
+  "id": "mo-275186",
+  "title": "What is the number of independent sets in graph of this type?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/275186",
+  "module": "OMAStatements.S_mo_275186",
+  "file": "statements/mo-275186.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275186.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a graph $G(V,E)$ \n\nWhat is the number of independent sets in graph of this type?\n\nI have an idea to use reccurence\n$$|G|=|G\\backslash \\{v\\}|+|G\\backslash n(v)|$$\nwhere $|G|$ is the number all possible independent sets of graph G,\n$v$ is an arbitrary vertex, and $n(v)$ is a set of all vertex's adjacent with $v$ and $v$ itself.\n\nBut may be there some better ideas or results?",
+  "lean": "theorem main : (∀ w h : ℕ,\n    Nat.card {f : Rows w h // independent h ∅ f} = (transfer w ^ h) ∅ ∅) ∧\n    Nat.card {f : Rows 4 6 // independent 6 ∅ f} = 1453535",
+  "solution": {
+    "problem_id": "mo-275186",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89157",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T19:41:51.828782+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:26:52Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2104.04626",
+  "title": "Structural fixed-point theorems",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2104.04626",
+  "module": "OMAStatements.S_arxiv_2104_04626",
+  "file": "statements/arxiv-2104.04626.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2104.04626.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It remains an open question what relations of reference between collections of sentences afford the structure necessary for paradoxicality -- these are the so-called \"dangerous\" directed graphs.\n\nThe semantic paradoxes are associated with self-reference or referential circularity. However, there are infinitary versions of the paradoxes, such as Yablo's paradox, that do not involve this form of circularity. It remains an open question what relations of reference between collections of sentences afford the structure necessary for paradoxicality -- these are the so-called \"dangerous\" directed graphs. Building on Rabern, et. al (2013) we reformulate this problem in terms of fixed points of certain functions, thereby boiling it down to get a purely mathematical problem.",
+  "lean": "theorem main :\n    ∀ (V : Type*) (E : V → V → Prop), (∀ v, {w | E v w}.Finite) →\n      ((∃ F : (V → Bool) → V → Bool, Respects E F ∧ ∀ x, F x ≠ x) ↔\n      (∃ v : V, Relation.TransGen E v v))",
+  "solution": {
+    "problem_id": "arxiv-2104.04626",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128980",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-02T05:11:17.686907+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:27:00Z"
+}

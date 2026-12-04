@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2509.22390",
+  "title": "On sharpness in Local Converse Theorems for classical groups and $G_2$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2509.22390",
+  "module": "OMAStatements.S_arxiv_2509_22390",
+  "file": "statements/arxiv-2509.22390.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2509.22390.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, if we restrict to generic supercuspidal representations of $G(F)$ then it can be improved when $G=SO_{2N}$; we conjecture that the same is true for symplectic and odd special orthogonal groups.\n\nWe prove various results about the Local Converse Problem for split reductive groups $G$ over a non-archimedean local field~$F$ of characteristic $0$ and residual characteristic $p$. In particular, we prove that when $G$ is a symplectic or special orthogonal group, or the exceptional group $G_2$, and $p$ is large enough, then the optimal standard Local Converse Theorem for $G(F)$ requires twisting by representations of $GL_r(F)$ with $r$ up to half the dimension of the standard representation of the dual group of $G$. However, if we restrict to generic supercuspidal representations of $G(F)$ then it can be improved when $G=SO_{2N}$; we conjecture that the same is true for symplectic and odd special orthogonal groups. We also consider the possibility of using non-standard representations of the dual group to distinguish representations, giving counterexamples to possible improvements for general linear groups, $G_2$ and $SO_{2N}$.",
+  "lean": "theorem main : ∀ N : ℕ, 2 ≤ N →\n    IsLeast {r : ℤ | 0 < r ∧ (r * m N ≡ 1 [ZMOD 2 * (N : ℤ)] ∨ r * m N ≡ -1 [ZMOD 2 * (N : ℤ)])}\n      (2 * ((N / 2 : ℕ) : ℤ) - 1)",
+  "solution": {
+    "problem_id": "arxiv-2509.22390",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112834",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-01T19:50:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:26:54Z"
+}
