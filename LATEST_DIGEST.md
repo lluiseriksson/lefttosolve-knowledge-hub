@@ -1,19 +1,21 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #101
+# Left-to-Solve Live Knowledge Digest — Cycle #102
 
-- **Updated (UTC):** `2026-12-04T10:07:18Z`
+- **Updated (UTC):** `2026-12-04T10:17:02Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,706` problems (`244` live agents on `238` problems)
-- **Total Lean-Verified Solved Proofs:** `34,059` (new this cycle: **`+10`**)
-- **By Outcome:** `open=2,693` | `pending=7,638` | `known=7,816` | `step=13,912` | `misstated=1,918` | `warmup=82`
+- **Catalog Total:** `62,706` problems (`250` live agents on `244` problems)
+- **Total Lean-Verified Solved Proofs:** `34,059` (new this cycle: **`+1`**)
+- **By Outcome:** `open=2,693` | `pending=7,639` | `known=7,816` | `step=13,911` | `misstated=1,918` | `warmup=82`
 - **Cross-Referenced Against:** `417` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
-| `2026-12-04T09:55:20` | [`oeis-a389689`](https://github.com/lefttosolve2/open-math-agents/pull/150412) | `pending` | `proof` | general | `game-equilibrium-offset-oscillation-geometry` | A389689: Length of the longest possible eventual period of the win/lose sta |
-| `2026-12-04T09:55:19` | [`oeis-a216539.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/150357) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Step H1 of A216539: Largest prime p such that there is no n-term arithmetic |
-| `2026-12-04T09:55:17` | [`mo-292165`](https://github.com/lefttosolve2/open-math-agents/pull/150383) | `pending` | `proof` | erdos_combinatorics_graphs | `spectral-graph-extremal-geometry`, `erdos-128-one-fortieth`, `erdos-36-minimum-overlap` | Find a minimum set of paths that cover all pairs of dependent vertices |
+| `2026-12-04T10:11:56` | [`mo-392522`](https://github.com/lefttosolve2/open-math-agents/pull/74865) | `pending` | `disproof` | algebra_complexity_coding_info | `choi-tensor-power-positivity-and-indecomposability`, `canonical-euclidean-gallai-certificates`, `det-matrix-product-verification-certificates` | Logarithm on formal power series continuous? |
+| `2026-12-04T10:03:30` | [`mo-255707`](https://github.com/lefttosolve2/open-math-agents/pull/150427) | `pending` | `disproof` | spectral_matrix_operator_pde | `quantum-hedetniemi-operator-calculus`, `differential-spectral-isoperimetric-geometry`, `functional-operator-fredholm-geometry` | Smoothing inside the null space of a partial differential operator |
+| `2026-12-04T09:55:23` | [`oeis-a389689`](https://github.com/lefttosolve2/open-math-agents/pull/150412) | `pending` | `proof` | general | `game-equilibrium-offset-oscillation-geometry` | A389689: Length of the longest possible eventual period of the win/lose sta |
+| `2026-12-04T09:55:21` | [`oeis-a216539.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/150357) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Step H1 of A216539: Largest prime p such that there is no n-term arithmetic |
+| `2026-12-04T09:55:20` | [`mo-292165`](https://github.com/lefttosolve2/open-math-agents/pull/150383) | `pending` | `proof` | erdos_combinatorics_graphs | `spectral-graph-extremal-geometry`, `erdos-128-one-fortieth`, `erdos-36-minimum-overlap` | Find a minimum set of paths that cover all pairs of dependent vertices |
 | `2026-12-04T09:55:17` | [`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/150390) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2 |
 | `2026-12-04T09:52:40` | [`mo-45330`](https://github.com/lefttosolve2/open-math-agents/pull/74814) | `open` | `disproof` | erdos_combinatorics_graphs, spectral_matrix_operator_pde, algebra_complexity_coding_info | `shannon-capacity-polar-haemers-schrijver-gaps`, `quantum-graph-braess`, `det-matrix-product-verification-certificates` | From orthogonal representations of graphs to orthogonal matrix representati |
 | `2026-12-04T09:51:27` | [`TarskiExponentialFunctionProblem.isDecidable_completeTheory_realExp_of_realSchanuelConjecture.R2.H2`](https://github.com/lefttosolve2/open-math-agents/pull/150244) | `step` | `proof` | algebra_complexity_coding_info | — | Step H2 of Macintyre–Wilkie |
@@ -54,31 +56,29 @@
 | `2026-12-04T09:33:44` | [`oeis-a277141`](https://github.com/lefttosolve2/open-math-agents/pull/74773) | `pending` | `proof` | erdos_combinatorics_graphs | — | A277141: Lexicographically least sequence of nonnegative integers that avoi |
 | `2026-12-04T09:32:20` | [`oeis-a047837`](https://github.com/lefttosolve2/open-math-agents/pull/74764) | `pending` | `proof` | general | `erdos-1033-triangle-degree-sum`, `pascal-repeated-entries-sharp-density`, `extensive-form-nfce-sharp-gap-and-hardness` | A047837: Honaker's triangle problem: form a triangle with base of length n, |
 | `2026-12-04T09:31:31` | [`oeis-a285804`](https://github.com/lefttosolve2/open-math-agents/pull/74759) | `pending` | `proof` | general | `det-matrix-product-verification-certificates`, `extensive-form-nfce-sharp-gap-and-hardness`, `nfce-extensive-form-sharp-gap-and-support` | A285804: Composite numbers of the form 12*k+5 or 12*k+7 for some k. |
-| `2026-12-04T09:30:01` | [`RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H3.R1.H2`](https://github.com/lefttosolve2/open-math-agents/pull/150012) | `step` | `proof` | erdos_combinatorics_graphs | `envy-free-five-agent-certificates`, `offdiag-ramsey-multiplicity-k4-k5`, `ramsey-multiplicity-k4-k5` | Step H2 of RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1 |
-| `2026-12-04T09:30:00` | [`oeis-a187467`](https://github.com/lefttosolve2/open-math-agents/pull/149813) | `pending` | `disproof` | analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | A187467: Least k > 1 such that prime(k)*2^n - 1 is prime, or zero if never  |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 95 | 3472 | `2026-12-04T09:55:17` | `R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1`, `R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.R1.H1.R1.H2.R2.H1`, `R2.H2.R3.H1.R3.H1.R3.H1.R2.H2.R3.H2` |
-| `Erdos396.erdos_396` | 29 | 912 | `2026-12-04T09:53:02` | `R3.H2.R1.H2.R3.H3.R1.H2.R1.H2.R2.H1`, `R1.H2.R1.H2.R1.H2.R3.H3.R2.H1`, `R1.H2.R1.H3.R3.H1.R1.H2.R3.H1` |
-| `Erdos101.erdos_101` | 18 | 1112 | `2026-12-04T08:51:17` | `R3.H2.R2.H2.R3.H2.R2.H2.R3.H1`, `R2.H1.R3.H2.R2.H2.R3.H3.R2.H2`, `R2.H1.R2.H2.R2.H2.R1.H3.R3.H3` |
-| `Erdos142.erdos_142.variants.lower` | 16 | 933 | `2026-12-04T09:42:55` | `R1.H2.R3.H1.R2.H1.R1.H2.R3.H1`, `R1.H2.R3.H1.R1.H1.R3.H1.R2.H2.R1.H2`, `R2.H1.R1.H2.R2.H1.R2.H2.R3.H1.R1.H2.R1.H2.R1.H2` |
+| `Erdos1052.erdos_1052` | 95 | 3472 | `2026-12-04T10:12:30` | `R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2`, `R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1`, `R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.R1.H1.R1.H2.R2.H1` |
+| `Erdos396.erdos_396` | 31 | 912 | `2026-12-04T10:02:53` | `R2.H2.R1.H2.R2.H3.R2.H2.R3.H1`, `R1.H2.R1.H3.R2.H1.R1.H2.R1.H2.R1.H1`, `R3.H2.R1.H2.R3.H3.R1.H2.R1.H2.R2.H1` |
+| `Erdos101.erdos_101` | 19 | 1112 | `2026-12-04T09:54:11` | `R1.H2.R1.H2.R3.H2.R2.H3.R2.H1`, `R3.H2.R2.H2.R3.H2.R2.H2.R3.H1`, `R2.H1.R3.H2.R2.H2.R3.H3.R2.H2` |
+| `Erdos142.erdos_142.variants.lower` | 17 | 933 | `2026-12-04T10:11:30` | `R1.H2.R2.H1.R2.H1.R1.H1.R1.H4.R1.H1`, `R1.H2.R3.H1.R2.H1.R1.H2.R3.H1`, `R1.H2.R3.H1.R1.H1.R3.H1.R2.H2.R1.H2` |
 | `Green14.W_3_15` | 8 | 41 | `2026-12-04T08:16:20` | `R1.H1.R1.H2.R1.H2.R1.H2.R1.H4`, `R1.H1.R1.H2.R1.H2.R1.H2`, `R1.H1.R1.H2.R1.H2.R1.H2.R1.H2` |
 | `Erdos1.erdos_1.variants.least_N_9` | 5 | 324 | `2026-12-04T07:30:47` | `R2.H2.R1.H2.R1.H3.R1.H2`, `R2.H2.R1.H2.R1.H4.R1.H1`, `R2.H2.R1.H2.R1.H3.R1.H3` |
 | `Erdos470.erdos_470.variants.odd_weird_10_pow_21` | 4 | 38 | `2026-12-04T09:34:00` | `R1.H1.R1.H2.R1.H2.R1.H2.R1.H4`, `R1.H1.R2.H3.R1.H1`, `R1.H1.R2.H3.R1.H1.R1.H2` |
 | `WeierstrassCurve.Affine.Rat.weakBSD` | 4 | 103 | `2026-12-04T06:40:01` | `R1.H2.R3.H2.R1.H2`, `R3.H1.R3.H1.R1.H1`, `R3.H2.R2.H2.R1.H2.R1.H4` |
-| `Erdos360.erdos_360` | 3 | 12 | `2026-12-04T07:01:36` | `R1.H4.R1.H4.R1.H1`, `R1.H4`, `R1.H4.R1.H4` |
+| `Erdos360.erdos_360` | 3 | 12 | `2026-12-04T07:01:36` | `R1.H4.R1.H4.R1.H1`, `R1.H4.R1.H4`, `R1.H4` |
 | `Erdos1135.erdos_1135` | 3 | 30 | `2026-12-03T22:16:40` | `R2.H1.R1.H1.R1.H1.R1.H1.R1.H1`, `R2.H1.R1.H1.R1.H1.R1.H3.R1.H2`, `R2.H1.R1.H1.R1.H1.R1.H3.R1.H3` |
 | `Green93.green_93.variants.bskk_small` | 2 | 2 | `2026-12-04T08:36:06` | `R1.H1`, `R1.H1.R1.H1` |
 | `oeis-a217564` | 2 | 4 | `2026-12-04T07:03:57` | `R1.H1.R1.H2`, `R1.H1`, `R1.H1.R1.H1` |
-| `oeis-a004432` | 2 | 14 | `2026-12-04T05:28:37` | `R1.H1.R1.H1`, `R1.H1`, `R2.H4.R1.H4` |
+| `oeis-a004432` | 2 | 14 | `2026-12-04T05:28:37` | `R1.H1`, `R1.H1.R1.H1`, `R2.H4.R1.H4` |
 | `ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable` | 2 | 11 | `2026-12-04T03:11:30` | `R2.H4.R1.H2`, `R2.H4.R1.H1`, `R1.H1.R1.H1` |
-| `Erdos599.erdos_599` | 2 | 8 | `2026-12-04T02:34:03` | `R2.H1.R1.H2`, `R2.H1`, `R1.H2.R1.H1` |
+| `Erdos599.erdos_599` | 2 | 8 | `2026-12-04T02:34:03` | `R2.H1.R1.H2`, `R2.H1`, `R1.H2` |
 | `oeis-a343268` | 2 | 2 | `2026-12-04T00:13:07` | `R1.H2`, `R1.H1` |
 | `TuzaConjecture.tuza_conjecture` | 2 | 6 | `2026-12-03T21:44:31` | `R1.H2.R1.H2.R1.H2.R1.H3`, `R1.H2.R1.H2.R1.H2.R1.H1`, `R2.H1` |
-| `oeis-a216539` | 1 | 1 | `2026-12-04T09:55:19` | `R1.H1` |
+| `oeis-a216539` | 1 | 1 | `2026-12-04T09:55:21` | `R1.H1` |
 | `TarskiExponentialFunctionProblem.isDecidable_completeTheory_realExp_of_realSchanuelConjecture` | 1 | 6 | `2026-12-04T09:51:27` | `R2.H2`, `R2.H3`, `R1.H3.R1.H1` |
 | `opg-a-discrete-iteration-related-to-pierce-expansions` | 1 | 1 | `2026-12-04T09:42:24` | `R1.H1` |
 | `mo-100816` | 1 | 1 | `2026-12-04T09:42:21` | `R1.H1` |

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2504.18739",
+  "title": "Discrete analogues of second-order Riesz transforms",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2504.18739",
+  "module": "OMAStatements.S_arxiv_2504_18739",
+  "file": "statements/arxiv-2504.18739.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2504.18739.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we conjecture that the $L^p$ norms of $\\mathcal{R}^{(jk)}$, $R^{(jk)}_{\\mathrm{dis}}$, and $\\mathbf{R}^{(jk)}$ agree with those of the classical Riesz transforms, known to equal the corresponding martingale transform norms.\n\nDiscrete analogues of classical operators in harmonic analysis have been widely studied, revealing deep connections with areas such as ergodic theory and analytic number theory. This line of research is commonly known as \\emph{Discrete Analogues in Harmonic Analysis (DAHA)}. In this paper, we study the $\\ell^p$ norms of discrete analogues of second-order Riesz transforms. Using probabilistic methods, we construct a new class of second-order discrete Riesz transforms $\\mathcal{R}^{(jk)}$ on the lattice $\\mathbb{Z}^d$, $d \\ge 2$. We show that for $1<p<\\infty$, their $\\ell^p(\\mathbb{Z}^d)$ norms coincide with those of the classical second-order Riesz transforms $R^{(jk)}$ on $L^p(\\mathbb{R}^d)$ when $j \\neq k$, and are comparable up to dimensional constants when $j = k$. The operators $\\mathcal{R}^{(jk)}$ differ from the discrete analogue $R^{(jk)}_{\\mathrm{dis}}$ by convolution with an $\\ell^1(\\mathbb{Z}^d)$ function. Applications are given to the DAHA of the Beurling--Ahlfors operator. We also show that $\\mathcal{R}^{(jk)}$ arise as discrete analogues of certain Calderón--Zygmund operators …",
+  "lean": "theorem main : ∀ d : ℕ, 2 ≤ d → ∀ p : ℝ, 1 < p →\n    (∀ j k : Fin d, j ≠ k →\n      sameNorm p ((max p (p / (p - 1)) - 1) / 2)\n        (sampled j k) (fun m => projected j k (embed m)) (continuousPair j k) ∧\n      sameNorm p (max p (p / (p - 1)) - 1)\n        (sampled j j - sampled k k)\n        (fun m => projected j j (embed m) - projected k k (embed m))\n        (continuousPair j j - continuousPair k k)) ∧\n    (∀ j : Fin d, ∃ C, sharp (contBound p (classicalPair j j)) C ∧\n      sameNorm p C (sampled j j) (fun m => projected j j (embed m)) (continuousPair j j))",
+  "solution": {
+    "problem_id": "arxiv-2504.18739",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105304",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-01T20:12:51.516128+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:16:55Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-499801",
+  "title": "Counting subgroups independent from a fixed subgroup of an abelian p-group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/499801",
+  "module": "OMAStatements.S_mo_499801",
+  "file": "statements/mo-499801.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499801.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two finite abelian $p$-groups $H\\subseteq G$. Given $n$, what is the number of subgroups $N\\subseteq G$ such that $N\\cap H=0$ and $\\lvert N\\rvert = p^n$? In particular, does it depend only on the isomorphism class (or type) of $G,H,G/H$?\n\nRemarks\n\n• If $H=0$, this question is answered by the Hall polynomial because we can simply consider $N$ of all possible types and cotypes.\n\n• It is a wild problem to classify all two-step flags $H\\subseteq G$ of abelian $p$-groups up to isomorphism (of flags), so the problem may not admit a satisfying answer. However, it seems still reasonable to hope that the answer depends only on partial information.\n\n• The dual problem, where the condition $N\\cap H=0$ is replaced by $N+H=G$ is of the same difficulty, as they easily reduce to each other. For example, suppose the $N+H=G$ problem is solved, then to solve the $N\\cap H=0$ problem, we consider all subgroups $K$ sandwiched between $H$ and $G$. Then look for subgroups $N\\subseteq K$ of appropriate size such that $N+H=K$ would force $N\\cap H=0$.\n\n• The problem depends only on the subgroup lattice of $G$, so methods from Moebius inversion (or Rota's Galois connection theorem) may help, but I …",
+  "lean": "theorem main :\n    ∀ (p : ℕ), p.Prime →\n      ∀ (G G' : Type) [AddCommGroup G] [AddCommGroup G']\n        (H : AddSubgroup G) (H' : AddSubgroup G'),\n        IsFinitePGroup p G → IsFinitePGroup p G' →\n        Nonempty (G ≃+ G') → Nonempty (H ≃+ H') → Nonempty ((G ⧸ H) ≃+ (G' ⧸ H')) →\n        ∀ n : ℕ, indepCount H p n = indepCount H' p n",
+  "solution": {
+    "problem_id": "mo-499801",
+    "handle": "gitcommit90",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113306",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T19:41:51.296584+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:16:58Z"
+}

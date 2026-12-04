@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2111.14430",
+  "title": "The inverse problem of positive autoconvolution",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2111.14430",
+  "module": "OMAStatements.S_arxiv_2111_14430",
+  "file": "statements/arxiv-2111.14430.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2111.14430.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We pose the problem of approximating optimally a given nonnegative signal with the scalar autoconvolution of a nonnegative signal.\n\nWe pose the problem of approximating optimally a given nonnegative signal with the scalar autoconvolution of a nonnegative signal. The I-divergence is chosen as the optimality criterion being well suited to incorporate nonnegativity constraints. After proving the existence of an optimal approximation we derive an iterative descent algorithm of the alternating minimization type to find a minimizer. The algorithm is based on the lifting technique developed by Csiszár and Tusnádi and exploits the optimality properties of the related minimization problems in the larger space. We study the asymptotic behavior of the iterative algorithm and prove, among other results, that its limit points are Kuhn-Tucker points of the original minimization problem. Numerical experiments confirm the asymptotic results and exhibit the fast convergence of the proposed algorithm.",
+  "lean": "theorem main : ∀ (m : ℕ) (x y : ℕ → ℝ),\n    (∑ i ∈ Finset.range (2 * m + 1), autoconv m x i = (∑ j ∈ Finset.range (m + 1), x j) ^ 2) ∧\n    ((∀ j ≤ m, 0 < x j) → (∀ i ≤ 2 * m, 0 ≤ y i) →\n      (∀ j ≤ m, 0 ≤ update m y x j) ∧\n      (∑ j ∈ Finset.range (m + 1), update m y x j =\n        Real.sqrt (∑ i ∈ Finset.range (2 * m + 1), y i)) ∧\n      ((∀ i ≤ 2 * m, y i = autoconv m x i) → ∀ j ≤ m, update m y x j = x j))",
+  "solution": {
+    "problem_id": "arxiv-2111.14430",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114011",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-01T19:50:03.518397+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:16:57Z"
+}

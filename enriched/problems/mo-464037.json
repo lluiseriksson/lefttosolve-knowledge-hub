@@ -1,0 +1,36 @@
+{
+  "id": "mo-464037",
+  "title": "Is the positive fragment of second-order logic compact?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/464037",
+  "module": "OMAStatements.S_mo_464037",
+  "file": "statements/mo-464037.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-464037.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a crosspost of this question that I posted on the math stack exchange a year and a half ago.\n\nThere are two slightly different versions of compactness in the FOL setting:\n\n• If $\\Delta$ is finitely satisfiable, then $\\Delta$ is satisfiable.\n\n• If $\\Gamma \\models \\varphi$ then there exists a finite subset $\\Gamma_0 \\subset \\Gamma$ such that $\\Gamma_0 \\models \\varphi$.\n\nI'm interested in the second one here because positive second-order logic does not have actual contradictions. For second-order logic though, these two notions line up.\n\nConsider second-order logic with a single non-empty domain. We have function and relation symbols as vocabulary items. A constant is a nullary function.\n\nAdditionally, quantifiers can introduce functions and relations of arbitrary arity (e.g. $\\exists f / 2$ or $\\forall R / 3$). Suppose our connectives are $\\land$, $\\lor$ and $\\lnot$.\n\nConsider the fragment without $\\lnot$. Let's call this positive second-order logic.\n\nPositive second-order logic with Henkin semantics is definitely compact.\n\nI'm wondering whether positive second-order logic with full semantics is compact.",
+  "lean": "theorem main : ∀ (L : Vocab) (T : Set (Formula L [])) (p : Formula L []),\n    Entails.{u} T p → ∃ S : Finset (Formula L []), ↑S ⊆ T ∧ Entails.{u} (↑S) p",
+  "solution": {
+    "problem_id": "mo-464037",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91792",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T20:20:24.310063+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:16:54Z"
+}

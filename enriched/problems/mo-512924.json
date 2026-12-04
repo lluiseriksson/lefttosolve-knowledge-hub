@@ -1,0 +1,54 @@
+{
+  "id": "mo-512924",
+  "title": "$\\mathbb{F}_p$-nullity of Ramanujan graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/512924",
+  "module": "OMAStatements.S_mo_512924",
+  "file": "statements/mo-512924.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512924.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix a prime $p$. Let $G_n$ be a $(p+1)$-regular Ramanujan graph on $n$ vertices, and let $A(G_n)$ denote its adjacency matrix. What can be said about $\\operatorname{nullity}_{\\mathbb{F}_p}\\!\\bigl(A(G_n)\\bigr)$? Can we say anything asymptotically as $n \\to \\infty$?\n\nThe motivation for my question arises from the fact that the $p$-isogeny graph of supersingular elliptic curves over $\\overline{\\mathbb{F}}_q$, where $q$ is another prime, is such a graph. In this case, $n \\approx \\left\\lfloor \\frac{q-1}{12} \\right\\rfloor$.\n\nSo far, I've only found this paper, \"On the nullspace of arc-transitive graphs over finite fields,\" that studies $\\mathbb{F}_p$ -nullity of graphs. I have also found this paper, \"Invertibility of adjacency matrices for random $d$-regular graphs\" that tells us when the $\\mathbb{F}_p$ -nullity is 0 for random $d$-regular graphs, but I am unsure whether we could expect this to hold for Ramanujan $d$-regular graphs.",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime],\n    (∀ {V : Type} [Fintype V] (G : SimpleGraph V), Ramanujan p G →\n      p * nullity p G ≤ (p - 1) * Fintype.card V + 2) ∧\n    (∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∀ G : SimpleGraph (Fin n),\n      Ramanujan p G → (nullity p G : ℝ) / n ≤ 1 - 1 / (p : ℝ) + ε) ∧\n    (Ramanujan p (completeGraph (Fin (p + 2))) ∧\n      nullity p (completeGraph (Fin (p + 2))) = 0) ∧\n    (Ramanujan p (completeBipartiteGraph (Fin (p + 1)) (Fin (p + 1))) ∧\n      nullity p (completeBipartiteGraph (Fin (p + 1)) (Fin (p + 1))) = 2 * p)",
+  "solution": {
+    "problem_id": "mo-512924",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83447",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T14:01:28.772785+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-512924.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "(∀ (p : ℕ) [Fact p.Prime],\n      (∀ {V : Type} [Fintype V] (G : SimpleGraph V), OMA.S_mo_512924.Ramanujan p G →\n        p * OMA.S_mo_512924.nullity p G ≤ (p - 1) * Fintype.card V + 2) ∧\n      (OMA.S_mo_512924.Ramanujan p (completeGraph (Fin"
+    },
+    {
+      "id": "mo-512924.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (p : ℕ) [Fact p.Prime],\n    (∀ {V : Type} [Fintype V] (G : SimpleGraph V), OMA.S_mo_512924.Ramanujan p G →\n      p * OMA.S_mo_512924.nullity p G ≤ (p - 1) * Fintype.card V + 2) ∧\n    (OMA.S_mo_512924.Ramanujan p (completeGraph (Fin (p + 2"
+    }
+  ],
+  "enriched_utc": "2026-12-04T10:16:50Z"
+}

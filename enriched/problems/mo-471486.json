@@ -1,0 +1,37 @@
+{
+  "id": "mo-471486",
+  "title": "Dedekind sums and signature of two-bridge knots",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/471486",
+  "module": "OMAStatements.S_mo_471486",
+  "file": "statements/mo-471486.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471486.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $0<q<p$ be two odd coprime numbers and set $\\sigma(p,q)=\\sum_{n=1}^{p-1}(-1)^{\\lfloor \\frac{nq}{p}\\rfloor}$.\nMy question is purely number theoretic: can this sum be expressed in terms of a Dedekind sum related to the pair $(p,q)$?\n\nFor some background, this sum is the signature of the two-bridge knot $K(p,q)$: it should be related to the signature defect of its ramified double cover, the lens space $L(p,q)$, which is proportional to the corresponding Dedekind sum by a theorem of Hirzebruch. Unfortunately, I don't see how : any help is welcome!",
+  "lean": "theorem main : ∀ p q : ℕ, 0 < q → q < p → Odd p → Odd q → Nat.Coprime p q →\n    (∑ i ∈ Finset.range (p - 1), (-1 : ℚ) ^ ((i + 1) * q / p)) =\n      8 * dedekind q (2 * p) - 4 * dedekind q p",
+  "solution": {
+    "problem_id": "mo-471486",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90196",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T19:41:50.234614+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:16:59Z"
+}

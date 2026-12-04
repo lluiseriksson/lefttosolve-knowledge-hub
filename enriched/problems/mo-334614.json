@@ -1,0 +1,36 @@
+{
+  "id": "mo-334614",
+  "title": "A closed set which is the closure of its interior points",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/334614",
+  "module": "OMAStatements.S_mo_334614",
+  "file": "statements/mo-334614.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334614.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a cross-post to MSE to this question \n\nhttps://math.stackexchange.com/questions/3267497/a-set-which-is-the-closure-of-its-interior-points\n\nThere is a related question in MO:\nClosure of the interior of a convex set in a topological vector space. Unfortunately, in my problem, I don't have the convexity and yet the convexity and the smoothness of the boundary are fairly different assumptions (a priori, closed set with smooth boundary can be non-convex). Here is the question.\n\nI am trying to give a sufficient condition for a set in $\\mathbb{R}^n$ which is the closure of its interior points. A priori, such a set has to be a closed set. A closed set in general is not the closure of its interior point. A trivial counter example is a set with empty interior, e.g the segment $[0,1]\\times \\{0\\}$ in $\\mathbb{R}^2$. So the next candidate is one with non empty interior. One can come up with a counter example is a sphere with hair, e.g the union of $\\{x^2+y^2 \\le 1\\} \\cup [1,2]\\times \\{0\\}$ in $\\mathbb{R}^2$. So to avoid these kinds of counter example, I propose the following question (\"conjecture\" may be?)\n\nQuestion 1: Let $K$ be a closed connected subset of $\\mathbb{R}^n , n \\ge 2$ …",
+  "lean": "theorem main : ∀ (n : ℕ) (K : Set (EuclideanSpace ℝ (Fin n))), 2 ≤ n → IsClosed K →\n    IsConnected K → (interior K).Nonempty → IsEmbeddedSubmanifold (frontier K) →\n    K = closure (interior K)",
+  "solution": {
+    "problem_id": "mo-334614",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117578",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T19:54:09.692694+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:16:56Z"
+}

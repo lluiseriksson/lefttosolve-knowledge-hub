@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-04T10:07:18Z` (Cycle #101). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-04T10:17:02Z` (Cycle #102). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (985 enriched items)
+## Domain: `algebra_complexity_coding_info` (991 enriched items)
 
+- **`mo-392522`** (`pending` / `disproof`, 2026-12-04) — Logarithm on formal power series continuous?
+  - Repos: `choi-tensor-power-positivity-and-indecomposability`, `canonical-euclidean-gallai-certificates`, `det-matrix-product-verification-certificates`, `extension-complexity-cartesian-certificates` | Detail: `enriched/problems/mo-392522.json`
+  - Lean: `theorem main : ∀ d : ℕ,     (∀ v : Series d, v [] = 1 → entire v → entire (formalLog v)) ∧     (∀ v : Series d, v [] = 1 → entire v →       ∀ weight ε : ℝ, 0 < weight → 0 < ε →    `
 - **`mo-45330`** (`open` / `disproof`, 2026-12-04) — From orthogonal representations of graphs to orthogonal matrix representations of graphs
   - Repos: `shannon-capacity-polar-haemers-schrijver-gaps`, `quantum-graph-braess`, `det-matrix-product-verification-certificates`, `orthogonal-minimax-coherence-and-conference-rigidity` | Detail: `enriched/problems/mo-45330.json`
   - Lean: `theorem main :     ∀ (n d : ℕ) (G : SimpleGraph (Fin n)),       (∃ v : Fin n → Fin d → ℂ, IsOrthRep G v) →         ∃ U : Fin n → Matrix.unitaryGroup (Fin d) ℂ, IsOrthMatRep G U`
@@ -60,11 +63,8 @@ Updated `2026-12-04T10:07:18Z` (Cycle #101). Each entry includes the Lean 4 theo
 - **`arxiv-2107.09775`** (`pending` / `proof`, 2026-12-04) — Chain flaring and $L^{2}$-torsion of free-by-cyclic groups
   - Repos: `unitary-multiplicative-finite-free-info`, `envy-free-cake5-certificates`, `envy-free-five-agent-certificates`, `finite-free-heatflow-geometry` | Detail: `enriched/problems/arxiv-2107.09775.json`
   - Lean: `theorem main : ∀ {E : Type*} [SeminormedAddCommGroup E] (A : E → E) (S : Set E)     (hS : Set.MapsTo A S S) (lam : ℝ) (hlam : 1 < lam)     (flare : ∀ x ∈ S, lam * ‖A x‖ ≤ max ‖A (A`
-- **`mo-224369`** (`pending` / `proof`, 2026-12-04) — "Natural" action of a semidirect product of groups
-  - Repos: `det-matrix-product-verification-certificates` | Detail: `enriched/problems/mo-224369.json`
-  - Lean: `theorem main :     ∀ (N Q X Y : Type) [Group N] [Group Q] [MulAction N X] [MulAction Q Y]       (φ : Q →* MulAut N),       (∃ ρ : (N ⋊[φ] Q) →* Equiv.Perm (Quotient (quotientRel (X`
 
-## Domain: `analytic_number_theory_arithmetic` (609 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (615 enriched items)
 
 - **`oeis-a216539.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A216539: Largest prime p such that there is no n-term arithmetic progression of primes ending with p.
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a216539.R1.H1.json`
@@ -118,7 +118,7 @@ Updated `2026-12-04T10:07:18Z` (Cycle #101). Each entry includes the Lean 4 theo
 - **`Erdos242.erdos_242.variants.schinzel_generalization.R1.H1.R1.H2.R1.H1.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Erdos242.erdos_242.variants.schinzel_generalization.R1.H1.R1.H2.R1.H1
   - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos242.erdos_242.variants.schinzel_generalization.R1.H1.R1.H2.R1.H1.R1.H2.json`
 
-## Domain: `erdos_combinatorics_graphs` (404 enriched items)
+## Domain: `erdos_combinatorics_graphs` (407 enriched items)
 
 - **`oeis-a216539.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A216539: Largest prime p such that there is no n-term arithmetic progression of primes ending with p.
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a216539.R1.H1.json`
@@ -173,7 +173,7 @@ Updated `2026-12-04T10:07:18Z` (Cycle #101). Each entry includes the Lean 4 theo
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R3.H3.R1.H1.R1.H2.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R3.H3.R1.H1.R1.H2.R1.H2
   - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1.R3.H3.R1.H1.R1.H2.R1.H2.R1.H1.json`
 
-## Domain: `general` (355 enriched items)
+## Domain: `general` (358 enriched items)
 
 - **`oeis-a389689`** (`pending` / `proof`, 2026-12-04) — A389689: Length of the longest possible eventual period of the win/lose state of a subtraction game where the largest element of the subtra
   - Repos: `game-equilibrium-offset-oscillation-geometry` | Detail: `enriched/problems/oeis-a389689.json`
@@ -231,8 +231,11 @@ Updated `2026-12-04T10:07:18Z` (Cycle #101). Each entry includes the Lean 4 theo
 - **`Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Green14.W_3_15.R1.H1.R1.H2.R1.H2
   - Repos: none | Detail: `enriched/problems/Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H2.json`
 
-## Domain: `spectral_matrix_operator_pde` (611 enriched items)
+## Domain: `spectral_matrix_operator_pde` (615 enriched items)
 
+- **`mo-255707`** (`pending` / `disproof`, 2026-12-04) — Smoothing inside the null space of a partial differential operator
+  - Repos: `quantum-hedetniemi-operator-calculus`, `differential-spectral-isoperimetric-geometry`, `functional-operator-fredholm-geometry`, `grh-lean-linear-window-sharp-bounds` | Detail: `enriched/problems/mo-255707.json`
+  - Lean: `theorem main :     ∀ (n : ℕ), 1 ≤ n →     ∀ (U : Set (Fin n → ℝ)), IsOpen U →     ∀ (S : Finset (Fin n → ℕ)) (a : (Fin n → ℕ) → (Fin n → ℝ) → ℝ),       (∀ α ∈ S, ContDiffOn ℝ ∞ (a `
 - **`mo-45330`** (`open` / `disproof`, 2026-12-04) — From orthogonal representations of graphs to orthogonal matrix representations of graphs
   - Repos: `shannon-capacity-polar-haemers-schrijver-gaps`, `quantum-graph-braess`, `det-matrix-product-verification-certificates`, `orthogonal-minimax-coherence-and-conference-rigidity` | Detail: `enriched/problems/mo-45330.json`
   - Lean: `theorem main :     ∀ (n d : ℕ) (G : SimpleGraph (Fin n)),       (∃ v : Fin n → Fin d → ℂ, IsOrthRep G v) →         ∃ U : Fin n → Matrix.unitaryGroup (Fin d) ℂ, IsOrthMatRep G U`
@@ -290,11 +293,8 @@ Updated `2026-12-04T10:07:18Z` (Cycle #101). Each entry includes the Lean 4 theo
 - **`mo-409078`** (`pending` / `proof`, 2026-12-04) — Combinatorics and symmetry in matrices under row and column swaps
   - Repos: `det-matrix-product-verification-certificates`, `erdos-1033-triangle-degree-sum`, `erdos-128-one-fortieth`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-409078.json`
   - Lean: `theorem main :     ∀ (m n k : ℕ) (counts : Fin k → ℕ),       Nat.card (MulAction.orbitRel.Quotient (Perms m n) (Colorings m n k counts)) *           (m.factorial * n.factorial) =  `
-- **`mo-180229`** (`pending` / `proof`, 2026-12-04) — Operators on $\ell_\infty(\Gamma)$ and almost disjoint families of subsets
-  - Repos: `ternary-cap-set-growth-certificates`, `ym-d4-strip-banach-1e5-hk014485-symchair-2loop`, `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ`, `equiangular-lines-sharp-fixed-angle-families` | Detail: `enriched/problems/mo-180229.json`
-  - Lean: `theorem main : ∀ (𝕜 : Type*) [RCLike 𝕜],     ∃ (Γ : Type) (_ : Uncountable Γ) (T : B Γ 𝕜 →L[𝕜] B Γ 𝕜),       (∀ x, Filter.Tendsto (fun i => (x : B Γ 𝕜) i) Filter.cofinite (nhds 0) `
 
-## Domain: `yang_mills_lattice_qft` (74 enriched items)
+## Domain: `yang_mills_lattice_qft` (75 enriched items)
 
 - **`mo-479255`** (`pending` / `proof`, 2026-12-04) — Can a Feynman graph be an empty set?
   - Repos: `spectral-graph-extremal-geometry`, `graph-slepian-area-laws`, `psd-graph-positivity-clifford-chasm`, `split-graph-2pebbling` | Detail: `enriched/problems/mo-479255.json`

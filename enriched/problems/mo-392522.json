@@ -1,0 +1,37 @@
+{
+  "id": "mo-392522",
+  "title": "Logarithm on formal power series continuous?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/392522",
+  "module": "OMAStatements.S_mo_392522",
+  "file": "statements/mo-392522.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392522.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote $V:=\\mathbb{R}^d$ and consider the Cartesian product $V^\\infty:=\\prod_{k=0}^\\infty V^{\\otimes k}$ together with its canonical projections $\\pi_k : V^\\infty\\rightarrow V^{\\otimes k}, (v_0, v_1, \\ldots)\\mapsto v_k$, where $V^0:=\\mathbb{R}$ and each factor space $V^{\\otimes k}$ is equipped with the usual (Euclidean) tensor norm $\\|\\cdot\\|_k$ inherited from $V$.\n\nDefine the space\n\n$$\\tag{1}E \\,:=\\,\\left\\{v\\in V^\\infty \\ \\middle| \\ \\sum_{k\\geq 0}\\|\\pi_k(v)\\|_k\\cdot\\lambda^k<\\infty, \\ \\forall\\,\\lambda>0\\right\\}$$\n\nand endow it with the locally convex topology induced by the family of norms $\\|v\\|_\\lambda:=\\sum_{k\\geq 0}\\|\\pi_k(v)\\|_k\\lambda^k$, $\\lambda>0$.\n\nFor each $v\\equiv(v_k)\\in V^\\infty$ with $v_0=1$, define the (formal) logarithm $\\log(v)$ as\n\n$$\\tag{2} \\log(v)\\, := \\, \\sum_{k\\geq 1}\\frac{(-1)^{k-1}}{k}(v-1)^{\\otimes k}.$$\n\nQuestion: Is $v\\mapsto\\log(v)$ continuous as a map from $E_1:=\\{v\\equiv(v_k)\\in E\\mid v_0=1\\}$ to $E$?\n\nContinuity w.r.t. the product topology on $E$ is trivial (as $\\pi_k\\circ\\log$ is a polynomial for each $k\\geq 0$), but the required case seems less clear. Any hints or references are appreciated.",
+  "lean": "theorem main : ∀ d : ℕ,\n    (∀ v : Series d, v [] = 1 → entire v → entire (formalLog v)) ∧\n    (∀ v : Series d, v [] = 1 → entire v →\n      ∀ weight ε : ℝ, 0 < weight → 0 < ε →\n        ∃ K δ : ℝ, 0 < K ∧ 0 < δ ∧\n          ∀ u : Series d, u [] = 1 → entire u → weightedNorm (u - v) K < δ →\n            weightedNorm (formalLog u - formalLog v) weight < ε)",
+  "solution": {
+    "problem_id": "mo-392522",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (xhigh)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74865",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T10:11:56.67165+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:16:51Z"
+}
