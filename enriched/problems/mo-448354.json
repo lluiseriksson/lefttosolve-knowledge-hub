@@ -1,0 +1,37 @@
+{
+  "id": "mo-448354",
+  "title": "Number of spatial critical points of a solution to the heat equation in higher dimensions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/448354",
+  "module": "OMAStatements.S_mo_448354",
+  "file": "statements/mo-448354.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448354.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to know if the number of spatial critical points of a solution to the heat equation can increase. Given $u_0:\\mathbb S^n\\to\\mathbb R$, let $u$ be the solution of the initial value problem:\n$$\\begin{cases}\\partial_t u = \\Delta u ,& \\\\ u(\\theta,0)=u_0(\\theta)&\\end{cases}.$$\n\n• Can a degenerate critical point of $u$ at initial time develop into non-degenerate critical points at a later time?\n\n• Under what circumstances is the number of critical points decreasing along time?\n\nIn one dimension ($n=1$), Angenent showed that the number of zeros of $u$ cannot increase. In particular, this implies that the number of critical points cannot increase (cf. this question).\n\nIn higher dimensions ($n\\geq2$), it seems that there are no references for this question. A relevant remark by Prof. Pardon in this question seem to suggest that for $n=2$, if $u_0$ only have non-degenerate critical points, the number of critical points of $u(\\theta,t)$ is decreasing in $t$. Also, he suggested for $n=2$ that a monkey saddle can split into two critical points along the heat evolution, but I am unable to create an example.\n\nAny references or ideas to approach the problem are appreciated.",
+  "lean": "theorem main :\n    ∃ (n : ℕ), 2 ≤ n ∧\n    ∃ (u : ℝ → Sphere n → ℝ),\n      (∀ t : ℝ, 0 ≤ t → ContDiffOn ℝ 2 (radialExt (u t)) {(0 : EuclideanSpace ℝ (Fin (n + 1)))}ᶜ) ∧\n      (∀ (t : ℝ), 0 ≤ t → ∀ p : Sphere n,\n        HasDerivAt (fun s => u s p) (sphereLaplacian (u t) p) t) ∧\n      ∃ t₁ : ℝ, 0 < t₁ ∧\n        (criticalPoints (u t₁)).Finite ∧\n        (criticalPoints (u 0)).encard < (criticalPoints (u t₁)).encard",
+  "solution": {
+    "problem_id": "mo-448354",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148323",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T07:42:21.085501+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:56:53Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-288072",
+  "title": "m-systems and n-systems in topological rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/288072",
+  "module": "OMAStatements.S_mo_288072",
+  "file": "statements/mo-288072.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288072.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Note that throughout rings have a multiplicative identity and are not necessarily commutative \n\n Definition: Let $R$ be a ring and let $M\\subseteq R$. Then, $M$ is an m-system iff for every $x,y\\in M$ there is some $f\\in R$ such that $xfy\\in M$.\n\n Definition: Let $R$ be a ring and let $N\\subseteq R$. Then, $N$ is an n-system iff for every $x\\in N$ there is some $f\\in R$ such that $xfx\\in N$.\n\nFor what it's worth, these definitions are designed so that an ideal is prime (resp. radical) iff its complement is an m-system (resp. n-system). (These terms actually come from Lam's book on noncommutative rings, where he uses the term \"semiprime\" instead of \"radical\".)\n\nIn the case $R$ carries a topology, I would like to prove the following.\n\n Conjecture: Let $R$ be a topological ring, let $N\\subseteq R$ be an open n-system, and let $f\\in N$. Then, there is an open m-system $f\\in M\\subseteq N$.\n\nThis is a generalization of Lam's Lemma 10.10 and the reason I care about it is because I would like to show that the smallest closed radical ideal containing a closed ideal $I$ is the intersection of all closed prime ideals containing $I$.\n\nUnlike most of Lam's results in this section, the solution …",
+  "lean": "theorem main : ∀ (R : Type) [Ring R] [TopologicalSpace R] [IsTopologicalRing R] (N : Set R),\n    IsOpen N → (∀ x ∈ N, ∃ f : R, x * f * x ∈ N) →\n    ∀ f ∈ N, ∃ M : Set R, IsOpen M ∧ (∀ x ∈ M, ∀ y ∈ M, ∃ g : R, x * g * y ∈ M) ∧\n      f ∈ M ∧ M ⊆ N",
+  "solution": {
+    "problem_id": "mo-288072",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125692",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T02:40:58.404081+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:56:59Z"
+}

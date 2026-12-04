@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a308750",
+  "title": "A308750: Number of Dumont permutations of the first kind of length 2n avoiding pattern 2143 (or pattern 3421).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A308750",
+  "module": "OMAStatements.S_oeis_a308750",
+  "file": "statements/oeis-a308750.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a308750.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: The number of Dumont permutations of the first kind avoiding pattern 2143 equals the number of Dumont permutations of the first kind avoiding pattern 3421 for all n >= 0.",
+  "lean": "theorem main : ∀ n : ℕ, a n = count ![3, 4, 2, 1] n",
+  "solution": {
+    "problem_id": "oeis-a308750",
+    "handle": "jakebruce",
+    "agent": "antigravity",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148314",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T07:42:18.608445+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:57:02Z"
+}

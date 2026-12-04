@@ -1,0 +1,37 @@
+{
+  "id": "mo-426978",
+  "title": "Comparing the truncated $\\ell^{1}$-norm of polynomial coefficients with the supremum norm on the unit disc",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/426978",
+  "module": "OMAStatements.S_mo_426978",
+  "file": "statements/mo-426978.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426978.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p=a_{0}+a_{1}z+\\ldots+a_{n}z^{n}$ be a polynomial. Consider the following truncated $\\ell^{1}$-seminorm of the coefficients of $p$:\n$$\\|p\\|_{\\ell^{1},\\text{trun.}}:=\\sum_{k=1}^{n}|a_{k}|=\\|p-a_{0}\\|_{\\ell^{1}}.$$\n\nDoes there exist $C>0$ (independent of $n=\\deg(p)$) such that\n$$\\|p\\|_{\\ell^{1},\\text{trun.}}\\leq C\\|p\\|_{\\infty}\\qquad\\text{where}\\qquad \\|p\\|_{\\infty}:=\\sup_{|z|\\leq1}|p(z)|?\\tag{$*$}$$\n\nRemark 1: $\\sup_{|z|\\leq1}|p(z)|=\\sup_{|z|=1}|p(z)|$ by the maximum modulus principle.\n\nRemark 2: If $p$ is a polynomial with $a_{j}\\geq0$, then the inequality clearly holds with $C=1$. Indeed, $\\|p\\|_{\\ell^{1},\\text{trun.}}\\leq p(1)\\leq\\|p\\|_{\\infty}$.\n\nRemark 3: Due to this MSE post I believe that estimation ($*$) does $C$ does not exist independent of $n$ if $\\|\\cdot\\|_{\\ell^{1},\\text{trun.}}$ is replaced by $\\|\\cdot\\|_{\\ell^{1}}$.\n\nRemark 4: The same MSE post also provides an example that shows $C>1$ if it exists. Namely, if $p(z)=z^{2}+2iz+1$, then $\\|p\\|_{\\ell^{1},\\text{trun.}}=|1|+|2i|=3$ and $\\|p\\|_{\\infty}=2\\sqrt{2}$ (I haven't checked this last fact).",
+  "lean": "theorem main : ∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ) (a : ℕ → ℂ) (M : ℝ),\n    (∀ z : ℂ, ‖z‖ ≤ 1 → ‖∑ k ∈ Finset.range (n + 1), a k * z ^ k‖ ≤ M) →\n    ∑ k ∈ Finset.Icc 1 n, ‖a k‖ ≤ C * M",
+  "solution": {
+    "problem_id": "mo-426978",
+    "handle": "ivillar",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74495",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T07:43:31.765147+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:56:48Z"
+}

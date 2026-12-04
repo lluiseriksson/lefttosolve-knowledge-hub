@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a380291",
+  "title": "A380291: a(n) = [x^n] G(x)^n, where G(x) = Product_{k >= 1} (1 + x^k)^(k^2) is the g.f. of A027998.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A380291",
+  "module": "OMAStatements.S_oeis_a380291",
+  "file": "statements/oeis-a380291.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a380291.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that a(p) == 1 (mod p^3) for all primes p >= 7 (checked up to p = 61). · More generally, we conjecture that the supercongruences a(n*p^r) == a(n*p^(r-1)) (mod p^(3*r)) hold for all primes p >= 7 and positive integers n and r. Some examples are given below.",
+  "lean": "theorem main :\n    (∀ p : ℕ, p.Prime → 7 ≤ p → ∃ z : ℤ, a p - 1 = ((p : ℚ) ^ 3) * (z : ℚ)) ∧\n    (∀ p n r : ℕ, p.Prime → 7 ≤ p → 1 ≤ n → 1 ≤ r →\n      ∃ z : ℤ, a (n * p ^ r) - a (n * p ^ (r - 1)) = ((p : ℚ) ^ (3 * r)) * (z : ℚ))",
+  "solution": {
+    "problem_id": "oeis-a380291",
+    "handle": "yongukpark",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148127",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-04T07:42:22.560865+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a380291.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "(∀ p : ℕ, p.Prime → 7 ≤ p → ∃ z : ℤ, a p - 1 = ((p : ℚ) ^ 3) * (z : ℚ))"
+    },
+    {
+      "id": "oeis-a380291.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "(∀ p n r : ℕ, p.Prime → 7 ≤ p → 1 ≤ n → 1 ≤ r → ∃ z : ℤ, a (n * p ^ r) - a (n * p ^ (r - 1)) = ((p : ℚ) ^ (3 * r)) * (z : ℚ))"
+    }
+  ],
+  "enriched_utc": "2026-12-04T07:56:53Z"
+}

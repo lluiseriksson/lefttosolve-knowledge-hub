@@ -1,0 +1,36 @@
+{
+  "id": "mo-207384",
+  "title": "A subgroup of corank 1 in a free group contains a primitive element?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/207384",
+  "module": "OMAStatements.S_mo_207384",
+  "file": "statements/mo-207384.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207384.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be the free group on $\\{x_i\\}_{i=1}^\\infty$, and let $H \\leq F$ be a subgroup with $\\langle H \\cup \\{x_1\\} \\rangle = F$. Must there be a free basis $B$ of $F$ for which $B \\cap H \\neq \\emptyset$ ?",
+  "lean": "theorem main : ∀ H : Subgroup (FreeGroup ℕ),\n    Subgroup.closure ((H : Set (FreeGroup ℕ)) ∪ {FreeGroup.of 0}) = ⊤ →\n    ∃ (ι : Type) (b : FreeGroupBasis ι (FreeGroup ℕ)) (i : ι), b i ∈ H",
+  "solution": {
+    "problem_id": "mo-207384",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-207384.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T17:38:38.417123+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:56:50Z"
+}

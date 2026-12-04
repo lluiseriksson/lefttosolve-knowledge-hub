@@ -1,0 +1,37 @@
+{
+  "id": "mo-220010",
+  "title": "Semi-continuity of the dimension of the null space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/220010",
+  "module": "OMAStatements.S_mo_220010",
+  "file": "statements/mo-220010.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-220010.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $T_n : X \\rightarrow X$ is a sequence of Fredholm operators on a Banach space such that $T_k \\rightarrow T$ strongly (in the induced operator norm). If $N_k$ and $N$ denote the dimensions of the respective null spaces. Is it true that $$\\limsup_{k\\rightarrow \\infty}N_k \\leq N ?$$\n\nWhat if the convergence is only in the weak topology, i.e $T_k(x) \\rightarrow T(x)$ for all $x\\in X$? The result is of course true for finite dimensional matrices, so I am mainly interested in the infinite dimensional case. I have included the Fredholm condition just to ensure that $N_k$ are finite, but I am not sure if the full strength is needed. Or maybe the above statement also needs $T_k$ to be compact operators? Any thoughts are welcome. And even better if you have some proofs, counter examples or references.",
+  "lean": "theorem main : ∀ (𝕜 : Type) [RCLike 𝕜] (X : Type) [NormedAddCommGroup X] [NormedSpace 𝕜 X]\n    [CompleteSpace X] (T : ℕ → X →L[𝕜] X) (S : X →L[𝕜] X),\n    (∀ k, IsFredholm (T k)) → Tendsto T atTop (𝓝 S) →\n      limsup (fun k => nullity (T k)) atTop ≤ nullity S",
+  "solution": {
+    "problem_id": "mo-220010",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74481",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T07:41:46.143126+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:56:54Z"
+}

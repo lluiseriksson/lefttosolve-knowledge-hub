@@ -1,0 +1,36 @@
+{
+  "id": "mo-142599",
+  "title": "Epimorphisms between external tensor products",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/142599",
+  "module": "OMAStatements.S_mo_142599",
+  "file": "statements/mo-142599.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-142599.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field, $R,S$ commutative $k$-algebras. If $\\mathsf{Mod}_{fp}$ denotes the category of finitely presented modules, the external tensor product $\\mathsf{Mod}_{fp}(R) \\otimes_k \\mathsf{Mod}_{fp}(S) \\to \\mathsf{Mod}_{fp}(R \\otimes_k S)$, $(A,B) \\mapsto A \\otimes_k B$ is fully faithful (does someone have a reference for this basic fact?), which means that\n$$\\hom_R(A,A') \\otimes_k \\hom_S(B,B') \\cong \\hom_{R \\otimes_k S}(A \\otimes_k B,A' \\otimes_k B')$$\nfor $R$-modules $A,A'$ and $S$-modules $B,B'$ of finite presentation.\n\nQuestion. How can we characterize those morphisms in $\\mathsf{Mod}_{fp}(R) \\otimes_k \\mathsf{Mod}_{fp}(S)$ which represent an epimorphism in $\\mathsf{Mod}_{fp}(R \\otimes_k S)$?\n\nIn other words, given $\\sum_i \\alpha_i \\otimes \\beta_i \\in \\hom_R(A,A') \\otimes_k \\hom_S(B,B')$, when is the corresponding homomorphism $\\sum_i \\alpha_i \\otimes \\beta_i : A \\otimes_k B \\to A' \\otimes_k B'$ an epimorphism?\n\nA necessary condition is that $(\\alpha_i) : \\oplus_i A \\to A'$ and $(\\beta_i) : \\oplus_i B \\to B'$ are epimorphisms. It is also sufficient for pure tensors: If $\\alpha : A \\to A'$ and $\\beta : B \\to B'$ and wlog $A',B' \\neq 0$, then $\\alpha \\otimes \\beta$ is an …",
+  "lean": "theorem main : ∀ {X Y : Pair k R S} (f : Arrow k R S X Y), Function.Surjective f →\n    @Good k R S _ _ _ _ _ X Y f",
+  "solution": {
+    "problem_id": "mo-142599",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-142599.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T17:38:36.077155+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:56:51Z"
+}

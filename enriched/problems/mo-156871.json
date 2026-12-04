@@ -1,0 +1,37 @@
+{
+  "id": "mo-156871",
+  "title": "How decomposable a modular representation can you get by reducing a given p-adic representation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/156871",
+  "module": "OMAStatements.S_mo_156871",
+  "file": "statements/mo-156871.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-156871.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "General Background\n\nTake $G$ to be a finite group, and say $V$ is s $G$-representation over $\\mathbb{Q}_p$. By picking a $G$-invariant lattice $L\\subset V$ we can get an $\\mathbb{F}_p$ representation by looking at $L/pL$, which we call a reduction of $V$. \n\nIt is not hard to show that if we semisimplify the reduction, we get an answer which depends only on $V$, and not on the choice of $L$. However, I am interested in how decomposable we can make the reduction. That is, I want to get as large a subrepresentation of $L/pL$ as possible which is semisimple. \n\nSpecific Question\n\nSay $V$ is absolutely irreducible, and its reduction for a $G$-invariant lattice $L\\subset V$ is a non-trivial extension of 2 simple modules $A,B$, so that we have \n$$0\\rightarrow A\\rightarrow L/pL\\rightarrow B\\rightarrow 0.$$\n\nI know that it is not always possible to pick a different $G$-invariant $L_0$ such that $L_0/pL_0=A\\oplus B$.\n\nMy question is this: Can we do better by taking powers of $V$? That is, does there exist an integer $n$ and a $G$-invariant lattice $L_1\\subset V^n$ such that $L_1/pL_1$ has a semisimple subrepresentation which is a summand of at least $n+1$ simple objects?\n\nI would also …",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (G : Type) [Group G] [Fintype G]\n        (d : ℕ) (ρ : G →* Matrix (Fin d) (Fin d) ℤ_[p]),\n      let rat := fun g : G => (ρ g).map (algebraMap ℤ_[p] ℚ_[p])\n      let absRep := fun g : G => (rat g).map (algebraMap ℚ_[p] (AlgebraicClosure ℚ_[p]))\n      let red := fun g : G => (ρ g).map (PadicInt.toZMod (p := p))\n      (0 < d ∧ ∀ W : Submodule (AlgebraicClosure ℚ_[p]) (Fin d → AlgebraicClosure ℚ_[p]),\n        preservesSpace absRep W → W = ⊥ ∨ W = ⊤) →\n      (∃! W : Submodule (ZMod p) (Fin d → ZMod p),\n        preservesSpace red W ∧ W ≠ ⊥ ∧ W ≠ ⊤) →\n      ∃ (n : ℕ) (σ : G →* Matrix (Fin n × Fin d) (Fin n × Fin d) ℤ_[p])\n          (P : (Matrix (Fin n × Fin d) (Fin n × Fin d) ℚ_[p])ˣ),\n        0 < n ∧\n        (∀ g : G, (P : Matrix (Fin n × Fin d) (Fin n × Fin d) ℚ_[p]) *\n            Matrix.kroneckerMap (· * ·) (1 : Matrix (Fin n) (Fin n) ℚ_[p]) (rat g) =\n          (σ g).map (algebraMap ℤ_[p] ℚ_[p]) *\n            (P : Matrix (Fin n × Fin d) (Fin n × Fin d) ℚ_[p])) ∧\n        ∃ W : Fin (n + 1) → Submodule (ZMod p) ((Fin n × Fin d) → ZMod p),\n          (∀ i, simpleSpace (fun g : G => (σ g).map (PadicInt.toZMod (p := p))) (W i)) ∧\n          iSupIndep W",
+  "solution": {
+    "problem_id": "mo-156871",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-156871.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T17:38:36.645328+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T07:56:52Z"
+}
