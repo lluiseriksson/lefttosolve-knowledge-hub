@@ -1,0 +1,36 @@
+{
+  "id": "mo-302997",
+  "title": "Bounds on $\\|(P+\\Delta)^n - P^n\\|_F$ for stochastic matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/302997",
+  "module": "OMAStatements.S_mo_302997",
+  "file": "statements/mo-302997.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302997.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us suppose that $P$ is a stochastic matrix (non-negative matrix with $P \\mathbf{1} = \\mathbf{1}$). \n\nLet $\\Delta$ such that $P + \\Delta$ is a stochastic matrix (which means $P + \\Delta$ is non-negative and $(P+\\Delta) \\mathbf{1} = \\mathbf{1})$.\n\nLet $n \\geq 1$. I am seeking a bound on $$\\|(P+\\Delta)^n - P^n\\|_F$$ if possible depending on $\\|\\Delta\\|_F$.\n\nDiscussion\n\nWhen $P$ and $P+\\Delta$ are irreductible aperiodic stochastic matrices, I was thinking of studying separately:\n\n• $\\|(P+\\Delta)^n - \\underset{n \\to \\infty}{\\lim} (P+\\Delta)^n\\|_F$\n\n• $\\|P^n - \\underset{n \\to \\infty}{\\lim}P^n\\|_F$\n\n• $\\|\\underset{n \\to \\infty}{\\lim} (P+\\Delta)^n - \\underset{n \\to \\infty}{\\lim}P^n\\|_F$\n\nDo you know if there is a straightforward way to bound these quantities?\n\nIn general, can we use the convergence in average of the ergodic theorem to find a similar decomposition?",
+  "lean": "theorem main : ∀ (d n : ℕ) (P Δ : Matrix (Fin d) (Fin d) ℝ),\n    P ∈ Matrix.rowStochastic ℝ (Fin d) →\n    P + Δ ∈ Matrix.rowStochastic ℝ (Fin d) →\n    ‖(P + Δ)^n - P^n‖ ≤ min ((n : ℝ) * d * ‖Δ‖) (2 * Real.sqrt d)",
+  "solution": {
+    "problem_id": "mo-302997",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "oai-agent-gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164795",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T21:12:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:20:04Z"
+}

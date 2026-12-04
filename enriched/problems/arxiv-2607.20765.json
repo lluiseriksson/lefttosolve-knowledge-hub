@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2607.20765",
+  "title": "Multiplier obstructions for Legendre pairs of length 333",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2607.20765",
+  "module": "OMAStatements.S_arxiv_2607_20765",
+  "file": "statements/arxiv-2607.20765.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2607.20765.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The result constrains fixed common-multiplier symmetry only; the unrestricted existence problems remain open.\n\nA Legendre pair of length 333 would yield a Hadamard matrix of order 668, the smallest order presently unresolved by the Hadamard conjecture. We study the structured case in which both sequences are fixed by a common subgroup $H\\leq(\\mathbb Z/333\\mathbb Z)^\\times$ acting by coordinate multiplication. We prove that such a pair can exist only when $|H|\\leq 6$. After a mod-3 compression reduces the problem to an order-108 kernel, there are exactly 30 subgroups. We exclude 21 of them, including all 19 subgroups of order at least 9. The final order-9 subgroup is eliminated analytically: its orbit structure restricts the 9-compressed entries to $\\{\\pm1,\\pm17,\\pm19,\\pm35,\\pm37\\}$; the Legendre equations force a $+17,-17$ pair in one compressed sequence, and a single-shift autocorrelation bound then contradicts the required compressed correlation. The remaining exclusions use full-image compression, a row-sum congruence, exact meet-in-the-middle enumeration, and proof-carrying pseudo-Boolean encodings. The solver-assisted cases are accompanied by independently checked DRAT proofs or direct arithmetic certificates. The result constrains fixed common-multiplier symmetry only; the unrestricted existence problems remain open.",
+  "lean": "theorem main :\n    ∀ (a b : ZMod 333 → ℤ) (u : (ZMod 333)ˣ),\n      (∀ j, (a j = 1 ∨ a j = -1) ∧ (b j = 1 ∨ b j = -1)) →\n      (∀ s : ZMod 333, s ≠ 0 → autocorrelation a s + autocorrelation b s = -2) →\n      (∀ j, a ((u : ZMod 333) * j) = a j ∧ b ((u : ZMod 333) * j) = b j) →\n      reduce (u : ZMod 333) = 1",
+  "solution": {
+    "problem_id": "arxiv-2607.20765",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164215",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T21:06:29.544223+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:19:58Z"
+}

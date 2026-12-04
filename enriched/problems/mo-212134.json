@@ -1,0 +1,36 @@
+{
+  "id": "mo-212134",
+  "title": "Lights Out game over GF(p)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/212134",
+  "module": "OMAStatements.S_mo_212134",
+  "file": "statements/mo-212134.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-212134.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On Jaap's Puzzle Page \n\n [code] \n\nTheorem 7 says:\n\nIf standard Lights Out is played on a m x n grid-like board, then all light patterns on that board are solvable iff the number of ways to tile the board with dominoes and monominoes is odd .\n\nOf course, here Lights Out is over two elements field GF(2) . Guestion is - what about Lights Out over GF(p) with p prime number. Very intriguing question to me: find the answer on complete solvability on m x n rectangular board over GF(p) in terms of number of tilings board with some tiles, possibly coloured .",
+  "lean": "theorem main : ∀ m n p : ℕ, 0 < m → 0 < n → p.Prime →\n    (Function.Surjective (moveMatrix m n p).mulVec ↔ ¬ p ∣ coloredTilingCount m n p)",
+  "solution": {
+    "problem_id": "mo-212134",
+    "handle": "weizj99",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164510",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T21:06:33.764665+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:20:07Z"
+}

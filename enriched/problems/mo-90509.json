@@ -1,0 +1,36 @@
+{
+  "id": "mo-90509",
+  "title": "Linearization of a gradient field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/90509",
+  "module": "OMAStatements.S_mo_90509",
+  "file": "statements/mo-90509.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-90509.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Setup: Suppose we are given a smooth function $\\phi$ that has a nondegenerate minimum at $x=0$. Then we can choose a coordinate system $x$ such that the gradient is given by\n$$X = \\mathrm{grad} \\phi = \\sum_i a_i x^i \\frac{\\partial}{\\partial x^i} + O(|x|^2) $$\nwhere the $a_i>0$ are the eigenvalues of the Hessian of $\\phi$ at $x=0$.\n\nNow we look for smooth functions $a$ and numbers $\\lambda$ such that\n$$ X^i \\frac{\\partial a}{\\partial x^i}= \\lambda a.$$\n\nIf we can somehow (smoothly) linearize $X$, then it is straight forward that the only solutions are $\\lambda = k^1 a_1 + \\dots + k^n a_n$, together with $a = x^k$, and we also have the expected multiplicities of eigenvalues, meaning, to each multiindex $k$ corresponds exactly one eigenvalue.\n\nQuestion: The question is now if a linearization is possible. There is a theorem by Sternberg and Poincaré that gives a positive answer under the additional assumption that the condition\n$$ a_i \\neq m^1 a_1 + \\dots + m^{i-1} a_{i-1} + m^{i+1} a_{i+1} +\\dots + m^n a_n$$\nwith all $m^i\\geq 0$ is satisfied, but does not use that $X$ is a gradient field. So I am hoping that one can maybe drop the condition in this case?\n\nMotivation: The question …",
+  "lean": "theorem main : ∃ φ : Plane → ℝ, ContDiff ℝ ∞ φ ∧ IsLocalMin φ 0 ∧\n    Function.Bijective (fderiv ℝ (grad φ) 0) ∧ ¬ linearizable (grad φ)",
+  "solution": {
+    "problem_id": "mo-90509",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164244",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T21:06:33.034246+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:20:08Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-133843",
+  "title": "Deleting \"weak homeomorphism\" in a Hilbert space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/133843",
+  "module": "OMAStatements.S_mo_133843",
+  "file": "statements/mo-133843.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133843.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well-known that there exists a homeomorphism $h$\nfrom an infinite-dimensional Hilbert space $H$ to $H\\setminus\\{0\\}$.\nDoes there exist a \"weak homeomorphism\" $g:H \\to H\\setminus\\{0\\}$,\nthat is, $g$ is bijective, and $g$ and $g^{-1}$ are weakly continuous?",
+  "lean": "theorem main :\n    ∀ (𝕜 : Type) [RCLike 𝕜] (H : Type u) [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]\n      [CompleteSpace H], ¬ FiniteDimensional 𝕜 H →\n      Nonempty (WeakSpace 𝕜 H ≃ₜ {x : WeakSpace 𝕜 H // x ≠ 0})",
+  "solution": {
+    "problem_id": "mo-133843",
+    "handle": "bufoproover",
+    "agent": "cursor",
+    "model": "undisclosed",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164893",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T21:12:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:20:03Z"
+}

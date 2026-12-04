@@ -1,0 +1,36 @@
+{
+  "id": "mo-403711",
+  "title": "A subsequence expressed in terms of a sum with a triangle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/403711",
+  "module": "OMAStatements.S_mo_403711",
+  "file": "statements/mo-403711.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403711.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We have a sequence which generalize A329369:\n$$a(2n+1, p, q) = a(n, p,q), a(2n, p , q) = pa(n, p,q) + qa(n - 2^{f(n)}, p,q) + a(2n - 2^{f(n)}, p,q), a(0, p, q) = 1$$\nwhere $f(n)$ is A007814, exponent of highest power of $2$ dividing $n$, a.k.a. the binary carry sequence, the ruler sequence, or the $2$-adic valuation of $n$. Then\n$$a((4^n-1)/3, 2, q) = a((4^n-1)/3, q, 2) = \\sum\\limits_{k=0}^{n}(q-1)^{n-k}T(n,k)$$\nwhere $T(n,k)$ is A087736, $n \\geqslant 0$, $q\\in\\mathbb{R}$. Also\n$$T(n,k)=[0, 1, 3, 6, 10, 15, 21,\\cdots] \\operatorname {DELTA} [1, 3, 6, 10, 15, 21, 28,\\cdots]$$\nHere $\\operatorname {DELTA}$ defined as follows:\n\nThe operator $\\operatorname {DELTA}$ takes two sequences $r = (r_0, r_1,\\cdots)$, $s = (s_0, s_1,\\cdots)$ and produces a triangle $T(n, k)$, $0 \\leqslant k \\leqslant n$, as follows:\n\nLet $q(k) = x\\cdot r_k + y\\cdot s_k$ for $k \\geqslant 0$; let $P(n, k)$ ($n \\geqslant 0, k \\geqslant -1$) be defined recursively by $P(0, k) = 1$ for $k \\geqslant 0$; $P(n, -1) = 0$ for $n \\geqslant 1$; $P(n, k) = P(n, k-1) + q(k)P(n-1, k+1)$ for $n \\geqslant 1, k \\geqslant 0$.\n\nThen $P(n, k)$ is a homogeneous polynomial in $x$ and $y$ of degree $n$ and $T(n, k)$ = coefficient of …",
+  "lean": "theorem main : ∀ a : ℕ → ℝ → ℝ → ℝ,\n    (∀ p q, a 0 p q = 1) →\n    (∀ n p q, a (2*n+1) p q = a n p q) →\n    (∀ i b p q, a (2^(i+1)*(2*b+1)) p q =\n      p*a (2^i*(2*b+1)) p q + q*a (2^(i+1)*b) p q + a (2^i*(4*b+1)) p q) →\n    ∀ (n : ℕ) (q : ℝ),\n    let m : ℕ := (4 ^ n - 1) / 3\n    a m 2 q = a m q 2 ∧\n      a m q 2 = ∑ k ∈ Finset.range (n + 1), (q - 1) ^ (n - k) * T n k",
+  "solution": {
+    "problem_id": "mo-403711",
+    "handle": "zzzfu411",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon (XHigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164629",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T21:06:32.99383+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:19:57Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2206.00642",
+  "title": "Finite field models of Raleigh-Akiyama polynomials for Hecke groups",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2206.00642",
+  "module": "OMAStatements.S_arxiv_2206_00642",
+  "file": "statements/arxiv-2206.00642.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2206.00642.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjectured in \\cite{interpolating} that, for a certain uniformizing variable $X_m$, the $J_m$ have Fourier expansions $J_m = 1/X_m + \\sum_{n = 0}^{\\infty} A_n(m) X_m^n$, where the $A_n(x)$ are polynomials in $\\mathbb{Q}[x]$.\n\nFollowing work of Raleigh and Akiyama (\\cite{raleigh1962fourier, akiyama1992note}), in \\cite{interpolating} we considered (among other objects) families of weight zero meromorphic modular forms $J_m$ for Hecke groups $G(λ_m)$. We conjectured in \\cite{interpolating} that, for a certain uniformizing variable $X_m$, the $J_m$ have Fourier expansions $J_m = 1/X_m + \\sum_{n = 0}^{\\infty} A_n(m) X_m^n$, where the $A_n(x)$ are polynomials in $\\mathbb{Q}[x]$. The present article is concerned with models $\\mathcal{A}_n[p](x)$ of the $A_n(x)$: polynomials representing self-maps of finite fields with characteristic $p$. The main content is a conjecture specifying $\\mathcal{A}_n[p](x)$ up to a multiplicative constant for certain families of $n$ and $p$, based on numerical experiments.",
+  "lean": "theorem main : ∀ J : ℕ → PowerSeries ℚ,\n    (∀ n : ℕ, ∃ P : Polynomial ℚ, ∀ m : ℕ, 3 ≤ m →\n      coeff n (J m) = P.eval (m : ℚ)) →\n    ∀ k n : ℕ, ∃ Q : Polynomial ℚ, ∀ m : ℕ, 3 ≤ m →\n      coeff n (J m ^ k) = Q.eval (m : ℚ)",
+  "solution": {
+    "problem_id": "arxiv-2206.00642",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163973",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T21:06:30.128832+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:19:56Z"
+}

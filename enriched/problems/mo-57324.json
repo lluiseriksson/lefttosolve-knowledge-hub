@@ -1,0 +1,36 @@
+{
+  "id": "mo-57324",
+  "title": "Involution on sextic polynomials?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/57324",
+  "module": "OMAStatements.S_mo_57324",
+  "file": "statements/mo-57324.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-57324.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The strangeness of $Aut(S_{6})$ suggests the following question:\n\nLet $a_{1}, a_{2}, a_{3}, a_{4}, a_{5}, a_{6}$ be the zeros of a 6th degree polynomial $P$ over a field $F$.\n\nLet $Q(x_{1},x_{2},x_{3},x_{4},x_{5},x_{6}) \\in F(x_{1},x_{2},x_{3},x_{4},x_{5},x_{6})$ be a rational function whose stabilizer under the action of $S_{6}$ (by permutation of variables) is a transitive subgroup isomorphic to $S_{5}$.\n\nThen the 6 images of $Q$ under the action of $S_{6}$ can be evaluated at $x_{i} = a_{i}$ to obtain a set of 6 elements of $K = F(a_{1},a_{2},a_{3},a_{4},a_{5},a_{6})$ which form a union of orbits under the action of $Gal(K/F)$. Then the fundamental theorem on symmetric polynomials allows one to obtain an explicit formula for the coefficients of the polynomial $P^{*}$ with those 6 elements of $K$ as its roots, in terms of the coefficients of $P$.\n\nMy question is: Can $F$ and $Q$ be chosen so that this becomes an involution on 6th degree polynomials over $F$ (i.e., so that $P^{**} = P$)? (And, if so, how explicitly can $F$ and $Q$ be given?)",
+  "lean": "theorem main : ¬ ∃ (F : Type u) (hF : Field F), @hasInvolution F hF",
+  "solution": {
+    "problem_id": "mo-57324",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "oai-agent-gpt-6-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164877",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T21:12:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:20:05Z"
+}

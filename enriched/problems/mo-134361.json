@@ -1,0 +1,36 @@
+{
+  "id": "mo-134361",
+  "title": "Complex zeros of $\\zeta'(s)/\\zeta(s) + \\zeta'(1-s)/\\zeta(1-s) $ = simpler expression (except at zeta zeros)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/134361",
+  "module": "OMAStatements.S_mo_134361",
+  "file": "statements/mo-134361.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-134361.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $ G(s) := \\frac{\\zeta'(s)}{\\zeta(s)} + \\frac{\\zeta'(1-s)}{\\zeta(1-s)}$\nwhere $s$ is not a zero of zeta.\n\n$G$ has real zeros and a pair of complex zeros near $\\frac12 \\pm 6i$.\n\nPartial results:\n\nBy differentiating $\\log{\\xi(s)} - \\log{\\xi(1-s)}$ one gets:\n\n$$ G(s) = -1/2\\psi(1/2+s/2)+1/2\\pi\\tan(\\pi s/2) -1/2 \\psi(s/2) +\\log\\pi \\qquad (1) $$\n\nwhen $s$ is not a zeta zeros. Probably (1) can be simplified since\n$\\Re G(s) = \\Re\\left(-1/(s-1)+1/s+\\log\\pi -(\\psi(s/2)+\\psi((1-s)/2+1)/2\\right)$\n\n Are there other complex zeros of (1), especially in the critical strip?\n\nX-Ray of $G(s)$ using (1):",
+  "lean": "theorem main : ∀ (s t : ℂ), s.im ≠ 0 → t.im ≠ 0 →\n    riemannZeta s ≠ 0 → riemannZeta t ≠ 0 →\n    expression s = 0 → expression t = 0 → t = s ∨ t = star s",
+  "solution": {
+    "problem_id": "mo-134361",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164214",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T21:06:33.463257+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:20:08Z"
+}

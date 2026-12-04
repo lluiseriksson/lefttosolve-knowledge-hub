@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1901.09560",
+  "title": "Triangle-degrees in graphs and tetrahedron coverings in 3-graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1901.09560",
+  "module": "OMAStatements.S_arxiv_1901_09560",
+  "file": "statements/arxiv-1901.09560.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1901.09560.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We give upper bound constructions for this problem that we conjecture are asymptotically tight.\n\nWe investigate a covering problem in $3$-uniform hypergraphs ($3$-graphs): given a $3$-graph $F$, what is $c_1(n,F)$, the least integer $d$ such that if $G$ is an $n$-vertex $3$-graph with minimum vertex degree $δ_1(G)>d$ then every vertex of $G$ is contained in a copy of $F$ in $G$ ? We asymptotically determine $c_1(n,F)$ when $F$ is the generalised triangle $K_4^{(3)-}$, and we give close to optimal bounds in the case where $F$ is the tetrahedron $K_4^{(3)}$ (the complete $3$-graph on $4$ vertices). This latter problem turns out to be a special instance of the following problem for graphs: given an $n$-vertex graph $G$ with $m> n^2/4$ edges, what is the largest $t$ such that some vertex in $G$ must be contained in $t$ triangles? We give upper bound constructions for this problem that we conjecture are asymptotically tight. We prove our conjecture for tripartite graphs, and use flag algebra computations to give some evidence of its truth in the general case.",
+  "lean": "theorem main :\n    tau 1 = 1 ∧ ∀ r : ℕ, 0 < r → ∀ ρ : ℝ,\n      let R : ℝ := r\n      (R - 1) / R ≤ ρ → ρ ≤ R / (R + 1) → tau ρ = predicted R ρ",
+  "solution": {
+    "problem_id": "arxiv-1901.09560",
+    "handle": "MattGaiser",
+    "agent": "a215926",
+    "model": "gpt-6.1-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164557",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T21:06:27.50956+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:19:44Z"
+}

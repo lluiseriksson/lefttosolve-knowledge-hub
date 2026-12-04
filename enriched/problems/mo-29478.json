@@ -1,0 +1,37 @@
+{
+  "id": "mo-29478",
+  "title": "Trigonometry related to Rogers–Ramanujan identities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/29478",
+  "module": "OMAStatements.S_mo_29478",
+  "file": "statements/mo-29478.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-29478.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For integers $n\\ge2$ and $k\\ge2$, fix the notation\n$$\n[m]=\\sin\\frac{\\pi m}{nk+1} \\quad\\text{and}\\quad\n[m]!=[1][2]\\dots[m], \\qquad m\\in\\mathbb Z_{>0}.\n$$\nConsider the following trigonometric numbers:\n$$\na_i=\\frac{[i+k-2]![n-i+k-2]!}{[k-2]![n+k-2]!},\n\\qquad i=1,2,\\dots,n-1.\n$$\nIs it possible for any $n$ to express the quantities\n$$\nA_j=1-\\frac{[k-1]\\cdot [n+k-1]}{[j+k-1]\\cdot [n-j+k-1]},\n\\qquad j=1,2,\\dots,n-1,\n$$\nas a product/quotient of terms of the form\n$(1-\\text{product of some }a_i)$? If not (for $n\\ge4$),\nis it possible to prove that?\n\nThe affirmative answer is known for $n=2$ and $n=3$.\nNamely, if $n=2$ so that we have only one $a_1$ and one $A_1$, then\n$$\nA_1=1-a_1.\n$$\nIf $n=3$, then\n$$\nA_j=(1-a_j)(1-a_1a_2) \\quad\\text{for } j=1,2.\n$$\n(The last formula is a nice trigonometric identity, by the way.)\n\nMy question is motivated (in a very sophisticated way) by a recent\nquestion on Rogers–Ramanujan identities.\nThe latter one reminded me about the problem of possible $\\mathfrak{sl}_n$ generalizations of RRs\nin their classical form \"a $q$-sum\"=\"a $q$-product\". Only the cases $n=2$ and $n=3$ are known;\nthese are the Andrews–Gordon identities and the Andrews–Schilling–Warnaar …",
+  "lean": "theorem main : ∀ (n k : ℕ), 2 ≤ n → 2 ≤ k → ∀ j : Idx n,\n    let b := bracket n k\n    let x := fun i : Idx n => a b n k i.val\n    ∃ P Q : List (Factor n), outerProd x Q ≠ 0 ∧\n      target b n k j.val = outerProd x P / outerProd x Q",
+  "solution": {
+    "problem_id": "mo-29478",
+    "handle": "samuelkahessay",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164230",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-04T21:06:28.025127+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:19:52Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-302389",
+  "title": "Sliding through a curvature-bounded tube: Maximum volume?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/302389",
+  "module": "OMAStatements.S_mo_302389",
+  "file": "statements/mo-302389.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302389.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My 1st question has a straightforward answer but I'd appreciate hints on a proof. My 2nd question is open from my point of view.\n\n Q1. Is it the case that the maximum convex volume body inside a torus in $\\mathbb{R}^3$ is the intersection with a cylinder, as shown below?\n\nLet $C$ be a smooth curve in $\\mathbb{R}^3$, whose maximum curvature at\nany point $x \\in C$ is $\\le 1$.\nNow consider a\ntubular neighborhood\nof $C$—\n(used also in Light rays bouncing in twisted tubes)—\nwidth of $r<1$.\n\n Q2. Let the curvature of the smooth $C \\in \\mathbb{R}^3$ be bound by $\\le 1$.\n What is (a description of) the maximum volume convex shape that could move \n (via rigid motions) through\n any such tubular neighborhood radius of $\\le r$\n and overall central-rib $C$ curvature $\\le 1$?\n\nA smooth curve $C$ with curvature everywhere $\\le 1$. Tube of radius $r < 1$.\n\nI presume the optimal shape is convex. I suspect this question has been considered previously...?\n\nRelated:\nSofa in a snaky 3D corridor.",
+  "lean": "theorem main : ∀ R r : ℝ, 0 < r → r < R →\n    IsCompact (body R r) ∧ Convex ℝ (body R r) ∧\n    (interior (body R r)).Nonempty ∧\n    ∀ B : Set (ℝ × ℂ), IsCompact B → Convex ℝ B →\n      (interior B).Nonempty → B ⊆ torus R r →\n        MeasureTheory.volume B ≤ MeasureTheory.volume (body R r)",
+  "solution": {
+    "problem_id": "mo-302389",
+    "handle": "jeanfw",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164919",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-04T21:12:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:19:59Z"
+}

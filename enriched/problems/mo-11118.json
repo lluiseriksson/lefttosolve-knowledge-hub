@@ -1,0 +1,37 @@
+{
+  "id": "mo-11118",
+  "title": "How to estimate the growth of the probability that $G(n, M)$ contains a $k$-clique",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/11118",
+  "module": "OMAStatements.S_mo_11118",
+  "file": "statements/mo-11118.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-11118.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k\\geq 3$ be a fixed positive integer. Define \n\n$t_k(M)=\\Pr[G(n, M) \\text{contains a}\\ k-\\text{clique}]$, where $G(n, M)$ is the random graph uniformly distributed on all $n$-vertex graphs with $m$-edges. The question is how to estimate the growth of $t_k(M)$ with respect to M.\n\n$t_k(M+1)=t_k(M)$ when $M$ is large (by Turan's theorem) or is small. So I am just interested in the case that $n^c\\geq M\\geq\\frac{k(k+1)}{2}$, where $1< c< 2$ is a constant.\n\nIs it true that $t_k(M+1)-t_k(M)\\geq\\frac{1}{poly(n)}$ or $\\frac{t_k(M+1)}{t_k(M)}\\geq 1+\\frac{1}{poly(n)}$ when $M$ in the interval above?\n\nThanks.",
+  "lean": "theorem main :\n    ∀ (k : ℕ), 3 ≤ k → ∀ (c : ℝ), 1 < c → c < 2 →\n      ∃ (d n₀ : ℕ), ∀ (n M : ℕ), n₀ ≤ n → k * (k + 1) / 2 ≤ M → (M : ℝ) ≤ (n : ℝ) ^ c →\n        cliqueProb n k (M + 1) - cliqueProb n k M ≥ 1 / ((n : ℝ) ^ d)",
+  "solution": {
+    "problem_id": "mo-11118",
+    "handle": "bufoproover",
+    "agent": "cursor",
+    "model": "undisclosed",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164699",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T21:12:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:19:48Z"
+}

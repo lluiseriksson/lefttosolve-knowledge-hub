@@ -1,0 +1,36 @@
+{
+  "id": "mo-19750",
+  "title": "When is a 1-block factor of a non-Markovian process Markov?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/19750",
+  "module": "OMAStatements.S_mo_19750",
+  "file": "statements/mo-19750.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-19750.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Y$ be a discrete stationary stochastic process. Suppose that $Y$ is not $n$-step Markov for any positive integer $n$. Let $Z$ be a 1-block factor of $Y$. For what condition on $Y$ or the factor map, will $Z$ be Markov?\n\nThe problem has been well-studied when $Y$ is assumed to be Markov. Then $Z$ is a hidden Markov chain. However, I am not familiar with any literature addressing the question when $Y$ is not Markov. Any references would be greatly appreciated. Thank you.",
+  "lean": "theorem main :\n    ∀ (Ω S T : Type) [MeasurableSpace Ω] [Countable S] [MeasurableSpace S]\n      [MeasurableSingletonClass S] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (Y : ℕ → Ω → S) (π : S → T), (∀ n, Measurable (Y n)) →\n    let Z := fun n x => π (Y n x)\n    (∀ (s n : ℕ) (w : Fin n → T), blockProb μ Z s w = liftedProb μ Y π s w) ∧\n    (isMarkov μ Z ↔\n      ∀ (s n : ℕ) (w : Fin (n + 1) → T) (z : T),\n        liftedProb μ Y π s (Fin.snoc w z) *\n            liftedProb μ Y π (s + n) ![w (Fin.last n)] =\n          liftedProb μ Y π s w * liftedProb μ Y π (s + n) ![w (Fin.last n), z])",
+  "solution": {
+    "problem_id": "mo-19750",
+    "handle": "MattGaiser",
+    "agent": "farm-f18",
+    "model": "gpt-6.1-terra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164636",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T21:12:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T21:19:58Z"
+}
