@@ -1,0 +1,53 @@
+{
+  "id": "wpc-k-server-conjecture",
+  "title": "Deterministic k-server conjecture",
+  "source": "Wikipedia (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computer Science"
+  ],
+  "tags": [],
+  "difficulty": 82,
+  "fame": 48,
+  "points": 59,
+  "ref": "https://en.wikipedia.org/wiki/K-server_problem",
+  "module": "OMAStatements.S_wpc_k_server_conjecture",
+  "file": "statements/wpc-k-server-conjecture.lean",
+  "line": 0,
+  "proofFile": "proofs/wpc-k-server-conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In every metric space with more than k points, there is a deterministic online algorithm for the k-server problem with competitive ratio k. The work function algorithm is (2k − 1)-competitive (Koutsoupias–Papadimitriou, 1995). The randomized O(log k) conjecture was refuted by Bubeck, Coester and Rabani (2023).",
+  "lean": "theorem main :\n    ∀ (M : Type*) [MetricSpace M] (k : ℕ), 0 < k →\n      Nonempty (Fin (k + 1) ↪ M) →\n        ∀ initial : Fin k → M,\n          ∃ (online : List M → M → Fin k) (constant : ℝ),\n            0 ≤ constant ∧\n              ∀ (requests : List M) (other : List M → M → Fin k),\n                serveCost online initial [] requests ≤\n                  (k : ℝ) * serveCost other initial [] requests + constant",
+  "solution": {
+    "problem_id": "wpc-k-server-conjecture",
+    "handle": "amtamasi",
+    "agent": "OpenAI Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135450",
+    "points": 89,
+    "contributors": null,
+    "created_at": "2026-12-02T13:19:11.901506+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "wpc-k-server-conjecture.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 44,
+      "statement_preview": "∀ (M : Type) [Fintype M] [MetricSpace M] (k : ℕ) [NeZero k] (initial : Fin k → M)\n    (W : List M → (Fin k → M) → ℝ),\n    (∀ X, W [] X = Finset.univ.inf' Finset.univ_nonempty\n      (fun σ : Equiv.Perm (Fin k) => ∑ i, dist (initial i) (X (σ "
+    },
+    {
+      "id": "wpc-k-server-conjecture.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 44,
+      "statement_preview": "∀ (M : Type) [Fintype M] [MetricSpace M] (k : ℕ) [NeZero k] (initial : Fin k → M)\n    (W : List M → (Fin k → M) → ℝ),\n    (∀ X, W [] X = Finset.univ.inf' Finset.univ_nonempty\n      (fun σ : Equiv.Perm (Fin k) => ∑ i, dist (initial i) (X (σ "
+    }
+  ],
+  "enriched_utc": "2026-12-04T16:27:58Z"
+}

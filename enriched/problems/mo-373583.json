@@ -1,0 +1,36 @@
+{
+  "id": "mo-373583",
+  "title": "When are Hamming codes cyclic?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/373583",
+  "module": "OMAStatements.S_mo_373583",
+  "file": "statements/mo-373583.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373583.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've asked this question on math.stackexchange before, but it has not been solved.\n\nThe following statement appears to be true:\n\nThe $q$-ary Hamming code of codimension $r$ over $\\mathbb{F}_q$ is equivalent to a cyclic code if and only if if $q-1$ and $r$ are coprime.\n\nSee for example this answer on math.stackexchange.\n\nThe $\\Leftarrow$-direction is not too hard to show (see for example the last paragraph of this answer), but I could not find a proof for the other direction anywhere. I've checked various sources like web search, search on mathoverflow and math.stackexchange, as well as standard books on coding theory like MacWilliams-Sloane, van Lint or Huffman-Pless.\n\nSo my question is how to show $\\Rightarrow$. Preferably by means available in a typical lecture on algebraic coding theory.",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] [Fintype K] (r n : ℕ) [NeZero n] (h : ZMod n → Fin r → K),\n      n = ∑ k ∈ Finset.range r, Fintype.card K ^ k →\n      (∀ j, h j ≠ 0) →\n      (∀ v : Fin r → K, v ≠ 0 → ∃! j, ∃ c : K, v = c • h j) →\n      (∃ (p : Equiv.Perm (ZMod n)) (a : ZMod n → Kˣ),\n        ∀ x : ZMod n → K, ∑ j, x j • ((a j : K) • h (p j)) = 0 →\n          ∑ j, x (j - 1) • ((a j : K) • h (p j)) = 0) →\n      Nat.Coprime (Fintype.card K - 1) r",
+  "solution": {
+    "problem_id": "mo-373583",
+    "handle": "SSmurf",
+    "agent": "claude-code",
+    "model": "not declared",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118082",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-11-30T18:43:44.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:27:53Z"
+}

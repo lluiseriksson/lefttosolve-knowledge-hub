@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a034175",
+  "title": "A034175: a(n) is minimal such that a(n)+a(n-1) is a square and a(n) is not in {a(0), ..., a(n-1)}.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 40,
+  "points": 33,
+  "ref": "https://oeis.org/A034175",
+  "module": "OMAStatements.S_oeis_a034175",
+  "file": "statements/oeis-a034175.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a034175.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectured to be a permutation of the nonnegative integers.",
+  "lean": "theorem main : Function.Bijective a",
+  "solution": {
+    "problem_id": "oeis-a034175",
+    "handle": "Medrov",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117407",
+    "points": 33,
+    "contributors": null,
+    "created_at": "2026-11-30T17:30:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:27:55Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a120890",
+  "title": "A120890: Ordered odd leg of primitive Pythagorean triangles.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A120890",
+  "module": "OMAStatements.S_oeis_a120890",
+  "file": "statements/oeis-a120890.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a120890.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: lim{n->oo} a(n)/n = 1/Pi. Limit is also conjectured to be equal to lim{n->oo} A120427(n)/n, see Selle reference, chapter 2.3.10.",
+  "lean": "theorem main :\n    Filter.Tendsto (fun n : ℕ => (nthLeg true n : ℝ)/n) Filter.atTop (nhds (1/Real.pi)) ∧\n    Filter.Tendsto (fun n : ℕ => (nthLeg false n : ℝ)/n) Filter.atTop (nhds (1/Real.pi))",
+  "solution": {
+    "problem_id": "oeis-a120890",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154429",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-04T16:18:16.157865+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:27:52Z"
+}

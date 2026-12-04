@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a397045",
+  "title": "A397045: Number of distinct values in the interval [n,n+1) that can be represented as a sum of square roots of positive integers.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A397045",
+  "module": "OMAStatements.S_oeis_a397045",
+  "file": "statements/oeis-a397045.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a397045.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: log a(n) ~ k*n^(2/3). Possibly k = (81*zeta(3)/Pi^2)^(1/3) = 2.1447....",
+  "lean": "theorem main : ∃ k : ℝ, 0 < k ∧\n    Filter.Tendsto (fun n : ℕ => Real.log (a n : ℝ) / (n : ℝ) ^ ((2 : ℝ) / 3))\n      Filter.atTop (nhds k)",
+  "solution": {
+    "problem_id": "oeis-a397045",
+    "handle": "Air-crypto",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114329",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-11-30T18:32:29.016428+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:27:54Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2504.20616",
+  "title": "Unavoidable subgraphs in digraphs with large out-degrees",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2504.20616",
+  "module": "OMAStatements.S_arxiv_2504_20616",
+  "file": "statements/arxiv-2504.20616.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2504.20616.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that any digraph and oriented graph of minimum out-degree at least $k\\ell$ and $k\\ell/2$, respectively, contains the $(k-1)$-subdivision of the in-star with $\\ell$ leaves as a subgraph; this would be tight and generalizes a conjecture of Thomassé.\n\nWe ask the question, which oriented trees $T$ must be contained as subgraphs in every finite directed graph of sufficiently large minimum out-degree. We formulate the following simple condition: all vertices in $T$ of in-degree at least $2$ must be on the same 'level' in the natural height function of $T$. We prove this condition to be necessary and conjecture it to be sufficient. In support of our conjecture, we prove it for a fairly general class of trees. An essential tool in the latter proof, and a question interesting in its own right, is finding large subdivided in-stars in a directed graph of large minimum out-degree. We conjecture that any digraph and oriented graph of minimum out-degree at least $k\\ell$ and $k\\ell/2$, respectively, contains the $(k-1)$-subdivision of the in-star with $\\ell$ leaves as a subgraph; this would be tight and generalizes a conjecture of Thomassé. We prove this for digraphs and $k=2$ up to a factor of less than $2$.",
+  "lean": "theorem main :\n    ∀ (n k ell : ℕ) (arc : Fin n → Fin n → Bool),\n      0 < n → 2 ≤ k → 1 ≤ ell → (∀ u, arc u u = false) →\n      ((∀ u, k * ell ≤ outDegree arc u) → ContainsSpider arc k ell) ∧\n      ((∀ u v, arc u v = true → arc v u = false) →\n        (∀ u, k * ell ≤ 2 * outDegree arc u) → ContainsSpider arc k ell)",
+  "solution": {
+    "problem_id": "arxiv-2504.20616",
+    "handle": "kenja-b",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112370",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-11-30T18:29:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:27:51Z"
+}

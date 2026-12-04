@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1909.08577",
+  "title": "Dynamical systems on chain complexes and canonical minimal resolutions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 37,
+  "ref": "https://arxiv.org/abs/1909.08577",
+  "module": "OMAStatements.S_arxiv_1909_08577",
+  "file": "statements/arxiv-1909.08577.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1909.08577.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the monomial case we show that such a transcendental base field extension cannot in general be avoided, and we conjecture that the same holds in the toric case.\n\nWe introduce notions of vector field and its (discrete time) flow on a chain complex. The resulting dynamical systems theory provides a set of tools with a broad range of applicability that allow, among others, to replace in a canonical way a chain complex with a \"smaller\" one of the same homotopy type. As applications we construct in an explicit, canonical, and symmetry-preserving fashion a minimal free resolution for every toric ring and every monomial ideal. Our constructions work in all characteristics and over any base field. A key subtle new point is that in certain finitely many positive characteristics (which depend on the object that is being resolved) a transcendental extension of the base field is produced before a resolution is obtained, while in all other characteristics the base field is kept unchanged. In the monomial case we show that such a transcendental base field extension cannot in general be avoided, and we conjecture that the same holds in the toric case.",
+  "lean": "theorem main :\n    ∀ (R : Type*) [Ring R] (d D : R), d * d = 0 →\n      (d * D * d = d ∨ D * d * D = D) →\n      let V := D * d * D * (1 - D * d)\n      V * V = 0 ∧ V * d * V = V ∧\n        (d * D * d = d → d * V * d = d) ∧\n        (D * D = 0 → D * d * D = D → V = D)",
+  "solution": {
+    "problem_id": "arxiv-1909.08577",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118083",
+    "points": 37,
+    "contributors": null,
+    "created_at": "2026-11-30T18:42:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:27:56Z"
+}

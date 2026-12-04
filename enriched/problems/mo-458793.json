@@ -1,0 +1,37 @@
+{
+  "id": "mo-458793",
+  "title": "Will a unit disk be completely covered by randomly placed disks of area $\\pi,\\frac{\\pi}{2},\\frac{\\pi}{3},\\dots$ with probability $1$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/458793",
+  "module": "OMAStatements.S_mo_458793",
+  "file": "statements/mo-458793.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458793.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On a \"bottom\" disk of area $\\pi$, we place \"top\" disks of area $\\pi,\\frac{\\pi}{2},\\frac{\\pi}{3},\\dots$ such that the centre of each top disk is an independent uniformly random point on the bottom disk.\n\nWill the bottom disk be completely covered by the top disks with probability $1$?\n\nWe have a strong argument that if the bottom disk's area is less than $\\pi$ then the probability that it will be covered is $1$, and if the bottom disk's area is greater than $\\pi$ then the probability that it will be covered is less than $1$. But the boundary case seems to be more difficult.",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (X : ℕ → Ω → EuclideanSpace ℝ (Fin 2)),\n      (∀ n, Measurable (X n)) →\n      iIndepFun X μ →\n      (∀ n, μ.map (X n) = cond volume D) →\n      ∀ᵐ ω ∂μ, D ⊆ ⋃ n : ℕ, Metric.ball (X n ω) (1 / Real.sqrt ((n : ℝ) + 1))",
+  "solution": {
+    "problem_id": "mo-458793",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172986#proofs/mo-458793.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T08:57:12.96185+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:27:59Z"
+}

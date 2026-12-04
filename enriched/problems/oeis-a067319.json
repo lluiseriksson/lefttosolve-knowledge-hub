@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a067319",
+  "title": "A067319: Numbers n such that phi(n)^phi(n)+1 is prime.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A067319",
+  "module": "OMAStatements.S_oeis_a067319",
+  "file": "statements/oeis-a067319.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a067319.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is conjectured that the sequence of Fermat primes (A019434) is complete; if so then this sequence is complete:",
+  "lean": "theorem main :\n    (∀ k : ℕ, (2 ^ (2 ^ k) + 1).Prime → k ≤ 4) →\n      S = {1, 2, 3, 4, 5, 6, 8, 10, 12}",
+  "solution": {
+    "problem_id": "oeis-a067319",
+    "handle": "vivanpoddar",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118003",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-11-30T18:29:10.358826+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:27:51Z"
+}

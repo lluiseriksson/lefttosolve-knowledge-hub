@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2301.09699",
+  "title": "Series and Product Representations of Gamma, Pseudogamma and Inverse Gamma Functions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2301.09699",
+  "module": "OMAStatements.S_arxiv_2301_09699",
+  "file": "statements/arxiv-2301.09699.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2301.09699.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we conjecture a novel series representation for the principal branch of the inverse gamma function $\\text{inv}Γ_0(z)$.\n\nWe derive product and series representations of the gamma function using Newton interpolation series. Using these identities, a new formula for the coefficients in the Taylor series of the reciprocal gamma function is found. We also find two new series representations for the Euler-Mascheroni constant, containing only rational terms. After that, we introduce a new pseudogamma function which we call the $Λ$ function. This function interpolates the factorial at the positive integers, the reciprocal factorial at the negative integers, and is convergent for the entire real axis. Finally, we conjecture a novel series representation for the principal branch of the inverse gamma function $\\text{inv}Γ_0(z)$.",
+  "lean": "theorem main :\n    ∀ a : ℝ, 0 < a → deriv Real.Gamma a = 0 →\n      ∀ x : ℝ, Real.Gamma a < x →\n        ∃ y : ℝ, a < y ∧ Real.Gamma y = x ∧ HasSum (newtonTerm x) (y - 2)",
+  "solution": {
+    "problem_id": "arxiv-2301.09699",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118007",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-11-30T18:29:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:27:52Z"
+}
