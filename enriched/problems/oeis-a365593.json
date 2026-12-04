@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a365593",
+  "title": "A365593: Number of n X n Boolean relation matrices such that every block of its Frobenius normal form is either a 0 block or a 1 block.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A365593",
+  "module": "OMAStatements.S_oeis_a365593",
+  "file": "statements/oeis-a365593.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a365593.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: lim_n->inf a(n)/(A003024(n)*2^n) = 1. In other words, almost all of the relations counted by this sequence have n strongly connected components.",
+  "lean": "theorem main :\n    Filter.Tendsto\n      (fun n : ℕ => (a n : ℝ) / ((dagCount n : ℝ) * (2 : ℝ) ^ n))\n      Filter.atTop (nhds (1 : ℝ))",
+  "solution": {
+    "problem_id": "oeis-a365593",
+    "handle": "alireza-karimi",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99285",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T14:06:22.50859+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:07:01Z"
+}

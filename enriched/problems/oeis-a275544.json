@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a275544",
+  "title": "A275544: Number of distinct terms at a given iteration of the Collatz (or 3x+1) map starting with 0.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A275544",
+  "module": "OMAStatements.S_oeis_a275544",
+  "file": "statements/oeis-a275544.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a275544.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If one considers an algebraic approach to the Collatz conjecture, the tree of outcomes of the \"Half Or Triple Plus One\" process starting with a natural number n: · An empirical observation suggests that the same sequence of numbers arises if we analogously consider the 3n-1 problem (the Collatz conjecture can be referred to as the 3n+1 problem).",
+  "lean": "theorem main : ∀ i : ℕ, a i = aMinus i",
+  "solution": {
+    "problem_id": "oeis-a275544",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74795",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T09:43:32.184814+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:07:06Z"
+}

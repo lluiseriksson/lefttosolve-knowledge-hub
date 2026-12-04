@@ -1,0 +1,36 @@
+{
+  "id": "mo-428296",
+  "title": "Is there a real-analytic approach to evaluate a definite integral (with an elementary integrand) whose value involves Lambert $W$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/428296",
+  "module": "OMAStatements.S_mo_428296",
+  "file": "statements/mo-428296.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-428296.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have never seen a real-analytic approach to evaluate integrals of the form below\n$$\\int_a^b\\text{elementary function}(x)\\,dx=\\text{constant non-trivially involving}\\,W(\\cdot)\\tag1$$ The elementary function must be continuous in the interval of integration. The constant, and limits of integration should not be engineered to contain $W$; e.g. writing $1$ as $W(k)/W(k)$, and expressing the constant as $W(ke^k)$ for some elementary $k$ is not accepted.\n\nFor instance, on MSE, all use the residue theorem:\n\n• Interesting integral related to the Omega Constant/Lambert W Function\n\n• Prove that $\\int_0^\\infty \\frac{1+2\\cos x+x\\sin x}{1+2x\\sin x +x^2}dx=\\frac{\\pi}{1+\\Omega}$ where $\\Omega e^\\Omega=1$\n\n• Proof for integral representation of Lambert W function\n\n• Evaluate $\\int_{0}^{\\infty} \\ln(1+\\frac{2\\cos x}{x^2} +\\frac{1}{x^4}) \\, dx$\n\nAnd the same applies to literature I have come across:\n\n• Stieltjes, Poisson and other integral representations for functions of Lambert W\n\n• An Integral Representation of the Lambert $W$ Function Note: the proof is real-analytic, but the very first line assumes the validity of an integral identity which was only proven using complex analysis (Hankel …",
+  "lean": "theorem main : ∀ a : ℝ, 0 < a → a < Real.exp 1 →\n    ∃ w ∈ Set.Ioo (0 : ℝ) 1,\n      w * Real.exp w = a ∧ (∀ z : ℝ, z * Real.exp z = a → z = w) ∧\n      (∫ x : ℝ in 0..1, max (a * Real.exp (-x) - x) 0) = a - w - w^2 / 2",
+  "solution": {
+    "problem_id": "mo-428296",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89771",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T20:44:41.377318+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:07:06Z"
+}

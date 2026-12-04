@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1812.01424",
+  "title": "Untrodden pathways in the theory of the restricted partition function $p(n, N)$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1812.01424",
+  "module": "OMAStatements.S_arxiv_1812_01424",
+  "file": "statements/arxiv-1812.01424.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1812.01424.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also conjecture an inequality between the finite analogues of $k^{\\textup{th}}$ rank and crank moments.\n\nWe obtain a finite analogue of a recent generalization of an identity in Ramanujan's Notebooks. Differentiating it with respect to one of the parameters leads to a result whose limiting case gives a finite analogue of Andrews' famous identity for $\\textup{spt}(n)$. The latter motivates us to extend the theory of the restricted partition function $p(n, N)$, namely, the number of partitions of $n$ with largest parts less than or equal to $N$, by obtaining the finite analogues of rank and crank for vector partitions as well as of the rank and crank moments. As an application of the identity for our finite analogue of the spt-function, namely $\\textup{spt}(n, N)$, we prove an inequality between the finite second rank and crank moments. The other results obtained include finite analogues of a recent identity of Garvan, an identity relating $d(n, N)$ and lpt$(n, N)$, namely the finite analogues of the divisor and largest parts functions respectively, and a finite analogue of the Beck-Chern theorem. We also conjecture an inequality between the finite analogues of $k^{\\textup{th}}$ rank and crank moments.",
+  "lean": "theorem main : ∀ N k n : ℕ, 0 < N → Even k → 2 < k → 0 < n →\n    rankMoment N n (k/2) < crankMoment N n (k/2)",
+  "solution": {
+    "problem_id": "arxiv-1812.01424",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90373",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-01T20:28:08.273822+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:07:09Z"
+}

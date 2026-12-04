@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a389689",
+  "title": "A389689: Length of the longest possible eventual period of the win/lose state of a subtraction game where the largest element of the subtra",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A389689",
+  "module": "OMAStatements.S_oeis_a389689",
+  "file": "statements/oeis-a389689.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a389689.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By Althöfer and Bültermann's paper, a(16n+1)>=56n^3+52n^2+9n+1 for 1<=n<=26. It is conjectured that a(38n+1) is superlinear using the subtraction set {n, 8n, 30n+1, 37n+1, 38n+1}.",
+  "lean": "theorem main : ∀ W : ℕ → ℕ → Prop, (∀ n : ℕ, 1 ≤ n → IsOutcome (S n) (W n)) →\n    Filter.Tendsto (fun n : ℕ => (per (W n) : ℝ) / n) Filter.atTop Filter.atTop",
+  "solution": {
+    "problem_id": "oeis-a389689",
+    "handle": "i-kacba",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/150412",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T09:55:20.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:07:03Z"
+}

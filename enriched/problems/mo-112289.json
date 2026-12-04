@@ -1,0 +1,37 @@
+{
+  "id": "mo-112289",
+  "title": "Simultaneous \"Monomialization\" of a set of operators.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/112289",
+  "module": "OMAStatements.S_mo_112289",
+  "file": "statements/mo-112289.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-112289.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We all know that a set of commuting diagonalizable matrices can be simultaneously put in diagonal form. My general question is:\n\n Under what conditions can a set of (diagonalizable) matrices be simultaneously put in monomial form? \n\nThat is, when can find a basis with respect to which a collection of operators $\\{A_i\\}$ take the form $D_iP_i$ where $D_i$ is a diagonal matrix and $P_i$ is a permutation matrix? Clearly they must be diagonalizable, but I would like sufficient conditions.\n\nFor example:\n\n Is it enough if (a) there exist $n_i$ so that $A_i^{n_i}$ pairwise commute and are diagonalizable? Or (b) if the set $\\{A_i\\}$ is closed under conjugation, i.e. $A_iA_jA_i^{-1}=A_{i(j)}$ (which obviously implies (a))?\n\nEdit: As Will Sawin points out, this is not enough as stated, so let me add another condition to (b): suppose that $|\\{A_i\\}|\\leq n$ where $A_i\\in \\mathbb{C}^{n\\times n}$, so the number of generators is less than the dimension of the representation.\n\nAs you might guess this has something to do with representations of knot groups, but I am interesting in the general problem.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (ι : Type) (A : ι → Matrix (Fin n) (Fin n) ℂ),\n      (∀ i, IsDiagonalizable (A i)) →\n      (∃ m : ι → ℕ, (∀ i, 0 < m i) ∧ (∀ i, IsDiagonalizable (A i ^ m i)) ∧\n        ∀ i j, A i ^ m i * A j ^ m j = A j ^ m j * A i ^ m i) →\n      ∃ C : Matrix (Fin n) (Fin n) ℂ, IsUnit C.det ∧ ∀ i, IsMonomial (C⁻¹ * A i * C)",
+  "solution": {
+    "problem_id": "mo-112289",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/150253",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-04T09:51:26.876661+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:07:05Z"
+}

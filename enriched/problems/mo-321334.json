@@ -1,0 +1,36 @@
+{
+  "id": "mo-321334",
+  "title": "Dimension of a tangent space of the normalization of a domain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/321334",
+  "module": "OMAStatements.S_mo_321334",
+  "file": "statements/mo-321334.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321334.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a finitely generated (commutative) domain over an algebraically\nclosed field $k.$ Let $B$ be the normalization of $A$. Let $m$ be a maximal\nideal in $A$, and $m'$ be a maximal ideal in $B$ lying over $m.$\nThen is it true that $dim_{k}(m/m^2)\\geq dim_{k}(m'/m'^2)$?",
+  "lean": "theorem main :\n    ∀ (k A : Type) [Field k] [IsAlgClosed k]\n      [CommRing A] [IsDomain A] [Algebra k A] [Algebra.FiniteType k A]\n      (m : Ideal A) [m.IsMaximal]\n      (m' : Ideal (integralClosure A (FractionRing A))) [m'.IsMaximal] [m'.LiesOver m],\n      Module.finrank k m'.Cotangent ≤ Module.finrank k m.Cotangent",
+  "solution": {
+    "problem_id": "mo-321334",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/98134",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T20:20:26.975147+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:07:10Z"
+}

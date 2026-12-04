@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T09:57:14Z` (Cycle #100).
+Updated `2026-12-04T10:07:18Z` (Cycle #101).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,8 +67,8 @@ Updated `2026-12-04T09:57:14Z` (Cycle #100).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `92` steps solved in last 24h (`3469` total solved steps)
-- **`Erdos396.erdos_396`**: `28` steps solved in last 24h (`912` total solved steps)
+- **`Erdos1052.erdos_1052`**: `95` steps solved in last 24h (`3472` total solved steps)
+- **`Erdos396.erdos_396`**: `29` steps solved in last 24h (`912` total solved steps)
 - **`Erdos101.erdos_101`**: `18` steps solved in last 24h (`1112` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `16` steps solved in last 24h (`933` total solved steps)
 - **`Green14.W_3_15`**: `8` steps solved in last 24h (`41` total solved steps)
@@ -84,6 +84,8 @@ Updated `2026-12-04T09:57:14Z` (Cycle #100).
 - **`Erdos599.erdos_599`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
+- **`oeis-a216539`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`TarskiExponentialFunctionProblem.isDecidable_completeTheory_realExp_of_realSchanuelConjecture`**: `1` steps solved in last 24h (`6` total solved steps)
 - **`opg-a-discrete-iteration-related-to-pierce-expansions`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`mo-100816`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`opg-2-accessibility-of-primes`**: `1` steps solved in last 24h (`1` total solved steps)
@@ -95,5 +97,3 @@ Updated `2026-12-04T09:57:14Z` (Cycle #100).
 - **`oeis-a288992`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a131627`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a227760`**: `1` steps solved in last 24h (`2` total solved steps)
-- **`opg-odd-cycle-transversal-in-triangle-free-graphs`**: `1` steps solved in last 24h (`2` total solved steps)
-- **`Erdos242.erdos_242.variants.schinzel_generalization`**: `1` steps solved in last 24h (`2` total solved steps)

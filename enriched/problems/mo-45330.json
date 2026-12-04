@@ -1,0 +1,36 @@
+{
+  "id": "mo-45330",
+  "title": "From orthogonal representations of graphs to orthogonal matrix representations of graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/45330",
+  "module": "OMAStatements.S_mo_45330",
+  "file": "statements/mo-45330.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-45330.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An orthogonal representation [1] of a graph $G=(V,E)$ on $n$ vertices $\\{1,2,...,n\\}$ is an assignment of (complex)\nunit vectors $v_{1},v_{2},...,v_{n}$ to the vertices of $G$ such that $\\langle v_{i},v_{j}\\rangle =0$ if and only if $\\{i,j\\}\\in E(G)$. \n\nAn orthogonal matrix representation (see, e.g., [2]) of $G$ is an\nassignment of unitary matrices $U_{1},U_{2},...,U_{n}$ to the vertices of $G$\nsuch that $[U_{i}^{\\dagger }U_{j}]_{k,k}=0$, for every $k$, if and only if $%\n\\{i,j\\}\\in E\\left( G\\right) $. \n\nIs it true that if there is an orthogonal representation of a certain dimension then there is always an orthogonal matrix representation of the same dimension?\n\n[1] L. Lovász, On the Shannon Capacity of a Graph, IEEE Trans. Inf. Theory, 25 (1):1-7 (1979).\n\n[2] P. J. Cameron, A. Montanaro, M. Newmann, S. Severini, A. Winter, On the quantum chromatic number of a graph, http://arxiv.org/abs/quant-ph/0608016",
+  "lean": "theorem main :\n    ∀ (n d : ℕ) (G : SimpleGraph (Fin n)),\n      (∃ v : Fin n → Fin d → ℂ, IsOrthRep G v) →\n        ∃ U : Fin n → Matrix.unitaryGroup (Fin d) ℂ, IsOrthMatRep G U",
+  "solution": {
+    "problem_id": "mo-45330",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74814",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-04T09:52:40.072543+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:06:59Z"
+}

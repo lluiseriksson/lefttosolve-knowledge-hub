@@ -1,0 +1,37 @@
+{
+  "id": "mo-427684",
+  "title": "Optimal Kelly criterion for process with N discrete outcomes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/427684",
+  "module": "OMAStatements.S_mo_427684",
+  "file": "statements/mo-427684.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427684.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to come up with a generalisation of the Kelly formula for optimal fractional betting but and have hit a roadblock. The Kelly criterion is usually explained via a game that ends in 1 of 2 states (e.g. a coin flip) and gives the optimal fraction of your wealth $f$ that should be bet each round to maximise growth. I'm trying to extend this to get $f$ for a game with N possible end states.\n\nHere's what I have so far. Each round of the game ends in 1 of N possible states. The probability of getting any $n$ result is $p_n$ ($\\sum_{n=1}^N p_n = 1$) and the payout is $b_n$ such that you wealth $X$ would change by $X_1 = X_0(1 + b_n f)$ on an outcome of $n$. The expected return after each round is given by:\n\n$$\n{X_1 \\over X_0} = \\prod_{n=1}^N(1+b_n f)^{p_n}\n$$\n\nTaking the natural log of both sides (as per the original Kelly idea):\n\n$$\nln\\left({X_1 \\over X_0}\\right) = \\sum_{n=1}^N p_n \\ln(1+b_n f)\n$$\n\nDifferentiating and setting to zero gives:\n\n$$\n\\sum_{n=1}^N{ {p_n b_n} \\over {1+b_n f}} = 0\n$$\n\nThis is where I am stuck. I would like to get $f$ in terms of some function of the $b_n$ and $p_n$ terms? So far I've been unsuccessful. Any idea mathematical tools/approach I can …",
+  "lean": "theorem main : ∀ (n : ℕ) (p b : Fin n → ℝ), (∀ i, 0 ≤ p i) → (∑ i, p i) = 1 →\n    (∃ f ∈ Set.Icc (0 : ℝ) 1, solvent p b f ∧\n      ∀ g ∈ Set.Icc (0 : ℝ) 1, solvent p b g → growth p b g ≤ growth p b f) ∧\n    (∀ f ∈ Set.Icc (0 : ℝ) 1, solvent p b f →\n      ((∀ g ∈ Set.Icc (0 : ℝ) 1, solvent p b g → growth p b g ≤ growth p b f) ↔\n        (f = 0 ∧ numerator p b f ≤ 0) ∨\n        (0 < f ∧ f < 1 ∧ numerator p b f = 0) ∨\n        (f = 1 ∧ 0 ≤ numerator p b f)))",
+  "solution": {
+    "problem_id": "mo-427684",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89531",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T20:28:09.073374+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:07:08Z"
+}

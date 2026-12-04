@@ -1,0 +1,36 @@
+{
+  "id": "mo-292165",
+  "title": "Find a minimum set of paths that cover all pairs of dependent vertices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/292165",
+  "module": "OMAStatements.S_mo_292165",
+  "file": "statements/mo-292165.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292165.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G=(V,A)$ be a simple directed acyclic graph. A set consisting of two vertices is called dependent if there is a directed path from one of the vertices to the other. The question is to find directed paths $\\{P_1,\\ldots,P_m\\}$ of minimum $m$ such that any pair of dependent vertices belongs to at least one path $P_i$ for some $i$. \n\nI have no idea how to solve this or how to transform this problem to a known problem.",
+  "lean": "theorem main :\n    ∀ (V : Type*) [Fintype V] [DecidableEq V] (A : V → V → Prop) [DecidableRel A],\n      (∀ x, ¬ TransGen A x x) →\n      (∀ e, e ∈ dependentPairs A ↔ Dependent A e) ∧\n      (minimumEdgeCovers A).Nonempty ∧\n      ∀ C ∈ minimumEdgeCovers A,\n        ∃ P : (↑C : Type _) → List V,\n          (∀ i, MaximalPath A (P i) ∧ pathPairs (P i) = i.1) ∧\n          PathCover A P ∧\n          ∀ (m : ℕ) (Q : Fin m → List V), PathCover A Q → C.card ≤ m",
+  "solution": {
+    "problem_id": "mo-292165",
+    "handle": "grivera82",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/150383",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T09:55:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:07:04Z"
+}

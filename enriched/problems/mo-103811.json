@@ -1,0 +1,37 @@
+{
+  "id": "mo-103811",
+  "title": "How big $|\\operatorname{Aut}(M)|$ can be, given $|\\partial\\operatorname{Aut}(M)|$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/103811",
+  "module": "OMAStatements.S_mo_103811",
+  "file": "statements/mo-103811.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-103811.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My apologies: There were a couple of typos in the original question. Hope I got them all.\n\nLet $\\kappa$ be an uncountable cardinal of cofinality $\\omega$ and $M$ a model of size $\\kappa$. We equip $\\kappa^\\kappa$ with the product topology and let $\\operatorname{Aut}(M)\\subset \\kappa^\\kappa$ denote the topological group of automorphisms of $M$. The closure of $\\operatorname{Aut}(M)$ under the product topology is denoted by $\\overline{\\operatorname{Aut}(M)}$ and $\\partial \\operatorname{Aut}(M)=\\overline{\\operatorname{Aut}(M)}\\setminus\\operatorname{Aut}(M)$ denotes the boundary of $\\operatorname{Aut}(M)$.\n\nMy question is: If we know that (EDIT)$|\\partial\\operatorname{Aut}(M)|\\ge\\kappa^+$(EDIT), can we say anything about the cardinality of $\\operatorname{Aut}(M)$, other than (EDIT)$|\\operatorname{Aut}(M)|\\le|\\partial\\operatorname{Aut}(M)|$(EDIT)?\n\nSide note: If $f$ is in $\\partial\\operatorname{Aut}(M)$, then $f$ is 1-1, not onto, and for every formula $\\phi$ and every finite $\\vec{a}$, $M\\models\\phi[\\vec{a}]$ iff $M\\models\\phi[f(\\vec{a})]$. I.e. $f$ is an elementary embedding.",
+  "lean": "theorem main : ∀ (L : Language) (M : Type*) [L.Structure M]\n    [TopologicalSpace M] [DiscreteTopology M],\n    ℵ₀ < #M → (#M).ord.cof = ℵ₀ →\n    let G := automorphisms L M\n    let boundary := closure G \\ G\n    Order.succ (#M) ≤ #boundary →\n    (Order.succ (#M) ≤ (2 : Cardinal) ^ ((2 : Cardinal) ^ #G)) ∧ ((#M).IsStrongLimit → #M ≤ #G)",
+  "solution": {
+    "problem_id": "mo-103811",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90722",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T20:28:09.144235+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:07:08Z"
+}

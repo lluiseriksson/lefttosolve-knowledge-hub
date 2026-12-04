@@ -1,0 +1,36 @@
+{
+  "id": "mo-424656",
+  "title": "How closely do ordinal collapsing functions relate to Mostowski collapse?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/424656",
+  "module": "OMAStatements.S_mo_424656",
+  "file": "statements/mo-424656.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424656.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Ordinal collapsing functions (such as Rathjen's $\\psi_\\pi$-functions, not the Levy collapse function) name large countable ordinals by mapping larger ordinals below some \"large\" ordinal, often chosen to be $\\omega_1$. I've seen few claims that ordinal collapsing functions are in some way deeply related to the Mostowski collapse of chosen \"large\" ordinal. For example, in \"The Realm of Ordinal Analysis\" (p.35), Rathjen defines a function $\\psi_\\Omega:\\textrm{Ord}\\rightarrow\\Omega$, and writes:\n\nNote that if $\\rho=\\psi_\\Omega(\\alpha)$, then $\\psi_\\Omega(\\alpha)<\\Omega$ and $[\\rho,\\Omega)\\cap C^\\Omega(\\alpha,\\rho)=\\varnothing$, thus the order-type of the ordinals below $\\Omega$ which belong to the Skolem hull $C^\\Omega(\\alpha,\\rho)$ is $\\rho$. In more pictorial terms, $\\rho$ is the $\\alpha$th collapse of $\\Omega$.\n\nI see that $C^\\Omega(\\alpha,\\rho)\\cap\\Omega$ is a \"collapse\" of $\\Omega$ in the sense of removing some members of $\\Omega$ and taking the order-type of the resulting set (this is what the Googology Wiki article on ordinal collapsing functions uses as an analogy), but I don't see a close connection to Mostowski collapsing of $\\Omega$, or what inductive process \"$\\alpha$th …",
+  "lean": "theorem main : ∀ a : Ordinal.{u}, psi a < ω₁ ∧\n    Ordinal.typein (α := C a (psi a)) (· < ·) ⟨ω₁, Hull.big⟩ =\n      Ordinal.lift.{u+1} (psi a)",
+  "solution": {
+    "problem_id": "mo-424656",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/95591",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T20:35:27.718323+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:07:07Z"
+}
