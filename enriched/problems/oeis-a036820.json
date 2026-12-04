@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a036820",
+  "title": "A036820: Number of partitions satisfying (cn(2,5) = cn(3,5) = 0).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 28,
+  "points": 33,
+  "ref": "https://oeis.org/A036820",
+  "module": "OMAStatements.S_oeis_a036820",
+  "file": "statements/oeis-a036820.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a036820.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It appears that this sequence is related to the generalized heptagonal numbers A085787 in the same way as the partition numbers A000041 are related to the generalized pentagonal numbers A001318. (See the table in comments section of A195825.) Conjecture: Column 1 of triangle A195837. Also 1 together with the row sums of triangle A195837. Also column 3 of the square array A195825.",
+  "lean": "theorem main :\n    (∀ n : ℕ, 1 ≤ n → (a n : ℤ) = rowSum n) ∧\n    (∀ T : ℕ → ℤ, T 0 = 1 →\n      (∀ n : ℕ, 1 ≤ n →\n        T n = ∑ k ∈ (Finset.Icc 1 n).filter (fun k => hept k ≤ n), sgn k * T (n - hept k)) →\n      ∀ n : ℕ, T n = (a n : ℤ))",
+  "solution": {
+    "problem_id": "oeis-a036820",
+    "handle": "pramakaisar",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133587",
+    "points": 33,
+    "contributors": null,
+    "created_at": "2026-12-02T10:21:12.921141+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:37:02Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-95652",
+  "title": "Ideal class group isomorphic to $\\mathbb{Z}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/95652",
+  "module": "OMAStatements.S_mo_95652",
+  "file": "statements/mo-95652.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-95652.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi everybody,\n\nI wonder if someone could provide me with a simple example of a Dedekind ring whose ideal class group is isomorphic to $\\mathbb{Z}$.\n\nThe point is I would like the example simple enough to be understood by a 4^th year student, with basic knowledge in algebra. \n\nI know that every abelian group is the ideal class group of some Dedekind ring. It is proved in a paper of Claborn. I've read through the paper, and followed the proof, but it seems very intricate and needs lots of prerequisites (it needs stuff on Krull domains, valuation rings, plus other intermediate results)\n\nIn fact, any example of a Dedekind ring with an infinite ideal class group would do. I've seen in an other topic that the integral closure of $\\mathbb{C}[X]$ in $\\mathbb{C}(X)(\\sqrt{X^3-X})$ would do, but the proof needs some non trivial results on elliptic curves.\n\nI really would like the example and the computation of the ideal class group as self-contained as it is possible. Maybe I'm asking too much, I don't know.\n\nThanks in advance !\n\nGreg",
+  "lean": "theorem main : IsDedekindDomain curve.CoordinateRing ∧ Infinite (ClassGroup curve.CoordinateRing)",
+  "solution": {
+    "problem_id": "mo-95652",
+    "handle": "unbowedgod",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133849",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T10:07:39.395553+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:37:11Z"
+}

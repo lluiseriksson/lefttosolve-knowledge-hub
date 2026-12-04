@@ -1,8 +1,108 @@
 {
-  "updated_utc": "2026-12-04T04:27:02Z",
-  "cycle": 68,
-  "count": 1313,
+  "updated_utc": "2026-12-04T04:37:21Z",
+  "cycle": 69,
+  "count": 1332,
   "items": [
+    {
+      "problem_id": "Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3",
+      "title": "Step H3 of Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T04:24:24.92262+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145729",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos101_erdos_101_R2_H1_R2_H2_R2_H2_R1_H3_R3",
+      "proofFile": "proofs/Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "arxiv-2409.19103",
+      "title": "Rigid circle domains with non-removable boundaries",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-04T04:18:12.428457+00:00",
+      "pr_url": "",
+      "fields": [
+        "Complex Analysis"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2409_19103",
+      "proofFile": "proofs/arxiv-2409.19103.lean",
+      "lean_preview": "theorem main :\n    ∀ (U V : Set Sphere) (f : Sphere → Sphere),\n      IsCircleDomain U → IsCircleDomain V →\n      IsConformallyRemovable (frontier U) → IsConformalEquivalence f U V →\n      ∃ M : Mobius, ∀ p ∈ U, f p = M • p",
+      "open_steps_remaining": [
+        "arxiv-2409.19103.R1.H1.R1.H2.R1.H1",
+        "arxiv-2409.19103.R1.H1.R1.H1.R1.H1",
+        "arxiv-2409.19103.R1.H1.R1.H1",
+        "arxiv-2409.19103.R1.H1.R1.H2",
+        "arxiv-2409.19103.R1.H1"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "möbius",
+        "riemann"
+      ],
+      "matched_repos": [
+        "orthogonal-minimax-coherence-and-conference-rigidity",
+        "respaldo-riemann-prime-resolvent",
+        "respaldo-riemann-resolvent-programme",
+        "riemann-prime-resolvent",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "det-matrix-product-verification-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 118
+    },
+    {
+      "problem_id": "oeis-a179289",
+      "title": "A179289: Smallest index k such that prime(k)*2^n-1 is prime, or zero if there is no prime.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T04:13:53.716659+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177139#proofs/oeis-a179289.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a179289",
+      "proofFile": "proofs/oeis-a179289.lean",
+      "lean_preview": "theorem main : a 42228 = 0 ∧ ∀ n : ℕ, 1 ≤ n → n < 42228 → a n ≠ 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "hitting-time-index-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
     {
       "problem_id": "Erdos396.erdos_396.R3.H2.R1.H2.R2.H3.R3.H3.R2.H3",
       "title": "Step H3 of Erdos396.erdos_396.R3.H2.R1.H2.R2.H3.R3.H3",
@@ -30882,6 +30982,71 @@
       "priority_score": 117
     },
     {
+      "problem_id": "oeis-a393831",
+      "title": "A393831: Number of derangements p of n points on a circle such that if x is next to y, then p(x) is not next to p(y).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T11:06:36.344108+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134157",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a393831",
+      "proofFile": "proofs/oeis-a393831.lean",
+      "lean_preview": "theorem main :\n    ∃ c : ℕ → ℝ, c 0 = -3 ∧ c 1 = -5 ∧ c 2 = -11 ∧ c 3 = -(145 / 6) ∧\n      ∀ k : ℕ, Filter.Tendsto\n        (fun n : ℕ => (n : ℝ) ^ k *\n          (logProbability n - (Finset.range (k + 1)).sum (fun i => c i / (n : ℝ) ^ i)))\n        Filter.atTop (nhds 0)",
+      "open_steps_remaining": [
+        "oeis-a393831.R2.H1",
+        "oeis-a393831.R2.H2",
+        "oeis-a393831.R2.H3",
+        "oeis-a393831.R1.H2",
+        "oeis-a393831.R1.H3"
+      ],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "aqft-split-inclusion-series",
+        "positive-grassmannian-plucker-chasm",
+        "respaldo-aqft-split-inclusion-series"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 94
+    },
+    {
+      "problem_id": "mo-344191",
+      "title": "Slepian's Lemma for Range?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T11:00:26.89766+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110302",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_344191",
+      "proofFile": "proofs/mo-344191.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (hn : 0 < n) (μ ν : Measure (EuclideanSpace ℝ (Fin n))),\n    IsGaussian μ → IsGaussian ν →\n    (∀ i : Fin n, (∫ z, z i ∂μ) = 0) →\n    (∀ i : Fin n, (∫ z, z i ∂ν) = 0) →\n    (∀ i : Fin n, covariance (fun z => z i) (fun z => z i) μ =\n       covariance (fun z => z i) (fun z => ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "combinatorial-submodular-maxcut-sinkhorn",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "graph-slepian-area-laws",
+        "lean-gaussian-field",
+        "respaldo-lean-gaussian-field"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
       "problem_id": "mo-330926",
       "title": "Reduced Noetherian ring is the intersection of its localizations at primes associated to a nonzero-divisor",
       "outcome": "pending",
@@ -30958,6 +31123,93 @@
       "priority_score": 138
     },
     {
+      "problem_id": "oeis-a036820",
+      "title": "A036820: Number of partitions satisfying (cn(2,5) = cn(3,5) = 0).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T10:21:12.921141+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133587",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a036820",
+      "proofFile": "proofs/oeis-a036820.lean",
+      "lean_preview": "theorem main :\n    (∀ n : ℕ, 1 ≤ n → (a n : ℤ) = rowSum n) ∧\n    (∀ T : ℕ → ℤ, T 0 = 1 →\n      (∀ n : ℕ, 1 ≤ n →\n        T n = ∑ k ∈ (Finset.Icc 1 n).filter (fun k => hept k ≤ n), sgn k * T (n - hept k)) →\n      ∀ n : ℕ, T n = (a n : ℤ))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "hypercube-generalized-turan-q4",
+        "paper150-higher-dim-partitions"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 79
+    },
+    {
+      "problem_id": "mo-375150",
+      "title": "Two simple cases of quantifier elimination for Heyting algebras",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T10:21:12.791498+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133243",
+      "fields": [
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_375150",
+      "proofFile": "proofs/mo-375150.lean",
+      "lean_preview": "theorem main : CanEliminatePair ∧ CanEliminateMeet",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "openai-simple-polytope-diameter-certificates",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "mo-272570",
+      "title": "Local-to-global principle for equivalence of binary quadratic forms",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T10:21:11.26207+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133189",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_272570",
+      "proofFile": "proofs/mo-272570.lean",
+      "lean_preview": "theorem main :\n    ∀ f g : BinaryQuadraticForm,\n      f.disc = g.disc →\n      ¬ IsSquare f.disc →\n      (∀ (p : ℕ) [Fact p.Prime], f.TwistedEquiv ℤ_[p] g) →\n      f.TwistedEquiv ℤ g",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "operator",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "det-matrix-product-verification-certificates",
+        "local-certification-phase-boundary",
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "mo-317286",
       "title": "Nonabelian finite groups with \"locally commuting\" presentation",
       "outcome": "pending",
@@ -30990,6 +31242,71 @@
       ],
       "top_repo_score": 13,
       "priority_score": 123
+    },
+    {
+      "problem_id": "mo-419092",
+      "title": "Failure of Baire's grand theorem when the hypothesis is weakened to separable metric space",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T10:17:10.479487+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132074",
+      "fields": [
+        "Logic & Foundations",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_419092",
+      "proofFile": "proofs/mo-419092.lean",
+      "lean_preview": "theorem main :\n    ∃ (X Y : Type) (mX : MetricSpace X) (mY : MetricSpace Y),\n      letI := mX\n      letI := mY\n      TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.SeparableSpace Y ∧\n        ∃ f : X → Y, (∀ U : Set Y, IsOpen U → IsGδ (f ⁻¹' U)ᶜ) ∧\n          ∃ F : Set X, F.Nonempty ∧ IsClosed F",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "delegation-downward-closed-certificates",
+        "point-span-tangent-absorption",
+        "respaldo-point-span-tangent-absorption"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-335885",
+      "title": "Isoartinian and isosimple modules",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T10:17:08.305529+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132583",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_335885",
+      "proofFile": "proofs/mo-335885.lean",
+      "lean_preview": "theorem main : IsIsoartinian R M →\n    ∃ E : Submodule R M, (∀ N : Submodule R M, N ≠ ⊥ → N ⊓ E ≠ ⊥) ∧\n      ∃ S : Set (Submodule R M), sSupIndep S ∧ (∀ L ∈ S, IsIsosimple L) ∧ sSup S = E",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "artin"
+      ],
+      "matched_repos": [
+        "equiangular-lines-sharp-fixed-angle-families",
+        "erdos86-c4-full-q4",
+        "hitting-time-index-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "ternary-cap-set-growth-certificates",
+        "xy-chain-cmc-neel-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
     },
     {
       "problem_id": "mo-474344",
@@ -31060,6 +31377,71 @@
       "priority_score": 117
     },
     {
+      "problem_id": "mo-373769",
+      "title": "Finding k elements with count queries",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T10:17:07.626837+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132192",
+      "fields": [
+        "Computational Complexity"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_373769",
+      "proofFile": "proofs/mo-373769.lean",
+      "lean_preview": "theorem main : ∀ n k : ℕ, ∃ tree : Strategy n (Finset ℕ),\n    ∀ missing : Finset ℕ, (∀ i ∈ missing, i < n) → missing.card = k →\n      (tree.run (count missing)).1 = missing ∧\n        (tree.run (count missing)).2 ≤ ∑ i ∈ Finset.range (Nat.clog 2 n), min (2 ^ i) k",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "information"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "cogentic-deterministic-factoring-certificates",
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "unary-tracker-t-count-lower-bounds"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-241861",
+      "title": "Optimal Kakeya maximal bound for bushes",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T10:17:07.520058+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132307",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_241861",
+      "proofFile": "proofs/mo-241861.lean",
+      "lean_preview": "theorem main : ∀ d : ℕ, 1 ≤ d →\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (N : ℝ), 2 ≤ N →\n      ∀ (m : ℕ) (frame : Fin m → (Space (d + 1) ≃ₗᵢ[ℝ] Space (d + 1))),\n      (∀ a b : Fin m, a ≠ b →\n        1 / N ≤ dist (direction 0 (frame a)) (direction 0 (frame b))) →\n      (∀ u : Space (d + 1), ‖u‖ = 1 →\n        ∃ ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "frame"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "frame-erasure-grassmannian-geometry",
+        "optimal-transport-sinkhorn-geometry",
+        "paper150-higher-dim-partitions",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "harmonic-uncertainty-legendre-toeplitz"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 108
+    },
+    {
       "problem_id": "mo-212843",
       "title": "Proof of a Fourier pair with Bessel functions?",
       "outcome": "pending",
@@ -31094,6 +31476,109 @@
       ],
       "top_repo_score": 9,
       "priority_score": 120
+    },
+    {
+      "problem_id": "mo-160673",
+      "title": "Question in Wainwright's paper about signed support recovery in lasso",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T10:17:07.259176+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133842",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_160673",
+      "proofFile": "proofs/mo-160673.lean",
+      "lean_preview": "theorem main :\n    ∃ (n p : ℕ) (X : Matrix (Fin n) (Fin p) ℝ) (βstar : Fin p → ℝ) (w : Fin n → ℝ) (lam : ℝ)\n      (S : Finset (Fin p)) (βhat zhat : Fin p → ℝ),\n      0 < n ∧ 0 < lam ∧ (∀ j, j ∈ S ↔ βstar j ≠ 0) ∧\n      PDWSucceeds X (X *ᵥ βstar + w) lam S βstar βhat zhat ∧\n      ∃ j, Real.sign (βhat",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "primal-dual-2ecss-certificates",
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "respaldo-lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "matrix-verification-sharp-constant-and-nonscalar"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-500247",
+      "title": "A \"discriminant\" for finite groups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T10:17:07.156018+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132413",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_500247",
+      "proofFile": "proofs/mo-500247.lean",
+      "lean_preview": "theorem main : ∀ (G : Type) [Group G] [Finite G] (H : Subgroup G)\n    (R : Type) [CommRing R] [Algebra ℂ R] [MulSemiringAction G R] [SMulCommClass G ℂ R],\n    letI := Fintype.ofFinite (G ⧸ H)\n    ∀ V : Submodule ℂ R, (∀ h : H, ∀ v ∈ V, (h : G) • v ∈ V) →\n    ∀ r s : G ⧸ H → G,\n      (∀ q, QuotientGr",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "openai-strongly-polynomial-lp-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "grh-lean-linear-window-sharp-bounds",
+        "polynomial-master-equations-certificates",
+        "polynomial-decomposition-reconfig-certificates",
+        "polynomial-heat-collapse"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-95652",
+      "title": "Ideal class group isomorphic to $\\mathbb{Z}$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T10:07:39.395553+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133849",
+      "fields": [
+        "General Algebra",
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_95652",
+      "proofFile": "proofs/mo-95652.lean",
+      "lean_preview": "theorem main : IsDedekindDomain curve.CoordinateRing ∧ Infinite (ClassGroup curve.CoordinateRing)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "elliptic",
+        "group",
+        "ideal",
+        "ring"
+      ],
+      "matched_repos": [
+        "curve-isoperimetric-csf-geometry",
+        "openai-simple-polytope-diameter-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "physmath-knowledge-tree",
+        "point-span-tangent-absorption",
+        "respaldo-physmath-knowledge-tree"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
     },
     {
       "problem_id": "mo-182326",
@@ -31228,6 +31713,39 @@
       "priority_score": 112
     },
     {
+      "problem_id": "mo-341846",
+      "title": "Representations of the symmetric group from subgroups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T09:47:56.914144+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133688",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_341846",
+      "proofFile": "proofs/mo-341846.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (c : ConjClasses (Equiv.Perm (Fin n)) → Equiv.Perm (Fin n)),\n      (∀ C, ConjClasses.mk (c C) = C) →\n      ∀ V W : FDRep ℂ (Equiv.Perm (Fin n)),\n        Module.finrank ℂ (Representation.invariants V.ρ) =\n          Module.finrank ℂ (Representation.invariants W.ρ) →\n      ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "information"
+      ],
+      "matched_repos": [
+        "npt-bound-entanglement-sharp-dimension-family",
+        "openai-simple-polytope-diameter-certificates",
+        "coding-discrete-information-geometry",
+        "polynomial-master-equations-certificates",
+        "polynomial-decomposition-reconfig-certificates",
+        "paper150-higher-dim-partitions"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
       "problem_id": "mo-344912",
       "title": "Factoring a topological universal cover",
       "outcome": "pending",
@@ -31262,6 +31780,30 @@
       "priority_score": 99
     },
     {
+      "problem_id": "oeis-a377090",
+      "title": "A377090: a(0) = 0; thereafter, for n > 0, a(n) is the least integer (in absolute value) not yet in the sequence such that the absolute diff",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T09:47:54.609074+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133630",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a377090",
+      "proofFile": "proofs/oeis-a377090.lean",
+      "lean_preview": "theorem main : (∀ z : ℤ, ∃ n : ℕ, a n = z) ∧\n    ∀ n : ℕ, |(|(a n : ℝ)| - (n : ℝ) / 2)| < 2 * Real.log (n + 2)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
       "problem_id": "arxiv-2302.00760",
       "title": "Random walks on regular trees can not be slowed down",
       "outcome": "pending",
@@ -31292,6 +31834,41 @@
       ],
       "top_repo_score": 8,
       "priority_score": 106
+    },
+    {
+      "problem_id": "mo-466781",
+      "title": "Isomorphic objects have the same dimension (pivotal categories)",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T09:47:53.217601+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133652",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_466781",
+      "proofFile": "proofs/mo-466781.lean",
+      "lean_preview": "theorem main : ∀ (C : Type u) [Category.{v} C] [MonoidalCategory C] [RigidCategory C]\n    (P : PivotalStructure C) (X Y : C), Nonempty (X ≅ Y) → dim P X = dim P Y",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "monoid",
+        "tensor",
+        "trace"
+      ],
+      "matched_repos": [
+        "pauli-weyl-quantum-ricci-curvature",
+        "paper146-quantum-texture-barriers",
+        "quantum-hedetniemi-operator-calculus",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "npt-bound-entanglement-sharp-dimension-family"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
     },
     {
       "problem_id": "mo-347732",
@@ -40936,6 +41513,39 @@
       ],
       "top_repo_score": 10,
       "priority_score": 91
+    },
+    {
+      "problem_id": "AuslanderReiten.auslander_reiten.variants.normal",
+      "title": "The Auslander-Reiten conjecture — normal",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-11-28T16:37:58.563213+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/31006",
+      "fields": [
+        "Category Theory",
+        "Commutative Algebra"
+      ],
+      "difficulty": 32,
+      "module": "FormalConjectures.Paper.AuslanderReiten",
+      "proofFile": "proofs/AuslanderReiten.auslander_reiten.variants.normal.lean",
+      "lean_preview": "theorem auslander_reiten.variants.normal [IsDomain R] [IsIntegrallyClosed R]\n    (hMR : ∀ i > 0, Subsingleton (Abelian.Ext (ModuleCat.of R M) (ModuleCat.of R R) i))\n    (hMM : ∀ i > 0, Subsingleton (Abelian.Ext (ModuleCat.of R M) (ModuleCat.of R M) i)) :\n    Module.Projective R M",
+      "open_steps_remaining": [
+        "AuslanderReiten.auslander_reiten.variants.normal.R1.H1"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "mathlib-plane-tree-catalan"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 88
     },
     {
       "problem_id": "Green3.green_3",

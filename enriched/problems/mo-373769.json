@@ -1,0 +1,36 @@
+{
+  "id": "mo-373769",
+  "title": "Finding k elements with count queries",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/373769",
+  "module": "OMAStatements.S_mo_373769",
+  "file": "statements/mo-373769.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373769.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a 'count in range' query access to an array of $N$ elements, our goal is to find $K$ missing elements with as few queries as possible (worst case, deterministic).\n\nTo clarify, we can query\n\nhow many missing elements are in range $[i, j]$?\n\nfor any $0\\leq i\\leq j<N.$\n\nIt's easy to see that we can accomplish this task with $K \\log N$ queries (simply using binary search for each of the $K$ elements). But our query potentially returns $\\log K$ bits of information. Can we do better?\n\nAny reference is appreciated. Thank you good people!",
+  "lean": "theorem main : ∀ n k : ℕ, ∃ tree : Strategy n (Finset ℕ),\n    ∀ missing : Finset ℕ, (∀ i ∈ missing, i < n) → missing.card = k →\n      (tree.run (count missing)).1 = missing ∧\n        (tree.run (count missing)).2 ≤ ∑ i ∈ Finset.range (Nat.clog 2 n), min (2 ^ i) k",
+  "solution": {
+    "problem_id": "mo-373769",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132192",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T10:17:07.626837+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:37:06Z"
+}

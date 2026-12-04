@@ -1,9 +1,11 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-04T04:27:02Z` (Cycle #68). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-04T04:37:21Z` (Cycle #69). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (647 enriched items)
+## Domain: `algebra_complexity_coding_info` (656 enriched items)
 
+- **`Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3
+  - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3.json`
 - **`Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1.R1.H4`** (`step` / `proof`, 2026-12-04) — Step H4 of Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1
   - Repos: `erdos-1033-triangle-degree-sum`, `monotone-splitting-cayley-geometry`, `paper152-monotone-crossing-extremality-rydberg`, `erdos-128-sparse-halves` | Detail: `enriched/problems/Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1.R1.H4.json`
 - **`oeis-a077128`** (`pending` / `proof`, 2026-12-04) — A077128: Smallest number greater than the previous term which is relatively prime to each of the group of the next n numbers.
@@ -57,12 +59,16 @@ Updated `2026-12-04T04:27:02Z` (Cycle #68). Each entry includes the Lean 4 theor
   - Lean: `theorem main :     ∀ (p : ℕ) [Fact p.Prime] (R : Type) [CommRing R] [CharP R p],       CategoryTheory.Epi (CommRingCat.ofHom (frobenius R p)) →         Function.Surjective (frobeni`
 - **`Erdos101.erdos_101.R1.H2.R3.H2.R1.H2.R1.H3.R3.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Erdos101.erdos_101.R1.H2.R3.H2.R1.H2.R1.H3
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R1.H2.R3.H2.R1.H2.R1.H3.R3.H2.json`
-- **`mo-441345`** (`pending` / `proof`, 2026-12-04) — n-ary (polyadic) group "defined for tuples"
-  - Repos: `det-matrix-product-verification-certificates`, `hypercube-generalized-turan-q4`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/mo-441345.json`
-  - Lean: `theorem main : ∀ (G : Type*) [Nonempty G] (p : List G → G),     HasGroupProducts p ↔ ∃ group : Group G,       letI : Group G := group       ∀ xs : List G, xs ≠ [] → p xs = xs.prod`
 
-## Domain: `analytic_number_theory_arithmetic` (378 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (384 enriched items)
 
+- **`arxiv-2409.19103`** (`open` / `reduction_root`, 2026-12-04) — Rigid circle domains with non-removable boundaries
+  - Repos: `orthogonal-minimax-coherence-and-conference-rigidity`, `respaldo-riemann-prime-resolvent`, `respaldo-riemann-resolvent-programme`, `riemann-prime-resolvent` | Detail: `enriched/problems/arxiv-2409.19103.json`
+  - Lean: `theorem main :     ∀ (U V : Set Sphere) (f : Sphere → Sphere),       IsCircleDomain U → IsCircleDomain V →       IsConformallyRemovable (frontier U) → IsConformalEquivalence f U V `
+  - **Open reduction steps remaining (5):** `arxiv-2409.19103.R1.H1.R1.H2.R1.H1, arxiv-2409.19103.R1.H1.R1.H1.R1.H1, arxiv-2409.19103.R1.H1.R1.H1, arxiv-2409.19103.R1.H1.R1.H2, arxiv-2409.19103.R1.H1`
+- **`oeis-a179289`** (`pending` / `disproof`, 2026-12-04) — A179289: Smallest index k such that prime(k)*2^n-1 is prime, or zero if there is no prime.
+  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `hitting-time-index-certificates` | Detail: `enriched/problems/oeis-a179289.json`
+  - Lean: `theorem main : a 42228 = 0 ∧ ∀ n : ℕ, 1 ≤ n → n < 42228 → a n ≠ 0`
 - **`Erdos396.erdos_396.R3.H2.R1.H2.R2.H3.R3.H3.R2.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos396.erdos_396.R3.H2.R1.H2.R2.H3.R3.H3
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/Erdos396.erdos_396.R3.H2.R1.H2.R2.H3.R3.H3.R2.H3.json`
 - **`Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1.R1.H4`** (`step` / `proof`, 2026-12-04) — Step H4 of Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1
@@ -111,15 +117,11 @@ Updated `2026-12-04T04:27:02Z` (Cycle #68). Each entry includes the Lean 4 theor
 - **`mo-235797`** (`pending` / `proof`, 2026-12-04) — Number of rooted spanning forests
   - Repos: `lean-rooted-tree-polymer-expansion`, `respaldo-rooted-tree-catalan-closure`, `spectral-graph-extremal-geometry`, `extremal-spectral-graph-envelopes` | Detail: `enriched/problems/mo-235797.json`
   - Lean: `theorem main : ∀ (V : Type) [Finite V] (G : SimpleGraph V) (s t : V),     G.Connected → s ≠ t →     Nat.card (separatingForests G s t) ≤ G.dist s t * Nat.card (spanningTrees G)`
-- **`mo-222477`** (`pending` / `proof`, 2026-12-04) — Nonconvex function on the singular value vectors of projected matrix
-  - Repos: `matrix-verification-sharp-constant-and-nonscalar`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/mo-222477.json`
-  - Lean: `theorem main :     (∀ (E F : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]       [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ`
-- **`mo-202966`** (`pending` / `proof`, 2026-12-04) — How to handle a polynomial whose roots exhibit obvious symmetry
-  - Repos: `complex-polynomial-szego-mahler-geometry`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `radical-turnpike-galois-barriers-and-sdp` | Detail: `enriched/problems/mo-202966.json`
-  - Lean: `theorem main :     (∀ (p : ℂ[X]), 0 < p.natDegree → ∀ c u : ℂ, u ≠ 0 →       (p.roots.map (rotate c u) = p.roots ↔         u = 1 ∨ c = centroid p ∧ (∀ j : ℕ,           (p.comp (X +`
 
-## Domain: `erdos_combinatorics_graphs` (248 enriched items)
+## Domain: `erdos_combinatorics_graphs` (249 enriched items)
 
+- **`Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3
+  - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3.json`
 - **`Erdos396.erdos_396.R3.H2.R1.H2.R2.H3.R3.H3.R2.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos396.erdos_396.R3.H2.R1.H2.R2.H3.R3.H3
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/Erdos396.erdos_396.R3.H2.R1.H2.R2.H3.R3.H3.R2.H3.json`
 - **`Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R2.H2.R3.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos101.erdos_101.R1.H1.R2.H2.R3.H4.R2.H2
@@ -163,11 +165,8 @@ Updated `2026-12-04T04:27:02Z` (Cycle #68). Each entry includes the Lean 4 theor
 - **`mo-231685`** (`pending` / `proof`, 2026-12-04) — Calculating a Combinatorial Generalization of Planar Convex Hulls
   - Repos: `spectral-graph-extremal-geometry`, `extension-complexity-nonadditivity-certificates`, `non-tracial-kms-ancilla-collapse-ricci`, `psd-graph-positivity-clifford-chasm` | Detail: `enriched/problems/mo-231685.json`
   - Lean: `theorem main :     (∀ (n : ℕ) (ok : Tour n → Prop),       (∀ s, compatible ok s ↔ independent (forbiddenQuartets ok) s) ∧       (∀ s, maximalCompatible ok s ↔ independent (forbidde`
-- **`arxiv-2410.19076`** (`pending` / `proof`, 2026-12-04) — Minimizing Monochromatic Subgraphs of $K_{n,n}$
-  - Repos: `hbar-perfect-edmonds-clifford`, `heisenberg-large-davenport`, `unary-tracker-t-count-lower-bounds`, `hypercube-edge-c6-q4` | Detail: `enriched/problems/arxiv-2410.19076.json`
-  - Lean: `theorem main :     ∀ (r t : ℕ), 0 < r → 0 < t →       let x : ℝ := t       let y : ℝ := r       (t ^ 2 ≤ r → r ≤ t * (t + 1) →         IsLeast {m | Feasible r m}           (2 / x +`
 
-## Domain: `general` (211 enriched items)
+## Domain: `general` (215 enriched items)
 
 - **`oeis-a299640`** (`pending` / `proof`, 2026-12-04) — A299640: a(0) = 0, and for n > 0, (a(n)) gives the indices n for which d(n) < d(k) for k < n, where d is the difference sequence of (cos k 
   - Repos: none | Detail: `enriched/problems/oeis-a299640.json`
@@ -227,7 +226,7 @@ Updated `2026-12-04T04:27:02Z` (Cycle #68). Each entry includes the Lean 4 theor
   - Repos: `erdos-1033-triangle-degree-sum`, `openai-simple-polytope-diameter-certificates`, `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ` | Detail: `enriched/problems/oeis-a333852.json`
   - Lean: `theorem main :   ∀ (m : ℕ) (D : Finset (ZMod (m*m + m + 1))),     0 < m →     (∀ c : ZMod (m*m + m + 1), c ≠ 0 →       ∃! p : ZMod (m*m + m + 1) × ZMod (m*m + m + 1),         p.1 ∈`
 
-## Domain: `spectral_matrix_operator_pde` (419 enriched items)
+## Domain: `spectral_matrix_operator_pde` (423 enriched items)
 
 - **`Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1.R1.H4`** (`step` / `proof`, 2026-12-04) — Step H4 of Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1
   - Repos: `erdos-1033-triangle-degree-sum`, `monotone-splitting-cayley-geometry`, `paper152-monotone-crossing-extremality-rydberg`, `erdos-128-sparse-halves` | Detail: `enriched/problems/Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1.R1.H4.json`

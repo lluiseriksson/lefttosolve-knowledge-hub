@@ -1,0 +1,85 @@
+{
+  "id": "oeis-a393831",
+  "title": "A393831: Number of derangements p of n points on a circle such that if x is next to y, then p(x) is not next to p(y).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A393831",
+  "module": "OMAStatements.S_oeis_a393831",
+  "file": "statements/oeis-a393831.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a393831.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: series for log(a(n)/n!) begins with -3 - 5/n - 11/n^2 - ... · Stronger Conjecture: There is a series log(a(n)/n!) = -3 - 5 n^-1 - 11 n^-2 - 145/6 n^-3 + ... + f(n) where f(n) goes to zero faster than any n^-k. Comparing with A000166, where log(A000166(n)/n!) = -1 + 0/n + 0/n^2 + ... + O(1/(n+1)!), I suspect the subpolynomial correction term f(n) is nonzero for this sequence. Empirically, it seems for n >= 6, f(n) is negative for n = 0,1 mod 4 and positive for n = 2,3 mod 4. Furthermore, an empirical estimate for the order of this term is f(n) = O(1/sqrt((n-3/2)!)) = O((n+1)!!/n!).",
+  "lean": "theorem main :\n    ∃ c : ℕ → ℝ, c 0 = -3 ∧ c 1 = -5 ∧ c 2 = -11 ∧ c 3 = -(145 / 6) ∧\n      ∀ k : ℕ, Filter.Tendsto\n        (fun n : ℕ => (n : ℝ) ^ k *\n          (logProbability n - (Finset.range (k + 1)).sum (fun i => c i / (n : ℝ) ^ i)))\n        Filter.atTop (nhds 0)",
+  "solution": {
+    "problem_id": "oeis-a393831",
+    "handle": "manolosake",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134157",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T11:06:36.344108+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a393831.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "by\n  classical\n  let D (n : ℕ) : Finset (Equiv.Perm (Fin n)) := univ.filter (fun p => ∀ x, p x ≠ x)\n  let bad {n : ℕ} (p : Equiv.Perm (Fin n)) : ℕ :=\n    ((univ : Finset (Fin n × Fin n)).filter (fun e => e.1 < e.2 ∧ Adjacent e.1 e.2 ∧ Adjac"
+    },
+    {
+      "id": "oeis-a393831.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "by\n  classical\n  let D (n : ℕ) : Finset (Equiv.Perm (Fin n)) := univ.filter (fun p => ∀ x, p x ≠ x)\n  let bad {n : ℕ} (p : Equiv.Perm (Fin n)) : ℕ :=\n    ((univ : Finset (Fin n × Fin n)).filter (fun e => e.1 < e.2 ∧ Adjacent e.1 e.2 ∧ Adjac"
+    },
+    {
+      "id": "oeis-a393831.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "by\n  classical\n  let D (n : ℕ) : Finset (Equiv.Perm (Fin n)) := univ.filter (fun p => ∀ x, p x ≠ x)\n  let bad {n : ℕ} (p : Equiv.Perm (Fin n)) : ℕ :=\n    ((univ : Finset (Fin n × Fin n)).filter (fun e => e.1 < e.2 ∧ Adjacent e.1 e.2 ∧ Adjac"
+    },
+    {
+      "id": "oeis-a393831.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "let p := fun n : ℕ => Real.exp 3 * ((count n : ℝ)/(n.factorial:ℝ))\n  ∃ b : ℕ → ℝ, ∀ k : ℕ, Tendsto (fun n : ℕ =>\n    (n:ℝ)^k * (p n - ∑ j ∈ Finset.range (k+1), b j / (n:ℝ)^j)) atTop (𝓝 0)"
+    },
+    {
+      "id": "oeis-a393831.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "let p := fun n : ℕ => Real.exp 3 * ((count n : ℝ)/(n.factorial:ℝ))\n  ∀ b : ℕ → ℝ, (∀ k : ℕ, k≤3 → Tendsto (fun n : ℕ =>\n    (n:ℝ)^k * (p n - ∑ j ∈ Finset.range (k+1), b j / (n:ℝ)^j)) atTop (𝓝 0)) →\n    b 0=1 ∧ b 1= -5 ∧ b 2=3/2 ∧ b 3=10"
+    },
+    {
+      "id": "oeis-a393831.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ (g b : ℕ → ℝ) (a : ℝ), b 0=1 →\n    (∀ k : ℕ, Tendsto (fun n : ℕ => (n:ℝ)^k *\n      (Real.exp a * g n - ∑ j ∈ Finset.range (k+1), b j/(n:ℝ)^j)) atTop (𝓝 0)) →\n    ∃ c : ℕ → ℝ, c 0= -a ∧ c 1=b 1 ∧ c 2=b 2-(b 1)^2/2 ∧\n      c 3=b 3-b 1*b 2+("
+    }
+  ],
+  "enriched_utc": "2026-12-04T04:36:59Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-419092",
+  "title": "Failure of Baire's grand theorem when the hypothesis is weakened to separable metric space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/419092",
+  "module": "OMAStatements.S_mo_419092",
+  "file": "statements/mo-419092.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419092.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The statement of Baire grand theorem gives a characterization of Baire class 1 functions between a completely metrizable separable space (aka Polish space) and a separable metrizable space. The statement is the following:\n\nLet $X$ be a Polish space, $Y$ separable metric space and $f:X\\rightarrow Y$. Then the following are equivalent:\n\n• $f$ is Baire class $1$, i.e. the preimages of open sets are $F_\\sigma$ sets.\n\n• $f\\upharpoonright F$ (the restriction of $f$ on $F$) has a point of continuity for every non-empty closed set $F\\subseteq X$.\n\n• $\\inf\\{\\text{osc}_{f\\upharpoonright F}(x) \\mid x \\in F\\} = 0$ for every non-empty closed set $F\\subseteq X$.\n\nI recall that $\\text{osc}_f(x) = \\inf\\{\\text{diam}(f(U))\\mid x \\in \\text{dom(f)}, U \\text{ open nbhd of }x\\}$.\n\nThe equivalence $2 \\Leftrightarrow 3$ is not that interesting and is a straightforward application of Baire category theorem (which guarantees us that every Polish space is hereditary Baire). Also $1\\Leftrightarrow 2$ relies on Baire category theorem.\n\nBut if we drop the assumption that $X$ is completely metrizable (hence denying us to invoke Baire category theorem) then the equivalence of the statement above no longer …",
+  "lean": "theorem main :\n    ∃ (X Y : Type) (mX : MetricSpace X) (mY : MetricSpace Y),\n      letI := mX\n      letI := mY\n      TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.SeparableSpace Y ∧\n        ∃ f : X → Y, (∀ U : Set Y, IsOpen U → IsGδ (f ⁻¹' U)ᶜ) ∧\n          ∃ F : Set X, F.Nonempty ∧ IsClosed F ∧\n            ∀ x ∈ F, ¬ ContinuousWithinAt f F x",
+  "solution": {
+    "problem_id": "mo-419092",
+    "handle": "kenja-b",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (high)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132074",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T10:17:10.479487+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:37:04Z"
+}

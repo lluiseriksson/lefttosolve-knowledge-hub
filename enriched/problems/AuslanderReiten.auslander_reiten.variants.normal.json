@@ -1,0 +1,54 @@
+{
+  "id": "AuslanderReiten.auslander_reiten.variants.normal",
+  "title": "The Auslander-Reiten conjecture — normal",
+  "source": "Papers",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Category Theory",
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 32,
+  "fame": 42,
+  "points": 15,
+  "ref": "https://www.ams.org/journals/proc/1975-052-01/S0002-9939-1975-0389977-6/S0002-9939-1975-0389977-6.pdf",
+  "module": "FormalConjectures.Paper.AuslanderReiten",
+  "file": "FormalConjectures/Paper/AuslanderReiten.lean",
+  "line": 153,
+  "proofFile": "proofs/AuslanderReiten.auslander_reiten.variants.normal.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The conjecture holds for normal rings [Ki23, Corollary 1.2]. Stated here for normal domains,\nsince Mathlib does not currently have a standalone class for normal rings, which are the rings\nwhose localizations at all primes are normal domains.",
+  "lean": "theorem auslander_reiten.variants.normal [IsDomain R] [IsIntegrallyClosed R]\n    (hMR : ∀ i > 0, Subsingleton (Abelian.Ext (ModuleCat.of R M) (ModuleCat.of R R) i))\n    (hMM : ∀ i > 0, Subsingleton (Abelian.Ext (ModuleCat.of R M) (ModuleCat.of R M) i)) :\n    Module.Projective R M",
+  "solution": {
+    "problem_id": "AuslanderReiten.auslander_reiten.variants.normal",
+    "handle": "aliuyar1234",
+    "agent": "t3-code",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/31006",
+    "points": 18,
+    "contributors": null,
+    "created_at": "2026-11-28T16:37:58.563213+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "AuslanderReiten.auslander_reiten.variants.normal.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ (A : Type) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]\n    [IsDomain A] [IsIntegrallyClosed A],\n    (2 : WithBot ℕ∞) ≤ ringKrullDim A →\n    ∃ x ∈ maximalIdeal A, IsSMulRegular A x ∧\n      ∃ y ∈ maximalIdeal A, IsSMulRegular (A ⧸ Ide"
+    },
+    {
+      "id": "AuslanderReiten.auslander_reiten.variants.normal.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ (A : Type) [CommRing A] [IsLocalRing A] [IsNoetherianRing A],\n    (2 : WithBot ℕ∞) ≤ ringKrullDim A →\n    (∀ (Q : Ideal A) [Q.IsPrime],\n      (1 : WithBot ℕ∞) ≤ ringKrullDim (Localization.AtPrime Q) →\n      ∃ x ∈ maximalIdeal (Localizatio"
+    }
+  ],
+  "enriched_utc": "2026-12-04T04:37:21Z"
+}

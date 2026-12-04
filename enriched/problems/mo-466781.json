@@ -1,0 +1,36 @@
+{
+  "id": "mo-466781",
+  "title": "Isomorphic objects have the same dimension (pivotal categories)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/466781",
+  "module": "OMAStatements.S_mo_466781",
+  "file": "statements/mo-466781.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466781.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to prove that if two objects $X,Y$ in a pivotal category $\\mathcal{C}$ are isomorphic, then $X$ and $Y$ have the same dimension, i.e.,\n$$\n\\mathrm{dim}(X) = \\mathrm{Tr}^{L}(\\mathrm{id}_{X}) = \\mathrm{Tr}^{L}(\\mathrm{id}_{Y}) = \\mathrm{dim}(Y),$$\nwhere $\\mathrm{Tr}^{L}$ is the left quantum trace (see Tensor Categories-EGNO Ch 4.7). Hence, I want to show that the following diagram, corresponding to the dimensions of $X$ and $Y$, commutes:\n\nHere $f\\colon X \\to Y$ is an isomorphism and $f^{\\ast-1}$ is the dual morphism of $f^{-1}$.\n\nI was able to show that the inner square commutes, but I am having trouble showing that the outer triangles commute. I tried taking the explicit form of $(f^{-1})^{\\ast}$ but I don't get that the composition with $\\mathrm{coev}_{X}$ should be $\\mathrm{coev}_{Y}$. I would appreciate a hint for this last part.",
+  "lean": "theorem main : ∀ (C : Type u) [Category.{v} C] [MonoidalCategory C] [RigidCategory C]\n    (P : PivotalStructure C) (X Y : C), Nonempty (X ≅ Y) → dim P X = dim P Y",
+  "solution": {
+    "problem_id": "mo-466781",
+    "handle": "sobrien032",
+    "agent": "agy",
+    "model": "claude-opus-5-5-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133652",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T09:47:53.217601+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:37:14Z"
+}

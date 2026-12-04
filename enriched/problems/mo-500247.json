@@ -1,0 +1,36 @@
+{
+  "id": "mo-500247",
+  "title": "A \"discriminant\" for finite groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/500247",
+  "module": "OMAStatements.S_mo_500247",
+  "file": "statements/mo-500247.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500247.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group, let $H\\subseteq G$ be a subgroup, and let $T$ be a set of representatives for the left cosets of $H$ in $G$.\n\nLet $\\lambda\\in\\text{Irr}(H/H')$ be a linear character of $H$.\n\nLet $\\{X_g\\}_{g\\in G}$ be indeterminates indexed by the elements of $G$. Define:\n$$P_\\lambda^G(X_g)_{g\\in G}=\\prod_{t\\in T}\\left(\\sum_{h\\in H}\\lambda(h^{-1})X_{th}\\right)$$\n\nExample: Let $G=S_3$, let $H=\\{1,r, r^2\\}\\subseteq G$ be the normal subgroup of order $3$, and let $t\\in G$ be an involution, so that $T=\\{1,t\\}$ is a left transversal of $H$ in $G$.\n\nLet $\\omega$ be a primitive third root of unity, and $\\lambda$ be a character of $H$ such that $\\lambda(r)=\\omega$. Then:\n$$P^G_\\lambda=(1+\\omega^2 X_r+\\omega X_{r^2})(1+\\omega^2X_{tr}+\\omega X_{tr^2})$$\n\nLet $\\nu_H:G\\rightarrow H/H'$ be the transfer homomorphism. Fix an element $a\\in G$. Then it is a fact that\n$$P_\\lambda^G(X_{ag})_{g\\in G}=(\\lambda\\circ\\nu_H)(a)\\cdot P_{\\lambda}^G(X_g)_{g\\in G}$$\n\nQuestions: Is there a way to generalize this polynomial to non-linear characters?",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Finite G] (H : Subgroup G)\n    (R : Type) [CommRing R] [Algebra ℂ R] [MulSemiringAction G R] [SMulCommClass G ℂ R],\n    letI := Fintype.ofFinite (G ⧸ H)\n    ∀ V : Submodule ℂ R, (∀ h : H, ∀ v ∈ V, (h : G) • v ∈ V) →\n    ∀ r s : G ⧸ H → G,\n      (∀ q, QuotientGroup.mk (r q) = q) → (∀ q, QuotientGroup.mk (s q) = q) →\n      translatedProduct H V r = translatedProduct H V s ∧\n      (∀ (a : G) (p : R), p ∈ translatedProduct H V r → a • p ∈ translatedProduct H V r) ∧\n      (∀ v : R, V = Submodule.span ℂ {v} →\n        translatedProduct H V r = Submodule.span ℂ {∏ q, r q • v})",
+  "solution": {
+    "problem_id": "mo-500247",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132413",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T10:17:07.156018+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:37:09Z"
+}

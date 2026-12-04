@@ -1,0 +1,36 @@
+{
+  "id": "mo-335885",
+  "title": "Isoartinian and isosimple modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/335885",
+  "module": "OMAStatements.S_mo_335885",
+  "file": "statements/mo-335885.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-335885.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading this article by A. Facchini and Z. Nazemian, in wich they discuss modules with chain conditions up to isomorphism. A couple of the main concepts are the following:\n\nDefinition\nWe say that an $R$-module $M$ is isoartinian if for every descending chain $M\\geq M_{1}\\geq M_{2}\\geq\\cdots$ of submodules of $M$, there exists an index $n\\geq 1$ such that $M_{n}$ is isomorphic to $M_{i}$, for every $i\\geq n$\n\nDefinition\nWe say that an $R$-module $M$ is isosimple if it is non zero and every non zero submodule of $M$, is isomorphic to $M$.\n\nIn sake of my question it will be necessary to know the following facts:\n\nFact 1 Every submodule $N$ of an isoartinian $R$-module $M$ is itself isoartinian.\n\nFact 2 Every isoartinian $R$-module $M$ contains an isosimple submodule $L$.\n\nI'm trying to write down (with full details) the proof of Theorem 2.9, which establishes the following:\n\nTheorem Any isoartinian $R$-module $M$ contains an essential submodule that is a direct sum of isosimple modules.\n\nProof Let $S$ denote the set of all families of independent isosimple submodules of $M$. By Zorn's Lemma, $S$ has a maximal member $W=\\{V_{\\lambda}\\mid\\lambda\\in\\Lambda\\}$. Since every non-zero …",
+  "lean": "theorem main : IsIsoartinian R M →\n    ∃ E : Submodule R M, (∀ N : Submodule R M, N ≠ ⊥ → N ⊓ E ≠ ⊥) ∧\n      ∃ S : Set (Submodule R M), sSupIndep S ∧ (∀ L ∈ S, IsIsosimple L) ∧ sSup S = E",
+  "solution": {
+    "problem_id": "mo-335885",
+    "handle": "kenja-b",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132583",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T10:17:08.305529+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:37:05Z"
+}

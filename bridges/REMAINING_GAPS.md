@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T04:27:02Z` (Cycle #68).
+Updated `2026-12-04T04:37:21Z` (Cycle #69).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -34,6 +34,8 @@ Updated `2026-12-04T04:27:02Z` (Cycle #68).
   - Open step: `oeis-a338139.R1.H2`
 - **`oeis-a377236`** (1 open steps remaining; repos: paper144-pythagorean-hl-pairs)
   - Open step: `oeis-a377236.R1.H2`
+- **`AuslanderReiten.auslander_reiten.variants.normal`** (1 open steps remaining; repos: ac0-not-in-bqac0-qpoly-certificates, mathlib-plane-tree-catalan)
+  - Open step: `AuslanderReiten.auslander_reiten.variants.normal.R1.H1`
 - **`oeis-a343268`** (1 open steps remaining; repos: ac0-not-in-bqac0-qpoly-certificates)
   - Open step: `oeis-a343268.R1.H2`
 - **`oeis-a282562`** (1 open steps remaining; repos: general)
@@ -72,19 +74,15 @@ Updated `2026-12-04T04:27:02Z` (Cycle #68).
 - **`oeis-a308728`** (2 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, erdos-1033-triangle-degree-sum, ternary-cap-set-growth-certificates, vinogradov-two-source-extractors-certificates)
   - Open step: `oeis-a308728.R1.H1`
   - Open step: `oeis-a308728.R1.H2`
-- **`oeis-a356430`** (2 open steps remaining; repos: heisenberg-large-davenport, ac0-not-in-bqac0-qpoly-certificates, equiangular-lines-sharp-fixed-angle-families, jordan-spin-factor-and-lie-border-rank, positive-grassmannian-plucker-chasm)
-  - Open step: `oeis-a356430.R1.H1`
-  - Open step: `oeis-a356430.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `54` steps solved in last 24h (`3456` total solved steps)
-- **`Erdos101.erdos_101`**: `20` steps solved in last 24h (`1111` total solved steps)
+- **`Erdos1052.erdos_1052`**: `55` steps solved in last 24h (`3456` total solved steps)
+- **`Erdos101.erdos_101`**: `21` steps solved in last 24h (`1112` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `6` steps solved in last 24h (`933` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `7` steps solved in last 24h (`933` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `6` steps solved in last 24h (`323` total solved steps)
-- **`RiemannHypothesis.lagarias_criterion`**: `5` steps solved in last 24h (`11` total solved steps)
-- **`Erdos396.erdos_396`**: `3` steps solved in last 24h (`905` total solved steps)
+- **`Erdos396.erdos_396`**: `4` steps solved in last 24h (`905` total solved steps)
 - **`Erdos1135.erdos_1135`**: `3` steps solved in last 24h (`30` total solved steps)
 - **`ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable`**: `2` steps solved in last 24h (`11` total solved steps)
 - **`Erdos599.erdos_599`**: `2` steps solved in last 24h (`8` total solved steps)
@@ -92,6 +90,8 @@ Updated `2026-12-04T04:27:02Z` (Cycle #68).
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `2` steps solved in last 24h (`102` total solved steps)
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `2` steps solved in last 24h (`8` total solved steps)
+- **`arxiv-2409.19103`**: `1` steps solved in last 24h (`5` total solved steps)
+- **`AuslanderReiten.auslander_reiten.variants.normal`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a202274`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a064097`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`Erdos665.erdos_665`**: `1` steps solved in last 24h (`2` total solved steps)
@@ -107,4 +107,3 @@ Updated `2026-12-04T04:27:02Z` (Cycle #68).
 - **`Kourovka.1.74.kourovka_1_74.variants.tarski_monster`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a282318`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`Erdos1056.erdos_1056.variants.noll_simmons`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`oeis-a338139`**: `1` steps solved in last 24h (`1` total solved steps)

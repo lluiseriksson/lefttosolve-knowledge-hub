@@ -1,0 +1,36 @@
+{
+  "id": "mo-344191",
+  "title": "Slepian's Lemma for Range?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/344191",
+  "module": "OMAStatements.S_mo_344191",
+  "file": "statements/mo-344191.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344191.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\vec{x}$ and $\\vec{y}$ be zero mean $n$-variate Gaussian variables with covariances $\\Sigma^x, \\Sigma^y$. Suppose they have identical marginals ($\\sigma_{i,i}^x = \\sigma_{i,i}^y$ for all $i$), and otherwise $\\sigma_{i,j}^x \\le \\sigma_{i,j}^y$. Let $R$ be the range function defined as\n$$\nR\\left(\\vec{x}\\right) = \\max_i x_i - \\min_i x_i.\n$$\nIs there something like Slepian's Lemma which would imply that\n$$\n\\mathcal{P}\\left(R(\\vec{x}) \\ge t\\right) \\ge\n\\mathcal{P}\\left(R(\\vec{y}) \\ge t\\right)?\n$$\n\n(I tried to use a result from Muller 2001 by showing that the exceedance indicator function is 'submodular', but it turns out not to be the case. The range function is submodular, and so the inequality holds for the expected range, I think.)\n\nedit: I had the inequality the wrong way, h/t @mike.",
+  "lean": "theorem main : ∀ (n : ℕ) (hn : 0 < n) (μ ν : Measure (EuclideanSpace ℝ (Fin n))),\n    IsGaussian μ → IsGaussian ν →\n    (∀ i : Fin n, (∫ z, z i ∂μ) = 0) →\n    (∀ i : Fin n, (∫ z, z i ∂ν) = 0) →\n    (∀ i : Fin n, covariance (fun z => z i) (fun z => z i) μ =\n       covariance (fun z => z i) (fun z => z i) ν) →\n    (∀ i j : Fin n, i ≠ j → covariance (fun z => z i) (fun z => z j) μ ≤\n       covariance (fun z => z i) (fun z => z j) ν) →\n    ∀ t : ℝ, ν {z | t ≤ coordinateRange hn z} ≤ μ {z | t ≤ coordinateRange hn z}",
+  "solution": {
+    "problem_id": "mo-344191",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110302",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T11:00:26.89766+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:37:01Z"
+}

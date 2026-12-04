@@ -1,0 +1,36 @@
+{
+  "id": "mo-375150",
+  "title": "Two simple cases of quantifier elimination for Heyting algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/375150",
+  "module": "OMAStatements.S_mo_375150",
+  "file": "statements/mo-375150.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375150.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This extracts a simple case from a cross-post at cs.SE.\n\nHere is a fact about Intuitionistic Propositional Logic:\n\nA formula $p$ is equivalent to a formula of the form $q \\lor \\neg q$ if and only if $\\neg p$ is false.\n\nThis can be reformulated in algebraic semantics:\n\nFor any Heyting algebra $H$ and any element $p\\in H$, there exists a $q\\in H$ with $p=q\\lor\\neg q$ if and only if $\\neg p=\\bot$ (the bottom element of $H$).\n\nThis eliminates an existential quantifier, in the sense of finding an equivalent condition on $p$ which does not involve any \"there exists\" statement.\n\nThis leads to the question that interests me:\n\nGiven a pair of elements $p,p'$ in a Heyting algebra $H$, when can they be written as $p=q\\lor\\neg q$ and $p'=q'\\lor\\neg q'$ with $q\\land q'=\\bot$?\n\nIs it possible to eliminate existential quantifiers here too?\n\nMuch later -- update: a still simpler similar question which I also do not know anything about.\n\nCan one eliminate the existential quantifier from the following formula (in the language of Heyting algebras):\n$$\n\\exists x\\ p = (q\\land x)\\lor\\neg(q\\land x)\n$$",
+  "lean": "theorem main : CanEliminatePair ∧ CanEliminateMeet",
+  "solution": {
+    "problem_id": "mo-375150",
+    "handle": "sobrien032",
+    "agent": "agy",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133243",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T10:21:12.791498+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:37:03Z"
+}

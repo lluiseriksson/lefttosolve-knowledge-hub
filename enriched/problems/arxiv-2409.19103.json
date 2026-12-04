@@ -1,0 +1,107 @@
+{
+  "id": "arxiv-2409.19103",
+  "title": "Rigid circle domains with non-removable boundaries",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Complex Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2409.19103",
+  "module": "OMAStatements.S_arxiv_2409_19103",
+  "file": "statements/arxiv-2409.19103.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2409.19103.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The other direction of the rigidity conjecture, i.e., whether removability of the boundary implies rigidity, remains open.\n\nWe give a negative answer to the rigidity conjecture of He and Schramm by constructing a rigid circle domain $Ω$ on the Riemann sphere with conformally non-removable boundary. Here rigidity means that every conformal map from $Ω$ onto another circle domain is a Möbius transformation, and non-removability means that there is a homeomorphism of the Riemann sphere which is conformal off $\\partial Ω$ but not everywhere. Our construction is based on a theorem of Wu, which states that the product of any Cantor set $E$ with a sufficiently thick Cantor set $F$ is non-removable. We show that one can choose $E$ and $F$ so that the complement of the union of $E \\times F$ and suitably placed disks is rigid. The proof of rigidity involves a metric characterization of conformal maps, which was recently proved by Ntalampekos. The other direction of the rigidity conjecture, i.e., whether removability of the boundary implies rigidity, remains open.",
+  "lean": "theorem main :\n    ∀ (U V : Set Sphere) (f : Sphere → Sphere),\n      IsCircleDomain U → IsCircleDomain V →\n      IsConformallyRemovable (frontier U) → IsConformalEquivalence f U V →\n      ∃ M : Mobius, ∀ p ∈ U, f p = M • p",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "arxiv-2409.19103.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (G : Set Sphere) (g : Sphere → Sphere),\n    IsCircleDomain G → ∞ ∈ G → IsConformalEquivalence g G (g '' G) → g ∞ = ∞ →\n    (fun z : ℂ => finiteCoord (g (z : Sphere)) - z) =O[Bornology.cobounded ℂ] (fun z : ℂ => z⁻¹) →\n    IsCircleDomain ("
+    },
+    {
+      "id": "arxiv-2409.19103.R1.H1.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (C : Set ℝ) (b : ℝ → ℝ) (E : ℕ → Set ℝ), volume C = 0 →\n    (∀ n, MeasurableSet (E n)) → Tendsto (fun n => volume (E n)) atTop (𝓝 0) →\n    (let K (n : ℕ) (u : ℝ) := ∫ s in (0:ℝ)..u, (E n)ᶜ.indicator (fun _ => (1:ℝ)) s\n      ∀ n x, x ∈ C →"
+    },
+    {
+      "id": "arxiv-2409.19103.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (G : Set Sphere) (g : Sphere → Sphere),\n    IsCircleDomain G → ∞ ∈ G → IsConformalEquivalence g G (g '' G) → g ∞ = ∞ →\n    (fun z : ℂ => finiteCoord (g (z : Sphere)) - z) =O[Bornology.cobounded ℂ] (fun z : ℂ => z⁻¹) →\n    IsCircleDomain ("
+    },
+    {
+      "id": "arxiv-2409.19103.R1.H1.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (f : ℂ → ℂ) (R : ℝ), 0 < R → DifferentiableOn ℂ f (closedBall 0 R)ᶜ →\n    InjOn f (closedBall 0 R)ᶜ → (fun z : ℂ => f z - z) =O[cobounded ℂ] (fun z : ℂ => z⁻¹) →\n    volume ((f '' (closedBall (0 : ℂ) R)ᶜ)ᶜ) ≤ ENNReal.ofReal (Real.pi * R^2"
+    },
+    {
+      "id": "arxiv-2409.19103.R1.H1.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (I : Type) [Countable I] (a b : I → ℂ) (r s : I → ℝ) (R : ℝ) (D : Set ℂ) (f : ℂ → ℂ),\n    0 < R → (fun z : ℂ => f z - z) =O[cobounded ℂ] (fun z : ℂ => z⁻¹) → volume ((f '' (closedBall (0 : ℂ) R)ᶜ)ᶜ) ≤ ENNReal.ofReal (Real.pi * R^2) →\n    "
+    },
+    {
+      "id": "arxiv-2409.19103.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (G : Set Sphere) (g : Sphere → Sphere),\n    IsCircleDomain G → ∞ ∈ G → IsConformalEquivalence g G (g '' G) → g ∞ = ∞ →\n    (fun z : ℂ => finiteCoord (g (z : Sphere)) - z) =O[Bornology.cobounded ℂ] (fun z : ℂ => z⁻¹) →\n    IsCircleDomain ("
+    },
+    {
+      "id": "arxiv-2409.19103.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (G : Set Sphere) (g : Sphere → Sphere),\n    IsCircleDomain G → ∞ ∈ G → IsConformalEquivalence g G (g '' G) → g ∞ = ∞ →\n    (fun z : ℂ => finiteCoord (g (z : Sphere)) - z) =O[Bornology.cobounded ℂ] (fun z : ℂ => z⁻¹) →\n    IsCircleDomain ("
+    },
+    {
+      "id": "arxiv-2409.19103.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (G : Set Sphere) (g : Sphere → Sphere),\n    let L (i : Fin 2) (y x : ℝ) : Sphere := ((if i = 0 then Complex.mk x y else Complex.mk y x : ℂ) : Sphere)\n    let S (i : Fin 2) (y : ℝ) : Set ℝ := {x | L i y x ∉ G ∧ connectedComponentIn Gᶜ (L i"
+    },
+    {
+      "id": "arxiv-2409.19103.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 44,
+      "statement_preview": "∀ (G : Set OMA.S_arxiv_2409_19103.Sphere)\n    (g : OMA.S_arxiv_2409_19103.Sphere → OMA.S_arxiv_2409_19103.Sphere),\n    OMA.S_arxiv_2409_19103.IsCircleDomain G → ∞ ∈ G →\n    OMA.S_arxiv_2409_19103.IsConformalEquivalence g G (g '' G) → g ∞ = "
+    },
+    {
+      "id": "arxiv-2409.19103.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 44,
+      "statement_preview": "∀ (U V : Set OMA.S_arxiv_2409_19103.Sphere)\n    (f : OMA.S_arxiv_2409_19103.Sphere → OMA.S_arxiv_2409_19103.Sphere),\n    OMA.S_arxiv_2409_19103.IsCircleDomain U → OMA.S_arxiv_2409_19103.IsCircleDomain V →\n    OMA.S_arxiv_2409_19103.IsConfor"
+    }
+  ],
+  "enriched_utc": "2026-12-04T04:37:19Z"
+}

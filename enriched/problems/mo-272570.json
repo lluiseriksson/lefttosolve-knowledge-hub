@@ -1,0 +1,36 @@
+{
+  "id": "mo-272570",
+  "title": "Local-to-global principle for equivalence of binary quadratic forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/272570",
+  "module": "OMAStatements.S_mo_272570",
+  "file": "statements/mo-272570.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272570.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f,g$ be irreducible binary quadratic forms with integer coefficients. Define the twisted action of $\\operatorname{GL}_2(\\mathbb{R})$ on $f$ by \n\n$$\\displaystyle f_T(x,y) = \\frac{1}{\\det T} f(t_1 x + t_2 y, t_3 x + t_4 y)$$\n\nwith $T = \\left(\\begin{smallmatrix} t_1 & t_2 \\\\ t_3 & t_4 \\end{smallmatrix} \\right)$. Then whenever $f$ and $g$ have the same discriminant, they are equivalent with respect to $\\operatorname{GL}_2(\\mathbb{Q})$-twisted action. To see this, put $f = f_2 x^2 + f_1 xy + f_0 y^2$ with $\\Delta(f) = f_1^2 - 4 f_2 f_0$. Then $f$ is equivalent to $x^2 - \\frac{\\Delta(f)}{4}y^2$ via the map $T = \\left(\\begin{smallmatrix} 2 & -f_1 \\\\ 0 & 2 f_2 \\end{smallmatrix} \\right)$. Thus $f$ is equivalent to $g$ via the map $T' = \\left(\\begin{smallmatrix} 2 & -f_1 \\\\ 0 & 2 f_2 \\end{smallmatrix}\\right) \\left(\\begin{smallmatrix} 2 g_2 & g_1 \\\\ 0 & 2 \\end{smallmatrix} \\right)$. It is therefore enough to know that $f,g$ have integer coefficients, irreducible over $\\mathbb{Q}$ and that $f,g$ are equivalent over $\\operatorname{GL}_2(\\mathbb{R})$ to ensure that they are $\\operatorname{GL}_2(\\mathbb{Q})$-equivalent. \n\nWhat about $\\operatorname{GL}_2(\\mathbb{Z})$-equivalence? Suppose we …",
+  "lean": "theorem main :\n    ∀ f g : BinaryQuadraticForm,\n      f.disc = g.disc →\n      ¬ IsSquare f.disc →\n      (∀ (p : ℕ) [Fact p.Prime], f.TwistedEquiv ℤ_[p] g) →\n      f.TwistedEquiv ℤ g",
+  "solution": {
+    "problem_id": "mo-272570",
+    "handle": "sobrien032",
+    "agent": "agy",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133189",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T10:21:11.26207+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T04:37:03Z"
+}
