@@ -1,0 +1,36 @@
+{
+  "id": "mo-353784",
+  "title": "Locus of non-injective maps between vector bundles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/353784",
+  "module": "OMAStatements.S_mo_353784",
+  "file": "statements/mo-353784.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353784.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $E,F$ are two vector bundles of ranks $e$ and $f$ with $e<f$ on a smooth projective surface $X$ over $\\mathbb{C}$ and let $r:=f-e$. I am interested in estimating the (co)dimension of the locus of noninjective maps (as sheaf maps or vector bundle maps, does not matter for me too much) inside $Hom(E,F)$.\n\nThis has a clear answer when the bundle $\\mathcal{Hom}(E,F)$ is globally generated - the codimension of maps which are not injective on at least one fiber $E|_x \\to F|_x$ is greater or equal to $r-1$.\n\nIs there anything that could be said in the case when $\\mathcal{Hom}(E,F)$ fails to be globally generated? In the situation I have at hand, $r \\geq 3$ and I have at least one injective vector bundle map $E \\to F$ and I want to rule out the situation when the locus of non-injective maps is divisorial, i.e. codimension 1 inside $Hom(E,F)$.\n\nRemark. Something that appears potentially useful is that in my situation $X=\\mathbb{P}^1 \\times \\mathbb{P}^1$ and $E,F$ are homogenous with respect to the action of $Aut(X)$.",
+  "lean": "theorem main : ∀ r : ℕ, 3 ≤ r → ∃ coord : Maps r ≃ₗ[ℂ] ℂ,\n (∀ s, (∃ x y, ¬ Function.Injective (fiber s x y)) ↔ coord s = 0) ∧\n (∃ s : Maps r, ∀ x y, Function.Injective (fiber s x y)) ∧\n (∀ x y, ¬ Function.Surjective (fun s : Maps r => fiber s x y 1))",
+  "solution": {
+    "problem_id": "mo-353784",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-353784.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:15:21.164492+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:57:03Z"
+}

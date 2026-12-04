@@ -1,0 +1,36 @@
+{
+  "id": "mo-154101",
+  "title": "How many regions are created by the set of all hyperplanes defined by a set of points?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/154101",
+  "module": "OMAStatements.S_mo_154101",
+  "file": "statements/mo-154101.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154101.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If we have a set of points X in d-dimensional euclidean space, and we look at the set of all hyperplanes that are defined by any subset Y of X (in the sense of being the unique hyperplane containing the points of Y), ranging over all Y in P(X), is there a result for the number of regions defined by this hyperplane arrangement?",
+  "lean": "theorem main :\n    (∀ (d m : ℕ) (a : Fin m → Point d) (b : Fin m → ℝ),\n      (regions a b).Finite ∧ (regions a b).ncard = (feasibleSigns a b).card ∧\n      (feasibleSigns a b).card ≤ ∑ k ∈ Finset.range (d + 1), Nat.choose m k) ∧\n    (∀ (d : ℕ) (X : Finset (Point d)),\n      (inducedHyperplanes X).Finite ∧ (inducedHyperplanes X).ncard ≤ Nat.choose X.card d)",
+  "solution": {
+    "problem_id": "mo-154101",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-154101.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:49:09.213642+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:57:09Z"
+}

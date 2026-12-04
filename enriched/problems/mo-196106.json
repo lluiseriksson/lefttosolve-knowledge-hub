@@ -1,0 +1,36 @@
+{
+  "id": "mo-196106",
+  "title": "degree of Chern class of logarithmic differentials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/196106",
+  "module": "OMAStatements.S_mo_196106",
+  "file": "statements/mo-196106.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-196106.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth complex projective variety of dimension $n$ and $D$ a normal crossings divisor. I know that the following holds: \n$$\n\\mathrm{deg}\\ c_n(\\Omega^1_X(\\log D))=(-1)^n \\chi(U), \n$$ where $U$ denotes $X-D$.\n\nI would like to know if the following very easy proof is correct in the case where $D=\\mathbb{P}^1$ and $D$ is a finite set of at least two points containing $\\infty$. Let $D=\\{\\infty, x_1, \\ldots, x_r\\}$. Then $\\chi(U)=1-r$. \n\nIf I follow the recipe to compute the Chern class I have to choose a non-zero rational section of $\\Omega^1_{\\mathbb{P}^1}(\\log D)$ and compute its divisor. In this case I can choose the global section\n$$\n\\omega=\\sum_{i=1}^r \\frac{dx}{x-x_i}=\\frac{\\sum_{i=1}^r \\prod_{j \\neq i} (x-x_i)dx}{\\prod_{i=1}^r (x-x_i)}=\\frac{\\prod_{i=1}^{r-1} (x-\\alpha_i)dx}{\\prod_{i=1}^r (x-x_i)}.\n$$ Then \n$$\nc_1(\\Omega^1_X(\\log D))=\\mathrm{div}(\\omega)=\\sum_{i=1}^{r-1} (\\alpha_i),\n$$ so the degree is $r-1=-\\chi(U)$ as we wanted. \n\nIs this correct?",
+  "lean": "theorem main : ∀ (s : Finset ℂ), s.Nonempty →\n    let P : ℂ[X] := ∏ a ∈ s, (X - C a)\n    let N := derivative P\n    (∀ z : ℂ, z ∉ s → N.eval z / P.eval z = ∑ a ∈ s, 1 / (z - a)) ∧\n    (∀ a ∈ s, ∃ Q : ℂ[X], P = (X - C a) * Q ∧\n      Q.eval a ≠ 0 ∧ N.eval a / Q.eval a = 1) ∧\n    (∃ A B : ℂ[X], B.eval 0 = 1 ∧ A.eval 0 = -(s.card : ℂ) ∧\n      ∀ t : ℂ, t ≠ 0 → t⁻¹ ∉ s →\n        A.eval t / B.eval t = -t⁻¹ * (N.eval t⁻¹ / P.eval t⁻¹)) ∧\n    N = C (s.card : ℂ) * (N.roots.map (fun a => X - C a)).prod ∧\n    (∀ z : ℂ, N.rootMultiplicity z = N.roots.count z) ∧\n    (N.roots.card : ℤ) = -(1 - (s.card : ℤ))",
+  "solution": {
+    "problem_id": "mo-196106",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-196106.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:14:12.269207+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:57:08Z"
+}

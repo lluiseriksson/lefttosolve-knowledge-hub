@@ -1,0 +1,37 @@
+{
+  "id": "mo-256994",
+  "title": "Is the interpolating Hamiltonian flow of an exact near-identity symplectic map globally defined?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/256994",
+  "module": "OMAStatements.S_mo_256994",
+  "file": "statements/mo-256994.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-256994.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well-known that an analytic near-identity map $\\bar{x} = F_{\\epsilon}(x) = x + \\epsilon f(x) + O(\\epsilon^{2})$ may be embedded into the flow of a differential equation, and if that map is symplectic, then the differential equation is of Hamiltonian form - however the Hamiltonian vector field may not be globally defined, even if the mapping is global. \n\nI am interested in what conditions we need to specify for a globally defined, near-indentity analytic symplectic map to be interpolated by a globally defined Hamiltonian flow. In particular, if this is automatically satisfied for an $\\textbf{exact}$ near-identity symplectic map on the standard cylinder $\\mathbb{R} \\times \\mathbb{S}^1$ ?",
+  "lean": "theorem main : ∀ e : ℝ, 0 < e → ¬ ∃ (φ : ℝ → P → P) (k : ℤ),\n  (∀ z, Continuous (fun t => φ t z)) ∧ (∀ z, φ 0 z = z) ∧\n  (∀ t s z, φ (t+s) z = φ t (φ s z)) ∧\n  (∀ t j z, φ t (deck j z) = deck j (φ t z)) ∧\n  (∀ z, φ 1 z = deck k (standard e z))",
+  "solution": {
+    "problem_id": "mo-256994",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-256994.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:14:56.929359+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:57:05Z"
+}

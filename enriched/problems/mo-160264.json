@@ -1,0 +1,37 @@
+{
+  "id": "mo-160264",
+  "title": "Conditional expectation with respect to random closed sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/160264",
+  "module": "OMAStatements.S_mo_160264",
+  "file": "statements/mo-160264.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-160264.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Short question\n\nIf $X$ is a random closed set, and $Y$ is an integrable random variable, I would like a definition of the \"conditional expectation\" $$\\mathbf{E}[Y \\mid X\\ni x].$$ Has this been worked out before? (Please include references.)\n\n[Update: I am looking for definitions that are either (a) axiomatic or (b)a limit/Radon-Nykodym derivative/other construction; in both cases similar to the definition of the standard conditional expectation $\\mathbf{E}[Y \\mid X=x]$ for a random variable $X$. (Possibly one may also be able to use known facts about conditional expectation as well.) I am really hoping that the definition obeys\n\n• $x \\mapsto \\mathbf{E}[Y \\mid X\\ni x]$ is $T_X$-capacitable, and\n\n• $\\int \\mathbf{E}[Y\\mid X\\ni x]\\, d\\mathbf{T}_X(x)= \\mathbf{E}[Y]$ (where the LHS is a Choquet integral).\n\nI don't expect anyone to reinvent this, just to point me in the right direction in the literature.]\n\nLong question\n\nLet $X$ be a random closed set (that is $X$ is a random variable taking values in the space $\\mathcal{F}(\\mathbb{X})$ of closed sets in a (locally compact if needed) Polish space $\\mathbb{X}$.). Let $\\mathbf{P}_X$ be the distribution of $X$, that is the associated …",
+  "lean": "theorem main :\n    (expectation payoff = 1/2 ∧ membershipMean false = 1/2 ∧ membershipMean true = 1 ∧\n      choquet membershipMean = 3/4 ∧\n      ¬ ∃ g : Bool → ℝ, (∀ x, g x = membershipMean x) ∧ choquet g = expectation payoff) ∧\n    (∀ {Ω E : Type} [mΩ : MeasurableSpace Ω] [mE : MeasurableSpace E]\n        (μ : Measure Ω) [IsProbabilityMeasure μ] (Y : Ω → ℝ) (Z : Ω → E),\n      Integrable Y μ → Measurable Z →\n      ∃ g : E → ℝ, Measurable g ∧ Integrable g (Measure.map Z μ) ∧\n        (fun ω ↦ g (Z ω)) = μ[Y | mE.comap Z] ∧\n        (∀ A : Set E, MeasurableSet A →\n          (∫ x in A, g x ∂(Measure.map Z μ)) = ∫ ω in Z ⁻¹' A, Y ω ∂μ) ∧\n        (∫ x, g x ∂(Measure.map Z μ)) = ∫ ω, Y ω ∂μ)",
+  "solution": {
+    "problem_id": "mo-160264",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-160264.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T02:50:21.478552+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:56:51Z"
+}

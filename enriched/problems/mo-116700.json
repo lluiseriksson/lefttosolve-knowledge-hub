@@ -1,0 +1,37 @@
+{
+  "id": "mo-116700",
+  "title": "The Fourier Transform of taking Eigenvalues",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/116700",
+  "module": "OMAStatements.S_mo_116700",
+  "file": "statements/mo-116700.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-116700.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The purpose of this question is to ask about the Fourier transform of the map which associate to an $n$ by $n$ matrix its $n$ eigenvalues, or some function of the $n$ eigenvalues. The main motivation comes from random matrices. (But additional motivation comes from discrete harmonic analysis.)\n\n(There are various possible variations and I am not sure which one is more fruitful and accessible so I indicate several possibilities.)\n\nA. The functions\n\n1) Let $F$ be the function which associate to an $n$ by $n$ symmetric matrix its $n$ eigenvalues $\\lambda_1 \\le \\lambda_2<\\cdots\\le\\lambda_n$.\n\n2) $G$ - a variation on $F$: Here we consider the set of eigenvalues rather than the ordered sequence of eigenvalues.\n\n3) Let $f=\\lambda_n$ be the real function which assigns to a matrix its maximum eigenvalue.\n\n4) Other functions of the eigenvalues, like the determinant.\n\nB. The domain of matrices\n\nCase 1: Suppose that the entries of the matrices to start with are i.i.d. Gaussian and $F$ is considered as a function from a $n^2$-dimensional (or ${{n+1} \\choose {2}}$-dimensional) product space to $R^n$.\n\nCase 2: Suppose that the entries are $\\pm 1$ Bernoulli variables (namely, each entry is +1 …",
+  "lean": "theorem main : ∀ n : ℕ,\n    (∀ (V : Type) [AddCommGroup V] [Module ℝ V] (F : (Edges n → Bool) → V),\n      (∀ x y, (signsMatrix x).charpoly = (signsMatrix y).charpoly → F x = F y) →\n      (∀ (S : Finset (Edges n)) (v : Fin n), Odd (S ∩ cut v).card →\n        walshCoefficient F S = 0) ∧\n      (∀ (S : Finset (Edges n)) (p : Equiv.Perm (Fin n)),\n        walshCoefficient F (S.image (Sym2.map p)) = walshCoefficient F S)) ∧\n    (∀ S : Finset (Edges n), walshCoefficient (fun x ↦ (signsMatrix x).det) S =\n      determinantCoefficient S) ∧\n    (∀ x : Edges n → ℝ, (realMatrix x).det =\n      ∑ p : Equiv.Perm (Fin n), ((Equiv.Perm.sign p : ℤ) : ℝ) *\n        ∏ e, (hermiteValue (occurrence p e) (x e) + if occurrence p e = 2 then 1 else 0)) ∧\n    (∀ (F : (Edges n → ℝ) → ℝ), Measurable F →\n      (∀ x y, (realMatrix x).charpoly = (realMatrix y).charpoly → F x = F y) →\n      ∀ (a : Edges n → ℕ) (v : Fin n), Odd (∑ e ∈ cut v, a e) →\n        gaussianCoefficient F a = 0)",
+  "solution": {
+    "problem_id": "mo-116700",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-116700.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-04T02:47:47.522952+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:56:49Z"
+}

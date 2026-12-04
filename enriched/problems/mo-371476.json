@@ -1,0 +1,37 @@
+{
+  "id": "mo-371476",
+  "title": "Hilbert transform on a Besov space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/371476",
+  "module": "OMAStatements.S_mo_371476",
+  "file": "statements/mo-371476.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371476.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the usual Hilbert transform of periodic functions\n$$H(f) = \\frac{1}{2\\pi}P.V.\\int_{-\\pi}^{\\pi}\\cot(\\frac{x-y}{2})f(y)dy.$$\nWe know $H$ does not map $L^\\infty$ continuously to $L^\\infty$. Now we consider $H$ on the Besov space $B^0_{\\infty, \\infty}$, which is a little larger than $L^\\infty$. Can we say $H$ maps $B^0_{\\infty, \\infty}$ continuously to $B^0_{\\infty, \\infty}$? If no, are there any counter-examples?",
+  "lean": "theorem main : ∀ χ, Cutoff χ → ∃ C : ℝ, 0 < C ∧ ∀ a M, Bound χ a M → Bound χ (H a) (C*M)",
+  "solution": {
+    "problem_id": "mo-371476",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-371476.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:15:57.295438+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:57:02Z"
+}

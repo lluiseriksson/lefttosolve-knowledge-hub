@@ -1,0 +1,37 @@
+{
+  "id": "mo-150548",
+  "title": "Uniformly sampling from the set of all simplicial maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/150548",
+  "module": "OMAStatements.S_mo_150548",
+  "file": "statements/mo-150548.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-150548.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ and $L$ be finite simplicial complexes that remain fixed throughout. \n\n How does one efficiently sample (according to the uniform distribution) elements from the finite set of simplicial maps $K \\to L$? \n\nRecall that such a map must send vertices $K_0$ of $K$ to vertices $L_0$ of $L$ so that simplices map into simplices. Various inefficient strategies might come to mind: for instance, you might\n\n• pre-compute all simplicial maps and choose one uniformly (there can't be more than $|L_0|^{|K_0|}$ of them), or\n\n• try to randomly build partial simplicial maps from subsets of $K_0$ to those of $L_0$ and backtrack whenever you can't extend the existing assignments to a full simplicial map.\n\n• something else?\n\nBut surely this is a well-studied combinatorial/algorithmic problem and there are slick strategies! If it helps, my main interest is in the following sub-question\n\n How does one uniformly sample from the set of simplicial endomorphisms $K \\to K$?",
+  "lean": "theorem main : ∀ {V W : Type} [Fintype V] [Fintype W] [DecidableEq V] [DecidableEq W],\n    (∀ (K : Finset (Finset V)) (L : Finset (Finset W)) (M : List (Finset V)),\n      DownwardClosed L → (∀ s ∈ M, s ∈ K) →\n      (∀ s ∈ K, ∃ t ∈ M, s ⊆ t) → ∀ (S : Finset V) (x : V → W),\n        val (M.map (faceFactor L)) x = (if Valid K L x then 1 else 0) ∧\n        (∀ f ∈ M.map (faceFactor L), IsLocal f) ∧\n        total Sᶜ (M.map (faceFactor L)) x = completions K L S x) ∧\n    (∀ (K : Finset (Finset V)) (L : Finset (Finset W)) (S : Finset V) (i : V)\n        (x : V → W), i ∉ S →\n      (∑ z : W, completions K L (insert i S) (Function.update x i z)) = completions K L S x) ∧\n    (∀ (K : Finset (Finset V)) (L : Finset (Finset W)) (N : ℕ)\n        (S : ℕ → Finset V) (x : V → W), S 0 = ∅ → S N = Finset.univ →\n      0 < completions K L ∅ x →\n      (∏ k ∈ Finset.range N, (completions K L (S (k+1)) x : ℚ) /\n          completions K L (S k) x) =\n        if Valid K L x then 1 / (completions K L ∅ x : ℚ) else 0) ∧\n    (∀ (K : Finset (Finset V)), 0 < completions K K ∅ (id : V → V)) ∧\n    (∀ (F : List (Factor V W)) (i : V), (∀ f ∈ F, IsLocal f) →\n      IsLocal (eliminate F i) ∧ ∀ x,\n        val (eliminate F i :: outside F i) x = ∑ z : W, val F (Function.update x i z)) ∧\n    (∀ (F : List (Factor V W)) (is : List V) (x : V → W), is.Nodup →\n      (∀ f ∈ F, IsLocal f) → val (eliminateAll is F) x = total is.toFinset F x) ∧\n    (∀ (f : Factor V W), IsLocal f →\n      Fintype.card (f.scope → W) = Fintype.card W ^ f.scope.card ∧\n      ∀ w x, fromTable f w (fun i ↦ x i) = f.value x)",
+  "solution": {
+    "problem_id": "mo-150548",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-150548.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T02:48:37.349577+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:57:09Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-10864",
+  "title": "Efficiently sampling points from an integer lattice.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/10864",
+  "module": "OMAStatements.S_mo_10864",
+  "file": "statements/mo-10864.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-10864.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{L}$ = {x$\\in$ $N^n$ : ||x||$_1$ $\\leq$ m} denote the set of integer points in the positive orthant of the $\\ell_1$ ball of radius $m$, where $m < n$. For each $x \\in \\mathcal{L}$, let w : $\\mathcal{L}$ $\\rightarrow$ $\\mathcal{R}^+$ denote an efficiently computable weighting function. Let $\\mathcal{D}$ define a probability distribution over $\\mathcal{L}$ that selects each element from $\\mathcal{L}$ with probability proportional to its weight:\n$$\\Pr_\\mathcal{D}[x] = \\frac{w(x)}{\\sum_{y\\in\\mathcal{L}}w(y)}$$\n\nI would like to (approximately) sample from this distribution efficiently, where efficiently means in time polynomial in n, the dimension of the space. The algorithm may query the weight function $w$ a polynomial number of times. In general, this is hard, but I know two additional facts about the weighting function that I suspect make the problem tractable.\n\n1) The weight function is convex: in particular, for any C, the set of points with weight at least C lies inside some convex polytope.\n\n2) The weight function is Lipschitz: for any $x,y \\in \\mathcal{L} : ||x-y||_1 \\leq 1$, $|w(x) - w(y)| \\leq$ poly(n).\n\nIs there a known method that would allow efficient …",
+  "lean": "theorem main : (∀ a b (ε : ℝ), 0 < ε → ε < 1 →\n    ConvexOn ℝ Set.univ (baseExtension (a := a) (b := b) ε) ∧\n    (∀ s : Label a b, ConvexOn ℝ Set.univ (hiddenExtension ε s)) ∧\n    (∀ x y : Coord a b → ℝ,\n      |baseExtension ε x - baseExtension ε y| ≤ ∑ i, |x i-y i| ∧\n      ∀ s : Label a b, |hiddenExtension ε s x - hiddenExtension ε s y| ≤ ∑ i, |x i-y i|) ∧\n    (∀ (s : Label a b) (x : Point a b),\n      ε ≤ hiddenWeight ε s x ∧\n      (exposed s x → hiddenWeight ε s x = 1) ∧\n      (¬ exposed s x → hiddenWeight ε s x = baseWeight ε x)) ∧\n    (∀ s : Label a b, (2:ℝ)^b / (2^b + remainderBound a b ε) ≤ targetMass ε s) ∧\n    (∀ (Q : ℕ) {R : Type} [Fintype R]\n      (p : R → ℝ) (A : R → Sampler (Point a b) Q),\n      (∀ r, 0 ≤ p r) → (∑ r, p r) = 1 →\n      ∃ s : Label a b, success p A ε s ≤ ((Q:ℝ)+1) / 2^(a+1))) ∧\n    (∀ C d : ℕ, ∃ (a b : ℕ) (ε : ℝ), 0 < ε ∧ ε < 1 ∧\n      (∀ s : Label a b, (3/4:ℝ) ≤ targetMass ε s) ∧\n      ∀ (Q : ℕ) {R : Type} [Fintype R]\n        (p : R → ℝ) (A : R → Sampler (Point a b) Q),\n        Q ≤ C * (2*budget a b+1)^d →\n        (∀ r, 0 ≤ p r) → (∑ r, p r) = 1 →\n        ∃ s : Label a b, success p A ε s ≤ 1/4)",
+  "solution": {
+    "problem_id": "mo-10864",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-10864.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T02:45:16.75493+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:56:58Z"
+}

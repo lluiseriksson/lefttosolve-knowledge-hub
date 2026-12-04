@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a333852",
+  "title": "A333852: Irregular triangle read by rows: representative simple difference sets of Singer type of order m, for m = A000961(n), for n >= 1.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 30,
+  "ref": "https://oeis.org/A333852",
+  "module": "OMAStatements.S_oeis_a333852",
+  "file": "statements/oeis-a333852.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a333852.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A representative difference set of this type is one which uses 0 and 1 as elements. By adding each element of a given representative difference set by 1, 2, ..., (m+1)*m, modulo m^2 + m + 1, all m^2 + m + 1 members of a class of difference sets are obtained. This equivalence class is called Dev(D), the development of a difference set $D$. The number of representative difference sets, hence the number of classes, has been conjectured by Singer, and is given in A335866(n). The difference sets will here be ordered increasingly. The set of all A335866(n) representative difference sets of this type will here be denoted by Sr(m) (also increasingly ordered). See the W. Lang link for these representatives of order m = m(n) = A000961(n), for n = 1, 2, ..., 11. The set of all difference sets of order m will be denoted by S(m).",
+  "lean": "theorem main :\n  ∀ (m : ℕ) (D : Finset (ZMod (m*m + m + 1))),\n    0 < m →\n    (∀ c : ZMod (m*m + m + 1), c ≠ 0 →\n      ∃! p : ZMod (m*m + m + 1) × ZMod (m*m + m + 1),\n        p.1 ∈ D ∧ p.2 ∈ D ∧ p.2 - p.1 = c) →\n    let T := fun t : ZMod (m*m + m + 1) => D.image (fun x => x + t)\n    (∃! t, (0 : ZMod (m*m + m + 1)) ∈ T t ∧ 1 ∈ T t) ∧\n    Function.Injective T ∧\n    (Finset.univ.image T).card = m*m + m + 1",
+  "solution": {
+    "problem_id": "oeis-a333852",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170824#proofs/oeis-a333852.lean",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-04T02:40:40.841918+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:57:01Z"
+}

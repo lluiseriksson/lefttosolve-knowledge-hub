@@ -1,0 +1,36 @@
+{
+  "id": "mo-365300",
+  "title": "Is there a notion of symplectic maps between spaces of volume forms on phase spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/365300",
+  "module": "OMAStatements.S_mo_365300",
+  "file": "statements/mo-365300.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365300.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a $n$ dimensional smooth manifold $M$, I consider the cotangent bundle $T^*M$ with the canonical symplectic form $\\omega$.\nA symplectic map $\\phi : T^*M \\to T^* M$ is a map which leaves the symplectic form invariant, i.e. $\\phi^* \\omega = \\omega$.\n\nQuestion:\nIs there a notion of symplectic maps between the spaces of volume forms over the phase space $T^*M$?\n\nedit:\n\nIn more detail: Let me denote the space of all volume forms over $T^*M$ as $\\Omega^{2n}(T^*M) := \\Gamma( \\Lambda^{2n} (T^*M) )$ (the notation is from John M. Lee's book 'Intro to smooth manifolds'.)\nThen for a map $\\psi$ which transforms volume forms, i.e.\n$$\\psi : \\mathrm{\\Omega}^{2n}(T^*M) \\to \\mathrm{\\Omega}^{2n}(T^*M),$$\nI am looking for a condition which ensures that $\\psi$ is compatible with the symplectic structure of $T^*M$?\n\nExample:\nA symplectic map $\\phi : T^* M \\to T^*M$ implies a map $$\\psi : \\mathrm{\\Omega}^{2n}(T^*M) \\to \\mathrm{\\Omega}^{2n}(T^*M) : \\eta \\mapsto \\phi^* \\eta.$$\nSuch a map should be compatible for example.\n\nBut I would expect that there are more maps which are compatible and that not all of them are derived from symplectic maps like in the example.\n\nBackground:\nFor numerical simulation …",
+  "lean": "theorem main : ∀ [Nonempty P],\n    (∀ g : ContMDiffMap I I P P ∞, Compatible I P (pb I P g)) ∧\n    ∃ T, Compatible I P T ∧\n      ∀ g : ContMDiffMap I I P P ∞, T ≠ pb I P g",
+  "solution": {
+    "problem_id": "mo-365300",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-365300.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:15:52.355789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:57:03Z"
+}

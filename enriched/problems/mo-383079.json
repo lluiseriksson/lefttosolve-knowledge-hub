@@ -1,0 +1,37 @@
+{
+  "id": "mo-383079",
+  "title": "How does the Maslov index of a loop `project’ to the rotation number?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/383079",
+  "module": "OMAStatements.S_mo_383079",
+  "file": "statements/mo-383079.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383079.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I’m trying to learn some Legendrian contact homology and the grading of the generators of the DGA are given by computing a fractional rotation number. In the symplectisation, this number is the Conley-Zehnder index (that also has something to do with the Maslov index). Basically, I would like to know how these two numbers are related, or maybe would like to know if there is a way of computing the Maslov index of a loop in the symplectisation that obviously `projects’ to the rotation number which we can compute just by combinatorial features of a Lagrangian projection.\n\nAny help or references would be greatly appreciated!",
+  "lean": "theorem main : ∀ (p : C(unitInterval, Circle)),\n    turns (phase p) = 2 * turns p ∧\n    (p 1 = p 0 → ∃ k : ℤ, turns p = k ∧ turns (phase p) = 2 * (k : ℝ)) ∧\n    (∀ d : ℝ, 0 < d → d < Real.pi → phase (cap p d) 1 = phase p 0 →\n      turns (phase p) + turns (phase (cap p d)) = (⌊2 * turns p⌋ + 1 : ℤ))",
+  "solution": {
+    "problem_id": "mo-383079",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-383079.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:16:28.314121+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:57:01Z"
+}

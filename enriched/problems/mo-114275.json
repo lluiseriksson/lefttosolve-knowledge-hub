@@ -1,0 +1,36 @@
+{
+  "id": "mo-114275",
+  "title": "Generalization of Cauchy's identity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/114275",
+  "module": "OMAStatements.S_mo_114275",
+  "file": "statements/mo-114275.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-114275.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $ s_{\\lambda} $ be the Schur function associated to the partition $ \\lambda $.\nCauchy's identity (as in Macdonald) states that\n\n$$ \n\\sum_{\\lambda} s_{\\lambda}(X)s_{\\lambda}(Y) = \\prod_{i,j}(1-x_iy_j)^{-1}\n$$\n\nwhere the sum is over all partitions. There is a generalization appearing in a paper by Ishikawa and Tagawa Schur Function Identities and Hook Length Posets (Theorem 2.1(i)) which states that if $ X=(x_1,...,x_m) $ and $ Y=(y_1,...,y_m) $,\n\n$$\n\\sum_{\\lambda} w^{\\lambda_m}s_{\\lambda}(X)s_{\\lambda}(Y) =\n\\frac{1-|X||Y|}{(1-w|X||Y|)\\prod_{i,j=1}^m(1-x_iy_j)}\n$$\n\nwhere the sum is over partitions $ \\lambda=(\\lambda_1,...,\\lambda_m) $ and $ |X|: = x_1x_2\\cdots x_m $.\n\nI am curious if there is a result along these lines which gives a closed form product expression for the generating function\n\n$$\n\\sum_{\\lambda} z_1^{\\lambda_1}\\cdots z_{m-1}^{\\lambda_{m-1}}z_m^{\\lambda_m}s_{\\lambda}(X)s_{\\lambda}(Y)\n$$\n\nwhere the sum is still over partitions $ \\lambda=(\\lambda_1,...,\\lambda_m) $.\nIn particular, at least for now I care about such a generating function in the form\n\n$$\n\\sum_{\\lambda} w^{\\lambda_{m-1}}z^{\\lambda_m}s_{\\lambda}(X)s_{\\lambda}(Y)\n$$\n\nIt is my understanding that such a …",
+  "lean": "theorem main : (∀ (m : ℕ) (x y z : Fin m → ℝ),\n    alternant x base ≠ 0 → alternant y base ≠ 0 →\n    (∀ (p q : Equiv.Perm (Fin m)) j, |prefixWeight (fun i => z i*x (p i)*y (q i)) j| < 1) →\n    HasSum (fun d => (∏ i, z i^(rows d i)) * schur x d * schur y d) (rationalSum x y z)) ∧\n    (let x : Fin 3 → ℚ := ![values 0,values 1,values 2]\n     let y : Fin 3 → ℚ := ![values 3,values 4,values 5]\n     let z : Fin 3 → ℚ := ![1,values 6,values 7]\n     ∀ (n : ℕ) (e : Fin n → Fin 8 → ℕ) (v : Fin n → ℤ),\n       (∀ j, ∃ i, e j i ≠ 0) →\n       rationalSum x y z ≠ ∏ j, (1-∏ i, values i ^ e j i)^v j)",
+  "solution": {
+    "problem_id": "mo-114275",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-114275.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T02:47:25.956218+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:57:09Z"
+}

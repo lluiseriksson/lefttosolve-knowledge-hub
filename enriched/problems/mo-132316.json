@@ -1,0 +1,36 @@
+{
+  "id": "mo-132316",
+  "title": "Importance sampling of finite path of stochastic difference equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/132316",
+  "module": "OMAStatements.S_mo_132316",
+  "file": "statements/mo-132316.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-132316.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Before passing to question, let me briefly recap what's importance sampling of random variables is about. Suppose $\\xi$ is a real-valued random variable with density $f$, and let $g:\\Bbb R\\to \\Bbb R$ be some function. The task is to use Monte-Carlo to compute the integral\n$$\n \\mathsf E[g(\\xi)] = \\int_\\Bbb R g(x)f(x)\\mathrm dx \\approx \\frac1N\\sum_{i=1}^N g(\\xi^i)\n$$\nwhere $\\xi^i$ are iid random variable distributed as $\\xi$. Since the approximation error may have a big variance, the idea of the importance sampling is to change a density of $\\xi$ to some $\\hat f$ and use that\n$$\n \\int_\\Bbb R g(x)f(x)\\mathrm dx = \\int_\\Bbb R g(x)w(x)\\hat f(x)\\mathrm dx\n$$\nwhere the weighting function is given by the fraction $w = f/\\hat f$. As a result,\n$$\n \\mathsf E[g(\\xi)] = \\mathsf E[g(\\hat \\xi)w(\\hat \\xi)] \\approx \\frac1N\\sum_{i=1}^N g(\\hat\\xi^i)w(\\hat\\xi^i)\n$$\nwhere $\\hat\\xi^i$ are iid with densities $\\hat f$. Then one runs the optimization problem to find the best choice of $\\hat f$, that is the one which minimizes the variance.\n\nIn my case I have a similar problem. Let us consider a discrete-time stochastic process $X$ with a state space $E$, given by the stochastic difference equation of the …",
+  "lean": "theorem main :\n    (∀ (E : Type*) [MeasurableSpace E] (μ ν : Measure E) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]\n      (P Q : ∀ n, Kernel (History E n) E) [∀ n, IsMarkovKernel (P n)] [∀ n, IsMarkovKernel (Q n)]\n      (w₀ : E → ℝ≥0∞) (w : ∀ n, History E n → E → ℝ≥0∞),\n      Measurable w₀ → (∀ n, Measurable fun xy : History E n × E => w n xy.1 xy.2) →\n      μ = ν.withDensity w₀ → (∀ n h, P n h = (Q n h).withDensity (w n h)) →\n      ∀ n, pathLaw μ P n = (pathLaw ν Q n).withDensity (pathWeight w₀ w n) ∧\n        (pathLaw μ P n).rnDeriv (pathLaw ν Q n) =ᵐ[pathLaw ν Q n] pathWeight w₀ w n) ∧\n    (∀ (E : Type*) [MeasurableSpace E] (ρ : Measure E) (p q : E → ℝ≥0∞),\n      Measurable p → Measurable q → (∀ x, q x = 0 → p x = 0) → (∀ x, q x ≠ ∞) →\n      (ρ.withDensity q).withDensity (fun x => p x / q x) = ρ.withDensity p) ∧\n    (∀ (A B : Type*) [MeasurableSpace A] [mB : MeasurableSpace B]\n      (μ ν : Measure A) [IsFiniteMeasure μ] [IsFiniteMeasure ν]\n      (R : A → B) (w : A → ℝ≥0∞), Measurable R → Measurable w → μ = ν.withDensity w →\n      μ.map R = (ν.map R).withDensity ((μ.map R).rnDeriv (ν.map R)) ∧\n      (fun x => (μ.map R).rnDeriv (ν.map R) (R x)) =ᵐ[ν] ν⁻[w | mB.comap R])",
+  "solution": {
+    "problem_id": "mo-132316",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-132316.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T02:47:48.852014+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:56:54Z"
+}

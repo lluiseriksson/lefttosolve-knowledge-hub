@@ -1,0 +1,36 @@
+{
+  "id": "mo-202628",
+  "title": "Homology and Burnside ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/202628",
+  "module": "OMAStatements.S_mo_202628",
+  "file": "statements/mo-202628.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-202628.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $G$ is a finite groupe, we denote $\\mathcal{S}(G)$ the category of finite $G$-sets and $\\mbox{I}(G)$ the set of isomorphism classes of it's objects. The Burnside ring of $G$, denoted by $\\Omega(G)$, is the grothendieck ring of the semi-ring $\\mbox{Is}(G)$ for addition $[X]+[Y]=[X\\sqcup Y]$ and multiplication $[X].[Y]=[X\\times Y]$. \n\nLet $G$ be a finite group. For $n\\in\\mathbb{N}$, we denote $G_n=G^{n+1}$. If $X$ is an object of $\\mathcal{S}(G_{n+1})$, we define an object $\\alpha_{i}X$ of $\\mathcal{S}(G_{n})$ (for $0\\leqslant i\\leqslant n$) as follows : $\\alpha_{i}X$ is the set $X$ with the action of the groupe $G^n$ defined by, $(g_0,...,g_n).x=(g_{0},...,g_{i-1},e,g_{i+1},...,g_n).x$, for all $x\\in X$ and $(g_0,...,g_n)\\in G_n$.\n\nWe define then a chain complex $(A_n,d_n)$ as follows : \n\n1) for all $n\\in\\mathbb{N}$, $A_n=\\Omega(G_n)$.\n\n2) $d_n:A_{n+1}\\longrightarrow\n A_n$ is defined by, $d_n([X])=\\sum_{k=0}^{n}(-1)^k[\\alpha_k X]$.\n\nThis defines a chain complex, we denote then $H^{bur}_n(G,\\mathbb{Z})$ the nth homology group and we call it the nth Burnside homology group of $G$.\n\nMy question is : the homology $H^{bur}(G,\\mathbb{Z})$ can be interesting and nontrivial ?",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Finite G], Function.Surjective (d G 0) ∧\n    ∀ n x, d G n x = 0 → ∃ y, d G (n+1) y = x",
+  "solution": {
+    "problem_id": "mo-202628",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-202628.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:14:14.138708+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:57:07Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-328539",
+  "title": "Splitting of chains of loop space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/328539",
+  "module": "OMAStatements.S_mo_328539",
+  "file": "statements/mo-328539.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-328539.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Evaluation at base point induces a splitting of homology of free loop space $LM$ of a compact manifold $M$, i.e. $H_*(LM)\\cong H_*(M) \\oplus H_*(LM, M)$. Can such splitting be realised on cellular chain level as direct sum of two subcomplexes, possibly given by some suitable Morse function on $LM$?",
+  "lean": "theorem main : ∀ (M : TopCat.{0}), ∃ e : chains.obj (loops M) ≅ chains.obj M ⊞ cokernel (chains.map (inc M)), e.hom ≫ biprod.fst = chains.map (ev M) ∧ e.hom ≫ biprod.snd = cokernel.π (chains.map (inc M))",
+  "solution": {
+    "problem_id": "mo-328539",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-328539.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:15:14.008771+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:57:04Z"
+}

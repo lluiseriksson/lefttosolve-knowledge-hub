@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T02:47:12Z` (Cycle #58).
+Updated `2026-12-04T02:57:13Z` (Cycle #59).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -83,8 +83,8 @@ Updated `2026-12-04T02:47:12Z` (Cycle #58).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `74` steps solved in last 24h (`3453` total solved steps)
-- **`Erdos101.erdos_101`**: `10` steps solved in last 24h (`1103` total solved steps)
+- **`Erdos1052.erdos_1052`**: `72` steps solved in last 24h (`3453` total solved steps)
+- **`Erdos101.erdos_101`**: `11` steps solved in last 24h (`1104` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `6` steps solved in last 24h (`323` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `5` steps solved in last 24h (`936` total solved steps)
@@ -95,7 +95,6 @@ Updated `2026-12-04T02:47:12Z` (Cycle #58).
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `2` steps solved in last 24h (`102` total solved steps)
-- **`Erdos396.erdos_396`**: `2` steps solved in last 24h (`900` total solved steps)
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`Kourovka.1.74.kourovka_1_74.variants.tarski_monster`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a282318`**: `1` steps solved in last 24h (`1` total solved steps)
@@ -113,3 +112,4 @@ Updated `2026-12-04T02:47:12Z` (Cycle #58).
 - **`oeis-a276290`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a302983`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`OeisA105751.conjecture.variants.moll_p_mod_4_eq_1`**: `1` steps solved in last 24h (`4` total solved steps)
+- **`oeis-a020700`**: `1` steps solved in last 24h (`1` total solved steps)

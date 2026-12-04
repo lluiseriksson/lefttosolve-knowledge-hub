@@ -1,0 +1,36 @@
+{
+  "id": "mo-212391",
+  "title": "biharmonic equation with L^1 data and Navier Condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/212391",
+  "module": "OMAStatements.S_mo_212391",
+  "file": "statements/mo-212391.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-212391.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading an article that, a section of it is mentioned below . I have some question about this section. I will ask my question after the section below. I am thanksed if some one could help me , because really I need help.\n\n $\\Omega \\subset \\mathbb{R}^N $ is a smooth bounded domain. Let $ f \\in L^1(\\Omega) $ , $ f \\geq 0 $ , we know we can find sequence $\\{f_n \\} \\in C_0^{\\infty}(\\Omega) \\subset L^2(\\Omega) $ such that $ f_n(x) \\leq f(x) \\hspace{.2cm} \\forall x\\in \\Omega $ and $ f_n \\to f \\hspace{.2cm} L^1(\\Omega) $.\n Now Let $ u_n \\in W^{2,2}(\\Omega) \\cap W_0^{1,2}(\\Omega) \\cap L^{\\infty}(\\Omega) $ be a weak solution of the problem \n $$\\begin{cases} ‎\\Delta^2u_n=‎‎f_n & in‎\\hspace{.2cm}‎ \\Omega \\\\ u_n>0 & in ‎\\hspace{.2cm}‎ \\Omega \\\\ u_n=\\Delta u_n =0 & on‎\\hspace{.2cm}‎ \\partial \\Omega ‎\n\\end{cases}$$ \n\n then $ u_n$ verifies \n $$‎\\int_{\\Omega} ‎(-\\Delta u_n)(-\\Delta ‎\\phi)‎‎‎‎\\mathrm{d}x =‎ ‎\\int_{\\Omega} ‎f_n ‎\\phi‎‎‎‎ ‎‎\\forall ‎\\phi ‎\\in‎ ‎W^{2,2}(\\Omega) ‎\\cap ‎W_0^{1,2}(\\Omega)$$\n\n Noting by $ -\\Delta u_n = v_n $ such that $ -\\Delta v_n = f_n $ , and choosing appropriate test function we can proof that $ \\{ v_n \\}$ is a bounded sequence in $ W_0^{1,q}(\\Omega) …",
+  "lean": "theorem main : ∀ f : ℝ → ℝ,\n    IntegrableOn f (Ioo (0 : ℝ) 1) volume →\n    (∀ x ∈ Ioo (0 : ℝ) 1, 0 ≤ f x) →\n    ∃ g : ℕ → ℝ → ℝ,\n      (∀ n, ContDiff ℝ ⊤ (g n) ∧ HasCompactSupport (g n) ∧\n        tsupport (g n) ⊆ Ioo (0 : ℝ) 1) ∧\n      (∀ n x, x ∈ Ioo (0 : ℝ) 1 → g n x ≤ f x) ∧\n      Tendsto (fun n => ∫ x in Ioo (0 : ℝ) 1, |g n x - f x|) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-212391",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-212391.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:14:18.682023+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:57:07Z"
+}

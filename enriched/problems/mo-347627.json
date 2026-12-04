@@ -1,0 +1,36 @@
+{
+  "id": "mo-347627",
+  "title": "Imaginary roots in $\\widetilde{E}_8$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/347627",
+  "module": "OMAStatements.S_mo_347627",
+  "file": "statements/mo-347627.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347627.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the root system of a Kac-Moody algebra. Denote by $\\alpha_i$ the simple root associated with node $i$\nby for $i \\in \\{1, \\ldots, n-1\\}$ and by $\\beta$ the simple root associated with $n$.\n\nThe Dynkin diagram for $\\widetilde{E}_8$ is \n\\begin{align}\n\\circ - \\circ - & \\circ - \\circ - \\circ - \\circ - \\circ - \\circ \\\\\n& \\ | \\\\\n& \\ \\bullet\n\\end{align}\nwhere $\\bullet$ corresponds to the simple root $\\beta$. The degree of a root is the coefficient of the root at $\\beta$.\n\nAre there some reference of imaginary roots of type $\\widetilde{E}_8$? I only find one imaginary root $\\gamma=3 \\beta + 2 \\alpha_1 + 4 \\alpha_2 + 6 \\alpha_3 + 5 \\alpha_4 + 4 \\alpha_5 + 3 \\alpha_6 + 2 \\alpha_7 + \\alpha_8$. The root $\\gamma$ has degree $3$.\n\nThank you very much.",
+  "lean": "theorem main :\n    (∀ x : Lattice, Imaginary x ↔ ∃ k : ℤ, k ≠ 0 ∧ x = mult k) ∧\n    (∀ k : ℤ, degree (mult k) = 3 * k)",
+  "solution": {
+    "problem_id": "mo-347627",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-347627.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:15:18.524065+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:57:04Z"
+}

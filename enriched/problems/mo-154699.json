@@ -1,0 +1,36 @@
+{
+  "id": "mo-154699",
+  "title": "What is the connection between direct/inverse image of set maps and direct/inverse image functors of sheaves?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/154699",
+  "module": "OMAStatements.S_mo_154699",
+  "file": "statements/mo-154699.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154699.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a function of sets $f:X\\to Y$, one defines the direct image and inverse image maps: \n$$\nf_*:\\mathcal{P}(X)\\to\\mathcal{P}(Y)\n$$\n\n$$\nf^{-1}:\\mathcal{P}(Y)\\to\\mathcal{P}(X)\n$$\n\nIn the usual way. \n\nOn the other hand, given a continuous map of topological spaces $f:X\\to Y$, and a nice category $\\mathcal{C}$, one defines the direct image and inverse image functors between the corresponding categories of $\\mathcal{C}$-valued sheaves:\n$$\n\\bar{f}_*:Sh_{\\mathcal{C}}(X)\\to Sh_{\\mathcal{C}}(Y)\n$$\n\n$$\n\\bar{f}^{-1}:Sh_{\\mathcal{C}}(Y)\\to Sh_{\\mathcal{C}}(X)\n$$\n\n(the bar over $f$ is just to distinguish between the notations). \n\nNow, the terimnology suggests some connection between the notions, so I tried to work it out myself. It turns out that there is a rather obvious connection, but it conflicts with the terminology! Namely, we can view $\\mathcal{P}(X)$ and $\\mathcal{P}(Y)$ as poset categories with respect to inclusion, and this turns $f_*$ and $f^{-1}$ into functors (as they preserve inclusions). This seems like the obvious first step, but we can already see that something is wrong, since the pair $(f_*,f^{-1})$ is andjoint, but in the wrong order! Namely, $f_*$ is the left adjoint and …",
+  "lean": "theorem main : ∀ {X : Type u} {Y : Type v} (f : X → Y),\n    (∀ (F : X → Type w) (G : Y → Type (max u w)),\n      Nonempty ((∀ y, fiberSum f F y → G y) ≃ (∀ x, F x → G (f x))) ∧\n      Nonempty ((∀ x, G (f x) → F x) ≃ (∀ y, G y → fiberProduct f F y))) ∧\n    (∀ F : X → Type w,\n      {y | Nonempty (fiberSum f F y)} = f '' {x | Nonempty (F x)} ∧\n      {y | Nonempty (fiberProduct f F y)} = {y | ∀ x, f x = y → Nonempty (F x)}) ∧\n    (∀ [TopologicalSpace X] [TopologicalSpace Y], Continuous f →\n      ∀ U : TopologicalSpace.Opens X, ∀ V : TopologicalSpace.Opens Y,\n        (f ⁻¹' (V : Set Y) ⊆ (U : Set X) ↔\n          (V : Set Y) ⊆ interior {y | ∀ x, f x = y → x ∈ (U : Set X)}) ∧\n        (IsOpenMap f → IsOpen (f '' (U : Set X)) ∧\n          (f '' (U : Set X) ⊆ (V : Set Y) ↔\n            (U : Set X) ⊆ f ⁻¹' (V : Set Y))))",
+  "solution": {
+    "problem_id": "mo-154699",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-154699.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T02:49:30.269394+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:57:08Z"
+}

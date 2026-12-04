@@ -1,0 +1,37 @@
+{
+  "id": "mo-273402",
+  "title": "Embeddings of the configuration space into the phase space of integrable systems",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/273402",
+  "module": "OMAStatements.S_mo_273402",
+  "file": "statements/mo-273402.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-273402.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As always, I'm not sure if I'm about to ask a very stupid question, and I apologise if that is the case. \n\nMost systems from physics come from classical Hamiltonians, defined on the phase space of some manifold. Integrable systems happen when such a Hamiltonian is invariant under a sufficent number of transformations. On the other hand, an integrable system in symplectic geometry is defined as a $2n$-dimensional symplectic manifold, together with $n$ almost everywhere linearly indepedent functions which Poisson commute. The compact level sets of regular values of these functions are tori, to which the Hamiltonian vector fields of the functions are tangent. To connect with the \"from physics\" case, the system evolves along level sets of quantities conserved by the transfomations. So far so good. \n\nIt would be good to know what can be said, if anything, about the embedding of the configuration space, or base manifold, into the phase space of the integrable system with Arnold-Liouville coordinates. To maybe give an idea of what I mean, looking at the classical space of the pendulum, the embedding of the zero section of the tangent bundle is transverse to the invariant tori and …",
+  "lean": "theorem main : (∀ (n : ℕ) (F : V n × V n → V n) (q : V n), DifferentiableAt ℝ F (q,0) →\n    Function.Surjective (fderiv ℝ F (q,0)) →\n    ((LinearMap.range (LinearMap.inl ℝ (V n) (V n)) ⊔ LinearMap.ker (fderiv ℝ F (q,0)).toLinearMap = ⊤) ↔\n      Function.Surjective (fderiv ℝ (fun u => F (u,0)) q))) ∧\n    ∃ H : UnitAddCircle × ℝ → ℝ, ContDiff ℝ ∞ (liftH H) ∧\n    (∀ x, Function.Surjective (fderiv ℝ (liftH H) x)) ∧\n    H ⁻¹' ({0} : Set ℝ) = Set.range z ∧\n    (∀ q : ℝ, ¬ Function.Surjective (deriv (fun u : ℝ => H (z (u : UnitAddCircle))) q • (id : ℝ → ℝ)))",
+  "solution": {
+    "problem_id": "mo-273402",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-273402.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:15:06.090799+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:57:05Z"
+}

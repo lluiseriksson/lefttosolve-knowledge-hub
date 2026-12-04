@@ -1,0 +1,37 @@
+{
+  "id": "mo-133324",
+  "title": "Independence of an interval and a product set in $\\mathbb Z/L\\mathbb Z$.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/133324",
+  "module": "OMAStatements.S_mo_133324",
+  "file": "statements/mo-133324.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133324.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have $k$ distinct prime numbers $\\ell_1 < \\dots <\\ell_k$, and for each $i=1,\\dots,k$, a subset $A_i$ of $\\mathbb Z / \\ell_i \\mathbb Z$. Let $L=\\ell_1 \\dots \\ell_k$. Now using the chinese reminder theorem, $\\mathbb Z/ L \\mathbb Z = \\prod_{i=1}^k \\mathbb Z /\\ell_i \\mathbb Z$,\nhence the subset $\\prod_{i=1}^k {A_i}$ of the RHS is identified to a subset $A$ of $\\mathbb Z/L \\mathbb Z$ (that what I call a \"product set\"). \n\nNow consider an interval $I$ of $\\mathbb Z / \\ell \\mathbb Z$. I would say (that's acknowledgedly a vague definition) that $I$ and $A$ are \"approximately independent\" of \n$\\frac{|A \\cap I|}{|I|}$ is close to $\\frac{|A|}{L}$. For exemple, when $I = \\mathbb Z/L\\mathbb Z$, then\nthese two fractions are trivially equal. \n\nNow it seems natural to believe that when $|I|$ is large with respect to the $\\ell_i$, even if it is small with respect to $L=\\prod_i \\ell_i$,\nthen $A$ is approximately independent to $I$. \n\n Is this intuition true in some sense?\n\nI apologize for this vague question: I think it makes sense as it is and it seems that any of my attempt to make it more precise will result in something false or trivial. I also have\nthe frustrating impression that I have …",
+  "lean": "theorem main : ∀ C : ℕ, ∃ p q N : ℕ,\n    p.Prime ∧ q.Prime ∧ p < q ∧ 0 < N ∧ C * q ≤ N ∧ N ≤ p * q ∧\n    (1 : ℚ) / 8 + (halfResidues p q (p * q)).card / ((p : ℚ) * q) ≤\n      (halfResidues p q N).card / (N : ℚ)",
+  "solution": {
+    "problem_id": "mo-133324",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-133324.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T02:47:50.424395+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:56:53Z"
+}

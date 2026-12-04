@@ -1,0 +1,36 @@
+{
+  "id": "mo-114224",
+  "title": "convex combination of two covariance estimates",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/114224",
+  "module": "OMAStatements.S_mo_114224",
+  "file": "statements/mo-114224.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-114224.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in covaraince matrix estimation. In brief: I have two estimates of the covariance matrix, and now I want to form a bona fide convex combination of the two.\n\nBackground: I have studied the work on regularization of covariance matrices. Assume the $R$ is the true $p\\times p$ covariance matrix, and that I have $N$ observed vectors with covariance $R$. Then, a common technique, deeply studied by Ledoit and Wolf, is to regularize the estimate according to $$(1-\\rho)\\hat{S} + \\rho I$$ where $\\hat{S}$ is the sample covariance matrix. The optimal $\\rho$, in a quadratic mean sense, depends on $R$ which is unknown. Therefore, a bona fide estimator is derived which is asymptotically consistent, that is as $N$ and $p$ grows, the bona fide estimator is as good as the optimal which requires knowledge of $R$.\n\nBackground of my problem: I have two sets of data, one set where N is huge but where the reliability is fairly low, and another set where N is smaller, but the accuracy per observed vector is higher than for the first set (this may seem as an utterly confusing statement, but the reason is that that in the first set, I observe $Hx+Gy$ where both $x$ and $y$ are random, and …",
+  "lean": "theorem main : ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E],\n    (∀ X Y : E, (∀ a : ℝ, risk X Y a =\n        (1 - a)^2 * ‖X‖^2 + 2 * a * (1 - a) * ⟪X, Y⟫_ℝ + a^2 * ‖Y‖^2) ∧\n      oracle X Y ∈ Set.Icc (0 : ℝ) 1 ∧\n      (∀ a ∈ Set.Icc (0 : ℝ) 1, risk X Y (oracle X Y) ≤ risk X Y a) ∧\n      (X = Y → ∀ a : ℝ, risk X Y a = ‖X‖^2) ∧\n      (⟪X, Y⟫_ℝ = 0 → oracle X Y = ‖X‖^2 / (‖X‖^2 + ‖Y‖^2))) ∧\n    (∀ (X : ℕ → E) (R : E) (n : ℕ), 2 ≤ n →\n      sampleVariance (fun i ↦ X i - R) n = sampleVariance X n) ∧\n    (∀ (X : ℕ → E) (n : ℕ), 2 ≤ n →\n      (∀ i ∈ Finset.range n, ∀ j ∈ Finset.range n, i ≠ j → ⟪X i, X j⟫_ℝ = 0) →\n      sampleVariance X n / n = ‖mean X n‖^2) ∧\n    (∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [MeasurableSpace E]\n        [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E]\n        (X Y : Lp E 2 μ), IndepFun (⇑X) (⇑Y) μ →\n      Integrable (⇑X) μ → Integrable (⇑Y) μ →\n      (∫ ω, X ω ∂μ) = 0 → (∫ ω, Y ω ∂μ) = 0 → ⟪X, Y⟫_ℝ = 0) ∧\n    (∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [MeasurableSpace E]\n        [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E]\n        (X : ℕ → Ω → E), Integrable (X 0) μ →\n      Integrable (fun ω ↦ ‖X 0 ω‖^2) μ →\n      Pairwise (fun i j ↦ IndepFun (X i) (X j) μ) →\n      (∀ i, IdentDistrib (X i) (X 0) μ μ) →\n      (∫ ω, X 0 ω ∂μ) = 0 →\n      ∀ᵐ ω ∂μ, Tendsto (fun n ↦ sampleVariance (fun i ↦ X i ω) n) atTop\n        (𝓝 (∫ ω, ‖X 0 ω‖^2 ∂μ))) ∧\n    (∀ (n m : ℕ → ℕ) (a b : ℕ → ℝ) (s t r : ℝ),\n      Tendsto n atTop atTop → Tendsto m atTop atTop →\n      Tendsto (fun k ↦ (n k : ℝ) / (m k : ℝ)) atTop (𝓝 r) →\n      Tendsto a atTop (𝓝 s) → Tendsto b atTop (𝓝 t) → s + r * t ≠ 0 →\n      Tendsto (fun k ↦ weight (n k) (m k) (a k) (b k) -\n        weight (n k) (m k) s t) atTop (𝓝 0))",
+  "solution": {
+    "problem_id": "mo-114224",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-114224.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T02:46:44.047473+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:56:55Z"
+}

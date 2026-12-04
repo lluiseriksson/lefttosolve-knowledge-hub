@@ -1,0 +1,36 @@
+{
+  "id": "mo-255273",
+  "title": "Numerical scheme for $ \\int_{S^2} f(x) \\, dS \\approx \\sum_P f(P) $",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/255273",
+  "module": "OMAStatements.S_mo_255273",
+  "file": "statements/mo-255273.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-255273.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The midpoint rule or trapezoid rule is only good up to an error, for some $c \\in [a,b]$ we have that:\n\n$$ \\left| \\int_a^b f(x) \\, dx - \\frac{1}{2}\\big[\\,f(b)+f(a)\\,\\big](b-a)\\right| < \\frac{1}{12}\\,f''(c)$$\n\nthis estimate can be found in an numerical analysis textbook. I propose the following integration scheme:\n\n$$ \\int_{S^2} f(x) \\, dS \\approx \\sum_P f(P) $$ \n\nwhere $P$ represents a set of points on the sphere. Based on the equation $x^2 + y^2 + z^2 = 5$.\n\n$$P = \\frac{1}{\\sqrt{5}} \\Big\\{ \\big( 0,\\pm 1,\\pm2 \\big),\n\\dots \n \\Big\\} $$\n\nCan we get an estimate for how well this sum over $P$ approximates the integral?\n\n$$ \\Bigg|\\int_{S^2} f(x) \\, dS - \\sum_P f(P) \\Bigg| < C \\cdot \\max_{\\xi \\in S^2}|\\xi^T H(0) \\xi|$$\nIn particular, what is the best constant $C$ that can be placed there?\n$$ f(x+\\Delta x) = f(\\Delta x) + \\nabla f(x)^T\\, \\Delta x + \\tfrac{1}{2} \\Delta x^T H(x) \\Delta x $$\nwhere $H(x)$ is the Hessian matrix of all possible second derivatives $\\partial_i \\partial_j\\, f(x)$.\n\nComment #1 Who knows what the correct error term should be? I would just try the maxmum value of all partial derivatives:\n\n$$ \\max_{\\xi \\in S^2} \\Bigg\\{ \\bigg| \\frac{\\partial^2 f}{\\partial x\\, \\partial …",
+  "lean": "theorem main :\n    ∀ σ : Measure E, σ.real Set.univ = 4 * Real.pi →\n    σ (Metric.sphere (0 : E) 1)ᶜ = 0 →\n    ¬ ∃ C : ℝ, 0 ≤ C ∧ ∀ f : E → ℝ, ContDiff ℝ ⊤ f →\n      |(∫ x, f x ∂σ) - ∑ v ∈ nodes, f (point v)| ≤ C * hessianBound f",
+  "solution": {
+    "problem_id": "mo-255273",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-255273.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:14:34.986479+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:57:06Z"
+}

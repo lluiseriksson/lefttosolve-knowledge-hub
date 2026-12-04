@@ -1,0 +1,36 @@
+{
+  "id": "mo-108700",
+  "title": "Quantifying the failure of the Cholesky factorization test for indefinite matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/108700",
+  "module": "OMAStatements.S_mo_108700",
+  "file": "statements/mo-108700.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-108700.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Cholesky factorization is the classic test to check if a matrix is positive definite. In infinite precision it is also an exact test: A matrix has a Cholesky factorization iff it is positive definite. However, in floating point arithmetic the Cholesky test is not perfect and two types of errors can (probably) be made:\n\n• A false positive error: The Cholesky test passes when the matrix is indefinite. \n\n• A false negative error: The Cholesky test fails when the matrix is positive definite. \n\nThe conditions for false negative errors is pretty well understood. For example, if a matrix $A$ is positive definite then defining $D = \\hbox{diag}(A)^{1/2}$ and $A = DHD$, a false negative error is made if $\\lambda_{\\min}(H) \\leq -n \\gamma_{n+1}/(1-\\gamma_{n+1})$, $\\gamma_{n} = \\mathcal{O}(n u)$ with $u$ being unit round off. \n\nThis is a satisfactory result because it can also be shown that the test makes no error on positive definite matrices if $\\lambda_{\\min}(H) > n \\gamma_{n+1}/(1-\\gamma_{n+1})$. For more details see theorem 10.7, page 200 of Accuracy and Stability of Numerical Algorithms\nBy Nicholas J. Higham.\n\nThe situation seems more difficult for quantifying false positive error. …",
+  "lean": "theorem main :\n    (∀ m : ℕ, ∀ s x : ℝ, 0<s → strictRoundingCell m s x →\n      ∀ j : ℤ, j ≠ (m:ℤ) → |x-(m:ℝ)*s| < |x-(j:ℝ)*s|) ∧\n    (strictRoundingCell 6369051672525773 (1/2^52) (Real.sqrt 2) ∧\n      strictRoundingCell 6369051672525772 (1/2^53) (1/lowerRoot) ∧\n      strictRoundingCell 9007199254740990 (1/2^54) (lowerRatio^2) ∧\n      corner-roundedSquare = 1/2^54 ∧ Real.sqrt (corner-roundedSquare) = 1/2^27 ∧\n      exampleMatrix.det = -(1/2^53) ∧\n      energy exampleMatrix ![-1/2,1] < 0 ∧ 0 < energy exampleMatrix ![1,0]) ∧\n    (∀ u : ℝ, 0 ≤ u → u < 1 → ∀ (ps : List ℝ) (a q : ℝ), roundedUpdate u ps a q →\n      |a-(q+ps.sum)| ≤ gamma u (ps.length+2)*(|q|+(ps.map abs).sum)) ∧\n    (∀ (n : ℕ) (A L : Mat n) (g : ℝ), 0≤g → g<1 →\n      (∀ i, 0 < L i i) → (∀ i j, |A i j-factorGram L i j| ≤ g*absGram L i j) →\n      (∀ i, 0 < A i i) ∧\n      (∀ x : Fin n → ℝ, -(g/(1-g))*(∑ i, A i i)*(∑ i, (x i)^2) ≤ energy A x) ∧\n      (∀ x : Fin n → ℝ, -(g/(1-g))*(n:ℝ)*(∑ i, (x i)^2) ≤ energy (scaled A) x)) ∧\n    (∀ (n : ℕ) (u : ℝ) (A L : Mat n), 0 ≤ u → u < 1 → gamma u (n+2) < 1 →\n      completed u A L →\n      (∀ i j, |A i j-factorGram L i j| ≤ gamma u (n+2)*absGram L i j) ∧\n      (∀ i, 0 < A i i) ∧\n      (∀ x : Fin n → ℝ, -(gamma u (n+2)/(1-gamma u (n+2)))*(n:ℝ)*(∑ i, (x i)^2) ≤\n        energy (scaled A) x))",
+  "solution": {
+    "problem_id": "mo-108700",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-108700.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T02:46:01.972368+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:56:57Z"
+}

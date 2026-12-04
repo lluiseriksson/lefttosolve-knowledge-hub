@@ -1,0 +1,36 @@
+{
+  "id": "mo-253431",
+  "title": "Geometric consequences of simplicial sets admitting Kreisel-Putnam axiom?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/253431",
+  "module": "OMAStatements.S_mo_253431",
+  "file": "statements/mo-253431.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253431.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Many geometric aspects of schemes in different topologies can be seen as consequences of the internal logic of the sheaf topoi on the corresponding sites. \nFor instance, in the Zariski topology on (opposites of) $k$-algebras forces the canonical line object $\\operatorname{Spec}k[x]$ is a local fraction ring,\nand this enriches the synthetic differential geometry of the Zariski topos. The étale topology forces the étale topos to admit a synthetic inverse function\ntheorem, and finer topologies enrich the geometry further in many ways I don't understand.\n\nFrom this question I leanred the logic of the topos of simplicial sets satisfies the Kreisel-Putnam axiom. Probing a little online I see articles and papers which describe\nthis axiom and its relationship to other types of logic. I would like to know instead what interesting consequences this fact\nhas which are geometric, or at least familiar from algebraic topology and homotopy theory. I have never seen anything about simplicial sets proved internally, nor their internal language mentioned.\n\nWhat are some geometric implications of the satisfaction of the Kreisel-Putnam axiom in the topos of simplicial sets?",
+  "lean": "theorem main : ∀ (n : ℕ) (A B C : Sieve n),\n    (∀ s : Face n, neg A s ↔ s.val ⊆ remaining A) ∧ KP A B C",
+  "solution": {
+    "problem_id": "mo-253431",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170819#proofs/mo-253431.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T02:14:31.377352+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T02:57:06Z"
+}
