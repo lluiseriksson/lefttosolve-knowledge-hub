@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T09:47:01Z` (Cycle #99).
+Updated `2026-12-04T09:57:14Z` (Cycle #100).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -34,6 +34,8 @@ Updated `2026-12-04T09:47:01Z` (Cycle #99).
   - Open step: `oeis-a374613.R1.H1`
 - **`oeis-a217564`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `oeis-a217564.R1.H1`
+- **`oeis-a055940`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, nearly-optimal-integer-roots-certificates, positive-grassmannian-plucker-chasm, ternary-cap-set-growth-certificates)
+  - Open step: `oeis-a055940.R1.H1`
 - **`oeis-a002070`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, det-matrix-product-verification-certificates)
   - Open step: `oeis-a002070.R1.H2`
 - **`oeis-a038667`** (1 open steps remaining; repos: analytic-slice-partition-rank-separations-finite-fields, det-matrix-product-verification-certificates, point-span-tangent-absorption, respaldo-point-span-tangent-absorption)
@@ -62,16 +64,13 @@ Updated `2026-12-04T09:47:01Z` (Cycle #99).
   - Open step: `oeis-a088508.R1.H2`
 - **`oeis-a164734`** (1 open steps remaining; repos: equiangular-lines-sharp-fixed-angle-families, unary-tracker-t-count-lower-bounds)
   - Open step: `oeis-a164734.R1.H1`
-- **`mo-478499`** (2 open steps remaining; repos: choi-tensor-power-positivity-and-indecomposability, paper134-walled-brauer-classification-npt-bound-entanglement, qst-resolvent-monotones-complete-convertibility, border-vp-vnp-residue-certificates, non-tracial-kms-ancilla-collapse-ricci, positive-grassmannian-plucker-chasm)
-  - Open step: `mo-478499.R1.H1`
-  - Open step: `mo-478499.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `93` steps solved in last 24h (`3469` total solved steps)
-- **`Erdos396.erdos_396`**: `27` steps solved in last 24h (`912` total solved steps)
+- **`Erdos1052.erdos_1052`**: `92` steps solved in last 24h (`3469` total solved steps)
+- **`Erdos396.erdos_396`**: `28` steps solved in last 24h (`912` total solved steps)
 - **`Erdos101.erdos_101`**: `18` steps solved in last 24h (`1112` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `15` steps solved in last 24h (`934` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `16` steps solved in last 24h (`933` total solved steps)
 - **`Green14.W_3_15`**: `8` steps solved in last 24h (`41` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `5` steps solved in last 24h (`324` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `4` steps solved in last 24h (`38` total solved steps)
@@ -85,6 +84,8 @@ Updated `2026-12-04T09:47:01Z` (Cycle #99).
 - **`Erdos599.erdos_599`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
+- **`opg-a-discrete-iteration-related-to-pierce-expansions`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`mo-100816`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`opg-2-accessibility-of-primes`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `1` steps solved in last 24h (`110` total solved steps)
 - **`oeis-a289760`**: `1` steps solved in last 24h (`2` total solved steps)
@@ -96,5 +97,3 @@ Updated `2026-12-04T09:47:01Z` (Cycle #99).
 - **`oeis-a227760`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`opg-odd-cycle-transversal-in-triangle-free-graphs`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`Erdos242.erdos_242.variants.schinzel_generalization`**: `1` steps solved in last 24h (`2` total solved steps)
-- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `1` steps solved in last 24h (`55` total solved steps)
-- **`mse-1803721`**: `1` steps solved in last 24h (`2` total solved steps)

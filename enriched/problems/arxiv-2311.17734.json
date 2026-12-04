@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2311.17734",
+  "title": "Uniacute Spherical Codes",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2311.17734",
+  "module": "OMAStatements.S_arxiv_2311_17734",
+  "file": "statements/arxiv-2311.17734.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2311.17734.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also formulate a notion of \"modular codes,\" which we conjecture to be optimal in high dimensions.\n\nA spherical $L$-code, where $L \\subseteq [-1,\\infty)$, consists of unit vectors in $\\mathbb{R}^d$ whose pairwise inner products are contained in $L$. Determining the maximum cardinality $N_L(d)$ of an $L$-code in $\\mathbb{R}^d$ is a fundamental question in discrete geometry and has been extensively investigated for various choices of $L$. Our understanding in high dimensions is generally quite poor. Equiangular lines, corresponding to $L = \\{-α, α\\}$, is a rare and notable solved case. Bukh studied an extension of equiangular lines and showed that $N_L(d) = O_L(d)$ for $L = [-1, -β] \\cup \\{α\\}$ with $α,β> 0$ (we call such $L$-codes \"uniacute\"), leaving open the question of determining the leading constant factor. Balla, Dräxler, Keevash, and Sudakov proved a \"uniform bound\" showing $\\limsup_{d\\to\\infty} N_L(d)/d \\le 2p$ for $L = [-1, -β] \\cup \\{α\\}$ and $p = \\lfloor α/β\\rfloor + 1$. For which $(α,β)$ is this uniform bound tight? We completely answer this question. We develop a framework for studying uniacute codes, including a global structure theorem showing that the Gram matrix has an approximate $p$-block structure. We also formulate a notion of \"modular codes,\" which we conjecture to be optimal in high dimensions.",
+  "lean": "theorem main : ∀ d : ℕ, 2 ≤ d →\n    ∃ S : Finset (EuclideanSpace ℝ (Fin d)), S.card = 2 * (d - 1) ∧\n      (∀ x ∈ S, ‖x‖ = 1) ∧\n      ∀ x ∈ S, ∀ y ∈ S, x ≠ y → inner ℝ x y = 1 / 3 ∨ inner ℝ x y = -1 / 3",
+  "solution": {
+    "problem_id": "arxiv-2311.17734",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89548",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-01T15:07:59.527095+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:57:02Z"
+}

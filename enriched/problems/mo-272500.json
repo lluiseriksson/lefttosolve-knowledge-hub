@@ -1,0 +1,37 @@
+{
+  "id": "mo-272500",
+  "title": "Is every vector field a gradient vector field with respect to a pseudo metric?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/272500",
+  "module": "OMAStatements.S_mo_272500",
+  "file": "statements/mo-272500.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272500.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Edit: According to the comment of Prof. Bryant we revise the question as follows:\n\nAssume that $X$ is a smooth vector field on an open manifold $M$, for exmple $\\mathbb{R}^2$. Is there a non degenerate pseudo Riemannian metric on $M$ such that $X$ is a gradient vector field?\nIf not what type of obstructions would appear?",
+  "lean": "theorem main :\n    ∀ (X : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)),\n      ContDiff ℝ ∞ X →\n      ∃ (g : EuclideanSpace ℝ (Fin 2) →\n          (EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ))\n        (f : EuclideanSpace ℝ (Fin 2) → ℝ),\n        IsPseudoRiemannianMetric g ∧\n        ContDiff ℝ ∞ f ∧\n        ∀ p v, g p (X p) v = fderiv ℝ f p v",
+  "solution": {
+    "problem_id": "mo-272500",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/150173",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T09:42:23.757811+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:57:04Z"
+}

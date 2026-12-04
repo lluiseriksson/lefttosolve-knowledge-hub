@@ -1,0 +1,36 @@
+{
+  "id": "mo-279824",
+  "title": "Is every finite 2-generated metabelian group the quotient of a finite 2-generated center-free metabelian group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/279824",
+  "module": "OMAStatements.S_mo_279824",
+  "file": "statements/mo-279824.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279824.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is somewhat related to When is the rank 2 free metabelian group of exponent $n$ center free?\n\nLet $G$ be a finite 2-generated metabelian group. Can we construct a 2-generated finite metabelian group $P$ with $Z(P) = 1$ and a surjection $P\\rightarrow G$?\n\nIt would be nice to be able to bound the exponent of $P$ in terms of that of $G$.",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Finite G], TwoGen G → Metabelian G →\n    ∃ (P : Type) (_ : Group P), Finite P ∧ TwoGen P ∧ Metabelian P ∧ Subgroup.center P = ⊥ ∧\n      ∃ f : P →* G, Function.Surjective f",
+  "solution": {
+    "problem_id": "mo-279824",
+    "handle": "alireza-karimi",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/100415",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T15:35:06.185578+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:56:57Z"
+}

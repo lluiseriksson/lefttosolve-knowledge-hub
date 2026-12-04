@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a347306",
+  "title": "A347306: When k appears in A347113, or -1 if k never appears.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A347306",
+  "module": "OMAStatements.S_oeis_a347306",
+  "file": "statements/oeis-a347306.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a347306.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is conjectured that every positive number appears in A347113.",
+  "lean": "theorem main : ∀ s : ℕ → ℕ, olson s → ∀ m : ℕ, 0 < m → ∃ n, s n = m",
+  "solution": {
+    "problem_id": "oeis-a347306",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/150168",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T09:42:23.843026+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:57:08Z"
+}

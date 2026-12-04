@@ -1,0 +1,36 @@
+{
+  "id": "mo-209793",
+  "title": "What is the identity of this shift operator-like infinite series?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/209793",
+  "module": "OMAStatements.S_mo_209793",
+  "file": "statements/mo-209793.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209793.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I just ran across the following expression and would like to know if anyone can identify it:\n\n$\\sum\\limits_{n=1}^\\infty \\frac{(-1)^n}{n!}\\frac{d^n f(x)}{dx^n}\\frac{d^n g(y)}{dy^n}$.\n\nIt almost looks like a shift operator,\n\n$T^tf(x)=f(x+t)=e^{t\\frac{d}{dx}}f(x)$,\n\nbut is a bit more complicated.",
+  "lean": "theorem main : ∀ (f g : ℝ → ℝ) (x y : ℝ),\n    (∀ n : ℕ, (mixed^[n]) (fun u v => f u * g v) x y =\n      iteratedDeriv n f x * iteratedDeriv n g y) ∧\n    (∀ z : ℝ,\n      HasSum (fun n : ℕ => (-1 : ℝ)^n / n.factorial *\n        (mixed^[n]) (fun u v => f u * g v) x y) z →\n      HasSum (fun n : ℕ => (-1 : ℝ)^(n + 1) / (n + 1).factorial *\n        iteratedDeriv (n + 1) f x * iteratedDeriv (n + 1) g y)\n        (z - f x * g y))",
+  "solution": {
+    "problem_id": "mo-209793",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/150105",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T09:42:27.15735+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:56:53Z"
+}

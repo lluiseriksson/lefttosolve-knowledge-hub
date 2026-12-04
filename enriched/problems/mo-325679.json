@@ -1,0 +1,36 @@
+{
+  "id": "mo-325679",
+  "title": "Hanson-Wright inequality (quadratic form concentration inequality) for bounded random vectors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/325679",
+  "module": "OMAStatements.S_mo_325679",
+  "file": "statements/mo-325679.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325679.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a concentration inequality for quadratic forms of bounded random vectors $X \\in [-1, 1]^n$ with zero mean and given covariance matrix $\\Sigma \\in \\mathbb{R}^{n \\times n}$ but otherwise unknown distribution, i.e. a bound on the tail probability\n$$\n\\Pr(|X^T \\Sigma^{-1} X - n| \\ge t) \\le \\ldots\n$$\nSince for sub-Gaussian random vectors there is the Hanson-Wright inequality\n$$\n\\Pr(|X^T A X - \\operatorname{E}[X^T A X]| > t) \\le \\ldots\n$$\nfor some matrix $A \\in \\mathbb{R}^{n \\times n}$ and $E[X^T \\Sigma^{-1} X] = n$, it seems like such a bound should be within reach for the stronger restriction of bounded random vectors, even if the variance of the quadratic form is not available.\n\nNote that this is specifically a question regarding the concentration about the mean $n$, since else we have the straightforward bound $\\Pr(X^T \\Sigma^{-1} X \\ge t) \\le n/t$ from Markov's inequality.\n\nEdit: Thanks to @felipeh's answer for pointing out that there need to be additional restrictions on the function to give a meaningful bound. It would be reasonable to ask for the $X_i$ to be some or all of continuous, unimodal, symmetric as helpful.",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (X : Fin n → Ω → ℝ) (S : Matrix (Fin n) (Fin n) ℝ), S.PosDef →\n      (∀ i, AEMeasurable (X i) μ) → (∀ᵐ w ∂μ, ∀ i, |X i w| ≤ 1) →\n      (∀ i, ∫ w, X i w ∂μ = 0) → (∀ i j, covariance (X i) (X j) μ = S i j) →\n      ∀ t : ℝ, 0 < t →\n        μ {w | t ≤ |quad S (fun i => X i w) - n|} ≤\n          ENNReal.ofReal ((bound S⁻¹ - n) * n / t ^ 2)) ∧\n    (∀ n : ℕ, let S : Matrix (Fin n) (Fin n) ℝ := (2 : ℝ)⁻¹ • 1\n      (∀ b s (i : Fin n), |sample b s i| ≤ 1) ∧ (∀ i, avg (n := n) (fun b s => sample b s i) = 0) ∧\n      (∀ i j : Fin n, avg (fun b s => sample b s i * sample b s j) = S i j) ∧\n      ∀ b s, |quad S (sample b s) - n| = n)",
+  "solution": {
+    "problem_id": "mo-325679",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/101881",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T20:52:08.572168+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:57:06Z"
+}

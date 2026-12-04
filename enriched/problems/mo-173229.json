@@ -1,0 +1,36 @@
+{
+  "id": "mo-173229",
+  "title": "seek another proof of a result in Fourier analysis",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/173229",
+  "module": "OMAStatements.S_mo_173229",
+  "file": "statements/mo-173229.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-173229.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It was proved on page 26 of this note the following result:\n\nLet $\\xi$ be an algebraic number that is not a root of unity, then there exists an $n_0\\geq 0$ with the property that $$\\beta=\\sum_{j=-n^2}^{-n}c_j\\xi^j=\\sum_{j=n}^{N}c_j\\xi^j, \\forall j,~c_j\\in\\mathbb{Z}$$\nfor some $N\\geq n\\geq n_0$ and $|c_j|\\leq |j|^{20}$ implies that $\\beta=0$.\n\nSurprising, the proof given in this note uses the valuation on the field $\\mathbb{Q}(\\xi)$. So, I am wondering could anyone gives another proof of this result?\n\nThanks in advance!\n\nRemarks:\n\n1, Intuitively, by considering the minimal polynomial of $\\xi$, say $\\xi^k=a_0+a_1\\xi+\\cdots+a_{k-1}\\xi^{k-1}$, we could simplify $\\beta$ as a linear combination of terms $1,\\xi,\\cdots,\\xi^{k-1}$, then two expressions would give us some equality of the corresponding coefficients, which might be quite large in absolute value, then we can expect to use the restriction on $c_j$ to get $\\beta=0$. But it is not easy for me to figure out the details, and I do not think this approach really works.. \n\n2, I do not know which tags or even the title best describe this question, so feel free to modify them.",
+  "lean": "theorem main : ∀ ξ : ℂ, IsAlgebraic ℚ ξ → (∀ m : ℕ, 0 < m → ξ ^ m ≠ 1) →\n    ∃ n₀ : ℕ, ∀ n N : ℕ, n₀ ≤ n → n ≤ N →\n      ∀ c : ℤ → ℤ, (∀ j, |c j| ≤ |j| ^ 20) → ∀ β : ℂ,\n      β = ∑ j ∈ Finset.Icc n (n ^ 2), (c (-(j : ℤ)) : ℂ) * (ξ⁻¹) ^ j →\n      β = ∑ j ∈ Finset.Icc n N, (c (j : ℤ) : ℂ) * ξ ^ j →\n      β = 0",
+  "solution": {
+    "problem_id": "mo-173229",
+    "handle": "kenja-b",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (high)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145172",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T09:42:24.512461+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:56:58Z"
+}

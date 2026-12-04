@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a093511",
+  "title": "A093511: Transform of the prime sequence by the Rule45 cellular automaton.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 24,
+  "points": 24,
+  "ref": "https://oeis.org/A093511",
+  "module": "OMAStatements.S_oeis_a093511",
+  "file": "statements/oeis-a093511.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a093511.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: For n > 3, the a(n) correspond to the following construct (in numerical order). a(n) terms include \"bookend\" values at every prime p + 1 (6,8,12,14,18,20,...). Additionally, the values between the bookends are included, unless adjacent to non-\"twin composite\" bookends. For example, consider bookends 6 and 8. There is only a single value 7 between these, so it is included. This means terms 6, 7 and 8 are included. Consider bookends 89 + 1, 97 + 1. Ignoring 91 and 97 adjacencies, values 92 through 96 are included. This means terms 90, 92-96 and 98 are included.",
+  "lean": "theorem main : ∀ n : ℕ, 3 < n → a n = b n",
+  "solution": {
+    "problem_id": "oeis-a093511",
+    "handle": "ivillar",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/49247",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-01T15:51:04.066835+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:56:55Z"
+}

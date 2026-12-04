@@ -1,0 +1,36 @@
+{
+  "id": "mo-479255",
+  "title": "Can a Feynman graph be an empty set?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/479255",
+  "module": "OMAStatements.S_mo_479255",
+  "file": "statements/mo-479255.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-479255.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was reading the section about Feynman graphs from the book Renormalization - An Introduction and this question arose. To set the notations, let $p \\in \\mathbb{N}_{+}$ and, for each $k \\in \\{1,...,p\\}$, let $m_{k} \\in \\mathbb{N}_{+}$. Define the set:\n$$B_{0} = \\{(k,i_{k}): \\hspace{0.1cm} \\mbox{$k \\in \\{1,...,p\\}$ and $i_{k} \\in \\{1,...,m_{k}\\}$}\\}$$\nThe next step is to define a partial order in $B_{0}$ by setting $(k, i) < (l,j)$ iff $k < l$. For each $\\emptyset \\neq B \\subset B_{0}$, we introduce:\n$$L_{0}(B) = \\{(b,b') \\in B\\times B: \\hspace{0.1cm} b < b'\\}$$\nFinally, also for $\\emptyset \\neq B \\subset B$, we define $\\mathcal{L}(B)$ to be the set of all sets $L$ of the form:\n$$L = \\{(b,b') \\in L_{0}(B): \\hspace{0.1cm} \\mbox{$\\pi_{1}|_{L}(b,b')$ and $\\pi_{2}|_{L}(b,b')$ are both bijections}\\}$$\nThe notation is as follows. $\\pi_{i}|_{L}(b,b')$ denotes the projection into the $i$-th entry, $i=1,2$. More precisely, $\\pi_{1}|_{L}(b,b') = b$ and $\\pi_{2}|_{L}(b,b') = b'$. In my opinion, this condition is a bit confusing and this is probably the heart of the issue. It is not clear what is the range of $\\pi_{i}|_{L}$ where these maps are bijections, but I assume that the condition means …",
+  "lean": "theorem main : ∃ (p : ℕ) (arity : Fin p → ℕ) (external : Finset (HalfEdge arity)),\n    0 < p ∧ (∀ k, 0 < arity k) ∧ (Finset.univ \\ external).Nonempty ∧\n      ¬ ∃ edges, IsFeynmanGraph external edges",
+  "solution": {
+    "problem_id": "mo-479255",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/146856",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T09:42:23.907113+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:56:54Z"
+}

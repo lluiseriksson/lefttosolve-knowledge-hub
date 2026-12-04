@@ -1,0 +1,37 @@
+{
+  "id": "mo-236354",
+  "title": "1D inhomogeneous linear Schrodinger equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/236354",
+  "module": "OMAStatements.S_mo_236354",
+  "file": "statements/mo-236354.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236354.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following problem:\n\n$iu_t - u_{xx} = f$ on the interval $[0,L]$ with $u(0,t)=u(L,t)=0$ and $u(x,0)=0$. I can show that $\\|u\\|_{L^2(x,t)}$ (space-time) is controlled by the norm $\\|f\\|_{L^2(x,t)}$, i.e., there is a $C$ so that $\\|u\\|_{L^2(x,t)}\\leq C\\|f\\|_{L^2(x,t)}$. Is is possible to control the norm of $\\frac{\\partial u}{ \\partial x}$ , i.e., $\\|u_{x}\\|_{L^2(x,t)}$ by $\\|f\\|_{L^2(x,t)}$? If not, why? I think the use of weighted $L^2$ inner products will help, but am not sure.\n\nThanks",
+  "lean": "theorem main :\n    ∀ (L T : ℝ), 0 < L → 0 < T →\n      ∃ C : ℝ, ∀ (u f : ℝ × ℝ → ℂ),\n        ContDiff ℝ ∞ u →\n        ContDiff ℝ ∞ f →\n        (∀ x ∈ Set.Icc 0 L, ∀ t ∈ Set.Icc 0 T,\n          Complex.I * ut u x t - uxx u x t = f (x, t)) →\n        (∀ t ∈ Set.Icc 0 T, u (0, t) = 0 ∧ u (L, t) = 0) →\n        (∀ x ∈ Set.Icc 0 L, u (x, 0) = 0) →\n        spaceTimeL2 L T (fun p => ux u p.1 p.2) ≤ C * spaceTimeL2 L T f",
+  "solution": {
+    "problem_id": "mo-236354",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/150175",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T09:42:23.704271+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:57:04Z"
+}

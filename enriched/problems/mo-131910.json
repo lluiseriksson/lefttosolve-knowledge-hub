@@ -1,0 +1,36 @@
+{
+  "id": "mo-131910",
+  "title": "Subfields $k\\subseteq F\\subseteq k(x_1,\\dots,x_n)$. Is then $F\\cap k[x_1,\\dots,x_n]=k(f_1,\\dots,f_m)\\cap k[x_1,\\dots,x_n]$ for polynomials $f_i$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/131910",
+  "module": "OMAStatements.S_mo_131910",
+  "file": "statements/mo-131910.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-131910.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F\\subseteq k(x_1,\\dots,x_n)$ be a subfield with $k\\subseteq F$. I know that $F=k(\\psi_1,\\dots,\\psi_r)$ for rational functions $\\psi_i\\in k(x_1,\\dots,x_n)$. I'm interested in the intersection $F\\cap k[x_1,\\dots,x_n]$. Can I always write this intersection as $k(f_1,\\dots,f_m)\\cap k[x_1,\\dots,x_n]$ for polynomials $f_j\\in k[x_1,\\dots,x_n]$ (instead of rational functions)?\n\nBackground: Hilbert's 14th problem asks about the finite generation of this intersection. But in his original formulation, Hilbert starts out by taking polynomials $f_1,\\dots,f_m$ in $n$ variables, and then asks if the intersection $k(f_1,\\dots,f_m)\\cap k[x_1,\\dots,x_n]$ (the relatively integer functions) is finitely generated. The modern formulation of the problem takes any subfield $F$ as above and intersects it with the polynomial ring. So I thought there should be a \"way back\" from the modern formulation to Hilbert's original one. That is, if I can decide if $k(f_1,\\dots,f_m)\\cap k[x_1,\\dots,x_n]$ is finitely generated for arbitrary polynomials $f_i$, I hope I should be able to decide if $F\\cap k[x_1,\\dots,x_n]$ is finitely generated for an arbitrary $F$. But I don't see a way to break it down to …",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] (n : ℕ)\n      (F : IntermediateField k (FractionRing (MvPolynomial (Fin n) k))),\n      ∃ (m : ℕ) (f : Fin m → MvPolynomial (Fin n) k),\n        {p : MvPolynomial (Fin n) k |\n            algebraMap (MvPolynomial (Fin n) k) (FractionRing (MvPolynomial (Fin n) k)) p ∈ F} =\n          {p : MvPolynomial (Fin n) k |\n            algebraMap (MvPolynomial (Fin n) k) (FractionRing (MvPolynomial (Fin n) k)) p ∈\n              IntermediateField.adjoin k\n                (Set.range (fun i =>\n                  algebraMap (MvPolynomial (Fin n) k)\n                    (FractionRing (MvPolynomial (Fin n) k)) (f i)))}",
+  "solution": {
+    "problem_id": "mo-131910",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/97914",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T15:27:01.417788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:57:01Z"
+}

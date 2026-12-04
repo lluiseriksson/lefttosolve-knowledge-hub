@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2312.17577",
+  "title": "Exact Controllability of Discrete-Time Stochastic System with Multiplicative Noise",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2312.17577",
+  "module": "OMAStatements.S_arxiv_2312_17577",
+  "file": "statements/arxiv-2312.17577.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2312.17577.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Peng, Progress in Natural Science, 1994, the counterpart of the discrete-time case is still open due to the adaptiveness constraint of the controllers and the solvability challenging of stochastic difference equation with terminal value.\n\nThis paper is concerned with the exact controllability of discrete-time stochastic system which is one of the basic problems of modern control theory. Though the exact controllability of continuous-time system governed by Ito stochastic differential equations has been well studied in S. Peng, Progress in Natural Science, 1994, the counterpart of the discrete-time case is still open due to the adaptiveness constraint of the controllers and the solvability challenging of stochastic difference equation with terminal value. The main contribution in this paper is to present both the Gramian matrix criterion and the Rank criterion for the exact controllability of discrete-time stochastic system. The novelty lies in the transformation of the forward stochastic difference equation into a novel backward one.",
+  "lean": "theorem main : ∀ (n m r N : ℕ) (Ω : Type)\n    (A Abar : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ))\n    (B Bbar : (Fin m → ℝ) →ₗ[ℝ] (Fin n → ℝ))\n    (M : ((Fin n → ℝ) × (Fin r → ℝ)) ≃ₗ[ℝ] (Fin m → ℝ))\n    (hM : ∀ q v, Bbar (M (q, v)) = q)\n    (C : (Fin n → ℝ) ≃ₗ[ℝ] (Fin n → ℝ))\n    (hC : ∀ x, C.symm x = A x - B (M (Abar x, 0)))\n    (x : ℕ → Ω → Fin n → ℝ) (w : ℕ → Ω → ℝ)\n    (z : ℕ → Ω → Fin n → ℝ) (v : ℕ → Ω → Fin r → ℝ),\n    (∀ k ≤ N, ∀ ω, let u := M (z k ω - Abar (x k ω), v k ω)\n      x (k + 1) ω = A (x k ω) + B u + w k ω • (Abar (x k ω) + Bbar u)) ↔\n    (∀ k ≤ N, ∀ ω,\n      x k ω = C (x (k + 1) ω) - C (B (M (z k ω, 0))) -\n        C (B (M (0, v k ω))) - w k ω • C (z k ω))",
+  "solution": {
+    "problem_id": "arxiv-2312.17577",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144859",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T09:42:23.515766+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:57:01Z"
+}

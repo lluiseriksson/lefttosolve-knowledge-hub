@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2201.03978",
+  "title": "A Doubly Adaptive Penalty Method for the Navier Stokes Equations",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2201.03978",
+  "module": "OMAStatements.S_arxiv_2201_03978",
+  "file": "statements/arxiv-2201.03978.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2201.03978.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Accurate recovery of pressure remains an open problem.\n\nWe develop, analyze and test adaptive penalty parameter methods. We prove unconditional stability for velocity when adapting the penalty parameter, $ε,$ and stability of the velocity time derivative under a condition on the change of the penalty parameter, $ε(t_{n+1})-ε(t_n)$. The analysis and tests show that adapting $ε(t_{n+1})$ in response to $\\nabla\\cdot u(t_n)$ removes the problem of picking $ε$ and yields good approximations for the velocity. We provide error analysis and numerical tests to support these results. We supplement the adaptive-$ε$ method by also adapting the time-step. The penalty parameter $ε$ and time-step are adapted independently. We further compare first, second and variable order time-step algorithms. Accurate recovery of pressure remains an open problem.",
+  "lean": "theorem main :\n    ∀ {X H G D : Type*} [AddCommGroup X] [Module ℝ X]\n      [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n      [NormedAddCommGroup G] [InnerProductSpace ℝ G]\n      [NormedAddCommGroup D] [InnerProductSpace ℝ D]\n      (velocity : X →ₗ[ℝ] H) (gradient : X →ₗ[ℝ] G) (divergence : X →ₗ[ℝ] D)\n      (u : ℕ → X) (transport : ℕ → LinearMap.BilinForm ℝ X)\n      (force : ℕ → X →ₗ[ℝ] ℝ) (dualNorm : ℕ → ℝ)\n      (k ν : ℝ) (hk : 0 < k) (hν : 0 < ν) (ε : ℕ → ℝ) (hε : ∀ n, 0 < ε n)\n      (M : ℕ) (hskew : ∀ n v, transport n v v = 0)\n      (hdual : ∀ n, IsLeast {C : ℝ | 0 ≤ C ∧ ∀ v, |force n v| ≤ C * ‖gradient v‖}\n        (dualNorm n))\n      (hstep : ∀ n < M, ∀ v,\n        ⟪velocity (u (n + 1)) - velocity (u n), velocity v⟫ / k +\n          transport n (u (n + 1)) v +\n          ν * ⟪gradient (u (n + 1)), gradient v⟫ +\n          ⟪divergence (u (n + 1)), divergence v⟫ / ε (n + 1) = force (n + 1) v),\n      (‖velocity (u M)‖ ^ 2 / 2 +\n        (∑ n ∈ Finset.range M, (‖velocity (u (n + 1)) - velocity (u n)‖ ^ 2 / 2 +\n          k * ν * ‖gradient (u (n + 1))‖ ^ 2 +\n          k / ε (n + 1) * ‖divergence (u (n + 1))‖ ^ 2))) =\n        ‖velocity (u 0)‖ ^ 2 / 2 +\n          (∑ n ∈ Finset.range M, k * force (n + 1) (u (n + 1))) ∧\n      (‖velocity (u M)‖ ^ 2 / 2 +\n        (∑ n ∈ Finset.range M, (‖velocity (u (n + 1)) - velocity (u n)‖ ^ 2 / 2 +\n          k * ν / 2 * ‖gradient (u (n + 1))‖ ^ 2 +\n          k / ε (n + 1) * ‖divergence (u (n + 1))‖ ^ 2))) ≤\n        ‖velocity (u 0)‖ ^ 2 / 2 +\n          (∑ n ∈ Finset.range M, k / (2 * ν) * dualNorm (n + 1) ^ 2)",
+  "solution": {
+    "problem_id": "arxiv-2201.03978",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144815",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T09:42:28.430186+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:57:00Z"
+}

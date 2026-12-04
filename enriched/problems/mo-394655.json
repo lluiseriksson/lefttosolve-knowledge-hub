@@ -1,0 +1,36 @@
+{
+  "id": "mo-394655",
+  "title": "Fundamental Units in $\\mathbb{Z}[\\sqrt{d}]$ with $d \\equiv 1 \\mod 4$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/394655",
+  "module": "OMAStatements.S_mo_394655",
+  "file": "statements/mo-394655.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394655.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known and often cited how the fundamental units for the number ring of $\\mathbb{Q}[\\sqrt{d}]$ look like. In the case of $d\\equiv 2,3 \\mod 4$ the number ring is $\\mathbb{Z}[\\sqrt{d}]$ and in case of $d\\equiv 1 \\mod 4$ it is $\\mathbb{Z}[\\frac{1+\\sqrt{d}}{2}]$.\nThe fundamental unit can be written with the help of continued fraction.\n\nAs far as I was able to observe there is a similar behaviour for $\\mathbb{Z}[\\sqrt{d}]$ also for $d\\equiv 1 \\mod 4$. There is a little difference in terms of the convergents of the continued fractions that the ones that would usually be the fundamental unit are having a norm of $-1$ (so not being really the fundamental unit.\n\nI am considering an equivalent way of writing the ring $\\mathbb{Z}[\\sqrt{d}]$:\n\n\\begin{align}\n\\mathbb{Z}[\\alpha], \\text{ with } \\alpha = \\lfloor\\sqrt{d}\\rfloor+ \\sqrt{d}\n\\end{align}\n\nIt is well-known that the continued fractions of $\\alpha$ is\n\n\\begin{align}\n\\alpha = [\\overline{a_0,a_1,\\ldots,a_{t-1}}],\n\\end{align}\n\ni.e. $\\alpha$ has purely periodic continued fractions with period $t$.\n\nI am able to show that $p_{t-1} - q_{t-1} \\alpha$ is a unit in $\\mathbb{Z}[\\alpha]=\\mathbb{Z}[\\sqrt{d}]$, whereas $\\frac{p_i}{q_i}$ …",
+  "lean": "theorem main : ∀ (d t : ℕ), 1 < d → Squarefree d → d % 4 = 1 →\n    IsLeast {s : ℕ | 0 < s ∧ ∀ n, pq d (n + s) = pq d n} t →\n    ∃ u : (ℤ√(d : ℤ))ˣ,\n      (u : ℤ√(d : ℤ)) = ⟨num (pq d) (t - 1) - den (pq d) (t - 1) * ⌊Real.sqrt d⌋,\n        -den (pq d) (t - 1)⟩ ∧\n      ∀ v : (ℤ√(d : ℤ))ˣ, ∃ k : ℤ, v = u ^ k ∨ v = -u ^ k",
+  "solution": {
+    "problem_id": "mo-394655",
+    "handle": "raidwaleed",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139932",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T09:42:23.311137+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:57:08Z"
+}

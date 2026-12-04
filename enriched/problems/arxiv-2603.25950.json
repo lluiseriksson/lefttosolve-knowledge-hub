@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2603.25950",
+  "title": "A One-Step Cascade Symmetric Model: Rank-$1$ Packets, Binary Shielding, and the Even Exact-Cardinality Profile",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2603.25950",
+  "module": "OMAStatements.S_arxiv_2603_25950",
+  "file": "statements/arxiv-2603.25950.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2603.25950.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Accordingly, the odd exact-cardinality profile remains open beyond the current local binary machinery.\n\nWe introduce a one-step cascade symmetric system whose local symmetry geometry is organized by finite $ρ$-closed windows and one-step stars rather than by rowwise-independent toggles. The resulting symmetric model isolates a new $ZF + DC + \\neg \\mathrm{BPI}$ geometry in which rank-$1$ hereditarily symmetric reals admit a packet normalization theorem over countable $ρ$-closed supports. The technical center of the paper is the finite star-span lemma and the associated rank-$1$ packet calculus. From this we obtain a normalization theorem and a two-layer coding consequence for rank-$1$ reals (in the metatheory, via a well-orderable base of packets). We then apply the same binary fresh-support shielding pattern to prove $\\neg C_2$, hence $\\neg AC_{\\mathrm{fin}}$, and therefore the failure of every even $C_n$ (where $C_n$ denotes the principle that every family of nonempty $n$-element sets admits a choice function). On the odd side, the present bounded packet calculus remains dyadic: support-fixed local actions factor through finite $2$-groups, bounded support-equivariant quotients of finite local orbits have power-of-two size, and trace-separated bounded rigid ternary families admit canonical selectors within a fixed finite trace …",
+  "lean": "theorem main :\n    (∀ (ρ : Ordinal.{0} → Ordinal.{0}) (K : Finset Ordinal.{0}),\n      (∀ ξ ∈ K, ξ ≠ 0 → ρ ξ < ξ ∧ ρ ξ ∈ K) →\n      Submodule.span (ZMod 2) (Set.range (starVec ρ K)) = ⊤) ∧\n    (∀ (G : Type*) [Group G] [Finite G] (S : Type*) [MulAction G S] [Finite S],\n      IsPGroup 2 G → Odd (Nat.card S) → ∃ s : S, ∀ g : G, g • s = s) ∧\n    (∀ (V : Type*) [AddCommGroup V] [Module (ZMod 2) V] [Finite V]\n      (Q : Type*) [AddTorsor V Q] (X : Type*) (π : Q → X),\n      Function.Surjective π →\n      (∀ (q q' : Q) (v : V), π q = π q' → π (v +ᵥ q) = π (v +ᵥ q')) →\n      ∃ k : ℕ, Nat.card X = 2 ^ k)",
+  "solution": {
+    "problem_id": "arxiv-2603.25950",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114593",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-01T20:52:06.257794+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:57:07Z"
+}

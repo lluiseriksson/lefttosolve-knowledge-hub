@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a258672",
+  "title": "A258672: Number of partitions of n*2^n into parts that are at most n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A258672",
+  "module": "OMAStatements.S_oeis_a258672",
+  "file": "statements/oeis-a258672.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a258672.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: If f(n) >= O(n^4) then \"number of partitions of f(n) into parts that are at most n\" is asymptotic to f(n)^(n-1) / (n!*(n-1)!). For the examples see A238016 and A238010.",
+  "lean": "theorem main :\n    (∀ (f : ℕ → ℕ), (∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ n ≥ N, c * (n : ℝ) ^ 4 ≤ (f n : ℝ)) →\n      Filter.Tendsto\n        (fun n => (partitionsAtMost n (f n) : ℝ) /\n          (((f n : ℝ) ^ (n - 1)) / ((Nat.factorial n : ℝ) * (Nat.factorial (n - 1) : ℝ))))\n        Filter.atTop (nhds 1)) ∧\n    Filter.Tendsto\n      (fun n => (a258672 n : ℝ) /\n        (((n : ℝ) ^ n * (2 : ℝ) ^ (n * (n - 1))) / ((Nat.factorial n : ℝ) ^ 2)))\n      Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "oeis-a258672",
+    "handle": "xor2k",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74776",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T09:41:06.698116+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:57:05Z"
+}
