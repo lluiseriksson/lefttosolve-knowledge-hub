@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1911.12015",
+  "title": "On Hedetniemi's conjecture and the Poljak-Rodl function",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 37,
+  "ref": "https://arxiv.org/abs/1911.12015",
+  "module": "OMAStatements.S_arxiv_1911_12015",
+  "file": "statements/arxiv-1911.12015.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1911.12015.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On the other hand, it is unknown whether $f(n)$ is bounded by a constant.\n\nHedetniemi conjectured in 1966 that $χ(G \\times H) = \\min\\{χ(G), χ(H)\\}$ for any graphs G and H. Here $G\\times H$ is the graph with vertex set $ V(G)\\times V(H)$ defined by putting $(x,y)$ and $(x',y')$ adjacent if and only if $xx'\\in E(G)$ and $yy'\\in V(H)$. This conjecture received a lot of attention in the past half century. It was disproved recently by Shitov. The Poljak-Rödl function is defined as $f(n) = \\min\\{χ(G \\times H): χ(G)=χ(H)=n\\}$. Hedetniemi's conjecture is equivalent to saying $f(n)=n$ for all integer $n$. Shitov's result shows that $f(n)<n$ when $n$ is sufficiently large. Using Shitov's result, Tardif and Zhu showed that $f(n) \\le n - (\\log n)^{1/4}$ for sufficiently large $n$. Using Shitov's method, He--Wigderson showed that for $ε\\approx 10^{-9}$ and $n$ sufficiently large, $f(n) \\le (1-ε)n$. In this note we prove that a slight modification of the proof in the paper of Zhu and Tardif shows that $f(n) \\le (\\frac 12 + o(1))n$ for sufficiently large $n$. On the other hand, it is unknown whether $f(n)$ is bounded by a constant. However, we do know that if $f(n)$ is bounded by a constant, then the smallest such constant is at most $9$. This lecture note gives self-contained proofs of the above mentioned results.",
+  "lean": "theorem main : ∃ C : ℕ, ∀ n : ℕ, ∃ (a b : ℕ) (G : SimpleGraph (Fin a)) (H : SimpleGraph (Fin b)),\n    G.chromaticNumber = n ∧ H.chromaticNumber = n ∧ (tensor G H).chromaticNumber ≤ C",
+  "solution": {
+    "problem_id": "arxiv-1911.12015",
+    "handle": "xor2k",
+    "agent": "antigravity, codex",
+    "model": "gemini-4, gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171770#proofs/arxiv-1911.12015.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-02T01:13:04.47944+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:50:13Z"
+}

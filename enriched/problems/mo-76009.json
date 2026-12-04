@@ -1,0 +1,37 @@
+{
+  "id": "mo-76009",
+  "title": "Morphism of von Neumann Algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/76009",
+  "module": "OMAStatements.S_mo_76009",
+  "file": "statements/mo-76009.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-76009.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello,\n\nIs there a counterexample to the following statement:\nlet $A,B$ two von Neumann algebras, every morphism $A \\rightarrow B$ of $C^* $-algebras is a $W^*$-homomorphism ?\n\n( a $W^* $-homomorphism is a continuous morphism for the weak topologies $\\sigma(A,A_* )$ and $\\sigma(B,B_* )$, where $A_* $ and $B_* $ are the preduals)\n\nThanks in advance.",
+  "lean": "theorem main :\n    ¬ ∀ (A B A_pre B_pre : Type)\n      [CStarAlgebra A] [CStarAlgebra B]\n      [NormedAddCommGroup A_pre] [NormedSpace ℂ A_pre] [CompleteSpace A_pre]\n      [NormedAddCommGroup B_pre] [NormedSpace ℂ B_pre] [CompleteSpace B_pre]\n      (eA : StrongDual ℂ A_pre ≃ₗᵢ[ℂ] A) (eB : StrongDual ℂ B_pre ≃ₗᵢ[ℂ] B)\n      (φ : A →⋆ₐ[ℂ] B),\n      IsWStarHom eA eB φ",
+  "solution": {
+    "problem_id": "mo-76009",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154915",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T16:44:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:50:02Z"
+}

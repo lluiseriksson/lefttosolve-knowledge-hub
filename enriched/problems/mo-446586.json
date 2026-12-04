@@ -1,0 +1,37 @@
+{
+  "id": "mo-446586",
+  "title": "A generic metric on $X\\cup\\mathbb Z$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/446586",
+  "module": "OMAStatements.S_mo_446586",
+  "file": "statements/mo-446586.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446586.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand\\abs[1]{\\lvert#1\\rvert}$Let $(X,d_X)$ be a countable metric space such that $X\\cap\\mathbb Z=\\{0\\}$.\n\nProblem. Is there a metric $d$ on the union $Y=X\\cup\\mathbb Z$ such that\n\n• $d(x,y)=d_X(x,y)$ for all $x,y\\in X$;\n\n• $d(n,m)=\\abs{n-m}$ for all $n,m\\in\\mathbb Z$;\n\n• $d(x,y)\\notin d_X[X^2]\\cup\\mathbb N$ for any points $x\\in X\\setminus\\mathbb Z$ and $y\\in\\mathbb Z\\setminus X$;\n\n• for any distinct pairs $(x,y),(x',y')\\in (X\\setminus\\mathbb Z)\\times(\\mathbb Z\\setminus X)$ we have $d(x,y)\\ne d(x',y')$?\n\nSo, the problem is to find an extension of the metrics of the spaces $X$ and $\\mathbb Z$ to a metric on the union $X\\cup\\mathbb Z$ so that all distances between points of the sets $X\\setminus \\mathbb Z$ and $\\mathbb Z\\setminus X$ are pairwise distinct and do not belong to the set $d_X[X^2]\\cup\\mathbb N$.\n\nRemark. If $r:=\\inf (d_X[X^2]\\setminus\\{0\\})>0$, then a desirable metric $d$ on $X\\cup\\mathbb Z$ can be defined by the formula\n$$d(x,y)=\\begin{cases} d_X(x,y)&\\text{if $x,y\\in X$;}\\\\\n\\abs{x-y}&\\text{if $x,y\\in \\mathbb Z$;}\\\\\nd_X(x,0)+\\abs y-\\varepsilon_+(x)&\\text{if $x\\in X\\setminus\\{0\\}$ and $y\\in \\mathbb N$;}\\\\\nd_X(x,0)+\\abs y-\\varepsilon_-(x)&\\text{if $x\\in …",
+  "lean": "theorem main :\n    ∀ (X : Type u) [MetricSpace X] [Countable X] (o : X),\n      ∃ d : MetricSpace (X ⊕ {n : ℤ // n ≠ 0}),\n        (∀ x y : X, @dist _ d.toDist (Sum.inl x) (Sum.inl y) = dist x y) ∧\n        (∀ n m : ℤ, @dist _ d.toDist (embedInt o n) (embedInt o m) =\n          |(n : ℝ) - (m : ℝ)|) ∧\n        (∀ (x : X) (n : {n : ℤ // n ≠ 0}), x ≠ o →\n          @dist _ d.toDist (Sum.inl x) (Sum.inr n) ∉\n            Set.range (fun p : X × X => dist p.1 p.2) ∪\n            Set.range (fun k : ℕ => (k : ℝ))) ∧\n        Function.Injective (fun p : {x : X // x ≠ o} × {n : ℤ // n ≠ 0} =>\n          @dist _ d.toDist (Sum.inl p.1.val) (Sum.inr p.2))",
+  "solution": {
+    "problem_id": "mo-446586",
+    "handle": "jakebruce",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154781",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T16:40:00.22378+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:50:04Z"
+}

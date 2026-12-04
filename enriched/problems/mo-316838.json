@@ -1,0 +1,37 @@
+{
+  "id": "mo-316838",
+  "title": "Covering S2 with great circles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/316838",
+  "module": "OMAStatements.S_mo_316838",
+  "file": "statements/mo-316838.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316838.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S_2$ be the unit 2-dimensional sphere. Is there a way to cover it with great circles such that each point on $S_2$ has 1 or 2 great circles that go through it?",
+  "lean": "theorem main :\n    ∃ 𝒞 : Set (Set (EuclideanSpace ℝ (Fin 3))),\n      (∀ C ∈ 𝒞, IsGreatCircle C) ∧\n      ∀ x : EuclideanSpace ℝ (Fin 3), ‖x‖ = 1 →\n        ({C ∈ 𝒞 | x ∈ C}).encard = 1 ∨ ({C ∈ 𝒞 | x ∈ C}).encard = 2",
+  "solution": {
+    "problem_id": "mo-316838",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119489",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T02:37:15.083739+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:50:08Z"
+}

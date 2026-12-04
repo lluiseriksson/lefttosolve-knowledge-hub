@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a075568",
+  "title": "A075568: Rearrangement of noncomposite numbers such that every partial sum is composite.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A075568",
+  "module": "OMAStatements.S_oeis_a075568",
+  "file": "statements/oeis-a075568.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a075568.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectured to consist of consecutive primes after 53. (See also comments in A123055.)",
+  "lean": "theorem main : ∀ i : ℕ, value i = 53 → ∀ j : ℕ, i ≤ j →\n    IsLeast {p : ℕ | p.Prime ∧ value j < p} (value (j + 1))",
+  "solution": {
+    "problem_id": "oeis-a075568",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154902",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-04T16:44:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:50:06Z"
+}

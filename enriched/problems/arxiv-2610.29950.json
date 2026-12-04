@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.29950",
+  "title": "Compression Formula for Nonattacking Fillings of Non-symmetric Macdonald Polynomials",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.29950",
+  "module": "OMAStatements.S_arxiv_2610_29950",
+  "file": "statements/arxiv-2610.29950.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.29950.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture a first step towards this direction via a variant of the nonattacking filling model for nonsymmetric Macdonald Polynomials $E_μ$.\n\nMacdonald polynomials are an important family of orthogonal polynomials that have applications to statistical physics. Corteel, Mandelshtam, and Williams proved a combinatorial model involving multiline queues for partitions; however, their work does not apply to weak compositions in general. We conjecture a first step towards this direction via a variant of the nonattacking filling model for nonsymmetric Macdonald Polynomials $E_μ$. This new model compresses the classical nonattacking filling model of Haglund, Haiman, and Loehr and mirrors the concept of trivial pairs in the multiline queue model. We prove it for a large family of weak compositions and explain the difficulty of extending this proof to the general case.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (μ : Fin n → ℕ), fillingSum μ false = fillingSum μ true",
+  "solution": {
+    "problem_id": "arxiv-2610.29950",
+    "handle": "MattGaiser",
+    "agent": "d7",
+    "model": "gpt-6.1-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116526",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-11-30T16:30:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:50:00Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-60426",
+  "title": "Lipschitz Homeomorphisms Between Spheres of N-dimensional Spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/60426",
+  "module": "OMAStatements.S_mo_60426",
+  "file": "statements/mo-60426.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-60426.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $B_p^N$ be the unit ball of $\\mathbb{R}^N$ under the $\\ell_p^N$ norm.\n\nQuestion: Let $C_N$ be the infimum of all $C$ for which there is a homeomorphism $f_N$ from $B_\\infty^N$ onto $B_2^N$ so that the Lipschitz constant of $f_N$ is $C$. Is $C_N$ bounded as $N\\to \\infty$?\n\nNotice that the $\\ell_\\infty^N$ norm is $2$-equivalent to the $\\ell_p^N$ norm with $p = \\log_2 N$, and the Mazur map from $B_p^N$ to $B_2^N$ has Lipschitz constant about $p$, so $C_N$ grows no faster than $\\log N$. \n\n(The Mazur map from $\\ell_p$ to $\\ell_2$ is defined for unit vectors to be $x\\mapsto |x|^{p/2}\\rm{sign}\\ x$ and extended to be positively homogeneous on $\\ell_p$.)",
+  "lean": "theorem main :\n    ∃ C : NNReal, ∀ n : ℕ,\n      ∃ f : Cube n ≃ₜ Ball n, LipschitzWith C f",
+  "solution": {
+    "problem_id": "mo-60426",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/mo-60426.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T01:44:29.87201+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:50:12Z"
+}

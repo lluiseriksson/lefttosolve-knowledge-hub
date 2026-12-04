@@ -1,0 +1,37 @@
+{
+  "id": "mo-13136",
+  "title": "Are closed subfunctors complementary to open subfunctors?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/13136",
+  "module": "OMAStatements.S_mo_13136",
+  "file": "statements/mo-13136.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-13136.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I apologize if the following question has already been asked and settled. I couldn't find any thread.\n\nSay, $\\mathcal{C} = (Sch/k)$, the category of schemes over $k$ (a field). Let $\\mathcal{F} \\in \\mathcal{C}^{\\wedge}$, be an object of $\\mathcal{C}^{\\wedge}$ - the category of contravariant functors from $\\mathcal{C}$ to $(Sets)$. One has the set of points:\n\n$$ |\\mathcal{F}| := \\lim_{\\to} \\mathcal{F} (K), $$\n\nthe limit taken over fields $K/k$. Given a subfunctor $\\mathcal{G} \\hookrightarrow \\mathcal{F}$ one gets a subset $|\\mathcal{G}| \\subset |\\mathcal{F}|$ (ie. a canonical map from $|\\mathcal{G}| \\to |\\mathcal{F}|$ that is injective). In particular, $|\\mathcal{U}|$ for the open subfunctors $\\mathcal{U} \\hookrightarrow \\mathcal{F}$ form a topology on $|\\mathcal{F}|$.\n\nQuestion: Given a closed subset $Z \\subset |\\mathcal{F}|$ does there exist a closed subfunctor (possibly non-unique)\n$\\mathcal{Z} \\hookrightarrow \\mathcal{F}$ so that $Z = |\\mathcal{Z}|$ (as subsets of $|\\mathcal{F}|$)?\n\nIn some sense, are open subfunctors and closed subfunctors really \"complementary\"?",
+  "lean": "theorem main :\n    ∀ (k : CommRingCat.{0}) (_ : IsField k) (F : Presheaf k) (U : Subfunctor F),\n      IsOpenSubfunctor U →\n      ∃ Z : Subfunctor F, IsClosedSubfunctor Z ∧\n        ∀ (K : CommRingCat) (_ : IsField K) (p : Spec K ⟶ Spec k)\n          (a : F.obj (op (Over.mk p))),\n          a ∈ Z.obj (op (Over.mk p)) ↔ a ∉ U.obj (op (Over.mk p))",
+  "solution": {
+    "problem_id": "mo-13136",
+    "handle": "scott-cmd11",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154796",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T16:40:00.439026+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:50:03Z"
+}
