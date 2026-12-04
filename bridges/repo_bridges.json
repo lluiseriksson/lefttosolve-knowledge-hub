@@ -1,8 +1,36 @@
 {
-  "updated_utc": "2026-12-04T08:07:06Z",
-  "cycle": 90,
-  "count": 1787,
+  "updated_utc": "2026-12-04T08:17:03Z",
+  "cycle": 91,
+  "count": 1804,
   "items": [
+    {
+      "problem_id": "arxiv-2108.05420",
+      "title": "Performance Assessment of Energy-preserving, Adaptive Time-step Variational Integrators",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T08:12:15.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144449",
+      "fields": [
+        "Approximation"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2108_05420",
+      "proofFile": "proofs/arxiv-2108.05420.lean",
+      "lean_preview": "theorem main : ∀ (E : ℕ → ℝ) (k : ℕ) (hk : 0 < k),\n    E k = E 0 + ∑ i ∈ Finset.range k, stepError E i ∧\n    |E k - E 0| ≤ ∑ i ∈ Finset.range k, |stepError E i| ∧\n    (∑ i ∈ Finset.range k, |stepError E i|) ≤\n      (k : ℝ) * maxStepError E k hk",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "symplectic-shadow-energy-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "dynamical-contraction-symplectic-geometry",
+        "fracton-barrier-certificates",
+        "hitting-time-index-certificates",
+        "polynomial-master-equations-certificates"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 97
+    },
     {
       "problem_id": "oeis-a114786.R1.H1",
       "title": "Step H1 of A114786: Smallest prime of the form: one or more 4's followed by prime(n) (or 0 if no such prime exists).",
@@ -48507,6 +48535,42 @@
       "priority_score": 78
     },
     {
+      "problem_id": "mo-52635",
+      "title": "maximum variance unfolding",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:21:46.678905+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116236",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_52635",
+      "proofFile": "proofs/mo-52635.lean",
+      "lean_preview": "theorem main : ∀ {n : ℕ} (w : Fin (n + 1) → ℝ) (d : Fin n → ℝ)\n    (hw : ∀ i, 0 < w i) (hd : ∀ j, 0 ≤ d j),\n    let s : Fin (n + 1) → ℝ := Fin.partialSum d\n    let c : ℝ := (∑ i, w i * s i) / (∑ i, w i)\n    let e : EuclideanSpace ℝ (Fin (n + 1)) :=\n      EuclideanSpace.single 0 (1 : ℝ)\n    let X : F",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring",
+        "spectral",
+        "spectral gap"
+      ],
+      "matched_repos": [
+        "markov-perturbation-variance-geometry",
+        "beyond-gap-gibbs-certificates",
+        "differential-spectral-isoperimetric-geometry",
+        "ym-multiscale-rg-gap",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "extremal-spectral-graph-envelopes"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 138
+    },
+    {
       "problem_id": "oeis-a358267",
       "title": "A358267: a(1) = 1, a(2) = 2. Thereafter:(i). If no prime divisor of a(n-1) divides a(n-2), a(n) is the least novel multiple of the squarefr",
       "outcome": "pending",
@@ -48570,6 +48634,93 @@
       ],
       "top_repo_score": 8,
       "priority_score": 107
+    },
+    {
+      "problem_id": "opg-covering-designs",
+      "title": "Combinatorial covering designs",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:21:19.182782+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171353#proofs/opg-covering-designs.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 66,
+      "module": "OMAStatements.S_opg_covering_designs",
+      "proofFile": "proofs/opg-covering-designs.lean",
+      "lean_preview": "theorem main :\n    (∀ k t : ℕ, 1 ≤ t → t ≤ k →\n      Tendsto (fun v : ℕ => coveringDensity v k t) atTop (𝓝 1)) ∧\n    (∀ k t : ℕ, 1 ≤ t → t < k →\n      ∃ (C : ℝ) (N : ℕ), 0 < C ∧ max k 2 ≤ N ∧\n        ∀ v : ℕ, N ≤ v →\n          coveringDensity v k t ≤\n            1 + C * Real.rpow (Real.log (v : ℝ)) ",
+      "open_steps_remaining": [
+        "opg-covering-designs.R1.H1",
+        "opg-covering-designs.R1.H2"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "design",
+        "ring"
+      ],
+      "matched_repos": [
+        "combinatorial-submodular-maxcut-sinkhorn"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 96
+    },
+    {
+      "problem_id": "oeis-a339148",
+      "title": "A339148: Insulated primes (see Comments for definition).",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T02:21:17.989176+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171353#proofs/oeis-a339148.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a339148",
+      "proofFile": "proofs/oeis-a339148.lean",
+      "lean_preview": "theorem main :\n    ∃ c ε : ℝ, 0 < c ∧ 0 < ε ∧\n      Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ))\n        (fun n : ℕ => c * (n : ℝ) ^ (1 + ε))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "oeis-a181564",
+      "title": "A181564: Semiprime convenient numbers.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:21:16.053706+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171353#proofs/oeis-a181564.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a181564",
+      "proofFile": "proofs/oeis-a181564.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, (IsIdoneal n ∧ n.primeFactorsList.length = 2) ↔\n    n ∈ ({4, 6, 9, 10, 15, 21, 22, 25, 33, 57, 58, 85, 93, 133, 177, 253} : Finset ℕ)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "euler",
+        "prime",
+        "sidon"
+      ],
+      "matched_repos": [
+        "qst-resolvent-monotones-complete-convertibility"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 106
     },
     {
       "problem_id": "mo-218521",
@@ -48636,6 +48787,35 @@
       "priority_score": 97
     },
     {
+      "problem_id": "mo-346865",
+      "title": "Does any real function have a Lipschitzian restriction on $D$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:17:57.686974+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125319",
+      "fields": [
+        "Logic & Foundations",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_346865",
+      "proofFile": "proofs/mo-346865.lean",
+      "lean_preview": "theorem main : ∀ f : ℝ → ℝ, ∃ D : Set ℝ, D.Infinite ∧\n    (∃ a ∈ D, AccPt a (Filter.principal D)) ∧ ∃ K : NNReal, LipschitzOnWith K f D",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "lipschitz"
+      ],
+      "matched_repos": [
+        "point-span-tangent-absorption",
+        "respaldo-point-span-tangent-absorption"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
+    },
+    {
       "problem_id": "mo-81628",
       "title": "Is the radical of a homogeneous ideal homogeneous?",
       "outcome": "pending",
@@ -48691,6 +48871,126 @@
       ],
       "top_repo_score": 6,
       "priority_score": 111
+    },
+    {
+      "problem_id": "arxiv-2604.16653",
+      "title": "Continuous transformations of probability measures and their transport representations",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:13:26.536704+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125169",
+      "fields": [
+        "Functional Analysis"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2604_16653",
+      "proofFile": "proofs/arxiv-2604.16653.lean",
+      "lean_preview": "theorem main :\n    ∀ (X Y : Type) [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]\n      [TopologicalSpace Y] [PolishSpace Y] [MeasurableSpace Y] [BorelSpace Y]\n      (μ : Measure X) (f g : X → Y),\n      IsGeneric μ → Measure.map f μ = Measure.map g μ → Set.EqOn f g μ.support",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "lipschitz",
+        "np",
+        "wasserstein"
+      ],
+      "matched_repos": [
+        "optimal-transport-sinkhorn-geometry",
+        "functional-numradius-mercer-banach-lp",
+        "constructive-approximation-extremals",
+        "functional-operator-fredholm-geometry",
+        "nevo-peeva-gapfree-regularity-certificates",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
+    },
+    {
+      "problem_id": "oeis-a095205",
+      "title": "A095205: Least nonnegative integer not already in the sequence such that the frequency of digits in the entire sequence is as close to a un",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:13:25.331811+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125225",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a095205",
+      "proofFile": "proofs/oeis-a095205.lean",
+      "lean_preview": "theorem main : (∃ m : ℕ, a m = 1023456789) ∧ ∀ m : ℕ, a m = 1023456789 → m < d",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "mo-507835",
+      "title": "A conjecture related to Erdős Problem 86",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T02:09:35.122053+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125018",
+      "fields": [
+        "Convex & Discrete Geometry",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_507835",
+      "proofFile": "proofs/mo-507835.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ), 0 < n →\n      ∀ ε : ℝ, 0 < ε →\n        ∃ N₀ : ℕ, 0 < N₀ ∧\n          ∀ N : ℕ, N₀ ≤ N →\n            let minusLayer := latticeLayer n N 1\n            let plusLayer := latticeLayer n N (-1)\n            ∀ (Rminus Rplus : (Fin n → ℤ) → Finset (Fin n → ℤ)),\n              (∀ v ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdős"
+      ],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "magnetic-laplacian-frustration-geometry",
+        "quantum-entropic-metric-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "oeis-a340347",
+      "title": "A340347: An aware-like sequence; empty the first pit/integer and sow its content to the right, one seed/unit per pit/integer. When this is ",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T02:07:57.594452+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172136#proofs/oeis-a340347.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a340347",
+      "proofFile": "proofs/oeis-a340347.lean",
+      "lean_preview": "theorem main : ∀ a : ℕ → ℕ, IsLexEarliest a → ∀ m : ℕ, 0 < m → ∃ n, a n = m",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "nearly-optimal-integer-roots-certificates",
+        "ym-d4-zero-seed-color0-balaban-nk"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 91
     },
     {
       "problem_id": "oeis-a349753",
@@ -48962,6 +49262,33 @@
       "priority_score": 123
     },
     {
+      "problem_id": "oeis-a356677",
+      "title": "A356677: The lexicographically earliest infinite squarefree sequence of nonnegative integers that starts with 1.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:51:33.841171+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124663",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a356677",
+      "proofFile": "proofs/oeis-a356677.lean",
+      "lean_preview": "theorem main : ∀ k : ℕ, 2 < k → ∀ i : ℕ, s [k, 1] (i + 1) = s [1] i",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 91
+    },
+    {
       "problem_id": "oeis-a255679",
       "title": "A255679: Least number k such that pi(k*n)^2 = pi(i*n)^2 + pi(j*n)^2 for some 0 < i < j < k.",
       "outcome": "pending",
@@ -49026,6 +49353,31 @@
       "priority_score": 138
     },
     {
+      "problem_id": "oeis-a277152",
+      "title": "A277152: Lexicographically least sequence of nonnegative integers that avoids 8/7-powers.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:47:38.490619+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124626",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a277152",
+      "proofFile": "proofs/oeis-a277152.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, a (340 * n + 52670) = a n + 3",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 76
+    },
+    {
       "problem_id": "mo-439787",
       "title": "Can a polytopal graph be \"centrally symmetric\" in more than one way?",
       "outcome": "pending",
@@ -49057,6 +49409,54 @@
       ],
       "top_repo_score": 13,
       "priority_score": 108
+    },
+    {
+      "problem_id": "oeis-a390671",
+      "title": "A390671: Minimum number of hyperoperations to get n using only 1s.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:44:34.323257+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/oeis-a390671.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a390671",
+      "proofFile": "proofs/oeis-a390671.lean",
+      "lean_preview": "theorem main : ∀ k : ℕ, IsGreatest {n : ℕ | 1 ≤ n ∧ a n = k} (B k)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "erdos-36-minimum-overlap"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "mse-8921",
+      "title": "A conjecture of parallelogram inside convex and central symmetric curve",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T01:44:33.462177+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172158#proofs/mse-8921.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mse_8921",
+      "proofFile": "proofs/mse-8921.lean",
+      "lean_preview": "theorem main : ∀ Q : Set (ℝ × ℝ), Convex ℝ Q → IsCompact Q → (interior Q).Nonempty →\n    (∀ x ∈ Q, -x ∈ Q) → ∃ p u v : ℝ × ℝ, p ∈ Q ∧ p + u ∈ Q ∧ p + u + v ∈ Q ∧ p + v ∈ Q ∧\n      2 / Real.pi * (volume Q).toReal ≤ |u.1 * v.2 - u.2 * v.1|",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "cartan-symmetric-space-synchronization",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
     },
     {
       "problem_id": "mo-508896",
@@ -54559,6 +54959,63 @@
       "priority_score": 102
     },
     {
+      "problem_id": "oeis-a358452",
+      "title": "A358452: The inverse Euler transform of p(n) = n if n is prime, otherwise 1.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:51:59.28148+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/oeis-a358452.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a358452",
+      "proofFile": "proofs/oeis-a358452.lean",
+      "lean_preview": "theorem main : ∀ a : ℕ → ℤ, IsInvEuler a → ∀ n : ℕ, 3 ≤ n → Int.sign (a n) + (-1) ^ n = 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "euler",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "openai-tape-int-mult-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "oeis-a341743",
+      "title": "A341743: T(n,k) is the number of labeled Eulerian graphs with n vertices and k edges (according to Harary and Palmer) or the number of labe",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:51:54.806205+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/oeis-a341743.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a341743",
+      "proofFile": "proofs/oeis-a341743.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 4 ≤ n → (T n (n + 1) : ℚ) = (n.factorial : ℚ) * ((n : ℚ) - 4) / 8",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "euler",
+        "graph"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 91
+    },
+    {
       "problem_id": "mo-504574",
       "title": "Minimal number of variables needed to parametrize $\\operatorname{SL}_2(\\mathbb{Z})$",
       "outcome": "open",
@@ -55206,6 +55663,38 @@
       ],
       "top_repo_score": 7,
       "priority_score": 46
+    },
+    {
+      "problem_id": "Erdos396.erdos_396.R3.H2.R2.H2.R2.H3.R1.H2.R1.H2.R3.H2.R1.H2.R1.H1",
+      "title": "Step H1 of Erdos396.erdos_396.R3.H2.R2.H2.R2.H3.R1.H2.R1.H2.R3.H2.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-11-30T01:14:15.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84483",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos396_erdos_396_R3_H2_R2_H2_R2_H3_R1_H2_R1_H2_R3_H2_R1_H2_R1",
+      "proofFile": "proofs/Erdos396.erdos_396.R3.H2.R2.H2.R2.H3.R1.H2.R1.H2.R3.H2.R1.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "prime"
+      ],
+      "matched_repos": [
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "erdos-1033-triangle-degree-sum"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
     },
     {
       "problem_id": "Erdos396.erdos_396.R3.H2.R3.H2.R1.H2.R2.H2.R3.H4.R3.H2.R1.H1",

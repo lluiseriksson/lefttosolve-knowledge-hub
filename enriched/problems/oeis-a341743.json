@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a341743",
+  "title": "A341743: T(n,k) is the number of labeled Eulerian graphs with n vertices and k edges (according to Harary and Palmer) or the number of labe",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 30,
+  "ref": "https://oeis.org/A341743",
+  "module": "OMAStatements.S_oeis_a341743",
+  "file": "statements/oeis-a341743.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a341743.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: T(n,n+1) = n!*(n-4)/8 = 15*A062199(n-5) for n >= 4 (with A062199(-1) = 0).",
+  "lean": "theorem main : ∀ n : ℕ, 4 ≤ n → (T n (n + 1) : ℚ) = (n.factorial : ℚ) * ((n : ℚ) - 4) / 8",
+  "solution": {
+    "problem_id": "oeis-a341743",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/oeis-a341743.lean",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:54.806205+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:16:49Z"
+}

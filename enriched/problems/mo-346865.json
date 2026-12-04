@@ -1,0 +1,37 @@
+{
+  "id": "mo-346865",
+  "title": "Does any real function have a Lipschitzian restriction on $D$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/346865",
+  "module": "OMAStatements.S_mo_346865",
+  "file": "statements/mo-346865.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346865.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does any real function have a Lipschitzian restriction on $D$, where $D$ is an infinite subset of $\\Bbb R$ with an accumulation point?",
+  "lean": "theorem main : ∀ f : ℝ → ℝ, ∃ D : Set ℝ, D.Infinite ∧\n    (∃ a ∈ D, AccPt a (Filter.principal D)) ∧ ∃ K : NNReal, LipschitzOnWith K f D",
+  "solution": {
+    "problem_id": "mo-346865",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125319",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T02:17:57.686974+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:16:53Z"
+}

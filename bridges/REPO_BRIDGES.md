@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-04T08:07:06Z` (Cycle #90). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-04T08:17:03Z` (Cycle #91). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (866 enriched items)
+## Domain: `algebra_complexity_coding_info` (869 enriched items)
 
 - **`mo-196442`** (`pending` / `disproof`, 2026-12-04) — Linear independence of points under projection of Veronese re-embedding
   - Repos: `complex-polynomial-szego-mahler-geometry`, `coding-theory-delsarte-ml-geometry`, `openai-strongly-polynomial-lp-certificates`, `coding-discrete-information-geometry` | Detail: `enriched/problems/mo-196442.json`
@@ -65,7 +65,7 @@ Updated `2026-12-04T08:07:06Z` (Cycle #90). Each entry includes the Lean 4 theor
   - Repos: `quantum-hedetniemi-operator-calculus`, `npt-bound-entanglement-sharp-dimension-family`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-342361.json`
   - Lean: `theorem main : ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H]     [CompleteSpace H], ¬ FiniteDimensional ℂ H →     ∃ A : Subalgebra ℂ (H →L[ℂ] H), ¬ FiniteDimensional`
 
-## Domain: `analytic_number_theory_arithmetic` (534 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (539 enriched items)
 
 - **`oeis-a114786.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A114786: Smallest prime of the form: one or more 4's followed by prime(n) (or 0 if no such prime exists).
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `extensive-form-nfce-sharp-gap-and-hardness`, `nfce-extensive-form-sharp-gap-and-support` | Detail: `enriched/problems/oeis-a114786.R1.H1.json`
@@ -124,7 +124,7 @@ Updated `2026-12-04T08:07:06Z` (Cycle #90). Each entry includes the Lean 4 theor
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `abundant-factoring-sharp-exponents-and-endpoint` | Detail: `enriched/problems/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H2.json`
 
-## Domain: `erdos_combinatorics_graphs` (338 enriched items)
+## Domain: `erdos_combinatorics_graphs` (346 enriched items)
 
 - **`arxiv-2201.07847`** (`pending` / `proof`, 2026-12-04) — The universe inside Hall algebras of coherent sheaves on toric resolutions
   - Repos: `lie-algebra-trainability-certificates`, `universal-ancilla-collapse-ricci-curvature`, `openai-simple-polytope-diameter-certificates`, `universal-extraction-sharp-constants` | Detail: `enriched/problems/arxiv-2201.07847.json`
@@ -175,8 +175,11 @@ Updated `2026-12-04T08:07:06Z` (Cycle #90). Each entry includes the Lean 4 theor
   - Repos: `ternary-cap-set-growth-certificates`, `paper144-pythagorean-hl-pairs`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/mo-322164.json`
   - Lean: `theorem main : ∀ (K : Type*) [Field K] (x : Pair K),     (∀ y : Pair K, x.le y → y.le x) ↔       ∃ A : ValuationSubring K, A.toSubring = x.R ∧         ∀ r : x.R, r ∈ x.p ↔ (r : K) `
 
-## Domain: `general` (296 enriched items)
+## Domain: `general` (300 enriched items)
 
+- **`arxiv-2108.05420`** (`pending` / `proof`, 2026-12-04) — Performance Assessment of Energy-preserving, Adaptive Time-step Variational Integrators
+  - Repos: `symplectic-shadow-energy-geometry`, `vinogradov-two-source-extractors-certificates`, `dynamical-contraction-symplectic-geometry`, `fracton-barrier-certificates` | Detail: `enriched/problems/arxiv-2108.05420.json`
+  - Lean: `theorem main : ∀ (E : ℕ → ℝ) (k : ℕ) (hk : 0 < k),     E k = E 0 + ∑ i ∈ Finset.range k, stepError E i ∧     |E k - E 0| ≤ ∑ i ∈ Finset.range k, |stepError E i| ∧     (∑ i ∈ Finset`
 - **`arxiv-2502.02143`** (`pending` / `proof`, 2026-12-04) — A twisted derived category of hyper-Kähler varieties of $K3^{[n]}$-type
   - Repos: `vinogradov-two-source-extractors-certificates`, `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry`, `convex-variational-ball-geometry` | Detail: `enriched/problems/arxiv-2502.02143.json`
   - Lean: `theorem main : ∀ r k s d : ℤ, Int.gcd (Int.gcd r k : ℤ) s = 1 → r ≠ 1 → r ≠ -1 →     0 < k ^ 2 * d - r * s →     ∃ t : ℤ, Int.gcd ((r ^ 2 - 1) * (s + 2 * k * t * d + r * t ^ 2 * d)`
@@ -225,11 +228,8 @@ Updated `2026-12-04T08:07:06Z` (Cycle #90). Each entry includes the Lean 4 theor
 - **`mo-431630`** (`pending` / `proof`, 2026-12-04) — Can ($X^I$, product topology) and ($X^I$, box topology) be homeomorphic for some nontrivial $X$ and infinite $I$?
   - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `det-matrix-product-verification-certificates`, `hausdorff-certificates`, `respaldo-hausdorff-certificates` | Detail: `enriched/problems/mo-431630.json`
   - Lean: `theorem main :     ∃ (X I : Type) (t : TopologicalSpace X),       letI : TopologicalSpace X := t       Infinite I ∧ t ≠ ⊤ ∧         Nonempty (@Homeomorph (I → X) (I → X) inferInsta`
-- **`mo-438153`** (`pending` / `proof`, 2026-12-04) — Is the category of projections interesting?
-  - Repos: `null-cone-gravity-sharp-resummation-tauberian`, `ac0-not-in-bqac0-qpoly-certificates`, `coding-discrete-information-geometry`, `null-cone-quantum-gravity-certificates` | Detail: `enriched/problems/mo-438153.json`
-  - Lean: `theorem main : ∀ {C : Type*} [Category* C] [Abelian C] {X Y : C} (f : X ⟶ Y),     ProductProjection f ↔ IsSplitEpi f`
 
-## Domain: `spectral_matrix_operator_pde` (544 enriched items)
+## Domain: `spectral_matrix_operator_pde` (547 enriched items)
 
 - **`mo-196442`** (`pending` / `disproof`, 2026-12-04) — Linear independence of points under projection of Veronese re-embedding
   - Repos: `complex-polynomial-szego-mahler-geometry`, `coding-theory-delsarte-ml-geometry`, `openai-strongly-polynomial-lp-certificates`, `coding-discrete-information-geometry` | Detail: `enriched/problems/mo-196442.json`
@@ -291,7 +291,7 @@ Updated `2026-12-04T08:07:06Z` (Cycle #90). Each entry includes the Lean 4 theor
   - Repos: `pde-spectral-energy-cfl-geometry`, `spectral-graph-extremal-geometry`, `equiangular-lines-sharp-fixed-angle-families`, `markov-perturbation-variance-geometry` | Detail: `enriched/problems/arxiv-2112.03567.json`
   - Lean: `theorem main : ∀ (β : ℝ), 0 < β → ∀ (j k : ℕ), 0 < j → 0 < k →     (Irrational ((j : ℝ) * (Real.pi / β) + (k : ℝ)) ↔ Irrational (Real.pi / β))`
 
-## Domain: `yang_mills_lattice_qft` (65 enriched items)
+## Domain: `yang_mills_lattice_qft` (66 enriched items)
 
 - **`arxiv-2201.07847`** (`pending` / `proof`, 2026-12-04) — The universe inside Hall algebras of coherent sheaves on toric resolutions
   - Repos: `lie-algebra-trainability-certificates`, `universal-ancilla-collapse-ricci-curvature`, `openai-simple-polytope-diameter-certificates`, `universal-extraction-sharp-constants` | Detail: `enriched/problems/arxiv-2201.07847.json`

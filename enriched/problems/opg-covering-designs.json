@@ -1,0 +1,53 @@
+{
+  "id": "opg-covering-designs",
+  "title": "Combinatorial covering designs",
+  "source": "Open Problem Garden",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 66,
+  "fame": 53,
+  "points": 49,
+  "ref": "https://www.openproblemgarden.org/op/covering_designs",
+  "module": "OMAStatements.S_opg_covering_designs",
+  "file": "statements/opg-covering-designs.lean",
+  "line": 0,
+  "proofFile": "proofs/opg-covering-designs.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    (∀ k t : ℕ, 1 ≤ t → t ≤ k →\n      Tendsto (fun v : ℕ => coveringDensity v k t) atTop (𝓝 1)) ∧\n    (∀ k t : ℕ, 1 ≤ t → t < k →\n      ∃ (C : ℝ) (N : ℕ), 0 < C ∧ max k 2 ≤ N ∧\n        ∀ v : ℕ, N ≤ v →\n          coveringDensity v k t ≤\n            1 + C * Real.rpow (Real.log (v : ℝ)) (-(1 / ((k.choose t : ℝ) - 1))))",
+  "solution": {
+    "problem_id": "opg-covering-designs",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171353#proofs/opg-covering-designs.lean",
+    "points": 74,
+    "contributors": null,
+    "created_at": "2026-12-02T02:21:19.182782+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "opg-covering-designs.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 37,
+      "statement_preview": "(∀ k t : ℕ, 1 ≤ t → t ≤ k → Tendsto (fun v : ℕ => coveringDensity v k t) atTop (𝓝 1))"
+    },
+    {
+      "id": "opg-covering-designs.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 37,
+      "statement_preview": "(∀ k t : ℕ, 1 ≤ t → t < k → ∃ (C : ℝ) (N : ℕ), 0 < C ∧ max k 2 ≤ N ∧ ∀ v : ℕ, N ≤ v → coveringDensity v k t ≤ 1 + C * Real.rpow (Real.log (v : ℝ)) (-(1 / ((k.choose t : ℝ) - 1))))"
+    }
+  ],
+  "enriched_utc": "2026-12-04T08:16:52Z"
+}

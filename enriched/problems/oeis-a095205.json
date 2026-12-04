@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a095205",
+  "title": "A095205: Least nonnegative integer not already in the sequence such that the frequency of digits in the entire sequence is as close to a un",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A095205",
+  "module": "OMAStatements.S_oeis_a095205",
+  "file": "statements/oeis-a095205.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a095205.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Obviously no term contains identical digits and eventually for some m, a(m) = 1023456789 = a(n) for all n > m. Let d = number of numbers containing all distinct digits, using digits 0 to 9, then is it conjectured that: m is not equal to d, i.e., m < d. Question: what is m?",
+  "lean": "theorem main : (∃ m : ℕ, a m = 1023456789) ∧ ∀ m : ℕ, a m = 1023456789 → m < d",
+  "solution": {
+    "problem_id": "oeis-a095205",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125225",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-02T02:13:25.331811+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:16:55Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-507835",
+  "title": "A conjecture related to Erdős Problem 86",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/507835",
+  "module": "OMAStatements.S_mo_507835",
+  "file": "statements/mo-507835.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507835.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For each integer vector $v\\in\\big \\{ \\sum_{i=1}^nx_ie_i \\mid \\sum_{i=1}^nx_i=1,\\, x_i\\in\\mathbb{Z}\\big\\}\\subset\\mathbb{R}^n$, define\n$$\nS^-(v)=\\{v-e_i|1\\leq i\\leq n\\}.\n$$\nFor each integer vector $w \\in \\big\\{ \\sum_{i=1}^nx_ie_i \\mid \\sum_{i=1}^nx_i=-1,x_i\\in\\mathbb{Z}\\big \\}$, in an analogous way, define\n$$\nS^+(w)=\\{w+e_i|1\\leq i\\leq n\\}.\n$$\nWe have\n$$\n\\begin{split}\nS^-(v), S^+(w) &\\subset \\left \\{ \\sum_{i=1}^nx_ie_i \\;\\bigg|\\;\\sum_{i=1}^nx_i=0,x_i\\in\\mathbb{Z}\\right\\}, \\\\\n|S^-(v)| =|S^+(w)| &=n, \\\\\n|S^-(v)\\cap S^-(v')|,|S^+(w)\\cap S^+(w)|&\\leq1,\\\\\n|S^-(v)\\cap S^+(w)| &\\leq2.\n\\end{split}\n$$\nFor $N>0$, let\n$$\n\\begin{split}\nP^-_N &= \\left\\{ \\sum_{i=1}^nx_ie_i \\; \\bigg| \\; \\sum_{i=1}^nx_i=1,x_i\\in\\mathbb{Z},\\,\\,|x_i|\\leq N \\right\\}, \\\\\nP^+_N &= \\left\\{ \\sum_{i=1}^nx_ie_i \\; \\bigg| \\; \\sum_{i=1}^nx_i=-1,x_i\\in\\mathbb{Z},\\,|x_i|\\leq N \\right\\}\n\\end{split}$$\nThen $|P^-_N|=|P^+_N|$ are finite. For each $v\\in P^-_N$, take a set $R^-(v)\\subset S^-(v)$, for each $w\\in P^+_N$, take a set $R^+(w)\\subset S^+(w)$. Assume $|R^-(v)\\cap R^+(w)|\\leq1,\\forall v\\in P^-_N,w\\in P^+_N$\n\nConjecture: $$\\frac{\\sum_{v\\in P^-_N}|R^-(v)|+\\sum_{w\\in P^+_N}|R^+(w)|}{n|P_N^-|}\\leq1+o_{n,N}(1)$$\nor stronger: …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n →\n      ∀ ε : ℝ, 0 < ε →\n        ∃ N₀ : ℕ, 0 < N₀ ∧\n          ∀ N : ℕ, N₀ ≤ N →\n            let minusLayer := latticeLayer n N 1\n            let plusLayer := latticeLayer n N (-1)\n            ∀ (Rminus Rplus : (Fin n → ℤ) → Finset (Fin n → ℤ)),\n              (∀ v ∈ minusLayer, Rminus v ⊆ shiftedNeighbors v (-1)) →\n              (∀ w ∈ plusLayer, Rplus w ⊆ shiftedNeighbors w 1) →\n              (∀ v ∈ minusLayer, ∀ w ∈ plusLayer, (Rminus v ∩ Rplus w).card ≤ 1) →\n                let total := (∑ v ∈ minusLayer, (Rminus v).card) +\n                  (∑ w ∈ plusLayer, (Rplus w).card)\n                (total : ℝ) / ((n : ℝ) * minusLayer.card) ≤ 1 + (Real.sqrt n)⁻¹ + ε",
+  "solution": {
+    "problem_id": "mo-507835",
+    "handle": "PrimordialAA",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125018",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T02:09:35.122053+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:16:56Z"
+}

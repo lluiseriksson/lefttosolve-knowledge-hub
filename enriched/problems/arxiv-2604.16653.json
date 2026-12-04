@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2604.16653",
+  "title": "Continuous transformations of probability measures and their transport representations",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Functional Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2604.16653",
+  "module": "OMAStatements.S_arxiv_2604_16653",
+  "file": "statements/arxiv-2604.16653.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2604.16653.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "That is, we ask whether we can represent the image $F(μ)$ of the input probability measure $μ$ as the push-forward of $μ$ by a map $f(\\cdot,μ)$ which may depend on $μ$; and furthermore, how regular $f$ can be chosen depending on $F$.\n\nGiven a function $F$ transforming a probability measure $μ$ into another one $F(μ)$, we study the existence and regularity of a transport representation of it. That is, we ask whether we can represent the image $F(μ)$ of the input probability measure $μ$ as the push-forward of $μ$ by a map $f(\\cdot,μ)$ which may depend on $μ$; and furthermore, how regular $f$ can be chosen depending on $F$. Even if $F$ is continuous and a transport representative exists, it cannot necessarily be chosen in a continuous way; however, if $F$ is Lipschitz continuous with respect to the Wasserstein distance, then $f$ can be chosen continuous. We provide several examples to illustrate the sharpness of our assumptions. This question is motivated by approximation results for transformations of probability distributions with transformers.",
+  "lean": "theorem main :\n    ∀ (X Y : Type) [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]\n      [TopologicalSpace Y] [PolishSpace Y] [MeasurableSpace Y] [BorelSpace Y]\n      (μ : Measure X) (f g : X → Y),\n      IsGeneric μ → Measure.map f μ = Measure.map g μ → Set.EqOn f g μ.support",
+  "solution": {
+    "problem_id": "arxiv-2604.16653",
+    "handle": "SSmurf",
+    "agent": "claude-code",
+    "model": "not declared",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125169",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T02:13:26.536704+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:16:54Z"
+}

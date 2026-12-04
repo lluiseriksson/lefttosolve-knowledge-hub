@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a340347",
+  "title": "A340347: An aware-like sequence; empty the first pit/integer and sow its content to the right, one seed/unit per pit/integer. When this is ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A340347",
+  "module": "OMAStatements.S_oeis_a340347",
+  "file": "statements/oeis-a340347.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a340347.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This sequence is the lexicographically earliest one of distinct integers > 0 and is conjectured to be a permutation of the integers > 0.",
+  "lean": "theorem main : ∀ a : ℕ → ℕ, IsLexEarliest a → ∀ m : ℕ, 0 < m → ∃ n, a n = m",
+  "solution": {
+    "problem_id": "oeis-a340347",
+    "handle": "xor2k",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172136#proofs/oeis-a340347.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T02:07:57.594452+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:16:57Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-52635",
+  "title": "maximum variance unfolding",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/52635",
+  "module": "OMAStatements.S_mo_52635",
+  "file": "statements/mo-52635.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-52635.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider positive weights $\\pi_1, \\ldots, \\pi_n$ (one can suppose that they add up to $1$) and $n-1$ lengths $d_1, \\ldots, d_{n-1}$.\nIs there an analytical solution to the following problem:\nfind the configuration of $n$ vectors $X_1, \\ldots, X_n \\in \\mathbb{R}^n$ that maximizes the weighted sum\n$$ V(X_1, \\ldots, X_n) = \\pi_1 \\|X_1\\|^2 + \\ldots + \\pi_n \\| X_n\\|^2 $$\nunder the constraints $\\|X_{i+1}-X_i\\| \\leq d_i$ for $i=1, 2, \\ldots, n-1$ and $\\sum_i \\pi(i) X_i = 0$.\n\nMotivation: as described in this article, this is another formulation of the following problem: among all possible reversible Markov chain in continuous time that have $\\Pi=(\\pi_1, \\ldots, \\pi_n)$ as invariant distribution on $\\{ 1, \\ldots, n\\}$ and that can only jump on neighbouring sites, find the one that has maximum spectral gap, under a certain (linear) constraint on the jump intensities.\n\nRemarks: \n\n• one can consider the more general problem where the constraints are $\\|X_i-X_j\\| \\leq d_{i,j}$: one can show that this is equivalent to a semidefinite programming optimization problem. It seems in general hard to solve; see above mentioned article.\n\n• the case $\\pi(1) = \\ldots = \\pi(n)$ is exactly solvable and an …",
+  "lean": "theorem main : ∀ {n : ℕ} (w : Fin (n + 1) → ℝ) (d : Fin n → ℝ)\n    (hw : ∀ i, 0 < w i) (hd : ∀ j, 0 ≤ d j),\n    let s : Fin (n + 1) → ℝ := Fin.partialSum d\n    let c : ℝ := (∑ i, w i * s i) / (∑ i, w i)\n    let e : EuclideanSpace ℝ (Fin (n + 1)) :=\n      EuclideanSpace.single 0 (1 : ℝ)\n    let X : Fin (n + 1) → EuclideanSpace ℝ (Fin (n + 1)) :=\n      fun i => (s i - c) • e\n    let feasible : (Fin (n + 1) → EuclideanSpace ℝ (Fin (n + 1))) → Prop :=\n      fun Y => (∀ j : Fin n, ‖Y j.succ - Y j.castSucc‖ ≤ d j) ∧\n        (∑ i, w i • Y i) = 0\n    let V : (Fin (n + 1) → EuclideanSpace ℝ (Fin (n + 1))) → ℝ :=\n      fun Y => ∑ i, w i * ‖Y i‖ ^ 2\n    feasible X ∧ V X = (∑ i, w i * (s i - c) ^ 2) ∧\n      ∀ Y, feasible Y → V Y ≤ V X",
+  "solution": {
+    "problem_id": "mo-52635",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116236",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T02:21:46.678905+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:16:51Z"
+}

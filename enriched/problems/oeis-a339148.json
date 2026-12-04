@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a339148",
+  "title": "A339148: Insulated primes (see Comments for definition).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A339148",
+  "module": "OMAStatements.S_oeis_a339148",
+  "file": "statements/oeis-a339148.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a339148.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "a(n) ~ c*n^(1+epsilon) (conjectured for some constant c,epsilon as n->oo).",
+  "lean": "theorem main :\n    ∃ c ε : ℝ, 0 < c ∧ 0 < ε ∧\n      Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ))\n        (fun n : ℕ => c * (n : ℝ) ^ (1 + ε))",
+  "solution": {
+    "problem_id": "oeis-a339148",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171353#proofs/oeis-a339148.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T02:21:17.989176+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:16:52Z"
+}
