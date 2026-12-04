@@ -1,0 +1,36 @@
+{
+  "id": "mo-489275",
+  "title": "Maximal growth of a family of non-linear first order recurrence relation obtained from conditioned first moments",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/489275",
+  "module": "OMAStatements.S_mo_489275",
+  "file": "statements/mo-489275.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489275.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In my research I encountered this very simple (but hard for me to analyse) first-order recurrence relation. In the end I could use an alternate approach that didn't rely on analyzing it but it would be interesting to see if anyone has either seen anything like it or can analyze it.\n\nLet $X$ be a continuous (unbounded) random variable with finite $1$st moment and for simplicity assume that $X$ is almost surely positive. Let $\\mu_0 = \\mathbb{E}[X]$ and define\n$$\n\\mu_{n} = \\mathbb{E}[X| X \\geq \\mu_{n-1}], n\\geq 1.\n$$\nThe first question or questions that come to mind are, given some assumptions on the distribution such as finite $1+\\delta$ moment for some fixed $\\delta>0$ (or even more concrete assumptions on the tail or even existence of moment generating function), what is the maximal growth on the sequence $\\mu_n$? As a first step, is it always the case that\n$$\n\\limsup_{n\\to \\infty} \\frac{\\log(\\mu_n)}{n} < \\infty,\n$$\nwhenever $X \\in L^{1+\\delta}$?\n\nTwo easy examples where this recurrence relation have explicit solutions are the exponential distribution and the Pareto distribution. Indeed if $ P(X \\geq x) = e^{-x}$ then it is an easy computation to see that\n$$\n\\mu_{n} …",
+  "lean": "theorem main :\n    ∀ (P : Measure ℝ) [IsProbabilityMeasure P] [NullSingletonClass P],\n      (∀ᵐ x ∂P, 0 < x) →\n      (∀ b : ℝ, 0 < P (Ioi b)) →\n      Integrable (fun x : ℝ => x) P →\n      (∃ δ : ℝ, 0 < δ ∧ Integrable (fun x : ℝ => |x| ^ (1 + δ)) P) →\n      ∃ C : ℝ, ∀ n : ℕ, 0 < n → Real.log (tailMean P n) ≤ C * n",
+  "solution": {
+    "problem_id": "mo-489275",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166248",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:10:42.064575+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:25:49Z"
+}

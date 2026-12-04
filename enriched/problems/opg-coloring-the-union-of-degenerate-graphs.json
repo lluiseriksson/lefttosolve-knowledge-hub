@@ -1,0 +1,107 @@
+{
+  "id": "opg-coloring-the-union-of-degenerate-graphs",
+  "title": "Coloring the union of degenerate graphs",
+  "source": "Open Problem Garden",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 72,
+  "fame": 61,
+  "points": 83,
+  "ref": "https://www.openproblemgarden.org/op/coloring_the_union_of_degenerate_graphs",
+  "module": "OMAStatements.S_opg_coloring_the_union_of_degenerate_graphs",
+  "file": "statements/opg-coloring-the-union-of-degenerate-graphs.lean",
+  "line": 0,
+  "proofFile": "proofs/opg-coloring-the-union-of-degenerate-graphs.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] [DecidableEq V] (G₁ G₂ : SimpleGraph V)\n    [DecidableRel G₁.Adj] [DecidableRel G₂.Adj],\n    IsDegenerate G₁ 1 → IsDegenerate G₂ 2 → (G₁ ⊔ G₂).Colorable 5",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "opg-coloring-the-union-of-degenerate-graphs.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (F D : SimpleGraph V)\n    [DecidableRel F.Adj] [DecidableRel D.Adj],\n    12 ≤ Fintype.card V → IsDegenerate F 1 → IsDegenerate D 2 → Disjoint F D →\n    (F ⊔ D).Connected → (∀ v : V, ((F ⊔ D).induce {"
+    },
+    {
+      "id": "opg-coloring-the-union-of-degenerate-graphs.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (F D : SimpleGraph V)\n    [DecidableRel F.Adj] [DecidableRel D.Adj],\n    8 ≤ Fintype.card V → IsDegenerate F 1 → IsDegenerate D 2 → Disjoint F D →\n    (F ⊔ D).Connected → (∀ v : V, ((F ⊔ D).induce {u"
+    },
+    {
+      "id": "opg-coloring-the-union-of-degenerate-graphs.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    (∀ v : V, G.degree v ≤ 5) → ¬ G.Colorable 5 → ∃ s : Finset V, G.IsNClique 6 s"
+    },
+    {
+      "id": "opg-coloring-the-union-of-degenerate-graphs.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    7 ≤ Fintype.card V → ¬ G.Colorable 5 →\n    (∀ v : V, (G.induce {u : V | u ≠ v}).Colorable 5) →\n    (∀ v : V, 5 ≤ G.degree v) → ∑ v, (G.degree v - 5) = 1 "
+    },
+    {
+      "id": "opg-coloring-the-union-of-degenerate-graphs.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    7 ≤ Fintype.card V → ¬ G.Colorable 5 →\n    (∀ v : V, (G.induce {u : V | u ≠ v}).Colorable 5) →\n    (∀ v : V, 5 ≤ G.degree v) → ∑ v, (G.degree v - 5) = 2 "
+    },
+    {
+      "id": "opg-coloring-the-union-of-degenerate-graphs.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 46,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G₁ G₂ : SimpleGraph V)\n    [DecidableRel G₁.Adj] [DecidableRel G₂.Adj],\n    IsDegenerate G₁ 1 → IsDegenerate G₂ 2 →\n    (∀ v, (Finset.univ.filter (fun w => G₁.Adj v w)).card ≤ 2) →\n    (G₁ ⊔ G₂).Col"
+    },
+    {
+      "id": "opg-coloring-the-union-of-degenerate-graphs.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 46,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G₁ G₂ : SimpleGraph V)\n    [DecidableRel G₁.Adj] [DecidableRel G₂.Adj],\n    IsDegenerate G₁ 1 → IsDegenerate G₂ 2 →\n    (∃ v, 3 ≤ (Finset.univ.filter (fun w => G₁.Adj v w)).card) →\n    (G₁ ⊔ G₂).Col"
+    },
+    {
+      "id": "opg-coloring-the-union-of-degenerate-graphs.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    7 ≤ Fintype.card V →\n    ¬ G.Colorable 5 →\n    (∀ v : V, (G.induce {u : V | u ≠ v}).Colorable 5) →\n    5 * Fintype.card V + 3 ≤ 2 * G.edgeFinset.card"
+    },
+    {
+      "id": "opg-coloring-the-union-of-degenerate-graphs.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    Fintype.card V = 11 →\n    G.edgeFinset.card = 29 →\n    ¬ G.Colorable 5 →\n    (∀ v : V, (G.induce {u : V | u ≠ v}).Colorable 5) →\n    ∃ (A B : Finset V) ("
+    },
+    {
+      "id": "opg-coloring-the-union-of-degenerate-graphs.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G₁ G₂ : SimpleGraph V)\n    [DecidableRel G₁.Adj] [DecidableRel G₂.Adj],\n    12 ≤ Fintype.card V →\n    IsDegenerate G₁ 1 →\n    IsDegenerate G₂ 2 →\n    Disjoint G₁ G₂ →\n    (G₁ ⊔ G₂).Connected →\n    ("
+    }
+  ],
+  "enriched_utc": "2026-12-04T22:25:58Z"
+}

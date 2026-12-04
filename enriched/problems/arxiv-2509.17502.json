@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2509.17502",
+  "title": "Edge version of the inducibility via the entropy method",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2509.17502",
+  "module": "OMAStatements.S_arxiv_2509_17502",
+  "file": "statements/arxiv-2509.17502.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2509.17502.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that for any cycle $C_k$ with $k \\ge 5$, $ρ(C_k,m)= (1+o(1))\\left( m/k\\right)^{k/2}$ and the bound achieves by the blow up of $C_k$. We also conjecture the asymptotic value of $ρ(P_k, m)$.\n\nThe inducibility of a graph $H$ is about the maximum number of induced copies of $H$ in a graph on $n$ vertices. We consider its edge version, that is, the maximum number of induced copies of $H$ in a graph with $m$ edges. Let $c(G,H)$ be the number of induced copies of $H$ in $G$ and $ρ(H,m) = \\max \\{c(G,H) \\mid |E(G)| = m\\}$. For any graph $H$, we prove that $ρ(H,m) = Θ(m^{α_f(H)})$ where $α_f(H)$ is the fractional independence number of $H$. Therefore, we now focus on the constant factor in front of $m^{α_f(H)}$. In this paper, we give some results of $ρ(H,m)$ when $H$ is a cycle or path. We conjecture that for any cycle $C_k$ with $k \\ge 5$, $ρ(C_k,m)= (1+o(1))\\left( m/k\\right)^{k/2}$ and the bound achieves by the blow up of $C_k$. For even cycles, we establish an upper bound with an extra constant factor. For odd cycles, we can only establish an upper bound with an extra factor depending on $k$. We prove that $ρ(P_{2l},m) \\le \\frac{m^l}{2(l-1)^{l-1}}$ and $ρ(P_{2l+1},m) \\le \\frac{m^{l+1}}{4l^l}$, where $l \\ge 2$. We also conjecture the asymptotic value of $ρ(P_k, m)$. The entropy method is mainly used to prove our results.",
+  "lean": "theorem main :\n    ∀ k : ℕ, 5 ≤ k →\n      Tendsto (fun m : ℕ =>\n        (maximumCycleCount k m : ℝ) / (((m : ℝ) / (k : ℝ)) ^ ((k : ℝ) / 2)))\n        atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "arxiv-2509.17502",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166571",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T22:22:04.275353+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:25:35Z"
+}

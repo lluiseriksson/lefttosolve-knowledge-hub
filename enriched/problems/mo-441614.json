@@ -1,0 +1,36 @@
+{
+  "id": "mo-441614",
+  "title": "Idempotent completion, and proving the category of pre-sheaves is idempotent complete",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/441614",
+  "module": "OMAStatements.S_mo_441614",
+  "file": "statements/mo-441614.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-441614.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a direct proof that $\\hat{C}$ is idempotent-complete ?\n\nIn Cauchy completion in category theory, Bordeaux and Dejean give the following theorem\n\nTo prove (2), Bordeaux seemingly uses the explanation in ncatlab on caroube enveloppe which requires to prove tha the image of any idempotent in $C$ under $y:C \\to \\hat{C}$ yields a split idempotent\n\nwhich relies (afaiu) due to proposition 1 below on the fact that coequalizers exists in $\\hat{C}$\n\nwhich itself comes from $\\hat{C}$ being co-complete.\n\nIs there a more direct proof, for either assertion (\"every idempotent of $\\bar{C}$ splits\" and likewise for $\\hat{C}$)?",
+  "lean": "theorem main :\n    ∀ (C : Type u) [Category.{v} C],\n      IsIdempotentComplete (Cᵒᵖ ⥤ Type w) ∧ IsIdempotentComplete (Karoubi C)",
+  "solution": {
+    "problem_id": "mo-441614",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175629#proofs/mo-441614.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:18:09.197318+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:25:43Z"
+}

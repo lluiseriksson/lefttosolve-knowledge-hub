@@ -1,0 +1,36 @@
+{
+  "id": "mo-361590",
+  "title": "On some optimal containers of a set of points on the 2D plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/361590",
+  "module": "OMAStatements.S_mo_361590",
+  "file": "statements/mo-361590.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361590.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a set of N points in general position on the plane, the problem is to give efficient algorithms to find\n\n• the smallest semicircular region (semidisk) that contains the points\n\n• the smallest circular segment that contains the points (2 variants - 'smallest' could mean either of 'least area' or 'least perimeter').\n\n• the smallest sector that contains the points (again, 2 variants)\n\nI am not aware of previous works on these questions.\n\nNote: An O(N^2) algorithm for question 1 has been proposed in https://arxiv.org/abs/2005.10245. No proof of optimality was given, so there could be faster algorithms.\n\nSome thoughts on question 2 are also given there but no algorithm.\n\nHigher dimensional analogs of these questions - hemisphere, spherical segment etc..- arise naturally.\n\nNote: The question of finding the largest semidisk/sector/circular segment contained in a given convex region C too seems unexplored. It is not hard to see that for a given C, the largest semidisk it contains should necessarily have both end points of the diameter on the boundary of C. Based on this property, a basic algorithm (complexity estimate: O(N^4)) has been proposed at …",
+  "lean": "theorem main :\n    (∀ (S : Finset Plane) (hS : S.Nonempty), ∃ b ∈ frontier (convexHull ℝ (S : Set Plane)),\n      Encloses (S : Set Plane) b (radius S hS b) ∧\n      ∀ (c : Plane) (r : ℝ), Encloses (S : Set Plane) c r → radius S hS b ≤ r) ∧\n    (∀ (S : Finset Plane), S.Nonempty → ∀ c : Plane,\n      Oriented (S : Set Plane) c ↔ c ∉ interior (convexHull ℝ (S : Set Plane))) ∧\n    (∀ (s : ShapeCost) (S : Finset Point), noncollinear S →\n      ∃ a p, (allowed s a p ∧ feasible a S p) ∧ ∀ a' q,\n        allowed s a' q → feasible a' S q → cost a p ≤ cost a' q) ∧\n    (∀ k (s : ShapeCost) (S : Finset Point), noncollinear S →\n      ∃ a p, polyFeasible s a S p ∧ ∀ a' q, polyFeasible s a' S q →\n        polyValue k a p ≤ polyValue k a' q) ∧\n    (∀ (s : ShapeCost) (S : Finset Point), noncollinear S → ∀ bits : ℕ,\n      (∃ a p, certificate s S bits a p) ∧\n      ∀ a p, certificate s S bits a p → allowed s a p ∧ feasible a S p ∧\n        ∀ a' p', allowed s a' p' → feasible a' S p' →\n          cost a p ≤ (1+(1/2:ℝ)^bits)*cost a' p') ∧\n    (∀ k, (upperPolynomial k).natDegree ≤ 4*k+1)",
+  "solution": {
+    "problem_id": "mo-361590",
+    "handle": "williamcao9854-cell",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11322#proofs/mo-361590.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:19:27.676783+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:25:41Z"
+}

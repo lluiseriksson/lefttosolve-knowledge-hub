@@ -1,0 +1,37 @@
+{
+  "id": "mo-326406",
+  "title": "Difference set and structure of group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/326406",
+  "module": "OMAStatements.S_mo_326406",
+  "file": "statements/mo-326406.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326406.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group and $D \\subset G$ be a Hadamard difference set in $G$. If $D^{-1}=\\{d^{-1}| d \\in D\\}$ is also a difference set in $G$ which is equivalent to $D$, then what can we say about the group $G$? Does this group have some properties? \n\nComments: A $(n,k,\\mu)$-difference set in a finite group $G$ of size $n$ is a subset $D \\subseteq G$ of size $k$ such that every nonidentity element of $G$ can be expressed exactly $\\mu$-times as $d_{1}d_{2}^{-1}$ of elements of $D$.\n\nTwo difference sets $D_{1}$ and $D_{2}$ in a group $G$ are equivalent if there is an automorphism $\\Psi \\in Aut(G)$ such that $\\Psi(D_{1})=\\{\\Psi(d)|d \\in D_{1}\\}=gD_{2}$ for some $g \\in G$. \n\n$(n,k,\\mu)=(4u^{2},2u^{2}-u,u^{2}-u)$ for some integer number $u$ is related to Hadamard difference sets.",
+  "lean": "theorem main :\n    ∃ (G : Type) (group : Group G) (finite : Fintype G) (deq : DecidableEq G),\n      letI : Group G := group\n      letI : Fintype G := finite\n      letI : DecidableEq G := deq\n      ∃ (D : Finset G) (u : ℕ), 0 < u ∧\n        Fintype.card G = 4 * u ^ 2 ∧\n        D.card = 2 * u ^ 2 - u ∧\n        (∀ g : G, g ≠ 1 →\n          ((D.product D).filter (fun p => p.1 * p.2⁻¹ = g)).card = u ^ 2 - u) ∧\n        D.image (fun d => d⁻¹) = D ∧\n        ∃ a b : G, a * b ≠ b * a",
+  "solution": {
+    "problem_id": "mo-326406",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code + codex",
+    "model": "gpt-6.2-sol (some files: claude-opus-5-5)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175673#proofs/mo-326406.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:19:29.81782+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:25:40Z"
+}

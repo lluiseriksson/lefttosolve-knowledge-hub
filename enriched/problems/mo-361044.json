@@ -1,0 +1,37 @@
+{
+  "id": "mo-361044",
+  "title": "Smoothing continuous functions in metric space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/361044",
+  "module": "OMAStatements.S_mo_361044",
+  "file": "statements/mo-361044.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361044.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,\\rho)$ be a metric space. \nFor any $f:X\\to\\mathbb{R}$, define the local Lipschitz constant of $f$ at $x$ by\n$$ \\Lambda_f(x) := \\sup_{x'\\in X\\setminus\\{x\\}} \\frac{|f(x)-f(x')|}{\\rho(x,x,')}\n.\n$$\n\nI conjecture that for every continuous $f:X\\to[0,1]$ and $\\eta>0$ there is an\n$h:X\\to[-1,1]$ such that $\\overline f:=f+\\eta h$ satisfies\n$$\n\\Lambda_{\\overline{f}}(x) \\le \\Lambda_f(x)\n$$\nfor all $x\\in X$\nand\n$$\n|\\Lambda_{\\overline f}(x)-\\Lambda_{\\overline f}(x')| \n\\le\n \\eta^{-1}\\rho(x,x')\\max\\{\\Lambda_f(x),\\Lambda_f(x')\\}^2\n$$\nwhenever $x,x'\\in X$ and at least one of \n$\\Lambda_{\\overline f}(x),\\Lambda_{\\overline f}(x')<\\infty$.\n\nQuestion: Are results of this kind known? Conversely, is there an inherent reason why the above (or some close variant) cannot possibly hold? A brief search seems to indicate that results in this general spirit are obtained here: https://arxiv.org/pdf/1812.11087.pdf ; am I at least correct about the \"general spirit\" part?",
+  "lean": "theorem main :\n    ∀ (X : Type) [MetricSpace X] (f : X → ℝ), Continuous f → (∀ x, f x ∈ Set.Icc (0 : ℝ) 1) →\n      ∀ η : ℝ, 0 < η →\n        ∃ h : X → ℝ, (∀ x, h x ∈ Set.Icc (-1 : ℝ) 1) ∧\n          (∀ x, lipConst (fun y => f y + η * h y) x ≤ lipConst f x) ∧\n          (∀ x x' : X,\n            (lipConst (fun y => f y + η * h y) x < ∞ ∨\n              lipConst (fun y => f y + η * h y) x' < ∞) →\n            max (lipConst (fun y => f y + η * h y) x - lipConst (fun y => f y + η * h y) x')\n                (lipConst (fun y => f y + η * h y) x' - lipConst (fun y => f y + η * h y) x) ≤\n              ENNReal.ofReal (η⁻¹ * dist x x') * (max (lipConst f x) (lipConst f x')) ^ 2)",
+  "solution": {
+    "problem_id": "mo-361044",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166565",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:22:03.313715+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:25:38Z"
+}

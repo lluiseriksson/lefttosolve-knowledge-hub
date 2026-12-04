@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a261862",
+  "title": "A261862: Terms in A261524 that are not multiples of earlier terms.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A261862",
+  "module": "OMAStatements.S_oeis_a261862",
+  "file": "statements/oeis-a261862.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a261862.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Jianing Song, Oct 13 2023: In A261524 it is conjectured that degree(gcd( 1 + x^(Zs(d,2,1)), 1 + (1+x)^(Zs(d,2,1))) > 0 for every odd number d != 1, 15, 21, where Zs(d,2,1) is the d-th Zsigmondy number with parameters (2,1) (A064078). Since Zsigmondy numbers with different indices are coprime, if this conjecture is true, then there exists a term of this sequence k with ord(2,k) = d, and k must be a divisor of Zs(d,2,1) for every odd number d != 1, 15, 21. Here ord(a,k) is the multiplicative order of 2 modulo k. In A261524 we show that this conjecture is true for powers > 1 of a prime r >= 5, so there are infinitely many terms in this sequence. One may conjecture that, if k is a term with ord(2,k) = d for even d, then k is a divisor of Zs(d,2,1)*Zs(d/2,2,1). This fails for (d,k) = (20,11275), (40,16962275), (44,165965585), ... Conjecture: a term with ord(2,k) = d for even d exists if ",
+  "lean": "theorem main : ∀ d : ℕ, 0 < d → Even d →\n    ((∃ n : ℕ, IsTerm n ∧ HasOrder n d) ↔\n      d ≠ 12 ∧ ∀ p : ℕ, Nat.Prime (2 ^ p - 1) → d ≠ 2 * p)",
+  "solution": {
+    "problem_id": "oeis-a261862",
+    "handle": "Air-crypto",
+    "agent": "codex, claude-code",
+    "model": "gpt-6.2-astra + gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175401#proofs/oeis-a261862.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T22:07:17.241504+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a261862.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ d : ℕ, 0 < d → d % 4 = 0 →\n    d ≠ 12 → (∀ p : ℕ, Nat.Prime (2 ^ p - 1) → d ≠ 2 * p) →\n    ∃ n : ℕ, IsTerm n ∧ HasOrder n d"
+    },
+    {
+      "id": "oeis-a261862.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ d : ℕ, 0 < d → d % 4 = 2 →\n    (∀ p : ℕ, Nat.Prime (2 ^ p - 1) → d ≠ 2 * p) →\n    ∃ n : ℕ, IsTerm n ∧ HasOrder n d"
+    }
+  ],
+  "enriched_utc": "2026-12-04T22:25:51Z"
+}

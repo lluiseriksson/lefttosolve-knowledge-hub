@@ -1,0 +1,37 @@
+{
+  "id": "mo-306974",
+  "title": "Generalization: (The \"number\" of) smaller sized clusters in large random binary matrices follow a descending order. Why?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/306974",
+  "module": "OMAStatements.S_mo_306974",
+  "file": "statements/mo-306974.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306974.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a sequel to the question: Why is number of single cell clusters always greatest in a random matrix? \n\nIn their answer, @Aaron Meyerowitz came up with a nice strategy to prove why the number of size $1$ clusters in a random matrix are always greater than the number of sizes $2$ clusters in large $N\\times N$ matrices (for any $p\\in (0,1)$). From my data files, it also seems that the number of sizes $2$ clusters will be greater than the number of size $3$ clusters for all $p\\in (0,1)$. That is, at least for the first few natural numbers $n$, the number of clusters of size $n$ is greater than the number of clusters of size $n+1$. Around the site percolation threshold $p=0.407$ there seem to be some fluctuations, however, still, for the first few natural numbers, the cluster sizes continue showing the above trend. \n\nSo, my question basically is: Is it possible to generalize the above trend? If yes, up to which natural number $n$ can it be generalized, and why?\n\nP.S:\n\n@SylvainJULIEN made an interesting comment:\n\n This sounds a bit like some kind of graphic Benford's law.\n\nI'm not sure if Benford's law is somehow applicable in this situation. However, I'd be interested to hear if …",
+  "lean": "theorem main :\n    (∀ (k : ℕ) (p : unitInterval),\n      Filter.Tendsto (fun L : ℕ => AnimalBulk.meanCount k p L / (L : ℝ)^2)\n        Filter.atTop (nhds (density k p))) ∧\n    ∀ (p : unitInterval), 0 < (p : ℝ) → (p : ℝ) < 1 →\n      ∀ (k : ℕ), 1 ≤ k → k ≤ 3 →\n        density (k+1) p < density k p ∧\n          ∀ᶠ L : ℕ in Filter.atTop, AnimalBulk.meanCount (k+1) p L < AnimalBulk.meanCount k p L",
+  "solution": {
+    "problem_id": "mo-306974",
+    "handle": "williamcao9854-cell",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11321#proofs/mo-306974.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:19:27.021055+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:25:41Z"
+}

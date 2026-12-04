@@ -1,0 +1,37 @@
+{
+  "id": "mo-164083",
+  "title": "Almost-Monotone Kernels - Examples and/or Covering Theorems",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/164083",
+  "module": "OMAStatements.S_mo_164083",
+  "file": "statements/mo-164083.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-164083.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for examples (or, if it exists, a theory) of almost-monotone kernels. First, a bit of notation.\n\nRecall that if $(\\leq, \\Omega)$ is a partially ordered set, then the set of measures $\\mathcal{P}(\\Omega)$ on $\\Omega$ is partially ordered under:\n\n$\\mu \\leq_{s} \\nu$ if there exists a coupling of random variables $X,Y$ so that $X$ is distributed according to $\\mu$, $Y$ is distributed according to $\\nu$, and $X \\leq Y$.\n\nFinally, we say that a transition kernel $K: \\Omega \\rightarrow \\mathcal{P}(\\Omega) $ is monotone if, for all $\\mu_{1}, \\mu_{2} \\in \\mathcal{P}(\\Omega)$ with $\\mu_{1} \\leq_{s} \\mu_{2}$, we also have $\\mu_{1} K \\leq_{s} \\mu_{2} K$.\n\nI'm looking for any theory or examples related to \"almost\"-monotone kernels. Particularly of interest would be any results talking about \"covering\" (some subset of) stochastic kernels with small balls around monotone kernels.\n\nA fantastic result might be: under some collection of conditions $X$, a kernel $K$ is always within $\\epsilon = \\epsilon(X)$ (as measured in some reasonable metric) of some kernel $K'$ that is monotone with respect to a `large' partial order. Even better would be some way to actually describe $K'$.\n\nI am …",
+  "lean": "theorem main : ∀ (n : ℕ) (F : Rows n), IsKernel F →\n    IsKernel (project F) ∧ StochMonotone (project F) ∧\n      ∀ ε : ℝ, 0 ≤ ε →\n        ((∀ i j t, i ≤ j → F j t - F i t ≤ 2 * ε) ↔ Within F (project F) ε) ∧\n        (∀ G : Rows n, IsKernel G → StochMonotone G → Within F G ε → Within F (project F) ε)",
+  "solution": {
+    "problem_id": "mo-164083",
+    "handle": "pankajarm",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166365",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:14:46.998989+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:25:33Z"
+}

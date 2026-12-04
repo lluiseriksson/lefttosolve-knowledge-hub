@@ -1,0 +1,36 @@
+{
+  "id": "mo-281008",
+  "title": "McDiarmid's Inequality bounding deviation with multiplicative error?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/281008",
+  "module": "OMAStatements.S_mo_281008",
+  "file": "statements/mo-281008.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281008.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix $m$ arbitrary values $x_1, x_2, ..., x_m$ in $[0,1]$, and an integer $n$. Obtain $n$-set $S$ by drawing $n \\le m$ times randomly without replacement from $\\{1,2,..,m\\}$. Define r.v. $X = \\sum_{i \\in S} x_i$ and $\\mu=E[X]$.\n\nIs it the case that\n\n$$\\Pr[X \\ge \\mu + \\epsilon\\mu] ~=~ \\exp(- \\Omega(\\epsilon^2 \\mu))~?~~~~~(1)$$\n\nFollowing the hint here, we can use McDiarmid's inequality to prove the weaker bound\n\n$$\\Pr[X \\ge \\mu + \\epsilon n] ~=~ \\exp(-\\Omega(\\epsilon^2 n)),~~~~~(2)$$\n\nbut this bound depends on $n$ and is weaker when $\\mu \\ll n$.\n\nA related but different question was asked here.\n\n[EDIT: My original question asked first if bound (1) holds in all applications of of McDiarmid's inequality where $X=f(y_1,..,y_n)$ is a function of $n$ independent random variables, and $f$ changes by at most 1 when any $x_i$ is changed. For the record, the answer to that seems to be NO. For a counter-example, take\n$$\\textstyle X = f(x_1, x_2, \\ldots, x_n) = \\big|k \\,-\\, \\big((\\sum_{i=1}^n x_i) \\bmod 2k\\big)\\big| $$\nwhere each $x_i$ is i.i.d. uniformly over $[0,1]$ and, say, $k=\\lceil \\sqrt n\\rceil$. Then $X$ is roughly uniformly distributed over $[0,k]$, so $\\mu \\approx k/2$, and $\\Pr[X …",
+  "lean": "theorem main : ∃ c : ℝ, 0 < c ∧ ∀ (m n : ℕ) (x : Fin m → ℝ),\n  0 < n → n ≤ m → (∀ i, 0 ≤ x i ∧ x i ≤ 1) →\n  ∀ ε : ℝ, 0 < ε → sampleTail m n x ε ≤ Real.exp (-c * ε^2 * sampleMean m n x)",
+  "solution": {
+    "problem_id": "mo-281008",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175474#proofs/mo-281008.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:13:08.269523+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:25:47Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-323581",
+  "title": "On the prime spectrum of $R[[X]]$ when the prime spectrum of $R$ is Noetherian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/323581",
+  "module": "OMAStatements.S_mo_323581",
+  "file": "statements/mo-323581.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323581.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "All rings below are commutative with unity.\n\nIf $R$ has a.c.c. on radical ideals i.e. if $Spec R$ is Noetherian under Zariski topology, then so is $R[X]$, this is Theorem 2.5 in the following paper by Ohm and Pendleton \n\nhttps://projecteuclid.org/euclid.dmj/1077377788 .\n\nMy question is : If $R$ satisfies a.c.c. on radical ideals, then is it true that so does $R[[X]]$ ? If this is not true in general, is there any additional hypothesis on $R$ that would force this ?",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R], HasACCRadical R → HasACCRadical (PowerSeries R)",
+  "solution": {
+    "problem_id": "mo-323581",
+    "handle": "mjsechrest2",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon (High)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175660#proofs/mo-323581.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:18:25.070112+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:25:33Z"
+}

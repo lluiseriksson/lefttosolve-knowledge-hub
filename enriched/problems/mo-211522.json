@@ -1,0 +1,36 @@
+{
+  "id": "mo-211522",
+  "title": "Cycles covering the edges of the graph corresponding to the Van Kampen diagram of a presentation of a group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/211522",
+  "module": "OMAStatements.S_mo_211522",
+  "file": "statements/mo-211522.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-211522.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let the group $G$ have the presentation $\\langle x_1, \\dots, x_n \\;|\\; r_1, \\dots, r_m \\rangle$. Let $\\Gamma$ be a labelled directed graph corresponding to Van Kampen diagram over the above presentation of $G$. Let $\\Gamma_1$ be the undirected graph corresponding to $\\Gamma$. \n\nLet $\\mathcal{C}$ be an arbitrary set of cycles of $\\Gamma_1$ such that each edge of $\\Gamma_1$ belongs to at least one of the edges of the cycles of $\\mathcal{C}$. Let $R_1, \\dots, R_k$ be the labels of cycles in $\\mathcal{C}$, (where by the label of a cycle it is meant the word read on the cycle.)\n\nIs it true that $\\langle x_1, \\dots, x_n \\;|\\; R_1, \\dots, R_k \\rangle$ is a presentation for $G$?",
+  "lean": "theorem main : ∀ (n m : ℕ) (r : Fin m → FreeGroup (Fin n)) (Γ : LGraph n),\n    (∀ i, ∃ c, Γ.IsCycle c ∧ Γ.label c = r i) →\n    ∀ C : Set (List (Γ.E × Bool)), (∀ c ∈ C, Γ.IsCycle c) →\n      (∀ e : Γ.E, ∃ c ∈ C, e ∈ c.map Prod.fst) →\n      Subgroup.normalClosure (Γ.label '' C) = Subgroup.normalClosure (Set.range r)",
+  "solution": {
+    "problem_id": "mo-211522",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166327",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:14:49.418722+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:25:28Z"
+}

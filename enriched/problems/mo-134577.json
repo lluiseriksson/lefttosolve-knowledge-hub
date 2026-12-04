@@ -1,0 +1,36 @@
+{
+  "id": "mo-134577",
+  "title": "Statistics on partitions equidistributed with number of even parts",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/134577",
+  "module": "OMAStatements.S_mo_134577",
+  "file": "statements/mo-134577.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-134577.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix a positive integer $n$. For a partition $λ$ of $n$, let $e(λ)$ be the number of even parts in $λ$. Using bijections, we can show the statistic $e(λ)$ is equidistributed on the set of partitions of $n$ with the following statistics:\n\n(1) The largest part in $λ$ that occurs more than once.\n\n(2) $∑⌊a_i/2⌋$, where $a_i$ is the number of occurrences of $i$ in $λ$.\n\n(3) The number of cells in the Young diagram of $λ$ whose leg is zero and arm is odd.\n\nQuestion: are there any other statistics equidistributed with $e(λ)$ that admit bijective descriptions?",
+  "lean": "theorem main : ∀ n ≤ 8, ∀ k : ℕ,\n    ((partitions n).filter fun a => evenParts a = k).card =\n        ((partitions n).filter fun a => largestRepeated a = k).card ∧\n      ((partitions n).filter fun a => evenParts a = k).card =\n        ((partitions n).filter fun a => halfMult a = k).card",
+  "solution": {
+    "problem_id": "mo-134577",
+    "handle": "pankajarm",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166183",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T22:10:44.057364+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:25:48Z"
+}

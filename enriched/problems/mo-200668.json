@@ -1,0 +1,36 @@
+{
+  "id": "mo-200668",
+  "title": "A convex analysis theorem improvement",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/200668",
+  "module": "OMAStatements.S_mo_200668",
+  "file": "statements/mo-200668.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200668.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "John's theorem states that to any full-dimensional symmetric convex set $K\\subseteq R^n$ and any Ellipsoid $E\\subseteq R^n$ that is centered at origin, there exists an invertible linear map $T$ so that $E\\subseteq T(K)\\subseteq\\sqrt{n}E$.\n\nIs the $\\sqrt{n}$ quantity sharp or could it be improved? Is there special useful scenarios an improvement could be made?",
+  "lean": "theorem main :\n    ∀ n : ℕ, ∃ K : Set (EuclideanSpace ℝ (Fin n)),\n      Convex ℝ K ∧ (∀ x ∈ K, -x ∈ K) ∧ IsCompact K ∧ (interior K).Nonempty ∧\n      ∀ (S T : EuclideanSpace ℝ (Fin n) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin n)) (c : ℝ), 0 ≤ c →\n        S '' Metric.closedBall 0 1 ⊆ T '' K →\n        T '' K ⊆ c • (S '' Metric.closedBall 0 1) →\n        Real.sqrt n ≤ c",
+  "solution": {
+    "problem_id": "mo-200668",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166428",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:18:28.152904+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:25:42Z"
+}

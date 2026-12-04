@@ -1,0 +1,37 @@
+{
+  "id": "mo-137321",
+  "title": "existence of lattice point in polytope",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/137321",
+  "module": "OMAStatements.S_mo_137321",
+  "file": "statements/mo-137321.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-137321.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question was probably asked before but here goes. I have a convex polytope given by $Ax\\leq b$ for a specific integer matrix $A$ and integer vector $b$. I need a simple method/result on how to check existence of a lattice point inside this polytope. I realize that this is not a very precise request but any kind of input would be nice. I'm not sure if it matters but $A$ is a sparse matrix.",
+  "lean": "theorem main : ∀ (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℤ) (b : Fin m → ℤ),\n    (∀ B : ℕ, bounds (realPoints A b) B →\n      (search A b B = true ↔ ∃ x : Fin n → ℤ, feasible A b x)) ∧\n    (Bornology.IsBounded (realPoints A b) → ∃ B : ℕ, bounds (realPoints A b) B) ∧\n    (∀ (B : ℕ) (U V : Matrix (Fin n) (Fin m) ℝ),\n      (∀ i j, 0 ≤ U i j ∧ 0 ≤ V i j) →\n      U * A.map (Int.cast : ℤ → ℝ) = 1 →\n      V * A.map (Int.cast : ℤ → ℝ) = -1 →\n      (∀ i, (U *ᵥ (fun j => (b j : ℝ))) i ≤ (B : ℝ) ∧\n        (V *ᵥ (fun j => (b j : ℝ))) i ≤ (B : ℝ)) →\n      bounds (realPoints A b) B)",
+  "solution": {
+    "problem_id": "mo-137321",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166326",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:14:50.658986+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:25:45Z"
+}

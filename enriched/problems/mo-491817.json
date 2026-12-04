@@ -1,0 +1,37 @@
+{
+  "id": "mo-491817",
+  "title": "When do bilinear forms on continuous functions correspond to Radon measures?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/491817",
+  "module": "OMAStatements.S_mo_491817",
+  "file": "statements/mo-491817.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491817.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega \\subset \\mathbb{R}^N$ be an open set and denote by $C_c^0(\\Omega)$ the set of compactly supported continuous functions on $\\Omega$. We assume that $B : C_c^0(\\Omega) \\times C_c^0(\\Omega) \\rightarrow \\mathbb{R}$ is a bilinear form such that $B(u, v) \\ge 0$ whenever $u, v \\ge 0$. What are some necessary and sufficient conditions on $B$ that would imply the existence of a Radon measure $\\mu$ on $\\Omega$ such that\n\n$$ B(u, v) = \\int_\\Omega u(x) v(x) \\, d\\mu(x) \\tag{1}$$\n\nfor all $u, v \\in C_c^0(\\Omega)$?\n\nBased on a similar question asked here, one could conjecture that the positivity condition is enough to yield a Radon measure $\\pi$ on the product $\\Omega \\times \\Omega$ such that\n\n$$ B(u, v) = \\int_{\\Omega \\times \\Omega} u(x) v(y) \\, d\\pi(x, y). \\tag{2}$$\n\nHence, to recover the representation in $(1)$, we need to know that $\\pi$ is concentrated on the diagonal of $\\Omega \\times \\Omega$, that is, on the set $\\{(x, x) : x \\in \\Omega\\}$. In terms of $B$, this yields the necessary condition that $B(u, v) = 0$ whenever $\\text{supp}(u) \\cap \\text{supp}(v) = \\emptyset$. Is this also sufficient? Do there exist results in this direction? Could anyone point me to a reference?\n\nI …",
+  "lean": "theorem main : ∀ (N : ℕ) (Ω : Set (EuclideanSpace ℝ (Fin N))), IsOpen Ω →\n    ∀ B : C_c(Ω, ℝ) →ₗ[ℝ] C_c(Ω, ℝ) →ₗ[ℝ] ℝ,\n      (∀ u v : C_c(Ω, ℝ), (∀ x, 0 ≤ u x) → (∀ x, 0 ≤ v x) → 0 ≤ B u v) →\n      (∀ u v : C_c(Ω, ℝ), Disjoint (tsupport u) (tsupport v) → B u v = 0) →\n      ∃ μ : Measure Ω, μ.Regular ∧ ∀ u v : C_c(Ω, ℝ), B u v = ∫ x, u x * v x ∂μ",
+  "solution": {
+    "problem_id": "mo-491817",
+    "handle": "pankajarm",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166356",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T22:14:46.659436+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:25:46Z"
+}

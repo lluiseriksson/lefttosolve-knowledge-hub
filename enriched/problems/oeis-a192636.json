@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a192636",
+  "title": "A192636: Powerful sums of two powerful numbers.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A192636",
+  "module": "OMAStatements.S_oeis_a192636",
+  "file": "statements/oeis-a192636.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a192636.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Browning & Valckenborgh conjecture that a(n) ~ kn^2 with k approximately 0.139485255. See their Conjecture 1 and equation (14). Their Theorems 1 and 2 establish upper and lower asymptotic bounds.",
+  "lean": "theorem main : ∃ k : ℝ, 0.139485 ≤ k ∧ k < 0.139486 ∧\n    IsEquivalent atTop (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => k * n ^ 2)",
+  "solution": {
+    "problem_id": "oeis-a192636",
+    "handle": "mwbimh",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175785#proofs/oeis-a192636.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T22:21:39.68653+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:25:38Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-169119",
+  "title": "Adjoint of sum of two operators. Kato-Rellich",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/169119",
+  "module": "OMAStatements.S_mo_169119",
+  "file": "statements/mo-169119.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-169119.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be self-adjoint and $B$ be symmetric with $A$-bound less than $1$. By Kato-Rellich, I know that $(A+B)^*=A+B$. Could I also get something like $(A+iB)^*=A-iB$ or is there a counterexample to this?",
+  "lean": "theorem main :\n    ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      (A B : H →ₗ.[ℂ] H),\n      IsSelfAdjoint A →\n      B.IsFormalAdjoint B →\n      HasRelBoundLtOne A B →\n      (A + Complex.I • B).adjoint = A - Complex.I • B",
+  "solution": {
+    "problem_id": "mo-169119",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166609",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:22:05.07455+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:25:35Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-25053",
+  "title": "a.e. convergence of the powers of an operator built from rotations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/25053",
+  "module": "OMAStatements.S_mo_25053",
+  "file": "statements/mo-25053.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-25053.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider two numbers $a,b\\in R/Z$ and some integer $p\\geq 1$. Let $T:L^p(R/Z)\\rightarrow L^p(R/Z)$ be the operator given by\n$$T(f)(x)=1/2(f(x+a)+f(x+b))$$\nFor which values of $a,b$ do we have almost everywhere convergence of the sequence $T^nf$ for all $f \\in L^p$ ?\n\nIf $a-b$ is rational, it's not difficult to show that a.e. convergence fails. If $a=-b$ and $p>1$, then a.e. convergence follows from Stein (1961), Rota (1962). Note that if $a-b$ is not rational, then $T$ is ergodic and the mean $1/n\\ \\Sigma_k^n\\ T^kf$ converges almost everywhere to a constant. So maybe this is the right condition (together with p>1 ?).",
+  "lean": "theorem main :\n    ∀ p : ℕ, 1 ≤ p → ∀ a b : AddCircle (1 : ℝ), (∃ q : ℚ, a - b = ((q : ℝ) : AddCircle (1 : ℝ))) →\n      ∃ f : AddCircle (1 : ℝ) → ℝ, MemLp f p volume ∧\n        ¬ (∀ᵐ x ∂volume, ∃ L : ℝ, Tendsto (fun n => (T a b)^[n] f x) atTop (𝓝 L))",
+  "solution": {
+    "problem_id": "mo-25053",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166430",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T22:18:29.378342+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:25:32Z"
+}
