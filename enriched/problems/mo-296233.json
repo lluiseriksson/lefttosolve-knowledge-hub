@@ -1,0 +1,36 @@
+{
+  "id": "mo-296233",
+  "title": "Kaehler differentials of tensor products over another ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/296233",
+  "module": "OMAStatements.S_mo_296233",
+  "file": "statements/mo-296233.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-296233.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is this result well-known (or even true)?\nLet\n\\begin{align*}\nf:A & \\to B\\\\\ng:A & \\to C\n\\end{align*}\n be homomorphisms of finitely generate $k$-algebras and let\n\n$R=B\\otimes_{k}C$ and \n $S=B\\otimes_{A}C$ \n\nThen there is a surjective homomorphism\n$$\n\\xi:R\\to S\n$$\nand\n$$\n\\Omega_{S/k}=S\\otimes_{B}\\Omega_{B/k}\\oplus_{\\Omega_{A/k}}S\\otimes_{C}\\Omega_{C/k}\n$$\nWhere the $\\oplus$ with a subscript represents a push-out.",
+  "lean": "theorem main : ∀ (k A B C : Type u) [CommRing k] [CommRing A] [CommRing B]\n    [CommRing C] [Algebra k A] [Algebra k B] [Algebra k C] [Algebra A B] [Algebra A C]\n    [IsScalarTower k A B] [IsScalarTower k A C]\n    [Algebra.FiniteType k A] [Algebra.FiniteType k B] [Algebra.FiniteType k C],\n    (∃ ξ : B ⊗[k] C →ₐ[k] B ⊗[A] C,\n      Function.Surjective ξ ∧ ∀ (b : B) (c : C), ξ (b ⊗ₜ[k] c) = b ⊗ₜ[A] c) ∧\n    letI : Algebra C (B ⊗[A] C) := Algebra.TensorProduct.rightAlgebra\n    ∃ e : ((((B ⊗[A] C) ⊗[B] Ω[B⁄k]) × ((B ⊗[A] C) ⊗[C] Ω[C⁄k])) ⧸ relations k A B C)\n        ≃ₗ[B ⊗[A] C] Ω[(B ⊗[A] C)⁄k],\n      (∀ (s : B ⊗[A] C) (b : B),\n        e (Submodule.Quotient.mk (s ⊗ₜ[B] D k B b, 0)) = s • D k (B ⊗[A] C) (b ⊗ₜ[A] 1)) ∧\n      (∀ (s : B ⊗[A] C) (c : C),\n        e (Submodule.Quotient.mk (0, s ⊗ₜ[C] D k C c)) = s • D k (B ⊗[A] C) (1 ⊗ₜ[A] c))",
+  "solution": {
+    "problem_id": "mo-296233",
+    "handle": "pankajarm",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166770",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:30:51.721282+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:37Z"
+}

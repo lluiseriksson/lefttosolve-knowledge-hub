@@ -1,0 +1,36 @@
+{
+  "id": "mo-477360",
+  "title": "Integral convolution equation $\\int_{B_n(R) } e^{- \\| x - t\\|} d\\nu(t) = e^{- \\|x \\|^2/2}$ on $x \\in B_n(R)$. Find measure $\\nu$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/477360",
+  "module": "OMAStatements.S_mo_477360",
+  "file": "statements/mo-477360.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477360.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $B_n(R)$ denote the $n$ ball centered at zero with radius $R$. We are interested in the following integral equation: given $R>0$ and $\\lambda>0$, let\n\\begin{align}\n\\int_{B_n(R)} e^{- \\lambda \\| x -t\\|} d \\nu(t) = C_n e^{- \\frac{\\| x\\|^2}{2}}, \\, \\forall x \\in B_n(R),\n\\end{align}\nwhere $\\nu$ is a bounded real-valued measure supported on $B_n(R)$ (it will be clear soon why we take measure theoretic approach) and $C_n$ is the normalization constant — we can absorb it into $\\nu$.\n\nWe are interested in finding $\\nu$ that satisfies this equation. The difficulty is the second ball constraint, which makes the application of the Fourier transform difficult.\n\nIt appears to me that the solution, which I cannot find, has the following properties:\n\n• $\\nu$ is spherically symmetric\n\n• $\\nu$ can be decomposed into two parts\n\\begin{align}\n\\nu = \\nu_c + \\nu_R\n\\end{align}\nwhere $\\nu_c$ is absolutely continuous with respect to Lebesgue measure and $\\nu_R$ is uniformly supported on the boundary of $B_n(R)$.\n\nOne can think about this problem radially. In this case $\\nu_R$ is delta function at $R$.\n\nI don't think $\\nu_c$ is always a positive measure, so the bonus would be to find when it is …",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (R rate : ℝ), 0 < R → 0 < rate →\n    ∀ (ν : SignedMeasure (Space n)),\n    ν.totalVariation (Metric.closedBall (0 : Space n) R)ᶜ = 0 →\n    (∀ x ∈ Metric.closedBall (0 : Space n) R,\n      potential ν rate x = Real.exp (-(‖x‖ ^ 2) / 2)) →\n    (∀ T : Space n ≃ₗᵢ[ℝ] Space n, ν.map T = ν) ∧\n      ∃ (ac : SignedMeasure (Space n)) (c : ℝ),\n        ac.totalVariation ≪ (volume : Measure (Space n)) ∧\n          ν = ac + c • shell n R",
+  "solution": {
+    "problem_id": "mo-477360",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166782",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T22:30:54.605921+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:43Z"
+}

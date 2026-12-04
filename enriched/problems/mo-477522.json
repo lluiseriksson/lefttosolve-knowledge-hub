@@ -1,0 +1,37 @@
+{
+  "id": "mo-477522",
+  "title": "Polynomial $f(x)$ has positive coefficients and only real roots. How many polynomials formed from terms of $f(x)$ also have only real roots?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/477522",
+  "module": "OMAStatements.S_mo_477522",
+  "file": "statements/mo-477522.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477522.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let\n\n$$f(x)=a_n \\ x^n+a_{n-1} \\ x^{n-1}+\\cdots+a_1 \\ x+a_0$$\n\nbe a $n$-th degree polynomial with positive coefficients such that all of its roots are real. Choose any number terms from this expression ($a_nx^n$, $a_0$, etc, are called the \"terms\"), and define a polynomial by adding all these terms.\n\nFor example, the new polynomial $g(x)$ can be defined as,\n\n$$g(x)=a_0+a_{n-5} \\, x^{n-5}+a_2 \\, x^2$$\n\nNow the question(s) are this :\n\nHow many such total chosen polynomials will have all of their roots real?\n\n(Determining if a solution can/can't be formed to this problem is also a question.)\n\nAlso, please note that this question came up when me and my friend were trying to create hard problems in number theory. I don't know whether if it is hard, but I do not really know where to begin than taking simpler cases of this problem and actually finding all possible function.\n\nIf a solution can be formed and it depends on more information about the constants or anything else, please choose and specify such conditions.\n\nI actually don't know if a solution can be formed. I sincerely apologise for not showing any of my work, because I am not getting any ideas and I am just a high school …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (a : ℕ → ℝ),\n      (∀ i ≤ n, 0 < a i) → (chosen a (Finset.range (n + 1))).Splits →\n      (options n a).card = (intervals n a).card",
+  "solution": {
+    "problem_id": "mo-477522",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code + codex",
+    "model": "gpt-6.2-astra (some files: claude-opus-5-5, gpt-6.2-sol)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176050#proofs/mo-477522.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:24:04.554747+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:37Z"
+}

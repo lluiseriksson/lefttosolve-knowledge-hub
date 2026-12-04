@@ -1,0 +1,37 @@
+{
+  "id": "mo-233089",
+  "title": "Eigenvalue perturbation of a symmetric matrix by a random orthogonal projection",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/233089",
+  "module": "OMAStatements.S_mo_233089",
+  "file": "statements/mo-233089.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-233089.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given fixed real symmetric $D\\in\\mathbb{R}^{n\\times n}$ with $n$ distinct eigenvalues, let $U$ be a random orthogonal matrix selected uniformly from the space of $n\\times n$ orthogonal matrices, and denote the first $m$ columns of $U$ as the rectangular matrix $Q\\in\\mathbb{R}^{n\\times m}$. Then we say that the matrix $QQ^T$ is a random orthogonal projection over $\\mathbb{R}^n$ of rank $m$.\n\nWe are interested in the quantity\n$$\\mu=\\lambda_\\min(D+QQ^T) - \\lambda_\\min(D)$$\nwhen the rank of the projection satisfies $m\\in\\Omega(n)$. Of course, $0 \\le \\mu \\le 1$. But given that $Q$ is randomly selected, the decoherence between the bases of $D$ and $Q$ causes the distribution of $\\mu$ to lie strictly in between the two extremes. For sufficiently large $n$ the following statements should hold:\n\n• The event $\\mu=0$ occurs with probability zero.\n\n• The expectation $\\mathbb{E}\\{\\mu\\}$ is bounded from below by an absolute constant.\n\n• The distribution of $\\mu$ concentrates about $\\mathbb{E}\\{\\mu\\}$.\n\nIndeed, all three statements are readily confirmed using numerical simulations. But how might we go about proving these statements?\n\nNumerical example. We sample $\\mu$ for $n\\in\\{10,30,100,300\\}$ …",
+  "lean": "theorem main :\n    ∀ m : ℕ → ℕ, (∀ k, m k ≤ k) →\n    (∃ c : ℝ, 0 < c ∧ ∀ᶠ k : ℕ in atTop, c * (k : ℝ) ≤ (m k : ℝ)) →\n    ∀ᶠ n : ℕ in atTop,\n      ∀ (b : OrthonormalBasis (Fin (n + 1)) ℝ (Space n)) (d : Fin (n + 1) → ℝ),\n        StrictMono d →\n        ∀ ν : Measure (Fin (n + 1) → Space n), IsProbabilityMeasure ν →\n          (∀ᵐ u ∂ν, Orthonormal ℝ u) →\n          (∀ R : Space n ≃ₗᵢ[ℝ] Space n,\n            Measure.map (fun u : Fin (n + 1) → Space n => fun i => R (u i)) ν = ν) →\n          ν {u | sInf (energy b d u (m (n + 1)) '' {x | ‖x‖ = 1}) - d 0 = 0} = 0",
+  "solution": {
+    "problem_id": "mo-233089",
+    "handle": "pankajarm",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166845",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:30:55.533787+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:27Z"
+}

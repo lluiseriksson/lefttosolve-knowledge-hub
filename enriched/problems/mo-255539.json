@@ -1,0 +1,36 @@
+{
+  "id": "mo-255539",
+  "title": "Modulus of continuity of Lévy process as jump size tends to zero",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/255539",
+  "module": "OMAStatements.S_mo_255539",
+  "file": "statements/mo-255539.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-255539.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While reading Kallenberg's \"Foundations of Modern Probability Theory\", 2nd edition, the following question regarding an argument in the proof of Lemma 15.19 occurred to me.\n\nLet $X_n(t)$ be a sequence of Lévy processes converging in finite-dimensional distributions to a Lévy process $X(t)$. Let $\\Delta X_n(t)=X_n(t)-X_n(t-)$ be the jump component. The proof claims \n$$\n{\\rm if } \\sup_{ t \\in [0,1]}|\\Delta X_n(t)|\\overset{P}{\\rightarrow} 0 ~{\\rm as}~ n\\rightarrow\\infty, ~{\\rm then }~ w(X_n,h_n)\\overset{P}{\\rightarrow} 0\n$$\nfor some sequence $h_n\\downarrow 0$, where\n$$w(f,\\delta):=\\sup_{s_1,s_2\\in[0,1], |s_1-s_2|<\\delta} |f(s_1)-f(s_2)|\n$$\nis the modulus of continuity on $[0,1]$.\n\nI don't understand how such $h_n$ are found.\n\nI understand that for each càdlàg sample path $f$ with jump size bounded by $\\epsilon$, one can find small $\\delta>0$ so that $w(f,\\delta)<2\\epsilon$ through a compactness argument. But I don't know how to get the desired $h_n$ for sample paths constituting a large probability.",
+  "lean": "theorem main :\n    ∀ (Ω : Type*) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (X : ℕ → Ω → ℝ≥0 → ℝ),\n      (∀ (n : ℕ) (t : ℝ≥0), Measurable fun ω => X n ω t) →\n      (∀ (n : ℕ) (ω : Ω), IsCadlag (X n ω)) →\n      TendstoInMeasure P (fun n ω => supJump (X n ω)) atTop (fun _ => 0) →\n      ∃ h : ℕ → ℝ, (∀ n, 0 < h n) ∧ StrictAnti h ∧ Tendsto h atTop (𝓝 0) ∧\n        TendstoInMeasure P (fun n ω => modulus (X n ω) (h n)) atTop (fun _ => 0)",
+  "solution": {
+    "problem_id": "mo-255539",
+    "handle": "pankajarm",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166834",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:30:51.866774+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:50Z"
+}

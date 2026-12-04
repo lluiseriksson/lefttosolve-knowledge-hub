@@ -1,0 +1,36 @@
+{
+  "id": "mo-298936",
+  "title": "Propagation error for ODEs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/298936",
+  "module": "OMAStatements.S_mo_298936",
+  "file": "statements/mo-298936.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-298936.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for a generic estimate to the following problem coming from biology:\n\nI am solving the ODE\n\n$$y'(t)=Ay(t)+zf(t), y(0)=0.$$\n\nwhere $f$ is an external force determined by us and $z$ a constant vector.\n\nNow $A$ and $z$ come from some measurement, so in general they will be perturbed $\\widetilde{A}$ and $\\widetilde{z}.$\n\nThat is, I am actually solving \n\n$$x'(t)=\\widetilde{A}x(t)+\\widetilde{z}f(t), x(0)=0$$\n\non my computer.\nObviously, if any matrix $A$ or $\\widetilde{A}$ had positive eigenvalues one could not say anything about the long-term dynamics, because there could be exponentially growing modes. \nRecall that by the Laplace transform the solution to these equations is then actually very simple:\n\n$$\\widehat{y}(t) = (t-A)^{-1}z\\widehat{f}(t)$$\n$$\\widehat{x}(t) = (t-\\widetilde{A})^{-1}\\widetilde{z}\\widehat{f}(t).$$\n\nFor small times, we can actually measure how close our model is to the true solution, that is by applying arbitrary forces in $L^1$ to the system we find for $t \\in [0,T]$\n\n$$\\left\\lVert y(t)-x(t) \\right\\rVert \\le C \\left\\lVert f \\right\\rVert_{L^1[0,T]}$$\n\nSo we assume that both $A$ and $\\widetilde{A}$ have only strictly negative eigenvalues.\n\nGiven that the …",
+  "lean": "theorem main :\n    (∀ ε : ℝ, 0 < ε →\n      kernel ε 0 = (0,1) ∧\n      (∀ t, HasDerivAt (kernel ε)\n        (-ε * (kernel ε t).1 + (kernel ε t).2, -ε * (kernel ε t).2) t) ∧\n      (∀ f : ℝ → ℝ, Integrable f → ∀ t ∈ Set.Icc (0:ℝ) 1,\n        ‖response ε f t‖ ≤ ∫ s in 0..t, |f s|)) ∧\n    Integrable input ∧ (∫ s in Set.Ioi (0:ℝ), |input s|) = 1 ∧\n    (∀ K : ℝ, ∃ ε t : ℝ, 0 < ε ∧ 1 < t ∧ K < ‖response ε input t‖)",
+  "solution": {
+    "problem_id": "mo-298936",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166983",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:35:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:48Z"
+}

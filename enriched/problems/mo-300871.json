@@ -1,0 +1,37 @@
+{
+  "id": "mo-300871",
+  "title": "Is it possible to find an atlas for the set: $\\{F:FE = I, E \\text{ is a frame for } \\mathbb{R}^n\\}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/300871",
+  "module": "OMAStatements.S_mo_300871",
+  "file": "statements/mo-300871.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300871.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be the matrix whos rows are $ \\{e_i^{\\top}\\}_{i=1}^m$. Let $E$ also be a frame of $m$ elements for $\\mathbb{R}^n$, $m \\geq n$. This means there exist two constants $A, B > 0$ such that:\n$$\nA\\|x\\|^2 \\leq \\sum_{i=1}^m |\\langle x, e_i \\rangle|^2 \\leq B\\|x\\|^2, \\text{ } \\forall x \\in \\mathbb{R}^n\n$$\n\nFrames occur regularly in signal theory and wavelet/Gabor analysis. It can be shown that if a set forms a frame for a finite-dimensional vector space then it spans that space, however, it is not necessarily a linearly independent set.\n\nCorresponding to any frame $E$ is a (generally non-unique) dual frame $F$ consisting of the columns $\\{f_i\\}_{i=1}^m$ such that\n$$\nFE = I_n\n$$\n\nwhere $I_n$ is the $n\\times n$ Identity matrix. I have an optimization problem concerning the duals with a given objective function and this duality condition as the constraint. I would like to know whether this constraint set can be interpreted as a manifold (matrix manifold) with some atlas? i.e., is it possible to construct an atlas for the set\n$$\n\\mathcal{M} = \\{F: FE = I_n, E, F \\text{ are frames for } \\mathbb{R}^n ,E \\text{ } \\text{ fixed}\\}?\n$$",
+  "lean": "theorem main : ∀ (n m : ℕ), n ≤ m →\n    ∀ E : Matrix (Fin m) (Fin n) ℝ, Function.Injective (Matrix.toLin' E) →\n      ∃ (param : (Fin (n * (m - n)) → ℝ) → Matrix (Fin n) (Fin m) ℝ)\n        (coord : Matrix (Fin n) (Fin m) ℝ → (Fin (n * (m - n)) → ℝ)),\n        Set.range param =\n          {F | F * E = (1 : Matrix (Fin n) (Fin n) ℝ) ∧ Function.Injective (Matrix.toLin' F.transpose)} ∧\n        Function.LeftInverse coord param ∧ ContDiff ℝ ⊤ param ∧ ContDiff ℝ ⊤ coord",
+  "solution": {
+    "problem_id": "mo-300871",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166833",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:30:55.650385+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:33Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-61907",
+  "title": "'ninja' segments - do they exist?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/61907",
+  "module": "OMAStatements.S_mo_61907",
+  "file": "statements/mo-61907.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-61907.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is about a sort of \"weak topological $k$-mixing\" where the\n$k$-point set is replaced by a (topological) segment.\n\nLet $f:M\\rightarrow M$ be a homeomorphism on a (compact) topological manifold\n$M$. I am looking for a system with the following property: There is a\ntopological segment $C\\subset M$ such that for any connected set $A\\subset M$\nand any $\\varepsilon>0$ there is $n$ so that\n$d(f^{n}(C),A)<\\varepsilon~$,\nwhere $d$ is the Hausdorff distance (with respect to some fixed metric on\n$M$). Such $C$ is a kind of a 'ninja' as it approximates any connected region\nof $M$ with arbitrary precision.\n\nThe reason for this question is that for a class of systems I have an idea how\nto construct a 'ninja set' $C$ with respect to all subsets of $M$, but this\n$C$ is not connected, it is zero dimensional. So it is a natural question to\nask whether connected ninjas exist and the most simple connected set is the\nsegment. (Note that a connected ninja may approximate only connected sets.) I\ndon't believe that 'ninja segments' exist in dimension 2 as there is no enough\nspace for a ninja to operate.\n\nIn case the answer is affirmative, one may ask about smooth systems with this\nproperty …",
+  "lean": "theorem main : ∃ (d : ℕ) (M : Type) (_ : MetricSpace M) (_ : CompactSpace M)\n    (_ : ChartedSpace (EuclideanSpace ℝ (Fin d)) M) (f : M ≃ₜ M) (γ : unitInterval → M),\n    Topology.IsEmbedding γ ∧ ∀ A : Set M, A.Nonempty → IsConnected A → ∀ ε : ℝ, 0 < ε →\n      ∃ n : ℕ, Metric.hausdorffDist (f^[n] '' Set.range γ) A < ε",
+  "solution": {
+    "problem_id": "mo-61907",
+    "handle": "yohann-bearzi",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167061",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:39:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:47Z"
+}

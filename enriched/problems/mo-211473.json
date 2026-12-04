@@ -1,0 +1,37 @@
+{
+  "id": "mo-211473",
+  "title": "Paths in Pascal's triangle; or balanced $0-1$ initial segments",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/211473",
+  "module": "OMAStatements.S_mo_211473",
+  "file": "statements/mo-211473.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-211473.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here is a problem arising (via a tortuous path) from trying to determine the spectrum of Vershik's adic map on Pascal's triangle (a moderately well-known question: is the spectrum trivial, that is, is the map weakly mixing?).\n\nLet $N$ be a large integer. Set $A \\equiv A(N)$ to be the set of $0-1$ sequences of length $2N$ (so $|A| = 4^N$), and let $S$ be a subset of $\\{ 2, 4, 6, \\dots, 2N\\}$, say with size $t \\sqrt N$ (roughly) for some $t > 0$. I am interested in the likelihood that an element of $A$ has an initial segment with an equal number of zeros and ones, that initial segment terminating in a point of $S$. \n\nLet $\\alpha (S)$ be the number of sequences in $A(N)$ such that at some point in $S$, $s$, the initial segment ending at $s$ has an equal the number of ones and zeros (obviously, $s$ has to be even, which is why $S$ consists of even integers). We say that the sequence in $A(N)$ is {\\it balanced at $s$} when this occurs. \n\nThis can be re-expressed in terms of paths in Pascal's triangle: a path in Pascal's triangle, starting at the apex, is balanced at $s$ if it hits the central point at level (row) $s$.\n\nI have a couple of questions associated with this. \n\n1 Is it true …",
+  "lean": "theorem main :\n    ∀ t : ℝ, 0 < t → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →\n      let k := ⌊t * Real.sqrt (N : ℝ)⌋₊\n      k ≤ N ∧ ∀ times : Finset ℕ, times ⊆ Finset.Icc 1 N → times.card = k →\n        hitCount N (terminalTimes N k) ≤ hitCount N times",
+  "solution": {
+    "problem_id": "mo-211473",
+    "handle": "yohann-bearzi",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167179",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:39:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:40Z"
+}

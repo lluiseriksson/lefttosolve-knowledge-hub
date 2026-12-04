@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a401948",
+  "title": "A401948: Number of distinct sets of line sizes determined by n points in the real plane.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A401948",
+  "module": "OMAStatements.S_oeis_a401948",
+  "file": "statements/oeis-a401948.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a401948.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Vaclav Kotesovec, Nov 13 2026: a(n) ~ c * d^sqrt(n) / n^(1/4), where d = 7.8596381305449004514... and c = 0.04253522165995491977... Conjecture: d = exp(sqrt(Pi^2/3 + 2*log(2)^2)) = 7.8596381305449004514433935377...",
+  "lean": "theorem main : ∃ c : ℝ, 0 < c ∧ Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ))\n    (fun n : ℕ => c * Real.exp (Real.sqrt (Real.pi ^ 2 / 3 + 2 * Real.log 2 ^ 2)) ^ Real.sqrt n /\n      (n : ℝ) ^ ((1 : ℝ) / 4))",
+  "solution": {
+    "problem_id": "oeis-a401948",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167049",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T22:39:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:42Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-338208",
+  "title": "Row-based iterative algorithms for computing the kernel of a matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/338208",
+  "module": "OMAStatements.S_mo_338208",
+  "file": "statements/mo-338208.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338208.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $A$ is an $m \\times n$ matrix in the form\n\n$$A=\\begin{pmatrix} — a_1 —\\\\ — a_2 —\\\\ \\vdots \\\\ — a_m — \\end{pmatrix}$$\n\nwhere $a_i \\in R^n$ is the $i$-th row of $A$. I know that it is possible to determine the nullspace of $A$ by QR decomposition. This decomposition can be obtained with the Gram-Schmidt process, which takes one column of $A$ into account at each step of the procedure.\n\nI am looking for direct/fast iterative algorithms with low time complexity which can be utilized to compute the exact/approximate values for a set of vectors that spans the the nullspace (kernel) of $A$ by taking one row of $A$ into account at each step. Are there any?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (rows : List (V n →ₗ[ℝ] ℝ)),\n      Submodule.span ℝ (Set.range (fun i : Fin n =>\n        kernelColumns rows (Pi.basisFun ℝ (Fin n) i))) =\n        ⨅ a : {a // a ∈ rows}, LinearMap.ker a.val",
+  "solution": {
+    "problem_id": "mo-338208",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code + codex",
+    "model": "gpt-6.2-astra (some files: claude-opus-5-5, gpt-6.2-sol)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176527#proofs/mo-338208.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T22:31:10.434956+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:32Z"
+}

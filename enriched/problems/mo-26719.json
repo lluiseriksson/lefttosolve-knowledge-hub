@@ -1,0 +1,36 @@
+{
+  "id": "mo-26719",
+  "title": "Unit triangles with vertices on circles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/26719",
+  "module": "OMAStatements.S_mo_26719",
+  "file": "statements/mo-26719.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-26719.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Characterize all triples $c_1,c_2,c_3$ of circles in the plane such that \nthere are infinitely many unit regular triangles $a_1a_2a_3$ with $a_i\\in c_i$ for $i=1,2,3$.\n\nIn particular, are there any triples having this property and such that the circles are neither congruent (i.e. have equal radii) nor concentric? \n\nI wonder whether there is an elegant approach and whether the answer is nice as I'm expecting.",
+  "lean": "theorem main : ∃ (o : Fin 3 → ℂ) (r : Fin 3 → ℝ), (∀ i, 0 < r i) ∧\n    ¬ (r 0 = r 1 ∧ r 1 = r 2) ∧ ¬ (o 0 = o 1 ∧ o 1 = o 2) ∧\n    {a : Fin 3 → ℂ | (∀ i, a i ∈ Metric.sphere (o i) (r i)) ∧\n      dist (a 0) (a 1) = 1 ∧ dist (a 1) (a 2) = 1 ∧ dist (a 2) (a 0) = 1}.Infinite",
+  "solution": {
+    "problem_id": "mo-26719",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167098",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-04T22:39:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:47Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-489033",
+  "title": "Roots of derivatives of the polynomial $(x+1)^m(x-1)^m$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/489033",
+  "module": "OMAStatements.S_mo_489033",
+  "file": "statements/mo-489033.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489033.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My research lead me to the following question:\nGiven the polynomial $$p(x)=(x+1)^m(x-1)^m,$$ where $m=\\frac{nd}{2}$ with $n,d$ being the parameters of the problem, I want to find the largest root of $q(x)=\\frac{d^j}{dx^j}p(x)$ (that is, the $j$-th derivative of $p(x)$). In fact, I will only care about $j=n(d-1)$, such that $q(x)$ is of degree $n$.\n\nIs there a common way to do this? Is there maybe a well studied polynomial family (that is, Chebyshev or Jacobi polynomials) related to this question?\nWill appreciate any direction. I need my solution to be as accurate as possible.",
+  "lean": "theorem main :\n    (∀ n a : ℕ, derivative^[n] (seed (n + a)) =\n      n.factorial • (((X - C (1 : ℝ)) * (X - C (-1))) ^ a * jacobiScaled n a)) ∧\n    (∀ n a : ℕ, derivative^[n + 2 * a] (seed (n + a)) =\n      (n + 2 * a).factorial • jacobiScaled n a ∧\n      ∀ x : ℝ, (derivative^[n + 2 * a] (seed (n + a))).IsRoot x ↔\n        (jacobiScaled n a).IsRoot x)",
+  "solution": {
+    "problem_id": "mo-489033",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167027",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:39:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:28Z"
+}

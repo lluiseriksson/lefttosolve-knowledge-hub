@@ -1,0 +1,36 @@
+{
+  "id": "mo-460574",
+  "title": "Joint lower semicontinuity of the Rényi divergence in all three arguments",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/460574",
+  "module": "OMAStatements.S_mo_460574",
+  "file": "statements/mo-460574.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460574.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a standard Borel space (I'm already interested in the case where $X$ is finite, i.e., $X=\\lbrace 1,\\cdots,n\\rbrace$). Let $P,Q$ be probability measures on $X$ such that $P\\ll Q$. Then the Rényi divergence is defined as\n$$\nD_\\alpha(P,Q) = \\frac1{\\alpha-1}\\log \\int_X \\Big(\\frac{dP}{dQ}\\Big)^\\alpha~dQ,\\qquad \\alpha>0.\n$$\nIt is well-known that\n\n• $D_\\alpha(P,Q)$ is jointly lower semicontinuous in $P$ and $Q$ (w.r.t. the weak topology) for all $\\alpha>0$\n\n• $D_\\alpha(P,Q)$ is continuous in $\\alpha\\in (a,b)$ for fixed $P,Q$ if $dP/dQ\\in L^\\alpha(X,dQ)$ for all $\\alpha\\in(a,b)$ (which holds for all $a=0,b=\\infty$ if $X$ is finite).\n\nMy question is: Is $D_\\alpha(P,Q)$ jointly lower semicontinuous in all three arguments $(\\alpha,P,Q)$?\n\nEdit: Actually, it suffices to show this for $X$ finite.\nIndeed, the general case then follows from Theorem 10 in this review paper by van Erven and Harremoës, which states that\n$$\nD_\\alpha(P,Q) = \\sup_{\\mathcal P} D_\\alpha( P_{|\\mathcal P} , Q_{|\\mathcal P}) \n$$\nwhere the supremum is over finite paritions of $X$ and $P_{|\\mathcal P}$ denotes the restriction of the measure $P$ to the partition $\\mathcal P$ (which is essentially a probability …",
+  "lean": "theorem main : ∀ n : ℕ,\n    LowerSemicontinuousOn\n      (fun x : ℝ × (Fin n → ℝ) × (Fin n → ℝ) => renyiDiv x.1 x.2.1 x.2.2)\n      (Set.Ioi (0 : ℝ) ×ˢ (stdSimplex ℝ (Fin n) ×ˢ stdSimplex ℝ (Fin n)))",
+  "solution": {
+    "problem_id": "mo-460574",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166754",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:30:57.544994+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:43Z"
+}

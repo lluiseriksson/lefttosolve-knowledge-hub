@@ -1,0 +1,36 @@
+{
+  "id": "mo-97434",
+  "title": "Brownian motion & time shift",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/97434",
+  "module": "OMAStatements.S_mo_97434",
+  "file": "statements/mo-97434.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-97434.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi,\n\nI am just starting to study the theory of Brownian motion and I was wondering whether the following was true. \n\nWe consider a one-dimensional, one sided, Brownian motion process. \n\nFor $A$ an event on $\\mathcal{C}(\\mathbb{R^+})$ (space of continuous functions from $\\mathbb{R^+}$ to $\\mathbb{R}$) we denote, for all $x \\in \\mathbb{R}$, by $\\mathbb{P}(x,A)$ the probability that a Brownian path starting at $x$ (at time $0$) belongs to $A$. For a given time $\\tau$, we denote by $A_{\\tau}$ the event $t \\mapsto B(t -\\tau) \\in A$\" ($t$ varying from $\\tau$ to $\\infty$). \n\nNow, given an event $A$ which only depends on the values of $B(t)$ for $t > \\varepsilon$ ($\\varepsilon > 0$ being fixed), then for any $x$ and any $0 \\leq \\tau < \\varepsilon$, the following relation holds:\n$$\n\\mathbb{P}(x,A) = \\int_{y \\in \\mathbb{R}} \\mathbb{P}(x+y,A_\\tau) \\cdot \\frac{e^{-y^2/(2\\tau)}}{\\sqrt{2\\pi \\tau} } dy\n$$\n\nMy intuition (hopefully not too naive) is that if we take a path with value $x$ at time $0$ at random, and observe its value at time $\\tau$, this value, as a random variable, obeys a normal distribution of mean $x$ and variance $\\tau$. Now, knowing that the value of the path is $x+y$ at time …",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) (B : ℝ≥0 → Ω → ℝ),\n    IsBrownianReal B P → ∀ (ε τ : ℝ≥0), 0 < τ → τ < ε →\n    ∀ A : Set (ℝ≥0 → ℝ), MeasurableSet A → DependsOnlyAfter ε A → ∀ x : ℝ,\n    prob P B x A =\n      ∫ y : ℝ, prob P B (x + y) (delayed τ A) *\n        (Real.exp (-y ^ 2 / (2 * (τ : ℝ))) / Real.sqrt (2 * Real.pi * (τ : ℝ)))",
+  "solution": {
+    "problem_id": "mo-97434",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166853",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:30:51.678642+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:45Z"
+}

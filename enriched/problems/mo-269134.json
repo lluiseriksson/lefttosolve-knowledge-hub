@@ -1,0 +1,36 @@
+{
+  "id": "mo-269134",
+  "title": "Can the integers in an easily computable sequence free of prime numbers always be factored easily?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/269134",
+  "module": "OMAStatements.S_mo_269134",
+  "file": "statements/mo-269134.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269134.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Call a sequence $(a_n)$ of positive integers easily computable\nif there is a constant $C$ and an algorithm which computes $a_n$ from \n$n$, $a_1, \\dots, a_{n-1}$ and a finite number of integer constants\nin at most $C$ steps, i.e. additions, subtractions, multiplications, \ndivisions / computations of remainders and making choices among \nfinite numbers of cases.\n\nFurther call an easily computable sequence $(a_n)$ reducible\nif there is an easily computable sequence $(b_n)$ such that\n$\\forall n \\in \\mathbb{N} \\ \\ b_n | a_n$ and such that at most\nfinitely many $b_n$ are equal to $1$ or to $a_n$, and irreducible\notherwise.\n\nQuestion: Does there exist an irreducible easily computable\nsequence which contains only composite numbers?\nAnd if yes, does there exist such sequence which does not grow\nfaster than exponentially?\nIf the answer is still yes, does there exist such sequence\nwhich does not grow faster than polynomially?\n\nRemarks: I strongly guess that the answer to the first question is yes --\nthough I'd be interested to see an explicit example, with a proof that it\nis indeed an example. As to the second and third question, things seem\nless clear -- though a negative answer would be a …",
+  "lean": "theorem main :\n    ∃ a : ℕ → ℕ, EasilyComputable a ∧ ¬ Reducible a ∧\n      ∀ n, 1 ≤ n → 1 < a n ∧ ¬ (a n).Prime",
+  "solution": {
+    "problem_id": "mo-269134",
+    "handle": "yohann-bearzi",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166926",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:35:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:28Z"
+}

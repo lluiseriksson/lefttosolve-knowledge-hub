@@ -1,0 +1,37 @@
+{
+  "id": "mo-304539",
+  "title": "A robust version of Schur's lemma?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/304539",
+  "module": "OMAStatements.S_mo_304539",
+  "file": "statements/mo-304539.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304539.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does a robust version of Schur's lemma exist? Specifically, I was wondering about something like this:\n\nLet $B$ be a bounded operator over a vector space $V$, with underlying field $\\mathbb{C}$ and let $\\rho$ be an irreducible representation of a group $G$ over $V$. Taking $\\epsilon \\geq 0$, if for all $g \\in G$ it is the case that $\\| [ B, \\rho(g) ] \\| \\leq \\epsilon$, then there exists a constant $\\lambda \\in \\mathbb{C}$ such that $\\| B - \\lambda I \\| \\leq f(\\epsilon)$, where $f$ is some ''nice'' function of $\\epsilon$ (obviously we want that $f(\\epsilon) \\rightarrow 0$ as $\\epsilon \\rightarrow 0$).\n\nBasically I'm asking: if $B$ almost commutes with the irrep does that imply that $B$ is close to a multiple of the identity (in operator norm)?",
+  "lean": "theorem main :\n    ∀ (G V : Type) [Group G] [Fintype G] [NormedAddCommGroup V] [NormedSpace ℂ V]\n      [FiniteDimensional ℂ V] (ρ : G →* (V →L[ℂ] V)),\n      (∀ W : Submodule ℂ V, (∀ g v, v ∈ W → ρ g v ∈ W) → W = ⊥ ∨ W = ⊤) →\n      ∃ C : ℝ, 0 ≤ C ∧ ∀ (B : V →L[ℂ] V) (ε : ℝ), 0 ≤ ε →\n        (∀ g, ‖B * ρ g - ρ g * B‖ ≤ ε) →\n        ∃ lam : ℂ, ‖B - lam • (1 : V →L[ℂ] V)‖ ≤ C * ε",
+  "solution": {
+    "problem_id": "mo-304539",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code + codex",
+    "model": "gpt-6.2-astra (some files: claude-opus-5-5, gpt-6.2-sol)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176527#proofs/mo-304539.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:30:28.0208+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:46Z"
+}

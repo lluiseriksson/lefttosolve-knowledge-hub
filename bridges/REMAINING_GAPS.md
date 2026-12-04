@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T22:37:00Z` (Cycle #155).
+Updated `2026-12-04T22:48:47Z` (Cycle #156).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,10 +67,10 @@ Updated `2026-12-04T22:37:00Z` (Cycle #155).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `364` steps solved in last 24h (`3715` total solved steps)
+- **`Erdos1052.erdos_1052`**: `379` steps solved in last 24h (`3727` total solved steps)
 - **`Erdos101.erdos_101`**: `120` steps solved in last 24h (`1210` total solved steps)
-- **`Erdos396.erdos_396`**: `87` steps solved in last 24h (`950` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `51` steps solved in last 24h (`955` total solved steps)
+- **`Erdos396.erdos_396`**: `93` steps solved in last 24h (`954` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `54` steps solved in last 24h (`956` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `22` steps solved in last 24h (`123` total solved steps)
 - **`Green14.W_3_15`**: `12` steps solved in last 24h (`45` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `10` steps solved in last 24h (`40` total solved steps)
@@ -79,11 +79,15 @@ Updated `2026-12-04T22:37:00Z` (Cycle #155).
 - **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `6` steps solved in last 24h (`15` total solved steps)
 - **`opg-coloring-the-union-of-degenerate-graphs`**: `4` steps solved in last 24h (`6` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `4` steps solved in last 24h (`38` total solved steps)
+- **`CernyConjecture.cerny_conjecture`**: `3` steps solved in last 24h (`7` total solved steps)
 - **`ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable`**: `3` steps solved in last 24h (`12` total solved steps)
 - **`Erdos1182.erdos_1182.variants.small_values`**: `3` steps solved in last 24h (`24` total solved steps)
 - **`Erdos687.erdos_687.variants.maier_pomerance`**: `3` steps solved in last 24h (`28` total solved steps)
 - **`oeis-a263979`**: `3` steps solved in last 24h (`25` total solved steps)
 - **`Erdos360.erdos_360`**: `3` steps solved in last 24h (`12` total solved steps)
+- **`opg-a-nowhere-zero-point-in-a-linear-mapping`**: `2` steps solved in last 24h (`8` total solved steps)
+- **`oeis-a093328`**: `2` steps solved in last 24h (`6` total solved steps)
+- **`oeis-a364118`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`Erdos951.erdos_951`**: `2` steps solved in last 24h (`4` total solved steps)
 - **`oeis-a155904`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`Erdos359.erdos_359.parts.i`**: `2` steps solved in last 24h (`2` total solved steps)
@@ -93,7 +97,3 @@ Updated `2026-12-04T22:37:00Z` (Cycle #155).
 - **`oeis-a399659`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a073409`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`oeis-a100759`**: `2` steps solved in last 24h (`2` total solved steps)
-- **`oeis-a006370`**: `2` steps solved in last 24h (`3` total solved steps)
-- **`AlspachConjecture.alspach_conjecture`**: `2` steps solved in last 24h (`72` total solved steps)
-- **`oeis-a333308`**: `2` steps solved in last 24h (`2` total solved steps)
-- **`mo-435104`**: `2` steps solved in last 24h (`2` total solved steps)

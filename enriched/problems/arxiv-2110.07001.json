@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2110.07001",
+  "title": "Higher theta series for unitary groups over function fields",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2110.07001",
+  "module": "OMAStatements.S_arxiv_2110_07001",
+  "file": "statements/arxiv-2110.07001.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2110.07001.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We assemble these classes into \"higher\" theta series, which we conjecture to be modular.\n\nIn previous work, we defined certain virtual fundamental classes for special cycles on the moduli stack of Hermitian shtukas, and related them to the higher derivatives of non-singular Fourier coefficients of Siegel-Eisenstein series. In the present article, we construct virtual fundamental classes in greater generality, including those expected to relate to the higher derivatives of singular Fourier coefficients. We assemble these classes into \"higher\" theta series, which we conjecture to be modular. Two types of evidence are presented: structural properties affirming that the cycle classes behave as conjectured under certain natural operations such as intersection products, and verification of modularity in several special situations. One innovation underlying these results is a new approach to special cycles in terms of derived algebraic geometry.",
+  "lean": "theorem main : ∀ n : ℕ,\n    (numerator n).natDegree ≤ n + 1 ∧ (numerator n).coeff 0 = 0 ∧\n      ∀ i : ℕ, 1 ≤ i → i ≤ n + 1 →\n        (numerator (n + 1)).coeff i =\n          (i : ℂ) * (numerator n).coeff i +\n          ((n + 2 - i : ℕ) : ℂ) * (numerator n).coeff (i - 1)",
+  "solution": {
+    "problem_id": "arxiv-2110.07001",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145619",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T22:30:55.021541+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:33Z"
+}

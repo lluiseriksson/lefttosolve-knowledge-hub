@@ -1,0 +1,37 @@
+{
+  "id": "mo-111079",
+  "title": "Density of adjoint operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/111079",
+  "module": "OMAStatements.S_mo_111079",
+  "file": "statements/mo-111079.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-111079.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in operators on a non-reflexive Banach space. Let $X$ be a Banach space and let $L(X)$ be the algebra of operators acting on $X$. We may embed $L(X)$ into $L(X^{\\ast\\ast})$ by $\\Phi(T)=T^{\\ast\\ast}$; this is an algebra homomorphism. Is the image $\\Phi(L(X))$ dense in $L(X^{**})$ in the sense of some of the classical operator topologies like WOT, SOT etc.?",
+  "lean": "theorem main :\n    ∃ (𝕜 X : Type) (_ : RCLike 𝕜) (_ : NormedAddCommGroup X) (_ : NormedSpace 𝕜 X)\n      (_ : CompleteSpace X),\n      ¬ Function.Surjective (inclusionInDoubleDual 𝕜 X) ∧\n      (Dense (Set.range fun T : X →L[𝕜] X =>\n          ContinuousLinearMap.toPointwiseConvergenceCLM 𝕜 (RingHom.id 𝕜)\n            (StrongDual 𝕜 (StrongDual 𝕜 X)) (StrongDual 𝕜 (StrongDual 𝕜 X)) (Phi T)) ∨\n       Dense (Set.range fun T : X →L[𝕜] X =>\n          (ContinuousLinearMapWOT.ofCLM (Phi T) :\n            StrongDual 𝕜 (StrongDual 𝕜 X) →WOT[𝕜] StrongDual 𝕜 (StrongDual 𝕜 X))))",
+  "solution": {
+    "problem_id": "mo-111079",
+    "handle": "pankajarm",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166838",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T22:30:54.225914+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:44Z"
+}

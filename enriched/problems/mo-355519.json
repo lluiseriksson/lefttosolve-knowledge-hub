@@ -1,0 +1,36 @@
+{
+  "id": "mo-355519",
+  "title": "simplicial complex of two covers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/355519",
+  "module": "OMAStatements.S_mo_355519",
+  "file": "statements/mo-355519.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355519.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two covers $\\{U_a,U_b,\\dots\\}$ and $\\{V_1,V_2,\\dots\\}$ of a space $X$, what is the appropriate idea of simplicial complex? As far as I see there are two ideas, and I was wondering where these were discussed and what their mapping properties are with respect to the complexes for the single covers. Apologies if this is well known, I am not an expert in this topic, and would grateful appreciate any help or references. \n\n1) The sub complex of the categorical product complex, given by vertices $(a,1)$ etc. and corresponding to the cover $U_a\\cap V_1$. The sub complex comes about by deleting empty intersections, so $\\{(a,1),(b,2)\\}$ would be deleted if $U_a\\cap V_1 \\cap U_b\\cap V_2=\\emptyset$. \n\n2) Using multi-indices we have $U_\\alpha=U_{\\alpha_1}\\cap \\dots\\cap U_{\\alpha_k}$ and $V_\\pi=U_{\\pi_1}\\cap \\dots\\cap U_{\\pi_s}$. Now take the complex given by pairs $(\\alpha,\\pi)$ such that $U_\\alpha\\cap V_\\pi\\neq\\emptyset$. It is not even obvious to me that this would give a simplical complex however - what would it give? Whatever it is, it is smaller than the previous complex as, for example $\\{(a,1),(b,2),(c,1)\\}$ and $\\{(a,1),(b,1),(c,2)\\}$ for the first complex both correspond to the …",
+  "lean": "theorem main :\n    ∀ (I J X : Type) [DecidableEq I] [DecidableEq J] (U : I → Set X) (V : J → Set X),\n      (∀ s : Finset (I × J),\n        Face (fun p : I × J => U p.1 ∩ V p.2) s ↔\n          ∃ x : X, (∀ i ∈ s.image Prod.fst, x ∈ U i) ∧\n            (∀ j ∈ s.image Prod.snd, x ∈ V j)) ∧\n      (∀ s : Finset I, ∀ t : Finset J,\n        Face (Sum.elim U V) (s.disjSum t) ↔\n          ∃ x : X, (∀ i ∈ s, x ∈ U i) ∧ (∀ j ∈ t, x ∈ V j)) ∧\n      (∀ s : Finset (I × J), s ⊆ (s.image Prod.fst) ×ˢ (s.image Prod.snd)) ∧\n      (∀ s : Finset I, ∀ t : Finset J, s.Nonempty → t.Nonempty →\n        (s ×ˢ t).image Prod.fst = s ∧ (s ×ˢ t).image Prod.snd = t)",
+  "solution": {
+    "problem_id": "mo-355519",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166788",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:30:51.542437+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T22:47:45Z"
+}

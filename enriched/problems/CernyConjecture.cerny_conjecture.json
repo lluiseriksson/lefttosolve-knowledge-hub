@@ -1,0 +1,163 @@
+{
+  "id": "CernyConjecture.cerny_conjecture",
+  "title": "Černý Conjecture",
+  "source": "Wikipedia",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Computer Science"
+  ],
+  "tags": [],
+  "difficulty": 59,
+  "fame": 85,
+  "points": 83,
+  "ref": "https://en.wikipedia.org/wiki/Synchronizing_word",
+  "module": "FormalConjectures.Wikipedia.CernyConjecture",
+  "file": "FormalConjectures/Wikipedia/CernyConjecture.lean",
+  "line": 60,
+  "proofFile": "proofs/CernyConjecture.cerny_conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "**Černý Conjecture**: Every synchronizing DFA with $n$ states admits a\nsynchronizing word of length at most $(n - 1)^2$.",
+  "lean": "theorem cerny_conjecture :\n    ∀ {α : Type*} {σ : Type*} [Fintype σ] (M : DFA α σ) (hM : M.IsSynchronizing) ,\n    ∃ w : List α, M.IsSynchronizingWord w ∧ w.length ≤ (Fintype.card σ - 1)^2",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "CernyConjecture.cerny_conjecture.R1.H1.R1.H2.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ {α Q : Type} [Fintype Q] [DecidableEq Q] (M : DFA α Q), 7 ≤ Fintype.card Q →\n    Fintype.card Q ≤ 12 → M.IsSynchronizing → (∀ x y, ∃ w : List α, M.evalFrom x w = y) →\n    (¬ ∀ x y, ∃ w : List α, M.evalFrom x w = M.evalFrom y w ∧ w.length "
+    },
+    {
+      "id": "CernyConjecture.cerny_conjecture.R1.H1.R1.H2.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ {α Q : Type} [Fintype Q] [DecidableEq Q] (M : DFA α Q), 7 ≤ Fintype.card Q →\n    M.IsSynchronizing → (∀ x y, ∃ w : List α, M.evalFrom x w = y) →\n    (¬ ∀ x y, ∃ w : List α, M.evalFrom x w = M.evalFrom y w ∧ w.length ≤ Fintype.card Q) →\n  "
+    },
+    {
+      "id": "CernyConjecture.cerny_conjecture.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ {α σ : Type} [Fintype σ] (M : DFA α σ),\n    7 ≤ Fintype.card σ → Fintype.card σ ≤ 12 → M.IsSynchronizing →\n    (∀ x y, ∃ w : List α, M.evalFrom x w = y) →\n    (¬ ∀ x y, ∃ w : List α, M.evalFrom x w = M.evalFrom y w ∧\n      w.length ≤ Fint"
+    },
+    {
+      "id": "CernyConjecture.cerny_conjecture.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ {α σ : Type} [Fintype σ] (M : DFA α σ),\n    13 ≤ Fintype.card σ → M.IsSynchronizing →\n    (∀ x y, ∃ w : List α, M.evalFrom x w = y) →\n    (¬ ∀ x y, ∃ w : List α, M.evalFrom x w = M.evalFrom y w ∧\n      w.length ≤ Fintype.card σ) →\n    (¬ "
+    },
+    {
+      "id": "CernyConjecture.cerny_conjecture.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 41,
+      "statement_preview": "∀ n : ℕ, n ≤ 6 → ∀ h : Finset (Fin n) → ℕ,\n    (∀ S, h S = 0 ↔ S.card ≤ 1) → Monotone h → (∀ S, h S < 2^n) →\n    (∀ S, 1 < S.card → ∃ f : Fin n → Fin n,\n      (∀ T, h T ≤ h (T.image f) + 1) ∧ h (S.image f) < h S) →\n    h Finset.univ ≤ (n-1)"
+    },
+    {
+      "id": "CernyConjecture.cerny_conjecture.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 41,
+      "statement_preview": "∀ n : ℕ, 7 ≤ n → ∀ h : Finset (Fin n) → ℕ,\n    (∀ S, h S = 0 ↔ S.card ≤ 1) → Monotone h → (∀ S, h S < 2^n) →\n    (∀ S, 1 < S.card → ∃ f : Fin n → Fin n,\n      (∀ T, h T ≤ h (T.image f) + 1) ∧ h (S.image f) < h S) →\n    (∀ f : Fin n → Fin n,"
+    },
+    {
+      "id": "CernyConjecture.cerny_conjecture.R2.H1.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ {α σ : Type} [Fintype σ] (M : DFA α σ) (f : σ → ℚ),\n    (∀ w : List α, w.length ≤ Fintype.card σ - 1 → ∑ q, f (M.evalFrom q w) = 0) →\n    ∀ w : List α, ∑ q, f (M.evalFrom q w) = 0"
+    },
+    {
+      "id": "CernyConjecture.cerny_conjecture.R2.H1.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ {α σ : Type} [Fintype α] [Fintype σ] (M : DFA α σ),\n    (∀ q : σ, Nat.card {t : σ × α // M.step t.1 t.2 = q} = Fintype.card α) →\n    ∀ (m : ℕ) (S : Set σ),\n      ∑ v : Fin m → α, Nat.card {q : σ // M.evalFrom q (List.ofFn v) ∈ S} =\n      "
+    },
+    {
+      "id": "CernyConjecture.cerny_conjecture.R2.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 20,
+      "statement_preview": "∀ {α σ : Type} [Fintype α] [Fintype σ] (M : DFA α σ), M.IsSynchronizing →\n    (∀ q : σ, Nat.card {t : σ × α // M.step t.1 t.2 = q} = Fintype.card α) →\n    ∀ S : Set σ, S.Nonempty → S ≠ Set.univ →\n      ∃ w : List α, w.length ≤ Fintype.card "
+    },
+    {
+      "id": "CernyConjecture.cerny_conjecture.R2.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 20,
+      "statement_preview": "∀ {α σ : Type} [Fintype σ] (M : DFA α σ), M.IsSynchronizing →\n    (∀ S : Set σ, S.Nonempty → S ≠ Set.univ →\n      ∃ w : List α, w.length ≤ Fintype.card σ - 1 ∧\n        Nat.card S < Nat.card {q : σ // M.evalFrom q w ∈ S}) →\n    ∃ w : List α,"
+    },
+    {
+      "id": "CernyConjecture.cerny_conjecture.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 41,
+      "statement_preview": "∀ {α σ : Type} [Fintype α] [Fintype σ] (M : DFA α σ), M.IsSynchronizing →\n    (∀ q : σ, Nat.card {t : σ × α // M.step t.1 t.2 = q} = Fintype.card α) →\n    ∃ w : List α, M.IsSynchronizingWord w ∧ w.length ≤ (Fintype.card σ - 1)^2"
+    },
+    {
+      "id": "CernyConjecture.cerny_conjecture.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 41,
+      "statement_preview": "∀ {α σ : Type} [Fintype α] [Fintype σ] (M : DFA α σ), M.IsSynchronizing →\n    (¬ ∀ q : σ, Nat.card {t : σ × α // M.step t.1 t.2 = q} = Fintype.card α) →\n    ∃ w : List α, M.IsSynchronizingWord w ∧ w.length ≤ (Fintype.card σ - 1)^2\n\nuniverse"
+    },
+    {
+      "id": "CernyConjecture.cerny_conjecture.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ {α σ : Type} [Fintype σ] (M : DFA α σ), Fintype.card σ ≤ 6 → M.IsSynchronizing →\n    (∀ x y, ∃ w : List α, M.evalFrom x w = y) →\n    (¬ ∀ x y, ∃ w : List α, M.evalFrom x w = M.evalFrom y w ∧ w.length ≤ Fintype.card σ) →\n    (¬ ∃ (a : α) ("
+    },
+    {
+      "id": "CernyConjecture.cerny_conjecture.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ {α σ : Type} [Fintype σ] (M : DFA α σ), 7 ≤ Fintype.card σ → M.IsSynchronizing →\n    (∀ x y, ∃ w : List α, M.evalFrom x w = y) →\n    (¬ ∀ x y, ∃ w : List α, M.evalFrom x w = M.evalFrom y w ∧ w.length ≤ Fintype.card σ) →\n    (¬ ∃ (a : α) ("
+    },
+    {
+      "id": "CernyConjecture.cerny_conjecture.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ {α σ : Type} [Fintype σ] (M : DFA α σ), M.IsSynchronizing →\n    (∀ x y, ∃ w : List α, M.evalFrom x w = y) →\n    (¬ ∀ x y, ∃ w : List α, M.evalFrom x w = M.evalFrom y w ∧ w.length ≤ Fintype.card σ) →\n    (¬ ∃ (a : α) (x y : σ), ∀ q, M.step"
+    },
+    {
+      "id": "CernyConjecture.cerny_conjecture.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ {α σ : Type} [Fintype σ] (M : DFA α σ),\n    (∀ x y, ∃ w : List α, M.evalFrom x w = M.evalFrom y w ∧ w.length ≤ Fintype.card σ) →\n    ∃ w : List α, M.IsSynchronizingWord w ∧ w.length ≤ (Fintype.card σ - 1)^2"
+    },
+    {
+      "id": "CernyConjecture.cerny_conjecture.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ {α σ : Type} [Fintype σ] (M : DFA α σ), M.IsSynchronizing →\n    (∃ (a : α) (x y : σ), ∀ q, M.step q a = x ∨ M.step q a = y) →\n    ∃ w : List α, M.IsSynchronizingWord w ∧ w.length ≤ (Fintype.card σ - 1)^2"
+    }
+  ],
+  "enriched_utc": "2026-12-04T22:48:47Z"
+}
