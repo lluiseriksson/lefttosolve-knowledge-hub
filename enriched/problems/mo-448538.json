@@ -1,0 +1,36 @@
+{
+  "id": "mo-448538",
+  "title": "Bounds on the coin-flipping degree",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/448538",
+  "module": "OMAStatements.S_mo_448538",
+  "file": "statements/mo-448538.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448538.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p(\\lambda)$ be a polynomial that maps the closed unit interval to itself and satisfies $0\\lt p(\\lambda)\\lt 1$ whenever $0\\lt\\lambda\\lt 1$.\n\nThe polynomial can be written in power form:\n\n$$p(\\lambda) = \\sum_{k=0}^n a_k x^k,$$\n\nor in Bernstein form:\n\n$$p(\\lambda) = \\sum_{k=0}^n b_k {n\\choose k} x^k (1-x)^{n-k}.$$\n\nThen its coin-flipping degree (Wästlund 1999) is the smallest value of $n$ such that $p$'s Bernstein coefficients of degree $n$ lie in the closed unit interval. (The coin-flipping degree is very similar to the so-called Bernstein degree or Lorentz degree, which is the smallest integer $n$ such that $p$'s Bernstein coefficients of degree $n$ are all non-negative, assuming that $p$ is non-negative.)\n\nIn some cases, there are upper bounds on this coin-flipping degree.\n\nSuppose $p$ is in Bernstein form of degree $m$ with Bernstein coefficients $b_0, ..., b_m$. Then:\n\n• If $0\\le\\min(b_0, ..., b_m)\\le\\max(b_0, ..., b_m)\\le 1$, then the coin-flipping degree is bounded above by $m$.\n\n• If $0\\le\\min(b_0, ..., b_m)$ and $\\max(b_0, ..., b_m)\\gt 1$, then the coin-flipping degree is bounded above by— $$m+\\text{iceil}\\left(\\frac{m(m-1)}{2}\\frac{\\max(1-b_0, ..., …",
+  "lean": "theorem main :\n    ∃ B : ℕ → ℕ, ∀ p : Polynomial ℝ,\n      (∀ x ∈ Set.Icc (0 : ℝ) 1, p.eval x ∈ Set.Icc (0 : ℝ) 1) →\n      (∀ x ∈ Set.Ioo (0 : ℝ) 1, p.eval x ∈ Set.Ioo (0 : ℝ) 1) →\n      ∃ n ≤ B p.natDegree, HasValidBernsteinForm p n",
+  "solution": {
+    "problem_id": "mo-448538",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-448538.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:17.46332+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:44:25Z"
+}

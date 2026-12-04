@@ -1,0 +1,37 @@
+{
+  "id": "mo-449903",
+  "title": "Log Sobolev inequality for log concave perturbations of uniform measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449903",
+  "module": "OMAStatements.S_mo_449903",
+  "file": "statements/mo-449903.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449903.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\Omega$ is a convex bounded open set of $\\mathbb{R}^n$ (I would be happy with just $\\Omega$ as the $n$-dimensional cube). Let $\\mu$ be the uniform measure on $\\Omega$ and consider the probability $d\\nu = \\frac{e^{-V}}{Z}d\\mu$, where $V$ is a convex function on $\\Omega$ (not necessarily bounded).\n\nQuestion. Does $\\nu$ admit an a logarithmic Sobolev inequality (LSI) with the same constant as $\\mu$?\n\nIf $V$ is bounded, then one can deduce an LSI for $\\nu$ from an LSI for $\\mu$ by Holley-Stroock perturbation. But the constant will, of course, depend on $V$ and likely will behave very badly as $n\\rightarrow\\infty$.\n\nIn a paper of Bobkov-Ledoux, the authors remark in the last paragraph of Section 1, p. 1131, that their results apply for measures with log-concave densities with respect to $\\mu$. But it's unclear to me that $\\mu$ can be taken to be the uniform measure of a convex body, which would answer my question (their usage of $\\mu$ is somewhat ambiguous to me in the referenced sentence).",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (Ω : Set (EuclideanSpace ℝ (Fin n))),\n      1 ≤ n → IsOpen Ω → Convex ℝ Ω → Bornology.IsBounded Ω → Ω.Nonempty →\n      ∀ (V : EuclideanSpace ℝ (Fin n) → ℝ), ConvexOn ℝ Ω V → ContinuousOn V Ω →\n      ∀ (c : ℝ), 0 < c →\n        SatisfiesLSI (unifMeasure Ω) c → SatisfiesLSI (logConcaveMeasure Ω V) c",
+  "solution": {
+    "problem_id": "mo-449903",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-449903.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:19.147326+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:44:25Z"
+}

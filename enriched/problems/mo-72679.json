@@ -1,0 +1,37 @@
+{
+  "id": "mo-72679",
+  "title": "If the discriminant of a binary quadratic form has high valuation, is the form \"almost a square\".",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/72679",
+  "module": "OMAStatements.S_mo_72679",
+  "file": "statements/mo-72679.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-72679.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a binary quadratic form $ax^2+bxy+cy^2$ over a field (characteristic not 2), the discriminant $b^2-4ac$ is 0 if and only if that form is the square of a linear form. I am curious about an analogue of this fact over a ring with a valuation. \n\n Rough version of question. Let\n$$f=ax^2+bxy+cy^2$$\nbe a binary quadratic form over a ring $Q$ with a valuation. If the valuation of the discriminant $b^2-4ac$ is large (so heuristically $b^2-4ac$ is ``almost 0''), does this imply that $f$ is \"almost a square\"?\n\n More precise version of question. Here's the precise case I am interested in. Let $R$ be a valuation ring, where 2 is a unit. Let $Q$ be the standard graded ring $Q=R[s,t]$ over $R$, i.e. $\\text{deg}(s)=\\text{deg}(t)=1$ and $Q_0=R$. The ring $Q$ inherits a valuation from $R$. Let $f$ as above, where $a$,$b$, and $c$ are all homogeneous elements of $Q$, and where $\\text{deg}(a)+\\text{deg}(c)=2\\cdot \\text{deg}(b).$\n\n Claim: If $b^2-4ac$ has valuation at least $\\nu$, then there exist $d,e,f$, and $a',b',c'$ in $Q$, such that\n$$\nax^2+bxy+cy^2=d(ex+fy)^2 + (a'x^2+b'xy+c'y^2),\n$$\nwhere $a',b',$ and $c'$ all have valuation at least $\\nu/2$.\n\n Update: Let me add some clarification and an …",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] [IsDomain R] [ValuationRing R], IsUnit (2 : R) →\n      ∀ (a b c : CoeffRing R) (na nb nc : ℕ),\n        a.IsHomogeneous na → b.IsHomogeneous nb → c.IsHomogeneous nc →\n        na + nc = 2 * nb →\n        ∀ ν : ValuationRing.ValueGroup R (FractionRing R),\n          (∀ m, value ((b ^ 2 - 4 * a * c).coeff m) ≤ ν) →\n          ∃ d e f a' b' c' : CoeffRing R,\n            a = d * e ^ 2 + a' ∧ b = 2 * d * e * f + b' ∧ c = d * f ^ 2 + c' ∧\n            (∀ m, value (a'.coeff m) ^ 2 ≤ ν) ∧\n            (∀ m, value (b'.coeff m) ^ 2 ≤ ν) ∧\n            (∀ m, value (c'.coeff m) ^ 2 ≤ ν)",
+  "solution": {
+    "problem_id": "mo-72679",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-72679.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:34.008025+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:44:21Z"
+}

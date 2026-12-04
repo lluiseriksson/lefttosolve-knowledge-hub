@@ -1,14 +1,14 @@
 {
-  "updated_utc": "2026-12-04T13:38:31Z",
-  "cycle": 106,
-  "count": 2238,
+  "updated_utc": "2026-12-04T13:44:29Z",
+  "cycle": 107,
+  "count": 2253,
   "items": [
     {
       "problem_id": "mo-507023",
       "title": "Tighter bounds on the Expectation of a Supremum over all Markov Kernels",
       "outcome": "pending",
       "polarity": "disproof",
-      "created_at": "2026-12-04T13:32:22.000Z",
+      "created_at": "2026-12-04T13:32:25.777703+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144330",
       "fields": [
         "Probability"
@@ -66637,6 +66637,34 @@
       "priority_score": 80
     },
     {
+      "problem_id": "oeis-a097877",
+      "title": "A097877: Triangle read by rows: T(n,k) is the number of Dyck n-paths with k large components, 0 <= k <= n/2.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:51:37.678333+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/oeis-a097877.lean",
+      "fields": [
+        "Geometry"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a097877",
+      "proofFile": "proofs/oeis-a097877.lean",
+      "lean_preview": "theorem main :\n    ∀ n k : ℕ,\n      {w : List Bool | IsDyck w ∧ w.length = 2 * n ∧\n        {q : List Bool | IsCover q w}.ncard = k}.ncard =\n      {w : List Bool | IsDyck w ∧ w.length = 2 * n ∧\n        {i : ℕ | StartsLargeComponent w i}.ncard = k}.ncard",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "frame-erasure-grassmannian-geometry"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
       "problem_id": "mo-89176",
       "title": "Hahn Banach Theorem for multisublinear functionals",
       "outcome": "pending",
@@ -66670,6 +66698,98 @@
       ],
       "top_repo_score": 12,
       "priority_score": 123
+    },
+    {
+      "problem_id": "mo-72679",
+      "title": "If the discriminant of a binary quadratic form has high valuation, is the form \"almost a square\".",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T16:51:34.008025+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-72679.lean",
+      "fields": [
+        "General Algebra",
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_72679",
+      "proofFile": "proofs/mo-72679.lean",
+      "lean_preview": "theorem main :\n    ∀ (R : Type) [CommRing R] [IsDomain R] [ValuationRing R], IsUnit (2 : R) →\n      ∀ (a b c : CoeffRing R) (na nb nc : ℕ),\n        a.IsHomogeneous na → b.IsHomogeneous nb → c.IsHomogeneous nc →\n        na + nc = 2 * nb →\n        ∀ ν : ValuationRing.ValueGroup R (FractionRing R),\n   ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "paper136-almost-linear-sssp-barriers",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "heisenberg-large-davenport",
+        "grh-lean-linear-window-sharp-bounds",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-509799",
+      "title": "On two conditions on a bilinear form over $\\mathbf{F}_2$",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T16:51:33.267153+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-509799.lean",
+      "fields": [
+        "General Algebra",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_509799",
+      "proofFile": "proofs/mo-509799.lean",
+      "lean_preview": "theorem main :\n    ∀ k : ℕ, 1 ≤ k →\n      ∃ c C : ℝ, 0 < c ∧ c ≤ C ∧\n        ∀ N : ℕ, ∃ (n m : ℕ), N ≤ n ∧ 1 ≤ m ∧\n          c * Real.logb 2 n ≤ m ∧ (m : ℝ) ≤ C * Real.logb 2 n ∧\n          ∃ (q : (Fin n → ZMod 2) → (Fin m → ZMod 2))\n            (B : (Fin n → ZMod 2) →ₗ[ZMod 2] (Fin n → ZMod 2) →ₗ[ZM",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "paper150-higher-dim-partitions",
+        "vinogradov-two-source-extractors-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "heisenberg-large-davenport",
+        "higher-dim-sparse-rulers"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-496033",
+      "title": "Measurable selection of subdifferential of convex function",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:51:31.309153+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-496033.lean",
+      "fields": [
+        "Harmonic Analysis",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_496033",
+      "proofFile": "proofs/mo-496033.lean",
+      "lean_preview": "theorem main :\n    ∀ (X : Type) [MeasurableSpace X] (n : ℕ) (f : X × (Fin n → ℝ) → ℝ),\n      Measurable f →\n      (∀ x : X, ConvexOn ℝ Set.univ (fun y => f (x, y))) →\n      ∃ g : X × (Fin n → ℝ) → (Fin n → ℝ),\n        Measurable g ∧\n        ∀ (x : X) (y v : Fin n → ℝ),\n          (∑ i : Fin n, g (x, ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "frame-erasure-grassmannian-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 93
     },
     {
       "problem_id": "mo-486401",
@@ -66740,6 +66860,35 @@
       "priority_score": 99
     },
     {
+      "problem_id": "mo-472302",
+      "title": "Two algebraically independent irrational numbers $\\alpha,\\beta$ s.t. $\\alpha^\\beta$ is a rational number",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:51:24.075408+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-472302.lean",
+      "fields": [
+        "Harmonic Analysis",
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_472302",
+      "proofFile": "proofs/mo-472302.lean",
+      "lean_preview": "theorem main : ∃ α β : ℝ, 0 < α ∧ Irrational α ∧ Irrational β ∧\n    AlgebraicIndependent ℚ (![α, β] : Fin 2 → ℝ) ∧\n    ∃ q : ℚ, α ^ β = (q : ℝ)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-entropic-metric-geometry",
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 93
+    },
+    {
       "problem_id": "mo-470412",
       "title": "Holomorphic non vanishing modular form",
       "outcome": "pending",
@@ -66807,6 +66956,34 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-462540",
+      "title": "A strictly increasing, analytic function that goes through key points of the iterated logarithm?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:51:21.414996+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-462540.lean",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_462540",
+      "proofFile": "proofs/mo-462540.lean",
+      "lean_preview": "theorem main : ∃ f : ℝ → ℝ, AnalyticOnNhd ℝ f Set.univ ∧ StrictMono f ∧\n    ∀ n : ℕ, f (tower n : ℝ) = n",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "submodular-base-polytope-geometry",
+        "sunflower-base-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
       "problem_id": "mo-462430",
       "title": "One challenge encountered when dealing with the convergence of the AdaGrad-norm algorithm",
       "outcome": "pending",
@@ -66833,6 +67010,110 @@
       ],
       "top_repo_score": 6,
       "priority_score": 96
+    },
+    {
+      "problem_id": "mo-449903",
+      "title": "Log Sobolev inequality for log concave perturbations of uniform measure",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T16:51:19.147326+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-449903.lean",
+      "fields": [
+        "Operator Theory",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_449903",
+      "proofFile": "proofs/mo-449903.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (Ω : Set (EuclideanSpace ℝ (Fin n))),\n      1 ≤ n → IsOpen Ω → Convex ℝ Ω → Bornology.IsBounded Ω → Ω.Nonempty →\n      ∀ (V : EuclideanSpace ℝ (Fin n) → ℝ), ConvexOn ℝ Ω V → ContinuousOn V Ω →\n      ∀ (c : ℝ), 0 < c →\n        SatisfiesLSI (unifMeasure Ω) c → SatisfiesLSI",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "graph",
+        "operator",
+        "sobolev"
+      ],
+      "matched_repos": [
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "erdos-128-one-fortieth",
+        "functional-operator-fredholm-geometry",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-448538",
+      "title": "Bounds on the coin-flipping degree",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T16:51:17.46332+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-448538.lean",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_448538",
+      "proofFile": "proofs/mo-448538.lean",
+      "lean_preview": "theorem main :\n    ∃ B : ℕ → ℕ, ∀ p : Polynomial ℝ,\n      (∀ x ∈ Set.Icc (0 : ℝ) 1, p.eval x ∈ Set.Icc (0 : ℝ) 1) →\n      (∀ x ∈ Set.Ioo (0 : ℝ) 1, p.eval x ∈ Set.Ioo (0 : ℝ) 1) →\n      ∃ n ≤ B p.natDegree, HasValidBernsteinForm p n",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "coding-theory-delsarte-ml-geometry",
+        "complex-polynomial-szego-mahler-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "harmonic-uncertainty-frame-geometry",
+        "coding-discrete-information-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-448391",
+      "title": "Eigenvalues of random matrices are measurable functions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:51:16.76531+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-448391.lean",
+      "fields": [
+        "Probability",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_448391",
+      "proofFile": "proofs/mo-448391.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ,\n      let _ : MeasurableSpace (Matrix (Fin n) (Fin n) ℂ) := borel (Matrix (Fin n) (Fin n) ℂ)\n      ∃ eig : Matrix (Fin n) (Fin n) ℂ → Fin n → ℂ,\n        Measurable eig ∧\n        ∀ A : Matrix (Fin n) (Fin n) ℂ,\n          A.charpoly = ∏ i : Fin n, (Polynomial.X - Polynomial",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "matrix",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "respaldo-lean-transfer-matrix",
+        "complex-polynomial-szego-mahler-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
     },
     {
       "problem_id": "mo-427699",
@@ -68418,6 +68699,209 @@
       ],
       "top_repo_score": 11,
       "priority_score": 123
+    },
+    {
+      "problem_id": "oeis-a092291",
+      "title": "A092291: Let p = n-th irregular prime, A000928(n). Then a(n) = smallest value of m such that numerator(Bernoulli(2*m)/(2*m)) / numerator(Be",
+      "outcome": "known",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T12:33:03.712644+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99609",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a092291",
+      "proofFile": "proofs/oeis-a092291.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    a n = (1 + irrPrime n * (A035112 n - 1)) / 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "bernoulli",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 82
+    },
+    {
+      "problem_id": "mo-167928",
+      "title": "Are the roots of chromatic polynomials plus a fixed constant dense in $\\mathbb{C}$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T12:33:00.502364+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99128",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_167928",
+      "proofFile": "proofs/mo-167928.lean",
+      "lean_preview": "theorem main : ∀ c z : ℂ, ∀ ε : ℝ, 0 < ε → ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (p : Polynomial ℂ),\n    IsChromaticPoly G p ∧ ∃ w : ℂ, ‖w - z‖ < ε ∧ p.eval w = c",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "chromatic",
+        "graph",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "graph-slepian-area-laws",
+        "openai-simple-polytope-diameter-certificates",
+        "openai-strongly-polynomial-lp-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-247134",
+      "title": "Galois invariant rational functions and base change",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T12:27:11.362278+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91117",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_247134",
+      "proofFile": "proofs/mo-247134.lean",
+      "lean_preview": "theorem main :\n    ∀ (k : Type*) [Field k] [PerfectField k] (A : Type*) [CommRing A]\n      [IsDomain A] [Algebra k A] [Algebra.FiniteType k A]\n      (p q : A ⊗[k] AlgebraicClosure k), q ∈ nonZeroDivisors _ →\n      ((∀ g : AlgebraicClosure k ≃ₐ[k] AlgebraicClosure k,\n        Algebra.TensorProduct.map",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "galois",
+        "group",
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "radical-turnpike-galois-barriers-and-sdp",
+        "respaldo-lean-gaussian-field",
+        "respaldo-rooted-tree-catalan-closure",
+        "submodular-base-polytope-geometry",
+        "sunflower-base-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-338936",
+      "title": "Quantum inspired matrix inequality",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T12:27:10.444123+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/98591",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_338936",
+      "proofFile": "proofs/mo-338936.lean",
+      "lean_preview": "theorem main : ∀ (n m k : ℕ) (A : Matrix (Fin n) (Fin m) ℂ)\n    (I : Fin k → Finset (Fin n)) (J : Fin k → Finset (Fin m)),\n    (∀ i j, ∃ t, i ∈ I t ∧ j ∈ J t) →\n    opNorm A ≤ ∑ t, opNorm (restrict A (I t) (J t))",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "operator",
+        "singular value"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "paper149-quantum-rugosity-barriers",
+        "quantum-divergence-synchronization-dichotomy"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-354306",
+      "title": "Tensor-indecomposable modules",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T12:21:32.036445+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/87478",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_354306",
+      "proofFile": "proofs/mo-354306.lean",
+      "lean_preview": "theorem main :\n    ¬ (∀ (K A : Type) [Field K] [Ring A] [Algebra K A] [FiniteDimensional K A]\n        (n : ℕ) [Quiver.{0} (Fin n)], 0 < n →\n      (∀ i j : Fin n, Relation.EqvGen (fun a b : Fin n => Nonempty (Quiver.Hom a b)) i j) →\n      (∀ (i : Fin n) (p : Quiver.Path i i), p.length = 0) → presente",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "choi-tensor-power-positivity-and-indecomposability",
+        "openai-simple-polytope-diameter-certificates",
+        "primal-dual-2ecss-certificates",
+        "openai-tensor-asymptotic-spectrum-certificates",
+        "tensor-perron-frobenius-scaling",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-261026",
+      "title": "Cubic graphs, unfriendly partitions and hamiltonicity",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T12:21:30.566851+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99993",
+      "fields": [
+        "Combinatorics",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_261026",
+      "proofFile": "proofs/mo-261026.lean",
+      "lean_preview": "theorem main :\n    ¬ ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n      (∀ v, G.degree v = 3) → ¬ G.IsHamiltonian → Imbalanced G",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "coloring",
+        "graph",
+        "ring"
+      ],
+      "matched_repos": [
+        "hypercube-vertex-q4-q5",
+        "hypercube-vertex-turan-q5",
+        "spectral-graph-extremal-geometry",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "erdos-1033-triangle-degree-sum",
+        "graph-slepian-area-laws"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
     },
     {
       "problem_id": "mo-504574",

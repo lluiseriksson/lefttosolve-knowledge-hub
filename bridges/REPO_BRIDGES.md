@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-04T13:38:31Z` (Cycle #106). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-04T13:44:30Z` (Cycle #107). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (1062 enriched items)
+## Domain: `algebra_complexity_coding_info` (1069 enriched items)
 
 - **`mo-507023`** (`pending` / `disproof`, 2026-12-04) — Tighter bounds on the Expectation of a Supremum over all Markov Kernels
   - Repos: `extensive-form-nfce-sharp-gap-and-hardness`, `sis-epidemic-markov-geometry`, `ac0-not-in-bqac0-qpoly-certificates`, `alphabet-lens` | Detail: `enriched/problems/mo-507023.json`
@@ -66,7 +66,7 @@ Updated `2026-12-04T13:38:31Z` (Cycle #106). Each entry includes the Lean 4 theo
   - Lean: `theorem main : ∀ n : ℕ, 0 < n → ∀ op : Fin n → Fin n → Fin n,     (∀ a b, op a b = op b a) →     (∀ a b c, op (op a b) c = op (op a c) (op b c)) →     (n - 1) / 2 = 0 ∨ ∃ a b : Fin`
   - **Open reduction steps remaining (2):** `mo-513823.R1.H1, mo-513823.R1.H2`
 
-## Domain: `analytic_number_theory_arithmetic` (660 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (662 enriched items)
 
 - **`mo-317137`** (`pending` / `disproof`, 2026-12-04) — Poles of equivariant meromorphic functions on Riemann surfaces
   - Repos: `harmonic-uncertainty-frame-geometry`, `complex-polynomial-szego-mahler-geometry`, `finite-free-heatflow-geometry`, `coding-discrete-information-geometry` | Detail: `enriched/problems/mo-317137.json`
@@ -126,7 +126,7 @@ Updated `2026-12-04T13:38:31Z` (Cycle #106). Each entry includes the Lean 4 theo
   - Repos: `respaldo-lean-2d-yang-mills`, `cartan-symmetric-space-synchronization`, `lean-2d-yang-mills`, `lean-2d-yang-mills-respaldo` | Detail: `enriched/problems/arxiv-2502.09072.json`
   - Lean: `theorem main : ∀ (n r s : ℕ) (E : Finset (Fin n × Fin n))     (_hE : ∀ e ∈ E, e.1 < e.2) (u : Fin n → Fin r) (v : Fin n → Fin s)     (_hu : Function.Surjective u) (_hv : Function.S`
 
-## Domain: `erdos_combinatorics_graphs` (432 enriched items)
+## Domain: `erdos_combinatorics_graphs` (435 enriched items)
 
 - **`Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R3.H1.R1.H2.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R3.H1.R1.H2.R1.H2
   - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R3.H1.R1.H2.R1.H2.R1.H1.json`
@@ -176,7 +176,7 @@ Updated `2026-12-04T13:38:31Z` (Cycle #106). Each entry includes the Lean 4 theo
 - **`oeis-a216539.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A216539: Largest prime p such that there is no n-term arithmetic progression of primes ending with p.
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a216539.R1.H1.json`
 
-## Domain: `general` (390 enriched items)
+## Domain: `general` (395 enriched items)
 
 - **`mo-341406`** (`pending` / `disproof`, 2026-12-04) — Degenerate Beltrami equation
   - Repos: `non-tracial-kms-ancilla-collapse-ricci`, `extensive-form-nfce-sharp-gap-and-hardness`, `nfce-extensive-form-sharp-gap-and-support`, `ym-d4-strip-banach-1e5-hk014485-symchair-2loop` | Detail: `enriched/problems/mo-341406.json`
@@ -236,7 +236,7 @@ Updated `2026-12-04T13:38:31Z` (Cycle #106). Each entry includes the Lean 4 theo
   - Repos: `det-matrix-product-verification-certificates`, `extensive-form-nfce-sharp-gap-and-hardness`, `nfce-extensive-form-sharp-gap-and-support` | Detail: `enriched/problems/oeis-a285804.json`
   - Lean: `theorem main :     Filter.Tendsto (fun N : ℕ => ∏ n ∈ Finset.Icc 1 N, r n) Filter.atTop (nhds 1)`
 
-## Domain: `spectral_matrix_operator_pde` (647 enriched items)
+## Domain: `spectral_matrix_operator_pde` (650 enriched items)
 
 - **`arxiv-2609.01496`** (`pending` / `proof`, 2026-12-04) — Modular properties of affine \(\SLA{sl}{2}\) torus \(n\)-point functions
   - Repos: `det-matrix-product-verification-certificates`, `functional-operator-fredholm-geometry`, `torus-holonomy-unitary-signings-beyond-huang`, `choi-tensor-power-positivity-and-indecomposability` | Detail: `enriched/problems/arxiv-2609.01496.json`

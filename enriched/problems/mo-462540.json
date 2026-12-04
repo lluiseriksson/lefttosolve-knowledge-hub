@@ -1,0 +1,36 @@
+{
+  "id": "mo-462540",
+  "title": "A strictly increasing, analytic function that goes through key points of the iterated logarithm?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/462540",
+  "module": "OMAStatements.S_mo_462540",
+  "file": "statements/mo-462540.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462540.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it possible to create a function $f(x)$ that:\n\n• is strictly increasing (at least for $x>0$)\n\n• is real analytic\n\n• goes through all the points where the iterated logarithm would increment value?\n\ni.e. [for the base-2 version]\n$f(1) = 0$,\n$f(2) = 1$,\n$f(4) = 2$,\n$f(16) = 3$,\n$f(2^{16}) = 4$, etc.\n\nIt feels like this should be possible, but I've had no luck finding such a thing if it exists.",
+  "lean": "theorem main : ∃ f : ℝ → ℝ, AnalyticOnNhd ℝ f Set.univ ∧ StrictMono f ∧\n    ∀ n : ℕ, f (tower n : ℝ) = n",
+  "solution": {
+    "problem_id": "mo-462540",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-462540.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:21.414996+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:44:24Z"
+}

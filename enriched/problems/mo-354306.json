@@ -1,0 +1,37 @@
+{
+  "id": "mo-354306",
+  "title": "Tensor-indecomposable modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/354306",
+  "module": "OMAStatements.S_mo_354306",
+  "file": "statements/mo-354306.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354306.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a finite dimensional algebra.\nCall an $A$-bimodule $M$ tensor-indecomposable in case $M$ is not isomorphic to $X \\otimes_K Y$ for a left $A$-module $X$ and a right $A$-module $Y$.\n\n Question 1: In case $A$ is a connected (acyclic) quiver algebra, is it true that the bimodules $A$ and $D(A):=Hom_K(A,K)$ are tensor-indecomposable?\n\nEdit: I guess in case they were not tensor-indecomposable $X$ or $Y$ must be 1-dimensional, else we would get a contradiction that $A$ (or $D(A)$) is not indecomposable. But then the right or left action would not be faithful in case $X$ or $Y$ is simple. Is this a correct proof that $A$ and $D(A)$ are tensor-indecomposable? (The proof should probably work for any bimodule $M$ that is indecomposable faithful as a left and right $A$-module.\n\n Question 2: Is there a homological criterion when a bimodule $M$ is tensor-indecomposable?",
+  "lean": "theorem main :\n    ¬ (∀ (K A : Type) [Field K] [Ring A] [Algebra K A] [FiniteDimensional K A]\n        (n : ℕ) [Quiver.{0} (Fin n)], 0 < n →\n      (∀ i j : Fin n, Relation.EqvGen (fun a b : Fin n => Nonempty (Quiver.Hom a b)) i j) →\n      (∀ (i : Fin n) (p : Quiver.Path i i), p.length = 0) → presented K A n →\n      (¬ tensorForm K A A (fun a b z w => w = a * z * b)) ∧\n      (¬ tensorForm K A (Module.Dual K A) (fun a b z w => ∀ c : A, w c = z (b * c * a))))",
+  "solution": {
+    "problem_id": "mo-354306",
+    "handle": "Aryan-Poonacha",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/87478",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T12:21:32.036445+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:44:17Z"
+}

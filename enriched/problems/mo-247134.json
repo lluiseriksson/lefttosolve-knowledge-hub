@@ -1,0 +1,36 @@
+{
+  "id": "mo-247134",
+  "title": "Galois invariant rational functions and base change",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/247134",
+  "module": "OMAStatements.S_mo_247134",
+  "file": "statements/mo-247134.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247134.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an algebraic variety defined over a perfect field $k$, let $\\bar k$ be\nthe algebraic closure of $k$, let $X_{\\bar k}$ be the base change of $X$ over $\\bar k$ and let $G ={\\rm Gal}(\\bar k/k)$ be the absolute Galois group. Is it true that the equality $$k(X) = \\bar k(X_{\\bar k})^G$$ holds. That is any $G$-invariant rational function is a rational function defined over $k$?",
+  "lean": "theorem main :\n    ∀ (k : Type*) [Field k] [PerfectField k] (A : Type*) [CommRing A]\n      [IsDomain A] [Algebra k A] [Algebra.FiniteType k A]\n      (p q : A ⊗[k] AlgebraicClosure k), q ∈ nonZeroDivisors _ →\n      ((∀ g : AlgebraicClosure k ≃ₐ[k] AlgebraicClosure k,\n        Algebra.TensorProduct.map (AlgHom.id k A) g.toAlgHom p * q =\n          p * Algebra.TensorProduct.map (AlgHom.id k A) g.toAlgHom q) ↔\n        ∃ a b : A, b ≠ 0 ∧\n          p * algebraMap A (A ⊗[k] AlgebraicClosure k) b =\n          q * algebraMap A (A ⊗[k] AlgebraicClosure k) a)",
+  "solution": {
+    "problem_id": "mo-247134",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91117",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T12:27:11.362278+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:44:15Z"
+}

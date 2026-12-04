@@ -1,0 +1,37 @@
+{
+  "id": "mo-448391",
+  "title": "Eigenvalues of random matrices are measurable functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/448391",
+  "module": "OMAStatements.S_mo_448391",
+  "file": "statements/mo-448391.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448391.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have read that if a random matrix is hermitian then its eigenvalues are continuous, hence also measurable.\n\nIf the random matrix is not hermitian, the eigenvalues are not continuous in some cases. However, is it possible to show that the eigenvalues are still measurable functions?\n\nThank you",
+  "lean": "theorem main :\n    ∀ n : ℕ,\n      let _ : MeasurableSpace (Matrix (Fin n) (Fin n) ℂ) := borel (Matrix (Fin n) (Fin n) ℂ)\n      ∃ eig : Matrix (Fin n) (Fin n) ℂ → Fin n → ℂ,\n        Measurable eig ∧\n        ∀ A : Matrix (Fin n) (Fin n) ℂ,\n          A.charpoly = ∏ i : Fin n, (Polynomial.X - Polynomial.C (eig A i))",
+  "solution": {
+    "problem_id": "mo-448391",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-448391.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:16.76531+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:44:26Z"
+}

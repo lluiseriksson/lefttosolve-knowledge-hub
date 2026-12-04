@@ -1,0 +1,36 @@
+{
+  "id": "mo-338936",
+  "title": "Quantum inspired matrix inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/338936",
+  "module": "OMAStatements.S_mo_338936",
+  "file": "statements/mo-338936.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338936.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While mimicking the union bound in quantum systems, we land on the following conjecture but don't know how to prove this. Given any complex-valued $n\\times m$ matrix $A$. A sub-matrix of $A$ is defined by two index subsets $I \\subseteq [n], J \\subseteq [m]$, \n$$\n(A\\vert_{I, J})_{i j} := \\begin{cases}\nA_{ij} \\quad\\text{ if }i\\in I, j\\in J \\\\\n0 \\quad \\text{ otherwise. }\n\\end{cases}\n$$\nNow there are $k$ index sets pairs $I_t\\subset [n], J_t\\subset [m]$ for $1\\le t\\le k$. Suppose that for any $i\\in [n], j\\in [m]$, there always exists some $t$ such that $i\\in I_t, j\\in J_t$. (Notice that $t$ might not be unique.)\n\nDoes the following inequality always hold?\n$$\n\\|A\\|_{\\mathrm{op}} \\le \\sum_{1\\le t\\le k}\\big\\|A\\vert_{I_t, J_t}\\big\\|_{\\mathrm{op}}\n$$\nwhere $\\|\\cdot\\|_{\\mathrm{op}}$ is the operator 2-norm, or equivalently, the maximum singular value.\n\n(We posted the question in Math Stackexchange, but then realized that this should be a research level question. Thus we have deleted the old post and re-post here.)",
+  "lean": "theorem main : ∀ (n m k : ℕ) (A : Matrix (Fin n) (Fin m) ℂ)\n    (I : Fin k → Finset (Fin n)) (J : Fin k → Finset (Fin m)),\n    (∀ i j, ∃ t, i ∈ I t ∧ j ∈ J t) →\n    opNorm A ≤ ∑ t, opNorm (restrict A (I t) (J t))",
+  "solution": {
+    "problem_id": "mo-338936",
+    "handle": "rodolfoquint",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/98591",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T12:27:10.444123+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:44:15Z"
+}

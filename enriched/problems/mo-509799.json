@@ -1,0 +1,37 @@
+{
+  "id": "mo-509799",
+  "title": "On two conditions on a bilinear form over $\\mathbf{F}_2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/509799",
+  "module": "OMAStatements.S_mo_509799",
+  "file": "statements/mo-509799.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509799.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a positive integer. Let $n$ and $m$ be positive integers with $m$ roughly $\\log_2 n$, let $V$ be an $n$-dimensional vector space over $\\mathbb{F}_2$, let $W$ be an $m$-dimensional vector space over $\\mathbb{F}_2$, where $\\mathbb{F}_2$ is the field with two elements. Let $q:V\\to W$ be a quadratic map with associated alternating bilinear form $B(v,w)=q(v+w)+q(v)+q(w)$. Assume that the following two conditions hold:\n\n• For every subspace $U$ of $V$ with $\\dim U\\ge n/k$, we have $\\dim(B(U,U))\\ge m(1-1/k)$.\n\n• For every basis $v_1,\\ldots,v_n$ of $V$, there exist $i,j\\in \\{1,\\ldots,n\\}$ with $i\\ne j$ and $q(v_i+v_j)=0$.\n\nIs it true that, for every $k$, it is possible to construct $V,W,q$ with these properties ($n$ can be arbitrarily large)?\nA probabilistic argument can easily show the existence of examples satisfying 1., and ad-hoc constructions can easily give examples satisfying 2. But I am not able to combine both.",
+  "lean": "theorem main :\n    ∀ k : ℕ, 1 ≤ k →\n      ∃ c C : ℝ, 0 < c ∧ c ≤ C ∧\n        ∀ N : ℕ, ∃ (n m : ℕ), N ≤ n ∧ 1 ≤ m ∧\n          c * Real.logb 2 n ≤ m ∧ (m : ℝ) ≤ C * Real.logb 2 n ∧\n          ∃ (q : (Fin n → ZMod 2) → (Fin m → ZMod 2))\n            (B : (Fin n → ZMod 2) →ₗ[ZMod 2] (Fin n → ZMod 2) →ₗ[ZMod 2] (Fin m → ZMod 2)),\n            (∀ v w, B v w = q (v + w) + q v + q w) ∧\n            (∀ U : Submodule (ZMod 2) (Fin n → ZMod 2),\n              (n : ℝ) / k ≤ Module.finrank (ZMod 2) U →\n              (m : ℝ) * (1 - 1 / (k : ℝ)) ≤\n                Module.finrank (ZMod 2)\n                  (Submodule.span (ZMod 2) {z | ∃ u ∈ U, ∃ w ∈ U, B u w = z})) ∧\n            (∀ b : Module.Basis (Fin n) (ZMod 2) (Fin n → ZMod 2),\n              ∃ i j : Fin n, i ≠ j ∧ q (b i + b j) = 0)",
+  "solution": {
+    "problem_id": "mo-509799",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-509799.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:33.267153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:44:22Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-472302",
+  "title": "Two algebraically independent irrational numbers $\\alpha,\\beta$ s.t. $\\alpha^\\beta$ is a rational number",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/472302",
+  "module": "OMAStatements.S_mo_472302",
+  "file": "statements/mo-472302.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472302.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Are there two algebraically independent irrational numbers $\\alpha,\\beta$ s.t. $\\alpha^\\beta$ is a rational number?",
+  "lean": "theorem main : ∃ α β : ℝ, 0 < α ∧ Irrational α ∧ Irrational β ∧\n    AlgebraicIndependent ℚ (![α, β] : Fin 2 → ℝ) ∧\n    ∃ q : ℚ, α ^ β = (q : ℝ)",
+  "solution": {
+    "problem_id": "mo-472302",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-472302.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:24.075408+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:44:24Z"
+}

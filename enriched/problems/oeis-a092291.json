@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a092291",
+  "title": "A092291: Let p = n-th irregular prime, A000928(n). Then a(n) = smallest value of m such that numerator(Bernoulli(2*m)/(2*m)) / numerator(Be",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 36,
+  "points": 25,
+  "ref": "https://oeis.org/A092291",
+  "module": "OMAStatements.S_oeis_a092291",
+  "file": "statements/oeis-a092291.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a092291.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It was conjectured that a(n) = (1 + A000928(n) * (A035112(n) - 1))/2. However, Bernd Kellner's insightful paper shows that this formula first fails for the irregular prime 6449.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    a n = (1 + irrPrime n * (A035112 n - 1)) / 2",
+  "solution": {
+    "problem_id": "oeis-a092291",
+    "handle": "bdolan02",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99609",
+    "points": 25,
+    "contributors": null,
+    "created_at": "2026-12-01T12:33:03.712644+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:44:19Z"
+}

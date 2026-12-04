@@ -1,0 +1,37 @@
+{
+  "id": "mo-496033",
+  "title": "Measurable selection of subdifferential of convex function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/496033",
+  "module": "OMAStatements.S_mo_496033",
+  "file": "statements/mo-496033.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496033.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X, \\Sigma)$ be a measurable space. $ f: X \\times \\mathbb{R}^{n} \\rightarrow \\mathbb{R}$ is a $\\Sigma \\otimes \\mathcal{B}\\left(\\mathbb{R}^{n}\\right)$-measurable function and $\\forall x \\in X, y \\mapsto f(x, y)$ is a convex function.\nCould we prove that there exists a map $g: X \\times \\mathbb{R}^{n} \\rightarrow \\mathbb{R}^{n}$ such that\n$g$ is $\\Sigma \\otimes \\mathcal{B}\\left(\\mathbb{R}^{n}\\right)$-measurable and for every $(x, y)$, $g(x, y) \\in \\partial f(x, \\cdot)(y)$?\n\nthanks for any help!",
+  "lean": "theorem main :\n    ∀ (X : Type) [MeasurableSpace X] (n : ℕ) (f : X × (Fin n → ℝ) → ℝ),\n      Measurable f →\n      (∀ x : X, ConvexOn ℝ Set.univ (fun y => f (x, y))) →\n      ∃ g : X × (Fin n → ℝ) → (Fin n → ℝ),\n        Measurable g ∧\n        ∀ (x : X) (y v : Fin n → ℝ),\n          (∑ i : Fin n, g (x, y) i * v i) ≤ f (x, y + v) - f (x, y)",
+  "solution": {
+    "problem_id": "mo-496033",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-496033.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:31.309153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:44:22Z"
+}

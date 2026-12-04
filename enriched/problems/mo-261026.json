@@ -1,0 +1,37 @@
+{
+  "id": "mo-261026",
+  "title": "Cubic graphs, unfriendly partitions and hamiltonicity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/261026",
+  "module": "OMAStatements.S_mo_261026",
+  "file": "statements/mo-261026.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-261026.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We say that a $2$-coloring of a graph $G$ is unfriendly if every vertex has at least as many neighbors of the color opposite to his own. Such a coloring always exist and can be obtained by partitioning the graph into two sets that maximize the number of edges between them. \n\nSpecifically for a cubic graph $G$ a unfriendly coloring is a partition $(A,B)$ of $V(G)$ so that every vertex in $A$ has at least two neighbors in $B$ and vice versa. \n\nWe say that a cubic graph is imbalanced if it has a unfriendly partition where the two parts have different sizes.\n\nFor example, $K_4$ is not imbalanced and so isn't the cube graph $Q_3$.\n\nOut of $1413230$ cubic planar graphs on at most $24$ vertices, there are precisely $2160$ graphs that are not imbalanced and they are all Hamiltonian. Similarly all snarks on up to $32$ vertices are imbalanced.\n\nHence I wonder\n\n Is every cubic non-Hamiltonian graph imbalanced?\n\nI would like to understand the notion of imbalanced a little bit better, so any other structural remarks about such graphs are also welcome.",
+  "lean": "theorem main :\n    ¬ ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n      (∀ v, G.degree v = 3) → ¬ G.IsHamiltonian → Imbalanced G",
+  "solution": {
+    "problem_id": "mo-261026",
+    "handle": "nijv",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99993",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T12:21:30.566851+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:44:19Z"
+}

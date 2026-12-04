@@ -1,0 +1,36 @@
+{
+  "id": "mo-167928",
+  "title": "Are the roots of chromatic polynomials plus a fixed constant dense in $\\mathbb{C}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/167928",
+  "module": "OMAStatements.S_mo_167928",
+  "file": "statements/mo-167928.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-167928.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Alan Sokal proved that chromatic roots are dense in the whole complex plane. I.e., if $P(G;z)$ denotes the chromatic polynomial of a finite simple graph $G$ evaluated at $z \\in \\mathbb{C}$, then $$\\bigcup_G \\big\\{z \\in \\mathbb{C}:P(G;z)=0\\big\\}$$ is a dense subset of $\\mathbb{C}$. Generalizing this...\n\n Question: Is, for all fixed $c \\in \\mathbb{C}$, $$\\bigcup_G \\big\\{z \\in \\mathbb{C}:P(G;z)=c\\big\\}$$ is a dense subset of $\\mathbb{C}$?\n\nComments:\n\n• For any $c$, the subset will be a countable subset of $\\mathbb{C}$.\n\n• It doesn't seem straightforward to edit a graph $G$ with chromatic root $z$, to give a graph $G'$ with $P(G';z)=c$. (Although, maybe I'm missing something.) This would rule out an obvious approach. (It still might be possible to modify Sokal's method to find an answer, but this would be lengthy.)\n\n• Real chromatic roots are not dense in $\\mathbb{R}$. So probably there's a big difference between the two cases ($\\mathbb{C}$ and $\\mathbb{R}$) here too.",
+  "lean": "theorem main : ∀ c z : ℂ, ∀ ε : ℝ, 0 < ε → ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (p : Polynomial ℂ),\n    IsChromaticPoly G p ∧ ∃ w : ℂ, ‖w - z‖ < ε ∧ p.eval w = c",
+  "solution": {
+    "problem_id": "mo-167928",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99128",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T12:33:00.502364+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:44:14Z"
+}
