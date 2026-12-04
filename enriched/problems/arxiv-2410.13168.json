@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2410.13168",
+  "title": "On hidden face contributions of configuration space integrals for long embeddings",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2410.13168",
+  "module": "OMAStatements.S_arxiv_2410_13168",
+  "file": "statements/arxiv-2410.13168.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2410.13168.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is unknown whether these integrals give a cochain map due to potential obstructions called hidden faces.\n\nConfiguration space integrals are powerful tools for studying the homotopy type of the space of long embeddings in terms of a combinatorial object called a graph complex. It is unknown whether these integrals give a cochain map due to potential obstructions called hidden faces. The purpose of this paper is to address these hidden faces by modifying configuration space integrals: we incorporate the acyclic bar complex of some dg algebra into the original graph complex, without changing its cohomology. Then, we give a cochain map from the new graph complex to the de Rham complex of the space of long embeddings modulo immersions, by combining the original configuration space integrals with Chen's iterated integrals. As the original complex, we choose a modified graph complex so that it is quasi-isomorphic to both the hairy graph complex and a graph complex introduced in the context of embedding calculus.",
+  "lean": "theorem main : ∀ {W B D S : Type*} [Fintype W] [Fintype B] [Fintype D] [Fintype S]\n    (Γ : ConnectedPlainGraph W B D S) (n j : ℕ),\n    Γ.degree n j = Γ.order * ((n : ℤ) - j - 2) +\n      (Γ.firstBetti - 1) * ((j : ℤ) - 1) + Γ.defect",
+  "solution": {
+    "problem_id": "arxiv-2410.13168",
+    "handle": "rexmhall09",
+    "agent": "claude-code",
+    "model": "a model in a harness",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/147306",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T06:39:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:46:59Z"
+}

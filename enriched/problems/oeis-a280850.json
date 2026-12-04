@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a280850",
+  "title": "A280850: Irregular triangle read by rows in which row n is constructed with an algorithm using the n-th row of triangle A196020 (see Commen",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A280850",
+  "module": "OMAStatements.S_oeis_a280850",
+  "file": "statements/oeis-a280850.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a280850.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: the odd-indexed terms of the n-th row together with the even-indexed terms of the same row but listed in reverse order give the n-th row of triangle A296508 (this is the same conjecture from A296508). · In accordance with the conjecture from the Comments section, the finite sequence [38, 21, 3, 0, 0, 0, 21, 0, 3, 0, 38] mentioned above should be the 75th row of triangle A296508.",
+  "lean": "theorem main : prediction 75 = [38, 21, 3, 0, 0, 0, 21, 0, 0, 0, 38]",
+  "solution": {
+    "problem_id": "oeis-a280850",
+    "handle": "marcusbuffett",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/115468",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T04:34:41.969335+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:46:54Z"
+}

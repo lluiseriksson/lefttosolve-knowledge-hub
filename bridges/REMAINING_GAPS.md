@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T06:37:36Z` (Cycle #81).
+Updated `2026-12-04T06:47:21Z` (Cycle #82).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -71,12 +71,13 @@ Updated `2026-12-04T06:37:36Z` (Cycle #81).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `73` steps solved in last 24h (`3463` total solved steps)
+- **`Erdos1052.erdos_1052`**: `75` steps solved in last 24h (`3463` total solved steps)
 - **`Erdos101.erdos_101`**: `21` steps solved in last 24h (`1112` total solved steps)
 - **`Erdos396.erdos_396`**: `19` steps solved in last 24h (`905` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `12` steps solved in last 24h (`934` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `6` steps solved in last 24h (`323` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `3` steps solved in last 24h (`103` total solved steps)
 - **`Green14.W_3_15`**: `3` steps solved in last 24h (`36` total solved steps)
 - **`Erdos1135.erdos_1135`**: `3` steps solved in last 24h (`30` total solved steps)
 - **`oeis-a004432`**: `2` steps solved in last 24h (`14` total solved steps)
@@ -84,7 +85,6 @@ Updated `2026-12-04T06:37:36Z` (Cycle #81).
 - **`Erdos599.erdos_599`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `2` steps solved in last 24h (`102` total solved steps)
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`Constant14.c14_lower_bound_improved`**: `1` steps solved in last 24h (`5` total solved steps)
 - **`Fuglede.FugledeConjecture.variants.dim_1`**: `1` steps solved in last 24h (`6` total solved steps)

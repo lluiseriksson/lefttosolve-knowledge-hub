@@ -1,0 +1,36 @@
+{
+  "id": "mo-125751",
+  "title": "Semi-planar partition monoid/algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/125751",
+  "module": "OMAStatements.S_mo_125751",
+  "file": "statements/mo-125751.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-125751.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here are some beginner questions on partition algebras...\n\nI am trying to understand the monoid called $P_k$ in Tom Halverson, Arun Ram, Partition Algebras. For the sake of simplicity, let $k$ be a nonnegative integer (not just a half-integer). Then, $P_k$ is defined as the monoid of all \"planar\" set partitions of $\\left\\lbrace 1,2,...,k,1^{\\prime},2^{\\prime},...,k^{\\prime} \\right\\rbrace$. Here are my questions:\n\nUPDATE: Question 1 and Question 2 are answered.\n\nQuestion 1:\n\nWhat exactly does \"planar\" mean combinatorially? (I don't really trust pictures, particularly if they are not unique.) Am I seeing it right that a set partition $\\pi$ is planar if and only if it satisfies the following five conditions, where $\\equiv$ denotes the equivalence relation \"lie in the same part of $\\pi$\":\n\n(A) If $a$, $b$, $c$, $d$ belong to $\\left\\lbrace 1,2,...,k\\right\\rbrace$ and satisfy $a < b < c$, $a \\equiv c$ and $b\\equiv d$ but not $a < d < c$, then $a \\equiv b \\equiv c \\equiv d$. [This is a noncrossing property for edges between vertices on the upper edge of the diagram.]\n\n(B) If $a$, $b$, $c$, $d$ belong to $\\left\\lbrace 1,2,...,k\\right\\rbrace$ and satisfy $a < b < c$, $a^{\\prime} \\equiv …",
+  "lean": "theorem main : ∀ selected : Finset (Fin 5), selected.Nonempty → selected ≠ Finset.univ →\n    ∃ (k : ℕ) (upper lower : List ℕ), IsMatching k upper = true ∧ IsMatching k lower = true ∧\n      (∀ c ∈ selected, Holds k upper c = true ∧ Holds k lower c = true) ∧\n      ∃ c ∈ selected, Holds k (compose k upper lower) c = false",
+  "solution": {
+    "problem_id": "mo-125751",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110266",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T19:26:02.233455+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:46:51Z"
+}

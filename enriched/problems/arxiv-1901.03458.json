@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1901.03458",
+  "title": "Monotonicity of entropy for real quadratic rational maps",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1901.03458",
+  "module": "OMAStatements.S_arxiv_1901_03458",
+  "file": "statements/arxiv-1901.03458.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1901.03458.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Based on the numerical evidence, we conjecture that the monotonicity holds throughout the unimodal region, but we conjecture that it fails in the region of $(+-+)$-bimodal maps.\n\nThe monotonicity of entropy is investigated for real quadratic rational maps on the real circle $\\mathbb{R}\\cup\\{\\infty\\}$ based on the natural partition of the corresponding moduli space $\\mathcal{M}_2(\\mathbb{R})$ into its monotonic, covering, unimodal and bimodal regions. Utilizing the theory of polynomial-like mappings, we prove that the level sets of the real entropy function $h_\\mathbb{R}$ are connected in the $(-+-)$-bimodal region and a portion of the unimodal region in $\\mathcal{M}_2(\\mathbb{R})$. Based on the numerical evidence, we conjecture that the monotonicity holds throughout the unimodal region, but we conjecture that it fails in the region of $(+-+)$-bimodal maps.",
+  "lean": "theorem main : ∀ a b c d e g : ℝ,\n    (a * g - c * d) ^ 2 - (a * e - b * d) * (b * g - c * e) ≠ 0 →\n    (∃ p q r s : ℝ, p * s - q * r ≠ 0 ∧\n      critForm a b c d e g p q = 0 ∧ critForm a b c d e g r s = 0) →\n    ∀ x : ℝ, d * x ^ 2 + e * x + g ≠ 0 → deriv (ratMap a b c d e g) x ≠ 0 →\n      schwarzian (ratMap a b c d e g) x < 0",
+  "solution": {
+    "problem_id": "arxiv-1901.03458",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127870",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-02T04:31:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:46:58Z"
+}

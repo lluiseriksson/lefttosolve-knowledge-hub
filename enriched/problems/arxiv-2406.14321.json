@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2406.14321",
+  "title": "The motive of the Hilbert scheme of points in all dimensions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2406.14321",
+  "module": "OMAStatements.S_arxiv_2406_14321",
+  "file": "statements/arxiv-2406.14321.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2406.14321.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, exploiting our geometric methods, we conjecture (and partially confirm) a structural result on the 'error' measuring the discrepancy between the count of higher dimensional partitions and MacMahon's famous guess.\n\nWe prove a closed formula for the generating function $\\mathsf Z_d(t)$ of the motives $[\\mathrm{Hilb}^d(\\mathbb A^n)_0] \\in K_0(\\mathrm{Var}_{\\mathbb C})$ of punctual Hilbert schemes, summing over $n$, for fixed $d>0$. The result is an expression for $\\mathsf Z_d(t)$ as the product of the zeta function of $\\mathbb P^{d-1}$ and a polynomial $\\mathsf P_d(t)$, which in particular implies that $\\mathsf Z_d(t)$ is a rational function. Moreover, we reduce the complexity of $\\mathsf P_d(t)$ to the computation of $d-8$ initial data, and therefore give explicit formulas for $\\mathsf Z_d(t)$ in the cases $d \\leq 8$, which in turn yields a formula for $[\\mathrm{Hilb}^{\\leq 8}(X)]$ for any smooth variety $X$. We perform a similar analysis for the Quot scheme of points, obtaining explicit formulas for the full generating function (summing over all ranks and dimensions) for $d \\leq 4$. In the limit $n \\to \\infty$, we prove that the motives $[\\mathrm{Hilb}^d(\\mathbb A^n)_0]$ stabilise to the class of the infinite Grassmannian $\\mathrm{Gr}(d-1,\\infty)$. Finally, exploiting our geometric methods, we conjecture (and partially …",
+  "lean": "theorem main :\n    (∀ α γ g : ℕ, γ ≤ g →\n      gr (g + 1) (g + 1 + α) =\n        ∑ k ∈ Finset.range (α + 1),\n          gr γ (γ + α - k) * gr (g - γ) (g - γ + k) * Polynomial.X ^ (k * (γ + 1))) ∧\n    (∀ α γ g : ℕ, γ ≤ g →\n      (g + 1 + α).choose (g + 1) =\n        ∑ k ∈ Finset.range (α + 1), (g - γ + k).choose (g - γ) * (γ + α - k).choose γ) ∧\n    (∀ d k : ℕ, 1 ≤ d → 1 ≤ k →\n      ∑ j ∈ Finset.range (k + 1),\n        (-1 : LaurentPolynomial ℤ) ^ j * Polynomial.toLaurent (gr j (j + d - 1)) *\n          Polynomial.toLaurent (gr (k - j) d) *\n          LaurentPolynomial.T (((j.choose 2 : ℕ) : ℤ) - (j : ℤ) * ((k : ℤ) - 1)) = 0) ∧\n    (∀ d k : ℕ, 1 ≤ k → k ≤ d →\n      ∑ j ∈ Finset.range (k + 1),\n        (-1 : ℤ) ^ j * ((j + d - 1).choose j : ℤ) * (d.choose (k - j) : ℤ) = 0)",
+  "solution": {
+    "problem_id": "arxiv-2406.14321",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128139",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-02T04:34:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:46:57Z"
+}

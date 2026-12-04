@@ -1,0 +1,36 @@
+{
+  "id": "mo-467642",
+  "title": "A puzzle with magic Egyptian tilings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/467642",
+  "module": "OMAStatements.S_mo_467642",
+  "file": "statements/mo-467642.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467642.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background\n\nI've recently been devising a puzzle that incorporates elements from Egyptian fractions, magic squares, and tilings. The objective of the puzzle is to tessellate a square with sides of length $1$ with tiles that have the surface area of unit fractions. A sum of distinct unit fractions is called an Egyptian fraction.\n\nLet's call an 'Egyptian unity sum set' (EUSS) a set of distinct positive integers $\\{ a_{1}, a_{2}, \\dots , a_{n} \\}$ of size $n$ such that their Egyptian fraction sum to $1$. So we have $$ \\frac{1}{c_{1}} + \\frac{1}{c_{2}} + \\dots + \\frac{1}{c_{n}} = 1. \\tag{1}\\label{1} $$\n\nFor instance, $\\{2,3,6\\}$ is an EUSS for $n=3$.\n\nMoreover, we say that an Egyptian unity sum set is composite if $c_{1}, \\dots , c_{n}$ are all composite numbers. An example of a composite EUSS is $\\{4, 6, 8, 9, 10, 12, 15, 18, 24\\}$. In this case, $n=9$. There are no such sets for $n<9$. But for every $n \\geq 9$, there is at least one. More information can be found in this question.\n\nThe Puzzle\n\nWe will be tiling unit squares with rectangles that each have the surface area corresponding to the reciprocal of the elements of the composite Egyptian sum sets. The sides of the rectangles …",
+  "lean": "theorem main : (∑ c ∈ ({4, 6, 8, 9, 10, 12, 15, 18, 24} : Finset ℕ), (1 : ℚ) / c) = 1 ∧ ∀ c ∈ ({4, 6, 8, 9, 10, 12, 15, 18, 24} : Finset ℕ), 1 < c ∧ ¬ c.Prime",
+  "solution": {
+    "problem_id": "mo-467642",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127828",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T04:34:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:46:55Z"
+}

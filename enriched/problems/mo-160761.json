@@ -1,0 +1,36 @@
+{
+  "id": "mo-160761",
+  "title": "Embeddings of Sobolev spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/160761",
+  "module": "OMAStatements.S_mo_160761",
+  "file": "statements/mo-160761.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-160761.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $s_1,s_2\\in \\mathbb R$ such that $-\\frac12<s_1\\le s_2$. \nThere exists $C>0$ such that for all smooth functions $w$ , for all $r>0$,\n$$\\operatorname{supp} w \\subset(-r,r)\\Longrightarrow\n\\Vert{w}\\Vert_{H^{s_1}}\\le r^{s_2-s_1}C\\Vert{w}\\Vert_{H^{s_2}}.\n$$\n\nI want to prove that this is no longer true for $s_1<s_2=-\\frac12$. Although it is quite easy to disprove the above statement when $s_1<s_2<-\\frac12$, essentially by taking the Dirac mass, in the case $s_1<s_2=-\\frac12$, some logarithmic term must be introduced while keeping the compact support of $w$.",
+  "lean": "theorem main :\n    ∀ s : ℝ, s < -(1 / 2) →\n      ¬ ∃ C : ℝ, 0 < C ∧\n        ∀ (r : ℝ), 0 < r → ∀ w : ℝ → ℂ, ContDiff ℝ ∞ w →\n          tsupport w ⊆ Ioo (-r) r →\n            sobolevNorm s w ≤ r ^ (-(1 / 2) - s) * C * sobolevNorm (-(1 / 2)) w",
+  "solution": {
+    "problem_id": "mo-160761",
+    "handle": "kenja-b",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128025",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T04:31:05.765832+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:46:58Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-260356",
+  "title": "Automorphism group of tensor product of two graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/260356",
+  "module": "OMAStatements.S_mo_260356",
+  "file": "statements/mo-260356.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260356.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there any relation between the automorphism group of the tensor product of two graphs $G = G_1 \\times G_2$ and the automorphism groups of $G_1$ and $G_2$? \n\nI am aware of the nice results for the Cartesian product of graphs.",
+  "lean": "theorem main :\n    ∀ (V W : Type*) (G : SimpleGraph V) (H : SimpleGraph W),\n      ∃ Φ : ((G ≃g G) × (H ≃g H)) → (tensorGraph G H ≃g tensorGraph G H),\n        (∀ a x y, Φ a (x, y) = (a.1 x, a.2 y)) ∧\n        (∀ a b, Φ (a.1.trans b.1, a.2.trans b.2) = (Φ a).trans (Φ b)) ∧\n        (Nonempty V → Nonempty W → Function.Injective Φ)",
+  "solution": {
+    "problem_id": "mo-260356",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89085",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T19:33:28.12075+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:46:48Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-239094",
+  "title": "Is the exponent $2$ sharp in the Balog-Szemerédi-Gowers Theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/239094",
+  "module": "OMAStatements.S_mo_239094",
+  "file": "statements/mo-239094.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239094.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Balog-Szemerédi-Gowers theorem can be stated in the following form: let $A,B$ be subsets of $\\mathbb{Z}/n\\mathbb{Z}$ (say) with equal cardinality, such that\n$$\n\\|1_A*1_B\\|_2 \\ge K^{-1} \\|1_A\\|_1 \\|1_B\\|_2. \n$$\nThen there exist $A'\\subset A$, $B'\\subset B$ with $|A'|\\ge K^{-C}|A|$, $|B'|\\ge K^{-C}|B|$ such that $|A'+B'|\\le K^C |B'|$.\n\nHere $C$ is an absolute constant.\n\nMy questions is: what happens if the $2$-norm is replaced by a $q$-norm? If $q\\in (1,2)$, then it follows from Hölder that\n$$\n\\|1_A*1_B\\|_q \\ge K^{-1} \\|1_A\\|_1 \\|1_B\\|_q \n$$\nimplies\n$$\n\\|1_A*1_B\\|_2 \\ge K^{-\\frac{q}{2(q-1)}} \\|1_A\\|_1 \\|1_B\\|_2,\n$$\nso the conclusion still holds, with a constant $C$ that depends on $q$ (blowing up as $q\\downarrow 1$).\n\nWhat about $q>2$? More precisely:\n\n Is there any $q>2$ such that the conclusion of the B-S-G Theorem continues to hold if one assumes that $\\|1_A*1_B\\|_q \\ge K^{-1} \\|1_A\\|_1 \\|1_B\\|_q $ (possibly with a constant $C$ that depends on $q$)?",
+  "lean": "theorem main : ∃ q : ℝ, 2 < q ∧ ∃ C : ℝ, ∀ (n : ℕ) [NeZero n] (A B : Finset (ZMod n)) (K : ℝ),\n    1 ≤ K → A.Nonempty → A.card = B.card →\n    K⁻¹ * (A.card : ℝ) * (B.card : ℝ) ^ (1 / q) ≤ convNorm q A B →\n    ∃ A' ⊆ A, ∃ B' ⊆ B,\n      K ^ (-C) * (A.card : ℝ) ≤ (A'.card : ℝ) ∧\n      K ^ (-C) * (B.card : ℝ) ≤ (B'.card : ℝ) ∧\n      ((sumset A' B').card : ℝ) ≤ K ^ C * (B'.card : ℝ)",
+  "solution": {
+    "problem_id": "mo-239094",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111455",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T19:18:13.463637+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:46:51Z"
+}

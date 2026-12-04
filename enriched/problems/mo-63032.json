@@ -1,0 +1,36 @@
+{
+  "id": "mo-63032",
+  "title": "Is there another simple formula for the sum-of-squares function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/63032",
+  "module": "OMAStatements.S_mo_63032",
+  "file": "statements/mo-63032.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-63032.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The sum-of-squares function (denoted $r_{2}(n)$) gives the number of ways in which a given number $n$ is expressible as the sum of two squares. The following is from the article on this function from Wolfram Mathworld.\n\n To find the the number of representations of $n$ as the sum of two squares (ignoring order and signs), factor $n$ as\n\n $$n= 2^{a_0}p_{1}^{2a_{1}}...p_{r}^{2a_{r}}q_{1}^{b_{1}}...q_{s}^{b_{s}}$$\n where $p_{i}$s are primes of the form $4k+3$ and $q_{i}$s are primes of the form $4k+1$. If $n$ does not have such a representation with integer $a_{i}$ because one or more of the powers of $p_{i}$ is odd, then there are no representations. Otherwise, define\n $$B=\\prod_{i=1}^{r}(b_{i}+1)$$\n Then, the required number will be $0$ if any $a_{i}$ is a half-integer,$\\frac{B}{2}$ if all $a_{i}$ are integers and $B$ is even, and $\\frac{1}{2}(B-(-1)^{a_0})$ if all $a_{i}$ are integers and $B$ is odd.\n\nNow the questions I want to ask are two.\n\n• If I want to write an algorithm to find out the value of this function at a large integer, then using the above definition wouldn't give the best result since it is required to factor the integer first, and Integer Factorization is known to …",
+  "lean": "theorem main : ∀ n : ℕ, (∃ x y : ℕ, n = x ^ 2 + y ^ 2) ↔\n    ∀ q ∈ n.primeFactors, q % 4 = 3 → Even (padicValNat q n)",
+  "solution": {
+    "problem_id": "mo-63032",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127942",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T04:34:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:46:54Z"
+}

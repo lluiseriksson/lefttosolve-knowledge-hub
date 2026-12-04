@@ -1,0 +1,37 @@
+{
+  "id": "mo-490898",
+  "title": "set of diffuse probability measures that concentrates mass",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/490898",
+  "module": "OMAStatements.S_mo_490898",
+  "file": "statements/mo-490898.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-490898.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\lambda$ be the Lebesgue measure.\n\nI am wondering wether it is possible to construct a family of diffuse probability (ie without atom) measures $\\mu_x$ such that for all $A \\in \\mathcal{B}(\\mathbb{R})$, $x \\mapsto \\mu_x(A)$ is mesurable and if\n$$ \n\\int\\limits_{x \\in [0,1]} \\mu_x(A) \\, \\lambda(dx) > 0,\n$$ we then have\n$$\n\\lambda\\left(\\left\\{ x \\in [0,1] : \\mu_x(A) = 1 \\right\\}\\right) > 0\\;?\n$$\nNote that if we relax this condition, by imposing that there exists $ \\delta \\in (0,1) $ such that for every $ A \\in \\mathcal{B}(\\mathbb{R}) $ such that\n$$\n\\int_{x \\in [0,1]} \\mu_x(A) \\, dx > 0,\n$$\nwe have\n$$\n\\lambda\\left( \\left\\{ x \\in [0,1] : \\mu_x(A) \\geq \\delta \\right\\} \\right) > 0,\n$$\nthen the answer is positive, as demonstrated here Concentration of conditional densities over sets of positive measure by Anthony Quas.The case $\\delta=1$ seems to behave differently.",
+  "lean": "theorem main :\n    ∃ μ : unitInterval → Measure ℝ,\n      (∀ x, IsProbabilityMeasure (μ x)) ∧ (∀ x, NullSingletonClass (μ x)) ∧\n      ∀ A : Set ℝ, MeasurableSet A →\n        Measurable (fun x => μ x A) ∧\n        (0 < ∫⁻ x, μ x A → 0 < volume {x | μ x A = 1})",
+  "solution": {
+    "problem_id": "mo-490898",
+    "handle": "kenja-b",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128043",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T04:31:06.35981+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:46:57Z"
+}

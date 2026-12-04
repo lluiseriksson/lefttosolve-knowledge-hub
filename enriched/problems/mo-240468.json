@@ -1,0 +1,36 @@
+{
+  "id": "mo-240468",
+  "title": "Can a finite group have its third cohomology determined by a quotient group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/240468",
+  "module": "OMAStatements.S_mo_240468",
+  "file": "statements/mo-240468.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-240468.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does there exist a finite group $G$ satisfying either of the following?\n\n• $G$ admits a non-trivial, proper, central subgroup $A$ such that every (normalized) 3-cocycle of $G$ is cohomologous to a (normalized) 3-cocycle of $G/A$ (viewed as a 3-cocycle of $G$ via the canonical projection). Equivalently, the canonical projection induces a surjection $H^3(G/A,U(1))\\to H^3(G,U(1))$.\n\n• There exists $1\\neq \\alpha\\in\\operatorname{Out}(G)$ such that $\\alpha$ acts trivially on $H^3(G,U(1))$.\n\nIt would be particularly nice to know if there are examples satisfying all combinations (first but not the second; second but not the first; both).\n\nThe conditions are related in the sense that if the first condition holds for some $A$ and there exists a group homomorphism $\\phi\\colon G\\to A$ such that $g\\mapsto \\phi(g)g$ defines a non-trivial outer automorphism of $G$, then this automorphism acts trivially on the cocycles $Z^3(G/A,U(1))$, and so must act trivially on $H^3(G,U(1))$.\n\nThe answer to this question turns out to be related to the existence of \"unusual\" tensor (but not necessarily braided) auto-equivalences of $\\operatorname{Rep}(D^\\omega(G))$, the category of finite dimensional …",
+  "lean": "theorem main :\n    ∃ (G : Type) (group : AddGroup G),\n      letI := group\n      Finite G ∧ ∃ σ : G ≃+ G,\n        (¬ ∃ z : G, ∀ x, σ x = z + x - z) ∧\n        ∀ f : G → G → G → AddCircle (1 : ℝ),\n          (∀ a b c d, differentialThree f a b c d = 0) →\n          ∃ g : G → G → AddCircle (1 : ℝ),\n            ∀ a b c, f (σ a) (σ b) (σ c) - f a b c = differentialTwo g a b c",
+  "solution": {
+    "problem_id": "mo-240468",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127519",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T04:38:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:46:53Z"
+}

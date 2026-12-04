@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2308.08034",
+  "title": "Log canonical pairs with conjecturally minimal volume",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2308.08034",
+  "module": "OMAStatements.S_arxiv_2308_08034",
+  "file": "statements/arxiv-2308.08034.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2308.08034.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that our examples have the smallest volume in each dimension.\n\nWe construct log canonical pairs $(X,B)$ with $B$ a nonzero reduced divisor and $K_X+B$ ample that have the smallest known volume. We conjecture that our examples have the smallest volume in each dimension. The conjecture is true in dimension 2, by Liu and Shokurov. The examples are weighted projective hypersurfaces that are not quasi-smooth. We also develop an example for a related extremal problem. Esser constructed a klt Calabi-Yau variety which conjecturally has the smallest mld in each dimension (for example, mld $1/13$ in dimension 2 and $1/311$ in dimension 3). However, the example was only worked out completely in dimensions at most 18. We now prove the desired properties of Esser's example in all dimensions (in particular, determining its mld).",
+  "lean": "theorem main :\n    (∀ n : ℕ, 2 ≤ n →\n      (∀ i ≤ n, sylvester i ∣ degree n) ∧\n      ((4 * lastWeight n : ℤ) =\n        if Even n then (sylvester n : ℤ) ^ 2 - sylvester n + 2\n        else (sylvester n : ℤ) ^ 2 - 3 * sylvester n + 4) ∧\n      Odd (lastWeight n) ∧\n      (∀ j ≤ n + 1, ((Finset.range (n + 2)).erase j).gcd (weight n) = 1) ∧\n      ((degree n : ℤ) - ∑ i ∈ Finset.range (n + 2), (weight n i : ℤ) = 1 - lastWeight n) ∧\n      ((degree n : ℚ) / ∏ i ∈ Finset.range (n + 2), (weight n i : ℚ) =\n        1 / ((degree n : ℚ) ^ (n - 1) * lastWeight n)) ∧\n      (1 / ((degree n : ℚ) ^ (n - 1) * lastWeight n) < 1 / 2 ^ 2 ^ n)) ∧\n    (∀ l : List ℤ, altSum l = altSum l.reverse)",
+  "solution": {
+    "problem_id": "arxiv-2308.08034",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127929",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-02T04:31:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:46:59Z"
+}
