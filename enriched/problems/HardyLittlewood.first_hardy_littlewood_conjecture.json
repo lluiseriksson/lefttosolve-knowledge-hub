@@ -1,0 +1,347 @@
+{
+  "id": "HardyLittlewood.first_hardy_littlewood_conjecture",
+  "title": "First Hardy–Littlewood conjecture — first hardy littlewood conjecture",
+  "source": "Wikipedia",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 59,
+  "fame": 85,
+  "points": 107,
+  "ref": "https://en.wikipedia.org/wiki/First_Hardy%E2%80%93Littlewood_conjecture",
+  "module": "FormalConjectures.Wikipedia.HardyLittlewood",
+  "file": "FormalConjectures/Wikipedia/HardyLittlewood.lean",
+  "line": 94,
+  "proofFile": "proofs/HardyLittlewood.first_hardy_littlewood_conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P = (m_1, \\dots, m_k)$ be a tuple of distinct positive even integers. Let\n$\\pi_P(n)$ denote the number of primes $p\\leq n$ such that $(p, p + m_1, \\dots, p + m_k)$\nforms an admissible prime constellation. Let $w(q; m_1, \\dots, m_k)$ denote the\nnumber of distinct residues of $0, m_1, \\dots, m_k$ modulo $q$, and let\n$$\n  C_P = 2 ^ k\\prod_{\\substack{q\\ \\text{prime} \\\\ q\\geq 3}}\n    \\frac{1 - \\frac{w(q; m_1, \\dots, m_k)}{q}}{\\left(1 - \\frac{1}{q}\\right)^{k+1}}.\n$$\nThen\n$$\n  \\pi_P(n)\\sim C_P\\int_2^n\\frac{dt}{\\log^{k+1}t}.\n$$",
+  "lean": "theorem first_hardy_littlewood_conjecture {k : ℕ} (m : Fin k.succ → ℕ) :\n    FirstHardyLittlewoodConjectureFor m",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ (F : ℝ → ℝ) (c : ℝ), Monotone F → 0 ≤ c →\n    Tendsto (fun x : ℝ => (∫ t in 0..x, F t) / x ^ 2) atTop (𝓝 (c / 2)) →\n    Tendsto (fun x : ℝ => F x / x) atTop (𝓝 c)"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    Tendsto (fun x : ℝ => (∑ n ∈ Finset.Ioc 0 ⌊x⌋₊, (x -"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "(∀ {k : ℕ} (m : Fin k.succ → ℕ), m 0 = 0 → StrictMono m → (∀ i ≠ 0, Even (m i)) →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, Nat.numResidues q m < q) →\n    ∀ j : ℕ, ∃ S : Finset {q : ℕ // q.Prime ∧ 3 ≤ q},\n      ∀ s : Finset {q : ℕ // q.Prime ∧"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ {k : ℕ} (m : Fin k.succ → ℕ), m 0 = 0 → StrictMono m → (∀ i ≠ 0, Even (m i)) →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, Nat.numResidues q m < q) →\n    ∀ j : ℕ, ∃ S : Finset {q : ℕ // q.Prime ∧ 3 ≤ q},\n      ∀ s : Finset {q : ℕ // q.Prime ∧ "
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (I : Finset (Fin (k + 2))), I.card = 4 →\n    ∀ (i₀"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (I : Finset (Fin (k + 2))), I.card = 4 →\n    ∀ (i₀"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (W : ℕ), 0 < W → ∀ (r : ZMod W) (c : ℕ), IsUnit (r + (c : ZMod W)) →\n    Tendsto (fun N : ℕ =>\n      (1 / (N : ℝ)) *\n        ∑ n ∈ (Finset.Ioc 0 N).filter (fun n : ℕ => (n : ZMod W) = r),\n          ((W.totient : ℝ) / (W : ℝ) * ArithmeticF"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (i₁ i₂ i₃ : Fin (k + 2)), i₁ ≠ i₂ → i₁ ≠ i₃ → i₂ ≠"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (i₁ i₂ : Fin (k + 2)), i₁ ≠ i₂ →\n    ∀ᶠ s : Finset"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (i₁ i₂ : Fin (k + 2)), i₁ ≠ i₂ →\n    ∀ᶠ s : Finset"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (i₁ i₂ : Fin (k + 2)), i₁ ≠ i₂ →\n    ∀ ε : ℝ, 0 < "
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (i₁ i₂ : Fin (k + 2)), i₁ ≠ i₂ →\n    ∀ ε : ℝ, 0 < "
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (W : ℕ), 0 < W → ∀ (r : ZMod W) (c : ℕ), IsUnit (r + (c : ZMod W)) →\n    Tendsto (fun N : ℕ =>\n      (1 / (N : ℝ)) *\n        ∑ n ∈ (Finset.Ioc 0 N).filter (fun n : ℕ => (n : ZMod W) = r),\n          ((W.totient : ℝ) / (W : ℝ) * ArithmeticF"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (i₁ i₂ : Fin (k + 2)), i₁ ≠ i₂ →\n    ∀ ε : ℝ, 0 < "
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H2.R1.H2.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (I : Finset (Fin (k + 2))), 5 ≤ I.card →\n    ∀ (i₀"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H2.R1.H2.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (I : Finset (Fin (k + 2))), 5 ≤ I.card →\n    ∀ (i₀"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (I : Finset (Fin (k + 2))), I.card = 4 →\n    ∀ (i₀"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (I : Finset (Fin (k + 2))), I.card = 4 →\n    ∀ (i₀"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (i₁ i₂ : Fin (k + 2)), i₁ ≠ i₂ →\n    ∀ᶠ s : Finset"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (i₁ i₂ : Fin (k + 2)), i₁ ≠ i₂ →\n    ∀ᶠ s : Finset"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (I : Finset (Fin (k + 2))), I.card = 4 →\n    ∀ (i₀"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (I : Finset (Fin (k + 2))), I.card = 4 →\n    ∀ (i₀"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (I : Finset (Fin (k + 2))), I.card = 4 →\n    ∀ (i₀"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (I : Finset (Fin (k + 2))), I.card = 4 →\n    ∀ (i₀"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H2.R1.H2.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (I : Finset (Fin (k + 2))), 5 ≤ I.card →\n    ∀ (i₀"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H2.R1.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (I : Finset (Fin (k + 2))), 5 ≤ I.card →\n    ∀ (i₀"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H1.R1.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (i₁ i₂ i₃ : Fin (k + 2)), i₁ ≠ i₂ → i₁ ≠ i₃ → i₂ ≠"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H1.R1.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (i₁ i₂ i₃ : Fin (k + 2)), i₁ ≠ i₂ → i₁ ≠ i₃ → i₂ ≠"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (W : ℕ), 0 < W → ∀ (r : ZMod W) (c : ℕ), IsUnit (r + (c : ZMod W)) →\n    Tendsto (fun N : ℕ =>\n      (1 / (N : ℝ)) *\n        ∑ n ∈ (Finset.Ioc 0 N).filter (fun n : ℕ => (n : ZMod W) = r),\n          ((W.totient : ℝ) / (W : ℝ) * ArithmeticF"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (i₁ i₂ : Fin (k + 2)), i₁ ≠ i₂ →\n    ∀ᶠ s : Finset"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (I : Finset (Fin (k + 2))), I.card = 4 →\n    ∀ (i₀"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (I : Finset (Fin (k + 2))), 5 ≤ I.card →\n    ∀ (i₀"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (i₁ i₂ i₃ : Fin (k + 2)), i₁ ≠ i₂ → i₁ ≠ i₃ → i₂ ≠"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (i₁ i₂ i₃ : Fin (k + 2)), i₁ ≠ i₂ → i₁ ≠ i₃ → i₂ ≠"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (i₁ i₂ i₃ : Fin (k + 2)), i₁ ≠ i₂ → i₁ ≠ i₃ → i₂ ≠"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (I : Finset (Fin (k + 2))), 4 ≤ I.card →\n    ∀ ε :"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (i₁ i₂ : Fin (k + 2)), i₁ ≠ i₂ →\n    ∀ ε : ℝ, 0 < "
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (I : Finset (Fin (k + 2))), 3 ≤ I.card →\n    ∀ ε :"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ (W : ℕ), 0 < W → ∀ (a : ZMod W), IsUnit a →\n    Tendsto (fun N : ℕ =>\n      ((W.totient : ℝ) / (N : ℝ)) *\n        ∑ n ∈ (Finset.Ioc 0 N).filter (fun n : ℕ => (n : ZMod W) = a),\n          ArithmeticFunction.vonMangoldt n)\n      atTop (𝓝 1)"
+    },
+    {
+      "id": "HardyLittlewood.first_hardy_littlewood_conjecture.R2.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ {k : ℕ} (m : Fin (k + 2) → ℕ), m 0 = 0 → (∀ i ≠ 0, Even (m i)) →\n    Function.Injective m →\n    (∀ q : {q : ℕ // q.Prime ∧ 3 ≤ q}, ¬ Function.Surjective (fun i => (m i : ZMod q))) →\n    ∀ (I : Finset (Fin (k + 2))), 2 ≤ I.card →\n    ∀ ε :"
+    }
+  ],
+  "enriched_utc": "2026-12-04T15:44:36Z"
+}

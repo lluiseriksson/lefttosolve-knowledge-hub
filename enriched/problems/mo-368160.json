@@ -1,0 +1,37 @@
+{
+  "id": "mo-368160",
+  "title": "Units in group rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368160",
+  "module": "OMAStatements.S_mo_368160",
+  "file": "statements/mo-368160.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368160.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be any field with $p$ elements and $G$ be any finite $p$-group, combining together they form a group ring $FG$. And $V(FG)$ denotes group of units of coefficient-sum equal to 1 in $FG$. We have $V(FG)=N\\rtimes G$ for some subgroup $N$, iff we can have a group homomorphism $$f:V(FG)\\rightarrow G,$$ which fixes elements of $G$ and sends the complement part to $1_G$.\n\nMy question here is assuming that one of two above conditions hold for some finite $p$-group $G$, what can we say about any subgroup $H$ of $G$ ?\n\nI mean, will it satisfy any of the above two equivalent conditions ? I am not able to show it . According to me, this condition will not get inherited for any general subgroup $H$. There must be some extra condition on the subgroup, which I am trying to get. Please help me out this situation.",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (F : Type) [Field F], Nat.card F = p →\n    ∀ (G : Type) [Group G] [Finite G], IsPGroup p G → HasRetraction F G →\n    ∀ (H : Type) [Group H] (i : H →* G), Function.Injective i → HasRetraction F H",
+  "solution": {
+    "problem_id": "mo-368160",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81397",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T04:34:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:14Z"
+}

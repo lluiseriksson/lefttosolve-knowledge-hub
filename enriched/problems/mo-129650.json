@@ -1,0 +1,36 @@
+{
+  "id": "mo-129650",
+  "title": "Placing Bounds on Correlation/Covariance Through Correlation with an Intermediate Variable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/129650",
+  "module": "OMAStatements.S_mo_129650",
+  "file": "statements/mo-129650.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-129650.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to make the most of computations that have already been performed in previous steps of an algorithm. Throughout this problem statement I am only mentioning correlation, but I think it is essentially an equivalent question if I replace \"correlation\" with \"covariance\".\n\nSuppose I have samples of three random variables $X_1$, $X_2$, and $X_3$ (each a column vector of dimensions $(n, 1)$). If I have already computed 2 correlations $c_{1, 2} = cor(X_1, X_2)$ and $c_{1, 3} = cor(X_1, X_3)$, what can I say about the remaining correlation $c_{2, 3} = cor(X_2, X_3)$? It seems like I should be able to place upper and lower bounds $c_{2, 3}$.\n\nOne possible example is that if there is high positive correlation between $X_1$ and $X_2$ and also between $X_1$ and $X_3$, then I'd like to show that there must be a reasonably strong positive correlation between $X_2$ and $X_3$ (by computing the bounds ($b_1$ and $b_2$):\n\n$c_{1, 2} = 0.99$\n\n$c_{1, 3} = 0.99$\n\n$b_1 \\le c_{2, 3} \\le b_2$\n\nThe information I have available about $X_1$, $X_2$ and $X_3$ is there sum and sum of squares: $\\sum_j x_{i, j} \\\\ \\\\ i \\in {1, 2, 3}$ $\\\\ \\\\ \\\\ $ $\\sum_j x_{i, j}^2 \\\\ \\\\ i \\in {1, 2, 3}$. Based on those …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (a b : ℝ), R n a b ⊆\n      Set.Icc (a * b - Real.sqrt ((1 - a ^ 2) * (1 - b ^ 2)))\n        (a * b + Real.sqrt ((1 - a ^ 2) * (1 - b ^ 2)))) ∧\n    (∀ (n : ℕ), 4 ≤ n → ∀ a ∈ Set.Icc (-1 : ℝ) 1, ∀ b ∈ Set.Icc (-1 : ℝ) 1,\n      R n a b = Set.Icc (a * b - Real.sqrt ((1 - a ^ 2) * (1 - b ^ 2)))\n        (a * b + Real.sqrt ((1 - a ^ 2) * (1 - b ^ 2))))",
+  "solution": {
+    "problem_id": "mo-129650",
+    "handle": "zarnab222-dev",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/153767",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T15:32:38.786784+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:29Z"
+}

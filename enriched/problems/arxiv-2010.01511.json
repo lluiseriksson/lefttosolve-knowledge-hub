@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2010.01511",
+  "title": "Conjugates of Pisot numbers",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2010.01511",
+  "module": "OMAStatements.S_arxiv_2010_01511",
+  "file": "statements/arxiv-2010.01511.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2010.01511.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In particular, we conjecture that for $q \\in (1,2)$ we have $|q'| \\geq \\frac{\\sqrt{5}-1}{2}$ for all conjugates $q'$ of $q$. Further, for $m \\geq 3$, we conjecture that for all Pisot numbers $q \\in (m, m+1)$ we have $|q'| \\geq \\frac{m+1-\\sqrt{m^2+2m-3}}{2}$.\n\nIn this paper we investigate the Galois conjugates of a Pisot number $q \\in (m, m+1)$, $m \\geq 1$. In particular, we conjecture that for $q \\in (1,2)$ we have $|q'| \\geq \\frac{\\sqrt{5}-1}{2}$ for all conjugates $q'$ of $q$. Further, for $m \\geq 3$, we conjecture that for all Pisot numbers $q \\in (m, m+1)$ we have $|q'| \\geq \\frac{m+1-\\sqrt{m^2+2m-3}}{2}$. A similar conjecture if made for $m =2$. We conjecture that all of these bounds are tight. We provide partial supporting evidence for this conjecture. This evidence is both of a theoretical and computational nature. Lastly, we connect this conjecture to a result on the dimension of Bernoulli convolutions parameterized by $β$, whose conjugate is the reciprocal of a Pisot number.",
+  "lean": "theorem main :\n    (∀ q : ℝ, IsPisot q → 1 < q → q < 2 →\n      ∀ z : ℂ, Polynomial.aeval z (minpoly ℚ q) = 0 →\n        (Real.sqrt 5 - 1) / 2 ≤ ‖z‖) ∧\n    (∀ m : ℕ, 3 ≤ m → ∀ q : ℝ, IsPisot q → (m : ℝ) < q → q < (m : ℝ) + 1 →\n      ∀ z : ℂ, Polynomial.aeval z (minpoly ℚ q) = 0 →\n        ((m : ℝ) + 1 - Real.sqrt ((m : ℝ) ^ 2 + 2 * m - 3)) / 2 ≤ ‖z‖)",
+  "solution": {
+    "problem_id": "arxiv-2010.01511",
+    "handle": "n1stal",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177647#proofs/arxiv-2010.01511.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T15:30:31.131247+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:30Z"
+}

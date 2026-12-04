@@ -1,0 +1,37 @@
+{
+  "id": "mo-422941",
+  "title": "The figure eight knot complement in $S^3$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/422941",
+  "module": "OMAStatements.S_mo_422941",
+  "file": "statements/mo-422941.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422941.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently I have been going through the book Hyperbolic Knot Theory by Jessica Purcell. Exercise 5.4 (on page 101) gives us a presentation of the fundamental group of $S^3 - K$ where $K$ is the figure-eight knot. The presentation is\n\n$$\\pi_1(S^3-K)= \\langle a,b : yay^{-1}=b \\rangle$$\n\nHere $y=a^{-1}bab^{-1}$. Also we are given a representation into $PSL(2,\\mathbb{C})$ by\n\n$$ \nA =\\begin{bmatrix} \n 1 & 1\\\\\n 0 & 1 \n\\end{bmatrix}\n\\quad\n\\mbox{and}\n\\quad\nB=\\begin{bmatrix} \n 1 & 0\\\\\n-\\omega & 1\n\\end{bmatrix}\n$$\n\nHhere $\\omega$ is a non-trivial third root of unity. Taking $\\Gamma = \\langle A,B \\rangle$ we find that $\\Gamma$ acts on hyperbolic space $\\mathbb{H}^3$ (thinking of $\\mathbb{H}^3$ as the upper half space model). Now my question is the following:\n\nAre there two elements $\\alpha$ and $\\beta$ in $\\Gamma$ such that $\\alpha$ is hyperbolic (the trace squared is real and greater than four), such that $\\beta$ is strictly loxodromic (the trace squared is not in the interval $[0, \\infty)$), and such that the fixed points of $\\alpha$ and $\\beta$ are in the same line and the geodesics passing through the fixed points do not intersect?\n\n(Said another way: Let $g_{\\alpha}$ and $g_\\beta$ be the …",
+  "lean": "theorem main :\n    ∀ w : ℂ, w ^ 3 = 1 → w ≠ 1 →\n      ∃ a ∈ groupLift w, ∃ b ∈ groupLift w,\n        (∃ r : ℝ, 4 < r ∧ (Matrix.trace a.1) ^ 2 = (r : ℂ)) ∧\n        (¬ ∃ r : ℝ, 0 ≤ r ∧ (Matrix.trace b.1) ^ 2 = (r : ℂ)) ∧\n        ∃ p d : ℂ, ∃ L K : Set (ℝ × ℝ),\n          d ≠ 0 ∧ axisOn a p d L ∧ axisOn b p d K ∧ Disjoint L K",
+  "solution": {
+    "problem_id": "mo-422941",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/153971",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T15:40:25.566005+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:24Z"
+}

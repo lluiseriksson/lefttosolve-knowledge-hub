@@ -1,0 +1,36 @@
+{
+  "id": "mo-343856",
+  "title": "Restrictions of a local diffeomorphism",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/343856",
+  "module": "OMAStatements.S_mo_343856",
+  "file": "statements/mo-343856.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343856.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering if a local diifeomorphism has the following property (prove or disprove):\n\nLet $M,N$ be differentiable manifolds, and $f:M \\to N$ be a local diffeomorphism. Suppose $Z$ is a closed subset in $N$ such that the restriction\n$$\nf|_{f^{-1}(Z)}: f^{-1}(Z) \\to Z\n$$\nis a bijection. Then there exists an open neighborhood $U$ of $f^{-1}(Z)$ in $M$ such that the restriction $$f|_U: U \\to f(U)$$ is a diffeomorphism.\n\nThank you!",
+  "lean": "theorem main : ∀ (m n : ℕ)\n    (M : Type) [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin m)) M]\n    [IsManifold (𝓡 m) ∞ M] [T2Space M] [SecondCountableTopology M]\n    (N : Type) [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin n)) N]\n    [IsManifold (𝓡 n) ∞ N] [T2Space N] [SecondCountableTopology N]\n    (f : M → N) (Z : Set N),\n    IsLocalDiffeomorph (𝓡 m) (𝓡 n) ∞ f → IsClosed Z → Set.BijOn f (f ⁻¹' Z) Z →\n    ∃ U : Opens M, f ⁻¹' Z ⊆ (U : Set M) ∧ ∃ V : Opens N,\n      ∃ Φ : Diffeomorph (𝓡 m) (𝓡 n) U V ∞, ∀ x : U, ((Φ x : V) : N) = f x",
+  "solution": {
+    "problem_id": "mo-343856",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/115687",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-11-30T23:59:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:23Z"
+}

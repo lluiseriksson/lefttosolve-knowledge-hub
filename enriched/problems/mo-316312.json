@@ -1,0 +1,36 @@
+{
+  "id": "mo-316312",
+  "title": "Asymptotic upper bound for partial binomial-like sum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/316312",
+  "module": "OMAStatements.S_mo_316312",
+  "file": "statements/mo-316312.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316312.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to upper bound the quantity $$\\sum_{i\\le \\alpha n} \\binom{n}{i}\\lambda^i$$, where ${\\lambda>1}$, $0<\\alpha<1$. It is not the same as partial sum of binomial coefficients. An asymptotic upper bound works for me. This answer provides an approximation, but I want an upper bound. I can use the last term approximation, but I want something that is simpler, as in not involving binomial coefficients.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (α w : ℝ), 1 < w → 0 < α → α < 1 →\n    let t := min 1 (α / (w * (1 - α)))\n    (∑ i ∈ (Finset.range (n + 1)).filter (fun (i : ℕ) => (i : ℝ) ≤ α * n),\n      (n.choose i : ℝ) * w ^ i) ≤ (1 + w * t) ^ n / t ^ (α * n)",
+  "solution": {
+    "problem_id": "mo-316312",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/78286",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T04:28:31.695012+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:17Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a347769",
+  "title": "A347769: a(0) = 0; a(1) = 1; for n > 1, a(n) = A001065(a(n-1)) = sigma(a(n-1)) - a(n-1) (the sum of aliquot parts of a(n-1)) if this is not",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A347769",
+  "module": "OMAStatements.S_oeis_a347769",
+  "file": "statements/oeis-a347769.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a347769.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This sequence is a permutation of the nonnegative integers iff Catalan's aliquot sequence conjecture (also called Catalan-Dickson conjecture) is true.",
+  "lean": "theorem main : ∀ a : ℕ → ℕ, IsA347769 a → (Function.Bijective a ↔ CatalanDickson)",
+  "solution": {
+    "problem_id": "oeis-a347769",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118407",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T00:53:41.305779+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:20Z"
+}

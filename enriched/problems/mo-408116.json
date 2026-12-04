@@ -1,0 +1,36 @@
+{
+  "id": "mo-408116",
+  "title": "Factoring a function from a finite set to itself",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/408116",
+  "module": "OMAStatements.S_mo_408116",
+  "file": "statements/mo-408116.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408116.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a finite set and $f: S \\to S$ be a function. Let $k = |f(S)|$ and let $\\alpha$ be the partition of $S$ into $f$-fibers, i.e. $\\alpha = \\{ \\alpha_t \\}_{t \\in f(S)}$ where $\\alpha_t = f^{-1}(\\{t \\})$. Then $\\sum_{t \\in f(S)} |\\alpha_t|$ is a partition of $|S|$ with $k$ nonempty parts.\n\nI would really like to have a nice expression, or indeed bijection, for the number of pairs $g, h: S \\to S$ such that $f = g \\circ h$. These can be enumerated in a naive way with Bell and Stirling numbers of the second kind, by considering that the $h$-fibers need to refine $\\alpha$ and $g(S)$ needs to contain $f(S)$ (and the $g$-fibers need to partition $h(S)$ in the right way), but the expression is not enlightening at all. If there's some nice identity or known bijective correspondence to which someone could point me, I'd be very grateful.",
+  "lean": "theorem main :\n    (∀ (S : Type) [Finite S] (f₁ f₂ : S → S),\n      (∀ x y, f₁ x = f₁ y → f₂ x = f₂ y) → numFact f₁ ≤ numFact f₂) ∧\n    (∀ (S : Type) [Finite S] (f : S → S) (c : S), numFact f ≤ numFact (fun _ : S => c))",
+  "solution": {
+    "problem_id": "mo-408116",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154057",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T15:40:30.057046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:05Z"
+}

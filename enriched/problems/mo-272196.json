@@ -1,0 +1,36 @@
+{
+  "id": "mo-272196",
+  "title": "A question about projectivity of $M\\otimes F$ where $F$ is faithfully flat",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/272196",
+  "module": "OMAStatements.S_mo_272196",
+  "file": "statements/mo-272196.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272196.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(R,\\mathfrak{m})$ be a commutative noetherian local ring. Let $\\Lambda$ be an $R$-algebra which is finitely generated as an $R$-module. Let $M$ be a finitely generated $\\Lambda$-module. If $\\widehat{M}$(the $\\mathfrak{m}$-adic completion of $M$) is a projective $\\widehat{‎‎\\Lambda}$-module, then can we prove that $M$ is a projective $\\Lambda$-module?\n\nIn fact, this problem can be generalized to the following question:\nLet $R$ ans $S$ be two commutative noetherian local rings and let $S$ be a faithfully falt $R$-algebra. Let $\\Lambda$ be a finitely generated $R$-module. Let $M$ be a finite $\\Lambda$-module. If $M\\otimes_RS$ is a projective $\\Lambda\\otimes_RS$-module, then can we deduce that $M$ is a projective $\\Lambda$-module?\nHow can we prove it?",
+  "lean": "theorem main :\n    ∀ (R S Λ M : Type)\n      [CommRing R] [IsNoetherianRing R] [IsLocalRing R]\n      [CommRing S] [IsNoetherianRing S] [IsLocalRing S]\n      [Algebra R S] [Module.FaithfullyFlat R S]\n      [Ring Λ] [Algebra R Λ] [Module.Finite R Λ]\n      [AddCommGroup M] [Module Λ M] [Module R M] [IsScalarTower R Λ M]\n      [Module.Finite Λ M],\n      @Module.Projective (Λ ⊗[R] S) _ (M ⊗[R] S) _ (baseChangeModule R S Λ M) →\n      Module.Projective Λ M",
+  "solution": {
+    "problem_id": "mo-272196",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/153944",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T15:36:33.523046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:24Z"
+}

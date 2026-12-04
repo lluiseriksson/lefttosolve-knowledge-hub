@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a387160",
+  "title": "A387160: Terms of the form prime * m^2 in A351554.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A387160",
+  "module": "OMAStatements.S_oeis_a387160",
+  "file": "statements/oeis-a387160.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a387160.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: This sequence has no common terms with A228058. See comments in A386430.",
+  "lean": "theorem main : ∀ k : ℕ, InA387160 k → ¬ InA228058 k",
+  "solution": {
+    "problem_id": "oeis-a387160",
+    "handle": "gblacher2",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118473",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T00:35:47.984039+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:06Z"
+}

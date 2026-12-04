@@ -1,0 +1,36 @@
+{
+  "id": "mo-198857",
+  "title": "Coupon Collector Problem for Non-Uniform Coupons: Bound on the number of missed Coupons",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/198857",
+  "module": "OMAStatements.S_mo_198857",
+  "file": "statements/mo-198857.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-198857.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\mathcal B=\\{1,2,..,b\\}$ is the set of all possible coupons, with $\\mathbf p = ( p_1,p_2,...,p_b)$ assigning the probability of occurrence for all coupons in $\\mathcal B$. \n\n• The \"traditional coupon collecting problem\" can be summarized as follows:\nAssume we have a variable numbers $n$ of draws from a non-depleting set of coupons (urn with coupons distributed as $\\mathbf p$). We can count the drawn numbers of coupons according the different kinds of coupons in $\\mathcal B$ with a occupancy vector $(X_1,X_2,..X_b)$, with $X_i$ is the number of coupons from type $i$, and $\\sum_i X_i=n$. A prominent problem investigate in $\\mathbb E[n]$, i.e. expected number of needed to fulfill a constraint on minimal quotas $X_i \\geq q_i$, with predefined quotas $\\mathbf q = ( q_1,q_2,...,q_b)$. Investigated, e.g. in [1,2].\n\n• A kind twisted problem I am interested in is the following:\nAssume we have a fixed number of $N$ draws from the urn of coupons with non-uniform distribution $\\mathbf p$, can estimate or bound the number of coupon-types, which we will not observe in our $N$ draws? To be more formal, let $Y_i$ be an indicator variable with $Y_i=1$ for $X_i=0$ otherwise $Y_i=0$, and we …",
+  "lean": "theorem main :\n    ∀ (b N : ℕ), 0 < b → ∀ (p : Fin b → ℝ), (∀ i, 0 ≤ p i) → ∑ i, p i = 1 →\n    let u := (1 : ℝ) / b\n    let tv := (∑ i, |p i - u|) / 2\n    expectedMissed N p = (∑ i, (1 - p i) ^ N) ∧\n      |expectedMissed N p - b * (1 - u) ^ N| ≤ 2 * N * tv",
+  "solution": {
+    "problem_id": "mo-198857",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/78084",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T04:34:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:15Z"
+}

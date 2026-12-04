@@ -1,0 +1,37 @@
+{
+  "id": "mo-366379",
+  "title": "Uniqueness of solutions of Young differential equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/366379",
+  "module": "OMAStatements.S_mo_366379",
+  "file": "statements/mo-366379.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-366379.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following one dimensional Young differential equation:\n\\begin{align*}\n&Y_t=\\int_0^t Y_s dX_s,\\quad t\\in[0,1];\\\\\n&Y_0=0.\n\\end{align*}\n\nHere the driving process $X$ is a bounded functions $[0,1]\\to\\mathbb{R}$, which is $\\beta$-Holder with $\\beta<1/2$.\n\nIf $Y$ is an $\\alpha$-Holder function, $\\alpha>1-\\beta$, then this equation is well defined (because the integral then becomes just the Young integral).\n\nQuestion: how to prove that the only solution to this equation in the class of $\\alpha$-Holder functions is $Y\\equiv0$?\n\nWarning: note that $\\beta<1/2$! If $\\beta>1/2$, then this result is standard, but what to do if $\\beta<1/2$?\n\nFailed solution attempt\n\nDenote by $[X]_{\\beta,[0,T]}$, $[Y]_{\\alpha,[0,T]}$ the corresponding Holder norms of $X$ and $Y$ on the interval $[0,T]$, respectively. Then the standard inequality for the Young integral implies\n$$\n|Y_t-Y_s-Y_s(X_t-X_s)|\\le C[X]_{\\beta,[0,T]}[Y]_{\\alpha,[0,T]} (t-s)^{\\alpha+\\beta},\\quad s,t\\in[0,T].\n$$\nThis in turn leads\n$$\n|Y_t-Y_s|\\le C[X]_{\\beta,[0,T]}[Y]_{\\alpha,[0,T]} (t-s)^{\\alpha+\\beta}+|Y_s|\\,|X_t-X_s|,\n$$\nand thus\n$$\n[Y]_{\\beta,[0,T]}\\le C[X]_{\\beta,[0,T]}[Y]_{\\alpha,[0,T]} …",
+  "lean": "theorem main :\n    ∀ (X Y : ℝ → ℝ) (α β : ℝ), 0 < β → β < 1 / 2 → 1 - β < α →\n      (∃ M : ℝ, ∀ t ∈ Icc (0 : ℝ) 1, |X t| ≤ M) →\n      HolderUnit X β → HolderUnit Y α →\n      ((Y 0 = 0 ∧ ∀ t ∈ Icc (0 : ℝ) 1, HasYoungIntegral X Y 0 t (Y t)) ↔\n        ∀ t ∈ Icc (0 : ℝ) 1, Y t = 0)",
+  "solution": {
+    "problem_id": "mo-366379",
+    "handle": "scott-cmd11",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/153967",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T15:36:31.763822+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:10Z"
+}

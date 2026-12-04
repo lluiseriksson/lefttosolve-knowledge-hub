@@ -1,0 +1,37 @@
+{
+  "id": "mo-509120",
+  "title": "(Homological) interpretation of the Moore penrose number",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/509120",
+  "module": "OMAStatements.S_mo_509120",
+  "file": "statements/mo-509120.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A=KQ/I$ be a finite dimensional quiver algebra with connected acyclic quiver $Q$ and admissible relations $I$.\nLet $W$ be the Cartan matrix of $A$ (which we can assume to be lower triangular with ones on the diagonal).\nLet $M:=W-id$, which is a nilpotent matrix, and let $N$ be the Moore-Penrose inverse of M.\nDefine the Moore penrose number of $A$ as the sum of all entries of $N$.(this is inspired by the magnitude of $A$, see https://www.research.ed.ac.uk/en/publications/on-the-magnitude-of-a-finite-dimensional-algebra/ ).\n\nI noted that for many algebras $A$, the Moore penrose number seems to be a natural number.\nFor example for linear Nakayama algebras, it is given by the bounce count ( https://findstat.org/StatisticsDatabase/St000306/) of the corresponding Dyck path and for incidence algebras of bounded posets it is equal to one. But there exists connected posets whose incidence algebra has a non-integer Moore Penrose number.\n\nQuestion: Is there a general nice criterion when the Moore Penrose number is a natural number? Does it have a nice homological interpretation as the magnitude does (for example via Ext-spaces)?",
+  "lean": "theorem main :\n    ∀ M : Matrix (Fin 5) (Fin 5) ℝ,\n      M = !![0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 1, 0, 1, 0, 0; 0, 1, 1, 0, 0] →\n      ∀ N : Matrix (Fin 5) (Fin 5) ℝ,\n        M * N * M = M → N * M * N = N → (M * N).transpose = M * N → (N * M).transpose = N * M →\n          ∑ i, ∑ j, N i j = 4 / 3 ∧ ¬ ∃ k : ℤ, ∑ i, ∑ j, N i j = k",
+  "solution": {
+    "problem_id": "mo-509120",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/153842",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T15:36:31.170791+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:27Z"
+}

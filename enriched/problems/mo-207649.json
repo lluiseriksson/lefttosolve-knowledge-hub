@@ -1,0 +1,36 @@
+{
+  "id": "mo-207649",
+  "title": "What is the probability that a Gaussian random variable is the largest of three Gaussian random variables?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/207649",
+  "module": "OMAStatements.S_mo_207649",
+  "file": "statements/mo-207649.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207649.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider three independent, normally distributed RVs: $YA \\sim N(a,\\sigma ^{2}),$ $%\nYB\\sim N(b,\\sigma ^{2})$ and $YC\\sim N(c,\\sigma ^{2})$.\n\nWhat is the probability that $YA$ is the maximum?: $$\\Pr (YA>YB \\;\\;\\mbox{and} \\;\\;YA>YC)=IA=\\int_{-\\infty }^{\\infty }\\Phi (\\frac{Y-b}{%\n\\sigma })\\Phi (\\frac{Y-c}{\\sigma })\\phi (\\frac{Y-a}{\\sigma })dY$$\n\nMy first thought was to differentiate $IA$ with respect to $b$ and $c$, complete the square and exploit that $$\\int_{-\\infty }^{\\infty }\\frac{\\sqrt{3}}{\\sigma}\\phi \\left(\\frac{Y-\\frac{a+b+c}{2}}{%\n\\sigma /\\sqrt{3} }\\right)dY=1$$ to remove the integral over $Y$. \nTherefore, $$\\frac{d^2IA}{dbdc}\\propto \\exp \\left(-\\frac{a^2-2 a y+b^2-2 b y+c^2-2 cy+3 y^2}{2 \\sigma ^2}\\right)$$.\nUnfortunately, I cannot figure how to integrate with respect to $b$ and $c$ to get back to $IA$. \nAny suggestions would be much appreciated.",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (m : Fin 3 → ℝ) (σ : ℝ) (_hσ : 0 < σ)\n      (X : Fin 3 → Ω → ℝ),\n    iIndepFun X P →\n    (∀ i, HasLaw (X i) (gaussianReal (m i) (σ^2).toNNReal) P) →\n    P {w | X 1 w < X 0 w ∧ X 2 w < X 0 w} =\n      correlatedTail ((m 1 - m 0)/(Real.sqrt 2 * σ)) ((m 2 - m 0)/(Real.sqrt 2 * σ))",
+  "solution": {
+    "problem_id": "mo-207649",
+    "handle": "FarzanAhmedHossain",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154047",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T15:40:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:12Z"
+}

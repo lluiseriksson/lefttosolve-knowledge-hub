@@ -1,0 +1,37 @@
+{
+  "id": "mo-430662",
+  "title": "Commutative Banach algebras with zero-dimensional maximal ideal space and disjoint supports of Gelfand transforms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/430662",
+  "module": "OMAStatements.S_mo_430662",
+  "file": "statements/mo-430662.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430662.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a commutative semi-simple unital Banach algebra and let $\\Delta$ be the maximal ideal space of $A$. Denote by $\\widehat{\\cdot}\\colon A\\to C(\\Delta)$ the Gelfand transform.\n\nIf $\\Delta$ is zero-dimensional, can we find for any $a,b\\in A$ and $\\varepsilon > 0$ new elements\n\n• $a^\\prime, b^\\prime\\in A$ such that $\\|a-a^\\prime\\|, \\|b-b^\\prime\\| < \\varepsilon$,\n\n• $ab = a^\\prime b^\\prime$, and\n\n• $\\widehat{a^\\prime}^{-1}(0) \\cap \\widehat{b^\\prime}^{-1}(0) = \\emptyset$?\n\nThis is possible when $A = C(\\Delta)$ or $A = BV[0,1]$ (the algebra of functions of bounded variation), but not sure otherwise, when the Gelfand transform shirnks elements too much. I've tried using the Shilov idempotent theorem, but it gives no control over the norm of the projections in $A$ corresponding to clopen subsets of $\\Delta$.\n\nAre there some natural extra assumptions that would make it work?",
+  "lean": "theorem main : ∀ (A : Type) [NormedCommRing A] [NormedAlgebra ℂ A] [CompleteSpace A],\n    (∀ x : A, (∀ χ : characterSpace ℂ A, χ x = 0) → x = 0) →\n    TopologicalSpace.IsTopologicalBasis {V : Set (characterSpace ℂ A) | IsClopen V} →\n    ∀ (a b : A) (ε : ℝ), 0 < ε →\n      ∃ a' b' : A, ‖a - a'‖ < ε ∧ ‖b - b'‖ < ε ∧ a * b = a' * b' ∧\n        ∀ χ : characterSpace ℂ A, χ a' ≠ 0 ∨ χ b' ≠ 0",
+  "solution": {
+    "problem_id": "mo-430662",
+    "handle": "ogaarden",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/153694",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T15:26:59.637796+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:03Z"
+}

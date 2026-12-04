@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a321729",
+  "title": "A321729: Number of integer partitions of n whose Young diagram can be partitioned into vertical sections of the same sizes as the parts of ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A321729",
+  "module": "OMAStatements.S_oeis_a321729",
+  "file": "statements/oeis-a321729.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a321729.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) is the number of half-loop-graphical partitions of n. An integer partition is half-loop-graphical if it comprises the multiset of vertex-degrees of some graph with half-loops, where a half-loop is an edge with one vertex, to be distinguished from a full loop, which has two equal vertices.",
+  "lean": "theorem main : ∀ n : ℕ, a n = h n",
+  "solution": {
+    "problem_id": "oeis-a321729",
+    "handle": "ctm001",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118146",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-11-30T23:59:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:23Z"
+}

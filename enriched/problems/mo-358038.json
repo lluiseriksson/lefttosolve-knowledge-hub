@@ -1,0 +1,37 @@
+{
+  "id": "mo-358038",
+  "title": "When is the log-permanent concave?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/358038",
+  "module": "OMAStatements.S_mo_358038",
+  "file": "statements/mo-358038.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358038.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\operatorname{PSD}_n$ be the cone of $n\\times n$ semidefinite positive matrices. For any $X\\in \\operatorname{PSD}_n$, define $$f(X)=\\log(\\det(X)).$$ Then $f$ is a concave function on $\\operatorname{PSD}_n$. This fact has some significance in convex optimization.\n\nIs there an analogous result for the permanent? In particular, if we define\n$$g(X)=\\log(\\operatorname{Perm}(X)),$$ can we identify some non-trivial set $M$ of matrices over which $g$ is concave (or convex for that matter)?\n\n(I'm hoping for some set larger than \"diagonal matrices\".)\n\nEDIT: In the comments below, Mark L. Stone included a reference to a very interesting theorem; here's the relevant part.\n\nLet $H_n$ be the set of $n\\times n$ Hermitian matrices. For $X,Y\\in H_n$, we say that $X\\preccurlyeq Y$ iff $Y-X$ is semidefinite positive. Let $S_n$ be the group of permutations on $n$ objects, and $G$ a subgroup of $S_n$.\n\nWe define a function $d:H_n \\rightarrow R$ for an irreducible character $\\chi$ of $G$ by:\n$$d(X)=\\sum_{\\sigma\\in G} \\chi(\\sigma) \\prod_{i=1}^{n} X_{\\sigma(i),i}$$\n\n(Note that the determinant and the permanent are instances of this function, as are, I think, the immanants.)\n\nTheorem: If $X,Y\\in …",
+  "lean": "theorem main :\n    (∀ t ∈ Set.Icc (-1 : ℝ) 1, (symmetricMatrix 1 t).PosSemidef) ∧\n    ConvexOn ℝ (Set.Icc (-1 : ℝ) 1) (fun t ↦ Real.log (symmetricMatrix 1 t).permanent) ∧\n    (∀ t ∈ Set.Ici (1 : ℝ), (symmetricMatrix t 1).PosSemidef) ∧\n    ConcaveOn ℝ (Set.Ici (1 : ℝ)) (fun t ↦ Real.log (symmetricMatrix t 1).permanent)",
+  "solution": {
+    "problem_id": "mo-358038",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/153990",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T15:40:29.183241+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:10Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-133449",
+  "title": "Signless Stirling Numbers of 1st Kind and Probabilistic Descent",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/133449",
+  "module": "OMAStatements.S_mo_133449",
+  "file": "statements/mo-133449.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133449.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to see more clearly the reason behind the connection of the two following situations:\n\nSituation 1: The signless Stirling numbers of the first kind, where $s(n,k)$ counts the number of permutations of $n$ elements that are comprised of a $k$ number of cycles.\n\nSituation 2: Starting at $n$, choose a random integer in $0$ to $n-1$ (with equal likelihood). If you pick $0$, stop and say the process took 1 step. Otherwise repeat, counting the number of steps until $0$. Let $P(n,k)$ be the probability of starting at $n$ and taking $k$ steps to reach $0$. (You can think of this process as doing the Euclidean Algorithm where the remainders are always taken between $0$ and one less than the previous remainder.)\n\nWorking through a recursive computation for $P(n,k)$ leads to the fact that $$P(n,k) = \\frac{s(n,k)}{n!}$$ (since $n!P(n,k)$ satisfies the same recursive formula as the signless Stirling numbers of the first kind. I can show the details if you think it'd help.)\n\nMy question: What is the relationship/reason behind the above equality? How does $s(n,k)$ count descents of length $k$ and/or vice versa? \n\nFor example: Take $n=4$, and $k=2$. Then $s(4,2) = 11$ coming from the …",
+  "lean": "theorem main : (∀ n (σ : Perm (Fin n)), ∃! ds : List ℕ, (∀ d ∈ ds, 0 < d) ∧\n      ds.sum = n ∧ ds.length = cycleCount σ ∧ follows ds (Fin n) σ) ∧\n    ∀ n (ds : List ℕ), (∀ d ∈ ds, 0 < d) → ds.sum = n →\n      (Nat.card {σ : Perm (Fin n) // follows ds (Fin n) σ} : ℚ) / n.factorial =\n        pathProb n ds",
+  "solution": {
+    "problem_id": "mo-133449",
+    "handle": "FarzanAhmedHossain",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/153603",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T15:26:58.413125+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:32Z"
+}

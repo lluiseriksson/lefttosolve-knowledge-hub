@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2008.08183",
+  "title": "The Toughness of Kneser Graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2008.08183",
+  "module": "OMAStatements.S_arxiv_2008_08183",
+  "file": "statements/arxiv-2008.08183.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2008.08183.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "He conjectured that this lower bound can be improved to $\\ell / λ-1$ and this conjecture is still open. In all these cases, the toughness is attained by the complement of a maximum independent set and we conjecture that this is the case for any $k\\geq 5$ and $n\\geq 2k+1$.\n\nThe \\textit{toughness} $t(G)$ of a graph $G$ is a measure of its connectivity that is closely related to Hamiltonicity. Brouwer proved the lower bound $t(G) > \\ell / λ- 2$ on the toughness of any connected $\\ell$-regular graph, where $ λ$ is the largest nontrivial eigenvalue of the adjacency matrix. He conjectured that this lower bound can be improved to $\\ell / λ-1$ and this conjecture is still open. Brouwer also observed that many families of graphs (in particular, those achieving equality in the Hoffman ratio bound for the independence number) have toughness exactly $\\ell / λ$. Cioabă and Wong confirmed Brouwer's observation for several families of graphs, including Kneser graphs $K(n,2)$ and their complements, with the exception of the Petersen graph $K(5,2)$. In this paper, we extend these results and determine the toughness of Kneser graphs $K(n,k)$ when $k\\in \\{3,4\\}$ and $n\\geq 2k+1$ as well as for $k\\geq 5$ and sufficiently large $n$ (in terms of $k$). In all these cases, the toughness is attained by the complement of a maximum independent set and we …",
+  "lean": "theorem main : ∀ n k : ℕ, 5 ≤ k → 2 * k + 1 ≤ n →\n    toughness n k = (n : ℝ) / k - 1 ∧\n      ∀ S : Set (V n k), 2 ≤ comps n k S →\n        (S.ncard : ℝ) / (comps n k S : ℝ) = toughness n k → IsMaxIndep n k Sᶜ",
+  "solution": {
+    "problem_id": "arxiv-2008.08183",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118870",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-01T01:08:00.73998+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T15:43:19Z"
+}
