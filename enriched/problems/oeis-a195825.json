@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a195825",
+  "title": "A195825: Square array T(n,k) read by antidiagonals, n>=0, k>=1, which arises from a generalization of Euler's Pentagonal Number Theorem.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 19,
+  "ref": "https://oeis.org/A195825",
+  "module": "OMAStatements.S_oeis_a195825",
+  "file": "statements/oeis-a195825.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a195825.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: if k is odd then column k contains (k+1)/2 plateaus whose levels are the first (k+1)/2 terms of A210843 and whose lengths are k+1, k-1, k-3, k-5, ... 2. Otherwise, if k is even then column k contains k/2 plateaus whose levels are the first k/2 terms of A210843 and whose lengths are k+1, k-1, k-3, k-5, ... 3. The sequence A210843 gives the levels of the plateaus of column k, when k -> infinity. For the visualization of the plateaus see the graph of a column, for example see the graph of A210964.",
+  "lean": "theorem main :\n    ∀ k : ℕ, 1 ≤ k →\n      let m := if k % 2 = 1 then (k + 1) / 2 else k / 2\n      ∃ ps : Fin m → ℕ × ℕ,\n        (∀ i j : Fin m, i < j → (ps i).2 < (ps j).1) ∧\n        (∀ a b : ℕ, isPlateau (fun n => T n k) a b ↔ ∃ i : Fin m, ps i = (a, b)) ∧\n        (∀ i : Fin m, (ps i).2 - (ps i).1 + 1 = k + 1 - 2 * i.val) ∧\n        (∀ i : Fin m, T (ps i).1 k = (a210843 i.val : ℤ))",
+  "solution": {
+    "problem_id": "oeis-a195825",
+    "handle": "trevorm7",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175110#proofs/oeis-a195825.lean",
+    "points": 19,
+    "contributors": null,
+    "created_at": "2026-12-03T09:20:47.85409+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:17:07Z"
+}

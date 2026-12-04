@@ -1,0 +1,72 @@
+{
+  "id": "Green97.green_97.variants.eberhard_manners_mrazovic",
+  "title": "Eberhard, Manners and Mrazović.",
+  "source": "Green's 100 Open Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 31,
+  "fame": 70,
+  "points": 17,
+  "ref": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.97",
+  "module": "FormalConjectures.GreensOpenProblems.«97»",
+  "file": "FormalConjectures/GreensOpenProblems/97.lean",
+  "line": 208,
+  "proofFile": "proofs/Green97.green_97.variants.eberhard_manners_mrazovic.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "**Eberhard, Manners and Mrazović.** For odd $n$, the number $s_n$ of pairs $(\\pi_1, \\pi_2)$ of\nbijections $\\{1, \\dots, n\\} \\to \\mathbb{Z}/n\\mathbb{Z}$ with $\\pi_1 + \\pi_2$ also a bijection is\n$$s_n = (e^{-1/2} + o(1))\\, \\frac{(n!)^3}{n^{n-1}}$$\n[EMM19, Theorem 1.2]. [Gr24] refers to this paper for the variant of the toroidal question where\nonly $\\pi_1$, $\\pi_2$ and $\\pi_1 - \\pi_2$ are required to be bijections. Replacing $\\pi_2$ by\n$-\\pi_2$ shows that this variant has the same count $s_n$. For even $n$, $s_n = 0$\n[EMM19, Section 1], so the theorem is stated for odd $n$.",
+  "lean": "theorem green_97.variants.eberhard_manners_mrazovic :\n    (fun n : ℕ ↦ (numAdditiveTriples n : ℝ)) ~[atTop ⊓ Filter.principal {n : ℕ | Odd n}]\n      fun n : ℕ ↦ Real.exp (-(1 / 2)) * ((n ! : ℕ) : ℝ) ^ 3 / (n : ℝ) ^ (n - 1)",
+  "solution": {
+    "problem_id": "Green97.green_97.variants.eberhard_manners_mrazovic",
+    "handle": "marcusbuffett",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5553#closed",
+    "points": 1,
+    "contributors": [
+      "caa1982",
+      "frank-embleton"
+    ],
+    "created_at": "2026-12-02T20:03:39.745125+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Green97.green_97.variants.eberhard_manners_mrazovic.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "let coeff (n : ℕ) [NeZero n] (ξ : Fin n → ZMod n) : ℂ :=\n    ∑ π : Fin n ≃ ZMod n, ∏ i, ZMod.stdAddChar (ξ i * π i)\n  ∀ M : ℕ, Tendsto (fun n : ℕ ↦\n    if hn : n = 0 then 0 else\n      letI : NeZero n := ⟨hn⟩\n      (∑ ξ : Fin n → ZMod n,\n   "
+    },
+    {
+      "id": "Green97.green_97.variants.eberhard_manners_mrazovic.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "let coeff (n : ℕ) [NeZero n] (ξ : Fin n → ZMod n) : ℂ :=\n    ∑ π : Fin n ≃ ZMod n, ∏ i, ZMod.stdAddChar (ξ i * π i)\n  ∀ ε > (0 : ℝ), ∃ M₀ : ℕ, ∀ M ≥ M₀,\n    ∀ᶠ n : ℕ in atTop ⊓ principal {n : ℕ | Odd n},\n      |if hn : n = 0 then 0 else\n   "
+    },
+    {
+      "id": "Green97.green_97.variants.eberhard_manners_mrazovic.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "(fun n : ℕ ↦ (Nat.card {σ : Equiv.Perm (ZMod n) //\n    Function.Bijective fun x ↦ x + σ x} : ℝ)) ~[atTop ⊓ principal {n : ℕ | Odd n}]\n      fun n ↦ Real.exp (-(1 / 2)) * (n.factorial : ℝ)^2 / (n : ℝ)^(n-1)\n\n/-- For each complete mapping the"
+    },
+    {
+      "id": "Green97.green_97.variants.eberhard_manners_mrazovic.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ n : ℕ, 0 < n → numAdditiveTriples n = n.factorial *\n    Nat.card {σ : Equiv.Perm (ZMod n) // Function.Bijective fun x ↦ x + σ x}"
+    }
+  ],
+  "enriched_utc": "2026-12-04T16:17:10Z"
+}

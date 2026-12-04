@@ -1,0 +1,37 @@
+{
+  "id": "mo-406682",
+  "title": "$(n-2)$-degree curve passing through $n(n-1)/2$ midpoints",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/406682",
+  "module": "OMAStatements.S_mo_406682",
+  "file": "statements/mo-406682.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-406682.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that in the plane, there is an unique conic passing through given $5$ points. \n\nFor any $4$ points, there is 6 segments which vertex from these points.\n\nIt is known that $6$ midpoints of these segments lie on a conic\nhttps://en.wikipedia.org/wiki/Nine-point_conic .\n\nNow it is known that there is an unique $(n-2)$-degree curve passing through $\\frac{n(n-1)}{2}-1$ points.\n\nGiven $n$ points. We determine $\\frac{n(n-1)}{2}$ midpoints of segments whose vertex are $2$ of these $n$ points.\n\nMy question is whever there is a $(n-2)$-degree curve passing through these $n(n-1)/2$ midpoints?",
+  "lean": "theorem main : ∀ n : ℕ, 3 ≤ n → ∀ P : Fin n → ℝ × ℝ, Function.Injective P →\n    ∃ a : ℕ → ℕ → ℝ, (∃ i j, i + j ≤ n - 2 ∧ a i j ≠ 0) ∧\n      ∀ k l : Fin n, k < l → polyEval (n - 2) a (mid (P k) (P l)) = 0",
+  "solution": {
+    "problem_id": "mo-406682",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135964",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T13:58:34.236923+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:17:10Z"
+}

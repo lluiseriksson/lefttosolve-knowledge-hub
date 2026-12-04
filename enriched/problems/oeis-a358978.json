@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a358978",
+  "title": "A358978: Numbers that are coprime to the number of terms in their Zeckendorf representation (A007895).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A358978",
+  "module": "OMAStatements.S_oeis_a358978",
+  "file": "statements/oeis-a358978.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a358978.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The numbers of terms not exceeding 10^k, for k = 1, 2, ..., are 7, 61, 614, 6028, 61226, 606367, 6041106, 61235023, 612542436, 6034626175, 60093287082, 609082612171, ... . Conjecture: The asymptotic density of this sequence exists and equals 6/Pi^2 = 0.607927... (A059956), the same as the density of A094387.",
+  "lean": "theorem main :\n    Filter.Tendsto (fun N : ℕ => (count N : ℝ) / N) Filter.atTop (nhds (6 / Real.pi ^ 2))",
+  "solution": {
+    "problem_id": "oeis-a358978",
+    "handle": "julianibarz",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117158",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-11-30T21:59:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:17:05Z"
+}

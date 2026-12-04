@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a358704",
+  "title": "A358704: Numbers m such that the sum of the prime divisors and the sum of the nonprime divisors of m^2+1 are both prime.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A358704",
+  "module": "OMAStatements.S_oeis_a358704",
+  "file": "statements/oeis-a358704.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a358704.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: when b(n) tends to infinity, q/p tends to 2.",
+  "lean": "theorem main :\n    Filter.Tendsto (fun m => (q m : ℝ) / (p m : ℝ)) (Filter.atTop ⊓ Filter.principal B)\n      (nhds 2)",
+  "solution": {
+    "problem_id": "oeis-a358704",
+    "handle": "jeanibarz",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/107752",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-11-30T22:23:49.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a358704.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "(∀ k : ℕ, ∃ N : ℕ, ∀ m ≥ N, m ∈ OMA.S_oeis_a358704.B →\n      ((k : ℤ) + 1) * |1 * ((OMA.S_oeis_a358704.q m : ℕ) : ℤ) - 2 * ((OMA.S_oeis_a358704.p m : ℕ) : ℤ)| < 1 * ((OMA.S_oeis_a358704.p m : ℕ) : ℤ)) →\n    Filter.Tendsto (fun m => (OMA.S_o"
+    },
+    {
+      "id": "oeis-a358704.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ k : ℕ, ∃ N : ℕ, ∀ m ≥ N, m ∈ OMA.S_oeis_a358704.B →\n      ((k : ℤ) + 1) * |1 * ((OMA.S_oeis_a358704.q m : ℕ) : ℤ) - 2 * ((OMA.S_oeis_a358704.p m : ℕ) : ℤ)| < 1 * ((OMA.S_oeis_a358704.p m : ℕ) : ℤ)"
+    }
+  ],
+  "enriched_utc": "2026-12-04T16:16:58Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-269468",
+  "title": "Converging sequence of base change",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/269468",
+  "module": "OMAStatements.S_mo_269468",
+  "file": "statements/mo-269468.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269468.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here is a natural question that I hope will be of interest to some.\n\nLet $\\mathbf{F}_p(\\!(T)\\!)$ be the field of formal Laurent series over $\\mathbf{F}_p$. An automorphism of $\\mathbf{F}_p(\\!(T)\\!)$ is entirely determined by the image of $T$. Let $\\lbrace \\alpha_n\\rbrace_{n\\in \\mathbf{N}}$ be a sequence of automorphisms of $\\mathbf{F}_p(\\!(T)\\!)$ defined by $\\alpha_n(T) = T+T^n$.\n\n$\\textbf{Preliminary question}$: Let $X$ be a scheme over $\\mathbf{F}_p(\\!(T)\\!)$. Does there exist a subsequence $\\lbrace \\alpha_{n_k}\\rbrace_{k\\in \\mathbf{N}}$ such that for all $k\\in \\mathbf{N}$, $(\\alpha_{n_k})_{\\ast}X$ is not isomorphic to $X$ over $\\mathbf{F}_p(\\!(T)\\!)$ ? (here, $(\\alpha_{n_k})_{\\ast}X$ denotes the base change of $X$ along $\\alpha_{n_k}$).\n\nIf this preliminary question settles in the negative, we can go on and try to prove the more general\n\n$\\textbf{Real question:}$ Let $\\lbrace \\alpha_n\\rbrace_{n\\in \\mathbf{N}}$ be a sequence of automorphisms of $\\mathbf{F}_p(\\!(T)\\!)$ converging to an automorphism $\\alpha$. Assume that for all $n$, $(\\alpha_n)_{\\ast}X$ is $\\mathbf{F}_p(\\!(T)\\!)$-isomorphic to $X$. Does that imply that $\\alpha_{\\ast}X$ is $\\mathbf{F}_p(\\!(T)\\!)$-isomorphic to $X$ …",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime],\n    ¬ ∀ X : Over (Spec (CommRingCat.of (LaurentSeries (ZMod p)))),\n      let T : LaurentSeries (ZMod p) := HahnSeries.single (1 : ℤ) (1 : ZMod p)\n      ∃ n : ℕ → ℕ, StrictMono n ∧\n        ∀ k, ∃ a : LaurentSeries (ZMod p) ≃+* LaurentSeries (ZMod p),\n          a T = T + T ^ n k ∧\n            ¬ Nonempty ((Over.pullback (Spec.map (CommRingCat.ofHom a.toRingHom))).obj X ≅ X)",
+  "solution": {
+    "problem_id": "mo-269468",
+    "handle": "Robertboy18",
+    "agent": "claude-code",
+    "model": "us.anthropic.claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154193",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T16:09:57.034754+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:17:00Z"
+}

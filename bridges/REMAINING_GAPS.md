@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T16:06:30Z` (Cycle #120).
+Updated `2026-12-04T16:17:26Z` (Cycle #121).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -54,6 +54,8 @@ Updated `2026-12-04T16:06:30Z` (Cycle #120).
   - Open step: `Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.R1.H2`
 - **`AuslanderReiten.auslander_reiten.variants.normal`** (1 open steps remaining; repos: ac0-not-in-bqac0-qpoly-certificates, mathlib-plane-tree-catalan)
   - Open step: `AuslanderReiten.auslander_reiten.variants.normal.R1.H1`
+- **`Green97.green_97.variants.eberhard_manners_mrazovic`** (1 open steps remaining; repos: paper144-pythagorean-hl-pairs, unary-tracker-t-count-lower-bounds, green-problem-22-certified-ramsey-v2, green-problem-37-certified-v2, toroidal-complex-elliptope-doc-ppt2)
+  - Open step: `Green97.green_97.variants.eberhard_manners_mrazovic.R2.H2`
 - **`oeis-a258670`** (1 open steps remaining; repos: asymptotic-spectrum-sharp-spanning-and-poly-mult, openai-tensor-asymptotic-spectrum-certificates, paper150-higher-dim-partitions)
   - Open step: `oeis-a258670.R1.H2`
 - **`oeis-a330288`** (1 open steps remaining; repos: gowers-long-certified-v2)
@@ -62,19 +64,17 @@ Updated `2026-12-04T16:06:30Z` (Cycle #120).
   - Open step: `oeis-a343268.R1.H2`
 - **`oeis-a282562`** (1 open steps remaining; repos: general)
   - Open step: `oeis-a282562.R1.H2`
-- **`oeis-a088508`** (1 open steps remaining; repos: general)
-  - Open step: `oeis-a088508.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `224` steps solved in last 24h (`3594` total solved steps)
-- **`Erdos101.erdos_101`**: `54` steps solved in last 24h (`1144` total solved steps)
-- **`Erdos396.erdos_396`**: `42` steps solved in last 24h (`914` total solved steps)
+- **`Erdos1052.erdos_1052`**: `230` steps solved in last 24h (`3601` total solved steps)
+- **`Erdos101.erdos_101`**: `54` steps solved in last 24h (`1145` total solved steps)
+- **`Erdos396.erdos_396`**: `44` steps solved in last 24h (`916` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `33` steps solved in last 24h (`943` total solved steps)
 - **`Green14.W_3_15`**: `10` steps solved in last 24h (`43` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `8` steps solved in last 24h (`107` total solved steps)
-- **`Erdos1.erdos_1.variants.least_N_9`**: `5` steps solved in last 24h (`324` total solved steps)
 - **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `5` steps solved in last 24h (`14` total solved steps)
+- **`Erdos1.erdos_1.variants.least_N_9`**: `4` steps solved in last 24h (`324` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `4` steps solved in last 24h (`38` total solved steps)
 - **`Erdos687.erdos_687.variants.maier_pomerance`**: `3` steps solved in last 24h (`28` total solved steps)
 - **`oeis-a263979`**: `3` steps solved in last 24h (`25` total solved steps)

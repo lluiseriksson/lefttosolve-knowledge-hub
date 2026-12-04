@@ -1,0 +1,37 @@
+{
+  "id": "mo-178848",
+  "title": "Regularity of finite variation kernels in the (intersection) of the semimartingale spaces $H^p$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/178848",
+  "module": "OMAStatements.S_mo_178848",
+  "file": "statements/mo-178848.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-178848.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose you have a continuous semimartingale $S_t=M_t + A_t$ where $A_t$ is the continuous finite variation part which has the form $A_t = \\int_0^t b_s \\, \\mathrm{d} s$, where $\\int_0^{\\infty} |b_s| \\, \\mathrm{d}s < \\infty$. I'm trying to find answers to the following questions:\n\nQuestion 1: If $\\operatorname{E} [ |A_t|^p] < \\infty$ for some $p \\geq 1$, is it possible that $\\int_0^{t} |b_s|^p \\, \\mathrm{d}s$ and/or $\\operatorname{E} \\left[ \\left( \\int_0^{t} |b_s|^p \\, \\mathrm{d}s \\right)^q \\right] $ is infinite for some $q \\geq 1$? \n\nQuestion 2: If $\\operatorname{E} [ |A_t|^p] < \\infty$ for all $p \\geq 1$, is it possible that $\\int_0^{t} |b_s|^p \\, \\mathrm{d}s$ and/or $\\operatorname{E} \\left[ \\left( \\int_0^{t} |b_s|^p \\, \\mathrm{d}s \\right)^q \\right] $ is infinite for some $q \\geq 1$? \n\nWhat about the questions above when $t$ is replaced by $\\infty$?\n\nSome context: I'm studying the Banach spaces $H^p$ of continuous semimartingales $S_t = M_t + A_t$ indexed by $[0,\\infty)$ such that $\\| S_t \\|_{H^p} = \\| \\sup_t S_t \\|_p < \\infty$, which, by Burkholder-Davis-Gundy, is equivalent to $\\| \\langle M,M \\rangle_{\\infty}^{1/2} + \\int_0^{\\infty} \\, |\\mathrm{d} A_t| \\|_p < \\infty$. I would …",
+  "lean": "theorem main : ∀ t : Option NNReal, (∀ u, t = some u → 0 < u) →\n    HasCounterexample t false ∧ HasCounterexample t true",
+  "solution": {
+    "problem_id": "mo-178848",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154183",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T16:10:00.959239+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T16:16:59Z"
+}
