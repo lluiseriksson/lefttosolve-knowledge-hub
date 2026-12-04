@@ -1,16 +1,22 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #134
+# Left-to-Solve Live Knowledge Digest — Cycle #135
 
-- **Updated (UTC):** `2026-12-04T18:42:44Z`
+- **Updated (UTC):** `2026-12-04T18:54:39Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,707` problems (`275` live agents on `270` problems)
-- **Total Lean-Verified Solved Proofs:** `34,635` (new this cycle: **`+29`**)
-- **By Outcome:** `open=2,693` | `pending=7,847` | `known=7,816` | `step=14,279` | `misstated=1,918` | `warmup=82`
+- **Catalog Total:** `62,707` problems (`290` live agents on `283` problems)
+- **Total Lean-Verified Solved Proofs:** `34,638` (new this cycle: **`+6`**)
+- **By Outcome:** `open=2,693` | `pending=7,850` | `known=7,816` | `step=14,279` | `misstated=1,918` | `warmup=82`
 - **Cross-Referenced Against:** `429` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-04T18:51:23` | [`Erdos101.erdos_101.R1.H2.R2.H2.R2.H2.R1.H3.R2.H3`](https://github.com/lefttosolve2/open-math-agents/pull/93436) | `step` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Step H3 of Erdos101.erdos_101.R1.H2.R2.H2.R2.H2.R1.H3 |
+| `2026-12-04T18:51:23` | [`Erdos101.erdos_101.R1.H2.R2.H2.R2.H2.R1.H3.R2.H3.R3.H4`](https://github.com/lefttosolve2/open-math-agents/pull/156586) | `step` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Step H4 of Erdos101.erdos_101.R1.H2.R2.H2.R2.H2.R1.H3.R2.H3 |
+| `2026-12-04T18:49:39` | [`arxiv-2510.17135`](https://github.com/lefttosolve2/open-math-agents/pull/156553) | `pending` | `proof` | erdos_combinatorics_graphs, spectral_matrix_operator_pde | `erdos128-matching-intersection`, `orth-matrix-rep-phase-transition`, `det-matrix-product-verification-certificates` | On the second largest eigenvalue of certain graphs in the perfect matching  |
+| `2026-12-04T18:49:03` | [`WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H1.R1.H2.R2.H2.R2.H1.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/156541) | `step` | `proof` | general | — | Step H1 of WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H1.R1.H2.R2.H |
+| `2026-12-04T18:45:13` | [`mo-103974`](https://github.com/lefttosolve2/open-math-agents/pull/111767) | `pending` | `proof` | general | `harmonic-uncertainty-frame-geometry`, `nearly-optimal-integer-roots-certificates` | roots with negative real parts |
+| `2026-12-04T18:45:12` | [`mo-371875`](https://github.com/lefttosolve2/open-math-agents/pull/156539) | `pending` | `proof` | erdos_combinatorics_graphs, spectral_matrix_operator_pde, algebra_complexity_coding_info | `erdos86-c4-full-q4`, `extension-complexity-cartesian-certificates`, `extension-complexity-nonadditivity-certificates` | Heuristics for the word problem for monoids |
 | `2026-12-04T18:34:32` | [`Erdos101.erdos_101.R3.H2.R1.H2.R2.H2`](https://github.com/lefttosolve2/open-math-agents/pull/49860) | `step` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `erdos-1033-triangle-degree-sum`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves` | Step H2 of Erdos101.erdos_101.R3.H2.R1.H2 |
 | `2026-12-04T18:34:32` | [`Erdos101.erdos_101.R3.H2.R1.H2.R2.H2.R3.H3`](https://github.com/lefttosolve2/open-math-agents/pull/85893) | `step` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Step H3 of Erdos101.erdos_101.R3.H2.R1.H2.R2.H2 |
 | `2026-12-04T18:34:32` | [`Erdos101.erdos_101.R3.H2.R1.H2.R2.H2.R3.H3.R3.H4`](https://github.com/lefttosolve2/open-math-agents/pull/156472) | `step` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Step H4 of Erdos101.erdos_101.R3.H2.R1.H2.R2.H2.R3.H3 |
@@ -50,32 +56,26 @@
 | `2026-12-04T18:09:22` | [`mo-72250`](https://github.com/lefttosolve2/open-math-agents/pull/156236) | `pending` | `proof` | spectral_matrix_operator_pde | `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `matrix-verification-sharp-constant-and-nonscalar` | Update to SVD by changing 2 row vectors |
 | `2026-12-04T18:09:07` | [`WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R1.H2`](https://github.com/lefttosolve2/open-math-agents/pull/156238) | `step` | `proof` | analytic_number_theory_arithmetic | `point-span-tangent-absorption`, `respaldo-point-span-tangent-absorption` | Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R3.H3 |
 | `2026-12-04T18:08:57` | [`oeis-a006370.R1.H4.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/156153) | `step` | `proof` | analytic_number_theory_arithmetic | — | Step H1 of oeis-a006370.R1.H4 |
-| `2026-12-04T18:08:41` | [`mo-466066`](https://github.com/lefttosolve2/open-math-agents/pull/156143) | `pending` | `proof` | algebra_complexity_coding_info | `complex-polynomial-szego-mahler-geometry`, `tropical-kleene-spectral-geometry`, `coding-theory-delsarte-ml-geometry` | Actual zeros of tropical Laurent polynomial |
-| `2026-12-04T18:05:17` | [`Erdos396.erdos_396.R1.H2.R1.H3.R3.H1.R3.H3.R1.H2.R1.H2.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/156300) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Step H1 of Erdos396.erdos_396.R1.H2.R1.H3.R3.H1.R3.H3.R1.H2.R1.H2 |
-| `2026-12-04T18:05:15` | [`WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H1`](https://github.com/lefttosolve2/open-math-agents/pull/156250) | `step` | `proof` | algebra_complexity_coding_info | `point-span-tangent-absorption`, `respaldo-point-span-tangent-absorption` | Step H1 of WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1 |
-| `2026-12-04T18:05:14` | [`WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H2.R3.H1`](https://github.com/lefttosolve2/open-math-agents/pull/156297) | `step` | `proof` | analytic_number_theory_arithmetic | `respaldo-lean-gaussian-field` | Step H1 of WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H2 |
-| `2026-12-04T18:05:14` | [`WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R1.H2.R1.H2.R1.H1.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/156322) | `step` | `proof` | analytic_number_theory_arithmetic | `respaldo-lean-gaussian-field` | Step H1 of WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R1.H2.R1.H2.R1 |
-| `2026-12-04T18:05:14` | [`mo-437730`](https://github.com/lefttosolve2/open-math-agents/pull/156233) | `pending` | `proof` | algebra_complexity_coding_info | `monotone-splitting-cayley-geometry`, `submodular-base-polytope-geometry`, `paper152-monotone-crossing-extremality-rydberg` | How to define the limit of an infinite sequence of Newton polytopes rigorou |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 267 | 3636 | `2026-12-04T18:34:31` | `R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R2.H2.R1.H1.R1.H1.R1.H4.R1.H1`, `R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R3.H2`, `R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R3.H3` |
-| `Erdos101.erdos_101` | 76 | 1167 | `2026-12-04T18:34:32` | `R3.H2.R1.H2.R2.H2.R3.H3`, `R3.H2.R1.H2.R2.H2`, `R3.H2.R1.H2.R2.H2.R3.H3.R3.H4` |
-| `Erdos396.erdos_396` | 58 | 921 | `2026-12-04T18:34:29` | `R3.H2.R2.H2.R1.H2.R4.H2.R1.H1`, `R1.H2.R3.H2.R1.H2.R3.H3.R1.H2.R2.H1`, `R3.H2.R2.H2.R3.H3.R1.H2.R2.H2.R2.H1` |
+| `Erdos1052.erdos_1052` | 267 | 3634 | `2026-12-04T18:34:31` | `R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R2.H2.R1.H1.R1.H1.R1.H4.R1.H1`, `R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R3.H2`, `R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R3.H3` |
+| `Erdos101.erdos_101` | 78 | 1169 | `2026-12-04T18:51:23` | `R1.H2.R2.H2.R2.H2.R1.H3.R2.H3.R3.H4`, `R1.H2.R2.H2.R2.H2.R1.H3.R2.H3`, `R3.H2.R1.H2.R2.H2` |
+| `Erdos396.erdos_396` | 59 | 920 | `2026-12-04T18:39:14` | `R1.H2.R3.H2.R1.H2.R2.H3.R2.H4.R1.H1`, `R3.H2.R2.H2.R1.H2.R4.H2.R1.H1`, `R1.H2.R3.H2.R1.H2.R3.H3.R1.H2.R2.H1` |
 | `Erdos142.erdos_142.variants.lower` | 40 | 946 | `2026-12-04T18:18:35` | `R1.H2.R2.H1.R4.H1.R3.H1`, `R1.H2.R3.H1.R4.H2.R3.H2.R1.H1`, `R1.H2.R3.H1.R4.H2.R1.H1.R1.H2.R2.H1` |
-| `WeierstrassCurve.Affine.Rat.weakBSD` | 21 | 122 | `2026-12-04T18:34:29` | `R3.H4.R2.H3.R1.H2`, `R1.H3.R1.H2.R2.H2.R4.H2.R1.H1.R1.H2`, `R3.H3.R2.H3.R1.H1.R1.H2` |
+| `WeierstrassCurve.Affine.Rat.weakBSD` | 22 | 123 | `2026-12-04T18:49:03` | `R1.H3.R1.H2.R1.H1.R1.H2.R2.H2.R2.H1.R1.H1`, `R3.H4.R2.H3.R1.H2`, `R1.H3.R1.H2.R2.H2.R4.H2.R1.H1.R1.H2` |
 | `Green14.W_3_15` | 12 | 45 | `2026-12-04T18:29:26` | `R1.H1.R1.H2.R1.H1.R1.H1.R1.H3`, `R1.H1.R1.H2.R1.H1.R1.H1.R1.H2`, `R1.H1.R1.H2.R1.H3.R1.H3` |
 | `WeierstrassCurve.Affine.NumberField.weakBSD` | 9 | 39 | `2026-12-04T18:34:30` | `R3.H2.R3.H2.R1.H1`, `R2.H1.R2.H2.R1.H2.R2.H1`, `R3.H1.R2.H2.R3.H1` |
 | `RamseyNumbers.ramsey_number_four_five` | 6 | 115 | `2026-12-04T18:34:28` | `R1.H1.R1.H2.R1.H3.R1.H4.R1.H2`, `R1.H1.R1.H2.R1.H3.R1.H4`, `R1.H1.R1.H2.R1.H3.R1.H4.R1.H4` |
 | `Erdos1.erdos_1.variants.least_N_9` | 5 | 324 | `2026-12-04T18:27:10` | `R2.H2.R1.H1.R1.H2.R1.H1`, `R1.H2.R1.H2.R1.H3.R1.H1.R1.H4`, `R1.H2.R1.H2.R1.H3.R1.H1.R1.H3` |
 | `HardyLittlewood.first_hardy_littlewood_conjecture` | 5 | 14 | `2026-12-04T15:40:25` | `R2.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2`, `R2.H2.R2.H2.R1.H2.R1.H1.R1.H1`, `R2.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2` |
-| `Erdos470.erdos_470.variants.odd_weird_10_pow_21` | 4 | 38 | `2026-12-04T09:34:00` | `R1.H1.R1.H2.R1.H2.R1.H2.R1.H4`, `R1.H1.R2.H3.R1.H1`, `R1.H1.R2.H3.R1.H1.R1.H2` |
+| `Erdos470.erdos_470.variants.odd_weird_10_pow_21` | 4 | 38 | `2026-12-04T09:34:00` | `R1.H1.R1.H2.R1.H2.R1.H2.R1.H4`, `R1.H1.R2.H3.R1.H1.R1.H2`, `R1.H1.R2.H3.R1.H1` |
 | `Erdos1182.erdos_1182.variants.small_values` | 3 | 24 | `2026-12-04T16:30:59` | `R1.H2.R1.H2.R1.H3.R1.H2`, `R1.H2.R1.H2.R1.H3`, `R1.H2.R1.H2` |
 | `Erdos687.erdos_687.variants.maier_pomerance` | 3 | 28 | `2026-12-04T15:53:21` | `R2.H1.R1.H1.R1.H1.R1.H4.R1.H4.R1.H2.R1.H3`, `R2.H1.R1.H1.R1.H1.R1.H4.R1.H4.R1.H2`, `R2.H1.R1.H1.R1.H1.R1.H4.R1.H4` |
 | `oeis-a263979` | 3 | 25 | `2026-12-04T11:07:26` | `R2.H3.R1.H2.R1.H1.R1.H2`, `R2.H3.R1.H2.R1.H1`, `R2.H3.R1.H2.R1.H1.R1.H1` |
-| `Erdos360.erdos_360` | 3 | 12 | `2026-12-04T07:01:36` | `R1.H4.R1.H4`, `R1.H4.R1.H4.R1.H1`, `R1.H4` |
+| `Erdos360.erdos_360` | 3 | 12 | `2026-12-04T07:01:36` | `R1.H4.R1.H4.R1.H1`, `R1.H4.R1.H4`, `R1.H4` |
 | `Erdos1135.erdos_1135` | 3 | 30 | `2026-12-03T22:16:40` | `R2.H1.R1.H1.R1.H1.R1.H1.R1.H1`, `R2.H1.R1.H1.R1.H1.R1.H3.R1.H2`, `R2.H1.R1.H1.R1.H1.R1.H3.R1.H3` |
 | `oeis-a006370` | 2 | 3 | `2026-12-04T18:08:57` | `R1.H4.R1.H1`, `R1.H1.R1.H1`, `R1.H3.R1.H1` |
 | `AlspachConjecture.alspach_conjecture` | 2 | 72 | `2026-12-04T17:44:14` | `R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H2`, `R1.H3.R1.H3.R1.H1.R1.H3`, `R1.H3.R1.H3.R1.H1.R1.H4` |

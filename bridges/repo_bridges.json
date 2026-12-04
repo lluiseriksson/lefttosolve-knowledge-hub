@@ -1,8 +1,190 @@
 {
-  "updated_utc": "2026-12-04T18:42:44Z",
-  "cycle": 134,
-  "count": 2941,
+  "updated_utc": "2026-12-04T18:54:38Z",
+  "cycle": 135,
+  "count": 2948,
   "items": [
+    {
+      "problem_id": "Erdos101.erdos_101.R1.H2.R2.H2.R2.H2.R1.H3.R2.H3",
+      "title": "Step H3 of Erdos101.erdos_101.R1.H2.R2.H2.R2.H2.R1.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T18:51:23.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/93436",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos101_erdos_101_R1_H2_R2_H2_R2_H2_R1_H3_R2",
+      "proofFile": "proofs/Erdos101.erdos_101.R1.H2.R2.H2.R2.H2.R1.H3.R2.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-170-autocorrelation"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "Erdos101.erdos_101.R1.H2.R2.H2.R2.H2.R1.H3.R2.H3.R3.H4",
+      "title": "Step H4 of Erdos101.erdos_101.R1.H2.R2.H2.R2.H2.R1.H3.R2.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T18:51:23.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156586",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos101_erdos_101_R1_H2_R2_H2_R2_H2_R1_H3_R2_H3_R3",
+      "proofFile": "proofs/Erdos101.erdos_101.R1.H2.R2.H2.R2.H2.R1.H3.R2.H3.R3.H4.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-170-autocorrelation"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "arxiv-2510.17135",
+      "title": "On the second largest eigenvalue of certain graphs in the perfect matching association scheme",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T18:49:39.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156553",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2510_17135",
+      "proofFile": "proofs/arxiv-2510.17135.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ), 2 ≤ n → ∀ μ : Multiset ℕ, μ.sum = n → (∀ t ∈ μ, 0 < t) →\n      (2 ≤ μ.count 1 ∨ (n ≠ 4 ∧ μ = {n - 1, 1})) →\n      ∀ (u v : Fin (2 * n)), u ≠ v → ∀ p q : Matching n, p.val u = v → q.val u ≠ v →\n        let τ := (neighborsWithEdge μ p u v : ℝ) - (neighborsWithEdge μ q u v",
+      "open_steps_remaining": [
+        "arxiv-2510.17135.R1.H1",
+        "arxiv-2510.17135.R1.H2"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "graph",
+        "matrix"
+      ],
+      "matched_repos": [
+        "erdos128-matching-intersection",
+        "orth-matrix-rep-phase-transition",
+        "det-matrix-product-verification-certificates",
+        "psd-graph-positivity-clifford-chasm",
+        "spectral-graph-extremal-geometry",
+        "graph-slepian-area-laws"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 124
+    },
+    {
+      "problem_id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H1.R1.H2.R2.H2.R2.H1.R1.H1",
+      "title": "Step H1 of WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H1.R1.H2.R2.H2.R2.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T18:49:03.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156541",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R1_H3_R1_H2_R1_H1_R1_H2_R2_H2_R2_H1_R1",
+      "proofFile": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R1.H1.R1.H2.R2.H2.R2.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "mo-103974",
+      "title": "roots with negative real parts",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T18:45:13.419425+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111767",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_103974",
+      "proofFile": "proofs/mo-103974.lean",
+      "lean_preview": "theorem main : ∀ (a b c : ℂ) (k : ℝ), 0 < k → ‖b‖ + ‖c‖ < a.re →\n    ∀ x : ℂ, x + a + b * Complex.exp (-x) + c * Complex.exp (-((k : ℂ) * x)) = 0 →\n      x.re < 0",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-371875",
+      "title": "Heuristics for the word problem for monoids",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T18:45:12.93047+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156539",
+      "fields": [
+        "Combinatorics",
+        "Computational Complexity"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_371875",
+      "proofFile": "proofs/mo-371875.lean",
+      "lean_preview": "theorem main : ∀ (X : Type) (a b c : X → X),\n    b ∘ a = a ∘ b → a ∘ c = c ∘ a →\n    a ∘ b ∘ c = b ∘ c ∘ a",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "graph",
+        "ideal",
+        "monoid",
+        "psd"
+      ],
+      "matched_repos": [
+        "erdos86-c4-full-q4",
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "hypercube-statistics-q5"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 129
+    },
     {
       "problem_id": "Erdos101.erdos_101.R3.H2.R1.H2.R2.H2",
       "title": "Step H2 of Erdos101.erdos_101.R3.H2.R1.H2",
@@ -89822,6 +90004,40 @@
       ],
       "top_repo_score": 6,
       "priority_score": 77
+    },
+    {
+      "problem_id": "mo-352525",
+      "title": "Tensor product of fields 2",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-11-30T14:02:16.436975+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/109042",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_352525",
+      "proofFile": "proofs/mo-352525.lean",
+      "lean_preview": "theorem main :\n    ∀ (k K₁ K₂ : Type) [Field k] [Field K₁] [Field K₂]\n      [Algebra k K₁] [Algebra k K₂] [FiniteDimensional k K₁] [FiniteDimensional k K₂],\n      ∃ (ι : Type) (E : ι → Type) (G : ι → Type)\n        (_ : ∀ i, Field (E i)) (_ : ∀ i, Group (G i)),\n        Nonempty ((K₁ ⊗[k] K₂) ≃+* ∀ i ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "monoid",
+        "tensor"
+      ],
+      "matched_repos": [
+        "choi-tensor-power-positivity-and-indecomposability",
+        "det-matrix-product-verification-certificates",
+        "tensor-perron-frobenius-scaling",
+        "openai-tensor-asymptotic-spectrum-certificates",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "respaldo-lean-gaussian-field"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
     },
     {
       "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H1.R1.H2",

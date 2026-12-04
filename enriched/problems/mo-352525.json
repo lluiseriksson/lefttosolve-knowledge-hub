@@ -1,0 +1,36 @@
+{
+  "id": "mo-352525",
+  "title": "Tensor product of fields 2",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/352525",
+  "module": "OMAStatements.S_mo_352525",
+  "file": "statements/mo-352525.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352525.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K_1, K_2$ be finite field extensions of a field $k$.\n\nQuestion: Is it true that $A=K_1 \\otimes_k K_2$ is isomorphic to a product of group algebras over fields?\n\nQuestion 2: In case the answer is negative, we still have that $A$ is a symmetric Hopf algebra. What is the group of group-like elements?",
+  "lean": "theorem main :\n    ∀ (k K₁ K₂ : Type) [Field k] [Field K₁] [Field K₂]\n      [Algebra k K₁] [Algebra k K₂] [FiniteDimensional k K₁] [FiniteDimensional k K₂],\n      ∃ (ι : Type) (E : ι → Type) (G : ι → Type)\n        (_ : ∀ i, Field (E i)) (_ : ∀ i, Group (G i)),\n        Nonempty ((K₁ ⊗[k] K₂) ≃+* ∀ i : ι, MonoidAlgebra (E i) (G i))",
+  "solution": {
+    "problem_id": "mo-352525",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/109042",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-11-30T14:02:16.436975+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:53:15Z"
+}
