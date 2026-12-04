@@ -1,0 +1,37 @@
+{
+  "id": "mo-298511",
+  "title": "Stability of ODEs with exponentials in the vector field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/298511",
+  "module": "OMAStatements.S_mo_298511",
+  "file": "statements/mo-298511.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-298511.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is known about fine stability properties of ODEs of the following kind?\n$$ \\dot{x} = Ax + b + \\phi(x),\\quad x\\in \\mathbb{R}^d ,$$\nwhere $d\\geq 1$; $A$ is a constant matrix with all e.v. having real part $<0$; $b$ is a constant vector and $\\phi:\\mathbb{R}^d\\to \\mathbb{R}^d_{\\geq 0}$ is a function, growing faster than linear on $+\\infty$. A particular $\\phi$ to think about is $\\phi(x) = c\\exp(x)$, for a fixed $c>0$ and $\\exp(x)$ means coordinate-wise application of the exponential.\n\nFor example, for $d=1$ it is easy to see that there is a stable fixed point $x_s$, which is followed by an unstable one $x_u>x_s$, after which each solution goes to infinity. I would like to find out whether there are some qualitative differences in higher dimensions. A dream result would be a detailed description of the attraction basin for the stable fixed point.\n\nUPD: It is not true even in 1D that there is always a stable point. But one can always derive conditions for its existence by looking at how many solutions does equation $Ax+b+\\phi(x) = 0$ have and calculating derivatives at the roots.\n\nAre there some classical (or not so) references covering this kind of equations?",
+  "lean": "theorem main :\n    ∀ a b c : ℝ, a < 0 → 0 < c →\n      ∃ xs xu : ℝ, xs < xu ∧\n        a * xs + b + c * Real.exp xs = 0 ∧ a * xu + b + c * Real.exp xu = 0 ∧\n          a + c * Real.exp xs < 0 ∧ 0 < a + c * Real.exp xu",
+  "solution": {
+    "problem_id": "mo-298511",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/157526",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T19:23:09.477867+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:37:41Z"
+}

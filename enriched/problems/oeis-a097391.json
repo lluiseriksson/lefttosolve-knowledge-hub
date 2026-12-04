@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a097391",
+  "title": "A097391: The number of hierarchies of n labeled elements with at least one subhierarchy composed of exactly 2 levels and no subhierarchy wi",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A097391",
+  "module": "OMAStatements.S_oeis_a097391",
+  "file": "statements/oeis-a097391.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a097391.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectured to be (A378854) /3.",
+  "lean": "theorem main : ∀ n : ℕ, 4 ≤ n →\n    Nonempty (Fin (solidCount n / 3) ≃ { h : Multiset (ℕ × ℕ) // admissible n h })",
+  "solution": {
+    "problem_id": "oeis-a097391",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/157634",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-04T19:31:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:37:42Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-497381",
+  "title": "Has there been any study of normed semilattices?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/497381",
+  "module": "OMAStatements.S_mo_497381",
+  "file": "statements/mo-497381.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-497381.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First of all, I should confess that this is not my field of study. Recently, I encountered a situation where I had a (meet) semilattice $\\mathcal{L}$ and a compatible valuation (positive semidefinite and monotonic real-valued function) $\\mu$ on it. Moreover, it induces metric defined by $d(x, y)=\\mu(x)+\\mu(y)-2\\mu(x\\land y)$. Now, I want to understand when a valuation on a semilattice defines a metric.\n\nAccording to this paper by L.R. Wilcox and M.F. Smiley, on a lattice, we can do this if the valuation satisfies the modularity:\n$$\\mu(a)+\\mu(b)=\\mu(a\\land b)+\\mu(a\\lor b) \\qquad \\forall a, b\\in\\mathcal{L}.$$\n\nWhat would be the corresponding property for semilattices that generalizes the modularity condition? Also, has anyone studied normed semilattices before?",
+  "lean": "theorem main :\n    ∀ (L : Type) [SemilatticeInf L] (μ : L → ℝ),\n      (∀ x, 0 ≤ μ x) → Monotone μ → (\n      ((∀ x y, 0 ≤ valuationDist μ x y) ∧\n       (∀ x y, valuationDist μ x y = valuationDist μ y x) ∧\n       (∀ x y, valuationDist μ x y = 0 ↔ x = y) ∧\n       (∀ x y z, valuationDist μ x z ≤ valuationDist μ x y + valuationDist μ y z)) ↔\n      StrictMono μ ∧\n        (∀ a b c, a ≤ c → b ≤ c → μ a + μ b ≤ μ c + μ (a ⊓ b)))",
+  "solution": {
+    "problem_id": "mo-497381",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/157724",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T19:31:44.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:37:43Z"
+}

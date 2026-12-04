@@ -1,0 +1,37 @@
+{
+  "id": "mo-116167",
+  "title": "Minkowski's Inequality for Integrals in Orlicz spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/116167",
+  "module": "OMAStatements.S_mo_116167",
+  "file": "statements/mo-116167.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-116167.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "EDIT: I have changed the question to have less parameters, fitting it into the context of Orlicz spaces.\n\nSuppose $f:[0,\\infty)\\to[0,\\infty)$ is convex and increasing, $f^{-1}:[0,\\infty)\\to[0,\\infty)$ is concave and increasing and $\\int_{B(0,\\delta)} \\rho^\\delta(z)dz =1$.\n\nIs it true that \n\n$f^{-1}\\left(\\int_{B(0,h)} f\\left(\\int_{B(0,\\delta)} |u(x,z)| \\rho^\\delta(z)dz\\right)\\;dx\\right)\\leq \\int_{B(0,\\delta)} f^{-1}\\left(\\int_{B(0,h)} f\\left(|u(x,z)| \\right)\\;dx\\right)\\rho^\\delta(z)dz$?\n\nWhen $f(t)=t^p$, then $f^{-1}(t)=t^\\frac{1}{p}$ and this is precisely Minkowski's Inequality for integrals, as the title suggests, and the proof uses duality in $L^p$. Does this theorem stretch to some class of $N$-functions $f$ ($\\Delta_2$, etc.)?",
+  "lean": "theorem main :\n    ∀ (f g ρ : ℝ → ℝ) (u : ℝ → ℝ → ℝ) (h δ : ℝ), 0 < h → 0 < δ →\n      (∀ t, 0 ≤ t → 0 ≤ f t) → MonotoneOn f (Ici 0) → ConvexOn ℝ (Ici 0) f →\n      (∀ t, 0 ≤ t → 0 ≤ g t) → MonotoneOn g (Ici 0) → ConcaveOn ℝ (Ici 0) g →\n      (∀ t, 0 ≤ t → g (f t) = t) → (∀ t, 0 ≤ t → f (g t) = t) →\n      Continuous ρ → (∀ z, 0 ≤ ρ z) → ∫ z in Metric.ball (0 : ℝ) δ, ρ z = 1 →\n      Measurable (Function.uncurry u) → (∃ C, ∀ x z, |u x z| ≤ C) →\n      g (∫ x in Metric.ball (0 : ℝ) h, f (∫ z in Metric.ball (0 : ℝ) δ, |u x z| * ρ z)) ≤\n        ∫ z in Metric.ball (0 : ℝ) δ, g (∫ x in Metric.ball (0 : ℝ) h, f |u x z|) * ρ z",
+  "solution": {
+    "problem_id": "mo-116167",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/157639",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T19:31:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:37:42Z"
+}

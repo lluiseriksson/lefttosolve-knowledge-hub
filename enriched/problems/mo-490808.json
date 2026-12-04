@@ -1,0 +1,36 @@
+{
+  "id": "mo-490808",
+  "title": "Approximating a function on the positive reals by certain entire functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/490808",
+  "module": "OMAStatements.S_mo_490808",
+  "file": "statements/mo-490808.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-490808.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following class of entire functions:\n$$E=\\left\\{g\\in H(\\mathbb{C}) :\\forall k\\in \\mathbb{N}, \\sup_{\\Re(z)\\geq -k} |g(z)|e^{-|z|/k}<\\infty \\right\\}.$$\n\nLet $f(x)\\in C^\\infty([0,1])$. Does there always exists $g(z)\\in E$ with\n$$|f(1/\\lambda)-g(\\lambda)|\\leq C e^{-\\lambda}, \\forall \\lambda\\in[1,\\infty).$$\n\nSome comments:\n\n• Such an approximation with an arbitrary entire function follows from Arakelyan's theorem, so the key here is the restricted class of entire functions $E$.\n\n• Replacing $e^{-\\lambda}$ with $\\lambda^{-N}$ for all $N$ is not difficult (i.e., decay of infinite order), so this question is about that specific decay of infinite order.\n\n• It would be interesting to ask for a characterization of functions on $(0,\\infty)$ can be approximated in this way, but for concreteness, I went with the above yes/no question.",
+  "lean": "theorem main :\n    ∀ f : ℝ → ℝ, ContDiffOn ℝ ∞ f (Set.Icc (0 : ℝ) 1) →\n      ∃ g ∈ E, ∃ C : ℝ, ∀ lam : ℝ, 1 ≤ lam →\n        ‖((f (1 / lam) : ℝ) : ℂ) - g (lam : ℂ)‖ ≤ C * Real.exp (-lam)",
+  "solution": {
+    "problem_id": "mo-490808",
+    "handle": "thehalvo",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/157559",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T19:31:44.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T19:37:40Z"
+}
