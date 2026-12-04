@@ -1,0 +1,36 @@
+{
+  "id": "mo-226765",
+  "title": "Error term for Euler-MacLaurin summation formula when applied to infinitely smooth functions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/226765",
+  "module": "OMAStatements.S_mo_226765",
+  "file": "statements/mo-226765.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-226765.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A function $f(z,x)$ is tempered if all of the following are true:\n\n• $f(z, x)$ is infinitely differentiable in $z$ \n\n• $f(z,x)$ is defined for all $z,x \\in \\mathbb{R}$\n\n• Every derivative of $f(z,x)$ is defined for all $z,x \\in \\mathbb{R}$\n\n• For $f(z,x)$ and all its derivatives: $\\lim\\limits_{z \\to \\infty} \\left\\vert f^{(m)}(z,x) \\right\\vert = 0$ $\\forall x \\in \\mathbb{R}$\n\n• For $f(z,x)$ and all its derivatives $\\lim\\limits_{z \\to -\\infty} \\left\\vert f^{(m)}(z,x) \\right\\vert = 0$ $\\forall x \\in \\mathbb{R}$\n\n• The function, $f(z,x)$, and all its derivatives, $f^{(m)}(z,x)$, are bounded and the value of that bound for a particular derivative is given by some function, $g(m)$ with the understanding that: $\\lim\\limits_{m \\to \\infty} g(m)$ may or may not converge to some finite value.\n\n• $\\sum\\limits_{n \\in \\mathbb{Z}} f(n, x)$ converges \n\n• $\\lim\\limits_{T \\to \\infty}\\int\\limits_{t = T}^{T} f(t, x) dt$ converges\n\nSuch well behaved functions occur in harmonic analysis surprisingly often.\n\nThe Euler-Maclaurin summation formula for a function that is $(2 m)$-differentiable is:\n\\begin{align}\n\\sum\\limits_{n = a}^{b} f(n, x) &= \\int\\limits_{t = a}^{b} f(t,x) dt\n\\\\ &+ \n\\frac{1}{2}\\left[ …",
+  "lean": "theorem main : ∃ f : ℝ → ℝ → ℝ,\n    (∀ x, ContDiff ℝ (⊤ : ℕ∞) (fun z => f z x)) ∧\n    (∀ m : ℕ, ∃ g : ℝ, ∀ x z, |iteratedDeriv m (fun t => f t x) z| ≤ g) ∧\n    (∀ (m : ℕ) x, Tendsto (fun z => |iteratedDeriv m (fun t => f t x) z|) atTop (𝓝 0) ∧\n      Tendsto (fun z => |iteratedDeriv m (fun t => f t x) z|) atBot (𝓝 0)) ∧\n    (∀ x, Summable (fun n : ℤ => f n x)) ∧\n    (∀ x, Tendsto (fun T : ℝ => ∫ z in -T..T, f z x) atTop (𝓝 (∫ z, f z x))) ∧\n    ∀ x, (∑' n : ℤ, f n x) ≠ (∫ z, f z x) ∧\n      ¬ Tendsto (fun m : ℕ => (∫ z in (0:ℝ)..1, f z x) + (f 0 x + f 1 x)/2 +\n        ∑ k ∈ Finset.range m, (bernoulli (2*k+2) : ℝ) / (Nat.factorial (2*k+2) : ℝ) *\n          (iteratedDeriv (2*k+1) (fun t => f t x) 1 - iteratedDeriv (2*k+1) (fun t => f t x) 0))\n        atTop (𝓝 (f 0 x + f 1 x))",
+  "solution": {
+    "problem_id": "mo-226765",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-226765.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:38:21.141854+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:46:48Z"
+}

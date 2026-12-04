@@ -1,0 +1,37 @@
+{
+  "id": "mo-270389",
+  "title": "On the global, smooth isometric embedding of a torus into $\\mathbb{R}^3$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/270389",
+  "module": "OMAStatements.S_mo_270389",
+  "file": "statements/mo-270389.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-270389.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I posted this question recently on math stackexchange (https://math.stackexchange.com/questions/2291382/c2-isometric-embedding-of-the-flat-torus-into-mathbbr3) but have not received any satisfactory answer yet. I am framing a refined version of the problem in the following.\n\nQuestion 1 Is there any smooth, or at least $C^2$, global isometric embedding of the flat torus into $\\mathbb{R}^3$?\n\nWe know that the answer is no. The standard reason given for the non-existence is that the given flat metric $a_0$ on the torus $\\mathbb{T}$ violates the necessary requirement for any global, sufficiently smooth, isometrically embedded compact 2-manifold inside $\\mathbb{R}^3$ that, there must be one elliptic point, i.e., a point where the Gaussian curvature of $a_0$ is positive. On the flat torus, there is no such point. Here, we can make a note that the flat torus, however, satisfies the Gauss-Bonnet theorem; in other words, the flat metric $a_0$ is indeed a valid metric on the torus.\n\nThis has led me to the following question:\n\nQuestion 2 (On the global isometric embedding of a torus into $\\mathbb{R}^3$) Let a sufficiently smooth Riemannian metric $a$ be given on the torus of genus 1, …",
+  "lean": "theorem main : ∀ (L : EuclideanSpace ℝ (Fin 2) ≃L[ℝ] EuclideanSpace ℝ (Fin 2)),\n    ¬ ∃ F : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3),\n      ContDiff ℝ 2 F ∧\n      (∀ x y : EuclideanSpace ℝ (Fin 2), F x = F y ↔\n        ∀ i : Fin 2, ∃ k : ℤ, (L.symm (x - y)) i = (k : ℝ)) ∧\n      (∀ x v : EuclideanSpace ℝ (Fin 2), ‖fderiv ℝ F x v‖ = ‖v‖)",
+  "solution": {
+    "problem_id": "mo-270389",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144417",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:32:25.793576+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:46:54Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-158496",
+  "title": "What kinds of manifolds admit non-vanishing vector fields defining convergent congruences?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/158496",
+  "module": "OMAStatements.S_mo_158496",
+  "file": "statements/mo-158496.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158496.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One of the corollaries of the Poincaré–Hopf index theorem is that a closed, connected manifold $M$ admits non-vanishing vector fields iff its Euler characteristic is zero; i.e. $\\chi(M) = 0$.\n\nI am interested in finding out how one can strengthen this result, in terms of additional constraints on $M$, if we further restrict the \"allowed\" vector fields to ones with convergent congruences. To clarify this, let's say a vector field defines a convergent congruence if all its integral curves are mutually convergent to one another in an asymptotic sense. [1]\n\nI would appreciate suggestions, ideas or pointers to any relevant work.\n\n[1] I can fix an exact criterion for defining asymptotic convergence of integral curves, if need be.\n\nEdit: One simple example to consider is a torus in $\\mathbb{R}^3$. Usual examples for non-vanishing vector fields on tori do not define convergent congruences; i.e. their integral curves do not converge asymptotically. I tried to construct one that does, but I haven't been successful so far.",
+  "lean": "theorem main :\n  ∀ (X : Type) [MetricSpace X] [CompactSpace X] [Nonempty X]\n    (φ : ℝ → X → X) (x y : X),\n    x ≠ y →\n    (∀ t : ℝ, Function.Surjective (φ t)) →\n    (∀ ε : ℝ, 0 < ε →\n      ∃ T : ℝ, ∀ t : ℝ, T ≤ t →\n        ∀ a b : X, dist (φ t a) (φ t b) < ε) →\n    False",
+  "solution": {
+    "problem_id": "mo-158496",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-158496.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:35:34.060149+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:46:53Z"
+}

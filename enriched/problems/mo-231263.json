@@ -1,0 +1,36 @@
+{
+  "id": "mo-231263",
+  "title": "A representation similar to coadjoint representation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/231263",
+  "module": "OMAStatements.S_mo_231263",
+  "file": "statements/mo-231263.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231263.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a project of quantization, I come up with a finite dimensional representation of $so(d)$ that I wish to find some decent references for it. I guess it could have been studied thoroughly in representation theory field with a proper name addressed. I understand for classic Lie algebra, we can certainly compute the character for such representation and address it with the Dynkin coefficients, but I'm more looking for references of related study that orbits as symbolic manifold which can be quantized with such representation.\n\nMy interested representation of $so(d)$ is as following. Consider the generators of $so(d+1)$ denoted $M_{\\mu \\nu}$ for $\\mu,\\nu=1 \\dots d+1$, and these generators are divided into two sets, $g=\\{M_{i,j}| i,j=1\\dots d\\}$ and $g^*=\\{M_{i,d+1}| i=1\\dots d\\}$, the representation $$\\pi:(g^*,g)\\rightarrow g^*$$ acts by conjugation $$\\pi(x)g^*=xg^*x^{-1}\\ \\mathrm{for}\\ x\\in g.$$\n\nWhen $d=3$, this is exactly the coadjoint representation of $so(3)$. According to Kirillov's orbit method, the coadjoint orbit assembles a sympletic manifold as a sphere, and an unitary irreducible representation corresponding to the orbit can be found as a proper quantization of the …",
+  "lean": "theorem main : ∀ d : ℕ,\n    Function.Injective (@off d) ∧\n    (∀ (v w : Fin d → ℝ) (c : ℝ), off (v + c • w) = off v + c • off w) ∧\n    (∀ X : Matrix (Fin d ⊕ Unit) (Fin d ⊕ Unit) ℝ,\n      (∃ v, off v = X) ↔\n      X.transpose = -X ∧ (∀ i j, X (.inl i) (.inl j) = 0) ∧\n        X (.inr ()) (.inr ()) = 0) ∧\n    (∀ (A : Matrix (Fin d) (Fin d) ℝ), A.transpose = -A →\n      ∀ v, block A 0 * off v - off v * block A 0 = off (A.mulVec v)) ∧\n    (∀ (Q : Matrix (Fin d) (Fin d) ℝ),\n      Q ∈ Matrix.specialOrthogonalGroup (Fin d) ℝ →\n      ∀ v, block Q 1 * off v * (block Q 1).transpose = off (Q.mulVec v))",
+  "solution": {
+    "problem_id": "mo-231263",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-231263.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:38:45.911475+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:46:47Z"
+}

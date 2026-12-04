@@ -1,0 +1,37 @@
+{
+  "id": "mo-215731",
+  "title": "About the partial expectation polynomials in the Interlacing-I paper and perfect matchings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/215731",
+  "module": "OMAStatements.S_mo_215731",
+  "file": "statements/mo-215731.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-215731.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am thinking of the polynomials $f_{s_1,s_2,..,s_k}$ as in the definition 4.3 in this paper http://annals.math.princeton.edu/wp-content/uploads/annals-v182-n1-p07-p.pdf \n\nIn the use of these polynomials in the main proof of the paper $s_i \\in \\{ 1,-1\\}$ correspond to the sign assigned to the edge $i$. \n\n• I want to know as to if something special is known about these polynomials $f_{s_1,s_2,..,s_k}$ if say the corresponding sequence of $k$ edges consist of having gone through sets of (and may be one partial) mutually disjoint perfect matchings of the $(n.n)$-bipartite graph being constructed. \n\nImagine arranging the edges of a $d$-regular $(n,n)$-bipartite graph as $e_{ij}$ where $1 \\leq i \\leq d$ denote an indexing over an arbitrary sequence of $d$ disjoint perfect matchings into which the edge set can be decomposed and $1 \\leq j \\leq n$ are arbitrary labels of the $n$ edges in the $i^{th}$ perfect matching. Now imagine going through the edges in the order $e_{11}, e_{12},..,e_{1n},e_{21},e_{22},...$ and so on. And after having gone through $k$ edges in such a sequence and having assigned $\\pm 1$ signs to them say one looks at the corresponding $f_{s_1,s_2,..,s_k}$.",
+  "lean": "theorem main : ∀ (n : ℕ) (G P : Finset (Fin n × Fin n)), P ⊆ G → ∀ s : Signings n,\n expectationPoly G P s = expectationPoly G P (fun e => xor (if (e.1,e.1) ∈ P then s (e.1,e.1) else false) (s e))",
+  "solution": {
+    "problem_id": "mo-215731",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-215731.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:37:53.808645+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:46:49Z"
+}

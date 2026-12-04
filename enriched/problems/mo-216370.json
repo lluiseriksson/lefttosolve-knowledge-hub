@@ -1,0 +1,36 @@
+{
+  "id": "mo-216370",
+  "title": "Normal Subgroups of $UT_n(q)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/216370",
+  "module": "OMAStatements.S_mo_216370",
+  "file": "statements/mo-216370.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-216370.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is known about normal subgroups of $UT_n(q)$, the group of upper triangular matrices with entries in the finite field $\\mathbb{F}_q$ and ones on the diagonal? Is there an interpretation of the lattice of its normal subgroups or of some sublattices of the lattice of normal subgroups?",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (F : Type*) [Field F] [Finite F]\n    [CharP F p] [Algebra (ZMod p) F] (n : ℕ), 0 < n →\n    ∃ U : Subgroup (Matrix.GeneralLinearGroup (Fin (n + 1)) F),\n      (∀ A : Matrix.GeneralLinearGroup (Fin (n + 1)) F, A ∈ U ↔\n        (∀ i j : Fin (n + 1), j < i → A.val i j = 0) ∧\n        (∀ i : Fin (n + 1), A.val i i = 1)) ∧\n      ∃ f : U →* Multiplicative (Fin n → F),\n        (∀ (A : U) (i : Fin n), (f A).toAdd i = A.val.val i.castSucc i.succ) ∧\n        Function.Surjective f ∧\n        ∃ e : Set.Ici f.ker ≃o Submodule (ZMod p) (Fin n → F),\n          (∀ H : Set.Ici f.ker, H.val.Normal) ∧\n          (∀ (H : Set.Ici f.ker) (A : U), A ∈ H.val ↔ (f A).toAdd ∈ e H)",
+  "solution": {
+    "problem_id": "mo-216370",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-216370.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:38:16.607165+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:46:48Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-266368",
+  "title": "Normal covering number and maximal cyclic subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/266368",
+  "module": "OMAStatements.S_mo_266368",
+  "file": "statements/mo-266368.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266368.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a finite non-cyclic group $G$ we say that a collection $\\mathcal H$ of proper subgroups of $G$ is a cover if $G = \\bigcup_{H \\in \\mathcal H} H$. If $H^g \\in \\mathcal H$ for any $H \\in \\mathcal H$ and $g \\in G$, we say that $\\mathcal H$ is a normal cover. One can now define $\\gamma(G)$ to be the minimal number of conjugacy classes in a normal cover of $G$. This number has been investigated in a couple of papers. \nOne could restrict the subgroups in the collections $\\mathcal H$ to have additional properties, for example one could require them to be abelian or cyclic. In the latter case we would then count the number of conjugacy classes of maximal cyclic subgroups of $G$ (let us denote this number of $\\gamma_c(G)$). \n\nHas the quantity $\\gamma_c(G)$ been investigated thoroughly in the literature? I have only found very little information.",
+  "lean": "theorem main : ∀ (G : Type*) [Group G] [Finite G], ¬ IsCyclic G →\n    IsLeast (classCount '' {C : Set (Subgroup G) | CyclicNormalCover C})\n      (classCount (maxCyclic G))",
+  "solution": {
+    "problem_id": "mo-266368",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-266368.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:43:14.229149+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:46:44Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-208467",
+  "title": "Metric(s) on Grassmann Manifold and Plucker Embedding",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/208467",
+  "module": "OMAStatements.S_mo_208467",
+  "file": "statements/mo-208467.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208467.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm working on a numerical optimization problem that naturally lives on the Grassmann Manifold Gr$_N(\\mathbb{C^M})$, however the objective function is defined on the alternating algebra given by the Plucker embedding $\\Omega: $Gr$_N(\\mathbb{C^M}) \\rightarrow \\mathbb{P}(\\wedge^N \\mathbb{C}^N)$. \n\nA lot work has been done on optimization on Grassmann manifolds, and while there is some choice here, a typical starting point is to define a metric in the tangent space of a point $X$ as the restriction of the Euclidean inner product to the tangent space $T_X$. As such, for $V, W \\in T_X($Gr$_N(\\mathbb{C^M}))$ we have $\\langle V, W \\rangle = $ Tr $V^H W$. The alternating algebra, on the other hand, has a standard inner product such that for $v=\\wedge_i^N v_i, w=\\wedge_i^N w_i \\in \\mathbb{P}(\\wedge^N \\mathbb{C}^N)$ we have $\\langle v,w \\rangle = \\det( \\langle v_i, w_j \\rangle )$. \n\nThis seems to suggest an alternative possible metric on the Grassmann manifold, given by taking $\\langle V, W \\rangle = \\langle \\Omega(V), \\Omega(W) \\rangle = \\det(V^H W)$. Is this a well-defined metric that has been studied before? \n\nI'm particularly interested because the objective function also lives in this …",
+  "lean": "theorem main : ∀ n k : ℕ,\n    ∃ V : Matrix (Fin (n+2) ⊕ Fin (k+1)) (Fin (n+2)) ℂ,\n      IsTangent n k V ∧ V ≠ 0 ∧ (V.conjTranspose * V).det = 0",
+  "solution": {
+    "problem_id": "mo-208467",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-208467.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:37:26.465496+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:46:50Z"
+}

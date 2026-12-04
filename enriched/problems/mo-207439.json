@@ -1,0 +1,36 @@
+{
+  "id": "mo-207439",
+  "title": "Spherical cap is the only compact constant mean curvature surface bounded by a circle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/207439",
+  "module": "OMAStatements.S_mo_207439",
+  "file": "statements/mo-207439.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207439.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to see that the only compact rotationally invariant constant mean curvature surfaces with boundary a planar circle, are either a planar disk or a spherical cap. \nThis is stated in the proof of corollary 4.1.3 in the book \"Constant mean curvature surfaces with boundary\" by Rafael Lopez. \nI have thought about this for some time but could not come up with any answers. So I hoped one of you could suggest a good reference or explain the idea to me for proving this. \n\nThank you in advance.",
+  "lean": "theorem main : ∀ (L H : ℝ) (r z u v k : ℝ → ℝ),\n    0 < L → (∀ t ∈ Icc 0 L, 0 ≤ r t) →\n    {t | (t = 0 ∨ t = L) ∧ 0 < r t} = {L} →\n    (∀ t ∈ Ioo 0 L, 0 < r t) →\n    (∀ t ∈ Icc 0 L, HasDerivAt r (u t) t ∧ HasDerivAt z (v t) t ∧\n      HasDerivAt u (-v t * k t) t ∧ HasDerivAt v (u t * k t) t ∧\n      u t ^ 2 + v t ^ 2 = 1) →\n    (∀ t ∈ Ioo 0 L, r t * k t + v t = 2 * H * r t) →\n    ((H = 0 ∧ revolve L r z = {p | p.2.2 = z L ∧ p.1 ^ 2 + p.2.1 ^ 2 ≤ r L ^ 2}) ∨\n     (H ≠ 0 ∧ ∃ c : ℝ, revolve L r z =\n       {p | p.1 ^ 2 + p.2.1 ^ 2 + (p.2.2 - c)^2 = (1/H)^2 ∧ H*(p.2.2-z L) ≤ 0}))",
+  "solution": {
+    "problem_id": "mo-207439",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-207439.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:37:03.384446+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:46:51Z"
+}

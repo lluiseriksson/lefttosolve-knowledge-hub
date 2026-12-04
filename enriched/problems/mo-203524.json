@@ -1,0 +1,36 @@
+{
+  "id": "mo-203524",
+  "title": "Question about the characteristics of semimartingales",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/203524",
+  "module": "OMAStatements.S_mo_203524",
+  "file": "statements/mo-203524.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-203524.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $D=D([0,1,R)$ be the space of cadlag (right-continuous with left limits) functions defined on [0,1] and $X:=(X_t)_{t\\in [0,1]}$ be the canonical process on $D$, i.e. $X_t(x)=x(t)$ for all $x\\in D$. Denote by $\\mathcal M$ the set of probability measures $\\mathbb P$ under which $X$ is a martingale. Clearly, for each probability $\\mathbb P\\in\\mathcal M$, there exists a corresponding triplet \n\n$$\\big(B^{\\mathbb P}:=(B^{\\mathbb P}_t)_{t\\in [0,1]}, C^{\\mathbb P}:=(C^{\\mathbb P}_t)_{t\\in [0,1]}, v^{\\mathbb P}:=(v^{\\mathbb P}_t)_{t\\in [0,1]}\\big)$$ \n\nof predictable semimartingale characteristics, see e.g. Chapter 2 of Limit Theorems for Stochastic Processes. Roughly speaking, $B^{\\mathbb P}$ describes the drift, $C^{\\mathbb P}$ the continuous diffusion and $v^{\\mathbb P}$ the jumps of X.\n\nLet $\\epsilon>0$ be fixed and consider the subset \n\n$$\\mathcal N:=\\big\\{\\mathbb P\\in \\mathcal M: B^{\\mathbb P}_t\\ge \\epsilon \\text{ for all } t\\in [0,1],~ \\mathbb P-a.s.\\big\\}$$\n\nMy question is whether we may find some convergence of probabilities under which the set $\\mathcal N$ is closed? Such as the weak convergence induced by Skorokhod topology, or S-topology introduced by Jakubowski, see …",
+  "lean": "theorem main : ∀ (τ : TopologicalSpace Law) (M : Set Law)\n    (B : Law → Time → Path → ℝ) (ε : ℝ), 0 < ε →\n    (∀ P ∈ M, ∀ᵐ x ∂(P : Measure Path), B P 0 x = 0) →\n    @IsClosed Law τ {P ∈ M | ∀ᵐ x ∂(P : Measure Path), ∀ t, ε ≤ B P t x}",
+  "solution": {
+    "problem_id": "mo-203524",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-203524.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:36:52.775625+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:46:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-163735",
+  "title": "Fundamental theorem of calculus for iterated stochastic integrals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/163735",
+  "module": "OMAStatements.S_mo_163735",
+  "file": "statements/mo-163735.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-163735.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to find the rate (or a bound for it) with which an iterated integral of the type\n\n$$\\int_{-h}^0 \\int_{-h}^{t} A_s d B_s A_t d B_t$$\n\nconverges to zero (in probability/distribution) for $h \\to 0$. Here, $B$ is a two-sided Brownian motion and $A$ is a bounded process with $A_0 = 0$. In my specific case, I already know that the rate has to be faster than $h^3$. \n\nIn the case of a single integral, there's something like the fundamental theorem of calculus (see Isaacson, https://www.jstor.org/stable/2239551) which says (in a more general form than stated here) that under certain conditions \n$$ \\lim_{h \\to 0} \\frac{1}{B_{t+h} - B_t} \\int_t^{t+h} A_s d B_s = A_t$$,\nthus implicitly giving the rate as $\\sqrt{h \\log(1/h)}$ by Levy's modulus of continuity for the Brownian motion. \nIs a result like this known for iterated integrals?\n\nEven if not, I'd be thankful for possible (even vague) ways of bounding a (multiple) stochastic integral in terms of the integration interval.",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (I : ℝ → ℝ → (ℝ → Ω → ℝ) → Ω → ℝ)\n    (Adm : ℝ → ℝ → (ℝ → Ω → ℝ) → Prop),\n    (∀ a b F, a ≤ b → Adm a b F →\n      (∫ ω, (I a b F ω)^2 ∂P) = ∫ t in a..b, ∫ ω, (F t ω)^2 ∂P) →\n    ∀ (h M : ℝ) (A : ℝ → Ω → ℝ), 0 ≤ h → (∀ ω, A 0 ω = 0) →\n    (∀ t ω, |A t ω| ≤ M) →\n    (∀ t ∈ Set.Icc (-h) 0, Adm (-h) t A) →\n    Adm (-h) 0 (fun t ω => I (-h) t A ω * A t ω) →\n    (∀ t ∈ Set.Icc (-h) 0, Integrable (fun ω => (I (-h) t A ω)^2) P) →\n    (∀ t ∈ Set.Icc (-h) 0, AEStronglyMeasurable\n      (fun ω => (I (-h) t A ω * A t ω)^2) P) →\n    (∀ t ∈ Set.Icc (-h) 0,\n      IntervalIntegrable (fun s => ∫ ω, (A s ω)^2 ∂P) volume (-h) t) →\n    IntervalIntegrable (fun t => ∫ ω, (I (-h) t A ω * A t ω)^2 ∂P) volume (-h) 0 →\n    (∫ ω, (I (-h) 0 (fun t ω => I (-h) t A ω * A t ω) ω)^2 ∂P) ≤ M^4 * h^2",
+  "solution": {
+    "problem_id": "mo-163735",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-163735.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:35:37.21093+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:46:52Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-153608",
+  "title": "Formal adjoint of covariant derivative on endomorphism bundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/153608",
+  "module": "OMAStatements.S_mo_153608",
+  "file": "statements/mo-153608.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-153608.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,g)$ be an Hermitian manifold, and $(E,h)$ be an Hermitian vector bundle over $X$, equipped with an integrable, unitary connection $D=D'+D''$. Let $\\beta\\in\\Lambda^{p,q}(\\mathrm{End}\\,E)$ be unitary. Then it is well-known that the induced connection on $\\mathrm{End}\\,E$ satisfies the identity\n\\begin{equation}\nD'_{\\mathrm{End}}(\\beta)=D'\\circ\\beta-(-1)^{p+q}\\beta\\circ D'\\in\\Lambda^{p+1,q}(\\mathrm{End}\\,E)\n\\end{equation}\nConsider now the formally adjoint operator $(D'')^*=-*D'*:\\Lambda^{p,q}(E)\\rightarrow\\Lambda^{p,q-1}(E)$. Note that $D''_{\\mathrm{End}}$ also has a formally adjoint operator $(D''_{\\mathrm{End}})^*=-*D'_{\\mathrm{End}}*:\\Lambda^{p,q}(\\mathrm{End}\\,E)\\rightarrow\\Lambda^{p,q-1}(\\mathrm{End}\\,E)$.\n\nQuestion: Is there a similar identity for $(D''_{\\mathrm{End}})^*(\\beta)$ in terms of $(D'')^*$ and $\\beta$?",
+  "lean": "theorem main :\n    ∀ {U V B : Type*} [AddCommGroup U] [Module ℂ U]\n      [AddCommGroup V] [Module ℂ V] [AddCommGroup B] [Module ℂ B]\n      (ι : U →ₗ[ℂ] V) (mul : B →ₗ[ℂ] V →ₗ[ℂ] V)\n      (S : V ≃ₗ[ℂ] V) (SB : B ≃ₗ[ℂ] B)\n      (d : V →ₗ[ℂ] V) (dB : B →ₗ[ℂ] B)\n      (p q : ℕ) (β : B),\n    Function.Injective (fun b : B => (mul b).comp ι) →\n    (∀ (b : B) (u : U), mul (SB b) (ι u) = S (mul b (ι u))) →\n    (∀ u : U, mul (dB (SB β)) (ι u) =\n      d (mul (SB β) (ι u)) - (-1 : ℂ) ^ (p + q) • mul (SB β) (d (ι u))) →\n    ∀ (A : V →ₗ[ℂ] V), (∀ v, A v = - S (d (S v))) →\n    ∃! b : B, ∀ u : U,\n      b = - SB (dB (SB β)) ∧\n      mul b (ι u) =\n        A (mul β (ι u)) - (-1 : ℂ) ^ (p + q) •\n          S (mul (SB β) (S.symm (A (S.symm (ι u)))))",
+  "solution": {
+    "problem_id": "mo-153608",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-153608.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:33:59.406063+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:46:53Z"
+}
