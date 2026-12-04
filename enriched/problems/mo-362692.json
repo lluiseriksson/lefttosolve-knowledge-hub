@@ -1,0 +1,36 @@
+{
+  "id": "mo-362692",
+  "title": "Extending submodular functions from a sublattice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/362692",
+  "module": "OMAStatements.S_mo_362692",
+  "file": "statements/mo-362692.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362692.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This came about when I was studying the connection between matroids and strong\ngreedoids, but it has broken through into a subject I am not particularly\nfamiliar with: submodular functions on lattices.\n\nLet $L$ be a finite lattice (in the sense of combinatorics).\n\nLet $\\mathbb{N}=\\left\\{ 0,1,2,\\ldots\\right\\} $. A function $f:L\\to\n\\mathbb{N}$ is said to be\n\n• submodular if it satisfies $f\\left( a\\right) +f\\left( b\\right) \\geq\nf\\left( a\\wedge b\\right) +f\\left( a\\vee b\\right) $ for all $a,b\\in L$.\n\n• isotone if it satisfies $f\\left( a\\right) \\leq f\\left( b\\right) $\nwhenever $a,b\\in L$ satisfy $a\\leq b$.\n\n• 1-continuous if it satisfies $f\\left( b\\right) -f\\left( a\\right) \\in\\left\\{ 0,1\\right\\} $ whenever $a,b\\in L$ satisfy $a\\lessdot b$ (that is, $a<b$ but there exists no $c\\in L$ satisfying $a<c<b$).\n\nNote that the first two of these notions are standard, while the third is mine.\n\nNow, assume that $L$ is the Boolean lattice $2^{E}$ of a finite set $E$ (so\nthat the order relation $\\leq$ on $L$ is the relation $\\subseteq$ on $2^{E}$).\nThus, the 1-continuous isotone submodular functions $f:L\\to\\mathbb{N}$\nsatisfying $f\\left( \\varnothing\\right) =0$ are precisely the rank functions of …",
+  "lean": "theorem main : ∀ (E : Type*) [Fintype E] [DecidableEq E] (M : Set (Finset E)) (g : Finset E → ℕ),\n    (∅ : Finset E) ∈ M → (Finset.univ : Finset E) ∈ M →\n    (∀ a ∈ M, ∀ b ∈ M, a ∩ b ∈ M ∧ a ∪ b ∈ M) →\n    (∀ a ∈ M, ∀ b ∈ M, g (a ∩ b) + g (a ∪ b) ≤ g a + g b) →\n    (∀ a ∈ M, ∀ b ∈ M, a ⊆ b → g a ≤ g b) →\n    (∀ a ∈ M, ∀ b ∈ M, a ⊂ b → (¬ ∃ c ∈ M, a ⊂ c ∧ c ⊂ b) → (g b = g a ∨ g b = g a + 1)) →\n    ∃ f : Finset E → ℕ,\n      (∀ a ∈ M, f a = g a) ∧\n      (∀ a b : Finset E, f (a ∩ b) + f (a ∪ b) ≤ f a + f b) ∧\n      (∀ a b : Finset E, a ⊆ b → f a ≤ f b) ∧\n      (∀ a b : Finset E, a ⊂ b → (¬ ∃ c : Finset E, a ⊂ c ∧ c ⊂ b) →\n        (f b = f a ∨ f b = f a + 1))",
+  "solution": {
+    "problem_id": "mo-362692",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113879",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-11-30T15:27:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:23:47Z"
+}

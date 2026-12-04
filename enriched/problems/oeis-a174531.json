@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a174531",
+  "title": "A174531: Coefficients of polynomials described below.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A174531",
+  "module": "OMAStatements.S_oeis_a174531",
+  "file": "statements/oeis-a174531.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a174531.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectures: (1) all terms of the sequence are integers; (2) Pn(0) = (floor((n-1)/2))!*4^(floor((n-1)/2)); (3) if n is even, then the coefficients of Pn do not exceed the corresponding coefficients of P(n-1) and the equality holds only for the last ones; (4) all coefficients of Pn, except of the last one, are multiples of n iff n is prime. · More conjectures: For even x, P[x, 1] = (2^x - 1) (x/2)! / (x+1), and for odd x, P[x, 1] = (2^x - 1) ((x-1) / 2)!. · From Vladimir Shevelev, Oct 11 2011: Pn(k) = cn(k)*(2^(n+k-1) - Rk(n)/(2k-2)!!), where cn(k) = ((n-1)/2)!*Product{i=1..k-1} (n+i)/(n+2i), if n is odd, cn(k) = (1/2)*((n-2)/2)!*Product{i=0..k-1} (n+i)/(n+2i+1), if n is even, and Rk(n), k=0,1,..., are polynomials in n of degree k-1 (for k >= 1) with integer coefficients, defined by the recursion R0(n)=0, R1(n)=1, and for k >= 1, R(k+1)(n) = 4*k*(Rk(n+1) - Rk(n)) + (n+4k)*Product{i=1..k-1",
+  "lean": "theorem main :\n    (∀ n : ℕ, Even n → 2 ≤ n → ∀ j : ℕ, j ≤ (n - 2) / 2 →\n      (P n).coeff j ≤ (P (n - 1)).coeff j ∧ ((P n).coeff j = (P (n - 1)).coeff j ↔ j = 0)) ∧\n    (∀ n : ℕ, 2 ≤ n →\n      ((∀ j : ℕ, 1 ≤ j → ∃ z : ℤ, (P n).coeff j = (n : ℚ) * z) ↔ n.Prime))",
+  "solution": {
+    "problem_id": "oeis-a174531",
+    "handle": "RoaringRagnar",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113776",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-11-30T15:27:20.007517+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:23:46Z"
+}

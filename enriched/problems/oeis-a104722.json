@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a104722",
+  "title": "A104722: Self-convolution of repeated Catalan numbers.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 24,
+  "points": 16,
+  "ref": "https://oeis.org/A104722",
+  "module": "OMAStatements.S_oeis_a104722",
+  "file": "statements/oeis-a104722.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a104722.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: (n+4)*a(n) + (n+1)*a(n-1) - 4*(n+1)*a(n-2) + 4*(2-n)*a(n-3) = 0.",
+  "lean": "theorem main : ∀ n : ℕ, 4 ≤ n →\n    ((n : ℤ) + 4) * a n + ((n : ℤ) + 1) * a (n - 1) - 4 * ((n : ℤ) + 1) * a (n - 2)\n      + 4 * (2 - (n : ℤ)) * a (n - 3) = 0",
+  "solution": {
+    "problem_id": "oeis-a104722",
+    "handle": "justusklocke-cloud",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/38010",
+    "points": 16,
+    "contributors": null,
+    "created_at": "2026-12-01T12:51:49.487814+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:23:54Z"
+}

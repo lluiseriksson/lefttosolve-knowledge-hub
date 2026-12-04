@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a114467",
+  "title": "A114467: Number of decimal digits in the numerator of the 10^n-th harmonic number.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A114467",
+  "module": "OMAStatements.S_oeis_a114467",
+  "file": "statements/oeis-a114467.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a114467.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Eric Weisstein's link conjectures that for both this sequence and A114468, a(n) ~ (log_10(e) = A002285)*10^n.",
+  "lean": "theorem main :\n    Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ))\n      (fun n : ℕ => (10 : ℝ) ^ n / Real.log 10)",
+  "solution": {
+    "problem_id": "oeis-a114467",
+    "handle": "Air-crypto",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113830",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-11-30T15:27:21.047929+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:23:44Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-291828",
+  "title": "If $A$ is normal and $\\Omega^1_{B/A}=0$ then $B$ is normal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/291828",
+  "module": "OMAStatements.S_mo_291828",
+  "file": "statements/mo-291828.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291828.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A\\subseteq B$ be two noetherian domains with fraction fields $k$ and $L$, respectively. Assume that $A$ is normal and $B$ is finite as $A$-module. I'm asking myself if $B$ is also normal if $\\Omega^1_{B/A}=0$? \n\nAny suggestion or reference in the literature is welcome.\n\nEDIT: I'm trying to show the claim above, the idea is the following.\n\nIDEA: Let $\\mathfrak{q}\\subset B$ be a maximal ideal of $B$ and set $\\mathfrak{p}=\\mathfrak{q}\\cap A$, where $\\mathfrak{p}$ is maximal since $B$ is integral over $A$. Consider the map $k:=A/\\mathfrak p\\longrightarrow B/\\mathfrak p B:=B'$ induced by the inclusion $A\\subseteq B$. We get a finite $k$-algebra $B'$, with module of differentials $\\Omega^1_{B'/k}\\simeq B'\\otimes_{B}\\Omega^1_{B/A}=0$. Now, since $\\Omega^1_{B'/k}=0$, then $B'\\simeq K_1\\times\\cdots\\times K_n$, where any $K_i$ is a finite (and separable) field extension of $k$, hence we get $$B'_{\\mathfrak q}\\simeq B_\\mathfrak q/\\mathfrak pB_\\mathfrak q,$$ but the localization at a prime of a finite product of fields (which is $B'$) is a field, hence $\\mathfrak p B_\\mathfrak q$ is maximal, i.e. $\\mathfrak p B_\\mathfrak q=\\mathfrak q B_\\mathfrak q$. Now let $\\mathfrak q'$ a prime …",
+  "lean": "theorem main : ∀ (A B : Type*) [CommRing A] [CommRing B] [IsDomain A] [IsDomain B]\n    [IsNoetherianRing A] [IsNoetherianRing B] [Algebra A B],\n    Function.Injective (algebraMap A B) →\n    ∀ [IsIntegrallyClosed A] [Module.Finite A B]\n    [Subsingleton (KaehlerDifferential A B)],\n    IsIntegrallyClosed B",
+  "solution": {
+    "problem_id": "mo-291828",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119004",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-01T13:40:56.807472+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:23:52Z"
+}

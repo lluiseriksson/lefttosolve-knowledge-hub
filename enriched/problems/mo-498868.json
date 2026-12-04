@@ -1,0 +1,37 @@
+{
+  "id": "mo-498868",
+  "title": "In a nonempty Baire space, the first player does not have a winning strategy in the Choquet Game",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/498868",
+  "module": "OMAStatements.S_mo_498868",
+  "file": "statements/mo-498868.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498868.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $X$ is a nonempty topological space. The Choquet Game on $X$ is a two-player infinite game defined as follows. The first player choose a nonempty open subset $U_0\\subseteq X$. The second player then chooses a nonempty open subset $V_0\\subseteq U_0$, and then the first player choose a nonempty open subset $U_1\\subseteq V_0$, and so forth. The winner of the game is determined by the intersection $Z=\\bigcap_{n\\in\\mathbb N}U_n=\\bigcap_{n\\in\\mathbb N}V_n$; if $Z$ is empty, the first player wins; otherwise, the second player wins.\n\nA theorem, apparently due to John C. Oxtoby, asserts that $X$ is Baire if and only if the first player does not have a winning strategy in the Choquet Game on $X$. A proof of this assertion (together with a precise definition of \"strategy\") appears in Kechris's Classical Descriptive Set Theory (Theorem 8.11 on page 43). Unfortunately, I find the proof appearing in Kechris a little unclear, and I have not managed to locate Oxtoby's original proof.\n\nQuestion: How does one prove that if $X$ is a nonempty Baire space, then the first player does not have a winning strategy in the Choquet Game?\n\n(The converse of this assertion is comparatively simple to …",
+  "lean": "theorem main : ∀ (X : Type*) [TopologicalSpace X] [Nonempty X] [BaireSpace X],\n    ¬ ∃ σ : List (Set X) → Set X, IsStrategy σ ∧ Wins σ",
+  "solution": {
+    "problem_id": "mo-498868",
+    "handle": "SulkBash",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/101020",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-01T12:21:31.057125+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:23:55Z"
+}

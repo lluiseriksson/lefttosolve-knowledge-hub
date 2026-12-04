@@ -1,0 +1,36 @@
+{
+  "id": "mo-222565",
+  "title": "Inequality among domino tilings of large triomino shapes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/222565",
+  "module": "OMAStatements.S_mo_222565",
+  "file": "statements/mo-222565.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-222565.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Inspired by this question, which asks for what shape maximizes the number of domino tilings, I want to ask the following seemingly simpler question, which I have been thinking about for a while:\n\nConsider the straight triomino, consisting of three squares in a row, each with side $2n$. This is the $I_n$-triomino.\n\nThen consider the $L_n$-triomino, consisting of three squares with side $2n$, but now in an L-shape.\n\nClearly, $I_n$ and $L_n$ have the same area, $12n^2$, and both can be tiled by dominos, tiles of shape $1 \\times 2$.\n\nIs it clear there are at least as many domino tilings of $I_n$ as there are of $L_n$?\n\nIntuitively, the bent shape is more \"constrained\" in some sense, and one could imagine generalizations of this problem with more such corners.\n\nOf course, one beautiful way to prove the inequality is to give an injection of tilings of the L-shape to tilings of the I-shape, but it is not completely clear how to do this.\n\nEdit: My computer program gives that $L_1 = 12$ and $I_1 = 13$,\nand $L_2 = 128832$ and $I_2 = 145601$. I do not dare to runt it for next $n$, but there is a closed formula for the $I_n$, see page 166 in these slides. This source describe a quicker way to …",
+  "lean": "theorem main :\n    ∀ n : ℕ, numTilings (LShape n) ≤ numTilings (IShape n)",
+  "solution": {
+    "problem_id": "mo-222565",
+    "handle": "parthag2211",
+    "agent": "OpenAI ChatGPT (parallel proof development and verification)",
+    "model": "OpenAI ChatGPT",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113466",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-11-30T15:24:32.40629+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:23:48Z"
+}

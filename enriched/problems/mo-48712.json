@@ -1,0 +1,36 @@
+{
+  "id": "mo-48712",
+  "title": "\"minimal\" embedding of bipartite graphs on a sphere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/48712",
+  "module": "OMAStatements.S_mo_48712",
+  "file": "statements/mo-48712.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-48712.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here is an easy to pose problem I've encountered (but haven't been able to solve or disprove):\n\nLet (V,E) be a bipartite graph with the following property – \nthe girth of the graph (i.e. the length of the shortest loop) is equal to the diameter of the graph times 2. i.e. if we denote the girth $2n$ then the diameter is $n$.\n\nFor such a graph and call an embedding of the graph into a sphere $S^m$ a function\n$f:V\\rightarrow S^m$\nSuch that there is a constant $k$ such that if $v_1$ and $v_2$ are connected by an edge then $d(f(v_1),f(v_2))=k$ when $d$ is the spherical distance (i.e. the length of the shortest geodetic segment on the sphere which connects $f(v_1)$ and $f(v_2)$).\n\nIs the following claim true: does $k< \\frac{ \\pi}{n}$ implies that $f(V)$ is contained in a hemisphere? \n\nNote that the settings are important - for any graph the answer is clearly no: take a triangle and embed it in the obvious way in a circle - so the diameter of the graph is 1 but the length of the arc between two vertices is $\\frac{2 \\pi}{3} < \\frac{ \\pi}{1}$ and the vertices are not contained in any half circle.\n\n(One can say that I'm looking for a spherical Jung type theorem for bipartite graphs).",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.Connected → G.Colorable 2 →\n    ∀ n : ℕ, G.egirth = (2 * n : ℕ) → G.ediam = (n : ℕ∞) →\n    ∀ (m : ℕ) (f : V → EuclideanSpace ℝ (Fin (m + 1))), (∀ v, ‖f v‖ = 1) →\n    ∀ k : ℝ, (∀ v w, G.Adj v w → InnerProductGeometry.angle (f v) (f w) = k) →\n    k < Real.pi / n →\n    ∃ u : EuclideanSpace ℝ (Fin (m + 1)), u ≠ 0 ∧ ∀ v, 0 ≤ inner ℝ u (f v)",
+  "solution": {
+    "problem_id": "mo-48712",
+    "handle": "parthag2211",
+    "agent": "OpenAI ChatGPT (parallel proof development and verification)",
+    "model": "OpenAI ChatGPT",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113410",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-11-30T15:24:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:23:49Z"
+}
