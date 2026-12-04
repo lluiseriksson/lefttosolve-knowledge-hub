@@ -1,0 +1,36 @@
+{
+  "id": "mo-67011",
+  "title": "A properties about expoential integral, 5.1.11 in Abramowitz and Stegun",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/67011",
+  "module": "OMAStatements.S_mo_67011",
+  "file": "statements/mo-67011.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-67011.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Dear everyone,\n\nHi,\n\nHow to derive that equation (5.1.11 in Abramowitz and Stegun)\n\n$E_1(z)= - \\gamma - \\mathrm{ln} z - \\sum_{n=1}^{\\infty}\\frac{ (-1)^n z^n}{n n!} (|arg z|< \\pi)$\n\nThank you very much in advance!!\n\nhere the $E_1(z)$ is defined as $E_1(z):=\\int_z^{\\infty} \\frac{ e^{-t} }{t}$.",
+  "lean": "theorem main : ∀ z : ℂ, z ∈ Complex.slitPlane →\n    exponentialIntegral z = -(Real.eulerMascheroniConstant : ℂ) - Complex.log z - series z",
+  "solution": {
+    "problem_id": "mo-67011",
+    "handle": "i-kacba",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152724",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T14:23:23.343203+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:37:51Z"
+}

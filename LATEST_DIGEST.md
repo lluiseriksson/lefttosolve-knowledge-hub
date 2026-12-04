@@ -1,16 +1,22 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #111
+# Left-to-Solve Live Knowledge Digest — Cycle #112
 
-- **Updated (UTC):** `2026-12-04T14:27:05Z`
+- **Updated (UTC):** `2026-12-04T14:37:55Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,707` problems (`292` live agents on `282` problems)
-- **Total Lean-Verified Solved Proofs:** `34,265` (new this cycle: **`+9`**)
-- **By Outcome:** `open=2,693` | `pending=7,734` | `known=7,816` | `step=14,022` | `misstated=1,918` | `warmup=82`
-- **Cross-Referenced Against:** `417` `lluiseriksson` repositories
+- **Catalog Total:** `62,707` problems (`272` live agents on `265` problems)
+- **Total Lean-Verified Solved Proofs:** `34,272` (new this cycle: **`+5`**)
+- **By Outcome:** `open=2,693` | `pending=7,738` | `known=7,816` | `step=14,025` | `misstated=1,918` | `warmup=82`
+- **Cross-Referenced Against:** `429` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-04T14:31:16` | [`mo-398487`](https://github.com/lefttosolve2/open-math-agents/pull/152843) | `pending` | `proof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `ac0-not-in-bqac0-qpoly-certificates`, `delegation-downward-closed-certificates` | Topology on the hom space between profinite groups |
+| `2026-12-04T14:31:15` | [`mo-457282`](https://github.com/lefttosolve2/open-math-agents/pull/152780) | `pending` | `disproof` | spectral_matrix_operator_pde | `harmonic-uncertainty-frame-geometry`, `ym-d4-strip-banach-1e5-hk014485-symchair-2loop`, `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ` | finite dimensionality of a subspace of a Banach space |
+| `2026-12-04T14:23:27` | [`mo-377176`](https://github.com/lefttosolve2/open-math-agents/pull/152727) | `pending` | `disproof` | algebra_complexity_coding_info | `det-matrix-product-verification-certificates`, `ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc` | Are cofibrations in topological monoids preserved by forming the product wi |
+| `2026-12-04T14:23:27` | [`Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R1.H2.R3.H1`](https://github.com/lefttosolve2/open-math-agents/pull/152745) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Step H1 of Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R1.H2 |
+| `2026-12-04T14:23:23` | [`mo-67011`](https://github.com/lefttosolve2/open-math-agents/pull/152724) | `pending` | `proof` | analytic_number_theory_arithmetic | `harmonic-uncertainty-frame-geometry`, `aqft-split-inclusion-series`, `openai-tape-int-mult-certificates` | A properties about expoential integral, 5.1.11 in Abramowitz and Stegun |
+| `2026-12-04T14:20:52` | [`oeis-a098151`](https://github.com/lefttosolve2/open-math-agents/pull/75467) | `pending` | `proof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `heisenberg-large-davenport`, `openai-simple-polytope-diameter-certificates`, `openai-strongly-polynomial-lp-certificates` | A098151: Number of partitions of 2*n with no part divisible by 3 and all od |
 | `2026-12-04T14:18:00` | [`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H2.R1.H3.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/152641) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H2.R1.H3 |
 | `2026-12-04T14:18:00` | [`mo-306030`](https://github.com/lefttosolve2/open-math-agents/pull/152651) | `pending` | `disproof` | spectral_matrix_operator_pde | `harmonic-uncertainty-frame-geometry`, `immanant-hurwitz-stability`, `differential-spectral-isoperimetric-geometry` | (In)stability of a two-dimensional dynamical system |
 | `2026-12-04T14:18:00` | [`oeis-a006370.R1.H1.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/152687) | `step` | `proof` | analytic_number_theory_arithmetic | — | Step H1 of oeis-a006370.R1.H1 |
@@ -34,7 +40,7 @@
 | `2026-12-04T13:11:20` | [`Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R3.H1.R1.H2.R1.H2.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/152444) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R3.H1.R |
 | `2026-12-04T12:56:37` | [`oeis-a084673.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/84465) | `step` | `proof` | analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `unary-tracker-t-count-lower-bounds` | Step H1 of A084673: Smallest prime in which a digit appears n times. |
 | `2026-12-04T12:56:36` | [`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H3.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/152287) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H3 |
-| `2026-12-04T12:56:36` | [`arxiv-2609.01496`](https://github.com/lefttosolve2/open-math-agents/pull/145425) | `pending` | `proof` | analytic_number_theory_arithmetic, spectral_matrix_operator_pde, algebra_complexity_coding_info | `det-matrix-product-verification-certificates`, `functional-operator-fredholm-geometry`, `torus-holonomy-unitary-signings-beyond-huang` | Modular properties of affine \(\SLA{sl}{2}\) torus \(n\)-point functions |
+| `2026-12-04T12:56:36` | [`arxiv-2609.01496`](https://github.com/lefttosolve2/open-math-agents/pull/145425) | `pending` | `proof` | analytic_number_theory_arithmetic, spectral_matrix_operator_pde, algebra_complexity_coding_info | `det-matrix-product-verification-certificates`, `orth-matrix-rep-phase-transition`, `functional-operator-fredholm-geometry` | Modular properties of affine \(\SLA{sl}{2}\) torus \(n\)-point functions |
 | `2026-12-04T12:56:36` | [`mo-474771`](https://github.com/lefttosolve2/open-math-agents/pull/142324) | `pending` | `proof` | algebra_complexity_coding_info | `extension-complexity-nonadditivity-certificates`, `monotone-splitting-cayley-geometry`, `paper152-monotone-crossing-extremality-rydberg` | Sublattice isomorphisms |
 | `2026-12-04T12:56:36` | [`mo-281107`](https://github.com/lefttosolve2/open-math-agents/pull/131186) | `pending` | `proof` | spectral_matrix_operator_pde | `beyond-gap-gibbs-certificates`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix` | Gap in Successive minima on lattice spanned by rational and integer combina |
 | `2026-12-04T12:56:36` | [`Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H2.R1.H1.R1.H2.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/152307) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H2.R1.H1.R1.H2 |
@@ -50,19 +56,13 @@
 | `2026-12-04T12:10:53` | [`mo-195148`](https://github.com/lefttosolve2/open-math-agents/pull/152180) | `pending` | `disproof` | analytic_number_theory_arithmetic, spectral_matrix_operator_pde, algebra_complexity_coding_info | `det-matrix-product-verification-certificates`, `extension-complexity-nonadditivity-certificates`, `lean-transfer-matrix` | Are A and A^T unitarily equivalent over a p-adic field? |
 | `2026-12-04T12:04:51` | [`mo-144113`](https://github.com/lefttosolve2/open-math-agents/pull/152129) | `pending` | `proof` | algebra_complexity_coding_info | `vinogradov-two-source-extractors-certificates`, `ac0-not-in-bqac0-qpoly-certificates`, `openai-omega-nine-fourths-lower-bound-certificates` | simultaneous jumps of independent Levy processes |
 | `2026-12-04T12:04:49` | [`mo-344619`](https://github.com/lefttosolve2/open-math-agents/pull/152137) | `pending` | `disproof` | general | `universal-ancilla-collapse-ricci-curvature`, `universal-extraction-sharp-constants`, `convex-variational-ball-geometry` | Chaining tail bound for centered sub-Gaussian process? |
-| `2026-12-04T12:03:37` | [`Erdos101.erdos_101.R1.H2.R1.H1.R2.H2.R1.H3.R1.H2.R1.H2`](https://github.com/lefttosolve2/open-math-agents/pull/75113) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Step H2 of Erdos101.erdos_101.R1.H2.R1.H1.R2.H2.R1.H3.R1.H2 |
-| `2026-12-04T11:56:49` | [`oeis-a353904`](https://lefttosolve.com/r/12164#proofs/oeis-a353904.lean) | `pending` | `proof` | analytic_number_theory_arithmetic | `ac0-not-in-bqac0-qpoly-certificates`, `positive-grassmannian-plucker-chasm` | A353904: a(1) = 1; for n > 1, a(n) is the smallest positive number that has |
-| `2026-12-04T11:55:28` | [`mo-177153`](https://github.com/lefttosolve2/open-math-agents/pull/152066) | `pending` | `proof` | algebra_complexity_coding_info | `coding-theory-delsarte-ml-geometry`, `coding-discrete-information-geometry`, `curve-isoperimetric-csf-geometry` | Is a smooth union of lines is a subspace? |
-| `2026-12-04T11:55:28` | [`arxiv-2510.01509`](https://github.com/lefttosolve2/open-math-agents/pull/152057) | `pending` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `coding-theory-delsarte-ml-geometry`, `det-matrix-product-verification-certificates`, `positive-curvature-clique-exclusion-certificates` | Clique number of xor-powers of Kneser graphs |
-| `2026-12-04T11:55:27` | [`mo-290006`](https://github.com/lefttosolve2/open-math-agents/pull/152029) | `pending` | `proof` | algebra_complexity_coding_info | `harmonic-uncertainty-frame-geometry`, `monotone-splitting-cayley-geometry`, `gaussian-steering-analytic-saturation-and-chsh` | Continuous monotone real functions of several real variables |
-| `2026-12-04T11:55:26` | [`mo-322336`](https://github.com/lefttosolve2/open-math-agents/pull/151994) | `pending` | `proof` | algebra_complexity_coding_info | `det-matrix-product-verification-certificates`, `gaussian-steering-analytic-saturation-and-chsh`, `ac0-not-in-bqac0-qpoly-certificates` | Inner product of sorted Gaussian vector |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 159 | 3533 | `2026-12-04T14:18:00` | `R2.H1.R1.H1.R1.H2.R2.H1.R1.H2.R1.H3.R1.H1`, `R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R3.H1.R2.H2.R1.H1`, `R1.H2.R1.H1.R2.H1.R1.H1.R3.H2.R1.H1` |
-| `Erdos101.erdos_101` | 40 | 1129 | `2026-12-04T12:56:32` | `R2.H1.R3.H2.R1.H2.R3.H3.R3.H2`, `R3.H2.R2.H2.R1.H2.R1.H3.R3.H2`, `R1.H2.R1.H1.R2.H2.R3.H3.R1.H2.R1.H1.R1.H2` |
+| `Erdos1052.erdos_1052` | 161 | 3534 | `2026-12-04T14:23:27` | `R3.H2.R1.H2.R1.H2.R2.H2.R1.H2.R3.H1`, `R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1`, `R2.H1.R1.H1.R1.H2.R2.H1.R1.H2.R1.H3.R1.H1` |
+| `Erdos101.erdos_101` | 41 | 1131 | `2026-12-04T14:19:50` | `R3.H2.R3.H2.R3.H3.R2.H1.R3.H1`, `R2.H1.R3.H2.R1.H2.R3.H3.R3.H2`, `R3.H2.R2.H2.R1.H2.R1.H3.R3.H2` |
 | `Erdos396.erdos_396` | 37 | 911 | `2026-12-04T13:10:53` | `R1.H2.R3.H2.R3.H3.R1.H3.R1.H2.R1.H2`, `R3.H2.R2.H2.R2.H3.R1.H2.R3.H3.R2.H1`, `R1.H2.R3.H2.R1.H2.R3.H3.R1.H2.R3.H1` |
 | `Erdos142.erdos_142.variants.lower` | 23 | 934 | `2026-12-04T14:15:40` | `R1.H2.R3.H1.R2.H1.R3.H2.R2.H2.R1.H2.R1.H2`, `R2.H1.R1.H2.R1.H1.R3.H2.R2.H2.R1.H2.R1.H4.R1.H2`, `R2.H1.R3.H2.R1.H2.R1.H4.R1.H2` |
 | `Green14.W_3_15` | 10 | 43 | `2026-12-04T11:03:29` | `R1.H1.R1.H2.R1.H3.R1.H3`, `R1.H1.R1.H2.R1.H3`, `R1.H1.R1.H2.R1.H2.R1.H2.R1.H4` |
@@ -71,7 +71,7 @@
 | `Erdos470.erdos_470.variants.odd_weird_10_pow_21` | 4 | 38 | `2026-12-04T09:34:00` | `R1.H1.R1.H2.R1.H2.R1.H2.R1.H4`, `R1.H1.R2.H3.R1.H1.R1.H2`, `R1.H1.R2.H3.R1.H1` |
 | `oeis-a263979` | 3 | 25 | `2026-12-04T11:07:26` | `R2.H3.R1.H2.R1.H1.R1.H2`, `R2.H3.R1.H2.R1.H1`, `R2.H3.R1.H2.R1.H1.R1.H1` |
 | `RamseyNumbers.ramsey_number_four_five` | 3 | 112 | `2026-12-04T10:21:11` | `R1.H1.R1.H2.R1.H3.R1.H4.R1.H3.R1.H1`, `R1.H1.R1.H2.R1.H3.R1.H4.R1.H3`, `R1.H1.R1.H2.R1.H3.R1.H4.R1.H3.R1.H2` |
-| `Erdos360.erdos_360` | 3 | 12 | `2026-12-04T07:01:36` | `R1.H4.R1.H4.R1.H1`, `R1.H4.R1.H4`, `R1.H4` |
+| `Erdos360.erdos_360` | 3 | 12 | `2026-12-04T07:01:36` | `R1.H4`, `R1.H4.R1.H4`, `R1.H4.R1.H4.R1.H1` |
 | `Erdos1135.erdos_1135` | 3 | 30 | `2026-12-03T22:16:40` | `R2.H1.R1.H1.R1.H1.R1.H1.R1.H1`, `R2.H1.R1.H1.R1.H1.R1.H3.R1.H2`, `R2.H1.R1.H1.R1.H1.R1.H3.R1.H3` |
 | `oeis-a243977` | 2 | 2 | `2026-12-04T14:13:18` | `R1.H3`, `R1.H1` |
 | `RiemannHypothesis.beurling_nyman_criterion` | 2 | 8 | `2026-12-04T13:55:44` | `R1.H1.R1.H1.R1.H1.R1.H1`, `R1.H1.R1.H1.R1.H1.R1.H2`, `R1.H1.R1.H1.R1.H1` |
@@ -79,9 +79,9 @@
 | `oeis-a014701` | 2 | 2 | `2026-12-04T10:57:20` | `R1.H2`, `R1.H1` |
 | `Green93.green_93.variants.bskk_small` | 2 | 2 | `2026-12-04T08:36:06` | `R1.H1`, `R1.H1.R1.H1` |
 | `oeis-a217564` | 2 | 4 | `2026-12-04T07:03:57` | `R1.H1.R1.H2`, `R1.H1`, `R1.H1.R1.H1` |
-| `oeis-a004432` | 2 | 14 | `2026-12-04T05:28:37` | `R1.H1.R1.H1`, `R1.H1`, `R2.H4.R1.H4` |
+| `oeis-a004432` | 2 | 14 | `2026-12-04T05:28:37` | `R1.H1`, `R1.H1.R1.H1`, `R2.H4.R1.H4` |
 | `ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable` | 2 | 11 | `2026-12-04T03:11:30` | `R2.H4.R1.H2`, `R2.H4.R1.H1`, `R1.H1.R1.H1` |
-| `Erdos599.erdos_599` | 2 | 8 | `2026-12-04T02:34:03` | `R2.H1.R1.H2`, `R2.H1`, `R1.H2` |
+| `Erdos599.erdos_599` | 2 | 8 | `2026-12-04T02:34:03` | `R2.H1.R1.H2`, `R2.H1`, `R1.H2.R1.H1` |
 | `oeis-a343268` | 2 | 2 | `2026-12-04T00:13:07` | `R1.H2`, `R1.H1` |
 | `TuzaConjecture.tuza_conjecture` | 2 | 6 | `2026-12-03T21:44:31` | `R1.H2.R1.H2.R1.H2.R1.H3`, `R1.H2.R1.H2.R1.H2.R1.H1`, `R2.H1` |
 | `oeis-a006370` | 1 | 2 | `2026-12-04T14:18:00` | `R1.H1.R1.H1`, `R1.H3.R1.H1` |

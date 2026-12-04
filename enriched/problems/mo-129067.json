@@ -1,0 +1,37 @@
+{
+  "id": "mo-129067",
+  "title": "Metrics and completions on the direct limit of matrices of all sizes over arbitrary fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/129067",
+  "module": "OMAStatements.S_mo_129067",
+  "file": "statements/mo-129067.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-129067.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M_n$ denote the $n$ by $n$ matrices.\nConsider the homomorphisms\n$$\\phi_{n,kn}: M_n \\rightarrow M_{kn}$$\nwhich takes a matrix $A \\in M_n$ to $A \\otimes I_k \\in M_{kn}.$\nThis gives a sensible way to interpret the direct limit of $M_n.$ In the case where the base field is $\\mathbb{C},$ the $\\phi_{n,kn}$ are isometries in the two norm, and completing under the norm on this direct limit gives a special algebra, the hyperfinite $II_1$ factor.\n\nWhat kind of (nondiscrete) metrics can we use to force $\\phi_{n,kn}$ to be an isometry over general fields (maybe with some structural assumptions such as local) and what do the completions look like?\n\nSpecifically, I would prefer a metric such that for any $M$ there are isometries $U$ and $V$, and a diagonal matrix $D$ such that $$M = VDU.$$ Isometry is this case meaning $$d(M,N)=d(UM,UN)=d(MU,NU).$$",
+  "lean": "theorem main : ∀ (K : Type u) [Field K],\n    (∀ (n k : ℕ+) (A B : Mat K n),\n      rankDist (amplify k A) (amplify k B) = rankDist A B) ∧\n    (∀ (n : ℕ+) (A : Mat K n), ∃ (V U : (Mat K n)ˣ) (d : Fin (n : ℕ) → K),\n      A = V.val * Matrix.diagonal d * U.val ∧\n      TwoSidedIsometry V.val ∧ TwoSidedIsometry U.val) ∧\n    ∃ (C : Type u) (_ : Ring C) (_ : MetricSpace C) (_ : CompleteSpace C)\n      (_ : IsTopologicalRing C) (ι : ∀ n : ℕ+, Mat K n →+* C),\n      (∀ (n k : ℕ+) (A : Mat K n), ι (n * k) (amplify k A) = ι n A) ∧\n      (∀ (n : ℕ+) (A B : Mat K n), dist (ι n A) (ι n B) = rankDist A B) ∧\n      Dense (⋃ n : ℕ+, Set.range (ι n)) ∧\n      (∀ (u : Cˣ) (x y : C), dist (u.val * x) (u.val * y) = dist x y ∧\n        dist (x * u.val) (y * u.val) = dist x y) ∧\n      (∀ ε : ℝ, 0 < ε → ∃ (n : ℕ+) (A : Mat K n),\n        0 < dist (ι n A) 0 ∧ dist (ι n A) 0 < ε) ∧\n      (∀ t ∈ Set.Icc (0 : ℝ) 1, ∃ e : C, e * e = e ∧ dist e 0 = t)",
+  "solution": {
+    "problem_id": "mo-129067",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81974",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T13:41:49.390993+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:37:45Z"
+}

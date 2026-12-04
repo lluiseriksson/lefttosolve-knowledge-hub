@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a227135",
+  "title": "A227135: Partitions with parts repeated at most twice and repetition only allowed if first part has an even index (first index = 1).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A227135",
+  "module": "OMAStatements.S_oeis_a227135",
+  "file": "statements/oeis-a227135.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a227135.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: A227134(n) + A227135(n) = A182372(n) for n>=0, see comment in A182372.",
+  "lean": "theorem main : ∀ n : ℕ, A227134 n + A227135 n = A182372 n",
+  "solution": {
+    "problem_id": "oeis-a227135",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/96369",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T13:47:14.890241+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:37:49Z"
+}

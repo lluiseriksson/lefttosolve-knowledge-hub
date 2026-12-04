@@ -1,8 +1,198 @@
 {
-  "updated_utc": "2026-12-04T14:27:05Z",
-  "cycle": 111,
-  "count": 2331,
+  "updated_utc": "2026-12-04T14:37:55Z",
+  "cycle": 112,
+  "count": 2351,
   "items": [
+    {
+      "problem_id": "mo-398487",
+      "title": "Topology on the hom space between profinite groups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T14:31:16.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152843",
+      "fields": [
+        "Group Theory",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_398487",
+      "proofFile": "proofs/mo-398487.lean",
+      "lean_preview": "theorem main :\n    (∀ (G H : ProfiniteGrp.{u}) (s : Finset G), Generates s →\n      CompactSpace (G →ₜ* H) ∧ T2Space (G →ₜ* H) ∧\n      TotallyDisconnectedSpace (G →ₜ* H) ∧ IsClosedEmbedding (restrictHom (H := H) s)) ∧\n    (∃ G H : ProfiniteGrp.{0},\n      ¬ TopologicallyFinitelyGenerated G ∧ ¬ Locally",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "operator"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "delegation-downward-closed-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-457282",
+      "title": "finite dimensionality of a subspace of a Banach space",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T14:31:15.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152780",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_457282",
+      "proofFile": "proofs/mo-457282.lean",
+      "lean_preview": "theorem main :\n    ∀ C : ℝ, 0 < C → ∀ W : Submodule ℝ (ℝ → ℝ),\n      (∀ u ∈ W, ∃ v, InH u v ∧\n        ∫ x in Ioo (0 : ℝ) 1, x ^ 2 * v x ^ 2 ≤ C * ∫ x in Ioo (0 : ℝ) 1, u x ^ 2) →\n      ∀ δ ∈ Ioo (0 : ℝ) 1, ∃ N : ℕ, ∀ f : Fin (N + 1) → ℝ → ℝ, (∀ i, f i ∈ W) →\n        ∃ c : Fin (N + 1) → ℝ, c ≠ 0 ∧\n  ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "banach",
+        "operator"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "functional-numradius-mercer-banach-lp",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-377176",
+      "title": "Are cofibrations in topological monoids preserved by forming the product with the identity?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T14:23:27.282332+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152727",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_377176",
+      "proofFile": "proofs/mo-377176.lean",
+      "lean_preview": "theorem main :\n    ∀ (M M' N : Type) [TopologicalSpace M] [TopologicalSpace M'] [TopologicalSpace N]\n      [Monoid M] [Monoid M'] [Monoid N]\n      [ContinuousMul M] [ContinuousMul M'] [ContinuousMul N]\n      (i : M →ₜ* M'), Cofibration i → Cofibrant N →\n        Cofibration (i.prodMap (ContinuousMono",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "monoid"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R1.H2.R3.H1",
+      "title": "Step H1 of Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T14:23:27.11712+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152745",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R3_H2_R1_H2_R1_H2_R2_H2_R1_H2_R3",
+      "proofFile": "proofs/Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R2.H2.R1.H2.R3.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "prime"
+      ],
+      "matched_repos": [
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-170-autocorrelation"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "mo-67011",
+      "title": "A properties about expoential integral, 5.1.11 in Abramowitz and Stegun",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T14:23:23.343203+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152724",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_67011",
+      "proofFile": "proofs/mo-67011.lean",
+      "lean_preview": "theorem main : ∀ z : ℂ, z ∈ Complex.slitPlane →\n    exponentialIntegral z = -(Real.eulerMascheroniConstant : ℂ) - Complex.log z - series z",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "euler"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "aqft-split-inclusion-series",
+        "openai-tape-int-mult-certificates",
+        "respaldo-aqft-split-inclusion-series"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "oeis-a098151",
+      "title": "A098151: Number of partitions of 2*n with no part divisible by 3 and all odd parts occurring with even multiplicities.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T14:20:52.966273+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75467",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a098151",
+      "proofFile": "proofs/oeis-a098151.lean",
+      "lean_preview": "theorem main : Statement",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "continued fraction",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "heisenberg-large-davenport",
+        "openai-simple-polytope-diameter-certificates",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-decomposition-reconfig-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 110
+    },
     {
       "problem_id": "Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H2.R1.H3.R1.H1",
       "title": "Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H2.R1.H3",
@@ -723,11 +913,11 @@
       ],
       "matched_repos": [
         "det-matrix-product-verification-certificates",
+        "orth-matrix-rep-phase-transition",
         "functional-operator-fredholm-geometry",
         "torus-holonomy-unitary-signings-beyond-huang",
         "choi-tensor-power-positivity-and-indecomposability",
-        "functional-numradius-mercer-banach-lp",
-        "jacobi-christoffel-toda-geometry"
+        "functional-numradius-mercer-banach-lp"
       ],
       "top_repo_score": 13,
       "priority_score": 142
@@ -1138,8 +1328,8 @@
         "extension-complexity-nonadditivity-certificates",
         "lean-transfer-matrix",
         "matrix-verification-sharp-constant-and-nonscalar",
-        "respaldo-lean-transfer-matrix",
-        "respaldo-riemann-prime-resolvent"
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 7,
       "priority_score": 129
@@ -1388,6 +1578,7 @@
         "det-matrix-product-verification-certificates",
         "gaussian-steering-analytic-saturation-and-chsh",
         "ac0-not-in-bqac0-qpoly-certificates",
+        "hypercube-statistics-q5",
         "lean-gaussian-field",
         "respaldo-lean-gaussian-field"
       ],
@@ -1522,7 +1713,7 @@
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
         "matrix-verification-sharp-constant-and-nonscalar",
-        "respaldo-lean-transfer-matrix"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 11,
       "priority_score": 123
@@ -1783,8 +1974,8 @@
         "analytic-slice-partition-rank-separations-finite-fields",
         "curve-isoperimetric-csf-geometry",
         "jordan-spin-factor-and-lie-border-rank",
-        "point-span-tangent-absorption",
-        "positive-grassmannian-plucker-chasm"
+        "localized-weil-positivity-v2",
+        "point-span-tangent-absorption"
       ],
       "top_repo_score": 6,
       "priority_score": 96
@@ -2067,11 +2258,12 @@
         "ring"
       ],
       "matched_repos": [
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc",
         "ac0-not-in-bqac0-qpoly-certificates",
         "delegation-downward-closed-certificates"
       ],
-      "top_repo_score": 5,
-      "priority_score": 93
+      "top_repo_score": 6,
+      "priority_score": 96
     },
     {
       "problem_id": "mo-510810",
@@ -2104,8 +2296,8 @@
         "dynamical-contraction-symplectic-geometry",
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
-        "respaldo-lean-transfer-matrix",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 11,
       "priority_score": 123
@@ -2968,11 +3160,11 @@
       ],
       "matched_repos": [
         "finite-free-otto-villani",
+        "orth-matrix-rep-phase-transition",
         "asymptotic-spectrum-sharp-spanning-and-poly-mult",
         "polynomial-master-equations-certificates",
         "complex-polynomial-szego-mahler-geometry",
-        "heisenberg-large-davenport",
-        "nine-fourths-phase-certificates"
+        "heisenberg-large-davenport"
       ],
       "top_repo_score": 11,
       "priority_score": 108
@@ -3684,11 +3876,11 @@
       ],
       "matched_repos": [
         "shannon-capacity-polar-haemers-schrijver-gaps",
+        "orth-matrix-rep-phase-transition",
         "quantum-graph-braess",
         "det-matrix-product-verification-certificates",
         "orthogonal-minimax-coherence-and-conference-rigidity",
-        "paper146-quantum-texture-barriers",
-        "pauli-weyl-quantum-ricci-curvature"
+        "paper146-quantum-texture-barriers"
       ],
       "top_repo_score": 12,
       "priority_score": 153
@@ -3777,11 +3969,11 @@
       ],
       "matched_repos": [
         "det-matrix-product-verification-certificates",
+        "orth-matrix-rep-phase-transition",
         "npt-bound-entanglement-sharp-dimension-family",
         "extensive-form-nfce-sharp-gap-and-hardness",
         "lean-transfer-matrix",
-        "matrix-logdet-means-resolvent-perron",
-        "respaldo-lean-transfer-matrix"
+        "matrix-logdet-means-resolvent-perron"
       ],
       "top_repo_score": 11,
       "priority_score": 123
@@ -4288,10 +4480,10 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "npt-bound-entanglement-sharp-dimension-family",
+        "orth-matrix-rep-phase-transition",
         "paper146-quantum-texture-barriers",
         "pauli-weyl-quantum-ricci-curvature",
-        "quantum-entropic-metric-geometry",
-        "quantum-subriemannian-ricci-collapse"
+        "quantum-baudoin-garofalo-hypocoercivity"
       ],
       "top_repo_score": 8,
       "priority_score": 136
@@ -4323,9 +4515,9 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-verification-sharp-constant-and-nonscalar",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "unitary-multiplicative-finite-free-info",
-        "constructive-approximation-extremals"
+        "unitary-multiplicative-finite-free-info"
       ],
       "top_repo_score": 8,
       "priority_score": 121
@@ -4769,7 +4961,8 @@
         "ring"
       ],
       "matched_repos": [
-        "det-matrix-product-verification-certificates"
+        "det-matrix-product-verification-certificates",
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -6362,8 +6555,8 @@
         "erdos-1033-triangle-degree-sum",
         "erdos-128-one-fortieth",
         "lean-transfer-matrix",
-        "respaldo-lean-transfer-matrix",
-        "matrix-logdet-means-resolvent-perron"
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 12,
       "priority_score": 138
@@ -8322,6 +8515,7 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
         "matrix-verification-sharp-constant-and-nonscalar"
       ],
@@ -8618,10 +8812,10 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
-        "matrix-verification-sharp-constant-and-nonscalar",
-        "ac0-not-in-bqac0-qpoly-certificates"
+        "matrix-verification-sharp-constant-and-nonscalar"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -8687,9 +8881,9 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-verification-sharp-constant-and-nonscalar",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "matrix-logdet-means-resolvent-perron",
-        "sparse-monge-optimal-dp-and-rectangle-rank"
+        "matrix-logdet-means-resolvent-perron"
       ],
       "top_repo_score": 12,
       "priority_score": 108
@@ -9472,9 +9666,9 @@
         "extensive-form-nfce-sharp-gap-and-hardness",
         "heisenberg-large-davenport",
         "heisenberg-su3-ricci-curvature-chasms",
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc",
         "ac0-not-in-bqac0-qpoly-certificates",
-        "hitting-time-index-certificates",
-        "nfce-extensive-form-sharp-gap-and-support"
+        "hitting-time-index-certificates"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -9602,15 +9796,15 @@
         "ring"
       ],
       "matched_repos": [
+        "hypercube-statistics-q5",
         "coding-discrete-information-geometry",
         "gaussian-steering-analytic-saturation-and-chsh",
         "hypercube-edge-c6-q4",
         "hypercube-generalized-turan-q4",
-        "hypercube-vertex-q4-q5",
-        "nonabelian-hypercube-plaquette-curvature"
+        "hypercube-vertex-q4-q5"
       ],
-      "top_repo_score": 7,
-      "priority_score": 114
+      "top_repo_score": 8,
+      "priority_score": 117
     },
     {
       "problem_id": "mo-133632",
@@ -9774,7 +9968,7 @@
         "cartan-symmetric-space-synchronization",
         "det-matrix-product-verification-certificates",
         "grh-lean-linear-window-sharp-bounds",
-        "positive-grassmannian-plucker-chasm"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 12,
       "priority_score": 108
@@ -9837,7 +10031,7 @@
         "immanant-hurwitz-stability",
         "jordan-dyson-synchronization-dichotomy",
         "lean-transfer-matrix",
-        "paper151-sharp-low-degree-spectral-tests"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 8,
       "priority_score": 121
@@ -10185,12 +10379,12 @@
         "operator"
       ],
       "matched_repos": [
+        "orth-matrix-rep-phase-transition",
         "quantum-hedetniemi-operator-calculus",
         "det-matrix-product-verification-certificates",
         "equiangular-lines-sharp-fixed-angle-families",
         "higher-dim-sparse-rulers",
-        "lean-transfer-matrix",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "lean-transfer-matrix"
       ],
       "top_repo_score": 9,
       "priority_score": 120
@@ -10533,10 +10727,10 @@
       "matched_repos": [
         "hypercube-edge-c6-q4",
         "hypercube-generalized-turan-q4",
+        "hypercube-statistics-q5",
         "nonabelian-hypercube-plaquette-curvature",
         "erdos-86-hypercube-c4",
-        "hypercube-edge-q3-q4",
-        "hypercube-inducibility-q5"
+        "hypercube-edge-q3-q4"
       ],
       "top_repo_score": 7,
       "priority_score": 84
@@ -10602,10 +10796,10 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "extensive-form-nfce-sharp-gap-and-hardness",
+        "orth-matrix-rep-phase-transition",
         "orthogonal-minimax-coherence-and-conference-rigidity",
         "dynamical-contraction-symplectic-geometry",
-        "lean-transfer-matrix",
-        "matrix-logdet-means-resolvent-perron"
+        "lean-transfer-matrix"
       ],
       "top_repo_score": 12,
       "priority_score": 138
@@ -10811,10 +11005,10 @@
       "matched_repos": [
         "higher-dim-sparse-rulers",
         "openai-omega-nine-fourths-lower-bound-certificates",
+        "orth-matrix-rep-phase-transition",
         "det-matrix-product-verification-certificates",
         "free-prob-sparse-hamiltonian-certificates",
-        "lean-transfer-matrix",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "lean-transfer-matrix"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -11769,10 +11963,10 @@
       "matched_repos": [
         "monotone-splitting-cayley-geometry",
         "lie-algebra-trainability-certificates",
+        "orth-matrix-rep-phase-transition",
         "tape-multiplication-certificates",
         "cartan-symmetric-space-synchronization",
-        "det-matrix-product-verification-certificates",
-        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds"
+        "det-matrix-product-verification-certificates"
       ],
       "top_repo_score": 9,
       "priority_score": 120
@@ -11870,9 +12064,9 @@
         "harmonic-uncertainty-frame-geometry",
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "positive-grassmannian-plucker-chasm",
-        "quantum-hedetniemi-operator-calculus",
-        "respaldo-lean-transfer-matrix"
+        "quantum-hedetniemi-operator-calculus"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -12798,7 +12992,7 @@
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
         "monotone-splitting-cayley-geometry",
-        "paper152-monotone-crossing-extremality-rydberg"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 10,
       "priority_score": 138
@@ -12862,7 +13056,7 @@
         "gaussian-steering-analytic-saturation-and-chsh",
         "lean-transfer-matrix",
         "monotone-splitting-cayley-geometry",
-        "paper152-monotone-crossing-extremality-rydberg"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -12895,8 +13089,8 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
-        "respaldo-lean-transfer-matrix",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -13316,7 +13510,8 @@
       "matched_keywords": [],
       "matched_repos": [
         "aqft-split-inclusion-series",
-        "respaldo-aqft-split-inclusion-series"
+        "respaldo-aqft-split-inclusion-series",
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc"
       ],
       "top_repo_score": 5,
       "priority_score": 78
@@ -13574,8 +13769,8 @@
         "immanant-hurwitz-stability",
         "matrix-logdet-means-resolvent-perron",
         "lean-transfer-matrix",
-        "pde-spectral-energy-cfl-geometry",
-        "phase-retrieval-stability-exponents"
+        "orth-matrix-rep-phase-transition",
+        "pde-spectral-energy-cfl-geometry"
       ],
       "top_repo_score": 11,
       "priority_score": 108
@@ -13995,8 +14190,8 @@
         "monotone-splitting-cayley-geometry",
         "equiangular-lines-dim18-20-certificates",
         "extensive-form-nfce-sharp-gap-and-hardness",
-        "paper152-monotone-crossing-extremality-rydberg",
-        "psd-graph-positivity-clifford-chasm"
+        "localized-weil-positivity-v2",
+        "paper152-monotone-crossing-extremality-rydberg"
       ],
       "top_repo_score": 11,
       "priority_score": 123
@@ -14449,9 +14644,9 @@
         "det-matrix-product-verification-certificates",
         "hypercube-vertex-turan-q5",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "erdos-128-one-fortieth",
-        "hypercube-vertex-q4-q5"
+        "erdos-128-one-fortieth"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -14644,8 +14839,8 @@
         "det-matrix-product-verification-certificates",
         "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
         "lean-transfer-matrix",
-        "respaldo-lean-transfer-matrix",
-        "grh-lean-linear-window-sharp-bounds"
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -15094,9 +15289,9 @@
         "nine-fourths-phase-certificates",
         "paper146-quantum-texture-barriers",
         "pauli-weyl-quantum-ricci-curvature",
+        "quantum-calibration-activation-v2",
         "quantum-cmlsi-reverse-kl",
-        "quantum-entropic-metric-geometry",
-        "quantum-hedetniemi-operator-calculus"
+        "quantum-entropic-metric-geometry"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -15288,10 +15483,10 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
         "equiangular-lines-sharp-fixed-angle-families",
-        "matrix-logdet-means-resolvent-perron",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "matrix-logdet-means-resolvent-perron"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -15415,11 +15610,11 @@
       "matched_keywords": [],
       "matched_repos": [
         "quantum-entropic-metric-geometry",
+        "bound-entanglement-quantum-ricci-curvature",
         "null-cone-quantum-gravity-certificates",
         "openai-omega-nine-fourths-lower-bound-certificates",
         "paper146-quantum-texture-barriers",
-        "paper149-quantum-rugosity-barriers",
-        "pauli-weyl-quantum-ricci-curvature"
+        "paper149-quantum-rugosity-barriers"
       ],
       "top_repo_score": 6,
       "priority_score": 81
@@ -16048,8 +16243,8 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-verification-sharp-constant-and-nonscalar",
-        "respaldo-lean-transfer-matrix",
-        "respaldo-riemann-prime-resolvent"
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 7,
       "priority_score": 129
@@ -16814,8 +17009,8 @@
         "respaldo-lean-transfer-matrix",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
-        "pauli-weyl-quantum-ricci-curvature",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "orth-matrix-rep-phase-transition",
+        "pauli-weyl-quantum-ricci-curvature"
       ],
       "top_repo_score": 11,
       "priority_score": 138
@@ -16996,11 +17191,11 @@
       "matched_keywords": [],
       "matched_repos": [
         "sunflower-base-certificates",
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc",
         "coadjoint-flag-manifold-synchronization",
         "envy-free-cake5-certificates",
         "envy-free-five-agent-certificates",
-        "finite-free-heatflow-geometry",
-        "finite-free-otto-villani"
+        "finite-free-heatflow-geometry"
       ],
       "top_repo_score": 6,
       "priority_score": 81
@@ -17295,10 +17490,10 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "lie-algebra-trainability-certificates",
+        "orth-matrix-rep-phase-transition",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
-        "paper134-walled-brauer-classification-npt-bound-entanglement",
-        "paper146-quantum-texture-barriers"
+        "paper134-walled-brauer-classification-npt-bound-entanglement"
       ],
       "top_repo_score": 11,
       "priority_score": 138
@@ -17997,6 +18192,38 @@
       "priority_score": 81
     },
     {
+      "problem_id": "mo-258285",
+      "title": "Weil's proof of de Rham theorem",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T01:55:02.978805+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-258285.lean",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_258285",
+      "proofFile": "proofs/mo-258285.lean",
+      "lean_preview": "theorem main : ∀ {O : Type u} {E : Type v} (A B C : E → O)\n    (H : ℕ → O → Type w) (K : ℕ → O → Type z)\n    [∀ n X, AddCommGroup (H n X)] [∀ n X, AddCommGroup (K n X)]\n    (i : ∀ n e, H n (A e) →+ H n (B e))\n    (delta : ∀ n e, H n (C e) →+ H (n+1) (A e))\n    (boundary : ∀ n e, K n (C e) →+ K (n+1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "bosonic-coincidence-chasm",
+        "local-certification-phase-boundary",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "localized-weil-positivity-v2",
+        "mito-polariton-resource-boundary-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "mo-120586",
       "title": "Large numbers in small systems",
       "outcome": "pending",
@@ -18386,10 +18613,10 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "lie-algebra-trainability-certificates",
+        "orth-matrix-rep-phase-transition",
         "lean-transfer-matrix",
         "respaldo-lean-transfer-matrix",
-        "matrix-logdet-means-resolvent-perron",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "matrix-logdet-means-resolvent-perron"
       ],
       "top_repo_score": 8,
       "priority_score": 132
@@ -20943,6 +21170,7 @@
       "matched_repos": [
         "aqft-split-inclusion-series",
         "hypercube-generalized-turan-q4",
+        "localized-weil-positivity-v2",
         "non-tracial-kms-ancilla-collapse-ricci",
         "openai-tape-int-mult-certificates",
         "respaldo-aqft-split-inclusion-series"
@@ -21139,9 +21367,9 @@
         "harmonic-uncertainty-frame-geometry",
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "positive-grassmannian-plucker-chasm",
-        "quantum-hedetniemi-operator-calculus",
-        "respaldo-lean-transfer-matrix"
+        "quantum-hedetniemi-operator-calculus"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -21182,6 +21410,38 @@
       ],
       "top_repo_score": 8,
       "priority_score": 132
+    },
+    {
+      "problem_id": "mo-337462",
+      "title": "Direct sums of invertible sheaves commuting with global sections and the functor of points approach",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T23:52:32.059357+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-337462.lean",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_337462",
+      "proofFile": "proofs/mo-337462.lean",
+      "lean_preview": "theorem main : ¬ Function.Surjective comparison",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "submodular-base-polytope-geometry",
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "paper144-pythagorean-hl-pairs"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
     },
     {
       "problem_id": "mo-336568",
@@ -21405,6 +21665,7 @@
       "matched_repos": [
         "curve-isoperimetric-csf-geometry",
         "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "localized-weil-positivity-v2",
         "non-tracial-kms-ancilla-collapse-ricci",
         "respaldo-lean-gaussian-field"
       ],
@@ -21800,10 +22061,10 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "matrix-logdet-means-resolvent-perron"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 129
@@ -21867,9 +22128,9 @@
         "analytic-multiplicative-sieve-diophantine-geometry",
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent"
+        "respaldo-riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 129
@@ -21969,7 +22230,7 @@
         "harmonic-uncertainty-frame-geometry",
         "ac0-not-in-bqac0-qpoly-certificates",
         "asymptotic-spectrum-geometry-certificates",
-        "coding-discrete-information-geometry"
+        "bound-entanglement-quantum-ricci-curvature"
       ],
       "top_repo_score": 9,
       "priority_score": 90
@@ -22360,9 +22621,9 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition",
         "positive-grassmannian-plucker-chasm",
-        "respaldo-lean-transfer-matrix",
-        "unitary-multiplicative-finite-free-info"
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 12,
       "priority_score": 108
@@ -23851,8 +24112,8 @@
         "det-matrix-product-verification-certificates",
         "boolean-fourier-arrow-geometry",
         "non-tracial-kms-ancilla-collapse-ricci",
-        "ac0-not-in-bqac0-qpoly-certificates",
-        "erdos-128-one-fortieth"
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc",
+        "ac0-not-in-bqac0-qpoly-certificates"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -25384,9 +25645,9 @@
         "det-matrix-product-verification-certificates",
         "extensive-form-nfce-sharp-gap-and-hardness",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "boolean-fourier-arrow-geometry",
-        "cartan-symmetric-space-synchronization"
+        "boolean-fourier-arrow-geometry"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -25837,11 +26098,11 @@
       ],
       "matched_repos": [
         "magnetic-holonomy-gauge-qms-ricci-collapse",
+        "quantum-baudoin-garofalo-hypocoercivity",
         "quantum-hedetniemi-operator-calculus",
         "coadjoint-flag-manifold-synchronization",
         "paper146-quantum-texture-barriers",
-        "paper149-quantum-rugosity-barriers",
-        "pauli-weyl-quantum-ricci-curvature"
+        "paper149-quantum-rugosity-barriers"
       ],
       "top_repo_score": 8,
       "priority_score": 132
@@ -26338,8 +26599,8 @@
         "coding-discrete-information-geometry",
         "extensive-form-nfce-sharp-gap-and-hardness",
         "vinogradov-two-source-extractors-certificates",
-        "envy-free-cake5-certificates",
-        "envy-free-five-agent-certificates"
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc",
+        "envy-free-cake5-certificates"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -26876,7 +27137,7 @@
         "openai-omega-nine-fourths-lower-bound-certificates",
         "paper149-quantum-rugosity-barriers",
         "polynomial-master-equations-certificates",
-        "quantum-divergence-synchronization-dichotomy"
+        "quantum-baudoin-garofalo-hypocoercivity"
       ],
       "top_repo_score": 12,
       "priority_score": 108
@@ -27931,9 +28192,9 @@
         "det-matrix-product-verification-certificates",
         "matrix-logdet-means-resolvent-perron",
         "npt-bound-entanglement-sharp-dimension-family",
+        "orth-matrix-rep-phase-transition",
         "extension-complexity-cartesian-certificates",
-        "extension-complexity-nonadditivity-certificates",
-        "heisenberg-large-davenport"
+        "extension-complexity-nonadditivity-certificates"
       ],
       "top_repo_score": 12,
       "priority_score": 123
@@ -28157,7 +28418,7 @@
         "extensive-form-nfce-sharp-gap-and-hardness",
         "gaussian-steering-analytic-saturation-and-chsh",
         "lean-transfer-matrix",
-        "respaldo-lean-transfer-matrix"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -28551,9 +28812,9 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "cartan-symmetric-space-synchronization",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "cartan-symmetric-space-synchronization"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -28612,11 +28873,11 @@
       ],
       "matched_repos": [
         "nonabelian-hypercube-plaquette-curvature",
+        "hypercube-statistics-q5",
         "openai-omega-nine-fourths-lower-bound-certificates",
         "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
         "heisenberg-su3-ricci-curvature-chasms",
-        "hypercube-edge-c6-q4",
-        "hypercube-generalized-turan-q4"
+        "hypercube-edge-c6-q4"
       ],
       "top_repo_score": 13,
       "priority_score": 123
@@ -28786,9 +29047,9 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "matrix-verification-sharp-constant-and-nonscalar",
-        "ac0-not-in-bqac0-qpoly-certificates"
+        "matrix-verification-sharp-constant-and-nonscalar"
       ],
       "top_repo_score": 11,
       "priority_score": 123
@@ -28823,8 +29084,8 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-verification-sharp-constant-and-nonscalar",
-        "paper151-sharp-low-degree-spectral-tests",
-        "respaldo-lean-transfer-matrix"
+        "orth-matrix-rep-phase-transition",
+        "paper151-sharp-low-degree-spectral-tests"
       ],
       "top_repo_score": 10,
       "priority_score": 108
@@ -28988,10 +29249,10 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "quantum-hedetniemi-operator-calculus",
         "respaldo-lean-transfer-matrix",
-        "functional-operator-fredholm-geometry",
-        "local-certification-phase-boundary"
+        "functional-operator-fredholm-geometry"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -29054,8 +29315,8 @@
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
         "matrix-verification-sharp-constant-and-nonscalar",
-        "respaldo-lean-transfer-matrix",
-        "choi-tensor-power-positivity-and-indecomposability"
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -29121,7 +29382,7 @@
         "pauli-weyl-quantum-ricci-curvature",
         "quantum-cmlsi-reverse-kl",
         "quantum-hedetniemi-operator-calculus",
-        "alphabeta-monadic-continuations-certificates"
+        "quantum-calibration-activation-v2"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -29180,9 +29441,9 @@
         "det-matrix-product-verification-certificates",
         "jordan-dyson-synchronization-dichotomy",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "unitary-multiplicative-finite-free-info",
-        "cartan-symmetric-space-synchronization"
+        "unitary-multiplicative-finite-free-info"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -29214,9 +29475,9 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition",
         "positive-grassmannian-plucker-chasm",
-        "respaldo-lean-transfer-matrix",
-        "respaldo-riemann-prime-resolvent"
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 11,
       "priority_score": 121
@@ -30105,9 +30366,9 @@
         "det-matrix-product-verification-certificates",
         "higher-dim-sparse-rulers",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "universal-extraction-sharp-constants",
-        "cartan-symmetric-space-synchronization"
+        "universal-extraction-sharp-constants"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -30141,8 +30402,8 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "openai-tensor-asymptotic-spectrum-certificates",
-        "positive-grassmannian-plucker-chasm",
-        "respaldo-lean-transfer-matrix"
+        "orth-matrix-rep-phase-transition",
+        "positive-grassmannian-plucker-chasm"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -30343,8 +30604,8 @@
         "gaussian-steering-analytic-saturation-and-chsh",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
-        "respaldo-lean-transfer-matrix",
-        "grh-lean-linear-window-sharp-bounds"
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -30632,8 +30893,8 @@
         "gaussian-steering-analytic-saturation-and-chsh",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
-        "positive-grassmannian-plucker-chasm",
-        "respaldo-lean-transfer-matrix"
+        "orth-matrix-rep-phase-transition",
+        "positive-grassmannian-plucker-chasm"
       ],
       "top_repo_score": 11,
       "priority_score": 108
@@ -30669,7 +30930,7 @@
         "quantum-hedetniemi-operator-calculus",
         "det-matrix-product-verification-certificates",
         "matrix-verification-sharp-constant-and-nonscalar",
-        "positive-grassmannian-plucker-chasm"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 12,
       "priority_score": 123
@@ -31224,13 +31485,14 @@
       "domains": [],
       "matched_keywords": [],
       "matched_repos": [
+        "hypercube-statistics-q5",
         "ac0-not-in-bqac0-qpoly-certificates",
         "openai-omega-nine-fourths-lower-bound-certificates",
         "statistical-learning-concentration-geometry",
         "vinogradov-two-source-extractors-certificates"
       ],
-      "top_repo_score": 5,
-      "priority_score": 78
+      "top_repo_score": 6,
+      "priority_score": 81
     },
     {
       "problem_id": "mo-235796",
@@ -31395,9 +31657,9 @@
         "det-matrix-product-verification-certificates",
         "monotone-splitting-cayley-geometry",
         "npt-bound-entanglement-sharp-dimension-family",
+        "orth-matrix-rep-phase-transition",
         "lean-transfer-matrix",
-        "matrix-logdet-means-resolvent-perron",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "matrix-logdet-means-resolvent-perron"
       ],
       "top_repo_score": 11,
       "priority_score": 123
@@ -31488,9 +31750,9 @@
         "det-matrix-product-verification-certificates",
         "higher-dim-sparse-rulers",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "quantum-entropic-metric-geometry",
-        "respaldo-lean-transfer-matrix",
-        "green52-cubelike-subspaces"
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -31617,9 +31879,9 @@
         "det-matrix-product-verification-certificates",
         "matrix-logdet-means-resolvent-perron",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "positive-grassmannian-plucker-chasm",
-        "respaldo-lean-transfer-matrix",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 11,
       "priority_score": 108
@@ -32055,15 +32317,15 @@
         "hypercube"
       ],
       "matched_repos": [
+        "hypercube-statistics-q5",
+        "orth-matrix-rep-phase-transition",
         "erdos-36-minimum-overlap",
         "gap-hamming-disambiguation-certificates",
         "hypercube-generalized-turan-q4",
-        "hypercube-vertex-q5-q5",
-        "beyond-gap-gibbs-certificates",
-        "finite-sample-spectral-certificates"
+        "hypercube-vertex-q5-q5"
       ],
-      "top_repo_score": 9,
-      "priority_score": 120
+      "top_repo_score": 11,
+      "priority_score": 123
     },
     {
       "problem_id": "mo-427687",
@@ -32157,7 +32419,7 @@
         "finite-free-otto-villani",
         "free-prob-sparse-hamiltonian-certificates",
         "lean-transfer-matrix",
-        "respaldo-lean-transfer-matrix"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 10,
       "priority_score": 123
@@ -32685,8 +32947,8 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-verification-sharp-constant-and-nonscalar",
-        "respaldo-lean-transfer-matrix",
-        "functional-operator-fredholm-geometry"
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -32856,9 +33118,9 @@
         "lie-algebra-trainability-certificates",
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "matrix-logdet-means-resolvent-perron",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "matrix-logdet-means-resolvent-perron"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -33558,6 +33820,43 @@
       "priority_score": 102
     },
     {
+      "problem_id": "mo-278333",
+      "title": "Interchanging direct sum and direct integral",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T17:55:53.7995+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-278333.lean",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_278333",
+      "proofFile": "proofs/mo-278333.lean",
+      "lean_preview": "theorem main :\n    (∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [SigmaFinite μ]\n      (H : ℕ → Type) [∀ i : ℕ, NormedAddCommGroup (H i)]\n      [∀ i : ℕ, InnerProductSpace ℂ (H i)] [∀ i : ℕ, CompleteSpace (H i)],\n      ∃ Φ : Lp (lp H 2) 2 μ ≃ₗᵢ[ℂ] lp (fun i : ℕ => Lp (H i) 2 μ) 2,\n        ∀ (s :",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "hall",
+        "hilbert",
+        "operator"
+      ],
+      "matched_repos": [
+        "npt-bound-entanglement-sharp-dimension-family",
+        "quantum-hedetniemi-operator-calculus",
+        "null-cone-quantum-gravity-certificates",
+        "paper146-quantum-texture-barriers",
+        "pauli-weyl-quantum-ricci-curvature",
+        "quantum-baudoin-garofalo-hypocoercivity"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 138
+    },
+    {
       "problem_id": "mo-259890",
       "title": "Does the tensor algebra $T(V)$ of $V$ isomorphic to the symmetric algebra of the free Lie algebra over $V$?",
       "outcome": "pending",
@@ -34228,10 +34527,10 @@
       "matched_repos": [
         "frame-erasure-grassmannian-geometry",
         "positive-grassmannian-plucker-chasm",
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc",
         "det-matrix-product-verification-certificates",
         "finite-free-otto-villani",
-        "free-prob-sparse-hamiltonian-certificates",
-        "harmonic-uncertainty-frame-geometry"
+        "free-prob-sparse-hamiltonian-certificates"
       ],
       "top_repo_score": 12,
       "priority_score": 123
@@ -34609,7 +34908,8 @@
       "matched_repos": [
         "npt-bound-entanglement-sharp-dimension-family",
         "cartan-symmetric-space-synchronization",
-        "choi-tensor-power-positivity-and-indecomposability"
+        "choi-tensor-power-positivity-and-indecomposability",
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -35048,9 +35348,9 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "tape-multiplication-certificates",
-        "hitting-time-index-certificates"
+        "tape-multiplication-certificates"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -35878,8 +36178,8 @@
         "positive-grassmannian-plucker-chasm",
         "grh-lean-linear-window-sharp-bounds",
         "radical-turnpike-galois-barriers-and-sdp",
-        "ac0-not-in-bqac0-qpoly-certificates",
-        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds"
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc",
+        "ac0-not-in-bqac0-qpoly-certificates"
       ],
       "top_repo_score": 8,
       "priority_score": 132
@@ -35944,10 +36244,10 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
         "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent",
-        "matrix-logdet-means-resolvent-perron"
+        "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 129
@@ -36046,8 +36346,8 @@
         "extension-complexity-nonadditivity-certificates",
         "lean-transfer-matrix",
         "openai-simple-polytope-diameter-certificates",
-        "paper151-sharp-low-degree-spectral-tests",
-        "radical-turnpike-galois-barriers-and-sdp"
+        "orth-matrix-rep-phase-transition",
+        "paper151-sharp-low-degree-spectral-tests"
       ],
       "top_repo_score": 8,
       "priority_score": 132
@@ -36119,9 +36419,9 @@
         "monotone-splitting-cayley-geometry",
         "det-matrix-product-verification-certificates",
         "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition",
         "cartan-symmetric-space-synchronization",
-        "equiangular-lines-sharp-fixed-angle-families",
-        "extensive-form-nfce-sharp-gap-and-hardness"
+        "equiangular-lines-sharp-fixed-angle-families"
       ],
       "top_repo_score": 9,
       "priority_score": 120
@@ -36249,8 +36549,8 @@
         "finite-free-otto-villani",
         "free-prob-sparse-hamiltonian-certificates",
         "lean-transfer-matrix",
-        "respaldo-lean-transfer-matrix",
-        "unitary-multiplicative-finite-free-info"
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -36541,15 +36841,15 @@
         "ring"
       ],
       "matched_repos": [
+        "hypercube-statistics-q5",
         "higher-dim-sparse-rulers",
         "hypercube-vertex-q5-q5",
         "nonabelian-hypercube-plaquette-curvature",
         "optimal-cnot-hardness-certificates",
-        "paper150-higher-dim-partitions",
-        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering"
+        "paper150-higher-dim-partitions"
       ],
-      "top_repo_score": 8,
-      "priority_score": 121
+      "top_repo_score": 9,
+      "priority_score": 124
     },
     {
       "problem_id": "mo-184406",
@@ -36575,12 +36875,12 @@
         "matrix"
       ],
       "matched_repos": [
+        "orth-matrix-rep-phase-transition",
         "orthogonal-minimax-coherence-and-conference-rigidity",
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "respaldo-lean-transfer-matrix",
-        "cartan-symmetric-space-synchronization",
-        "matrix-logdet-means-resolvent-perron"
+        "cartan-symmetric-space-synchronization"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -37224,11 +37524,11 @@
       ],
       "matched_repos": [
         "det-matrix-product-verification-certificates",
+        "rle-quantum-relaxation-v3",
         "quantum-hedetniemi-operator-calculus",
         "quantum-divergence-synchronization-dichotomy",
         "universal-extraction-sharp-constants",
-        "lean-transfer-matrix",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "lean-transfer-matrix"
       ],
       "top_repo_score": 13,
       "priority_score": 112
@@ -37730,7 +38030,7 @@
         "extensive-form-nfce-sharp-gap-and-hardness",
         "grh-lean-linear-window-sharp-bounds",
         "lean-transfer-matrix",
-        "psd-graph-positivity-clifford-chasm"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 12,
       "priority_score": 123
@@ -37927,10 +38227,10 @@
       "matched_repos": [
         "extension-complexity-nonadditivity-certificates",
         "unitary-multiplicative-finite-free-info",
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc",
         "extension-complexity-cartesian-certificates",
         "ac0-not-in-bqac0-qpoly-certificates",
-        "envy-free-cake5-certificates",
-        "envy-free-five-agent-certificates"
+        "envy-free-cake5-certificates"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -38081,9 +38381,9 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "erdos-1033-triangle-degree-sum",
-        "magnetic-laplacian-frustration-geometry"
+        "erdos-1033-triangle-degree-sum"
       ],
       "top_repo_score": 11,
       "priority_score": 123
@@ -38301,8 +38601,8 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "openai-strongly-polynomial-lp-certificates",
-        "polynomial-master-equations-certificates",
-        "respaldo-lean-transfer-matrix"
+        "orth-matrix-rep-phase-transition",
+        "polynomial-master-equations-certificates"
       ],
       "top_repo_score": 7,
       "priority_score": 112
@@ -38927,10 +39227,10 @@
       "matched_repos": [
         "ternary-cap-set-growth-certificates",
         "openai-strongly-polynomial-lp-certificates",
+        "orth-matrix-rep-phase-transition",
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
-        "polynomial-master-equations-certificates",
-        "positive-grassmannian-plucker-chasm"
+        "polynomial-master-equations-certificates"
       ],
       "top_repo_score": 9,
       "priority_score": 120
@@ -39553,11 +39853,11 @@
       ],
       "matched_repos": [
         "det-matrix-product-verification-certificates",
+        "orth-matrix-rep-phase-transition",
         "orthogonal-minimax-coherence-and-conference-rigidity",
         "extensive-form-nfce-sharp-gap-and-hardness",
         "lean-transfer-matrix",
-        "matrix-logdet-means-resolvent-perron",
-        "respaldo-lean-transfer-matrix"
+        "matrix-logdet-means-resolvent-perron"
       ],
       "top_repo_score": 8,
       "priority_score": 121
@@ -40155,9 +40455,9 @@
         "asymptotic-spectrum-sharp-spanning-and-poly-mult",
         "differential-spectral-isoperimetric-geometry",
         "harmonic-uncertainty-frame-geometry",
+        "orth-matrix-rep-phase-transition",
         "vinogradov-two-source-extractors-certificates",
-        "complex-polynomial-szego-mahler-geometry",
-        "det-matrix-product-verification-certificates"
+        "complex-polynomial-szego-mahler-geometry"
       ],
       "top_repo_score": 9,
       "priority_score": 120
@@ -40913,8 +41213,8 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-verification-sharp-constant-and-nonscalar",
-        "respaldo-lean-transfer-matrix",
-        "respaldo-riemann-prime-resolvent"
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 8,
       "priority_score": 147
@@ -41091,11 +41391,11 @@
       ],
       "matched_repos": [
         "det-matrix-product-verification-certificates",
+        "orth-matrix-rep-phase-transition",
         "coding-discrete-information-geometry",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
-        "matrix-verification-sharp-constant-and-nonscalar",
-        "npt-bound-entanglement-sharp-dimension-family"
+        "matrix-verification-sharp-constant-and-nonscalar"
       ],
       "top_repo_score": 12,
       "priority_score": 138
@@ -41127,7 +41427,7 @@
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
         "matrix-verification-sharp-constant-and-nonscalar",
-        "positive-grassmannian-plucker-chasm"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 11,
       "priority_score": 108
@@ -41189,9 +41489,9 @@
         "det-matrix-product-verification-certificates",
         "equiangular-lines-sharp-fixed-angle-families",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "primal-dual-2ecss-certificates",
-        "respaldo-lean-transfer-matrix",
-        "grh-lean-linear-window-sharp-bounds"
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -41712,8 +42012,8 @@
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
         "matrix-verification-sharp-constant-and-nonscalar",
-        "respaldo-lean-transfer-matrix",
-        "non-tracial-kms-ancilla-collapse-ricci"
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -42019,9 +42319,9 @@
         "choi-tensor-power-positivity-and-indecomposability",
         "det-matrix-product-verification-certificates",
         "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition",
         "extensive-form-nfce-sharp-gap-and-hardness",
-        "lean-transfer-matrix",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "lean-transfer-matrix"
       ],
       "top_repo_score": 12,
       "priority_score": 138
@@ -42203,15 +42503,15 @@
         "artin"
       ],
       "matched_repos": [
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc",
         "equiangular-lines-sharp-fixed-angle-families",
         "erdos86-c4-full-q4",
         "hitting-time-index-certificates",
         "non-tracial-kms-ancilla-collapse-ricci",
-        "ternary-cap-set-growth-certificates",
-        "xy-chain-cmc-neel-certificates"
+        "ternary-cap-set-growth-certificates"
       ],
-      "top_repo_score": 5,
-      "priority_score": 93
+      "top_repo_score": 6,
+      "priority_score": 96
     },
     {
       "problem_id": "mo-474344",
@@ -42407,9 +42707,9 @@
         "primal-dual-2ecss-certificates",
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "matrix-logdet-means-resolvent-perron",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "matrix-logdet-means-resolvent-perron"
       ],
       "top_repo_score": 10,
       "priority_score": 108
@@ -42766,11 +43066,11 @@
       ],
       "matched_repos": [
         "pauli-weyl-quantum-ricci-curvature",
+        "quantum-baudoin-garofalo-hypocoercivity",
         "paper146-quantum-texture-barriers",
         "quantum-hedetniemi-operator-calculus",
         "choi-tensor-power-positivity-and-indecomposability",
-        "extensive-form-nfce-sharp-gap-and-hardness",
-        "npt-bound-entanglement-sharp-dimension-family"
+        "extensive-form-nfce-sharp-gap-and-hardness"
       ],
       "top_repo_score": 9,
       "priority_score": 120
@@ -42840,8 +43140,8 @@
         "coding-discrete-information-geometry",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
-        "respaldo-lean-transfer-matrix",
-        "respaldo-riemann-prime-resolvent"
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 11,
       "priority_score": 138
@@ -43144,7 +43444,8 @@
         "respaldo-riemann-resolvent-programme",
         "riemann-prime-resolvent",
         "riemann-resolvent-programme",
-        "openai-fft-logarithmic-exponent-certificates"
+        "openai-fft-logarithmic-exponent-certificates",
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -43717,8 +44018,8 @@
         "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
         "cartan-symmetric-space-synchronization",
         "lean-transfer-matrix",
-        "positive-grassmannian-plucker-chasm",
-        "respaldo-lean-transfer-matrix"
+        "orth-matrix-rep-phase-transition",
+        "positive-grassmannian-plucker-chasm"
       ],
       "top_repo_score": 12,
       "priority_score": 123
@@ -44146,7 +44447,8 @@
         "reinhardt-quantitative-stability-and-bernstein-audit",
         "approximation-bernstein-minimax-quadrature",
         "openai-simple-polytope-diameter-certificates",
-        "statistical-learning-concentration-geometry"
+        "statistical-learning-concentration-geometry",
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc"
       ],
       "top_repo_score": 6,
       "priority_score": 81
@@ -44849,9 +45151,11 @@
       "matched_keywords": [
         "continued fraction"
       ],
-      "matched_repos": [],
-      "top_repo_score": 0,
-      "priority_score": 78
+      "matched_repos": [
+        "orth-matrix-rep-phase-transition"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
     },
     {
       "problem_id": "arxiv-2506.09285",
@@ -44982,7 +45286,7 @@
         "curve-isoperimetric-csf-geometry",
         "det-matrix-product-verification-certificates",
         "harmonic-uncertainty-frame-geometry",
-        "orthogonal-minimax-coherence-and-conference-rigidity"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 12,
       "priority_score": 127
@@ -45047,11 +45351,11 @@
       ],
       "matched_repos": [
         "det-matrix-product-verification-certificates",
+        "orth-matrix-rep-phase-transition",
         "orthogonal-minimax-coherence-and-conference-rigidity",
         "differential-spectral-isoperimetric-geometry",
         "extremal-spectral-graph-envelopes",
-        "finite-sample-spectral-certificates",
-        "ising-hubbard-spectral-geometry"
+        "finite-sample-spectral-certificates"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -45151,14 +45455,14 @@
         "ring"
       ],
       "matched_repos": [
+        "orth-matrix-rep-phase-transition",
         "vinogradov-two-source-extractors-certificates",
         "det-matrix-product-verification-certificates",
         "polynomial-master-equations-certificates",
         "cartan-symmetric-space-synchronization",
-        "equiangular-lines-sharp-fixed-angle-families",
-        "lean-transfer-matrix"
+        "equiangular-lines-sharp-fixed-angle-families"
       ],
-      "top_repo_score": 10,
+      "top_repo_score": 11,
       "priority_score": 127
     },
     {
@@ -45577,9 +45881,9 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent"
+        "respaldo-riemann-prime-resolvent"
       ],
       "top_repo_score": 11,
       "priority_score": 121
@@ -47293,9 +47597,9 @@
         "analytic-multiplicative-sieve-diophantine-geometry",
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "paper144-pythagorean-hl-pairs",
-        "respaldo-lean-transfer-matrix",
-        "unitary-multiplicative-finite-free-info"
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -48222,12 +48526,12 @@
         "rack"
       ],
       "matched_repos": [
+        "localized-weil-positivity-v2",
         "paper138-pinwheel-pspace-density-gate-lifting",
         "quantum-hedetniemi-operator-calculus",
         "unary-tracker-t-count-lower-bounds",
         "abundant-factoring-sharp-exponents-and-endpoint",
-        "critical-steering-certificates",
-        "openai-omega-nine-fourths-lower-bound-certificates"
+        "critical-steering-certificates"
       ],
       "top_repo_score": 8,
       "priority_score": 136
@@ -48287,11 +48591,11 @@
       ],
       "matched_repos": [
         "erdos-1033-triangle-degree-sum",
+        "orth-matrix-rep-phase-transition",
         "pde-spectral-energy-cfl-geometry",
         "nearly-optimal-integer-roots-certificates",
         "differential-spectral-isoperimetric-geometry",
-        "symplectic-shadow-energy-geometry",
-        "entropic-games-qre-geometry"
+        "symplectic-shadow-energy-geometry"
       ],
       "top_repo_score": 12,
       "priority_score": 123
@@ -48856,10 +49160,10 @@
       "matched_repos": [
         "unitary-multiplicative-finite-free-info",
         "choi-tensor-power-positivity-and-indecomposability",
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc",
         "envy-free-cake5-certificates",
         "envy-free-five-agent-certificates",
-        "finite-free-heatflow-geometry",
-        "finite-free-otto-villani"
+        "finite-free-heatflow-geometry"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -48891,9 +49195,9 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "ac0-not-in-bqac0-qpoly-certificates",
-        "constructive-approximation-extremals"
+        "ac0-not-in-bqac0-qpoly-certificates"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -50131,9 +50435,9 @@
         "det-matrix-product-verification-certificates",
         "matrix-logdet-means-resolvent-perron",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "positive-grassmannian-plucker-chasm",
-        "respaldo-lean-transfer-matrix",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 11,
       "priority_score": 123
@@ -50199,8 +50503,8 @@
         "nonabelian-hypercube-plaquette-curvature",
         "hypercube-edge-c6-q4",
         "hypercube-generalized-turan-q4",
-        "hypercube-vertex-q4-q5",
-        "local-certification-phase-boundary"
+        "hypercube-statistics-q5",
+        "hypercube-vertex-q4-q5"
       ],
       "top_repo_score": 10,
       "priority_score": 112
@@ -50724,9 +51028,9 @@
         "choi-tensor-power-positivity-and-indecomposability",
         "openai-omega-nine-fourths-lower-bound-certificates",
         "openai-tensor-asymptotic-spectrum-certificates",
+        "orth-matrix-rep-phase-transition",
         "tensor-perron-frobenius-scaling",
-        "ac0-not-in-bqac0-qpoly-certificates",
-        "non-tracial-kms-ancilla-collapse-ricci"
+        "ac0-not-in-bqac0-qpoly-certificates"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -50756,9 +51060,9 @@
         "det-matrix-product-verification-certificates",
         "equiangular-lines-sharp-fixed-angle-families",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "erdos-36-minimum-overlap",
-        "grh-lean-linear-window-sharp-bounds"
+        "erdos-36-minimum-overlap"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -51121,11 +51425,11 @@
       ],
       "matched_repos": [
         "det-matrix-product-verification-certificates",
+        "orth-matrix-rep-phase-transition",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
         "matrix-verification-sharp-constant-and-nonscalar",
-        "positive-grassmannian-plucker-chasm",
-        "respaldo-lean-transfer-matrix"
+        "positive-grassmannian-plucker-chasm"
       ],
       "top_repo_score": 12,
       "priority_score": 112
@@ -51676,10 +51980,10 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "positive-grassmannian-plucker-chasm",
         "respaldo-lean-transfer-matrix",
-        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
-        "matrix-logdet-means-resolvent-perron"
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -51746,8 +52050,8 @@
         "det-matrix-product-verification-certificates",
         "gaussian-steering-analytic-saturation-and-chsh",
         "lean-transfer-matrix",
-        "paper153-sample-abundance-sharp-thresholds",
-        "respaldo-finite-sample-spectral-certificates"
+        "orth-matrix-rep-phase-transition",
+        "paper153-sample-abundance-sharp-thresholds"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -52678,15 +52982,15 @@
         "matrix"
       ],
       "matched_repos": [
+        "orth-matrix-rep-phase-transition",
         "openai-fft-logarithmic-exponent-certificates",
         "det-matrix-product-verification-certificates",
         "fourier-sqrtlog-certificates",
         "lean-transfer-matrix",
-        "matrix-logdet-means-resolvent-perron",
-        "respaldo-lean-transfer-matrix"
+        "matrix-logdet-means-resolvent-perron"
       ],
-      "top_repo_score": 9,
-      "priority_score": 120
+      "top_repo_score": 11,
+      "priority_score": 123
     },
     {
       "problem_id": "arxiv-2305.17848",
@@ -52933,7 +53237,7 @@
         "curve-isoperimetric-csf-geometry",
         "lean-transfer-matrix",
         "openai-strongly-polynomial-lp-certificates",
-        "polynomial-master-equations-certificates"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 11,
       "priority_score": 136
@@ -52958,10 +53262,10 @@
       "matched_repos": [
         "critical-steering-certificates",
         "local-certification-phase-boundary",
+        "hypercube-statistics-q5",
         "vinogradov-two-source-extractors-certificates",
         "erdos128-matching-intersection",
-        "heisenberg-large-davenport",
-        "paper135-geodesic-flow-loglip"
+        "heisenberg-large-davenport"
       ],
       "top_repo_score": 7,
       "priority_score": 88
@@ -53090,8 +53394,8 @@
         "det-matrix-product-verification-certificates",
         "gaussian-steering-analytic-saturation-and-chsh",
         "lean-transfer-matrix",
-        "respaldo-lean-transfer-matrix",
-        "matrix-logdet-means-resolvent-perron"
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -53652,12 +53956,12 @@
         "operator"
       ],
       "matched_repos": [
+        "localized-weil-positivity-v2",
         "openai-omega-nine-fourths-lower-bound-certificates",
         "psd-graph-positivity-clifford-chasm",
         "quantum-hedetniemi-operator-calculus",
         "respaldo-p-vs-np-research-front",
-        "sinkhorn-positivity-trichotomy",
-        "tensor-perron-frobenius-scaling"
+        "sinkhorn-positivity-trichotomy"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -54078,8 +54382,8 @@
         "extensive-form-nfce-sharp-gap-and-hardness",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
-        "quantum-modular-divergence-geometry",
-        "respaldo-lean-transfer-matrix"
+        "orth-matrix-rep-phase-transition",
+        "quantum-modular-divergence-geometry"
       ],
       "top_repo_score": 11,
       "priority_score": 153
@@ -54136,10 +54440,10 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
-        "matrix-verification-sharp-constant-and-nonscalar",
-        "nearly-optimal-integer-roots-certificates"
+        "matrix-verification-sharp-constant-and-nonscalar"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -54308,7 +54612,7 @@
         "coding-discrete-information-geometry",
         "convex-variational-ball-geometry",
         "harmonic-uncertainty-frame-geometry",
-        "orthogonal-minimax-coherence-and-conference-rigidity"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 13,
       "priority_score": 108
@@ -54820,7 +55124,7 @@
         "respaldo-riemann-prime-resolvent",
         "riemann-prime-resolvent",
         "unitary-multiplicative-finite-free-info",
-        "envy-free-cake5-certificates"
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -55117,11 +55421,11 @@
       ],
       "matched_repos": [
         "openai-omega-nine-fourths-lower-bound-certificates",
+        "orth-matrix-rep-phase-transition",
         "det-matrix-product-verification-certificates",
         "free-prob-sparse-hamiltonian-certificates",
         "higher-dim-sparse-rulers",
-        "lean-transfer-matrix",
-        "respaldo-lean-transfer-matrix"
+        "lean-transfer-matrix"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -56199,7 +56503,7 @@
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
         "openai-strongly-polynomial-lp-certificates",
-        "polynomial-master-equations-certificates"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -56631,6 +56935,7 @@
       "matched_repos": [
         "quantum-cmlsi-reverse-kl",
         "boolean-fourier-arrow-geometry",
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc",
         "analytic-slice-partition-rank-separations-finite-fields",
         "jordan-spin-factor-and-lie-border-rank",
         "sparse-monge-optimal-dp-and-rectangle-rank"
@@ -56694,6 +56999,7 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
         "matrix-verification-sharp-constant-and-nonscalar"
@@ -56787,8 +57093,8 @@
         "higher-dim-sparse-rulers",
         "matrix-logdet-means-resolvent-perron",
         "npt-bound-entanglement-sharp-dimension-family",
-        "vinogradov-two-source-extractors-certificates",
-        "beyond-gap-gibbs-certificates"
+        "orth-matrix-rep-phase-transition",
+        "vinogradov-two-source-extractors-certificates"
       ],
       "top_repo_score": 12,
       "priority_score": 127
@@ -57019,9 +57325,9 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "offdiag-ramsey-multiplicity-k4-k5",
+        "orth-matrix-rep-phase-transition",
         "quantum-hedetniemi-operator-calculus",
-        "ramsey-multiplicity-k4-k5",
-        "ramsey-multiplicity-k6"
+        "ramsey-multiplicity-k4-k5"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -57493,9 +57799,9 @@
         "equiangular-lines-sharp-fixed-angle-families",
         "det-matrix-product-verification-certificates",
         "choi-tensor-power-positivity-and-indecomposability",
+        "localized-weil-positivity-v2",
         "paper134-walled-brauer-classification-npt-bound-entanglement",
-        "psd-graph-positivity-clifford-chasm",
-        "qst-resolvent-monotones-complete-convertibility"
+        "psd-graph-positivity-clifford-chasm"
       ],
       "top_repo_score": 10,
       "priority_score": 127
@@ -57774,7 +58080,7 @@
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
         "matrix-verification-sharp-constant-and-nonscalar",
-        "positive-grassmannian-plucker-chasm"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -57808,7 +58114,7 @@
         "det-matrix-product-verification-certificates",
         "differential-spectral-isoperimetric-geometry",
         "lean-transfer-matrix",
-        "positive-grassmannian-plucker-chasm"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 10,
       "priority_score": 108
@@ -58889,9 +59195,9 @@
         "det-matrix-product-verification-certificates",
         "matrix-logdet-means-resolvent-perron",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent"
+        "respaldo-riemann-prime-resolvent"
       ],
       "top_repo_score": 11,
       "priority_score": 138
@@ -60424,8 +60730,8 @@
         "matrix-logdet-means-resolvent-perron",
         "openai-omega-nine-fourths-lower-bound-certificates",
         "paper146-quantum-texture-barriers",
-        "quantum-query-exact-adversary-and-collision-sharp-bounds",
-        "radical-turnpike-galois-barriers-and-sdp"
+        "quantum-calibration-activation-v2",
+        "quantum-query-exact-adversary-and-collision-sharp-bounds"
       ],
       "top_repo_score": 9,
       "priority_score": 120
@@ -60683,9 +60989,9 @@
         "revenue-query-sample-certificates",
         "npt-bound-entanglement-sharp-dimension-family",
         "approximation-bernstein-minimax-quadrature",
+        "localized-weil-positivity-v2",
         "openai-omega-nine-fourths-lower-bound-certificates",
-        "respaldo-finite-sample-spectral-certificates",
-        "beyond-gap-gibbs-certificates"
+        "respaldo-finite-sample-spectral-certificates"
       ],
       "top_repo_score": 11,
       "priority_score": 112
@@ -60721,9 +61027,9 @@
         "det-matrix-product-verification-certificates",
         "matrix-logdet-means-resolvent-perron",
         "npt-bound-entanglement-sharp-dimension-family",
+        "orth-matrix-rep-phase-transition",
         "lean-transfer-matrix",
-        "matrix-verification-sharp-constant-and-nonscalar",
-        "openai-strongly-polynomial-lp-certificates"
+        "matrix-verification-sharp-constant-and-nonscalar"
       ],
       "top_repo_score": 11,
       "priority_score": 123
@@ -60785,9 +61091,9 @@
         "det-matrix-product-verification-certificates",
         "choi-tensor-power-positivity-and-indecomposability",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "respaldo-p-vs-np-research-front",
-        "equiangular-lines-sharp-fixed-angle-families"
+        "respaldo-p-vs-np-research-front"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -60842,10 +61148,10 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
         "unitary-multiplicative-finite-free-info",
-        "matrix-logdet-means-resolvent-perron",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "matrix-logdet-means-resolvent-perron"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -60934,14 +61240,14 @@
         "matrix"
       ],
       "matched_repos": [
+        "orth-matrix-rep-phase-transition",
         "stochastic-martingale-markov-geometry",
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "markov-perturbation-variance-geometry",
-        "matrix-logdet-means-resolvent-perron",
-        "respaldo-lean-transfer-matrix"
+        "matrix-logdet-means-resolvent-perron"
       ],
-      "top_repo_score": 10,
+      "top_repo_score": 11,
       "priority_score": 108
     },
     {
@@ -61323,12 +61629,12 @@
         "matrix"
       ],
       "matched_repos": [
+        "orth-matrix-rep-phase-transition",
         "orthogonal-minimax-coherence-and-conference-rigidity",
         "paper142-npt-bound-entanglement-barriers",
         "curve-isoperimetric-csf-geometry",
         "det-matrix-product-verification-certificates",
-        "lean-transfer-matrix",
-        "matrix-logdet-means-resolvent-perron"
+        "lean-transfer-matrix"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -61358,15 +61664,15 @@
         "ring"
       ],
       "matched_repos": [
+        "hypercube-statistics-q5",
         "hypercube-vertex-q4-q5",
         "nonabelian-hypercube-plaquette-curvature",
         "det-matrix-product-verification-certificates",
         "erdos-128-sparse-halves",
-        "free-prob-sparse-hamiltonian-certificates",
-        "higher-dim-sparse-rulers"
+        "free-prob-sparse-hamiltonian-certificates"
       ],
-      "top_repo_score": 8,
-      "priority_score": 117
+      "top_repo_score": 9,
+      "priority_score": 120
     },
     {
       "problem_id": "mo-364633",
@@ -61977,8 +62283,8 @@
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
         "matrix-verification-sharp-constant-and-nonscalar",
-        "respaldo-lean-transfer-matrix",
-        "respaldo-riemann-prime-resolvent"
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 8,
       "priority_score": 132
@@ -62075,15 +62381,15 @@
         "spectral"
       ],
       "matched_repos": [
+        "orth-matrix-rep-phase-transition",
         "hypercube-vertex-turan-q5",
         "spectral-graph-extremal-geometry",
         "det-matrix-product-verification-certificates",
         "erdos-36-minimum-overlap",
-        "gowers-long-certified-v2",
-        "graph-slepian-area-laws"
+        "gowers-long-certified-v2"
       ],
-      "top_repo_score": 8,
-      "priority_score": 132
+      "top_repo_score": 9,
+      "priority_score": 135
     },
     {
       "problem_id": "mo-354728",
@@ -62206,10 +62512,10 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "paper134-walled-brauer-classification-npt-bound-entanglement",
         "respaldo-lean-transfer-matrix",
-        "matrix-logdet-means-resolvent-perron",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "matrix-logdet-means-resolvent-perron"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -62759,10 +63065,10 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
         "cartan-symmetric-space-synchronization",
-        "matrix-logdet-means-resolvent-perron",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "matrix-logdet-means-resolvent-perron"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -63321,11 +63627,11 @@
       ],
       "matched_repos": [
         "pauli-weyl-quantum-ricci-curvature",
+        "quantum-baudoin-garofalo-hypocoercivity",
         "quantum-cmlsi-reverse-kl",
         "quantum-hedetniemi-operator-calculus",
         "heisenberg-large-davenport",
-        "paper146-quantum-texture-barriers",
-        "paper149-quantum-rugosity-barriers"
+        "paper146-quantum-texture-barriers"
       ],
       "top_repo_score": 8,
       "priority_score": 121
@@ -64156,11 +64462,11 @@
       ],
       "matched_repos": [
         "det-matrix-product-verification-certificates",
+        "orth-matrix-rep-phase-transition",
         "orthogonal-minimax-coherence-and-conference-rigidity",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
-        "respaldo-lean-transfer-matrix",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 11,
       "priority_score": 123
@@ -65022,10 +65328,10 @@
       "matched_repos": [
         "non-tracial-kms-ancilla-collapse-ricci",
         "euclidean-diameter-streaming-certificates",
+        "bound-entanglement-quantum-ricci-curvature",
         "magnetic-holonomy-gauge-qms-ricci-collapse",
         "nevo-peeva-gapfree-regularity-certificates",
-        "nonabelian-su2-ade-ricci-curvature-chasms",
-        "openai-simple-polytope-diameter-certificates"
+        "nonabelian-su2-ade-ricci-curvature-chasms"
       ],
       "top_repo_score": 14,
       "priority_score": 112
@@ -65339,7 +65645,7 @@
         "det-matrix-product-verification-certificates",
         "jordan-dyson-synchronization-dichotomy",
         "lean-transfer-matrix",
-        "respaldo-lean-transfer-matrix"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 10,
       "priority_score": 108
@@ -65500,6 +65806,7 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
         "matrix-verification-sharp-constant-and-nonscalar"
@@ -65604,8 +65911,8 @@
         "harmonic-uncertainty-frame-geometry",
         "harmonic-uncertainty-legendre-toeplitz",
         "lean-transfer-matrix",
-        "positive-grassmannian-plucker-chasm",
-        "respaldo-lean-transfer-matrix"
+        "orth-matrix-rep-phase-transition",
+        "positive-grassmannian-plucker-chasm"
       ],
       "top_repo_score": 12,
       "priority_score": 108
@@ -65637,10 +65944,10 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "openai-omega-nine-fourths-lower-bound-certificates",
+        "orth-matrix-rep-phase-transition",
         "spectral-graph-extremal-geometry",
         "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
-        "graph-slepian-area-laws",
-        "hypercube-vertex-q5-q5"
+        "graph-slepian-area-laws"
       ],
       "top_repo_score": 8,
       "priority_score": 121
@@ -65675,9 +65982,9 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-verification-sharp-constant-and-nonscalar",
+        "orth-matrix-rep-phase-transition",
         "paper144-pythagorean-hl-pairs",
-        "pde-semigroup-robin-blowup-timestepping",
-        "positive-grassmannian-plucker-chasm"
+        "pde-semigroup-robin-blowup-timestepping"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -66060,9 +66367,9 @@
         "det-matrix-product-verification-certificates",
         "extensive-form-nfce-sharp-gap-and-hardness",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
-        "cartan-symmetric-space-synchronization",
-        "matrix-logdet-means-resolvent-perron"
+        "cartan-symmetric-space-synchronization"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -66451,9 +66758,9 @@
         "unitary-multiplicative-finite-free-info",
         "matrix-logdet-means-resolvent-perron",
         "sparse-monge-optimal-dp-and-rectangle-rank",
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc",
         "ac0-not-in-bqac0-qpoly-certificates",
-        "analytic-slice-partition-rank-separations-finite-fields",
-        "envy-free-cake5-certificates"
+        "analytic-slice-partition-rank-separations-finite-fields"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -66523,7 +66830,7 @@
         "complex-polynomial-szego-mahler-geometry",
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
-        "polynomial-master-equations-certificates"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 9,
       "priority_score": 120
@@ -66841,7 +67148,7 @@
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
         "matrix-verification-sharp-constant-and-nonscalar",
-        "respaldo-lean-transfer-matrix"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -66897,6 +67204,29 @@
       ],
       "top_repo_score": 7,
       "priority_score": 97
+    },
+    {
+      "problem_id": "opg-direct-proof-of-a-theorem-about-compact-funcoids",
+      "title": "Direct proof of a theorem about compact funcoids",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:52:02.240779+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/opg-direct-proof-of-a-theorem-about-compact-funcoids.lean",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 72,
+      "module": "OMAStatements.S_opg_direct_proof_of_a_theorem_about_compact_funcoids",
+      "proofFile": "proofs/opg-direct-proof-of-a-theorem-about-compact-funcoids.lean",
+      "lean_preview": "theorem main :\n    (∀ (A : Type) (δ : Set A → Set A → Prop) (g : Filter (A × A)),\n      IsFuncoid δ → T1Separable δ → Compact δ →\n      Filter.principal (diag A) ≤ g → rldInv g = g → rldComp g g ≤ g →\n      fcdOfRld g = δ → g = diagImage δ) ∧\n    (∀ (A : Type) (δ : Set A → Set A → Prop) (g : Filter ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 83
     },
     {
       "problem_id": "oeis-a358452",
@@ -67452,7 +67782,8 @@
       ],
       "matched_repos": [
         "analytic-slice-partition-rank-separations-finite-fields",
-        "control-papers"
+        "control-papers",
+        "hypercube-statistics-q5"
       ],
       "top_repo_score": 5,
       "priority_score": 108
@@ -67610,9 +67941,9 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "openai-strongly-polynomial-lp-certificates",
+        "orth-matrix-rep-phase-transition",
         "polynomial-master-equations-certificates",
-        "respaldo-lean-transfer-matrix",
-        "complex-polynomial-szego-mahler-geometry"
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -67747,8 +68078,8 @@
         "det-matrix-product-verification-certificates",
         "gaussian-steering-analytic-saturation-and-chsh",
         "lean-transfer-matrix",
-        "respaldo-lean-transfer-matrix",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 9,
       "priority_score": 105
@@ -68256,6 +68587,35 @@
       ],
       "top_repo_score": 9,
       "priority_score": 105
+    },
+    {
+      "problem_id": "mo-302955",
+      "title": "Largest deviations for uniform order statistics",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:50:41.383153+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-302955.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_302955",
+      "proofFile": "proofs/mo-302955.lean",
+      "lean_preview": "theorem main :\n    ∀ (Ω : Type u) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (X : ∀ n : ℕ, Fin (n + 1) → Ω → ℝ),\n      (∀ n i, Measurable (X n i)) →\n      (∀ n, iIndepFun (X n) μ) →\n      (∀ n i, μ.map (X n i) = uniform01) →\n      TendstoInMeasure μ (fun n => deviation μ (X n",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "erdos-128-one-fortieth",
+        "hypercube-statistics-q5",
+        "paper138-pinwheel-pspace-density-gate-lifting"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
     },
     {
       "problem_id": "mo-287713",
@@ -69235,6 +69595,7 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
         "matrix-verification-sharp-constant-and-nonscalar"
@@ -69661,7 +70022,7 @@
         "equiangular-lines-sharp-fixed-angle-families",
         "lean-transfer-matrix",
         "matrix-verification-sharp-constant-and-nonscalar",
-        "positive-grassmannian-plucker-chasm"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 8,
       "priority_score": 102
@@ -69860,12 +70221,12 @@
         "ramanujan"
       ],
       "matched_repos": [
+        "orth-matrix-rep-phase-transition",
         "spectral-graph-extremal-geometry",
         "det-matrix-product-verification-certificates",
         "graph-slepian-area-laws",
         "lean-transfer-matrix",
-        "psd-graph-positivity-clifford-chasm",
-        "respaldo-lean-transfer-matrix"
+        "psd-graph-positivity-clifford-chasm"
       ],
       "top_repo_score": 8,
       "priority_score": 132
@@ -70022,6 +70383,129 @@
       "priority_score": 93
     },
     {
+      "problem_id": "oeis-a227135",
+      "title": "A227135: Partitions with parts repeated at most twice and repetition only allowed if first part has an even index (first index = 1).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T13:47:14.890241+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/96369",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a227135",
+      "proofFile": "proofs/oeis-a227135.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, A227134 n + A227135 n = A182372 n",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "hitting-time-index-certificates",
+        "paper150-higher-dim-partitions",
+        "pascal-repeated-entries-sharp-density"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "mo-453958",
+      "title": "Newton type method for finite fields?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T13:47:14.280213+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/96463",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_453958",
+      "proofFile": "proofs/mo-453958.lean",
+      "lean_preview": "theorem main : ∀ (K : Type) [Field K] [Fintype K],\n    (∀ (f : Polynomial K) (x : K), succeeds f x ↔\n      ∃ t < Fintype.card K, f.eval ((step f)^[t] x) = 0) ∧\n    (∀ (f : Polynomial K) (a : K), f.eval a = 0 →\n      succeeds f a ∧ succeeds f (a-1)) ∧\n    (∀ (N : ℕ) (a : K), ∃ f : Polynomial K, N < f",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
+        "complex-polynomial-szego-mahler-geometry",
+        "heisenberg-large-davenport",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "polynomial-decomposition-reconfig-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-320947",
+      "title": "Can the rank of harmonic maps decrease far from the boundary?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T13:47:13.9594+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89385",
+      "fields": [
+        "Real Functions",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_320947",
+      "proofFile": "proofs/mo-320947.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (f w : Point n → Point n), DirichletData f w →\n    (∀ p ∈ disk n, n - 1 ≤ (diskJac w p).rank) ∧\n    (∀ p ∈ disk n, (diskJac w p).det = 0 →\n      p ∈ closure {q | q ∈ disk n ∧ 0 < (diskJac w q).det} →\n      n - 1 ≤ (diskJac w p).rank)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "dirichlet"
+      ],
+      "matched_repos": [
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "local-certification-phase-boundary",
+        "delegation-downward-closed-certificates",
+        "gaussian-steering-analytic-saturation-and-chsh"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-452126",
+      "title": "Dimension of a subspace of $n\\times n$ real symmetric matrices",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T13:47:13.955002+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88283",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_452126",
+      "proofFile": "proofs/mo-452126.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ), 1 ≤ n →\n      ∀ (W : Submodule ℝ (Matrix (Fin n) (Fin n) ℝ)),\n        W ≠ ⊥ →\n        (∀ M ∈ W, M.IsSymm) →\n        (∀ x : Fin n → ℝ, x ≠ 0 → ∃ a : Fin n → ℝ, a ≠ 0 ∧ symRankTwo x a ∈ W) →\n        n ≤ Module.finrank ℝ W",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "orth-matrix-rep-phase-transition",
+        "det-matrix-product-verification-certificates",
+        "higher-dim-sparse-rulers",
+        "lean-transfer-matrix",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "respaldo-lean-transfer-matrix"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
       "problem_id": "arxiv-2606.15125",
       "title": "Regular sequences of linear forms on monomial ideals",
       "outcome": "pending",
@@ -70121,6 +70605,43 @@
         "functional-operator-fredholm-geometry",
         "ac0-not-in-bqac0-qpoly-certificates",
         "openai-tape-int-mult-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-129067",
+      "title": "Metrics and completions on the direct limit of matrices of all sizes over arbitrary fields",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T13:41:49.390993+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81974",
+      "fields": [
+        "Operator Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_129067",
+      "proofFile": "proofs/mo-129067.lean",
+      "lean_preview": "theorem main : ∀ (K : Type u) [Field K],\n    (∀ (n k : ℕ+) (A B : Mat K n),\n      rankDist (amplify k A) (amplify k B) = rankDist A B) ∧\n    (∀ (n : ℕ+) (A : Mat K n), ∃ (V U : (Mat K n)ˣ) (d : Fin (n : ℕ) → K),\n      A = V.val * Matrix.diagonal d * U.val ∧\n      TwoSidedIsometry V.val ∧ TwoSidedIso",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp",
+        "matrix",
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "respaldo-lean-transfer-matrix",
+        "vinogradov-two-source-extractors-certificates",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron"
       ],
       "top_repo_score": 8,
       "priority_score": 117
@@ -70629,11 +71150,11 @@
       ],
       "matched_repos": [
         "quantum-hedetniemi-operator-calculus",
+        "quantum-baudoin-garofalo-hypocoercivity",
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
-        "paper149-quantum-rugosity-barriers",
-        "quantum-divergence-synchronization-dichotomy"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 13,
       "priority_score": 108
@@ -70738,8 +71259,8 @@
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
-        "respaldo-lean-transfer-matrix",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -70810,10 +71331,10 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "quantum-hedetniemi-operator-calculus",
         "respaldo-lean-transfer-matrix",
-        "functional-operator-fredholm-geometry",
-        "matrix-logdet-means-resolvent-perron"
+        "functional-operator-fredholm-geometry"
       ],
       "top_repo_score": 7,
       "priority_score": 99
@@ -71009,10 +71530,10 @@
       "matched_repos": [
         "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
         "respaldo-lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
-        "matrix-verification-sharp-constant-and-nonscalar",
-        "ac0-not-in-bqac0-qpoly-certificates"
+        "matrix-verification-sharp-constant-and-nonscalar"
       ],
       "top_repo_score": 7,
       "priority_score": 114
@@ -71250,6 +71771,148 @@
       ],
       "top_repo_score": 9,
       "priority_score": 105
+    },
+    {
+      "problem_id": "oeis-a335379",
+      "title": "A335379: a(n) is the number of Mersenne prime (irreducible) polynomials M = x^k(x+1)^(n-k)+1 of degree n in GF(2)[x] (k goes from 1 to n-1)",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T05:42:19.582145+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/109792",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a335379",
+      "proofFile": "proofs/oeis-a335379.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 2 ≤ n → a n ≤ 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "cyclotomic",
+        "polynomial",
+        "prime"
+      ],
+      "matched_repos": [
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-decomposition-reconfig-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 112
+    },
+    {
+      "problem_id": "mo-64939",
+      "title": "integral matrix of order p",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T05:34:21.659582+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84161",
+      "fields": [
+        "Number Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_64939",
+      "proofFile": "proofs/mo-64939.lean",
+      "lean_preview": "theorem main : ∀ (p : ℕ) [Fact p.Prime],\n    Finite (MatrixClasses p) ∧\n      Nat.card (MatrixClasses p) = NumberField.classNumber (CyclotomicField p ℚ)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "class number",
+        "cyclotomic",
+        "group",
+        "matrix",
+        "prime",
+        "ring",
+        "zeta"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "det-matrix-product-verification-certificates",
+        "entropic-games-qre-geometry",
+        "frame-erasure-grassmannian-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 129
+    },
+    {
+      "problem_id": "oeis-a238256",
+      "title": "A238256: A060308 begins with one 2, one 3, one 5, two 7's, one 11, two 13's, i.e., d(n) = 1, 1, 1, 2, 1, 2, 1, 2, 3, 1,... times the primes",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T05:28:32.450083+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/97418",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a238256",
+      "proofFile": "proofs/oeis-a238256.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    a n = sSup {d : ℕ | d ∣ A238691 (n - 1) ∧ (d = 1 ∨ d.Prime)}",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "erdos-128-one-fortieth",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "mo-212761",
+      "title": "Modularity in a graph - definition of the random component",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T05:18:51.324372+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82451",
+      "fields": [
+        "Combinatorics",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_212761",
+      "proofFile": "proofs/mo-212761.lean",
+      "lean_preview": "theorem main : ∀ (n m k : ℕ) (e : Fin m → Fin n × Fin n) (c : Fin n → Fin k),\n    0 < m → Function.Injective e → (∀ i, (e i).1 < (e i).2) →\n    fraction e c 1 - expected e c = fraction e c 1 - proposed e c",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "hypercube-vertex-turan-q5",
+        "erdos-128-one-fortieth",
+        "graph-slepian-area-laws",
+        "hypercube-edge-c6-q4",
+        "hypercube-vertex-q4-q5"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
     },
     {
       "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H1.R1.H3",
@@ -72385,7 +73048,7 @@
         "lean-transfer-matrix",
         "matrix-logdet-means-resolvent-perron",
         "matrix-verification-sharp-constant-and-nonscalar",
-        "respaldo-lean-transfer-matrix"
+        "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 13,
       "priority_score": 142

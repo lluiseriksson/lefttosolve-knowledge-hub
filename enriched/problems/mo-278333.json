@@ -1,0 +1,36 @@
+{
+  "id": "mo-278333",
+  "title": "Interchanging direct sum and direct integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/278333",
+  "module": "OMAStatements.S_mo_278333",
+  "file": "statements/mo-278333.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278333.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in the concept of direct integrals. The definition I am concerned with can be found in Hall, \"Quantum Theory for Mathematicians\" (p. 146). Short version: We have a family of separable Hilbert spaces $(H(\\omega))_{\\omega \\in \\Omega}$ and a $\\sigma$-finite measure space $(\\Omega, \\mu)$. The author uses sections $s: \\Omega \\to \\cup_{\\omega\\in\\Omega} H(\\omega) $ with $s(\\omega) \\in H(\\omega)$ and constructs (if the dimension map is measureable) a measureable set of (pointwise) orthonormal sections, in the sense that the scalar products with these are measureable. Then, the set of square integrable, measureable sections (modulo null sets) define the direct integral.\n\nLater on, the same author uses the fact that direct integrals and direct sums interchange: $$\\int_{\\Omega}^{\\oplus} \\bigoplus_{i=1}^\\infty H^i_\\omega \\; d \\mu (\\omega) = \\bigoplus_{i=1}^\\infty \\int_{\\Omega}^{\\oplus} H^i_\\omega \\; d \\mu (\\omega).$$\n\nIs there a way to see that easily? Or did I get it wrong and the statement is generally not true?",
+  "lean": "theorem main :\n    (∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [SigmaFinite μ]\n      (H : ℕ → Type) [∀ i : ℕ, NormedAddCommGroup (H i)]\n      [∀ i : ℕ, InnerProductSpace ℂ (H i)] [∀ i : ℕ, CompleteSpace (H i)],\n      ∃ Φ : Lp (lp H 2) 2 μ ≃ₗᵢ[ℂ] lp (fun i : ℕ => Lp (H i) 2 μ) 2,\n        ∀ (s : Lp (lp H 2) 2 μ) (i : ℕ), ∀ᵐ ω ∂μ, (Φ s i) ω = (s ω) i) ∧\n    (∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [SigmaFinite μ]\n      (d : ℕ → Ω → ℕ∞), (∀ i : ℕ, Measurable (d i)) →\n      CompleteSpace (sumDirectIntegralSubmodule μ d) ∧\n      (∀ i : ℕ, CompleteSpace (directIntegralSubmodule μ (d i))) ∧\n      ∃ Ψ : sumDirectIntegralSubmodule μ d ≃ₗᵢ[ℂ]\n          lp (fun i : ℕ => directIntegralSubmodule μ (d i)) 2,\n        ∀ (s : sumDirectIntegralSubmodule μ d) (i : ℕ), ∀ᵐ ω ∂μ,\n          (((Ψ s i : directIntegralSubmodule μ (d i)) : Lp SeqL2 2 μ) ω) =\n            ((s : Lp (lp (fun _ : ℕ => SeqL2) 2) 2 μ) ω) i)",
+  "solution": {
+    "problem_id": "mo-278333",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170286#proofs/mo-278333.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T17:55:53.7995+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:37:47Z"
+}

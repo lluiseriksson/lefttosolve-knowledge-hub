@@ -1,12 +1,12 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T14:27:05Z` (Cycle #111).
+Updated `2026-12-04T14:37:55Z` (Cycle #112).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
 - **`arxiv-2107.05744`** (1 open steps remaining; repos: hbar-perfect-edmonds-clifford, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, ternary-cap-set-growth-certificates)
   - Open step: `arxiv-2107.05744.R3.H1`
-- **`mo-512924`** (1 open steps remaining; repos: spectral-graph-extremal-geometry, det-matrix-product-verification-certificates, graph-slepian-area-laws, lean-transfer-matrix, psd-graph-positivity-clifford-chasm, respaldo-lean-transfer-matrix)
+- **`mo-512924`** (1 open steps remaining; repos: orth-matrix-rep-phase-transition, spectral-graph-extremal-geometry, det-matrix-product-verification-certificates, graph-slepian-area-laws, lean-transfer-matrix, psd-graph-positivity-clifford-chasm)
   - Open step: `mo-512924.R1.H2`
 - **`Erdos1056.erdos_1056.variants.noll_simmons`** (1 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap)
   - Open step: `Erdos1056.erdos_1056.variants.noll_simmons.R1.H2`
@@ -67,8 +67,8 @@ Updated `2026-12-04T14:27:05Z` (Cycle #111).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `159` steps solved in last 24h (`3533` total solved steps)
-- **`Erdos101.erdos_101`**: `40` steps solved in last 24h (`1129` total solved steps)
+- **`Erdos1052.erdos_1052`**: `161` steps solved in last 24h (`3534` total solved steps)
+- **`Erdos101.erdos_101`**: `41` steps solved in last 24h (`1131` total solved steps)
 - **`Erdos396.erdos_396`**: `37` steps solved in last 24h (`911` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `23` steps solved in last 24h (`934` total solved steps)
 - **`Green14.W_3_15`**: `10` steps solved in last 24h (`43` total solved steps)

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a335379",
+  "title": "A335379: a(n) is the number of Mersenne prime (irreducible) polynomials M = x^k(x+1)^(n-k)+1 of degree n in GF(2)[x] (k goes from 1 to n-1)",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A335379",
+  "module": "OMAStatements.S_oeis_a335379",
+  "file": "statements/oeis-a335379.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a335379.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is surprising that a(n) be so small (conjecturally it is always 1 or 2). The sequence appeared when working the special case p=7 of a conjecture (see Links) about prime divisors in GF(2)[x] of the composed cyclotomic polynomial Phi_p(M), where p is a prime number and M is a Mersenne irreducible polynomial.",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → a n ≤ 2",
+  "solution": {
+    "problem_id": "oeis-a335379",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/109792",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T05:42:19.582145+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:37:38Z"
+}

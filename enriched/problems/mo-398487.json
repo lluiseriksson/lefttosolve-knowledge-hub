@@ -1,0 +1,37 @@
+{
+  "id": "mo-398487",
+  "title": "Topology on the hom space between profinite groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/398487",
+  "module": "OMAStatements.S_mo_398487",
+  "file": "statements/mo-398487.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-398487.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Hom{Hom}$Let $G,H$ be profinite groups. Let $\\Hom(G,H)$ be the set of continuous group homomorphisms, equipped with the compact-open topology. I'd like to understand the topological characteristics of this space.\n\nI'm particularly interested in the case where $G$ is (topologically) finitely generated. In this case is $\\Hom(G,H)$ profinite? Certainly if $g_1,\\ldots,g_r$ are generators for $G$, then restriction defines a continuous injection with closed image $\\Hom(G,H)\\subset C(\\{g_1,\\ldots,g_r\\},H)\\cong H^r$, where $C(X,Y)$ denotes the space of continuous functions, but it's unclear to me if the topology on $\\Hom(G,H)$ agrees with the subspace topology.\n\nIf $G$ is not finitely generated, is $\\Hom(G,H)$ at least locally compact?\n\nReferences would also be appreciated! My go-to reference for profinite groups (Ribes-Zalesskii) does not seem to discuss this.",
+  "lean": "theorem main :\n    (∀ (G H : ProfiniteGrp.{u}) (s : Finset G), Generates s →\n      CompactSpace (G →ₜ* H) ∧ T2Space (G →ₜ* H) ∧\n      TotallyDisconnectedSpace (G →ₜ* H) ∧ IsClosedEmbedding (restrictHom (H := H) s)) ∧\n    (∃ G H : ProfiniteGrp.{0},\n      ¬ TopologicallyFinitelyGenerated G ∧ ¬ LocallyCompactSpace (G →ₜ* H))",
+  "solution": {
+    "problem_id": "mo-398487",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152843",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T14:31:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:37:46Z"
+}

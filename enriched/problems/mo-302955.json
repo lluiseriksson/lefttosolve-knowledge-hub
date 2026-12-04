@@ -1,0 +1,36 @@
+{
+  "id": "mo-302955",
+  "title": "Largest deviations for uniform order statistics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/302955",
+  "module": "OMAStatements.S_mo_302955",
+  "file": "statements/mo-302955.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302955.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n >0$.\n\nLet $X_1,\\ldots,X_n$ be i.i.d. uniform random variable on $[0,1].$ Denote by $X^{(1)}\\leq X^{(2)} \\leq \\cdots \\leq X^{(n)}$ their order statistics, and write $\\Delta^{(i)} = \\vert X^{(i)} - EX^{(i)} \\vert $\n\nIt is classical than $X^{(i)}$ follows a beta, with parameters $ \\beta(i, n-i+1)$\n\nI would like to show that :\n\n$$ \\sup_{1 \\leq i \\leq n} \\Delta^{(i)} \\overset{\\mathcal{P}}{\\underset{n\\to+\\infty}{\\longrightarrow}} 0 $$\n\nwhere the subscript \"$\\mathcal{P}$ \" denote the convergence in probability.\n\nIf ones tries to be brutal, it goes like this :\n\n$$P(\\sup_{1 \\leq i \\leq n} \\Delta^{(i)} \\geq x) \\leq \\sum_{i=1\\ldots n} P( \\Delta^{(i)} \\geq x) $$\n$$\\leq \\frac{1}{x^2}\\sum_{i=1 \\ldots n} \\operatorname{Var}(X^{(i)}) $$\n\n$$ \\leq \\frac{1}{x^2}\\sum_{i=1\\ldots n} \\frac{i(n-i+1)}{(n+1)^2(n+2)} = O(1)$$\n\nBut i need $o(1)$ hence, one has to do something a little more refined, but I can't make it work.. Any idea ?\n\nPS : A dream would be to prove such property for a whole classe of rvs, say rvs admitting a \"nice\" density on $[0,1]$",
+  "lean": "theorem main :\n    ∀ (Ω : Type u) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (X : ∀ n : ℕ, Fin (n + 1) → Ω → ℝ),\n      (∀ n i, Measurable (X n i)) →\n      (∀ n, iIndepFun (X n) μ) →\n      (∀ n i, μ.map (X n i) = uniform01) →\n      TendstoInMeasure μ (fun n => deviation μ (X n)) atTop (fun _ => (0 : ℝ))",
+  "solution": {
+    "problem_id": "mo-302955",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-302955.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:41.383153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:37:48Z"
+}

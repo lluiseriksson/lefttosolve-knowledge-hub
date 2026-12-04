@@ -1,0 +1,37 @@
+{
+  "id": "mo-457282",
+  "title": "finite dimensionality of a subspace of a Banach space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/457282",
+  "module": "OMAStatements.S_mo_457282",
+  "file": "statements/mo-457282.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457282.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be the space of measurable functions on $(0,1)$ such that\n$$ \\|u\\|_{H}^2 = \\int_0^1 x^2\\,|\\partial_x u|^2\\,dx + \\int_{0}^1 |u|^2\\,dx <\\infty.$$\n\nLet $C>0$ be a constant. Suppose that $W \\subset H$ is a subspace such that for all $u\\in H$ there holds:\n$$ \\int_0^1 x^2\\,|\\partial_x u|^2\\,dx \\leq C \\int_0^1 |u|^2\\,dx.$$\n\nLet $\\delta \\in (0,1)$. Is it true that the restriction set $W|_{(\\delta,1)}:=\\{ u|_{(\\delta,1)}\\,:\\, u\\in W\\}$ is a finite dimensional subspace?",
+  "lean": "theorem main :\n    ∀ C : ℝ, 0 < C → ∀ W : Submodule ℝ (ℝ → ℝ),\n      (∀ u ∈ W, ∃ v, InH u v ∧\n        ∫ x in Ioo (0 : ℝ) 1, x ^ 2 * v x ^ 2 ≤ C * ∫ x in Ioo (0 : ℝ) 1, u x ^ 2) →\n      ∀ δ ∈ Ioo (0 : ℝ) 1, ∃ N : ℕ, ∀ f : Fin (N + 1) → ℝ → ℝ, (∀ i, f i ∈ W) →\n        ∃ c : Fin (N + 1) → ℝ, c ≠ 0 ∧\n          ∀ᵐ x ∂(volume.restrict (Ioo δ 1)), ∑ i, c i * f i x = 0",
+  "solution": {
+    "problem_id": "mo-457282",
+    "handle": "ogaarden",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152780",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T14:31:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:37:40Z"
+}

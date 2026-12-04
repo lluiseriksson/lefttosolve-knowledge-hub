@@ -1,0 +1,37 @@
+{
+  "id": "mo-212761",
+  "title": "Modularity in a graph - definition of the random component",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/212761",
+  "module": "OMAStatements.S_mo_212761",
+  "file": "statements/mo-212761.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-212761.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question concerns the definition of modularity in a graph. \nConsider a simple, undirected, unweighted graph $G$ with vertices in set $V$ and edges in set $E$ . Between any two vertices there is at most one edge.\n\nFor a given assignment $\\mathcal P : V \\mapsto \\{1, 2, \\dots, k\\}$ of the vertices of a graph $G=(V, E)$ into groups (or communities), let $f(G, \\mathcal P)$ be the fraction of edges in $G$ which are within the same community, $\\displaystyle f(G, \\mathcal P) = \\frac{|\\{(v, w) \\in E \\| \\mathcal P(v) = \\mathcal P(w) \\} |}{|E|} $.\n\nFinally, the modularity of a graph $G$ and a community assignment $\\mathcal P$ is defined as $\\displaystyle M(G, \\mathcal P) = f(G, \\mathcal P) - E(G, \\mathcal P)$, where $E(G, \\mathcal P)$ is the expected number of edges in a graph with edges placed at random.\n\nMy questions are the following: \n\n• What is the process constructing the \"graph with edges placed at random\" ? \n\nI think that the following is accurate:\n\nFor every edge of $G$, take its vertices and add them to a list. The resulting list will have $2 \\cdot |E|$ elements (with each vertex $v$ appearing $\\deg(v)$ times).\nThen randomly pair up these $2 \\cdot |E|$ elements into $E$ pairs, …",
+  "lean": "theorem main : ∀ (n m k : ℕ) (e : Fin m → Fin n × Fin n) (c : Fin n → Fin k),\n    0 < m → Function.Injective e → (∀ i, (e i).1 < (e i).2) →\n    fraction e c 1 - expected e c = fraction e c 1 - proposed e c",
+  "solution": {
+    "problem_id": "mo-212761",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82451",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T05:18:51.324372+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:37:43Z"
+}

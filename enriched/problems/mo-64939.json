@@ -1,0 +1,37 @@
+{
+  "id": "mo-64939",
+  "title": "integral matrix of order p",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/64939",
+  "module": "OMAStatements.S_mo_64939",
+  "file": "statements/mo-64939.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-64939.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi everyone \n\nLet $p$ be a prime number. I am interested to classify $\\{ A\\in {\\rm GL}_{p-1}(\\mathbb{Z}): {\\rm ord}(A)=p \\}$ up to conjugacy. One reason to consider this problem is its relation to class number of $\\mathbb{Q}(\\zeta_p)$, more precisely one can show $|\\{ [A]\\in {\\rm GL}_{p-1}(\\mathbb{Z}): {\\rm ord}(A)=p \\}|=h(\\mathbb{Q}(\\zeta_p))$ where $[A]$ is denoted for conjugacy class. \n\nIt seems $\\{ [A]\\in {\\rm GL}_{p-1}(\\mathbb{Z}): {\\rm ord}(A)=p \\}$ is more easier to study than class number of $\\mathbb{Q}(\\zeta_p)$. At least its seems is easier to show is finite without invoking Geometry of number which shows $h(\\mathbb{Q}(\\zeta_p))$ is finite. For example Borel and Harish-Chandra theorem (\"Arithmetic subgroups of algebraic groups\") shows that this set should be finite, (they proved much more general theorem which implies this, I have never read that paper so I don't know their proof for the general theorem. So they might reduce it to class number or some adelic version of class number). \n\nOk, now is time to ask a question. Is there any paper considering this problem which give us some finiteness theorem (beside Borel and Harish-Chandra paper)?",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime],\n    Finite (MatrixClasses p) ∧\n      Nat.card (MatrixClasses p) = NumberField.classNumber (CyclotomicField p ℚ)",
+  "solution": {
+    "problem_id": "mo-64939",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84161",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T05:34:21.659582+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:37:41Z"
+}

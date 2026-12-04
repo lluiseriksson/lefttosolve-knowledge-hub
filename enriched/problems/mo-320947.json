@@ -1,0 +1,37 @@
+{
+  "id": "mo-320947",
+  "title": "Can the rank of harmonic maps decrease far from the boundary?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/320947",
+  "module": "OMAStatements.S_mo_320947",
+  "file": "statements/mo-320947.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320947.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb D^n$ be the closed unit ball in $\\mathbb R^n$. Let $f:\\mathbb D^n \\to \\mathbb{R}^n$ be a real-analytic orientation preserving immersion, and let $\\omega:\\mathbb D^n \\to \\mathbb{R}^n$ be the harmonic map corresponding to the Dirichlet problem imposed by $f$, i.e. $\\omega|_{\\partial \\mathbb D^n}=f|_{\\partial \\mathbb D^n}$\n\n Does $\\text{rank}(d\\omega)\\ge n-1 $ everywhere on $\\mathbb D^n$? \n\nA perhaps easier question: Suppose that $d\\omega_p$ is singular, and that $p \\in \\mathbb D^n$ lies in the closure of $\\{ p \\in \\mathbb D^n \\, \\, | \\,\\, \\det(d\\omega_p)>0 \\}$. Is $\\text{rank}(d\\omega_p)\\ge n-1 $?\n\nI already know two things:\n\n • There is an open neighbourhood of $\\partial \\mathbb D^n$ where $\\text{rank}(d\\omega)\\ge n-1 $.\n\n • $d\\omega$ is invertible almost everywhere on $\\mathbb D^n$.\n\nIndeed, point $1$ follows from\n\n$p \\in \\partial \\mathbb D^n \\Rightarrow \\text{rank}(d\\omega_p)\\ge \\text{rank}\\big(d(\\omega|_{\\partial \\mathbb D^n})_p\\big)= \\text{rank}\\big(d(f|_{\\partial M})_p\\big)=n-1.$\n\nFor point $2$, note that $d\\omega$ is singular on as set of positive measure if and only if it is singular everywhere on $\\mathbb D^n$: Since $\\omega$ must be real-analytic, so is $\\det …",
+  "lean": "theorem main : ∀ (n : ℕ) (f w : Point n → Point n), DirichletData f w →\n    (∀ p ∈ disk n, n - 1 ≤ (diskJac w p).rank) ∧\n    (∀ p ∈ disk n, (diskJac w p).det = 0 →\n      p ∈ closure {q | q ∈ disk n ∧ 0 < (diskJac w q).det} →\n      n - 1 ≤ (diskJac w p).rank)",
+  "solution": {
+    "problem_id": "mo-320947",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89385",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T13:47:13.9594+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:37:50Z"
+}

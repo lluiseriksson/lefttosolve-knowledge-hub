@@ -1,0 +1,36 @@
+{
+  "id": "mo-258285",
+  "title": "Weil's proof of de Rham theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/258285",
+  "module": "OMAStatements.S_mo_258285",
+  "file": "statements/mo-258285.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-258285.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "de Rham's theorem states the integral of forms on chains induce an isomorphism, while the exact sequence proof not give the isomorphism explicitly. I have see some tedious explanation the two canonical isomorphisms coincide. Are there some general principle guarantee the coincidence, similar with universal $\\delta$-functor or acyclic model in topology?",
+  "lean": "theorem main : ∀ {O : Type u} {E : Type v} (A B C : E → O)\n    (H : ℕ → O → Type w) (K : ℕ → O → Type z)\n    [∀ n X, AddCommGroup (H n X)] [∀ n X, AddCommGroup (K n X)]\n    (i : ∀ n e, H n (A e) →+ H n (B e))\n    (delta : ∀ n e, H n (C e) →+ H (n+1) (A e))\n    (boundary : ∀ n e, K n (C e) →+ K (n+1) (A e))\n    (hex : ∀ n e (x : H (n+1) (A e)), i (n+1) e x = 0 ↔ ∃ y, delta n e y = x)\n    (eff : ∀ n X (x : H (n+1) X), ∃ (e : E) (h : A e = X), i (n+1) e (h.symm ▸ x) = 0)\n    (f g : ∀ n X, H n X →+ K n X)\n    (hf : ∀ n e y, f (n+1) (A e) (delta n e y) = boundary n e (f n (C e) y))\n    (hg : ∀ n e y, g (n+1) (A e) (delta n e y) = boundary n e (g n (C e) y))\n    (base : ∀ X, f 0 X = g 0 X), f = g",
+  "solution": {
+    "problem_id": "mo-258285",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-258285.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T01:55:02.978805+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:37:46Z"
+}

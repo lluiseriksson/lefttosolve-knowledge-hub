@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a098151",
+  "title": "A098151: Number of partitions of 2*n with no part divisible by 3 and all odd parts occurring with even multiplicities.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 14,
+  "points": 20,
+  "ref": "https://oeis.org/A098151",
+  "module": "OMAStatements.S_oeis_a098151",
+  "file": "statements/oeis-a098151.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a098151.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let A(q) denote the g.f. of this sequence. Let m be a nonzero integer. The simple continued fraction expansions of the real numbers A(1/(2*m)) and A(1/(2*m+1)) may be predictable. For a given positive integer n, the sequence of the n-th partial denominators of the continued fractions are conjecturally polynomial or quasi-polynomial in m for m sufficiently large. An example is given below. Cf. A080054.",
+  "lean": "theorem main : Statement",
+  "solution": {
+    "problem_id": "oeis-a098151",
+    "handle": "rleshner",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75467",
+    "points": 20,
+    "contributors": null,
+    "created_at": "2026-12-04T14:20:52.966273+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:37:43Z"
+}
