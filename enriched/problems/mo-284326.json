@@ -1,0 +1,37 @@
+{
+  "id": "mo-284326",
+  "title": "How many symmetric strings a permutation fixes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/284326",
+  "module": "OMAStatements.S_mo_284326",
+  "file": "statements/mo-284326.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284326.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an alphabet of $N$ symbols. Let $S_n$ be the group of permutations of $n$ symbols. A permutation acts on a string of letters from $A$ in the obvious way.\n\nIf I ask, given a permutation $\\pi\\in S_n$, how many strings $(i_1,...,i_n)\\in A^n$ does it fix?, the answer is, of course, $N^{c(\\pi)}$, where $c(\\pi)$ is the number of cycles of $\\pi$.\n\nI want to ask a different question: given a permutation $\\pi\\in S_{2n}$, how many symmetric strings $(i_n,...,i_1,i_1,...,i_n)$ does it fix?",
+  "lean": "theorem main :\n    ∀ (N n : ℕ) (π : Equiv.Perm (Fin (2 * n))),\n      Fintype.card {s : Fin (2 * n) → Fin N //\n          (∀ j, s (Fin.rev j) = s j) ∧ ∀ j, s (π j) = s j} =\n        N ^ Nat.card (MulAction.orbitRel.Quotient\n          (Subgroup.closure ({π, Fin.revPerm} : Set (Equiv.Perm (Fin (2 * n)))))\n          (Fin (2 * n)))",
+  "solution": {
+    "problem_id": "mo-284326",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82947",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T13:47:15.313721+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:26:54Z"
+}

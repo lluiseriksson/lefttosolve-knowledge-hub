@@ -1,0 +1,37 @@
+{
+  "id": "mo-343247",
+  "title": "Kazhdan-Lusztig polynomials and the defect of a Bruhat interval",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/343247",
+  "module": "OMAStatements.S_mo_343247",
+  "file": "statements/mo-343247.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343247.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(W,S)$ be a Coxeter system with length function $\\ell$ and $T=\\bigcup_{w\\in W}wSw^{-1}$. \n\nSet \n\n$N(u,v):=\\{t\\in T: u< tu \\le v\\}$, \n$\\overline{\\ell}(u,v):=|N(u,v)|$, \n\n$\\ell(u,v):=\\ell(v)-\\ell(u)$ \nand $df(u,v):=\\overline{\\ell}(u,v)-\\ell(u,v)$.\n\nFollowing [1], we call $df(u,v)$ the defect of the interval $[u,v]$. \n\nBy [2, Theorem C] and the fact that coefficients of Kazhdan-Lusztig polynomials are nonnegative, we have the following:\n\nLet $x,w\\in W$ and $x\\le w$. Then we have the following equivalent statements:\n\n• $P_{x,w}(q)=1$.\n\n• $P_{y,w}(q)=1$ for all $y\\in [x,w]$.\n\n• $df(y,w)=0$ for all $y\\in [x,w]$.\n\n Conjecture 1: $df(x,w)=0$ $\\iff$ $df(y,w)=0$ for all $y\\in [x,w]$.\n\nThere are two evidences to support my conjecture 1.\n\nFirst, as noted in [1], there are similarities between $P_{x,w}(1)$ and $df(x,w)$ for $x\\le w$.\n\n• Suppose $ws<w$ and $rw<w$. We have $P_{xs,w}(1)=P_{x,w}(1)=P_{rx,w}(1)$ and $df(xs,w)=df(x,w)=df(rx,w)$.\n\n• We have $P_{x,w}(1)\\ge 1$ and $df(x,w)\\ge 0$.\n\nNow the equivalence (1)$\\iff$(2) suggests that the conjecture may be true.\n\nApart from that, it is well-known that $[q^i](P_{x,w}(q))\\ge [q^i](P_{y,w}(q))$ for all $y\\in [x,w]$. \n\nThis implies that …",
+  "lean": "theorem main : ∀ (B : Type) [Finite B] (M : CoxeterMatrix B) (W : Type) [Group W]\n    (cs : CoxeterSystem M W) (x w : W), le cs x w →\n    (df cs x w = 0 ↔ ∀ y : W, le cs x y → le cs y w → df cs y w = 0)",
+  "solution": {
+    "problem_id": "mo-343247",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/92454",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T15:07:58.678975+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:26:49Z"
+}

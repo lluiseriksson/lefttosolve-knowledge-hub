@@ -1,0 +1,36 @@
+{
+  "id": "mo-433826",
+  "title": "Is there a natural finitely additive measure for which Vitali sets have measure zero?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/433826",
+  "module": "OMAStatements.S_mo_433826",
+  "file": "statements/mo-433826.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-433826.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Vitali sets are nonmeasurable and in particular are not null sets. But all Vitali sets are in some sense small, as described below. Let $V$ be any Vitali set and let $k \\in \\mathbb{N}$. For each $i \\in \\mathbb{Z}$, consider the set $A_i = V \\cap [\\frac{i}{k}, \\frac{i+1}{k} )$ and let $B_i = A_i - \\frac{i}{k} = \\{x-\\frac{i}{k} : x \\in A_i\\}$. Since the difference between two different elements of $V$ is irrational, the sets $B_i$ for $i \\in \\mathbb{Z}$, are pairwise disjoint. The union of the $B_i$ is a subset of the open interval $[0,\\frac{1}{k})$. This shows that given any interval, no matter how small, it is possible to partition any Vitali set $V$, by intersecting $V$ with half-open intervals, into countably many pieces and then translate those pieces so that they all fit, without overlap, inside the interval.\n\nHere is the formalization I have in mind. We say $A \\subseteq \\mathbb{R}$ is \"small\" if for all $\\epsilon>0$ there exists a sequence of half-open intervals $I_n = [a_n, b_n)$ which together partition $\\mathbb{R}$ and a sequence of real numbers $t_n$ such that the sequence $(A \\cap I_n) - t_n$ is a pairwise disjoint sequence of sets whose union is contained in the …",
+  "lean": "theorem main : ∃ (D : Set (Set ℝ)) (_ : IsSetRing D) (μ : AddContent ℝ≥0∞ D),\n    (∀ s : Set ℝ, NullMeasurableSet s volume → s ∈ D ∧ μ s = volume s) ∧\n    (∀ s : Set ℝ, Small s ↔ s ∈ D ∧ μ s = 0)",
+  "solution": {
+    "problem_id": "mo-433826",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89865",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T14:50:32.188351+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:26:50Z"
+}

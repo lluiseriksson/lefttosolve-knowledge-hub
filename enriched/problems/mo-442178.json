@@ -1,0 +1,36 @@
+{
+  "id": "mo-442178",
+  "title": "Hamming representation number of a graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/442178",
+  "module": "OMAStatements.S_mo_442178",
+  "file": "statements/mo-442178.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-442178.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For positive integers $n \\geq k$, the Hamming graph $H(n,k)$ is constructed on the vertex set $\\{0,1\\}^n$ in the following manner. For $x,y \\in \\{0,1\\}^n$ the Hamming distance of $x,y$ is the number of elements of the set $\\{ i \\in \\{0, ..., n-1\\} : x(i) \\neq y(i)\\}$ (i.e. we count the positions on which $x$ and $y$ do not agree), and denote that number by $d_H(x,y)$. Let the edge set of $H(n,k)$ be given by $$E\\big(H(n,k)\\big) := \\big\\{\\{x,y\\}: x\\neq y \\in \\{0,1\\}^n \\text{ and }d_H(x,y)\\leq k\\big\\}.$$\n\nIt is known that for every simple, finite, undirected graph $G=(V,E)$ there are integers $n\\geq k$, such that $G$ is isomorphic to an induced subgraph of $H(n,k)$. Let $\\text{h}(G)$ denote the smallest positive integer $n$ such that there is a positive integer $k\\leq n$ such that $G$ is isomorphic to some induced subgraph of $H(n,k)$.\n\nAs an example, the complete graph $K_{2^n}$ is isomorphic to $H(n,n)$, and so we get $\\text{h}(K_{2^n}) = n$.\n\nQuestion. Is there a positive integer $n_0$ such that we have $\\text{h}(G) \\leq |V(G)|$ for every finite simple undirected graph $G$ with at least $n_0$ vertices?",
+  "lean": "theorem main :\n    ∃ n₀ : ℕ, ∀ m : ℕ, n₀ ≤ m → ∀ G : SimpleGraph (Fin m), HammingNumLE G m",
+  "solution": {
+    "problem_id": "mo-442178",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113140",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T06:07:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:26:41Z"
+}

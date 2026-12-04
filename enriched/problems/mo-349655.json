@@ -1,0 +1,37 @@
+{
+  "id": "mo-349655",
+  "title": "Cardinals realizable by the chromatic number of a regular hypergraph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/349655",
+  "module": "OMAStatements.S_mo_349655",
+  "file": "statements/mo-349655.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349655.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For any set $X$ and cardinal $\\kappa$, we denote by $[X]^\\kappa$ the collection of subsets of $X$ having cardinality $\\kappa$. \n\nIf $H=(V,E)$ is a hypergraph, and $\\kappa$ is a cardinal, we say that a map $c:V\\to \\kappa$ is a coloring if for every $e\\in E$ with $|e|\\geq 2$ the restriction $c|_e$ is non-constant. By $\\chi(H)$ we denote the minimum cardinal such that there is a coloring $c:V\\to \\kappa$. \n\nLet cardinals $\\kappa\\geq \\omega$ and $\\alpha,\\beta$ with $2< \\alpha, \\beta \\leq \\kappa$ be given.\n\nIs there necessarily $E \\subseteq [\\kappa]^\\beta$ such that $\\chi(\\kappa,E) = \\alpha$? (There is an easy positive answer for either $\\alpha$ or $\\beta$ equal to $2$.)",
+  "lean": "theorem main : ∀ κ α β : Cardinal.{u}, ℵ₀ ≤ κ → 2 < α → 2 < β → α ≤ κ → β ≤ κ →\n    ∃ H : Hypergraph κ.out, H.vertexSet = Set.univ ∧\n      (∀ e ∈ H.edgeSet, Cardinal.mk e = β) ∧\n      IsLeast {γ : Cardinal.{u} | ∃ c : H.vertexSet → γ.out, IsColoring H c} α",
+  "solution": {
+    "problem_id": "mo-349655",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152688",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T14:17:58.081688+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:26:42Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-463745",
+  "title": "Poincare inequality on the hemisphere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/463745",
+  "module": "OMAStatements.S_mo_463745",
+  "file": "statements/mo-463745.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463745.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background:\n\nLet $\\mathbb{S}^2_+$ be the hemisphere. Then we know that for $f:\\mathbb{S}^2_+\\to \\mathbb{R}$ satisfying (when written in coordinates) $\\int_{0}^{2\\pi}\\int_{0}^{\\pi/2}f(r,\\theta)\\sin(r)dr d\\theta = 0$ we have\n$$\\int_{0}^{2\\pi}\\int_{0}^{\\pi/2} |f|^2 \\sin(r)drd\\theta \\leq \\frac{1}{2}\\int_{0}^{2\\pi}\\int_{0}^{\\pi/2} |\\nabla f|^2 \\sin(r)drd\\theta.$$\n\nHere the best constant $1/2$ can be computed by simply recalling the first eigenvalue on the hemisphere (which is equal to two) along with fact that the poincare constant is $\\frac{1}{\\lambda_1(\\mathbb{S}^2_+)}.$\n\nQuestion:\n\nI am interested in understanding the case when the test functions in the above inequality are of the form $f(r,\\theta)=f(r)$. In particular if we work with $\\int_{0}^{\\pi/2} f(r)\\sin(r)dr=0$ then what is the best constant $C>0$ in the inequality\n\n$$\\int_{0}^{\\pi/2} |f|^2 \\sin(r)dr \\leq C \\int_{0}^{\\pi/2} |\\partial_r f|^2 \\sin(r)dr?$$",
+  "lean": "theorem main : IsLeast {C : ℝ | 0 < C ∧ ∀ f : ℝ → ℝ, ContDiff ℝ 1 f → J f = 0 →\n    J (fun r => (f r)^2) ≤ C*J (fun r => (deriv f r)^2)} (1/6)",
+  "solution": {
+    "problem_id": "mo-463745",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91870",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T14:08:24.418015+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:26:51Z"
+}

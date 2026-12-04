@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a269437",
+  "title": "A269437: Number of length-5 0..n arrays with no repeated value greater than the previous repeated value.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 8,
+  "points": 24,
+  "ref": "https://oeis.org/A269437",
+  "module": "OMAStatements.S_oeis_a269437",
+  "file": "statements/oeis-a269437.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a269437.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectures from Colin Barker, Jan 22 2019: G.f.: x*(28 + 54*x + 52*x^2 - 19*x^3 + 6*x^4 - x^5) / (1 - x)^6. a(n) = 6*a(n-1) - 15*a(n-2) + 20*a(n-3) - 15*a(n-4) + 6*a(n-5) - a(n-6) for n>6.",
+  "lean": "theorem main :\n    (∀ n : ℕ, count n = (n:ℚ)^5 + 5*n^4 + 17*n^3/2 + 8*n^2 + 9*n/2 + 1) ∧\n    (∀ n : ℕ, terms (n+7) = 6*terms (n+6) - 15*terms (n+5) +\n      20*terms (n+4) - 15*terms (n+3) + 6*terms (n+2) - terms (n+1)) ∧\n    (1-X)^6 * mk terms = (X * (28 + 54*X + 52*X^2 - 19*X^3 + 6*X^4 - X^5) :\n      PowerSeries ℚ)",
+  "solution": {
+    "problem_id": "oeis-a269437",
+    "handle": "rtflynn",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/49202",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-01T15:49:13.683199+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:26:46Z"
+}

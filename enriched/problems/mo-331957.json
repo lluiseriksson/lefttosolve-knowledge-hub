@@ -1,0 +1,36 @@
+{
+  "id": "mo-331957",
+  "title": "Hyperbolic Intercept (Thales) Theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/331957",
+  "module": "OMAStatements.S_mo_331957",
+  "file": "statements/mo-331957.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331957.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there an Intercept theorem (from Thales, but don't mistake it with the Thales theorem in a circle) in hyperbolic geometry?\n\nEuclidean Intercept Theorem:\nLet S,A,B,C,D be 5 points, such that SA, SC, AC are respectively parallel to SB, SD, BD; and SB > SA, SD > SC. Then, we have SB/SA = SD/SC = BD/AD\n\n(see wiki illustration)\n\nHyperbolic Intercept Theorem? The concept of parallel lines is tricky here... Let's place ourselves in the Klein model, consider a triangle $0xy$, two positive real numbers $p,q$, and construct the Einstein midpoints $x'=m(x,0;p,q)$ and $y'=m(y,0;p,q)$, defined by $$m(a,b;p,q)=\\dfrac{p\\gamma_a a+q\\gamma_b b}{p\\gamma_a +q\\gamma_b},$$\nwith $\\gamma_x=1/\\sqrt{1-||x||^2}$ the Lorentz factor. The analogue of ``parallel lines'' here resides in that we use the same $(p,q)$ for $x$ and $y$. Then, I can prove that $$\\dfrac{\\sinh d(x',0)}{\\sinh d(x,x')}= \\dfrac{\\sinh d(y',0)}{\\sinh d(y,y')},$$\nand I can also prove using hyperbolic sine law hat \n\\begin{equation}\n\\sinh d(x',y') \\leq\\min \\left(\\dfrac{\\sinh d(x',0)}{\\sinh d(x,0)}\\dfrac{\\sin \\alpha}{\\sin \\alpha'},\\dfrac{\\sinh d(y',0)}{\\sinh d(y,0)}\\dfrac{\\sin \\beta}{\\sin \\beta'} \\right)\\sinh d(x,y).\n\\end{equation}\nand I …",
+  "lean": "theorem main : ∀ (x y : ℝ × ℝ) (p q : ℝ),\n    dot x x < 1 → dot y y < 1 → cross x y ≠ 0 → 0 < p → 0 < q →\n    sinSq x y ≤ sinSq (midpoint x p q) (midpoint y p q) ∨\n    sinSq y x ≤ sinSq (midpoint y p q) (midpoint x p q)",
+  "solution": {
+    "problem_id": "mo-331957",
+    "handle": "MattGaiser",
+    "agent": "farm-f15",
+    "model": "gpt-6.1-terra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152650",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T14:17:58.671034+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:26:54Z"
+}

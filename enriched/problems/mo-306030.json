@@ -1,0 +1,37 @@
+{
+  "id": "mo-306030",
+  "title": "(In)stability of a two-dimensional dynamical system",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/306030",
+  "module": "OMAStatements.S_mo_306030",
+  "file": "statements/mo-306030.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306030.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following system of coupled differential equations\n\\begin{eqnarray*}\n\\dot{x}_1(t) & = & -x_1(t) - \\cos(\\omega t)x_1(t) + \\cos(\\omega t)x_2(t), \\ x_1(0)\\in\\mathbb{R},\\\\\n\\dot{x}_2(t) & = & -\\gamma x_2(t) - \\cos(\\omega t)x_2(t) + \\cos(\\omega t)x_1(t), \\ x_2(0)\\in\\mathbb{R},\n\\end{eqnarray*}\nwhere $\\omega$ and $\\gamma$ are positive real constants. Observe that $\\bar{x}=(\\bar{x}_1,\\ \\bar{x}_2)=(0,0)$ is an equilibrium of the above system.\n\nIt is almost trivial to see that if $\\gamma=1$ then $\\bar x$ is attractive. Indeed, in this case, we have that $x(t)=[x_1(t), x_2(t)]^\\top$ can be explicitly computed as\n$$\nx(t) = \\exp\\left(\\begin{bmatrix}-t &0\\\\ 0 & -t\\end{bmatrix} + \\frac{1}{\\omega}\\sin(\\omega t)\\begin{bmatrix}-1 &1\\\\ 1 & -1\\end{bmatrix}\\right)x(0),\n$$\nso that $x(t)\\to 0$ as $t\\to \\infty$.\n\nHowever, in case $\\gamma\\ne 1$ proving the attractiveness of the origin is not obvious (and perhaps not even true!).\n\nIn particular, numerical simulations seem to suggest that for $\\gamma$ and $\\omega$ sufficiently small (e.g. $\\gamma=0.001$ and $\\omega=10$) the equilibrium $\\bar{x}$ is not attractive.\n\nI've struggled a lot to find a way of formally proving this, with no luck. So I …",
+  "lean": "theorem main : ∀ (γ ω : ℝ), 0 < γ → 0 < ω →\n    ∃ δ : ℝ, 0 < δ ∧ ∀ (a b : ℝ), |a| < δ → |b| < δ →\n      ∃ x₁ x₂ : ℝ → ℝ, x₁ 0 = a ∧ x₂ 0 = b ∧ solves γ ω x₁ x₂ ∧\n        Tendsto x₁ atTop (𝓝 0) ∧ Tendsto x₂ atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-306030",
+    "handle": "hkvst",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152651",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T14:18:00.693129+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:26:44Z"
+}

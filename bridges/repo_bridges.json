@@ -1,8 +1,290 @@
 {
-  "updated_utc": "2026-12-04T14:16:17Z",
-  "cycle": 110,
-  "count": 2306,
+  "updated_utc": "2026-12-04T14:27:05Z",
+  "cycle": 111,
+  "count": 2331,
   "items": [
+    {
+      "problem_id": "Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H2.R1.H3.R1.H1",
+      "title": "Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H2.R1.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T14:18:00.726785+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152641",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R2_H1_R1_H1_R1_H2_R2_H1_R1_H2_R1_H3_R1",
+      "proofFile": "proofs/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H1.R1.H2.R1.H3.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "prime"
+      ],
+      "matched_repos": [
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-170-autocorrelation"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "mo-306030",
+      "title": "(In)stability of a two-dimensional dynamical system",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T14:18:00.693129+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152651",
+      "fields": [
+        "Harmonic Analysis",
+        "Dynamical Systems"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_306030",
+      "proofFile": "proofs/mo-306030.lean",
+      "lean_preview": "theorem main : ∀ (γ ω : ℝ), 0 < γ → 0 < ω →\n    ∃ δ : ℝ, 0 < δ ∧ ∀ (a b : ℝ), |a| < δ → |b| < δ →\n      ∃ x₁ x₂ : ℝ → ℝ, x₁ 0 = a ∧ x₂ 0 = b ∧ solves γ ω x₁ x₂ ∧\n        Tendsto x₁ atTop (𝓝 0) ∧ Tendsto x₂ atTop (𝓝 0)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "immanant-hurwitz-stability",
+        "differential-spectral-isoperimetric-geometry",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "phase-retrieval-stability-exponents",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "oeis-a006370.R1.H1.R1.H1",
+      "title": "Step H1 of oeis-a006370.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T14:18:00.483764+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152687",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a006370_R1_H1_R1",
+      "proofFile": "proofs/oeis-a006370.R1.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "collatz"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R3.H1.R1.H2",
+      "title": "Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R3.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T14:18:00.347792+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152626",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H1_R3_H1_R1",
+      "proofFile": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H1.R3.H1.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "mo-331957",
+      "title": "Hyperbolic Intercept (Thales) Theorem",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T14:17:58.671034+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152650",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_331957",
+      "proofFile": "proofs/mo-331957.lean",
+      "lean_preview": "theorem main : ∀ (x y : ℝ × ℝ) (p q : ℝ),\n    dot x x < 1 → dot y y < 1 → cross x y ≠ 0 → 0 < p → 0 < q →\n    sinSq x y ≤ sinSq (midpoint x p q) (midpoint y p q) ∨\n    sinSq y x ≤ sinSq (midpoint y p q) (midpoint x p q)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "entropic-games-qre-geometry",
+        "pde-spectral-energy-cfl-geometry",
+        "asymptotic-spectrum-geometry-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-349655",
+      "title": "Cardinals realizable by the chromatic number of a regular hypergraph",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T14:17:58.081688+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152688",
+      "fields": [
+        "Combinatorics",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_349655",
+      "proofFile": "proofs/mo-349655.lean",
+      "lean_preview": "theorem main : ∀ κ α β : Cardinal.{u}, ℵ₀ ≤ κ → 2 < α → 2 < β → α ≤ κ → β ≤ κ →\n    ∃ H : Hypergraph κ.out, H.vertexSet = Set.univ ∧\n      (∀ e ∈ H.edgeSet, Cardinal.mk e = β) ∧\n      IsLeast {γ : Cardinal.{u} | ∃ c : H.vertexSet → γ.out, IsColoring H c} α",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "chromatic",
+        "coloring",
+        "graph",
+        "hypergraph",
+        "ring"
+      ],
+      "matched_repos": [
+        "erdos-36-minimum-overlap",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "hypergraph-blowup-certificates",
+        "positive-curvature-clique-exclusion-certificates",
+        "ternary-cap-set-growth-certificates",
+        "matrix-verification-sharp-constant-and-nonscalar"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-322220",
+      "title": "Weighted distribution of irrational rotation",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T14:17:57.790267+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152642",
+      "fields": [
+        "Probability",
+        "Dynamical Systems"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_322220",
+      "proofFile": "proofs/mo-322220.lean",
+      "lean_preview": "theorem main : ¬ (∀ θ p₀ : ℝ, θ ∈ Set.Icc (0 : ℝ) 1 → Irrational θ → 0 < p₀ → p₀ < 1 →\n    Filter.Tendsto (H θ p₀) Filter.atTop (nhds 0))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "diophantine"
+      ],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R3.H2.R2.H2.R1.H2.R1.H2",
+      "title": "Step H2 of Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R3.H2.R2.H2.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T14:15:40.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152454",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R2_H1_R3_H2_R2_H2_R1_H2_R1",
+      "proofFile": "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R3.H2.R2.H2.R1.H2.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "erdos-170-autocorrelation"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a243977.R1.H3",
+      "title": "Step H3 of A243977: a(n) is the largest run of identical digits that n^k can end with for some k, or 0 if there is no limit to such runs.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T14:13:18.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152452",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a243977_R1",
+      "proofFile": "proofs/oeis-a243977.R1.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "mo-212017",
+      "title": "Is the family of probabilities generated by a random walk on a finitely generated amenable group asymptotically invariant?",
+      "outcome": "known",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T14:11:55.397157+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75448",
+      "fields": [
+        "Group Theory",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_212017",
+      "proofFile": "proofs/mo-212017.lean",
+      "lean_preview": "theorem main :\n    ∀ (G : Type) [CommGroup G], Group.FG G →\n      ∀ μ : MonoidAlgebra ℝ G, (∀ x, 0 ≤ μ.coeff x) → (μ.coeff.sum fun _ v => v) = 1 →\n        ∀ g : G, Filter.Tendsto (fun n : ℕ => l1 (MonoidAlgebra.of ℝ G g * μ ^ n - μ ^ n))\n          Filter.atTop (nhds 0)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "monoid"
+      ],
+      "matched_repos": [
+        "npt-bound-entanglement-sharp-dimension-family",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 84
+    },
     {
       "problem_id": "mo-181269",
       "title": "Liouville type theorems; linear PDE with decaying potential",
@@ -68859,6 +69141,77 @@
       "priority_score": 110
     },
     {
+      "problem_id": "oeis-a269437",
+      "title": "A269437: Number of length-5 0..n arrays with no repeated value greater than the previous repeated value.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T15:49:13.683199+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/49202",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a269437",
+      "proofFile": "proofs/oeis-a269437.lean",
+      "lean_preview": "theorem main :\n    (∀ n : ℕ, count n = (n:ℚ)^5 + 5*n^4 + 17*n^3/2 + 8*n^2 + 9*n/2 + 1) ∧\n    (∀ n : ℕ, terms (n+7) = 6*terms (n+6) - 15*terms (n+5) +\n      20*terms (n+4) - 15*terms (n+3) + 6*terms (n+2) - terms (n+1)) ∧\n    (1-X)^6 * mk terms = (X * (28 + 54*X + 52*X^2 - 19*X^3 + 6*X^4 - X^5) :\n   ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "pascal-repeated-entries-sharp-density",
+        "unary-tracker-t-count-lower-bounds"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "oeis-a250015",
+      "title": "A250015: Number of length 1+5 0..n arrays with no six consecutive terms having the maximum of any three terms equal to the minimum of the r",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T15:40:26.983324+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/49184",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a250015",
+      "proofFile": "proofs/oeis-a250015.lean",
+      "lean_preview": "theorem main :\n    (∀ n : ℕ, 7 < n →\n      (a n : ℤ) = 7 * a (n - 1) - 21 * a (n - 2) + 35 * a (n - 3) - 35 * a (n - 4) + 21 * a (n - 5) - 7 * a (n - 6) + a (n - 7)) ∧\n    PowerSeries.mk (fun n => if n = 0 then (0 : ℤ) else a n) * (1 - X) ^ 7 =\n      20 * X * (1 + 4 * X + X ^ 2) ^ 2",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "erdos-36-minimum-overlap"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "oeis-a249965",
+      "title": "A249965: Number of length 5+5 0..n arrays with no six consecutive terms having the maximum of any two terms equal to the minimum of the rem",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T15:40:20.698594+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/49180",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a249965",
+      "proofFile": "proofs/oeis-a249965.lean",
+      "lean_preview": "theorem main :\n    (PowerSeries.mk (fun n => if n < 1 then 0 else (a n : ℚ)) * ((1 - X) ^ 11 : PowerSeries ℚ) = X * (15 + 2660 * X + 69986 * X ^ 2 + 497638 * X ^ 3 + 1254698 * X ^ 4 + 1248320 * X ^ 5 + 488690 * X ^ 6 + 65078 * X ^ 7 + 1715 * X ^ 8)) ∧\n    (∀ n : ℕ, 12 ≤ n → (a n : ℚ) = 11 * a (n - 1",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "erdos-36-minimum-overlap",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
       "problem_id": "oeis-a189176",
       "title": "A189176: Row sums of the Riordan matrix (1+x/sqrt(1-4*x),(1-sqrt(1-4*x))/2) (A189175).",
       "outcome": "pending",
@@ -68888,6 +69241,29 @@
       ],
       "top_repo_score": 7,
       "priority_score": 95
+    },
+    {
+      "problem_id": "oeis-a306366",
+      "title": "A306366: For any sequence s of positive integers without infinitely many consecutive equal terms, let T(s) be the sequence obtained by repl",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T15:39:48.957688+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/49039",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a306366",
+      "proofFile": "proofs/oeis-a306366.lean",
+      "lean_preview": "theorem main : ∀ K p q a : ℕ → ℕ,\n    (∀ m : ℕ, 1 ≤ m → K m = 1 ∨ K m = 2) →\n    K 1 = 1 →\n    p 1 = 1 →\n    (∀ j : ℕ, 1 ≤ j → p (j + 1) = p j + K j) →\n    (∀ j : ℕ, 1 ≤ j → ∀ m : ℕ, p j ≤ m → m < p (j + 1) → K m = K (p j)) →\n    (∀ j : ℕ, 1 ≤ j → K (p (j + 1)) ≠ K (p j)) →\n    q 1 = 1 →\n    (∀ j : ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 74
     },
     {
       "problem_id": "oeis-a374385",
@@ -69053,6 +69429,33 @@
       "priority_score": 114
     },
     {
+      "problem_id": "oeis-a277154",
+      "title": "A277154: Lexicographically least sequence of nonnegative integers that avoids 10/7-powers.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T15:25:17.035243+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/97305",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a277154",
+      "proofFile": "proofs/oeis-a277154.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 1 ≤ n → a (26 * n + 428) = a n + 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 91
+    },
+    {
       "problem_id": "arxiv-2311.17734",
       "title": "Uniacute Spherical Codes",
       "outcome": "pending",
@@ -69113,6 +69516,93 @@
       ],
       "top_repo_score": 6,
       "priority_score": 79
+    },
+    {
+      "problem_id": "mo-343247",
+      "title": "Kazhdan-Lusztig polynomials and the defect of a Bruhat interval",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T15:07:58.678975+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/92454",
+      "fields": [
+        "Combinatorics",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_343247",
+      "proofFile": "proofs/mo-343247.lean",
+      "lean_preview": "theorem main : ∀ (B : Type) [Finite B] (M : CoxeterMatrix B) (W : Type) [Group W]\n    (cs : CoxeterSystem M W) (x w : W), le cs x w →\n    (df cs x w = 0 ↔ ∀ y : W, le cs x y → le cs y w → df cs y w = 0)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "oeis-a301640",
+      "title": "A301640: Largest integer k such that n^2 - 3*2^k can be written as x^2 + 2*y^2 with x and y integers, or -1 if no such k exists.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T15:07:57.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/98443",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a301640",
+      "proofFile": "proofs/oeis-a301640.lean",
+      "lean_preview": "theorem main :\n    (∀ n : ℕ, 2 < n → ∃ k : ℕ, Rep n k ∧\n        (3 / 5 : ℝ) * Real.logb 2 (Real.logb 2 (n : ℝ)) < (k : ℝ)) ∧\n      ∀ ε : ℝ, 0 < ε →\n        {n : ℕ | ∀ k : ℕ, Rep n k → (k : ℝ) < ε * Real.log (n : ℝ)}.Infinite",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "mo-433826",
+      "title": "Is there a natural finitely additive measure for which Vitali sets have measure zero?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T14:50:32.188351+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89865",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_433826",
+      "proofFile": "proofs/mo-433826.lean",
+      "lean_preview": "theorem main : ∃ (D : Set (Set ℝ)) (_ : IsSetRing D) (μ : AddContent ℝ≥0∞ D),\n    (∀ s : Set ℝ, NullMeasurableSet s volume → s ∈ D ∧ μ s = volume s) ∧\n    (∀ s : Set ℝ, Small s ↔ s ∈ D ∧ μ s = 0)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "harmonic-uncertainty-frame-geometry",
+        "null-cone-gravity-sharp-resummation-tauberian",
+        "vinogradov-two-source-extractors-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "erdos-36-minimum-overlap"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
     },
     {
       "problem_id": "oeis-a395348",
@@ -69177,6 +69667,37 @@
       "priority_score": 102
     },
     {
+      "problem_id": "oeis-a098216",
+      "title": "A098216: Nonprime numbers m for which cototient(m) is a decimal repdigit.",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-01T14:29:04.549794+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/102334",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a098216",
+      "proofFile": "proofs/oeis-a098216.lean",
+      "lean_preview": "theorem main : goldbach → ∀ k : ℕ, Odd k → repdigit k →\n    ((∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p + q = k + 1) ↔ k ≠ 1) ∧\n    (∀ p q : ℕ, p.Prime → q.Prime → p + q = k + 1 → p ≠ q →\n      p * q - (p * q).totient = k ∧ isTerm (p * q))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "goldbach",
+        "np",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
       "problem_id": "oeis-a288164",
       "title": "A288164: Lexicographically earliest sequence of distinct positive terms such that, for any n > 0, a(n)*a(n+2) has at least 5 distinct prime",
       "outcome": "pending",
@@ -69207,6 +69728,42 @@
       ],
       "top_repo_score": 7,
       "priority_score": 112
+    },
+    {
+      "problem_id": "mo-463745",
+      "title": "Poincare inequality on the hemisphere",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T14:08:24.418015+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91870",
+      "fields": [
+        "Operator Theory",
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_463745",
+      "proofFile": "proofs/mo-463745.lean",
+      "lean_preview": "theorem main : IsLeast {C : ℝ | 0 < C ∧ ∀ f : ℝ → ℝ, ContDiff ℝ 1 f → J f = 0 →\n    J (fun r => (f r)^2) ≤ C*J (fun r => (deriv f r)^2)} (1/6)",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "operator",
+        "poincare"
+      ],
+      "matched_repos": [
+        "differential-spectral-isoperimetric-geometry",
+        "functional-operator-fredholm-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "frame-erasure-grassmannian-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "jacobi-christoffel-toda-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
     },
     {
       "problem_id": "oeis-a365593",
@@ -69345,6 +69902,35 @@
       "priority_score": 97
     },
     {
+      "problem_id": "mo-488676",
+      "title": "Sets $S$ of natural numbers such that most natural numbers admit exactly two representations as sums of numbers in $S$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T13:59:47.780703+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/97838",
+      "fields": [
+        "Number Theory",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_488676",
+      "proofFile": "proofs/mo-488676.lean",
+      "lean_preview": "theorem main :\n    ∀ A : Set ℕ, (∀ a ∈ A, 0 < a) → (∃ N, ∀ n ≥ N, R A n = 2) →\n      ∃ a ∈ A, ∃ N, ∀ n ≥ N, R (A \\ {a}) n = 1",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
+        "heisenberg-large-davenport",
+        "nearly-optimal-integer-roots-certificates",
+        "positive-grassmannian-plucker-chasm",
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
       "problem_id": "mo-263268",
       "title": "Second differential in long exact sequence for Cech cohomology for nonabelian groups",
       "outcome": "pending",
@@ -69378,6 +69964,62 @@
       ],
       "top_repo_score": 9,
       "priority_score": 120
+    },
+    {
+      "problem_id": "oeis-a258924",
+      "title": "A258924: E.g.f.: S(x) = Series_Reversion( Integral 1/(1-x^5)^(1/5) dx ), where the constant of integration is zero.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T13:54:52.938957+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120189",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a258924",
+      "proofFile": "proofs/oeis-a258924.lean",
+      "lean_preview": "theorem main : ∀ a : ℕ → ℚ,\n    (PowerSeries.derivative ℚ (S a)) ^ 5 + (S a) ^ 5 = 1 →\n    Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ))\n      (fun n : ℕ => -c * (5 : ℝ) ^ (10 * n) * Real.sin (Real.pi / 5) ^ (5 * n)\n        * ((n.factorial : ℝ)) ^ 5 / (Real.pi ^ (5 * n) * (n : ℝ) ^ ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "aqft-split-inclusion-series",
+        "respaldo-aqft-split-inclusion-series"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "mo-284326",
+      "title": "How many symmetric strings a permutation fixes",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T13:47:15.313721+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82947",
+      "fields": [
+        "Combinatorics",
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_284326",
+      "proofFile": "proofs/mo-284326.lean",
+      "lean_preview": "theorem main :\n    ∀ (N n : ℕ) (π : Equiv.Perm (Fin (2 * n))),\n      Fintype.card {s : Fin (2 * n) → Fin N //\n          (∀ j, s (Fin.rev j) = s j) ∧ ∀ j, s (π j) = s j} =\n        N ^ Nat.card (MulAction.orbitRel.Quotient\n          (Subgroup.closure ({π, Fin.revPerm} : Set (Equiv.Perm (Fin (2 * n))))",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "alphabet-lens",
+        "alphabet-lens-lab",
+        "alphabet-lens-lab-registry",
+        "respaldo-rooted-tree-catalan-closure"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
     },
     {
       "problem_id": "arxiv-2606.15125",
@@ -70578,6 +71220,38 @@
       "priority_score": 84
     },
     {
+      "problem_id": "mo-442178",
+      "title": "Hamming representation number of a graph",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T06:07:37.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113140",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_442178",
+      "proofFile": "proofs/mo-442178.lean",
+      "lean_preview": "theorem main :\n    ∃ n₀ : ℕ, ∀ m : ℕ, n₀ ≤ m → ∀ G : SimpleGraph (Fin m), HammingNumLE G m",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "psd-graph-positivity-clifford-chasm",
+        "graph-slepian-area-laws",
+        "hypercube-edge-c6-q4",
+        "hypercube-vertex-q5-q5",
+        "hypercube-vertex-turan-q5"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
       "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H1.R1.H3",
       "title": "Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H1",
       "outcome": "step",
@@ -71348,6 +72022,27 @@
         "riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "oeis-a243977",
+      "title": "A243977: a(n) is the largest run of identical digits that n^k can end with for some k, or 0 if there is no limit to such runs.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-11-29T07:49:48.089435+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/62586",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a243977",
+      "proofFile": "proofs/oeis-a243977.lean",
+      "lean_preview": "theorem main : a 53 = 0 ∧ a 71 = 0 ∧ a 77 = 0",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
       "priority_score": 61
     },
     {

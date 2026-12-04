@@ -1,0 +1,37 @@
+{
+  "id": "mo-322220",
+  "title": "Weighted distribution of irrational rotation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/322220",
+  "module": "OMAStatements.S_mo_322220",
+  "file": "statements/mo-322220.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322220.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\theta\\in [0,1]\\setminus\\mathbb{Q}$. Let $\\alpha_0=\\theta$ and $\\alpha_1=1$. Let $0<p_0<1$ and $p_1=1-p_0$. For a finite word $I=(i_1, i_2, \\dots, i_n)\\in \\{0,1\\}^n$, denote by $I'=(i_1, i_2, \\dots, i_{n-1})$, $\\alpha_I=\\alpha_{i_1}+\\alpha_{i_2}+\\dots+\\alpha_{i_n}$ and $P_I=p_{i_1}p_{i_2}\\dots p_{i_n}$. \nFor $R>0$, define\n$$\nT(R):=\\{I\\in \\cup_n\\{0,1\\}^n: \\alpha_I\\ge R, \\alpha_{I'}< R \\}.\n$$\n\nLet \n$$\nH_{\\theta}(R)=\\sum_{I\\in T(R)}p_I e^{2\\pi i \\alpha_I}.\n$$\nI want to know \n\n(1) Does $H_{\\theta}(R)$ tend to zero as $R$ tends to $+\\infty$?\n\n(2) If the first question has the positive answer, what is the rate of convergence?\n\nFor question (1), I think renewal theory may be helpful, but I don't know. For question (2), I think the diophantine qpproximation of $\\theta$ may affect the rate of convergence.",
+  "lean": "theorem main : ¬ (∀ θ p₀ : ℝ, θ ∈ Set.Icc (0 : ℝ) 1 → Irrational θ → 0 < p₀ → p₀ < 1 →\n    Filter.Tendsto (H θ p₀) Filter.atTop (nhds 0))",
+  "solution": {
+    "problem_id": "mo-322220",
+    "handle": "iakovnv",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152642",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T14:17:57.790267+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:26:55Z"
+}

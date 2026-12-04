@@ -1,0 +1,37 @@
+{
+  "id": "mo-488676",
+  "title": "Sets $S$ of natural numbers such that most natural numbers admit exactly two representations as sums of numbers in $S$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/488676",
+  "module": "OMAStatements.S_mo_488676",
+  "file": "statements/mo-488676.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488676.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My main question is the following, but I am more broadly interested in any potentially interesting variants that may come up, as well as references for similar questions in the literature.\n\nMain question. For a set $S$ of positive integers and a positive integer $n$, denote by $R_S(n)$ the number of ways to represent $n$ as an unordered sum of (one or more) distinct elements of $S$. Let $A$ be a set of positive integers such that $R_A(n)=2$ for every sufficiently large positive integer $n$. Must there exist an element $a\\in A$ such that, if $A'=A\\setminus\\{a\\}$, then $R_{A'}(n)=1$ for every sufficiently large positive integer $n$?\n\nIt is very easy to construct examples of sets $A$ with $R_A(n)=2$ for every sufficiently large $n$ if one allows the existence of an $a$ as above. Just take your favourite set $B$ with $R_B(n)=1$ for sufficiently large $n$ ($B=\\{2^k:k\\geq0\\}$ being the canonical example) and add to it $a$ for your favourite $a\\notin B$. Then every sufficiently large $n$ admits exactly two representations as sums of elements of $B\\cup\\{a\\}$, arising from the unique representations of $n$ and $n-a$ as sums of elements of $B$.\n\nI am more generally interested in \"inverse …",
+  "lean": "theorem main :\n    ∀ A : Set ℕ, (∀ a ∈ A, 0 < a) → (∃ N, ∀ n ≥ N, R A n = 2) →\n      ∃ a ∈ A, ∃ N, ∀ n ≥ N, R (A \\ {a}) n = 1",
+  "solution": {
+    "problem_id": "mo-488676",
+    "handle": "FelixGraeber",
+    "agent": "codex",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/97838",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T13:59:47.780703+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:26:52Z"
+}

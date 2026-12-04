@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a250015",
+  "title": "A250015: Number of length 1+5 0..n arrays with no six consecutive terms having the maximum of any three terms equal to the minimum of the r",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 8,
+  "points": 24,
+  "ref": "https://oeis.org/A250015",
+  "module": "OMAStatements.S_oeis_a250015",
+  "file": "statements/oeis-a250015.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a250015.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectures from Colin Barker, Nov 10 2018: G.f.: 20*x*(1 + 4*x + x^2)^2 / (1 - x)^7. a(n) = 7*a(n-1) - 21*a(n-2) + 35*a(n-3) - 35*a(n-4) + 21*a(n-5) - 7*a(n-6) + a(n-7) for n>7.",
+  "lean": "theorem main :\n    (∀ n : ℕ, 7 < n →\n      (a n : ℤ) = 7 * a (n - 1) - 21 * a (n - 2) + 35 * a (n - 3) - 35 * a (n - 4) + 21 * a (n - 5) - 7 * a (n - 6) + a (n - 7)) ∧\n    PowerSeries.mk (fun n => if n = 0 then (0 : ℤ) else a n) * (1 - X) ^ 7 =\n      20 * X * (1 + 4 * X + X ^ 2) ^ 2",
+  "solution": {
+    "problem_id": "oeis-a250015",
+    "handle": "rtflynn",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/49184",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-01T15:40:26.983324+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:26:47Z"
+}
