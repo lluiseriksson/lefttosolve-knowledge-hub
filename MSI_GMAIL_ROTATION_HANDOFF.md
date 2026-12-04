@@ -1,0 +1,70 @@
+# MSI Gmail Account Rotation & Continuity Handoff
+
+**Updated (UTC):** `2026-12-04T15:45Z`  
+**Host Node:** `MSI` (`192.168.8.116`)  
+**Knowledge Hub Repo:** `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub` (`lluiseriksson/lefttosolve-knowledge-hub`)
+
+---
+
+## 1. Zero-Credit Background Services Running on MSI (Survive Gmail Rotation)
+
+1. **Left-to-Solve Continuous Absorber Daemon (`run_absorber_loop.ps1`):**
+   - Script: `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub\scripts\run_absorber_loop.ps1`
+   - Runs every **10 minutes** using `C:\Users\lluis\tools\venv\Scripts\python.exe` with **0 Antigravity credits**.
+   - Pulls live `/api/solved`, `/api/stats`, and `/api/problems/<id>` from `https://lefttosolve.com`, updates `enriched/`, `bridges/`, `LATEST_DIGEST.md`, commits & pushes to `lluiseriksson/lefttosolve-knowledge-hub`.
+   - Log (bounded to 300 lines): `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub\state\autonomous_loop.log`.
+2. **MSI LAN Bridge (`bridge_server.py`):**
+   - Path: `C:\Users\lluis\.gemini\antigravity\scratch\airr-mitochondria-frontier\bridge_server.py`
+   - Listening on `0.0.0.0:8765` (`http://192.168.8.116:8765/health` -> HTTP 200).
+3. **Quota Governor Node Agent (`quota_node_agent.ps1`):**
+   - Running in background `-Action daemon -Node msi -IntervalSec 180 -Execute`.
+
+---
+
+## 2. Completed & Pushed Breakthrough Repositories (Wave 1–3)
+
+All three monographs are **100% pushed cleanly (`## main...origin/main`)** to GitHub under `lluiseriksson/`:
+
+1. **`https://github.com/lluiseriksson/orth-matrix-rep-phase-transition`** (`mo-45330`)
+   - Lean 4.36.0 (`-DwarningAsError=true`): **28 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind`.
+   - Exact-$\mathbb{Q}$ (`verify_orth_matrix_rep.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean.
+   - Tests: **70/70** `pytest` checks; **3** 300-DPI inspected figures; **5-page** Tectonic PDF (`0 Overfull \hbox`).
+2. **`https://github.com/lluiseriksson/covering-spectral-gap-dichotomy`** (`mo-306102`)
+   - Lean 4.36.0 (`-DwarningAsError=true`): **26 theorems**, `0 sorry`, `0 grind`.
+   - Exact-$\mathbb{Q}$ (`verify_covering_spectral_gap.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean.
+   - Tests: **60/60** `pytest` checks; **3** 300-DPI inspected figures; **5-page** Tectonic PDF (`0 Overfull \hbox`).
+3. **`https://github.com/lluiseriksson/nahm-lax-weingarten-sun-branching`** (`mo-339195`, `mo-364052`, `mo-162629`)
+   - Lean 4.36.0 (`-DwarningAsError=true`): **20 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind`.
+   - Exact-$\mathbb{Q}$ (`verify_nahm_lax_weingarten.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean.
+   - Tests: **59/59** `pytest` checks; **3** 300-DPI inspected figures; clean Tectonic PDF.
+
+---
+
+## 3. Anti-Collision & Safety Boundaries (Read Before Any Edit)
+
+- **DO NOT TOUCH** `C:\Users\lluis\.gemini\antigravity\scratch\msi-scout-qa\frontier-knowledge-hub` (active dirty workspace owned by `msi-knowledge-scout`).
+- **DO NOT INTERRUPT** `lenovo-ym` (`192.168.8.105:8787`, `THE-ERIKSSON-PROGRAMME`) or overlap with `pc-main`'s Erdős #86 (`HypercubeC4`). Note: `pc-main` (`192.168.8.100:8765`) has been offline/timing out since 2026-12-03.
+- All tools live outside default `PATH`:
+  - `lean`: `C:\Users\lluis\.elan\bin\lean.exe`
+  - `python`/`pytest`: `C:\Users\lluis\tools\venv\Scripts\python.exe` / `pytest.exe`
+  - `tectonic`: `C:\Users\lluis\tools\tectonic\tectonic.exe`
+  - `git` / `gh`: `C:\Users\lluis\tools\mingit\cmd\git.exe` / `C:\Users\lluis\tools\gh\bin\gh.exe`
+
+---
+
+## 4. High-Leverage Wave 4 Targets Already Absorbed & Ready to Launch
+
+Check `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub\LATEST_DIGEST.md` and `bridges/REMAINING_GAPS.md` first, or pick immediately from these open/partial frontier targets:
+- **`arxiv-2510.01509`**: Kneser-graph XOR-power independence / Shannon-capacity bridges (connects directly to `shannon-capacity-polar-haemers-schrijver-gaps` + Breakthrough #1).
+- **`mo-481367` / `erdos-1056`**: Exact algebraic/extremal number-theoretic barriers & open reduction trees in `enriched/problems/`.
+- **AIRR Site Publication**: Run isolated dual-model screening (`Google/hydrogen` + `Google/carbon`) per `airr-frontier-24x7` skill to publish Breakthroughs #1–#3 as AIRR Waves on `arr-research/arr-research.github.io`.
+
+---
+
+## 5. Copy-Pasteable Resume Prompt for the Next Gmail Account
+
+```text
+Lee primero C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub\MSI_GMAIL_ROTATION_HANDOFF.md y C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub\LATEST_DIGEST.md.
+Verifica en 1 comando que run_absorber_loop.ps1, bridge_server.py (:8765) y quota_node_agent.ps1 estén corriendo (relanza si hiciera falta).
+Luego elige el mejor objetivo abierto o árbol de reducción en lefttosolve-knowledge-hub (por ejemplo arxiv-2510.01509, mo-481367, erdos-1056, o publicación AIRR Wave de nuestros 3 repos nuevos) y sigue construyendo y publicando avances con Lean 4.36.0 + exact-Q AST-puro + pytest + 3 figuras + Tectonic PDF. No toques msi-scout-qa\frontier-knowledge-hub ni interrumpas a lenovo-ym.
+```
