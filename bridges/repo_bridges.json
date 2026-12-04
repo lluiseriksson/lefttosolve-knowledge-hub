@@ -1,46 +1,46 @@
 {
-  "updated_utc": "2026-12-04T14:05:34Z",
-  "cycle": 109,
-  "count": 2290,
+  "updated_utc": "2026-12-04T14:16:17Z",
+  "cycle": 110,
+  "count": 2306,
   "items": [
     {
-      "problem_id": "mo-193710",
-      "title": "Rook polynomial of quasi-Ferrers board?",
+      "problem_id": "mo-181269",
+      "title": "Liouville type theorems; linear PDE with decaying potential",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-04T13:59:50.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145040",
+      "created_at": "2026-12-04T14:06:59.341836+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152620",
       "fields": [
-        "Combinatorics"
+        "Real Functions"
       ],
       "difficulty": 55,
-      "module": "OMAStatements.S_mo_193710",
-      "proofFile": "proofs/mo-193710.lean",
-      "lean_preview": "theorem main :\n    ∀ (m n k : ℕ) (lower upper : Fin n → Fin (m + 1)),\n      (∀ i, lower i ≤ upper i) →\n      (∑ s ∈ (univ : Finset (Fin n)).powersetCard k,\n        fullRookCount (m := m) s fun i r => (lower i).val ≤ r.val ∧ r.val < (upper i).val) =\n      ∑ s ∈ (univ : Finset (Fin n)).powersetCard k,",
+      "module": "OMAStatements.S_mo_181269",
+      "proofFile": "proofs/mo-181269.lean",
+      "lean_preview": "theorem main :\n    ∀ N : ℕ, 1 ≤ N →\n      ∃ C u : EuclideanSpace ℝ (Fin N) → ℝ,\n        ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) C ∧ (∃ M : ℝ, ∀ x, |C x| ≤ M) ∧\n        (∀ ε > 0, ∃ R : ℝ, ∀ x, R ≤ ‖x‖ → ‖x‖ ^ 2 * |C x| ≤ ε) ∧\n        ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) u ∧ (∃ x, u x ≠ 0) ∧\n        (∀ x, -l",
       "open_steps_remaining": [],
       "domains": [
-        "algebra_complexity_coding_info"
+        "spectral_matrix_operator_pde"
       ],
       "matched_keywords": [
-        "polynomial"
+        "laplacian"
       ],
       "matched_repos": [
-        "openai-strongly-polynomial-lp-certificates",
-        "polynomial-master-equations-certificates",
-        "unary-tracker-t-count-lower-bounds",
-        "complex-polynomial-szego-mahler-geometry",
-        "polynomial-decomposition-reconfig-certificates",
-        "polynomial-heat-collapse"
+        "pde-spectral-energy-cfl-geometry",
+        "pde-semigroup-robin-blowup-timestepping",
+        "grh-lean-linear-window-sharp-bounds",
+        "magnetic-laplacian-frustration-geometry",
+        "sdpi-bhattacharyya-laplacian",
+        "ac0-not-in-bqac0-qpoly-certificates"
       ],
-      "top_repo_score": 7,
-      "priority_score": 99
+      "top_repo_score": 8,
+      "priority_score": 102
     },
     {
       "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R3.H1.R2.H2.R1.H1",
       "title": "Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R3.H1.R2.H2",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-04T13:59:50.000Z",
+      "created_at": "2026-12-04T13:59:54.338962+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152533",
       "fields": [],
       "difficulty": null,
@@ -68,11 +68,43 @@
       "priority_score": 61
     },
     {
+      "problem_id": "mo-193710",
+      "title": "Rook polynomial of quasi-Ferrers board?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T13:59:54.025222+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145040",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_193710",
+      "proofFile": "proofs/mo-193710.lean",
+      "lean_preview": "theorem main :\n    ∀ (m n k : ℕ) (lower upper : Fin n → Fin (m + 1)),\n      (∀ i, lower i ≤ upper i) →\n      (∑ s ∈ (univ : Finset (Fin n)).powersetCard k,\n        fullRookCount (m := m) s fun i r => (lower i).val ≤ r.val ∧ r.val < (upper i).val) =\n      ∑ s ∈ (univ : Finset (Fin n)).powersetCard k,",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "unary-tracker-t-count-lower-bounds",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-decomposition-reconfig-certificates",
+        "polynomial-heat-collapse"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H1.R1.H1.R3.H2.R1.H1",
       "title": "Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H1.R1.H1.R3.H2",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-04T13:59:49.000Z",
+      "created_at": "2026-12-04T13:59:51.411159+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152535",
       "fields": [],
       "difficulty": null,
@@ -104,7 +136,7 @@
       "title": "Does the set of operator monotone functions become larger if we restrict ourselves to real symmetric matrices?",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-04T13:59:47.000Z",
+      "created_at": "2026-12-04T13:59:49.139247+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152408",
       "fields": [
         "General Algebra"
@@ -138,7 +170,7 @@
       "title": "A214033: Places n where A214030(n) = n or A214030(n) = n-2.",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-04T13:59:47.000Z",
+      "created_at": "2026-12-04T13:59:48.579636+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152401",
       "fields": [
         "Number Theory"
@@ -68230,6 +68262,32 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-232525",
+      "title": "Concentration of the quotient of random variables",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:50:23.648188+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-232525.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_232525",
+      "proofFile": "proofs/mo-232525.lean",
+      "lean_preview": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}\n      [MeasureTheory.IsProbabilityMeasure P]\n      {n : ℕ} (_ : 1 ≤ n) (X : Fin n → Ω → ℝ)\n      (_ : ProbabilityTheory.iIndepFun X P)\n      (_ : ∀ i, ProbabilityTheory.HasLaw (X i) (ProbabilityTheory.gaussianReal 0 1",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "lean-gaussian-field",
+        "respaldo-lean-gaussian-field",
+        "statistical-learning-concentration-geometry"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
       "problem_id": "mo-209502",
       "title": "counting complex roots which are root of unity times a real number",
       "outcome": "pending",
@@ -68334,6 +68392,94 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-146998",
+      "title": "Analyticity of one-dimensional PDE solutions with respect to the space variable",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T16:50:11.820033+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-146998.lean",
+      "fields": [
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_146998",
+      "proofFile": "proofs/mo-146998.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ), 1 < n →\n      ∀ (a : Fin (n + 1) → ℂ), a ⟨n, Nat.lt_succ_self n⟩ ≠ 0 →\n        ∀ (x₀ t₀ : ℝ) (U : Set (ℝ × ℝ)) (u : ℝ × ℝ → ℂ),\n          IsOpen U → (x₀, t₀) ∈ U →\n          ContDiffOn ℝ ∞ u U →\n          (∀ p ∈ U,\n            deriv (fun t => u (p.1, t)) p.2 -\n         ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "grh-lean-linear-window-sharp-bounds",
+        "pde-spectral-energy-cfl-geometry",
+        "polynomial-master-equations-certificates",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-134137",
+      "title": "Differences of Numbers of Helicity States in 4-dimensional Strings",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:50:09.63127+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-134137.lean",
+      "fields": [
+        "Combinatorics",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_134137",
+      "proofFile": "proofs/mo-134137.lean",
+      "lean_preview": "theorem main : ∀ N : ℕ, 2 ≤ N → ∀ n : ℕ, h N (n + 1) ≤ h N n",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "information",
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "point-span-tangent-absorption",
+        "respaldo-point-span-tangent-absorption"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-108895",
+      "title": "Total variation distance between a Poisson and a distribution with known mean/variance",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T16:50:07.102301+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-108895.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_108895",
+      "proofFile": "proofs/mo-108895.lean",
+      "lean_preview": "theorem main : ∀ lam : ℝ, 0 < lam → ∀ ν : ℕ → ℝ, IsDistWithMoments ν lam →\n    tvDist (poissonPMF 1) (poissonPMF lam) ≤ tvDist (poissonPMF 1) ν",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np"
+      ],
+      "matched_repos": [
+        "markov-perturbation-variance-geometry",
+        "erdos-36-minimum-overlap",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 96
+    },
+    {
       "problem_id": "arxiv-2609.13926",
       "title": "Can one regularizer reproduce posterior means at two noise levels?",
       "outcome": "pending",
@@ -68360,6 +68506,98 @@
       ],
       "top_repo_score": 6,
       "priority_score": 85
+    },
+    {
+      "problem_id": "arxiv-2608.21507",
+      "title": "A very ample lattice polytope with a non-unimodal $h^*$-vector",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:50:04.393869+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/arxiv-2608.21507.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2608_21507",
+      "proofFile": "proofs/arxiv-2608.21507.lean",
+      "lean_preview": "theorem main :\n    Module.finrank ℝ (affineSpan ℝ productPolytope).direction = 58 ∧\n    (Set.extremePoints ℝ productPolytope).ncard = 3600 ∧\n    (∃ N : ℕ, 0 < N ∧ ∀ k : ℕ, N ≤ k → HasDecomposition k) ∧\n    (∃ k : ℕ, 2 ≤ k ∧ ¬ HasDecomposition k) ∧\n    starCoefficient 26 < starCoefficient 25 ∧ starCo",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "null-cone-quantum-gravity-certificates",
+        "aqft-split-inclusion-series",
+        "extension-complexity-cartesian-certificates",
+        "heisenberg-large-davenport",
+        "nearly-optimal-integer-roots-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 85
+    },
+    {
+      "problem_id": "arxiv-2610.30146",
+      "title": "Uniqueness and reconstruction of reciprocal constitutive generators from equilibrium response maps",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:45:15.765088+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99629",
+      "fields": [
+        "Approximation"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2610_30146",
+      "proofFile": "proofs/arxiv-2610.30146.lean",
+      "lean_preview": "theorem main :\n    ∀ (g : ℝ → ℝ), IsGenerator g → ∀ B : ℝ, 0 ≤ B →\n    ∃ (M : NNReal) (m : ℝ), 0 < m ∧ LipschitzOnWith M g (Icc 0 B) ∧\n      (∀ t ∈ Icc 0 B, m * t ≤ g t) ∧\n      ∀ (V perturbed T : ℝ → ℝ) (r S δ : ℝ),\n      0 < r → r ≠ 1 → 0 ≤ S → S ≤ B → 0 ≤ δ →\n      IsResponse g V r B → IsPerturbe",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "lipschitz",
+        "np"
+      ],
+      "matched_repos": [
+        "positive-curvature-clique-exclusion-certificates",
+        "local-certification-phase-boundary",
+        "nonabelian-hypercube-plaquette-curvature",
+        "finite-free-otto-villani",
+        "pauli-weyl-quantum-ricci-curvature",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 142
+    },
+    {
+      "problem_id": "mo-98240",
+      "title": "Exact simulation of a large sample histogram",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:36:40.670377+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90126",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_98240",
+      "proofFile": "proofs/mo-98240.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (p : List ℝ), (∀ w ∈ p, 0 ≤ w) → p.sum = 1 →\n    ∃ sampler : Sampler p.length, ∀ x : List ℕ, x.length = p.length →\n      mass sampler x = histogramMass n (p.zip x)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "finite-sample-spectral-certificates",
+        "heisenberg-large-davenport",
+        "hitting-time-index-certificates",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
     },
     {
       "problem_id": "mo-512461",
@@ -68395,6 +68633,114 @@
       "priority_score": 120
     },
     {
+      "problem_id": "mo-250201",
+      "title": "What lattices are isomorphic to $R^{N}$ for some $N$, equipped with the product order?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:36:39.545276+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94408",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_250201",
+      "proofFile": "proofs/mo-250201.lean",
+      "lean_preview": "theorem main : ∀ (L : Type*) [Lattice L],\n    (∃ n : ℕ, Nonempty (L ≃o (Fin (n + 1) → ℝ))) ↔\n    ∃ (n : ℕ) (f : Fin (n + 1) → LatticeHom L ℝ),\n      Function.Injective (fun x i => f i x) ∧\n      (∀ i, Function.Surjective (f i)) ∧\n      ∀ i j, i ≠ j → ∀ a b : ℝ, ∃ x, f i x = a ∧ f j x = b",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "canonical-stiefel-lie-synchronization-dichotomy",
+        "det-matrix-product-verification-certificates",
+        "qst-resolvent-monotones-complete-convertibility"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "mo-431223",
+      "title": "(Asymptotic) Cycle structure in a random permutation given total number of cycles?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:04:36.981248+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104613",
+      "fields": [
+        "Combinatorics",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_431223",
+      "proofFile": "proofs/mo-431223.lean",
+      "lean_preview": "theorem main : ∀ (n M k : ℕ) (a : Multiset ℕ),\n    let obs := fun σ : Equiv.Perm (Fin n) => σ.partition.parts.filter (· ≤ M)\n    let given := Finset.univ.filter (fun σ => (obs σ).card = k)\n    let types := (shapes n).filter (fun s => (observed n M s).card = k)\n    given.Nonempty →\n      (((given.fil",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "openai-tensor-asymptotic-spectrum-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-440706",
+      "title": "Linear transformation of random vector has bounded moments?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:04:36.56878+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/103268",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_440706",
+      "proofFile": "proofs/mo-440706.lean",
+      "lean_preview": "theorem main :\n    ∃ (Ω : ℕ → Type) (_ : ∀ p, MeasurableSpace (Ω p)) (μ : ∀ p, Measure (Ω p))\n      (y : ∀ p, Fin p → Ω p → ℝ) (A : ∀ p, Matrix (Fin p) (Fin p) ℝ),\n      (∀ p, IsProbabilityMeasure (μ p)) ∧\n      (∀ p i (m : ℕ), Integrable (fun ω => y p i ω ^ m) (μ p)) ∧\n      (∀ p i, ∫ ω, y p i ω ∂(",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "spectral"
+      ],
+      "matched_repos": [
+        "finite-sample-spectral-certificates",
+        "higher-dim-sparse-rulers",
+        "det-matrix-product-verification-certificates",
+        "differential-spectral-isoperimetric-geometry",
+        "extremal-spectral-graph-envelopes",
+        "grh-lean-linear-window-sharp-bounds"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "oeis-a107055",
+      "title": "A107055: Integer part of Sum{k>=0} Sum{j=0..k} n^j*A107045(k,j)/A107046(k,j).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:04:36.466824+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104328",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a107055",
+      "proofFile": "proofs/oeis-a107055.lean",
+      "lean_preview": "theorem main :\n    Tendsto (fun n : ℕ => (a (n + 1) : ℝ) / (a n : ℝ)) atTop\n      (𝓝 (Real.exp (Real.exp (-1))))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
       "problem_id": "oeis-a230001",
       "title": "A230001: Triangular array read by rows: row n shows the coefficients of the polynomial v(n) = d(0) + d(1)*x + ... + d(k)*x^k which is the d",
       "outcome": "pending",
@@ -68425,6 +68771,29 @@
       ],
       "top_repo_score": 7,
       "priority_score": 97
+    },
+    {
+      "problem_id": "oeis-a300004",
+      "title": "A300004: First differences of the list A292794 of numbers not congruent to F(k) modulo F(k+1) for any k > 1, where F are the Fibonacci numb",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:04:35.209516+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105214",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a300004",
+      "proofFile": "proofs/oeis-a300004.lean",
+      "lean_preview": "theorem main : ∀ m : ℕ, 0 < m → Even m → ∃ n, a n = m",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
     },
     {
       "problem_id": "oeis-a375564",
@@ -70073,6 +70442,71 @@
       "priority_score": 110
     },
     {
+      "problem_id": "mo-253899",
+      "title": "Unique factorization for the semigroup generated by {2cos(π/n) | n>3}?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T07:45:18.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119917",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_253899",
+      "proofFile": "proofs/mo-253899.lean",
+      "lean_preview": "theorem main : ∀ M N : Multiset ℕ, (∀ n ∈ M, 4 ≤ n) → (∀ n ∈ N, 4 ≤ n) → prod M = prod N → M = N",
+      "open_steps_remaining": [
+        "mo-253899.R1.H1",
+        "mo-253899.R1.H2",
+        "mo-253899.R1.H3"
+      ],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "pde-semigroup-robin-blowup-timestepping",
+        "unitary-multiplicative-finite-free-info",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "cogentic-l13-factorization-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "oeis-a302659",
+      "title": "A302659: Lexicographically earliest sequence of distinct positive terms such that, for any n > 0, A065368(a(n) * a(n+1)) = 0.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T07:29:53.907833+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119800",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a302659",
+      "proofFile": "proofs/oeis-a302659.lean",
+      "lean_preview": "theorem main :\n    ∀ base : ℕ, 2 ≤ base →\n      ∃ a : ℕ → ℕ, a 0 = 1 ∧\n        (∀ n, IsLeast {m | Eligible base a n m} (a (n + 1))) ∧\n        ∀ m : ℕ, 0 < m → ∃! n, a n = m",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "sunflower-base-certificates",
+        "positive-curvature-clique-exclusion-certificates",
+        "positive-grassmannian-plucker-chasm",
+        "submodular-base-polytope-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
       "problem_id": "mo-504574",
       "title": "Minimal number of variables needed to parametrize $\\operatorname{SL}_2(\\mathbb{Z})$",
       "outcome": "open",
@@ -70109,6 +70543,39 @@
       ],
       "top_repo_score": 13,
       "priority_score": 153
+    },
+    {
+      "problem_id": "mo-209778",
+      "title": "Spectral radius of a rank-1 perturbation",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-01T07:14:17.035617+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119697",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_209778",
+      "proofFile": "proofs/mo-209778.lean",
+      "lean_preview": "theorem main : ¬ ∃ F : ℝ → ℝ → ℝ → ℝ, ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ) (u v : Fin n → ℂ),\n    specRad (A + Matrix.vecMulVec u v) ≤ F (specRad A) (euclNorm u) (euclNorm v)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "spectral"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "differential-spectral-isoperimetric-geometry",
+        "extremal-spectral-graph-envelopes",
+        "finite-sample-spectral-certificates",
+        "ising-hubbard-spectral-geometry",
+        "lean-transfer-matrix"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 84
     },
     {
       "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H1.R1.H3",

@@ -1,0 +1,36 @@
+{
+  "id": "mo-108895",
+  "title": "Total variation distance between a Poisson and a distribution with known mean/variance",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/108895",
+  "module": "OMAStatements.S_mo_108895",
+  "file": "statements/mo-108895.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-108895.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $\\mu$ is the law of a Poisson distribution of mean 1, and that $\\nu$ is the law of an unknown distribution on the non-negative integers, though I do know that its mean and variance are both $\\lambda$. What, if anything, can be said about the minimum total variation distance between $\\mu$ and $\\nu$? It would seem natural that the TV distance is minimized when $\\nu$ is also a Poisson, but I'm having trouble proving it.",
+  "lean": "theorem main : ∀ lam : ℝ, 0 < lam → ∀ ν : ℕ → ℝ, IsDistWithMoments ν lam →\n    tvDist (poissonPMF 1) (poissonPMF lam) ≤ tvDist (poissonPMF 1) ν",
+  "solution": {
+    "problem_id": "mo-108895",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-108895.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:07.102301+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:16:07Z"
+}

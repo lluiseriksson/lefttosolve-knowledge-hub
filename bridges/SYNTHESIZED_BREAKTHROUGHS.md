@@ -1,0 +1,7 @@
+# Synthesized Frontier Breakthroughs (Left to Solve -> AIRR Quality Floor)
+
+Every monograph listed here was synthesized from high-leverage problems absorbed in `lefttosolve-knowledge-hub`, elevated to full **AIRR Frontier 24/7** standards (Lean 4.36.0 constructive kernel with `-DwarningAsError=true`, `0 sorry`, `0 Classical.choice`, `0 grind`; AST-pure zero-float exact-$\mathbb{Q}$ verifier producing 16 canonical JSON certificates `C01–C16` + SHA-256 `MANIFEST.json`; `>= 56` adversarial `pytest` checks; 3 inspected 300-DPI figures; clean 5-page Tectonic PDF with `0 Overfull \hbox`), and pushed publicly under `lluiseriksson/`.
+
+| # | Repository | Source Problem(s) | Core Breakthrough | Lean 4.36.0 | Exact-$\mathbb{Q}$ | `pytest` | PDF |
+|---|---|---|---|---|---|---|---|
+| 1 | [`lluiseriksson/orth-matrix-rep-phase-transition`](https://github.com/lluiseriksson/orth-matrix-rep-phase-transition) | `mo-45330` | Complete $d\le 3$ zero-diagonal unitary rigidity classification ($\{P_4,\mathrm{paw},K_4\}$-free via $\mathbb{Z}/3\mathbb{Z}$ cosets); unique $n=4$ rational disproofs ($P_4$, paw) + $C_5$; universal Hurwitz–Radon polarization lift at $d\in\{1,2,4,8\}$ (SU(2), $\mathbb{H}$, non-associative $\mathbb{O}$) & $[9,16,16]$ Clifford lift; $d=4$ weak/strong separation; Kronecker co-normal submultiplicativity. | 28 theorems, `0 sorry`, `0 Classical.choice` | `16/16` (`C01–C16`, AST-clean) | `70/70` | 5 pp, `0 Overfull` |

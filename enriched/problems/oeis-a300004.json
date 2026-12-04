@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a300004",
+  "title": "A300004: First differences of the list A292794 of numbers not congruent to F(k) modulo F(k+1) for any k > 1, where F are the Fibonacci numb",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A300004",
+  "module": "OMAStatements.S_oeis_a300004",
+  "file": "statements/oeis-a300004.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a300004.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It has been conjectured that every even number occurs in this sequence.",
+  "lean": "theorem main : ∀ m : ℕ, 0 < m → Even m → ∃ n, a n = m",
+  "solution": {
+    "problem_id": "oeis-a300004",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105214",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T16:04:35.209516+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:16:13Z"
+}

@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-04T14:05:34Z` (Cycle #109). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-04T14:16:17Z` (Cycle #110). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (1086 enriched items)
+## Domain: `algebra_complexity_coding_info` (1090 enriched items)
 
 - **`mo-193710`** (`pending` / `proof`, 2026-12-04) — Rook polynomial of quasi-Ferrers board?
   - Repos: `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `unary-tracker-t-count-lower-bounds`, `complex-polynomial-szego-mahler-geometry` | Detail: `enriched/problems/mo-193710.json`
@@ -122,7 +122,7 @@ Updated `2026-12-04T14:05:34Z` (Cycle #109). Each entry includes the Lean 4 theo
   - Lean: `theorem main : ∀ m : ℕ, 1 ≤ m → ∀ x : ZMod m × ZMod m × ZMod m,     ∃ k : ℕ, (step m)^[k] (0, 0, 0) = x`
   - **Open reduction steps remaining (2):** `mo-510810.R1.H1, mo-510810.R1.H2`
 
-## Domain: `erdos_combinatorics_graphs` (439 enriched items)
+## Domain: `erdos_combinatorics_graphs` (441 enriched items)
 
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R3.H1.R2.H2.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R3.H1.R2.H2
   - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H1.R2.H4.R3.H1.R2.H2.R1.H1.json`
@@ -172,7 +172,7 @@ Updated `2026-12-04T14:05:34Z` (Cycle #109). Each entry includes the Lean 4 theo
 - **`RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4
   - Repos: `envy-free-five-agent-certificates`, `offdiag-ramsey-multiplicity-k4-k5`, `ramsey-multiplicity-k4-k5`, `ramsey-multiplicity-k6` | Detail: `enriched/problems/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H3.json`
 
-## Domain: `general` (399 enriched items)
+## Domain: `general` (407 enriched items)
 
 - **`mo-341406`** (`pending` / `disproof`, 2026-12-04) — Degenerate Beltrami equation
   - Repos: `non-tracial-kms-ancilla-collapse-ricci`, `extensive-form-nfce-sharp-gap-and-hardness`, `nfce-extensive-form-sharp-gap-and-support`, `ym-d4-strip-banach-1e5-hk014485-symchair-2loop` | Detail: `enriched/problems/mo-341406.json`
@@ -232,8 +232,11 @@ Updated `2026-12-04T14:05:34Z` (Cycle #109). Each entry includes the Lean 4 theo
   - Repos: `det-matrix-product-verification-certificates`, `extensive-form-nfce-sharp-gap-and-hardness`, `nfce-extensive-form-sharp-gap-and-support` | Detail: `enriched/problems/oeis-a285804.json`
   - Lean: `theorem main :     Filter.Tendsto (fun N : ℕ => ∏ n ∈ Finset.Icc 1 N, r n) Filter.atTop (nhds 1)`
 
-## Domain: `spectral_matrix_operator_pde` (663 enriched items)
+## Domain: `spectral_matrix_operator_pde` (667 enriched items)
 
+- **`mo-181269`** (`pending` / `proof`, 2026-12-04) — Liouville type theorems; linear PDE with decaying potential
+  - Repos: `pde-spectral-energy-cfl-geometry`, `pde-semigroup-robin-blowup-timestepping`, `grh-lean-linear-window-sharp-bounds`, `magnetic-laplacian-frustration-geometry` | Detail: `enriched/problems/mo-181269.json`
+  - Lean: `theorem main :     ∀ N : ℕ, 1 ≤ N →       ∃ C u : EuclideanSpace ℝ (Fin N) → ℝ,         ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) C ∧ (∃ M : ℝ, ∀ x, |C x| ≤ M) ∧         (∀ ε > 0, ∃ R : ℝ`
 - **`mo-298359`** (`pending` / `proof`, 2026-12-04) — Does the set of operator monotone functions become larger if we restrict ourselves to real symmetric matrices?
   - Repos: `monotone-splitting-cayley-geometry`, `cartan-symmetric-space-synchronization`, `paper152-monotone-crossing-extremality-rydberg`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/mo-298359.json`
   - Lean: `theorem main : ∀ f : ℝ≥0 → ℝ, OperatorMonotone ℝ f ↔ OperatorMonotone ℂ f`
@@ -292,9 +295,6 @@ Updated `2026-12-04T14:05:34Z` (Cycle #109). Each entry includes the Lean 4 theo
 - **`mo-93232`** (`pending` / `proof`, 2026-12-04) — Does this inequality of negative relative entropy and quantum relative entropy hold?
   - Repos: `quantum-modular-divergence-geometry`, `quantum-divergence-synchronization-dichotomy`, `pascal-repeated-entries-sharp-density`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/mo-93232.json`
   - Lean: `theorem main : ∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℂ)     (hA : A.PosSemidef) (hB : B.PosSemidef) (v : Fin n → ℂ),     (star v ⬝ᵥ v) = 1 →     relativeEntropy (star v ⬝ᵥ (A *ᵥ `
-- **`mo-389104`** (`pending` / `proof`, 2026-12-04) — What is the isomorphism from $\operatorname{Ext}^1_{T}(Y,X)$ to $\operatorname{Ext}_T(\mathbf{1},X\otimes Y^{\vee})$?
-  - Repos: `vinogradov-two-source-extractors-certificates`, `erdos-128-one-fortieth` | Detail: `enriched/problems/mo-389104.json`
-  - Lean: `theorem main : ∀ {C : Type u} [Category.{v} C] [Abelian C] [MonoidalCategory C]     [RigidCategory C] (X Y : C),     letI := HasExt.standard C     ∃ n : Ext Y X 1 ≃+ Ext (𝟙_ C) (X `
 
 ## Domain: `yang_mills_lattice_qft` (77 enriched items)
 

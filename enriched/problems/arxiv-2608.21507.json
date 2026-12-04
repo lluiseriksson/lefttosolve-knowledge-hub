@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2608.21507",
+  "title": "A very ample lattice polytope with a non-unimodal $h^*$-vector",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2608.21507",
+  "module": "OMAStatements.S_arxiv_2608_21507",
+  "file": "statements/arxiv-2608.21507.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2608.21507.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The main question whether IDP lattice polytopes have unimodal $h^*$-vector is still open.\n\nLattice polytopes are called very ample if for every sufficiently large $k$ every lattice point of height $k$ in the cone over the lattice polytope is the sum of $k$ lattice points of height $1$. This is a weakening of the well-known integer decomposition property (also called IDP). We give an example of a very ample lattice polytope whose $h^*$-vector is non-unimodal. Here, the $h^*$-vector is the coefficient vector of the numerator of the Ehrhart series of the lattice polytope. This answers a question of Ferroni and Higashitani, as well as a related question by Balletti. The main question whether IDP lattice polytopes have unimodal $h^*$-vector is still open. The example was found using ChatGPT 5.6 Sol. It is just the Cartesian square of a lattice polytope belonging to a class of very ample examples constructed by Lasoń and Michalek.",
+  "lean": "theorem main :\n    Module.finrank ℝ (affineSpan ℝ productPolytope).direction = 58 ∧\n    (Set.extremePoints ℝ productPolytope).ncard = 3600 ∧\n    (∃ N : ℕ, 0 < N ∧ ∀ k : ℕ, N ≤ k → HasDecomposition k) ∧\n    (∃ k : ℕ, 2 ≤ k ∧ ¬ HasDecomposition k) ∧\n    starCoefficient 26 < starCoefficient 25 ∧ starCoefficient 26 < starCoefficient 27",
+  "solution": {
+    "problem_id": "arxiv-2608.21507",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/arxiv-2608.21507.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:04.393869+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:16:08Z"
+}

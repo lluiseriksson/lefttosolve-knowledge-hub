@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a302659",
+  "title": "A302659: Lexicographically earliest sequence of distinct positive terms such that, for any n > 0, A065368(a(n) * a(n+1)) = 0.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 30,
+  "ref": "https://oeis.org/A302659",
+  "module": "OMAStatements.S_oeis_a302659",
+  "file": "statements/oeis-a302659.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a302659.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "- f_b is conjectured to be a permutation of the natural numbers,",
+  "lean": "theorem main :\n    ∀ base : ℕ, 2 ≤ base →\n      ∃ a : ℕ → ℕ, a 0 = 1 ∧\n        (∀ n, IsLeast {m | Eligible base a n m} (a (n + 1))) ∧\n        ∀ m : ℕ, 0 < m → ∃! n, a n = m",
+  "solution": {
+    "problem_id": "oeis-a302659",
+    "handle": "romechenko",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119800",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-01T07:29:53.907833+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:16:03Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-250201",
+  "title": "What lattices are isomorphic to $R^{N}$ for some $N$, equipped with the product order?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/250201",
+  "module": "OMAStatements.S_mo_250201",
+  "file": "statements/mo-250201.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250201.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What lattices are isomorphic to $\\mathbb{R}^{N}$ for some $N\\in \\mathbb{N}$, equipped with the canonical order? \n\nRemark:\n\nWhen I say $\\mathbb{R}^N$, I don’t mean it to be a vector space. Instead, I refer to the Cartesian product of $N$ totally ordered sets, ${(A_i, \\geq_i)}_{i=1}^{N}$ each of which is isomorphic to $\\mathbb{R}$ equipped with its canonical order. Therefore, the canonical order on the Cartesian product of $A_1 \\times A_2 \\times...A_N$ operates as the following:\n\nFor $x=(x_1,x_2,...,x_N)$ and $ y=(y_1,...,y_N)$ both in $A_1 \\times A_2 \\times...A_N$:\n\n$x \\succeq y$ if for all $i$, $x_i \\geq_i y_i$. \n\nAlso, $x\\succ y$ if $x\\succeq y$ and there is at least one $i$ such that $x_i >_i y_i$.\n\nFor example, we know that the lattice must be distributive, since $(A_1 \\times A_2\\times ... A_N, \\succeq)$ is a distributive lattice. Also, we know that the partial order must be dense. Moreover, the lattice must be unbounded, Dedekind complete, and separable in it's order topology. But I'm looking for the simplest necessary and sufficient conditions. Thanks!",
+  "lean": "theorem main : ∀ (L : Type*) [Lattice L],\n    (∃ n : ℕ, Nonempty (L ≃o (Fin (n + 1) → ℝ))) ↔\n    ∃ (n : ℕ) (f : Fin (n + 1) → LatticeHom L ℝ),\n      Function.Injective (fun x i => f i x) ∧\n      (∀ i, Function.Surjective (f i)) ∧\n      ∀ i j, i ≠ j → ∀ a b : ℝ, ∃ x, f i x = a ∧ f j x = b",
+  "solution": {
+    "problem_id": "mo-250201",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94408",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T16:36:39.545276+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:16:09Z"
+}

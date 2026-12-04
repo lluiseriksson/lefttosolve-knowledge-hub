@@ -1,0 +1,36 @@
+{
+  "id": "mo-440706",
+  "title": "Linear transformation of random vector has bounded moments?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/440706",
+  "module": "OMAStatements.S_mo_440706",
+  "file": "statements/mo-440706.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-440706.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that the random vector $\\mathbf{y}=(Y_1, Y_2,\\ldots, Y_p)^{\\top}$ satisfies:\n\n• $\\mathbb{E}(Y_i) = 0$, $\\mathbb{E}(Y_i^2)=1$ for any $1\\leqslant i \\leqslant p$;\n\n• $\\mathrm{Cov}(Y_i,Y_j)=0$ for $i\\neq j$\n\n• for any $m\\geqslant 1$ and $1\\leqslant i \\leqslant p$, $\\sup\\limits_{p\\geqslant 1} \\mathbb{E}(Y_{i}^m) < \\infty$.\n\nThe $p\\times p$ matrix $\\mathbf{A}_p$ has bounded spectral norm, that is, $\\sup\\limits_{p\\geqslant 1}\\|\\mathbf{A}_p\\|_2 = \\sup\\limits_{p\\geqslant 1} \\max\\limits_{|\\mathbf{x}|_2\\neq 0}\\frac{|\\mathbf{A}_p\\mathbf{x}|_2}{|\\mathbf{x}|_2}<\\infty$.\nDenote $\\widetilde{\\mathbf{y}}=\\mathbf{A}_p\\mathbf{y}=(\\widetilde{Y}_1, \\widetilde{Y}_2, \\dots, \\widetilde{Y}_p)$.\n\nQuestion: Does $\\sup\\limits_{p\\geqslant 1}\\mathbb{E}(\\widetilde{Y}_i^m)<\\infty$ for any $m\\geqslant 1$ and any $1\\leqslant i \\leqslant p$?\n\nIt is obvious that the expectation $\\mathbb{E}(\\widetilde{\\mathbf{y}})=\\boldsymbol{0}$, but I do not know how to deal with higher-order moments.",
+  "lean": "theorem main :\n    ∃ (Ω : ℕ → Type) (_ : ∀ p, MeasurableSpace (Ω p)) (μ : ∀ p, Measure (Ω p))\n      (y : ∀ p, Fin p → Ω p → ℝ) (A : ∀ p, Matrix (Fin p) (Fin p) ℝ),\n      (∀ p, IsProbabilityMeasure (μ p)) ∧\n      (∀ p i (m : ℕ), Integrable (fun ω => y p i ω ^ m) (μ p)) ∧\n      (∀ p i, ∫ ω, y p i ω ∂(μ p) = 0) ∧\n      (∀ p i, ∫ ω, y p i ω ^ 2 ∂(μ p) = 1) ∧\n      (∀ p i j, i ≠ j → ∫ ω, y p i ω * y p j ω ∂(μ p) = 0) ∧\n      (∀ m : ℕ, 1 ≤ m → ∃ C : ℝ, ∀ p i, ∫ ω, y p i ω ^ m ∂(μ p) ≤ C) ∧\n      (∃ C : ℝ, ∀ p, ‖A p‖ ≤ C) ∧\n      ∃ m : ℕ, 1 ≤ m ∧ ∃ i : ℕ, ¬ ∃ C : ℝ, ∀ p (hi : i < p),\n        ∫ ω, (A p *ᵥ fun j => y p j ω) ⟨i, hi⟩ ^ m ∂(μ p) ≤ C",
+  "solution": {
+    "problem_id": "mo-440706",
+    "handle": "anthoctz",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/103268",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T16:04:36.56878+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:16:11Z"
+}

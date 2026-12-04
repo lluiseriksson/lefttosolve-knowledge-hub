@@ -1,0 +1,37 @@
+{
+  "id": "mo-134137",
+  "title": "Differences of Numbers of Helicity States in 4-dimensional Strings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/134137",
+  "module": "OMAStatements.S_mo_134137",
+  "file": "statements/mo-134137.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-134137.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question whether the states in $D=2m + 2$ dimensional string theory,\nwhich carry a representation of $SO(2m)$, span spaces which carry\nrepresentations of $SO(2m+1)$ seems hopelessly complicated. \nFor $m=1$, i.e in the most interesting case $D=4$, however, \nit boils down to the following question.\n\nLet $h(x,q)$ be the function:\n$$ h(x,q) = \\sum_N (q^N \\sum_n h_{N,n} x^n) \n = \\prod_{i=1}^{\\infty} 1/((1-q^i*x)(1-q^i/x)) $$\n\nAre the differences $d_{N,n}=h_{N,n}-h_{N,n+1}$ nonnegative for all $N\\ge 2$ and all $n\\ge 0$? ($h_{N,n}=0$ for $|n|>N$)\n\nOne easily sees $d_{N,N}=1, d_{N,N-1}=0$.\n\nMy calculations of about 20 nontrivial differences confirm the conjecture for $N\\le 8$.\n\nAdded information: The numerical evaluation of $h(x,q)$ confirms the conjecture\nfor $N\\le 51$: http://www.itp.uni-hannover.de/~dragon/part1.erg , where the\ndifferences $d_{N,n}$ are listed as $A[N,n]$.\n\nTo exclude the special case $N=1$ one could add $q$ to $h(x,q)$ and try to prove that\n$$d(q,x)=(x-1/x)(q+h(x^2,q))=\\sum_{m,n\\ge 0}d_{m,n}q^m (x^{2n+1}-x^{-(2n+1)})$$\nis a function with $d_{mn}\\ge 0$ for all $m\\ge 0$ and for all $n \\ge 0\\,$.",
+  "lean": "theorem main : ∀ N : ℕ, 2 ≤ N → ∀ n : ℕ, h N (n + 1) ≤ h N n",
+  "solution": {
+    "problem_id": "mo-134137",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-134137.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:09.63127+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:16:06Z"
+}

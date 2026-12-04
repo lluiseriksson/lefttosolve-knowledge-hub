@@ -1,0 +1,36 @@
+{
+  "id": "mo-98240",
+  "title": "Exact simulation of a large sample histogram",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/98240",
+  "module": "OMAStatements.S_mo_98240",
+  "file": "statements/mo-98240.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-98240.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Say I want to create a histogram of $N$ random points from some simple compactly supported distribution on $\\mathbb{R}$, where $N$ is very large, say $N = 10^{30}$. The histogram has $K$ disjoint bins, where $K$ is a more reasonable number like $10$ or $1000$. Obviously it's not feasible for me to directly draw $N$ Monte Carlo samples from my distribution and bin them up to form the histogram. However, it seems to me that there might be some correct method which works by sampling the number of points in each bin, one at a time, for a total of only $K$ samples. I'm looking for some help finding such a method.\n\nThe number of points in each bin is a binomial random variable with parameters that can easily be calculated by integrating the distribution over the bin interval. So if I have a good way to simulate binomial random variables with large means, I can simulate the number of points in each bin using only $K$ Monte Carlo draws of a binomial random variable.\n\nThe problem is that the total counts in the bins are correlated by the constraint that they must add up to $N$. My method will produce a random number of total counts which will almost certainly not be $N$.\n\nI can think of a …",
+  "lean": "theorem main : ∀ (n : ℕ) (p : List ℝ), (∀ w ∈ p, 0 ≤ w) → p.sum = 1 →\n    ∃ sampler : Sampler p.length, ∀ x : List ℕ, x.length = p.length →\n      mass sampler x = histogramMass n (p.zip x)",
+  "solution": {
+    "problem_id": "mo-98240",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90126",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T16:36:40.670377+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:16:09Z"
+}

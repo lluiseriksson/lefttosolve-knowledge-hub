@@ -1,0 +1,36 @@
+{
+  "id": "mo-181269",
+  "title": "Liouville type theorems; linear PDE with decaying potential",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/181269",
+  "module": "OMAStatements.S_mo_181269",
+  "file": "statements/mo-181269.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181269.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Dear Mathoverflowers, \n\nI am interested in the following pde:\n\n$$ -\\Delta u(x) + C(x) u(x) = 0 $$ in $ R^N$. Lets assume that $ C(x)$ is bounded and (smooth if you like) and satisfies the following:\n\n$$ \\sup_{|x| \\ge R} |x|^2 |C(x)| \\rightarrow 0$$ as $ R \\rightarrow \\infty$. \n\nQuestion. Does there exists non-zero smooth solutions $u(x)$ to the above pde which decay to zero at $|x| =\\infty$? Note I am not putting any sign conditions on $u(x)$ or $C(x)$. \n\nthanks for you responses.\nCraig",
+  "lean": "theorem main :\n    ∀ N : ℕ, 1 ≤ N →\n      ∃ C u : EuclideanSpace ℝ (Fin N) → ℝ,\n        ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) C ∧ (∃ M : ℝ, ∀ x, |C x| ≤ M) ∧\n        (∀ ε > 0, ∃ R : ℝ, ∀ x, R ≤ ‖x‖ → ‖x‖ ^ 2 * |C x| ≤ ε) ∧\n        ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) u ∧ (∃ x, u x ≠ 0) ∧\n        (∀ x, -laplacian u x + C x * u x = 0) ∧\n        Tendsto u (cocompact (EuclideanSpace ℝ (Fin N))) (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-181269",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/152620",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T14:06:59.341836+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:16:04Z"
+}

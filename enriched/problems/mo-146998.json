@@ -1,0 +1,36 @@
+{
+  "id": "mo-146998",
+  "title": "Analyticity of one-dimensional PDE solutions with respect to the space variable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/146998",
+  "module": "OMAStatements.S_mo_146998",
+  "file": "statements/mo-146998.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-146998.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n>1$ and $u$ be a solution of a linear PDE with constant coefficients\n$$\nu_t-\\sum_{k=0}^n a_k \\partial_x^k u=0,\\quad a_k\\in \\mathbb C,\\quad a_n\\ne0,\n$$ \nin some neighborhood of a point $(x_0,t_0)$ on a plane. Is it true that the function $u(x,t_0)$ is analytic in some neighborhood of $x_0$?\n\nIn some special cases, such as the heat equation it follows from results of Petrovskii, namely that solutions of homogeneous parabolic equations with analytic coefficients are analytic with respect to space variables. But in the general case I'm unable to find a reference.",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 1 < n →\n      ∀ (a : Fin (n + 1) → ℂ), a ⟨n, Nat.lt_succ_self n⟩ ≠ 0 →\n        ∀ (x₀ t₀ : ℝ) (U : Set (ℝ × ℝ)) (u : ℝ × ℝ → ℂ),\n          IsOpen U → (x₀, t₀) ∈ U →\n          ContDiffOn ℝ ∞ u U →\n          (∀ p ∈ U,\n            deriv (fun t => u (p.1, t)) p.2 -\n              ∑ k : Fin (n + 1), a k * iteratedDeriv k.val (fun x => u (x, p.2)) p.1 = 0) →\n          AnalyticAt ℝ (fun x => u (x, t₀)) x₀",
+  "solution": {
+    "problem_id": "mo-146998",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-146998.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:11.820033+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T14:16:06Z"
+}
