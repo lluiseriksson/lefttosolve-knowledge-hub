@@ -1,0 +1,37 @@
+{
+  "id": "mo-392570",
+  "title": "Closed embedding into a normal Hausdorff space and left lifting property",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/392570",
+  "module": "OMAStatements.S_mo_392570",
+  "file": "statements/mo-392570.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392570.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand the characterization of the class of closed embeddings into a normal Hausdorff space as the class of continuous maps satisfying the left lifting property with respect to a unique map, presented in https://ncatlab.org/nlab/show/colimits+of+normal+spaces. The last change made in this page is anonymous but I have found a paper not giving more details in https://mishap.sdf.org/.\n\nFirst of all, if the rule is $a<b$ if and only if $b$ is in the closure of $a$, the poset given in the nLab page is the wrong one: it should be $a>b<c>d<e$ because the closed points are $a,c,e$ (there is also a typo in the description of the closed points) and the points $b,d$ are open.\n\nFor the author of this note (I guess M. Gavrilovich), a continuous map is a closed embedding into a normal Hausdorff space if and only if it satisfies the LLP with respect to the map\n$$\ng:\\{a>b<c>d<e\\} \\longrightarrow \\{a>b=c=d<e\\}\n$$\n\nCould someone explain what seems to be evident for the author of this\nnote please ?\n\nWhat I can understand is that a map $\\varnothing\\to X$ satisfies the LLP with respect to $g$ if and only if $X$ is normal (but not necessarily Hausdorff). Indeed, assume the LLP. Take …",
+  "lean": "theorem main :\n    ∀ (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y),\n      Continuous f → (Topology.IsClosedEmbedding f ∧ NormalSpace Y ∧ T2Space Y ↔ lifts f)",
+  "solution": {
+    "problem_id": "mo-392570",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/107040",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T07:34:29.614214+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:26:53Z"
+}

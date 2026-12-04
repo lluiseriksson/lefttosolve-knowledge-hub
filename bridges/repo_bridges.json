@@ -1,8 +1,102 @@
 {
-  "updated_utc": "2026-12-04T05:17:09Z",
-  "cycle": 73,
-  "count": 1395,
+  "updated_utc": "2026-12-04T05:27:19Z",
+  "cycle": 74,
+  "count": 1411,
   "items": [
+    {
+      "problem_id": "mo-324538",
+      "title": "Is every group a subgroup of a centerless group with the same prime order elements?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T05:07:44.024562+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/73686",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_324538",
+      "proofFile": "proofs/mo-324538.lean",
+      "lean_preview": "theorem main : ∀ (G : Type u) [Group G], ∃ (H : Type u) (_ : Group H) (ι : G →* H),\n    Function.Injective ι ∧ Subgroup.center H = ⊥ ∧\n    ∀ (p : ℕ) (h : H), p.Prime → orderOf h = p → ∃ g : G, orderOf g = p",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "CollatzConjecture.collatz_conjecture",
+      "title": "Collatz conjecture",
+      "outcome": "open",
+      "polarity": "reduction_root",
+      "created_at": "2026-12-04T05:07:15.441519+00:00",
+      "pr_url": "",
+      "fields": [
+        "Dynamical Systems",
+        "Number Theory"
+      ],
+      "difficulty": 58,
+      "module": "FormalConjectures.Wikipedia.CollatzConjecture",
+      "proofFile": "proofs/CollatzConjecture.collatz_conjecture.lean",
+      "lean_preview": "theorem collatz_conjecture (n : ℕ) (hn : n > 0) : ∃ m, collatzStep^[m] n = 1",
+      "open_steps_remaining": [
+        "CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R2.H2",
+        "CollatzConjecture.collatz_conjecture.R3.H1.R3.H2.R1.H1",
+        "CollatzConjecture.collatz_conjecture.R3.H1.R3.H2.R1.H2",
+        "CollatzConjecture.collatz_conjecture.R3.H1.R4.H2.R1.H1",
+        "CollatzConjecture.collatz_conjecture.R3.H1.R4.H2.R1.H2",
+        "CollatzConjecture.collatz_conjecture.R3.H1.R3.H1.R1.H1",
+        "CollatzConjecture.collatz_conjecture.R3.H1.R3.H1.R1.H2",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R1.H2.R1.H3.R1.H1",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R1.H2.R1.H3.R1.H2",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R1.H2.R1.H3.R1.H3",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R1.H2.R1.H3.R1.H4",
+        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1",
+        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2",
+        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3",
+        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4",
+        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1",
+        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2",
+        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3",
+        "CollatzConjecture.collatz_conjecture.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4",
+        "CollatzConjecture.collatz_conjecture.R2.H2.R1.H3.R1.H3.R1.H1",
+        "CollatzConjecture.collatz_conjecture.R2.H2.R1.H3.R1.H3.R1.H2",
+        "CollatzConjecture.collatz_conjecture.R2.H2.R1.H3.R1.H3.R1.H3",
+        "CollatzConjecture.collatz_conjecture.R2.H2.R1.H3.R1.H3.R1.H4",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R3.H3.R1.H2.R1.H3.R1.H1",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R3.H3.R1.H2.R1.H3.R1.H2",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R3.H3.R1.H2.R1.H3.R1.H3",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R3.H3.R1.H2.R1.H3.R1.H4",
+        "CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R1.H2",
+        "CollatzConjecture.collatz_conjecture.R3.H1.R4.H2",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R2.H3.R1.H3.R1.H3",
+        "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R2.H3.R1.H3"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "collatz"
+      ],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nearly-optimal-integer-roots-certificates",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 118
+    },
     {
       "problem_id": "oeis-a384931",
       "title": "A384931: Number of 2-dense sublists of divisors of the number of partitions of n.",
@@ -35013,6 +35107,94 @@
       "priority_score": 139
     },
     {
+      "problem_id": "mo-161803",
+      "title": "OPN, Nagell-Ljunggren equation and ABC conjecture",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:34:30.379048+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129453",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_161803",
+      "proofFile": "proofs/mo-161803.lean",
+      "lean_preview": "theorem main : Nat.Perfect 6 ∧ Nat.Perfect 28",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "abc",
+        "prime"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-157055",
+      "title": "syzygy of a generalized cohen-macaulay module",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T07:34:30.166368+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130592",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_157055",
+      "proofFile": "proofs/mo-157055.lean",
+      "lean_preview": "theorem main :\n    ∀ (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R] (d : ℕ),\n      ringKrullDim R = d → GeneralizedCohenMacaulay R (ModuleCat.of R R) →\n      ∀ (M : ModuleCat.{u} R) [Module.Finite R M], MaximalGeneralizedCohenMacaulay R M →\n      ∀ N : ModuleCat.{u} R, IsSyzygy R d M",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "npt-bound-entanglement-sharp-dimension-family",
+        "hypercube-generalized-turan-q4",
+        "local-certification-phase-boundary",
+        "openai-omega-nine-fourths-lower-bound-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-392570",
+      "title": "Closed embedding into a normal Hausdorff space and left lifting property",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T07:34:29.614214+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/107040",
+      "fields": [
+        "General Algebra",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_392570",
+      "proofFile": "proofs/mo-392570.lean",
+      "lean_preview": "theorem main :\n    ∀ (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y),\n      Continuous f → (Topology.IsClosedEmbedding f ∧ NormalSpace Y ∧ T2Space Y ↔ lifts f)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "delegation-downward-closed-certificates",
+        "hausdorff-certificates",
+        "paper138-pinwheel-pspace-density-gate-lifting",
+        "respaldo-hausdorff-certificates",
+        "respaldo-rooted-tree-catalan-closure"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
       "problem_id": "mo-378051",
       "title": "Counting matchings in middle levels of the Boolean lattice",
       "outcome": "pending",
@@ -35114,6 +35296,110 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-485603",
+      "title": "Harmonic bounded functions on $\\mathbb R^n$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:29:35.690676+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/129490",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_485603",
+      "proofFile": "proofs/mo-485603.lean",
+      "lean_preview": "theorem main : ∀ f : ℂ → ℂ, Differentiable ℂ f → (∃ C, ∀ z, ‖f z‖ ≤ C) → ∀ z w, f z = f w",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "npt-bound-entanglement-sharp-fidelity-and-threshold"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-386283",
+      "title": "Absolute center and autonilpotent $p$-groups",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-02T07:29:34.010793+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130033",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_386283",
+      "proofFile": "proofs/mo-386283.lean",
+      "lean_preview": "theorem main :\n    ∃ (p : ℕ), p.Prime ∧ ∃ (G : Type) (_ : Group G), Finite G ∧\n      IsPGroup p G ∧\n      p ^ 5 ≤ Nat.card G ∧\n      IsAutonilpotentOfClass G 2 ∧\n      commutator G = absCenter G ∧\n      absCenter G = frattini G ∧\n      Nat.card (commutator G) = p",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "openai-fft-logarithmic-exponent-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-397071",
+      "title": "Artin's \"Versal Deformations and Algebraic stacks\": Question concerning proof of Theorem 3.3",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:26:06.800448+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131190",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_397071",
+      "proofFile": "proofs/mo-397071.lean",
+      "lean_preview": "theorem main : ∀ (S A R M : Type*) [CommRing S] [CommRing A] [CommRing R]\n    [IsLocalRing S] [HenselianLocalRing A] [IsReduced A] [IsNoetherianRing A]\n    [Algebra S A] [Algebra S R] [Algebra.FiniteType S R]\n    [AddCommGroup M] [Module S M] [Module A M] [Module R M]\n    [IsScalarTower S A M] [IsSc",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "group",
+        "hensel",
+        "ideal",
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-theory-delsarte-ml-geometry",
+        "quantum-entropic-metric-geometry",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "equiangular-lines-dim18-20-certificates",
+        "frame-erasure-grassmannian-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 132
+    },
+    {
       "problem_id": "mo-182423",
       "title": "Is every supersmooth function a local polynomial?",
       "outcome": "pending",
@@ -35178,6 +35464,34 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "oeis-a387523",
+      "title": "A387523: Primes in the order in which they first divide a term of A386482.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-02T07:18:31.136527+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131021",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a387523",
+      "proofFile": "proofs/oeis-a387523.lean",
+      "lean_preview": "theorem main : ∀ p : ℕ, p.Prime → 2 < p → ∀ n : ℕ, 1 ≤ n → p ∣ a n →\n    (∀ m : ℕ, 1 ≤ m → m < n → ¬ p ∣ a m) → a n = 2 * p",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
     },
     {
       "problem_id": "mo-361651",
@@ -42837,6 +43151,110 @@
       "priority_score": 99
     },
     {
+      "problem_id": "arxiv-2007.14674",
+      "title": "A factorization of a quadratic pencils of accretive operators and applications",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T21:15:27.396464+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120076",
+      "fields": [
+        "Functional Analysis"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2007_14674",
+      "proofFile": "proofs/arxiv-2007.14674.lean",
+      "lean_preview": "theorem main : ∀ (A : Type) [Ring A] [Algebra ℚ A] (B C S t : A),\n    S * S = B * B + C → (∀ x : A, Commute t x) →\n    let Z₁ := B + S\n    let Z₂ := B - S\n    let Q := t * t - 2 * t * B - C\n    Q = (1 / 2 : ℚ) • ((t - Z₁) * (t - Z₂) + (t - Z₂) * (t - Z₁)) ∧\n      (Commute B S → Q = (t - Z₁) * (t - Z",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "hilbert",
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "functional-operator-fredholm-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "qst-resolvent-monotones-complete-convertibility",
+        "differential-spectral-isoperimetric-geometry",
+        "functional-numradius-mercer-banach-lp",
+        "nevo-peeva-gapfree-regularity-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 127
+    },
+    {
+      "problem_id": "mo-457882",
+      "title": "Prime-to-$p$ quotients of ${\\rm PSL}_{2}(\\mathbb{Z}_{p})$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T21:15:26.610331+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119648",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_457882",
+      "proofFile": "proofs/mo-457882.lean",
+      "lean_preview": "theorem main : ∀ (p : ℕ) [Fact p.Prime],\n    (¬ ∃ (H : Type) (_ : Group H) (_ : Finite H)\n        (f : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℤ_[p] →* H),\n        Function.Surjective f ∧ ¬ p ∣ Nat.card H ∧\n        ∃ K : Subgroup H, (∀ x ∈ K, ∀ y ∈ K, x * y = y * x) ∧ ¬ IsCyclic K) ∧\n    (∀ N : ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "respaldo-lean-transfer-matrix",
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 132
+    },
+    {
+      "problem_id": "mo-432533",
+      "title": "A Plücker coordinate matroid",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T21:15:23.603866+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119639",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_432533",
+      "proofFile": "proofs/mo-432533.lean",
+      "lean_preview": "theorem main : ∀ (F : Type) [Field F] (n d : ℕ), 2 ≤ d → d < n →\n    (∃ U : Fin (n.choose d) → Gr F n d, Function.Injective U ∧ Plucker U) ∧\n    (∀ (N : ℕ) (U : Fin N → Gr F n d), Dilworth U → N ≤ n-d+1) ∧\n    n-d+1 < n.choose d",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "matroid"
+      ],
+      "matched_repos": [
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "grh-lean-linear-window-sharp-bounds",
+        "ternary-cap-set-growth-certificates",
+        "green52-cubelike-subspaces",
+        "lorentzian-matroid-certificates",
+        "npt-bound-entanglement-sharp-dimension-family"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "mo-142344",
       "title": "Cospectrality and dimension of graphs",
       "outcome": "open",
@@ -42871,6 +43289,141 @@
       ],
       "top_repo_score": 8,
       "priority_score": 132
+    },
+    {
+      "problem_id": "mo-354728",
+      "title": "Orbits of irreducible representations, the isotropy group H, the double-coset space $H\\backslash G/H$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T21:07:51.523233+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117212",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_354728",
+      "proofFile": "proofs/mo-354728.lean",
+      "lean_preview": "theorem main : ∃ (G : Type) (_ : Group G) (_ : Finite G) (K : Subgroup G) (_ : K.Normal)\n    (V : Type) (_ : AddCommGroup V) (_ : Module ℂ V) (_ : FiniteDimensional ℂ V)\n    (D : Representation ℂ K V), D.IsIrreducible ∧\n      ∃ w w' : G, (∃ h₁ ∈ isotropy K D, ∃ h₂ ∈ isotropy K D, w' = h₁ * w * h₂) ∧",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "openai-simple-polytope-diameter-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "paper145-double-bracket-flows"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-417354",
+      "title": "Field of definition for a representation and Brauer group",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T21:07:50.40832+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117410",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_417354",
+      "proofFile": "proofs/mo-417354.lean",
+      "lean_preview": "theorem main :\n    ∀ (G : Type) [Group G] (F : Type) [Field F] (K : Subfield F), Finite K →\n      ∀ (n : ℕ) (ρ : G →* GL (Fin n) F),\n        (∀ x : G, Matrix.trace (ρ x : Matrix (Fin n) (Fin n) F) ∈ K) →\n          ∃ g : GL (Fin n) F, ∀ (x : G) (i j : Fin n),\n            ((g * ρ x * g⁻¹ : GL (Fin n) ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "brauer",
+        "group",
+        "matrix",
+        "trace"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "paper134-walled-brauer-classification-npt-bound-entanglement",
+        "respaldo-lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "matrix-verification-sharp-constant-and-nonscalar"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-433249",
+      "title": "Kauffman bracket for Abelian anyons",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T21:07:49.174842+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89938",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_433249",
+      "proofFile": "proofs/mo-433249.lean",
+      "lean_preview": "theorem main : ∀ a : ℂ, a ≠ 0 →\n    (oneDimensional a ↔ a ^ 12 = 1 ∧ a ^ 4 ≠ 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "rack"
+      ],
+      "matched_repos": [
+        "openai-simple-polytope-diameter-certificates",
+        "openai-strongly-polynomial-lp-certificates",
+        "paper152-monotone-crossing-extremality-rydberg",
+        "polynomial-master-equations-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "paper145-double-bracket-flows"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-60638",
+      "title": "Infimum of the Dirichlet form for a tensor product",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T21:07:47.840791+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90543",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_60638",
+      "proofFile": "proofs/mo-60638.lean",
+      "lean_preview": "theorem main : ∀ (n N : ℕ), 2 ≤ n → 0 < N →\n    ∀ (Q : Fin n → Fin n → ℝ) (p : Fin n → ℝ) (c : Fin N → ℝ),\n    admissible Q p → (∀ i, 0 < c i) → ∃ f : Fin n → ℝ,\n    0 < variance p (powerTest (N := N) f) ∧\n    ∀ F : (Fin N → Fin n) → ℝ, 0 < variance p F →\n      energy Q p c (powerTest f) * variance ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "tensor"
+      ],
+      "matched_repos": [
+        "markov-perturbation-variance-geometry",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "det-matrix-product-verification-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "sis-epidemic-markov-geometry",
+        "stochastic-martingale-markov-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
     },
     {
       "problem_id": "mo-202861",

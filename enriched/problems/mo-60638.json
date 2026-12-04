@@ -1,0 +1,36 @@
+{
+  "id": "mo-60638",
+  "title": "Infimum of the Dirichlet form for a tensor product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/60638",
+  "module": "OMAStatements.S_mo_60638",
+  "file": "statements/mo-60638.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-60638.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $Q$ is the generator of a well-behaved continuous-time Markov process on a finite state space and $p$ is the invariant distribution, the corresponding Dirichlet form is $\\mathcal{D}_Q(f) := \\frac{1}{2} \\sum_{j,k} p_j Q_{jk} (f_j - f_k)^2$. Write $Var_p(f)$ for the variance of $f$. In studies of convergence it is of great interest to find the infimum of $\\mathcal{D}_Q/Var_p$ (where the denominator is restricted to be nonzero). W/l/o/g it suffices to consider $f$ for which $\\sum_j p_j f_j = 0$, so that $Var_p(f) = \\sum_j p_j f_j^2$.\n\nIf $Q^{(m)} = c_m Q$ for $c_m > 0$ and $Q^\\otimes = \\sum_m I^{\\otimes(m-1)} \\otimes Q^{(m)} \\otimes I^{\\otimes(N-m)}$, it can be shown that $\\mathcal{D}_{Q^\\otimes}(f^{\\otimes N})/Var_{p^{\\otimes N}}(f^{\\otimes N}) = N \\langle c \\rangle \\mathcal{D}_Q(f)/Var_{p}(f)$, where the arithmetic mean is indicated. Which is great and all, but: \n\n Is the infimum of\n $\\mathcal{D}_{Q^\\otimes}/Var_{p^{\\otimes\n> N}}$ actually attained for an argument of the\n form $f^{\\otimes N}$?\n\nI feel like the answer should be trivial but for some reason I'm not seeing it. \n\nUPDATE: Given my answer below, I will award the bounty to the best answer that deals with some …",
+  "lean": "theorem main : ∀ (n N : ℕ), 2 ≤ n → 0 < N →\n    ∀ (Q : Fin n → Fin n → ℝ) (p : Fin n → ℝ) (c : Fin N → ℝ),\n    admissible Q p → (∀ i, 0 < c i) → ∃ f : Fin n → ℝ,\n    0 < variance p (powerTest (N := N) f) ∧\n    ∀ F : (Fin N → Fin n) → ℝ, 0 < variance p F →\n      energy Q p c (powerTest f) * variance p F ≤ energy Q p c F * variance p (powerTest (N := N) f)",
+  "solution": {
+    "problem_id": "mo-60638",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90543",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T21:07:47.840791+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:26:45Z"
+}

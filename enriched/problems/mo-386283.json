@@ -1,0 +1,36 @@
+{
+  "id": "mo-386283",
+  "title": "Absolute center and autonilpotent $p$-groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/386283",
+  "module": "OMAStatements.S_mo_386283",
+  "file": "statements/mo-386283.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386283.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a group and let $G'$, $Z(G)$, $\\Phi(G)$ and $\\exp(G)$ denotes the commutator subgroup, the center, the Frattini subgroup and exponent of $G$.\nThe absolute center of $G$ denoted by $L(G)$ is the set of all those elements of $G$ which are fixed by every automorphism. i.e. $$L(G) = \\lbrace g\\in G\\mid \\alpha(g)=g,\\forall\\alpha\\in Aut(G)\\rbrace$$. or $$L(G) = \\lbrace g\\in G\\mid [g,\\alpha]=1,\\forall\\alpha\\in Aut(G)\\rbrace ,$$ where $[g,\\alpha]=g^{-1}\\alpha(g)$ is called the autocommutator of $g$ and $\\alpha.$\nClearly $L(G)$ is a subgroup of $Z(G)$.\nInductively, for all $\\alpha_1, \\alpha_2,..., \\alpha_{n}\\in Aut(G)$,\n$$[g,\\alpha_1, \\alpha_2,..., \\alpha_{n}] = [[g,\\alpha_1, \\alpha_2,..., \\alpha_{n-1}], \\alpha_n]$$ is the autocommutator of $g, \\alpha_1, \\alpha_2,..., \\alpha_{n}$.\n\nLet $L_1(G)=L(G)$, for $n\\geq 2$, define $L_n(G)$ inductively as\n\n$L_n(G)$ = $\\lbrace g\\in G\\mid [g,\\alpha_1, \\alpha_2,..., \\alpha_{n}] = 1$, for all $\\alpha_1, \\alpha_2,..., \\alpha_{n}\\in Aut(G)\\rbrace$.\nA group $G$ is called autonilpotent of class $n$ if $n$ is the smallest natural number such that $L_n(G)=G$.\nA $p$-group $G$ is said to be extraspecial if $G'=Z(G)=\\Phi(G)$ is of order $p$. It is well …",
+  "lean": "theorem main :\n    ∃ (p : ℕ), p.Prime ∧ ∃ (G : Type) (_ : Group G), Finite G ∧\n      IsPGroup p G ∧\n      p ^ 5 ≤ Nat.card G ∧\n      IsAutonilpotentOfClass G 2 ∧\n      commutator G = absCenter G ∧\n      absCenter G = frattini G ∧\n      Nat.card (commutator G) = p",
+  "solution": {
+    "problem_id": "mo-386283",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130033",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T07:29:34.010793+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:26:54Z"
+}

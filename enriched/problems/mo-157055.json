@@ -1,0 +1,37 @@
+{
+  "id": "mo-157055",
+  "title": "syzygy of a generalized cohen-macaulay module",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/157055",
+  "module": "OMAStatements.S_mo_157055",
+  "file": "statements/mo-157055.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-157055.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a local, noetherian ring of dimension $d$ and suppose it is generalized cohen-macaulay. Is it true that For any finitely generated $ R $-module $ M $, which is maximal generalized cohen-macaulay, $ \\Omega^d M $ is maximal generalized cohen-macaulay.\n\nNote that, $ M $(always noetherian over the local ring $ R $) is called generalized cohen-macaulay if for $ i = 0, 1,2 , ..., dim(M) - 1 $, $ H_{\\frak m}^i(M) $ are noetherian modules.",
+  "lean": "theorem main :\n    ∀ (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R] (d : ℕ),\n      ringKrullDim R = d → GeneralizedCohenMacaulay R (ModuleCat.of R R) →\n      ∀ (M : ModuleCat.{u} R) [Module.Finite R M], MaximalGeneralizedCohenMacaulay R M →\n      ∀ N : ModuleCat.{u} R, IsSyzygy R d M N → MaximalGeneralizedCohenMacaulay R N",
+  "solution": {
+    "problem_id": "mo-157055",
+    "handle": "kenja-b",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (high)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130592",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T07:34:30.166368+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:26:52Z"
+}

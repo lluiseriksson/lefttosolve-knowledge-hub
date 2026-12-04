@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-04T05:17:09Z` (Cycle #73). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-04T05:27:19Z` (Cycle #74). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (688 enriched items)
+## Domain: `algebra_complexity_coding_info` (698 enriched items)
 
+- **`mo-324538`** (`pending` / `proof`, 2026-12-04) — Is every group a subgroup of a centerless group with the same prime order elements?
+  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/mo-324538.json`
+  - Lean: `theorem main : ∀ (G : Type u) [Group G], ∃ (H : Type u) (_ : Group H) (ι : G →* H),     Function.Injective ι ∧ Subgroup.center H = ⊥ ∧     ∀ (p : ℕ) (h : H), p.Prime → orderOf h = `
 - **`Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3.json`
 - **`Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1.R1.H4`** (`step` / `proof`, 2026-12-04) — Step H4 of Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1
@@ -57,11 +60,16 @@ Updated `2026-12-04T05:17:09Z` (Cycle #73). Each entry includes the Lean 4 theor
 - **`mo-400746`** (`pending` / `disproof`, 2026-12-04) — If the Frobenius endomorphism of a characteristic $p$ ring is epimorphic, is it surjective?
   - Repos: `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry`, `curve-isoperimetric-csf-geometry`, `frame-erasure-grassmannian-geometry` | Detail: `enriched/problems/mo-400746.json`
   - Lean: `theorem main :     ∀ (p : ℕ) [Fact p.Prime] (R : Type) [CommRing R] [CharP R p],       CategoryTheory.Epi (CommRingCat.ofHom (frobenius R p)) →         Function.Surjective (frobeni`
-- **`Erdos101.erdos_101.R1.H2.R3.H2.R1.H2.R1.H3.R3.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Erdos101.erdos_101.R1.H2.R3.H2.R1.H2.R1.H3
-  - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R1.H2.R3.H2.R1.H2.R1.H3.R3.H2.json`
 
-## Domain: `analytic_number_theory_arithmetic` (400 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (409 enriched items)
 
+- **`mo-324538`** (`pending` / `proof`, 2026-12-04) — Is every group a subgroup of a centerless group with the same prime order elements?
+  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/mo-324538.json`
+  - Lean: `theorem main : ∀ (G : Type u) [Group G], ∃ (H : Type u) (_ : Group H) (ι : G →* H),     Function.Injective ι ∧ Subgroup.center H = ⊥ ∧     ∀ (p : ℕ) (h : H), p.Prime → orderOf h = `
+- **`CollatzConjecture.collatz_conjecture`** (`open` / `reduction_root`, 2026-12-04) — Collatz conjecture
+  - Repos: `dynamical-contraction-symplectic-geometry`, `extensive-form-nfce-sharp-gap-and-hardness`, `nearly-optimal-integer-roots-certificates`, `nfce-extensive-form-sharp-gap-and-support` | Detail: `enriched/problems/CollatzConjecture.collatz_conjecture.json`
+  - Lean: `theorem collatz_conjecture (n : ℕ) (hn : n > 0) : ∃ m, collatzStep^[m] n = 1`
+  - **Open reduction steps remaining (31):** `CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R2.H2, CollatzConjecture.collatz_conjecture.R3.H1.R3.H2.R1.H1, CollatzConjecture.collatz_conjecture.R3.H1.R3.H2.R1.H2, CollatzConjecture.collatz_conjecture.R3.H1.R4.H2.R1.H1, CollatzConjecture.collatz_conjecture.R3.H1.R4.H2.R1.H2`
 - **`oeis-a179289`** (`pending` / `disproof`, 2026-12-04) — A179289: Smallest index k such that prime(k)*2^n-1 is prime, or zero if there is no prime.
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `hitting-time-index-certificates` | Detail: `enriched/problems/oeis-a179289.json`
   - Lean: `theorem main : a 42228 = 0 ∧ ∀ n : ℕ, 1 ≤ n → n < 42228 → a n ≠ 0`
@@ -110,14 +118,8 @@ Updated `2026-12-04T05:17:09Z` (Cycle #73). Each entry includes the Lean 4 theor
 - **`mo-127976`** (`pending` / `proof`, 2026-12-04) — The maximum in the Poisson problem on the cube with constant source
   - Repos: `det-matrix-product-verification-certificates`, `matrix-verification-sharp-constant-and-nonscalar`, `number-theory-explicit-envelopes`, `vinogradov-two-source-extractors-certificates` | Detail: `enriched/problems/mo-127976.json`
   - Lean: `theorem main : ∀ (n : ℕ), 0 < n → ∀ u : (Fin n → ℝ) → ℝ,     ContinuousOn u (closedCube n) → ContDiffOn ℝ 2 u (openCube n) →     (∀ x ∈ closedCube n \ openCube n, u x = 0) →     (∀`
-- **`mo-235797`** (`pending` / `proof`, 2026-12-04) — Number of rooted spanning forests
-  - Repos: `lean-rooted-tree-polymer-expansion`, `respaldo-rooted-tree-catalan-closure`, `spectral-graph-extremal-geometry`, `extremal-spectral-graph-envelopes` | Detail: `enriched/problems/mo-235797.json`
-  - Lean: `theorem main : ∀ (V : Type) [Finite V] (G : SimpleGraph V) (s t : V),     G.Connected → s ≠ t →     Nat.card (separatingForests G s t) ≤ G.dist s t * Nat.card (spanningTrees G)`
-- **`mo-222477`** (`pending` / `proof`, 2026-12-04) — Nonconvex function on the singular value vectors of projected matrix
-  - Repos: `matrix-verification-sharp-constant-and-nonscalar`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/mo-222477.json`
-  - Lean: `theorem main :     (∀ (E F : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]       [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ`
 
-## Domain: `erdos_combinatorics_graphs` (254 enriched items)
+## Domain: `erdos_combinatorics_graphs` (255 enriched items)
 
 - **`Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3.json`
@@ -165,7 +167,7 @@ Updated `2026-12-04T05:17:09Z` (Cycle #73). Each entry includes the Lean 4 theor
   - Repos: `spectral-graph-extremal-geometry`, `extension-complexity-nonadditivity-certificates`, `non-tracial-kms-ancilla-collapse-ricci`, `psd-graph-positivity-clifford-chasm` | Detail: `enriched/problems/mo-231685.json`
   - Lean: `theorem main :     (∀ (n : ℕ) (ok : Tour n → Prop),       (∀ s, compatible ok s ↔ independent (forbiddenQuartets ok) s) ∧       (∀ s, maximalCompatible ok s ↔ independent (forbidde`
 
-## Domain: `general` (232 enriched items)
+## Domain: `general` (233 enriched items)
 
 - **`oeis-a384931`** (`pending` / `proof`, 2026-12-04) — A384931: Number of 2-dense sublists of divisors of the number of partitions of n.
   - Repos: `paper150-higher-dim-partitions` | Detail: `enriched/problems/oeis-a384931.json`
@@ -225,7 +227,7 @@ Updated `2026-12-04T05:17:09Z` (Cycle #73). Each entry includes the Lean 4 theor
   - Repos: `coding-discrete-information-geometry`, `hitting-time-index-certificates`, `markov-perturbation-variance-geometry`, `openai-tape-int-mult-certificates` | Detail: `enriched/problems/mo-132316.json`
   - Lean: `theorem main :     (∀ (E : Type*) [MeasurableSpace E] (μ ν : Measure E) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]       (P Q : ∀ n, Kernel (History E n) E) [∀ n, IsMarkovKe`
 
-## Domain: `spectral_matrix_operator_pde` (439 enriched items)
+## Domain: `spectral_matrix_operator_pde` (444 enriched items)
 
 - **`Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1.R1.H4`** (`step` / `proof`, 2026-12-04) — Step H4 of Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1
   - Repos: `erdos-1033-triangle-degree-sum`, `monotone-splitting-cayley-geometry`, `paper152-monotone-crossing-extremality-rydberg`, `erdos-128-sparse-halves` | Detail: `enriched/problems/Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1.R1.H4.json`

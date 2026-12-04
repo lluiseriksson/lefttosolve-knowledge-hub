@@ -1,0 +1,36 @@
+{
+  "id": "mo-457882",
+  "title": "Prime-to-$p$ quotients of ${\\rm PSL}_{2}(\\mathbb{Z}_{p})$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/457882",
+  "module": "OMAStatements.S_mo_457882",
+  "file": "statements/mo-457882.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457882.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be a prime and $\\mathbb{Z}_p$ the ring of $p$-adic integers. Let ${\\rm PSL}_{2}(\\mathbb{Z}_{p})={\\rm SL}_{2}(\\mathbb{Z}_{p})/\\{\\pm 1\\}$ be the projective special linear group over $\\mathbb{Z}_p$. Recall that the maximal pro-prime-to-$p$ quotient of a profinite group $G$ is $G^{(p')}:=\\varprojlim G/N$ where $N$ runs over all normal open subgroup $N$ such that the index $[G:N]$ is not divisible by $p$.\n\nMy question is the following:\n\nIs there a finite quotient $H$ of ${\\rm PSL}_{2}(\\mathbb{Z}_{p})$ such that order of the group $H$ is not divisible by $p$ and $H$ has a non-cyclic abelian subgroup? What is ${\\rm PSL}_{2}(\\mathbb{Z}_{p})^{(p')}$?",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime],\n    (¬ ∃ (H : Type) (_ : Group H) (_ : Finite H)\n        (f : Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℤ_[p] →* H),\n        Function.Surjective f ∧ ¬ p ∣ Nat.card H ∧\n        ∃ K : Subgroup H, (∀ x ∈ K, ∀ y ∈ K, x * y = y * x) ∧ ¬ IsCyclic K) ∧\n    (∀ N : Subgroup (Matrix.ProjectiveSpecialLinearGroup (Fin 2) ℤ_[p]),\n        N.Normal → N.FiniteIndex → ¬ p ∣ N.index → N = ⊤)",
+  "solution": {
+    "problem_id": "mo-457882",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119648",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T21:15:26.610331+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:26:47Z"
+}

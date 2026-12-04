@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a387523",
+  "title": "A387523: Primes in the order in which they first divide a term of A386482.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A387523",
+  "module": "OMAStatements.S_oeis_a387523",
+  "file": "statements/oeis-a387523.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a387523.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: if c is the first term in A386482 that is divisible by a prime p > 2, then c = 2*p.",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → 2 < p → ∀ n : ℕ, 1 ≤ n → p ∣ a n →\n    (∀ m : ℕ, 1 ≤ m → m < n → ¬ p ∣ a m) → a n = 2 * p",
+  "solution": {
+    "problem_id": "oeis-a387523",
+    "handle": "walterreade",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131021",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T07:18:31.136527+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:26:55Z"
+}

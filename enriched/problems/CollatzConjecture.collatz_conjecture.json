@@ -1,0 +1,348 @@
+{
+  "id": "CollatzConjecture.collatz_conjecture",
+  "title": "Collatz conjecture",
+  "source": "Wikipedia",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Dynamical Systems",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 58,
+  "fame": 85,
+  "points": 108,
+  "ref": "https://en.wikipedia.org/wiki/Collatz_conjecture",
+  "module": "FormalConjectures.Wikipedia.CollatzConjecture",
+  "file": "FormalConjectures/Wikipedia/CollatzConjecture.lean",
+  "line": 53,
+  "proofFile": "proofs/CollatzConjecture.collatz_conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Now form a sequence beginning with any positive integer, where each subsequent term is obtained\nby applying the operation defined above to the previous term.\nThe **Collatz conjecture** states that for any positive integer $n$, there exists a natural number\n$m$ such that the $m$-th term of the sequence is 1.",
+  "lean": "theorem collatz_conjecture (n : ℕ) (hn : n > 0) : ∃ m, collatzStep^[m] n = 1",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ b : ℕ, b % 6 = 5 →\n    ∃ c : ℕ, 0 < c ∧ ∀ X : ℕ, b < X →\n      X ≤ c * ((Finset.range X).filter (fun m =>\n        m % 2 = 1 ∧ ¬ 3 ∣ m ∧ ∃ t : ℕ, collatzStep^[t] m = b)).card ^ 2"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ b : ℕ, b % 6 = 5 →\n    ∀ c : ℕ, 0 < c → ∃ X : ℕ, b < X ∧\n      c * ((Finset.range X).filter (fun m =>\n        m % 2 = 1 ∧ ¬ 3 ∣ m ∧\n        ¬ ∃ d k0 : ℕ, 0 < d ∧ ∀ k : ℕ, k0 ≤ k →\n          2 ^ k ≤ d * ((Finset.range (2 ^ k)).filter (fun "
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R3.H1.R3.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ C : ℝ,\n    (∀ K : ℕ,\n      (∑ k ∈ Finset.range K,\n        (({n : ℕ | 2 ^ k ≤ n ∧ n < 2 ^ (k + 1) ∧\n          ((∃ t : ℕ, CollatzConjecture.collatzStep^[t] (2 * n) = 1) ↔\n           (∃ t : ℕ, CollatzConjecture.collatzStep^[t] (2 * n + 2) = "
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R3.H1.R3.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∃ C : ℝ, ∀ K : ℕ,\n    (∑ k ∈ Finset.range K,\n      (({n : ℕ | 2 ^ k ≤ n ∧ n < 2 ^ (k + 1) ∧\n        ((∃ t : ℕ, CollatzConjecture.collatzStep^[t] (2 * n) = 1) ↔\n         (∃ t : ℕ, CollatzConjecture.collatzStep^[t] (2 * n + 2) = 1)) ∧\n       "
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R3.H1.R4.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "(∀ d M : ℕ, 0 < d → ∃ k : ℕ, M ≤ k ∧\n    (d : ℚ) * ∑ m ∈ @Finset.filter ℕ\n      (fun m => Odd m ∧ 5 ≤ m ∧ ¬ ∃ t : ℕ, CollatzConjecture.collatzStep^[t] m = 1)\n      (fun _ => Classical.propDecidable _) (Finset.range (2 ^ k)),\n      (1 : ℚ) /"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R3.H1.R4.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ d M : ℕ, 0 < d → ∃ k : ℕ, M ≤ k ∧\n    (d : ℚ) * ∑ m ∈ @Finset.filter ℕ\n      (fun m => Odd m ∧ 5 ≤ m ∧ ¬ ∃ t : ℕ, CollatzConjecture.collatzStep^[t] m = 1)\n      (fun _ => Classical.propDecidable _) (Finset.range (2 ^ k)),\n      (1 : ℚ) / "
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R3.H1.R3.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ c k₀ : ℕ, 0 < c →\n    (∀ k : ℕ, k₀ ≤ k →\n      2 ^ k ≤ c * ({n : ℕ | 2 ^ k ≤ n ∧ n < 2 ^ (k + 1) ∧ Odd n ∧\n        ∃ t : ℕ, CollatzConjecture.collatzStep^[t] n = 1} : Set ℕ).ncard) →\n    ∀ X : ℕ, 2 ^ (k₀ + 2) ≤ X →\n      X ≤ 2 * c * ({n :"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R3.H1.R3.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∃ c k₀ : ℕ, 0 < c ∧ ∀ k : ℕ, k₀ ≤ k →\n    2 ^ k ≤ c * ({n : ℕ | 2 ^ k ≤ n ∧ n < 2 ^ (k + 1) ∧ Odd n ∧\n      ∃ t : ℕ, CollatzConjecture.collatzStep^[t] n = 1} : Set ℕ).ncard"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R1.H2.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n k : ℕ) (b : ℕ → Bool) (o e c : ℕ → ℕ), 100000 ≤ n →\n    n % 1024 ∈ ([27,47,155,231,239,251,415,463,539,559,679,703,751,767,859,1019] : List ℕ) →\n    n % 4096 ∉ ([231,463,1019,1703,2203,2587,2907,3119] : List ℕ) →\n    n % 8192 ∉ ([539,6"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R1.H2.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n k : ℕ) (b : ℕ → Bool) (o e c : ℕ → ℕ), 100000 ≤ n →\n    n % 1024 ∈ ([167,207,223,283,303,487,543,603,719,763,799,871,879,895,959,1023] : List ℕ) →\n    n % 4096 ∉ ([879,1231,1787,1823,2351,2591,3295,3559,3675] : List ℕ) →\n    n % 8192 ∉"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R1.H2.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n k : ℕ) (b : ℕ → Bool) (o e c : ℕ → ℕ), 100000 ≤ n →\n    n % 1024 ∈ ([91,127,319,359,383,447,495,511,615,667,743,795,831,927,935,1007] : List ℕ) →\n    n % 4096 ∉ ([383,615,935,1855,2031,2975] : List ℕ) →\n    n % 8192 ∉ ([2431,2663,3455,"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R1.H2.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n k : ℕ) (b : ℕ → Bool) (o e c : ℕ → ℕ), 100000 ≤ n →\n    n % 1024 ∈ ([31,63,71,103,111,159,191,255,327,411,479,623,639,671,839,991] : List ℕ) →\n    n % 4096 ∉ ([1087,1435,1647,2239,3143,3911,4063] : List ℕ) →\n    n % 8192 ∉ ([191,255,62"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ M : ℕ, 10000000000 ≤ M ∧\n    ∀ n t : ℕ, M ≤ n →\n      n % 1024 ∈ ([27,71,103,223,319,359,411,487,559,623,703,839,871,927,959,1023] : List ℕ) →\n      n % 8192 ∉ ([623,1247,1435,1647,1727,1983,2075,2271,2607,2975,3143,3295,3483,3559,3911,41"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ M : ℕ, 10000000000 ≤ M ∧\n    ∀ n t : ℕ, M ≤ n →\n      n % 1024 ∈ ([63,91,111,167,231,327,415,447,511,539,679,763,795,859,895,1007] : List ℕ) →\n      n % 8192 ∉ ([231,539,679,1087,1135,1191,1563,1703,1787,2031,2587,2907,3135,3835,3967,4079"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ M : ℕ, 10000000000 ≤ M ∧\n    ∀ n t : ℕ, M ≤ n →\n      n % 1024 ∈ ([31,47,127,155,159,251,303,463,495,543,603,639,719,799,879,991] : List ℕ) →\n      n % 8192 ∉ ([303,463,543,719,799,879,1071,1327,1567,1823,2015,2079,2095,2203,2351,2591,303"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∃ M : ℕ, 10000000000 ≤ M ∧\n    ∀ n t : ℕ, M ≤ n →\n      n % 1024 ∈ ([191,207,239,255,283,383,479,615,667,671,743,751,767,831,935,1019] : List ℕ) →\n      n % 8192 ∉ ([191,207,255,383,615,935,1019,1215,1231,1855,2239,2331,2431,2663,3067,3455,"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 10000 ≤ n →\n    n % 1024 ∈ ([27,71,103,223,319,359,411,487,559,623,703,839,871,927,959,1023] : List ℕ) →\n    n % 8192 ∉ ([623,1247,1435,1647,1727,1983,2075,2271,2607,2975,3143,3295,3483,3559,3911,4199,4455,4507,5023,5191,5439,5531,"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 10000 ≤ n →\n    n % 1024 ∈ ([63,91,111,167,231,327,415,447,511,539,679,763,795,859,895,1007] : List ℕ) →\n    n % 8192 ∉ ([231,539,679,1087,1135,1191,1563,1703,1787,2031,2587,2907,3135,3835,3967,4079,4159,4327,4859,4955,5103,5183,57"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 10000 ≤ n →\n    n % 1024 ∈ ([31,47,127,155,159,251,303,463,495,543,603,639,719,799,879,991] : List ℕ) →\n    n % 8192 ∉ ([303,463,543,719,799,879,1071,1327,1567,1823,2015,2079,2095,2203,2351,2591,3039,3119,3675,4063,4223,4251,4559,4"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 10000 ≤ n →\n    n % 1024 ∈ ([191,207,239,255,283,383,479,615,667,671,743,751,767,831,935,1019] : List ℕ) →\n    n % 8192 ∉ ([191,207,255,383,615,935,1019,1215,1231,1855,2239,2331,2431,2663,3067,3455,3551,3687,3903,4091,4479,4711,492"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R2.H2.R1.H3.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 50000 ≤ n →\n    n % 1024 ∈ ([31, 71, 127, 223, 239, 251, 327, 411, 463, 487, 495, 623, 719, 839, 927, 1023] : List ℕ) →\n    n % 8192 ∉ ([463, 623, 719, 1247, 1435, 1647, 2079, 2271, 2975, 3143, 3295, 3483, 3559, 3911, 4223, 4507, 4"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R2.H2.R1.H3.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 50000 ≤ n →\n    n % 1024 ∈ ([27, 63, 231, 255, 479, 511, 539, 667, 671, 679, 743, 751, 763, 859, 1007] : List ℕ) →\n    n % 8192 ∉ ([231, 255, 539, 679, 1087, 1563, 1703, 1787, 2031, 2075, 2587, 2907, 3135, 3551, 3835, 4079, 4159, 4"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R2.H2.R1.H3.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 50000 ≤ n →\n    n % 1024 ∈ ([47, 103, 155, 159, 167, 283, 303, 359, 543, 559, 639, 703, 799, 879, 959, 991] : List ℕ) →\n    n % 8192 ∉ ([303, 543, 799, 879, 1071, 1191, 1327, 1567, 1727, 1823, 1983, 2015, 2095, 2203, 2331, 2351, 25"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R2.H2.R1.H3.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 50000 ≤ n →\n    n % 1024 ∈ ([91, 111, 191, 207, 319, 383, 415, 447, 603, 615, 767, 795, 831, 871, 895, 935, 1019] : List ℕ) →\n    n % 8192 ∉ ([191, 207, 383, 615, 935, 1019, 1135, 1215, 1231, 1855, 2239, 2431, 2663, 3067, 3455, 367"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R3.H3.R1.H2.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 600000 ≤ n → n < 900000 →\n    (let p := (fun p : ℕ × ℕ =>\n      if p.1 < 1048576 ∨ p.1 % 2 = 1 then p\n      else if p.2 % 2 = 0 then (p.1 / 2, p.2 / 2)\n      else (3 * p.1, 3 * p.2 + 1))^[32] (1048576, n % 1048576)\n     n ≤ p.1 * ("
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R3.H3.R1.H2.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 900000 ≤ n → n < 1200000 →\n    (let p := (fun p : ℕ × ℕ =>\n      if p.1 < 1048576 ∨ p.1 % 2 = 1 then p\n      else if p.2 % 2 = 0 then (p.1 / 2, p.2 / 2)\n      else (3 * p.1, 3 * p.2 + 1))^[32] (1048576, n % 1048576)\n     n ≤ p.1 * "
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R3.H3.R1.H2.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 1200000 ≤ n → n < 1510000 →\n    (let p := (fun p : ℕ × ℕ =>\n      if p.1 < 1048576 ∨ p.1 % 2 = 1 then p\n      else if p.2 % 2 = 0 then (p.1 / 2, p.2 / 2)\n      else (3 * p.1, 3 * p.2 + 1))^[32] (1048576, n % 1048576)\n     n ≤ p.1 *"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R3.H3.R1.H2.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n k o e : ℕ,\n    1510000 ≤ n →\n    (let p := (fun p : ℕ × ℕ =>\n      if p.1 < 1048576 ∨ p.1 % 2 = 1 then p\n      else if p.2 % 2 = 0 then (p.1 / 2, p.2 / 2)\n      else (3 * p.1, 3 * p.2 + 1))^[32] (1048576, n % 1048576)\n     n ≤ p.1 * (n "
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ b L : ℕ, b % 6 = 5 →\n    2 ^ L ≤\n      ((Finset.range (64 ^ L * b + 1)).filter (fun m =>\n        m % 2 = 1 ∧ ¬ 3 ∣ m ∧ ∃ t : ℕ, collatzStep^[t] m = b)).card"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ b : ℕ, b % 6 = 5 →\n    ∃ L : ℕ,\n      ((Finset.range (64 ^ L * b + 1)).filter (fun m =>\n        m % 2 = 1 ∧ ¬ 3 ∣ m ∧\n        ¬ ∃ d k0 : ℕ, 0 < d ∧ ∀ k : ℕ, k0 ≤ k →\n          2 ^ k ≤ d * ((Finset.range (2 ^ k)).filter (fun n =>\n         "
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R3.H1.R4.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ S : ℕ → Prop,\n    (∀ d M : ℕ, 0 < d → ∃ Y : ℕ, M ≤ Y ∧\n      (d : ℚ) * ∑ n ∈ (Finset.range Y).filter (fun n => 1 ≤ n ∧ S n), (1 : ℚ) / n <\n        ∑ n ∈ Finset.range Y, (1 : ℚ) / (n + 1)) →\n    ∀ d N : ℕ, 0 < d → ∃ X : ℕ, N ≤ X ∧ d * ((Fi"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R3.H1.R4.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ d M : ℕ, 0 < d → ∃ Y : ℕ, M ≤ Y ∧\n    (d : ℚ) * ∑ n ∈ (Finset.range Y).filter (fun n => 1 ≤ n ∧ ¬ ∃ t : ℕ, collatzStep^[t] n = 1),\n        (1 : ℚ) / n <\n      ∑ n ∈ Finset.range Y, (1 : ℚ) / (n + 1)"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R2.H3.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 100000 ≤ n →\n    n % 8192 ∈ ([191, 207, 231, 255, 303, 383, 463, 539, 543, 615, 623, 679, 719, 799, 879, 935, 1019, 1071, 1087, 1135, 1191, 1215, 1231, 1247, 1327, 1435, 1563, 1567, 1647, 1703, 1727, 1787, 1823, 1855, 1983, 2015, 2"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R2.H3.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 100000 ≤ n → n < 350000 →\n    n % 1024 ∈ ([27, 31, 47, 63, 71, 91, 103, 111, 127, 155, 159, 167, 191, 207, 223, 231, 239, 251, 255, 283, 303, 319, 327, 359, 383, 411, 415, 447, 463, 479, 487, 495, 511, 539, 543, 559, 603, 615, 623,"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R2.H3.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n k : ℕ,\n    350000 ≤ n →\n    n % 1024 ∈ ([27, 31, 47, 63, 71, 91, 103, 111, 127, 155, 159, 167, 191, 207, 223, 231, 239, 251, 255, 283, 303, 319, 327, 359, 383, 411, 415, 447, 463, 479, 487, 495, 511, 539, 543, 559, 603, 615, 623, 639, 6"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R2.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 10000 ≤ n →\n    (n % 128 = 27 ∨ n % 128 = 31 ∨ n % 128 = 39 ∨ n % 128 = 47 ∨\n     n % 128 = 63 ∨ n % 128 = 71 ∨ n % 128 = 79 ∨ n % 128 = 91 ∨\n     n % 128 = 95 ∨ n % 128 = 103 ∨ n % 128 = 111 ∨ n % 128 = 123 ∨ n % 128 = 127) →\n    "
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R2.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 10000 ≤ n → n < 100000 →\n    n % 1024 ∈ ([27, 31, 47, 63, 71, 91, 103, 111, 127, 155, 159, 167, 191, 207, 223, 231,\n      239, 251, 255, 283, 303, 319, 327, 359, 383, 411, 415, 447, 463, 479, 487, 495,\n      511, 539, 543, 559, 603"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R2.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n k : ℕ,\n    100000 ≤ n →\n    n % 1024 ∈ ([27, 31, 47, 63, 71, 91, 103, 111, 127, 155, 159, 167, 191, 207, 223, 231,\n      239, 251, 255, 283, 303, 319, 327, 359, 383, 411, 415, 447, 463, 479, 487, 495,\n      511, 539, 543, 559, 603, 615,"
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ n : ℕ, 1000 ≤ n → n < 10000 →\n    (n % 128 = 27 ∨ n % 128 = 31 ∨ n % 128 = 39 ∨ n % 128 = 47 ∨\n     n % 128 = 63 ∨ n % 128 = 71 ∨ n % 128 = 79 ∨ n % 128 = 91 ∨\n     n % 128 = 95 ∨ n % 128 = 103 ∨ n % 128 = 111 ∨ n % 128 = 123 ∨ n % 128 = "
+    },
+    {
+      "id": "CollatzConjecture.collatz_conjecture.R1.H2.R1.H3.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ o e : ℕ, 0 < o → o < 200 → 3 ^ o < 2 ^ e → 30001 ^ o < 2 ^ e * 10000 ^ o"
+    }
+  ],
+  "enriched_utc": "2026-12-04T05:27:19Z"
+}

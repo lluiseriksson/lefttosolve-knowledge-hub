@@ -1,0 +1,36 @@
+{
+  "id": "mo-432533",
+  "title": "A Plücker coordinate matroid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/432533",
+  "module": "OMAStatements.S_mo_432533",
+  "file": "statements/mo-432533.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432533.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be an $n$-dimensional vector space over a field $F$. Let\n$\\mathrm{Gr}(V,d)$ be the set (Grassmann variety) of all\n$d$-dimensional subspaces of $V$. We can regard\n$\\mathrm{Gr}(V,d)$ as a subset of the vector space\n$\\Lambda^d(V)$ (of dimension ${n\\choose d}$) via the Plücker\nembedding. Thus $\\mathrm{Gr}(V,d)$ defines a matroid\n$\\mathrm{Pl}(V,d)$ (where independence corresponds to linear\nindependence in $\\Lambda^d(V)$). Can anything interesting be\nsaid about this matroid?\n\nIn particular, there is a \"natural\" matroid structure on\n$\\mathrm{Gr}(V,d)$, namely, the matroid corresponding to the $d$th\nDilworth\ntruncation $D_d \\mathbb{B}(V)$ of the lattice $\\mathbb{B}(V)$ of\nall subspaces of $V$. Is $D_d \\mathbb{B}(V)$ isomorphic to\n$\\mathrm{Pl}(V,d)$?",
+  "lean": "theorem main : ∀ (F : Type) [Field F] (n d : ℕ), 2 ≤ d → d < n →\n    (∃ U : Fin (n.choose d) → Gr F n d, Function.Injective U ∧ Plucker U) ∧\n    (∀ (N : ℕ) (U : Fin N → Gr F n d), Dilworth U → N ≤ n-d+1) ∧\n    n-d+1 < n.choose d",
+  "solution": {
+    "problem_id": "mo-432533",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119639",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T21:15:23.603866+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:26:49Z"
+}

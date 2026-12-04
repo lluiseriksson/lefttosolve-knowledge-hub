@@ -1,0 +1,36 @@
+{
+  "id": "mo-324538",
+  "title": "Is every group a subgroup of a centerless group with the same prime order elements?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/324538",
+  "module": "OMAStatements.S_mo_324538",
+  "file": "statements/mo-324538.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324538.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $G$ is a group. Is $G$ a subgroup of some group $H$ such that:\n\n• $H$ is centerless;\n\n• If $h \\in H$ is an element of prime order $p$, then there is also some $g \\in G$ of order $p$.\n\nIn other words, does any group embed in a centerless group without introducing an element of a new prime order?\n\nThis is a modified version of my question; the previous version turned out to be trivial.",
+  "lean": "theorem main : ∀ (G : Type u) [Group G], ∃ (H : Type u) (_ : Group H) (ι : G →* H),\n    Function.Injective ι ∧ Subgroup.center H = ⊥ ∧\n    ∀ (p : ℕ) (h : H), p.Prime → orderOf h = p → ∃ g : G, orderOf g = p",
+  "solution": {
+    "problem_id": "mo-324538",
+    "handle": "ivillar",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/73686",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T05:07:44.024562+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:26:45Z"
+}

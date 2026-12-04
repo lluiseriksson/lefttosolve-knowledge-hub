@@ -1,0 +1,37 @@
+{
+  "id": "mo-397071",
+  "title": "Artin's \"Versal Deformations and Algebraic stacks\": Question concerning proof of Theorem 3.3",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/397071",
+  "module": "OMAStatements.S_mo_397071",
+  "file": "statements/mo-397071.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-397071.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been reading Artin's paper titled \"Versal deformations and algebraic stacks\" and am a bit confused about a statement he makes in the proof of Theorem 3.3, in the first few lines of pg. 171: Here Artin claims that the module $\\operatorname{Der}_{\\mathcal{O}_S}(R, M(n))$ of derivations into a finite, nilpotent $A_0$-module $M(n)$ is a finite-length $A_0$-module. Here $A_0$ is a reduced, Henselian, noetherian, local $\\mathcal{O}_S$-algebra, $\\mathcal{O}_S$ is the local ring of a scheme $S$, and $R$ is a finitely generated $\\mathcal{O}_S$-algebra.\n\nHow does he conclude that $\\operatorname{Der}_{\\mathcal{O}_S}(R, M(n))$ is a finite-length $A_0$-module?\n\nNote that $A_0$ is not necessarily Artinian.",
+  "lean": "theorem main : ∀ (S A R M : Type*) [CommRing S] [CommRing A] [CommRing R]\n    [IsLocalRing S] [HenselianLocalRing A] [IsReduced A] [IsNoetherianRing A]\n    [Algebra S A] [Algebra S R] [Algebra.FiniteType S R]\n    [AddCommGroup M] [Module S M] [Module A M] [Module R M]\n    [IsScalarTower S A M] [IsScalarTower S R M]\n    [SMulCommClass S A M] [SMulCommClass A S M]\n    [SMulCommClass R A M] [SMulCommClass A R M] [Module.Finite A M]\n    (hnil : ∃ e : ℕ, ∀ r ∈ (IsLocalRing.maximalIdeal A) ^ e,\n      ∀ m : M, r • m = 0),\n    IsFiniteLength A (Derivation S R M)",
+  "solution": {
+    "problem_id": "mo-397071",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131190",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T07:26:06.800448+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:26:55Z"
+}
