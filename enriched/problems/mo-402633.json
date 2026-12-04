@@ -1,0 +1,37 @@
+{
+  "id": "mo-402633",
+  "title": "Local global principle for a system of polynomial equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/402633",
+  "module": "OMAStatements.S_mo_402633",
+  "file": "statements/mo-402633.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402633.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $T$ be a system of polynomials homogenous of degree 2 solvable over $\\mathbb{R}$ and $\\mathbb{Q}_p$ for all primes $p$. So, can we claim that $T$ is solvable over $\\mathbb{Q}$? I think as of now there is no local global principle proven for system of polynomials, but could there be one?",
+  "lean": "theorem main : ∀ (V E : Type) [Fintype V] [Fintype E] (T : E → MvPolynomial V ℚ),\n    (∀ i, (T i).IsHomogeneous 2) → Solvable T ℝ →\n    (∀ (p : ℕ) [Fact p.Prime], Solvable T (Padic p)) → Solvable T ℚ",
+  "solution": {
+    "problem_id": "mo-402633",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148798",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T08:36:00.208668+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:46:56Z"
+}

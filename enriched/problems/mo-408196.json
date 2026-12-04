@@ -1,0 +1,36 @@
+{
+  "id": "mo-408196",
+  "title": "Matrix-valued cumulant generating function for Wishart matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/408196",
+  "module": "OMAStatements.S_mo_408196",
+  "file": "statements/mo-408196.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408196.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have an axis-aligned Gaussian vector $v \\sim \\mathcal{N}(\\mu, \\sigma^2 I_{d \\times d})$, and consider the Wishart matrix $W = vv^\\top$.\n\nIs there a simple closed form/\"Lowener order upper bound\" for the matrix-valued cumulant generating function $\\log \\mathbb{E}(e^{tW})$ for real values $t$? Even the special case of $\\mu = 0$ is interesting for me. I attempted to Google, but the closest thing I found are real-valued versions of moment/cumulant generating functions, e.g. $t$ is a matrix and the exponent is $\\mathrm{tr}(tW)$.\n\nThanks!",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 0 < d →\n      ∀ (σ : ℝ), 0 < σ →\n        ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n          (v : Fin d → Ω → ℝ),\n          iIndepFun v P →\n          (∀ i, HasLaw (v i) (gaussianReal 0 ⟨σ ^ 2, sq_nonneg σ⟩) P) →\n          ∀ t : ℝ, t < 1 / (2 * σ ^ 2) →\n            let c : ℝ := 1 + ((1 - 2 * σ ^ 2 * t) ^ (-(d : ℝ) / 2) - 1) / (d : ℝ)\n            let E_exp : Matrix (Fin d) (Fin d) ℝ :=\n              Matrix.of fun i j => ∫ ω, NormedSpace.exp (t • wishartMatrix v ω) i j ∂P\n            (∀ i j, Integrable (fun ω => NormedSpace.exp (t • wishartMatrix v ω) i j) P) ∧\n            0 < c ∧\n            E_exp = c • (1 : Matrix (Fin d) (Fin d) ℝ) ∧\n            NormedSpace.exp (Real.log c • (1 : Matrix (Fin d) (Fin d) ℝ)) = E_exp",
+  "solution": {
+    "problem_id": "mo-408196",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-408196.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:13.803503+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:47:00Z"
+}

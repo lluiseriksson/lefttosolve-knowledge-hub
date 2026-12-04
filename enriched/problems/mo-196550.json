@@ -1,0 +1,36 @@
+{
+  "id": "mo-196550",
+  "title": "Are the complex zeros of $\\zeta\\left(\\frac{s}{a}\\right) \\pm \\zeta\\left(\\frac{1-s}{a}\\right)$ all on the critical line for $a \\lt 0, a \\ge 1$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/196550",
+  "module": "OMAStatements.S_mo_196550",
+  "file": "statements/mo-196550.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-196550.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "With $s \\in \\mathbb{C}, a \\in \\mathbb{R}$, \n\nnumerical evidence strongly suggests that the complex zeros in the critical strip of:\n\n$$\\zeta\\left(\\frac{s}{a}\\right) \\pm \\zeta\\left(\\frac{1-s}{a}\\right)$$\n\nall reside on the line $\\Re(s)=\\frac12$ for $a \\lt 0$ or $a\\ge 1$. There also exist a finite few complex zeros for each $a$, but these are outside the critical strip. \n\nWhen $a=1$ the formula reduces to this question.\n\nQuestion: Is there an explanation for this phenomenon (or a counter example)?",
+  "lean": "theorem main : ∀ a : ℝ, (a < 0 ∨ 1 ≤ a) → ∀ ε : ℂ, (ε = 1 ∨ ε = -1) →\n    ∀ s : ℂ, 0 < s.re → s.re < 1 → s.im ≠ 0 →\n      riemannZeta (s / a) + ε * riemannZeta ((1 - s) / a) = 0 → s.re = 1 / 2",
+  "solution": {
+    "problem_id": "mo-196550",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149037",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T08:39:51.785381+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:47:02Z"
+}

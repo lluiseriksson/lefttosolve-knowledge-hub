@@ -1,0 +1,36 @@
+{
+  "id": "mo-461547",
+  "title": "$n$-th root of character on local field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/461547",
+  "module": "OMAStatements.S_mo_461547",
+  "file": "statements/mo-461547.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461547.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a non-Archidean local field of characteristic 0, and $\\zeta_n$ the set of $n$-th roots of unity in the algebraic closure of $F$. Assume $\\zeta_n\\subseteq F$. Let $\\chi:F^\\times\\to\\mathbb{C}^\\times$ be a character on $F$.\n\nIs it true that $\\chi$ has an $n$-th root (i.e. there exists a character $\\mu$ such that $\\chi=\\mu^n$) if and only if $\\chi$ is trivial on $\\zeta_n$?\n\nI vaguely remember that this is true when $n=2$. But is it true for general $n$? If so, how does one prove it?",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (F : Type) [NontriviallyNormedField F] [NormedAlgebra ℚ_[p] F]\n      [FiniteDimensional ℚ_[p] F] (n : ℕ), 0 < n →\n      (∀ z : AlgebraicClosure F, z ^ n = 1 → ∃ x : F, algebraMap F (AlgebraicClosure F) x = z) →\n      ∀ χ : Fˣ →* ℂˣ, Continuous χ →\n        ((∃ μ : Fˣ →* ℂˣ, Continuous μ ∧ χ = μ ^ n) ↔ ∀ x : Fˣ, x ^ n = 1 → χ x = 1)",
+  "solution": {
+    "problem_id": "mo-461547",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112413",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T00:50:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:47:09Z"
+}

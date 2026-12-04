@@ -1,0 +1,36 @@
+{
+  "id": "mo-418065",
+  "title": "Residual finiteness of nilpotent group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/418065",
+  "module": "OMAStatements.S_mo_418065",
+  "file": "statements/mo-418065.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418065.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It was a theorem of Hirsch that a finitely generated nilpotent\ngroup is residually finite, i.e., the intersection of normal subgroups of finite index is trivial.\nMy question is: given a finitely generated nilpotent group $G$, is there an explicit construction of a nested sequences of normal subgroups $G_i$ of finite index with\ntrivial intersection, i.e, $G=G_0 \\ge G_1 \\ge G_2 \\ge...$, and the intersection of $G_i$ is trivial?",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Group.FG G] [Group.ResiduallyFinite G],\n    actionKernel G 0 = ⊤ ∧ Antitone (actionKernel G) ∧\n    (∀ n, (actionKernel G n).Normal ∧ (actionKernel G n).FiniteIndex) ∧\n    (⨅ n, actionKernel G n) = ⊥",
+  "solution": {
+    "problem_id": "mo-418065",
+    "handle": "vivanpoddar",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148743",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T08:36:02.103463+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:47:05Z"
+}

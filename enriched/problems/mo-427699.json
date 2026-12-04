@@ -1,0 +1,36 @@
+{
+  "id": "mo-427699",
+  "title": "Fréchet differentiable non-reflexive Banach spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/427699",
+  "module": "OMAStatements.S_mo_427699",
+  "file": "statements/mo-427699.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427699.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $X$ a Banach space and its continuous dual $X^*$. We know that if the dual norm $\\|\\cdot\\|^*$ of $X^*$ is Fréchet differentiable then $X$ is reflexive (e.g., see Theorem 8.6 in\n\nFabian, Marián; Habala, Petr; Hájek, Petr; Montesinos Santalucía, Vicente; Pelant, Jan; Zizler, Václav, Functional analysis and infinite-dimensional geometry, New York, NY: Springer. ix, 451 p. (2001). ZBL0981.46001.)\n\nIf the norm $\\|\\cdot\\|$ of $X$ is Frechet differentiable, does it imply that $X$ is reflexive? If not, could we construct a non-reflexive space $X$ such that $\\|\\cdot\\|$ is Frechet differentiable?",
+  "lean": "theorem main : ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X],\n    (∀ x : X, x ≠ 0 → DifferentiableAt ℝ (fun y : X => ‖y‖) x) →\n    Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ X)",
+  "solution": {
+    "problem_id": "mo-427699",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-427699.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:15.250596+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:46:59Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-466045",
+  "title": "Random partition of an interval – Dirichlet distributed?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/466045",
+  "module": "OMAStatements.S_mo_466045",
+  "file": "statements/mo-466045.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466045.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_1, \\ldots, X_N \\sim \\operatorname{Unif}[0,1]$ and consider the intervals between successive order statistics: $[0, X_{(1)}], [X_{(1)}, X_{(2)}], \\ldots, [X_{(N)}, 1]$.\n\nWhat is the distribution of this vector of interval lengths?\n\nI hypothesize that it is Dirichlet$(1, \\ldots, 1)$, but I cannot prove it and my literature search is taking me to obscure 1800s papers. Any thoughts?",
+  "lean": "theorem main :\n    ∀ (N : ℕ), 1 ≤ N →\n      ∀ (Ω : Type) [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω)\n        [MeasureTheory.IsProbabilityMeasure P] (X : Fin N → Ω → ℝ),\n        (∀ i, MeasureTheory.Measure.map (X i) P =\n          MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) 1)) →\n        ProbabilityTheory.iIndepFun X P →\n        MeasureTheory.Measure.map (fun ω => intervalLengths N (fun i => X i ω)) P =\n          dirichletOne N",
+  "solution": {
+    "problem_id": "mo-466045",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-466045.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:22.147293+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:47:04Z"
+}

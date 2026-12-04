@@ -1,0 +1,36 @@
+{
+  "id": "mo-462430",
+  "title": "One challenge encountered when dealing with the convergence of the AdaGrad-norm algorithm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/462430",
+  "module": "OMAStatements.S_mo_462430",
+  "file": "statements/mo-462430.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462430.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given $\\{X_{n},\\mathcal{F}_{n}\\}$ is an adapted process satisfying the following conditions:\n\n• $X_{n}>0,\\ \\forall\\ n>0.$\n\n• There exists $ \\epsilon>0,\\ \\sigma>0,$ such that $\\mathbb{E}(X_{n}^{2+\\epsilon}|\\mathcal{F}_{n-1})\\le \\sigma.$\n\n• $\\sum_{k=1}^{n}X^{2}_{k}\\rightarrow+\\infty\\ a.s..$\n\nThen can we acquire $\\lim_{n\\rightarrow+\\infty}\\frac{X_{n}}{\\sqrt{\\sum_{k=1}^{n}X_{k}^{2}}}=0\\ \\ a.s.?$",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (ℱ : Filtration ℕ mΩ) (X : ℕ → Ω → ℝ),\n      Adapted ℱ X →\n      (∀ n : ℕ, 0 < n → ∀ ω : Ω, 0 < X n ω) →\n      (∃ ε σ : ℝ, 0 < ε ∧ 0 < σ ∧ ∀ n : ℕ, 1 ≤ n →\n        P[fun ω => (X n ω) ^ (2 + ε) | ℱ (n - 1)] ≤ᵐ[P] fun _ => σ) →\n      (∀ᵐ ω ∂P, Tendsto (fun n => ∑ k ∈ Finset.Icc 1 n, (X k ω) ^ 2) atTop atTop) →\n      (∀ᵐ ω ∂P, Tendsto (fun n => X n ω / Real.sqrt (∑ k ∈ Finset.Icc 1 n, (X k ω) ^ 2))\n        atTop (nhds 0))",
+  "solution": {
+    "problem_id": "mo-462430",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-462430.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:20.653832+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:47:00Z"
+}

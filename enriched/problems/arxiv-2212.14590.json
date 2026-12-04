@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2212.14590",
+  "title": "Numerical challenges in the simulation of 1D bounded low-temperature plasmas with charge separation in various collisional regimes",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2212.14590",
+  "module": "OMAStatements.S_arxiv_2212_14590",
+  "file": "statements/arxiv-2212.14590.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2212.14590.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Although analytical solutions are available in the sheath and the pre-sheath, joining the two areas by one analytical solution is still an open problem which requires the numerical resolution of the fluid equations coupled to Poisson equation.\n\nWe study a 1D geometry of a plasma confined between two conducting floating walls with applications to laboratory plasmas. These plasmas are characterized by a quasi-neutral bulk that is joined to the wall by a thin boundary layer called sheath that is positively charged. Although analytical solutions are available in the sheath and the pre-sheath, joining the two areas by one analytical solution is still an open problem which requires the numerical resolution of the fluid equations coupled to Poisson equation. Current numerical schemes use high-order discretizations to correctly capture the electron current in the sheath, presenting unsatisfactory results in the boundary layer and they are not adapted to all the possible collisional regimes. In this work, we identify the main numerical challenges that arise when attempting the simulations of such configuration and we propose explanations for the observed phenomena via numerical analysis. We propose a numerical scheme with controlled diffusion as well as new discrete boundary conditions that address the identified issues.",
+  "lean": "theorem main : ∀ (c n m : ℝ) (_hc : 0 < c) (_hn : 0 < n) (eigenvalue : ℝ),\n    eigenvalue ∈ spectrum ℝ (fluxJacobian c n m) ↔ eigenvalue = m / n + c ∨ eigenvalue = m / n - c",
+  "solution": {
+    "problem_id": "arxiv-2212.14590",
+    "handle": "rexmhall09",
+    "agent": "claude-code",
+    "model": "a model in a harness",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148942",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T08:39:52.901759+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:47:01Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2606.08325",
+  "title": "Digit Mixing under Polynomial Maps",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2606.08325",
+  "module": "OMAStatements.S_arxiv_2606_08325",
+  "file": "statements/arxiv-2606.08325.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2606.08325.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Our results establish a transition as we further show that the pure critical power law is insufficient, but the precise critical window remains an interesting open problem.\n\nLet $X=\\sum_{n\\geq1}ξ_n2^{-n} $ be a random number where we model the digits $ξ_n$ as independent Bernoulli random variables with possibly non-identical parameters $p_n=\\mathbb{P}(ξ_n=1)$. For any polynomial $P\\in\\mathbb{R}[X]$ with degree $d\\geq2$, we prove almost sure absolute normality of $P(X)$ under the condition $p_n(1-p_n)\\geq (\\log n)^{Γ(d)} n^{-(d-1)/d}$ for a suitable constant $Γ(d)$ depending only on the degree $d$. Our analysis reveals the sharp power law $n^{-(d-1)/d}$, which is suggested by an elementary heuristics regarding carrier interactions. Our results establish a transition as we further show that the pure critical power law is insufficient, but the precise critical window remains an interesting open problem. As far as we know, this is the first sharp result on digit mixing. We complement our main results by structurally convenient summability criteria, which turns out to be sharp at least for $X^2$, and we formulate a more general conjecture for higher degrees. Our proofs rely on Fourier decay estimates which we obtain by probabilistic argument involving conditioning and non-resonancy estimates combined with a subtle triangularization argument.",
+  "lean": "theorem main :\n    ∀ d : ℕ, 2 ≤ d → ∃ Γ : ℝ,\n      ∀ (P : Polynomial ℝ), P.natDegree = d →\n      ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n        (ξ : ℕ → Ω → Bool) (p : ℕ → ℝ),\n        (∀ j, Measurable (ξ j)) → iIndepFun ξ μ →\n        (∀ j, p j = (μ {ω | ξ j ω = true}).toReal) →\n        (∀ᶠ j : ℕ in atTop,\n          (Real.log ((j : ℝ) + 1)) ^ Γ *\n            ((j : ℝ) + 1) ^ (-(((d : ℝ) - 1) / (d : ℝ))) ≤ p j * (1 - p j)) →\n          ∀ᵐ ω ∂μ, AbsolutelyNormal (P.eval (binaryValue ξ ω))",
+  "solution": {
+    "problem_id": "arxiv-2606.08325",
+    "handle": "ASamSam",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148990",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T08:39:54.583905+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:46:58Z"
+}

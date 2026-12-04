@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2508.04396",
+  "title": "Unimodality and Cluster Algebras from Surfaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2508.04396",
+  "module": "OMAStatements.S_arxiv_2508_04396",
+  "file": "statements/arxiv-2508.04396.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2508.04396.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that polynomials in this case are log-concave.\n\nWe prove that the rank polynomial of the lattice of order ideals of a loop fence poset is unimodal. This poset arises as the poset of join-irreducibles in the lattice of good matchings of loop graphs associated with notched arcs. Equivalently, such polynomials can be obtained by evaluating all coefficient variables in an F-polynomial at a single variable q. We also conclude that the rank polynomial of any tagged arc, whether plain or notched, is not only unimodal but also satisfies a symmetry condition known as almost interlacing. Furthermore, when the lamination consists of a single curve, the cluster expansion-evaluated by setting all cluster variables to 1 and all coefficient variables to q-is also unimodal. We conjecture that polynomials in this case are log-concave.",
+  "lean": "theorem main :\n    ∀ n (r : ℕ → ℕ), AlmostInterlacing n r →\n      ∀ i j, i ≤ j → j ≤ n →\n        (i + j + 2 ≤ n → r i ≤ r j) ∧ (n + 2 ≤ i + j → r j ≤ r i)",
+  "solution": {
+    "problem_id": "arxiv-2508.04396",
+    "handle": "parker-spec",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123758",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T00:43:24.621935+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:47:12Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-425071",
+  "title": "Sperner families that are inverse images along a surjection",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/425071",
+  "module": "OMAStatements.S_mo_425071",
+  "file": "statements/mo-425071.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425071.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A Sperner family on a set $A$ is set $S$ of subsets of $A$ such that none of the subsets in $S$ contains another subset in $S$.\n\nIf ${f : B \\rightarrow A}$ is a surjective function and $S$ is a Sperner family on $A$ then we can take the inverse images of the subsets in $S$ along $f$ to obtain a Sperner family ${f^{-1} S}$ on $B$.\n\nNow fix a Sperner family $T$ on a set $B$.\nFor set $A$ (necessarily of smaller cardinality than $B$):\nIs there a simple way to decide if there is a surjection ${B \\rightarrow A}$ and a Sperner family $S$ on $A$ such that ${f^{-1} S = T}$ ?\n\nFor example, it is obvious that any binary partition on $B$ is the inverse image of a partition along a function ${B \\rightarrow \\{ 0, 1 \\}}$.\nOn the other hand, for an arbitrary Sperner $T$ on $B$ and a given set $A$, I don't know a simple way to answer the question. Maybe it is possible to give an answer by looking at the sizes of the subsets in $T$?",
+  "lean": "theorem main : ∀ (A B : Type u) (T : Set (Set B)), IsAntichain (· ⊆ ·) T →\n    ((∃ (f : B → A) (S : Set (Set A)), Function.Surjective f ∧ IsAntichain (· ⊆ ·) S ∧\n      (fun U => f ⁻¹' U) '' S = T) ↔\n    Cardinal.mk (Set.range (profile T)) ≤ Cardinal.mk A ∧ Cardinal.mk A ≤ Cardinal.mk B)",
+  "solution": {
+    "problem_id": "mo-425071",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123896",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T00:58:42.354827+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:47:08Z"
+}

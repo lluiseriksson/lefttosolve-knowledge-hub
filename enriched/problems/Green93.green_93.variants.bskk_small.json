@@ -1,0 +1,85 @@
+{
+  "id": "Green93.green_93.variants.bskk_small",
+  "title": "Ben Green's Open Problem 93 — bskk small",
+  "source": "Green's 100 Open Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Field Theory",
+    "Number Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 31,
+  "fame": 70,
+  "points": 14,
+  "ref": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.93",
+  "module": "FormalConjectures.GreensOpenProblems.«93»",
+  "file": "FormalConjectures/GreensOpenProblems/93.lean",
+  "line": 123,
+  "proofFile": "proofs/Green93.green_93.variants.bskk_small.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Bary-Soroker, Koukoulopoulos and Kozma [BSKK23, Theorem 1(b)] proved that a random monic\npolynomial of degree $n$ whose coefficients are uniform on $N$ consecutive integers in $[-H, H]$\nwith $2 \\le N \\le 34$, and with nonzero constant term, is irreducible with probability at least\n$\\delta$. Here $\\delta > 0$ is an absolute constant, and $n$ must be at least an absolute constant\nand at least $(\\log H)^3$. We state it for the integers $\\{0, 1, \\dots, M\\}$ with\n$1 \\le M \\le 33$, so $N = M + 1$ and $H = M$. The condition on $(\\log H)^3$ is absorbed into\n$n_0$, because $M$ is bounded. The case $M = 1$ gives $p_n \\ge \\delta$ for large $n$ for the\npolynomial of `green_93`.",
+  "lean": "theorem green_93.variants.bskk_small :\n    ∃ δ : ℝ, 0 < δ ∧ ∃ n₀ : ℕ, ∀ M n : ℕ, 1 ≤ M → M ≤ 33 → n₀ ≤ n →\n      δ ≤ irreducibleProb M n",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Green93.green_93.variants.bskk_small.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ M : ℕ, 1 ≤ M → M ≤ 33 → ∃ s : ℕ, 1 ≤ s ∧ ∃ γ : ℝ, 1 / 2 ≤ γ ∧ γ < (s : ℝ) / 2 ∧\n    ∀ Q R l : ℕ, Q * R = 210 → 1 < Q → l < R →\n      ∑ k ∈ Finset.range Q, ‖(∑ j ∈ Finset.range (M + 1),\n        (Complex.exp (Complex.I * ((Real.pi / 105 : ℝ"
+    },
+    {
+      "id": "Green93.green_93.variants.bskk_small.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "by\n  classical\n  exact ∀ M : ℕ, 1 ≤ M → ∀ s : ℕ, 1 ≤ s → ∀ γ : ℝ, 1 / 2 ≤ γ →\n    (∀ Q R l : ℕ, Q * R = 210 → 1 < Q → l < R →\n      ∑ k ∈ Finset.range Q, ‖(∑ j ∈ Finset.range (M + 1),\n        (Complex.exp (Complex.I * ((Real.pi / 105 : ℝ) :"
+    },
+    {
+      "id": "Green93.green_93.variants.bskk_small.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "by\n  classical\n  exact ∀ M : ℕ, 1 ≤ M → ∀ θ : ℝ, 0 < θ → θ ≤ 1 / 2 →\n    (∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →\n      let p : Fin 4 → ℕ := ![2, 3, 5, 7]\n      let m : ℕ := ⌊θ * (n : ℝ) + (n : ℝ) ^ (88 / 100 : ℝ)⌋₊\n      (∑ d : Fin 4 → Fin (m + 1), ∑ "
+    },
+    {
+      "id": "Green93.green_93.variants.bskk_small.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ M : ℕ, 1 ≤ M → M ≤ 33 → ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →\n    (({a : Fin n → Fin (M + 1) |\n        (Green93.monicPoly fun j ↦ (a j : ℕ)).coeff 0 ≠ 0 ∧\n        ∃ q : ℤ[X], q.Monic ∧ Irreducible q ∧ 2 ≤ q.natDegree ∧ q.natDegree "
+    },
+    {
+      "id": "Green93.green_93.variants.bskk_small.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ M : ℕ, 1 ≤ M → M ≤ 33 → ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →\n    (({a : Fin n → Fin (M + 1) |\n        (Green93.monicPoly fun j ↦ (a j : ℕ)).coeff 0 ≠ 0 ∧\n        ∃ q : ℤ[X], q.Monic ∧ Irreducible q ∧ 2 ≤ q.natDegree ∧ q.natDegree "
+    },
+    {
+      "id": "Green93.green_93.variants.bskk_small.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ M : ℕ, 1 ≤ M → M ≤ 33 → ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →\n    (({a : Fin n → Fin (M + 1) |\n        (Green93.monicPoly fun j ↦ (a j : ℕ)).coeff 0 ≠ 0 ∧\n        ∃ g : ℤ[X], g.Monic ∧ 1 ≤ g.natDegree ∧ g.natDegree ^ 2 ≤ n ∧\n      "
+    },
+    {
+      "id": "Green93.green_93.variants.bskk_small.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ M : ℕ, 1 ≤ M → M ≤ 33 → ∃ θ : ℝ, 0 < θ ∧ θ < 1 / 2 ∧\n    ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →\n      (({a : Fin n → Fin (M + 1) |\n          (Green93.monicPoly fun j ↦ (a j : ℕ)).coeff 0 ≠ 0 ∧\n          ∃ g : ℤ[X], g.Monic ∧ n < g.n"
+    }
+  ],
+  "enriched_utc": "2026-12-04T08:47:23Z"
+}

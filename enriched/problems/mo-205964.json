@@ -1,0 +1,36 @@
+{
+  "id": "mo-205964",
+  "title": "Morse index in variational calculus",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/205964",
+  "module": "OMAStatements.S_mo_205964",
+  "file": "statements/mo-205964.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-205964.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f(t,x,v)$ be a smooth function on $\\mathbb{R}\\times \\mathbb{R}^n\\times \\mathbb{R}^n$, $\\mathcal{C}_{x,y}$ be the set of smooth paths $c:[0,1]\\to \\mathbb{R}^n$ with $c(0)=x,c(1)=y$, $E(c)$ be a functional on $\\mathcal{C}_{x,y}$ given by $\\displaystyle E(c)=\\int_0^1 f(t,c(t),\\dot c(t)) dt$. \n\nA path $c$ is critical, if the derivative of $E$ at $c$ is zero: $D_cE(\\delta c)=0$ for all variations $\\delta c\\in T_c \\mathcal{C}_{x,y}$ fixing the two endpoints. We consider the second derivative of $E$ at critical paths: $D^2_cE$, which is a symmetric bilinear form on $T_c \\mathcal{C}_{x,y}$. \n\nThe Morse index $i(c)$ of $c$ is defined as the supremum of $\\dim L$, where $L$ is a linear subspace of $T_c \\mathcal{C}_{x,y}$ on which $D^2_cE$ is negative definite.\n\nThe index $i(c)$ may not be finite, since $\\mathcal{C}_{x,y}$ is infinite dimensional. There is a sufficient condition. That is, let $H=\\partial_v^2 f$ be the Hessian matrix of $f$ with respect to the second variable $v$. \n\n• If $H(t,c(t),\\dot c(t))$ is positive definite for all $t\\in[0,1]$, then $i(c)$ is finite.\n\nThis proposition can be found in Professor Duistermaat's paper. I am not familiar with this and couldn't follow his …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (f : ℝ × (Fin n → ℝ) × (Fin n → ℝ) → ℝ) (c : ℝ → Fin n → ℝ),\n      ContDiff ℝ ∞ f → ContDiff ℝ ∞ c → IsCritical f c →\n      (∀ t ∈ Set.Icc (0 : ℝ) 1, (hessV f t (c t) (deriv c t)).PosDef) →\n      ∃ N : ℕ, ∀ L : Submodule ℝ (ℝ → Fin n → ℝ),\n        (∀ h ∈ L, IsVariation h) →\n        (∀ h ∈ L, h ≠ 0 → secondVariation f c h < 0) →\n        Module.rank ℝ L ≤ (N : Cardinal)",
+  "solution": {
+    "problem_id": "mo-205964",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114999",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T00:58:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:47:08Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-470412",
+  "title": "Holomorphic non vanishing modular form",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/470412",
+  "module": "OMAStatements.S_mo_470412",
+  "file": "statements/mo-470412.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470412.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{O}(\\mathcal{H})^\\times$ be the multiplicativee group of holomorphic functions on the Poincaré half-plane $\\mathcal{H}$ that do not vanish there.\n\nLet $j(g,z)=(cz+d)$ and $gz=(az+b)/(cz+d)$ when $g$ is the matrix $\\bigl(\\begin{smallmatrix} a & b\\\\ c & d\\end{smallmatrix}\\bigr)$ and $z\\in\\mathcal{H}$.\n\nFor which values of $k\\in\\mathbb{Z}$, $k\\neq 0$, are there functions $a\\in\\mathcal{O}(\\mathcal{H})^\\times$ such that,\n$$\n\\forall g\\in\\mathrm{SL}(2,\\mathbb{Z})\\quad\\forall z\\in\\mathcal{H}\\quad a(gz)=j(g,z)^ka(z) ?\n$$\n\nNecessarily, $k$ is even and $a$ is periodic with period $1$, so I can talk about regularity at infinity.\n\nIf I add a condition of meromorphy at infinity, the function $a$ is necessarily a modular function of weight $k$, the formula $k/12$ implies that the order of $f$ at infinity is $k/12$ and $k$ must be a multiple of $12$: in this case, $\\Delta^{k/12}$ is suitable where $\\Delta$ is the unique weight $12$ primitive form with level $1$.\n\nSo let's write $k=12q+r$ with $r\\in\\{2,4,6,8,10\\}$. If there exists a function $a$ as a solution, then the function $a/\\Delta^q$, which is an element of $\\mathcal{O}(\\mathcal{H})^\\times$, is a solution to the problem by …",
+  "lean": "theorem main : ∀ k : ℤ, k ≠ 0 →\n    ((∃ a : ℂ → ℂ, DifferentiableOn ℂ a {z : ℂ | 0 < z.im} ∧\n        (∀ z : ℂ, 0 < z.im → a z ≠ 0) ∧\n        ∀ g : Matrix.SpecialLinearGroup (Fin 2) ℤ, ∀ z : ℂ, 0 < z.im →\n          a ((((g 0 0 : ℤ) : ℂ) * z + ((g 0 1 : ℤ) : ℂ)) /\n              (((g 1 0 : ℤ) : ℂ) * z + ((g 1 1 : ℤ) : ℂ))) =\n            (((g 1 0 : ℤ) : ℂ) * z + ((g 1 1 : ℤ) : ℂ)) ^ k * a z) ↔ 12 ∣ k)",
+  "solution": {
+    "problem_id": "mo-470412",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-470412.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:23.265234+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:47:03Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-235667",
+  "title": "Getting an a priori energy estimate from PDE weak formulation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/235667",
+  "module": "OMAStatements.S_mo_235667",
+  "file": "statements/mo-235667.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235667.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On a bounded domain $\\Omega$, I have two functions $u$ and $v$ in $L^2(0,T;H^1(\\Omega))\\cap H^1(0,T;(H^1(\\Omega))^*)$ satisfying\n$$\\frac{d}{dt}\\int u^2 + c_1\\int |\\nabla u|^2 + n\\int u^2 \\leq n\\int uv$$\nand \n$$\\frac{d}{dt}\\int v^2 + c_2\\int |\\nabla v|^2 \\leq \\frac{c_1}{2}\\int |\\nabla u|^2$$\nwhere all integrals are over $\\Omega$ and $c_1$ and $c_2$ are constants independent of $n$.\n\nSuppose that $u(0)$ and $v(0)$ are in $L^\\infty$, and additionally, the mean value of $v(t)$ over $\\Omega$ is a constant (independent of time). Note that Poincare's inequality is not available for $u$ (unless you subtract the mean value, of course).\n\nI am wondering if I can find a uniform bound on $u$ and/or $v$ in $L^2(0,T;L^2)$ or a better space independent of $n$ (I want to send $n$ to infinity so am looking for these bounds). \n\nI had hoped that the lower order term in the $u$ inequality would help, since there is no $n$ dependence for the $v$ equation. Of course, one can add the two inequalities to remove the gradient of $u$ on the $v$ inequality, and try to multiply by an integrating factor, however, it does not give me what I want.",
+  "lean": "theorem main :\n    ∀ (T c₁ c₂ : ℝ), 0 < T → 0 < c₁ → 0 < c₂ →\n    ∀ (u₀ v₀ : ℝ → ℝ), ContDiff ℝ ∞ u₀ → ContDiff ℝ ∞ v₀ →\n      ∃ M : ℝ, ∀ (n : ℕ) (u v : ℝ → ℝ → ℝ),\n        SatisfiesEnergySystem T c₁ c₂ n u₀ v₀ u v →\n        (∫ t in (0 : ℝ)..T, ∫ x in (0 : ℝ)..1, (u t x) ^ 2) ≤ M ∨\n        (∫ t in (0 : ℝ)..T, ∫ x in (0 : ℝ)..1, (v t x) ^ 2) ≤ M",
+  "solution": {
+    "problem_id": "mo-235667",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149033",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T08:39:50.354261+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:47:03Z"
+}
