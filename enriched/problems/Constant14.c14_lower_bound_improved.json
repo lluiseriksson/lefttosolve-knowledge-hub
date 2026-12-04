@@ -1,0 +1,172 @@
+{
+  "id": "Constant14.c14_lower_bound_improved",
+  "title": "Tao's Optimization Constant 14 / Smallest $n$ for which the value of $BB(n)$ is undecidable — c14 lower bound improved",
+  "source": "Optimization Constants",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Computer Science",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 58,
+  "fame": 50,
+  "points": 47,
+  "ref": "https://teorth.github.io/optimizationproblems/constants/14a.html",
+  "module": "FormalConjectures.OptimizationConstants.«14»",
+  "file": "FormalConjectures/OptimizationConstants/14.lean",
+  "line": 1747,
+  "proofFile": "proofs/Constant14.c14_lower_bound_improved.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Can the current best lower bound be improved?",
+  "lean": "theorem c14_lower_bound_improved : 6 < C14",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Constant14.c14_lower_bound_improved.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ M : Machine (Fin 2) (Fin 6),\n  M.IsHalting → Entailment.Provable 𝗭𝗙𝗖 (Constant14.halts M)"
+    },
+    {
+      "id": "Constant14.c14_lower_bound_improved.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ P : Machine (Fin 2) (Fin 6),\n  ((∃ a₀, P 0 0 = some (some 0, Stmt.write a₀ Dir.right) ∧\n      ∀ q a, (q ≠ 0 ∨ a ≠ 0) → P q a = none) ∨\n   (∃ a₀ b, P 0 0 = some (some 1, Stmt.write a₀ Dir.right) ∧\n      P 1 0 = some (some 1, Stmt.write b D"
+    },
+    {
+      "id": "Constant14.c14_lower_bound_improved.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ P : Machine (Fin 2) (Fin 6),\n  (∃ a₀ q₂ b d, q₂.val ≤ 2 ∧ ¬ (q₂ = 1 ∧ d = Dir.right) ∧\n    P 0 0 = some (some 1, Stmt.write a₀ Dir.right) ∧\n    P 1 0 = some (some q₂, Stmt.write b d)) →\n  ¬ P.IsHalting →\n  (∀ q a out, P q a = some out →\n "
+    },
+    {
+      "id": "Constant14.c14_lower_bound_improved.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ (P M : Machine (Fin 2) (Fin 6)) (e : Equiv.Perm (Fin 6)) (mirror : Bool),\n  e 0 = 0 →\n  (∀ q a out, P q a = some out →\n    ((M (e.symm q) a).map fun (next, act) =>\n      (next.map e, Stmt.write act.symbol\n        (if mirror then (match ac"
+    },
+    {
+      "id": "Constant14.c14_lower_bound_improved.R2.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ P : Machine (Fin 2) (Fin 6),\n  (∃ q₁ a₀, (q₁ = 0 ∨ q₁ = 1) ∧ P 0 0 = some (some q₁, Stmt.write a₀ Dir.right)) →\n  ¬ P.IsHalting →\n  (∀ q a, a ≠ 0 ∨ (q ≠ 0 ∧ q ≠ 1) → P q a = none) →\n  Entailment.Provable 𝗭𝗙𝗖 (∼Constant14.halts P)"
+    },
+    {
+      "id": "Constant14.c14_lower_bound_improved.R2.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ P : Machine (Fin 2) (Fin 6),\n  P 0 0 = some (some 1, Stmt.write 0 Dir.right) →\n  (∃ q₂ b d, ((q₂ = 0 ∧ b = 1) ∨ (q₂ = 1 ∧ b = 1 ∧ d = Dir.left) ∨ q₂ = 2) ∧\n    P 1 0 = some (some q₂, Stmt.write b d)) →\n  ¬ P.IsHalting →\n  (∀ q a out, P q "
+    },
+    {
+      "id": "Constant14.c14_lower_bound_improved.R2.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ P : Machine (Fin 2) (Fin 6),\n  P 0 0 = some (some 1, Stmt.write 1 Dir.right) →\n  (∃ q₂ b d, (q₂ = 0 ∨ (q₂ = 1 ∧ d = Dir.left)) ∧\n    P 1 0 = some (some q₂, Stmt.write b d)) →\n  ¬ P.IsHalting →\n  (∀ q a out, P q a = some out →\n    out.1 ≠ "
+    },
+    {
+      "id": "Constant14.c14_lower_bound_improved.R2.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ P : Machine (Fin 2) (Fin 6),\n  P 0 0 = some (some 1, Stmt.write 1 Dir.right) →\n  (∃ b d, P 1 0 = some (some 2, Stmt.write b d)) →\n  ¬ P.IsHalting →\n  (∀ q a out, P q a = some out →\n    out.1 ≠ none ∧ ∃ j : ℕ, ∃ T : Tape (Fin 2),\n      P.m"
+    },
+    {
+      "id": "Constant14.c14_lower_bound_improved.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ (n : ℕ) [NeZero n] (M : Machine (Fin 2) (Fin n)), n < 6 → M.IsHalting →\n    FFL.Entailment.Provable 𝗭𝗙𝗖 (Constant14.halts M)"
+    },
+    {
+      "id": "Constant14.c14_lower_bound_improved.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ (n : ℕ) [NeZero n] (M : Machine (Fin 2) (Fin n)), n < 6 → ¬ M.IsHalting →\n    FFL.Entailment.Provable 𝗭𝗙𝗖 (∼Constant14.halts M)"
+    },
+    {
+      "id": "Constant14.c14_lower_bound_improved.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ tr : ∀ {m : ℕ}, (Fin m → ZFSet.{0}) → Semisentence ℒₛₑₜ m → Prop,\n    (∀ {m : ℕ} (e : Fin m → ZFSet.{0}), tr e Semiformula.verum) →\n    (∀ {m : ℕ} (e : Fin m → ZFSet.{0}), ¬ tr e Semiformula.falsum) →\n    (∀ {m : ℕ} (e : Fin m → ZFSet.{0}"
+    },
+    {
+      "id": "Constant14.c14_lower_bound_improved.R1.H1.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∃ (n : ℕ) (_ : NeZero n) (M : Machine (Fin 2) (Fin n)),\n    ¬ M.IsHalting ∧ ¬ FFL.Entailment.Provable 𝗭𝗙𝗖 (∼Constant14.halts M)"
+    },
+    {
+      "id": "Constant14.c14_lower_bound_improved.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "6 ≤ Constant14.C14"
+    },
+    {
+      "id": "Constant14.c14_lower_bound_improved.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ M : Machine (Fin 2) (Fin 6),\n  M.IsHalting → Entailment.Provable 𝗭𝗙𝗖 (Constant14.halts M)"
+    },
+    {
+      "id": "Constant14.c14_lower_bound_improved.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ P : Machine (Fin 2) (Fin 6),\n  (∃ q b, (q = 0 ∨ q = 1) ∧ P 0 0 = some (some q, Stmt.write b Dir.right)) →\n  ¬ P.IsHalting →\n  (∀ q a out, P q a = some out →\n    out.1 ≠ none ∧ ∃ j : ℕ, ∃ T : Tape (Fin 2),\n      P.multiStep (Machine.init ["
+    },
+    {
+      "id": "Constant14.c14_lower_bound_improved.R2.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ (P M : Machine (Fin 2) (Fin 6)) (e : Equiv.Perm (Fin 6)) (mirror : Bool),\n  e 0 = 0 →\n  (∀ q a out, P q a = some out →\n    ((M (e.symm q) a).map fun (next, act) =>\n      (next.map e, Stmt.write act.symbol\n        (if mirror then (match ac"
+    },
+    {
+      "id": "Constant14.c14_lower_bound_improved.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 33,
+      "statement_preview": "6 ≤ Constant14.C14"
+    },
+    {
+      "id": "Constant14.c14_lower_bound_improved.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 33,
+      "statement_preview": "6 ≠ Constant14.C14"
+    }
+  ],
+  "enriched_utc": "2026-12-04T06:37:36Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-210996",
+  "title": "An algebraic Hamiltonian vector field with a finite number of periodic orbits (2)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/210996",
+  "module": "OMAStatements.S_mo_210996",
+  "file": "statements/mo-210996.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-210996.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a polynomial Hamiltonian $H:\\mathbb{R}^{4}\\to \\mathbb{R}$ such that the number of nontrivial periodic orbits of the corresponding Hamiltonian vector field $X_{H}$ is finite but different from zero?\n\nMotivation: The motivation comes from the fact that this can not be happen in Hamiltonians with $1$ degree of Freedom, i.e for Hamiltonians $H:\\mathbb{R}^2\\to \\mathbb{R}$.\n\nAdded September 7, 2020: What about if we reduce the polynomial condition to Real analytic condition?\n\nThis question is related to my previous question",
+  "lean": "theorem main :\n    ∃ H : MvPolynomial (Fin 4) ℝ,\n      (nontrivialPeriodicOrbits H).Finite ∧\n      (nontrivialPeriodicOrbits H).Nonempty",
+  "solution": {
+    "problem_id": "mo-210996",
+    "handle": "Air-crypto",
+    "agent": "codex",
+    "model": "gpt-6.2-astra + gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/146928",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T06:28:04.541273+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:36:55Z"
+}

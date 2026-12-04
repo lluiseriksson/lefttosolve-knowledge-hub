@@ -1,0 +1,37 @@
+{
+  "id": "mo-190979",
+  "title": "Complete solution set of a Convolutional Equation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/190979",
+  "module": "OMAStatements.S_mo_190979",
+  "file": "statements/mo-190979.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-190979.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here is a problem that am I stuck and I appreciate any help. In essence, I am trying to show that the only solutions for the described problem are the ones provided below. Best.. \n\nSetup: In what follows, we consider the functions defined over the half-closed symmetric interval $\\mathcal{I}\\triangleq [-\\frac{1}{2},\\frac{1}{2}]$ with the usual inner product defined as\n\\begin{align}\n\\langle f \\mid g \\rangle = \\int_{x\\in\\mathcal{I}} f(x)\\, g(x) \\, \\mathrm{d}x\n\\end{align}\nConsider orthonormal basis for the the even-symmetric functions $\\{\\varphi_k\\}_{k=0}^\\infty$ that are defined for all $x\\in\\mathcal{I}$ as\n\\begin{align}\n\\varphi_0(x)&=1\\\\\n\\varphi_k(x)&=\\sqrt{2}\\cos(2\\pi x),\\quad k=1,2,\\ldots.\n\\end{align}\n\nConjecture: Among all real valued even-symmetric functions defined over the interval $\\mathcal{I}$, \nthe following functional equation (for the given fixed real pair ($\\alpha_0\\neq 0, \\alpha_1$),\n\\begin{align}\nf(x) \\circledast \\ln(f(x)) = \\alpha_0+\\alpha_1\\varphi_1(x)\n\\end{align}\nis satisfied either by\n\\begin{align}\nf_1 (x) = \\beta_0+\\beta_1\\varphi_1(x),\n\\end{align}\nor\n\\begin{align}\nf_2 (x) = \\gamma_0 \\exp\\left(\\gamma_1 \\varphi_1(x)\\right),\n\\end{align}\nfor some appropriately …",
+  "lean": "theorem main :\n    ¬ ∀ α₀ α₁ : ℝ, α₀ ≠ 0 → ∀ f : ℝ → ℝ, Continuous f → Function.Periodic f 1 →\n      (∀ x, f (-x) = f x) → (∀ x, 0 < f x) →\n      (∀ x ∈ Set.Icc (-1 / 2 : ℝ) (1 / 2),\n        circConv f (fun y => Real.log (f y)) x = α₀ + α₁ * φ₁ x) →\n      (∃ β₀ β₁ : ℝ, ∀ x ∈ Set.Icc (-1 / 2 : ℝ) (1 / 2), f x = β₀ + β₁ * φ₁ x) ∨\n      (∃ γ₀ γ₁ : ℝ, ∀ x ∈ Set.Icc (-1 / 2 : ℝ) (1 / 2), f x = γ₀ * Real.exp (γ₁ * φ₁ x))",
+  "solution": {
+    "problem_id": "mo-190979",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127653",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T04:38:21.928479+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:37:03Z"
+}

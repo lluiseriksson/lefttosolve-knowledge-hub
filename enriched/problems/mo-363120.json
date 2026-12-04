@@ -1,0 +1,53 @@
+{
+  "id": "mo-363120",
+  "title": "Players alternate moving a $\\{\\swarrow,\\uparrow,\\rightarrow\\}$ piece on a chessboard",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 42,
+  "points": 53,
+  "ref": "https://mathoverflow.net/questions/363120",
+  "module": "OMAStatements.S_mo_363120",
+  "file": "statements/mo-363120.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Edit $5.$ $-$ Did not manage to get in contact with the supposed competition. Second attempt at offering a bounty reward for any progress on this.\n\nEdit $4.$ $-$ Proposing to reopen the question (the related competition should be over by now).\n\nEdit $3.$ $-$ I have just found out that the linked competition (see the \"Edit $1$.\") is still ongoing. Please close and hide this question and its counterpart (see the \"Remark.\"), until the competition is over.\n\nEdit $2$. $-$ I've added strategies for solving some simple squares (tiles).\n\nEdit $1$. $-$ This problem is equivalent to the problem $20.\\space b)$ from Завдання ХХIIІ ТЮМ (2020 р.) which talks about the divisors of $10^{2k}$ where legal moves are $\\{\\div 10, \\times 2,\\times 5\\}$ to move from the previous divisor to the next one, and you can't revisit a divisor. But, it appears they did not publish the solutions. $-$ Thank you Witold for the reference.\n\nRemark. This problem is equivalent to the even case of the exponent $n=2k$ of the following problem: Winning strategy in a game with the positive divisors of $10^n$ from MSE. (This is a partial cross-post.)\n\nProblem\n\nThe $\\{\\swarrow,\\uparrow,\\rightarrow\\}$ piece game\n\nConsider an …",
+  "lean": "theorem main :\n    ∀ (k : ℕ) (start : Square k),\n      Even start.1.val → Even start.2.val →\n        ∀ first : Square k, Step start first → first ≠ start →\n          Winning k first {start, first}",
+  "solution": {
+    "problem_id": "mo-363120",
+    "handle": "bdolan02",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/147143",
+    "points": 53,
+    "contributors": null,
+    "created_at": "2026-12-04T06:33:22.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-363120.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 26,
+      "statement_preview": "∀ (size : ℕ) (start first : Square size),\n  Even start.1.val → Even start.2.val → start.1.val + 4 ≤ start.2.val →\n  ((first.1 = start.1 ∧ first.2.val = start.2.val + 1) ∨\n   (first.1.val = start.1.val + 1 ∧ first.2 = start.2)) →\n  Winning s"
+    },
+    {
+      "id": "mo-363120.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 26,
+      "statement_preview": "∀ (size : ℕ) (start first : Square size),\n  Even start.1.val → Even start.2.val → start.1.val ≤ start.2.val → start.2.val < 2 * size →\n  (start.1.val ≠ 2 ∨ start.2.val ≠ 2) →\n  first.1.val + 1 = start.1.val → first.2.val + 1 = start.2.val →"
+    }
+  ],
+  "enriched_utc": "2026-12-04T06:37:04Z"
+}

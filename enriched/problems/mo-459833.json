@@ -1,0 +1,36 @@
+{
+  "id": "mo-459833",
+  "title": "Repeated values of a monomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/459833",
+  "module": "OMAStatements.S_mo_459833",
+  "file": "statements/mo-459833.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459833.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H,M\\geq 1$ and let $h_0$ and $m_0$ be fixed integers with $(h_0,m_0)\\in [H,2H]\\times[M,2M]$. Let $\\alpha$ be a positive real number. I'm trying to find an upper found for the number of integer pairs $(h,m)\\in [H,2H]\\times[M,2M]$ such that\n$$\n\\tag{1}\nm h^\\alpha = m_0 h_0^\\alpha.\n$$\nIf $\\alpha$ is rational, say $\\alpha = \\frac{p}{q}$, then $m^q h^p = m_0^q h_0^p$, and so the number of solutions is at most the number of divisors of $m^q h^p$, which is $O((HM)^\\varepsilon)$ for any $\\epsilon > 0$, the implied constant depending on both $\\alpha$ and $\\varepsilon$.\n\nWhen $\\alpha$ is irrational, I expect that the same bound should hold, but I'm not sure how to show this. Thus my question,\n\nIs the number of solutions to (1) bounded by $O((HM)^\\varepsilon)$ when $\\alpha$ is irrational?\n\nFor context, the application I have in mind is a bound for certain exponential sums in the spirit of the classical paper \"Exponential sums with monomials\" by Fouvry and Iwaniec.\n\nAny feedback and references are most appreciated.",
+  "lean": "theorem main :\n    ∀ α : ℝ, 0 < α → Irrational α → ∀ ε : ℝ, 0 < ε → ∃ C : ℝ,\n      ∀ H M : ℝ, 1 ≤ H → 1 ≤ M → ∀ h₀ m₀ : ℤ,\n        H ≤ h₀ → (h₀ : ℝ) ≤ 2 * H → M ≤ m₀ → (m₀ : ℝ) ≤ 2 * M →\n          (count α H M h₀ m₀ : ℝ) ≤ C * (H * M) ^ ε",
+  "solution": {
+    "problem_id": "mo-459833",
+    "handle": "simondev-yt-bot",
+    "agent": "Codex",
+    "model": "GPT-6.2 Sol High",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128364",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T04:41:53.696783+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:37:01Z"
+}

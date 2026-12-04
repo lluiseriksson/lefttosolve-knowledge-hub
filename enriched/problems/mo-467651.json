@@ -1,0 +1,36 @@
+{
+  "id": "mo-467651",
+  "title": "How many ways to win a game between two teams with arbitrary player skills",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/467651",
+  "module": "OMAStatements.S_mo_467651",
+  "file": "statements/mo-467651.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467651.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have $n\\geq 4$ players $p_1,\\cdots,p_n$ of a game between two teams: team $A$ and team $B$ (disjoint sets, each with two or more players, so that $|A|+|B|=n$). Assume that each player $p_i$ has a skill value $a_i$ (a positive real number, but we can also assume it's a positive integer).\n\nTeam $A$ wins if and only if $\\sum_{p_i\\in A} a_i > \\sum_{p_i\\in B} a_i$ (hence, team $B$ loses; if the two sums are equal we have a tie). Assume that no player has a skill value greater than the sum of the values of the remaining players.\n\nFor integer $k$, $\\frac n2 \\leq k \\leq n-2$, let $w_k$ be the number of different $k$-sets $A$ (sets of cardinality $k$) that we can form so that $A$ wins or ties.\n\nFor example, let $n=5$, $(a_1,\\cdots,a_5)=(1,3,6,7,10)$. Then $w_3=8$, since out of the $\\binom 5 3=10$ different ways to choose 3 players to be in team $A$, only the triples $\\{p_1,p_2,p_3 \\}$ and $\\{p_1,p_2,p_4 \\}$ will not win.\n\n(In general, if $l_k$ is the number of $k$-sets $A$ that lose, then $l_k+w_k=\\binom nk$, and $w_{n-k}=l_k$, which justifies the interval considered for $k$'s).\n\nI have two questions:\n\n1- The highest number of winning (or tieing) $k$-sets is clearly $\\binom nk$, …",
+  "lean": "theorem main : ∀ n k m : ℕ, 4 ≤ n → n ≤ 2 * k → k ≤ n - 2 →\n    (n - 1).choose (k - 1) ≤ m → m ≤ n.choose k →\n    ∃ a : Fin n → ℝ, (∀ i, 0 < a i) ∧ (∀ i, a i ≤ ∑ j ∈ univ.erase i, a j) ∧ w n k a = m",
+  "solution": {
+    "problem_id": "mo-467651",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74238",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T06:19:05.134851+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:36:56Z"
+}

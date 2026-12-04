@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2607.18206",
+  "title": "On the minimum size of maximal $k$-wise intersecting families",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2607.18206",
+  "module": "OMAStatements.S_arxiv_2607_18206",
+  "file": "statements/arxiv-2607.18206.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2607.18206.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The case $k = 3$ is known for all sufficiently large $n$, but the problem remains open for all $k \\geqslant 4$.\n\nA family $\\mathcal{F}$ of subsets of $[n] := \\{1,2,\\ldots, n\\}$ is called maximal $k$-wise intersecting if every collection of at most $k$ members of $\\mathcal{F}$ has a non-empty intersection, and adding any other set to $\\mathcal{F}$ breaks this property. An old question by Erdős and Kleitman from 1974 asks for the minimum size of a maximal $k$-wise intersecting family. The case $k = 3$ is known for all sufficiently large $n$, but the problem remains open for all $k \\geqslant 4$. The previous best-known upper bound is by Janzer, which has a leading term $(k-1)2^{k-3}2^{n/(k-1)}$ for sufficiently large $n$ divisible by $k-1$. In this note, we improve this bound to $(4k-10)2^{n/(k-1)}$, which reduces the dependence on $k$ in the leading coefficient from exponential to linear and is within a factor of $4$ of the known lower bound.",
+  "lean": "theorem main :\n    ∀ k n : ℕ, 4 ≤ k → (k - 1) * (k - 2) ≤ n → (k - 1) ∣ n →\n      ∃ F : Finset (Finset (Fin n)), MaximalKWiseIntersecting n k F ∧\n        F.card ≤ (4 * k - 10) * 2 ^ (n / (k - 1)) - 7 * (k - 2)",
+  "solution": {
+    "problem_id": "arxiv-2607.18206",
+    "handle": "alireza-karimi",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172165#proofs/arxiv-2607.18206.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-02T04:49:53.946873+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:36:59Z"
+}

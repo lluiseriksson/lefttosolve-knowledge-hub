@@ -1,0 +1,37 @@
+{
+  "id": "mo-321017",
+  "title": "A geometrical problem in terms of a convex function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/321017",
+  "module": "OMAStatements.S_mo_321017",
+  "file": "statements/mo-321017.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321017.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I wish to know whether the following problem has ever been investigated.\n\nLet $D$ be a convex domain in ${\\mathbb R}^d$, with smooth boundary $\\partial D$. Let $\\vec V:\\partial D\\rightarrow{\\mathbb R}^d$ be a smooth vector field (mind that it is defined on the boundary only), satisfying the restrictions\n$$\\int_{\\partial D}\\vec V\\,ds=0,\\qquad\\int_{\\partial D}\\vec V\\times x\\,ds=0.$$\nThe last one just means that the integral of every $v_ix_j-v_jx_i$ vanishes. Assume also $\\vec V\\cdot\\vec n\\ge0$, where $\\vec n$ is the outward unit normal.\n\n Does there exists a convex function $\\phi:D\\rightarrow{\\mathbb R}^d$, such that\n $$\\widehat{{\\rm D}^2\\phi}\\,\\vec n=\\vec V\\qquad\\hbox{over }\\partial D\\,?$$\n Hereabove $\\widehat M$ is the cofactor matrix of $M$.\n\nThe integral conditions above are \"obviously\" necessary for the PDE to have a solution, and the sign condition is needed for the convexity of $\\phi$.\n\nThe answer is yes at lesat when $d=2$, where the differential equation is just linear.",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 0 < d → ∀ (D : Set (Space d)),\n      IsOpen D → D.Nonempty → Convex ℝ D → ∀ ν : Space d → Space d, SmoothNormal D ν →\n      ∀ V : Space d → Space d, ContDiffOn ℝ ⊤ V (frontier D) →\n      let σ := (Measure.euclideanHausdorffMeasure (d - 1) : Measure (Space d)).restrict (frontier D)\n      (∀ i, Integrable (fun x => V x i) σ ∧ ∫ x, V x i ∂σ = 0) →\n      (∀ i j, let m := fun x : Space d => V x i * x j - V x j * x i\n        Integrable m σ ∧ ∫ x, m x ∂σ = 0) →\n      (∀ x ∈ frontier D, 0 ≤ ⟪V x, ν x⟫) →\n      ∃ φ : Space d → ℝ, ContDiffOn ℝ 2 φ (closure D) ∧\n        (∀ x ∈ closure D, (hessian D φ x).PosSemidef) ∧\n        ∀ x ∈ frontier D, (hessian D φ x).adjugate.transpose *ᵥ (ν x : Fin d → ℝ) = V x",
+  "solution": {
+    "problem_id": "mo-321017",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128248",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T04:38:24.924491+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:37:02Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "Erdos963.erdos_963.parts.ii.R1.H4.R1.H2.R1.H1.R1.H2",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 60,
+  "ref": null,
+  "module": "OMAReductions.R_Erdos963_erdos_963_parts_ii_R1_H4_R1_H2_R1_H1_R1",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/Erdos963.erdos_963.parts.ii.R1.H4.R1.H2.R1.H1.R1.H2.lean",
+  "parent": "Erdos963.erdos_963.parts.ii.R1.H4.R1.H2.R1.H1",
+  "reduction": "Erdos963.erdos_963.parts.ii.R1.H4.R1.H2.R1.H1.R1",
+  "statement": "∀ P : Finset ℤ, (∀ x ∈ P, 0 < x) →\n    (∀ D ⊆ P, D.card = 7 → ¬ AddDissociated (D : Set ℤ)) → P.card < 2 ^ 6",
+  "lean": "",
+  "solution": {
+    "problem_id": "Erdos963.erdos_963.parts.ii.R1.H4.R1.H2.R1.H1.R1.H2",
+    "handle": "jleguina",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/92166#closed",
+    "points": 1,
+    "contributors": [
+      "jleguina"
+    ],
+    "created_at": "2026-11-30T02:59:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:37:07Z"
+}

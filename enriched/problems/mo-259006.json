@@ -1,0 +1,36 @@
+{
+  "id": "mo-259006",
+  "title": "A question in inverse Galois Theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/259006",
+  "module": "OMAStatements.S_mo_259006",
+  "file": "statements/mo-259006.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259006.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{G}= \\{g_1,\\dots,g_n\\}$ be a finite group and $\\rho$ its regular representation. Let $x_1,\\dots,x_n$ be indeterminates and let $x = (x_1,\\dots,x_n)^\\top$. Let the matrix $G$ be defined through $G = (\\rho(g_1)x,\\dots,\\rho(g_n)x)$ and let $A'$ be the matrix $A' = \\text{diag}(x_1,\\dots,x_n)$.\n\nConsider the matrix $A = G A' G^{-1}$.\nSuppose there exists $\\alpha = (\\alpha_1,\\dots,\\alpha_n) \\in \\mathbb{C}^n$ such that\n\n• $\\det(G(\\alpha)) \\neq 0$\n\n• $A = A(\\alpha)$ has rational coefficients\n\n• the characteristic polynomial $X_A(t)$ is irreducible over $\\mathbb{Q}$.\n\nIs it true that $\\mathrm{Gal}(X_A(t) / \\mathbb{Q}) = \\mathbb{G}$?\n\nI have written a proof down, but am a bit unsure about it and would be very happy if someone finds a different proof and shares it.\n\nEdit:\nI uploaded the proof. I would be very happy on your comments regarding if the proof is correct or not.\nHere is the link.",
+  "lean": "theorem main : ∀ (G : Type*) [Group G] [Fintype G] [DecidableEq G] (α : G → ℂ),\n    (groupMat α).det ≠ 0 → ∀ B : Matrix G G ℚ,\n    B.map (algebraMap ℚ ℂ) = groupMat α * Matrix.diagonal α * (groupMat α)⁻¹ →\n    Irreducible B.charpoly → Nonempty (B.charpoly.Gal ≃* G)",
+  "solution": {
+    "problem_id": "mo-259006",
+    "handle": "Sebastian-J-U",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/146851",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T06:28:01.96727+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:36:49Z"
+}

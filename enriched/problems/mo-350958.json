@@ -1,0 +1,36 @@
+{
+  "id": "mo-350958",
+  "title": "Best two round game organization",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/350958",
+  "module": "OMAStatements.S_mo_350958",
+  "file": "statements/mo-350958.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350958.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider some game (say, table tennis) with two players, in each play outcome is random and independent from previous outcomes. Assume also that probability of winning is fixed for first player and equals to $p$. \n\nIf $n$ is odd integer, probability that first player wins more than half of games is \n$$\nf_n(p) = \\sum_{k\\ =\\frac{n+1}2}^{n} \\binom n k p^k(1-p)^{n-k}.\n$$\n\nSo, which assume there are another odd integer $m$. If there are $m$ rounds with $n$ plays each, probability that first player wins is exactly $f_m(f_n(p))$. \n\nThe question is: how to compare $f_n(f_m(p))$ and $f_m(f_n(p))$? Which scheme has better \"polorazing\" properties? I'm particulary interested in case when $p$ is close to $\\frac 1 2$, say $p = \\frac 1 2 + \\varepsilon$. How to compare values in this points? \n\nI'm also interested in comparison with function $f_{nm}(p)$. \n\nI have a feeling this is may be connected to analysis of boolean functions and Fourier transform on Boolean cube, but is didn't found appropriate tag.",
+  "lean": "theorem main :\n    (∀ m n : ℕ, Odd m → Odd n → 3 ≤ m → m < n →\n      ∃ δ > 0, ∀ p : ℝ, 1 / 2 < p → p < 1 / 2 + δ → f m (f n p) < f n (f m p)) ∧\n    (∀ m n : ℕ, Odd m → Odd n → 3 ≤ m → 3 ≤ n →\n      ∀ p : ℝ, 1 / 2 < p → p < 1 → f m (f n p) < f (m * n) p)",
+  "solution": {
+    "problem_id": "mo-350958",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127377",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T04:38:20.499115+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:37:03Z"
+}

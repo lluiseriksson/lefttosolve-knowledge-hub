@@ -1,0 +1,36 @@
+{
+  "id": "mo-492469",
+  "title": "Can Witnessing theorems lead to code extraction from proofs? (bounded arithmetics)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/492469",
+  "module": "OMAStatements.S_mo_492469",
+  "file": "statements/mo-492469.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492469.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In bounded arithmetic (or bounded reverse mathematics) we study formal systems so weak that the structures of their proofs correspond to some known complexity classes such as PTIME, LOGSPACE or AC0.\n\nHere I will refer to the astonishing work of Steven Cook and Phuong Nguyen, \"Logical Foundations of Proof Complexity\" - specifically, to the draft available here: cook-nguyen.pdf, as the original is non open-access. For motivation:\n\nConceptually the theory VC associated with a complexity class C can\nprove a given mathematical theorem if the induction hypotheses needed\nin the proof can be formulated using concepts from C. We are interested\nin trying to find the weakest class C needed to prove various theorems of\ninterest in computer science.\n\nThe authors show that weak pigeonhole principle is not provable in theory $VAC^0$ corresponding to $AC^0$ complexity class, but it is provable in $VTC^0$, along with a formula denoting that for every sequence, a sorted sequence exists. Fermat's Little Theorem is not provable in $VPTIME$, condition prime factorization is not in $PTIME$.\n\nIn the area of bounded arithmetic, Witnessing theorems are studied, which roughly say that if a formula $\\forall …",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → ∀ a : ZMod p, a ≠ 0 → a ^ (p - 1) = 1",
+  "solution": {
+    "problem_id": "mo-492469",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128277",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T04:52:42.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:36:56Z"
+}

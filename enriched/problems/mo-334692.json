@@ -1,0 +1,37 @@
+{
+  "id": "mo-334692",
+  "title": "Latent Dirichlet allocation and properties of digamma function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/334692",
+  "module": "OMAStatements.S_mo_334692",
+  "file": "statements/mo-334692.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334692.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the paper Blei, D. M., Ng, A. Y., & Jordan, M. I. (2003). Latent Dirichlet Allocation. Journal of Machine Learning Research, 3(4–5), 993–1022. http://www.jmlr.org/papers/volume3/blei03a/blei03a.pdf\n\nlet $\\frac{\\partial L}{\\partial \\gamma_i} = \\psi^{'}(\\gamma_i)(\\alpha_i + \\sum_{n=1}^N \\phi_{ni} - \\gamma_i) - \\psi^{'}(\\Sigma_{j=1}^k \\gamma_j)\\sum_{j=1}^k(\\alpha_j + \\sum_{n=1}^N \\phi_{nj} - \\gamma_j) = 0$\nyields $\\gamma_i = \\alpha_i + \\Sigma_{n =1}^{N}\\phi_{ni}$ (eqn. (17) in the paper's appendix or eqn.(7) in the paper's major part) \n\nwhere, $\\gamma_i$ is the variational Dirichlet parameter that governs the multinomial probability $\\sum_{n=1}^N\\phi_{ni} = 1$ ($N$ is the number of words in a document). see eqn(4) in the paper. $\\alpha$ is the model Dirichlet parameter. $\\psi$ is the digamma function. $L$ is the lower bound of the likelihood function.\n\nThis is equivalent to say that $\\psi^{'}(\\Sigma_{j=1}^k \\gamma_j)\\sum_{j=1}^k(\\alpha_j + \\sum_{n=1}^N \\phi_{nj} - \\gamma_j)$ is zero.\n\nso either $\\psi^{'}(\\Sigma_{j=1}^k \\gamma_j)$ is zero or $\\sum_{j=1}^k(\\alpha_j + \\sum_{n=1}^N \\phi_{nj} - \\gamma_j)$ is zero\n\nbut which one is zero? And why?\n\nclues: in Figure 6, which is the …",
+  "lean": "theorem main : ∀ (k N : ℕ) (α γ : Fin (k+1) → ℝ) (φ : Fin N → Fin (k+1) → ℝ),\n    (∀ i, 0 < α i) → (∀ i, 0 < γ i) → (∀ n i, 0 ≤ φ n i) → (∀ n, ∑ i, φ n i = 1) →\n    let S := ∑ i, γ i\n    let R := fun i => α i + ∑ n, φ n i - γ i\n    0 < trigamma S ∧\n      ((∀ i, trigamma (γ i) * R i - trigamma S * ∑ j, R j = 0) ↔\n       k = 0 ∨ ((∑ j, R j) = 0 ∧ ∀ i, γ i = α i + ∑ n, φ n i))",
+  "solution": {
+    "problem_id": "mo-334692",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/102720",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T19:41:50.67554+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:36:52Z"
+}

@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 80,
-  "last_cycle_utc": "2026-12-04T06:27:10Z",
-  "last_total_solved": 33908,
+  "cycles_run": 81,
+  "last_cycle_utc": "2026-12-04T06:37:36Z",
+  "last_total_solved": 33920,
   "last_by_outcome": {
     "open": 2691,
-    "pending": 7627,
+    "pending": 7631,
     "misstated": 1901,
     "known": 7734,
     "warmup": 82,
-    "step": 13873
+    "step": 13881
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -803,6 +803,7 @@
     "Constant14.c14_le_7910.R1.H1",
     "Constant14.c14_lower_bound.R1.H2",
     "Constant14.c14_lower_bound.R1.H4",
+    "Constant14.c14_lower_bound_improved.R1.H1.R1.H1",
     "Constant14.c14_lower_bound_improved.R1.H1.R1.H3",
     "Constant14.c14_lower_bound_improved.R1.H1.R1.H4",
     "Constant14.c14_lower_bound_improved.R2.H2",
@@ -9822,6 +9823,7 @@
     "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H3",
     "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H1.R1.H4",
     "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H2.R1.H4",
+    "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H2",
     "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H4",
     "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H2",
     "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H2.R1.H1",
@@ -11566,6 +11568,9 @@
     "Erdos963.erdos_963.parts.ii.R1.H4.R1.H1",
     "Erdos963.erdos_963.parts.ii.R1.H4.R1.H1.R1.H1",
     "Erdos963.erdos_963.parts.ii.R1.H4.R1.H1.R1.H2",
+    "Erdos963.erdos_963.parts.ii.R1.H4.R1.H2.R1.H1.R1.H2",
+    "Erdos963.erdos_963.parts.ii.R1.H4.R1.H2.R1.H1.R1.H2.R1.H1",
+    "Erdos963.erdos_963.parts.ii.R1.H4.R1.H2.R1.H1.R1.H2.R1.H2",
     "Erdos964.erdos_964.variants.eberhard",
     "Erdos964.erdos_964.variants.eberhard.R1.H1.R1.H2",
     "Erdos964.erdos_964.variants.eberhard.R1.H2",
@@ -11792,6 +11797,7 @@
     "Fuglede.FugledeConjecture.variants.dim_1.R1.H2.R1.H2.R1.H1",
     "Fuglede.FugledeConjecture.variants.dim_1.R1.H3",
     "Fuglede.FugledeConjecture.variants.dim_1.R1.H4.R1.H2.R1.H2",
+    "Fuglede.FugledeConjecture.variants.dim_1.R1.H4.R2.H2",
     "Fuglede.FugledeConjecture.variants.dim_2",
     "Fuglede.FugledeConjecture.variants.dim_3_or_higher",
     "GapConjecture.gap_conjecture.R1.H1",
@@ -12036,6 +12042,8 @@
     "Green14.W_3_15.R1.H1.R1.H1.R1.H3.R1.H1",
     "Green14.W_3_15.R1.H1.R1.H1.R1.H3.R1.H2",
     "Green14.W_3_15.R1.H1.R1.H1.R1.H3.R1.H3",
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H1.R1.H2.R1.H2",
+    "Green14.W_3_15.R1.H1.R1.H2.R1.H1.R1.H2.R1.H3",
     "Green14.W_3_15.R1.H1.R1.H2.R1.H3.R1.H1",
     "Green14.W_3_15.R1.H1.R1.H2.R1.H3.R1.H2",
     "Green14.W_3_15.R1.H1.R1.H2.R1.H3.R1.H4",
@@ -16476,6 +16484,7 @@
     "mo-210790",
     "mo-210872",
     "mo-210881",
+    "mo-210996",
     "mo-211049",
     "mo-211107",
     "mo-211138",
@@ -17053,6 +17062,7 @@
     "mo-258803",
     "mo-258852",
     "mo-258917",
+    "mo-259006",
     "mo-259096",
     "mo-259117",
     "mo-259127",
@@ -18480,6 +18490,7 @@
     "mo-362977",
     "mo-363072",
     "mo-363116",
+    "mo-363120",
     "mo-363120.R1.H1",
     "mo-363137",
     "mo-363158",
@@ -19083,6 +19094,7 @@
     "mo-410600",
     "mo-410663",
     "mo-41068",
+    "mo-411878",
     "mo-411946",
     "mo-411997",
     "mo-412000",
@@ -35155,6 +35167,21 @@
         "known": 7734,
         "warmup": 82,
         "step": 13873
+      }
+    },
+    {
+      "cycle": 81,
+      "utc": "2026-12-04T06:37:36Z",
+      "total_solved": 33920,
+      "new_absorbed": 12,
+      "enriched_now": 28,
+      "by_outcome": {
+        "open": 2691,
+        "pending": 7631,
+        "misstated": 1901,
+        "known": 7734,
+        "warmup": 82,
+        "step": 13881
       }
     }
   ]
