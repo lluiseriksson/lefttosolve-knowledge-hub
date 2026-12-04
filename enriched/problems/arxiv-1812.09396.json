@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1812.09396",
+  "title": "Tuple domination on graphs with the consecutive-zeros property",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1812.09396",
+  "module": "OMAStatements.S_arxiv_1812_09396",
+  "file": "statements/arxiv-1812.09396.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1812.09396.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the class of circular-arc graphs, its complexity remains open for $k\\geq 2$.\n\nThe $k$-tuple domination problem, for a fixed positive integer $k$, is to find a minimum sized vertex subset such that every vertex in the graph is dominated by at least $k$ vertices in this set. The $k$-tuple domination is NP-hard even for chordal graphs. For the class of circular-arc graphs, its complexity remains open for $k\\geq 2$. A $0,1$-matrix has the consecutive 0's property (C0P) for columns if there is a permutation of its rows that places the 0's consecutively in every column. Due to A. Tucker, graphs whose augmented adjancency matrix has the C0P for columns are circular-arc. In this work we study the $k$-tuple domination problem on graphs $G$ whose augmented adjacency matrix has the C0P for columns, for $ 2\\leq k\\leq |U|+3$, where $U$ is the set of universal vertices of $G$. From an algorithmic point of view, this takes linear time.",
+  "lean": "theorem main :\n    ∀ (V : Type*) [Fintype V] (G : SimpleGraph V) (u : V) (k : ℕ),\n      (∀ v : V, u = v ∨ G.Adj u v) →\n      0 < k → (∃ D, tupleDominates G Finset.univ k D) →\n      tupleNumber G Finset.univ k =\n        tupleNumber G (remaining u) (k - 1) + 1",
+  "solution": {
+    "problem_id": "arxiv-1812.09396",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131365",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-02T07:34:30.868349+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:17:07Z"
+}

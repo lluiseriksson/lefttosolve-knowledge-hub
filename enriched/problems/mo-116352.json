@@ -1,0 +1,36 @@
+{
+  "id": "mo-116352",
+  "title": "Silly question on complete intersections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/116352",
+  "module": "OMAStatements.S_mo_116352",
+  "file": "statements/mo-116352.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-116352.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_s = \\bigcap_{i=1}^s H_i \\subset \\mathbb{P}^N$ be a complete intersection, where each $H_i$ is a hypersurface of degree $d_i$.\n\nIs $X_{s-1}$ also a complete intersection? \nIs the conormal sheaf of $X_s$ in $X_{s-1}$ isomorphic to $\\mathcal{O}_{X_s}(-d_s)$?",
+  "lean": "theorem main : ∀ {k : Type*} [Field k] (N : ℕ)\n    (fs : List (MvPolynomial (Fin (N+1)) k)) (f : MvPolynomial (Fin (N+1)) k)\n    (hH : ∀ g ∈ fs ++ [f], g ≠ 0 ∧ ∃ d : ℕ, 0 < d ∧ g.IsHomogeneous d)\n    (hX : IsRegular (MvPolynomial (Fin (N+1)) k) (fs ++ [f])),\n    IsRegular (MvPolynomial (Fin (N+1)) k) fs",
+  "solution": {
+    "problem_id": "mo-116352",
+    "handle": "unbowedgod",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131582",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T07:45:58.582899+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:17:04Z"
+}

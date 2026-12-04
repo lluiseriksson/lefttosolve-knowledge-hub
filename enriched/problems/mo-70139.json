@@ -1,0 +1,36 @@
+{
+  "id": "mo-70139",
+  "title": "Topology on extensions of topological groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/70139",
+  "module": "OMAStatements.S_mo_70139",
+  "file": "statements/mo-70139.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-70139.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ and $H$ be two topological groups and let $\\mathcal{E}:0 \\to G \\to E \\to H \\to 0$ be an extension of abstract groups.\n\nIs there a way to introduce a topology on $E$ such that $\\mathcal{E}$ becomes an extension of topological groups? If there is a way, is it unique?\n\nSimilarly, let $G$ and $H$ be Lie groups and let $\\mathcal{E}:0 \\to G \\to E \\to H \\to 0$ be an extension of topological groups.\n\nIs there a way to introduce a smooth structure on $E$ such that $\\mathcal{E}$ becomes an extension of Lie groups? If there is a way, is it unique?\n\nThank you all in advance.",
+  "lean": "theorem main :\n    ∀ (G H E : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n      [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [Group E]\n      (i : G →* E) (p : E →* H),\n      Function.Injective i → Function.Surjective p → p.ker = i.range →\n      ∃ t : TopologicalSpace E,\n        @IsTopologicalGroup E t _ ∧ @Topology.IsEmbedding G E _ t i ∧\n          @Continuous E H t _ p ∧ @IsOpenMap E H t _ p",
+  "solution": {
+    "problem_id": "mo-70139",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131660",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-02T07:53:15.916153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:17:03Z"
+}

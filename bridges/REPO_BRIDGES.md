@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-04T05:07:05Z` (Cycle #72). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-04T05:17:09Z` (Cycle #73). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (681 enriched items)
+## Domain: `algebra_complexity_coding_info` (688 enriched items)
 
 - **`Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3.json`
@@ -60,7 +60,7 @@ Updated `2026-12-04T05:07:05Z` (Cycle #72). Each entry includes the Lean 4 theor
 - **`Erdos101.erdos_101.R1.H2.R3.H2.R1.H2.R1.H3.R3.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Erdos101.erdos_101.R1.H2.R3.H2.R1.H2.R1.H3
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R1.H2.R3.H2.R1.H2.R1.H3.R3.H2.json`
 
-## Domain: `analytic_number_theory_arithmetic` (395 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (400 enriched items)
 
 - **`oeis-a179289`** (`pending` / `disproof`, 2026-12-04) — A179289: Smallest index k such that prime(k)*2^n-1 is prime, or zero if there is no prime.
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `hitting-time-index-certificates` | Detail: `enriched/problems/oeis-a179289.json`
@@ -117,7 +117,7 @@ Updated `2026-12-04T05:07:05Z` (Cycle #72). Each entry includes the Lean 4 theor
   - Repos: `matrix-verification-sharp-constant-and-nonscalar`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/mo-222477.json`
   - Lean: `theorem main :     (∀ (E F : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]       [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ`
 
-## Domain: `erdos_combinatorics_graphs` (252 enriched items)
+## Domain: `erdos_combinatorics_graphs` (254 enriched items)
 
 - **`Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3`** (`step` / `proof`, 2026-12-04) — Step H3 of Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R2.H1.R2.H2.R2.H2.R1.H3.R3.H3.json`
@@ -165,8 +165,11 @@ Updated `2026-12-04T05:07:05Z` (Cycle #72). Each entry includes the Lean 4 theor
   - Repos: `spectral-graph-extremal-geometry`, `extension-complexity-nonadditivity-certificates`, `non-tracial-kms-ancilla-collapse-ricci`, `psd-graph-positivity-clifford-chasm` | Detail: `enriched/problems/mo-231685.json`
   - Lean: `theorem main :     (∀ (n : ℕ) (ok : Tour n → Prop),       (∀ s, compatible ok s ↔ independent (forbiddenQuartets ok) s) ∧       (∀ s, maximalCompatible ok s ↔ independent (forbidde`
 
-## Domain: `general` (226 enriched items)
+## Domain: `general` (232 enriched items)
 
+- **`oeis-a384931`** (`pending` / `proof`, 2026-12-04) — A384931: Number of 2-dense sublists of divisors of the number of partitions of n.
+  - Repos: `paper150-higher-dim-partitions` | Detail: `enriched/problems/oeis-a384931.json`
+  - Lean: `theorem main : ∀ n : ℕ, a n = a237271 (a000041 n)`
 - **`oeis-a368945`** (`pending` / `proof`, 2026-12-04) — A368945: a(n) is the length of the central extent of width 0 for the symmetric representation of sigma, SRS(n), when that has an even numbe
   - Repos: `cartan-symmetric-space-synchronization` | Detail: `enriched/problems/oeis-a368945.json`
   - Lean: `theorem main : ∀ k : ℕ, ∃ n : ℕ, 1 ≤ n ∧ a368945 n = 2 * k`
@@ -221,11 +224,8 @@ Updated `2026-12-04T05:07:05Z` (Cycle #72). Each entry includes the Lean 4 theor
 - **`mo-132316`** (`pending` / `proof`, 2026-12-04) — Importance sampling of finite path of stochastic difference equation
   - Repos: `coding-discrete-information-geometry`, `hitting-time-index-certificates`, `markov-perturbation-variance-geometry`, `openai-tape-int-mult-certificates` | Detail: `enriched/problems/mo-132316.json`
   - Lean: `theorem main :     (∀ (E : Type*) [MeasurableSpace E] (μ ν : Measure E) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]       (P Q : ∀ n, Kernel (History E n) E) [∀ n, IsMarkovKe`
-- **`oeis-a363957`** (`pending` / `proof`, 2026-12-04) — A363957: Intersection of A035046 and A226777.
-  - Repos: `erdos128-matching-intersection` | Detail: `enriched/problems/oeis-a363957.json`
-  - Lean: `theorem main : (∀ N n, n ∈ termsUpTo N ↔ n ≤ N ∧ ∃ a b c z : ℕ,     0 < a ∧ 0 < b ∧ 0 < c ∧ 3 ≤ z ∧ a^5+b^3 = n ∧ c^z = n) ∧     (∀ N, ∃ n > N, n ∈ termsUpTo n)`
 
-## Domain: `spectral_matrix_operator_pde` (436 enriched items)
+## Domain: `spectral_matrix_operator_pde` (439 enriched items)
 
 - **`Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1.R1.H4`** (`step` / `proof`, 2026-12-04) — Step H4 of Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1
   - Repos: `erdos-1033-triangle-degree-sum`, `monotone-splitting-cayley-geometry`, `paper152-monotone-crossing-extremality-rydberg`, `erdos-128-sparse-halves` | Detail: `enriched/problems/Erdos142.erdos_142.variants.lower.R1.H2.R2.H1.R4.H1.R2.H1.R1.H4.json`
@@ -287,7 +287,7 @@ Updated `2026-12-04T05:07:05Z` (Cycle #72). Each entry includes the Lean 4 theor
   - Repos: `det-matrix-product-verification-certificates`, `equiangular-lines-dim18-20-certificates`, `extensive-form-nfce-sharp-gap-and-hardness`, `real-equiangular-lines-18-20-certificates` | Detail: `enriched/problems/mo-114275.json`
   - Lean: `theorem main : (∀ (m : ℕ) (x y z : Fin m → ℝ),     alternant x base ≠ 0 → alternant y base ≠ 0 →     (∀ (p q : Equiv.Perm (Fin m)) j, |prefixWeight (fun i => z i*x (p i)*y (q i)) j`
 
-## Domain: `yang_mills_lattice_qft` (55 enriched items)
+## Domain: `yang_mills_lattice_qft` (56 enriched items)
 
 - **`mo-21482`** (`pending` / `proof`, 2026-12-04) — Haar measure on strictly upper triangular matrices
   - Repos: `vinogradov-two-source-extractors-certificates`, `pascal-repeated-entries-sharp-density`, `respaldo-lean-gaussian-field` | Detail: `enriched/problems/mo-21482.json`

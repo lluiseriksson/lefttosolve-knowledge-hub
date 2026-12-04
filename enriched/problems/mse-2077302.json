@@ -1,0 +1,36 @@
+{
+  "id": "mse-2077302",
+  "title": "Property of Solutions to Two Correlated Optimization Problems",
+  "source": "Mathematics Stack Exchange (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 25,
+  "points": 41,
+  "ref": "https://math.stackexchange.com/questions/2077302/property-of-solutions-to-two-correlated-optimization-problems",
+  "module": "OMAStatements.S_mse_2077302",
+  "file": "statements/mse-2077302.lean",
+  "line": 0,
+  "proofFile": "proofs/mse-2077302.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    ∀ v₀ w₀ p h : ℝ, 0 < w₀ → w₀ < v₀ → 0 < h → h < p →\n    ∀ xStar yStar : ℝ → Option ℝ, IsSolution v₀ w₀ p h xStar yStar →\n    ∃ a b c d : ℝ,\n      (∀ w ∈ Set.Icc (0 : ℝ) w₀, ∀ x₀, xStar w = some x₀ → x₀ = max (c - d * w) 0) ∧\n      (∀ v ∈ Set.Icc (0 : ℝ) v₀, ∀ y₀, yStar v = some y₀ → y₀ = max (a + b * v) 0)",
+  "solution": {
+    "problem_id": "mse-2077302",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131750",
+    "points": 41,
+    "contributors": null,
+    "created_at": "2026-12-02T08:00:47.975771+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:16:59Z"
+}

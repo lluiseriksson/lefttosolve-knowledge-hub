@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a327883",
+  "title": "A327883: a(0)=a(1)=0; thereafter a(n+1) is the index of the earliest as yet unused occurrence of a(n) if a(n) has occurred before; otherwis",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A327883",
+  "module": "OMAStatements.S_oeis_a327883",
+  "file": "statements/oeis-a327883.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a327883.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There appears to be a proper copy subsequence given by a(4*m+2) = a(m-1); m >0 (noticed by Carl J Love). There may be other (independent) copies to be found (e.g. by selecting terms sequentially, one from each of the above mentioned intervals). A family of sequences similar to this one can be described using the same rule as above, with offset k >= 0 and initial terms a(k) = a(k+1) = k. Conjecture: Every such sequence contains a proper copy of itself as a(4*m+2+k) = a(m+k-1).",
+  "lean": "theorem main :\n    (∀ k : ℕ, 1 ≤ k → a (2 ^ k - 2) = 0) ∧\n    (∀ k : ℕ, a (3 * 2 ^ k - 2) = 0) ∧\n    (∀ k : ℕ, a (5 * 2 ^ k - 2) = 1) ∧\n    (∀ k : ℕ, a (7 * 2 ^ k - 2) = 2) ∧\n    (∀ k : ℕ, a (11 * 2 ^ (2 * k) - 2) = 3 ∧ a (9 * 2 ^ (2 * k + 1) - 2) = 3) ∧\n    (∀ k : ℕ, a (11 * 2 ^ (2 * k + 1) - 2) = 4 ∧ a (9 * 2 ^ (2 * k) - 2) = 4) ∧\n    (∀ k : ℕ, 1 ≤ k → a (2 * k + 1) = b k) ∧\n    (∀ k : ℕ, 1 ≤ k → (a (4 * k) : ℤ) = k - 1) ∧\n    (∀ k : ℕ, 1 ≤ k → a (k - 1) = a (4 * k + 2)) ∧\n    (∀ m k : ℕ, 1 ≤ m → a k = a (4 ^ m * (k + 2) - 2))",
+  "solution": {
+    "problem_id": "oeis-a327883",
+    "handle": "pat198707",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111392",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T07:38:39.854665+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:17:07Z"
+}

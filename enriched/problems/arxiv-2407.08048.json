@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2407.08048",
+  "title": "SIC-POVMs and orders of real quadratic fields",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2407.08048",
+  "module": "OMAStatements.S_arxiv_2407_08048",
+  "file": "statements/arxiv-2407.08048.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2407.08048.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $4 \\le d \\le 90$, we show the number of known geometric equivalence classes of Weyl--Heisenberg SICs in dimension $d$ equals the cardinality of the ideal class monoid of the real quadratic order $\\mathcal{O}_{Δ_d}$ of discriminant $Δ_d=(d+1)(d-3)$; we conjecture the equality extends to all $d \\ge 4$. We conjecture Galois multiplets of SICs are in one-to-one correspondence with the over-orders $\\mathcal{O}'$ of $\\mathcal{O}_{Δ_d}$ in such a way that the number of classes in the multiplet equals the ring class number of $\\mathcal{O}'$.\n\nThis paper concerns SIC-POVMs and their relationship to class field theory. SIC-POVMs are generalized quantum measurements (POVMs) described by $d^2$ equiangular complex lines through the origin in $\\mathbb{C}^d$. Weyl--Heisenberg SICs are those SIC-POVMs described by the orbit a single vector under a finite Weyl--Heisenberg group ${\\rm WH}(d)$. We relate known data on the structure and classification of Weyl--Heisenberg SICs in low dimensions to arithmetic data attached to certain orders of real quadratic fields. For $4 \\le d \\le 90$, we show the number of known geometric equivalence classes of Weyl--Heisenberg SICs in dimension $d$ equals the cardinality of the ideal class monoid of the real quadratic order $\\mathcal{O}_{Δ_d}$ of discriminant $Δ_d=(d+1)(d-3)$; we conjecture the equality …",
+  "lean": "theorem main : ∀ (d I : Type) [Fintype d] [DecidableEq d]\n    (P : I → Matrix d d ℂ) (U : Matrix d d ℂ), U ∈ unitary (Matrix d d ℂ) →\n    tripleProductField (fun i => star U * P i * U) = tripleProductField P ∧\n    tripleProductField (fun i => star U * (P i)ᵀ * U) = tripleProductField P",
+  "solution": {
+    "problem_id": "arxiv-2407.08048",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131936",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-02T08:08:37.231963+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:16:54Z"
+}

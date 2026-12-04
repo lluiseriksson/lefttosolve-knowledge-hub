@@ -1,0 +1,37 @@
+{
+  "id": "mo-308309",
+  "title": "Is each metric continuum $\\ell_p$-chain connected?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/308309",
+  "module": "OMAStatements.S_mo_308309",
+  "file": "statements/mo-308309.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-308309.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This problem was motivated by the MO problems:\n\"Running most of the time in a connected set\", \"Is every metric continuum almost path connected?\" and \"Are $\\varepsilon$-connected components dense?\".\n\nLet $p$ be a positive real number. A metric space $(X,d)$ is called $\\ell_p$-chain connected if for every points $x,y\\in X$ and $\\varepsilon>0$ there exists a sequence $C_0,\\dots,C_n$ of connected subsets of $X$ of diameter $<\\varepsilon$ such that $x\\in C_0$, $y\\in C_n$ and $\\sum_{i=1}^n d(C_{i-1},C_i)^p<\\varepsilon$. Here $d(A,B)=\\inf\\{d(a,b):a\\in A,\\;b\\in B\\}$.\n\nProblem 1. Is each connected compact subset of a Euclidean space $\\mathbb R^n$ $\\ell_1$-chain connected? What is the answer for $n=2$?\n\nRemark 1. By the method of the proof of Lemma from the answer to this MO-problem, it can be shown that each connected compact subspace of $\\mathbb R^n$ is $\\ell_p$-chain connected for any $p>n-1$.\n\nProblem 3. Is each connected compact metric space $\\ell_1$-chain connected? $\\ell_p$-connected for some $p$?\n\nRemark 2. Each $\\ell_1$-chain connected compact metric space is almost path connected in the sense of this MO problem.\n\nAdded in Edit. It seems that the the answer of Anton Petrunin to …",
+  "lean": "theorem main :\n    ¬ (∀ (n : ℕ) (K : Set (EuclideanSpace ℝ (Fin n))),\n      IsConnected K → IsCompact K → ChainOne K)",
+  "solution": {
+    "problem_id": "mo-308309",
+    "handle": "unbowedgod",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131781",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T08:00:49.077364+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:16:59Z"
+}

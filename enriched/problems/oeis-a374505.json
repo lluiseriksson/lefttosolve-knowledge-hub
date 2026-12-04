@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a374505",
+  "title": "A374505: Maximum number of unit squares aligned with unit-spaced horizontal lines that can be enclosed by a circle of diameter n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A374505",
+  "module": "OMAStatements.S_oeis_a374505",
+  "file": "statements/oeis-a374505.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a374505.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is conjectured that this construction gives the maximal number of axis-parallel unit squares that can be packed into a circle of diameter n.",
+  "lean": "theorem main :\n    ∀ (n k : ℕ) (p : Fin k → ℝ × ℝ), Packing n k p →\n      ∃ (t : ℝ) (c : Fin (2*n+1) → ℕ), t ∈ Set.Icc 0 1 ∧ RowsFit n t c ∧\n        k ≤ ∑ i, c i",
+  "solution": {
+    "problem_id": "oeis-a374505",
+    "handle": "DavidZag",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131592",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T07:45:56.489175+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:17:05Z"
+}

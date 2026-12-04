@@ -1,0 +1,36 @@
+{
+  "id": "mo-311336",
+  "title": "Borel rank of certain automorphism orbits in $L_p$ lattices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/311336",
+  "module": "OMAStatements.S_mo_311336",
+  "file": "statements/mo-311336.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311336.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For any $p$ with $1\\leq p < \\infty$, let $L_p([0,1])$ be the Banach lattice of $L_p$ functions on the unit interval (with the standard measure). Let $A=\\{f\\in L_p([0,1]):\\left\\lVert f \\right \\rVert_p = 1,f\\geq 0\\}$, where $f\\geq 0$ is understood in the sense of the lattice operation, i.e. $f\\vee 0 = f$. This is clearly a closed set in the norm topology on $L_p([0,1])$.\n\nMy understanding is that there are precisely 2 automorphism types (in the sense of Banach lattice automorphisms) of elements of $A$, specifically $B=\\{f\\in A:(\\exists g \\in A)f\\wedge g = 0\\}$ and $C=\\{f\\in A:(\\forall g\\in A)f\\wedge g\\neq 0\\}$. It seems that these should be analytic sets since $\\text{Aut}(L_p([0,1]))$ can be given a Polish group structure and $B$ and $C$ are continuous images of $\\text{Aut}(L_p([0,1]))$. So by Lusin's separation theorem and the fact that $A$ is closed we get that $B$ and $C$ are Borel sets.\n\nAssuming I'm right that they are Borel sets, what are their ranks?",
+  "lean": "theorem main : ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)], p ≠ ⊤ →\n    IsGδ ((B p)ᶜ) ∧ ¬ IsGδ (B p) ∧\n    IsGδ (A p \\ B p) ∧ ¬ IsGδ ((A p \\ B p)ᶜ)",
+  "solution": {
+    "problem_id": "mo-311336",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131556",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T07:45:56.47527+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T05:17:05Z"
+}
