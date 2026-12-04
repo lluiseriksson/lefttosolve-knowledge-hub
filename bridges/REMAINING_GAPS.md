@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T18:09:49Z` (Cycle #131).
+Updated `2026-12-04T18:20:30Z` (Cycle #132).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,11 +67,11 @@ Updated `2026-12-04T18:09:49Z` (Cycle #131).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `260` steps solved in last 24h (`3631` total solved steps)
+- **`Erdos1052.erdos_1052`**: `261` steps solved in last 24h (`3631` total solved steps)
 - **`Erdos101.erdos_101`**: `61` steps solved in last 24h (`1152` total solved steps)
-- **`Erdos396.erdos_396`**: `55` steps solved in last 24h (`921` total solved steps)
+- **`Erdos396.erdos_396`**: `56` steps solved in last 24h (`921` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `38` steps solved in last 24h (`947` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `17` steps solved in last 24h (`118` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `18` steps solved in last 24h (`119` total solved steps)
 - **`Green14.W_3_15`**: `10` steps solved in last 24h (`43` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `8` steps solved in last 24h (`38` total solved steps)
 - **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `5` steps solved in last 24h (`14` total solved steps)
@@ -83,6 +83,7 @@ Updated `2026-12-04T18:09:49Z` (Cycle #131).
 - **`oeis-a263979`**: `3` steps solved in last 24h (`25` total solved steps)
 - **`Erdos360.erdos_360`**: `3` steps solved in last 24h (`12` total solved steps)
 - **`Erdos1135.erdos_1135`**: `3` steps solved in last 24h (`30` total solved steps)
+- **`oeis-a006370`**: `2` steps solved in last 24h (`3` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `2` steps solved in last 24h (`72` total solved steps)
 - **`oeis-a333308`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`mo-435104`**: `2` steps solved in last 24h (`2` total solved steps)
@@ -96,4 +97,3 @@ Updated `2026-12-04T18:09:49Z` (Cycle #131).
 - **`oeis-a217564`**: `2` steps solved in last 24h (`4` total solved steps)
 - **`oeis-a004432`**: `2` steps solved in last 24h (`14` total solved steps)
 - **`ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable`**: `2` steps solved in last 24h (`11` total solved steps)
-- **`Erdos599.erdos_599`**: `2` steps solved in last 24h (`8` total solved steps)

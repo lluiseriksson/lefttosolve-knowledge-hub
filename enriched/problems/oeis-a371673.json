@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a371673",
+  "title": "A371673: Expansion of g.f. A(x) satisfying [x^(n-1)] A(x)^(n^2) = A000108(n-1) * n^n for n >= 1, where A000108 is the Catalan numbers.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A371673",
+  "module": "OMAStatements.S_oeis_a371673",
+  "file": "statements/oeis-a371673.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a371673.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) is odd for n > 0 iff n = 2*A003714(k) + 1 for some k, where A003714 is the Fibbinary numbers (integers whose binary representation contains no consecutive ones). See A263075, A263190, and A171791.",
+  "lean": "theorem main :\n    ∀ A : PowerSeries ℚ, IsGF A → ∀ n : ℕ, 0 < n →\n      ((∃ z : ℤ, PowerSeries.coeff n A = 2 * (z : ℚ) + 1) ↔ ∃ k, Fibbinary k ∧ n = 2 * k + 1)",
+  "solution": {
+    "problem_id": "oeis-a371673",
+    "handle": "RoaringRagnar",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91070",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-11-30T14:21:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:20:19Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-147406",
+  "title": "converse of Weyl criterion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/147406",
+  "module": "OMAStatements.S_mo_147406",
+  "file": "statements/mo-147406.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-147406.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f∈L^1([0,1))$,suppose for all equi-distributed sequence $\\{a_n\\}^∞_{n=1}$ in $[0,1)$,we have\n$$\\lim_{N\\rightarrow \\infty} \\frac{1}{N}\\sum_{k=1}^Nf(a_k)=\\int_0^1f.$$\nDo we have that $f$ is Riemann integrable ?\nRemark: I can just prove if $f$ satisfies the above equality, then $f$ must be bounded.\n\nEDIT:\nThe statement of this problem seems to cause confusion here.Here the $L^1$ means a Lebesgue integrable function with finite integral of $|f|$ but not its equivalence up to a measure zero set.For example,$1_{[0,1)}$ and $1_{[0,1) \\setminus \\mathbb{Q}}$ are not the same here.\n\nMore precisely,you can replace the $L^1([0,1))$ by $\\{f \\text{ is a Lebesgue integrable function on [0,1) and } \\int_0^1|f|<\\infty\\}$ in the question.",
+  "lean": "theorem main : ∀ f : ℝ → ℝ,\n    MeasureTheory.IntegrableOn f (Set.Ico (0:ℝ) 1) →\n    (∀ a : ℕ → ℝ, EquiDistrib a →\n      Filter.Tendsto\n        (fun N : ℕ => (1 / (N:ℝ)) * ∑ k ∈ Finset.Icc 1 N, f (a k))\n        Filter.atTop (nhds (∫ x in Set.Ico (0:ℝ) 1, f x))) →\n    RiemannIntOn01 f",
+  "solution": {
+    "problem_id": "mo-147406",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90897",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-11-30T14:18:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:20:20Z"
+}

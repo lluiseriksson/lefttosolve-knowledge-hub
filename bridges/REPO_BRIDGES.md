@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-04T18:09:49Z` (Cycle #131). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-04T18:20:30Z` (Cycle #132). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (1281 enriched items)
+## Domain: `algebra_complexity_coding_info` (1285 enriched items)
 
+- **`mo-466066`** (`pending` / `proof`, 2026-12-04) — Actual zeros of tropical Laurent polynomial
+  - Repos: `complex-polynomial-szego-mahler-geometry`, `tropical-kleene-spectral-geometry`, `coding-theory-delsarte-ml-geometry`, `harmonic-uncertainty-frame-geometry` | Detail: `enriched/problems/mo-466066.json`
+  - Lean: `theorem main : ∀ (d : ℕ) (ι : Type) [Fintype ι] [Nonempty ι]     (c : ι → ℝ) (e : ι → Fin d → ℤ),     let s := Finset.univ.image ∘ term c e     {x : Fin d → ℝ | (s x).max'       (F`
 - **`WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1
   - Repos: `point-span-tangent-absorption`, `respaldo-point-span-tangent-absorption` | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R4.H2.R2.H1.R3.H1.json`
 - **`mo-437730`** (`pending` / `proof`, 2026-12-04) — How to define the limit of an infinite sequence of Newton polytopes rigorously?
@@ -56,12 +59,13 @@ Updated `2026-12-04T18:09:49Z` (Cycle #131). Each entry includes the Lean 4 theo
 - **`mo-13136`** (`pending` / `disproof`, 2026-12-04) — Are closed subfunctors complementary to open subfunctors?
   - Repos: `coding-theory-delsarte-ml-geometry`, `harmonic-uncertainty-frame-geometry`, `coding-discrete-information-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-13136.json`
   - Lean: `theorem main :     ∀ (k : CommRingCat.{0}) (_ : IsField k) (F : Presheaf k) (U : Subfunctor F),       IsOpenSubfunctor U →       ∃ Z : Subfunctor F, IsClosedSubfunctor Z ∧         `
-- **`mo-446586`** (`pending` / `proof`, 2026-12-04) — A generic metric on $X\cup\mathbb Z$
-  - Repos: `coding-discrete-information-geometry`, `quantum-entropic-metric-geometry`, `convex-variational-ball-geometry`, `ternary-cap-set-growth-certificates` | Detail: `enriched/problems/mo-446586.json`
-  - Lean: `theorem main :     ∀ (X : Type u) [MetricSpace X] [Countable X] (o : X),       ∃ d : MetricSpace (X ⊕ {n : ℤ // n ≠ 0}),         (∀ x y : X, @dist _ d.toDist (Sum.inl x) (Sum.inl y`
 
-## Domain: `analytic_number_theory_arithmetic` (863 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (869 enriched items)
 
+- **`WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R3.H3
+  - Repos: `point-span-tangent-absorption`, `respaldo-point-span-tangent-absorption` | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R1.H2.json`
+- **`oeis-a006370.R1.H4.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of oeis-a006370.R1.H4
+  - Repos: none | Detail: `enriched/problems/oeis-a006370.R1.H4.R1.H1.json`
 - **`WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H2.R3.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H2
   - Repos: `respaldo-lean-gaussian-field` | Detail: `enriched/problems/WeierstrassCurve.Affine.NumberField.weakBSD.R3.H1.R2.H2.R3.H1.json`
 - **`WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R1.H2.R1.H2.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R1.H2.R1.H2.R1.H1
@@ -100,12 +104,8 @@ Updated `2026-12-04T18:09:49Z` (Cycle #131). Each entry includes the Lean 4 theo
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/OeisA229969.conjecture_2.R1.H2.R1.H1.json`
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H2.R2.H1.R1.H1.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H2.R2.H1.R1.H1.R1.H2
   - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H2.R2.H1.R1.H1.R1.H2.R1.H1.json`
-- **`WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R2.H4
-  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.json`
-- **`oeis-a109925.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A109925: Number of primes of the form n - 2^k.
-  - Repos: `extensive-form-nfce-sharp-gap-and-hardness`, `nfce-extensive-form-sharp-gap-and-support` | Detail: `enriched/problems/oeis-a109925.R1.H1.json`
 
-## Domain: `erdos_combinatorics_graphs` (634 enriched items)
+## Domain: `erdos_combinatorics_graphs` (635 enriched items)
 
 - **`Erdos396.erdos_396.R1.H2.R1.H3.R3.H1.R3.H3.R1.H2.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos396.erdos_396.R1.H2.R1.H3.R3.H1.R3.H3.R1.H2.R1.H2
   - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos396.erdos_396.R1.H2.R1.H3.R3.H1.R3.H3.R1.H2.R1.H2.R1.H1.json`
@@ -152,8 +152,14 @@ Updated `2026-12-04T18:09:49Z` (Cycle #131). Each entry includes the Lean 4 theo
 - **`opg-monochromatic-reachability-vs-rainbow-triangles.R2.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Monochromatic reachability or rainbow triangles
   - Repos: none | Detail: `enriched/problems/opg-monochromatic-reachability-vs-rainbow-triangles.R2.H1.json`
 
-## Domain: `general` (527 enriched items)
+## Domain: `general` (531 enriched items)
 
+- **`oeis-a357271`** (`pending` / `disproof`, 2026-12-04) — A357271: Lower bounds for the maximum number of stable matchings in the stable marriage problem based on composing smaller instances.
+  - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `hitting-time-index-certificates`, `openai-omega-nine-fourths-lower-bound-certificates`, `unary-tracker-t-count-lower-bounds` | Detail: `enriched/problems/oeis-a357271.json`
+  - Lean: `theorem main :     IsMaxStable 6 48 ∧ IsMaxStable 8 268 ∧ IsMaxStable 10 1000 ∧ IsMaxStable 12 6472 ∧       IsMaxStable 16 195472`
+  - **Open reduction steps remaining (3):** `oeis-a357271.R1.H2.R1.H1, oeis-a357271.R1.H2.R1.H2, oeis-a357271.R1.H3`
+- **`oeis-a393029.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A393029: Numbers that can be written in exactly two ways as s1^x1 + ... + st^xt, with 0 < s1 < ... < st and x1 > ... > xt > 1 for some t > 
+  - Repos: `vinogradov-two-source-extractors-certificates` | Detail: `enriched/problems/oeis-a393029.R1.H1.json`
 - **`oeis-a351819`** (`pending` / `disproof`, 2026-12-04) — A351819: Irregular triangle read by rows: T(n,k) is the number of subparts of the symmetric representation of sigma(n) that arise from the 
   - Repos: `erdos-1033-triangle-degree-sum`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a351819.json`
   - Lean: `theorem main :     (∀ n : ℕ, 1 ≤ n → #{k ∈ Icc 1 n | 0 < subparts n k} = representations n) ∧     (∀ k n : ℕ, 1 ≤ k → firstRow k ≤ n →       (0 < subparts n k ↔ (n - firstRow k) % `
@@ -194,16 +200,12 @@ Updated `2026-12-04T18:09:49Z` (Cycle #131). Each entry includes the Lean 4 theo
   - Lean: `theorem main :     ∀ a : ℕ, 1 < a → ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ,       ∀ N : ℕ, N₀ ≤ N → ∀ x : ℕ, 0 < x → x + 1 < N →         |(x : ℝ) * ((x : ℝ) + 1) *           (reciprocalMean a N`
 - **`opg-a-game-on-an-n-x-n-grid.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Square achievement game on an n x n grid
   - Repos: `game-equilibrium-offset-oscillation-geometry` | Detail: `enriched/problems/opg-a-game-on-an-n-x-n-grid.R1.H2.json`
-- **`arxiv-2601.09447`** (`pending` / `proof`, 2026-12-04) — Exact number of flips required to sort a burnt stack of pancakes
-  - Repos: `erdos-36-minimum-overlap`, `unary-tracker-t-count-lower-bounds`, `vinogradov-two-source-extractors-certificates`, `erdos-128-one-fortieth` | Detail: `enriched/problems/arxiv-2601.09447.json`
-  - Lean: `theorem main : T 24 ≤ 3 * 24 / 2 + 1 ∧ T 26 ≤ 3 * 26 / 2 + 1`
-- **`oeis-a128760`** (`pending` / `proof`, 2026-12-04) — A128760: Number of ways to write n as the absolute difference of a power of 2 and a power of 3.
-  - Repos: none | Detail: `enriched/problems/oeis-a128760.json`
-  - Lean: `theorem main : ∃ c : ℕ, 23 ≤ c ∧ ∀ n : ℕ, c < n → a n < 2`
-  - **Open reduction steps remaining (3):** `oeis-a128760.R1.H1, oeis-a128760.R1.H2, oeis-a128760.R1.H3`
 
-## Domain: `spectral_matrix_operator_pde` (764 enriched items)
+## Domain: `spectral_matrix_operator_pde` (765 enriched items)
 
+- **`mo-72250`** (`pending` / `proof`, 2026-12-04) — Update to SVD by changing 2 row vectors
+  - Repos: `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `matrix-verification-sharp-constant-and-nonscalar`, `orth-matrix-rep-phase-transition` | Detail: `enriched/problems/mo-72250.json`
+  - Lean: `theorem main : ∀ {m n : ℕ} (r s : Fin m) (v w : Fin n → ℝ),     Matrix.rank (fun i j => (if i = r then v j else 0) +       (if i = s then w j else 0) : Matrix (Fin m) (Fin n) ℝ) ≤ `
 - **`arxiv-2304.01306`** (`pending` / `disproof`, 2026-12-04) — Rigidity expander graphs
   - Repos: `spectral-graph-extremal-geometry`, `extremal-spectral-graph-envelopes`, `differential-spectral-isoperimetric-geometry`, `finite-sample-spectral-certificates` | Detail: `enriched/problems/arxiv-2304.01306.json`
   - Lean: `theorem main :     ∀ (d n : ℕ), 3 ≤ d → d + 1 ≤ n →       completeConnectivity n d = if n ≤ 2 * d then 1 else (n : ℝ) / (2 * d)`
@@ -260,9 +262,6 @@ Updated `2026-12-04T18:09:49Z` (Cycle #131). Each entry includes the Lean 4 theo
 - **`mo-509120`** (`pending` / `proof`, 2026-12-04) — (Homological) interpretation of the Moore penrose number
   - Repos: `unary-tracker-t-count-lower-bounds`, `openai-omega-nine-fourths-lower-bound-certificates`, `cartan-symmetric-space-synchronization`, `det-matrix-product-verification-certificates` | Detail: `enriched/problems/mo-509120.json`
   - Lean: `theorem main :     ∀ M : Matrix (Fin 5) (Fin 5) ℝ,       M = !![0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 0, 0, 0, 0, 0; 1, 0, 1, 0, 0; 0, 1, 1, 0, 0] →       ∀ N : Matrix (Fin 5) (Fin 5) ℝ,  `
-- **`arxiv-2609.32786`** (`pending` / `proof`, 2026-12-04) — Čech complexes for finite sets
-  - Repos: `higher-dim-sparse-rulers`, `nonabelian-hypercube-plaquette-curvature`, `hypercube-edge-c6-q4`, `hypercube-generalized-turan-q4` | Detail: `enriched/problems/arxiv-2609.32786.json`
-  - Lean: `theorem main : ∀ n : ℕ, (inclusion (Fin.last (n + 2))).Nullhomotopic`
 
 ## Domain: `yang_mills_lattice_qft` (86 enriched items)
 

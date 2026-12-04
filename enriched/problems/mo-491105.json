@@ -1,0 +1,36 @@
+{
+  "id": "mo-491105",
+  "title": "Is there a positive density set whose elements are very far from each other?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/491105",
+  "module": "OMAStatements.S_mo_491105",
+  "file": "statements/mo-491105.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491105.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $d=10^{10}$, let $F=\\{-1000,\\dots,1000\\}^d\\subseteq\\mathbb{Z}^d$. Let $L$ be an extremely big number, e.g. $L>10^{100}$. Is there a subset $A$ of $\\{1,\\dots,L\\}^d$ such that $\\frac{|A|}{L^d}>0.1$, but for all $a\\in A$ we have $\\frac{|(a+F)\\cap A|}{|F|}<10^{-10}$?\n\nThat is, $A$ has density $>0.1$ in a big cube, but $A$ has density $<10^{-10}$ in the $F$-neighborhood of any of its points.\n\nRemark 1: This cannot happen in low dimension. E.g. for $d=2$, if a set $A$ has density $>0.1$ in a big square $\\{1,\\dots,L\\}^2$, then we cannot have $\\frac{|(a+F)\\cap A|}{|F|}<0.001$ for all $a\\in A$.\n\nRemark 2: If instead of $F=\\{-1000,\\dots,1000\\}^d$ we let $F=\\{1,\\dots,1000\\}^d$, the set $A$ exists: one can check using Hoeffding's inequality that the set $A=\\{\\mathbf{x}\\in\\mathbb{Z}^d;x_1+\\dots+x_d\\in[0,400d]\\text{ mod }1000d\\}$ works.\n\nRemark 3: The question I am actually interested in is in measure theory, i.e., is there a probability measure-preserving system $(X,\\mathcal{B},\\mu,(T_g)_{g\\in\\mathbb{Z}^d})$ and a set $A$ with $\\mu(A)>0.1$ but $\\frac{1}{|F|}\\sum_{g\\in F}\\mu(A\\cap T_gA)<10^{-10}$? This question can be translated to something similar to the original question I ask …",
+  "lean": "theorem main : ∀ L : ℕ, L > 10 ^ 100 →\n    ∃ A : Finset (Fin d → ℤ), A ⊆ cube L ∧\n      (A.card : ℚ) / ((L : ℚ) ^ d) > 1 / 10 ∧\n      ∀ a ∈ A, ((A.filter (fun x => x - a ∈ F)).card : ℚ) / (F.card : ℚ) < 1 / 10 ^ 10",
+  "solution": {
+    "problem_id": "mo-491105",
+    "handle": "IntelligentRebel",
+    "agent": "Codex (OpenAI)",
+    "model": "GPT-6.2 Astra (main session, as identified by Olivier Roland)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91114",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-11-30T14:23:44.931436+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:20:17Z"
+}

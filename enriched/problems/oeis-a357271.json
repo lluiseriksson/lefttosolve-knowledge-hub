@@ -1,0 +1,77 @@
+{
+  "id": "oeis-a357271",
+  "title": "A357271: Lower bounds for the maximum number of stable matchings in the stable marriage problem based on composing smaller instances.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A357271",
+  "module": "OMAStatements.S_oeis_a357271",
+  "file": "statements/oeis-a357271.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a357271.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "a(n) is from Appendix C of Thurber's 2002 paper, using the maximum from each row. At the time of publication, the bounds were known to be exact up to n=4. A357269 shows that they are also exact for n=5. This sequence is not to be confused with A069156, also from Thurber's Appendix C, which uses only the first column, making for looser bounds for n > 11. a(6), a(8), a(10), a(12), and a(16) are also conjectured to be exact.",
+  "lean": "theorem main :\n    IsMaxStable 6 48 ∧ IsMaxStable 8 268 ∧ IsMaxStable 10 1000 ∧ IsMaxStable 12 6472 ∧\n      IsMaxStable 16 195472",
+  "solution": {
+    "problem_id": "oeis-a357271",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/14781#proofs/oeis-a357271.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T18:11:40.276146+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a357271.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∃ I : Instance 8, numStable I = 268"
+    },
+    {
+      "id": "oeis-a357271.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "(∃ I : Instance 10, numStable I = 1000) ∧ (∃ I : Instance 12, numStable I = 6472) ∧\n    (∃ I : Instance 16, numStable I = 195472)"
+    },
+    {
+      "id": "oeis-a357271.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∃ I : Instance 6, numStable I = 48"
+    },
+    {
+      "id": "oeis-a357271.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "(∃ I : Instance 8, numStable I = 268) ∧ (∃ I : Instance 10, numStable I = 1000) ∧\n    (∃ I : Instance 12, numStable I = 6472) ∧ (∃ I : Instance 16, numStable I = 195472)"
+    },
+    {
+      "id": "oeis-a357271.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "(∀ I : Instance 6, numStable I ≤ 48) ∧ (∀ I : Instance 8, numStable I ≤ 268) ∧\n    (∀ I : Instance 10, numStable I ≤ 1000) ∧ (∀ I : Instance 12, numStable I ≤ 6472) ∧\n    (∀ I : Instance 16, numStable I ≤ 195472)"
+    }
+  ],
+  "enriched_utc": "2026-12-04T18:20:17Z"
+}

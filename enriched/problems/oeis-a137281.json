@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a137281",
+  "title": "A137281: Numbers k such that T(k) is not divisible by T(i), 1 < i < k, where T(k) = k-th triangular number A000217(k).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A137281",
+  "module": "OMAStatements.S_oeis_a137281",
+  "file": "statements/oeis-a137281.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a137281.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) ~ C * n * log(n) for some constant C, in analogy with the prime number theorem (see A000040).",
+  "lean": "theorem main : ∃ C : ℝ, Asymptotics.IsEquivalent Filter.atTop\n    (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => C * (n : ℝ) * Real.log (n : ℝ))",
+  "solution": {
+    "problem_id": "oeis-a137281",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/100244",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-11-30T14:21:31.470787+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:20:18Z"
+}

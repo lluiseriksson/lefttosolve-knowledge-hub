@@ -1,0 +1,36 @@
+{
+  "id": "mo-466066",
+  "title": "Actual zeros of tropical Laurent polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/466066",
+  "module": "OMAStatements.S_mo_466066",
+  "file": "statements/mo-466066.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466066.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I consider the tropical semi-ring $(\\mathbb{R},\\oplus,\\odot)=(\\mathbb{R},\\max,+)$. I know that the tropiclisation of any (Laurent) polynomial $p\\in\\mathbb{R}[x_1^{\\pm1},...,x_n^{\\pm1}]$ given a valuation $\\nu$ simply is given by\n\n$$\\mathrm{Trop}(p)(X_1,...,X_n)=\\bigoplus_{(i_1,...,i_n)} \\nu(c_{i_1,...,i_n})\\odot X_{i_1}^{\\pm 1}\\odot...\\odot X_{i_n}^{\\pm 1}$$\n\nwhere $c_{i_1,...,i_n}$ are the coefficients of $p$. Now the zeros of $p$ interpreted as a hypersurface are translated via tropicalization to the non-differentiable \"regions\" of $\\mathrm{Trop}(p)$, which give for example in the $n=2$ case rise to tropical curves via a possible construction using Newton polygons. This can, as far as I understood and so from examples, be extended to Laurent polynomials without any bigger issues.\n\nNow, I am wondering, what the inverse would look like. So Assume that you have a tropical Laurent polynomial $L$ given by\n\n$$L(X_1,...,X_n)=\\bigoplus_{(i_1,...,i_n)} d_{i_1,...,i_n}\\odot X_{i_1}^{\\pm 1}\\odot...\\odot X_{i_n}^{\\pm 1}$$\n\nand some valuation $\\mu$. Is there an interpretation of the solutions to $L(X_1,...,X_n)=0$, where $0$ is the neutral element with respect to $\\odot$? If I take as an …",
+  "lean": "theorem main : ∀ (d : ℕ) (ι : Type) [Fintype ι] [Nonempty ι]\n    (c : ι → ℝ) (e : ι → Fin d → ℤ),\n    let s := Finset.univ.image ∘ term c e\n    {x : Fin d → ℝ | (s x).max'\n      (Finset.univ_nonempty.image _) = 0} =\n    ⋃ i : ι, {x | (∀ j, term c e x j ≤ 0) ∧ term c e x i = 0}",
+  "solution": {
+    "problem_id": "mo-466066",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156143",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T18:08:41.206838+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T18:20:14Z"
+}

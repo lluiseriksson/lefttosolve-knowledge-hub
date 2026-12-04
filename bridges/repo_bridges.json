@@ -1,8 +1,173 @@
 {
-  "updated_utc": "2026-12-04T18:09:49Z",
-  "cycle": 131,
-  "count": 2886,
+  "updated_utc": "2026-12-04T18:20:29Z",
+  "cycle": 132,
+  "count": 2899,
   "items": [
+    {
+      "problem_id": "oeis-a357271",
+      "title": "A357271: Lower bounds for the maximum number of stable matchings in the stable marriage problem based on composing smaller instances.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T18:11:40.276146+00:00",
+      "pr_url": "https://lefttosolve.com/r/14781#proofs/oeis-a357271.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a357271",
+      "proofFile": "proofs/oeis-a357271.lean",
+      "lean_preview": "theorem main :\n    IsMaxStable 6 48 ∧ IsMaxStable 8 268 ∧ IsMaxStable 10 1000 ∧ IsMaxStable 12 6472 ∧\n      IsMaxStable 16 195472",
+      "open_steps_remaining": [
+        "oeis-a357271.R1.H2.R1.H1",
+        "oeis-a357271.R1.H2.R1.H2",
+        "oeis-a357271.R1.H3"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "hitting-time-index-certificates",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "unary-tracker-t-count-lower-bounds"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "oeis-a393029.R1.H1",
+      "title": "Step H1 of A393029: Numbers that can be written in exactly two ways as s1^x1 + ... + st^xt, with 0 < s1 < ... < st and x1 > ... > xt > 1 for some t > ",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T18:09:51.471187+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156243",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a393029_R1",
+      "proofFile": "proofs/oeis-a393029.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "mo-72250",
+      "title": "Update to SVD by changing 2 row vectors",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T18:09:22.496076+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156236",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_72250",
+      "proofFile": "proofs/mo-72250.lean",
+      "lean_preview": "theorem main : ∀ {m n : ℕ} (r s : Fin m) (v w : Fin n → ℝ),\n    Matrix.rank (fun i j => (if i = r then v j else 0) +\n      (if i = s then w j else 0) : Matrix (Fin m) (Fin n) ℝ) ≤ 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R1.H2",
+      "title": "Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R3.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T18:09:07.260189+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156238",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R3_H3_R1",
+      "proofFile": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "elliptic"
+      ],
+      "matched_repos": [
+        "point-span-tangent-absorption",
+        "respaldo-point-span-tangent-absorption"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 40
+    },
+    {
+      "problem_id": "oeis-a006370.R1.H4.R1.H1",
+      "title": "Step H1 of oeis-a006370.R1.H4",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T18:08:57.798674+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156153",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a006370_R1_H4_R1",
+      "proofFile": "proofs/oeis-a006370.R1.H4.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "collatz"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "mo-466066",
+      "title": "Actual zeros of tropical Laurent polynomial",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T18:08:41.206838+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156143",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_466066",
+      "proofFile": "proofs/mo-466066.lean",
+      "lean_preview": "theorem main : ∀ (d : ℕ) (ι : Type) [Fintype ι] [Nonempty ι]\n    (c : ι → ℝ) (e : ι → Fin d → ℤ),\n    let s := Finset.univ.image ∘ term c e\n    {x : Fin d → ℝ | (s x).max'\n      (Finset.univ_nonempty.image _) = 0} =\n    ⋃ i : ι, {x | (∀ j, term c e x j ≤ 0) ∧ term c e x i = 0}",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "complex-polynomial-szego-mahler-geometry",
+        "tropical-kleene-spectral-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "polynomial-master-equations-certificates",
+        "coding-discrete-information-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
+    },
     {
       "problem_id": "Erdos396.erdos_396.R1.H2.R1.H3.R3.H1.R3.H3.R1.H2.R1.H2.R1.H1",
       "title": "Step H1 of Erdos396.erdos_396.R1.H2.R1.H3.R3.H1.R3.H3.R1.H2.R1.H2",
@@ -88128,6 +88293,223 @@
       ],
       "top_repo_score": 8,
       "priority_score": 87
+    },
+    {
+      "problem_id": "mo-226457",
+      "title": "Maximal ideals of polynomial ring containing a fixed element",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-11-30T14:23:45.151192+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/95490",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_226457",
+      "proofFile": "proofs/mo-226457.lean",
+      "lean_preview": "theorem main : ∀ (R : Type u) [CommRing R] (f : R[X]),\n    (∀ M : Ideal R[X], (M.IsMaximal ∧ f ∈ M) ↔\n      ∃ (K : Type u) (_ : Field K) (ι : R →+* K) (x : K),\n        Function.Surjective (eval₂RingHom ι x) ∧\n        eval₂RingHom ι x f = 0 ∧ M = RingHom.ker (eval₂RingHom ι x)) ∧\n    (∀ g : R[X], (∀ ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "polynomial",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "complex-polynomial-szego-mahler-geometry",
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "openai-strongly-polynomial-lp-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-491105",
+      "title": "Is there a positive density set whose elements are very far from each other?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-11-30T14:23:44.931436+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91114",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_491105",
+      "proofFile": "proofs/mo-491105.lean",
+      "lean_preview": "theorem main : ∀ L : ℕ, L > 10 ^ 100 →\n    ∃ A : Finset (Fin d → ℤ), A ⊆ cube L ∧\n      (A.card : ℚ) / ((L : ℚ) ^ d) > 1 / 10 ∧\n      ∀ a ∈ A, ((A.filter (fun x => x - a ∈ F)).card : ℚ) / (F.card : ℚ) < 1 / 10 ^ 10",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "paper151-sharp-low-degree-spectral-tests",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 90
+    },
+    {
+      "problem_id": "oeis-a137281",
+      "title": "A137281: Numbers k such that T(k) is not divisible by T(i), 1 < i < k, where T(k) = k-th triangular number A000217(k).",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-11-30T14:21:31.470787+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/100244",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a137281",
+      "proofFile": "proofs/oeis-a137281.lean",
+      "lean_preview": "theorem main : ∃ C : ℝ, Asymptotics.IsEquivalent Filter.atTop\n    (fun n : ℕ => (a n : ℝ)) (fun n : ℕ => C * (n : ℝ) * Real.log (n : ℝ))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "mo-405894",
+      "title": "Existence of an irreducible polynomial that does not divide $x^n + a$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-11-30T14:21:28.947521+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99039",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_405894",
+      "proofFile": "proofs/mo-405894.lean",
+      "lean_preview": "theorem main : ∀ (K : Type*) [Field K],\n    (∀ f : Polynomial K, Irreducible f → ∃ n : ℕ, 0 < n ∧ ∃ a : K, f ∣ Polynomial.X ^ n + Polynomial.C a) ↔\n    (IsSepClosed K ∨ (∃ p : ℕ, Nat.Prime p ∧ CharP K p ∧ ∀ x : K, x ≠ 0 → ∃ m : ℕ, 0 < m ∧ x ^ m = 1))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "prime"
+      ],
+      "matched_repos": [
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "oeis-a371673",
+      "title": "A371673: Expansion of g.f. A(x) satisfying [x^(n-1)] A(x)^(n^2) = A000108(n-1) * n^n for n >= 1, where A000108 is the Catalan numbers.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-11-30T14:21:26.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91070",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a371673",
+      "proofFile": "proofs/oeis-a371673.lean",
+      "lean_preview": "theorem main :\n    ∀ A : PowerSeries ℚ, IsGF A → ∀ n : ℕ, 0 < n →\n      ((∃ z : ℤ, PowerSeries.coeff n A = 2 * (z : ℚ) + 1) ↔ ∃ k, Fibbinary k ∧ n = 2 * k + 1)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "mathlib-plane-tree-catalan",
+        "respaldo-rooted-tree-catalan-closure"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "arxiv-2206.10321",
+      "title": "Oddomorphisms and homomorphism indistinguishability over graphs of bounded degree",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-11-30T14:18:45.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90163",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2206_10321",
+      "proofFile": "proofs/arxiv-2206.10321.lean",
+      "lean_preview": "theorem main : ∀ {V W X : Type*} [Finite V] [Finite W] [Finite X]\n    (F : SimpleGraph V) (G : SimpleGraph W) (H : SimpleGraph X),\n    IsOddomorphism G G id ∧\n    (∀ ψ : V → W, IsOddCoveringMap F G ψ → IsOddomorphism F G ψ) ∧\n    (∀ (ψ : V → W) (a : V), IsOddomorphism F G ψ → IsOddVertex F G ψ a →\n ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "ring"
+      ],
+      "matched_repos": [
+        "npt-bound-entanglement-sharp-dimension-family",
+        "erdos-1033-triangle-degree-sum",
+        "graph-slepian-area-laws",
+        "respaldo-p-vs-np-research-front",
+        "delegation-downward-closed-certificates",
+        "p-vs-np-research-front"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 106
+    },
+    {
+      "problem_id": "mo-147406",
+      "title": "converse of Weyl criterion",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-11-30T14:18:45.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90897",
+      "fields": [
+        "Number Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_147406",
+      "proofFile": "proofs/mo-147406.lean",
+      "lean_preview": "theorem main : ∀ f : ℝ → ℝ,\n    MeasureTheory.IntegrableOn f (Set.Ico (0:ℝ) 1) →\n    (∀ a : ℕ → ℝ, EquiDistrib a →\n      Filter.Tendsto\n        (fun N : ℕ => (1 / (N:ℝ)) * ∑ k ∈ Finset.Icc 1 N, f (a k))\n        Filter.atTop (nhds (∫ x in Set.Ico (0:ℝ) 1, f x))) →\n    RiemannIntOn01 f",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "riemann"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "respaldo-riemann-prime-resolvent",
+        "respaldo-riemann-resolvent-programme",
+        "riemann-prime-resolvent",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "riemann-resolvent-programme"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
     },
     {
       "problem_id": "Erdos1086.erdos_1086.variants.raz_sharir",
