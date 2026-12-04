@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a192822",
+  "title": "A192822: 4-Ramanujan primes; the interval (x/2,x] has at least n 3-Ramanujan primes for x >= a(n) but not for x = a(n)-1.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A192822",
+  "module": "OMAStatements.S_oeis_a192822",
+  "file": "statements/oeis-a192822.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a192822.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is conjectured that primepi(a(n)) < 22*n for large n.",
+  "lean": "theorem main : ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∃ m : ℕ, IsLeast (Thresholds (IsValue R3) n) m ∧ Nat.primeCounting m < 22 * n",
+  "solution": {
+    "problem_id": "oeis-a192822",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113449",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T19:50:04.669832+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:16:58Z"
+}

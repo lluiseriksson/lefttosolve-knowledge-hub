@@ -1,0 +1,36 @@
+{
+  "id": "mo-413724",
+  "title": "Adjoints to the forgetful functor from the $2$-category of monads",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/413724",
+  "module": "OMAStatements.S_mo_413724",
+  "file": "statements/mo-413724.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-413724.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the purpose of this post, we will identify a monad $T$ on a category $\\mathcal{C}$ with a lax $2$-functor $T:{\\bf 1}\\to\\mathfrak{Cat}$ such that $T(*)=\\mathcal{C}$.\n\nThere is an obvious forgetful functor $$?:[{\\bf 1},\\mathfrak{Cat}]_{lax}\\to\\mathfrak{Cat}$$ sending a monad to its underlying category.\n\nDoes this $2$-functor have a left or right adjoint?\n\nI think one of the two is given by sending a category $\\mathcal{C}$ to the trivial monad $(1_\\mathcal{C},1_{1_\\mathcal{C}},1_{1_\\mathcal{C}})$ on $\\mathcal{C}$, but if the other adjoint exists it might be more interesting.\n\nMore generally, in any $2$-category $\\mathfrak{C}$ we have a forgetful functor $$?:[{\\bf 1},\\mathfrak{C}]_{lax}\\to\\mathfrak{C}$$ given by sending a monad on an object to its underlying object.\n\nWhen does this $2$-functor have a left/right adjoint?\n\nI think one of them is again given by sending an object $C$ to the trivial monad $(1_C,1_{1_C},1_{1_C})$, but I'm curious if the other always/never/sometimes exists (and if it's only sometimes what conditions it's equivalent to).",
+  "lean": "theorem main :\n    (∀ (M : Monads.{u}) (X : Cat.{u, u}), HomIso (forgetHom M (trivial X))) ∧\n    ¬ (∀ X : Cat.{u, u}, ∃ (M : Monads.{u}) (i : X ⟶ M.obj point),\n      ∀ N : Monads.{u}, HomIso (forgetHom M N ⋙ Bicategory.precomp (N.obj point) i))",
+  "solution": {
+    "problem_id": "mo-413724",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142303",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T06:05:02.147789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:17:26Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-133632",
+  "title": "Fourier : from analyticity to exponential decay ; what prevents optimal decay ?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/133632",
+  "module": "OMAStatements.S_mo_133632",
+  "file": "statements/mo-133632.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133632.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello everyone !\n\nIn Fourier Analysis, Self-Adjointness by Reed and Simon (Methods of Modern Mathematical Physics, Vol. 2), Theorem IX.14 tells us that (I'll take dimension 1 for simplicity) :\n\n if $T$ is a tempered distribution on\n $\\mathbb R$ such that : \n\n • $\\hat T$ has an analytic continuation to $|\\Im z| < a$ for\n some $a > 0$ \n\n • on each slice $\\mathbb R + i\\eta$ with $|\\eta| < a$, $\\hat T$ is\n integrable\n\n • for each $0 < b < a$, the supremum of the integrals on the slices\n $\\mathbb R + i\\eta$ with $|\\eta| < b$\n is finite \n\n then $T$ is a bounded continuous\n function and for any $0 < b < a$, there\n exists $C_b \\geq 0$ s.t. $$|T(x)| \\leq\n> C_b e^{-b|x|}$$\n\nI was wondering : what can effectively make $C_b$ explode as $b \\to a$ ? For instance, if we look at $\\hat T(\\xi) = \\frac{1}{1+\\xi^2}$, we have exactly the three hypotheses with $a=1$, and nothing more, but $T(x) = e^{-|x|}$ has exponential decay with exponent exactly $1$, i.e. we can take $b=a=1$.\n\nI've tried several other computations and can never get a $C_b$ exploding as $b \\to a$. \n\nI'm not really an expert in the proofs of such result because I'm not familiar enough with Paley-Wiener theory, so excuse me if the …",
+  "lean": "theorem main :\n    ∃ (a : ℝ) (f : ℝ → ℂ) (F : ℂ → ℂ),\n      0 < a ∧ Continuous f ∧ Integrable f ∧\n      (∀ ξ : ℝ, F ξ = ∫ x : ℝ, Complex.exp (-Complex.I * (ξ : ℂ) * (x : ℂ)) * f x) ∧\n      DifferentiableOn ℂ F {z : ℂ | |z.im| < a} ∧\n      (∀ η : ℝ, |η| < a → Integrable (fun ξ : ℝ => F ((ξ : ℂ) + η * Complex.I))) ∧\n      (∀ b : ℝ, 0 < b → b < a → ∃ M : ℝ, ∀ η : ℝ, |η| < b →\n        (∫ ξ : ℝ, ‖F ((ξ : ℂ) + η * Complex.I)‖) ≤ M) ∧\n      ¬ (∃ C : ℝ, ∀ x : ℝ, ‖f x‖ ≤ C * Real.exp (-a * |x|))",
+  "solution": {
+    "problem_id": "mo-133632",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145339",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T06:10:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:17:01Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-438153",
+  "title": "Is the category of projections interesting?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/438153",
+  "module": "OMAStatements.S_mo_438153",
+  "file": "statements/mo-438153.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-438153.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a category and let $C'$ be the wide subcategory whose maps are projections, that is maps in $C$ which belong to some limiting cone (over a discrete base). Since limiting cones compose, $C'$ is indeed a subcategory of $C$ (containing all isomorphisms of $C$).\n\nFor instance, if $C$ is the category of finite sets, a mapping $f:A\\to B$ is in $C'$\nif and only if all fibers $f^{-1}y$ have the same cardinality. Thus the posetal reflection of $C'$ is equivalent to the poset of natural numbers ordered by divisibility. Note that this $C'$ has not finite products (although a terminal set is terminal also in $C'$).\nOr (dually) one can consider topological spaces obtaining the category of embeddings which are summands.\n\nMy question:\n\nhas this notion been already considered?\n\nare there interesting instances?",
+  "lean": "theorem main : ∀ {C : Type*} [Category* C] [Abelian C] {X Y : C} (f : X ⟶ Y),\n    ProductProjection f ↔ IsSplitEpi f",
+  "solution": {
+    "problem_id": "mo-438153",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142608",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T06:10:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:17:20Z"
+}

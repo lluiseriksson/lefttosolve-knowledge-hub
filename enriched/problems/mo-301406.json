@@ -1,0 +1,37 @@
+{
+  "id": "mo-301406",
+  "title": "Size of the last non-empty $k$-core of a random graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/301406",
+  "module": "OMAStatements.S_mo_301406",
+  "file": "statements/mo-301406.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301406.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given $n$ and $p$ for $G(n,p)$, how to find the distribution of the size of the non-empty $k$-core with largest $k$?\n\nIn particular, what is the probability (for any $n$ and $p$) that only $c$ vertices are not in the last non-empty $k$-core, where $c$ is a constant?",
+  "lean": "theorem main : ∀ (n : ℕ) (p : ℝ), 0 ≤ p → p ≤ 1 → ∀ m : ℕ, 0 < m →\n    (∑ G : Graph n, if coreSize G (lastOrder G) = m then weight p G else 0) =\n    ∑ k ∈ range (Fintype.card (Edge n) + 1), levelMass n p k m",
+  "solution": {
+    "problem_id": "mo-301406",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/102171",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T20:05:26.228001+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:16:59Z"
+}

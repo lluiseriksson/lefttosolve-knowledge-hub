@@ -1,0 +1,36 @@
+{
+  "id": "mo-187652",
+  "title": "bound on degree of certain polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/187652",
+  "module": "OMAStatements.S_mo_187652",
+  "file": "statements/mo-187652.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-187652.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $m$ polynomials $f_i$ for $i=\\{1,\\dots,m\\}$ in $\\Bbb R[x_1,\\dots,x_n]$ of degree $d_i$ such that $$Z(f_i)\\bigcap Z((p))\\neq \\emptyset$$ for the sphere $p$ passing through $\\{0,1\\}^n$. What is the minimum degree of polynomials $g_i$ such that $$Z(f_1g_1+\\dots+f_mg_m)\\bigcap Z((p))=\\emptyset$$ for the cases:\n\n$$\\mbox{ (A) } \\bigcap_{i=1}^{m}Z(f_i)\\bigcap Z((p)) = \\emptyset$$ \n\n$$\\mbox{ (B) }\\bigcap_{i=1}^{m}Z(f_i)\\bigcap Z((p)) \\neq \\emptyset$$ \n\nCan we say anything about the minimum degrees of $g_i$ (both lower and upper bounds)?\n\nThe case $(A)$ looks like a generalization of Nullstellansatz since if we replace $(p)$ by $(0)$ which also passes through $\\{0,1\\}^n$ we get the condition that $f_i$ have no common roots and we get Nullstellensatz framework with the added property that $sum(f_ig_i)=1$ (we here have $\\Bbb R$).\n\nA more general case is when $(p)$ is replaced by any ideal $I$ with $Z(I)\\supseteq \\{0,1\\}^n$.\n\nrelated:degree of polynomials in nullstellensatz",
+  "lean": "theorem main :\n    ∀ (n m : ℕ), 0 < n → 0 < m →\n      ∀ (f : Fin m → MvPolynomial (Fin n) ℝ),\n        (∀ i, ∃ x : Fin n → ℝ,\n          onCubeSphere n x ∧ MvPolynomial.eval x (f i) = 0) →\n        ((∃ g : Fin m → MvPolynomial (Fin n) ℝ,\n            (∀ i, (g i).totalDegree ≤ (f i).totalDegree) ∧\n            ∀ x : Fin n → ℝ, onCubeSphere n x →\n              MvPolynomial.eval x (∑ i, f i * g i) ≠ 0) ↔\n         (∀ x : Fin n → ℝ, onCubeSphere n x →\n            ∃ i : Fin m, MvPolynomial.eval x (f i) ≠ 0))",
+  "solution": {
+    "problem_id": "mo-187652",
+    "handle": "caa1982",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112246",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T19:57:31.103884+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:17:07Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-230854",
+  "title": "Can approximately periodic functions be perturbed to periodic functions on a locally compact group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/230854",
+  "module": "OMAStatements.S_mo_230854",
+  "file": "statements/mo-230854.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-230854.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a locally compact group and $H\\subset G$ a closed and cocompact subgroup. I wish to consider bounded continuous functions from $G$ to $\\mathbb{C}$ that are periodic in the following strong sense:\n\n Ad-hoc definition: A bounded continuous function $f\\in C_b(G)$ is (right-)$H$-periodic, if $f(gh)=f(g)$ for all $g\\in G$.\n\nIn particular, if $\\pi: G\\to G/H$ is the quotient map, then this set of functions is precisely the image of the map $C(G/H)\\to C_b(G)$ given by $f\\mapsto f\\circ\\pi$.\n\nMy first question: If a function $f\\in C_b(G)$ satisfies the $H$-periodicity condition approximately on a large compact set, can it then be perturbed to an $H$-periodic function on a large compact set?\n\nMore precisely, does the following hold?\n\n For every $\\varepsilon>0$ and compact set $K\\subset G$, there exist $\\delta>0$ and compact sets $K_1\\subset G$, $K_2\\subset H$ so that the following holds: If $f_1\\in C_b(G)$ is a function with $\\|f_1\\|_\\infty\\leq 1$ and \n $$\\max_{g\\in K_1}\\max_{h\\in K_2}\\|f_1(gh)-f_1(g)\\|\\leq\\delta,$$ \n then there exists an $H$-periodic function $f_2$ with $\\|f_2-f_1\\|_{\\infty, K}\\leq\\varepsilon$.\n\nI have tried to find something like this in the literature, but to …",
+  "lean": "theorem main :\n    ∀ (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]\n      (H : Subgroup G), IsClosed (H : Set G) → IsCompact (Set.univ : Set (G ⧸ H)) →\n    ∀ (ε : ℝ), 0 < ε → ∀ (K : Set G), IsCompact K →\n    ∃ (δ : ℝ) (K₁ : Set G) (K₂ : Set H), 0 < δ ∧ IsCompact K₁ ∧ IsCompact K₂ ∧\n      ∀ f₁ : G →ᵇ ℂ, ‖f₁‖ ≤ 1 →\n        (∀ g ∈ K₁, ∀ h ∈ K₂, ‖f₁ (g * (h : G)) - f₁ g‖ ≤ δ) →\n        ∃ f₂ : G →ᵇ ℂ, (∀ (g : G) (h : H), f₂ (g * (h : G)) = f₂ g) ∧\n          ∀ g ∈ K, ‖f₂ g - f₁ g‖ ≤ ε",
+  "solution": {
+    "problem_id": "mo-230854",
+    "handle": "kenja-b",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128475",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T05:22:49.727647+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:17:15Z"
+}

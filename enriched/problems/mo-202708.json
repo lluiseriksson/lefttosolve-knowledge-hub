@@ -1,0 +1,36 @@
+{
+  "id": "mo-202708",
+  "title": "Asymptotic behavior of a sequence of functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/202708",
+  "module": "OMAStatements.S_mo_202708",
+  "file": "statements/mo-202708.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-202708.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $n\\in\\mathbb{N}$ and $q\\in(0,1)$, define\n$$f_{n}(q):=\\sum_{i_{1},i_{2},\\dots,i_{n}=1}^{\\infty}\\frac{q^{i_1+i_2+\\dots+i_n}}{(1-q^{i_1+i_2})(1-q^{i_2+i_3})\\dots(1-q^{i_{n-1}+i_n})(1-q^{i_n+i_1})}.$$\n\nI would like to know something about the asymptotic behavior of $f_{n}(q)$, as $n\\to\\infty$.\n\nSome remarks on possible ways to find an answer: I believe that having, for instance, a recurrence rule for $f_{n}(q)$ or a generating function would be helpful. So far, however, I wasn't able to find anything. Perhaps there is a relation between $f_{n}(q)$ and Jacobi theta functions (or some other special functions from the $q$-world) which could be helpful as well.\n\nMaybe the expression for $f_{n}(q)$ is familiar to someone. I would appreciate any information concerning the sequence (even if it does not yield the asymptotic formula). Many thanks.",
+  "lean": "theorem main :\n    ∀ q : ℝ, 0 < q → q < 1 →\n      (∀ n : ℕ, 1 ≤ n → Summable (seqTerm n q)) ∧\n      ∃ (lam₁ lam₂ C : ℝ),\n        q / (1 - q) < lam₁ ∧\n        0 ≤ lam₂ ∧ lam₂ < lam₁ ∧ 0 ≤ C ∧\n        (∀ n : ℕ, 2 ≤ n →\n          lam₁ ^ n ≤ seqFun n q ∧ seqFun n q ≤ lam₁ ^ n + C * lam₂ ^ (n - 2)) ∧\n        Filter.Tendsto (fun n : ℕ => seqFun n q / lam₁ ^ n) Filter.atTop (nhds 1) ∧\n        Filter.Tendsto (fun n : ℕ => (seqFun n q) ^ ((1 : ℝ) / n)) Filter.atTop (nhds lam₁)",
+  "solution": {
+    "problem_id": "mo-202708",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128743",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T05:15:20.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:17:18Z"
+}

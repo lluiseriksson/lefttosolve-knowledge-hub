@@ -1,0 +1,37 @@
+{
+  "id": "mo-514107",
+  "title": "Non-cancellation for symmetric multiplicative boxes in finite abelian groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/514107",
+  "module": "OMAStatements.S_mo_514107",
+  "file": "statements/mo-514107.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-514107.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $r$ be odd and let $q>1$ satisfy $\\gcd(q,r)=1$. Write the prime factorization of $q$ as $q=\\prod_{\\ell\\mid q}\\ell^{e_\\ell}$, where $\\ell$ ranges over the prime divisors of $q$ and $e_\\ell=v_\\ell(q)\\geq 1$ is the exponent of $\\ell$ in that factorization.\n\nLet $G_r=(\\mathbb Z/r\\mathbb Z)^\\times$ and define the number of divisors of $q^2$ lying in the residue class $-q$ by\n\n$$N_r(q):=\\sum_{\\substack{u\\mid q^2\\\\ u\\equiv -q\\pmod r}}1.$$\n\nCentering the divisor exponents at $q$ turns the moving target $-q$ into the fixed element $-1$. Character orthogonality then gives the exact identity\n\n$$N_r(q)=\\frac{1}{\\varphi(r)}\\Biggl[\\tau(q^2)+\\sum_{\\substack{\\chi\\in\\widehat{G_r}\\ \\chi\\ne\\chi_0}}\\chi(-1)\\prod_{\\ell\\mid q}\\Biggl(\\sum_{k=-e_\\ell}^{e_\\ell}\\chi(\\ell)^k\\Biggr)\\Biggr].$$\n\nHere $\\widehat{G_r}$ is the character group of $G_r$, $\\chi_0$ is its principal character, and $\\tau$ is the divisor-counting function, so that $\\tau(q^2)=\\prod_{\\ell\\mid q}(2e_\\ell+1)$. Each symmetric local sum is real, and $\\chi(-1)\\in{\\pm1}$.\n\nThus $N_r(q)=0$ precisely when the nonprincipal spectrum cancels the positive principal contribution $\\tau(q^2)$ exactly.\n\nEquivalently, define the symmetric …",
+  "lean": "theorem main : ∀ (r q : ℕ) [NeZero r], Odd r → 1 < q → q.Coprime r →\n    (-1 : (ZMod r)ˣ) ∈ generated r q →\n    Nat.card (generated r q) < 2 * (divisorClasses r q).card →\n    0 < ((q^2).divisors.filter fun u : ℕ => (u : ZMod r) = -(q : ZMod r)).card",
+  "solution": {
+    "problem_id": "mo-514107",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106697",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T20:12:52.388276+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:17:03Z"
+}

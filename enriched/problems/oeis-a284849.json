@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a284849",
+  "title": "A284849: Number of zeros strictly inside the unit circle of the Bernoulli polynomial B(n,x).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A284849",
+  "module": "OMAStatements.S_oeis_a284849",
+  "file": "statements/oeis-a284849.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a284849.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: for n > 63, a(n) = 3 for n == 1 (mod 4) and a(n) = 4 otherwise. - Charles R Greathouse IV, May 09 2017 [Corrected by Alper Ferudun, Oct 18 2026] · Conjectures from Colin Barker, Jan 22 2020: G.f.: x*(1 + 2*x + 2*x^2 + 3*x^3 + 2*x^4 + 2*x^5 + 2*x^6 + 2*x^7 + 2*x^8 + 2*x^9 + 2*x^10 + 2*x^11 - 2*x^15 - 2*x^17 - 2*x^18 - x^19 - 2*x^20) / ((1 - x)*(1 + x)*(1 + x^2)). [Corrected by Alper Ferudun, Oct 18 2026] a(n) = a(n-4) for n>21. [Corrected by Alper Ferudun, Oct 18 2026]",
+  "lean": "theorem main : ∀ n : ℕ, 63 < n → a n = if n % 4 = 1 then 3 else 4",
+  "solution": {
+    "problem_id": "oeis-a284849",
+    "handle": "Adventure-Works-LLC",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114151",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T19:57:32.906719+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:16:56Z"
+}

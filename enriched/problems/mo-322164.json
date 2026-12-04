@@ -1,0 +1,36 @@
+{
+  "id": "mo-322164",
+  "title": "Valuation Rings and Ultrafilters II",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/322164",
+  "module": "OMAStatements.S_mo_322164",
+  "file": "statements/mo-322164.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322164.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "See my post here: Valuation Rings and Ultrafilters\n\nLet $K$ be a field, and let $\\mathcal{S}$ be the set of pairs $(R, \\mathfrak{p})$ of subrings $R$ of $K$ with designated prime ideals $\\mathfrak{p}$ of $R$. We order this set where $(R , \\mathfrak{p}) \\leq (S, \\mathfrak{q})$ when $R \\subset S$ and $\\mathfrak{q} \\cap R = \\mathfrak{p}$. One of the elementary results about valuations is that valuations with fraction field $K$ are precisely the maximal elements of this set. This is sometimes even given as the definition.\n\nThe usual proof works by showing that we always have either $(R, \\mathfrak{p}) \\leq (R[a], \\mathfrak{p}R[a])$ or $(R, \\mathfrak{p}) \\leq (R[a^{-1}], \\mathfrak{p}R[a^{-1}])$ for each pair $(R, \\mathfrak{p})$ in $\\mathcal{S}$. Then, as valuations are those rings which always contain either $a$ or $a^{-1}$, the result follows.\n\nI am trying to give an alternative proof of this fact, using a near correspondence between subrings of a ring $R$ and partially ordered abelian groups, but I can't seem to see how it works out, so I want some help.\n\nSee here for how, for a subring $R$ of a field $K$,\n\n1) certain $R$ submodules of $K$ correspond to filters on $\\Lambda: = K^\\times …",
+  "lean": "theorem main : ∀ (K : Type*) [Field K] (x : Pair K),\n    (∀ y : Pair K, x.le y → y.le x) ↔\n      ∃ A : ValuationSubring K, A.toSubring = x.R ∧\n        ∀ r : x.R, r ∈ x.p ↔ (r : K) ∈ A.nonunits",
+  "solution": {
+    "problem_id": "mo-322164",
+    "handle": "kenja-b",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5 (high)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145121",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T06:10:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:17:12Z"
+}

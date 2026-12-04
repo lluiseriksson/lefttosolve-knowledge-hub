@@ -1,0 +1,36 @@
+{
+  "id": "mo-77390",
+  "title": "Linear complementarity problem: principal pivoting algorithm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/77390",
+  "module": "OMAStatements.S_mo_77390",
+  "file": "statements/mo-77390.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-77390.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to implement the \"Dantzig; van de Panne and Whinston\" principal pivoting algorithm for solving symmetric positive semi-definite LCPs from \"The Linear Complementarity Problem\" book (Algorithm 4.2.11 on page 248 of my edition).\n\nThe algorithm looks like this:\n\nGiven $(q,M)$ with $M$ being square, symmetric and positive semi-definite and of size $n$, try to find $z$ s.t. $Mz+q = w$ and $z\\perp w, w \\ge 0 \\space z \\ge 0$, or indicate if no such $z$ exists.\n\n...\n\nInitialize:\n\n$\\alpha = \\emptyset$, $\\beta = \\{ 1, ..., n\\}$\n\nStep 1:\nBreaking ties arbitrarily, find:\n$r \\in arg \\space min \\{ q_i : i \\in \\beta \\}$\n\nIf $q_r \\ge 0$, stop. A solution of $(q,M)$ is given by $z_\\alpha = q_\\alpha, z_\\beta = 0$\n\nIf $M_{rr} = 0$ and $M_{ir} \\ge 0$ for all $i \\in \\alpha$ stop. There is no solution\n\nStep 2:\nUse the minimum ratio test to find the index $s \\in \\alpha \\cup \\{r\\}$ of a blocking variable to $r$. Break ties arbitrarily, but prefer $r$ if there's a choice.\n\nStep 3:\nUsing a simple principal pivot on row/column s to update $M$ and $q$\n\nIf $s = r$, transfer $r$ from $\\beta$ to $\\alpha$ and goto Step 1\n\nIf $s \\ne r$, transfer $s$ from $\\alpha$ to $\\beta$ and goto Step 2\n\n...\n\nThis …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ) (q z : Fin n → ℝ),\n      M.PosSemidef → StepOneState M q ∅ z → IsSolution M q z) ∧\n    exampleMatrix.PosDef ∧ IsSolution exampleMatrix exampleOffset examplePrimal ∧\n    (¬ ∃ z, StepOneState exampleMatrix exampleOffset ∅ z)",
+  "solution": {
+    "problem_id": "mo-77390",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144949",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T06:10:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:17:10Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-140084",
+  "title": "When does this method for integrals of fractional/integer parts work?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/140084",
+  "module": "OMAStatements.S_mo_140084",
+  "file": "statements/mo-140084.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-140084.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a question\nAgno suggested an interesting way to compute $\\{x\\}$ and $\\zeta(s)$.\n\nDefine\n$$ F(x) = \\{x\\} = x - \\lfloor x \\rfloor = \\frac{i \\, \\log\\left(-e^{\\left(-2 i \\, \\pi x\\right)}\\right)}{2 \\, \\pi} + \\frac{1}{2}$$\n$$ I(x) = \\lfloor x \\rfloor = x - \\frac{i \\, \\log\\left(-e^{\\left(-2 i \\, \\pi x\\right)}\\right)}{2 \\, \\pi} - \\frac{1}{2} $$\n\nWhere $\\log$ means the principal branch of the logarithm.\n\nIn the other question we couldn't compute $\\zeta$ via Agno's definite\nintegral and discussion in comments suggested the main problem is taking\nthe correct branch of $\\log$.\n\nTom Dickens suggested \n\"The integral would have to be broken up into a series of ranges $x=n$ to \n$x=n+1$, which just reproduces the sum for the zeta function.\"\n\nSuppose one have to compute $\\int_a^b f(\\{x\\}) dx$.\n\n Q1. When $\\int_a^b f(\\{x\\}) dx = \\int_a^b f(F(x)) dx$ symbolically?\n\nUsing this method, Maple agrees with Wolfram Alpha on several integrals\nof the form $\\int_{1/2}^2 \\cos(x)\\{ x \\} dx$ while sage 5.10 gives\ndifferent result (usually off by a rational constant).\n\n Q1a Assuming finite values, is computing purely numerically\n $\\int_a^b f(F(x)) dx$ always correct?\n\nFor all branches of $\\log$ we take in …",
+  "lean": "theorem main :\n    ∀ (a b : ℝ) (f : ℂ → ℂ),\n      (∫ x in a..b, f (Int.fract (α := ℝ) x : ℂ)) = (∫ x in a..b, f (F x))",
+  "solution": {
+    "problem_id": "mo-140084",
+    "handle": "marcusbuffett",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127864",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T05:19:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:17:17Z"
+}

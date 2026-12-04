@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2310.06742",
+  "title": "Sliding Window Codes: Near-Optimality and Q-Learning for Zero-Delay Coding",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2310.06742",
+  "module": "OMAStatements.S_arxiv_2310_06742",
+  "file": "statements/arxiv-2310.06742.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2310.06742.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "To this end, we formulate the problem as a Markov decision process (MDP) where the state is a probability-measure valued predictor/belief and the actions are quantizer maps.\n\nWe study the problem of zero-delay coding for the transmission of a Markov source over a noisy channel with feedback and present a reinforcement learning solution which is guaranteed to achieve near-optimality. To this end, we formulate the problem as a Markov decision process (MDP) where the state is a probability-measure valued predictor/belief and the actions are quantizer maps. This MDP formulation has been used to show the optimality of certain classes of encoder policies in prior work, but their computation is prohibitively complex due to the uncountable nature of the constructed state space and the lack of minorization or strong ergodicity results. These challenges invite rigorous reinforcement learning methods, which entail several open questions: can we approximate this MDP with a finite-state one with some performance guarantee? Can we ensure convergence of a reinforcement learning algorithm for this approximate MDP? What regularity assumptions are required for the above to hold? We address these questions as follows: we present an approximation of the belief MDP using a sliding finite window of channel outputs and quantizers. Under an …",
+  "lean": "theorem main : ∀ {X M Y A : Type*} [Fintype X] [Fintype Y] [Fintype A] [Nonempty A]\n    (π : X → ℝ) (Q : X → M) (W : M → Y → ℝ) (d : X → A → ℝ)\n    (_hπ : ∀ x, 0 ≤ π x) (_hπsum : ∑ x, π x = 1)\n    (_hW : ∀ m y, 0 ≤ W m y) (_hWsum : ∀ m, ∑ y, W m y = 1)\n    (_hd : ∀ x a, 0 ≤ d x a),\n    IsLeast (Set.range (fun g : Y → A => ∑ y, ∑ x, d x (g y) * W (Q x) y * π x))\n      (∑ y, Finset.univ.inf' Finset.univ_nonempty\n        (fun a => ∑ x, d x a * W (Q x) y * π x))",
+  "solution": {
+    "problem_id": "arxiv-2310.06742",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144897",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T06:10:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:17:00Z"
+}

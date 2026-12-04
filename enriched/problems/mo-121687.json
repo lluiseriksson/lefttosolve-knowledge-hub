@@ -1,0 +1,36 @@
+{
+  "id": "mo-121687",
+  "title": "Multivariate polynomial with positive coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/121687",
+  "module": "OMAStatements.S_mo_121687",
+  "file": "statements/mo-121687.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-121687.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question was originally asked at stack exchange (https://math.stackexchange.com/questions/292922/multivariate-polynomial-with-all-coefficients-positive), but did not receive any feedback for more than a week. So I thought I’d ask it here too.\n\nLet $n\\geq 3$ be an integer. Consider the following polynomials :\n\n$$\nf(x_1,x_2, \\ldots ,x_n)=\\bigg(\\frac{1}{n}\\sum_{k=1}^n x_k^n\\bigg)^{2n-2}-\n\\bigg(\\prod_{k=1}^n \\frac{x_k^{2n-2}+\\big(\\prod_{j\\neq k}x_j\\big)^2}{2}\\bigg)\n$$\n\nand\n\n$$\ng(y_1,y_2,y_3, \\ldots ,y_n)=f(y_1,y_1+y_2,y_1+y_2+y_3, \\ldots, y_1+y_2+y_3+\\ldots +y_n)\n$$\n\nI conjecture (and I have checked with a computer that it is true for $n=3,4,5$) that\n\n(1) On $(0,\\infty)^n$, $g$ is increasing in each of its variables\n\n(2) All the coefficients of $g$ are nonnegative.\n\nObviously, (2) is stronger (and probably harder to prove) than (1).\nAny ideas ? Any techniques known to deal with this kind of problem ?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (hn : 3 ≤ n),\n    let x : Fin n → MvPolynomial (Fin n) ℚ :=\n      fun k => ∑ i ∈ Finset.univ.filter (fun i => i ≤ k), MvPolynomial.X i\n    let g : MvPolynomial (Fin n) ℚ :=\n      (MvPolynomial.C (1 / (n : ℚ)) * ∑ k, x k ^ n) ^ (2 * n - 2) -\n        ∏ k, MvPolynomial.C (1 / 2 : ℚ) * (x k ^ (2 * n - 2) + (∏ j ∈ Finset.univ.erase k, x j) ^ 2)\n    ∀ m, 0 ≤ g.coeff m",
+  "solution": {
+    "problem_id": "mo-121687",
+    "handle": "tharunekam",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11274#proofs/mo-121687.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T06:08:17.645354+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T06:17:03Z"
+}

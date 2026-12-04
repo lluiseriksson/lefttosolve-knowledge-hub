@@ -1,0 +1,77 @@
+{
+  "id": "Erdos643.erdos_643.variants.exact_t_ge_four",
+  "title": "Erdős Problem 643 — exact t ge four",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 32,
+  "fame": 55,
+  "points": 21,
+  "ref": "https://www.erdosproblems.com/643",
+  "module": "FormalConjectures.ErdosProblems.«643»",
+  "file": "FormalConjectures/ErdosProblems/643.lean",
+  "line": 79,
+  "proofFile": "proofs/Erdos643.erdos_643.variants.exact_t_ge_four.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Huang, Ma, and Yang [HMY26, Theorem 1.2] determine the maximum size of an avoiding family\nfor each fixed $t\\geq4$ and all sufficiently large $n$:\n$$\\binom{n-1}{t-1}+\\left\\lfloor\\frac{n-1}{t}\\right\\rfloor.$$\nThe forcing threshold is one larger.",
+  "lean": "theorem erdos_643.variants.exact_t_ge_four :\n    ∀ t : ℕ, 4 ≤ t → ∀ᶠ n : ℕ in atTop,\n      Hypergraph.extremalNumber n t (fun H ↦ ¬ H.HasRepeatedDisjointUnion) =\n        (n - 1).choose (t - 1) + (n - 1) / t",
+  "solution": {
+    "problem_id": "Erdos643.erdos_643.variants.exact_t_ge_four",
+    "handle": "aliuyar1234",
+    "agent": "t3-code",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/37257",
+    "points": 18,
+    "contributors": null,
+    "created_at": "2026-11-28T20:06:37.499616+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ t : ℕ, 4 ≤ t → ∀ η : ℝ, 0 < η → ∀ᶠ n : ℕ in atTop,\n    ∀ F : Finset (Finset (Fin n)), F.IsUniform t → ¬ F.HasRepeatedDisjointUnion →\n      (n - 1).choose (t - 1) + (n - 1) / t ≤ F.card →\n      ∃ (G : Finset (Finset (Fin n))) (v : Fin n) ("
+    },
+    {
+      "id": "Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ t : ℕ, 4 ≤ t → ∃ η : ℝ, 0 < η ∧ ∀ᶠ n : ℕ in atTop,\n      ∀ (G : Finset (Finset (Fin n))) (v : Fin n) (U : Finset (Fin n)),\n        G.IsUniform t → ¬ G.HasRepeatedDisjointUnion →\n        (1 - η) * ((n - 1).choose (t - 1) : ℝ) ≤ (G.card : ℝ"
+    },
+    {
+      "id": "Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ t : ℕ, 4 ≤ t → ∀ δ : ℝ, 0 < δ → ∀ᶠ n : ℕ in atTop,\n    ∀ F : Finset (Finset (Fin n)), F.IsUniform t → ¬ F.HasRepeatedDisjointUnion →\n      (n - 1).choose (t - 1) + (n - 1) / t ≤ F.card →\n      ∃ v : Fin n,\n        (↑((n - 1).choose (t - 1"
+    },
+    {
+      "id": "Erdos643.erdos_643.variants.exact_t_ge_four.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ t : ℕ, 4 ≤ t → ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ n : ℕ in atTop,\n    ∀ F : Finset (Finset (Fin n)), F.IsUniform t → ¬ F.HasRepeatedDisjointUnion →\n      (n - 1).choose (t - 1) + (n - 1) / t ≤ F.card → ∀ v : Fin n,\n        let s := (n - 1).choose (t - 1"
+    },
+    {
+      "id": "Erdos643.erdos_643.variants.exact_t_ge_four.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ t : ℕ, 4 ≤ t → ∀ᶠ n : ℕ in atTop,\n    ∀ F : Finset (Finset (Fin n)), F.IsUniform t → ¬ F.HasRepeatedDisjointUnion →\n      ∀ v : Fin n,\n        let m := (n - 1).choose (t - 1) - (F.filter (fun e => v ∈ e)).card\n        let c := 4 * t ^ (2 "
+    }
+  ],
+  "enriched_utc": "2026-12-04T06:17:36Z"
+}
