@@ -49,6 +49,10 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
    - Lean 4.36.0 (`-DwarningAsError=true`): **25 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind`.
    - Exact-$\mathbb{Q}/\mathbb{F}_p$ (`verify_ramanujan_fp_nullity.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (`13 <= q <= 251` Heegner spine law).
    - Tests: **93/93** `pytest` checks; **3** 300-DPI inspected figures; **4-page** Tectonic PDF (`0 Overfull \hbox`).
+7. **`https://github.com/lluiseriksson/dense-sidon-projective-barriers`** (`arxiv-2107.05744`)
+   - Lean 4.36.0 (`-DwarningAsError=true`): **23 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind`.
+   - Exact-$\mathbb{Q}/\mathbb{F}_q$ (`verify_dense_sidon_projective.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (`q=3..11`, $\mathbb{F}_{27}^2$ Ganley separation, Singer/Bose–Chowla/Ruzsa).
+   - Tests: **57/57** `pytest` checks; **3** 300-DPI inspected figures; **3-page** Tectonic PDF (`0 Overfull \hbox`).
 
 ---
 
