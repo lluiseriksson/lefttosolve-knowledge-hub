@@ -1,0 +1,36 @@
+{
+  "id": "mo-100816",
+  "title": "Maximal class of simple graphs of order $n$ with mutually distinct numbers of spanning trees",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/100816/maximal-class-of-simple-graphs-of-order-n-with-mutually-distinct-numbers-of-sp",
+  "module": "OMAStatements.S_mo_100816",
+  "file": "statements/mo-100816.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-100816.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main : ∀ k : ℕ,\n    (fun n : ℕ => (k : ℝ) ^ n) =o[atTop] (fun n : ℕ => ((A n).ncard : ℝ))",
+  "solution": {
+    "problem_id": "mo-100816",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-100816.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T17:38:32.82077+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:38:15Z"
+}

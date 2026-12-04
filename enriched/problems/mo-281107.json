@@ -1,0 +1,36 @@
+{
+  "id": "mo-281107",
+  "title": "Gap in Successive minima on lattice spanned by rational and integer combination of integer vectors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/281107",
+  "module": "OMAStatements.S_mo_281107",
+  "file": "statements/mo-281107.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281107.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We are given a rank $r$ matrix $B\\in\\Bbb Z^{k\\times n}$ where $0\\leq r\\leq k\\leq n$ holds.\n\nWe have \n$$\\mathcal L_\\Bbb Z=\\{uB\\in\\Bbb Z^n:u\\in\\Bbb Z^k\\}\\subseteq\\mathcal L_\\Bbb Q=\\{uB\\in\\Bbb Z^n:u\\in\\Bbb Q^k\\}\\subseteq\\Bbb Z^n$$\n$$\\lambda_{i}(\\mathcal L_\\Bbb Q)\\leq\\lambda_{i}(\\mathcal L_\\Bbb Z)$$ \nwhere $\\lambda_{i}(\\mathcal L_\\Bbb Z)$ and $\\lambda_{i}(\\mathcal L_\\Bbb Q)$ are $i$th successive minima in $\\infty$-norm of $\\mathcal L_\\Bbb Z$ and $\\mathcal L_\\Bbb Q$ respectively.\n\n Can $\\lambda_{i}(\\mathcal L_\\Bbb Z)-\\lambda_{i}(\\mathcal L_\\Bbb Q)$ depend exponentially in $i$ and $\\log \\max_{m,m'}|B_{mm'}|$ only (not exponentially depend on $r,k,n$ particularly)?\n\nI am mostly interested in the gap at $i=O(1)$ regime.",
+  "lean": "theorem main :\n    ∃ c : ℕ, 0 < c ∧ ∀ (r k n i : ℕ) (B : Matrix (Fin k) (Fin n) ℤ),\n      r ≤ k → k ≤ n → 1 ≤ i → i ≤ r →\n      let V := Submodule.span ℚ (Set.range (fun a : Fin k => fun j : Fin n => (B a j : ℚ)))\n      Module.finrank ℚ V = r →\n      let M := Finset.univ.sup (fun a : Fin k => Finset.univ.sup (fun j : Fin n => (B a j).natAbs))\n      let LZ : Set (Fin n → ℤ) := (Submodule.span ℤ (Set.range (fun a : Fin k => B a)) : Set (Fin n → ℤ))\n      let LQ : Set (Fin n → ℤ) := {v | (fun j : Fin n => (v j : ℚ)) ∈ V}\n      minimumRadius i LZ - minimumRadius i LQ ≤ 2 ^ (c * (i + Nat.log 2 M))",
+  "solution": {
+    "problem_id": "mo-281107",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131186",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T12:56:36.464157+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:36:52Z"
+}

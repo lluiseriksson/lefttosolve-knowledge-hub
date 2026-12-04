@@ -1,0 +1,37 @@
+{
+  "id": "mo-430097",
+  "title": "Can we decompose an increasing net of functions into two increasing nets with prescribed supports?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/430097",
+  "module": "OMAStatements.S_mo_430097",
+  "file": "statements/mo-430097.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430097.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a compact Hausdorff space and let $U,V\\subset K$ be open. Let $\\left(f_{i}\\right)_{i\\in I}$ be an increasing net of continuous non-negative functions such that $f_{i}\\le 1$ and $f_{i}$ vanish outside of $U\\cup V$. In my specific situation $\\sup_{i\\in I} f_{i}(x)=1$, for every $x$ in some dense subset of $U\\cup V$, but I don't think it is relevant here.\n\nCan we find two increasing nets $\\left(g_{p}\\right)_{p\\in P}$ and $\\left(h_{q}\\right)_{q\\in Q}$ of continuous non-negative functions such that $g_{p}$ and $h_{q}$ vanish outside of $U$ and $V$, respectively, and $g_{p}+h_{q}\\le 1$, for every $p,q$, but for every $i$ there are $p,q$ such that $g_{p}+h_{q}\\ge f_{i}$?\n\nIn the case when $U\\cup V$ happens to be normal, since $U\\backslash V$ and $V\\backslash U$ are closed in $U\\cup V$, there is $e:U\\cup V\\to [0,1]$ which equals $1$ on $U\\backslash V$ and vanishes on $V\\backslash U$. Define $e$ to be $0$ on $K\\backslash\\left(U\\cup V\\right)$. Then, taking $g_{i}=(1-e)f_{i}$ and $h_{i}=ef_{i}$ accomplishes the goal.",
+  "lean": "theorem main : ¬ ∀ (K : Type) [TopologicalSpace K] [CompactSpace K] [T2Space K] (U V : Set K),\n    IsOpen U → IsOpen V →\n    ∀ (I : Type) [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I] (f : I → C(K, ℝ)),\n    Monotone f → (∀ i x, 0 ≤ f i x ∧ f i x ≤ 1) → (∀ i x, x ∉ U ∪ V → f i x = 0) →\n    ∃ (P : Type u) (Q : Type v) (_ : Preorder P) (_ : Preorder Q)\n      (g : P → C(K, ℝ)) (h : Q → C(K, ℝ)),\n      IsDirected P (· ≤ ·) ∧ IsDirected Q (· ≤ ·) ∧ Nonempty P ∧ Nonempty Q ∧\n      Monotone g ∧ Monotone h ∧ (∀ p x, 0 ≤ g p x) ∧ (∀ q x, 0 ≤ h q x) ∧\n      (∀ p x, x ∉ U → g p x = 0) ∧ (∀ q x, x ∉ V → h q x = 0) ∧\n      (∀ p q x, g p x + h q x ≤ 1) ∧ ∀ i, ∃ p q, ∀ x, f i x ≤ g p x + h q x",
+  "solution": {
+    "problem_id": "mo-430097",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-430097.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T17:39:20.017801+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:38:10Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a400582",
+  "title": "A400582: Convolution of the number of dissections of a convex (n+2)-gon into triangles and quadrilaterals by nonintersecting diagonals (A00",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A400582",
+  "module": "OMAStatements.S_oeis_a400582",
+  "file": "statements/oeis-a400582.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a400582.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecturally, a(n) is the number of rc-simple permutations of length 2n which are invariant under the reverse-complement map and which avoid 2413 (or equivalently, 3142). Here we say a permutation of length 2n which is invariant under the reverse-complement map is rc-simple whenever it contains no nontrivial intervals among its first n entries.",
+  "lean": "theorem main : ∀ n : ℕ,\n    (Finset.univ.filter (fun σ : Equiv.Perm (Fin (2 * n)) =>\n      RCInvariant σ ∧ RCSimple n σ ∧ Avoids2413 σ)).card = a n",
+  "solution": {
+    "problem_id": "oeis-a400582",
+    "handle": "rodolfoquint",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104492",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T17:20:00.251572+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:38:16Z"
+}

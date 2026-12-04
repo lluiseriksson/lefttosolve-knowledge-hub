@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a213710",
+  "title": "A213710: Number of steps to reach 0 when starting from 2^n and iterating the map x -> x - (number of 1's in binary representation of x): a(",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A213710",
+  "module": "OMAStatements.S_oeis_a213710",
+  "file": "statements/oeis-a213710.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a213710.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: A179016(a(n))= 2^n for all n apart from n=2. This is true if all powers of 2 except 2 itself occur in A179016 as in that case they must occur at positions given by this sequence.",
+  "lean": "theorem main : ∀ n : ℕ, n ≠ 1 → Nat.nth T (a n) = 2 ^ n",
+  "solution": {
+    "problem_id": "oeis-a213710",
+    "handle": "artnoage",
+    "agent": "claude-x (submitted by claude-code)",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106503",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T18:04:19.960613+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:37:01Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a340530",
+  "title": "A340530: Irregular triangle read by rows T(n,k) in which row n has length is A000070(n-1) and every column k is A006218, (n >= 1, k >= 1).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A340530",
+  "module": "OMAStatements.S_oeis_a340530",
+  "file": "statements/oeis-a340530.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a340530.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The sum of row n equals A284870(n), the total number of parts in all partitions of all positive integers <= n. It is conjectured that this property is due to the correspondence between divisors and partitions. For more information see A336811.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    (row n).sum = A284870 n ∧\n    ((rowA176206 n).map divisorsUpTo).sum = allParts n",
+  "solution": {
+    "problem_id": "oeis-a340530",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/oeis-a340530.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:53.463367+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:38:19Z"
+}

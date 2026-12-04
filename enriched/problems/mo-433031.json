@@ -1,0 +1,36 @@
+{
+  "id": "mo-433031",
+  "title": "Smallest number whose residues are all different when divided by first $n$ primes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/433031",
+  "module": "OMAStatements.S_mo_433031",
+  "file": "statements/mo-433031.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-433031.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For each positive integer $n$, let $A(n)$ be the least number such that the n residues resulting from dividing $A(n)$ by the first $n$ primes are all different.\n\nHow accurate an estimate can one find for $A(n)$?",
+  "lean": "theorem main : ∀ (n : ℕ) (p : Fin n → ℕ), 0 < n → StrictMono p → (∀ i, (p i).Prime) →\n    ∃ a : ℕ, IsLeast {b : ℕ | 0 < b ∧ Function.Injective (fun i => b % p i)} a ∧\n      n ≤ a + 1 ∧ a < ∏ i, p i ∧ ∀ i j, i < j → p i ≤ a",
+  "solution": {
+    "problem_id": "mo-433031",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104215",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T17:19:59.596489+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:38:16Z"
+}

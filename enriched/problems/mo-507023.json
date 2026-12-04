@@ -1,0 +1,36 @@
+{
+  "id": "mo-507023",
+  "title": "Tighter bounds on the Expectation of a Supremum over all Markov Kernels",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/507023",
+  "module": "OMAStatements.S_mo_507023",
+  "file": "statements/mo-507023.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507023.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a finite alphabet $\\mathcal A$ and let $m,n\\in\\mathbb N$. For every $x\\in \\mathcal A^m$ let $Y_x\\sim\\mathcal U(\\mathcal A^n)$, i.e. $Y_x$ is uniformly distributed on the strings of length $n$. I am interested in the quantity\n\\begin{equation}\n\\mathbb E_Y\\left[\\sup_{p\\in\\Delta_m(\\mathcal A)} \\frac{1}{\\lvert \\mathcal A\\rvert^m} \\sum_{x\\in\\mathcal A^m} \\mathbb P_Z((Z^{p,x}_{m+1},\\dots,Z^{p,x}_{m+n}) = Y_x)\\right].\n\\end{equation}\nHere, $\\Delta_m(\\mathcal A)$ is the set of all Markov kernels of order $m$ on $\\mathcal A$. Furthermore, $Z^{p,x}$ is a Markov chain following the kernel $p$ and initiated at $(Z_1,\\dots,Z_m)=x$.\n\nMy interest lies in the behaviour of this quantity as $m\\to\\infty$, when $n$ is fixed. In particular I'm seeking bounds from above.\n\nFindings so far:\n\n• Pulling the supremum passed the sum and finding the standard optimizer (relative frequencies of transitions) we get an upper bound of the form\n\\begin{equation}\n\\sim \\lvert\\mathcal A\\rvert^{-(n-m)}.\n\\end{equation}\nThis suggests that as $m\\to\\infty$ the expectation above converges to 1. However, this is not the case.\n\n• When we pull the supremum over all Markov kernels passed the sum over $x$, we neglect the …",
+  "lean": "theorem main :\n    ∀ q : ℕ, 2 ≤ q → ∃ b C ρ : ℝ, 0 ≤ b ∧ b < 1 ∧ 0 ≤ C ∧ 0 < ρ ∧ ρ < 1 ∧\n      ∀ n : ℕ, ∀ ε : ℝ, 0 < ε → ∃ M : ℕ, ∀ m ≥ M, ∀ law : TargetLaw q m n,\n        expectedScore law ≤ b + C * ρ ^ n + ε",
+  "solution": {
+    "problem_id": "mo-507023",
+    "handle": "i-kacba",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144330",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T13:32:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:38:08Z"
+}

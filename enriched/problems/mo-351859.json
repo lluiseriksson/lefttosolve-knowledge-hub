@@ -1,0 +1,36 @@
+{
+  "id": "mo-351859",
+  "title": "Extension of semi-flows on a locally compact metric space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/351859",
+  "module": "OMAStatements.S_mo_351859",
+  "file": "statements/mo-351859.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351859.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Theorem 2.3, p. 26 from W Shen, Y Yi \"Almost automorphic and almost periodic dynamics in skew-product semiflows\" states that if there is a semi-flow $\\varphi^{t}$, $t \\geq 0$, on a locally compact metric space $\\mathcal{S}$ such that every point $x \\in \\mathcal{S}$ has a unique backward orbit then the semi-flow $\\varphi^{t}$ can be extended to a flow on $\\mathcal{S}$. However, the proof given in the book is not satisfactory. In the most interesting part, where one has to show the continuity of $\\varphi^{-t}(x) = (\\varphi^{t})^{-1}(x)$ for $t > 0$, it refers to the \"inverse function theorem\" from a book on topology, in which I cannot find any such statement.\n\nI know that the continuity of the inverse will follow if $S$ is compact (this is a well-known statement) or $S$ is a topological manifold (from the invariance of domain theorem). But I don't know any statement of automatic continuity for the inverse in the case of locally compact spaces.",
+  "lean": "theorem main :\n    ∀ (X : Type*) [MetricSpace X] [LocallyCompactSpace X] (φ : Flow ℝ≥0 X),\n      (∀ x : X, ∃! b, OrbitThrough φ x b) →\n      ∃ ψ : Flow ℝ X, ∀ (s : ℝ≥0) (x : X), ψ (s : ℝ) x = φ s x",
+  "solution": {
+    "problem_id": "mo-351859",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-351859.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T17:39:11.49783+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:38:11Z"
+}

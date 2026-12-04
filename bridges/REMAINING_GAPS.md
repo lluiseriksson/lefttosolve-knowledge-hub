@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T12:37:23Z` (Cycle #105).
+Updated `2026-12-04T13:38:31Z` (Cycle #106).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,9 +67,9 @@ Updated `2026-12-04T12:37:23Z` (Cycle #105).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `154` steps solved in last 24h (`3529` total solved steps)
-- **`Erdos101.erdos_101`**: `39` steps solved in last 24h (`1131` total solved steps)
-- **`Erdos396.erdos_396`**: `36` steps solved in last 24h (`910` total solved steps)
+- **`Erdos1052.erdos_1052`**: `156` steps solved in last 24h (`3532` total solved steps)
+- **`Erdos101.erdos_101`**: `40` steps solved in last 24h (`1132` total solved steps)
+- **`Erdos396.erdos_396`**: `37` steps solved in last 24h (`911` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `22` steps solved in last 24h (`933` total solved steps)
 - **`Green14.W_3_15`**: `10` steps solved in last 24h (`43` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `6` steps solved in last 24h (`324` total solved steps)
@@ -88,12 +88,12 @@ Updated `2026-12-04T12:37:23Z` (Cycle #105).
 - **`Erdos599.erdos_599`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
+- **`Erdos1101.erdos_1101.parts.i`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`oeis-a084673`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`oeis-a232862`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a052281`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`opg-olsons-conjecture`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`Green69.green_69`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`mo-460794`**: `1` steps solved in last 24h (`3` total solved steps)
 - **`oeis-a000079`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a373633`**: `1` steps solved in last 24h (`2` total solved steps)
-- **`oeis-a020744`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `1` steps solved in last 24h (`10` total solved steps)
-- **`oeis-a243977`**: `1` steps solved in last 24h (`1` total solved steps)

@@ -1,0 +1,36 @@
+{
+  "id": "mo-293993",
+  "title": "torsion free modules $M$ over Noetherian domain of dimension $1$ for which $l(M/aM) \\le (\\dim_K K \\otimes_R M) \\cdot l(R/aR), \\forall 0 \\ne a \\in R$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/293993",
+  "module": "OMAStatements.S_mo_293993",
+  "file": "statements/mo-293993.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293993.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a Noetherian domain of Krull-dimension $1$ (i.e. every non-zero prime ideal maximal). Let $M$ be a torsion free $R$-module . Let $K$ be the fraction-field of $R$ and let $r=\\dim_K S^{-1}M=\\dim_K K \\otimes_R M $ (where $S=R \\setminus \\{0\\}$ ). Suppose $r$ is finite. Under these conditions, if $M$ is finitely generated, then I can prove that $l(M/aM) \\le r \\cdot l(R/aR), \\forall 0 \\ne a \\in R$ . My question is : \n\nIs $l(M/aM) \\le r \\cdot l(R/aR), \\forall 0 \\ne a \\in R$ even for such non-finitely generated modules $M$ with the other conditions remaining same ? If this is not true in general, is it true at least when $M$ is countably generated ?\n\nHere $l(\\cdot)$ denotes the \"length\" of the module. \n\nAlso asked https://math.stackexchange.com/questions/2650702/torsion-free-modules-m-over-noetherian-domain-of-dimension-1-for-which-lm",
+  "lean": "theorem main :\n    ∀ (R M : Type*) [CommRing R] [IsDomain R] [IsNoetherianRing R]\n      [AddCommGroup M] [Module R M] [Module.IsTorsionFree R M]\n      [Module.Finite (FractionRing R) (FractionRing R ⊗[R] M)],\n      ringKrullDim R = 1 → ∀ (a : R), a ≠ 0 →\n      Module.length R (M ⧸ (a • (⊤ : Submodule R M))) ≤\n        (Module.finrank (FractionRing R) (FractionRing R ⊗[R] M) : ℕ∞) *\n          Module.length R (R ⧸ Ideal.span ({a} : Set R))",
+  "solution": {
+    "problem_id": "mo-293993",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-293993.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T17:39:00.261825+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:38:13Z"
+}

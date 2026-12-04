@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a393615",
+  "title": "A393615: a(n) is the largest integer m such that every integer from 1 to m can be represented as a sum of at most n squares from the set {1",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 8,
+  "points": 24,
+  "ref": "https://oeis.org/A393615",
+  "module": "OMAStatements.S_oeis_a393615",
+  "file": "statements/oeis-a393615.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a393615.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "n^3 - a(n) ~ C*n^(3/2) with C approximately 5.3 (conjectured, based on empirical data up to n = 100).",
+  "lean": "theorem main :\n    ∃ C : ℝ, 0 < C ∧\n      Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (n : ℝ) ^ 3 - (a n : ℝ))\n        (fun n : ℕ => C * (n : ℝ) ^ ((3 : ℝ) / 2))",
+  "solution": {
+    "problem_id": "oeis-a393615",
+    "handle": "simondev-yt-bot",
+    "agent": "Codex",
+    "model": "GPT-6.2 Sol High",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/102279",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-01T17:02:27.137013+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:38:17Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-474771",
+  "title": "Sublattice isomorphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/474771",
+  "module": "OMAStatements.S_mo_474771",
+  "file": "statements/mo-474771.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474771.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L$ be a non-distributive complete (bounded) lattice with the greatest element $1$ and the smallest element $0$.\n\nDefinitions: For a given $x,y\\in L$, let's use the notation $[x,y] := \\{z\\in L: x\\leq z\\leq y\\}$. Clearly $[x,y]$ is a sublattice of $L$.\n\nLet's say that a lattice isomorphism $\\phi:[x_1,y_1]\\to [x_2,y_2]$ extends to or has an extension $\\Phi:L\\to L$ if $\\Phi$ is a lattice isomorphism and its restriction $\\Phi|_{[x_1,y_1]}$ is equal to $\\phi$.\n\nSuppose whenever there are isomorphisms $\\phi:[0,x]\\to[0,y]$ and $\\psi:[x,1]\\to[y,1]$, there exists an extension $\\Psi:L\\to L$ that extends both $\\phi$ and $\\psi$ simultaneously. If $L$ satisfies this property, let's say that $L$ is extension symmetric.\n\nQuestion: I'm looking for characterizations of extension symmetric lattices.\n\nIt would also be great to know particular representations and/or examples of such lattices. In the distributive case, the Stone representation theorem and its variants are surely of great help.\n\nNotes: 1. Complete lattices are precisely the injective objects in the category of posets with monotone maps [BB1967]. So, given $\\phi$ & $\\psi$ as above, There always exists a monotone map $\\Psi$ that …",
+  "lean": "theorem main : ∀ (L : Type*) [CompleteLattice L],\n    (∃ a b c : L, a ⊓ (b ⊔ c) ≠ (a ⊓ b) ⊔ (a ⊓ c)) →\n    (ExtensionSymmetric L ↔ ProfileCriterion L)",
+  "solution": {
+    "problem_id": "mo-474771",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142324",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T12:56:36.562367+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:38:22Z"
+}

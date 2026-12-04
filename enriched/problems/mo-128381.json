@@ -1,0 +1,54 @@
+{
+  "id": "mo-128381",
+  "title": "Minimal spanning tree of a point set in the unit square, under an unusual distance function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/128381",
+  "module": "OMAStatements.S_mo_128381",
+  "file": "statements/mo-128381.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-128381.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For two points $x$, $y \\in [0,1]^2$, let their distance be $d(x,y) := \\|x-y\\|_2^2$ (i.e. the usual distance, squared). Technically, this is a semimetric, as it does not satisfy the triangle inequality.\n\nGiven finite $P \\subset [0,1]^2$, let $f(P)$ be the length (measured by $d$) of the minimal spanning tree of $P$. What is $\\sup_{P \\subset [0,1]^2} f(P)$?\n\nA few words about my work so far: I am convinced that $\\sup$ should be replaced by $\\max$ and that it is 3. I am also convinced that $f$ is maximized by $S := \\{(0,0),(0,1),(1,0),\n(1,1)\\}$, uniquely. Given a point set $P$ and a minimal spanning tree, note that any two points $x,y \\in P$ define a circle, with $\\|x-y\\|$ its diameter. If the edge $(x,y)$ is in the spanning tree, then adding a new point to $P$ within this circle creates a shortcut, reducing the size of the spanning tree. Adding a point $z$ on the circle changes nothing locally, as $d(x,y) = d(x,z) + d(z,y)$. Since the points in $S$ can never create a shortcut, $f(S \\cup P) \\geq f(P)$ for all $P$. Therefore,\n$$\\sup_{P \\subset [0,1]^2} f(P) \\leq \\sup_{P \\subset [0,1]^2} f(P \\cup S).$$\n\nUnfortunately, the size of a minimal spanning tree is not monotonic. $f(S) = 3$, …",
+  "lean": "theorem main :\n    IsGreatest {v : ℝ | ∃ P : Finset (ℝ × ℝ),\n      (∀ p ∈ P, p ∈ Set.Icc ((0 : ℝ), (0 : ℝ)) (1, 1)) ∧ v = f P} 3",
+  "solution": {
+    "problem_id": "mo-128381",
+    "handle": "dtcrb",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106333",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T18:04:17.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-128381.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "3 ∈ {v : ℝ | ∃ P : Finset (ℝ × ℝ),\n    (∀ p ∈ P, p ∈ Set.Icc ((0 : ℝ), (0 : ℝ)) (1, 1)) ∧ v = f P}"
+    },
+    {
+      "id": "mo-128381.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ v ∈ {v : ℝ | ∃ P : Finset (ℝ × ℝ),\n    (∀ p ∈ P, p ∈ Set.Icc ((0 : ℝ), (0 : ℝ)) (1, 1)) ∧ v = f P}, v ≤ 3"
+    }
+  ],
+  "enriched_utc": "2026-12-04T13:38:09Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-341406",
+  "title": "Degenerate Beltrami equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/341406",
+  "module": "OMAStatements.S_mo_341406",
+  "file": "statements/mo-341406.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-341406.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question:\n\nLet $\\mu:\\mathbb C\\to \\mathbb C$ be a $C^\\infty$ function satisfying $|\\mu|\\le 1$.\n\nLet us furthermore assume that the function $\\mu$ never takes the value $-1$.\n\nDoes there exist a $C^\\infty$ function\n\n$f:\\mathbb C\\to \\mathbb C$ such that $\\frac{\\,\\partial f/\\partial \\bar z\\,}{\\partial f/\\partial z}=\\mu$ ?\n\n(and $\\scriptstyle\\partial f/\\partial z$ everywhere non-zero)\n\nNote that $f$ is by no means expected to be a homeomorphism. For example, if $\\mu\\equiv 1$, then a general solution is of the form projection $\\mathbb C\\to\\mathbb R:z\\mapsto Re(z)$ followed by any embedding $\\mathbb R\\to\\mathbb C$.\n\nThe special case $|\\mu|<1$ is the usual Beltrami equation.\n\nMore generally, on which domains $U\\subset\\mathbb C$ can one guarantee that a solution exists?\n\n[The exact problem I care about is defined on the strip $U=\\{z\\in\\mathbb C:0\\le Im(z)\\le 1\\}$, and the function $f$ is furthermore required to be periodic: $f(z)=f(z+1)$.]\n\nEquivalent formulation:\n\nLet $\\nu:\\mathbb C\\to \\mathbb C$ be a $C^\\infty$ function satisfying $Im(\\nu)\\ge0$.\n\n$\\exists$?\n$f:\\mathbb C\\to \\mathbb C$ such that $\\frac{\\,\\partial f/\\partial y\\,}{\\partial f/\\partial x}=\\nu$ ?\n\n(and $\\scriptstyle\\partial …",
+  "lean": "theorem main : ∀ μ : ℂ → ℂ, ContDiff ℝ ∞ μ → (∀ z, ‖μ z‖ ≤ 1) → (∀ z, μ z ≠ -1) →\n    ∃ f : ℂ → ℂ, ContDiff ℝ ∞ f ∧ ∀ z, dz f z ≠ 0 ∧ dzbar f z / dz f z = μ z",
+  "solution": {
+    "problem_id": "mo-341406",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142371",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T12:56:34.401789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:38:23Z"
+}

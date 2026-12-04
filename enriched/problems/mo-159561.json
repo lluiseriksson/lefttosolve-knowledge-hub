@@ -1,0 +1,36 @@
+{
+  "id": "mo-159561",
+  "title": "Integer point in a non-empty polytope",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/159561",
+  "module": "OMAStatements.S_mo_159561",
+  "file": "statements/mo-159561.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-159561.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a high-dimensional, non-empty polytope $Ax\\geq b$ sitting inside the cube ($0\\leq x_i \\leq 1$). Is there any general theory or technique to show that this polytope contains an integer point, that is a point of the cube? \n\nUnfortunately, $A$ is not totally unimodular. \n\nThanks, \n\nRichard",
+  "lean": "theorem main : ∀ (m n : ℕ) (A : Rows m n) (b : Fin m → ℝ),\n    (∃ x, feasible A b x) →\n    (∀ x, feasible A b x → ∀ j, 0 ≤ x j ∧ x j ≤ 1) →\n    ¬ A.IsTotallyUnimodular →\n    ∀ z : Fin n → ℤ, z ∈ points n A b ↔ feasible A b (fun j => (z j : ℝ))",
+  "solution": {
+    "problem_id": "mo-159561",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94525",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T17:28:55.953163+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:38:15Z"
+}

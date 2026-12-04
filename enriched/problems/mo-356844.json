@@ -1,0 +1,36 @@
+{
+  "id": "mo-356844",
+  "title": "Duality form of $L^q$ norm, without assumption that $\\int fg$ defined?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/356844",
+  "module": "OMAStatements.S_mo_356844",
+  "file": "statements/mo-356844.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-356844.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following theorem is found, for example, in the Real Analysis books by Folland, by Yeh, and (in a slightly different form) by Royden. \n\nTheorem. Let $(X,\\mathcal{A},\\mu)$ be a measure space. \nLet $S_0$ be the space of all measurable simple functions which vanish outside a set of finite measure. Let $g:X \\to \\mathbb{R}$ be a measurable function. Assume $\\{ x: g(x) \\neq 0 \\}$ is $\\sigma$-finite. Assume $fg \\in L^1$ for all $f \\in S_0$. \nLet $1 \\leq p,q \\leq \\infty$ be conjugate exponents (i.e., $p^{-1} + q^{-1} = 1$). \nThen\n\n$$\n\\|g\\|_q = \\sup\\left\\{ \\left|\\int fg \\right| : f \\in S_0, \\, \\|f\\|_p=1 \\right\\}. \n$$\n\nFor brevity below, denote the supremum by $M_q(g)$. \n\nNotice that we do not assume $g \\in L^q$. \n\nMy question is about the assumption that $fg \\in L^1$ for all $f \\in S_0$.\n\nQuestion. Can we delete the assumption that $fg \\in L^1$ for all $f \\in S_0$? \n\nFirst, it seems that its fine if we only require $\\int fg$ to be defined (meaning it could be finite or infinite). This is because if $\\int fg = \\pm \\infty$ for some $f$, then the supremum $M_q(g)$ equals $+\\infty$, so $\\|g\\|_q \\leq M_q(g)$ holds trivially. The reverse inequality is just Holder. \n\nBut what if we don't have …",
+  "lean": "theorem main :\n    ∀ (X : Type*) [MeasurableSpace X] (μ : Measure X) (g : X → ℝ),\n      Measurable g → SigmaFiniteSupport μ g →\n      ∀ (p q : ℝ≥0∞), ENNReal.HolderConjugate p q →\n        eLpNorm g q μ = dualSup μ p g ∧\n        (eLpNorm g q μ = ∞ →\n          ∃ f : SimpleFunc X ℝ, μ (Function.support f) < ∞ ∧ eLpNorm f p μ = 1 ∧\n            DefinedIntegral μ (fun x => f x * g x))",
+  "solution": {
+    "problem_id": "mo-356844",
+    "handle": "Kay0k1",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170872#proofs/mo-356844.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T17:39:12.617042+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:38:11Z"
+}

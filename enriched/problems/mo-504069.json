@@ -1,0 +1,37 @@
+{
+  "id": "mo-504069",
+  "title": "Cases $n=7,8$ of a conjecture on semigroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/504069",
+  "module": "OMAStatements.S_mo_504069",
+  "file": "statements/mo-504069.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504069.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "[Crossposted at math.stackexchange and AoPS].\n\nI would like to prove cases $n=7,8$ of this conjecture (general question asked here): given any commutative semigroup $S$ of order $n \\ge 1$, there exist $a, b \\in S$ with $a \\ne b$, an integer $m \\ge \\lfloor (n-1)/2 \\rfloor$, an $m$-element subset $X = \\{x_1, \\ldots, x_m\\}$ of $S \\setminus \\{b\\}$ and an $m$-element subset $Y = \\{y_1, ... ,y_m\\}$ of $S \\setminus \\{a\\}$, such that $ax_i = by_i$ for each $i=1, \\ldots, m$ (note that $X$ and $Y$ need not be disjoint, and they can even be equal). The conjecture has been tested using GAP for all semigroups of order $n \\le 8$. But I would like a non-computer-assisted proof.\n\nSay that $x \\leq y$ iff $x = y$ or $xy = y$. This is a partial order on $S$: the only nontrivial property to check is that $x \\leq y$ and $y \\leq z$ implies $x \\leq z$, and (WLOG assuming $x \\neq y \\neq z$) we have $xy = y$ and $yz = z$, so $xz = x(yz) = (xy)z = yz = z$, as desired.\n\nFor $n \\ge 3$, there exist two distinct $p, q \\in S$ such that for any $r \\in S$, $r \\not= p,q$, we have $p \\not= pr$ and $q \\not= qr$: because $S$ is finite, we may take $p$ to be minimal in $S$ and $q$ to be minimal in $S \\setminus …",
+  "lean": "theorem main : Conj 7 ∧ Conj 8",
+  "solution": {
+    "problem_id": "mo-504069",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106369",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T18:04:21.008699+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:37:00Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2410.00235",
+  "title": "Exotic Spaltenstein varieties",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2410.00235",
+  "module": "OMAStatements.S_arxiv_2410_00235",
+  "file": "statements/arxiv-2410.00235.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2410.00235.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that this description of the irreducible components holds for nilpotent endomorphisms of arbitrary order.\n\nWe define a new family of algebraic varieties, called exotic Spaltenstein varieties. These generalise the notion of Spaltenstein varieties (which are the partial flag analogues to classical Springer fibres) to the case of exotic Springer fibres. We show that, for self-adjoint nilpotent endomorphisms of order two, the top-dimensional irreducible components are in bijection with semi-standard Young bitableaux, via constructing an explicit map. Moreover, we are able to give a combinatorial formula for this top dimension. We conjecture that this description of the irreducible components holds for nilpotent endomorphisms of arbitrary order. Finally, we mention some connections to the Robinson-Schensted-Knuth correspondence.",
+  "lean": "theorem main : ∀ (n : ℕ) (V : Type*) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]\n    (hV : Module.finrank ℂ V = 2 * n)\n    (B : LinearMap.BilinForm ℂ V) (hB : B.Nondegenerate) (halt : B.IsAlt)\n    (x : Module.End ℂ V) (hx : ∀ v w : V, B (x v) w = B v (x w)) (j : ℕ),\n    LinearMap.range (x ^ j) = B.orthogonal (LinearMap.ker (x ^ j))",
+  "solution": {
+    "problem_id": "arxiv-2410.00235",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/138726",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T12:56:34.505835+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:38:23Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-490911",
+  "title": "A generalization of extremal disconnectedness (closure of the intersection of n open sets contains the intersection of all closures of n-1 of them)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/490911",
+  "module": "OMAStatements.S_mo_490911",
+  "file": "statements/mo-490911.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-490911.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $n\\geq 2$, consider the following property $(\\mathbf{P}_n)$ on a topological space $X$:\n\nIf $U_1,\\ldots,U_n \\subseteq X$ are $n$ arbitrary open sets, then\n$$ \\newcommand{cl}{\\operatorname{cl}}\\cl\\left(\\bigcap_{i=1}^n U_i\\right) \\; \\supseteq \\; \\bigcap_{i=1}^n \\cl\\left(\\bigcap_{j\\neq i} U_j\\right)\\quad \\quad (\\mathbf{P}_n)\\,,$$\nwhere $\\cl(E)$ denotes the closure of $E$ in $X$.\n\nFor example, $(\\mathbf{P}_2)$ says that $\\cl(U_1\\cap U_2) \\;\\supseteq\\; \\cl(U_1)\\,\\cap\\, \\cl(U_2)$, and $(\\mathbf{P}_3)$ says:\n$$\n\\cl(U_1\\cap U_2\\cap U_3) \\;\\supseteq\\; \\cl(U_2\\cap U_3) \\,\\cap\\, \\cl(U_1\\cap U_3) \\,\\cap\\, \\cl(U_1\\cap U_2)\\,.\n$$\n\nIt is not difficult to see that $(\\mathbf{P}_2)$ is equivalent to $X$ being extremally disconnected (apply the property to some open set $U$ and $V := X\\setminus\\cl(U)$ to conclude that $\\cl(U) = \\operatorname{int}(\\cl(U))$, i.e., $\\cl(U)$ is open).\n\nIt is also easy to see that $(\\mathbf{P}_n) \\Rightarrow (\\mathbf{P}_{n+1})$: just apply $\\mathbf{P}_n$ to $U_1,\\ldots,U_{n-1}$ and $U_n \\cap U_{n+1}$.\n\nQuestions:\n\n• Have these properties been considered before?\n\n• Are they indeed distinct? Specifically, is there a topological space that satisfies $\\mathbf{P}_3$ but …",
+  "lean": "theorem main : ∃ (X : Type) (_ : TopologicalSpace X),\n    (∀ U₁ U₂ U₃ : Set X, IsOpen U₁ → IsOpen U₂ → IsOpen U₃ →\n      closure (U₂ ∩ U₃) ∩ closure (U₁ ∩ U₃) ∩ closure (U₁ ∩ U₂) ⊆ closure (U₁ ∩ U₂ ∩ U₃)) ∧\n    ¬ ExtremallyDisconnected X",
+  "solution": {
+    "problem_id": "mo-490911",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/100997",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T12:45:27.888064+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T13:38:06Z"
+}
