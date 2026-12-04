@@ -1,0 +1,36 @@
+{
+  "id": "mo-358236",
+  "title": "A topological space whose closed subsets are locally connected",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/358236",
+  "module": "OMAStatements.S_mo_358236",
+  "file": "statements/mo-358236.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358236.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a compact $T_0$ topological space such that every closed subset of $X$ is locally connected. Is there any characterization for such a space? I guess $X$ is Noetherian, but I cannot prove that. Any hint is appreciated.\n\nRecall that a topological space $X$ is called Noetherian if any ascending chain of open\nsubsets stabilizes after finitely many steps, equivalently, any non-empty set of closed subsets\nof $X$, ordered by inclusion, has a minimal element.",
+  "lean": "theorem main : ∀ (X : Type) [TopologicalSpace X], T0Space X → CompactSpace X →\n    (∀ C : Set X, IsClosed C → LocallyConnectedSpace C) →\n    TopologicalSpace.NoetherianSpace X",
+  "solution": {
+    "problem_id": "mo-358236",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74595",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T08:29:27.310412+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:36:47Z"
+}

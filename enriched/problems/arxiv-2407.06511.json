@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2407.06511",
+  "title": "Harmonics and graded Ehrhart theory",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2407.06511",
+  "module": "OMAStatements.S_arxiv_2407_06511",
+  "file": "statements/arxiv-2407.06511.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2407.06511.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that this $q$-Ehrhart series is a rational function, and introduce and study a bigraded algebra whose Hilbert series matches the $q$-Ehrhart series.\n\nThe Ehrhart polynomial and Ehrhart series count lattice points in integer dilations of a lattice polytope. We introduce and study a $q$-deformation of the Ehrhart series, based on the notions of harmonic spaces and Macaulay's inverse systems for coordinate rings of finite point configurations. We conjecture that this $q$-Ehrhart series is a rational function, and introduce and study a bigraded algebra whose Hilbert series matches the $q$-Ehrhart series. Defining this algebra requires a new result on Macaulay inverse systems for Minkowski sums of point configurations.",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [Algebra ℚ K] (n : ℕ)\n    (Z W : Set (Fin n → K)), Z.Finite → W.Finite →\n    ∀ (d e : ℕ) (f g : MvPowerSeries (Fin n) K),\n      harmonic Z d f → harmonic W e g → harmonic (Z + W) (d + e) (f * g)",
+  "solution": {
+    "problem_id": "arxiv-2407.06511",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148659",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T08:31:23.241875+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:36:59Z"
+}

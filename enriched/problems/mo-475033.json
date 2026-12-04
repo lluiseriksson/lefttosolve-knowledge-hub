@@ -1,0 +1,37 @@
+{
+  "id": "mo-475033",
+  "title": "Question about the Nemytsky operator on $L^p$ space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/475033",
+  "module": "OMAStatements.S_mo_475033",
+  "file": "statements/mo-475033.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-475033.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega\\subset\\mathbb{R}^N$ be a bounded open set, $f:\\Omega\\times\\mathbb{R}\\to\\mathbb{R}$ be a Caratheodory function, i.e. $f(x,\\cdot)$ is continuous for a.a. $x\\in\\Omega$ and $f(\\cdot,t)$ is measurable for all $t\\in\\mathbb{R}$.\n\nWe assume that the Nemytsky operator $\\mathcal{N}_f$ takes every function from $L^{p}(\\Omega)$ (for some $p>1$) to a function in $L^1(\\Omega)$, i.e.\n\n$$L^{p}(\\Omega)\\ni u\\mapsto\\mathcal{N}_f(u):=f(\\cdot,u(\\cdot))\\in L^1(\\Omega).$$\n\nIs it true that for each $u,v\\in L^p(\\Omega)$ we have that the function:\n\n$$\\sup_{t\\in [0,1]} |f(\\cdot,u+tv)|\\in L^1(\\Omega)\\quad?$$\n\nSo we need to prove that $\\displaystyle\\int_{\\Omega} \\sup_{t\\in [0,1]}|f(x,u(x)+tv(x))|\\ dx<\\infty$.",
+  "lean": "theorem main :\n    ∀ (N : ℕ) (Ω : Set (EuclideanSpace ℝ (Fin N))),\n      IsOpen Ω → Bornology.IsBounded Ω →\n      ∀ (p : ℝ≥0∞), 1 < p → p ≠ ⊤ →\n      ∀ (f : EuclideanSpace ℝ (Fin N) → ℝ → ℝ),\n        (∀ᵐ x ∂(volume.restrict Ω), Continuous (f x)) →\n        (∀ r : ℝ, AEStronglyMeasurable (fun x => f x r) (volume.restrict Ω)) →\n        (∀ w : EuclideanSpace ℝ (Fin N) → ℝ,\n          MemLp w p (volume.restrict Ω) →\n          Integrable (fun x => f x (w x)) (volume.restrict Ω)) →\n        ∀ u v : EuclideanSpace ℝ (Fin N) → ℝ,\n          MemLp u p (volume.restrict Ω) → MemLp v p (volume.restrict Ω) →\n          Integrable (fun x => ⨆ t ∈ Set.Icc (0 : ℝ) 1, |f x (u x + t * v x)|)\n            (volume.restrict Ω)",
+  "solution": {
+    "problem_id": "mo-475033",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-475033.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:25.28069+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:36:46Z"
+}

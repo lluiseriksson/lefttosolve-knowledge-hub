@@ -1,0 +1,37 @@
+{
+  "id": "mo-289732",
+  "title": "algebraic connectivity of a tree",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/289732",
+  "module": "OMAStatements.S_mo_289732",
+  "file": "statements/mo-289732.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289732.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $T$ is a tree with $n$ vertices and $L$ is the Laplacian matrix of $T$ and $0=\\mu_1 \\leq \\mu_2 \\leq \\cdots \\leq \\mu_n$ are laplacian eigenvalues.\n\nI think the multiplicity of $\\mu_2$ can not be large.\n\nFor example I want to prove that:\n\nIf the multiplicity of $\\mu_2$ in a tree $T$ be larger than $n/4$, then $T$ is the star $K_{1,n−1}$.\n\nAny help can be useful for me.",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → ∀ (T : SimpleGraph (Fin n)) [DecidableRel T.Adj], T.IsTree →\n    n < 4 * (T.lapMatrix ℝ).charpoly.roots.count (mu2 T) →\n    ∃ c : Fin n, ∀ u v : Fin n, T.Adj u v ↔ ((u = c ∧ v ≠ c) ∨ (v = c ∧ u ≠ c))",
+  "solution": {
+    "problem_id": "mo-289732",
+    "handle": "asieke",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124229",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T01:32:46.939115+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:36:52Z"
+}

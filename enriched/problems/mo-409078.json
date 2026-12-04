@@ -1,0 +1,36 @@
+{
+  "id": "mo-409078",
+  "title": "Combinatorics and symmetry in matrices under row and column swaps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/409078",
+  "module": "OMAStatements.S_mo_409078",
+  "file": "statements/mo-409078.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409078.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a $m\\times n$ matrix and a sequence of numbers with which to fill the matrix, $\\{c_1,c_2 \\dots c_k \\}$. I like to think of the numbers as colors, hence the notation. How many unique configurations can we produce if we are given that matrices are equivalent when one matrix can be transformed to another via one or more row or column swaps?\n\nAs a concrete example consider the case for a $2\\times 2$ matrix with the list of numbers $\\{ 1, 3\\}$. Notice that the numbers must sum to the product of the dimensions of the matrix. Let us say $c_1$ is denoted by $1$ and $c_2$ by $0$. Then we need to fill the matrix with one $1$ and three $0's$\n\nThere are four possible configurations:\n\n$$\n\\left( \\begin{array}{cc}\n1 & 0 \\\\\n0 & 0\n\\end{array} \\right)\n%\n\\left( \\begin{array}{cc}\n0 & 1 \\\\\n0 & 0\n\\end{array} \\right)\n%\n\\left( \\begin{array}{cc}\n0 & 0 \\\\\n1 & 0\n\\end{array} \\right)\n%\n\\left( \\begin{array}{cc}\n0 & 0 \\\\\n0 & 1\n\\end{array} \\right)\n$$\n\nIt is clear that all four of these matrices are equivalent, since any one can be transformed to another via one or more row or column swaps. Hence for the problem of a $2\\times 2$ matrix with the list of numbers $\\{ 1, 3\\}$, there is ONE unique …",
+  "lean": "theorem main :\n    ∀ (m n k : ℕ) (counts : Fin k → ℕ),\n      Nat.card (MulAction.orbitRel.Quotient (Perms m n) (Colorings m n k counts)) *\n          (m.factorial * n.factorial) =\n        ∑ g : Perms m n,\n          Nat.card {A : Colorings m n k counts // ∀ x, A.val (permute g x) = A.val x}",
+  "solution": {
+    "problem_id": "mo-409078",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148542",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T08:25:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:37:00Z"
+}

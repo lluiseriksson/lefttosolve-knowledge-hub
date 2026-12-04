@@ -1,0 +1,37 @@
+{
+  "id": "mo-337136",
+  "title": "Annihilators and principal ideals: a characterization for a property of an element",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/337136",
+  "module": "OMAStatements.S_mo_337136",
+  "file": "statements/mo-337136.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337136.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a commutative ring with identity and $a\\in R$ has the property that for $b\\in R$ if $\\langle a\\rangle\\cap\\langle b\\rangle=\\{0\\}$, then $ann_R(a)+ann_R(b)=R$, where $ann_R(x) :=\\{r\\in R\\mid rx=0 \\}$ for $x\\in R$. Is there any characterization for such an element?",
+  "lean": "theorem main :\n    ∀ (R : Type*) [CommRing R] (a : R),\n      (∀ b : R, Disjoint (Ideal.span {a}) (Ideal.span {b}) →\n        ann a ⊔ ann b = ⊤) ↔\n      ∀ J : Ideal (R ⧸ torsionIdeal a), J ≠ ⊥ →\n        ¬ Disjoint J (Ideal.span {Ideal.Quotient.mk (torsionIdeal a) a})",
+  "solution": {
+    "problem_id": "mo-337136",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/107323",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-02T01:25:02.784092+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:36:54Z"
+}

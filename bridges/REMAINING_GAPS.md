@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T08:27:13Z` (Cycle #92).
+Updated `2026-12-04T08:37:09Z` (Cycle #93).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -50,6 +50,8 @@ Updated `2026-12-04T08:27:13Z` (Cycle #92).
   - Open step: `Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.R1.H2`
 - **`AuslanderReiten.auslander_reiten.variants.normal`** (1 open steps remaining; repos: ac0-not-in-bqac0-qpoly-certificates, mathlib-plane-tree-catalan)
   - Open step: `AuslanderReiten.auslander_reiten.variants.normal.R1.H1`
+- **`oeis-a258670`** (1 open steps remaining; repos: asymptotic-spectrum-sharp-spanning-and-poly-mult, openai-tensor-asymptotic-spectrum-certificates, paper150-higher-dim-partitions)
+  - Open step: `oeis-a258670.R1.H2`
 - **`oeis-a330288`** (1 open steps remaining; repos: gowers-long-certified-v2)
   - Open step: `oeis-a330288.R1.H2`
 - **`oeis-a343268`** (1 open steps remaining; repos: ac0-not-in-bqac0-qpoly-certificates)
@@ -63,15 +65,12 @@ Updated `2026-12-04T08:27:13Z` (Cycle #92).
 - **`mo-478499`** (2 open steps remaining; repos: choi-tensor-power-positivity-and-indecomposability, paper134-walled-brauer-classification-npt-bound-entanglement, qst-resolvent-monotones-complete-convertibility, border-vp-vnp-residue-certificates, non-tracial-kms-ancilla-collapse-ricci, positive-grassmannian-plucker-chasm)
   - Open step: `mo-478499.R1.H1`
   - Open step: `mo-478499.R1.H2`
-- **`mo-504646`** (2 open steps remaining; repos: spectral-graph-extremal-geometry, coding-discrete-information-geometry, convex-variational-ball-geometry, curve-isoperimetric-csf-geometry, erdos128-matching-intersection, hypercube-edge-c6-q4)
-  - Open step: `mo-504646.R1.H1`
-  - Open step: `mo-504646.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `84` steps solved in last 24h (`3463` total solved steps)
-- **`Erdos396.erdos_396`**: `25` steps solved in last 24h (`913` total solved steps)
-- **`Erdos101.erdos_101`**: `19` steps solved in last 24h (`1112` total solved steps)
+- **`Erdos1052.erdos_1052`**: `83` steps solved in last 24h (`3464` total solved steps)
+- **`Erdos396.erdos_396`**: `25` steps solved in last 24h (`912` total solved steps)
+- **`Erdos101.erdos_101`**: `20` steps solved in last 24h (`1112` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `15` steps solved in last 24h (`936` total solved steps)
 - **`Green14.W_3_15`**: `8` steps solved in last 24h (`41` total solved steps)
 - **`arxiv-2509.07792`**: `8` steps solved in last 24h (`8` total solved steps)
@@ -86,6 +85,9 @@ Updated `2026-12-04T08:27:13Z` (Cycle #92).
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
 - **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `2` steps solved in last 24h (`8` total solved steps)
+- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `1` steps solved in last 24h (`55` total solved steps)
+- **`mse-1803721`**: `1` steps solved in last 24h (`2` total solved steps)
+- **`Green93.green_93.variants.bskk_small`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a114786`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`Erdos311.erdos_311`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a263979`**: `1` steps solved in last 24h (`23` total solved steps)
@@ -96,6 +98,3 @@ Updated `2026-12-04T08:27:13Z` (Cycle #92).
 - **`Erdos1137.erdos_1137`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`Erdos1053.erdos_1053`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`Constant14.c14_lower_bound_improved`**: `1` steps solved in last 24h (`5` total solved steps)
-- **`Fuglede.FugledeConjecture.variants.dim_1`**: `1` steps solved in last 24h (`6` total solved steps)
-- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `1` steps solved in last 24h (`35` total solved steps)
-- **`Erdos982.erdos_982`**: `1` steps solved in last 24h (`26` total solved steps)

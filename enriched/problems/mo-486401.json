@@ -1,0 +1,37 @@
+{
+  "id": "mo-486401",
+  "title": "Interpolation formula (as in Shannon-Whittaker) with non-negative coefficients?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/486401",
+  "module": "OMAStatements.S_mo_486401",
+  "file": "statements/mo-486401.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486401.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:\\mathbb{R}\\to \\mathbb{R}$ be such that the Fourier transform $\\hat{f}$ is supported on $[-1/2,1/2]$. The Shannon-Whittaker-(Nyquist-etc.) interpolation formula states that then, for any $x$,\n\n$$f(x) = \\sum_{n\\in \\mathbb{Z}} \\mathrm{sinc}(x-n) f(n),$$\nwhere $\\mathrm{sinc}(x) = \\frac{\\sin \\pi x}{\\pi x}$. There are variants of this formula with weights of the form $\\mathrm{sinc}(x) g(x)$, where $\\hat{g}$ has compact support; see, e.g., section 4.4 in https://www-users.cse.umn.edu/~odlyzko/unpublished/zeta.10to20.1992.pdf , at the \"cost\" of sampling on multiples of some $\\alpha\\in (0,1)$ rather than on the integers.\n\nIs it possible to have an interpolation formula of the form\n$$f(x) = \\sum_{n\\in \\mathbb{Z}} h(x-\\alpha n) f(\\alpha n),$$\nwhere $h$ is non-negative? If not, why not?\n\nCorrection: I originally wrote $h(x-n)$ where I should have written $h(x-\\alpha n)$. Sorry!",
+  "lean": "theorem main :\n    ∃ α ∈ Ioo (0 : ℝ) 1, ∃ h : ℝ → ℝ, (∀ t : ℝ, 0 ≤ h t) ∧\n      ∀ f : ℝ → ℝ, Continuous f → Integrable f →\n        Function.support (𝓕 (fun t : ℝ => (f t : ℂ))) ⊆ Icc (-1 / 2 : ℝ) (1 / 2) →\n          ∀ x : ℝ, f x = ∑' n : ℤ, h (x - α * (n : ℝ)) * f (α * (n : ℝ))",
+  "solution": {
+    "problem_id": "mo-486401",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-486401.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:29.779044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:36:45Z"
+}

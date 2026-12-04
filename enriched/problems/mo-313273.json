@@ -1,0 +1,36 @@
+{
+  "id": "mo-313273",
+  "title": "Approximation of an irrational point from a given direction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/313273",
+  "module": "OMAStatements.S_mo_313273",
+  "file": "statements/mo-313273.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313273.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Taking norms to be maximal norm, then the simultaneous version of the Dirichlet's approximation theorem states that given real numbers ${\\displaystyle \\alpha _{1},\\ldots ,\\alpha _{d}} $,there are integers $${\\displaystyle p_{1},\\ldots ,p_{d},q\\in \\mathbb {Z} } $$ such that $$ {\\displaystyle \\left|\\alpha _{i}-{\\frac {p_{i}}{q}}\\right|\\leq {\\frac {1}{q^{1+\\frac{1}{d}}}}.}$$\n\n Q1 : Can we expect to control the approximation to be near a given\n direction, i.e. given a point $P \\in \\mathbb{R}^d$, $\\epsilon >0$ and\n a unit vector $ e \\in S^{d-1}$, there is an integer $q$ and a point $Q \\in \\frac{1}{q}\\mathbb{Z}^{d}$, such that$$ |P-Q| \\leq \\frac{C}{q^a}\\\n, \\ \\text{and}\\quad \\ |\\frac{P-Q}{|P-Q|}-e|<\\epsilon$$",
+  "lean": "theorem main :\n    (∀ (d : ℕ) (P e : Fin d → ℝ) (ε : ℝ), ‖e‖ = 1 → 0 < ε →\n      ∃ C : ℝ, 0 < C ∧ ∀ q : ℕ, 0 < q →\n        ∃ z : Fin d → ℤ, nearDirection (scaledError P q z) e ε ∧\n          ‖scaledError P q z‖ ≤ C) ∧\n    (∃ P e : Fin 2 → ℝ, Irrational (P 0) ∧ Irrational (P 1) ∧ ‖e‖ = 1 ∧\n      ∀ (a C : ℝ), 1 < a → 0 < C →\n      ∃ N : ℕ, ∀ (q : ℕ) (z : Fin 2 → ℤ), N ≤ q →\n        nearDirection (scaledError P q z) e (1/2) →\n        C < (q : ℝ) ^ (a - 1) * ‖scaledError P q z‖)",
+  "solution": {
+    "problem_id": "mo-313273",
+    "handle": "JinhyeokYun",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111805",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T01:25:03.121785+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:36:54Z"
+}

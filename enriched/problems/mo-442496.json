@@ -1,0 +1,37 @@
+{
+  "id": "mo-442496",
+  "title": "If a polyhedron in $\\mathbb{R}^3$ has local intersections, does it also have more global intersections?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/442496",
+  "module": "OMAStatements.S_mo_442496",
+  "file": "statements/mo-442496.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-442496.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a simplicial complex $K$. A piecewise linear map $f: K \\to \\mathbb{R}^n$ is an almost-embedding if $f(\\sigma) \\cap f(\\tau) = \\emptyset$ for any two disjoint simplices $\\sigma,\\tau$ in $K$.\n\nQuestion 1: Is every almost-embedding an embedding in the case where $K$ is a simplicial 2-manifold, and $n=3$?\n\nThere is some related discussion in Segal, Skopenkov, Spieiz, \"Embeddings of polyhedra in $\\mathbb{R}^n$ and the deleted product obstruction\", but they specifically leave this case open (2-manifolds into $\\mathbb{R}^3$).\n\nAlternatively, I would be happy with an answer to the following variant:\n\nQuestion 2: Suppose $K$ is a simplicial 2-manifold where every vertex has degree at least 4, and $f: K \\to \\mathbb{R}^3$ is a\npiecewise linear map such that $f(\\sigma) \\cap f(\\tau) = \\emptyset$\nfor any two disjoint 2-simplices $\\sigma,\\tau$ in $K$. Is $f$\nnecessarily an embedding?\n\nHere, triangulations with degree-3 vertices are excluded since otherwise there are some obvious counterexamples, e.g., the tetrahedron with all four vertices coplanar. (This case is already excluded from Question 1, since any vertex and the complementary triangle are disjoint.)\n\nHere are some …",
+  "lean": "theorem main : ∀ (n : ℕ) (T : Finset (Finset (Fin n))) (f : Coord n → Coord 3),\n    ClosedSurface T → PiecewiseLinear T f →\n    (∀ s t, (∃ u ∈ T, s ⊆ u) → (∃ v ∈ T, t ⊆ v) → Disjoint s t →\n      Disjoint (f '' simplex s) (f '' simplex t)) →\n    Set.InjOn f (carrier T)",
+  "solution": {
+    "problem_id": "mo-442496",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122837",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-02T01:09:47.686166+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:36:58Z"
+}

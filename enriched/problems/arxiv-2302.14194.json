@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2302.14194",
+  "title": "Rigidity, Tensegrity and Reconstruction of Polytopes under Metric Constraints",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2302.14194",
+  "module": "OMAStatements.S_arxiv_2302_14194",
+  "file": "statements/arxiv-2302.14194.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2302.14194.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that a convex polytope is uniquely determined up to isometry by its edge-graph, edge lengths and the collection of distances of its vertices to some arbitrary interior point, across all dimensions and all combinatorial types. We conjecture even stronger that for two polytopes $P\\subset\\mathbb R^d$ and $Q\\subset\\mathbb R^e$ with the same edge-graph it is not possible that $Q$ has longer edges than $P$ while also having smaller vertex-point distances.\n\nWe conjecture that a convex polytope is uniquely determined up to isometry by its edge-graph, edge lengths and the collection of distances of its vertices to some arbitrary interior point, across all dimensions and all combinatorial types. We conjecture even stronger that for two polytopes $P\\subset\\mathbb R^d$ and $Q\\subset\\mathbb R^e$ with the same edge-graph it is not possible that $Q$ has longer edges than $P$ while also having smaller vertex-point distances. We develop techniques to attack this question and verify it in three relevant special cases: if $P$ and $Q$ are centrally symmetric, if $Q$ is a slight perturbation of $P$, and if $P$ and $Q$ are combinatorially equivalent. In the first two cases the statements stay true if we replace $Q$ by some graph embedding $q\\colon V(G_P)\\to\\mathbb R^e$ of the edge-graph $G_P$ of $P$, which can be interpreted as local …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (p q : AffineBasis (Fin (d + 1)) ℝ (Space d)),\n      0 ∈ interior (convexHull ℝ (Set.range q)) →\n      (∀ i j, dist (q i) (q j) ≤ dist (p i) (p j)) →\n      (∀ i, dist (p i) 0 ≤ dist (q i) 0) →\n      ∃ e : Space d ≃ Space d, Isometry e ∧ ∀ i, e (p i) = q i",
+  "solution": {
+    "problem_id": "arxiv-2302.14194",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148546",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T08:25:53.462143+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:36:49Z"
+}

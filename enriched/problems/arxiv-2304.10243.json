@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2304.10243",
+  "title": "Critically 3-frustrated signed graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2304.10243",
+  "module": "OMAStatements.S_arxiv_2304_10243",
+  "file": "statements/arxiv-2304.10243.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2304.10243.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that for any given $k$ there are only finitely many critically $k$-frustrated signed graphs of this kind.\n\nExtending the notion of maxcut, the study of the frustration index of signed graphs is one of the basic questions in the theory of signed graphs. Recently two of the authors initiated the study of critically frustrated signed graphs. That is a signed graph whose frustration index decreases with the removal of any edge. The main focus of this study is on critical signed graphs which are not edge-disjoint unions of critically frustrated signed graphs (namely non-decomposable signed graphs) and which are not built from other critically frustrated signed graphs by subdivision. We conjecture that for any given $k$ there are only finitely many critically $k$-frustrated signed graphs of this kind. Providing support for this conjecture we show that there are only two of such critically $3$-frustrated signed graphs where there is no pair of edge-disjoint negative cycles. Similarly, we show that there are exactly ten critically $3$-frustrated signed planar graphs that are neither decomposable nor subdivisions of other critically frustrated signed graphs. We present a method for building non-decomposable critically frustrated signed graphs based on two given such signed graphs. We also show that the condition of being non-decomposable is necessary for our conjecture.",
+  "lean": "theorem main :\n    ∀ k : ℕ, 0 < k → ∃ bound : ℕ,\n      ∀ (V E : Type) [Fintype V] [Fintype E] [DecidableEq E] (G : SignedGraph V E),\n        (∀ v, ∃ e, G.Incident v e) → G.Irreducible →\n        G.Critical Finset.univ k → ¬ G.Decomposable k →\n        Fintype.card V + Fintype.card E ≤ bound",
+  "solution": {
+    "problem_id": "arxiv-2304.10243",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148561",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T08:25:52.896424+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:36:51Z"
+}

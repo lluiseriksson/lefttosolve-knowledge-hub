@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a258670",
+  "title": "A258670: Number of partitions of (2*n)! into parts that are at most n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A258670",
+  "module": "OMAStatements.S_oeis_a258670",
+  "file": "statements/oeis-a258670.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a258670.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: If f(n) >= O(n^4) then \"number of partitions of f(n) into parts that are at most n\" is asymptotic to f(n)^(n-1) / (n!*(n-1)!). For the examples see A238016 and A238010.",
+  "lean": "theorem main :\n    (∀ (f : ℕ → ℕ), (∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ n ≥ N, c * (n : ℝ) ^ 4 ≤ (f n : ℝ)) →\n      Filter.Tendsto\n        (fun n => (partitionsAtMost n (f n) : ℝ) /\n          (((f n : ℝ) ^ (n - 1)) / ((Nat.factorial n : ℝ) * (Nat.factorial (n - 1) : ℝ))))\n        Filter.atTop (nhds 1)) ∧\n    Filter.Tendsto\n      (fun n => (a258670 n : ℝ) /\n        (((Nat.factorial (2 * n) : ℝ) ^ (n - 1)) /\n          ((Nat.factorial n : ℝ) * (Nat.factorial (n - 1) : ℝ))))\n      Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "oeis-a258670",
+    "handle": "xor2k",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74577",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T08:21:04.068659+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a258670.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "(∀ (f : ℕ → ℕ), (∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ n ≥ N, c * (n : ℝ) ^ 4 ≤ (f n : ℝ)) →\n    Filter.Tendsto\n      (fun n => (partitionsAtMost n (f n) : ℝ) /\n        (((f n : ℝ) ^ (n - 1)) / ((Nat.factorial n : ℝ) * (Nat.factorial (n - 1) : ℝ))))\n"
+    },
+    {
+      "id": "oeis-a258670.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (f : ℕ → ℕ), (∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ n ≥ N, c * (n : ℝ) ^ 4 ≤ (f n : ℝ)) →\n    Filter.Tendsto\n      (fun n => (partitionsAtMost n (f n) : ℝ) /\n        (((f n : ℝ) ^ (n - 1)) / ((Nat.factorial n : ℝ) * (Nat.factorial (n - 1) : ℝ))))\n "
+    }
+  ],
+  "enriched_utc": "2026-12-04T08:36:52Z"
+}

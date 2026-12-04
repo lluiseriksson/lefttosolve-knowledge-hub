@@ -1,0 +1,36 @@
+{
+  "id": "mo-390464",
+  "title": "Growth rate of signed sum of $N \\sigma_0(n)-\\sigma_1(n)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/390464",
+  "module": "OMAStatements.S_mo_390464",
+  "file": "statements/mo-390464.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390464.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\sigma_k(n)=\\sum_{d|n} d^k,$ for a positive integer $n$ and $k\\geq 0$. A lot is known about the averages for the functions $\\sigma_k(n),$ such as the estimates\n$$\n\\sum_{n\\leq x} \\sigma_0(n)=x \\log x + (2 \\gamma -1) x +{\\cal O}(\\sqrt{x}),\n$$\nand\n$$\n\\sum_{n\\leq x} \\sigma_1(n)=\\frac{\\pi^2}{12}x^2+E_1(x),\n$$\nwhere to the best of my knowledge, the error term is $E_1(x)=\\Omega(x \\log\\log x).$\n\nNow let $N$ be large. Is it possible to bound from below the signed sum\n$$\nS_N(\\varepsilon_1,\\cdots,\\varepsilon_N):=\\left| \\sum_{n=1}^{N} \\varepsilon_n \\left\\{N \\sigma_0(n)-\\sigma_1(n) \\right)\\}\\right|\n$$\nfor all or almost all $(\\varepsilon_1,\\cdots,\\varepsilon_N)\\in \\{\\pm 1\\}^N$ by an increasing function of $N$?\n\nAlternatively, perhaps it is possible to bound from below the following quantity\n$$\n\\max_{N'\\leq N} S_{N'}(\\epsilon_1,\\ldots,\\epsilon_{N'})?\n$$\nand see how it varies with increasing $N.$\n\nRelated Question:\nIn a related question I had asked here\nabout $X_0(\\varepsilon)$, Greg Martin used a nice argument to show that the sum can actually be made constant in absolute value for some sign pattern $\\varepsilon.$ Can that argument work here?\n\nEssentially for almost all sign patterns …",
+  "lean": "theorem main : ∃ b : ℕ → ℝ, StrictMono b ∧ Filter.Tendsto b Filter.atTop Filter.atTop ∧\n    ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ ε : ℕ → ℤ,\n      (∀ j ∈ Finset.Icc 1 N, ε j = 1 ∨ ε j = -1) →\n      ∃ n ∈ Finset.Icc 1 N, b N ≤ (|signedSum ε n| : ℤ)",
+  "solution": {
+    "problem_id": "mo-390464",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123790",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T01:09:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:36:58Z"
+}

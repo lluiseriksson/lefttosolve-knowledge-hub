@@ -1,0 +1,37 @@
+{
+  "id": "mo-457432",
+  "title": "Product of marginals absolutely continuous with respect to a Borel probability measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/457432",
+  "module": "OMAStatements.S_mo_457432",
+  "file": "statements/mo-457432.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457432.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mu$ be a Borel probability measure on $\\Bbb{R}^{m+n}=\\Bbb{R}^m\\times\\Bbb{R}^n$. Consider its marginal measures $\\mu_1(A):=\\mu(A\\times\\Bbb{R}^n)\\, (A\\in\\mathcal{B}(\\Bbb{R}^m))$ and $\\mu_2(B):=\\mu(\\Bbb{R}^m\\times B)\\, (B\\in\\mathcal{B}(\\Bbb{R}^n))$.\n\nQuestion) What are some necessary/sufficient conditions (or special cases) on $\\mu$ for the absolute continuity $\\mu_1\\otimes\\mu_2\\ll\\mu$ to hold? I am interested in investigating measures $\\mu$ for which $\\mu_1\\otimes\\mu_2$ is absolutely continuous with respect to $\\mu$.\n\nSome special cases that I have explored:\n\n• Suppose $\\mu$ is a discrete probability measure supported in the finite subset $S\\subset\\Bbb{R}^{m+n}$. Then $\\mu_1\\otimes\\mu_2\\ll\\mu$ iff $\\pi_1(S)\\times\\pi_2(S)=S$ where $\\pi_1:\\Bbb{R}^m\\times\\Bbb{R}^n\\rightarrow\\Bbb{R}^m$ and $\\pi_2:\\Bbb{R}^m\\times\\Bbb{R}^n\\rightarrow\\Bbb{R}^n$ are projection maps.\n\n• Suppose $\\mu$ is absolutely continuous with respect to the Lebesgue measure on $\\Bbb{R}^{m+n}$ with the density function $f=f(\\mathbf{x}_1,\\mathbf{x}_2)$ where $(\\mathbf{x}_1,\\mathbf{x}_2)\\in\\Bbb{R}^m\\times\\Bbb{R}^n$. Then the density function for $\\mu_1\\otimes\\mu_2$ is $f_1(\\mathbf{x}_1)f_2(\\mathbf{x}_2)$ …",
+  "lean": "theorem main : ∀ {X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]\n    [StandardBorelSpace Y] [Nonempty Y] (μ : Measure (X × Y)) [IsProbabilityMeasure μ],\n    (μ.fst.prod μ.snd ≪ μ) ↔ ∀ᵐ x ∂μ.fst, μ.snd ≪ μ.condKernel x",
+  "solution": {
+    "problem_id": "mo-457432",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122980",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T01:21:22.496958+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:36:54Z"
+}
