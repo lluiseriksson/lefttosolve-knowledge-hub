@@ -1,0 +1,36 @@
+{
+  "id": "mo-376238",
+  "title": "polarization of symplectic manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/376238",
+  "module": "OMAStatements.S_mo_376238",
+  "file": "statements/mo-376238.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376238.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The geometric quantization can be considered as an approach the formalize the way of\nassociating a quantum theory corresponding to a given classical theory.\nSuppose we start with a sympetic manifold $(M,w)$ with symplectic form\n$w$. The geometric quantization procedure falls into the following\nthree steps: prequantization, polarization, and metaplectic correction.\nThe polarization is a choice a\nLagrangian subspace of the complexified tangent bundle\n$TM \\otimes \\mathbb{C} \\to M$. Therefore it's a kind of choice of a\ndistiguished subbundle $P \\subset TM \\otimes \\mathbb{C}$. The quantum\nis then defined as space of sections $s: M \\to P$.\n\nNow from physical viewpoint the term Polarization suggest that the\npolarization procedure makes something geometrical, but up to now\nI haven't any idea what idea hides behind the polarization. I only\naccept is as a formal step in order to obtain a new associated object\nwith interesting properties, but purely abstractractly.\n\nDoes anybody know any didactically valuable example which probably\nvizualize what is roughly going on there geometrically or a way how it should be recomended to\nto think about the polarization\nintuitively? Why calling this …",
+  "lean": "theorem main : ∀ n : ℕ,\n    (∀ v : Fiber n, (∀ b : Fin n → ℂ, omega v (0, b) = 0) ↔ v.1 = 0) ∧\n    (∀ s : Coord n × Coord n → ℂ, Differentiable ℝ s →\n      ((∀ (q p b : Coord n), deriv (fun t : ℝ => s (q, p + t • b)) 0 = 0) ↔\n        ∃! ψ : Coord n → ℂ, Differentiable ℝ ψ ∧ ∀ q p, s (q, p) = ψ q))",
+  "solution": {
+    "problem_id": "mo-376238",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-376238.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:57:15.047786+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:36:46Z"
+}

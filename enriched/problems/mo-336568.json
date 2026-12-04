@@ -1,0 +1,36 @@
+{
+  "id": "mo-336568",
+  "title": "Are torsion-free rank 1 modules over integral schemes line bundles?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/336568",
+  "module": "OMAStatements.S_mo_336568",
+  "file": "statements/mo-336568.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336568.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How far away are torsion-free rank 1 sheaves from the line bundles? Is there any condition that makes sure they are same? (for dimensions higher than 1). It is known that for a regular scheme of finite type over $\\mathbb{Z}$ the Picard group is finitely generated. Is there something similar for torsion-free rank 1 sheaves? They do not form a group under tensor rank 1 sheaves but do form a monoid.",
+  "lean": "theorem main :\n    let R := Polynomial ℤ\n    let I : Ideal R := Ideal.span {Polynomial.C 2, Polynomial.X}\n    Module.Finite R I ∧ Module.IsTorsionFree R I ∧ Module.rank R I = 1 ∧\n      ¬ Module.Projective R I",
+  "solution": {
+    "problem_id": "mo-336568",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-336568.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:51:49.060679+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:36:48Z"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "oeis-a232463",
+  "title": "A232463: Number of ways to write n = p + q - pi(q), where p and q are odd primes not exceeding n, and pi(q) is the number of primes not exc",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A232463",
+  "module": "OMAStatements.S_oeis_a232463",
+  "file": "statements/oeis-a232463.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a232463.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) > 0 for all n > 3. Also, a(n) = 1 only for n = 4, 5, 6, 7, 9, 10, 11, 12, 15, 16, 28, 35.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 3 < n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ 2 ∧ q ≠ 2 ∧ p ≤ n ∧ q ≤ n ∧\n      n + Nat.primeCounting q = p + q",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a232463.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, n ≤ 300 →\n    (3 < n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ 2 ∧ q ≠ 2 ∧ p ≤ n ∧ q ≤ n ∧\n    n + Nat.primeCounting q = p + q)"
+    },
+    {
+      "id": "oeis-a232463.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 300 < n →\n    (3 < n → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ 2 ∧ q ≠ 2 ∧ p ≤ n ∧ q ≤ n ∧\n    n + Nat.primeCounting q = p + q)"
+    }
+  ],
+  "enriched_utc": "2026-12-04T03:37:02Z"
+}

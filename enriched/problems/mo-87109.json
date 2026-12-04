@@ -1,0 +1,36 @@
+{
+  "id": "mo-87109",
+  "title": "Recurrence for sets of finite measure on infinite measure space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/87109",
+  "module": "OMAStatements.S_mo_87109",
+  "file": "statements/mo-87109.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-87109.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Thanks to your helpful feedback, I have made my claim more precise.\n\nClaim\n\nGiven an infinite measure space $\\left( X,\\mathcal B, \\mu\\right)$ and an ergodic, invertible, measure preserving and conservative transformation $T$. Let $n_i \\in \\mathbb Z, i \\in \\mathbb N$ and $W\\in \\mathcal B$ be an exhaustive weakly wandering sequence. Then for any measurable set $A$ of finite measure, almost every $x \\in A, T^{n_i - n_k}x \\in A$ finitely many times (where $k$ is chosen such that $x \\in T^{n_k}W$, and $n_i > n_k$).\n\nThis is to be contrasted with the recurrence theorem. If $T$ is conservative, then for almost every $x \\in A$, $T^{n}x \\in A$ for infinitely many $n \\in \\mathbb N$. I claim that $T^nx \\in A$ for finitely many $n \\in \\{n_i - n_k\\}, n_i > n_k$. \n\nProof\n\nUnder these assumptions, an exhaustive weakly wandering set will always exist. Hence there is a set $W$ and integers $n_i, i \\in \\mathbb N$ such that $T^{n_i}W \\cap T^{n_j}W = \\emptyset, i \\neq j$ and the sets $T^{n_i}W$ cover $X$.\n\nGiven any set $A \\in \\mathcal B$ of finite measure, let $B \\subseteq A$ be the set of points which recur infinitely often in $A$. That this set is measurable can be shown by the same method used in …",
+  "lean": "theorem main : ∀ {X : Type*} [MeasurableSpace X] (μ : Measure X), μ Set.univ = ⊤ →\n    ∀ (T : Equiv.Perm X), MeasurePreserving (fun x : X => T x) μ μ →\n    Measurable (fun x : X => T.symm x) → Ergodic (fun x : X => T x) μ →\n    Conservative (fun x : X => T x) μ →\n    ∀ (n : ℕ → ℤ) (W : Set X), MeasurableSet W →\n    (∀ i j : ℕ, i ≠ j → Disjoint ((T ^ (n i)) '' W) ((T ^ (n j)) '' W)) →\n    (⋃ i : ℕ, (T ^ (n i)) '' W) = Set.univ →\n    ∀ A : Set X, MeasurableSet A → μ A < ⊤ →\n    ∀ᵐ x ∂μ, x ∈ A → ∀ k : ℕ, x ∈ (T ^ (n k)) '' W →\n      {i : ℕ | n k < n i ∧ (T ^ (n i - n k)) x ∈ A}.Finite",
+  "solution": {
+    "problem_id": "mo-87109",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145536",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T03:31:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:36:53Z"
+}

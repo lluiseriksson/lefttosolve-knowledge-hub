@@ -1,0 +1,36 @@
+{
+  "id": "mo-315070",
+  "title": "How does \"chain complex functor\" from $Top$ take mapping cones to mapping cones?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/315070",
+  "module": "OMAStatements.S_mo_315070",
+  "file": "statements/mo-315070.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-315070.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering how the singular chain complex functor from the category of topological spaces to the category of chain complexes of abelian groups takes a mapping cone to a mapping cone in the sense of chain complexes\nas it is claimed in \nhttps://ncatlab.org/nlab/show/mapping+cone.\nAlso, in Rotman's book \"An introduction to algebraic topology\" p. 350, it is pointed out \"One can show that this geometric \nconstruction corresponds to the algebraic mapping cone\".\n\nI am interested in a clear explanation.\n\nMany thanks",
+  "lean": "theorem main : ¬ Nonempty (singularH₀ unitInterval ≃+ identityConeH₀ PUnit)",
+  "solution": {
+    "problem_id": "mo-315070",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-315070.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:50:48.462007+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:36:49Z"
+}

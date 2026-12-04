@@ -1,0 +1,37 @@
+{
+  "id": "mo-355455",
+  "title": "The Seiberg-Witten equations for forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/355455",
+  "module": "OMAStatements.S_mo_355455",
+  "file": "statements/mo-355455.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355455.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I define equations like the Seiberg-Witten equations for forms of a riemannian four-manifold $(M,g)$. $\\alpha \\in \\Lambda^2 (TM)$ and $\\theta \\in \\Lambda^1(TM)$.\n$$\nd\\alpha+\\theta \\wedge \\alpha=0\n$$\n$$\nd\\theta_+=\\frac{\\alpha_+}{||\\alpha ||}\n$$\nThe gauge group acts:\n$$\nf.(\\alpha,\\theta)=(f\\alpha,\\theta- df/f)\n$$\nCan we define invariants?",
+  "lean": "theorem main :\n    ∀ (G : Subgroup Rˣ) (A : Set F) (W : E →ₗ[R] F →ₗ[R] H)\n      (d : F → H) (C : E →+ F) (P : F →ₗ[R] F) (L : Rˣ → E)\n      (n : F → Rˣ),\n      (∀ u v, L (u * v) = L u + L v) →\n      (∀ u, C (L u) = 0) →\n      (∀ (u : Rˣ) a, d ((u : R) • a) = (u : R) • (d a + W (L u) a)) →\n      (∀ a ∈ A, n a ∈ G) →\n      (∀ u ∈ G, ∀ a ∈ A, (u : R) • a ∈ A ∧ n ((u : R) • a) = u * n a) →\n      (∀ u ∈ G, ∀ a ∈ A, ∀ t,\n        let b := gaugePair L u a t\n        b.1 ∈ A ∧ (Sol W d C P n b.1 b.2 ↔ Sol W d C P n a t) ∧\n          normalized L n b.1 b.2 = normalized L n a t) ∧\n      (∀ a ∈ A, ∀ t,\n        let b := normalized L n a t\n        b.1 ∈ A ∧ n b.1 = 1 ∧ (Sol W d C P n b.1 b.2 ↔ Sol W d C P n a t)) ∧\n      (∀ a ∈ A, ∀ b ∈ A, ∀ t s,\n        normalized L n a t = normalized L n b s ↔\n          ∃ u ∈ G, gaugePair L u a t = (b, s))",
+  "solution": {
+    "problem_id": "mo-355455",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-355455.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:54:27.71669+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:36:47Z"
+}

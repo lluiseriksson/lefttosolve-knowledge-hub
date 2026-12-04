@@ -1,0 +1,37 @@
+{
+  "id": "mo-269512",
+  "title": "Geometric Theories have models in any Grothendieck Topos?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/269512",
+  "module": "OMAStatements.S_mo_269512",
+  "file": "statements/mo-269512.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269512.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is linked to this one.\n\nMy question is:\n\n Is it true any consistent geometric (here I mean coherent theory, different books have different standards) theory $T$ has a model in a Grothendieck Topos?\n\nI can sketch why I do believe it might be true.\n\nSince $T$ is consistent (and finitary first order) there is a geometric morphism $$M: B(T) \\to \\text{Set},$$ where $B(T)$ is the classifying topos of $T$.\n\nFor a Grothendieck topos $G$ a model would be a geometric morphism $N: B(T) \\to G$.\n\nBut since $G$ is a Grothendiek topos it is a reflexive subcategory of $\\text{Set}^C$ and the functor $\\text{Set}^C \\to G$ is left exact so that one can build a model of $T$ on $G$ by building a model of $T$ on $\\text{Set}^C $\n\nAll in all it's enough to build a geometric functor $B(T) \\to \\text{Set}^C$.\n\nHere, a trick: $$\\text{Geom}(B(T), \\text{Set}^C) \\subset \\text{Fun}(B(T) \\times C, \\text{Set}).$$ Now, I do have a functor $B(T) \\to Set$, so I hope there is a suitable functor $C \\to \\text{Set}$ which concludes the story.",
+  "lean": "theorem main : ∀ (B : Type v) [Category.{w} B],\n    (∃ F : B ⥤ Type u, PreservesFiniteLimits F ∧ F.IsLeftAdjoint) →\n    ∀ (C : Type u) [SmallCategory C] (J : GrothendieckTopology C),\n    ∃ N : B ⥤ Sheaf J (Type u), PreservesFiniteLimits N ∧ N.IsLeftAdjoint",
+  "solution": {
+    "problem_id": "mo-269512",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-269512.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:44:16.513203+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:36:52Z"
+}

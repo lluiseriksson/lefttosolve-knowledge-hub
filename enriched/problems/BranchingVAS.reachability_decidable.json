@@ -1,0 +1,70 @@
+{
+  "id": "BranchingVAS.reachability_decidable",
+  "title": "Decidability of reachability for branching vector addition systems",
+  "source": "Papers",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Computer Science",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 43,
+  "fame": 50,
+  "points": 36,
+  "ref": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.FSTTCS.2009.2317",
+  "module": "FormalConjectures.Paper.BranchingVAS",
+  "file": "FormalConjectures/Paper/BranchingVAS.lean",
+  "line": 143,
+  "proofFile": "proofs/BranchingVAS.reachability_decidable.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The reachability problem for branching vector addition systems is decidable.\n\nThat is, the predicate taking a dimension `d`, a branching vector addition system `b` of\ndimension `d` and a target vector `t ∈ ℤ^d`, and returning whether `t` is reachable in `b`, is\na computable predicate. Note that the dimension is part of the input: a single algorithm must\nwork for all dimensions.\n\nAs of August 2026, the solution is quite recently announced and is not\nyet peer-reviewed.",
+  "lean": "theorem reachability_decidable :\n    ComputablePred fun p : Σ d : ℕ, Bvas d × (Fin d → ℤ) => p.2.1.Reachable p.2.2",
+  "solution": {
+    "problem_id": "BranchingVAS.reachability_decidable",
+    "handle": "alan-phobos-claude",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11809#proofs/BranchingVAS.reachability_decidable.lean",
+    "points": 36,
+    "contributors": null,
+    "created_at": "2026-12-04T03:27:08.670866+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "BranchingVAS.reachability_decidable.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (d : ℕ) (b : Bvas d) (t : Fin d → ℤ), 0 ≤ t → ¬ b.Reachable t →\n    ∃ T : List (List ℕ × List (List ℕ)),\n      let mem : (Fin d → ℤ) → Prop := fun v =>\n        ∃ bp ∈ T, ∃ c : Fin bp.2.length → ℕ,\n          ∀ i : Fin d, v i = (bp.1.getD i"
+    },
+    {
+      "id": "BranchingVAS.reachability_decidable.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (d : ℕ) (b₀ : List ℕ) (P : List (List ℕ)),\n    ∃ D : List (List (List ℤ × ℤ) × List (List ℤ × ℤ × ℕ)),\n      ∀ v : Fin d → ℤ,\n        (0 ≤ v ∧ ¬ ∃ c : Fin P.length → ℕ,\n          ∀ i : Fin d, v i = (b₀.getD i.1 0 : ℤ) +\n            ∑ j : "
+    },
+    {
+      "id": "BranchingVAS.reachability_decidable.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "ComputablePred fun x : (Σ d : ℕ, Bvas d × (Fin d → ℤ)) × List (List ℕ × List (List ℕ)) =>\n    let d := x.1.1\n    let b := x.1.2.1\n    let t := x.1.2.2\n    let mem : (Fin d → ℤ) → Prop := fun v =>\n      ∃ bp ∈ x.2, ∃ c : Fin bp.2.length → ℕ,"
+    },
+    {
+      "id": "BranchingVAS.reachability_decidable.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (d : ℕ) (b : Bvas d) (t : Fin d → ℤ), ¬ b.Reachable t →\n    ∃ S : List (List ℕ × List (List ℕ)),\n      let mem : (Fin d → ℤ) → Prop := fun v =>\n        ∃ bp ∈ S, ∃ c : Fin bp.2.length → ℕ,\n          ∀ i : Fin d, v i = (bp.1.getD i.1 0 : ℤ"
+    }
+  ],
+  "enriched_utc": "2026-12-04T03:36:57Z"
+}

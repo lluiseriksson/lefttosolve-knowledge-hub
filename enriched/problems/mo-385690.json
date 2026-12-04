@@ -1,0 +1,36 @@
+{
+  "id": "mo-385690",
+  "title": "Interpolation inequality involving negative Sobolev space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/385690",
+  "module": "OMAStatements.S_mo_385690",
+  "file": "statements/mo-385690.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385690.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand\\norm[1]{\\left\\|#1\\right\\|}\\newcommand\\inner[2]{\\langle #1,#2\\rangle}$\nLet $u\\in \\dot{H}^1(\\mathbb{R}^n)$ for $n\\geq 3$ where $\\dot{H}^{1}$ denotes the homogeneous Sobolev space that is the closure of smooth functions with compact support $C^{\\infty}_c(\\mathbb{R}^n)$ with respect to the norm\n$$\\|u\\|_{\\dot{H^{1}}} = \\|{\\nabla u}\\|_{L^{2}}.$$\n\nWe know that in general, we have the following inequality,\n$$\\inner{u}{v} = \\int u v \\leq \\|\\nabla u\\|_{L^2} \\|v\\|_{H^{-1}}$$\nfor $u\\in \\dot H^{1}$ and $v\\in H^{-1}.$ However, I am trying to show an inequality of the form,\n$$\\norm{u}_{\\dot{H}^1}\\leq C\\norm{v}_{H^{-1}}^{\\alpha }$$\nwhere $u\\in \\dot{H}^{1}, v\\in H^{-1}$ for some exponent $\\alpha > 0.$ By definition of the dual space we know that\n$$\\norm{v}_{H^{-1}} = \\sup_{\\norm{\\nabla u}_{L^2}\\leq 1}\\inner{u}{v}$$\nand so to lower bound $\\norm{v}_{H^{-1}}^{\\alpha}$ it seems like we have to lower bound the inner product (or the integral as defined above) which does not seem very natural.\n\nSo my question is whether there are interpolation estimates involving the dual norm similar to the usual interpolation inequality:\n\n$$\\int f^{a} g^{b} \\leq \\norm{f}_{L^p}^a \\norm{g}_{L^q}^{b}$$\n\nwhere …",
+  "lean": "theorem main : ∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [Nontrivial E], ¬ ∃ (C α : ℝ), 0 < α ∧\n      ∀ (u : E) (v : E →L[ℝ] ℝ),\n        ‖u‖ ≤ C * ‖v‖ ^ α",
+  "solution": {
+    "problem_id": "mo-385690",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-385690.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:57:22.019875+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:36:45Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-272554",
+  "title": "Mysterious connection between homotopy and cohomotopy groups in small dimensions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/272554",
+  "module": "OMAStatements.S_mo_272554",
+  "file": "statements/mo-272554.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272554.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a CW-complex.\n\nFact 0. If $\\pi_0(X) = 0$, then $[X, S^0]$ is trivial.\n\nProof. If $X$ is path-connected, then it is connected, hence any map form $X$ to $S^0$ is just constant.\n\nFact 1. If $\\pi_1(X) = 1$, then $[X, S^1]$ is trivial.\n\nProof. Indeed, the elements of $[X, S^1]$ are in one-to-one correspondence with the elements of $H^1(X, \\mathbb{Z})$. If $X$ is simply connected, then its first Betti number vanishes.\n\nThe expectable Fact 2 fails to be true: the 3-dimensional sphere is $2$-connected, though the Hopf fibration gives a non-contractable map from $S^3$ to $S^2$.\n\nNevertheless, I refuse to believe that the fist two facts are just a coincidence and suspect that this is a degeneration of some more general fact (perhaps, a well-known).\n\nAre there any considerations, what it could be?\n\nUPD: As it was pointed out by Dylan Wilson and Chris Shommer-Pries, there is an obvious way to generalize the Fact 1 as the equality $H^n(X, A) = [X, K(A, n)].$ However, the Fact 0 could not be explained in the same way.\n\nIt seems that the 0-dimensional case is likely to be a simple coincedence. I have no idea about it, but I still wonder, if there is another general consideration …",
+  "lean": "theorem main : ∀ (X D : Type*) [TopologicalSpace X] [ConnectedSpace X]\n    [TopologicalSpace D] [DiscreteTopology D] (x : X),\n    (∀ f : C(X,D), f = ContinuousMap.const X (f x)) ∧\n    (∀ f g : C(X,D), f.Homotopic g ↔ f x = g x) ∧\n    (∀ d : D, ∃ f : C(X,D), f x = d)",
+  "solution": {
+    "problem_id": "mo-272554",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-272554.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:45:59.407192+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:36:51Z"
+}

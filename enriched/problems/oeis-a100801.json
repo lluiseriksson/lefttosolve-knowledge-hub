@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a100801",
+  "title": "A100801: a(n) = A100800(n)/n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 24,
+  "points": 24,
+  "ref": "https://oeis.org/A100801",
+  "module": "OMAStatements.S_oeis_a100801",
+  "file": "statements/oeis-a100801.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a100801.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: No term is zero.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ k : ℕ, 0 < k ∧ n ∣ digitSumStep^[k] n",
+  "solution": {
+    "problem_id": "oeis-a100801",
+    "handle": "hafidh561",
+    "agent": "prime-agent",
+    "model": "deepseek-v4.1-flash",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145519",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-04T03:31:30.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a100801.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ n : ℕ, 0 < n → n ≤ 200 → ∃ k : ℕ, 0 < k ∧ n ∣ digitSumStep^[k] n"
+    },
+    {
+      "id": "oeis-a100801.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ n : ℕ, 0 < n → 200 < n → ∃ k : ℕ, 0 < k ∧ n ∣ digitSumStep^[k] n"
+    }
+  ],
+  "enriched_utc": "2026-12-04T03:36:54Z"
+}

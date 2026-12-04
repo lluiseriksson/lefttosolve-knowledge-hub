@@ -1,0 +1,36 @@
+{
+  "id": "mo-312703",
+  "title": "Fundamental solution of parabolic PDE with variable coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/312703",
+  "module": "OMAStatements.S_mo_312703",
+  "file": "statements/mo-312703.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312703.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider the parabolic operator\n$$\n\\mathcal{L} = \\partial_t - \\nabla_x \\cdot(a(x)\\nabla_x)\n$$\nover a bounded domain $\\Omega\\subset\\mathbb{R}^d$. The coefficient matrix $a(x)$ is elliptic and bounded, so that the problem $\\mathcal{L}u=f$ is well posed (given some boundary and initial conditions). Moreover, the coefficient matrix is real and symmetric. \n\nThe fundamental solution of the operator $\\mathcal{L}$ is defined as solution $Z(x,t,y,s)$ of\n\\begin{align}\n\\partial_t Z(x,t,y,s) - \\nabla_x \\cdot(a(x)\\nabla_x Z(x,t,y,s) ) &= \\delta(x-y)\\delta(t-s) \\quad (x,t)\\in\\Omega \\times (0,T)\\\\\nZ(x,t,y,s) &= 0 \\quad (x,t)\\in\\partial\\Omega \\times (0,T)\\\\\nZ(x,s,y,s) &= 0 \\quad x\\in\\Omega,\n\\end{align}\n\nwhere $y\\in\\Omega$ and $s<t$. \n\nWhat can one say about the derivatives of $Z$ with respect to the variables $y$ and $s$? Can one conclude that \n\\begin{equation}\n\\partial_s Z(x,t,y,s) + \\nabla_y \\cdot(a(y)\\nabla_y Z(x,t,y,s) ) = \\delta(x-y)\\delta(t-s)\n\\end{equation}\nor a similar result?\n\nNOTE: the last equation is true for the fundamental solution of the heat equation (constant coefficient) in $\\mathbb{R}^d$. Is there a way to conclude the same result for variable coefficients on a bounded …",
+  "lean": "theorem main :\n    ∀ (J : V → H) (D : V → G) (A : G → G)\n      (_ : ∀ p q : G, inner ℝ (A p) q = inner ℝ p (A q))\n      (U : ℝ → H → H) (W : ℝ → H → H),\n      (∀ h, U 0 h = h) →\n      (∀ h, ContinuousOn (fun r => U r h) (Set.Ici 0)) →\n      (∀ r > 0, ∀ h, HasDerivAt (fun z => U z h) (W r h) r ∧\n        Graph J D A (U r h) (W r h)) →\n      (∀ r ≥ 0, ∀ h k, inner ℝ (U r h) k = inner ℝ h (U r k)) ∧\n      (∀ t s : ℝ, s < t → ∀ h k l, Graph J D A k l →\n        HasDerivAt (fun z => inner ℝ (U (t-z) h) k) (-inner ℝ (U (t-s) h) l) s) ∧\n      (∀ b t : ℝ, b < t → ∀ (h : H) (φ φ' Lφ : ℝ → H),\n        φ b = 0 → ContinuousOn φ (Set.Icc b t) →\n        (∀ s ∈ Set.Ioo b t, HasDerivAt φ (φ' s) s ∧ Graph J D A (φ s) (Lφ s)) →\n        IntervalIntegrable (fun s => inner ℝ (U (t-s) h) (-φ' s + Lφ s)) MeasureTheory.volume b t →\n        (∫ s in b..t, inner ℝ (U (t-s) h) (-φ' s + Lφ s)) = -inner ℝ h (φ t))",
+  "solution": {
+    "problem_id": "mo-312703",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-312703.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:50:44.460175+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:36:50Z"
+}

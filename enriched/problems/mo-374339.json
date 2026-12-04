@@ -1,0 +1,36 @@
+{
+  "id": "mo-374339",
+  "title": "Cointegration of (multiple) time series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/374339",
+  "module": "OMAStatements.S_mo_374339",
+  "file": "statements/mo-374339.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374339.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Some time ago I stumbled upon the notion of cointegration of time series (see the wiki for some basic fact).\n\nUnfortunately, my knowledge of time series is a bit sketchy, and moreover I was able to find only some refs (mostly from economists) which are not general enough (anyone who can point me to some mathematically-savvy presentation would do me a great favor).\n\nSo, assume that I have a finite collection $\\{T_i(t)\\}$ of time series, each of them of order of integration 1. The first question is:\n\nIf $ \\alpha T_i(t) + \\beta T_j(t)$ is stationary, are $\\alpha$ and $ \\beta $ unique ? ( I suspect they are not, in which case, which additional constraints I have to add to ensure uniqueness? )\n\nNow, suppose I look at three of them, each pairwise cointegrated. As stationarity is not in general kept under linear combinations (see here for an example), I do not think that the triple is multicointegrated, ie there is a linear combination with non-zero coefficients of the triplet which is a stationary series. Hence the next question:\n\nwhich conditions should be added to the triplet so that pairwise cointegration implies cointegration of the entire triplet? More generally, what about …",
+  "lean": "theorem main :\n    ∀ {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ],\n    (∀ (X Y : ℤ → Ω → ℝ), IOne μ X → IOne μ Y →\n      ∀ a b : ℝ, (a ≠ 0 ∨ b ≠ 0) → Cointegrates μ X Y a b →\n      (∃ a' b' : ℝ, (a' ≠ 0 ∨ b' ≠ 0) ∧ (a', b') ≠ (a, b) ∧\n        Cointegrates μ X Y a' b') ∧\n      (∃ q : ℝ, q ≠ 0 ∧ Cointegrates μ X Y q 1)) ∧\n    (∀ (X Y : ℤ → Ω → ℝ), IOne μ X → IOne μ Y →\n      ∀ a a' : ℝ,\n      Strict μ (fun t ω => (a * X t ω + Y t ω, a' * X t ω + Y t ω)) → a = a') ∧\n    (∀ (n : ℕ) (T : Fin (n + 2) → ℤ → Ω → ℝ),\n      (∀ i, IOne μ (T i)) →\n      (∀ i j, i ≠ j → ∃ a b : ℝ, (a ≠ 0 ∨ b ≠ 0) ∧ Cointegrates μ (T i) (T j) a b) →\n      (∀ r : Fin (n + 1) → ℝ,\n        (∀ i, Strict μ (fun t ω => T i.succ t ω - r i * T 0 t ω)) →\n        Strict μ (fun t ω i => T i.succ t ω - r i * T 0 t ω)) →\n      ∃ c : Fin (n + 2) → ℝ, (∀ i, c i ≠ 0) ∧\n        Strict μ (fun t ω => ∑ i, c i * T i t ω))",
+  "solution": {
+    "problem_id": "mo-374339",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-374339.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:57:07.830831+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:36:46Z"
+}

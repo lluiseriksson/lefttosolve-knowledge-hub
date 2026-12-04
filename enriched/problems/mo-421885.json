@@ -1,0 +1,36 @@
+{
+  "id": "mo-421885",
+  "title": "Why may club Berkeley cardinals not be Berkeley?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/421885",
+  "module": "OMAStatements.S_mo_421885",
+  "file": "statements/mo-421885.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421885.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "\"Large Cardinals beyond Choice\" makes the following definitions:\n\n$\\delta$ is a Berkeley cardinal if for every transitive set $M$ such that $\\delta \\in m$ and every $\\eta \\lt \\delta$ there exists $j \\in \\mathcal{E} (M)$ with $\\eta \\lt crit(j) \\lt \\delta$.\n\n$\\delta$ is a club Berkeley cardinal if $\\delta$ is regular and for all clubs $C \\subseteq \\delta$ and all transitive sets $M$ with $\\delta \\in M$ there exists $j \\in \\mathcal{E}$ with $crit(j) \\in c$.\n\nThe differences that I can see is that for Berkeley cardinals, the critical points are required to be unbounded in $\\delta$ while for club Berkeley cardinals there must be critical points in every club, and that club Berkeley cardinals must be regular. Since the ordinals between $\\eta$ and $\\delta$, for any $\\eta \\lt \\delta$, constitute a club, it appears that club Berkeley cardinals are Berkeley. However, the diagram in the slides lists no implication from club Berkeley cardinals to Berkeley. What am I missing?",
+  "lean": "theorem main : ∀ δ : Ordinal.{u}, IsClubBerkeley δ → IsBerkeley δ",
+  "solution": {
+    "problem_id": "mo-421885",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-421885.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T00:00:21.094087+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:36:43Z"
+}
