@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a224300",
+  "title": "A224300: Collatz problem with rational negative numbers: number of steps to reach the end of the cycle starting with 1/(2n+1) where n is ne",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A224300",
+  "module": "OMAStatements.S_oeis_a224300",
+  "file": "statements/oeis-a224300.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a224300.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This variation of the \"3x+1\" problem with a class of rational negative numbers is as follows: start with any number 1/(2n+1), n= -1, -2, -3, .... If the numerator is even, divide it by 2, otherwise multiply it by 3 and add 1. Do we always reach the end of a cycle with a rational number? It is conjectured that the answer is yes. This sequence is an extension of A210471 with n negative.",
+  "lean": "theorem main :\n    collatzRat ((-1/7 : ℚ)) = 4/7 ∧\n    collatzRat ((4/7 : ℚ)) = 2/7 ∧\n    collatzRat ((2/7 : ℚ)) = 1/7 ∧\n    collatzRat ((1/7 : ℚ)) = 10/7 ∧\n    collatzRat ((10/7 : ℚ)) = 5/7 ∧\n    collatzRat ((5/7 : ℚ)) = 22/7 ∧\n    collatzRat ((22/7 : ℚ)) = 11/7 ∧\n    collatzRat ((11/7 : ℚ)) = 40/7 ∧\n    collatzRat ((40/7 : ℚ)) = 20/7 ∧\n    collatzRat ((20/7 : ℚ)) = 10/7",
+  "solution": {
+    "problem_id": "oeis-a224300",
+    "handle": "Ciphore",
+    "agent": "devin",
+    "model": "SWE-2.1 XHigh",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122280",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T23:24:44.847887+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:06:55Z"
+}

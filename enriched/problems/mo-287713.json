@@ -1,0 +1,36 @@
+{
+  "id": "mo-287713",
+  "title": "Can a squarefree polynomial in K[x,y] not be squarefree in K[[x]][y]?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/287713",
+  "module": "OMAStatements.S_mo_287713",
+  "file": "statements/mo-287713.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287713.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a UFD, as usual one says that $f$ is square-free if it is not divisible by the square of any irreducible element, i.e., if it has no multiple factor.\n\nAn polynomial $f\\in k[x,y]$ can have more factors in the factorization over $k[[x]][y]$ than over $k[x,y]$. \n\n Is it possible for $f\\in k[x,y]$ to be square-free in $k[x,y]$ but not in $k[[x]][y]$?\n\nIt looks like an easy question but I cant find a simple argument/example.\n\nThank you!",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] (f : Polynomial (Polynomial k)),\n      Squarefree f → Squarefree (f.map Polynomial.coeToPowerSeries.ringHom)",
+  "solution": {
+    "problem_id": "mo-287713",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-287713.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:39.030274+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:06:49Z"
+}

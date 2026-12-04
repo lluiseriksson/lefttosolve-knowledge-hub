@@ -1,0 +1,36 @@
+{
+  "id": "mo-281405",
+  "title": "Characterization of permutations which have at most one successor in the covering relation of the weak Bruhat order",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/281405",
+  "module": "OMAStatements.S_mo_281405",
+  "file": "statements/mo-281405.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281405.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $W$ be the symmetric group on $n+1$ letters. Let $\\ell$ be the length function on $W$.\n\nAs the title says, can we characterize all $v\\in W$ such that there exists a $w\\in W$ such that for all simple transpositions $s=(i,i+1)$ ($1\\leq i\\leq n$) which satisfy $\\ell(sv)=\\ell(v)+1$ we have $w=sv$.\n\nThis amounts to say that $v$ has at most one successor (or a unique successor if we exclude the longest element of $W$) in the covering relation of the weak Bruhat order.\n\nUsually, the weak Bruhat order is defined by multiplying with simple transpositions from the right. For my question, it is more convenient to multiply from the left. The difference is not very relevant.\n\nThank you for your help in advance.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (v : Equiv.Perm (Fin (n + 1))),\n      (∃ w : Equiv.Perm (Fin (n + 1)),\n          ∀ i : Fin n, length (s i * v) = length v + 1 → w = s i * v) ↔\n        (Finset.univ.filter (fun i : Fin n => v⁻¹ i.castSucc < v⁻¹ i.succ)).card ≤ 1",
+  "solution": {
+    "problem_id": "mo-281405",
+    "handle": "gertjanvdgoot",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112308",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T23:52:27.823953+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:06:52Z"
+}

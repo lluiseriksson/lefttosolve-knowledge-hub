@@ -1,8 +1,189 @@
 {
-  "updated_utc": "2026-12-04T08:57:02Z",
-  "cycle": 95,
-  "count": 1913,
+  "updated_utc": "2026-12-04T09:07:00Z",
+  "cycle": 96,
+  "count": 1932,
   "items": [
+    {
+      "problem_id": "mo-143577",
+      "title": "Non-elementary examples for closed discrete commensurated subgroups of locally compact groups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T09:01:30.588831+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149653",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_143577",
+      "proofFile": "proofs/mo-143577.lean",
+      "lean_preview": "theorem main :\n    ∃ (G : Type) (_ : Group G) (_ : TopologicalSpace G),\n      IsTopologicalGroup G ∧ T2Space G ∧ LocallyCompactSpace G ∧ ¬ DiscreteTopology G ∧\n      ∃ H : Subgroup G, IsClosed (H : Set G) ∧ DiscreteTopology H ∧ Infinite H ∧\n        (∀ x : G, (H.map (MulAut.conj x).toMonoidHom).relIn",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "monoid"
+      ],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "coding-discrete-information-geometry",
+        "matrix-logdet-means-resolvent-perron",
+        "q-deformed-discrete-ricci-curvature",
+        "delegation-downward-closed-certificates",
+        "hitting-time-index-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "oeis-a327263",
+      "title": "A327263: Array T(n,k) in which the i-th row consists of numbers > 1 not in array U(i;n,k) = (i*n*k - (i-2)*A319929(n,k))/2 where i >= 1, n ",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T09:01:29.859132+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149660",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a327263",
+      "proofFile": "proofs/oeis-a327263.lean",
+      "lean_preview": "theorem main : ∀ x : ℕ, 2 < x → x % 2 = 0 →\n  (Row 3 x ↔ x % 6 = 4 ∧ ∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ x = p*q)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "paper144-pythagorean-hl-pairs",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "oeis-a269904.R1.H1",
+      "title": "Step H1 of A269904: Smallest magic sum for any n X n magic square filled with primes in an arithmetic progression, or 0 if no such magic square exists",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T09:01:29.421841+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149645",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a269904_R1",
+      "proofFile": "proofs/oeis-a269904.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "arithmetic progression",
+        "prime"
+      ],
+      "matched_repos": [
+        "symplectic-magic-certificates",
+        "erdos-1033-triangle-degree-sum",
+        "bound-magic-exact-threshold-arf-dichotomy",
+        "paper143-bound-magic-barriers"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "mo-262444",
+      "title": "Interesting stipulation about completely monotone functions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T09:01:24.283853+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149550",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_262444",
+      "proofFile": "proofs/mo-262444.lean",
+      "lean_preview": "theorem main : ∀ q : ℝ, 0 < q → q < 1 → ∀ (a : ℕ → ℝ) (f θ : ℝ → ℝ),\n    (∀ x : ℝ, 0 < x → HasSum (fun n : ℕ => a n * (q ^ x) ^ (n+1)) (f x)) →\n    StrictCM f → Function.Periodic θ 1 → (∀ x : ℝ, 0 < x → 0 < x + θ x) →\n    StrictCM (fun x => f (x + θ x)) → ∃ c : ℝ, ∀ x : ℝ, θ x = c",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "monotone",
+        "operator"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "monotone-splitting-cayley-geometry",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "paper152-monotone-crossing-extremality-rydberg",
+        "polynomial-master-equations-certificates",
+        "quantum-hedetniemi-operator-calculus"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-481027",
+      "title": "Stability of a nonlinear dynamical system with non-elementary dynamics",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T08:52:10.184787+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149255",
+      "fields": [
+        "Dynamical Systems"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_481027",
+      "proofFile": "proofs/mo-481027.lean",
+      "lean_preview": "theorem main :\n    ∀ (M d : ℕ), 0 < M → ∀ (c : ℝ), 0 < c →\n      ∀ (g a : Fin M → ℝ) (w : Fin M → Space d),\n      (∀ i, 0 < g i ∧ g i ≤ 1) → (∀ i, 0 ≤ a i) → (∀ i, ‖w i‖ = 1) →\n      (∀ i, 0 < ⟪∑ j, a j • w j, w i⟫) →\n      let b := trajectory c g (fun i j => ⟪w i, w j⟫)\n      (∀ i, Tendsto (fun t =",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "cogentic-discrete-log-certificates",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "q-deformed-discrete-ricci-curvature",
+        "coding-discrete-information-geometry",
+        "hadwiger-3d-quantitative-stability-and-sharp-regimes"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 90
+    },
+    {
+      "problem_id": "oeis-a389392",
+      "title": "A389392: a(n) is the number of 4 element sets of distinct integer sided trapezoids whose base angles are 60 degrees that fill an equilatera",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T08:52:10.096839+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149479",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a389392",
+      "proofFile": "proofs/oeis-a389392.lean",
+      "lean_preview": "theorem main :\n    let x : PowerSeries ℤ := PowerSeries.X\n    PowerSeries.mk (fun n => (a n : ℤ)) *\n      ((x ^ 2 + 1) * (x + 1) ^ 2 * (x ^ 2 + x + 1) ^ 2 * (x - 1) ^ 4) =\n    x ^ 5 * (1 + 9 * x + 19 * x ^ 2 + 29 * x ^ 3 + 27 * x ^ 4 +\n      14 * x ^ 5 + 3 * x ^ 6 - 6 * x ^ 7)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "nearly-optimal-integer-roots-certificates",
+        "submodular-base-polytope-geometry",
+        "sunflower-base-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
     {
       "problem_id": "mo-483826",
       "title": "A non-trivial regularity problem for functions on the plane",
@@ -125,59 +306,6 @@
       ],
       "top_repo_score": 10,
       "priority_score": 108
-    },
-    {
-      "problem_id": "mo-481027",
-      "title": "Stability of a nonlinear dynamical system with non-elementary dynamics",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-04T08:52:06.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149255",
-      "fields": [
-        "Dynamical Systems"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_481027",
-      "proofFile": "proofs/mo-481027.lean",
-      "lean_preview": "theorem main :\n    ∀ (M d : ℕ), 0 < M → ∀ (c : ℝ), 0 < c →\n      ∀ (g a : Fin M → ℝ) (w : Fin M → Space d),\n      (∀ i, 0 < g i ∧ g i ≤ 1) → (∀ i, 0 ≤ a i) → (∀ i, ‖w i‖ = 1) →\n      (∀ i, 0 < ⟪∑ j, a j • w j, w i⟫) →\n      let b := trajectory c g (fun i j => ⟪w i, w j⟫)\n      (∀ i, Tendsto (fun t =",
-      "open_steps_remaining": [],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "dynamical-contraction-symplectic-geometry",
-        "cogentic-discrete-log-certificates",
-        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
-        "q-deformed-discrete-ricci-curvature",
-        "coding-discrete-information-geometry",
-        "hadwiger-3d-quantitative-stability-and-sharp-regimes"
-      ],
-      "top_repo_score": 9,
-      "priority_score": 90
-    },
-    {
-      "problem_id": "oeis-a389392",
-      "title": "A389392: a(n) is the number of 4 element sets of distinct integer sided trapezoids whose base angles are 60 degrees that fill an equilatera",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-04T08:52:06.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149479",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 45,
-      "module": "OMAStatements.S_oeis_a389392",
-      "proofFile": "proofs/oeis-a389392.lean",
-      "lean_preview": "theorem main :\n    let x : PowerSeries ℤ := PowerSeries.X\n    PowerSeries.mk (fun n => (a n : ℤ)) *\n      ((x ^ 2 + 1) * (x + 1) ^ 2 * (x ^ 2 + x + 1) ^ 2 * (x - 1) ^ 4) =\n    x ^ 5 * (1 + 9 * x + 19 * x ^ 2 + 29 * x ^ 3 + 27 * x ^ 4 +\n      14 * x ^ 5 + 3 * x ^ 6 - 6 * x ^ 7)",
-      "open_steps_remaining": [],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "nearly-optimal-integer-roots-certificates",
-        "submodular-base-polytope-geometry",
-        "sunflower-base-certificates"
-      ],
-      "top_repo_score": 5,
-      "priority_score": 76
     },
     {
       "problem_id": "oeis-a288992.R1.H1",
@@ -53676,6 +53804,36 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-281405",
+      "title": "Characterization of permutations which have at most one successor in the covering relation of the weak Bruhat order",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T23:52:27.823953+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112308",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_281405",
+      "proofFile": "proofs/mo-281405.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (v : Equiv.Perm (Fin (n + 1))),\n      (∃ w : Equiv.Perm (Fin (n + 1)),\n          ∀ i : Fin n, length (s i * v) = length v + 1 → w = s i * v) ↔\n        (Finset.univ.filter (fun i : Fin n => v⁻¹ i.castSucc < v⁻¹ i.succ)).card ≤ 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "openai-simple-polytope-diameter-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "Erdos1002.erdos_1002.variants.kesten",
       "title": "Erdős Problem 1002 — kesten",
       "outcome": "known",
@@ -53787,6 +53945,64 @@
       "priority_score": 105
     },
     {
+      "problem_id": "arxiv-2009.10121",
+      "title": "On finiteness of verbal subgroups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T23:48:22.811678+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112766",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2009_10121",
+      "proofFile": "proofs/arxiv-2009.10121.lean",
+      "lean_preview": "theorem main : ∀ (k : ℕ) (w : FreeGroup (Fin k)), IsNonCommutator w →\n    ∃ n : ℕ, 1 ≤ n ∧ ∀ (G : Type u) [Group G] (g : G),\n      ∃ f : Fin k → G, FreeGroup.lift f w = g ^ n",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 100
+    },
+    {
+      "problem_id": "mo-120120",
+      "title": "What is the dual of a pre-injective map?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T23:44:35.285552+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122599",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_120120",
+      "proofFile": "proofs/mo-120120.lean",
+      "lean_preview": "theorem main : ∀ (X : Type u) (G : Type v) [Infinite X] [CommGroup G] [Finite G]\n    [TopologicalSpace G] [DiscreteTopology G] (φ : (X → G) →ₜ* (X → G)),\n    Set.InjOn φ {x | (Function.mulSupport x).Finite} ↔\n      HasTrivialFiniteSupportAnnihilator (Set.range (PontryaginDual.map φ))",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "coding-discrete-information-geometry",
+        "primal-dual-2ecss-certificates",
+        "hitting-time-index-certificates",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
       "problem_id": "mo-161089",
       "title": "Stationary Distribution for Markov-like system?",
       "outcome": "pending",
@@ -53853,6 +54069,38 @@
       ],
       "top_repo_score": 7,
       "priority_score": 112
+    },
+    {
+      "problem_id": "mo-381681",
+      "title": "What was the first result that belongs to the field of analytic number theory?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T23:44:32.950786+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122672",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_381681",
+      "proofFile": "proofs/mo-381681.lean",
+      "lean_preview": "theorem main : ¬ Summable (fun p : Nat.Primes => (1 / p : ℝ))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "euler",
+        "prime"
+      ],
+      "matched_repos": [
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "erdos-1033-triangle-degree-sum",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "respaldo-lean-gaussian-field"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
     },
     {
       "problem_id": "Erdos946.erdos_946.variants.hildebrand_lower_bound",
@@ -53950,6 +54198,71 @@
       "priority_score": 91
     },
     {
+      "problem_id": "mo-339950",
+      "title": "Sums of squares in fields",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T23:34:00.278004+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105926",
+      "fields": [
+        "Number Theory",
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_339950",
+      "proofFile": "proofs/mo-339950.lean",
+      "lean_preview": "theorem main :\n    (∀ (K : Type*) [Field K], SumsAreSquares K ↔\n      ∀ x : K, ∃ y : K, 1 + x ^ 2 = y ^ 2) ∧\n    (∀ (D : Type*) [DivisionRing D], SumsAreSquares D ↔\n      ∀ a : D, a ≠ 0 → ∀ x : D, ∃ y : D, a + x * a * x = y * a * y)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "erdos-1033-triangle-degree-sum",
+        "respaldo-lean-gaussian-field"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-469713",
+      "title": "Existence of a $p$-regular subgraph: is it true for $p=6$?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T23:29:12.197166+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122611",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_469713",
+      "proofFile": "proofs/mo-469713.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (m : Fin n → Fin n → ℕ), (∀ v w, m v w = m w v) → (∀ v, m v v = 0) →\n    10 * n < ∑ v, deg m v → (∀ v, deg m v ≤ 11) →\n    ∃ m' : Fin n → Fin n → ℕ, (∀ v w, m' v w = m' w v) ∧ (∀ v w, m' v w ≤ m v w) ∧\n      (∃ v w, 0 < m' v w) ∧ ∀ v, deg m' v = 0 ∨ deg m' v = 6",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "graph",
+        "prime"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "graph-slepian-area-laws",
+        "psd-graph-positivity-clifford-chasm",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "mo-463895",
       "title": "What is the complexity / name of word search problem in linear groups?",
       "outcome": "pending",
@@ -54025,6 +54338,63 @@
       "priority_score": 132
     },
     {
+      "problem_id": "oeis-a135833",
+      "title": "A135833: Number of Section I primes between 2^n and 2^(n+1). See A135832.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T23:24:45.297951+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122251",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a135833",
+      "proofFile": "proofs/oeis-a135833.lean",
+      "lean_preview": "theorem main :\n    Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (A036378 n : ℝ)) Filter.atTop (nhds 0)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "paper138-pinwheel-pspace-density-gate-lifting"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 109
+    },
+    {
+      "problem_id": "oeis-a224300",
+      "title": "A224300: Collatz problem with rational negative numbers: number of steps to reach the end of the cycle starting with 1/(2n+1) where n is ne",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T23:24:44.847887+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122280",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a224300",
+      "proofFile": "proofs/oeis-a224300.lean",
+      "lean_preview": "theorem main :\n    collatzRat ((-1/7 : ℚ)) = 4/7 ∧\n    collatzRat ((4/7 : ℚ)) = 2/7 ∧\n    collatzRat ((2/7 : ℚ)) = 1/7 ∧\n    collatzRat ((1/7 : ℚ)) = 10/7 ∧\n    collatzRat ((10/7 : ℚ)) = 5/7 ∧\n    collatzRat ((5/7 : ℚ)) = 22/7 ∧\n    collatzRat ((22/7 : ℚ)) = 11/7 ∧\n    collatzRat ((11/7 : ℚ)) = 40/7",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "artin",
+        "collatz"
+      ],
+      "matched_repos": [
+        "extension-complexity-nonadditivity-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 91
+    },
+    {
       "problem_id": "mo-359686",
       "title": "Conjecture by Ekedahl on Weyl groups and Abelian varieties",
       "outcome": "pending",
@@ -54088,6 +54458,95 @@
       ],
       "top_repo_score": 7,
       "priority_score": 95
+    },
+    {
+      "problem_id": "oeis-a098034",
+      "title": "A098034: Numbers that are divisible both by the sum and by the product of the squares of their digits.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T23:20:07.870772+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122508",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a098034",
+      "proofFile": "proofs/oeis-a098034.lean",
+      "lean_preview": "theorem main :\n    IsLeast {n : ℕ | IsInsolite n ∧ 5 ∈ Nat.digits 10 n} 1111111111131111131111111111175",
+      "open_steps_remaining": [
+        "oeis-a098034.R1.H1",
+        "oeis-a098034.R1.H2"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "det-matrix-product-verification-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "mo-313448",
+      "title": "A generalization of the character group",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T23:20:06.686291+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122544",
+      "fields": [
+        "Group Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_313448",
+      "proofFile": "proofs/mo-313448.lean",
+      "lean_preview": "theorem main : ¬ LocallyCompactSpace Chars",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "mechanism-stopping-duality-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "oeis-a191997",
+      "title": "A191997: Denominators of partial products of a Hardy-Littlewood constant.",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T23:15:22.914583+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122436",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a191997",
+      "proofFile": "proofs/oeis-a191997.lean",
+      "lean_preview": "theorem main :\n    Filter.Tendsto partialProduct Filter.atTop (nhds twinPrimeConstant)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "hardy",
+        "littlewood",
+        "np",
+        "polynomial",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 104
     },
     {
       "problem_id": "oeis-a290515",
@@ -58353,6 +58812,132 @@
       ],
       "top_repo_score": 8,
       "priority_score": 102
+    },
+    {
+      "problem_id": "mo-347595",
+      "title": "Positive part of Cauchy sequence of Sobolev functions is again Cauchy",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:50:53.6807+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-347595.lean",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_347595",
+      "proofFile": "proofs/mo-347595.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (p : ℝ), 1 ≤ p →\n      ∀ f : ℕ → Space n → ℝ,\n        (∀ k : ℕ, ContDiffOn ℝ ∞ (f k) (unitBall n)) →\n        IsCauchyW1p (unitBall n) p f →\n        IsCauchyW1p (unitBall n) p (fun k x => max (f k x) 0)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator",
+        "sobolev"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "positive-grassmannian-plucker-chasm",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry",
+        "harmonic-uncertainty-legendre-toeplitz"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-347081",
+      "title": "Maximum of independent, unit-variance Gaussians with non-zero means",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:50:52.490284+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-347081.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_347081",
+      "proofFile": "proofs/mo-347081.lean",
+      "lean_preview": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]\n      (n : ℕ) (hn : 0 < n) (μ : Fin n → ℝ) (X : Fin n → Ω → ℝ),\n      (∀ k, Measurable (X k)) →\n      iIndepFun X P →\n      (∀ k, P.map (X k) = gaussianReal (μ k) 1) →\n      let Z : Ω → ℝ := fun ω => Finset",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "markov-perturbation-variance-geometry",
+        "matrix-logdet-means-resolvent-perron",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "statistical-learning-concentration-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "beyond-gap-gibbs-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-326935",
+      "title": "Is the Fourier transform of a measurable function as a tempered distribution necessarily a complex Borel measure?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-01T16:50:43.816462+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-326935.lean",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_326935",
+      "proofFile": "proofs/mo-326935.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (u : EuclideanSpace ℝ (Fin n) → ℂ) (T : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)),\n      Measurable u →\n      (∀ φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ),\n        Integrable (fun x => φ x * u x) ∧ T φ = ∫ x, φ x * u x) →\n      IsComplexMeasureRep (𝓕 T)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "sis-epidemic-markov-geometry",
+        "boolean-fourier-arrow-geometry",
+        "fourier-sqrtlog-certificates",
+        "constructive-approximation-extremals",
+        "markov-perturbation-variance-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-287713",
+      "title": "Can a squarefree polynomial in K[x,y] not be squarefree in K[[x]][y]?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-01T16:50:39.030274+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-287713.lean",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_287713",
+      "proofFile": "proofs/mo-287713.lean",
+      "lean_preview": "theorem main :\n    ∀ (k : Type) [Field k] (f : Polynomial (Polynomial k)),\n      Squarefree f → Squarefree (f.map Polynomial.coeToPowerSeries.ringHom)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "openai-simple-polytope-diameter-certificates",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "unitary-multiplicative-finite-free-info",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-decomposition-reconfig-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
     },
     {
       "problem_id": "mo-504574",

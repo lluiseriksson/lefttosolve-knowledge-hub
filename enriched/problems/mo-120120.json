@@ -1,0 +1,36 @@
+{
+  "id": "mo-120120",
+  "title": "What is the dual of a pre-injective map?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/120120",
+  "module": "OMAStatements.S_mo_120120",
+  "file": "statements/mo-120120.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-120120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In [M. Gromov, Endomorphisms of symbolic algebraic varieties, J. Eur. Math.\nSoc. (JEMS) 1 (1999), 109–197], Gromov introduces the notion of pre-injective map. Recasting this notion in the setting of Abelian groups we get the following:\n\nDefinition. Given a finite discrete Abelian group $G$, an (infinite) index set $X$ and taking the product $G^X$ endowed with the product topology, we say that a continuous endomorphism $\\phi:G^X\\to G^X$ is pre-injective if the restriction of $\\phi$ to $G^{(X)}$ (the subgroup of elements with finite support) is injective. \n\nThe Pontryagin-Van Kampen dual of $\\phi$ is just an endomorphism $\\widehat\\phi$ of the discrete group $G^{(X)}$. Can we say that $\\phi$ is pre-injective just looking at $\\widehat\\phi$? In other words, what is the algebraic property of $\\widehat\\phi$ which corresponds to the pre-injectivity of $\\phi$?",
+  "lean": "theorem main : ∀ (X : Type u) (G : Type v) [Infinite X] [CommGroup G] [Finite G]\n    [TopologicalSpace G] [DiscreteTopology G] (φ : (X → G) →ₜ* (X → G)),\n    Set.InjOn φ {x | (Function.mulSupport x).Finite} ↔\n      HasTrivialFiniteSupportAnnihilator (Set.range (PontryaginDual.map φ))",
+  "solution": {
+    "problem_id": "mo-120120",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122599",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T23:44:35.285552+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:06:53Z"
+}

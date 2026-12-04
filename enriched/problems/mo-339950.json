@@ -1,0 +1,37 @@
+{
+  "id": "mo-339950",
+  "title": "Sums of squares in fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/339950",
+  "module": "OMAStatements.S_mo_339950",
+  "file": "statements/mo-339950.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339950.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Which fields $k$ have the property that any sum of squares is a square ? \nAre there elegant characterizations and/or classifications known for this type of field ?\n\nAnd what if we replace \"fields\" by \"division rings\" ?",
+  "lean": "theorem main :\n    (∀ (K : Type*) [Field K], SumsAreSquares K ↔\n      ∀ x : K, ∃ y : K, 1 + x ^ 2 = y ^ 2) ∧\n    (∀ (D : Type*) [DivisionRing D], SumsAreSquares D ↔\n      ∀ a : D, a ≠ 0 → ∀ x : D, ∃ y : D, a + x * a * x = y * a * y)",
+  "solution": {
+    "problem_id": "mo-339950",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105926",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T23:34:00.278004+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:06:54Z"
+}

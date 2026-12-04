@@ -1,0 +1,37 @@
+{
+  "id": "mo-313448",
+  "title": "A generalization of the character group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/313448",
+  "module": "OMAStatements.S_mo_313448",
+  "file": "statements/mo-313448.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313448.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a group.\nWe define $$\\tilde{G}=\\{\\phi:G \\to \\mathbb{T}\\mid \\phi(gh){\\phi(g)}^{-1}{\\phi(h)}^{-1}\\in Tor(\\mathbb{T})\\}$$\n\nwhere $Tor(\\mathbb{T})$ is the group of torsion elements of the unit circle $\\mathbb{T}$.\n\nThen $\\tilde{G}$ is a group with the obvious operation.Furthermore, if $G$ is a topological group, we equip $\\tilde{G}$ with the compact open topology.\n\nAssume that $G$ is a locally compact abelian group. Is true to say $\\tilde{G}$ is a locally compact abelian topological group, too? Under which condition do we have the duality $$ \\tilde{\\tilde{G}}\\sim G$$\n\nIs there a notion or terminology for this $\\tilde{G}$?",
+  "lean": "theorem main : ¬ LocallyCompactSpace Chars",
+  "solution": {
+    "problem_id": "mo-313448",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122544",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T23:20:06.686291+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:06:56Z"
+}

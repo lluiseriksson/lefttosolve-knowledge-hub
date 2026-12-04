@@ -1,0 +1,36 @@
+{
+  "id": "mo-326935",
+  "title": "Is the Fourier transform of a measurable function as a tempered distribution necessarily a complex Borel measure?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/326935",
+  "module": "OMAStatements.S_mo_326935",
+  "file": "statements/mo-326935.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326935.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $u\\in\\mathcal{S}'(\\mathbb{R}^n)$. Suppose that $u$ is also a measurable function on $\\mathbb{R}^n$. Is it true that the Fourier transform $\\hat{u}$ as a tempered distribution is always a complex Borel measure?\n\nI believe that this is the case with more assumptions on $u$. For instance, say $u$ is integrable. fixing a bounded open set $\\Omega$ in $\\mathbb{R}^n$, for any a test function $\\phi\\in \\mathcal{D}(\\Omega)$,\n$$|\\langle \\hat{u},\\phi\\rangle|=\\big|\\int_{\\mathbb{R}^n}u(x)\\int_{\\Omega}\\phi(p)e^{-ix\\cdot p}dp\\big|\\le \\|u\\|_{1}\\|\\phi\\|_{\\infty}|\\Omega|$$ and from there on the Riesz–Markov–Kakutani representation theorem could be used.\n\nBut is $\\hat{u}$ a complex Borel measure under weaker assumptions on $u$, or none at all other than that $u$ is a measurable function?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (u : EuclideanSpace ℝ (Fin n) → ℂ) (T : 𝓢'(EuclideanSpace ℝ (Fin n), ℂ)),\n      Measurable u →\n      (∀ φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ),\n        Integrable (fun x => φ x * u x) ∧ T φ = ∫ x, φ x * u x) →\n      IsComplexMeasureRep (𝓕 T)",
+  "solution": {
+    "problem_id": "mo-326935",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-326935.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:43.816462+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:06:50Z"
+}

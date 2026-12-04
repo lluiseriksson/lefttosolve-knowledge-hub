@@ -1,0 +1,37 @@
+{
+  "id": "mo-347595",
+  "title": "Positive part of Cauchy sequence of Sobolev functions is again Cauchy",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/347595",
+  "module": "OMAStatements.S_mo_347595",
+  "file": "statements/mo-347595.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347595.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p\\geq 1$ and consider the space $W^{1,p}(B)$ where $B\\subset \\mathbb{R}^{n}$ is the standard unit ball. Moreover, let $f_{k} \\in C^{\\infty}(B)$ be a Cauchy sequence in $W^{1,p}(B)$ of smooth function. How can one deduce that also $f_{k}^{+}$ is a Cauchy sequence in $W^{1,p}(B)$, where $f_{k}^{+}$ are defined by\n$$\nf_{k}^{+}(x) = \\text{max}\\{f_{k}(x),0\\}?\n$$\n\nGreetings.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (p : ℝ), 1 ≤ p →\n      ∀ f : ℕ → Space n → ℝ,\n        (∀ k : ℕ, ContDiffOn ℝ ∞ (f k) (unitBall n)) →\n        IsCauchyW1p (unitBall n) p f →\n        IsCauchyW1p (unitBall n) p (fun k x => max (f k x) 0)",
+  "solution": {
+    "problem_id": "mo-347595",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-347595.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:53.6807+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:06:48Z"
+}

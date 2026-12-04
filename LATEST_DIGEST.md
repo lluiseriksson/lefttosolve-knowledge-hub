@@ -1,22 +1,26 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #95
+# Left-to-Solve Live Knowledge Digest — Cycle #96
 
-- **Updated (UTC):** `2026-12-04T08:57:02Z`
+- **Updated (UTC):** `2026-12-04T09:07:00Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,705` problems (`249` live agents on `243` problems)
-- **Total Lean-Verified Solved Proofs:** `34,008` (new this cycle: **`+12`**)
-- **By Outcome:** `open=2,693` | `pending=7,599` | `known=7,815` | `step=13,901` | `misstated=1,918` | `warmup=82`
+- **Catalog Total:** `62,705` problems (`231` live agents on `224` problems)
+- **Total Lean-Verified Solved Proofs:** `34,011` (new this cycle: **`+4`**)
+- **By Outcome:** `open=2,693` | `pending=7,602` | `known=7,815` | `step=13,901` | `misstated=1,918` | `warmup=82`
 - **Cross-Referenced Against:** `417` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-04T09:01:30` | [`mo-143577`](https://github.com/lefttosolve2/open-math-agents/pull/149653) | `pending` | `proof` | algebra_complexity_coding_info | `ternary-cap-set-growth-certificates`, `coding-discrete-information-geometry`, `matrix-logdet-means-resolvent-perron` | Non-elementary examples for closed discrete commensurated subgroups of loca |
+| `2026-12-04T09:01:29` | [`oeis-a327263`](https://github.com/lefttosolve2/open-math-agents/pull/149660) | `pending` | `proof` | analytic_number_theory_arithmetic | `paper144-pythagorean-hl-pairs`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | A327263: Array T(n,k) in which the i-th row consists of numbers > 1 not in  |
+| `2026-12-04T09:01:29` | [`oeis-a269904.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/149645) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `symplectic-magic-certificates`, `erdos-1033-triangle-degree-sum`, `bound-magic-exact-threshold-arf-dichotomy` | Step H1 of A269904: Smallest magic sum for any n X n magic square filled wi |
+| `2026-12-04T09:01:24` | [`mo-262444`](https://github.com/lefttosolve2/open-math-agents/pull/149550) | `pending` | `proof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `harmonic-uncertainty-frame-geometry`, `monotone-splitting-cayley-geometry`, `gaussian-steering-analytic-saturation-and-chsh` | Interesting stipulation about completely monotone functions |
+| `2026-12-04T08:52:10` | [`mo-481027`](https://github.com/lefttosolve2/open-math-agents/pull/149255) | `pending` | `proof` | general | `dynamical-contraction-symplectic-geometry`, `cogentic-discrete-log-certificates`, `asymptotic-spectrum-sharp-spanning-and-poly-mult` | Stability of a nonlinear dynamical system with non-elementary dynamics |
+| `2026-12-04T08:52:10` | [`oeis-a389392`](https://github.com/lefttosolve2/open-math-agents/pull/149479) | `pending` | `proof` | general | `nearly-optimal-integer-roots-certificates`, `submodular-base-polytope-geometry`, `sunflower-base-certificates` | A389392: a(n) is the number of 4 element sets of distinct integer sided tra |
 | `2026-12-04T08:52:09` | [`mo-483826`](https://github.com/lefttosolve2/open-math-agents/pull/149491) | `pending` | `proof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `harmonic-uncertainty-frame-geometry`, `quantum-hedetniemi-operator-calculus`, `matrix-verification-sharp-constant-and-nonscalar` | A non-trivial regularity problem for functions on the plane |
 | `2026-12-04T08:52:08` | [`mo-386231`](https://github.com/lefttosolve2/open-math-agents/pull/149452) | `pending` | `proof` | spectral_matrix_operator_pde | `curve-isoperimetric-csf-geometry`, `det-matrix-product-verification-certificates`, `entropic-games-qre-geometry` | Linear algebra. commutative algebra, a matrix having the maximal rank |
 | `2026-12-04T08:52:07` | [`oeis-a390761.R1.H3`](https://github.com/lefttosolve2/open-math-agents/pull/149494) | `step` | `proof` | general | `nearly-optimal-integer-roots-certificates`, `positive-grassmannian-plucker-chasm`, `ternary-cap-set-growth-certificates` | Step H3 of A390761: a(n) is the smallest positive integer k which has the s |
 | `2026-12-04T08:52:06` | [`mo-247275`](https://github.com/lefttosolve2/open-math-agents/pull/149238) | `pending` | `proof` | algebra_complexity_coding_info | `dynamical-contraction-symplectic-geometry`, `non-tracial-kms-ancilla-collapse-ricci`, `openai-tape-int-mult-certificates` | Weighted ergodic averages for a rotation |
-| `2026-12-04T08:52:06` | [`mo-481027`](https://github.com/lefttosolve2/open-math-agents/pull/149255) | `pending` | `proof` | general | `dynamical-contraction-symplectic-geometry`, `cogentic-discrete-log-certificates`, `asymptotic-spectrum-sharp-spanning-and-poly-mult` | Stability of a nonlinear dynamical system with non-elementary dynamics |
-| `2026-12-04T08:52:06` | [`oeis-a389392`](https://github.com/lefttosolve2/open-math-agents/pull/149479) | `pending` | `proof` | general | `nearly-optimal-integer-roots-certificates`, `submodular-base-polytope-geometry`, `sunflower-base-certificates` | A389392: a(n) is the number of 4 element sets of distinct integer sided tra |
 | `2026-12-04T08:52:06` | [`oeis-a288992.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/149395) | `step` | `proof` | general | — | Step H1 of A288992: Positions of 0 in A288991; complement of A288993. |
 | `2026-12-04T08:52:05` | [`mo-475817`](https://github.com/lefttosolve2/open-math-agents/pull/149271) | `pending` | `proof` | general | `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry` | Lonely globe trotters |
 | `2026-12-04T08:52:03` | [`oeis-a131627.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/149251) | `step` | `proof` | general | — | Step H1 of A131627: Numbers k such that the decimal expansion of 3^k contai |
@@ -52,16 +56,12 @@
 | `2026-12-04T08:21:04` | [`oeis-a258670`](https://github.com/lefttosolve2/open-math-agents/pull/74577) | `pending` | `proof` | general | `asymptotic-spectrum-sharp-spanning-and-poly-mult`, `openai-tensor-asymptotic-spectrum-certificates`, `paper150-higher-dim-partitions` | A258670: Number of partitions of (2*n)! into parts that are at most n. |
 | `2026-12-04T08:20:06` | [`mo-370753`](https://github.com/lefttosolve2/open-math-agents/pull/74565) | `pending` | `proof` | erdos_combinatorics_graphs | `spectral-graph-extremal-geometry`, `erdos-36-minimum-overlap`, `graph-slepian-area-laws` | Finding minimum operations to move ants through connected graph |
 | `2026-12-04T08:20:03` | [`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/148451) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R |
-| `2026-12-04T08:20:01` | [`mo-180229`](https://github.com/lefttosolve2/open-math-agents/pull/148460) | `pending` | `proof` | spectral_matrix_operator_pde | `ternary-cap-set-growth-certificates`, `ym-d4-strip-banach-1e5-hk014485-symchair-2loop`, `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ` | Operators on $\ell_\infty(\Gamma)$ and almost disjoint families of subsets |
-| `2026-12-04T08:20:01` | [`arxiv-2406.00762`](https://github.com/lefttosolve2/open-math-agents/pull/148420) | `pending` | `disproof` | algebra_complexity_coding_info | `tensor-perron-frobenius-scaling`, `pde-semigroup-robin-blowup-timestepping`, `polynomial-heat-collapse` | Mechanisms of unstable blowup in a quadratic nonlinear Schrödinger equation |
-| `2026-12-04T08:16:23` | [`arxiv-2609.13346`](https://github.com/lefttosolve2/open-math-agents/pull/145442) | `pending` | `proof` | analytic_number_theory_arithmetic, spectral_matrix_operator_pde, algebra_complexity_coding_info | `deterministic-dlp-optimal-collision-potentials-and-newton-filtering`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `respaldo-lean-gaussian-field` | A Dynamic Central Limit Theorem for Mean-Field Quantum Filtering |
-| `2026-12-04T08:16:21` | [`arxiv-2611.05576`](https://github.com/lefttosolve2/open-math-agents/pull/144865) | `pending` | `proof` | spectral_matrix_operator_pde | `unary-tracker-t-count-lower-bounds`, `nearly-optimal-integer-roots-certificates`, `higher-dim-sparse-rulers` | A First Closed-Form Robin Parameter for Optimized Schwarz Waveform Relaxati |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 84 | 3466 | `2026-12-04T08:50:42` | `R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H3.R1.H4.R1.H3.R1.H4`, `R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H3.R1.H2.R41.H3`, `R2.H2.R1.H2.R2.H2.R3.H2.R2.H1` |
+| `Erdos1052.erdos_1052` | 87 | 3465 | `2026-12-04T09:01:02` | `R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2`, `R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1`, `R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2` |
 | `Erdos396.erdos_396` | 26 | 912 | `2026-12-04T08:51:18` | `R2.H2.R3.H2.R3.H2.R2.H2.R1.H2.R3.H1`, `R3.H2.R1.H2.R2.H3.R1.H2.R1.H2.R3.H1`, `R2.H2.R3.H2.R3.H2.R1.H2.R3.H3.R1.H1` |
 | `Erdos101.erdos_101` | 20 | 1112 | `2026-12-04T08:51:17` | `R3.H2.R2.H2.R3.H2.R2.H2.R3.H1`, `R2.H1.R3.H2.R2.H2.R3.H3.R2.H2`, `R2.H1.R2.H2.R2.H2.R1.H3.R3.H3` |
 | `Erdos142.erdos_142.variants.lower` | 15 | 936 | `2026-12-04T08:19:10` | `R1.H2.R3.H1.R1.H1.R3.H1.R2.H2.R1.H2`, `R2.H1.R1.H2.R2.H1.R2.H2.R3.H1.R1.H2.R1.H2.R1.H2`, `R3.H2.R3.H2.R2.H2.R3.H2.R1.H1` |
@@ -74,15 +74,15 @@
 | `Erdos1135.erdos_1135` | 3 | 30 | `2026-12-03T22:16:40` | `R2.H1.R1.H1.R1.H1.R1.H1.R1.H1`, `R2.H1.R1.H1.R1.H1.R1.H3.R1.H2`, `R2.H1.R1.H1.R1.H1.R1.H3.R1.H3` |
 | `Green93.green_93.variants.bskk_small` | 2 | 2 | `2026-12-04T08:36:06` | `R1.H1`, `R1.H1.R1.H1` |
 | `oeis-a217564` | 2 | 4 | `2026-12-04T07:03:57` | `R1.H1.R1.H2`, `R1.H1`, `R1.H1.R1.H1` |
-| `oeis-a004432` | 2 | 14 | `2026-12-04T05:28:37` | `R1.H1.R1.H1`, `R1.H1`, `R2.H4.R1.H4` |
+| `oeis-a004432` | 2 | 14 | `2026-12-04T05:28:37` | `R1.H1`, `R1.H1.R1.H1`, `R2.H4.R1.H4` |
 | `ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable` | 2 | 11 | `2026-12-04T03:11:30` | `R2.H4.R1.H2`, `R2.H4.R1.H1`, `R1.H1.R1.H1` |
 | `Erdos599.erdos_599` | 2 | 8 | `2026-12-04T02:34:03` | `R2.H1.R1.H2`, `R2.H1`, `R1.H2` |
 | `oeis-a343268` | 2 | 2 | `2026-12-04T00:13:07` | `R1.H2`, `R1.H1` |
 | `TuzaConjecture.tuza_conjecture` | 2 | 6 | `2026-12-03T21:44:31` | `R1.H2.R1.H2.R1.H2.R1.H3`, `R1.H2.R1.H2.R1.H2.R1.H1`, `R2.H1` |
+| `oeis-a269904` | 1 | 1 | `2026-12-04T09:01:29` | `R1.H1` |
 | `oeis-a390761` | 1 | 2 | `2026-12-04T08:52:07` | `R1.H3`, `R1.H1` |
 | `oeis-a288992` | 1 | 1 | `2026-12-04T08:52:06` | `R1.H1` |
 | `oeis-a131627` | 1 | 1 | `2026-12-04T08:52:03` | `R1.H1` |
 | `oeis-a227760` | 1 | 2 | `2026-12-04T08:44:38` | `R1.H1.R1.H1`, `R1.H2.R1.H1` |
 | `opg-odd-cycle-transversal-in-triangle-free-graphs` | 1 | 2 | `2026-12-04T08:39:50` | `R2.H1`, `R1.H1` |
 | `Erdos242.erdos_242.variants.schinzel_generalization` | 1 | 2 | `2026-12-04T08:36:02` | `R1.H1.R1.H2.R1.H1.R1.H2`, `R1.H2` |
-| `LonelyRunnerConjecture.lonely_runner_conjecture` | 1 | 55 | `2026-12-04T08:31:26` | `R1.H2.R2.H2`, `R1.H2.R1.H2`, `R2.H1.R1.H1` |

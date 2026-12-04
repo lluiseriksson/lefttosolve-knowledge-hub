@@ -1,0 +1,36 @@
+{
+  "id": "mo-347081",
+  "title": "Maximum of independent, unit-variance Gaussians with non-zero means",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/347081",
+  "module": "OMAStatements.S_mo_347081",
+  "file": "statements/mo-347081.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347081.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $X_1,\\dots,X_n$ are independent Gaussians, where $X_k \\sim N(\\mu_k,1)$. I am interested in\n$$\nZ \\stackrel{\\rm def}{=} \\max_{1\\leq k\\leq n} X_k\n$$\nand specifically on the asymptotics of $\\mathbb{E}[Z]$ (as a function of $n$ and $(\\mu_k)_k$), and the concentration around this expected value.\n\nThe case where all $\\mu_i$'s are equal is of course well-understood (equivalent to all $X_i$'s being $N(0,1)$); but the proofs I know do not seem to generalize to yield anything usable.\n\nAs a maybe simpler case, what about having $\\mu_1=\\dots=\\mu_{n-1}=0$ and $\\mu_n \\neq 0$? (where $\\mu_n$ may or may not depend on $n$, depending on what one can prove; I am thinking of it as a small constant)\n\nFollowing a comment below: even in the \"simpler\" case, what I would like is to understand the gap between the above and the standard \"all means are zero\" cases (even only for the expected value, setting aside the concentration around it). That will be in the second-order term (or even lower?) of the asymptotics, since the leading term should still be $\\sqrt{2\\log n}$ for constant $\\mu_n$.",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]\n      (n : ℕ) (hn : 0 < n) (μ : Fin n → ℝ) (X : Fin n → Ω → ℝ),\n      (∀ k, Measurable (X k)) →\n      iIndepFun X P →\n      (∀ k, P.map (X k) = gaussianReal (μ k) 1) →\n      let Z : Ω → ℝ := fun ω => Finset.univ.sup' ⟨⟨0, hn⟩, Finset.mem_univ _⟩ (fun k => X k ω)\n      let M : ℝ := Finset.univ.sup' ⟨⟨0, hn⟩, Finset.mem_univ _⟩ μ\n      Integrable Z P ∧\n      M ≤ ∫ ω, Z ω ∂P ∧\n      (∀ lam : ℝ, 0 < lam →\n        ∫ ω, Z ω ∂P ≤ Real.log (∑ k : Fin n, Real.exp (lam * μ k)) / lam + lam / 2) ∧\n      ∫ ω, Z ω ∂P ≤ M + Real.sqrt (2 * Real.log n) ∧\n      (∀ t : ℝ, 0 ≤ t →\n        (P {ω | M + Real.sqrt (2 * Real.log n) + t ≤ Z ω}).toReal ≤ Real.exp (-t ^ 2 / 2)) ∧\n      (∀ t : ℝ, 0 ≤ t →\n        (P {ω | Z ω ≤ M - t}).toReal ≤ Real.exp (-t ^ 2 / 2)) ∧\n      (∀ (μₙ : ℝ), 0 ≤ μₙ → 2 ≤ n →\n        (∀ k : Fin n, μ k = if k.val + 1 < n then 0 else μₙ) →\n        let Y : Fin n → Ω → ℝ := fun k ω =>\n          if k.val + 1 < n then X k ω else X k ω - μₙ\n        let Z₀ : Ω → ℝ := fun ω =>\n          Finset.univ.sup' ⟨⟨0, hn⟩, Finset.mem_univ _⟩ (fun k => Y k ω)\n        Integrable Z₀ P ∧\n        0 ≤ ∫ ω, Z ω ∂P - ∫ ω, Z₀ ω ∂P ∧\n        ∫ ω, Z ω ∂P - ∫ ω, Z₀ ω ∂P ≤ μₙ ∧\n        (μₙ ≤ Real.sqrt (Real.log (n - 1 : ℝ) / 2) →\n          ∫ ω, Z ω ∂P - ∫ ω, Z₀ ω ∂P ≤\n            μₙ * (Real.exp (-Real.sqrt (n - 1 : ℝ) / (3 * Real.exp 1)) +\n              Real.exp (-(Real.sqrt (Real.log (n - 1 : ℝ) / 2) - μₙ) ^ 2 / 2))))",
+  "solution": {
+    "problem_id": "mo-347081",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-347081.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-01T16:50:52.490284+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T09:06:51Z"
+}
