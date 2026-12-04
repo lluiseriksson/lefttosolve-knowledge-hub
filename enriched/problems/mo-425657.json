@@ -1,0 +1,37 @@
+{
+  "id": "mo-425657",
+  "title": "Compactness of a nonlinear operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/425657",
+  "module": "OMAStatements.S_mo_425657",
+  "file": "statements/mo-425657.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425657.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H^{1}_{0}(0;\\pi)=\\{f\\in L^{2}(0; \\pi): f^{\\prime}\\in L^{2}(0; \\pi)\\ \\text{and}\\ f(0)=f(\\pi)=0 \\} .$ equipped with the following norm $$\\|f\\|=\\Big(\\int_{0}^{\\pi}|f'(x)|^2dx \\Big)^{\\frac{1}{2}}$$\nfor $f\\in H^{1}_{0}(0;\\pi).$\n\nConsider the operator $K:C([0,a],H^{1}_{0}(0;\\pi))\\longrightarrow H^{1}_{0}(0;\\pi)$ by:\n$$K(f)(x)=\\int_{0}^{\\pi}\\beta(x,y)\\sin(f^{\\prime}(t_0)(y))dy\\quad \\text{for}\\ f\\in C([0,a],H^{1}_{0}(0;\\pi))$$\nwhere $a>0$, $t_0\\in [0,a]$ and $\\beta$ is $C^{1}$-function on $[0,\\pi]\\times[0,\\pi]$.\nI am in the step to construct a compact operator, so I found the operator $K$. In order to prove the compactness of $K$, i used the the following Kolmogorov theorem;\n\nTheorem: A subset $F$ in $L^{p}(a, b ; X)$ is relatively compact if and only if:\n\n• $F$ is $p$-equiintegrable; that is, $$\n \\lim _{h \\downarrow 0} \\int_{a}^{b-h}\\|f(t+h)-f(t)\\|^{p} d t=0,\n $$\nuniformly for $f \\in F$.\n\n• For each interval $[\\alpha, \\beta]$ included in $[a, b]$, the set\n$$\n\\left\\{\\int_{\\alpha}^{\\beta} f(t) d t ; f \\in F\\right\\}\n$$\nis relatively compact in $X$.\n\nI am not sure if my attempt is correct. Any remarks?",
+  "lean": "theorem main :\n    ∀ (a : ℝ), 0 < a → ∀ (t₀ : Icc (0 : ℝ) a) (β : ℝ × ℝ → ℝ),\n      ContDiffOn ℝ 1 β (Icc 0 π ×ˢ Icc 0 π) →\n      ∃ K : C(Icc (0 : ℝ) a, H10) → H10,\n        (∀ f, ∀ x ∈ Icc 0 π, value (K f) x =\n          ∫ y, β (x, y) * sin ((f t₀).val y) ∂spatialMeasure) ∧\n        Continuous K ∧\n        ∀ B : Set C(Icc (0 : ℝ) a, H10), Bornology.IsBounded B →\n          IsCompact (closure (K '' B))",
+  "solution": {
+    "problem_id": "mo-425657",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/85854",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T13:47:09.378796+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:36:48Z"
+}

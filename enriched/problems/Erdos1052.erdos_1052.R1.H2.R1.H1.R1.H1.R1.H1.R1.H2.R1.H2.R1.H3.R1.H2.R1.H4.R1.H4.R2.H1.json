@@ -1,0 +1,37 @@
+{
+  "id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H1",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 1,
+  "ref": null,
+  "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H2_R1_H3_R1_H2_R1_H4_R1_H4_R2",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H1.lean",
+  "parent": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4",
+  "reduction": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2",
+  "statement": "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n →\n    (∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 3) →\n    (∃ k ∈ ({433, 461, 661} : Finset ℕ), padicValNat 2 n % (16 * k) = 8 * k) →\n    padicValNat 2 n ≤ A",
+  "lean": "",
+  "solution": {
+    "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H1",
+    "handle": "ReSparkOS",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99428#closed",
+    "points": 0,
+    "contributors": [
+      "ReSparkOS",
+      "Sebastian-J-U"
+    ],
+    "created_at": "2026-12-04T10:21:14.469461+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:37:12Z"
+}

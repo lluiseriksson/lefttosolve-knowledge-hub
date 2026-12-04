@@ -1,0 +1,347 @@
+{
+  "id": "RamseyNumbers.ramsey_number_four_five",
+  "title": "Ramsey numbers — ramsey number four five",
+  "source": "Wikipedia",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 42,
+  "fame": 85,
+  "points": 30,
+  "ref": "https://en.wikipedia.org/wiki/Ramsey_number",
+  "module": "FormalConjectures.Wikipedia.RamseyNumbers",
+  "file": "FormalConjectures/Wikipedia/RamseyNumbers.lean",
+  "line": 170,
+  "proofFile": "proofs/RamseyNumbers.ramsey_number_four_five.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$R(4,5) = 25$ (McKay–Radziszowski).",
+  "lean": "theorem ramsey_number_four_five : R(4, 5) = 25",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : SimpleGraph (Fin 24)) [DecidableRel G.Adj],\n    G.CliqueFree 4 → Gᶜ.CliqueFree 5 →\n    let L := Finset.univ.filter (fun v : Fin 24 => v.val < 10)\n    let M8 := Finset.univ.filter (fun v : Fin 24 => 2 ≤ v.val ∧ v.val < 10)\n    let R :"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : SimpleGraph (Fin 24)) [DecidableRel G.Adj],\n    G.CliqueFree 4 → Gᶜ.CliqueFree 5 →\n    let L := Finset.univ.filter (fun v : Fin 24 => v.val < 10)\n    let M7 := Finset.univ.filter (fun v : Fin 24 => 3 ≤ v.val ∧ v.val < 10)\n    let R :"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : SimpleGraph (Fin 24)) [DecidableRel G.Adj],\n    G.CliqueFree 4 → Gᶜ.CliqueFree 5 →\n    let L := Finset.univ.filter (fun v : Fin 24 => v.val < 10)\n    let M7 := Finset.univ.filter (fun v : Fin 24 => 3 ≤ v.val ∧ v.val < 10)\n    let R :"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : SimpleGraph (Fin 24)) [DecidableRel G.Adj],\n    G.CliqueFree 4 → Gᶜ.CliqueFree 5 →\n    let L := Finset.univ.filter (fun v : Fin 24 => v.val < 10)\n    let M7 := Finset.univ.filter (fun v : Fin 24 => 3 ≤ v.val ∧ v.val < 10)\n    let R :"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : SimpleGraph (Fin 24)) [DecidableRel G.Adj],\n    G.CliqueFree 4 → Gᶜ.CliqueFree 5 →\n    let L := Finset.univ.filter (fun v : Fin 24 => v.val < 10)\n    let R := Finset.univ.filter (fun v : Fin 24 => 10 ≤ v.val)\n    (∀ S ⊆ L, ¬ G.IsNCli"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : SimpleGraph (Fin 24)) [DecidableRel G.Adj],\n    G.CliqueFree 4 → Gᶜ.CliqueFree 5 →\n    let L := Finset.univ.filter (fun v : Fin 24 => v.val < 10)\n    let R := Finset.univ.filter (fun v : Fin 24 => 10 ≤ v.val)\n    (∀ S ⊆ L, ¬ G.IsNCli"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : SimpleGraph (Fin 24)) [DecidableRel G.Adj],\n    G.CliqueFree 4 → Gᶜ.CliqueFree 5 →\n    let L := Finset.univ.filter (fun v : Fin 24 => v.val < 10)\n    let R := Finset.univ.filter (fun v : Fin 24 => 10 ≤ v.val)\n    (∀ S ⊆ L, ¬ G.IsNCli"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (G : SimpleGraph (Fin 24)) [DecidableRel G.Adj],\n    G.CliqueFree 4 → Gᶜ.CliqueFree 5 →\n    let L := Finset.univ.filter (fun v : Fin 24 => v.val < 10)\n    let R := Finset.univ.filter (fun v : Fin 24 => 10 ≤ v.val)\n    (∀ S ⊆ L, ¬ G.IsNCli"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (H : SimpleGraph (Fin 24)), H.CliqueFree 4 → Hᶜ.CliqueFree 5 →\n    ∀ T : Finset (Fin 24), T.card = 12 →\n    (∀ S ⊆ T, ¬ H.IsNClique 3 S) → (∀ S, Disjoint S T → ¬ Hᶜ.IsNClique 4 S) →\n    (∀ v ∈ T, (T.filter (H.Adj v)).card = 4 ∧ ((univ \\ T"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (H : SimpleGraph (Fin 24)), H.CliqueFree 4 → Hᶜ.CliqueFree 5 →\n    ∀ T : Finset (Fin 24), T.card = 12 →\n    (∀ S ⊆ T, ¬ H.IsNClique 3 S) → (∀ S, Disjoint S T → ¬ Hᶜ.IsNClique 4 S) →\n    (∀ v ∈ T, 3 ≤ (T.filter (H.Adj v)).card ∧ (T.filter "
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (H : SimpleGraph (Fin 24)), H.CliqueFree 4 → Hᶜ.CliqueFree 5 →\n    ∀ T : Finset (Fin 24), T.card = 12 →\n    (∀ S ⊆ T, ¬ H.IsNClique 3 S) → (∀ S, Disjoint S T → ¬ Hᶜ.IsNClique 4 S) →\n    (∀ v ∈ T, 3 ≤ (T.filter (H.Adj v)).card ∧ (T.filter "
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (H : SimpleGraph (Fin 24)), H.CliqueFree 4 → Hᶜ.CliqueFree 5 →\n    ∀ T : Finset (Fin 24), T.card = 12 →\n    (∀ S ⊆ T, ¬ H.IsNClique 3 S) → (∀ S, Disjoint S T → ¬ Hᶜ.IsNClique 4 S) →\n    (∀ v ∈ T, 3 ≤ (T.filter (H.Adj v)).card ∧ (T.filter "
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (C : SimpleGraph (Fin 19)) (N : Fin 4 → Finset (Fin 19)),\n    C.CliqueFree 4 → Cᶜ.CliqueFree 5 →\n    (∀ i, (N i).card ≤ 13 ∧ ∀ t, C.IsNClique 3 t → ¬ t ⊆ N i) →\n    (∀ v : Fin 19, ∃ i, v ∈ N i) →\n    (∀ t : Finset (Fin 19), Cᶜ.IsClique t "
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (C : SimpleGraph (Fin 19)) (N : Fin 4 → Finset (Fin 19)),\n    C.CliqueFree 4 → Cᶜ.CliqueFree 5 →\n    (∀ i, (N i).card ≤ 13 ∧ ∀ t, C.IsNClique 3 t → ¬ t ⊆ N i) →\n    (∀ v : Fin 19, ∃ i, v ∈ N i) →\n    (∀ t : Finset (Fin 19), Cᶜ.IsClique t "
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R2.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (C : SimpleGraph (Fin 19)) (N : Fin 4 → Finset (Fin 19)),\n    C.CliqueFree 4 → Cᶜ.CliqueFree 5 →\n    (∀ i, (N i).card ≤ 13 ∧ ∀ t, C.IsNClique 3 t → ¬ t ⊆ N i) →\n    (∀ v : Fin 19, ∃ i, v ∈ N i) →\n    (∀ t : Finset (Fin 19), Cᶜ.IsClique t "
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R2.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (C : SimpleGraph (Fin 19)) (N : Fin 4 → Finset (Fin 19)),\n    C.CliqueFree 4 → Cᶜ.CliqueFree 5 →\n    (∀ i, (N i).card ≤ 13 ∧ ∀ t, C.IsNClique 3 t → ¬ t ⊆ N i) →\n    (∀ v : Fin 19, ∃ i, v ∈ N i) →\n    (∀ t : Finset (Fin 19), Cᶜ.IsClique t "
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let maskG : Nat := 0xcb94e332f53ae143a3b6933356490b\n  let bit := fun (m i j : Nat) => m.testBit (j * (j-1) / 2 + i)\n  let edge := fun m i j => if i < j then bit m i j else bit m j i\n  let aut := fun (n m : Nat) (p : Fin n → Fin n) =>\n    Fu"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let maskG : Nat := 0xcb94e332f53ae143a3b6933356490b\n  let bit := fun (m i j : Nat) => m.testBit (j * (j-1) / 2 + i)\n  let edge := fun m i j => if i < j then bit m i j else bit m j i\n  let aut := fun (n m : Nat) (p : Fin n → Fin n) =>\n    Fu"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let maskG : Nat := 0xcb94e332f53ae143a3b6933356490b\n  let bit := fun (m i j : Nat) => m.testBit (j * (j-1) / 2 + i)\n  let edge := fun m i j => if i < j then bit m i j else bit m j i\n  let aut := fun (n m : Nat) (p : Fin n → Fin n) =>\n    Fu"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool,\n    (∀ cl ∈ baseF_sub, cl.1 &&& cl.2 = 0 ∧ ∃ v, (cl.1.testBit v = true ∧ a v = true) ∨ (cl.2.testBit v = true ∧ a v = false)) →\n    ¬ ∀ cl ∈ subCube1, cl.1 &&& cl.2 = 0 ∧ ∃ v, (cl.1.testBit v = true ∧ a v = true) ∨ (cl.2.t"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool,\n    (∀ cl ∈ baseF_sub, cl.1 &&& cl.2 = 0 ∧ ∃ v, (cl.1.testBit v = true ∧ a v = true) ∨ (cl.2.testBit v = true ∧ a v = false)) →\n    ¬ ∀ cl ∈ subCube2, cl.1 &&& cl.2 = 0 ∧ ∃ v, (cl.1.testBit v = true ∧ a v = true) ∨ (cl.2.t"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool,\n    (∀ cl ∈ baseF_sub, cl.1 &&& cl.2 = 0 ∧ ∃ v, (cl.1.testBit v = true ∧ a v = true) ∨ (cl.2.testBit v = true ∧ a v = false)) →\n    ¬ ∀ cl ∈ subCube3, cl.1 &&& cl.2 = 0 ∧ ∃ v, (cl.1.testBit v = true ∧ a v = true) ∨ (cl.2.t"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool,\n    (∀ cl ∈ baseF_sub, cl.1 &&& cl.2 = 0 ∧ ∃ v, (cl.1.testBit v = true ∧ a v = true) ∨ (cl.2.testBit v = true ∧ a v = false)) →\n    ¬ ∀ cl ∈ subCube4, cl.1 &&& cl.2 = 0 ∧ ∃ v, (cl.1.testBit v = true ∧ a v = true) ∨ (cl.2.t"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool, (∀ cl ∈ baseF, validCl a cl) → (∀ cl ∈ cube1, validCl a cl) → False"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool, (∀ cl ∈ baseF, validCl a cl) → (∀ cl ∈ cube2, validCl a cl) → False"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool, (∀ cl ∈ baseF, validCl a cl) → (∀ cl ∈ cube3, validCl a cl) → False"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool, (∀ cl ∈ baseF, validCl a cl) → (∀ cl ∈ cube4, validCl a cl) → False\n\nprivate theorem autL_ok : autsL.all (checkAuto 8 59186376) = true := by decide +kernel\nprivate theorem autG_ok : autsG.all (checkAuto 16 g16Mask) = true "
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool, (∀ cl ∈ baseF, validCl a cl) → (∀ cl ∈ cube1, validCl a cl) → False"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool, (∀ cl ∈ baseF, validCl a cl) → (∀ cl ∈ cube2, validCl a cl) → False"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool, (∀ cl ∈ baseF, validCl a cl) → (∀ cl ∈ cube3, validCl a cl) → False"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool, (∀ cl ∈ baseF, validCl a cl) → (∀ cl ∈ cube4, validCl a cl) → False\n\nprivate theorem autL_ok : autsL.all (checkAuto 8 59186376) = true := by decide +kernel\nprivate theorem autG_ok : autsG.all (checkAuto 16 g16Mask) = true "
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool, (∀ cl ∈ baseF, validCl a cl) → (∀ cl ∈ cube1, validCl a cl) → False"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool, (∀ cl ∈ baseF, validCl a cl) → (∀ cl ∈ cube2, validCl a cl) → False"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool, (∀ cl ∈ baseF, validCl a cl) → (∀ cl ∈ cube3, validCl a cl) → False"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H4.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool, (∀ cl ∈ baseF, validCl a cl) → (∀ cl ∈ cube4, validCl a cl) → False\n\nprivate theorem autL_ok : autsL.all (checkAuto 8 59186376) = true := by decide +kernel\nprivate theorem autG_ok : autsG.all (checkAuto 16 g16Mask) = true "
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool, (∀ cl ∈ baseF, validCl a cl) → (∀ cl ∈ cube1, validCl a cl) → False"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool, (∀ cl ∈ baseF, validCl a cl) → (∀ cl ∈ cube2, validCl a cl) → False"
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool, (∀ cl ∈ baseF, validCl a cl) → (∀ cl ∈ cube3, validCl a cl) → False\n\nprivate theorem autL_ok : autsL.all (checkAuto 8 59186376) = true := by decide +kernel\nprivate theorem autG_ok : autsG.all (checkAuto 16 g16Mask) = true "
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool,\n    (∀ cl ∈ baseF, cl.1 &&& cl.2 = 0 ∧ ∃ v, (cl.1.testBit v = true ∧ a v = true) ∨ (cl.2.testBit v = true ∧ a v = false)) →\n    ¬ ∀ cl ∈ cube1, cl.1 &&& cl.2 = 0 ∧ ∃ v, (cl.1.testBit v = true ∧ a v = true) ∨ (cl.2.testBit "
+    },
+    {
+      "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a : Nat → Bool,\n    (∀ cl ∈ baseF, cl.1 &&& cl.2 = 0 ∧ ∃ v, (cl.1.testBit v = true ∧ a v = true) ∨ (cl.2.testBit v = true ∧ a v = false)) →\n    ¬ ∀ cl ∈ cube2, cl.1 &&& cl.2 = 0 ∧ ∃ v, (cl.1.testBit v = true ∧ a v = true) ∨ (cl.2.testBit "
+    }
+  ],
+  "enriched_utc": "2026-12-04T10:37:43Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-222499",
+  "title": "When closed subsets have finitely many connected componenets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/222499",
+  "module": "OMAStatements.S_mo_222499",
+  "file": "statements/mo-222499.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-222499.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be topological space such that every its closed subset has finitely many connected componenets. Is there any charactrization for such topological space?",
+  "lean": "theorem main : ∀ (X : Type*) [TopologicalSpace X],\n    (∀ F : Set X, IsClosed F → Finite (ConnectedComponents F)) ↔\n      ∀ f : X → Probe, Continuous f → (Set.range f).Finite",
+  "solution": {
+    "problem_id": "mo-222499",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90884",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T19:41:48.882929+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:36:58Z"
+}

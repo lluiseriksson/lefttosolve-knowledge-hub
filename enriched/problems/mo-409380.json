@@ -1,0 +1,37 @@
+{
+  "id": "mo-409380",
+  "title": "Does a holomorphic function with logarithmic growth at the boundary have $L^2$ boundary values?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/409380",
+  "module": "OMAStatements.S_mo_409380",
+  "file": "statements/mo-409380.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409380.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f(z)$ be a holomorphic function on the unit disc, with logarithmic growth at the boundary:\n\n$$\n|f(z)| = \\mathcal O\\bigg(\\log\\Big(\\frac{1}{1-|z|}\\Big)\\bigg).\n$$\n\nDoes it follow that the (distributional) boundary value of $f$ is in $L^2$?\n\nAn equivalent, more elementary, way of asking my question is:\n Do the functions $g_\\varepsilon:S^1\\to \\mathbb C$ given by\n$g_\\varepsilon(z) := f((1-\\varepsilon)z)$ form a Cauchy sequence in $L^2(S^1)$?",
+  "lean": "theorem main :\n    ∀ f : ℂ → ℂ,\n      DifferentiableOn ℂ f (Metric.ball (0 : ℂ) 1) →\n      (∃ C > 0, ∃ r₀ ∈ Set.Ioo (0 : ℝ) 1,\n        ∀ z ∈ Metric.ball (0 : ℂ) 1, r₀ ≤ ‖z‖ →\n          ‖f z‖ ≤ C * Real.log (1 / (1 - ‖z‖))) →\n      ∀ δ > 0, ∃ η ∈ Set.Ioo (0 : ℝ) 1,\n        ∀ ε₁ ∈ Set.Ioo (0 : ℝ) η, ∀ ε₂ ∈ Set.Ioo (0 : ℝ) η,\n          ∫ θ in (0 : ℝ)..(2 * Real.pi),\n            ‖radialSlice f ε₁ θ - radialSlice f ε₂ θ‖ ^ 2 < δ",
+  "solution": {
+    "problem_id": "mo-409380",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/103406",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T19:10:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:37:02Z"
+}

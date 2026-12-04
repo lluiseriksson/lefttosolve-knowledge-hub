@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2606.15125",
+  "title": "Regular sequences of linear forms on monomial ideals",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2606.15125",
+  "module": "OMAStatements.S_arxiv_2606_15125",
+  "file": "statements/arxiv-2606.15125.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2606.15125.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we propose a conjecture on the form of all associated primes of the ideal $(I, f_1, \\ldots, f_q)$, when $I$ is the edge ideal of a graph and $f_i$ are disjoint stars on $I$.\n\nIn this paper we establish a means of using the combinatorics associated to a general monomial ideal $I$ in a polynomial ring $R$ to find a regular sequence of linear forms on $R/I$. The sequence of linear forms provides an effective lower bound on ${\\rm{depth}}(R/I)$. When $I$ is the edge ideal of a graph, we provide conditions under which this bound is an equality, allowing the realization of the depth via a regular sequence of linear polynomials. In addition, we explicitly describe the minimal primes of $(I, f_1, \\ldots, f_q)$, when $f_1, \\ldots, f_q$ are homogeneous polynomials of degree one with pairwise disjoint support and $I$ is any monomial ideal. Finally, we propose a conjecture on the form of all associated primes of the ideal $(I, f_1, \\ldots, f_q)$, when $I$ is the edge ideal of a graph and $f_i$ are disjoint stars on $I$.",
+  "lean": "theorem main : ∀ (K : Type) [Field K] (V : Type) [Fintype V] (G : SimpleGraph V)\n    (q : ℕ) (c : Fin q → V) (s : Fin q → Finset V),\n    (∀ i, IsStar G (c i) (s i)) → (Pairwise fun i j => Disjoint (s i) (s j)) →\n    ∀ P : Ideal (MvPolynomial V K),\n      P ∈ associatedPrimes _ (MvPolynomial V K ⧸ (edgeIdeal K G ⊔ linearForms K s)) ↔\n        ∃ Q ∈ associatedPrimes _ (MvPolynomial V K ⧸ edgeIdeal K G),\n          P = Q ⊔ linearForms K s",
+  "solution": {
+    "problem_id": "arxiv-2606.15125",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81030",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-01T13:47:12.785846+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:36:51Z"
+}

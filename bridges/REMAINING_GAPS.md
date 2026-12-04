@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T10:17:02Z` (Cycle #102).
+Updated `2026-12-04T10:37:43Z` (Cycle #103).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,14 +67,15 @@ Updated `2026-12-04T10:17:02Z` (Cycle #102).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `95` steps solved in last 24h (`3472` total solved steps)
-- **`Erdos396.erdos_396`**: `31` steps solved in last 24h (`912` total solved steps)
+- **`Erdos1052.erdos_1052`**: `97` steps solved in last 24h (`3475` total solved steps)
+- **`Erdos396.erdos_396`**: `33` steps solved in last 24h (`913` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `19` steps solved in last 24h (`933` total solved steps)
 - **`Erdos101.erdos_101`**: `19` steps solved in last 24h (`1112` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `17` steps solved in last 24h (`933` total solved steps)
 - **`Green14.W_3_15`**: `8` steps solved in last 24h (`41` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `5` steps solved in last 24h (`324` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `4` steps solved in last 24h (`38` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `4` steps solved in last 24h (`103` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `3` steps solved in last 24h (`112` total solved steps)
 - **`Erdos360.erdos_360`**: `3` steps solved in last 24h (`12` total solved steps)
 - **`Erdos1135.erdos_1135`**: `3` steps solved in last 24h (`30` total solved steps)
 - **`Green93.green_93.variants.bskk_small`**: `2` steps solved in last 24h (`2` total solved steps)
@@ -84,16 +85,15 @@ Updated `2026-12-04T10:17:02Z` (Cycle #102).
 - **`Erdos599.erdos_599`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
+- **`AlspachConjecture.alspach_conjecture`**: `1` steps solved in last 24h (`71` total solved steps)
+- **`oeis-a338103`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`Erdos349.erdos_349.variants.floor_3_halves_odd`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`mse-1348354`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`Erdos1074.erdos_1074.parts.i`**: `1` steps solved in last 24h (`2` total solved steps)
+- **`RiemannHypothesis.beurling_nyman_criterion`**: `1` steps solved in last 24h (`7` total solved steps)
 - **`oeis-a216539`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`TarskiExponentialFunctionProblem.isDecidable_completeTheory_realExp_of_realSchanuelConjecture`**: `1` steps solved in last 24h (`6` total solved steps)
 - **`opg-a-discrete-iteration-related-to-pierce-expansions`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`mo-100816`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`opg-2-accessibility-of-primes`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `1` steps solved in last 24h (`110` total solved steps)
 - **`oeis-a289760`**: `1` steps solved in last 24h (`2` total solved steps)
-- **`Green100.green_100.variants.operator_norm`**: `1` steps solved in last 24h (`13` total solved steps)
-- **`oeis-a269904`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`oeis-a390761`**: `1` steps solved in last 24h (`2` total solved steps)
-- **`oeis-a288992`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`oeis-a131627`**: `1` steps solved in last 24h (`1` total solved steps)
-- **`oeis-a227760`**: `1` steps solved in last 24h (`2` total solved steps)

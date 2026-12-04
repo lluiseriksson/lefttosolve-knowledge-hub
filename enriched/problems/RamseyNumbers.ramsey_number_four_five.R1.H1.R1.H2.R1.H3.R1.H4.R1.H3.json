@@ -1,0 +1,36 @@
+{
+  "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H3",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 1,
+  "ref": null,
+  "module": "OMAReductions.R_RamseyNumbers_ramsey_number_four_five_R1_H1_R1_H2_R1_H3_R1_H4_R1",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H3.lean",
+  "parent": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4",
+  "reduction": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1",
+  "statement": "∀ w : Fin (2 ^ 112),\n    ∃ (c : Bool) (s : Finset (Fin 7)) (t : Finset (Fin 16)),\n      s.card + t.card = (if c then 4 else 5) ∧\n      (∀ i ∈ s, ∀ j ∈ s, i < j → (922816 : ℕ).testBit (j.val * (j.val - 1) / 2 + i.val) = c) ∧\n      (∀ i ∈ t, ∀ j ∈ t, i < j →\n        (0xcb94e332f53ae143a3b6933356490b : ℕ).testBit (j.val * (j.val - 1) / 2 + i.val) = c) ∧\n      ∀ i ∈ s, ∀ j ∈ t, w.val.testBit (16 * i.val + j.val) = c",
+  "lean": "",
+  "solution": {
+    "problem_id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H4.R1.H3",
+    "handle": "xor2k",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99296#closed",
+    "points": 0,
+    "contributors": [
+      "MatEE404"
+    ],
+    "created_at": "2026-12-04T10:21:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:37:14Z"
+}

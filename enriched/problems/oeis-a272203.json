@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a272203",
+  "title": "A272203: P-defects p - N(p) of the congruence y^2 == x^3 - 1 (mod p) for primes p, where N(p) is the number of solutions given by A272202(n",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A272203",
+  "module": "OMAStatements.S_oeis_a272203",
+  "file": "statements/oeis-a272203.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a272203.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If prime(n) == 1 (mod 3) = A002476(m) (for a unique m = m(n)) then prime(n) = A(m)^2 + 3*B(m)^2 with A(m) = A001479(m+1) and B(m) = A001480(m+1), m >= 1. In this case (4*prime(n) - a(n)^2)/12, seems to be a square, q(m)^2. In fact is seems that (the positive) q(m) = B(m). If this conjecture is true then a(n) = 2*(+-sqrt(prime(n) - 3*B(m)^2)) = +- 2*A(m) for prime(n) = A002476(m). This leads to a bisection of the primes 1 (mod 3) into two types: type I if the + sign applies, and type II for the - sign. Primes of type I are given in A272204: 7,13,31,61,67, ... and those of type II in A272205: 19,37,43,73,103, ... · The above given conjecture for primes 1 (mod 3) is expected to be true by analogy to the case A272198 where only the signs differ.",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → p % 3 = 1 → ∀ A B : ℕ, 0 < A → 0 < B →\n    p = A ^ 2 + 3 * B ^ 2 → 4 * (p : ℤ) - d p ^ 2 = 12 * (B : ℤ) ^ 2",
+  "solution": {
+    "problem_id": "oeis-a272203",
+    "handle": "rterzini",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110219",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-01T19:23:54.823601+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:36:59Z"
+}

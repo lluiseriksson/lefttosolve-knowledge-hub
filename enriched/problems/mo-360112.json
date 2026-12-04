@@ -1,0 +1,36 @@
+{
+  "id": "mo-360112",
+  "title": "On the logarithmic derivative of an analytic function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/360112",
+  "module": "OMAStatements.S_mo_360112",
+  "file": "statements/mo-360112.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360112.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have reached upto this situation while exploring some properties of analytic functions which are bounded on the unit circle.\nSuppose $f(z)$ be such an analytic function in the closed unit disc with $f(z)\\neq 0$ in $|z|\\leq 1$ and $|f(z)|$ attains its maximum at $z_0=e^{i\\theta_0}$ on the unit circle $|z|=1. $ $f(z)$ also satisfies the conditions that \n$$e^{i\\theta_0}\\frac{f'(e^{i\\theta_0})}{f(e^{i\\theta_0})}\\geq 0$$\nand $$\\Re \\left\\{ e^{i\\theta}\\frac{f'(e^{i\\theta})}{f(e^{i\\theta})}\\right\\}\\leq M,$$ for any real $\\theta$ and for some fixed $M>0.$ I have been trying relating $|f'(e^{i\\theta})|$ with $|f(e^{i\\theta_0})|$ with inequality. Would I get an inequality of type $|f'(e^{i\\theta})|\\leq M|f(e^{i\\theta_0})|$ under any circumstances? Suggestions will help me in going ahead.\n\nWould it be easier to proceed if I take $ f(z)$ a polynomial?",
+  "lean": "theorem main :\n    ∀ (f : ℂ → ℂ) (θ₀ M : ℝ),\n      (∃ R : ℝ, 1 < R ∧ DifferentiableOn ℂ f (Metric.ball 0 R)) →\n      (∀ z : ℂ, ‖z‖ ≤ 1 → f z ≠ 0) →\n      (∀ θ : ℝ, ‖f (E θ)‖ ≤ ‖f (E θ₀)‖) →\n      0 < M →\n      (E θ₀ * deriv f (E θ₀) / f (E θ₀)).im = 0 →\n      0 ≤ (E θ₀ * deriv f (E θ₀) / f (E θ₀)).re →\n      (∀ θ : ℝ, (E θ * deriv f (E θ) / f (E θ)).re ≤ M) →\n      ∀ θ : ℝ, ‖deriv f (E θ)‖ ≤ M * ‖f (E θ₀)‖",
+  "solution": {
+    "problem_id": "mo-360112",
+    "handle": "caa1982",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113284",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T19:41:49.927086+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:36:57Z"
+}

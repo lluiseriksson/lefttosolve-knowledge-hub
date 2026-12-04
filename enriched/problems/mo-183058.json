@@ -1,0 +1,36 @@
+{
+  "id": "mo-183058",
+  "title": "Summability of ratios of moments a weight",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/183058",
+  "module": "OMAStatements.S_mo_183058",
+  "file": "statements/mo-183058.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-183058.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently, I encounter the following problem:\n\nLet $w$ be a probability density on $[0,1]$. Let mk be the $k$-th moment, i.e.,\n$$m_k=\\int_0^1t^kw(t)dt.$$\nUnder what condition can we have\n$$\\sum_{k=0}^\\infty \\frac{m_{2k}−2m_{2k+1}+m_{2k+2}}{m_{2k+1}}< \\infty ?$$\nIf necessary and sufficient condition is not known, what kind of sufficient conditions and what kind of necessary conditions are known?\n\nI know that weight functions like $c_\\alpha \\cdot (1−t)^\\alpha$ with $\\alpha>−1$ are such examples.\n\nThanks in advance for any reference.",
+  "lean": "theorem main :\n    ∀ (w : ℝ → ℝ) (c C : ℝ), 0 < c →\n      (∀ x ∈ Set.Icc (0 : ℝ) 1, c ≤ w x ∧ w x ≤ C) →\n      IntervalIntegrable w MeasureTheory.volume 0 1 →\n      (∫ x in (0 : ℝ)..1, w x) = 1 →\n      Summable (fun k : ℕ =>\n        (moment w (2*k) - 2 * moment w (2*k+1) + moment w (2*k+2)) /\n          moment w (2*k+1))",
+  "solution": {
+    "problem_id": "mo-183058",
+    "handle": "timlantin",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112874",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T19:41:50.118788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:36:57Z"
+}

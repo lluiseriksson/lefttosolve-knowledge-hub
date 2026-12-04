@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a368108",
+  "title": "A368108: a(1,2,3) = 1,2,3. For n > 3, a(n) is the smallest of the least novel multiples of all primes which divide an earlier term but do n",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A368108",
+  "module": "OMAStatements.S_oeis_a368108",
+  "file": "statements/oeis-a368108.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a368108.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectured to be a permutation of the positive integers with primes in order.",
+  "lean": "theorem main :\n    (∀ i j : ℕ, 1 ≤ i → 1 ≤ j → a i = a j → i = j) ∧\n    (∀ m : ℕ, 1 ≤ m → ∃ n : ℕ, 1 ≤ n ∧ a n = m) ∧\n    (∀ i j : ℕ, 1 ≤ i → 1 ≤ j → (a i).Prime → (a j).Prime → a i < a j → i < j)",
+  "solution": {
+    "problem_id": "oeis-a368108",
+    "handle": "samyycX",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111219",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T19:18:12.613954+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T10:37:00Z"
+}
