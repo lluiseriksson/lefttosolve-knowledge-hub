@@ -45,6 +45,10 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
    - Lean 4.36.0 (`-DwarningAsError=true`): **23 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind`.
    - Exact-$\mathbb{Q}/\mathbb{Z}$ (`verify_kneser_xor_cliques.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean.
    - Tests: **60/60** `pytest` checks; **3** 300-DPI inspected figures; **4-page** Tectonic PDF (`0 Overfull \hbox`).
+6. **`https://github.com/lluiseriksson/ramanujan-fp-nullity-isogeny`** (`mo-512924`)
+   - Lean 4.36.0 (`-DwarningAsError=true`): **25 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind`.
+   - Exact-$\mathbb{Q}/\mathbb{F}_p$ (`verify_ramanujan_fp_nullity.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (`13 <= q <= 251` Heegner spine law).
+   - Tests: **93/93** `pytest` checks; **3** 300-DPI inspected figures; **4-page** Tectonic PDF (`0 Overfull \hbox`).
 
 ---
 
