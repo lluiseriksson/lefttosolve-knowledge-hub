@@ -1,0 +1,37 @@
+{
+  "id": "mo-475817",
+  "title": "Lonely globe trotters",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/475817",
+  "module": "OMAStatements.S_mo_475817",
+  "file": "statements/mo-475817.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-475817.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In analogy with the lonely runners conjecture,\nimagine \"globe trotters\" each traveling on a longitudinal great circle at different\n(constant, positive) speeds. Each \"trotter\" behaves just like a runner in the lonely runners\nsituation. Suppose there are $n$ equally spaced longitudinal circles, and $n$ trotters\non each circle. So $n^2$ trotters all over the globe.\n\nEach $n$ trotters at one longitude start at the (green) equator and then advance\nnorthward (initially), as crudely animated below. Each trotter remains on its\nlongitudinal circle throughout.\n\nAs with the lonely runners conjecture, the question is what radius\nof a geodesic disk can be guaranteed to be (eventually) empty of all trotters,\nwhether or not on the same longitudinal circle.\nIn the image below, the blue disk centered on the red trotter is the largest\nempty disk at that time snapshot, with the disk radius the geodesic distance to\nthe purple trotter on the adjacent longitude.\n\nMy question is: Is there a positive lower bound on the radius of an empty geodesic disk\ncentered on a trotter, and empty of all other $n^2-1$ trotters, that will occur\neventually?\nAssume the globe/sphere has radius $1$.\n\nMany variations are …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ r : ℝ, 0 < r ∧\n      ∀ v : Fin n → Fin n → ℝ, (∀ i j, 0 < v i j) →\n      Function.Injective (Function.uncurry v) → ∃ i j : Fin n,\n      ∃ t : ℝ, 0 < t ∧ ∀ k l : Fin n, (k, l) ≠ (i, j) →\n        r ≤ separation i k (v i j * t) (v k l * t)",
+  "solution": {
+    "problem_id": "mo-475817",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149271",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T08:52:05.966931+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:56:56Z"
+}

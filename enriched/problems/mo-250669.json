@@ -1,0 +1,36 @@
+{
+  "id": "mo-250669",
+  "title": "Distinguishing signals with same frequency but different phase",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/250669",
+  "module": "OMAStatements.S_mo_250669",
+  "file": "statements/mo-250669.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250669.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fourier decomposition of a mixed signal can straightforwardly give me the frequencies of the different components and their relative amplitudes, but how can I extract the components of a mixed signal if they have the same frequency and differ only in phase?\n\nI have a data series consisting of a metric of global activity in a certain domain (e.g. volume of Google searches). There is a strong diurnal rhythm in the data, i.e. activity is high during certain hours and low during other hours, on a 24-hour cycle. The peaks and troughs of the activity occur respectively during the day and night periods in North America. \n\nI suspect that, while the North American contribution dominates, there are smaller contributions to the overall global activity from other time-zones. These would follow the same 24-hour cycle but would be shifted by a certain number of hours and have smaller amplitudes.\n\nMy problem is to identify the amplitude of the signal centred on each time-zone. I know that the relative amplitudes of the different phased signals affect the balance between real and imaginary components of the complex Fourier coefficient, but can I go backwards from the Fourier analysis to extract …",
+  "lean": "theorem main :\n    ∃ A B φ ψ A' B' φ' ψ' : ℝ,\n      A ≠ 0 ∧ B ≠ 0 ∧ A' ≠ 0 ∧ B' ≠ 0 ∧\n      (A, B, φ, ψ) ≠ (A', B', φ', ψ') ∧\n      (∀ t : ℝ, A * Real.cos (t + φ) + B * Real.cos (t + ψ) = Real.cos t) ∧\n      (∀ t : ℝ, A' * Real.cos (t + φ') + B' * Real.cos (t + ψ') = Real.cos t)",
+  "solution": {
+    "problem_id": "mo-250669",
+    "handle": "Volkopat",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123549",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T00:31:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:56:50Z"
+}

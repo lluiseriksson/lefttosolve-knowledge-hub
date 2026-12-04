@@ -1,0 +1,36 @@
+{
+  "id": "mo-379512",
+  "title": "A pair of non-free groups, each of which is isomorphic to the free product of itself with a free group. Are they isomorphic?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/379512",
+  "module": "OMAStatements.S_mo_379512",
+  "file": "statements/mo-379512.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379512.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow-up question to Is there a non-free group $G$ whose subgroups are all freely decomposable?\n\nIn the answer to that question, Cornulier gives the following example (due to Kurosh) of a group $G$ which is not free, yet isomorphic to $G*\\mathbb{Z}$:\n$$G=\\langle (a_n)_{n\\geq 0},(b_n)_{n\\geq 1},\\mid \\left[a_n,b_n\\right]=a_{n-1},\\forall n\\geq 1\\rangle.$$\n\nOf course $G\\cong G*F$ whenever $F$ is a finitely generated free group.\n\nQuestion: Is the group\n$$H=\\langle (a_n)_{n\\geq 0},(b_n)_{n\\geq 1},(c_n)_{n\\geq 1},(d_n)_{n\\geq 1}\\mid \\left[a_n,b_n\\right]\\left[c_n,d_n\\right]=a_{n-1},\\forall n\\geq 1\\rangle$$\nnon-isomorphic to $H*F_n$, $n=1,2 \\pmod3$? ($H$ is isomorphic to $H*F_3$.) Is $H$ isomorphic to $G$? It seems to me like it shouldn't be.",
+  "lean": "theorem main : IsEmpty (PresentedGroup relG ≃* PresentedGroup relH)",
+  "solution": {
+    "problem_id": "mo-379512",
+    "handle": "i-kacba",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149146",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T08:44:41.244817+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:56:44Z"
+}

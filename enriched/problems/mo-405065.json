@@ -1,0 +1,36 @@
+{
+  "id": "mo-405065",
+  "title": "General lower bound on the number of subgroups of a finite group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/405065",
+  "module": "OMAStatements.S_mo_405065",
+  "file": "statements/mo-405065.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-405065.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The general question is this: given a positive integer $n$, are there any non-trivial lower bounds on the number of subgroups of a group of order $n$?\n\nSome more specific thinking: we know that in the case of cyclic groups, the number of subgroups is equal to the number of divisors of the number of elements in the group. Among all groups of the same order, does the cyclic group have the smallest number of subgroups? To put it another way, is it true that any group of order $n$ has at least $d(n)$ subgroups, where $d(n)$ is the number of divisors of $n$?\n\nI'd appreciate any help with regard to the above questions.",
+  "lean": "theorem main : ∀ (G : Type*) [Group G] [Finite G],\n    (Nat.card G).divisors.card ≤ Nat.card (Subgroup G)",
+  "solution": {
+    "problem_id": "mo-405065",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/mo-405065.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-01T16:51:09.792701+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:56:45Z"
+}

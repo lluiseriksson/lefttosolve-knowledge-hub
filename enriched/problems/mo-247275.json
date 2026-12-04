@@ -1,0 +1,37 @@
+{
+  "id": "mo-247275",
+  "title": "Weighted ergodic averages for a rotation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/247275",
+  "module": "OMAStatements.S_mo_247275",
+  "file": "statements/mo-247275.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247275.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $a_{N,k}$ be non-negative numbers for $N,k = 0, 1, \\ldots$, satisfying \n$$\n\\sum_{k=0}^\\infty a_{N,k} =1 \n$$\nfor every $N$. \n\nLet $T$ be the rotation of irrational angle $\\gamma$. \nDefine the weighted averages \n$$\nS_N(f) = \\sum_{k=0}^\\infty a_{N,k} f \\circ T^k.\n$$\nSay that the weights $a_{N,k}$ are good if \n$S_N(f) \\overset{L^2}{\\longrightarrow} \\int f$ for every \n$f \\in L^2$.\n\nThe following result is known: if the weights are good, then \n$$\n(\\star)\\colon \\quad \\lim_{N \\to \\infty} \\sum_{\\substack{k=0 \\\\ k \\in Q_{b}}}^\\infty a_{N,k} = b\n$$\nfor every $b \\in (0,1)$, where \n$$\nQ_{b} = \\bigl\\{k \\in \\mathbb{N} \\mid \\{k\\gamma\\} \\leq b \\bigr\\}. \n$$\n\nConversely, is it true that $(\\star)$ implies that the weights are good ?",
+  "lean": "theorem main :\n    ∀ (γ : ℝ), Irrational γ →\n    ∀ (a : ℕ → ℕ → ℝ),\n      (∀ N k : ℕ, 0 ≤ a N k) →\n      (∀ N : ℕ, HasSum (a N) 1) →\n      (∀ b ∈ Set.Ioo (0 : ℝ) 1,\n        Tendsto (fun N => ∑' k : ℕ, if Int.fract ((k : ℝ) * γ) ≤ b then a N k else 0)\n          atTop (𝓝 b)) →\n      ∀ f : Lp ℂ 2 circleHaar,\n        Tendsto (fun N => weightedAvg γ a N f) atTop\n          (𝓝 ((∫ x, f x ∂circleHaar) • (fourierLp (T := (1 : ℝ)) 2 0)))",
+  "solution": {
+    "problem_id": "mo-247275",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149238",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T08:52:06.072718+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:56:56Z"
+}

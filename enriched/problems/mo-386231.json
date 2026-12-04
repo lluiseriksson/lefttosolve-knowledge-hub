@@ -1,0 +1,37 @@
+{
+  "id": "mo-386231",
+  "title": "Linear algebra. commutative algebra, a matrix having the maximal rank",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/386231",
+  "module": "OMAStatements.S_mo_386231",
+  "file": "statements/mo-386231.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386231.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I found a matrix that looks to have the maximal rank for my research.\n\nI would really appreciate if some of you could give me any comments or suggestions.\n\nThanks in advance.\n\nSincerely, Yong-Su Shin\n\nLet $s,t\\ge 3$ and let $t-2=\\ell+\\delta$ with $\\ell\\ge 1$, and let $a_i$ and $b_i$ be all variables and $k$ be a field of characteristic $0$.\n\nWe define the matrix $A_\\delta(s,t,\\ell+1)$ with $0\\le \\delta \\le t-3$ as follows.\n\n$$\nA_0(s,t,\\ell+1,\\delta)=\n\\begin{bmatrix}\n1 & \\cdots & 1 & 0 & \\cdots & 0 & \\cdots & 0 & \\cdots & 0\\\\\n0 & \\cdots & 0 & 1 & \\cdots & 1 & \\cdots & 0 & \\cdots & 0 \\\\\n & \\vdots & & & \\ddots & &\\ddots & & \\ddots \\\\\n0 & \\cdots & 0 & 0 & \\cdots & 0 & \\cdots & 1 & \\cdots & 1 \n\\end{bmatrix}_{(\\ell+1)\\times s(\\ell+1)} .\n$$\nHere $\\ell+1$ is the number of column block matrices.\n\n$$\nA_1(s,t,\\ell+1,\\delta)=\n\\left[\\begin{matrix}\na_1 & \\cdots & a_s & 0 & \\cdots & 0 & 0 & \\cdots & 0 & 0 & \\cdots & 0 \\\\\nb_1 & \\cdots &b_s & a_1 & \\cdots &a_s & 0 & \\cdots & 0 & 0 & \\cdots & 0 \\\\\n 0 & \\cdots & 0 & b_1 & \\cdots & b_s & a_1 & \\cdots & a_s & 0 & \\cdots & 0 \\\\\n & \\vdots & & & \\ddots & & & \\ddots & & & \\ddots & \\\\\n0 & \\cdots & 0 & 0 & \\cdots & 0 & 0 & \\cdots & 0 & 0 & \\cdots & 0 \\\\\n0 & …",
+  "lean": "theorem main : ∀ (K : Type u) [Field K],\n    (∀ (a b : Fin 13 → K), (stacked 5 13 a b).rank < 26) ∧\n    (∀ (a b : Fin 14 → K), (stacked 5 14 a b).rank < 27)",
+  "solution": {
+    "problem_id": "mo-386231",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149452",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T08:52:08.840357+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:56:43Z"
+}

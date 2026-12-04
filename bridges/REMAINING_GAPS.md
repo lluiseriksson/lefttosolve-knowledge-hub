@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T08:47:24Z` (Cycle #94).
+Updated `2026-12-04T08:57:02Z` (Cycle #95).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -68,8 +68,8 @@ Updated `2026-12-04T08:47:24Z` (Cycle #94).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `85` steps solved in last 24h (`3466` total solved steps)
-- **`Erdos396.erdos_396`**: `25` steps solved in last 24h (`912` total solved steps)
+- **`Erdos1052.erdos_1052`**: `84` steps solved in last 24h (`3466` total solved steps)
+- **`Erdos396.erdos_396`**: `26` steps solved in last 24h (`912` total solved steps)
 - **`Erdos101.erdos_101`**: `20` steps solved in last 24h (`1112` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `15` steps solved in last 24h (`936` total solved steps)
 - **`Green14.W_3_15`**: `8` steps solved in last 24h (`41` total solved steps)
@@ -86,7 +86,10 @@ Updated `2026-12-04T08:47:24Z` (Cycle #94).
 - **`Erdos599.erdos_599`**: `2` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`TuzaConjecture.tuza_conjecture`**: `2` steps solved in last 24h (`6` total solved steps)
-- **`Erdos5.erdos_5.variants.goldston_pintz_yildirim`**: `2` steps solved in last 24h (`8` total solved steps)
+- **`oeis-a390761`**: `1` steps solved in last 24h (`2` total solved steps)
+- **`oeis-a288992`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`oeis-a131627`**: `1` steps solved in last 24h (`1` total solved steps)
+- **`oeis-a227760`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`opg-odd-cycle-transversal-in-triangle-free-graphs`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`Erdos242.erdos_242.variants.schinzel_generalization`**: `1` steps solved in last 24h (`2` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `1` steps solved in last 24h (`55` total solved steps)
@@ -95,6 +98,3 @@ Updated `2026-12-04T08:47:24Z` (Cycle #94).
 - **`Erdos311.erdos_311`**: `1` steps solved in last 24h (`1` total solved steps)
 - **`oeis-a263979`**: `1` steps solved in last 24h (`23` total solved steps)
 - **`Erdos19.erdos_19`**: `1` steps solved in last 24h (`6` total solved steps)
-- **`Erdos393.erdos_393.variants.bui_pratt_zaharescu`**: `1` steps solved in last 24h (`5` total solved steps)
-- **`arxiv-1804.07104`**: `1` steps solved in last 24h (`4` total solved steps)
-- **`oeis-a127441`**: `1` steps solved in last 24h (`1` total solved steps)

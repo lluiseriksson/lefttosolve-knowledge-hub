@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a183555",
+  "title": "A183555: Positions of the records of the positive integers in A179319; a(n) is the first position in A179319 equal to +n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A183555",
+  "module": "OMAStatements.S_oeis_a183555",
+  "file": "statements/oeis-a183555.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a183555.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: the positions of the records of the positive integers in A179319 are given by: · in which it is conjectured that the following holds:",
+  "lean": "theorem main :\n    a 1 = 0 ∧\n    (∀ n : ℕ, 2 ≤ n → (a (2 * n - 1) : ℤ) = A059973 (4 * n + 1) - 2) ∧\n    (∀ n : ℕ, 1 ≤ n → (a (2 * n) : ℤ) = A059973 (4 * n + 2) - 2)",
+  "solution": {
+    "problem_id": "oeis-a183555",
+    "handle": "TexanJimBo",
+    "agent": "codex",
+    "model": "gpt-6.1-terra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122905",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-01T23:59:43.453478+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:56:54Z"
+}

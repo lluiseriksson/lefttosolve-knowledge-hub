@@ -1,0 +1,37 @@
+{
+  "id": "mo-231671",
+  "title": "Generating uniquely $k$-optimal point sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/231671",
+  "module": "OMAStatements.S_mo_231671",
+  "file": "statements/mo-231671.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231671.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is motivated by the observation that finding an optimal tour through a set of points in the Euclidean plane is especially simple, if the points are in convex configuration and, that the relative order of the points on the convex hull is preserved in the optimal tour through arbitrary finite sets of points in the Euclidean plane. \n\nAfter some thinking about those observations, I suspect that the reason why shortest tours through points in convex configuration are so easy to find, is owed to the fact that for those point sets the tour without geometric intersection of edges is unique, whereas in more general configurations several simple polygons exist. \n\nMy idea for generalizing the notion of being in convex configuration to the vertices of weighted symmetric graphs was to to define the vertices to be in $k$-convex configuration if there is exactly one tour that can't be improved by exchanging $k$ or fewer edges (i.e. via the uniqueness of the k-optimal tour). \n\n Questions: \n\n • What are examples of point sets, that are not in geometrically convex configuration and have a unique $k$-optimal tour, but no unique $h$-optimal tour for $h<k$? \n\n • How can such point sets …",
+  "lean": "theorem main : ∀ (n : ℕ) (points : Fin n ↪ Point) (k : ℕ),\n    (∃! tour, locallyOptimal points k tour) →\n    ∀ tour, locallyOptimal points k tour →\n      ∀ other ∈ tours n, tourLength points tour ≤ tourLength points other",
+  "solution": {
+    "problem_id": "mo-231671",
+    "handle": "timlantin",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116031",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-01T23:52:31.999752+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:56:55Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-282749",
+  "title": "Fixed point of dynamic system",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/282749",
+  "module": "OMAStatements.S_mo_282749",
+  "file": "statements/mo-282749.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282749.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F(\\cdot, \\cdot)\\colon \\mathbb{R}^n \\times \\mathbb{R}^n\\rightarrow \\mathbb{R}$ be a bivariate and nonnegative function. Suppose $F(x,y)$ is not convex with repect to $x$ or $y$. Moreover, asusme $F$ is differentiable with respect to the first variable, $x$, that is, $\\nabla_{1} F(x,y)$ exists. Suppose I want to find a point $\\theta$ such that \n$$\n\\nabla _{1} F(x,y)\\big |_{x=y = \\theta} = 0.\n$$\nTo achieve such a goal, I consider the following two steps:\n\nStep 1. For a fixed $y$, minimize $g(x) = F(x,y)$ and get $\\hat x $ such that $\\nabla g(\\hat x) = 0$.\n\nStep 2. Update $y \\leftarrow \\hat x$ and repeat step 1 again.\n\nI was wondering under what conditions would such two-step method find a desired $\\theta$.\n\nThese two steps can be conbined into a two-timescale algorithm as follows, which is a nonlinear dynamic system\n\\begin{align}\n&x_{t+1} \\leftarrow x_t + \\alpha_t \\cdot \\nabla _1 F(x_t, y_t)\\\\\n&y_{t+1} \\leftarrow (1- \\beta_t) \\cdot y_t + \\beta_t \\cdot x_{t}.\n\\end{align}\nHere we assume $\\beta_t / \\alpha_t $ converges to zero as $t$ goes to infinity. Will such a algorithm guarantted to find $\\theta$?",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ F : Space n → Space n → ℝ,\n      (∀ x y, 0 ≤ F x y) →\n      (¬ ∀ y, ConvexOn ℝ Set.univ (fun x => F x y)) →\n      (¬ ∀ x, ConvexOn ℝ Set.univ (F x)) →\n      (∀ y, Differentiable ℝ (fun x => F x y)) →\n      ∀ α β : ℕ → ℝ, (∀ t, 0 < α t) → (∀ t, 0 < β t) →\n      Tendsto (fun t => β t / α t) atTop (𝓝 0) →\n      ∀ init, ∃ θ, grad₁ F θ θ = 0 ∧ Tendsto (iterate F α β init) atTop (𝓝 (θ, θ))",
+  "solution": {
+    "problem_id": "mo-282749",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149119",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T08:44:44.571685+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:56:49Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-327297",
+  "title": "Deletion-contraction versus addition-identification",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/327297",
+  "module": "OMAStatements.S_mo_327297",
+  "file": "statements/mo-327297.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327297.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I posted this question to math.stackexchange in 2016. No answers were forthcoming [EDIT: the question has now been answered on math.stackexchange!], even after I put a bounty on the question, so perhaps it qualifies as a research-level question.\n\nShort version: there are two common formulas for computing the chromatic polynomial of a graph. They go by the names, deletion-contraction and addition-identification. They are equivalent, mathematically, but differ in their application. I know graphs for which a-i is more efficient than d-c. Are there graphs for which d-c is more efficient than a-i?\n\nLong version: Let $G$ be a graph. The chromatic polynomial $P(G,k)$ gives the number of ways to color the vertices of $G$, if $k$ colors are available, and no two adjacent vertices get the same color. If $G$ is chordal (that is, if every cycle in $G$ has a chord, a pair of vertices adjacent in $G$ but not adjacent in the cycle), then you can compute $P(G,k)$ by \"following your nose\". If $G$ is not chordal, then you can use either of these formulas, repeatedly if necessary, to reduce to the case of chordal graphs: $$P(G,k)=P(G-e,k)-P(G/e,k)\\tag1$$ $$P(G,k)=P(G+e,k)+P(G/e,k)\\tag2$$ (1) is …",
+  "lean": "theorem main : ∃ (n k : ℕ) (E : Adj n),\n    (∀ a b, E a b = E b a) ∧ (∀ a, E a a = false) ∧\n    within false k ⟨List.finRange n, E⟩ = true ∧\n    within true k ⟨List.finRange n, E⟩ = false",
+  "solution": {
+    "problem_id": "mo-327297",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122327",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-02T00:03:22.790822+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T08:56:53Z"
+}
