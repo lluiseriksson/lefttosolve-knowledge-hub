@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a361132",
+  "title": "A361132: Multiplicative with a(p^e) = e^4, p prime and e > 0.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A361132",
+  "module": "OMAStatements.S_oeis_a361132",
+  "file": "statements/oeis-a361132.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a361132.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: log(log(c(k)))/k converges to a constant (around 0.315).",
+  "lean": "theorem main : ∃ L : ℝ, Filter.Tendsto (fun k : ℕ => Real.log (Real.log (c k)) / (k : ℝ))\n    Filter.atTop (nhds L)",
+  "solution": {
+    "problem_id": "oeis-a361132",
+    "handle": "Solfanbtc",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/73255",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-11-30T15:49:45.324099+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:12:22Z"
+}

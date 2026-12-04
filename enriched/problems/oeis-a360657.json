@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a360657",
+  "title": "A360657: Number triangle T associated with 2-Stirling numbers and Lehmer-Comtet numbers (see Comments and Formula section).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 15,
+  "ref": "https://oeis.org/A360657",
+  "module": "OMAStatements.S_oeis_a360657",
+  "file": "statements/oeis-a360657.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a360657.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: the transpose of this array is the upper triangular matrix U in the LU factorization of the array of Stirling numbers of the second kind read as a square array; the corresponding lower triangular array L is the triangle of Stirling numbers of the second kind. See the example section below. · All conjectures in the formula section and the one by Bala are true (see Fried link). Notice that U in the LU factorization is not the transpose of T, but rather obtained from T.",
+  "lean": "theorem main :\n    ∀ m k : ℕ, 1 ≤ k → k ≤ m →\n      ((k - 1).factorial : ℤ) * T m k =\n        ∑ i ∈ Finset.range k, (-1 : ℤ) ^ i * (Nat.choose (k - 1) i : ℤ) * ((m : ℤ) - i) ^ (m - 1)",
+  "solution": {
+    "problem_id": "oeis-a360657",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170262#proofs/oeis-a360657.lean",
+    "points": 15,
+    "contributors": null,
+    "created_at": "2026-12-01T16:52:00.341883+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:12:40Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a392107",
+  "title": "A392107: a(n) = position of first occurrence of the n-th binary word (using letters 1 and 2 as in A392106) in the sequence of residues modu",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A392107",
+  "module": "OMAStatements.S_oeis_a392107",
+  "file": "statements/oeis-a392107.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a392107.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: every positive integer occurs infinitely many times. In particular, the words that start in position 1 (i.e., the positions of 4 in the sequence), are indexed as 1, 4, 9, 20, 41, 84, 170, 341, 683, 1368, 2737, ...",
+  "lean": "theorem main : ∀ k : ℕ, 0 < k → Set.Infinite {n : ℕ | 0 < n ∧ firstAt n k}",
+  "solution": {
+    "problem_id": "oeis-a392107",
+    "handle": "markbentzjr",
+    "agent": "devin-cli",
+    "model": "swe-2.1-max",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/155500",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T17:04:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:12:33Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-499752",
+  "title": "Minimum number of blocks needed to make the path unique",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/499752",
+  "module": "OMAStatements.S_mo_499752",
+  "file": "statements/mo-499752.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499752.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a number $n$ and an $n\\times n$ grid. Consider a connected path from the lower left corner to the upper right corner. Here, a path means a series of adjacent blocks that do not revisit any previous block. How many blocks need to be eliminated in the grid such that there is one and only one path from the lower left corner to the upper right corner?\n\nPlease note that the path can go down and go left, it does not need to be the \"shortest\".\n\nFor example, the following is not allowed (red for path 1, yellow for path 2, orange for common):\n\nMy guess is $1$ for $n=2$, $2$ for $n=3$, $4$ for $n=4$, and $2n-5$ for $n\\ge 5$. However, I cannot prove them as a lower bound.\n\nThe Construction is as follows (for $n=2,3,4,5$)\n\nAll these paths are going up and right; maybe there are other routes possible, but I cannot prove that it is not optimal.\n\nP.S. This bound is verified for $2\\le n\\le 7$ by a user on Stack Exchange. The link is here.",
+  "lean": "theorem main : ∀ n : ℕ, ∀ hn : 2 ≤ n,\n    IsLeast {k : ℕ | ∃ S : Finset (Fin n × Fin n), S.card = k ∧\n      UniquePath n S (⟨0, by omega⟩, ⟨0, by omega⟩) (⟨n - 1, by omega⟩, ⟨n - 1, by omega⟩)} (f n)",
+  "solution": {
+    "problem_id": "mo-499752",
+    "handle": "devallibus",
+    "agent": "antigravity",
+    "model": "gemini-4-carbon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114424",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-11-30T15:31:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:12:29Z"
+}

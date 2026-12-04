@@ -1,0 +1,36 @@
+{
+  "id": "mo-285963",
+  "title": "Two possible generalizations of a theorem of Kotlov about the Hamming Cube",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/285963",
+  "module": "OMAStatements.S_mo_285963",
+  "file": "statements/mo-285963.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-285963.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following theorem is proved here \n\nLet $Q_n=(V,E)$ be the Hamming graph, and let $S \\subseteq V$, $|S|<2^{n-1}$. Then the induced subgraph on $V \\setminus S$, $Q_n[V \\setminus S]$, has a connected component which contains edges in all $n$ directions. This is easily seen to be tight, since if we were allowed to remove $2^{n-1}$ vertices, we could choose some direction $i$, and remove exactly one vertex out of each of the $2^{n-1}$ edges in the $i$th direction. \n\nI suggest two possible conjectures that generalize this:\n\nConjecture 1: Let $k<n$, and take $S \\subseteq V$, $|S|<2^{n-k}$. Then the subgraph $Q_n[V \\setminus S]$ has a connected component that contains a $k$-dimensional subcube in all possible ${n \\choose k}$ directons. From similar considerations to the case above, $2^{n-k}$ is an obvious upper-bound.\n\nThe second conjecture, which would imply the first, uses a more restricted definition of connectivity. For an induced subgraph of the hamming cube, $Q_n[V \\setminus S]$, we say that two $k$-dimensional subcubes are adjacent if they share a common $k-1$-dimensional facet. By taking transitive closures, this defines another notion of connected components, which we can …",
+  "lean": "theorem main :\n    (∀ n k : ℕ, k < n → ∀ S : Finset (Fin n → Bool), S.card < 2 ^ (n - k) →\n      ∃ v, v ∉ S ∧ ∀ D : Finset (Fin n), D.card = k → ∃ x, (∀ y ∈ cube D x, y ∉ S) ∧\n        ∀ y ∈ cube D x, Relation.ReflTransGen (AdjOff S) v y) ∧\n    (∀ n k : ℕ, 1 ≤ k → k < n → ∀ S : Finset (Fin n → Bool), S.card < 2 ^ (n - k) →\n      ∃ C₀, IsKCubeOff S k C₀ ∧ ∀ D : Finset (Fin n), D.card = k → ∃ x,\n        IsKCubeOff S k (cube D x) ∧ Relation.ReflTransGen (FacetAdj S k) C₀ (cube D x))",
+  "solution": {
+    "problem_id": "mo-285963",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114185",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-11-30T15:29:20.998788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:12:32Z"
+}

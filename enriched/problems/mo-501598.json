@@ -1,0 +1,36 @@
+{
+  "id": "mo-501598",
+  "title": "Is the Champernowne sequence polynomially normal?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/501598",
+  "module": "OMAStatements.S_mo_501598",
+  "file": "statements/mo-501598.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-501598.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $s:\\mathbb{N}\\to\\{0,1\\}$ be the Champernowne sequence, starting with $$0\\, 1\\, 10\\, 11\\, 100\\, 101\\, 110\\,\\ldots$$\nIt is well known that this sequence is normal.\n\nQuestion. If $p:\\mathbb{N}\\to\\mathbb{N}$ is a polynomial of positive degree with non-negative integer coefficients, is $s\\circ p:\\mathbb{N}\\to\\{0,1\\}$ normal?",
+  "lean": "theorem main : ∀ p : Polynomial ℕ, 0 < p.natDegree → ∀ (k : ℕ) (w : Fin k → Fin 2),\n    Filter.Tendsto\n      (fun N : ℕ => (((Finset.range N).filter\n        (fun n => ∀ i : Fin k, comp p (n + i) = (w i : ℕ))).card : ℝ) / N)\n      Filter.atTop (nhds ((1 : ℝ) / 2 ^ k))",
+  "solution": {
+    "problem_id": "mo-501598",
+    "handle": "Air-crypto",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/115596",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-11-30T15:46:40.519375+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:12:27Z"
+}

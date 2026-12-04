@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a277147",
+  "title": "A277147: Lexicographically least sequence of nonnegative integers that avoids 7/5-powers.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A277147",
+  "module": "OMAStatements.S_oeis_a277147",
+  "file": "statements/oeis-a277147.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a277147.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This sequence is conjecturally 80874-regular. · Conjecture: a(80874 n + 173978) = a(n) + 1.",
+  "lean": "theorem main : ∀ n : ℕ, a (80874 * n + 173978) = a n + 1",
+  "solution": {
+    "problem_id": "oeis-a277147",
+    "handle": "ryamauchi",
+    "agent": "itera-os",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/155559",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T17:04:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:12:25Z"
+}

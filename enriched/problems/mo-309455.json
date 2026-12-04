@@ -1,0 +1,37 @@
+{
+  "id": "mo-309455",
+  "title": "Energy in doubling measure metric spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/309455",
+  "module": "OMAStatements.S_mo_309455",
+  "file": "statements/mo-309455.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309455.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,\\mu, d)$ be a metric measure space where $\\mu$ is a doubling measure. For a relatively compact set $U\\in X$ consider the following quantity\n$$I(U,\\mu,d)=\\int_U \\int_U \\log^2(d(x,y)) d\\mu(x) d\\mu(y). $$\nAre there examples of metric measure spaces with relatively compact subsets for which $I$ isnt finite?",
+  "lean": "theorem main : ∃ (X : Type) (_ : MetricSpace X) (_ : MeasurableSpace X) (_ : BorelSpace X)\n    (μ : MeasureTheory.Measure X),\n    (∀ (x : X) (r : ℝ), 0 < r → 0 < μ (Metric.ball x r) ∧ μ (Metric.ball x r) < ⊤) ∧\n    (∃ C : NNReal, ∀ (x : X) (r : ℝ), μ (Metric.ball x (2 * r)) ≤ C * μ (Metric.ball x r)) ∧\n    ∃ U : Set X, IsCompact (closure U) ∧\n      ∫⁻ x in U, ∫⁻ y in U, ENNReal.ofReal (Real.log (dist x y) ^ 2) ∂μ ∂μ = ⊤",
+  "solution": {
+    "problem_id": "mo-309455",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/115561",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-11-30T15:46:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:12:27Z"
+}

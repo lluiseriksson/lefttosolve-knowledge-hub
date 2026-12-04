@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2510.14430",
+  "title": "The geometry of PLS shrinkages",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 40,
+  "ref": "https://arxiv.org/abs/2510.14430",
+  "module": "OMAStatements.S_arxiv_2510_14430",
+  "file": "statements/arxiv-2510.14430.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2510.14430.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is also shown that the longstanding conjecture that the DoFs of PLS always exceeds the number PLS directions does not hold.\n\nThe geometrical structure of PLS shrinkages is here considered. Firstly, an explicit formula for the shrinkage vector is provided. In that expression, shrinkage factors are expressed a averages of a set of basic shrinkages that depend only on the data matrix. On the other hand, the weights of that average are multilinear functions of the observed responses. That representation allows to characterise the set of possible shrinkages and identify extreme situations where the PLS estimator has an highly nonlinear behaviour. In these situations, recently proposed measures for the degrees of freedom (DoF), that directly depend on the shrinkages, fail to provide reasonable values. It is also shown that the longstanding conjecture that the DoFs of PLS always exceeds the number PLS directions does not hold.",
+  "lean": "theorem main :\n    ∀ (m n : ℕ), 1 ≤ n → n < m →\n      ∀ (lam μ : Fin m → ℝ), StrictAnti lam → (∀ i, 0 < lam i) →\n        ∀ (σ : ℝ), 0 < σ →\n          (n : ℝ) < plsGDoF m n lam μ σ",
+  "solution": {
+    "problem_id": "arxiv-2510.14430",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/100985",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-01T16:53:56.758054+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:12:39Z"
+}
