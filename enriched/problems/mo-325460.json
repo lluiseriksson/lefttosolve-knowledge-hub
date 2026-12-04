@@ -1,0 +1,36 @@
+{
+  "id": "mo-325460",
+  "title": "Can one enumerate the set partitions of the faces of a regular dodecahedron mathematically?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/325460",
+  "module": "OMAStatements.S_mo_325460",
+  "file": "statements/mo-325460.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325460.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If we partition the faces of a regular dodecahedron into one nonempty subset, there is only one partition; for twelve nonempty subsets, there is also just one partition; for eleven nonempty subsets there are three partitions--the two faces in one subset are either adjacent, opposite, or adjacent to a third face but not each other. The full sequence of oriented partitions (two partitions are equivalent if one is a rotation of the other; chiral pairs are counted as two) into $n$ nonempty subsets is\n\n1, 55, 1561, 10517, 23425, 22510, 10729, 2782, 416, 41, 3, 1\n\naccording to my computer program. For unoriented partitions (two partitions are equivalent if one can be obtained from the other by a series of reflections; chiral pairs are counted as one) the full sequence is\n\n1, 45, 911, 5597, 12207, 11690, 5637, 1508, 246, 29, 3, 1\n\naccording to my computer program. Is there a way to calculate these sequences mathematically?\n\nThe cycle index for the group of rotations of the faces of a regular dodecahedron is \n$(x_1^{12}+24x_1^2x_5^2+20x_3^4+15x_2^6)/60$,\nwhich can be transformed into a formula for the number of oriented colorings with up to $n$ colors by substituting $\\sum_k k!{j\\brace …",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Fintype G] (ρ : G →* Equiv.Perm (Fin 12)),\n    (hasFaceCycleIndex ρ rotations →\n      partitionCounts ρ = [1, 55, 1561, 10517, 23425, 22510, 10729, 2782, 416, 41, 3, 1]) ∧\n    (hasFaceCycleIndex ρ fullSymmetries →\n      partitionCounts ρ = [1, 45, 911, 5597, 12207, 11690, 5637, 1508, 246, 29, 3, 1])",
+  "solution": {
+    "problem_id": "mo-325460",
+    "handle": "Solfanbtc",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/155252",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T16:53:32.7336+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:01:13Z"
+}

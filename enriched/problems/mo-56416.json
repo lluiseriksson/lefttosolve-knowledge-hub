@@ -1,0 +1,36 @@
+{
+  "id": "mo-56416",
+  "title": "Distributive lattices arising from a collection of sets closed under intersection",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/56416",
+  "module": "OMAStatements.S_mo_56416",
+  "file": "statements/mo-56416.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-56416.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It's well known that every collection of subsets of a set $X$ which is closed both under intersection and reunion is also a distributive lattice (the order relation being sets inclusion of course). However, if I suppose the collection to be intersection-closed only, the result is no longer true; but the collection is still a lattice. Does anybody know when such a lattice is distributive ?",
+  "lean": "theorem main : ∀ {X : Type*} (F : Set (Set X)),\n    (∀ A ∈ F, ∀ B ∈ F, A ∩ B ∈ F) →\n    ((∃ D : DistribLattice F, inclusionOrder F D.toLattice) ↔\n     ∃ L : Lattice F, inclusionOrder F L ∧ @primeSeparation F L)",
+  "solution": {
+    "problem_id": "mo-56416",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106726",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-01T18:04:17.959398+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:01:30Z"
+}

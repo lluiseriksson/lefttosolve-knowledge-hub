@@ -1,0 +1,81 @@
+{
+  "id": "Green4.large_green_4",
+  "title": "Ben Green's Open Problem 4 — large green 4",
+  "source": "Green's 100 Open Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 43,
+  "fame": 78,
+  "points": 33,
+  "ref": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#section.4",
+  "module": "FormalConjectures.GreensOpenProblems.«4»",
+  "file": "FormalConjectures/GreensOpenProblems/4.lean",
+  "line": 55,
+  "proofFile": "proofs/Green4.large_green_4.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the case of large n, the problem was solved in\n[On the largest product-free subsets of the alternating groups](https://arxiv.org/pdf/2205.15191).\nSpecifically, this theorem formalizes the statement of theorem 1.1 in the mentioned paper",
+  "lean": "theorem large_green_4 : ∀ᶠ n in .atTop,\n    ∀ S, MaximalFor (ProdFree (M := alternatingGroup <| Fin n)) Set.ncard S →\n    ∃ x I, S = extremalFamily x I ∨ S = (extremalFamily x I).image (·⁻¹)",
+  "solution": {
+    "problem_id": "Green4.large_green_4",
+    "handle": "steveDOTdigital",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/13999#closed",
+    "points": 2,
+    "contributors": [
+      "jacklarmer",
+      "mattdorman",
+      "minimumnz"
+    ],
+    "created_at": "2026-12-01T23:56:11.064056+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Green4.large_green_4.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (n : ℕ) (x : Fin n) (I : Set (Fin n)), ProdFree (extremalFamily x I)"
+    },
+    {
+      "id": "Green4.large_green_4.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ᶠ n : ℕ in atTop, ∀ S : Set (alternatingGroup (Fin n)),\n    MaximalFor (ProdFree (M := alternatingGroup (Fin n))) Set.ncard S →\n    ∃ (x : Fin n) (I : Set (Fin n)),\n      S ⊆ extremalFamily x I ∨ S ⊆ (extremalFamily x I).image (·⁻¹)"
+    },
+    {
+      "id": "Green4.large_green_4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ᶠ n : ℕ in atTop, ∃ (x : Fin n) (I : Set (Fin n)),\n  (n:ℝ)^(-(33:ℝ)/50) ≤\n    ((extremalFamily x I).ncard:ℝ) / Fintype.card (alternatingGroup (Fin n))"
+    },
+    {
+      "id": "Green4.large_green_4.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ᶠ n : ℕ in atTop, ∀ S : Set (alternatingGroup (Fin n)),\n  ProdFree S → (n:ℝ)^(-(33:ℝ)/50) ≤ (S.ncard:ℝ) / Fintype.card (alternatingGroup (Fin n)) →\n  ∃ (x : Fin n) (I : Set (Fin n)),\n    ((S \\ extremalFamily x I).ncard:ℝ) / Fintype.card (a"
+    },
+    {
+      "id": "Green4.large_green_4.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ᶠ n : ℕ in atTop, ∀ S : Set (alternatingGroup (Fin n)),\n  ProdFree S → (∀ (x : Fin n) (I : Set (Fin n)), (extremalFamily x I).ncard ≤ S.ncard) →\n  (∃ (x : Fin n) (I : Set (Fin n)),\n    ((S \\ extremalFamily x I).ncard:ℝ) / Fintype.card (alt"
+    }
+  ],
+  "enriched_utc": "2026-12-04T17:01:25Z"
+}

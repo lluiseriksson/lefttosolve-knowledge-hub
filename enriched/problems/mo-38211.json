@@ -1,0 +1,36 @@
+{
+  "id": "mo-38211",
+  "title": "Tuples of sums of two squares",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 33,
+  "ref": "https://mathoverflow.net/questions/38211",
+  "module": "OMAStatements.S_mo_38211",
+  "file": "statements/mo-38211.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-38211.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is in response to a question of evarist that was closed. Evarist's question was this: Do there exist infinitely many triples of consecutive sums of two squares? The topic actually has an interesting history: In 1903 an anonymous reader submitted the following question to the section Mathematical Questions in the British journal The Educational Times - Find all consecutive triples of sums of two squares. Elementary though non-explicit solutions were submitted by A. J. Champneys Cunningham and two other British academics (The reference is Mathematical Questions 14955. Educ. Times (2) 3 (1903), 41-43.) The Cunningham in question is the same one as the Cunningham project is named after. He was an artillery officer in the Indian Army who turned to elementary number theory after he retired.\n\nLater J. E. Littlewood posed the following research problem which generalizes Evarist's first question: Given distinct positive integers h and k, do there exist infinitely many triples n,n+h,n+k that are simultaneously sums of two squares? This was solved in 1973 by C. Hooley, On the Intervals between Numbers that are sums of Two Squares, II. J. Number Theory 5 (1973), 215-217. Hooley's proof …",
+  "lean": "theorem main :\n    { n : ℕ | IsSumTwoSquares n ∧\n            IsSumTwoSquares (n + 1) ∧\n            IsSumTwoSquares (n + 2) }.Infinite",
+  "solution": {
+    "problem_id": "mo-38211",
+    "handle": "Volkopat",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121986",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-01T23:01:12.510662+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:01:27Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2601.09447",
+  "title": "Exact number of flips required to sort a burnt stack of pancakes",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2601.09447",
+  "module": "OMAStatements.S_arxiv_2601_09447",
+  "file": "statements/arxiv-2601.09447.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2601.09447.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, as there might be different construction approaches, the case of even $n$ remains an open problem, where two possible values for $T(n)$ are possible, namely $ (3/2)n + 1 $ or $ (3/2)n + 2 $.\n\nIn this work, we consider the burnt pancake problem, which is a well-studied problem going back to a work of Gates and Papadimitriou from 1979.The problem is to sort a stack of~$n$ one-sided burnt pancakes of different sizes, by a sequence of flips of the top pancakes, such that at the end of the flipping sequence the pancakes have increasing size and the burnt sides of all pancakes are face-down. The pancakes are denoted by $ 1,2,\\dots,n$, and a number is multiplied by $-1$, if the corresponding pancake has burnt side face-up. Let $T(n)$ be the minimum number of flips to sort a special stack of $n$ pancakes, namely $\\overline{I_n} := [-1,-2,...,-n]$. The instance $\\overline{I_n} $ has strong relevance because of its easy structure and as it has been shown to be a worst-case instance for several small $n$. Heydari and Sudborough gave in 1997 the currently best upper bound of $T(n)$, namely $ \\lfloor (3n+3)/2 \\rfloor $ for $ n \\equiv 3 \\bmod 4$, which later has been shown to be exact by a work of Cibulka from 2011. Except these two works, no progress regarding lower and upper bounds has been made until now. In our work, we present …",
+  "lean": "theorem main : T 24 ≤ 3 * 24 / 2 + 1 ∧ T 26 ≤ 3 * 26 / 2 + 1",
+  "solution": {
+    "problem_id": "arxiv-2601.09447",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/155127",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T16:48:51.840406+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:01:22Z"
+}

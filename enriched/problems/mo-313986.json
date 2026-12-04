@@ -1,0 +1,36 @@
+{
+  "id": "mo-313986",
+  "title": "Bounding the derived length of a solvable group given the degrees of the irreducible monomial characters",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/313986",
+  "module": "OMAStatements.S_mo_313986",
+  "file": "statements/mo-313986.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313986.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Much is known about the derived length of a solvable group given the degrees and cardinality of the set of degrees of the irreducible characters. Martin Isaacs and Donald Passman pretty much started this area of study in 1960.\n\nSay you are only given the set of degrees of the monomial irreducible characters of a solvable group. Then how much is known about its derived length? Let's denote this set by m.c.d(G). It is not too difficult to show that if |m.c.d(G)|=1 then G must be abelian. Is it known that if |m.c.d(G)|=2 then G is metabelian for example? Or perhaps something similar?",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Finite G], Group.IsSolvable G → (mcd G).ncard = 2 →\n    derivedSeries G 2 = ⊥",
+  "solution": {
+    "problem_id": "mo-313986",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112154",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-01T19:33:27.005352+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:01:29Z"
+}

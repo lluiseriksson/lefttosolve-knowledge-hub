@@ -1,0 +1,36 @@
+{
+  "id": "mo-195442",
+  "title": "Convergence of random variables with hypergeometric distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/195442",
+  "module": "OMAStatements.S_mo_195442",
+  "file": "statements/mo-195442.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-195442.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a very interesting conjecture of large scale property of hypergeometric distribution. \n\nLet $a>1$ be a integer constant, $N\\in\\mathbb{N_+}$, for any $x<N-1$, consider $N+(a-1)x$ balls in a bag, in which $ax$ of them are colored white and the other $N-x$ are colored black. Now randomly select $N$ balls without replacement from the bag. Let random variable $X$ denote the number of white balls selected. For another $y=x+1$, we also select $N$ balls from a bag with $N+(a-1)y$ balls, in which $ay$ are colored white, then we get a similar random variable $Y$.\n\nIn short, $X \\sim H(N+(a-1)x,ax,N)$ and $Y \\sim H(N+(a-1)y,ay,N)$, with $y=x+1$. \n\nWe want to prove that $\\mathbb{E}(\\frac{xy}{X}-\\frac{xy}{Y})\\rightarrow \\frac{1}{a}$, when $N\\rightarrow\\infty$. The convergence is uniform w.r.t to $x$, namely, the convergence rate is independent of $x$. (For large enough $N$, the expectation can be arbitrarily close to $1/a$, regardless of which $x<N-1$ we choose. See the comment of the first answer.)\n\nIt is likely that the convergence must use a suitable coupling of $X$ and $Y$.",
+  "lean": "theorem main :\n    ∀ a : ℕ, 1 < a → ∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ,\n      ∀ N : ℕ, N₀ ≤ N → ∀ x : ℕ, 0 < x → x + 1 < N →\n        |(x : ℝ) * ((x : ℝ) + 1) *\n          (reciprocalMean a N x - reciprocalMean a N (x+1)) - 1 / (a : ℝ)| < ε",
+  "solution": {
+    "problem_id": "mo-195442",
+    "handle": "i-kacba",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/155276",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T16:53:31.851455+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:01:20Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-185260",
+  "title": "When is a group Fibonacci sequence contained in a single conjugacy class?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/185260",
+  "module": "OMAStatements.S_mo_185260",
+  "file": "statements/mo-185260.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-185260.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First a definition: a Fibonacci sequence in a group is a sequence in which the first two elements may be arbitrary, and from there on each element is a product (using the group operation) of the previous two elements. So, if the first two elements are x,y then the sequence starts x,y,xy,yxy,xyyxy, ...The question is: for which groups G and starting values x,y, do we have that all the elements in the sequence remain in the same conjugacy class? (I am particularly interested in the case where the group is Alt(n), the group of even permutations on n elements, and the pair x,y generate the whole group.) Clearly a necessary condition is that the first three elements x,y,xy all belong to the same conjugacy class. (There is some literature on when the product of elements in specific conjugacy classes give an element in a specified conjugacy class, the problem is addressed using character theory, see for example exercise 7.67 in Stanley's Enumerative combinatorics.) This necessary condition is not sufficient though. A sufficient condition, probably not necessary, is that there exist some element t such that x^t=y, y^t=xy. In this case conjugation by t takes xy to yxy, takes yxy to xyyxy, …",
+  "lean": "theorem main : ∃ (n : ℕ) (x y : alternatingGroup (Fin n)), 5 ≤ n ∧\n    Subgroup.closure ({x, y} : Set (alternatingGroup (Fin n))) = ⊤ ∧\n    ∀ k, IsConj (fibSeq x y k) x",
+  "solution": {
+    "problem_id": "mo-185260",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116694",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-02T00:50:51.108137+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:01:24Z"
+}

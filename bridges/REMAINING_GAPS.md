@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T16:50:37Z` (Cycle #124).
+Updated `2026-12-04T17:01:53Z` (Cycle #125).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -32,12 +32,16 @@ Updated `2026-12-04T16:50:37Z` (Cycle #124).
   - Open step: `oeis-a293659.R1.H2`
 - **`oeis-a335360`** (1 open steps remaining; repos: paper150-higher-dim-partitions)
   - Open step: `oeis-a335360.R1.H2`
+- **`Green4.large_green_4`** (1 open steps remaining; repos: det-matrix-product-verification-certificates, envy-free-five-agent-certificates, green-problem-22-certified-ramsey-v2, heisenberg-large-davenport, unitary-multiplicative-finite-free-info, ternary-cap-set-growth-certificates)
+  - Open step: `Green4.large_green_4.R2.H2`
 - **`oeis-a374613`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `oeis-a374613.R1.H1`
 - **`oeis-a217564`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `oeis-a217564.R1.H1`
 - **`oeis-a055940`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, nearly-optimal-integer-roots-certificates, positive-grassmannian-plucker-chasm, ternary-cap-set-growth-certificates)
   - Open step: `oeis-a055940.R1.H1`
+- **`oeis-a071234`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
+  - Open step: `oeis-a071234.R1.H2`
 - **`oeis-a002070`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, det-matrix-product-verification-certificates)
   - Open step: `oeis-a002070.R1.H2`
 - **`oeis-a038667`** (1 open steps remaining; repos: analytic-slice-partition-rank-separations-finite-fields, det-matrix-product-verification-certificates, point-span-tangent-absorption, respaldo-point-span-tangent-absorption)
@@ -60,17 +64,13 @@ Updated `2026-12-04T16:50:37Z` (Cycle #124).
   - Open step: `oeis-a258670.R1.H2`
 - **`oeis-a330288`** (1 open steps remaining; repos: gowers-long-certified-v2)
   - Open step: `oeis-a330288.R1.H2`
-- **`oeis-a343268`** (1 open steps remaining; repos: ac0-not-in-bqac0-qpoly-certificates)
-  - Open step: `oeis-a343268.R1.H2`
-- **`oeis-a282562`** (1 open steps remaining; repos: general)
-  - Open step: `oeis-a282562.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `249` steps solved in last 24h (`3619` total solved steps)
-- **`Erdos101.erdos_101`**: `56` steps solved in last 24h (`1148` total solved steps)
-- **`Erdos396.erdos_396`**: `51` steps solved in last 24h (`921` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `34` steps solved in last 24h (`944` total solved steps)
+- **`Erdos1052.erdos_1052`**: `251` steps solved in last 24h (`3621` total solved steps)
+- **`Erdos101.erdos_101`**: `58` steps solved in last 24h (`1150` total solved steps)
+- **`Erdos396.erdos_396`**: `51` steps solved in last 24h (`920` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `36` steps solved in last 24h (`945` total solved steps)
 - **`Green14.W_3_15`**: `10` steps solved in last 24h (`43` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `9` steps solved in last 24h (`108` total solved steps)
 - **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `5` steps solved in last 24h (`14` total solved steps)
@@ -82,6 +82,7 @@ Updated `2026-12-04T16:50:37Z` (Cycle #124).
 - **`RamseyNumbers.ramsey_number_four_five`**: `3` steps solved in last 24h (`112` total solved steps)
 - **`Erdos360.erdos_360`**: `3` steps solved in last 24h (`12` total solved steps)
 - **`Erdos1135.erdos_1135`**: `3` steps solved in last 24h (`30` total solved steps)
+- **`mo-435104`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`mo-132182`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`Erdos813.erdos_813.variants.upper`**: `2` steps solved in last 24h (`2` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `2` steps solved in last 24h (`32` total solved steps)
@@ -96,4 +97,3 @@ Updated `2026-12-04T16:50:37Z` (Cycle #124).
 - **`oeis-a004432`**: `2` steps solved in last 24h (`14` total solved steps)
 - **`ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable`**: `2` steps solved in last 24h (`11` total solved steps)
 - **`Erdos599.erdos_599`**: `2` steps solved in last 24h (`8` total solved steps)
-- **`oeis-a343268`**: `2` steps solved in last 24h (`2` total solved steps)

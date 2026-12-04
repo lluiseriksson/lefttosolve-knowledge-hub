@@ -1,0 +1,36 @@
+{
+  "id": "mo-155365",
+  "title": "Generalisation of the Grothendieck construction for presheaves as a lax pullback",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/155365",
+  "module": "OMAStatements.S_mo_155365",
+  "file": "statements/mo-155365.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-155365.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well-known that for any presheaf $F \\colon \\mathcal{C}^{\\mathrm{op}} \\to \\mathrm{Set}$, the category of elements (obtained by the so-called Grothendieck construction) of $F$ is a comma category $y/\\ulcorner F \\urcorner$ in the category $\\mathrm{CAT}$ of \n\n$$\\mathcal{C} \\xrightarrow{y} \\widehat{\\mathcal{C}} \\xleftarrow{\\ulcorner F \\urcorner} 1.$$\n\nQuestion: does this generalise to presheaves $F \\colon \\mathcal{C}^{\\mathrm{op}} \\to \\mathrm{Gpd}$ of groupoids (or even categories)?\nMere comma categories yield discrete fibrations, hence won't give the expected answer. So the question is whether some other construction with a similar flavour could do.\n\nProbably, if the construction does generalise, then it will also work for pseudo-functors to $\\mathrm{Gpd}$ or $\\mathrm{Cat}$, but I'm really interested in strict functors.\n\nNote: I'm half-aware of another universal property of the Grothendieck construction as an oplax colimit. Is it related?",
+  "lean": "theorem main : ∀ (C : Type u) [Category.{v} C] (F : Cᵒᵖ ⥤ Cat.{t,w}),\n    Function.Bijective (fun X : Total F =>\n      (⟨(X.base, (comparison F).obj X), rfl⟩ :\n        {p : Cᵒᵖ × PointedCat // F.obj p.1 = p.2.base})) ∧\n    ∀ X Y : Total F, Function.Bijective (fun f : X ⟶ Y =>\n      (⟨(f.base, (comparison F).map f), rfl⟩ :\n        {p : (X.base ⟶ Y.base) × ((comparison F).obj X ⟶ (comparison F).obj Y) //\n          F.map p.1 = p.2.base}))",
+  "solution": {
+    "problem_id": "mo-155365",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/155246",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-04T16:53:34.354791+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:01:20Z"
+}

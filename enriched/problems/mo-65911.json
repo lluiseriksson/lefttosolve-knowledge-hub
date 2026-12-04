@@ -1,0 +1,36 @@
+{
+  "id": "mo-65911",
+  "title": "When checking if a harmonic function is continuous on its boundary, is a dense subset enough?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/65911",
+  "module": "OMAStatements.S_mo_65911",
+  "file": "statements/mo-65911.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-65911.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $U$ be an open connected subset of $\\mathbb{C}$ and let $u:U\\rightarrow \\mathbb{R}$ be harmonic and bounded on $U$. \n\nLet $f:\\partial_\\infty U \\rightarrow \\mathbb{R}$ be a continuous function, and suppose $u$ extends continuously to $f$ on a dense subset of $\\partial_\\infty U$. \n\nBy $\\partial_\\infty U$ I mean the boundary of $U$ in $\\mathbb{C}\\cup\\{\\infty\\}$. By \"$u$ extends continuously to $f$ on $D$\" I mean that for each $a \\in D$, $\\lim_{z\\rightarrow a} u(z)$ exists and is equal to $f(a)$.\n\nDoes it follow that $u$ extends continuously to $f$ on all of $\\partial_\\infty U$?",
+  "lean": "theorem main :\n    ∀ (U : Set ℂ), IsOpen U → IsConnected U →\n    ∀ (u : ℂ → ℝ), InnerProductSpace.HarmonicOnNhd u U → Bornology.IsBounded (u '' U) →\n    ∀ (f : frontier ((OnePoint.some : ℂ → OnePoint ℂ) '' U) → ℝ), Continuous f →\n    ∀ (D : Set (frontier ((OnePoint.some : ℂ → OnePoint ℂ) '' U))), Dense D →\n      (∀ a ∈ D,\n        Filter.Tendsto u\n          (Filter.comap OnePoint.some\n            (nhdsWithin a.1 ((OnePoint.some : ℂ → OnePoint ℂ) '' U)))\n          (nhds (f a))) →\n      ∀ (a : frontier ((OnePoint.some : ℂ → OnePoint ℂ) '' U)),\n        Filter.Tendsto u\n          (Filter.comap OnePoint.some\n            (nhdsWithin a.1 ((OnePoint.some : ℂ → OnePoint ℂ) '' U)))\n          (nhds (f a))",
+  "solution": {
+    "problem_id": "mo-65911",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112332",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-01T23:40:51.471078+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:01:26Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-415111",
+  "title": "Schur-Horn theorem for principal submatrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/415111",
+  "module": "OMAStatements.S_mo_415111",
+  "file": "statements/mo-415111.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415111.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Schur-Horn theorem says that there exists a Hermitian matrix with diagonal entries $d_1,d_2,\\ldots,d_n$ and eigenvalues $\\lambda_1,\\lambda_2,\\ldots,\\lambda_n$ if and only if $(\\lambda_1,\\lambda_2,\\ldots,\\lambda_n) \\succeq (d_1,d_2,\\ldots,d_n)$, where ``$\\succeq$'' refers to majorization.\n\nI am interested in how this generalizes to principal minors. In particular, is the following true?\n\nConjecture. Let $1 \\leq k \\leq n$ and let $\\vec{d},\\vec{\\lambda} \\in \\mathbb{R}^r$, where $r = \\binom{n}{k}$. There exists an $n \\times n$ Hermitian matrix with its $k \\times k$ principal minors equal to the entries of $\\vec{d}$, and $k$-fold products of its eigenvalues equal to the entries of $\\vec{\\lambda}$, if and only if $\\vec{\\lambda} \\succeq \\vec{d}$.\n\nSome notes and examples:\n\n• If $k = 1$ then this conjecture is just the usual Schur-Horn theorem, and is thus true.\n\n• If $k = n$ then this conjecture just says that if $d,\\lambda \\in \\mathbb{R}$ then there exists a Hermitian matrix with its $n \\times n$ principal minor (i.e., its determinant) equal to $d$, and the product of all $n$ of its eigenvalues equal to $\\lambda$, then $d = \\lambda$ (which is trivially true).\n\n• If $n = 3$ and $k = …",
+  "lean": "theorem main :\n    ∀ (n k : ℕ), 1 ≤ k → k ≤ n →\n      ∀ (d lam : {S : Finset (Fin n) // S.card = k} → ℝ),\n        (∃ (A : Matrix (Fin n) (Fin n) ℂ) (hA : A.IsHermitian),\n          minorMultiset A k = Finset.univ.val.map d ∧\n          eigProdMultiset hA k = Finset.univ.val.map lam) ↔\n        Majorizes lam d",
+  "solution": {
+    "problem_id": "mo-415111",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105372",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-01T17:46:08.53869+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:01:31Z"
+}
