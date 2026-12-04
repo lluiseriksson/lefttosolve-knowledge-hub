@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a398064",
+  "title": "A398064: Decimal expansion of Hadamard's Gamma function at x = 1/4.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A398064",
+  "module": "OMAStatements.S_oeis_a398064",
+  "file": "statements/oeis-a398064.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a398064.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: H(x+1) = lim{n->oo} n^{x+1} * Sum{k=0..n} (-1)^k/(n+k) * binomial(x, k) such that H(1/4) = 0.79564036... . Changing the upper bound of the sum to oo yields Euler's product representation of the Gamma function.",
+  "lean": "theorem main :\n    (∀ x : ℝ, (∀ m : ℕ, x ≠ (m : ℝ)) →\n      Filter.Tendsto (S x) Filter.atTop (nhds (hadamardH (x + 1)))) ∧\n    (∀ m : ℕ, Filter.Tendsto (S (m : ℝ)) Filter.atTop (nhds (Nat.factorial m : ℝ)))",
+  "solution": {
+    "problem_id": "oeis-a398064",
+    "handle": "Adventure-Works-LLC",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110360",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-11-30T14:52:24.186116+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:45:41Z"
+}

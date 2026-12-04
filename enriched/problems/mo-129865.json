@@ -1,0 +1,37 @@
+{
+  "id": "mo-129865",
+  "title": "Possible orders of products of 2 involutions which interchange disjoint residue classes of the integers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/129865",
+  "module": "OMAStatements.S_mo_129865",
+  "file": "statements/mo-129865.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-129865.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definition / Question\n\n Definition: Let $r(m)$ denote the residue class $r+m\\mathbb{Z}$, where\n$0 \\leq r < m$.\nGiven disjoint residue classes $r_1(m_1)$ and $r_2(m_2)$, let the class transposition\n$\\tau_{r_1(m_1),r_2(m_2)}$ be the permutation of $\\mathbb{Z}$ which interchanges\n$r_1+km_1$ and $r_2+km_2$ for every $k \\in \\mathbb{Z}$ and which fixes everything else.\n\nQuestion: Which integers occur as orders of products of 2 class transpositions?\n\nAdded on Dec 8, 2013: The question whether it is true that\nonly finitely many integers occur as orders of products of two class\ntranspositions will appear as Problem 18.48 in:\n\nKourovka Notebook: Unsolved Problems in Group Theory. Editors V. D.\nMazurov, E. I. Khukhro. 18th Edition, Novosibirsk 2014.\n\nAdded on May 11, 2025: Meanwhile, there are two preprints on this question\nwhich treat some special cases\n(let $\\sigma = \\tau_{r_1(m_1),r_2(m_2)} \\cdot \\tau_{r_3(m_3),r_4(m_4)}$ denote\na product of two class transpositions):\n\n• V. G. Bardakov, A. L. Iskra, Orders of products of horizontal class transpositions, 2024.\n\nThe authors show that if $m_1 = m_2$ and $m_3 = m_4$,\nthen $\\sigma$ has order 1, 2, 3, 4, 6 or 12.\n\n• V. G. Bardakov, A. L. Iskra, …",
+  "lean": "theorem main : {k : ℕ | 0 < k ∧ ∃ r₁ m₁ r₂ m₂ r₃ m₃ r₄ m₄ : ℤ,\n    Admissible r₁ m₁ r₂ m₂ ∧ Admissible r₃ m₃ r₄ m₄ ∧\n    (classTransposition r₁ m₁ r₂ m₂ ∘ classTransposition r₃ m₃ r₄ m₄)^[k] = id ∧\n    ∀ j, 0 < j → j < k →\n      (classTransposition r₁ m₁ r₂ m₂ ∘ classTransposition r₃ m₃ r₄ m₄)^[j] ≠ id}.Finite",
+  "solution": {
+    "problem_id": "mo-129865",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110005",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-11-30T22:54:48.690701+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:45:42Z"
+}

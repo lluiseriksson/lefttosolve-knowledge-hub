@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T17:35:07Z` (Cycle #128).
+Updated `2026-12-04T17:47:09Z` (Cycle #129).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -60,10 +60,10 @@ Updated `2026-12-04T17:35:07Z` (Cycle #128).
   - Open step: `AuslanderReiten.auslander_reiten.variants.normal.R1.H1`
 - **`Green97.green_97.variants.eberhard_manners_mrazovic`** (1 open steps remaining; repos: paper144-pythagorean-hl-pairs, unary-tracker-t-count-lower-bounds, green-problem-22-certified-ramsey-v2, green-problem-37-certified-v2, toroidal-complex-elliptope-doc-ppt2)
   - Open step: `Green97.green_97.variants.eberhard_manners_mrazovic.R2.H2`
+- **`oeis-a399381`** (1 open steps remaining; repos: erdos-36-minimum-overlap, heisenberg-large-davenport, nearly-optimal-integer-roots-certificates, extensive-form-nfce-sharp-gap-and-hardness, nfce-extensive-form-sharp-gap-and-support, positive-grassmannian-plucker-chasm)
+  - Open step: `oeis-a399381.R1.H1`
 - **`oeis-a258670`** (1 open steps remaining; repos: asymptotic-spectrum-sharp-spanning-and-poly-mult, openai-tensor-asymptotic-spectrum-certificates, paper150-higher-dim-partitions)
   - Open step: `oeis-a258670.R1.H2`
-- **`oeis-a330288`** (1 open steps remaining; repos: gowers-long-certified-v2)
-  - Open step: `oeis-a330288.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
@@ -71,7 +71,7 @@ Updated `2026-12-04T17:35:07Z` (Cycle #128).
 - **`Erdos101.erdos_101`**: `59` steps solved in last 24h (`1151` total solved steps)
 - **`Erdos396.erdos_396`**: `52` steps solved in last 24h (`921` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `36` steps solved in last 24h (`945` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `11` steps solved in last 24h (`111` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `10` steps solved in last 24h (`111` total solved steps)
 - **`Green14.W_3_15`**: `10` steps solved in last 24h (`43` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `5` steps solved in last 24h (`35` total solved steps)
 - **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `5` steps solved in last 24h (`14` total solved steps)

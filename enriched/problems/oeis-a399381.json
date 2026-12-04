@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a399381",
+  "title": "A399381: a(n) is the minimum positive integer k such that k*n-1 is squarefree.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A399381",
+  "module": "OMAStatements.S_oeis_a399381",
+  "file": "statements/oeis-a399381.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a399381.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Aidan Markey, Sep 13 2026: If positive integers are selected at random, then the expected number of selections made before reaching a squarefree number is Pi^2/6 = 1.644934... (A013661). However, the average value of the first n terms of this sequence appears to converge to a constant less than Pi^2/6 as n grows arbitrarily large. For example, the average of the first 10^7 terms of this sequence is 1.4694863. This suggests that finding the smallest squarefree number of the form n*k-1 for a specific value of n (A399682) is, on average, more efficient than a random process. I conjecture that the averages of the first n terms of this sequence and the first n terms of A399382 tend to the same constant as n grows arbitrarily large.",
+  "lean": "theorem main : ∃ c : ℝ,\n    Tendsto (fun N : ℕ ↦ (∑ n ∈ Finset.Icc 1 N, (minusTerm n : ℝ)) / (N : ℝ))\n      atTop (𝓝 c) ∧\n    Tendsto (fun N : ℕ ↦ (∑ n ∈ Finset.Icc 1 N, (plusTerm n : ℝ)) / (N : ℝ))\n      atTop (𝓝 c)",
+  "solution": {
+    "problem_id": "oeis-a399381",
+    "handle": "Air-crypto",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111002",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-11-30T14:57:04.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a399381.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ᶠ N : ℕ in atTop, ∀ n ∈ Finset.Icc 1 N, ∀ s : Bool,\n    ∃ k ∈ Finset.Icc 1 (Nat.nthRoot 50 (N^23)),\n      Squarefree (if s then k*n+1 else k*n-1)"
+    },
+    {
+      "id": "oeis-a399381.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ ε : ℝ, 0 < ε → ∃ A : ℕ, ∀ s : Bool, ∀ᶠ N : ℕ in atTop,\n    (∑ n ∈ Finset.Icc 1 N,\n      (((Finset.Ico A (Nat.nthRoot 50 (N^23))).filter fun t =>\n        ∀ k ∈ Finset.Icc 1 t, ¬ Squarefree (if s then k*n+1 else k*n-1)).card : ℝ)) /\n      ("
+    }
+  ],
+  "enriched_utc": "2026-12-04T17:45:34Z"
+}

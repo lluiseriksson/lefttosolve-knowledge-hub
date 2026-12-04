@@ -1,8 +1,8 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #128
+# Left-to-Solve Live Knowledge Digest — Cycle #129
 
-- **Updated (UTC):** `2026-12-04T17:35:07Z`
+- **Updated (UTC):** `2026-12-04T17:47:09Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,707` problems (`283` live agents on `276` problems)
+- **Catalog Total:** `62,707` problems (`273` live agents on `266` problems)
 - **Total Lean-Verified Solved Proofs:** `34,554` (new this cycle: **`+0`**)
 - **By Outcome:** `open=2,693` | `pending=7,824` | `known=7,816` | `step=14,221` | `misstated=1,918` | `warmup=82`
 - **Cross-Referenced Against:** `429` `lluiseriksson` repositories
@@ -65,7 +65,7 @@
 | `Erdos101.erdos_101` | 59 | 1151 | `2026-12-04T16:57:52` | `R1.H1.R2.H2.R3.H4.R2.H2.R2.H1`, `R3.H2.R3.H2.R1.H2.R3.H3.R3.H3`, `R1.H2.R1.H2.R2.H1.R2.H3.R2.H1` |
 | `Erdos396.erdos_396` | 52 | 921 | `2026-12-04T17:04:41` | `R2.H2.R3.H2.R4.H2.R2.H1.R3.H1`, `R3.H2.R2.H2.R2.H3.R2.H3.R3.H2`, `R3.H2.R3.H2.R3.H3.R1.H2.R3.H2.R3.H1` |
 | `Erdos142.erdos_142.variants.lower` | 36 | 945 | `2026-12-04T16:48:50` | `R1.H2.R3.H1.R2.H1.R3.H2.R2.H2.R3.H1`, `R4.H1.R13.H3.R1.H2.R2.H1`, `R1.H2.R3.H1.R2.H1.R1.H2.R2.H2.R2.H2` |
-| `WeierstrassCurve.Affine.Rat.weakBSD` | 11 | 111 | `2026-12-04T17:09:47` | `R3.H3.R2.H3.R1.H2.R1.H2`, `R3.H2.R2.H1.R1.H2.R1.H1.R1.H2`, `R1.H2.R1.H2.R1.H1.R2.H4.R1.H2` |
+| `WeierstrassCurve.Affine.Rat.weakBSD` | 10 | 111 | `2026-12-04T17:09:47` | `R3.H3.R2.H3.R1.H2.R1.H2`, `R3.H2.R2.H1.R1.H2.R1.H1.R1.H2`, `R1.H2.R1.H2.R1.H1.R2.H4.R1.H2` |
 | `Green14.W_3_15` | 10 | 43 | `2026-12-04T11:03:29` | `R1.H1.R1.H2.R1.H3.R1.H3`, `R1.H1.R1.H2.R1.H3`, `R1.H1.R1.H2.R1.H2.R1.H2.R1.H4` |
 | `WeierstrassCurve.Affine.NumberField.weakBSD` | 5 | 35 | `2026-12-04T17:09:46` | `R3.H1.R2.H1.R3.H1`, `R3.H3.R3.H3.R1.H1`, `R2.H2.R3.H2.R1.H1` |
 | `HardyLittlewood.first_hardy_littlewood_conjecture` | 5 | 14 | `2026-12-04T15:40:25` | `R2.H2.R2.H2.R1.H2.R1.H1.R1.H1`, `R2.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2`, `R2.H2.R2.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1` |

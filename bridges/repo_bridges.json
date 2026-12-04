@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-04T17:35:07Z",
-  "cycle": 128,
-  "count": 2812,
+  "updated_utc": "2026-12-04T17:47:09Z",
+  "cycle": 129,
+  "count": 2827,
   "items": [
     {
       "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H2.R2.H2.R3.H1.R1.H1",
@@ -83704,6 +83704,36 @@
       "priority_score": 76
     },
     {
+      "problem_id": "mo-129865",
+      "title": "Possible orders of products of 2 involutions which interchange disjoint residue classes of the integers",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-11-30T22:54:48.690701+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110005",
+      "fields": [
+        "Group Theory",
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_129865",
+      "proofFile": "proofs/mo-129865.lean",
+      "lean_preview": "theorem main : {k : ℕ | 0 < k ∧ ∃ r₁ m₁ r₂ m₂ r₃ m₃ r₄ m₄ : ℤ,\n    Admissible r₁ m₁ r₂ m₂ ∧ Admissible r₃ m₃ r₄ m₄ ∧\n    (classTransposition r₁ m₁ r₂ m₂ ∘ classTransposition r₃ m₃ r₄ m₄)^[k] = id ∧\n    ∀ j, 0 < j → j < k →\n      (classTransposition r₁ m₁ r₂ m₂ ∘ classTransposition r₃ m₃ r₄ m₄)^[j] ≠",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "border-vp-vnp-residue-certificates",
+        "det-matrix-product-verification-certificates",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 84
+    },
+    {
       "problem_id": "oeis-a364367",
       "title": "A364367: An irregular triangle read by rows, the 4th row-symmetric Fibonaccian triangle: T(n,k) is the Whitney number of level k of the (4,",
       "outcome": "pending",
@@ -83821,6 +83851,29 @@
       ],
       "top_repo_score": 7,
       "priority_score": 112
+    },
+    {
+      "problem_id": "oeis-a325023",
+      "title": "A325023: Multiperfect numbers m from A007691 such that m*(m-tau(m))/sigma(m) is an integer h, where k-tau(k) is the number of nondivisors o",
+      "outcome": "known",
+      "polarity": "disproof",
+      "created_at": "2026-11-30T22:48:22.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/109575",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a325023",
+      "proofFile": "proofs/oeis-a325023.lean",
+      "lean_preview": "theorem main :\n    {m : ℕ | IsTerm m} =\n      {m : ℕ | 0 < m ∧ m ∣ sigma m ∧ sigma m ∣ m * tau m ∧ sigma m ∣ m * (m - tau m)}",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 61
     },
     {
       "problem_id": "mo-275874",
@@ -84562,6 +84615,40 @@
       "priority_score": 135
     },
     {
+      "problem_id": "arxiv-2406.02440",
+      "title": "Simplicial complexes and matroids with vanishing $T^2$",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-11-30T17:03:07.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112184",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2406_02440",
+      "proofFile": "proofs/arxiv-2406.02440.lean",
+      "lean_preview": "theorem main :\n    ∀ (K : Type u) [Field K] (n : ℕ) (M : Matroid (Fin n)), M.E = Set.univ →\n      let Δ : Faces n := {F | M.Indep (F : Set (Fin n))}\n      CannotSplit Δ → T2Vanishes K Δ →\n      ∃ B : Finset (Fin n), M.IsBase (B : Set (Fin n)) ∧ n ≤ B.card + 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "matroid"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "qst-resolvent-monotones-complete-convertibility",
+        "erdos-128-one-fortieth",
+        "erdos86-c4-full-q4",
+        "lorentzian-matroid-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 109
+    },
+    {
       "problem_id": "mo-357905",
       "title": "A (discontinuous) Initial value problem with exactly two solutions",
       "outcome": "pending",
@@ -84803,6 +84890,37 @@
       "priority_score": 78
     },
     {
+      "problem_id": "mo-33275",
+      "title": "fast merging of orthogonal bases",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-11-30T16:38:50.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/95411",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_33275",
+      "proofFile": "proofs/mo-33275.lean",
+      "lean_preview": "theorem main : ∀ (𝕜 : Type) [RCLike 𝕜] (m a b : ℕ)\n    (U : Fin a → EuclideanSpace 𝕜 (Fin m)) (V : Fin b → EuclideanSpace 𝕜 (Fin m)),\n    Orthonormal 𝕜 U → Orthonormal 𝕜 V →\n    let R := fun j => V j - ∑ i, inner 𝕜 (U i) (V j) • U i\n    let Q := gramSchmidtNormed 𝕜 R\n    let W := fun j : {j // Q j ≠",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "orthogonal-minimax-coherence-and-conference-rigidity",
+        "cogentic-l13-factorization-certificates",
+        "point-span-tangent-absorption",
+        "respaldo-point-span-tangent-absorption",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 84
+    },
+    {
       "problem_id": "oeis-a241786",
       "title": "A241786: Smallest k such that the number of the first even exponents in prime power factorization of (2*k)! is n, or a(n)=0 if there is no ",
       "outcome": "pending",
@@ -85020,6 +85138,31 @@
       "priority_score": 106
     },
     {
+      "problem_id": "oeis-a265225",
+      "title": "A265225: Total number of ON (black) cells after n iterations of the \"Rule 54\" elementary cellular automaton starting with a single ON (blac",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-11-30T16:11:14.723166+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/73501",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a265225",
+      "proofFile": "proofs/oeis-a265225.lean",
+      "lean_preview": "theorem main :\n    (∀ n : ℕ, (a n : ℚ) = ((n : ℚ)+1)*(2*(n : ℚ)-(-1 : ℚ)^n+5)/4) ∧\n    (∀ n : ℕ, 5 ≤ n → a n = a (n-1) + 2*a (n-2) - 2*a (n-3) - a (n-4) + a (n-5)) ∧\n    (PowerSeries.mk (fun n => (a n : ℚ)) * ((1-X)^3*(1+X)^2 : ℚ⟦X⟧) = 1+3*X) ∧\n    (∀ n : ℕ, a n = (n : ℤ)+1+((n : ℤ)+1)*(((n+1)/2 : ℕ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "artin"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 59
+    },
+    {
       "problem_id": "oeis-a177431",
       "title": "A177431: a(n) = sqrt(A177430(n)) where A177430 is the least monotonically increasing logarithmic derivative consisting of only squares.",
       "outcome": "pending",
@@ -85127,6 +85270,34 @@
       ],
       "top_repo_score": 6,
       "priority_score": 79
+    },
+    {
+      "problem_id": "oeis-a259598",
+      "title": "A259598: Number of representations of n as u(h) + v(k), where u = A000201 (lower Wythoff numbers), v = A001950 (upper Wythoff numbers), h>=",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-11-30T15:58:57.361038+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/73359",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a259598",
+      "proofFile": "proofs/oeis-a259598.lean",
+      "lean_preview": "theorem main :\n    {n : ℕ | 1 ≤ n ∧ r n = 0} = {n : ℕ | ∃ m : ℕ, 3 ≤ m ∧ n = Nat.fib m - 1} ∧\n    {n : ℕ | 1 ≤ n ∧ r n = 1} = {n : ℕ | ∃ m : ℕ, 3 ≤ m ∧ n = 2 * Nat.fib m - 1} ∧\n    {n : ℕ | 1 ≤ n ∧ r n = 2} =\n      {n : ℕ | ∃ m : ℕ, 4 ≤ m ∧ n = Nat.fib (m - 1) + Nat.fib (m + 1) - 1}",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "unary-tracker-t-count-lower-bounds",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 59
     },
     {
       "problem_id": "oeis-a353990",
@@ -85960,6 +86131,309 @@
       ],
       "top_repo_score": 6,
       "priority_score": 77
+    },
+    {
+      "problem_id": "oeis-a065486",
+      "title": "A065486: Decimal expansion of Product_{p prime} (1 + 1/(p+1)^2).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-11-30T15:00:06.179753+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111440",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a065486",
+      "proofFile": "proofs/oeis-a065486.lean",
+      "lean_preview": "theorem main :\n    Asymptotics.IsEquivalent Filter.atTop (fun x : ℕ => (S x : ℝ)) (fun x : ℕ => c * (x : ℝ) ^ 2)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "det-matrix-product-verification-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "mo-331354",
+      "title": "The abc conjecture modulo variety",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-11-30T15:00:00.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111357",
+      "fields": [
+        "Algebraic Geometry",
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_331354",
+      "proofFile": "proofs/mo-331354.lean",
+      "lean_preview": "theorem main : OrdinaryABC ↔ VarietyABC",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "abc",
+        "elliptic",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "curve-isoperimetric-csf-geometry",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-heat-collapse",
+        "coding-theory-delsarte-ml-geometry",
+        "polynomial-master-equations-certificates",
+        "coding-discrete-information-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "oeis-a133954",
+      "title": "A133954: Difference between the numbers of nonnegative evil and odious multiples of pn less than 2^pn, where p_n = n-th prime.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-11-30T15:00:00.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111268",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a133954",
+      "proofFile": "proofs/oeis-a133954.lean",
+      "lean_preview": "theorem main : ∀ p : ℕ, p.Prime →\n    (D p = p → orderOf (2 : ZMod p) = p - 1) ∧\n    (D p = -(p : ℤ) → p % 4 = 3 ∧ orderOf (-2 : ZMod p) = p - 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "arxiv-2611.02191",
+      "title": "Graphs versus loopless digraphs with a given degree sequence, and convergence of uniformly random graphs at every density",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-11-30T14:59:59.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111083",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2611_02191",
+      "proofFile": "proofs/arxiv-2611.02191.lean",
+      "lean_preview": "theorem main :\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (n : ℕ), 0 < n → ∀ d : Fin n → ℕ,\n        (∀ i, 0 < d i) → Nonempty (Graphs d) →\n        Real.sqrt (Nat.card (Digraphs d) : ℝ) *\n          Real.exp (-C * (n : ℝ) * Real.log (2 + edgeCount d / (n : ℝ))) ≤\n          (Nat.card (Graphs d) : ℝ)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "circuit",
+        "colouring",
+        "entropy",
+        "euler",
+        "graph",
+        "ring",
+        "van der waerden"
+      ],
+      "matched_repos": [
+        "jordan-spin-factor-and-lie-border-rank",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "paper151-sharp-low-degree-spectral-tests",
+        "continuum-edge-certificates",
+        "erdos-1033-triangle-degree-sum",
+        "hypercube-edge-c6-q4"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 154
+    },
+    {
+      "problem_id": "mo-333947",
+      "title": "Polish groups with no small subgroups",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-11-30T14:59:59.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111073",
+      "fields": [
+        "Group Theory",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_333947",
+      "proofFile": "proofs/mo-333947.lean",
+      "lean_preview": "theorem main : ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G],\n    PolishSpace G → ¬ LocallyCompactSpace G → (¬ ∀ a b : G, a * b = b * a) → ProDiscrete G →\n    ∃ U ∈ nhds (1 : G), ∀ H : Subgroup G, (H : Set G) ⊆ U → H = ⊥",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "lie group"
+      ],
+      "matched_repos": [
+        "qst-resolvent-monotones-complete-convertibility",
+        "quantum-entropic-metric-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "canonical-stiefel-lie-synchronization-dichotomy",
+        "nonabelian-hypercube-plaquette-curvature"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "oeis-a399381",
+      "title": "A399381: a(n) is the minimum positive integer k such that k*n-1 is squarefree.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-11-30T14:57:04.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111002",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a399381",
+      "proofFile": "proofs/oeis-a399381.lean",
+      "lean_preview": "theorem main : ∃ c : ℝ,\n    Tendsto (fun N : ℕ ↦ (∑ n ∈ Finset.Icc 1 N, (minusTerm n : ℝ)) / (N : ℝ))\n      atTop (𝓝 c) ∧\n    Tendsto (fun N : ℕ ↦ (∑ n ∈ Finset.Icc 1 N, (plusTerm n : ℝ)) / (N : ℝ))\n      atTop (𝓝 c)",
+      "open_steps_remaining": [
+        "oeis-a399381.R1.H1"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "erdos-36-minimum-overlap",
+        "heisenberg-large-davenport",
+        "nearly-optimal-integer-roots-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 77
+    },
+    {
+      "problem_id": "mo-266207",
+      "title": "Are extremal tournament matrices always circulant or 'almost circulant'?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-11-30T14:57:02.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110946",
+      "fields": [
+        "Number Theory",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_266207",
+      "proofFile": "proofs/mo-266207.lean",
+      "lean_preview": "theorem main :\n    ∀ k : ℕ, 1 ≤ k → (4 * k - 1).Prime →\n      (∀ M : Matrix (Fin (4 * k - 1)) (Fin (4 * k - 1)) ℤ[X], IsA (4 * k - 1) M →\n        ∃ x0 : ℤ, ∀ x : ℤ, x0 ≤ x → (M.det).eval x ≤ (D k).eval x) ∧\n      ∃ c : Fin (4 * k - 1) → ℤ[X], IsA (4 * k - 1) (circ (4 * k - 1) c) ∧\n        (circ (4 *",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "extremal",
+        "graph",
+        "matrix",
+        "polynomial",
+        "prime"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "spectral-graph-extremal-geometry",
+        "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition",
+        "continuum-edge-certificates",
+        "heisenberg-large-davenport"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 153
+    },
+    {
+      "problem_id": "mo-456377",
+      "title": "Bounding a sum of reciprocals of square-free integers",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-11-30T14:57:01.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110834",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_456377",
+      "proofFile": "proofs/mo-456377.lean",
+      "lean_preview": "theorem main : ∀ k n : ℕ, 1 ≤ k → 1 ≤ n → ∃ P : ℕ → ℕ,\n    (∀ N ∈ A k n, P N ∣ N ∧ (P N).primeFactors.card = k ∧ P N < N / P N) ∧\n    ∑ N ∈ A k n, (1 : ℝ) / N ≤ 1 / Real.sqrt n * ∑ N ∈ A k n, (1 : ℝ) / P N",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "unitary-multiplicative-finite-free-info",
+        "vinogradov-two-source-extractors-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "cogentic-l13-factorization-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "oeis-a398064",
+      "title": "A398064: Decimal expansion of Hadamard's Gamma function at x = 1/4.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-11-30T14:52:24.186116+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110360",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a398064",
+      "proofFile": "proofs/oeis-a398064.lean",
+      "lean_preview": "theorem main :\n    (∀ x : ℝ, (∀ m : ℕ, x ≠ (m : ℝ)) →\n      Filter.Tendsto (S x) Filter.atTop (nhds (hadamardH (x + 1)))) ∧\n    (∀ m : ℕ, Filter.Tendsto (S (m : ℝ)) Filter.atTop (nhds (Nat.factorial m : ℝ)))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "euler",
+        "hadamard"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 112
     },
     {
       "problem_id": "Erdos1086.erdos_1086.variants.raz_sharir",

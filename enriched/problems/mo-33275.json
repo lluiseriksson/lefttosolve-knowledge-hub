@@ -1,0 +1,36 @@
+{
+  "id": "mo-33275",
+  "title": "fast merging of orthogonal bases",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/33275",
+  "module": "OMAStatements.S_mo_33275",
+  "file": "statements/mo-33275.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-33275.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two matrices $U_1, U_2$, we can use QR factorization to find orthogonal basis for the subspace spanned by (columns of) $\\begin{bmatrix}U_1,U_2\\end{bmatrix}$.\n\nNow this generally makes no use of the fact that columns of $U_1, U_2$ might already be orthogonal bases themselves (i.e., unit length, orthogonal).\n\nWhat is the fastest (or at least fast) way to construct orthogonal basis $U$ such that $\\text{span}(U)=\\text{span}(\\begin{bmatrix}U_1,U_2\\end{bmatrix})$, if we know that $U_1$ and $U_2$ are already orthogonal bases themselves? \n\nAnd as a bonus question ;) -- can such algorithm be expressed on top of BLAS routines over $U_1, U_2$, or do we have to get our hands dirty in explicit loops?\n\nEDIT: consistently adding the word \"orthogonal\" :-)",
+  "lean": "theorem main : ∀ (𝕜 : Type) [RCLike 𝕜] (m a b : ℕ)\n    (U : Fin a → EuclideanSpace 𝕜 (Fin m)) (V : Fin b → EuclideanSpace 𝕜 (Fin m)),\n    Orthonormal 𝕜 U → Orthonormal 𝕜 V →\n    let R := fun j => V j - ∑ i, inner 𝕜 (U i) (V j) • U i\n    let Q := gramSchmidtNormed 𝕜 R\n    let W := fun j : {j // Q j ≠ 0} => Q j\n    Orthonormal 𝕜 (Sum.elim U W) ∧\n      span 𝕜 (range U ∪ range W) = span 𝕜 (range U ∪ range V)",
+  "solution": {
+    "problem_id": "mo-33275",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/95411",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-11-30T16:38:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:45:45Z"
+}

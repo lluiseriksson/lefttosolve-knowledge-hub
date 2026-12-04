@@ -1,0 +1,37 @@
+{
+  "id": "mo-333947",
+  "title": "Polish groups with no small subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/333947",
+  "module": "OMAStatements.S_mo_333947",
+  "file": "statements/mo-333947.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333947.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definitions.\n\n• A Polish group is a topological group $G$ that is homeomorphic to a separable complete metric space.\n\n• A group $G$ has no small subgroups if there exists a neighborhood $U$ of the identity that contains no nontrivial subgroup of $G$.\n\nExample. All finite dimensional Lie groups with a countable number of components are Polish groups, and it is well-known (see here) that a Lie group $G$ has no small subgroups. (Note that the proof of this fact crucially relies on the exponential map.)\n\nI am interested in understanding when certain Polish groups will have no small subgroups. In particular, I have two questions.\n\nQuestion 1. Are there examples of non-locally compact Polish groups which have no small subgroups? Edit. YCor has provided an example in the comments of such a group.\n\nQuestion 2. If the answer to Question 1 is yes, are there conditions on a non-locally compact Polish group which ensure that it has no small subgroups?\n\nNote. Due to results of Gleason and Montgomery--Zippin, a locally compact group with no small subgroups is a Lie group. \n\nEdit. Since Question 2 is a bit too vague, I wanted to ask a follow up question, which is more precise.\n\nQuestion 3. Is it …",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G],\n    PolishSpace G → ¬ LocallyCompactSpace G → (¬ ∀ a b : G, a * b = b * a) → ProDiscrete G →\n    ∃ U ∈ nhds (1 : G), ∀ H : Subgroup G, (H : Set G) ⊆ U → H = ⊥",
+  "solution": {
+    "problem_id": "mo-333947",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111073",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-11-30T14:59:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:45:36Z"
+}

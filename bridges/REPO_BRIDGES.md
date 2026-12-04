@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-04T17:35:07Z` (Cycle #128). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-04T17:47:09Z` (Cycle #129). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (1258 enriched items)
+## Domain: `algebra_complexity_coding_info` (1265 enriched items)
 
 - **`WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R2.H4
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H1.R2.H4.R1.H2.json`
@@ -59,7 +59,7 @@ Updated `2026-12-04T17:35:07Z` (Cycle #128). Each entry includes the Lean 4 theo
   - Repos: `pde-semigroup-robin-blowup-timestepping`, `extension-complexity-nonadditivity-certificates`, `vinogradov-two-source-extractors-certificates`, `extension-complexity-cartesian-certificates` | Detail: `enriched/problems/mo-397528.json`
   - Lean: `theorem main :     ∀ g : ℕ, {S : AddSubmonoid ℕ | ((S : Set ℕ)ᶜ).encard = g}.Finite`
 
-## Domain: `analytic_number_theory_arithmetic` (839 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (847 enriched items)
 
 - **`Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H2.R2.H2.R3.H1.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H2.R2.H2.R3.H1
   - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H2.R2.H2.R3.H1.R1.H1.json`
@@ -103,7 +103,7 @@ Updated `2026-12-04T17:35:07Z` (Cycle #128). Each entry includes the Lean 4 theo
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R41.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1
   - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R41.H2.json`
 
-## Domain: `erdos_combinatorics_graphs` (613 enriched items)
+## Domain: `erdos_combinatorics_graphs` (616 enriched items)
 
 - **`Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H2.R2.H2.R3.H1.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H2.R2.H2.R3.H1
   - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H2.R2.H2.R3.H1.R1.H1.json`
@@ -148,7 +148,7 @@ Updated `2026-12-04T17:35:07Z` (Cycle #128). Each entry includes the Lean 4 theo
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R3.H1.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R3.H1.R1.H1
   - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R1.H1.R3.H1.R1.H1.R1.H1.json`
 
-## Domain: `general` (509 enriched items)
+## Domain: `general` (512 enriched items)
 
 - **`WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R2.H3.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R2.H3.R1.H2
   - Repos: none | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R3.H3.R2.H3.R1.H2.R1.H2.json`
@@ -205,7 +205,7 @@ Updated `2026-12-04T17:35:07Z` (Cycle #128). Each entry includes the Lean 4 theo
 - **`mo-132182.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Blowing up spheres in a face centered cubic (fcc) packing geometry just enough to cover the volume of the lattice
   - Repos: `coding-discrete-information-geometry`, `coding-krawtchouk-chi2-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-132182.R1.H2.json`
 
-## Domain: `spectral_matrix_operator_pde` (754 enriched items)
+## Domain: `spectral_matrix_operator_pde` (758 enriched items)
 
 - **`mo-480767`** (`pending` / `proof`, 2026-12-04) — Upper and lower bounds for a Rademacher-type expectation
   - Repos: `openai-omega-nine-fourths-lower-bound-certificates`, `quantum-hedetniemi-operator-calculus`, `equiangular-lines-sharp-fixed-angle-families`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-480767.json`
@@ -267,7 +267,7 @@ Updated `2026-12-04T17:35:07Z` (Cycle #128). Each entry includes the Lean 4 theo
   - Repos: `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `matrix-verification-sharp-constant-and-nonscalar`, `orth-matrix-rep-phase-transition` | Detail: `enriched/problems/mo-479130.json`
   - Lean: `theorem main : ∀ (n : ℕ) (hn : 0 < n) (A : Matrix (Fin n) (Fin n) ℝ)     (hA : A.PosSemidef) (b : Fin n → ℝ) (r : ℝ), 0 ≤ r →     stdGaussian (EuclideanSpace ℝ (Fin n))         {x `
 
-## Domain: `yang_mills_lattice_qft` (83 enriched items)
+## Domain: `yang_mills_lattice_qft` (84 enriched items)
 
 - **`mo-244453`** (`pending` / `disproof`, 2026-12-04) — Lie algebra of invariant polynomials or invariant smooth functions
   - Repos: `dynamical-contraction-symplectic-geometry`, `differential-spectral-isoperimetric-geometry`, `symplectic-shadow-energy-geometry`, `coding-theory-delsarte-ml-geometry` | Detail: `enriched/problems/mo-244453.json`

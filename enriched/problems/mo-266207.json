@@ -1,0 +1,37 @@
+{
+  "id": "mo-266207",
+  "title": "Are extremal tournament matrices always circulant or 'almost circulant'?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/266207",
+  "module": "OMAStatements.S_mo_266207",
+  "file": "statements/mo-266207.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266207.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define an antisymmetric 1-x-matrix as an $n\\times n$ matrix $M=(m_{ij})$ with $m_{ii}=0$ and $\\{m_{ij},m_{ji}\\}=\\{1,x\\}$ for all $1\\le i<j\\le n$. Call their set $\\mathcal A_n$.\n\nThe setup is as here: I am interested in how big the determinant of such a matrix can be. \n\nFor this, we define again the following:\n\nFor polynomials $f(x)=f_nx^n+\\cdots+f_0$ and $g(x)=g_mx^m+\\cdots+g_0$ with $f_n,g_m>0$, we say that $f$ dominates $g$ if either $n>m$ or $(f_n,\\dots,f_0) \\succ (g_m, \\dots,g_0)$ in lexical order. Equivalently, $f(x)\\geqslant g(x)$ for large $x>x_0$.\n\nThe matrices of $\\mathcal A_n$ are in fact essentially the same as tournaments (i.e. complete graphs with oriented edges): Label the vertices $1,\\dots,n$ and give for $i\\ne j$ the edge $(i,j)$ the orientation $i\\to j$ iff $m_{ij}=x$.\nNow in the existing literature, tournaments are usually examined in terms of paths, cycles etc... I couldn't find anything related to the following I found experimentally:\n\n Conjecture: For a prime $n=4k-1$, the dominant determinant for a matrix of $\\mathcal A_n$ is $$(2k-1)(x+1)[kx^2-(2k-1)x+k]^{2k-1}$$ and is attained by a matrix which can be written after suitable line and column permutations in …",
+  "lean": "theorem main :\n    ∀ k : ℕ, 1 ≤ k → (4 * k - 1).Prime →\n      (∀ M : Matrix (Fin (4 * k - 1)) (Fin (4 * k - 1)) ℤ[X], IsA (4 * k - 1) M →\n        ∃ x0 : ℤ, ∀ x : ℤ, x0 ≤ x → (M.det).eval x ≤ (D k).eval x) ∧\n      ∃ c : Fin (4 * k - 1) → ℤ[X], IsA (4 * k - 1) (circ (4 * k - 1) c) ∧\n        (circ (4 * k - 1) c).det = D k ∧\n        ∀ M : Matrix (Fin (4 * k - 1)) (Fin (4 * k - 1)) ℤ[X], IsA (4 * k - 1) M →\n          M.det = D k → ∀ c' : Fin (4 * k - 1) → ℤ[X], IsA (4 * k - 1) (circ (4 * k - 1) c') →\n            ((∃ σ τ : Equiv.Perm (Fin (4 * k - 1)), M.submatrix σ τ = circ (4 * k - 1) c') ↔\n              (c' = c ∨ c' = fun m => c (-m)))",
+  "solution": {
+    "problem_id": "mo-266207",
+    "handle": "UlteriorAI",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110946",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-11-30T14:57:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:45:33Z"
+}

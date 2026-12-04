@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2406.02440",
+  "title": "Simplicial complexes and matroids with vanishing $T^2$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 39,
+  "ref": "https://arxiv.org/abs/2406.02440",
+  "module": "OMAStatements.S_arxiv_2406_02440",
+  "file": "statements/arxiv-2406.02440.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2406.02440.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we show that $T^2$ vanishes for all matroids of corank at most two and conjecture that all connected matroids with vanishing $T^2$ are of corank at most two.\n\nWe investigate quotients by radical monomial ideals for which $T^2$, the second cotangent cohomology module, vanishes. The dimension of the graded components of $T^2$, and thus their vanishing, depends only on the combinatorics of the corresponding simplicial complex. We give both a complete characterization and a full list of one dimensional complexes with $T^2=0$. We characterize the graded components of $T^2$ when the simplicial complex is a uniform matroid. Finally, we show that $T^2$ vanishes for all matroids of corank at most two and conjecture that all connected matroids with vanishing $T^2$ are of corank at most two.",
+  "lean": "theorem main :\n    ∀ (K : Type u) [Field K] (n : ℕ) (M : Matroid (Fin n)), M.E = Set.univ →\n      let Δ : Faces n := {F | M.Indep (F : Set (Fin n))}\n      CannotSplit Δ → T2Vanishes K Δ →\n      ∃ B : Finset (Fin n), M.IsBase (B : Set (Fin n)) ∧ n ≤ B.card + 2",
+  "solution": {
+    "problem_id": "arxiv-2406.02440",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112184",
+    "points": 39,
+    "contributors": null,
+    "created_at": "2026-11-30T17:03:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T17:45:44Z"
+}
