@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a262981",
+  "title": "A262981: Numbers k such that the least positive integer having exactly k divisors is divisible by k.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A262981",
+  "module": "OMAStatements.S_oeis_a262981",
+  "file": "statements/oeis-a262981.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a262981.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Vladimir Letsko, Dec 11 2016: The first comment in other words: a positive integer n is in this sequence iff A005179(n) is in A033950. Note that p! is in the sequence for all primes p. On the other hand, each number in the run from (2^n)! to q-1, where n>2 and q is the least prime greater than (2^n)!, isn't in the sequence. Let p be an odd prime and s > 0. Then p^s is in the sequence if and only if pi(p) <= s < p. Let k > 1. There are infinitely many k such that n^k is in the sequence. Some conjectures for a(n): 1. Let b be in a(n). Then A005179(b) is in a(n) too. In other words, A262983 is a subsequence of a(n). 2. Let b be any positive integer and b1 denote A005179(b), b2 denote A005179(b1), and so on. Then bk is in a(n) for some k.",
+  "lean": "theorem main :\n    (∀ b : ℕ, InSeq b → InSeq (A005179 b)) ∧\n      ∀ b : ℕ, 1 ≤ b → ∃ k : ℕ, 1 ≤ k ∧ InSeq (A005179^[k] b)",
+  "solution": {
+    "problem_id": "oeis-a262981",
+    "handle": "nijv",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139133",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-03T01:31:10.445197+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:56:55Z"
+}

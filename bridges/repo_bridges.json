@@ -1,8 +1,68 @@
 {
-  "updated_utc": "2026-12-04T03:46:58Z",
-  "cycle": 64,
-  "count": 1240,
+  "updated_utc": "2026-12-04T03:56:57Z",
+  "cycle": 65,
+  "count": 1256,
   "items": [
+    {
+      "problem_id": "oeis-a077128",
+      "title": "A077128: Smallest number greater than the previous term which is relatively prime to each of the group of the next n numbers.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T03:47:55.448226+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/72366",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a077128",
+      "proofFile": "proofs/oeis-a077128.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 1 ≤ n → (a n).Prime",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 112
+    },
+    {
+      "problem_id": "Erdos101.erdos_101.R1.H2.R1.H2.R1.H1.R3.H3.R3.H1",
+      "title": "Step H1 of Erdos101.erdos_101.R1.H2.R1.H2.R1.H1.R3.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-04T03:45:12.007031+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175317#proofs/Erdos101.erdos_101.R1.H2.R1.H2.R1.H1.R3.H3.R3.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos101_erdos_101_R1_H2_R1_H2_R1_H1_R3_H3_R3",
+      "proofFile": "proofs/Erdos101.erdos_101.R1.H2.R1.H2.R1.H1.R3.H3.R3.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-86-hypercube-c4",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
     {
       "problem_id": "mo-442265",
       "title": "Comparison principle for Elliptic PDE with exponential nonlinearity",
@@ -11157,6 +11217,70 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-91331",
+      "title": "disjoint subsets of a finite metric space of fixed size and fixed diameter",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T23:32:23.413195+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144403",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_91331",
+      "proofFile": "proofs/mo-91331.lean",
+      "lean_preview": "theorem main : ∀ (X : Type) [MetricSpace X] [Fintype X] [DecidableEq X]\n    (k : ℕ) (α : ℝ), 0 < k → α < Metric.diam (Set.univ : Set X) →\n    ∀ exactDiameter : Bool,\n    (∀ x : X, ∃ a : Finset X, x ∈ a ∧ admissible k α exactDiameter a) →\n      IsGreatest {m : ℕ | ∃ P : Finset (Finset X), P.card = m ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "openai-simple-polytope-diameter-certificates",
+        "quantum-entropic-metric-geometry",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "polytope-diameter-certificates",
+        "respaldo-p-vs-np-research-front"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-121972",
+      "title": "What machine learning algorithm is appropriate for predicting one time-series from another?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T23:31:46.967655+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-121972.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_121972",
+      "proofFile": "proofs/mo-121972.lean",
+      "lean_preview": "theorem main :\n    ∀ (k m : ℕ) (feature : List Fixation → ℚ → Fin (k+1))\n      (region : Point → Fin (m+1)) (fallback : Point) (start : Fin (m+1))\n      (training : List Session) (testTeacher : List Fixation) (testGrid : List ℚ),\n      let data := training.map (encode feature region fallback)\n      ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "rack"
+      ],
+      "matched_repos": [
+        "matrix-logdet-means-resolvent-perron",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "sis-epidemic-markov-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "markov-perturbation-variance-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
       "problem_id": "mo-116306",
       "title": "Transforming the Dirac Operator on $S^1$",
       "outcome": "pending",
@@ -11184,6 +11308,75 @@
         "harmonic-uncertainty-frame-geometry",
         "ising-hubbard-spectral-geometry",
         "jacobi-christoffel-toda-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-110295",
+      "title": "Research in Algebraic Geometry involving Filters.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T23:30:02.845905+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-110295.lean",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_110295",
+      "proofFile": "proofs/mo-110295.lean",
+      "lean_preview": "theorem main : ∀ (R : Type*) [CommRing R],\n    ∃ e : PrimeSpectrum R ≃ₜ FixedPrimeFilter (PrimeSpectrum R),\n      (∀ p Z, Z ∈ (e p).sets ↔ IsClosed Z ∧ p ∈ Z) ∧\n      (∀ F f, f ∈ (e.symm F).asIdeal ↔ zeroLocus ({f} : Set R) ∈ F.sets)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "asymptotic-spectrum-geometry-certificates",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "openai-tensor-asymptotic-spectrum-certificates",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "coding-discrete-information-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-338876",
+      "title": "On the values of $\\prod_{k=1}^{(p-1)/2}(e^{2\\pi i/12}-e^{2\\pi i k^2/p})$ for primes $p>3$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T23:22:23.507784+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144294",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_338876",
+      "proofFile": "proofs/mo-338876.lean",
+      "lean_preview": "theorem main :\n    ∀ p : ℕ, p.Prime → p % 24 = 19 → ∀ x y : ℤ, (p : ℤ) = (4 * x) ^ 2 + 3 * y ^ 2 →\n      s p = (-1 : ℂ) ^ ((((p - 19) / 24 : ℕ) : ℤ) + x) * ((1 + Complex.I) * (1 + (Real.sqrt 3 : ℂ)) / 2)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "class number",
+        "diophantine",
+        "prime"
+      ],
+      "matched_repos": [
+        "legendre-symbol-determinants-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "nearly-optimal-integer-roots-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates"
       ],
       "top_repo_score": 11,
       "priority_score": 108
@@ -11221,6 +11414,35 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-436058",
+      "title": "Getting analytic center manifolds",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T23:13:16.378431+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-436058.lean",
+      "fields": [
+        "Harmonic Analysis",
+        "Dynamical Systems"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_436058",
+      "proofFile": "proofs/mo-436058.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (f : (Fin n → ℝ) → (Fin n → ℝ))\n      (S : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ)) (C : Submodule ℝ (Fin n → ℝ)),\n      f 0 = 0 → AnalyticAt ℝ f 0 →\n      (∀ x, S (S x) = x) →\n      (∀ x, f (S x) = S (f x)) →\n      (∀ x, x ∈ C ↔ IsCenterVector (fderiv ℝ f 0) x) →\n      (∀ x, S x ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "many-body-filling-maintenance-floor",
+        "dynamical-contraction-symplectic-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "analytic-slice-partition-rank-separations-finite-fields"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 87
+    },
+    {
       "problem_id": "mo-429182",
       "title": "Characteristic of Sobolev space generated by Hörmander vector fields",
       "outcome": "pending",
@@ -11254,6 +11476,186 @@
       ],
       "top_repo_score": 15,
       "priority_score": 108
+    },
+    {
+      "problem_id": "mo-420243",
+      "title": "Birationally equivalent elliptic curves and singularities",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T23:11:20.450043+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-420243.lean",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_420243",
+      "proofFile": "proofs/mo-420243.lean",
+      "lean_preview": "theorem main :\n  (∀ a b c z w : ℂ, cubic a b c z w → z ≠ a →\n    quartic a b c (X a b z w) (Y a b z w) ∧\n    Z a (X a b z w) (Y a b z w) = z ∧\n    W a b (X a b z w) (Y a b z w) = w) ∧\n  (∀ a b c x y : ℂ, quartic a b c x y → x^2-y-3*a ≠ 0 →\n    cubic a b c (Z a x y) (W a b x y) ∧ Z a x y ≠ a ∧\n    X ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "elliptic"
+      ],
+      "matched_repos": [
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "stochastic-martingale-markov-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "dynamical-contraction-symplectic-geometry",
+        "nearly-optimal-integer-roots-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-355217",
+      "title": "Pullback connection and diffeomorphism of the base",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T23:09:35.09615+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-355217.lean",
+      "fields": [
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_355217",
+      "proofFile": "proofs/mo-355217.lean",
+      "lean_preview": "theorem main :\n (∀ {B V : Type} [NormedAddCommGroup B] [NormedSpace ℝ B] [NormedAddCommGroup V] [NormedSpace ℝ V]\n    (A C : B → B → V →L[ℝ] V) (p : B → B) (a : B → V ≃L[ℝ] V) (x v : B),\n    let u := fun y => (a y : V →L[ℝ] V)\n    let b := fun y => ((a y).symm : V →L[ℝ] V)\n    DifferentiableAt ℝ u x",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "submodular-base-polytope-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "quantum-entropic-metric-geometry",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-282601",
+      "title": "Integral of Gaussian curvature multiplied by mean curvature",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T23:05:48.084272+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-282601.lean",
+      "fields": [
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_282601",
+      "proofFile": "proofs/mo-282601.lean",
+      "lean_preview": "theorem main :\n    (∀ r : ℝ, 0 < r → roundIntegral r = 4 * Real.pi / r) ∧\n    ¬ (∃ c : ℝ, ∀ r : ℝ, 0 < r → roundIntegral r = c)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "euler"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "positive-curvature-clique-exclusion-certificates",
+        "harmonic-uncertainty-frame-geometry",
+        "stochastic-martingale-markov-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-277581",
+      "title": "Why the definition of Weil cohomology theory need the coefficients field to be of characteristic 0",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T23:05:45.380159+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-277581.lean",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_277581",
+      "proofFile": "proofs/mo-277581.lean",
+      "lean_preview": "theorem main : ∀ (K : Type*) [Field K] (H₀ H₂ : Type*)\n    [AddCommGroup H₀] [Module K H₀] [Nontrivial H₀]\n    [AddCommGroup H₂] [Module K H₂]\n    (c₁ : ℤ →+ H₂) (cup : H₂ →ₗ[K] H₀ →ₗ[K] H₂),\n    (∀ n : ℤ, 0 < n → Function.Injective (cup (c₁ n))) → CharZero K",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-entropic-metric-geometry",
+        "boolean-fourier-arrow-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-220076",
+      "title": "ricci flow on surfaces",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T23:02:19.264198+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-220076.lean",
+      "fields": [
+        "Differential Geometry",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_220076",
+      "proofFile": "proofs/mo-220076.lean",
+      "lean_preview": "theorem main :\n    ∀ (X : Type) (r C : ℝ) (R : ℝ → X → ℝ),\n      r < 0 → 0 ≤ C →\n      (∀ t : ℝ, 0 ≤ t → ∀ x, |R t x - r| ≤ C * Real.exp (r * t)) →\n      ∃ T : ℝ, 0 ≤ T ∧ ∀ t : ℝ, T ≤ t → ∀ x,\n        4 * R t x - 3 * r ≤ r / 2 ∧\n        ∀ q h d l : ℝ, 0 ≤ q → 0 ≤ h →\n          d = l - 2 * h + (4 * R",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "q-deformed-discrete-ricci-curvature",
+        "curve-isoperimetric-csf-geometry",
+        "frame-erasure-grassmannian-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "oeis-a354798",
+      "title": "A354798: Indices of terms in A354169 that are not powers of 2.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T22:55:17.667244+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/oeis-a354798.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a354798",
+      "proofFile": "proofs/oeis-a354798.lean",
+      "lean_preview": "theorem main :\n    (∀ n, 1 ≤ n → n ≤ 12 → a n = [0, 5, 9, 13, 15, 19, 21, 25, 29, 31, 33, 37].getD (n - 1) 0) ∧\n    (∀ n i j : ℕ, 13 ≤ n → F i ≤ n → n < F (i + 1) → n = F i + j →\n      a n = V i + f j)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
     },
     {
       "problem_id": "oeis-a327297",
@@ -11292,6 +11694,38 @@
       ],
       "top_repo_score": 7,
       "priority_score": 112
+    },
+    {
+      "problem_id": "oeis-a296625",
+      "title": "A296625: a(n) is the total multiplicity of all products of Schur functions s(lambda)*s(lambda) with lambda a partition of n.",
+      "outcome": "known",
+      "polarity": "disproof",
+      "created_at": "2026-12-03T22:54:43.977174+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/oeis-a296625.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a296625",
+      "proofFile": "proofs/oeis-a296625.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, totalLRMultiplicity n = totalDominoTilings (2 * n)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "schur"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "nearly-optimal-integer-roots-certificates",
+        "offdiag-ramsey-multiplicity-k4-k5",
+        "paper150-higher-dim-partitions",
+        "ramsey-multiplicity-k4-k5"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
     },
     {
       "problem_id": "arxiv-2112.01976",
@@ -27085,6 +27519,65 @@
       ],
       "top_repo_score": 5,
       "priority_score": 74
+    },
+    {
+      "problem_id": "mo-214710",
+      "title": "bijection between S-modules and Schur functors",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T01:43:57.835126+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139266",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_214710",
+      "proofFile": "proofs/mo-214710.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (K M : Type*) [Field K] [AddCommGroup M] [Module K M]\n    (ρ : Equiv.Perm (Fin n) →* (M ≃ₗ[K] M)),\n    ∃ e : M →ₗ[K] SchurDegree ρ, Function.Injective e ∧\n      LinearMap.range e = multilinearPart ρ ∧\n      ∀ (g : Equiv.Perm (Fin n)) (a : M), e (ρ g a) = term ρ g a",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "schur"
+      ],
+      "matched_repos": [
+        "respaldo-lean-gaussian-field"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "oeis-a262981",
+      "title": "A262981: Numbers k such that the least positive integer having exactly k divisors is divisible by k.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-03T01:31:10.445197+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139133",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a262981",
+      "proofFile": "proofs/oeis-a262981.lean",
+      "lean_preview": "theorem main :\n    (∀ b : ℕ, InSeq b → InSeq (A005179 b)) ∧\n      ∀ b : ℕ, 1 ≤ b → ∃ k : ℕ, 1 ≤ k ∧ InSeq (A005179^[k] b)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "nearly-optimal-integer-roots-certificates",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
     },
     {
       "problem_id": "mo-141895",

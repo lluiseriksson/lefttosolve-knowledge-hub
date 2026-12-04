@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-04T03:46:58Z` (Cycle #64). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-04T03:56:57Z` (Cycle #65). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (626 enriched items)
+## Domain: `algebra_complexity_coding_info` (633 enriched items)
 
+- **`oeis-a077128`** (`pending` / `proof`, 2026-12-04) — A077128: Smallest number greater than the previous term which is relatively prime to each of the group of the next n numbers.
+  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a077128.json`
+  - Lean: `theorem main : ∀ n : ℕ, 1 ≤ n → (a n).Prime`
 - **`mo-87109`** (`pending` / `proof`, 2026-12-04) — Recurrence for sets of finite measure on infinite measure space
   - Repos: `ternary-cap-set-growth-certificates`, `dynamical-contraction-symplectic-geometry` | Detail: `enriched/problems/mo-87109.json`
   - Lean: `theorem main : ∀ {X : Type*} [MeasurableSpace X] (μ : Measure X), μ Set.univ = ⊤ →     ∀ (T : Equiv.Perm X), MeasurePreserving (fun x : X => T x) μ μ →     Measurable (fun x : X =>`
@@ -57,11 +60,12 @@ Updated `2026-12-04T03:46:58Z` (Cycle #64). Each entry includes the Lean 4 theor
   - Lean: `theorem main : ∀ (G : Type*) [Nonempty G] (p : List G → G),     HasGroupProducts p ↔ ∃ group : Group G,       letI : Group G := group       ∀ xs : List G, xs ≠ [] → p xs = xs.prod`
 - **`oeis-a291855.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of A291855: Numbers k such that gpf(2^k - 1) - 1 is not divisible by k.
   - Repos: `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `complex-polynomial-szego-mahler-geometry`, `polynomial-decomposition-reconfig-certificates` | Detail: `enriched/problems/oeis-a291855.R1.H1.json`
-- **`ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R2.H4.R1.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R2.H4
-  - Repos: `ym-d4-zero-margin-alln-osfp-infvol-su11dk-sym-v24-z2l-mc` | Detail: `enriched/problems/ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable.R2.H4.R1.H2.json`
 
-## Domain: `analytic_number_theory_arithmetic` (352 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (358 enriched items)
 
+- **`oeis-a077128`** (`pending` / `proof`, 2026-12-04) — A077128: Smallest number greater than the previous term which is relatively prime to each of the group of the next n numbers.
+  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a077128.json`
+  - Lean: `theorem main : ∀ n : ℕ, 1 ≤ n → (a n).Prime`
 - **`mo-442265`** (`pending` / `disproof`, 2026-12-04) — Comparison principle for Elliptic PDE with exponential nonlinearity
   - Repos: `pde-semigroup-robin-blowup-timestepping`, `pde-spectral-energy-cfl-geometry`, `magnetic-laplacian-frustration-geometry`, `sdpi-bhattacharyya-laplacian` | Detail: `enriched/problems/mo-442265.json`
   - Lean: `theorem main :     ∀ (n : ℕ), 2 ≤ n →     ∀ (R : ℝ), 0 < R →     ∀ (φ_rad ψ_rad : ℝ → ℝ),       let φ : EuclideanSpace ℝ (Fin n) → ℝ := fun x => φ_rad ‖x‖       let ψ : EuclideanSp`
@@ -118,12 +122,11 @@ Updated `2026-12-04T03:46:58Z` (Cycle #64). Each entry includes the Lean 4 theor
 - **`oeis-a194828`** (`pending` / `proof`, 2026-12-04) — A194828: Odd numbers n>5 in the representation n=2*p+q, p, q prime, q minimal, at which a larger q than for any smaller n is needed. A19482
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a194828.json`
   - Lean: `theorem main : ∀ n, recordTest n = true ↔ Record n`
-- **`oeis-a173817`** (`pending` / `proof`, 2026-12-04) — A173817: The half of sum of the numbers in the n-th row of Gilbreath's triangle (A036262).
-  - Repos: `erdos-1033-triangle-degree-sum`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a173817.json`
-  - Lean: `theorem main :     a173817 0 = 1 ∧     (∀ n, 2 * a173817 n = rowSum n) ∧     (∀ n, a173817 (n + 1) =       Nat.nth Nat.Prime (n + 1) / 2 + difference (n + 1) 0 / 2 + 1 +         ∑ `
 
-## Domain: `erdos_combinatorics_graphs` (236 enriched items)
+## Domain: `erdos_combinatorics_graphs` (237 enriched items)
 
+- **`Erdos101.erdos_101.R1.H2.R1.H2.R1.H1.R3.H3.R3.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos101.erdos_101.R1.H2.R1.H2.R1.H1.R3.H3
+  - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos101.erdos_101.R1.H2.R1.H2.R1.H1.R3.H3.R3.H1.json`
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R3.H2.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-04) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R3.H2.R1.H2
   - Repos: `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4`, `erdos-1033-triangle-degree-sum` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R3.H2.R1.H2.R1.H1.json`
 - **`Erdos665.erdos_665.R2.H2`** (`step` / `proof`, 2026-12-04) — Step H2 of Erdős Problem 665
@@ -171,11 +174,8 @@ Updated `2026-12-04T03:46:58Z` (Cycle #64). Each entry includes the Lean 4 theor
 - **`mo-433613`** (`pending` / `proof`, 2026-12-04) — Robustness of largest singular vectors with respect to noise
   - Repos: `paper151-sharp-low-degree-spectral-tests`, `det-matrix-product-verification-certificates`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-433613.json`
   - Lean: `theorem main :     LeadingLine (0, 0) (1, 0) ∧     (∀ z : ℝ × ℝ, z ≠ 0 → LeadingLine z z ∧       ∀ w : ℝ × ℝ, LeadingLine z w → ∃ c : ℝ, c ≠ 0 ∧ w = (c * z.1, c * z.2)) ∧     ∀ σ :`
-- **`mo-339122`** (`pending` / `disproof`, 2026-12-04) — About monotonicity of parabolic Kazhdan Lusztig polynomials
-  - Repos: `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `complex-polynomial-szego-mahler-geometry`, `polynomial-decomposition-reconfig-certificates` | Detail: `enriched/problems/mo-339122.json`
-  - Lean: `theorem main : ∀ R P : W → W → Q, IsKL R P →   ∀ u v w, minRep u → minRep v → minRep w → br u v → br v w →     ∀ k : ℕ, (P v w).coeff k ≤ (P u w).coeff k`
 
-## Domain: `general` (190 enriched items)
+## Domain: `general` (193 enriched items)
 
 - **`oeis-a299640`** (`pending` / `proof`, 2026-12-04) — A299640: a(0) = 0, and for n > 0, (a(n)) gives the indices n for which d(n) < d(k) for k < n, where d is the difference sequence of (cos k 
   - Repos: none | Detail: `enriched/problems/oeis-a299640.json`
@@ -235,7 +235,7 @@ Updated `2026-12-04T03:46:58Z` (Cycle #64). Each entry includes the Lean 4 theor
   - Repos: `erdos-1033-triangle-degree-sum`, `openai-simple-polytope-diameter-certificates`, `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ` | Detail: `enriched/problems/oeis-a333852.json`
   - Lean: `theorem main :   ∀ (m : ℕ) (D : Finset (ZMod (m*m + m + 1))),     0 < m →     (∀ c : ZMod (m*m + m + 1), c ≠ 0 →       ∃! p : ZMod (m*m + m + 1) × ZMod (m*m + m + 1),         p.1 ∈`
 
-## Domain: `spectral_matrix_operator_pde` (402 enriched items)
+## Domain: `spectral_matrix_operator_pde` (404 enriched items)
 
 - **`mo-442265`** (`pending` / `disproof`, 2026-12-04) — Comparison principle for Elliptic PDE with exponential nonlinearity
   - Repos: `pde-semigroup-robin-blowup-timestepping`, `pde-spectral-energy-cfl-geometry`, `magnetic-laplacian-frustration-geometry`, `sdpi-bhattacharyya-laplacian` | Detail: `enriched/problems/mo-442265.json`

@@ -1,0 +1,36 @@
+{
+  "id": "mo-420243",
+  "title": "Birationally equivalent elliptic curves and singularities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/420243",
+  "module": "OMAStatements.S_mo_420243",
+  "file": "statements/mo-420243.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420243.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I got the following cubic elliptic curve from some physical problem $$E_c(\\mathbb{C}): w^2=4 z^3-zG_2-G_3,$$ where $G_2=3\n \\alpha ^2+\\gamma$ and $G_3=\\alpha ^3-\\alpha \\gamma\n -\\beta ^2$ for known real parameters $\\alpha,\\beta,\\gamma$. In fact, $\\alpha,\\beta,\\gamma$ are such that the roots of $E_c(\\mathbb{C})$ are real.\n\nUnder the birational change of variables $$ x\\to \\frac{w-\\beta }{2\n (z-\\alpha )} \\quad \\text{and} \\quad y\\to \\frac{(w-\\beta )^2}{4\n (z-\\alpha )^2}-2 z-\\alpha $$\nwith inverse\n$$ z\\to \\frac{1}{2}(x^2-y-\\alpha) \\quad \\text{and} \\quad w\\to x^3-xy-3x\\alpha+\\beta\n ,$$\nwe get a quartic curve $$E_q(\\mathbb{C}): y^2=x^4-6 \\alpha x^2+4\n \\beta x+\\gamma.$$\n\nI am interested in writing the integral $$\\xi(z):=\\int_\\infty^z \\frac{dz}{w},$$\ndefined on $E_c(\\mathbb{C})$ in terms of the variables on $E_q(\\mathbb{C})$. Using the above birational map and working out the Jacobian, I find $$\\int_\\infty^{z(x)} \\frac{dz}{w}=\\int_\\infty^{x(z)=\\frac{w(z)-\\beta }{2\n (z-\\alpha )}}\\frac{dx}{y}.$$\nI tested this relation using NIntegrate[] in Mathematica and it seems the two integrals agree to arbitrary precision far from $z=\\alpha$. However, for $z\\sim \\alpha$, the LHS integral gives a finite …",
+  "lean": "theorem main :\n  (∀ a b c z w : ℂ, cubic a b c z w → z ≠ a →\n    quartic a b c (X a b z w) (Y a b z w) ∧\n    Z a (X a b z w) (Y a b z w) = z ∧\n    W a b (X a b z w) (Y a b z w) = w) ∧\n  (∀ a b c x y : ℂ, quartic a b c x y → x^2-y-3*a ≠ 0 →\n    cubic a b c (Z a x y) (W a b x y) ∧ Z a x y ≠ a ∧\n    X a b (Z a x y) (W a b x y) = x ∧\n    Y a b (Z a x y) (W a b x y) = y) ∧\n  (∀ a b c z w dz dw : ℂ, cubic a b c z w → z ≠ a →\n    2*w*dw = (12*z^2-(3*a^2+c))*dz →\n    w*((dw*(z-a)-(w-b)*dz)/(2*(z-a)^2)) = -Y a b z w*dz) ∧\n  (∀ a b c z w : ℂ, cubic a b c z w → z ≠ a → w+b ≠ 0 →\n    X a b z w = (4*z^2+4*a*z+a^2-c)/(2*(w+b))) ∧\n  (∀ a b c x y : ℂ, quartic a b c x y → x ≠ 0 →\n    let u := 1/x; let v := y/x^2\n    v^2 = 1-6*a*u^2+4*b*u^3+c*u^4 ∧\n      ∀ dx : ℂ, dx/y = -((-dx/x^2)/v)) ∧\n  (∀ a b c : ℂ, H a b c 0 1 0 = 0 ∧\n    deriv (fun u => H a b c u 1 0) 0 = 0 ∧\n    deriv (fun v => H a b c 0 v 0) 1 = 0 ∧\n    deriv (fun t => H a b c 0 1 t) 0 = 0)",
+  "solution": {
+    "problem_id": "mo-420243",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-420243.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:11:20.450043+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:56:50Z"
+}

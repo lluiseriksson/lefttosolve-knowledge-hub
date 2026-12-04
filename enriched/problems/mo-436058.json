@@ -1,0 +1,37 @@
+{
+  "id": "mo-436058",
+  "title": "Getting analytic center manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/436058",
+  "module": "OMAStatements.S_mo_436058",
+  "file": "statements/mo-436058.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436058.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The center manifold of a degenerate zero of an analytic vector field need not be unique nor analytic. But say I want it analytic. Does anyone know of additional conditions to be imposed on the vector field which guarantee that out of the -perhaps many -\ncenter manifolds, one which is analytic can be selected? Failing general conditions\na rich supply of examples where such a selection is possible might be nice.\n\nThis question arose in some N-body research regarding total collision solutions.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (f : (Fin n → ℝ) → (Fin n → ℝ))\n      (S : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ)) (C : Submodule ℝ (Fin n → ℝ)),\n      f 0 = 0 → AnalyticAt ℝ f 0 →\n      (∀ x, S (S x) = x) →\n      (∀ x, f (S x) = S (f x)) →\n      (∀ x, x ∈ C ↔ IsCenterVector (fderiv ℝ f 0) x) →\n      (∀ x, S x = x ↔ IsCenterVector (fderiv ℝ f 0) x) →\n      ∃ (M : Submodule ℝ (Fin n → ℝ)),\n        (∀ x, x ∈ M ↔ IsCenterVector (fderiv ℝ f 0) x) ∧\n        (∀ x : M, AnalyticAt ℝ (fun y : M => (y : Fin n → ℝ)) x) ∧\n        (∀ x : Fin n → ℝ, x ∈ M → f x ∈ M)",
+  "solution": {
+    "problem_id": "mo-436058",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-436058.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T23:13:16.378431+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:56:50Z"
+}

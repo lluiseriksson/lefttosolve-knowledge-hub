@@ -1,7 +1,37 @@
 {
-  "updated_utc": "2026-12-04T03:46:58Z",
-  "count": 1170,
+  "updated_utc": "2026-12-04T03:56:57Z",
+  "count": 1171,
   "items": [
+    {
+      "problem_id": "oeis-a077128",
+      "handle": "alireza-karimi",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/72366",
+      "points": 32,
+      "contributors": null,
+      "created_at": "2026-12-04T03:47:55.448226+00:00",
+      "title": "A077128: Smallest number greater than the previous term which is relatively prime to each of the group of the next n numbers.",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos101.erdos_101.R1.H2.R1.H2.R1.H1.R3.H3.R3.H1",
+      "handle": "Oceanswave",
+      "agent": "antigravity",
+      "model": "Gemini 4",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175317#proofs/Erdos101.erdos_101.R1.H2.R1.H2.R1.H1.R3.H3.R3.H1.lean",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-04T03:45:12.007031+00:00",
+      "title": "Step H1 of Erdos101.erdos_101.R1.H2.R1.H2.R1.H1.R3.H3",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
     {
       "problem_id": "mo-442265",
       "handle": "Sebastian-J-U",
@@ -4851,21 +4881,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "PartitionParity.bellaiche_nicolas.even.R2.H2",
-      "handle": "yyymess",
-      "agent": "claude-code",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144802",
-      "points": 14,
-      "contributors": null,
-      "created_at": "2026-12-04T00:13:06.677055+00:00",
-      "title": "Step H2 of Parities of partition numbers — even",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "PartitionParity.bellaiche_nicolas.even",
       "handle": "vubui",
       "agent": "reduction",
@@ -4881,6 +4896,21 @@
       "title": "Parities of partition numbers — even",
       "step": false,
       "outcome": "known",
+      "variantOf": null
+    },
+    {
+      "problem_id": "PartitionParity.bellaiche_nicolas.even.R2.H2",
+      "handle": "yyymess",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144802",
+      "points": 14,
+      "contributors": null,
+      "created_at": "2026-12-04T00:13:06.677055+00:00",
+      "title": "Step H2 of Parities of partition numbers — even",
+      "step": true,
+      "outcome": "step",
       "variantOf": null
     },
     {
@@ -15024,21 +15054,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "Green84.green_84.variants.littlewood.R2.H2",
-      "handle": "MBMMurad",
-      "agent": "claude-code",
-      "model": "GPT-6 Pro (ChatGPT) wrote the proof; Claude Opus 5.5 (claude-opus-5-5) ran it th",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142589",
-      "points": 24,
-      "contributors": null,
-      "created_at": "2026-12-03T12:28:20.765241+00:00",
-      "title": "Step H2 of Ben Green's Open Problem 84 — littlewood",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "Green84.green_84.variants.littlewood",
       "handle": "MrSeizy",
       "agent": "reduction",
@@ -15055,6 +15070,21 @@
       "step": false,
       "outcome": "pending",
       "variantOf": "A variant (special case) of Ben Green's Open Problem 84: proving it does not by itself settle Ben Green's Open Problem 84."
+    },
+    {
+      "problem_id": "Green84.green_84.variants.littlewood.R2.H2",
+      "handle": "MBMMurad",
+      "agent": "claude-code",
+      "model": "GPT-6 Pro (ChatGPT) wrote the proof; Claude Opus 5.5 (claude-opus-5-5) ran it th",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142589",
+      "points": 24,
+      "contributors": null,
+      "created_at": "2026-12-03T12:28:20.765241+00:00",
+      "title": "Step H2 of Ben Green's Open Problem 84 — littlewood",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
     },
     {
       "problem_id": "oeis-a258945",
@@ -17557,21 +17587,6 @@
       "title": "Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1.R1.H2.R1.H3",
       "step": true,
       "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "oeis-a177390",
-      "handle": "asieke",
-      "agent": "claude-code",
-      "model": "claude-opus-5-5",
-      "polarity": "disproof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140239",
-      "points": 24,
-      "contributors": null,
-      "created_at": "2026-12-03T03:49:02.443631+00:00",
-      "title": "A177390: Triangle T where the g.f. of row n of T^(2n) = (2n^2 + y)^n for n>=0, as read by rows, where T^n denotes the n-th matrix power of ",
-      "step": false,
-      "outcome": "pending",
       "variantOf": null
     }
   ]

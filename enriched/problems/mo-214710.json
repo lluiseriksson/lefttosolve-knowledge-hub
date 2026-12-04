@@ -1,0 +1,36 @@
+{
+  "id": "mo-214710",
+  "title": "bijection between S-modules and Schur functors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/214710",
+  "module": "OMAStatements.S_mo_214710",
+  "file": "statements/mo-214710.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-214710.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a $\\mathbb{S}$-module, we can construct a Schur functor, which is an endo functor in the category of vectorspaces. But given a Schur functor, how can we get back the $\\mathbb{S}$-module? In Loday/Vallette's book on Operads, they say that if $P$ is the Schur functor, look at $P(V)$, where $V$ is an $n$-dimensional vectorspace. The $n$-multilinear part of $P(V)$ is isomorphic to $P(n)$, as an $S_n$-module. Can someone explain what is meant by the 'multilinear part'?",
+  "lean": "theorem main : ∀ (n : ℕ) (K M : Type*) [Field K] [AddCommGroup M] [Module K M]\n    (ρ : Equiv.Perm (Fin n) →* (M ≃ₗ[K] M)),\n    ∃ e : M →ₗ[K] SchurDegree ρ, Function.Injective e ∧\n      LinearMap.range e = multilinearPart ρ ∧\n      ∀ (g : Equiv.Perm (Fin n)) (a : M), e (ρ g a) = term ρ g a",
+  "solution": {
+    "problem_id": "mo-214710",
+    "handle": "scott-cmd11",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139266",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-03T01:43:57.835126+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:56:54Z"
+}

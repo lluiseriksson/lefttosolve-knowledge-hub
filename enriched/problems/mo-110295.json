@@ -1,0 +1,36 @@
+{
+  "id": "mo-110295",
+  "title": "Research in Algebraic Geometry involving Filters.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/110295",
+  "module": "OMAStatements.S_mo_110295",
+  "file": "statements/mo-110295.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-110295.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Gillman and Jerrison's book, \"Rings of Continuous Functions\", they show a nice relationship between the set of z-ideals in C(X) and the set of filters on X. One can go for with this relationship; for example, proving the smallest measurable cardinal (if any exist) is strongly inaccessible, seems to be better understood from a filter perspective (rather than ideal). \n\nNow instead of considering the spectrum of a ring, is there any usefulness to consider the set of filters (which consist of algebraic sets), and defining a topology on it? It just seems like some things (like analytic stuff) would be more natural working in a filter setting.\n\nI suppose for a variety V, you could work with something like Filt(V) instead of Spec(V). Where Filt(V) consists of fixed filters of a certain type (each filter would correspond to a variety). Is there any study of this kind? Or is this analogy not very useful?",
+  "lean": "theorem main : ∀ (R : Type*) [CommRing R],\n    ∃ e : PrimeSpectrum R ≃ₜ FixedPrimeFilter (PrimeSpectrum R),\n      (∀ p Z, Z ∈ (e p).sets ↔ IsClosed Z ∧ p ∈ Z) ∧\n      (∀ F f, f ∈ (e.symm F).asIdeal ↔ zeroLocus ({f} : Set R) ∈ F.sets)",
+  "solution": {
+    "problem_id": "mo-110295",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-110295.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:30:02.845905+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:56:47Z"
+}

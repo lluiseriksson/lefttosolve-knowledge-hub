@@ -1,0 +1,36 @@
+{
+  "id": "mo-355217",
+  "title": "Pullback connection and diffeomorphism of the base",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/355217",
+  "module": "OMAStatements.S_mo_355217",
+  "file": "statements/mo-355217.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355217.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p \\colon E \\to B$ be a vector bundle, $\\nabla^E \\colon E \\to E \\otimes \\Omega^1_B$ a connection on $E$, and $\\phi \\colon B \\xrightarrow{\\sim} B$ a diffeomorphism. Further, let there be a natural (fixed) isomorphism of vector bundles $\\alpha \\colon \\phi^*(E) \\to E$, for example because each fiber $p^{-1}(b)$ is naturally isomorphic to $p^{-1}(\\phi(b))$. We can consider the pullback connection $\\nabla^{\\phi^*(E)} \\colon \\phi^*E \\to \\phi^*E \\otimes \\Omega^1_B$, defined by $$\\nabla^{\\phi^*E}(\\phi^*f) = \\phi^*(\\nabla^E f) \\cdot D(\\phi).$$ In addition, $\\alpha$ allows us to view sections of $E$ as sections of $\\phi^*E$ and vice versa.\n\nMy question is, how does one compare the quantities $\\nabla^{\\phi^*E}(\\phi^*f)$ and $\\nabla^{\\phi^*E}(\\alpha^{-1} f)$? Or equivalently, how would you compare $\\nabla^E(f)$ and $\\nabla^E(\\alpha(\\phi^*(f)))$? How much does it depend on the nature of $\\alpha$, and does it help if $D(\\alpha)$ is identically $1$?",
+  "lean": "theorem main :\n (∀ {B V : Type} [NormedAddCommGroup B] [NormedSpace ℝ B] [NormedAddCommGroup V] [NormedSpace ℝ V]\n    (A C : B → B → V →L[ℝ] V) (p : B → B) (a : B → V ≃L[ℝ] V) (x v : B),\n    let u := fun y => (a y : V →L[ℝ] V)\n    let b := fun y => ((a y).symm : V →L[ℝ] V)\n    DifferentiableAt ℝ u x → DifferentiableAt ℝ b x → DifferentiableAt ℝ p x →\n    (∀ (s t : B → V), DifferentiableAt ℝ s (p x) → DifferentiableAt ℝ t x →\n      cov (pull A p) (s ∘ p) x v = cov A s (p x) (fderiv ℝ p x v) ∧\n      cov (pull A p) (fun y => b y (t y)) x v = b x (fderiv ℝ t x v) + fderiv ℝ b x v (t x) + pull A p x v (b x (t x))) ∧\n    (∀ (g : B → V), DifferentiableAt ℝ g x →\n      cov C (fun y => u y (g y)) x v - u x (cov (pull A p) g x v) =\n        fderiv ℝ u x v (g x) + C x v (u x (g x)) - u x (pull A p x v (g x))) ∧\n    ((∀ (g : B → V), DifferentiableAt ℝ g x →\n         cov C (fun y => u y (g y)) x v = u x (cov (pull A p) g x v)) ↔\n      ∀ w : V, fderiv ℝ u x v w + C x v (u x w) = u x (pull A p x v w))) ∧\n (∃ (p : ℝ ≃ ℝ) (s : ℝ → ℝ) (x v : ℝ), ContDiff ℝ ⊤ (p : ℝ → ℝ) ∧ ContDiff ℝ ⊤ (p.symm : ℝ → ℝ) ∧ ContDiff ℝ ⊤ s ∧\n    let A : ℝ → ℝ → ℝ →L[ℝ] ℝ := fun _ w => w • ContinuousLinearMap.id ℝ ℝ\n    cov (pull A (p : ℝ → ℝ)) (s ∘ p) x v ≠ cov (pull A (p : ℝ → ℝ)) s x v ∧\n    cov A s x v ≠ cov A (s ∘ p) x v ∧\n    cov A (s ∘ p) x v ≠ cov (pull A (p : ℝ → ℝ)) (s ∘ p) x v)",
+  "solution": {
+    "problem_id": "mo-355217",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-355217.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:09:35.09615+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:56:51Z"
+}

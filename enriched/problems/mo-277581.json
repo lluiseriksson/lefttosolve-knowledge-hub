@@ -1,0 +1,36 @@
+{
+  "id": "mo-277581",
+  "title": "Why the definition of Weil cohomology theory need the coefficients field to be of characteristic 0",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/277581",
+  "module": "OMAStatements.S_mo_277581",
+  "file": "statements/mo-277581.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277581.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A Weil cohomology is a functor from the category of smooth projective schemes over $k$ to the category of graded $K$-vector spaces which satisfies several axioms. In the definition, the characteristic of $K$ is also assumed to be 0, but why? To restate the question, why the positive characteristic cohomology theories are not 'reasonable'?\n\nThis question clearly are related to the following question,\n\nCoefficients of Weil Cohomology Theories",
+  "lean": "theorem main : ∀ (K : Type*) [Field K] (H₀ H₂ : Type*)\n    [AddCommGroup H₀] [Module K H₀] [Nontrivial H₀]\n    [AddCommGroup H₂] [Module K H₂]\n    (c₁ : ℤ →+ H₂) (cup : H₂ →ₗ[K] H₀ →ₗ[K] H₂),\n    (∀ n : ℤ, 0 < n → Function.Injective (cup (c₁ n))) → CharZero K",
+  "solution": {
+    "problem_id": "mo-277581",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170803#proofs/mo-277581.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:05:45.380159+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:56:52Z"
+}

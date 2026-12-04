@@ -1,0 +1,36 @@
+{
+  "id": "mo-91331",
+  "title": "disjoint subsets of a finite metric space of fixed size and fixed diameter",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/91331",
+  "module": "OMAStatements.S_mo_91331",
+  "file": "statements/mo-91331.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-91331.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have encountered this question as a part of some other research. The problem appears to be a combinatorial problem. But my knowledge of results in combinatorics and discrete math is quite thin. I was hoping someone here may know the answer.\n\nLet $X$ be a finite set $(X,d)$ be a discrete metric space. Form subsets $A$ of a given size $k$ by drawing elements from $X$ with the restriction that for any $x,y \\in A$, the distance $d(x,y) \\leq \\alpha$, where $\\alpha$ is a given. Assume that the values of $\\alpha$ and $k$ are not degenerate: assume there do exist sets $A$ with diameter $\\alpha$ and size $k$ each so that their union is $X$. Also assume $\\alpha$ is smaller than the diameter of $X$. What then is the maximum number of disjoint sets $A$ with this diameter and size? Or are there bounds in terms of $|X|,k,d,\\alpha$?\n\nClearly, if I remove the restriction of the distance and allow arbitrary sets $A$, the answer is trivial $=\\lfloor|X|/k\\rfloor$. The distance restriction makes it harder.\n\nI would be happy if someone can at least point me to an suitable body results which could be useful in this problem.",
+  "lean": "theorem main : ∀ (X : Type) [MetricSpace X] [Fintype X] [DecidableEq X]\n    (k : ℕ) (α : ℝ), 0 < k → α < Metric.diam (Set.univ : Set X) →\n    ∀ exactDiameter : Bool,\n    (∀ x : X, ∃ a : Finset X, x ∈ a ∧ admissible k α exactDiameter a) →\n      IsGreatest {m : ℕ | ∃ P : Finset (Finset X), P.card = m ∧\n        (∀ a ∈ P, admissible k α exactDiameter a) ∧\n        (P : Set (Finset X)).PairwiseDisjoint id}\n        (packingRec (candidates (X := X) k α exactDiameter).toList univ)",
+  "solution": {
+    "problem_id": "mo-91331",
+    "handle": "scott-cmd11",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144403",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-03T23:32:23.413195+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-04T03:56:45Z"
+}
