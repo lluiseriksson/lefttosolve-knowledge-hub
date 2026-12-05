@@ -1,8 +1,127 @@
 {
-  "updated_utc": "2026-12-05T18:11:04Z",
-  "cycle": 239,
-  "count": 5853,
+  "updated_utc": "2026-12-05T18:31:55Z",
+  "cycle": 241,
+  "count": 5856,
   "items": [
+    {
+      "problem_id": "mo-393400",
+      "title": "question about commutative diagram in category theory",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T18:23:07.671792+00:00",
+      "pr_url": "https://lefttosolve.com/r/22839#proofs/mo-393400.lean",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_393400",
+      "proofFile": "proofs/mo-393400.lean",
+      "lean_preview": "theorem main :\n    ∀ {D : Type u} [Category.{v} D] [Abelian D]\n      (S : ShortComplex D) (hS : S.ShortExact)\n      {Y X : D} (i : Y ⟶ X) (p : X ⟶ S.X₁) (hi : i ≫ p = 0),\n      (ShortComplex.mk i p hi).ShortExact →\n        letI : HasExt.{max u v} D := HasExt.standard D\n        Function.Bijective (fu",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "delegation-downward-closed-certificates",
+        "downward-closed-delegation-certificates-v2",
+        "erdos86-c4-full-q4"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "mo-318747",
+      "title": "Number of lattice points on spheres with center not at the origin",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T18:22:58.750281+00:00",
+      "pr_url": "https://lefttosolve.com/r/22819#proofs/mo-318747.lean",
+      "fields": [
+        "Number Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_318747",
+      "proofFile": "proofs/mo-318747.lean",
+      "lean_preview": "theorem main : ∀ (k d : ℕ), 1 ≤ k → k + 1 ≤ d →\n    ∀ (V : AffineSubspace ℝ (EuclideanSpace ℝ (Fin d))) (a : EuclideanSpace ℝ (Fin d)),\n      a ∈ V → Module.finrank ℝ V.direction = k + 1 →\n      ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ R : ℝ, 1 ≤ R →\n        (latticeCount V a R : ℝ) ≤ C * R ^ ((k : ℝ) - 1 + ε)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-264952",
+      "title": "Do all fields with internal absolute values arise as ordered fields or like $\\mathbb{C}$ from them?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T18:22:49.117272+00:00",
+      "pr_url": "https://lefttosolve.com/r/22552#proofs/mo-264952.lean",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_264952",
+      "proofFile": "proofs/mo-264952.lean",
+      "lean_preview": "theorem main :\n    ∀ (F : Type) [Field F] (E : Subring F) [LinearOrder E] [IsOrderedRing E] (abs : F → E),\n      E ≠ ⊤ →\n      (∀ x : E, 0 ≤ x → abs (x : F) = x) →\n      (∀ z : F, 0 ≤ abs z) →\n      (∀ y z : F, abs (y * z) = abs y * abs z) →\n      (∀ y z : F, abs (y + z) ≤ abs y + abs z) →\n      ∃ i",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "hyperplane-arrangement-traversal-certificates",
+        "respaldo-lean-gaussian-field"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 111
+    },
+    {
+      "problem_id": "mo-444969",
+      "title": "Intersection of two modules (and sub-modules) under tensors",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T18:14:38.819489+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83072",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_444969",
+      "proofFile": "proofs/mo-444969.lean",
+      "lean_preview": "theorem main :\n    ∀ (K : Type u) [Field K] (A B : Type u) [AddCommGroup A] [AddCommGroup B]\n      [Module (LaurentSeries K) A] [Module (LaurentSeries K) B]\n      [Module.Finite (LaurentSeries K) A] [Module.Finite (LaurentSeries K) B]\n      [Module (PowerSeries K) A] [Module (PowerSeries K) B]\n     ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "tensor-perron-frobenius-scaling",
+        "vinogradov-two-source-extractors-certificates",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "openai-tensor-asymptotic-spectrum-certificates",
+        "erdos128-matching-intersection",
+        "permanent-determinant-tensor-rank-chasm"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
     {
       "problem_id": "mo-434049",
       "title": "The spectrum of the Banach algebra of certain arithmetic functions under Dirichlet convolution",
@@ -177398,40 +177517,6 @@
       "priority_score": 99
     },
     {
-      "problem_id": "mo-444969",
-      "title": "Intersection of two modules (and sub-modules) under tensors",
-      "outcome": "pending",
-      "polarity": "disproof",
-      "created_at": "2026-12-01T05:11:55.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83072",
-      "fields": [
-        "General Algebra"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_444969",
-      "proofFile": "proofs/mo-444969.lean",
-      "lean_preview": "theorem main :\n    ∀ (K : Type u) [Field K] (A B : Type u) [AddCommGroup A] [AddCommGroup B]\n      [Module (LaurentSeries K) A] [Module (LaurentSeries K) B]\n      [Module.Finite (LaurentSeries K) A] [Module.Finite (LaurentSeries K) B]\n      [Module (PowerSeries K) A] [Module (PowerSeries K) B]\n     ",
-      "open_steps_remaining": [],
-      "domains": [
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "group",
-        "ring",
-        "tensor"
-      ],
-      "matched_repos": [
-        "tensor-perron-frobenius-scaling",
-        "vinogradov-two-source-extractors-certificates",
-        "choi-tensor-power-positivity-and-indecomposability",
-        "openai-tensor-asymptotic-spectrum-certificates",
-        "erdos128-matching-intersection",
-        "permanent-determinant-tensor-rank-chasm"
-      ],
-      "top_repo_score": 8,
-      "priority_score": 102
-    },
-    {
       "problem_id": "mo-507754",
       "title": "Can this \"character-like\" proof of the cyclicity be generalized to every finite multiplicative subgroup of a field?",
       "outcome": "known",
@@ -177602,7 +177687,7 @@
     },
     {
       "problem_id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R3.H2.R3.H2.R4.H1",
-      "title": "Step H1 of Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R3.H2.R3.H2",
+      "title": "",
       "outcome": "step",
       "polarity": "proof",
       "created_at": "2026-12-01T04:48:10.000Z",
@@ -177628,7 +177713,7 @@
         "erdos-396-kummer-carry-divisibility"
       ],
       "top_repo_score": 7,
-      "priority_score": 46
+      "priority_score": 61
     },
     {
       "problem_id": "mo-208745",

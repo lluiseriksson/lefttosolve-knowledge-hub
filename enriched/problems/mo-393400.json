@@ -1,0 +1,36 @@
+{
+  "id": "mo-393400",
+  "title": "question about commutative diagram in category theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/393400",
+  "module": "OMAStatements.S_mo_393400",
+  "file": "statements/mo-393400.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393400.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading the article\n\n• Maurice Auslander, Ragnar-Olaf Buchweitz, The homological theory of maximal Cohen-Macaulay approximations, Colloque en l'honneur de Pierre Samuel (Orsay 21-22 mai 1987), Mémoires de la Société Mathématique de France, Série 2, no. 38 (1989), pp. 5-37. doi:https://doi.org/10.24033/msmf.339\n\nIn this article, the proof Lemma 3.1 constructs a commutative diagram as follows. We work in an Abelian category $\\mathbf{C}$ with a full, additively closed, exact subcategory $\\mathbf{X}$ (and a few more hypotheses that don’t seem to be relevant). Given exact sequences\n$$0 \\rightarrow A \\rightarrow B \\rightarrow C \\rightarrow 0$$\n$$0 \\rightarrow Y_A \\rightarrow X_A \\rightarrow A \\rightarrow 0$$\nwhere the latter is an $\\mathbf{X}$-approximation of $A$, the proof says that since\n$$Ext^1(C,X_A) \\rightarrow Ext^1(C,A)$$\nis an isomorphism, there exists an exact commutative diagram like:\n\nMy question is: How to calculate Z? Is it a pull back or push out?\n\n(P.S: The above is in the context of an abelian category, in which the existence of projective and/or injective objects is not assumed.)",
+  "lean": "theorem main :\n    ∀ {D : Type u} [Category.{v} D] [Abelian D]\n      (S : ShortComplex D) (hS : S.ShortExact)\n      {Y X : D} (i : Y ⟶ X) (p : X ⟶ S.X₁) (hi : i ≫ p = 0),\n      (ShortComplex.mk i p hi).ShortExact →\n        letI : HasExt.{max u v} D := HasExt.standard D\n        Function.Bijective (fun e : Ext S.X₃ X 1 => e.comp (Ext.mk₀ p) (add_zero 1)) →\n        ∃ (Z : D) (j : X ⟶ Z) (q : Z ⟶ S.X₃) (k : Z ⟶ S.X₂)\n          (hj : j ≫ q = 0) (hk : (i ≫ j) ≫ k = 0),\n          (ShortComplex.mk j q hj).ShortExact ∧\n          (ShortComplex.mk (i ≫ j) k hk).ShortExact ∧\n          k ≫ S.g = q ∧ IsPushout j p k S.f",
+  "solution": {
+    "problem_id": "mo-393400",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/22839#proofs/mo-393400.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T18:23:07.671792+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T18:31:47Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-318747",
+  "title": "Number of lattice points on spheres with center not at the origin",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/318747",
+  "module": "OMAStatements.S_mo_318747",
+  "file": "statements/mo-318747.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-318747.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k\\ge1$. It is known that the number of lattice points on the $k$-sphere $S^k(0)$ (center at the origin, radius $R$), namely the size of $\\mathbb{Z}^{k+1}\\cap S^k(0)$, is bounded by $R^{k-1+\\epsilon}$, $\\forall \\epsilon>0$.\n\nNow I have a question about this result. We consider a $k$-sphere $S^k(a)$ embedded in $\\mathbb{R}^d$ with arbitrary center $a\\in\\mathbb{R}^d$ and radius $R$, where $d\\ge k+1$. Do we have the same estimates about the size of $\\mathbb{Z}^{d}\\cap S^k(a)$? Can we have uniform estimates independent of the center $a$ and dimension $d$? I don't know if there are any references about this generalization. Any help and comments will be greatly appreciated.",
+  "lean": "theorem main : ∀ (k d : ℕ), 1 ≤ k → k + 1 ≤ d →\n    ∀ (V : AffineSubspace ℝ (EuclideanSpace ℝ (Fin d))) (a : EuclideanSpace ℝ (Fin d)),\n      a ∈ V → Module.finrank ℝ V.direction = k + 1 →\n      ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ R : ℝ, 1 ≤ R →\n        (latticeCount V a R : ℝ) ≤ C * R ^ ((k : ℝ) - 1 + ε)",
+  "solution": {
+    "problem_id": "mo-318747",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/22819#proofs/mo-318747.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T18:22:58.750281+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T18:31:44Z"
+}

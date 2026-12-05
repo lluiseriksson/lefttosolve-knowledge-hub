@@ -1,0 +1,36 @@
+{
+  "id": "mo-264952",
+  "title": "Do all fields with internal absolute values arise as ordered fields or like $\\mathbb{C}$ from them?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/264952",
+  "module": "OMAStatements.S_mo_264952",
+  "file": "statements/mo-264952.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264952.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\def\\abs#1{\\lvert#1\\rvert}\n\\def\\Im{\\operatorname{Im}}\n\\def\\Re{\\operatorname{Re}}$\n(Crossposted from math.stackexchange.com after 5 days with no correct answer.)\n\nLet ​ $\\langle F,+,\\cdot\\rangle$ ​ be a field, let $E$ be a non-zero, strict subring of that field, let ​ $\\leq$\nbe a total order on $E$ that makes ​ $\\langle E,+,\\cdot,\\leq\\rangle$ ​ into an ordered ring, and let\n$\\abs\\cdot : F\\to E$ ​ be such that for all elements $x$ of $E$,\n$$0\\leq x \\; \\implies \\; \\abs x = x;$$\nand, for all elements $y$ and $z$ of $F$,\n$$0\\leq \\abs z,\n\\quad\n\\abs{y\\cdot z} = \\abs y\\cdot\\abs z,\n\\quad\\text{and}\\quad\n\\abs{y + z} \\le \\abs y + \\abs z.\n$$\n\n Does it follow that there exists an element $i$ of $F$ such that $i^2 = -1$ and, for all elements $z$ of $F$, there exist elements $a$ and $b$ of $E$ such that $z = a + b\\cdot i$ and $|z|^2 = a^2 + b^2$?\n\nOne can verify that my assumptions force $E$ to be a subfield of $F$, and force $\\abs\\cdot$ to satisfy: for all non-zero elements $y$ of $F$, $\\abs y \\neq 0$ and $\\abs{y^{-1}} = \\abs y^{-1}$.\n\nAccordingly, a necessary condition for $i$ to satisfy my question's ​ $\\langle a, b\\rangle$ ​ condition\nis that ​ $\\{1, i\\}$ ​ be a basis for $F$ as a vector …",
+  "lean": "theorem main :\n    ∀ (F : Type) [Field F] (E : Subring F) [LinearOrder E] [IsOrderedRing E] (abs : F → E),\n      E ≠ ⊤ →\n      (∀ x : E, 0 ≤ x → abs (x : F) = x) →\n      (∀ z : F, 0 ≤ abs z) →\n      (∀ y z : F, abs (y * z) = abs y * abs z) →\n      (∀ y z : F, abs (y + z) ≤ abs y + abs z) →\n      ∃ i : F, i ^ 2 = -1 ∧\n        ∀ z : F, ∃ a b : E, z = (a : F) + (b : F) * i ∧ ((abs z : E) : F) ^ 2 = (a : F) ^ 2 + (b : F) ^ 2",
+  "solution": {
+    "problem_id": "mo-264952",
+    "handle": "AbelCz",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/22552#proofs/mo-264952.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T18:22:49.117272+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T18:31:46Z"
+}
