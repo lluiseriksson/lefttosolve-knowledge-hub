@@ -1,0 +1,36 @@
+{
+  "id": "mo-227805",
+  "title": "system of complex number equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/227805",
+  "module": "OMAStatements.S_mo_227805",
+  "file": "statements/mo-227805.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-227805.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $a_1,a_2,a_3,a_4\\in \\mathbb{C}$ be distinct such that \n$$a_1^3+a_2^3+a_3^3+a_4^3=0$$\n$$(1+|a_1|^2)a_1^2+(1+|a_2|^2)a_2^2+(1+|a_3|^2)a_3^2+(1+|a_4|^2)a_4^2=0$$\n$$(1+2|a_1|^2+2|a_1|^4)a_1+(1+2|a_2|^2+2|a_2|^4)a_2+(1+2|a_3|^2+2|a_3|^4)a_3+(1+2|a_4|^2+2|a_4|^4)a_4=0.$$\n\nCould someone help me to prove that \n$|a_1|=|a_2|=|a_3|=|a_4|=R$ and $\\{a_1,a_2,a_3,a_4\\}$ forms a regular polygon on $|z|=R?$\n\nI believe it is true. However, could you give me an example if it is not true? Thank you so much,\n\nBest Regards,\nMash",
+  "lean": "theorem main : ∀ (a : Fin 4 → ℂ), Function.Injective a →\n    (∑ j : Fin 4, (a j) ^ 3) = 0 →\n    (∑ j : Fin 4, (1 + (Complex.normSq (a j) : ℂ)) * (a j) ^ 2) = 0 →\n    (∑ j : Fin 4, (1 + 2 * (Complex.normSq (a j) : ℂ) +\n      2 * (Complex.normSq (a j) : ℂ) ^ 2) * a j) = 0 →\n    ∃ (R : ℝ) (u : ℂ), 0 < R ∧ ‖u‖ = R ∧ (∀ j, ‖a j‖ = R) ∧\n      Set.range a = {u, Complex.I * u, -u, -(Complex.I * u)}",
+  "solution": {
+    "problem_id": "mo-227805",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84190",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:47:58.624706+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:00:52Z"
+}

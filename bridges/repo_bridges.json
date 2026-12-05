@@ -1,14 +1,240 @@
 {
-  "updated_utc": "2026-12-05T20:50:21Z",
-  "cycle": 254,
-  "count": 5951,
+  "updated_utc": "2026-12-05T21:01:06Z",
+  "cycle": 255,
+  "count": 5960,
   "items": [
+    {
+      "problem_id": "mo-239959",
+      "title": "How many unimodular lattices does it take to fill a cube with high probability?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:55:43.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200138",
+      "fields": [
+        "Combinatorics",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_239959",
+      "proofFile": "proofs/mo-239959.lean",
+      "lean_preview": "theorem main :\n    (units.product units).card = 4 ∧\n    (∑ p ∈ units.product units, ((imageCube p.1) ∩ (imageCube p.2)).card) = 6 ∧\n    (6 : ℚ) / 4 = 3 / 2",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "erdos-128-one-fortieth",
+        "erdos-36-minimum-overlap",
+        "point-span-tangent-absorption",
+        "positive-grassmannian-plucker-chasm",
+        "respaldo-point-span-tangent-absorption"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "mo-230847",
+      "title": "When is a crossed-product algebra a division algebra?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:53:13.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200029",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_230847",
+      "proofFile": "proofs/mo-230847.lean",
+      "lean_preview": "theorem main : ∀ (z w : ℂ),\n    Matrix.det (Q z w) = ((Complex.normSq z + Complex.normSq w : ℝ) : ℂ) ∧\n    ((z ≠ 0 ∨ w ≠ 0) → Matrix.det (Q z w) ≠ 0)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "galois",
+        "group",
+        "matrix",
+        "ring"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "matrix-verification-sharp-constant-and-nonscalar"
+      ],
+      "top_repo_score": 16,
+      "priority_score": 138
+    },
+    {
+      "problem_id": "arxiv-2112.04238",
+      "title": "Integrals of $ψ$-classes on twisted double ramification cycles and spaces of differentials",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:53:10.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193388",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2112_04238",
+      "proofFile": "proofs/arxiv-2112.04238.lean",
+      "lean_preview": "theorem main : ∀ (n m : ℕ), 1 ≤ n → 1 ≤ m →\n    (∑ i : Fin n, X i * elementary (univ.erase i) (m - 1)) =\n      (m : MvPolynomial (Fin n) ℚ) * elementary univ m",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "euler",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "coding-theory-delsarte-ml-geometry",
+        "turan-parity-cone",
+        "c89c-ramsey-k6-bilinear-refinement",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
+    },
+    {
+      "problem_id": "mo-306499.R1.H3",
+      "title": "Step H3 of Is the exponential version of Catalan-Dickson conjecture true?",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:52:22.529954+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182527#proofs/mo-306499.R1.H3.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_mo_306499_R1",
+      "proofFile": "proofs/mo-306499.R1.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "mathlib-plane-tree-catalan",
+        "respaldo-rooted-tree-catalan-closure"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "mo-306499.R1.H2",
+      "title": "Step H2 of Is the exponential version of Catalan-Dickson conjecture true?",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:52:21.447914+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182527#proofs/mo-306499.R1.H2.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_mo_306499_R1",
+      "proofFile": "proofs/mo-306499.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "mathlib-plane-tree-catalan",
+        "respaldo-rooted-tree-catalan-closure"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "mo-306499.R1.H1",
+      "title": "Step H1 of Is the exponential version of Catalan-Dickson conjecture true?",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:52:18.48808+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182527#proofs/mo-306499.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_mo_306499_R1",
+      "proofFile": "proofs/mo-306499.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "mathlib-plane-tree-catalan",
+        "respaldo-rooted-tree-catalan-closure"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "mo-126366",
+      "title": "At what point does Miller-Rabin become faster than trial division?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:49:17.652238+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200040",
+      "fields": [
+        "Number Theory",
+        "Computational Complexity"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_126366",
+      "proofFile": "proofs/mo-126366.lean",
+      "lean_preview": "theorem main : ∀ p a : ℕ, p.Prime → ¬ p ∣ a → a ^ (p - 1) ≡ 1 [MOD p]",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "prime"
+      ],
+      "matched_repos": [
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "heisenberg-large-davenport",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "point-span-tangent-absorption"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-227805",
+      "title": "system of complex number equations",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:47:58.624706+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84190",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_227805",
+      "proofFile": "proofs/mo-227805.lean",
+      "lean_preview": "theorem main : ∀ (a : Fin 4 → ℂ), Function.Injective a →\n    (∑ j : Fin 4, (a j) ^ 3) = 0 →\n    (∑ j : Fin 4, (1 + (Complex.normSq (a j) : ℂ)) * (a j) ^ 2) = 0 →\n    (∑ j : Fin 4, (1 + 2 * (Complex.normSq (a j) : ℂ) +\n      2 * (Complex.normSq (a j) : ℂ) ^ 2) * a j) = 0 →\n    ∃ (R : ℝ) (u : ℂ), 0 < ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "polynomial-master-equations-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
     {
       "problem_id": "mo-450548",
       "title": "Ergodicity of the solution to some SDE",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T20:47:47.000Z",
+      "created_at": "2026-12-05T20:47:48.275384+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199997",
       "fields": [
         "Probability"
@@ -32,47 +258,11 @@
       "priority_score": 96
     },
     {
-      "problem_id": "arxiv-2404.05306",
-      "title": "Faithlessness in Gaussian graphical models",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-05T20:47:42.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187610",
-      "fields": [
-        "Probability"
-      ],
-      "difficulty": 70,
-      "module": "OMAStatements.S_arxiv_2404_05306",
-      "proofFile": "proofs/arxiv-2404.05306.lean",
-      "lean_preview": "theorem main : ∀ (n k m : ℕ) (E : Fin n → Fin n → Prop) [DecidableRel E],\n    (∀ ⦃a b⦄, E a b → a < b) →\n    ∀ (i j : Fin n) (K : Fin k ↪ Fin n),\n    i ≠ j → i ∉ Set.range K → j ∉ Set.range K →\n    (∃ t : Parameters E → ℝ, (covariance t).PosDef ∧\n      ((covariance t).submatrix (Fin.cons i K) (Fin.c",
-      "open_steps_remaining": [],
-      "domains": [
-        "erdos_combinatorics_graphs",
-        "spectral_matrix_operator_pde",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "graph",
-        "matrix",
-        "polynomial"
-      ],
-      "matched_repos": [
-        "det-matrix-product-verification-certificates",
-        "gowers-long-certified-v2",
-        "gaussian-steering-analytic-saturation-and-chsh",
-        "qst-resolvent-monotones-complete-convertibility",
-        "exact-complete-carlen-maas-depolarizing",
-        "lean-transfer-matrix"
-      ],
-      "top_repo_score": 12,
-      "priority_score": 142
-    },
-    {
       "problem_id": "mo-388570",
       "title": "Min-sum and min-max node-disjoint path problems",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T20:47:42.000Z",
+      "created_at": "2026-12-05T20:47:46.235817+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199988",
       "fields": [
         "Combinatorics",
@@ -105,42 +295,11 @@
       "priority_score": 123
     },
     {
-      "problem_id": "mo-437070",
-      "title": "Structure theorem for finitely generated profinite abelian groups",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-05T20:47:42.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199990",
-      "fields": [
-        "Group Theory",
-        "General Algebra"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_437070",
-      "proofFile": "proofs/mo-437070.lean",
-      "lean_preview": "theorem main : ∀ (G : Type) [AddCommGroup G] [AddGroup.FG G],\n    ∃ (n : ℕ) (ι : Type) (_ : Fintype ι) (p : ι → ℕ) (_ : ∀ i, (p i).Prime) (e : ι → ℕ),\n      Nonempty (G ≃+ (Fin n →₀ ℤ) × DirectSum ι fun i => ZMod (p i ^ e i))",
-      "open_steps_remaining": [],
-      "domains": [
-        "analytic_number_theory_arithmetic",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "group",
-        "prime"
-      ],
-      "matched_repos": [
-        "respaldo-riemann-prime-resolvent",
-        "riemann-prime-resolvent"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 114
-    },
-    {
       "problem_id": "arxiv-2303.15045",
       "title": "Consequences of Vopěnka's Principle over weak set theories",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T20:47:42.000Z",
+      "created_at": "2026-12-05T20:47:43.748217+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187532",
       "fields": [
         "Logic & Foundations"
@@ -167,11 +326,113 @@
       "priority_score": 106
     },
     {
+      "problem_id": "arxiv-2404.05306",
+      "title": "Faithlessness in Gaussian graphical models",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:47:43.5196+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187610",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2404_05306",
+      "proofFile": "proofs/arxiv-2404.05306.lean",
+      "lean_preview": "theorem main : ∀ (n k m : ℕ) (E : Fin n → Fin n → Prop) [DecidableRel E],\n    (∀ ⦃a b⦄, E a b → a < b) →\n    ∀ (i j : Fin n) (K : Fin k ↪ Fin n),\n    i ≠ j → i ∉ Set.range K → j ∉ Set.range K →\n    (∃ t : Parameters E → ℝ, (covariance t).PosDef ∧\n      ((covariance t).submatrix (Fin.cons i K) (Fin.c",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "matrix",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "gowers-long-certified-v2",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "qst-resolvent-monotones-complete-convertibility",
+        "exact-complete-carlen-maas-depolarizing",
+        "lean-transfer-matrix"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 142
+    },
+    {
+      "problem_id": "mo-437070",
+      "title": "Structure theorem for finitely generated profinite abelian groups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:47:43.518825+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199990",
+      "fields": [
+        "Group Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_437070",
+      "proofFile": "proofs/mo-437070.lean",
+      "lean_preview": "theorem main : ∀ (G : Type) [AddCommGroup G] [AddGroup.FG G],\n    ∃ (n : ℕ) (ι : Type) (_ : Fintype ι) (p : ι → ℕ) (_ : ∀ i, (p i).Prime) (e : ι → ℕ),\n      Nonempty (G ≃+ (Fin n →₀ ℤ) × DirectSum ι fun i => ZMod (p i ^ e i))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-141010",
+      "title": "When does the induced directed graph of a directed multigraph preserve information?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:47:01.149461+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84176",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_141010",
+      "proofFile": "proofs/mo-141010.lean",
+      "lean_preview": "theorem main :\n    ∀ (V E V' E' : Type) (s t : E → V) (s' t' : E' → V'),\n      Function.Surjective s → Function.Surjective t →\n      Function.Surjective s' → Function.Surjective t' →\n      ∀ φ : E ≃ E', (∀ e f, t e = s f ↔ t' (φ e) = s' (φ f)) →\n        ∃ ψ : V ≃ V', ∀ e, ψ (s e) = s' (φ e) ∧ ψ (t e",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "extremal",
+        "graph",
+        "information"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "extremal-spectral-graph-envelopes",
+        "biased-graph-lorentzian-wall-chasm",
+        "coding-discrete-information-geometry",
+        "fermionic-ky-fan-negativity-multigraphs",
+        "graph-slepian-area-laws"
+      ],
+      "top_repo_score": 14,
+      "priority_score": 123
+    },
+    {
       "problem_id": "mo-128108",
       "title": "A hypersurface in the Grassmannian of endomorphisms.",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T20:43:15.000Z",
+      "created_at": "2026-12-05T20:43:17.811943+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199972",
       "fields": [
         "Algebraic Geometry",
@@ -207,11 +468,40 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-346628",
+      "title": "How many balls should we throw into $m$ bins so that at least $k$ bins get at least $r$ balls, with probability $1-\\delta$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:43:17.576049+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141756",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_346628",
+      "proofFile": "proofs/mo-346628.lean",
+      "lean_preview": "theorem main : ∀ (m k r : ℕ) (δ : ℝ), 0 < m → k ≤ m → 0 < δ → δ < 1 →\n    ∀ N : ℕ, sufficientThrows m k r δ ≤ N → 1 - δ ≤ successProbability m k r N",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "hall"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "openai-simple-polytope-diameter-certificates",
+        "turan-k5-4minus"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 96
+    },
+    {
       "problem_id": "mo-56400",
       "title": "Finite element method inverse estimate",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T20:43:14.000Z",
+      "created_at": "2026-12-05T20:43:17.555034+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199984",
       "fields": [
         "Operator Theory"
@@ -237,40 +527,48 @@
       "priority_score": 99
     },
     {
-      "problem_id": "mo-346628",
-      "title": "How many balls should we throw into $m$ bins so that at least $k$ bins get at least $r$ balls, with probability $1-\\delta$?",
+      "problem_id": "mo-212234",
+      "title": "The best constant in Poincare-liked inequality in $BV$ and $BD$ space",
       "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-05T20:43:14.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141756",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T20:43:15.242172+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199940",
       "fields": [
-        "Probability"
+        "Operator Theory",
+        "Real Functions"
       ],
       "difficulty": 55,
-      "module": "OMAStatements.S_mo_346628",
-      "proofFile": "proofs/mo-346628.lean",
-      "lean_preview": "theorem main : ∀ (m k r : ℕ) (δ : ℝ), 0 < m → k ≤ m → 0 < δ → δ < 1 →\n    ∀ N : ℕ, sufficientThrows m k r δ ≤ N → 1 - δ ≤ successProbability m k r N",
+      "module": "OMAStatements.S_mo_212234",
+      "proofFile": "proofs/mo-212234.lean",
+      "lean_preview": "theorem main :\n    (∃ (n : ℕ) (Ω₁ Ω₂ : Set (Space n)) (C₁ C₂ : ℝ), 0 < n ∧\n      smoothDomain Ω₁ ∧ smoothDomain Ω₂ ∧ IsLeast (admissible Ω₁) C₁ ∧\n      IsLeast (admissible Ω₂) C₂ ∧ C₁ < C₂) ∧\n    IsLeast (admissible unitSquare) squareConstant",
       "open_steps_remaining": [],
       "domains": [
-        "erdos_combinatorics_graphs"
+        "yang_mills_lattice_qft",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
       ],
       "matched_keywords": [
-        "hall"
+        "information",
+        "operator",
+        "poincare"
       ],
       "matched_repos": [
-        "erdos-1033-triangle-degree-sum",
+        "coding-discrete-information-geometry",
+        "openai-omega-nine-fourths-lower-bound-certificates",
         "openai-simple-polytope-diameter-certificates",
-        "turan-k5-4minus"
+        "quantum-hedetniemi-operator-calculus",
+        "cartan-symmetric-space-synchronization",
+        "functional-operator-fredholm-geometry"
       ],
-      "top_repo_score": 6,
-      "priority_score": 96
+      "top_repo_score": 7,
+      "priority_score": 129
     },
     {
       "problem_id": "mo-281142",
       "title": "Hahn-Banach and the \"Axiom of Probabilistic Choice\"",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T20:43:13.000Z",
+      "created_at": "2026-12-05T20:43:14.310722+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199976",
       "fields": [
         "Logic & Foundations",
@@ -310,7 +608,7 @@
       "title": "equalizing diagonals of a matrix inverse",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T20:43:13.000Z",
+      "created_at": "2026-12-05T20:43:14.248872+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200025",
       "fields": [
         "General Algebra"
@@ -338,48 +636,11 @@
       "priority_score": 99
     },
     {
-      "problem_id": "mo-212234",
-      "title": "The best constant in Poincare-liked inequality in $BV$ and $BD$ space",
-      "outcome": "pending",
-      "polarity": "disproof",
-      "created_at": "2026-12-05T20:43:12.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199940",
-      "fields": [
-        "Operator Theory",
-        "Real Functions"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_212234",
-      "proofFile": "proofs/mo-212234.lean",
-      "lean_preview": "theorem main :\n    (∃ (n : ℕ) (Ω₁ Ω₂ : Set (Space n)) (C₁ C₂ : ℝ), 0 < n ∧\n      smoothDomain Ω₁ ∧ smoothDomain Ω₂ ∧ IsLeast (admissible Ω₁) C₁ ∧\n      IsLeast (admissible Ω₂) C₂ ∧ C₁ < C₂) ∧\n    IsLeast (admissible unitSquare) squareConstant",
-      "open_steps_remaining": [],
-      "domains": [
-        "yang_mills_lattice_qft",
-        "spectral_matrix_operator_pde",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "information",
-        "operator",
-        "poincare"
-      ],
-      "matched_repos": [
-        "coding-discrete-information-geometry",
-        "openai-omega-nine-fourths-lower-bound-certificates",
-        "openai-simple-polytope-diameter-certificates",
-        "quantum-hedetniemi-operator-calculus",
-        "cartan-symmetric-space-synchronization",
-        "functional-operator-fredholm-geometry"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 129
-    },
-    {
       "problem_id": "mo-404084",
       "title": "Proof of Artin–Rees / Krull intersection motivated by universal property of blowup",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T20:43:11.000Z",
+      "created_at": "2026-12-05T20:43:12.507307+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199982",
       "fields": [
         "Algebraic Geometry",
@@ -417,7 +678,7 @@
       "title": "Efficient computation of \"higher order\" Jacobi symbols",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T20:42:55.000Z",
+      "created_at": "2026-12-05T20:42:56.624098+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199883",
       "fields": [
         "Number Theory",
@@ -92655,7 +92916,7 @@
     {
       "problem_id": "mo-98025",
       "title": "concentration for eigenvectors",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "proof",
       "created_at": "2026-12-04T19:39:07.006477+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76224",
@@ -92683,7 +92944,7 @@
         "orth-matrix-rep-phase-transition"
       ],
       "top_repo_score": 11,
-      "priority_score": 108
+      "priority_score": 93
     },
     {
       "problem_id": "Erdos1052.erdos_1052.R2.H2.R1.H2.R3.H1.R3.H2.R2.H1",
@@ -106396,7 +106657,7 @@
     {
       "problem_id": "mo-68908",
       "title": "Is the F.T of $\\operatorname{Span}(\\mathscr S(\\mathbb R^2)\\otimes\\mathscr D(D))$, $D\\subset\\mathbb R^2$ dense in $L^2(\\mathbb R^4)$?",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "disproof",
       "created_at": "2026-12-04T11:34:01.608806+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151812",
@@ -106425,7 +106686,7 @@
         "mathlib-plane-tree-catalan"
       ],
       "top_repo_score": 7,
-      "priority_score": 114
+      "priority_score": 99
     },
     {
       "problem_id": "mo-344767",
@@ -141097,7 +141358,7 @@
     {
       "problem_id": "mo-89807",
       "title": "Minimum solid angle and aspect ratio of an $n$-simplex",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "proof",
       "created_at": "2026-12-03T15:18:25.511316+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169752#proofs/mo-89807.lean",
@@ -141120,7 +141381,7 @@
         "harmonic-uncertainty-frame-geometry"
       ],
       "top_repo_score": 10,
-      "priority_score": 93
+      "priority_score": 78
     },
     {
       "problem_id": "mo-332167",
@@ -147726,7 +147987,7 @@
     {
       "problem_id": "mo-139042",
       "title": "Lipschitz Approximation to a PW Smooth Map",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "disproof",
       "created_at": "2026-12-02T11:06:40.996744+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133002",
@@ -147755,7 +148016,7 @@
         "finite-free-otto-villani"
       ],
       "top_repo_score": 9,
-      "priority_score": 120
+      "priority_score": 105
     },
     {
       "problem_id": "mo-361349",
@@ -152799,7 +153060,7 @@
     {
       "problem_id": "mo-211574",
       "title": "Limits of complex projective varieties in the Hausdorff topology on closed subsets of CP^n",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "disproof",
       "created_at": "2026-12-02T07:01:21.328676+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130175",
@@ -152828,7 +153089,7 @@
         "stochastic-martingale-markov-geometry"
       ],
       "top_repo_score": 12,
-      "priority_score": 123
+      "priority_score": 108
     },
     {
       "problem_id": "mo-326099",
@@ -167256,7 +167517,7 @@
     {
       "problem_id": "mo-248234",
       "title": "Involutions on power series $\\mathbb{C}[[X_1,\\ldots,X_n]]$",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "proof",
       "created_at": "2026-12-01T22:37:47.000Z",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104523",
@@ -167284,7 +167545,7 @@
         "boolean-fourier-arrow-geometry"
       ],
       "top_repo_score": 7,
-      "priority_score": 99
+      "priority_score": 84
     },
     {
       "problem_id": "mo-114434",
@@ -180333,7 +180594,7 @@
     {
       "problem_id": "mo-336294",
       "title": "Martingales and intersection of random walks",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "proof",
       "created_at": "2026-12-01T05:12:00.99743+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84920",
@@ -180363,7 +180624,7 @@
         "stochastic-martingale-markov-geometry"
       ],
       "top_repo_score": 9,
-      "priority_score": 120
+      "priority_score": 105
     },
     {
       "problem_id": "mo-101234",
