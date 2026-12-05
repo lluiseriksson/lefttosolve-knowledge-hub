@@ -1,0 +1,53 @@
+{
+  "id": "arxiv-2302.11668",
+  "title": "Graphs with minimum fractional domatic number",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2302.11668",
+  "module": "OMAStatements.S_arxiv_2302_11668",
+  "file": "statements/arxiv-2302.11668.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2302.11668.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that if the fractional domatic number is more than 2, then it is at least 7/3.\n\nThe domatic number of a graph is the maximum number of vertex disjoint dominating sets that partition the vertex set of the graph. In this paper we consider the fractional variant of this notion. Graphs with fractional domatic number 1 are exactly the graphs that contain an isolated vertex. Furthermore, it is known that all other graphs have fractional domatic number at least 2. In this note we characterize graphs with fractional domatic number 2. More specifically, we show that a graph without isolated vertices has fractional domatic number 2 if and only if it has a vertex of degree 1 or a connected component isomorphic to a 4-cycle. We conjecture that if the fractional domatic number is more than 2, then it is at least 7/3.",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n    2 < fdn G → (7 : ℝ) / 3 ≤ fdn G",
+  "solution": {
+    "problem_id": "arxiv-2302.11668",
+    "handle": "xor2k",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171302",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T01:50:36.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "arxiv-2302.11668.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 29,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.Connected → (∀ v, 2 ≤ G.degree v) → fdn G < 5 / 2 → Fintype.card V ≤ 7"
+    },
+    {
+      "id": "arxiv-2302.11668.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 29,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.Connected → (∀ v, 2 ≤ G.degree v) → Fintype.card V ≤ 7 →\n      ¬ (Fintype.card V = 4 ∧ ∀ v, G.degree v = 2) → 7 / 3 ≤ fdn G"
+    }
+  ],
+  "enriched_utc": "2026-12-05T03:55:22Z"
+}

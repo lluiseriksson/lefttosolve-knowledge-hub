@@ -1,0 +1,37 @@
+{
+  "id": "mo-457366",
+  "title": "Multiplication map by a ring element on an object vs. all its suspensions in singularity category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/457366",
+  "module": "OMAStatements.S_mo_457366",
+  "file": "statements/mo-457366.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457366.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a commutative Noetherian ring, consider the bounded derived category of finitely generated $R$-modules $D^b(R)$ and consider the singularity category $D_{sg}(R):=D^b(R)/D^{perf}(R)$. Let $r\\in R$ and $X \\in D_{sg}(R)$ be such that $X \\xrightarrow{r} X$ is the zero map in $D_{sg}(R)$. My question is: Is it true that for every $n\\in \\mathbb Z$, the map $\\Sigma^n X \\xrightarrow{r} \\Sigma^n X$ is also zero map?",
+  "lean": "theorem main :\n    ∀ (R : Type u) [CommRing R] [IsNoetherianRing R]\n      (r : R) (X : SingularityCategory R),\n      r • 𝟙 X = 0 →\n      ∀ n : ℤ, r • 𝟙 ((shiftFunctor (SingularityCategory R) n).obj X) = 0",
+  "solution": {
+    "problem_id": "mo-457366",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172347",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:29:21.459568+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:55:13Z"
+}

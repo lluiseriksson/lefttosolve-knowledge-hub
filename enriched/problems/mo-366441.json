@@ -1,0 +1,36 @@
+{
+  "id": "mo-366441",
+  "title": "If $f:U_1\\to\\mathcal L^p(\\mu;E_2)$ is Fréchet differentiable, can we say anything about the Fréchet differentiability of $u\\mapsto f(u)(\\omega)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/366441",
+  "module": "OMAStatements.S_mo_366441",
+  "file": "statements/mo-366441.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-366441.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\Omega,\\mathcal A,\\mu)$ be a $\\sigma$-finite measure space, $p\\ge1$, $E_i$ be a $\\mathbb R$-Banach space, $U_1\\subseteq E_1$ be open and $f:U_1\\to L$ be Fréchet differentiable at $x\\in U_1$, where $L=\\mathcal L^p(\\mu;E)$ or $L=L^p(\\mu;E)$.\n\nFor a function $f$ of this form, can we say anything about the Fréchet differentiability of $$U_1\\to E_2\\;,\\;\\;\\;u\\mapsto f(u)(\\omega)\\tag1$$ for $\\omega\\in\\Omega$ (outside a $\\mu$-null set)?\n\nStrictly speaking, the notion of Fréchet differentiability is not defined for $L=\\mathcal L^p(\\mu;E_2)$, since $\\mathcal L^p(\\mu;E_2)$ is only a semi-normed space and hence limits are not unique (only up to a $\\mu$-null set). However, the assumption could be understood in the sense that the convergence in the definition of Fréchet differentiability holds.\n\nOn the other hand, if $L=L^p(\\mu;E)$, we've got the problem that the elements of $L^p(\\mu;E_2)$ are only equivalence classes and hence the expression $g(\\omega)$ is not well-defined for $g\\in L^p(\\mu;E_2)$, unless we pick a particular representative. Maybe we need the existence of continuous representatives. So, maybe the desired conclusion is possible if $L^p(\\mu;E)$ is replaced by a suitable …",
+  "lean": "theorem main : ∀ (p : ENNReal) [Fact (1 ≤ p)], p ≠ ⊤ →\n    ∃ f : ℝ → Lp ℝ p (volume.restrict (Set.Ico (0 : ℝ) 1)),\n      HasFDerivAt f (0 : ℝ →L[ℝ] Lp ℝ p (volume.restrict (Set.Ico (0 : ℝ) 1))) 0 ∧\n      ∀ g : ℝ → ℝ → ℝ, (∀ u, g u =ᵐ[volume.restrict (Set.Ico (0 : ℝ) 1)] f u) →\n        ∀ᵐ ω ∂(volume.restrict (Set.Ico (0 : ℝ) 1)),\n          ¬ DifferentiableAt ℝ (fun u => g u ω) 0",
+  "solution": {
+    "problem_id": "mo-366441",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135046",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T03:46:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:55:24Z"
+}

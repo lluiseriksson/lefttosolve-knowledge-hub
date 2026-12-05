@@ -1,0 +1,347 @@
+{
+  "id": "Erdos723.erdos_723.variants.leq_11",
+  "title": "Erdős Problem 723: The prime power conjecture. — leq 11",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 21,
+  "fame": 54,
+  "points": 9,
+  "ref": "https://www.erdosproblems.com/723",
+  "module": "FormalConjectures.ErdosProblems.«723»",
+  "file": "FormalConjectures/ErdosProblems/723.lean",
+  "line": 54,
+  "proofFile": "proofs/Erdos723.erdos_723.variants.leq_11.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This conjecture has been proved for $n \\leq 11$.",
+  "lean": "theorem erdos_723.variants.leq_11 {P L : Type} [Membership P L] [Fintype P] [Fintype L] :\n    ∀ pp : ProjectivePlane P L, pp.order ≤ 11 → IsPrimePow pp.order",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Child group1"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Child group2"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Child group3"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H4.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Child group4\n\nset_option maxRecDepth 8192 in\nset_option maxHeartbeats 6000000 in"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Exclude 0 {1}"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Exclude 0 {2}"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Exclude 1 {1, 2}"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Exclude 2 {2}"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Child group1"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Child group2"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Child group3"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Child group4\n\nset_option maxRecDepth 8192 in\nset_option maxHeartbeats 6000000 in"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Child group1"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Child group2"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Child group3"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Child group4\n\nset_option maxRecDepth 8192 in\nset_option maxHeartbeats 6000000 in"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Exclude (insert B pivotTailA)"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Exclude (insert B pivotTailB)"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Child group1"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Child group2"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Child group3"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Child group4\n\nset_option maxRecDepth 8192 in\nset_option maxHeartbeats 6000000 in"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "¬ ∃ (b : ↥C) (F : Finset (Finset (Fin 8 ⊕ ↥C))), ValidF b F ∧\n    HasRowMatch F p2031 ∧ (HasColMatch F p2031 ∨ HasColMatch F p2301 ∨ HasColMatch F p2310)"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "¬ ∃ (b : ↥C) (F : Finset (Finset (Fin 8 ⊕ ↥C))), ValidF b F ∧\n    HasRowMatch F p2301 ∧ (HasColMatch F p2301 ∨ HasColMatch F p2310)"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "¬ ∃ (b : ↥C) (F : Finset (Finset (Fin 8 ⊕ ↥C))), ValidF b F ∧\n    HasRowMatch F p2310 ∧ HasColMatch F p2310"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Refined cycle (cycleReps 0)"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Refined cycle (cycleReps 1)"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Refined cycle (cycleReps 2)"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Refined cycle (cycleReps 3)"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Refined involution (involutionReps 0)"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Refined involution (involutionReps 1)"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Refined involution (involutionReps 2)"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Refined involution (involutionReps 3)"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H1.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (g : Graph) (t : Support) (l r : Graph), Interior g t →\n    MatchingOf g t l → MatchingOf g t r → Disjoint l r → MarkedChart g t l r"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "¬ ∃ (v s c : Finset Block), Cover v s c ∧\n    ∃ (q : Block) (_ : q ∈ v) (l r : Fin 72), l ≠ r ∧ Sum.inr l ∈ q ∧ Sum.inr r ∈ q ∧\n      MarkedChart (s.image heavyAt) (heavyAt q) (shadow s l) (shadow s r)"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R2.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "¬ ∃ (P : Finset (Fin 111)) (K : Cliques), Cover P K ∧ ThreeStarSeeds P K ∧\n    ¬ (∀ b ∈ firstStarSeeds, HasBlock P K b)"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R2.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "¬ ∃ (P : Finset (Fin 111)) (K : Cliques), Cover P K ∧ ThreeStarSeeds P K ∧\n    (∀ b ∈ firstStarSeeds, HasBlock P K b) ∧ ¬ (∀ b ∈ secondStarSeeds, HasBlock P K b)"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R2.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "¬ ∃ (P : Finset (Fin 111)) (K : Cliques), Cover P K ∧ ThreeStarSeeds P K ∧\n    (∀ b ∈ firstStarSeeds, HasBlock P K b) ∧ (∀ b ∈ secondStarSeeds, HasBlock P K b) ∧\n    ¬ HasBlock P K lastSeed"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R1.H2.R2.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ F : Fin 99 → Finset (Finset (Fin 12)),\n    (∀ t e, e ∈ F t → e.card = 2) →\n    (∀ t i, ∃! e, e ∈ F t ∧ i ∈ e) →\n    (∀ e f : Finset (Fin 12), e.card = 2 → f.card = 2 → Disjoint e f →\n      ∃! t, e ∈ F t ∧ f ∈ F t) →\n    ∃ (mate : Fin 99 →"
+    },
+    {
+      "id": "Erdos723.erdos_723.variants.leq_11.R1.H2.R1.H2.R2.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "¬ ∃ (mate : Fin 99 → Fin 12) (R : Fin 99 → Finset (Finset (Fin 12))),\n      ((∀ t, mate t ≠ 0) ∧\n      (∀ t e, e ∈ R t → e.card = 2 ∧ 0 ∉ e ∧ mate t ∉ e) ∧\n      (∀ t i, i ≠ 0 → i ≠ mate t → ∃! e, e ∈ R t ∧ i ∈ e) ∧\n      (∀ j, j ≠ 0 → ∀ e "
+    }
+  ],
+  "enriched_utc": "2026-12-05T03:55:48Z"
+}

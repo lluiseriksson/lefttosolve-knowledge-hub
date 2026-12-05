@@ -1,0 +1,36 @@
+{
+  "id": "mo-351734",
+  "title": "Bounds on degrees of minimal polynomials of infinite degree algebraic extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/351734",
+  "module": "OMAStatements.S_mo_351734",
+  "file": "statements/mo-351734.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351734.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $E/F$ is algebraic extension of finite degree $n$, then if $\\alpha \\in E$ is an element, then the degree of minial polynomial $m_\\alpha$ for $\\alpha$ is at most $n$. Even better, $\\deg m_\\alpha$ divides $n$. Are there some interesting bounds (with possibly some more conditions on $E,F,\\alpha...$) on degree of $m_\\alpha$ when the extension $E/F$ is of infinite degree?",
+  "lean": "theorem main : ∀ (F E : Type) [Field F] [Field E] [Algebra F E] [FiniteDimensional F E] (α : E),\n    (minpoly F α).natDegree ≤ Module.finrank F E ∧\n      (minpoly F α).natDegree ∣ Module.finrank F E",
+  "solution": {
+    "problem_id": "mo-351734",
+    "handle": "brandontomlin2",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171338",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T01:53:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:55:21Z"
+}

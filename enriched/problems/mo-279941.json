@@ -1,0 +1,36 @@
+{
+  "id": "mo-279941",
+  "title": "Linear dependence on the Grassmannian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/279941",
+  "module": "OMAStatements.S_mo_279941",
+  "file": "statements/mo-279941.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279941.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If I have $k+1$ linearly dependent points on the Grassmannian $G_{k-1,n-1}$ (I am using projective dimension), what can I say on the corresponding $(k-1)$-subspaces of the projective space $\\mathbb{P}^ {n-1}$?\n\nE.g.: three collinear points of $G_{1,n-1}$ are the plucker embedding of three concurrent lines of $\\mathbb{P}^ {n-1}$ contained in a plane.\n\nWhat can I say in general?",
+  "lean": "theorem main : ∀ (K : Type) [Field K] (k n : ℕ), 2 ≤ k → k < n →\n    ∀ (U : Fin (k+1) → Submodule K (V K n)), Function.Injective U →\n    ∀ b : (i : Fin (k+1)) → Basis (Fin k) K (U i),\n    ¬ LinearIndependent K (fun i => pl K (b i)) →\n    ∃ s : Finset (Fin (k+1)), s.Nonempty ∧ ∀ i ∈ s, ∀ W : Submodule K (V K n),\n      (∀ j ∈ s, j ≠ i → ¬ Disjoint W (U j)) → ¬ Disjoint W (U i)",
+  "solution": {
+    "problem_id": "mo-279941",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174064#proofs/mo-279941.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:31:48.161771+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:55:10Z"
+}

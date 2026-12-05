@@ -1,0 +1,37 @@
+{
+  "id": "mse-2285471",
+  "title": "Does Chaitin's constant have infinitely many prime prefixes?",
+  "source": "Mathematics Stack Exchange (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 51,
+  "fame": 24,
+  "points": 36,
+  "ref": "https://math.stackexchange.com/questions/2285471/does-chaitins-constant-have-infinitely-many-prime-prefixes",
+  "module": "OMAStatements.S_mse_2285471",
+  "file": "statements/mse-2285471.lean",
+  "line": 0,
+  "proofFile": "proofs/mse-2285471.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define $f(n) = \\lfloor 2^n \\cdot \\Omega \\rfloor$, that is, $f(n)$ is the first $n$ bits of Chaitin's constant interpreted as a number written in binary.\n\nI am trying to figure out if $f(n)$ can have infinitely many prime values. To show that it cannot, it would suffice to find a way of compressing these prime values to descriptions arbitrarily shorter than $ \\log_2{p}$ bits. This seems to be a tricky task as it runs up against the edge cases of the definitions.\n\nLet $L(x) = \\lfloor \\log_2{x} \\rfloor + 1$. Any number $n$ can be encoded in a prefix-free fashion by first emitting the length of the length of its length in unary, then the length of its length in binary, then its length in binary, then the number itself in binary. This uses $2 \\cdot L(L(L(n))) + L(L(n)) + L(n)$ bits.\n\nIf we have a prime number $p$, we can improve on this by encoding its index $\\pi(p)$, and decoding it with a program that finds the $\\pi(p)^{th}$ prime. By the prime number theorem, we save $L(L(p)) + O(1)$ bits this way. But the pesky $2 \\cdot L(L(L(p)))$ term remains.\n\nThere is more information we can take advantage of: the $k^{th}$ prime prefix of $\\Omega$ is a special type of prime, because it itself …",
+  "lean": "theorem main :\n    ∃ machine : List Bool →. List Bool, IsOptimalMachine machine ∧\n      {n : ℕ | Nat.Prime ⌊(2 : ℝ) ^ n * haltingProbability machine⌋₊}.Infinite",
+  "solution": {
+    "problem_id": "mse-2285471",
+    "handle": "shalunov",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171371",
+    "points": 36,
+    "contributors": null,
+    "created_at": "2026-12-05T01:53:46.057032+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:55:19Z"
+}

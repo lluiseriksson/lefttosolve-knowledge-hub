@@ -1,0 +1,37 @@
+{
+  "id": "mo-259536",
+  "title": "Do quadratic DGCA's have rational homology series?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/259536",
+  "module": "OMAStatements.S_mo_259536",
+  "file": "statements/mo-259536.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259536.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $A$ is a differential graded-commutative algebra (in non-negative degree) over a char-0 field, with $|d| = -1$, such that $A$ is finitely generated in degree $\\le 1$ with relations in degree $\\le 2$. Suppose $A_0$ is finite-dimensional, so that each $A_i$ is as well. We can form the Hilbert series of its homology:\n\n\\begin{equation}H(t) = \\sum_{i=0}^\\infty \\text{dim}(H_i(A)) t^i\\end{equation}\n\nIs it known if $H(t)$ is rational? I've found the paper 'On the Hilbert series of the homology of differential graded algebras' by Gulliksen, which is obviously relevant, but I don't think it answers my question. Also note that I don't assume $A$ is connected.\n\nThanks!",
+  "lean": "theorem main : ∀ (k A : Type*) [Field k] [CharZero k] [Ring A] [Algebra k A]\n    (grade : ℕ → Submodule k A) [GradedAlgebra grade] [FiniteDimensional k (grade 0)]\n    (_presentation : Presentation k grade)\n    (_gradedComm : ∀ (i j : ℕ) (x y : A), x ∈ grade i → y ∈ grade j →\n      x * y = (-1 : k) ^ (i * j) • (y * x))\n    (d : A →ₗ[k] A)\n    (_degreeZero : ∀ x ∈ grade 0, d x = 0)\n    (_degreeSucc : ∀ n x, x ∈ grade (n + 1) → d x ∈ grade n)\n    (_squareZero : ∀ x, d (d x) = 0)\n    (_leibniz : ∀ (i j : ℕ) (x y : A), x ∈ grade i → y ∈ grade j →\n      d (x * y) = d x * y + (-1 : k) ^ i • (x * d y)),\n    ∃ p q : Polynomial ℚ, q.coeff 0 ≠ 0 ∧\n      hilbertSeries grade d * (q : PowerSeries ℚ) = (p : PowerSeries ℚ)",
+  "solution": {
+    "problem_id": "mo-259536",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114658",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T03:46:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:55:24Z"
+}

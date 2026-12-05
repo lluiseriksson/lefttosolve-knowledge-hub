@@ -1,0 +1,37 @@
+{
+  "id": "mo-261006",
+  "title": "Group of symplectic matrices over the field of complex numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/261006",
+  "module": "OMAStatements.S_mo_261006",
+  "file": "statements/mo-261006.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-261006.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "According to Wikipedia, there are two different definitions of a \"complex symplectic matrix\" $M\\in\\mathbb{C}^{2n\\times 2n}$. I am interested in the relation between the groups that follow from those two definitions.\n\nDefinition 1:\n$$\\textrm{Sp}(2n,\\mathbb{C})=\\left\\{M\\,|\\,M^\\top \\Omega M = \\Omega\\right\\}$$\n\nDefinition 2:\n$$\\widetilde{\\textrm{Sp}}(2n,\\mathbb{C}) = \\left\\{M\\,|\\,M^\\dagger \\Omega M = \\Omega\\right\\}$$\n\nwhere $^\\top$ is transpose, $^\\dagger$ is Hermitian conjugate (i.e. transpose conjugate), and $\\Omega$ is the usual symplectic form with off-diagonal blocks $\\pm\\mathbb{I}_n$. I included the tilde just to differentiate between the two definitions.\n\nThe question: Are these two groups $\\textrm{Sp}(2n,\\mathbb{C})$ and $\\widetilde{\\textrm{Sp}}(2n,\\mathbb{C})$ isomorphic to each other? If yes, how can one easily see it? If they are not, is there any simple (e.g. subgroup) relation between them?",
+  "lean": "theorem main : ∀ n : ℕ, Nonempty (Sp n ≃* Herm n) ↔ n = 0",
+  "solution": {
+    "problem_id": "mo-261006",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171975",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:22:11.682182+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:55:14Z"
+}

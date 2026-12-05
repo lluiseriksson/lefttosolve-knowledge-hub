@@ -1,0 +1,36 @@
+{
+  "id": "mo-253493",
+  "title": "Exponential of tridiagonal matrix and boundedness of successive quotients of components",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/253493",
+  "module": "OMAStatements.S_mo_253493",
+  "file": "statements/mo-253493.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253493.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $a\\geq 0,b>0$, $N\\in \\mathbb N$ and \n$$ A_N = \\begin{pmatrix}a(-N) & b && 0\\\\b & \\ddots & \\ddots & \\\\ &\\ddots & \\ddots & b\\\\0 && b & a N \\end{pmatrix}\\in \\mathbb R^{(2N+1)\\times(2N+1)}.$$\nThe diagonal elements are $a(-N), a(-N+1), \\dots, a(N-1), aN$. Let vector $y_N$ be the unique solution of the ODE initial value problem:\n\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}y_N = A_{N} y_N, \\quad y_N(0)=\\begin{pmatrix}1\\\\\\vdots\\\\1 \\end{pmatrix}.$$\n\nExplicitly, $$y_N(t)= e^{tA_N}y_N(0)\\mbox{, for }t\\in[0,1].$$ \n\nIt can be shown that all its components are positive. Let us denote $y_N^n(t)$ the $n$-th component of vector $y_N(t)$.\n\nNumerically, I get that for each fixed $t\\in [0,1]$ the successive quotients of components of $y_N(t)$ are bounded independently of $N$, i.e., for each fixed $t\\in [0,1]$ there exist $C_1,C_2>0$ (independent of $N$), such that \n\n$$ y_N^{n+1}(t)/y_N^{n}(t)\\leq C_1\\mbox{ and }y_N^{n}(t)/y_N^{n+1}(t)\\leq C_2$$\nfor all $n=-N,\\dots N-1$.\n\nAny idea on how to prove this?\n\nIn case it is useful, other properties I am getting numerically are:\n\n1) $\\left(y_N^{n+1}(t)/y_N^{n}(t)\\right)_{n=-N}^{N-1}$ is decreasing in $n$ (and therefore, …",
+  "lean": "theorem main : ∀ a b t : ℝ, 0 ≤ a → 0 < b → t ∈ Set.Icc (0 : ℝ) 1 →\n    ∃ C₁ C₂ : ℝ, 0 < C₁ ∧ 0 < C₂ ∧\n      ∀ (N : ℕ) (i j : Fin (2 * N + 1)), i.val + 1 = j.val →\n        solutionVector N a b t j / solutionVector N a b t i ≤ C₁ ∧\n        solutionVector N a b t i / solutionVector N a b t j ≤ C₂",
+  "solution": {
+    "problem_id": "mo-253493",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171312",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T01:53:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:55:20Z"
+}

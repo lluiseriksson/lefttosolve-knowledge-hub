@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a401524",
+  "title": "A401524: Subword complexity (number of distinct blocks of length n) of A400826.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A401524",
+  "module": "OMAStatements.S_oeis_a401524",
+  "file": "statements/oeis-a401524.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a401524.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A400826 gives the Grundy values of the impartial game in which from even n the only move is to n/2, from odd n > 1 the moves are to 3n+1 or to (3n+1)/2, and 1 has no moves. Its closed formula defines it for all n >= 1, so these terms do not depend on the Collatz conjecture.",
+  "lean": "theorem main :\n    value 1 = 0 ∧\n    (∀ n : ℕ, 0 < n → value (2 * n) = mexOne (value n)) ∧\n    (∀ n : ℕ, 1 < n → Odd n →\n      value n = mexTwo (value (3 * n + 1)) (value ((3 * n + 1) / 2))) ∧\n    (∀ n : ℕ, (factors n).Finite)",
+  "solution": {
+    "problem_id": "oeis-a401524",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174160",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-05T03:46:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:55:07Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-215491",
+  "title": "Involutions on $[0,1]$ given by power series (related to probability generating functions)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/215491",
+  "module": "OMAStatements.S_mo_215491",
+  "file": "statements/mo-215491.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-215491.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a function from $[0,1]$ to $[0,1]$. $A$ is an involution if $A(A(x))=x$ for all $x\\in[0,1]$. \n\n Which involutions $A$ exist such that $A(x)=\\sum_{k=0}^\\infty a_k x^k$ with $a_0=1$ and $a_k\\leq0$ for all $k\\geq1$?\n\nThe condition on the form of $A$ is equivalent to having that $A(x)=1-G(x)$ where $G(x)=\\sum_{k=1}^\\infty p_k x^k$ is the probability generating function of a probability distribution on the positive integers.\n\nHere are three families of solutions:\n\n• $A(x)=\\frac{1-x}{1-(1-p)x}$ for $p\\in(0,1)$. Then all the coefficients $a_k$ are non-zero, and in fact $G=1-A$ is the probability generating function of the geometric distribution with parameter $p$ (taking values in $\\{1,2,3,\\dots\\}$).\n\n• $A(x)=1-\\left[1-(1-x)^{1/n}\\right]^n$ for $n=1,2,3,\\dots$. \nThen the non-zero coefficients are $a_0$ and $a_n, a_{n+1}, a_{n+2},\\dots$.\n\n• $A(x)=(1-x^n)^{1/n}$ for $n=1,2,3,\\dots$. Then the non-zero coefficients are\n$a_0, a_n, a_{2n}, a_{3n}, \\dots$.\n\nAre there any more solutions? Are there lots more solutions?!\n\n(Note that if you take non-integer $n$ in 2. or 3., you still get involutions but they no longer have power-series expansions as desired.)\n\n[My motivation is a fixed …",
+  "lean": "theorem main :\n    (∀ p : ℝ, 0 < p → p < 1 → ∀ x ∈ Set.Icc (0 : ℝ) 1,\n      A1 p x ∈ Set.Icc (0 : ℝ) 1 ∧ A1 p (A1 p x) = x) ∧\n    (∀ n : ℝ, 0 < n → ∀ x ∈ Set.Icc (0 : ℝ) 1,\n      A2 n x ∈ Set.Icc (0 : ℝ) 1 ∧ A2 n (A2 n x) = x) ∧\n    (∀ n : ℝ, 0 < n → ∀ x ∈ Set.Icc (0 : ℝ) 1,\n      A3 n x ∈ Set.Icc (0 : ℝ) 1 ∧ A3 n (A3 n x) = x)",
+  "solution": {
+    "problem_id": "mo-215491",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174020",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T03:43:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:55:25Z"
+}

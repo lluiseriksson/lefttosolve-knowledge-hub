@@ -1,0 +1,36 @@
+{
+  "id": "mo-143048",
+  "title": "Dimension of ring completion wrt to a decreasing chain of ideals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/143048",
+  "module": "OMAStatements.S_mo_143048",
+  "file": "statements/mo-143048.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-143048.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(R,\\mathfrak{m})$ be a Noetherian local ring and let $(I_{n})_{n\\in\\mathbb{N}}$ be a decreasing chain of ideals in $R$ such that $\\bigcap_{n \\in \\mathbb{N}} I_{n} = \\{ 0 \\}$. Then there is a unique separated topology $\\tau$ on $R$ which has the family $(I_{n})_{n\\in \\mathbb{N}}$ as a zero neighborhood and which turns $R$ into a topological ring. If $I_{n} = \\mathfrak{m}^{n}$ then it is known that the completion of $R$ has the same dimension as $R$ and in fact this holds also if $I_{n} = J^{n}$ for any proper ideal $J$ of $R$ (see Krull dimension of a completion ).\n\nDoes it hold in general for any chain of ideals $(I_{n})_{n \\in \\mathbb{N}}$ that the completion of $R$ wrt to the uniformity defined by $(I_{n})_{n \\in \\mathbb{N}}$ has the same dimension as $R$?\n\nNote that if $R$ is $\\mathfrak{m}$-adically complete then it is complete in any separated linear topology (any topology obtained in the above way).",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] [IsNoetherianRing R] [IsLocalRing R]\n    (I : ℕ → Ideal R), Antitone I → (⨅ n, I n) = ⊥ →\n    ringKrullDim (chainLimit I) = ringKrullDim R",
+  "solution": {
+    "problem_id": "mo-143048",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171613",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:11:07.974284+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:55:16Z"
+}

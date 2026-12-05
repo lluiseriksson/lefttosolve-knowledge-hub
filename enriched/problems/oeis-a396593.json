@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a396593",
+  "title": "A396593: Run length transform of A089582.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A396593",
+  "module": "OMAStatements.S_oeis_a396593",
+  "file": "statements/oeis-a396593.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a396593.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If Gilbreath's conjecture holds, then dk(2) consists entirely of 0s and 2s. For n > 2, certain values of dk(n) can be determined using dk(2) through an XOR process related to a cellular automaton. Specifically, for a uniformly 0-and-2 sequence in dk, Rule 90 expands to the analogous sequence in d_{k+1}.",
+  "lean": "theorem main :\n    (∀ k : ℕ, 1 ≤ k → diff k 0 = 1) →\n      (∀ k : ℕ, 1 ≤ k → diff k 1 = 0 ∨ diff k 1 = 2) ∧\n      (∀ k n : ℕ, (diff k n = 0 ∨ diff k n = 2) →\n        (diff k (n + 1) = 0 ∨ diff k (n + 1) = 2) →\n          diff (k + 1) n = (diff k n + diff k (n + 1)) % 4)",
+  "solution": {
+    "problem_id": "oeis-a396593",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174092",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-05T03:46:35.096819+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:55:30Z"
+}

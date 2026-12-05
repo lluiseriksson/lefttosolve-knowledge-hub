@@ -1,0 +1,37 @@
+{
+  "id": "mo-195905",
+  "title": "Is every planar point set the projection of vertices of a neighborly 4-polytope?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/195905",
+  "module": "OMAStatements.S_mo_195905",
+  "file": "statements/mo-195905.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-195905.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "More exactly, written in coordinates, I'm curious to know if for every point set $(x_i,y_i)$ there are $(x_i,y_i,z_i,w_i)$ that are vertices of a neighborly polytope.\n\nThis problem comes from a simple observation: every planar point set is projection of a convex 3-polytope. One can lift $(x,y)\\mapsto (x,y,x^2+y^2)$ as the inverse of projection.\n\nThere is the oriented matroid version of such problem, can topes of every acyclic rank-3 uniform oriented matroid realized as a subset of topes of rank-5 neighborly oriented matroid? (I'm also not very sure the whether taking subset and projection is always the same, this is the strong map conjecture) I'm looking for contour examples for both problem.",
+  "lean": "theorem main : ∀ (n : ℕ) (p : Fin n → ℝ × ℝ), 5 ≤ n → Function.Injective p →\n    ∃ z w : Fin n → ℝ,\n      affineSpan ℝ (Set.range fun i => lift (p i) (z i) (w i)) = ⊤ ∧\n      ∀ i j : Fin n, i ≠ j → ∃ c : Fin 4 → ℝ,\n        (∑ t, c t * lift (p i) (z i) (w i) t = ∑ t, c t * lift (p j) (z j) (w j) t) ∧\n        ∀ k : Fin n, k ≠ i → k ≠ j →\n          ∑ t, c t * lift (p k) (z k) (w k) t < ∑ t, c t * lift (p i) (z i) (w i) t",
+  "solution": {
+    "problem_id": "mo-195905",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174035",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T03:42:59.555564+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:55:28Z"
+}
