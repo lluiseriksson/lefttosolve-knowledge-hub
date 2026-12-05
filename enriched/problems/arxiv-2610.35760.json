@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.35760",
+  "title": "Endpoint gradient bounds for centered convex maximal operators and probability kernels",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.35760",
+  "module": "OMAStatements.S_arxiv_2610_35760",
+  "file": "statements/arxiv-2610.35760.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.35760.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The estimates retain the fixed body's regularity data; the endpoint for arbitrary $C^1$ and nonsmooth convex bodies remains open here.\n\nWe establish the endpoint gradient estimate for centered homothetic maximal averages in every dimension $d\\ge2$ over each fixed convex body with $C^{1,θ}$ boundary, $0<θ\\le1$. In particular, the centered ball maximal operator satisfies the $W^{1,1}$ gradient bound in every dimension. Neither strict convexity nor a lower bound on the support gap is required. The geometric argument combines concentration in gradient values with nonhomogeneous calibrated rows and a summable radial correction. It extends the scalar refinement, direction-history construction and global assembly of the planar centered-disk proof of OpenAI. A separate transfer theorem gives sharp singular-derivative identities for bounded compact probability kernels once local BV output is known, and gradient continuity under an additional spatial-tail condition. Quantitative contact and translation estimates yield further profile and kernel examples. The estimates retain the fixed body's regularity data; the endpoint for arbitrary $C^1$ and nonsmooth convex bodies remains open here.",
+  "lean": "theorem main : ∀ (ℓ L : ℝ), 0 < ℓ → ℓ < L → ∀ (σ : Measure ℝ), IsFiniteMeasure σ →\n    σ (Set.Icc ℓ L)ᶜ = 0 → ∀ h : ℝ, 0 < h → h ≤ 1 / 2 →\n      (∀ᵐ a ∂σ, 0 < σ (Set.Icc (a * (1 - h)) L)) ∧\n      ∫⁻ a, 1 / σ (Set.Icc (a * (1 - h)) L) ∂σ ≤ ENNReal.ofReal (2 * L / ℓ / h)",
+  "solution": {
+    "problem_id": "arxiv-2610.35760",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137062",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T23:06:46.44211+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:23:03Z"
+}

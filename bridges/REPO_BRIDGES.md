@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-05T08:12:35Z` (Cycle #184). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-05T08:23:14Z` (Cycle #185). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (2054 enriched items)
+## Domain: `algebra_complexity_coding_info` (2062 enriched items)
 
 - **`mo-489362`** (`pending` / `proof`, 2026-12-05) — Complexity of the graph of a function
   - Repos: `harmonic-uncertainty-frame-geometry`, `extension-complexity-cartesian-certificates`, `extension-complexity-nonadditivity-certificates`, `graph-slepian-area-laws` | Detail: `enriched/problems/mo-489362.json`
@@ -65,7 +65,7 @@ Updated `2026-12-05T08:12:35Z` (Cycle #184). Each entry includes the Lean 4 theo
   - Repos: `ternary-cap-set-growth-certificates`, `erdos-1033-triangle-degree-sum`, `exact-complete-carlen-maas-depolarizing`, `hypercube-edge-c6-q4` | Detail: `enriched/problems/mo-247852.json`
   - Lean: `theorem main : ∀ {n m} (hn : 0 < n) (g : Fin m → Block n) (k : ℕ), dp g k (mass (start n m)) (start n m) = true ↔ Red g k (start n m)`
 
-## Domain: `analytic_number_theory_arithmetic` (1340 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (1344 enriched items)
 
 - **`mo-483862`** (`pending` / `proof`, 2026-12-05) — What are non-archimedean norms on $\mathbb{R}$, whose restriction to $\mathbb{Q}$ is trivial?
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `non-tracial-kms-ancilla-collapse-ricci`, `paper134-walled-brauer-classification-npt-bound-entanglement` | Detail: `enriched/problems/mo-483862.json`
@@ -124,7 +124,7 @@ Updated `2026-12-05T08:12:35Z` (Cycle #184). Each entry includes the Lean 4 theo
   - Repos: `point-span-tangent-absorption`, `respaldo-point-span-tangent-absorption`, `vinogradov-two-source-extractors-certificates`, `higher-dim-sparse-rulers` | Detail: `enriched/problems/mo-438560.json`
   - Lean: `theorem main :     (∀ p : ℕ, p.Prime → ∀ U : Submodule (ZMod p) (Fin 2 → ZMod p),       CoordFull U → ∃ x ∈ U, FullySupported x) ∧     (∀ p : ℕ, p.Prime → ∀ n : ℕ, ∀ U : Submodule `
 
-## Domain: `erdos_combinatorics_graphs` (1037 enriched items)
+## Domain: `erdos_combinatorics_graphs` (1044 enriched items)
 
 - **`mo-489736`** (`pending` / `proof`, 2026-12-05) — Decomposition of a gauge-invariant 3-dimensional spin network state over the Wigner matrix elements
   - Repos: `null-cone-quantum-gravity-certificates`, `pauli-weyl-quantum-ricci-curvature`, `quantum-graph-braess`, `harmonic-uncertainty-frame-geometry` | Detail: `enriched/problems/mo-489736.json`
@@ -166,6 +166,9 @@ Updated `2026-12-05T08:12:35Z` (Cycle #184). Each entry includes the Lean 4 theo
 - **`mo-133946`** (`pending` / `proof`, 2026-12-05) — Periodic tilings of the plane with fundamental domain given by $k$ squares of prescribed size
   - Repos: `non-tracial-kms-ancilla-collapse-ricci`, `erdos-128-one-fortieth`, `positive-curvature-clique-exclusion-certificates`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/mo-133946.json`
   - Lean: `theorem main :     (∀ k : ℕ, 0 < k → ∀ l : Fin k → ℝ, (∀ i, 0 < l i) → (tiles l ↔ boundedTest l)) ∧     ¬ ∃ k : ℕ, k ≤ 4 ∧ ∃ l : Fin k → ℕ, (∀ i, 0 < l i) ∧       (∑ i, (l i)^2) = `
+- **`arxiv-2607.19411`** (`known` / `proof`, 2026-12-05) — Almost complete graphs determined by Laplacian hook immanantal polynomials
+  - Repos: `erdos-1033-triangle-degree-sum`, `paper134-walled-brauer-classification-npt-bound-entanglement`, `det-matrix-product-verification-certificates`, `equiangular-lines-sharp-fixed-angle-families` | Detail: `enriched/problems/arxiv-2607.19411.json`
+  - Lean: `theorem main : ∀ n k : ℕ, 7 < n → 1 ≤ k → k ≤ n → n ≠ 2 * k - 1 →     ∀ G : SimpleGraph (Fin n), (Gᶜ).edgeFinset.card ≤ 5 →     ∀ (m : ℕ) (H : SimpleGraph (Fin m)),       hookPoly `
 - **`mo-268216`** (`pending` / `proof`, 2026-12-05) — Lovász theta and circulant graphs
   - Repos: `shannon-capacity-polar-haemers-schrijver-gaps`, `psd-graph-positivity-clifford-chasm`, `spectral-graph-extremal-geometry`, `graph-slepian-area-laws` | Detail: `enriched/problems/mo-268216.json`
   - Lean: `theorem main : ∀ (r s : ℕ), 0 < r → 0 < s →     ∃ (G : SimpleGraph (Fin s × Fin r)) (label : Fin s × Fin r ≃ Fin (r * s)),       (∀ u v, G.Adj u v ↔ (label u).val % s ≠ (label v).v`
@@ -178,8 +181,6 @@ Updated `2026-12-05T08:12:35Z` (Cycle #184). Each entry includes the Lean 4 theo
   - Repos: `erdos-1033-triangle-degree-sum`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-170-autocorrelation` | Detail: `enriched/problems/erdos-558.R1.H2.json`
 - **`Erdos693.erdos_693.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of Erdos693.erdos_693.R1.H1
   - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos693.erdos_693.R1.H1.R1.H1.json`
-- **`Erdos52.erdos_52.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of Erdos52.erdos_52.R1.H2
-  - Repos: `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap`, `erdos-86-hypercube-c4` | Detail: `enriched/problems/Erdos52.erdos_52.R1.H2.R1.H1.json`
 
 ## Domain: `general` (743 enriched items)
 
@@ -242,7 +243,7 @@ Updated `2026-12-05T08:12:35Z` (Cycle #184). Each entry includes the Lean 4 theo
   - Repos: `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `submodular-base-polytope-geometry`, `coding-theory-delsarte-ml-geometry` | Detail: `enriched/problems/mo-207157.json`
   - Lean: `theorem main :     (∀ (n : ℕ) (s : Finset (E n)), s.Nonempty →        ∀ x : E n, (fromVertices s x ≤ 1 ↔          x ∈ convexHull ℝ (s : Set (E n)))) ∧     (∀ (n m : ℕ) (a : Fin m →`
 
-## Domain: `spectral_matrix_operator_pde` (1184 enriched items)
+## Domain: `spectral_matrix_operator_pde` (1190 enriched items)
 
 - **`mo-489736`** (`pending` / `proof`, 2026-12-05) — Decomposition of a gauge-invariant 3-dimensional spin network state over the Wigner matrix elements
   - Repos: `null-cone-quantum-gravity-certificates`, `pauli-weyl-quantum-ricci-curvature`, `quantum-graph-braess`, `harmonic-uncertainty-frame-geometry` | Detail: `enriched/problems/mo-489736.json`

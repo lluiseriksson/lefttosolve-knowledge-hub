@@ -1,0 +1,36 @@
+{
+  "id": "mo-248227",
+  "title": "Showing convergence in probability of martingale with bounded increments",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/248227",
+  "module": "OMAStatements.S_mo_248227",
+  "file": "statements/mo-248227.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-248227.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading a paper which uses the following and I am struggling to show it.\nWe let $M_n$ be a martingale with bounded increments, wrt the natural filtration $\\mathcal{F}_n$. Suppose $M_0=0$. Let $Y_n=M_n-M_{n-1}$. Let $V_n^2=\\sum\\limits_{j=1}^n \\mathbb{E}[Y_j^2 \\mid \\mathcal{F}_{j-1}]$ and $s_n^2=\\mathbb{E}[M_n^2]$. I can't seem to show that $\\frac{V_n^2}{s_n^2}\\to 1$ in probability as $n\\to\\infty$. Could anyone please help?",
+  "lean": "theorem main : ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (M : ℕ → Ω → ℝ) (hM : ∀ n, StronglyMeasurable (M n)),\n    (∀ ω, M 0 ω = 0) → (∃ C : ℝ, ∀ n ω, |M (n + 1) ω - M n ω| ≤ C) →\n    Martingale M (Filtration.natural M hM) P →\n    ∀ ε : ℝ, 0 < ε →\n      Tendsto (fun n : ℕ => P {ω | ε < |(∑ j ∈ Finset.Icc 1 n,\n          condExp (Filtration.natural M hM (j - 1)) P (fun ω => (M j ω - M (j - 1) ω) ^ 2) ω) /\n          (∫ ω, (M n ω) ^ 2 ∂P) - 1|}) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-248227",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/80450",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-05T07:20:23.231773+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:23:07Z"
+}

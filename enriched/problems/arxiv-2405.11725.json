@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2405.11725",
+  "title": "Accessing non-abelian quotients of the Grothendieck-Teichmueller group via elementary tools",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2405.11725",
+  "module": "OMAStatements.S_arxiv_2405_11725",
+  "file": "statements/arxiv-2405.11725.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2405.11725.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we conjecture that the natural homomorphism from $G_Q$ to the finite group $GTSh(K, K)$ is surjective for every object $K$ of the dihedral poset.\n\nMany challenging questions about the Grothendieck-Teichmueller group, $GT$, are motivated by the fact that this group receives the injective homomorphism (called the Ihara embedding) from the absolute Galois group, $G_Q$, of rational numbers. Although the question about the surjectivity of the Ihara embedding is a very challenging problem, in this paper, we construct a family of finite non-abelian quotients of $GT$ that receive surjective homomorphisms from $G_Q$. We also assemble these finite quotients into an infinite (non-abelian) profinite quotient of $GT$. We prove that the natural homomorphism from $G_Q$ to the resulting profinite group is also surjective. We give an explicit description of this profinite group. To achieve these goals, we used the groupoid $GTSh$ of $GT$-shadows for the gentle version of the Grothendieck-Teichmueller group. This groupoid was introduced in the recent paper by the second author and J. Guynee and the set $Ob(GTSh)$ of objects of $GTSh$ is a poset of certain finite index normal subgroups of the Artin braid group on 3 strands. We introduce a sub-poset $Dih$ of $Ob(GTSh)$ related to the family of dihedral groups and call it the dihedral …",
+  "lean": "theorem main : ∀ n : ℕ, 3 ≤ n → Odd n → (ψ n).ker = (ψ (2 * n)).ker",
+  "solution": {
+    "problem_id": "arxiv-2405.11725",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134298",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T23:06:49.57232+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:23:03Z"
+}

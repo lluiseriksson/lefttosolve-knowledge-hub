@@ -1,0 +1,37 @@
+{
+  "id": "mo-143065",
+  "title": "Comparing different Euclidean algorithms on a Euclidean domain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/143065",
+  "module": "OMAStatements.S_mo_143065",
+  "file": "statements/mo-143065.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-143065.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have posted this question at stackexchange (502413), without responses until now.\n\nIn the papers by T. Motzkin: The Euclidean Algorithm, Bull. AMS 55, 1949, pp. 1142--1146 and P. Samuel: About Euclidean Rings, Journ. of Alg. 19, 1971, pp. 282--301, it is shown that among all the Euclidean algorithms on a given domain (wlog: taking values in one fixed well-ordered set), there is a unique smallest one in the sense that it takes smallest values. In fact, it is the pointwise infimum of all Euclidean algorithms. Samuel just calls this the \"smallest\" algorithm, but Motzkin calls it the \"fastest\" algorithm and remarks on \"faster\" algorithms (p. 1142/3):\n\n(under certain additional conditions, indeed less algorithm steps are needed).\n\nThis remark confuses me. The following is my attempt to interpret it, which leads to two questions.\n\nI assume that by \"algorithm steps\" we are talking about the classical application of the Euclidean algorithm, namely, to compute gcd's. (Maybe this is already a complete misinterpretation, but I do not know what else \"algorithm steps\" could refer to.) So say we have two elements $a,b$ of a ring which is Euclidean with respect to several norms. Let us take …",
+  "lean": "theorem main :\n    IsDomain O ∧\n    (∀ z : O, 0 ≤ N z ∧ (N z = 0 ↔ z = 0)) ∧\n    (∀ a b : O, b ≠ 0 → ∃ q r : O, a = q * b + r ∧ N r < N b) ∧\n    Chain false A B 5 ∧ (∀ k, Chain false A B k → 5 ≤ k) ∧\n    Chain true A B 6 ∧ (∀ k, Chain true A B k → k = 6)",
+  "solution": {
+    "problem_id": "mo-143065",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-143065.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:08:27.478091+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:23:02Z"
+}

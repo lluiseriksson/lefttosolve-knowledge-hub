@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2211.13072",
+  "title": "A note on graphs with purely imaginary per-spectrum",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2211.13072",
+  "module": "OMAStatements.S_arxiv_2211_13072",
+  "file": "statements/arxiv-2211.13072.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2211.13072.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In 1983, Borowiecki and Jóźwiak posed the problem ``Characterize those graphs which have purely imaginary per-spectrum.'' This problem is still open.\n\nIn 1983, Borowiecki and Jóźwiak posed the problem ``Characterize those graphs which have purely imaginary per-spectrum.'' This problem is still open. The most general result, although a partial solution, was given in 2004 by Yan and Zhang, who show that if $G$ is a bipartite graph containing no subgraph which is an even subdivision of $K_{2,3}$, then it has purely imaginary per-spectrum. Zhang and Li in 2012 proved that such graphs are planar and admit a Pfaffian orientation. In this article, we describe how to construct graphs with purely imaginary per-spectrum having a subgraph which is an even subdivision of $K_{2,3}$ (planar and nonplanar) using coalescence of rooted graphs.",
+  "lean": "theorem main : ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    (∀ z : ℂ, (permanental G).IsRoot z → z.re = 0) ↔\n    ∀ v : Fin (2 * n) → ℂ, NonnegativeReal (hankelForm (rotated G) v)",
+  "solution": {
+    "problem_id": "arxiv-2211.13072",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2211.13072.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T23:04:11.049526+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:23:05Z"
+}

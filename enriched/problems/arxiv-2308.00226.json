@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2308.00226",
+  "title": "Action convergence of general hypergraphs and tensors",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2308.00226",
+  "module": "OMAStatements.S_arxiv_2308_00226",
+  "file": "statements/arxiv-2308.00226.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2308.00226.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Additionally, we highlight many connections with the theory of dense uniform hypergraph limits (hypergraphons) and we conjecture the equivalence of this theory with a modification of multi-linear action convergence.\n\nAction convergence provides a limit theory for linear bounded operators $A_n:L^{\\infty}(Ω_n)\\longrightarrow L^1(Ω_n)$ where $Ω_n$ are potentially different probability spaces. This notion of convergence emerged in graph limits theory as it unifies and generalizes many notions of graph limits. We generalize the theory of action convergence to sequences of multi-linear bounded operators $A_n:L^{\\infty}(Ω_n)\\times \\ldots \\times L^{\\infty}(Ω_n)\\longrightarrow L^1(Ω_n)$. Similarly to the linear case, we obtain that for a uniformly bounded (under an appropriate norm) sequence of multi-linear operators, there exists an action convergent subsequence. Additionally, we explain how to associate different types of multi-linear operators to a tensor and we study the different notions of convergence that we obtain for tensors and in particular for adjacency tensors of hypergraphs. We obtain several hypergraphs convergence notions and we link these with the hierarchy of notions of quasirandomness for hypergraph sequences. This convergence also covers sparse and inhomogeneous hypergraph sequences and it preserves many properties …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (T : Fin n → Fin n → Fin n → ℝ),\n      (∀ (σ : Equiv.Perm (Fin 3)) (x : Fin 3 → Fin n),\n        T (x (σ 0)) (x (σ 1)) (x (σ 2)) = T (x 0) (x 1) (x 2)) →\n      ∀ (v : Fin 3 → Fin n → Fin n → ℝ), (∀ m i j, v m i j = v m j i) →\n      ∀ (π : Equiv.Perm (Fin 3)),\n        expect n (fun i k => act2 T (v 0) (v 1) i k * v 2 i k) =\n          expect n (fun i k => act2 T (v (π 0)) (v (π 1)) i k * v (π 2) i k)",
+  "solution": {
+    "problem_id": "arxiv-2308.00226",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2308.00226.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T23:05:09.633905+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:23:04Z"
+}

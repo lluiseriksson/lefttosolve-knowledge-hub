@@ -1,0 +1,36 @@
+{
+  "id": "mo-281675",
+  "title": "Cone construction for Birkhoff Hopf theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/281675",
+  "module": "OMAStatements.S_mo_281675",
+  "file": "statements/mo-281675.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281675.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a matrix such that $\\forall i,j$ $M_{ij}\\geq 0$ and suppose that $M$ is irreductible.\n\n1 - Is there a natural change of basis such that the new matrix became strictly positive : $\\forall i,j$ $M_{ij}’>0$?\n\n2 - Can this technique be generalised to non negative operator $P$ (in infinite dimension) ? For example, take $P(f)=1_{[-1/2,1-2]}\\star f$\n\nMotivation : I would like to use the theorem of Birkhoff Hopf that state that the matrix (operator) is strictly contracting for the Hilbert metric on the projective space. But it cannot be used if $\\exists i,j,M_{ij}=0$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ), (∀ i j, 0 ≤ M i j) → M.IsIrreducible →\n      ∃ G : Matrix (Fin n) (Fin n) ℝ, IsUnit G ∧ ∀ i j, 0 < (G * M * G⁻¹) i j",
+  "solution": {
+    "problem_id": "mo-281675",
+    "handle": "Aryan-Poonacha",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77815",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-04T23:42:08.174595+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:23:06Z"
+}

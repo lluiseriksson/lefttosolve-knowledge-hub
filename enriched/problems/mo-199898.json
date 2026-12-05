@@ -1,0 +1,36 @@
+{
+  "id": "mo-199898",
+  "title": "Equivalence of Euler products of Dirichlet series and Meromorphic continuation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/199898",
+  "module": "OMAStatements.S_mo_199898",
+  "file": "statements/mo-199898.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-199898.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $(f_n(s))_n$ and $(g_n(s))_n$ are two sequences of Dirichlet series with positive coefficients such that $\\exists \\alpha\\in\\mathbb R$ such that for all $s\\in\\mathbb C$ with $\\Re(s)>\\alpha$ and for all $n$, the series $f_n(s)$ and $g_n(s)$ converge. Call the sequences $(f_n(s))_n$ and $(g_n(s))_n$ equivalent if there exists some $C>0$ such that for any $s\\in\\mathbb R$ such that $f_n(s)$ and $g_n(s)$ converge for all $n$ we have \n$$C^{-1-s}g_n(s)\\le f_n(s)\\le C^{1+s}g_n(s),\\quad \\forall n\\in\\mathbb N.$$\n\nPut $F(s)=\\prod_n(1+f_n(s))$ and $G(s)=\\prod_n(1+g_n(s))$. \n\nIt is not too hard to check that if $(f_n(s))$ and $(g_n(s))$ are equivalent than for any $s\\in\\mathbb C$, $F(s)$ converges iff $G(s)$ converges.\n\nMy question is this: Suppose that $(f_n(s))$ and $(g_n(s))$ are equivalent and let $\\alpha_0$ be the infimum $\\alpha$ such that $F(s)$ (and hence $G(s)$ as well) converges on the half-plain $\\Re(s)>\\alpha$ (i.e. the abscissa of convergence of $F(s)$). Assume that there exists some $\\delta>0$ such that $F(s)$ can be meromorphically continued to the half plain $\\Re(s)>\\alpha_0-\\delta$. \n\nDoes it follow that $G(s)$ can be meromorphically continued to the half plain …",
+  "lean": "theorem main : ∀ (N : ℕ) (χ : DirichletCharacter ℂ N) (s : ℂ), 1 < s.re →\n    ∏' p : Nat.Primes, (1 - χ p * (p : ℂ) ^ (-s))⁻¹ = LSeries (fun n => χ n) s",
+  "solution": {
+    "problem_id": "mo-199898",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-199898.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:09:31.351163+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:23:01Z"
+}

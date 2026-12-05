@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2607.19411",
+  "title": "Almost complete graphs determined by Laplacian hook immanantal polynomials",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 40,
+  "ref": "https://arxiv.org/abs/2607.19411",
+  "module": "OMAStatements.S_arxiv_2607_19411",
+  "file": "statements/arxiv-2607.19411.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2607.19411.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The case \\(n=2k-1\\) is left open because the binomial differences used in these comparisons vanish.\n\nLet \\(\\mathscr{G}_n\\) be the family of simple graphs obtained from \\(K_n\\) by deleting at most five edges. For a fixed integer \\(1\\leq k\\leq n\\), let \\(Φ_k(L(G),x)\\) denote the immanantal polynomial of the Laplacian matrix associated with the hook partition \\((k,1^{n-k})\\). We prove that, for \\(n>7\\) and \\(n\\neq 2k-1\\), every graph in \\(\\mathscr{G}_n\\) is determined by \\(Φ_k(L(G),x)\\) among all simple graphs. We prove that, for \\(n>7\\) and \\(n\\neq 2k-1\\), every graph in \\(\\mathscr{G}_n\\) is determined by \\(Φ_k(L(G),x)\\) among all simple graphs. The proof recovers the order, size, and degree-square sum from the first coefficients, and then separates the remaining candidates by explicit third- and fourth-coefficient comparisons based on the finite classification of complements with at most five edges. The case \\(n=2k-1\\) is left open because the binomial differences used in these comparisons vanish.",
+  "lean": "theorem main : ∀ n k : ℕ, 7 < n → 1 ≤ k → k ≤ n → n ≠ 2 * k - 1 →\n    ∀ G : SimpleGraph (Fin n), (Gᶜ).edgeFinset.card ≤ 5 →\n    ∀ (m : ℕ) (H : SimpleGraph (Fin m)),\n      hookPoly H (n - k) = hookPoly G (n - k) → Nonempty (G ≃g H)",
+  "solution": {
+    "problem_id": "arxiv-2607.19411",
+    "handle": "rodolfoquint",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/80577",
+    "points": 40,
+    "contributors": null,
+    "created_at": "2026-12-05T07:40:36.661789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:22:58Z"
+}

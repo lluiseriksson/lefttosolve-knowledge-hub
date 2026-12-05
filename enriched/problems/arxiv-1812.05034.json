@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1812.05034",
+  "title": "A note on cluster automorphism groups",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1812.05034",
+  "module": "OMAStatements.S_arxiv_1812_05034",
+  "file": "statements/arxiv-1812.05034.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1812.05034.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture a characterization of a cluster automorphism as an algebra homomorphism from the cluster algebra to itself that restricts to a bijection between two clusters.\n\nWe conjecture a characterization of a cluster automorphism as an algebra homomorphism from the cluster algebra to itself that restricts to a bijection between two clusters. This formulation does not require that the map commutes with mutations as in the original definition of cluster automorphisms. We prove the conjecture in the case where at least one of the two clusters is bipartite.",
+  "lean": "theorem main : ∀ (n l : ℕ), 1 < n → ∀ B : ExMatrix n l, ExchangeData B →\n    ∀ f : clusterRing B →+* clusterRing B,\n      ClusterAutomorphism f ↔ ∃ u v e, MapsCluster f u v e",
+  "solution": {
+    "problem_id": "arxiv-1812.05034",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-1812.05034.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T23:03:22.123796+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:23:06Z"
+}

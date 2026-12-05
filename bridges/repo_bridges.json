@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-05T08:12:34Z",
-  "cycle": 184,
-  "count": 4455,
+  "updated_utc": "2026-12-05T08:23:14Z",
+  "cycle": 185,
+  "count": 4470,
   "items": [
     {
       "problem_id": "mo-509903",
@@ -3077,6 +3077,43 @@
       "priority_score": 105
     },
     {
+      "problem_id": "arxiv-2607.19411",
+      "title": "Almost complete graphs determined by Laplacian hook immanantal polynomials",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-05T07:40:36.661789+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/80577",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2607_19411",
+      "proofFile": "proofs/arxiv-2607.19411.lean",
+      "lean_preview": "theorem main : ∀ n k : ℕ, 7 < n → 1 ≤ k → k ≤ n → n ≠ 2 * k - 1 →\n    ∀ G : SimpleGraph (Fin n), (Gᶜ).edgeFinset.card ≤ 5 →\n    ∀ (m : ℕ) (H : SimpleGraph (Fin m)),\n      hookPoly H (n - k) = hookPoly G (n - k) → Nonempty (G ≃g H)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "laplacian",
+        "matrix",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "paper134-walled-brauer-classification-npt-bound-entanglement",
+        "det-matrix-product-verification-certificates",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "orth-matrix-rep-phase-transition"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 127
+    },
+    {
       "problem_id": "mo-373137",
       "title": "Hardy Littlewood maximal function bounds",
       "outcome": "pending",
@@ -4823,6 +4860,65 @@
       ],
       "top_repo_score": 7,
       "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a367558",
+      "title": "A367558: Number of knight paths from opposite corners of an n X n matrix, using only turns that lower Manhattan distance.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T07:20:59.55838+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/80461",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a367558",
+      "proofFile": "proofs/oeis-a367558.lean",
+      "lean_preview": "theorem main :\n    ∃ d : ℝ, d^3-4*d^2-8*d-4=0 ∧\n      (∀ x : ℝ, x^3-4*x^2-8*x-4=0 → x=d) ∧\n      Tendsto (fun n : ℕ => (a (n+1):ℝ)/a n) atTop (𝓝 d)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 100
+    },
+    {
+      "problem_id": "mo-248227",
+      "title": "Showing convergence in probability of martingale with bounded increments",
+      "outcome": "known",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T07:20:23.231773+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/80450",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_248227",
+      "proofFile": "proofs/mo-248227.lean",
+      "lean_preview": "theorem main : ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (M : ℕ → Ω → ℝ) (hM : ∀ n, StronglyMeasurable (M n)),\n    (∀ ω, M 0 ω = 0) → (∃ C : ℝ, ∀ n ω, |M (n + 1) ω - M n ω| ≤ C) →\n    Martingale M (Filtration.natural M hM) P →\n    ∀ ε : ℝ, 0 < ε →\n      Tendsto (f",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "artin"
+      ],
+      "matched_repos": [
+        "stochastic-martingale-markov-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 84
     },
     {
       "problem_id": "mo-471673",
@@ -16227,6 +16323,38 @@
       "priority_score": 123
     },
     {
+      "problem_id": "arxiv-2310.17337",
+      "title": "On the $C_4$-isolation number of a graph",
+      "outcome": "known",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T04:28:13.17179+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/79633",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2310_17337",
+      "proofFile": "proofs/arxiv-2310.17337.lean",
+      "lean_preview": "theorem main : ∀ (k : ℕ), 3 ≤ k → ∀ (V : Type) [Finite V] (G : SimpleGraph V), G.Connected →\n    ¬ Nonempty (G ≃g SimpleGraph.cycleGraph k) →\n    (isoNum G k : ℝ) ≤ ((Nat.card G.edgeSet : ℝ) + 1) / ((k : ℝ) + 2)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "psd-graph-positivity-clifford-chasm",
+        "spectral-graph-extremal-geometry",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "graph-slepian-area-laws",
+        "split-graph-2pebbling",
+        "delegation-downward-closed-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 91
+    },
+    {
       "problem_id": "mo-457345",
       "title": "Lipschitz extension of a flow can still be a flow?",
       "outcome": "pending",
@@ -27518,6 +27646,41 @@
       "priority_score": 132
     },
     {
+      "problem_id": "mo-281675",
+      "title": "Cone construction for Birkhoff Hopf theorem",
+      "outcome": "known",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T23:42:08.174595+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77815",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_281675",
+      "proofFile": "proofs/mo-281675.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ), (∀ i j, 0 ≤ M i j) → M.IsIrreducible →\n      ∃ G : Matrix (Fin n) (Fin n) ℝ, IsUnit G ∧ ∀ i j, 0 < (G * M * G⁻¹) i j",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "birkhoff",
+        "hilbert",
+        "matrix",
+        "operator"
+      ],
+      "matched_repos": [
+        "functional-operator-fredholm-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "quantum-entropic-metric-geometry",
+        "tropical-kleene-spectral-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 93
+    },
+    {
       "problem_id": "mo-497448",
       "title": "Can image closures of polynomial maps of affine spaces always be surjectively parametrized?",
       "outcome": "pending",
@@ -28390,6 +28553,38 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-419680",
+      "title": "How to construct 4-regular graphs with few Hamiltonian decompositions?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T23:11:23.256509+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167519",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_419680",
+      "proofFile": "proofs/mo-419680.lean",
+      "lean_preview": "theorem main : (∀ x : ZMod 5, Function.Bijective (fun k : ZMod 5 => x+k)) ∧\n    (∀ x : ZMod 5, Function.Bijective (fun k : ZMod 5 => x+2*k)) ∧\n    (∀ x y : ZMod 5, x ≠ y ↔\n      ((y=x+1 ∨ y=x-1) ∧ ¬ (y=x+2 ∨ y=x-2)) ∨\n      ((y=x+2 ∨ y=x-2) ∧ ¬ (y=x+1 ∨ y=x-1)))",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "psd-graph-positivity-clifford-chasm",
+        "graph-slepian-area-laws",
+        "hypercube-edge-c6-q4",
+        "openai-permanent-hamiltonian-circuit-certificates",
+        "split-graph-2pebbling"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
       "problem_id": "mo-242605",
       "title": "How to count fixed-sized subsets of pairwise co-prime numbers less than a prime, satisfying an additional ‎constraint‎?",
       "outcome": "pending",
@@ -28562,6 +28757,73 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-199898",
+      "title": "Equivalence of Euler products of Dirichlet series and Meromorphic continuation",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T23:09:31.351163+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-199898.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_199898",
+      "proofFile": "proofs/mo-199898.lean",
+      "lean_preview": "theorem main : ∀ (N : ℕ) (χ : DirichletCharacter ℂ N) (s : ℂ), 1 < s.re →\n    ∏' p : Nat.Primes, (1 - χ p * (p : ℂ) ^ (-s))⁻¹ = LSeries (fun n => χ n) s",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "euler",
+        "prime"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "aqft-split-inclusion-series",
+        "positive-grassmannian-plucker-chasm",
+        "respaldo-aqft-split-inclusion-series",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-143065",
+      "title": "Comparing different Euclidean algorithms on a Euclidean domain",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T23:08:27.478091+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-143065.lean",
+      "fields": [
+        "General Algebra",
+        "Computational Complexity"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_143065",
+      "proofFile": "proofs/mo-143065.lean",
+      "lean_preview": "theorem main :\n    IsDomain O ∧\n    (∀ z : O, 0 ≤ N z ∧ (N z = 0 ↔ z = 0)) ∧\n    (∀ a b : O, b ≠ 0 → ∃ q r : O, a = q * b + r ∧ N r < N b) ∧\n    Chain false A B 5 ∧ (∀ k, Chain false A B k → 5 ≤ k) ∧\n    Chain true A B 6 ∧ (∀ k, Chain true A B k → k = 6)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "ring"
+      ],
+      "matched_repos": [
+        "exact-complete-carlen-maas-depolarizing",
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "qst-resolvent-monotones-complete-convertibility",
+        "vinogradov-two-source-extractors-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "arxiv-1805.00575",
       "title": "Planar diagrams for local invariants of graphs in surfaces",
       "outcome": "pending",
@@ -28632,6 +28894,75 @@
       "priority_score": 108
     },
     {
+      "problem_id": "arxiv-2405.11725",
+      "title": "Accessing non-abelian quotients of the Grothendieck-Teichmueller group via elementary tools",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T23:06:49.57232+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/134298",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2405_11725",
+      "proofFile": "proofs/arxiv-2405.11725.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 3 ≤ n → Odd n → (ψ n).ker = (ψ (2 * n)).ker",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "galois",
+        "group",
+        "hall"
+      ],
+      "matched_repos": [
+        "npt-bound-entanglement-sharp-dimension-family",
+        "radical-turnpike-galois-barriers-and-sdp",
+        "hitting-time-index-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "number-theory-explicit-envelopes",
+        "ternary-cap-set-growth-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 136
+    },
+    {
+      "problem_id": "arxiv-2610.35760",
+      "title": "Endpoint gradient bounds for centered convex maximal operators and probability kernels",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T23:06:46.44211+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137062",
+      "fields": [
+        "Real Functions"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2610_35760",
+      "proofFile": "proofs/arxiv-2610.35760.lean",
+      "lean_preview": "theorem main : ∀ (ℓ L : ℝ), 0 < ℓ → ℓ < L → ∀ (σ : Measure ℝ), IsFiniteMeasure σ →\n    σ (Set.Icc ℓ L)ᶜ = 0 → ∀ h : ℝ, 0 < h → h ≤ 1 / 2 →\n      (∀ᵐ a ∂σ, 0 < σ (Set.Icc (a * (1 - h)) L)) ∧\n      ∫⁻ a, 1 / σ (Set.Icc (a * (1 - h)) L) ∂σ ≤ ENNReal.ofReal (2 * L / ℓ / h)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "local-certification-phase-boundary",
+        "convex-variational-ball-geometry",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "hypercube-birkhoff-gap-v3",
+        "openai-strassen-nine-fourths-certificates"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 112
+    },
+    {
       "problem_id": "arxiv-2603.13802",
       "title": "Frobenius in $W(E_8)$ for $y^2=x^3+x+D(t)$ over $\\mathbb F_q(t)$: ranks, Tate--Shafarevich groups and trace statistics",
       "outcome": "pending",
@@ -28672,6 +29003,42 @@
       ],
       "top_repo_score": 10,
       "priority_score": 142
+    },
+    {
+      "problem_id": "arxiv-2512.18121",
+      "title": "Contour Integration and Cyclotomic Apéry-Like Series Involving Generalized Binomial Coefficients",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T23:06:11.050303+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2512.18121.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2512_18121",
+      "proofFile": "proofs/arxiv-2512.18121.lean",
+      "lean_preview": "theorem main :\n    ∀ (a x : ℂ) (q : ℕ), (∀ n : ℕ, a ≠ -(n : ℂ)) → 0 < q → ‖x‖ ≤ 1 →\n      HasSum (fun n : ℕ => aperyCoefficient a q n * x ^ n)\n        (Gamma a ^ q * regularizedHGFun\n          ((1 / 2 : ℂ) ::ₘ Multiset.replicate q a) (Multiset.replicate q (a + 1)) x)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "cyclotomic",
+        "riemann",
+        "ring",
+        "zeta"
+      ],
+      "matched_repos": [
+        "riemann-prime-resolvent",
+        "vinogradov-two-source-extractors-certificates",
+        "immanant-hurwitz-stability",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "respaldo-riemann-prime-resolvent",
+        "respaldo-riemann-resolvent-programme"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
     },
     {
       "problem_id": "arxiv-2410.18269",
@@ -28775,6 +29142,43 @@
       "priority_score": 106
     },
     {
+      "problem_id": "arxiv-2308.00226",
+      "title": "Action convergence of general hypergraphs and tensors",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T23:05:09.633905+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2308.00226.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2308_00226",
+      "proofFile": "proofs/arxiv-2308.00226.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (T : Fin n → Fin n → Fin n → ℝ),\n      (∀ (σ : Equiv.Perm (Fin 3)) (x : Fin 3 → Fin n),\n        T (x (σ 0)) (x (σ 1)) (x (σ 2)) = T (x 0) (x 1) (x 2)) →\n      ∀ (v : Fin 3 → Fin n → Fin n → ℝ), (∀ m i j, v m i j = v m j i) →\n      ∀ (π : Equiv.Perm (Fin 3)),\n        expe",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "hypergraph",
+        "operator",
+        "tensor"
+      ],
+      "matched_repos": [
+        "free-prob-sparse-hamiltonian-certificates",
+        "spectral-graph-extremal-geometry",
+        "tensor-perron-frobenius-scaling",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "dense-sidon-projective-barriers",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 136
+    },
+    {
       "problem_id": "arxiv-2307.15248",
       "title": "On Swan exponents of symmetric and exterior square Galois representations",
       "outcome": "pending",
@@ -28809,6 +29213,41 @@
       ],
       "top_repo_score": 9,
       "priority_score": 124
+    },
+    {
+      "problem_id": "arxiv-2211.13072",
+      "title": "A note on graphs with purely imaginary per-spectrum",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T23:04:11.049526+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2211.13072.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2211_13072",
+      "proofFile": "proofs/arxiv-2211.13072.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    (∀ z : ℂ, (permanental G).IsRoot z → z.re = 0) ↔\n    ∀ v : Fin (2 * n) → ℂ, NonnegativeReal (hankelForm (rotated G) v)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "bipartite",
+        "graph",
+        "np"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "graph-slepian-area-laws",
+        "openai-tensor-asymptotic-spectrum-certificates",
+        "psd-graph-positivity-clifford-chasm",
+        "split-graph-2pebbling"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
     },
     {
       "problem_id": "arxiv-2103.15003",
@@ -28979,6 +29418,71 @@
       ],
       "top_repo_score": 13,
       "priority_score": 112
+    },
+    {
+      "problem_id": "arxiv-1901.01746",
+      "title": "On the global Gan-Gross-Prasad conjecture for general spin groups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T23:03:45.653764+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-1901.01746.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1901_01746",
+      "proofFile": "proofs/arxiv-1901.01746.lean",
+      "lean_preview": "theorem main : ∀ (F : Type) [Field F] (V : Type) [AddCommGroup V] [Module F V]\n    (q : QuadraticForm F V) (x y : V), QuadraticMap.polar q x y = 0 →\n    CliffordAlgebra.ι q x * CliffordAlgebra.ι q y =\n      -(CliffordAlgebra.ι q y * CliffordAlgebra.ι q x)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "shannon-capacity-polar-haemers-schrijver-gaps",
+        "jordan-spin-factor-and-lie-border-rank",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "respaldo-lean-gaussian-field"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 100
+    },
+    {
+      "problem_id": "arxiv-1812.05034",
+      "title": "A note on cluster automorphism groups",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T23:03:22.123796+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-1812.05034.lean",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1812_05034",
+      "proofFile": "proofs/arxiv-1812.05034.lean",
+      "lean_preview": "theorem main : ∀ (n l : ℕ), 1 < n → ∀ B : ExMatrix n l, ExchangeData B →\n    ∀ f : clusterRing B →+* clusterRing B,\n      ClusterAutomorphism f ↔ ∃ u v e, MapsCluster f u v e",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "bipartite",
+        "group",
+        "matrix",
+        "ring"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "erdos-128-one-fortieth",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "airr-cluster-sync"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 136
     },
     {
       "problem_id": "arxiv-1810.08963",
