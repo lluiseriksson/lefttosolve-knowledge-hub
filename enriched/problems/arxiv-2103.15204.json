@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2103.15204",
+  "title": "Laplace and Steklov extremal metrics via $n$-harmonic maps",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2103.15204",
+  "module": "OMAStatements.S_arxiv_2103_15204",
+  "file": "statements/arxiv-2103.15204.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2103.15204.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As an example, we construct a family of free boundary harmonic annuli in the three-dimensional ball and conjecture that they correspond to metrics maximizing the first Steklov eigenvalue in their respective conformal classes.\n\nWe present a unified description of extremal metrics for the Laplace and Steklov eigenvalues on manifolds of arbitrary dimension using the notion of $n$-harmonic maps. Our approach extends the well-known results linking extremal metrics for eigenvalues on surfaces with minimal immersions and harmonic maps. In the process, we uncover two previously unknown features of the Steklov eigenvalues. First, we show that in higher dimensions there is a unique normalization involving both the volume of the boundary and of the manifold itself, which leads to meaningful extremal eigenvalue problems. Second, we observe that the critical points of the eigenvalue functionals in a fixed conformal class have a natural geometric interpretation provided one considers the Steklov problem with a density. As an example, we construct a family of free boundary harmonic annuli in the three-dimensional ball and conjecture that they correspond to metrics maximizing the first Steklov eigenvalue in their respective conformal classes.",
+  "lean": "theorem main : (∀ q : ℝ, 0 < q → ∃ T : ℝ, 0 < T ∧\n      T = (1 + q)^2 / (2*q) * (Real.cosh T / Real.sinh T +\n        √((Real.cosh T / Real.sinh T)^2 - 4*q/(1 + q)^2))) ∧\n    (∀ q₁ q₂ T₁ T₂ : ℝ, 0 < q₁ → q₁ < q₂ → 0 < T₁ → 0 < T₂ →\n      T₁ = (1 + q₁)^2 / (2*q₁) * (Real.cosh T₁ / Real.sinh T₁ +\n        √((Real.cosh T₁ / Real.sinh T₁)^2 - 4*q₁/(1 + q₁)^2)) →\n      T₂ = (1 + q₂)^2 / (2*q₂) * (Real.cosh T₂ / Real.sinh T₂ +\n        √((Real.cosh T₂ / Real.sinh T₂)^2 - 4*q₂/(1 + q₂)^2)) →\n      (q₂ ≤ 1 → T₂ < T₁) ∧ (1 ≤ q₁ → T₁ < T₂)) ∧\n    (∀ q T : ℝ, 0 < q → 0 < T →\n      T = (1 + q)^2 / (2*q) * (Real.cosh T / Real.sinh T +\n        √((Real.cosh T / Real.sinh T)^2 - 4*q/(1 + q)^2)) →\n      (1 + q)^2 / (2*q) < (1 + q)^2 / (2*q) * (Real.cosh T / Real.sinh T) ∧\n      (1 + q)^2 / (2*q) * (Real.cosh T / Real.sinh T) < T ∧\n      T < (1 + q)^2 / q ∧ q + 1/q < T)",
+  "solution": {
+    "problem_id": "arxiv-2103.15204",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/137384",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T07:42:16.093717+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:49:34Z"
+}

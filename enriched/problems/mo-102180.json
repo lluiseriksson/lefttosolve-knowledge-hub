@@ -1,0 +1,37 @@
+{
+  "id": "mo-102180",
+  "title": "Representation theory of (anti)self-dual tensors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/102180",
+  "module": "OMAStatements.S_mo_102180",
+  "file": "statements/mo-102180.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-102180.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am using usual physics notations and I guess the physics motivations of this question are obvious. \n\nLet a basis of the $SO(n,m)$ Lie algebra be denoted by $S^{\\mu \\nu}$ and the Lie algebra be, $[S^{\\mu \\nu},S^{\\lambda \\rho}] = i(g^{\\mu \\rho}S^{\\nu \\lambda} + g^{\\nu \\lambda}S^{\\mu \\rho} - g^{\\mu \\lambda}S^{\\nu \\rho} - g^{\\nu \\rho}S^{\\mu \\lambda})$ where $g$ is the matrix $diag(-1,-1,..m-times..,-1,1,1,..n-times..,1)$. \n\n• At least in the $m=1$ (Lorentz) case it is true that if one can find a set of matrices $\\Gamma^\\mu$ such that they satisfy the \"corresponding\" Clifford algebra, $[\\Gamma^\\mu, \\Gamma ^\\nu] = 2g^{\\mu \\nu}$ then a representation of the $SO(n,1)$ Lie algebra is given by $S^{\\mu \\nu} = \\frac{i}{4}[\\Gamma ^\\mu , \\Gamma ^\\nu]$ \n\nDoes the above construction work for arbitrary $m$ , especially $m = 0,2$ and what is the global understanding for why this should work? \n\n• The representation $S^{\\mu \\nu} = \\frac{i}{4}[\\Gamma ^\\mu , \\Gamma ^\\nu]$ is how the \n$SO(n,1)$ Lie algebra acts on its spinorial representations. (..those representations whose weights are given by a $[\\frac{n+1}{2}]$ tuple of $\\pm \\frac{1}{2}$..) \n\nWhat is the $m \\neq 1$ generalization of the above? …",
+  "lean": "theorem main :\n    ∀ (m n d : ℕ) (Γ : Fin (m + n) → Matrix (Fin d) (Fin d) ℂ),\n      CliffordRel Γ →\n      (∀ μ ν, spin Γ ν μ = -spin Γ μ ν) ∧\n      (∀ μ ν κ ρ,\n        ⁅spin Γ μ ν, spin Γ κ ρ⁆ =\n          Complex.I • (metric m n μ ρ • spin Γ ν κ + metric m n ν κ • spin Γ μ ρ\n            - metric m n μ κ • spin Γ ν ρ - metric m n ν ρ • spin Γ μ κ))",
+  "solution": {
+    "problem_id": "mo-102180",
+    "handle": "jacklarmer",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174246#proofs/mo-102180.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T07:37:11.927181+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:49:37Z"
+}

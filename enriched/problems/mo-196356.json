@@ -1,0 +1,37 @@
+{
+  "id": "mo-196356",
+  "title": "Orlicz Norm and A result on expectation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/196356",
+  "module": "OMAStatements.S_mo_196356",
+  "file": "statements/mo-196356.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-196356.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading paper which is mainly about Dobrushin's contraction coefficient and its generalization. In page 27, the following is defined: \nConsider arbitrary, non-negative, convex function $\\psi:\\mathbb{R}\\mapsto \\mathbb{R}$ with $\\psi(0)<1$. Then for an integrable random variable $X$ \n$$||X||_{\\psi}:=\\inf \\{c>0:~\\mathbb{E}[\\psi(\\frac{X}{c})]\\leq 1\\}.$$\n\nThen letting $\\psi^*$ be the convex conjugate of $\\psi$, we can write the following for arbitrary random variables $X$ and $Y$ by Young's inequality: \n$$XY\\leq \\psi(X)+\\psi^*(Y)$$ and hence, \n$$\\mathbb{E}[XY]\\leq 2||X||_{\\psi}||Y||_{\\psi^*}.$$\n\nFirst of all, in the typical definition of Orlicz norm, it is assumed that $\\psi(0)=0$ and also $\\psi$ is non-decreasing. Why here those properties are removed? \n\nSecondly, the last inequality is not clear to me. Can anybody give me a hint on how to show that?\n\nThanks",
+  "lean": "theorem main : ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (ψ : ℝ → ℝ), (∀ x, 0 ≤ ψ x) → ConvexOn ℝ Set.univ ψ → ψ 0 < 1 →\n    ∀ X Y : Ω → ℝ, Measurable X → Measurable Y →\n    {c : ℝ | Admissible μ (fun x => (ψ x : EReal)) X c}.Nonempty →\n    {c : ℝ | Admissible μ (conj ψ) Y c}.Nonempty →\n    ∫ ω, X ω * Y ω ∂μ ≤\n      2 * orliczNorm μ (fun x => (ψ x : EReal)) X * orliczNorm μ (conj ψ) Y",
+  "solution": {
+    "problem_id": "mo-196356",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166026",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T07:42:16.10258+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:50:14Z"
+}

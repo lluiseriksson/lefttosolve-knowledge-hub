@@ -1,0 +1,36 @@
+{
+  "id": "mo-67799",
+  "title": "Cover time for a biased random walk on an 'N'-dimensional integer lattice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/67799",
+  "module": "OMAStatements.S_mo_67799",
+  "file": "statements/mo-67799.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-67799.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Imagine that I have a random walk on an $N$-dimensional integer lattice, $Z^N$, of finite dimensions, $(d_1, ..., d_N)$, where boundaries are fully reflecting and the walker is initialized at some point: $(d_{1_0}, d_{2_0}, ..., d_{N_0})$. \n\nHere, the probability for a walker to take a step towards any of the reflecting boundaries is biased - $(P[d_1],...,P[d_{2N}])$, $Sum(P[d_1],...,P[d_{2N}])=1$? Unlike the unbiased case, the probability of taking a step towards any reflecting boundary (except at the edges of the graph) is no longer $(1/2N)$.\n\nHow well can we estimate the cover time of $Z_N$ for this biased random walk?\n\nThe cover time for an unbiased random walk on $Z^N$ was answered by Andreas Rüdinger in a previous question: (Expected number of steps for a discrete random walk to visit every point on an N-dimensional rectangular lattice)\n\nHe cites the paper \"Jonasson, Schramm, ON THE COVER TIME OF PLANAR GRAPHS, Elect. Comm. in Probab. 5 (2000) 85-90. (http://www.emis.de/journals/EJP-ECP/_ejpecp/ECP/include/getdocbfb7.pdf).",
+  "lean": "theorem main : ∀ (n : ℕ) (length : Fin n → ℕ) (rule : Reflection)\n    (prob : Direction n → ℝ) (δ : ℝ), 0 < n → 0 < δ →\n    (∀ d, δ ≤ prob d) → (∑ d, prob d) = 1 →\n    0 < minMass (length := length) rule prob ∧\n    (∑ x : Vertex length, stationary rule prob x) = 1 ∧\n    (∀ x y : Vertex length,\n      stationary rule prob x * transitions rule prob x y =\n        stationary rule prob y * transitions rule prob y x) ∧\n    (∀ target : Finset (Vertex length), target.Nonempty →\n      IsUnit (Matrix.det (1 - killed rule prob target))) ∧\n    (∀ x : Vertex length,\n      expectedCover rule prob x = ENNReal.ofReal (exactCover rule prob x) ∧\n      expectedCover rule prob x ≤ ENNReal.ofReal\n        (((∑ i, (length i : ℝ)) / (δ * minMass (length := length) rule prob)) *\n          harmonic (Fintype.card (Vertex length) - 1))) ∧\n    ∃ x : Vertex length,\n      ENNReal.ofReal (1 / minMass (length := length) rule prob - 1) ≤ expectedCover rule prob x",
+  "solution": {
+    "problem_id": "mo-67799",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174865#proofs/mo-67799.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:47:29.53625+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:49:44Z"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "oeis-a258900",
+  "title": "A258900: E.g.f.: S(x) = Series_Reversion( Integral 1/(1-x^4)^(1/4) dx ), where the constant of integration is zero.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A258900",
+  "module": "OMAStatements.S_oeis_a258900",
+  "file": "statements/oeis-a258900.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a258900.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Vaclav Kotesovec, Sep 01 2026: a(n) ~ -c * 2^(14*n) * n!^4 / (Pi^(4*n) * n^(17/6)), where c = 0.0294128987... Conjecture: c = Gamma(1/3) / (2^(8/3) * 3^(1/6) * Pi^(13/6)) = 0.02941289872575426922981691...",
+  "lean": "theorem main :\n    ∀ a : ℕ → ℝ, a 0 = 1 → C a ^ 4 + S a ^ 4 = 1 →\n      Asymptotics.IsEquivalent Filter.atTop a\n        (fun n : ℕ => -c * (2 : ℝ) ^ (14 * n) * (n.factorial : ℝ) ^ 4 /\n          (Real.pi ^ (4 * n) * (n : ℝ) ^ ((17 : ℝ) / 6)))",
+  "solution": {
+    "problem_id": "oeis-a258900",
+    "handle": "Mapika",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99500#closed",
+    "points": 2,
+    "contributors": [
+      "AnilAlapati",
+      "xor2k"
+    ],
+    "created_at": "2026-12-05T07:42:16.839524+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a258900.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ C T : PowerSeries ℝ, PowerSeries.constantCoeff C = 1 →\n    PowerSeries.constantCoeff T = 0 → PowerSeries.derivative ℝ T = 1+T^4 →\n    PowerSeries.derivative ℝ C = -(T^3)*C →\n    let R : ℝ := Real.pi / (2 * Real.sqrt 2)\n    let d : ℝ := 3*"
+    },
+    {
+      "id": "oeis-a258900.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ C T : PowerSeries ℝ, PowerSeries.constantCoeff C = 1 →\n    PowerSeries.constantCoeff T = 0 → PowerSeries.derivative ℝ T = 1+T^4 →\n    PowerSeries.derivative ℝ C = -(T^3)*C →\n    let R : ℝ := Real.pi / (2 * Real.sqrt 2)\n    let d : ℝ := 3*"
+    }
+  ],
+  "enriched_utc": "2026-12-05T07:49:53Z"
+}

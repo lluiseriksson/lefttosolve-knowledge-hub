@@ -1,0 +1,37 @@
+{
+  "id": "mo-373137",
+  "title": "Hardy Littlewood maximal function bounds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/373137",
+  "module": "OMAStatements.S_mo_373137",
+  "file": "statements/mo-373137.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373137.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $u \\in W^{1,p}(\\mathbb{R}^n) \\cap L^{\\infty}(\\mathbb{R}^n)$ be a given function for some $1<p< \\infty$ and let $k \\in \\mathbb{R}$ be any number and consider the following maximal function\n$$\n\\mathcal{M}_{\\leq k}(|\\nabla u|)(x) = \\sup_{R>0}\\frac{1}{|B_R(x) \\cap \\{u \\leq k\\}|} \\int_{B_R(x)\\cap \\{u \\leq k\\}} |\\nabla u| \\ dx.\n$$\n\nQuestion: Is it true that $\\mathcal{M}_{\\leq k}(|\\nabla u|)(x)$ is finite almost everywhere?\n\nQuestion 2: if the answer to the above question is true, then can the measure zero set where the maximal function is infinite be independent of k?\n\nMore specifically, can one find a measure zero set $E$ such that for all $k \\in [a,b]$ in some closed interval, the above maximal function is finite outside $E$?\n\nQuestion 3: in question 2, can I ask for a weaker conclusion, in that can $E$ be found such that $\\mathbb{R}^n \\setminus E$ is dense.\n\nAnalogous question regarding $\\mathcal{M}_{\\geq k}(|\\nabla u|)(x)$ can also be asked.",
+  "lean": "theorem main : ∃ (v g : ℝ → ℝ), HasCompactSupport v ∧ W12Bounded v g ∧\n    W12Bounded (-v) (-g) ∧ Failure (BlowsBelow (-v) (-g)) ∧ Failure (Blows v g)",
+  "solution": {
+    "problem_id": "mo-373137",
+    "handle": "FelixGraeber",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174457#proofs/mo-373137.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:39:49.314261+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:50:01Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-513363",
+  "title": "When is Conway's nim-multiplication table singular",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/513363",
+  "module": "OMAStatements.S_mo_513363",
+  "file": "statements/mo-513363.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-513363.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I recently became interesting in Conways nim multiplication, and studying the determinants of its times table.\n\nLet $\\otimes$ be Conway's nim-multiplication, defined recursively by\n$$a\\otimes b=\\operatorname{mex}\\{\\,(a'\\otimes b)\\ \\oplus\\ (a\\otimes b')\\ \\oplus\\ (a'\\otimes b')\\ :\\ 0\\le a'<a,\\ 0\\le b'<b\\,\\},$$\nwhere $\\oplus$ is XOR and $\\operatorname{mex}(S)$ is the least non-negative integer not in $S$. This makes $\\mathbb{N}$ a field of characteristic 2.\n\nLet $M_n$ be the $n\\times n$ integer matrix with $(i,j)$ entry $i\\otimes j$ for $1\\le i,j\\le n$, that is, the nim times table with its entries treated as ordinary integers, and consider $\\det M_n$ over $\\mathbb{Q}$.\n\nNumerical evidence. Exact computation (which I undertook pretty extensively on my machine) for every $n\\le 1260$ gives $\\det M_n=0$ precisely for\n$$n\\in[19,28]\\;\\cup\\;\\{43,44\\}\\;\\cup\\;\\{55\\}\\;\\cup\\;[259,508]\\;\\cup\\;[517,764]\\;\\cup\\;[773,1018]\\;\\cup\\;[1035,1161].$$\nBeyond that, $M_n$ is nonsingular at every tested $n$ up to $2048$.\n\nThe rank deficiency is structured: $\\operatorname{corank}(M_n)=n-\\operatorname{rank}(M_n)$ peaks at $3$ (at $n=23$) in the first singular interval and at $63$ (at $n=383$) in the largest …",
+  "lean": "theorem main :\n    ((∀ n, 1162 ≤ n → n ≤ 65538 → (M n).det ≠ 0) ∧\n      (∀ n, q 4 + 3 ≤ n → n ≤ 2 * q 4 - 4 → (M n).det = 0) ∧\n      (M (2 * q 4 - 3)).det ≠ 0) ∧\n    (∀ k, 2 ≤ k →\n      corank (3 * q k / 2 - 1) = q k / 4 - 1 ∧\n      ∀ n, q k ≤ n → n < q (k + 1) → corank n ≤ q k / 4 - 1)",
+  "solution": {
+    "problem_id": "mo-513363",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178596",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:38:59.424195+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:50:05Z"
+}

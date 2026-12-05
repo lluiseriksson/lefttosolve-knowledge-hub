@@ -1,0 +1,37 @@
+{
+  "id": "mo-506433",
+  "title": "Isomorphisms of countable residually finite groups versus the isomorphisms of their profinite completions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/506433",
+  "module": "OMAStatements.S_mo_506433",
+  "file": "statements/mo-506433.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506433.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Problem. Does there exist a torsion-free, countably infinite residually finite group $\\Gamma$ such that for any other countable residually finite group $\\Delta$ admitting an isomorphism of the profinite completions $\\hat \\Gamma\\cong \\hat\\Delta$, there must be an isomorphism of the discrete groups $\\Gamma\\cong\\Delta$? Find such a group $\\Gamma$ or else disprove its existence.\n\nPrize: As much вишнівка (cherry liquor) as the author of the solution can drink in one evening, at the П'яна Вишня in Lviv or Kraków.\n\nThis problem was posed on 14 August 2025 by Julian Wykowski on page 180 of Volume 3 of Lviv Scottish Book.",
+  "lean": "theorem main :\n    ∃ (Γ : Type) (_ : Group Γ), Countable Γ ∧ Infinite Γ ∧\n      (∀ (g : Γ) (n : ℕ), 0 < n → g ^ n = 1 → g = 1) ∧\n      Group.ResiduallyFinite Γ ∧\n      ∀ (Δ : Type) (_ : Group Δ), Countable Δ → Group.ResiduallyFinite Δ →\n        Nonempty (completion (GrpCat.of Γ) ≅ completion (GrpCat.of Δ)) →\n        Nonempty (Γ ≃* Δ)",
+  "solution": {
+    "problem_id": "mo-506433",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178667",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:45:12.811105+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:49:47Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-219509",
+  "title": "A conjectured q-continued fraction related to the Göllnitz-Gordon partition identities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/219509",
+  "module": "OMAStatements.S_mo_219509",
+  "file": "statements/mo-219509.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219509.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given $q=e^{2i\\pi\\tau}$ with $|q|\\lt1$, define \nthe well-known Göllnitz-Gordon identities \n$$A(q)=\\sum_{n=0}^\\infty \\frac{q^{n(n+1)}(-q;q^2)_n}{(q^2;q^2)_n}=\\prod_{n=1}^\\infty \\frac{1}{(1-q^{8n-3})(1-q^{8n-4})(1-q^{8n-5})}, \\\\ \\phantom{a} \\\\\nB(q)=\\sum_{n=0}^\\infty \\frac{q^{n^2}(-q;q^2)_n}{(q^2;q^2)_n}=\\prod_{n=1}^\\infty \\frac{1}{(1-q^{8n-1})(1-q^{8n-4})(1-q^{8n-7})},$$\nas well as the following conjectured $q$-continued fraction, which is related to the Göllnitz-Gordon identities:\n\n$$H(q)=\\cfrac{q^{1/2}(1-q)}{1+q^2-\\cfrac{q^2(1+q)(1+q^3)}{1+q^6+\\cfrac{q^4(1-q^3)(1-q^5)}{1+q^{10}-\\cfrac{q^6(1+q^5)(1+q^7)}{1+q^{14}+\\cfrac{q^8(1-q^7)(1-q^9)}{1+q^{18}-\\ddots}}}}}$$\n\nOne can analogously compare it with the famous \nRogers–Ramanujan continued fraction which is related to the Rogers–Ramanujan identities.\n\nQuestion: How do we show that $$H(q) = \\frac{q^{1/2}A(q)}{B(q)}\\text{?}$$",
+  "lean": "theorem main :\n    ∀ q w : ℂ, q ≠ 0 → ‖q‖ < 1 → w ^ 2 = q →\n      (∀ᶠ n : ℕ in atTop, (tailFraction q n 0).1 ≠ 0) ∧\n      Tendsto (fun n : ℕ => w * (1 - q) * (tailFraction q n 0).2 / (tailFraction q n 0).1)\n        atTop (𝓝 (w * seriesRatio q))",
+  "solution": {
+    "problem_id": "mo-219509",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131539",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T07:42:16.287167+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:49:39Z"
+}

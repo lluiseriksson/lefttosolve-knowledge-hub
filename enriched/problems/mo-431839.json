@@ -1,0 +1,36 @@
+{
+  "id": "mo-431839",
+  "title": "A simple stochastic game",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/431839",
+  "module": "OMAStatements.S_mo_431839",
+  "file": "statements/mo-431839.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-431839.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An individual, henceforth called the runner starts at the center of an open two dimensional square $\\Omega$ of side length $r \\geq 2$.\n\nAt each turn, a vector $x \\in S^1$ is chosen uniformly at random, and the runner may choose to move one unit in the direction $x$ or $-x$ - that is, his new position is just his old position, translated by $x$ or $-x$. The runner’s goal is to stay within $\\Omega$ for as long as possible.\n\nSuch a choice of moves by the runner is called an admissible strategy. Formally, denoting by $X_i$ the uniform choice of angles at each step, an admissible strategy is a sequence of $\\{-1, 1\\}$-valued random variables that is adapted to the natural filtration of the $X_i$.\n\nDenote by $P_t$ the runner’s position at time $t$, and given a strategy $S$, define the exit time $\\tau_S$ by\n\n$$\\tau_S := \\inf \\{t \\in \\mathbb Z_+ \\, | \\,P_t \\in \\Omega^c\\}.$$\n\nIt is true, and not overly difficult to prove that given any strategy $S$, $\\tau_S$ is finite almost surely.\n\nAn optimal strategy is one that maximises the expected time to exit - that is, $S_0$ is optimal if\n\n$$\\mathbb E[\\tau_{S_0}] = \\sup_{S} \\mathbb E[\\tau_S],$$\n\nwhere the supremum is taken over all admissible …",
+  "lean": "theorem main : ∀ r : ℝ, 2 ≤ r →\n    Measurable (value r) ∧ (∀ p, value r p = bellman r (value r) p) ∧\n    (∀ (p : Point) (n : ℕ),\n      0 ≤ value r p - iterate r n p ∧\n      value r p - iterate r n p ≤\n        (blockLength r : ℝ) / blockChance r *\n          (1 - blockChance r) ^ (n / blockLength r)) ∧\n    Admissible (optimal r) ∧\n    expectedExit r (0, 0) (optimal r) = ENNReal.ofReal (value r (0, 0)) ∧\n    ∀ policy : Policy, Admissible policy →\n      expectedExit r (0, 0) policy ≤ expectedExit r (0, 0) (optimal r)",
+  "solution": {
+    "problem_id": "mo-431839",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174657#proofs/mo-431839.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T07:42:48.185379+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:49:49Z"
+}

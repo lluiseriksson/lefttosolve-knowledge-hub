@@ -1,0 +1,37 @@
+{
+  "id": "mo-477465",
+  "title": "Elegant algorithm for A140717",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/477465",
+  "module": "OMAStatements.S_mo_477465",
+  "file": "statements/mo-477465.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477465.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "• Let $T(n, k)$ be A140717 (i.e., triangle read by rows: $T(n,k)$ is the number of Dyck paths $d$ of semilength $n$ such that sum of peakheights of $d$ - number of peaks of $d$ equals $k$ ($n \\geqslant 0, 0 \\leqslant k \\leqslant \\left\\lfloor\\frac{n^2}{4}\\right\\rfloor$)). Here ordinary generating functions is $G(t,z) = H(t,\\frac{1}{t},z)$ where\n$$\nH(t,x,z) = 1 + zH(t,x,z)(H(t,tx,z)-1+tx).\n$$\n\n• Let $R(n, z)$ be the $n$-th row polynomial of $T(n, k)$. In other words,\n$$\nR(n, z) = \\sum\\limits_{k=0}^{\\left\\lfloor\\frac{n^2}{4}\\right\\rfloor}T(n,k)z^k.\n$$\n\n• Let\n$$\n\\sum\\limits_{n=0}^{\\infty}S(n,z)x^n = \\cfrac{1}{1-\\sum\\limits_{n=0}^{\\infty}R(n,z)x^{n+1}}.\n$$\n\n• Start with vector $\\nu$ of length $n$ with elements $\\nu_i = 1$ (that is, $\\nu = \\{1, 1, \\dotsc, 1\\}$), then set $t = \\nu$ and for $i$ from $1$ to $n-1$ and for $j$ from $i+1$ to $n$ apply $[\\nu_i, \\nu_j] = [\\nu_i + z^{j-i}\\nu_j, \\nu_i + \\nu_j]$ (here square brackets mean that instead of sequentially assigning $\\nu_i$ and then $\\nu_j$, we reserve their values (for example, as $A = \\nu_i, B = \\nu_j$) and then assign them in any order) and $t_{i+1} = \\nu_{i+1}$ (after ending each cycle for $j$).\n\nI conjecture that after the whole …",
+  "lean": "theorem main :\n    ∀ (n idx : ℕ), idx < n →\n      (algoOrig n).getD idx 0 = S (idx + 1) ∧\n      (algoUpd1 n).getD idx 0 = R (idx + 1)",
+  "solution": {
+    "problem_id": "mo-477465",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178666",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:42:16.107221+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:50:13Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-497372",
+  "title": "A Poincare inequality (formerly A Sobolev inequality)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/497372",
+  "module": "OMAStatements.S_mo_497372",
+  "file": "statements/mo-497372.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-497372.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In what follows $A$ will denote a smooth bounded set in $R^N$. I am interested when we roughly have an inequality of the form\n$$ \\int_A \\left( u(x) - \\frac{1}{|A|} \\int_{y \\in A} u(y) dy \\right)^2 dx \\le C |A|^\\frac{2}{N} \\int_{x \\in A} | \\nabla u(x)|^2 dx.$$ When $A$ is a ball or radius $r$ this is a standard inequality and to prove it one scales $B_r$ to the unit ball.\n\nI would like to have a result like the above where $C$ is independent of $A$ and where $A$ is allowed to vary over a class of domains. The exact sets $A$ I am working involve some super level sets of some smooth functions which has good geometry. We can index the sets $A$ via a parameter and they have monotinicity with respect to the parameter. (the easiest case would be to think of $A$ as a bunch of ellipsoids which are stretched; here we could scale back to one and then prove result). Any comments would be useful. thanks\n\nEDIT. I will give some more details about the sets $A$. Fix $ 0<\\psi(x)<1$ on $B_1=B_1(0)$ in $ R^N$ and we assume $ \\psi$ is smooth away from the origin. We have $ \\psi(0)= \\sup_{B_1} \\psi =1$ and for $ \\frac{9}{10}<\\tau<1$ we set $ \\Omega_\\tau=\\{x \\in B_1: \\psi(x)>\\tau\\}$ and we set $$ …",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → ∀ ψ : Vec n → ℝ, ψ 0 = 1 →\n    ContinuousOn ψ (disk n) → ContDiffOn ℝ ∞ ψ (disk n \\ {0}) →\n    (∀ z ∈ disk n, z ≠ 0 → 0 < ψ z ∧ ψ z < 1) →\n    (∀ τ ∈ Ioo (9/10 : ℝ) 1, IsConnected (shell ψ τ) ∧\n      closure (shell ψ τ) ⊆ disk n ∧ ∀ z ∈ frontier (shell ψ τ), fderiv ℝ ψ z ≠ 0) →\n    ∃ C > (0:ℝ), ∀ τ ∈ Ioo (9/10 : ℝ) 1, ∀ u : Vec n → ℝ,\n      ContDiffOn ℝ 1 u (shell ψ τ) → IntegrableOn u (shell ψ τ) →\n      IntegrableOn (fun z => (u z)^2) (shell ψ τ) → IntegrableOn (energy u) (shell ψ τ) →\n      (∫ z in shell ψ τ, (u z - mean (shell ψ τ) u)^2) ≤\n        C * (volume.real (shell ψ τ)) ^ (2/(n:ℝ)) * ∫ z in shell ψ τ, energy u z",
+  "solution": {
+    "problem_id": "mo-497372",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161649",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:42:14.534073+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:49:42Z"
+}

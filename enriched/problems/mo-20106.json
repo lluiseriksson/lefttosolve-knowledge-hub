@@ -1,0 +1,36 @@
+{
+  "id": "mo-20106",
+  "title": "Generalized symmetric algebras and Dickson algebras over ${\\mathbb F}_p$.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/20106",
+  "module": "OMAStatements.S_mo_20106",
+  "file": "statements/mo-20106.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-20106.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Start with the really well-known fact that $R[x_1, \\ldots, x_n]^{S_n}$, where $R$ is any commutative ring, is polynomial on elementary symmetric polynomials. Now consider the slight generalization of multiple collections of variables, namely $R[x(i)_1, \\ldots, x(i)_n]^{S_n}$, where $i$ runs over some finite indexing set and $S_n$ still acts by permuting subscripts. These rings are generally not polynomial algebras, in particular when $R$ is ${\\mathbb F}_p$.\n\nTen years ago, in the context of computing the cohomology of symmetric groups, Mark Feshbach gave generators and inductively-defined relations for these rings when $R$ is ${\\mathbb F}_2$. My questions are:\n\n(1) Does anyone know of calculations over ${\\mathbb F}_p$ or other approaches over ${\\mathbb F}_2$?\n\n(2) Restricting to $R = {\\mathbb F}_p$ and replacing $S_n$ by $GL_n({\\mathbb F}_p)$ we get the Dickson algebras in the case of one collection of variables. Has anyone studied the analogues of Dickson algebras where there are multiple collections of variables?",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] (n : ℕ),\n      Function.Bijective\n        (MvPolynomial.aeval (fun i : Fin n =>\n            (⟨MvPolynomial.esymm (Fin n) R (i + 1), MvPolynomial.esymm_isSymmetric (Fin n) R _⟩ :\n              MvPolynomial.symmetricSubalgebra (Fin n) R)) :\n          MvPolynomial (Fin n) R →ₐ[R] MvPolynomial.symmetricSubalgebra (Fin n) R)",
+  "solution": {
+    "problem_id": "mo-20106",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178641",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T07:38:58.622249+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:50:07Z"
+}

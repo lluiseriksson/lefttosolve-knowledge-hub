@@ -1,0 +1,36 @@
+{
+  "id": "mo-441823",
+  "title": "Asymptotic approximation of Fisher information matrix for small Gaussian perturbation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/441823",
+  "module": "OMAStatements.S_mo_441823",
+  "file": "statements/mo-441823.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-441823.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let\n$$\nX=Y/a+b+\\epsilon Z,\n$$\nwhere $Y\\sim\\operatorname{Poisson}(\\lambda)$ and $Z\\sim\\mathcal N(0,1)$ are independent. Also define $\\theta=(\\lambda,a,b,\\epsilon)$. The Fisher information matrix\n$$\nI_X(\\theta)=-\\mathsf E(\\nabla_\\theta^2\\log f_X(X|\\theta))\n$$\nis very complicated; however, the joint information\n$$\nI_{X,Y}(\\theta)=-\\mathsf E(\\nabla_\\theta^2\\log f_{X,Y}(X,Y|\\theta))\n$$\nis very simple. Comparing numerical calculations of the incomplete-data information $I_X$ to the explicit expression for the complete-data information $I_{X,Y}$ shows that $I_{X,Y}$ provides an excellent approximation to $I_X$ as $\\epsilon$ becomes small.\n\nCan it be shown that\n$$\nI_X(\\theta)\\sim I_{X,Y}(\\theta)=\\begin{bmatrix}\n\\frac{1}{\\lambda } & 0 & 0 & 0 \\\\\n 0 & \\frac{\\lambda ^2+\\lambda }{a^4 \\epsilon ^2} &\n -\\frac{\\lambda }{a^2 \\epsilon ^2} & 0 \\\\\n 0 & -\\frac{\\lambda }{a^2 \\epsilon ^2} & \\frac{1}{\\epsilon ^2}\n & 0 \\\\\n 0 & 0 & 0 & \\frac{2}{\\epsilon ^2} \\\\\n\\end{bmatrix}\n$$\nas $\\epsilon\\to 0^+$?\n\nWe have by the properties of logarithms the chain rule for information\n$$\nI_X(\\theta)=I_{X,Y}(\\theta)-I_{Y|X}(\\theta),\n$$\nso this would amount to showing $I_{Y|X}$ is negligible in comparison to $I_{X,Y}$ for …",
+  "lean": "theorem main : ∀ (l a b : ℝ), 0 < l → a ≠ 0 →\n    (∀ r s : Fin 4, Tendsto (fun e => fullMatrix l a e r s - obsFisher l a b e r s)\n      (𝓝[>] 0) (𝓝 0)) ∧\n    Tendsto (fun e : ℝ => e^2 * Real.log\n      (∑ r : Fin 4, ∑ s : Fin 4, |fullMatrix l a e r s - obsFisher l a b e r s|))\n      (𝓝[>] 0) (𝓝 (-((1/a)^2)/8))",
+  "solution": {
+    "problem_id": "mo-441823",
+    "handle": "FelixGraeber",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174805#proofs/mo-441823.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:45:24.900137+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:49:28Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-153104",
+  "title": "Proving convergence of certain Mellin transforms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/153104",
+  "module": "OMAStatements.S_mo_153104",
+  "file": "statements/mo-153104.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-153104.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering about the following modified mellin transforms and if they are absolutely converging or not.\n\nLet $\\phi$ be some holomorphic function such that for all $y \\in \\mathbb{R}$ we have $\\phi(\\sigma \\pm iy) \\le C e^{\\alpha|y|}$ where $\\alpha < \\pi$ and $a < \\sigma < b$\n\nThen $f(x) = \\frac{1}{2\\pi i}\\int_{\\sigma -i \\infty}^{\\sigma+i\\infty}\\Gamma(s)\\phi(s)x^{-s}\\,dx$ is a well defined function on $(0,\\infty)$. And furthermore, we are guaranteed the convergence of the integral $\\int_0^\\infty f(x) x^{s-1}\\,dx =\\phi(s)$ for at least $a < \\Re(s) < b$ \n\nThis is because the Gamma function decays exponentially to zero at imaginary infinities of order $\\pi$ and because of Mellin's inversion theorem.\n\nHowever, I would like to know if we can strengthen this result to show that $\\int_0^\\infty |f(x)|x^{\\sigma-1}\\,dx< \\infty$ for $a < \\sigma < b$ I think this should be true, only because it's true for polynomials and exponentials that satisfy the conditions, and I think rationals.\n\nMy question is just how could I prove this?",
+  "lean": "theorem main :\n    ∀ (a b α C : ℝ) (φ : ℂ → ℂ),\n      a < b →\n      (∀ n : ℕ, ¬ (a < -(n : ℝ) ∧ -(n : ℝ) < b)) →\n      α < Real.pi / 2 →\n      DifferentiableOn ℂ φ (verticalStrip a b) →\n      (∀ s ∈ verticalStrip a b, ‖φ s‖ ≤ C * Real.exp (α * |s.im|)) →\n      ∀ c : ℝ, a < c → c < b →\n      ∀ σ : ℝ, a < σ → σ < b →\n        IntegrableOn\n          (fun x : ℝ => ‖mellinInv c (fun s => Complex.Gamma s * φ s) x‖ * x ^ (σ - 1))\n          (Ioi 0) volume",
+  "solution": {
+    "problem_id": "mo-153104",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136943",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T07:42:15.922759+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:50:16Z"
+}

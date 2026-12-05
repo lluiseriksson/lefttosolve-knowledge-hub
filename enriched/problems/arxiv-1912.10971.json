@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1912.10971",
+  "title": "On the Scalability of the Parallel Schwarz Method in One-Dimension",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1912.10971",
+  "module": "OMAStatements.S_arxiv_1912_10971",
+  "file": "statements/arxiv-1912.10971.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1912.10971.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This property is not true in general, and the issue of quantifying the lack of scalability remains an open problem.\n\nIn contrast with classical Schwarz theory, recent results in computational chemistry have shown that for special domain geometries, the one-level parallel Schwarz method can be scalable. This property is not true in general, and the issue of quantifying the lack of scalability remains an open problem. Even though heuristic explanations are given in the literature, a rigorous and systematic analysis is still missing. In this short manuscript, we provide a first rigorous result that precisely quantifies the lack of scalability of the classical one-level parallel Schwarz method for the solution to the one-dimensional Laplace equation. Our analysis technique provides a possible roadmap for a systematic extension to more realistic problems in higher dimensions.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (r : ℝ), 0 < r → r < 1 → ∀ k : ℕ,\n      let s := ‖power r (ones n) k‖\n      IsGreatest {a : ℝ | ∃ v : Trace n, ‖v‖ ≤ 1 ∧ a = ‖power r v k‖} s ∧\n      s ≤ 1 ∧ (s < 1 ↔ (n + 3) / 2 ≤ k)",
+  "solution": {
+    "problem_id": "arxiv-1912.10971",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173170",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-05T07:42:16.635846+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:49:55Z"
+}

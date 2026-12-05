@@ -1,0 +1,36 @@
+{
+  "id": "mo-429966",
+  "title": "Existence of a limit of alpha-difference quotient for Hölder functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/429966",
+  "module": "OMAStatements.S_mo_429966",
+  "file": "statements/mo-429966.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429966.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:\\mathbb{R}\\to \\mathbb{R}^d,d\\geq 1,$ be an Hölder function with exponent $\\alpha\\in (0,1)$, meaning that\n\\begin{equation}\n\\sup_{x, y \\in \\mathbb R, \\,x\\neq y}\\frac{|f(x)-f(y)|}{|x-y|^\\alpha}<\\infty.\n\\end{equation}\nDefine a set\n\\begin{equation}\nA_f:=\\left\\{x\\in \\mathbb{R}: u_f(x)>l_f(x)\\right\\},\n\\end{equation}\nwhere\n\\begin{equation}\nu_f(x):=\\limsup_{y\\to x}\\frac{|f(x)-f(y)|}{|x-y|^\\alpha},\\quad l_f(x):=\\liminf_{y\\to x}\\frac{|f(x)-f(y)|}{|x-y|^\\alpha}.\n\\end{equation}\nThe set $A_f$ is the set of all points $x\\in \\mathbb{R}$ where the limit $\\lim_{y\\to x}\\frac{|f(x)-f(y)|}{|x-y|^\\alpha}$ does not exist.\n\nDoes there exist an Hölder function $f$ with exponent\n$\\alpha\\in (0,1)$ as above such that\n$$\n\\mathcal{L}^1(A_f)>0\\; ?$$\nHere $\\mathcal{L}^1$ is the one-dimensional Lebesgue measure on $\\mathbb{R}$.\n\nRemark:\nIf $f:\\mathbb{R}\\to \\mathbb{R}^d$ is differentiable almost everywhere, then at each differentiable point\n$x_0\\in \\mathbb{R}$ it follows that\n\\begin{equation}\n\\lim_{y\\to x_0}\\frac{|f(x_0)-f(y)|}{|x_0-y|^\\alpha}=\\lim_{y\\to x_0}\\frac{|f(x_0)-f(y)|}{|x_0-y|}|x_0-y|^{1-\\alpha}=0.\n\\end{equation}\nHence, $\\mathcal{L}^1(A_f)=0$. So if there exists an Hölder function as above, then …",
+  "lean": "theorem main :\n    ∃ (d : ℕ) (a : ℝ) (f : ℝ → EuclideanSpace ℝ (Fin d)),\n      1 ≤ d ∧ 0 < a ∧ a < 1 ∧\n      (∃ C : ℝ, ∀ x y : ℝ, x ≠ y → quotient a f x y ≤ C) ∧\n      0 < MeasureTheory.volume {x : ℝ |\n        liminf (quotient a f x) (𝓝[≠] x) < limsup (quotient a f x) (𝓝[≠] x)}",
+  "solution": {
+    "problem_id": "mo-429966",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143739",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T07:42:14.973063+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:50:17Z"
+}

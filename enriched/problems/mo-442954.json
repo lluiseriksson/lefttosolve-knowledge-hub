@@ -1,0 +1,37 @@
+{
+  "id": "mo-442954",
+  "title": "An attempt to extend polynomial rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/442954",
+  "module": "OMAStatements.S_mo_442954",
+  "file": "statements/mo-442954.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-442954.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\mathbb{K}$ is a field of characteristic $0$. Let $S_n=\\mathbb{K}[[x_1,\\dots,x_n]]$ be the ring of formal power series in $n$ variables, $L_n$ be its fraction field and $W_n=\\mathbb{K}[x_1,\\dots,x_n,\\partial_1,\\dots,\\partial_n]$ be the $n$-dimensional Weyl algebra, acting on $S_n$ and $L_n$ by multiplication and formal partial differentiation. An element $f \\in L_n$ is called differentially integral if $M_f=\\{ T(f)|T \\in W_n \\}$ is a finitely generated $P_n=\\mathbb{K}[x_1,\\dots,x_n]$-module. Let $R_n=\\mathbb{K}(x_1,\\dots,x_n)$, the fraction field of $P_n$, and denote the set of differentially integral elements by $DZ_n$.\n\nQuestions:\n\n• Does $DZ_n$ form a strict subalgebra of $S_n$? $DZ_n \\cap R_n = P_n$ and $P_n \\subsetneq DZ_n$ can be easily derived. It is also known that $S_n \\backslash DZ_n$ is non-empty as in this post.\n\n• Since $W_n$ acts on $L_n$ linearly, can we say that $DZ_n$ is to some extent 'graded' by $W_n$ via filtrations like $\\{ T_1(f)=0 \\} \\subseteq \\{ T_2T_1(f)=0 \\} \\subseteq \\cdots$? In other words, is there a nice construction for the \"minimal differential polynomials\" of elements in $DZ_n$ and their sums/products just as in the case of algebraic …",
+  "lean": "theorem main : ∀ (K : Type*) [Field K] [CharZero K] (n : ℕ) (f : Fractions K n),\n    DifferentiallyIntegral f → ∃ a : Series K n, includeSeries a = f",
+  "solution": {
+    "problem_id": "mo-442954",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135276",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:42:16.586697+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:49:33Z"
+}

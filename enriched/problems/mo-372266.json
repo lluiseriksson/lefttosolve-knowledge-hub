@@ -1,0 +1,36 @@
+{
+  "id": "mo-372266",
+  "title": "Length of the arc of a Fourier series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/372266",
+  "module": "OMAStatements.S_mo_372266",
+  "file": "statements/mo-372266.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372266.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm working modeling the behavior of periodic variable stars and I have a question about reducing the expression of a parameter involved in this analysis.\n\nLet $f(t)$ be a Fourier series define as:\n\n$$f(t)= \\langle m \\rangle + \\displaystyle{\\sum_{k=1}^{N} A_{k}\\sin \\left(\\frac{2\\pi kt}{P} + \\phi_{k}\\right)}.$$\n\nThe variable $t$ is real and defined in the so-called phase space, where $0\\leq t \\leq 1$. These series describe a periodic process with period $P$, $A_i$ and $\\phi_i$ the individual Amplitude and phases for all the $N$ harmonics; and $\\langle m \\rangle$ the average value of the time-series that contains the process. All the shown variables are known. I want to figure out the length of this Fourier series using the definition:\n\n$${\\displaystyle s=\\int _{a}^{b}{\\sqrt {1+\\left(f'(x)\\right)^{2}}} dx.}$$\n\nIf we define $x_k:= \\frac{2\\pi k}{P}$, the derivative of the Fourier series $f'(t)$ will be:\n\n$$ f'(t) = \\displaystyle{ \\sum_{k=1}^{N} A_{k} x_{k} \\cos(x_{k} t + \\phi_{k}).}$$\n\nThen:\n\\begin{split}\n(f'(t))^{2}=\\displaystyle{\\left(\\sum_{k=1}^{N} A_{k} x_{k} \\cos(x_{k} t + \\phi_{k})\\right)^{2}}\\\\\n = \\left(\\sum_{i=1}^{N} A_{i} x_{i} \\cos(x_{i} t + \\phi_{i})\\right) \\times …",
+  "lean": "theorem main : ∀ {N : ℕ} (c P : ℝ), 0 < P → ∀ (A φ : Fin N → ℝ) (m : ℕ), 0 < m →\n    let v := fun t => Real.sqrt (1 + harmonicSlope P A φ t ^ 2)\n    let length := ∫ t in (0:ℝ)..1, Real.sqrt (1 + deriv (light c P A φ) t ^ 2)\n    |trapezoidal_integral v m 0 1 - length| ≤ (size P A 2 ^ 2 + size P A 3) / (12 * (m:ℝ)^2)",
+  "solution": {
+    "problem_id": "mo-372266",
+    "handle": "FelixGraeber",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174318#proofs/mo-372266.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T07:38:38.100103+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:49:38Z"
+}
