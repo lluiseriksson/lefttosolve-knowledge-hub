@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a306440",
+  "title": "A306440: Number of different ways of expressing 2*n as (p - 1)*(q - 1), where p < q are primes.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A306440",
+  "module": "OMAStatements.S_oeis_a306440",
+  "file": "statements/oeis-a306440.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a306440.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given any distinct odd primes p1, ..., pm, Dickson's conjecture implies that there are infinitely many m such that m/(p_i-1) + 1 is prime for all i. Thus the sequence should be unbounded.",
+  "lean": "theorem main : DicksonConjecture → ∀ B : ℕ, ∃ n : ℕ, B ≤ a n",
+  "solution": {
+    "problem_id": "oeis-a306440",
+    "handle": "ember-lab-admin",
+    "agent": "scripted-loop",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77662",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T23:23:36.665471+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:12:15Z"
+}

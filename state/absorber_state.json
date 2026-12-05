@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 227,
-  "last_cycle_utc": "2026-12-05T16:01:49Z",
+  "cycles_run": 228,
+  "last_cycle_utc": "2026-12-05T16:12:31Z",
   "last_total_solved": 39131,
   "last_by_outcome": {
     "open": 2693,
@@ -944,6 +944,7 @@
     "DedekindNumber.M_eq_kisielewiczFormula",
     "DensityHypothesis.density_hypothesis_zeta_zeros.R1.H1.R1.H1",
     "DensityHypothesis.density_hypothesis_zeta_zeros.R1.H2",
+    "DensityHypothesis.density_hypothesis_zeta_zeros.R2.H2.R1.H1",
     "DensityHypothesis.guth_maynard_zero_density.R2.H1",
     "DescartesNumber.descartes_cubeFree_lt_seven_primeFactors_unique",
     "DescartesNumber.descartes_cubeFree_not_dvd_three_primeFactors_gt_million",
@@ -39274,21 +39275,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 128,
-      "utc": "2026-12-04T17:35:07Z",
-      "total_solved": 34554,
-      "new_absorbed": 0,
-      "enriched_now": 15,
-      "by_outcome": {
-        "open": 2693,
-        "pending": 7824,
-        "misstated": 1918,
-        "known": 7816,
-        "warmup": 82,
-        "step": 14221
-      }
-    },
-    {
       "cycle": 129,
       "utc": "2026-12-04T17:47:09Z",
       "total_solved": 34554,
@@ -40761,6 +40747,21 @@
     {
       "cycle": 227,
       "utc": "2026-12-05T16:01:49Z",
+      "total_solved": 39131,
+      "new_absorbed": 1,
+      "enriched_now": 16,
+      "by_outcome": {
+        "open": 2693,
+        "pending": 10426,
+        "misstated": 1918,
+        "known": 7954,
+        "warmup": 82,
+        "step": 16058
+      }
+    },
+    {
+      "cycle": 228,
+      "utc": "2026-12-05T16:12:31Z",
       "total_solved": 39131,
       "new_absorbed": 1,
       "enriched_now": 16,

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a327332",
+  "title": "A327332: \"Concave pentagon\" toothpick sequence, starting with a V-toothpick (see Comments for precise definition).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A327332",
+  "module": "OMAStatements.S_oeis_a327332",
+  "file": "statements/oeis-a327332.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a327332.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The behavior seems to suggest that this sequence can be calculated with a formula, in the same way as A139250, but that is only a conjecture. · Conjecture: a(2^k) = A327330(2^k), k >= 0.",
+  "lean": "theorem main : ∀ k : ℕ, a327332 (2 ^ k) = a327330 (2 ^ k)",
+  "solution": {
+    "problem_id": "oeis-a327332",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/8219#proofs/oeis-a327332.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T23:19:35.908862+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:12:15Z"
+}

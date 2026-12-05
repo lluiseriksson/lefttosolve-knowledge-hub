@@ -1,0 +1,36 @@
+{
+  "id": "mo-147431",
+  "title": "A set with not too many integers of the form $\\alpha \\beta^n + r$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/147431",
+  "module": "OMAStatements.S_mo_147431",
+  "file": "statements/mo-147431.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-147431.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following (easy) lemma.\n\nLemma. There is a subset $Q$ of the positive integers and a fixed constant $N > 0$ such that\n\n 1)$Q$ has positive asymptotic density and \n\n2)for each rational numbers $\\alpha,\\beta$ it results $\\alpha \\beta^n \\in Q$ for at most $N$ positive integers $n$.\n\nProof (sketch). Take $Q$ as the set of squarefree positive integers and $N=2$.\n\nMy question is: For a fixed rational number $r$, can we replace $\\alpha \\beta^n$ with $\\alpha \\beta^n + r$ in the lemma above?\n\nThank you in advance for any help.",
+  "lean": "theorem main : ∀ Q : Set ℕ, Q.Nonempty → ∀ N : ℕ,\n    ∃ α β : ℚ, ∃ ns : Finset ℕ, N < ns.card ∧\n      ∀ n ∈ ns, 0 < n ∧ ∃ k ∈ Q, α * β ^ n = (k : ℚ)",
+  "solution": {
+    "problem_id": "mo-147431",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168150",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T23:17:30.157336+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:12:18Z"
+}

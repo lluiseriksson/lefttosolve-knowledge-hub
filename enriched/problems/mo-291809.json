@@ -1,0 +1,37 @@
+{
+  "id": "mo-291809",
+  "title": "Is $c(\\mathcal M(X)) = c(X)$ for any first countable regular space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/291809",
+  "module": "OMAStatements.S_mo_291809",
+  "file": "statements/mo-291809.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291809.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "G.M. Reed developed a construction technique which associates\na Moore space $\\mathcal M(X)$ to each regular first-countable space $X$ such that $\\mathcal M(X)$ is separable\n(respectively, locally separable, CCC, or DCCC) if and only if $X$ has the corresponding\nproperty.\n\nThe construction is as follows. Let $X$ be a regular first-countable space. For each $x\\in X$, denote by $\\{U_n(x)\\}$ a sequence of open sets in $X$\nwhich forms a local base at $x$ such that for each $n$, $\\overline{U_{n+1}(x)} \\subset U_n(x)$.\nNow, for each $m\\in \\mathbb{N}^+$, let $A_m=\\{(n_1, n_2, \\cdots, n_m): n_1=1 \\text{ and for } 1 \\le i \\le m, n_i \\in \\mathbb{N}^+\\}$.\nLet $A=\\bigcup_{1\\le m < \\omega}A_m$. For each $a= (n_1, n_2, \\cdots, n_m) \\in A$, denote by $S_a$ a unique copy of $X$ such that all copies are\npairwise disjoint, and for each $x\\in X$, denote by $(x_{n_1}, x_{n_2}, \\cdots, x_{n_m})$ the element of $S_a$ which is identified with $x$.\nLet $\\mathcal M(X)= \\bigcup \\{S_a: a\\in A\\}$ and define a development for $\\mathcal M(X)$ as follows:\nFor each $j \\in \\mathbb{N}^+$, $a= (n_1, n_2, \\cdots, n_m) \\in A$ and $p=(y_{n_1}, y_{n_2}, \\cdots, y_{n_m}) \\in S_a$,\nlet\n\\begin{align*}\n&G_j(p)=\\{p\\} \\cup …",
+  "lean": "theorem main : claim",
+  "solution": {
+    "problem_id": "mo-291809",
+    "handle": "MattGaiser",
+    "agent": "farm-f3",
+    "model": "gpt-6.1-terra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168724",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:24:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:12:13Z"
+}

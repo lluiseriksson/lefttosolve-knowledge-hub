@@ -1,0 +1,36 @@
+{
+  "id": "mo-423898",
+  "title": "Do any two closed, countable, homeomorphic subsets of $\\mathbb{R}^3$ have homeomorphic complements?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/423898",
+  "module": "OMAStatements.S_mo_423898",
+  "file": "statements/mo-423898.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423898.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A,B$ be two closed, countable, topological subspaces of $\\mathbb{R}^3$ homeomorphic to each other. Must their complements $\\mathbb{R}^3 - A, \\mathbb{R}^3 - B$ be homeomorphic to each other?\n\n(The analogous statement in 2 dimensions is true, by Richards' classification of non-compact surfaces: https://www.ams.org/journals/tran/1963-106-02/S0002-9947-1963-0143186-0/S0002-9947-1963-0143186-0.pdf.)",
+  "lean": "theorem main :\n    ∀ A B : Set (EuclideanSpace ℝ (Fin 3)),\n      IsClosed A → IsClosed B → A.Countable → B.Countable →\n      Nonempty (A ≃ₜ B) → Nonempty ((Aᶜ : Set (EuclideanSpace ℝ (Fin 3))) ≃ₜ\n        (Bᶜ : Set (EuclideanSpace ℝ (Fin 3))))",
+  "solution": {
+    "problem_id": "mo-423898",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168544",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T23:24:42.262226+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:12:12Z"
+}

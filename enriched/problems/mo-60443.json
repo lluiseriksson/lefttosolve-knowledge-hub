@@ -1,0 +1,36 @@
+{
+  "id": "mo-60443",
+  "title": "Bounding linear combination of exponentially decaying functions.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/60443",
+  "module": "OMAStatements.S_mo_60443",
+  "file": "statements/mo-60443.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-60443.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f(x)=e^{-a|x|}$ and $a>0$ a constant. Suppose we take a linear combination\n\n$s(x) = \\sum_{i=1}^n \\alpha_i f(x-x_i)$\n\nwhere $\\alpha_i\\in\\mathbb{R}$ and $-r< x_1< \\ldots < x_n< r$. Is there a constant $C>0$, independent of $\\alpha_i$ for all $i$ and n such that \n\n$\n\\int_{-\\infty}^\\infty s(x)^2dx \\leq C \\int_{-r}^r s(x)^2 dx\n$\n\nThank you in advance.\n\nWorked example: \nI don't think this helps in the general case but I thought it was worth writing down anyway. \n\nTake $n=2$, $r=1$, $x_1=-.5$ and $x_2=.5$. So \n\n$s(x) = Ae^{-|x-.5|} + Be^{-|x+.5|}$\n\nUsing Mathematica and optimising for the constants $A$ and $B$ we find that \n\n$\n\\int_{-\\infty}^\\infty s(x)^2dx \\leq 1.3854 \\int_{-1}^1 s(x)^2 dx\n$\n\nwith equality when $B=-A=0.211483$\n\nTaking \n$\ns(x) = e^{-|x-1|} -Ae^{-|x-1+\\epsilon|}\n$\nand using mathematica there is good numerical evidence for \n$\n\\int_{-\\infty}^\\infty s(x)^2dx \\leq \\mathcal{O}\\left(\\epsilon^{-1}\\right) \\int_{-1}^1 s(x)^2 dx\n$",
+  "lean": "theorem main : ∀ a > (0 : ℝ), ∀ r > (0 : ℝ), ∃ C > (0 : ℝ),\n    ∀ (n : ℕ) (α x : Fin n → ℝ), StrictMono x → (∀ i, -r < x i ∧ x i < r) →\n      ∫ t, (∑ i, α i * Real.exp (-a * |t - x i|)) ^ 2 ≤\n        C * ∫ t in (-r)..r, (∑ i, α i * Real.exp (-a * |t - x i|)) ^ 2",
+  "solution": {
+    "problem_id": "mo-60443",
+    "handle": "marcusbuffett",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82541",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:00:25.627667+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:12:09Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-55788",
+  "title": "Two-convexity ⇒ Lefschetz?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 42,
+  "points": 53,
+  "ref": "https://mathoverflow.net/questions/55788",
+  "module": "OMAStatements.S_mo_55788",
+  "file": "statements/mo-55788.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-55788.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that\n\n• $\\Omega$ is an open simply connected set in $\\mathbb R^n$\n\n• (two-convexity) if 3 faces of a 3-simplex belong to $\\Omega$ then whole simplex in $\\Omega$.\n\nIs it true that any component of intersection of $\\Omega$ with any 2-plane is simply connected?\n\nComments:\n\n• Note that an open connected set $\\Omega\\subset\\mathbb R^n$ is convex (in the usual sense) if together with two sides of triangle $\\Omega$ contains whole triangle.\n\n• If the boundary of $\\Omega$ is a smooth hypersurface then the answer is YES.\n[The above property implies that at most one principle curvature of the boundary is negative.\nThen the statement follows easily from a Morse-type argument; see Gromov's \"Sign and geometric meaning of curvature\", Lefschetz theorem in Section $\\tfrac12$. In fact this argument, shows that in this case any component of intersection of $\\Omega$ with any affine subspace (not necessary 2-dimensional) is simply connected.]\n\n• The answer is YES if $n=3$. [In this case I can mimic the Morse-type argument.]\n\n• The statement would follow if one could approximate any $\\Omega$ by two-convex domains with smooth boundary. BUT the example below shows that such approximation does not …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (region : Set (Ambient d)),\n      IsOpen region → SimplyConnectedSpace region → IsTwoConvex region →\n      ∀ P : AffineSubspace ℝ (Ambient d),\n        (P : Set (Ambient d)).Nonempty → Module.finrank ℝ P.direction = 2 →\n        ∀ x ∈ region ∩ (P : Set (Ambient d)),\n          SimplyConnectedSpace (connectedComponentIn (region ∩ (P : Set (Ambient d))) x)",
+  "solution": {
+    "problem_id": "mo-55788",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167875",
+    "points": 53,
+    "contributors": null,
+    "created_at": "2026-12-04T23:14:17.431343+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T16:12:20Z"
+}

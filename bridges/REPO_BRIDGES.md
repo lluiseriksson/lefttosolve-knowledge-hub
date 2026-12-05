@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-05T16:01:49Z` (Cycle #227). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-05T16:12:31Z` (Cycle #228). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (2655 enriched items)
+## Domain: `algebra_complexity_coding_info` (2658 enriched items)
 
 - **`mo-423659`** (`pending` / `proof`, 2026-12-05) — Fourier transform of unbounded linear operator
   - Repos: `harmonic-uncertainty-frame-geometry`, `npt-bound-entanglement-sharp-dimension-family`, `quantum-hedetniemi-operator-calculus`, `boolean-fourier-arrow-geometry` | Detail: `enriched/problems/mo-423659.json`
@@ -63,8 +63,10 @@ Updated `2026-12-05T16:01:49Z` (Cycle #227). Each entry includes the Lean 4 theo
   - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4`, `openai-simple-polytope-diameter-certificates`, `ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc` | Detail: `enriched/problems/oeis-a117729.json`
   - Lean: `theorem main : ∀ k : ℕ, 1 ≤ k → phiSteps k = lambdaSteps k → InSeq k`
 
-## Domain: `analytic_number_theory_arithmetic` (1670 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (1675 enriched items)
 
+- **`DensityHypothesis.density_hypothesis_zeta_zeros.R2.H2.R1.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of DensityHypothesis.density_hypothesis_zeta_zeros.R2.H2
+  - Repos: `paper138-pinwheel-pspace-density-gate-lifting` | Detail: `enriched/problems/DensityHypothesis.density_hypothesis_zeta_zeros.R2.H2.R1.H1.json`
 - **`mo-423659`** (`pending` / `proof`, 2026-12-05) — Fourier transform of unbounded linear operator
   - Repos: `harmonic-uncertainty-frame-geometry`, `npt-bound-entanglement-sharp-dimension-family`, `quantum-hedetniemi-operator-calculus`, `boolean-fourier-arrow-geometry` | Detail: `enriched/problems/mo-423659.json`
   - Lean: `theorem main : ∃ (T : ℝ → H →L[ℂ] H)     (h : ∀ u v : H, MemLp (fun t => inner ℂ v (T t u)) 2 volume),     ¬ ∃ S : ℝ → H →ₗ[ℂ] H, ∀ u v : H,       (fun k => inner ℂ v (S k u)) =ᵐ[v`
@@ -112,11 +114,8 @@ Updated `2026-12-05T16:01:49Z` (Cycle #227). Each entry includes the Lean 4 theo
 - **`mo-433219`** (`pending` / `disproof`, 2026-12-05) — Green-Tao's "Polylogarithmic bound for $r_4(N)$"
   - Repos: `harmonic-uncertainty-frame-geometry`, `kloosterman-wigner-negativity-magic`, `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/mo-433219.json`
   - Lean: `theorem main : ∀ (ψ : ℝ → ℝ), Cutoff ψ → CoefficientBound ψ →     ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℝ, 1 ≤ N → ∀ p : ℕ, p.Prime → 2*N < p → ∀ n < p,       ‖kernel ψ N p n‖ * (1-Real.cos (2*Re`
-- **`mo-395363`** (`pending` / `proof`, 2026-12-05) — Wildly ramified extension field
-  - Repos: `cartier-laurent-residue-certificates-v2`, `border-vp-vnp-residue-certificates`, `openai-omega-nine-fourths-lower-bound-certificates`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/mo-395363.json`
-  - Lean: `theorem main : ∀ (k : Type*) [NontriviallyNormedField k] [CompleteSpace k] [IsAlgClosed k]     [CharZero k] [IsUltrametricDist k] (p : ℕ), p.Prime → ‖(p : k)‖ < 1 →     ∀ (K : Type`
 
-## Domain: `erdos_combinatorics_graphs` (1245 enriched items)
+## Domain: `erdos_combinatorics_graphs` (1246 enriched items)
 
 - **`mo-441982`** (`pending` / `proof`, 2026-12-05) — Which coefficient of a chromatic polynomial is the largest?
   - Repos: `hyperplane-arrangement-traversal-certificates`, `openai-strongly-polynomial-lp-certificates`, `spectral-graph-extremal-geometry`, `stabilizer-hypergraph-chromatic-chasm` | Detail: `enriched/problems/mo-441982.json`
@@ -174,8 +173,11 @@ Updated `2026-12-05T16:01:49Z` (Cycle #227). Each entry includes the Lean 4 theo
   - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4`, `euclidean-diameter-streaming-certificates`, `ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc` | Detail: `enriched/problems/mo-30702.json`
   - Lean: `theorem main :     ∀ a b c : ℝ, 0 < a → 0 < b → 0 < c →       ((b * c * (1 - (a / (b + c)) ^ 2) = a * b * (1 - (c / (a + b)) ^ 2)) ↔           (c - a) * (a * c ^ 2 + (a ^ 2 + 3 * a`
 
-## Domain: `general` (959 enriched items)
+## Domain: `general` (966 enriched items)
 
+- **`mo-60443`** (`pending` / `disproof`, 2026-12-05) — Bounding linear combination of exponentially decaying functions.
+  - Repos: `grh-lean-linear-window-sharp-bounds`, `harmonic-uncertainty-frame-geometry`, `curved-gauge-trickling-down`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds` | Detail: `enriched/problems/mo-60443.json`
+  - Lean: `theorem main : ∀ a > (0 : ℝ), ∀ r > (0 : ℝ), ∃ C > (0 : ℝ),     ∀ (n : ℕ) (α x : Fin n → ℝ), StrictMono x → (∀ i, -r < x i ∧ x i < r) →       ∫ t, (∑ i, α i * Real.exp (-a * |t - x`
 - **`mo-368187`** (`pending` / `proof`, 2026-12-05) — Is there a complex Katetov-Tong theorem?
   - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `euclidean-diameter-streaming-certificates`, `openai-simple-polytope-diameter-certificates`, `polytope-diameter-certificates` | Detail: `enriched/problems/mo-368187.json`
   - Lean: `theorem main :     ∀ (X : Type*) [TopologicalSpace X] [NormalSpace X] (f : X → ℂ),       Bornology.IsBounded (Set.range f) →         ∃ g : X → ℂ, Continuous g ∧           (⨆ x : X,`
@@ -229,11 +231,8 @@ Updated `2026-12-05T16:01:49Z` (Cycle #227). Each entry includes the Lean 4 theo
 - **`mo-86884`** (`pending` / `proof`, 2026-12-05) — Algorithm on winning strategy of Winner (Simplified card game)
   - Repos: `erdos-128-one-fortieth`, `game-equilibrium-offset-oscillation-geometry`, `hitting-time-index-certificates`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/mo-86884.json`
   - Lean: `theorem main :     (∃ k, loses k 2 {1, 2, 4} {1, 3} = true) ∧ (∃ k, wins k 3 {1, 2, 4} {1, 2} = true)`
-- **`mo-438626`** (`pending` / `disproof`, 2026-12-05) — The closest ellipse to a given triangle
-  - Repos: `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-438626.json`
-  - Lean: `theorem main :     ∀ ρ : ℝ, 0 ≤ ρ →       Metric.hausdorffDist T (Metric.closedBall 0 ρ₀) ≤         Metric.hausdorffDist T (Metric.closedBall 0 ρ)`
 
-## Domain: `spectral_matrix_operator_pde` (1541 enriched items)
+## Domain: `spectral_matrix_operator_pde` (1542 enriched items)
 
 - **`mo-423659`** (`pending` / `proof`, 2026-12-05) — Fourier transform of unbounded linear operator
   - Repos: `harmonic-uncertainty-frame-geometry`, `npt-bound-entanglement-sharp-dimension-family`, `quantum-hedetniemi-operator-calculus`, `boolean-fourier-arrow-geometry` | Detail: `enriched/problems/mo-423659.json`
