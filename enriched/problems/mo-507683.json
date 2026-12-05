@@ -1,0 +1,36 @@
+{
+  "id": "mo-507683",
+  "title": "Can the double cosets of an almost normal subgroup move away from left coset as far as possible?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/507683",
+  "module": "OMAStatements.S_mo_507683",
+  "file": "statements/mo-507683.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507683.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Gamma$ be a countable discrete group with word length funtion $l$, $\\Lambda$ be a subgroup of $\\Gamma$. We say that $\\Lambda$ is almost normal in $\\Gamma$ if one of the following equivalent conditions holds:\n\n• For any $\\gamma \\in \\Gamma$, the subgroups $\\Lambda$ and $\\Lambda^{\\gamma}:=\\gamma \\Lambda \\gamma^{-1}$ are commensurable. That is, the indices $\\left[ \\Lambda: \\Lambda \\cap \\gamma\\Lambda\\gamma^{-1} \\right] $ and $\\left[ \\gamma\\Lambda\\gamma^{-1}: \\Lambda \\cap \\gamma\\Lambda\\gamma^{-1} \\right] $ are finite.\n\n• The left action of $\\Lambda$ on the coset space $\\Gamma /\\Lambda$ has finite orbits, i.e., every double coset $\\Lambda s \\Lambda$ is a finite union of left cosets $\\gamma\\Lambda$.\n\nIn this case, the pair $(\\Gamma,\\Lambda)$ is called a Hecke pair. Given $\\gamma\\in \\Gamma$, if $\\Lambda \\gamma \\Lambda=\\cup_{i=0}^n\\gamma_i\\Lambda$, where $\\gamma_i$ are chosen such that they have minimal length among the cosets representatives. then we define a function $$f: \\Gamma\\rightarrow \\mathbb{N}^+,\\ \\ f(\\gamma)=s$$ where $s=\\max\\{d(\\gamma_i,\\gamma),i=0\\cdots n\\}$, $d$ is the metric induced by length function $l$ . Then we define a function $$g_{\\Gamma, \\Lambda}: …",
+  "lean": "theorem main : ∃ (G : Type) (grp : Group G), letI := grp\n    Countable G ∧ ∃ (S : Finset G) (H : Subgroup G),\n      (∀ g ∈ S, g⁻¹ ∈ S) ∧ (∀ g, (wordSizes S g).Nonempty) ∧ Hecke H ∧\n      ∃ C d : ℕ, 0 < C ∧ ∀ n : ℕ, 0 < n → growth S H n ≤ C * (n + 1) ^ d",
+  "solution": {
+    "problem_id": "mo-507683",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code + codex",
+    "model": "gpt-6.2-sol (some files: claude-opus-5-5)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177783#proofs/mo-507683.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T03:40:56.090029+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:44:31Z"
+}

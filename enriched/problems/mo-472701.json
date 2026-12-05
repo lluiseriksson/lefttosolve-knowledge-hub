@@ -1,0 +1,37 @@
+{
+  "id": "mo-472701",
+  "title": "Average number of cycles in a directed regular graph?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/472701",
+  "module": "OMAStatements.S_mo_472701",
+  "file": "statements/mo-472701.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472701.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A directed random regular graph is a graph where all vertices have exactly $d_{\\rm in}$ edges going in and $d_{\\rm out}$ going out. If the graph is undirected, i.e. all vertices have degree $d$, then the average number of cycles of length $\\ell$ is given by $(d-1)^\\ell/2\\ell$.\n\nWhat is the average number of cycles for the directed case?\n\nNote that it cannot be naively $(d_{\\rm in}d_{\\rm out}-1)^\\ell/2\\ell$ because for a cycle to form, all edges must be in the same direction.\n\nEdit:\nI know of two different way to define directed regular graphs:\n\n• A $d_{\\rm in}d_{\\rm out}$-regular graph on $n$ vertices is chosen uniformly from the set of all $d_{\\rm in}d_{\\rm out}$-regular graphs (i.e., graphs where every vertex has\nin-degree exactly $d_{\\rm in}$ and out-degree exactly $d_{\\rm out}$) on $n$ vertices without multiple edges.\n\n• A more practical definition is to assign $d_{\\rm in} + d_{\\rm out}$ stubs to each vertex and connect random pairs of vertices until their in-degree and out-degree are satisfied. This model allows loops and multiple edges but for $n\\gg1$ the graph will be locally tree-like.",
+  "lean": "theorem main : ∀ (n d e k : ℕ) [NeZero k] (stubs loops : Bool),\n    let G := tables n d e stubs loops\n    G.Nonempty →\n      ((∑ g ∈ G, ∑ f : Fin k ↪ Fin n, ∏ j, multiplicity (g (f j)) (f (j+1)) : ℕ) : ℚ)\n          / (G.card * (k : ℚ)) =\n      ((∑ f : Fin k ↪ Fin n, coefficient (d := d) e stubs loops (mark f) : ℕ) : ℚ) /\n          (coefficient (n := n) (d := d) e stubs loops (fun _ _ => 1) * (k : ℚ))",
+  "solution": {
+    "problem_id": "mo-472701",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173788",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T03:08:16.271823+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:44:18Z"
+}

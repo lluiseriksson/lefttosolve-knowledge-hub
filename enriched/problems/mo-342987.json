@@ -1,0 +1,36 @@
+{
+  "id": "mo-342987",
+  "title": "Is one of the hyperplane partitions of a irreducible root system always generate the whole Weyl group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/342987",
+  "module": "OMAStatements.S_mo_342987",
+  "file": "statements/mo-342987.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342987.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Delta$ be a irreducible root system and $\\Delta^+$ be its positive roots.\n\nWe say a subset $\\Delta^{\\prime}\\subset \\Delta^+$ can generate the Weyl group if reflections of roots in $\\Delta^{\\prime}$ generate the whole Weyl group.\n\nIf we simply consider a partition of $\\Delta^+$ into disjoint union\n$$\n\\Delta^+=\\Delta^+_1\\amalg \\Delta^+_2,\n$$\nthen it is quite possible that neither $\\Delta^+_1$ nor $\\Delta^+_2$ can generate the Weyl group. For example take $\\Delta=B_2$ and $\\Delta^+_1=$ the two long positive roots and $\\Delta^+_2=$ the two short positive roots. For example $\\Delta^+$ itself or the set $\\Sigma$ of simple roots generates the Weyl group.\n\n My question is: if we consider a partition of $\\Delta^+$ by a hyperplane which does not contain any root. Then it is true that either $\\Delta^+_1$ or $\\Delta^+_2$ can generate the Weyl group by root reflections in the above sense?",
+  "lean": "theorem main : ∀ {ι V D : Type*} [Fintype ι] [Nonempty ι]\n    [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]\n    [AddCommGroup D] [Module ℝ D]\n    (P : RootPairing ι ℝ V D) [P.IsReduced] [P.IsCrystallographic]\n    [P.IsIrreducible]\n    (p h : V →ₗ[ℝ] ℝ)\n    (hp : ∀ i : ι, p (P.root i) ≠ 0) (hh : ∀ i : ι, h (P.root i) ≠ 0),\n    let W := Subgroup.closure (Set.range P.reflection)\n    let A := {i : ι | 0 < p (P.root i) ∧ 0 < h (P.root i)}\n    let B := {i : ι | 0 < p (P.root i) ∧ h (P.root i) < 0}\n    Subgroup.closure (P.reflection '' A) = W ∨\n      Subgroup.closure (P.reflection '' B) = W",
+  "solution": {
+    "problem_id": "mo-342987",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173568",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T02:57:22.252269+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:44:25Z"
+}

@@ -1,8 +1,125 @@
 {
-  "updated_utc": "2026-12-05T03:33:54Z",
-  "cycle": 159,
-  "count": 3616,
+  "updated_utc": "2026-12-05T03:44:39Z",
+  "cycle": 160,
+  "count": 3635,
   "items": [
+    {
+      "problem_id": "oeis-a262061.R1.H1",
+      "title": "Step H1 of A262061: Least prime(i) such that prime(i)^(1+1/i) - prime(i) > n.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T03:41:26.895337+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178095#proofs/oeis-a262061.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a262061_R1",
+      "proofFile": "proofs/oeis-a262061.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-507683",
+      "title": "Can the double cosets of an almost normal subgroup move away from left coset as far as possible?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T03:40:56.090029+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177783#proofs/mo-507683.lean",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_507683",
+      "proofFile": "proofs/mo-507683.lean",
+      "lean_preview": "theorem main : ∃ (G : Type) (grp : Group G), letI := grp\n    Countable G ∧ ∃ (S : Finset G) (H : Subgroup G),\n      (∀ g ∈ S, g⁻¹ ∈ S) ∧ (∀ g, (wordSizes S g).Nonempty) ∧ Hecke H ∧\n      ∃ C d : ℕ, 0 < C ∧ ∀ n : ℕ, 0 < n → growth S H n ≤ C * (n + 1) ^ d",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "coding-discrete-information-geometry",
+        "quantum-entropic-metric-geometry",
+        "paper145-double-bracket-flows"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-446265",
+      "title": "How much information can we extract about such a group?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T03:40:54.231147+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177783#proofs/mo-446265.lean",
+      "fields": [
+        "Group Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_446265",
+      "proofFile": "proofs/mo-446265.lean",
+      "lean_preview": "theorem main :\n    (∀ (G : Type) [Group G],\n      ¬ ∀ m n r : ℕ, 0 < m → 0 < n → 0 < r →\n        ∃ g h : G, orderOf g = m ∧ orderOf h = n ∧ orderOf (g * h) = r) ∧\n    ∀ (G : Type) [Group G],\n      (∀ m n r : ℕ, 1 < m → 1 < n → 1 < r →\n        ∃ g h : G, orderOf g = m ∧ orderOf h = n ∧ orderOf (g * h",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "information"
+      ],
+      "matched_repos": [
+        "paper134-walled-brauer-classification-npt-bound-entanglement",
+        "coding-discrete-information-geometry",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-73734",
+      "title": "Intersection of pencils in $\\mathcal{R}^2$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T03:39:21.282797+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174012",
+      "fields": [
+        "Combinatorics",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_73734",
+      "proofFile": "proofs/mo-73734.lean",
+      "lean_preview": "theorem main :\n    ∃ C : ℕ, ∀ (n : ℕ) (p : Fin (9 * n) → Plane)\n      (L : Fin (9 * n) → Finset (AffineSubspace ℝ Plane)),\n      Function.Injective p →\n      ¬ Collinear ℝ (Set.range p) →\n      (∀ i, (L i).card ≤ n ∧ ∀ l ∈ L i, Module.finrank ℝ l.direction = 1 ∧ p i ∈ l) →\n      {x : Plane | ∀ i, ∃ ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "lqr-riccati-loewner-geometry",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 93
+    },
     {
       "problem_id": "Erdos881.erdos_881",
       "title": "Erdős Problem 881",
@@ -133,6 +250,289 @@
       "priority_score": 117
     },
     {
+      "problem_id": "oeis-a385223",
+      "title": "A385223: Primes p such that multiplicative order of -3 modulo p is odd.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T03:08:17.47979+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173841",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a385223",
+      "proofFile": "proofs/oeis-a385223.lean",
+      "lean_preview": "theorem main :\n    Tendsto (fun x : ℕ => (termCount x : ℝ) / (Nat.primeCounting x : ℝ)) atTop (𝓝 (1 / 3))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "paper138-pinwheel-pspace-density-gate-lifting",
+        "unitary-multiplicative-finite-free-info"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 95
+    },
+    {
+      "problem_id": "mo-472701",
+      "title": "Average number of cycles in a directed regular graph?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T03:08:16.271823+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173788",
+      "fields": [
+        "Combinatorics",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_472701",
+      "proofFile": "proofs/mo-472701.lean",
+      "lean_preview": "theorem main : ∀ (n d e k : ℕ) [NeZero k] (stubs loops : Bool),\n    let G := tables n d e stubs loops\n    G.Nonempty →\n      ((∑ g ∈ G, ∑ f : Fin k ↪ Fin n, ∏ j, multiplicity (g (f j)) (f (j+1)) : ℕ) : ℚ)\n          / (G.card * (k : ℚ)) =\n      ((∑ f : Fin k ↪ Fin n, coefficient (d := d) e stubs loop",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "hypercube-vertex-turan-q5",
+        "psd-graph-positivity-clifford-chasm",
+        "spectral-graph-extremal-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "extremal-spectral-graph-envelopes",
+        "graph-slepian-area-laws"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "oeis-a385224",
+      "title": "A385224: Primes p such that multiplicative order of -4 modulo p is odd.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T03:08:15.797413+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173845",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a385224",
+      "proofFile": "proofs/oeis-a385224.lean",
+      "lean_preview": "theorem main :\n    Tendsto (fun x : ℕ => (termCount x : ℝ) / (Nat.primeCounting x : ℝ)) atTop (𝓝 (1 / 3))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "paper138-pinwheel-pspace-density-gate-lifting",
+        "unitary-multiplicative-finite-free-info"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 95
+    },
+    {
+      "problem_id": "oeis-a385220",
+      "title": "A385220: Primes p such that multiplicative order of 3 modulo p is odd.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T03:08:14.905397+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173886",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a385220",
+      "proofFile": "proofs/oeis-a385220.lean",
+      "lean_preview": "theorem main :\n    Tendsto (fun x : ℕ => (termCount x : ℝ) / (Nat.primeCounting x : ℝ)) atTop (𝓝 (1 / 3))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "paper138-pinwheel-pspace-density-gate-lifting",
+        "unitary-multiplicative-finite-free-info"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 95
+    },
+    {
+      "problem_id": "oeis-a385225",
+      "title": "A385225: Primes p such that multiplicative order of -5 modulo p is odd.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T03:08:14.54627+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173893",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a385225",
+      "proofFile": "proofs/oeis-a385225.lean",
+      "lean_preview": "theorem main :\n    Tendsto (fun x : ℕ => (termCount x : ℝ) / (Nat.primeCounting x : ℝ)) atTop (𝓝 (1 / 3))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "paper138-pinwheel-pspace-density-gate-lifting",
+        "unitary-multiplicative-finite-free-info"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 95
+    },
+    {
+      "problem_id": "oeis-a358200",
+      "title": "A358200: Frequency ranking position of the ratio r(n) between consecutive prime gaps, among all previous ratios {r(i) : 2 < i < n, r(i) = (",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T02:57:25.051177+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173709",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a358200",
+      "proofFile": "proofs/oeis-a358200.lean",
+      "lean_preview": "theorem main : ∀ N : ℕ, ∃ n : ℕ, 4 ≤ n ∧ N < a n",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "riemann-prime-resolvent",
+        "respaldo-riemann-prime-resolvent",
+        "covering-spectral-gap-dichotomy",
+        "beyond-gap-gibbs-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "hypercube-birkhoff-gap-v3"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 100
+    },
+    {
+      "problem_id": "mo-172798",
+      "title": "An integral problem related to matrix determinant",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T02:57:22.328026+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173639",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_172798",
+      "proofFile": "proofs/mo-172798.lean",
+      "lean_preview": "theorem main : ∀ a b c d k x y : ℝ,\n    Matrix.det ((!![a,b;c,d] : Matrix (Fin 2) (Fin 2) ℝ) +\n      k • (!![x*x,x*y;y*x,y*y] : Matrix (Fin 2) (Fin 2) ℝ)) =\n      a*d-b*c+k*(d*x^2-(b+c)*x*y+a*y^2)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "positive semidefinite"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "orth-matrix-rep-phase-transition",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-342987",
+      "title": "Is one of the hyperplane partitions of a irreducible root system always generate the whole Weyl group?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T02:57:22.252269+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173568",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_342987",
+      "proofFile": "proofs/mo-342987.lean",
+      "lean_preview": "theorem main : ∀ {ι V D : Type*} [Fintype ι] [Nonempty ι]\n    [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]\n    [AddCommGroup D] [Module ℝ D]\n    (P : RootPairing ι ℝ V D) [P.IsReduced] [P.IsCrystallographic]\n    [P.IsIrreducible]\n    (p h : V →ₗ[ℝ] ℝ)\n    (hp : ∀ i : ι, p (P.root i) ≠ 0) (h",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "group",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "erdos-128-one-fortieth",
+        "gowers-long-certified-v2",
+        "openai-simple-polytope-diameter-certificates",
+        "pauli-weyl-quantum-ricci-curvature",
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 132
+    },
+    {
+      "problem_id": "oeis-a081278",
+      "title": "A081278: Binomial transform of Chebyshev polynomial coefficients A001793.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T02:53:51.858783+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173483",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a081278",
+      "proofFile": "proofs/oeis-a081278.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 9 * a n = (n ^ 2 + 8 * n + 9) * 3 ^ n",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates",
+        "complex-polynomial-szego-mahler-geometry",
+        "polynomial-decomposition-reconfig-certificates",
+        "polynomial-heat-collapse",
+        "qac0-toffoli-chebyshev-sharp-bounds"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 95
+    },
+    {
       "problem_id": "mo-455023",
       "title": "Positivity of the Fourier transform: prove or disprove that $\\operatorname{Re}(\\overline{\\widehat{u}}(\\xi) \\widehat{F\\circ u}(\\xi))\\geq0$",
       "outcome": "pending",
@@ -171,6 +571,164 @@
       "priority_score": 120
     },
     {
+      "problem_id": "mo-361515",
+      "title": "Quantifier swap in Banach space theory",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T02:50:40.685177+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176457#proofs/mo-361515.lean",
+      "fields": [
+        "Operator Theory",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_361515",
+      "proofFile": "proofs/mo-361515.lean",
+      "lean_preview": "theorem main :\n    ∀ (𝕜 : Type) [RCLike 𝕜] (V : Type) [NormedAddCommGroup V] [NormedSpace 𝕜 V]\n      [CompleteSpace V] (φ : ℕ → ℕ → (V →L[𝕜] 𝕜)),\n      (∀ i : ℕ, ∃ f : V, (⨆ j : ℕ, ENNReal.ofReal ‖φ i j f‖) = ⊤) ↔\n      (∃ f : V, ∀ i : ℕ, (⨆ j : ℕ, ENNReal.ofReal ‖φ i j f‖) = ⊤)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "group",
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "functional-numradius-mercer-banach-lp",
+        "functional-operator-fredholm-geometry",
+        "linear-swap-regret-polyhedral-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "oeis-a363793",
+      "title": "A363793: Number of Q-isomorphism classes of elliptic curves E/Q with good reduction away from prime(n).",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T02:46:00.501658+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173140",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a363793",
+      "proofFile": "proofs/oeis-a363793.lean",
+      "lean_preview": "theorem main : ∀ p : ℕ, p.Prime → (classesGoodAway p).encard ≤ 24",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "elliptic",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "weak-bsd-elliptic-descent-selmer"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "oeis-a263427",
+      "title": "A263427: Denominator of (prime(prime(n))+2)/(prime(n)+2).",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T02:45:56.41951+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173119",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a263427",
+      "proofFile": "proofs/oeis-a263427.lean",
+      "lean_preview": "theorem main : ∀ k ∈ ({2, 3, 6, 7, 8, 9} : Finset ℕ), ∀ p q : ℕ, p.Prime → q.Prime →\n    r k p = r k q → p = q",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "oeis-a089705",
+      "title": "A089705: Smallest n-digit prime in which the unit place digit is 1 and the k-th most significant digit is prime (2,3,5,7) if k is prime els",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T02:45:54.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173121",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a089705",
+      "proofFile": "proofs/oeis-a089705.lean",
+      "lean_preview": "theorem main :\n    ∀ n m : ℕ, 2 ≤ n → IsLeast {x : ℕ | admissible n x} m →\n      ∀ k : ℕ, 2 ≤ k → k < n → ¬ k.Prime → digit m k = 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "mo-235236",
+      "title": "A strongly open set which is not measurable in the weak operator topology",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T02:42:46.342278+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173096",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_235236",
+      "proofFile": "proofs/mo-235236.lean",
+      "lean_preview": "theorem main :\n    ∀ (ι H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      (e : HilbertBasis ι ℂ H) (J : Set ι), ¬ J.Countable → J ≠ Set.univ →\n        @IsOpen (Operators H) (strongOperatorTopology H) (basisTest e J) ∧\n          ¬ @MeasurableSet (Operators H) (@borel (O",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "hilbert",
+        "operator"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "openai-strongly-polynomial-lp-certificates",
+        "strongly-poly-lp-certificates",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "mo-281445",
       "title": "Conjugacy of two subgroups in $\\operatorname{PGL}_2(\\mathbb{Q})$",
       "outcome": "pending",
@@ -207,6 +765,36 @@
       ],
       "top_repo_score": 7,
       "priority_score": 129
+    },
+    {
+      "problem_id": "oeis-a224217",
+      "title": "A224217: Numbers b such that b^2 + 4*b + 9 is prime.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T02:39:16.783824+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172888",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a224217",
+      "proofFile": "proofs/oeis-a224217.lean",
+      "lean_preview": "theorem main : ∀ b : ℕ, (b ^ 2 + 4 * b + 9).Prime → b % 6 = 4",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "submodular-base-polytope-geometry",
+        "sunflower-base-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
     },
     {
       "problem_id": "oeis-a226917",

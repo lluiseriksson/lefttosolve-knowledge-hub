@@ -1,0 +1,37 @@
+{
+  "id": "mo-73734",
+  "title": "Intersection of pencils in $\\mathcal{R}^2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/73734",
+  "module": "OMAStatements.S_mo_73734",
+  "file": "statements/mo-73734.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-73734.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $9n$ pencils through non-collinear points $p_1, \\ldots , p_{9n}$ in $R^2$ each consisting of at most $n$ concurrent lines. Define the intersection $S$ of these pencils to be the set of points which lie on at least one line in each of the $9n$ pencils. Is it true that $|S|$ is $O(n)$?",
+  "lean": "theorem main :\n    ∃ C : ℕ, ∀ (n : ℕ) (p : Fin (9 * n) → Plane)\n      (L : Fin (9 * n) → Finset (AffineSubspace ℝ Plane)),\n      Function.Injective p →\n      ¬ Collinear ℝ (Set.range p) →\n      (∀ i, (L i).card ≤ n ∧ ∀ l ∈ L i, Module.finrank ℝ l.direction = 1 ∧ p i ∈ l) →\n      {x : Plane | ∀ i, ∃ l ∈ L i, x ∈ l}.encard ≤ ((C * n : ℕ) : ℕ∞)",
+  "solution": {
+    "problem_id": "mo-73734",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174012",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T03:39:21.282797+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:44:33Z"
+}

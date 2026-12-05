@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a363793",
+  "title": "A363793: Number of Q-isomorphism classes of elliptic curves E/Q with good reduction away from prime(n).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 30,
+  "ref": "https://oeis.org/A363793",
+  "module": "OMAStatements.S_oeis_a363793",
+  "file": "statements/oeis-a363793.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a363793.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "R. von Känel and B. Matschke conjecture that a(n) <= 24 for all n.",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → (classesGoodAway p).encard ≤ 24",
+  "solution": {
+    "problem_id": "oeis-a363793",
+    "handle": "l0rinc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173140",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-05T02:46:00.501658+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:44:27Z"
+}

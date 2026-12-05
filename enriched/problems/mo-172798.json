@@ -1,0 +1,36 @@
+{
+  "id": "mo-172798",
+  "title": "An integral problem related to matrix determinant",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/172798",
+  "module": "OMAStatements.S_mo_172798",
+  "file": "statements/mo-172798.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-172798.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am stuck in an integral problem:\n\n$$\\int_{\\mathbb{R}^d}(\\det(\\mathbf{A}+k(\\mathbf{x}-\\mathbf{y}_0)(\\mathbf{x}-\\mathbf{y}_0)^T))^{-r_1}\\prod_{i=1}^n(\\det(\\mathbf{B}+(\\mathbf{x}-\\mathbf{y}_i)(\\mathbf{x}-\\mathbf{y}_i)^T))^{-r_2}d\\mathbf{x}$$\n\nwhere $\\mathbf{A}$ and $\\mathbf{B}$ are positive semidefinite matrices, $k$, $r_1$ and $r_2$ are positive scalar constants, $\\mathbf{x}$ and $\\mathbf{y}_i, i=0,\\ldots,n$ are $d$-dimensional vectors.\n\nAny help?",
+  "lean": "theorem main : ∀ a b c d k x y : ℝ,\n    Matrix.det ((!![a,b;c,d] : Matrix (Fin 2) (Fin 2) ℝ) +\n      k • (!![x*x,x*y;y*x,y*y] : Matrix (Fin 2) (Fin 2) ℝ)) =\n      a*d-b*c+k*(d*x^2-(b+c)*x*y+a*y^2)",
+  "solution": {
+    "problem_id": "mo-172798",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173639",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:57:22.328026+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:44:24Z"
+}

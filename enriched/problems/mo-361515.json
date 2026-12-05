@@ -1,0 +1,37 @@
+{
+  "id": "mo-361515",
+  "title": "Quantifier swap in Banach space theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/361515",
+  "module": "OMAStatements.S_mo_361515",
+  "file": "statements/mo-361515.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361515.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The uniform boundedness principle and its corollaries from a logical point of view are statements of when one can swap quantifiers in Banach spaces. Take for instance the principle of condensation of singularities; if $V$ is a Banach space and $\\{\\phi_{ij} \\}_{i, j \\in \\mathbb N} \\subseteq V^*$ is a family of continuous linear functionals, then \n\\begin{equation}\n(\\forall i \\in \\mathbb N)(\\exists f_i \\in V)(\\sup_{j \\in \\mathbb N} |\\phi_{ij} (f_i)| = \\infty) \\iff (\\exists f \\in V)(\\forall i \\in \\mathbb N)(\\sup_{j \\in \\mathbb N} |\\phi_{ij} (f)| = \\infty).\n\\end{equation}\nThe forward is the non-trivial direction, and one of the standard proofs of the like use Baire category, where after one plays around with quantifiers, unions and intersections, we can show that in fact the set of $f \\in V$ satisfying the property on the right is in fact generic (in a category sense) in $V$. \n\nI was wondering if there's some kind of deeper interplay of logic, topology and functional analysis going on here, perhaps a general principle for the types of statements about Banach spaces in which we can swap quantifiers $(\\forall \\exists \\iff \\exists \\forall)$. If so, perhaps this gives a logical heuristic …",
+  "lean": "theorem main :\n    ∀ (𝕜 : Type) [RCLike 𝕜] (V : Type) [NormedAddCommGroup V] [NormedSpace 𝕜 V]\n      [CompleteSpace V] (φ : ℕ → ℕ → (V →L[𝕜] 𝕜)),\n      (∀ i : ℕ, ∃ f : V, (⨆ j : ℕ, ENNReal.ofReal ‖φ i j f‖) = ⊤) ↔\n      (∃ f : V, ∀ i : ℕ, (⨆ j : ℕ, ENNReal.ofReal ‖φ i j f‖) = ⊤)",
+  "solution": {
+    "problem_id": "mo-361515",
+    "handle": "thechendev-tech",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176457#proofs/mo-361515.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T02:50:40.685177+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:44:26Z"
+}
