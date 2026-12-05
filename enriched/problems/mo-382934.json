@@ -1,0 +1,36 @@
+{
+  "id": "mo-382934",
+  "title": "Two-term recurrence relation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/382934",
+  "module": "OMAStatements.S_mo_382934",
+  "file": "statements/mo-382934.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-382934.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We consider the following system of recurrence relations for $n \\in \\mathbb Z$ and $\\vert \\lambda \\vert=1$ with $\\lambda \\in \\mathbb{C}$\n\n$$a_{n+1} = \\lambda a_{n-1}+ \\lambda^* a_n + \\lambda^* n b_n $$\n$$b_{n+1} = \\lambda^* b_{n-1}+ \\lambda b_n - \\lambda n a_n. $$\n\nHere, $\\lambda^*$ is the complex conjugate of $\\lambda.$\n\nI am interested in non-zero initial conditions under which $a_n,b_n$ tend to zero for $n \\rightarrow \\pm \\infty.$\n\nObservation: If there is a limit $a_n \\rightarrow a$ and $b_n \\rightarrow b$, then indeed by the last term in each row, it has to be zero and $a_n =b_n=o(n)$",
+  "lean": "theorem main : ∃ (z : ℂ) (a b : ℤ → ℂ), ‖z‖ = 1 ∧ Recurs z a b ∧\n    Decays a ∧ Decays b ∧ (∃ n, a n ≠ 0 ∨ b n ≠ 0)",
+  "solution": {
+    "problem_id": "mo-382934",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193315",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T11:58:25.759789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:14:08Z"
+}

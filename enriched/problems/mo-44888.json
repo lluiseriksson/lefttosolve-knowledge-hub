@@ -1,0 +1,37 @@
+{
+  "id": "mo-44888",
+  "title": "Finding globally minimal row subsets of an integer matrix which generate the full row span",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/44888",
+  "module": "OMAStatements.S_mo_44888",
+  "file": "statements/mo-44888.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-44888.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a $n\\times m$ integer matrix $A$, we can consider its row span $span(A)$, that is, the minimal sublattice of $\\mathbb{Z}^m$ containing all rows of $A$.\n\nGiven a subset of the rows of $A$ it is possible to check in polynomial time whether they already span $span(A)$. Hence one can determine whether a given row subset is minimal (with regard to inclusion) with the property that it spans the row space of $A$ (simply try removing any row and see if the result still spans the row space of $A$). But since we work over the integers, it is possible that there are other, strictly smaller row subsets with the same property. As an example, consider the \"vectors\" 2, 3 and 1. Then {2,3} and {1} both are minimal generating sets for $\\mathbb{Z}$ of differing size. This leads to my first question:\n\n Is there a polynomial time algorithm\n to verify whether a given subset of\n rows spanning the row space of $A$ is\n globally minimal with this property?\n\nWith \"globally\" minimal I mean that no other subset of smaller size with the desired property exists. And regarding \"polynomial time\", I know that I am a bit vague here; but I'd already be happy if there was something polynomial in $nm$, never …",
+  "lean": "theorem main : ∀ (U I : Type*) [Fintype U] [Nonempty U] [DecidableEq U]\n    (sets : I → Finset U) (k : ℕ) (p : U × Fin (k + 1) ↪ ℕ),\n    (∀ x, (p x).Prime) →\n    let a := row sets p\n    (fallback I k).card = k + 1 ∧ (fallback I k).gcd a = 1 ∧\n    ((∃ S : Finset (Rows I k), S.card ≤ k ∧ S.gcd a = 1) ↔\n      ∃ T : Finset I, T.card ≤ k ∧ ∀ x : U, ∃ i ∈ T, x ∈ sets i)",
+  "solution": {
+    "problem_id": "mo-44888",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193052",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:58:19.04965+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:13:59Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a073846",
+  "title": "A073846: a(1) = 1; thereafter, every even-indexed term is prime and every odd-indexed term is composite.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 24,
+  "points": 24,
+  "ref": "https://oeis.org/A073846",
+  "module": "OMAStatements.S_oeis_a073846",
+  "file": "statements/oeis-a073846.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a073846.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Chayim Lowen, Aug 12 2015: Consider f(n,k) = a(f(n,k-1)) with f(n,0) = n. Let us also define f(n,k) for negative values of k as well using: f(n,k-1) = A073898(f(n,k)) where A073898(a(n)) = a(A073898(n)) = n. Let us denote the sequence {f(n,i)} for integers i by R#(n). It is clear that if a is a value in R#(b), R#(a) is just R#(b) with a different offset. Therefore, unless there is a need to do otherwise, let us denote each sequence by its lowest value. These sequences can only behave in one of two ways. They can either be periodic with f(n,m) = f(n,0) for some m, or they can include infinitely many distinct values. Here is the behavior of R#(n) for n<=100: * R#(1), R#(2) and R#(9) are 1-cycles. * R#(3), R#(5), R#(7), R#(10) and R#(12) are 2-cycles. * R#(14), R#(62) and R#(84) are 3-cycles. * R#(92) is a 6-cycle. * R#(18) is a 22-cycle. * R#(34) (A261314) has been checked up to f(34,",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n →\n      a (2 * n) = nthPrime n ∧ a (2 * n - 1) = nthNonprime n",
+  "solution": {
+    "problem_id": "oeis-a073846",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193373",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-05T12:03:52.444569+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:13:58Z"
+}

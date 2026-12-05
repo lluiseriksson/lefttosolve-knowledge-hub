@@ -1,0 +1,36 @@
+{
+  "id": "mo-225715",
+  "title": "Ricci flat metric on pair (X,D)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/225715",
+  "module": "OMAStatements.S_mo_225715",
+  "file": "statements/mo-225715.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-225715.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,\\omega)$ be a Calabi-Yau variety and $D$ be a simple normal crossing divisor on $X$ with conic singularities with cone angle $2\\pi\\theta$, $0<\\theta<1$ such that $K_X+D>0$, then is there any Ricci flat metric on it",
+  "lean": "theorem main : ∀ θ : ℝ, 0 < θ → θ < 1 → ∃ u : E → ℝ, Continuous u ∧ u 0 = 0 ∧ (∀ x ≠ 0, 0 < u x) ∧\n  (∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ᶠ z : ℂ in 𝓝[≠] 0, a * ‖z‖ ^ (1-θ) ≤ u (chart 0 z) ∧ u (chart 0 z) ≤ b * ‖z‖ ^ (1-θ)) ∧\n  ∀ x ≠ 0, ∃ f : ℂ → ℂ, (∀ᶠ z in 𝓝 0, DifferentiableAt ℂ f z) ∧ ∀ᶠ z in 𝓝 0, u (chart x z) = ‖f z‖",
+  "solution": {
+    "problem_id": "mo-225715",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-225715.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:05:38.388598+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:14:03Z"
+}

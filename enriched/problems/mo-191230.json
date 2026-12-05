@@ -1,0 +1,36 @@
+{
+  "id": "mo-191230",
+  "title": "Deterministic finite-state automaton driven by a Markov chain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/191230",
+  "module": "OMAStatements.S_mo_191230",
+  "file": "statements/mo-191230.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-191230.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've stumbled on some problem, and I have the feeling that this is closed to something well-studied in dynamical systems. The problem is the following. Consider a finite-state automaton with state space $\\Gamma$ and transition relations $\\gamma \\xrightarrow{p} \\gamma'$ between states $\\gamma,\\gamma'$. Such a transition is labeled by some $p \\in \\Pi$ (a finite set of event symbols). I assume that $\\Gamma$ is deterministic ($\\gamma$ and $p$ uniquely determine $\\gamma'$), and complete (from any $\\gamma$, any event $p$ is applicable). In addition, one can reach any state from any state (the associated digraph is strongly connected). \n\nWith this data, fixing any initial state, a sequence of events uniquely determine a path (an execution) in $\\Gamma$. In my problem, I model the possible sequences of events by a finite ergodic markov chain $\\beta$: transition probabilities $P(q \\rightarrow q')$, with $q,q' \\in \\beta$, and a map $\\theta : \\beta \\rightarrow \\Pi$ specifying the event to trigger for each markov state. The map $\\theta$ is assumed to be surjective (thanks Christian Remling).\n\nMy general problem is to study the asymptotic behaviour of $\\Gamma$ when the sequence of events are …",
+  "lean": "theorem main : ∀ {G B E : Type} [Fintype G] [Fintype B] [Fintype E] [Nonempty G] [Nonempty B] [DecidableEq G] [DecidableEq B]\n  (d : G → E → G) (θ : B → E) (P : B → B → ℝ), Function.Surjective θ →\n  (∀ g h, Relation.ReflTransGen (fun x y => ∃ e, d x e = y) g h) →\n  (∀ q r, 0 ≤ P q r) → (∀ q, ∑ r, P q r = 1) →\n  (∃ n : ℕ, 0 < n ∧ ∀ q r, 0 < ((Matrix.of P)^n) q r) →\n  ((∀ a g q, Tendsto (fun n => avoid d θ P a n g q) atTop (𝓝 0)) ↔\n   ∃ L : ℕ, ∀ a g q, path d θ P a L g q)",
+  "solution": {
+    "problem_id": "mo-191230",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-191230.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T12:04:57.302137+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:14:02Z"
+}

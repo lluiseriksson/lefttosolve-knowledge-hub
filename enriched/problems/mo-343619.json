@@ -1,0 +1,37 @@
+{
+  "id": "mo-343619",
+  "title": "Is integer circuit membership undecidable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/343619",
+  "module": "OMAStatements.S_mo_343619",
+  "file": "statements/mo-343619.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343619.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "According to wikipedia \ninteger circuit \nin its simplest form is succinct representation of multivariate polynomial with\ninteger coefficients. Decidability if an integer is represented by the integer circuit is an open problem.\n\nWorking only with integer circuits with gates $\\times,+,-$ we got an\nargument that it is undecidable to check if integer is represented\nby the circuit.\n\nTake undecidable diophantine equation $f(x_i)=0$.\n(If you want to work with non-negative solution, replace each\n$x_i$ with the sum of squares of four new variables).\n\nLet $C_f$ be the integer circuit which computes $f$.\n\n$C_f$ represents $0$ if $f(x_i)=0$ has a solution and by\nconstruction this is undecidable.\n\n Does this prove integer circuit membership is undecidable?\n\n(We don't use gates about set union, intersection and complement).",
+  "lean": "theorem main :\n    (fun p : SparsePolynomial => ∃ x : ℕ → ℤ, evalPolynomial x p = 0) ≤₀\n      (fun c : Circuit => ∃ x : ℕ → ℤ, c.foldl (step x) [] = [0])",
+  "solution": {
+    "problem_id": "mo-343619",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193112",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:58:20.110839+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:13:59Z"
+}

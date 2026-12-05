@@ -1,0 +1,36 @@
+{
+  "id": "mo-162312",
+  "title": "characters on unipotent group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/162312",
+  "module": "OMAStatements.S_mo_162312",
+  "file": "statements/mo-162312.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-162312.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G=GL_{n}$ and $N$ the maximal unipotent subgroup, $\\mathbb{A}$ the ring of adeles on a number field $F$.\n\nWe fix a non trivial character $\\psi:F\\backslash\\mathbb{A}\\rightarrow \\mathbb{C}^{*}$.\nWe can extend it to a character of $N(F)\\backslash N(\\mathbb{A})$ by:\n$\\psi(u)=\\psi(u_{1,2}+\\dots +u_{n-1,n})$.\n\nWe consider a character $\\chi:N(F)\\backslash N(\\mathbb{A})\\rightarrow \\mathbb{C}^{*}$.\n\nThen we know that there exists $(a_{1},\\dots, a_{n-1})\\in F^{n-1}$ such that:\n\n$\\chi(u)=\\psi(a_{1}u_{1,2}+\\dots +a_{n-1}u_{n-1,n})$.\n\nHow can we show that there exists $\\gamma\\in Q_{n-1}(F)\\backslash GL_{n-1}(F)$ such that\n$\\chi=\\psi(\\gamma u\\gamma^{-1})$?\n\nwhere $Q_{n-1}$ is the mirabolic of $GL_{n-1}$ and we embed $GL_{n-1}$ to $GL_{n}$ by the upper left corner.",
+  "lean": "theorem main : ∀ (F : Type) [Field F] [NumberField F] (ψ : Ad F →+ Additive ℂˣ), Continuous ψ → ψ ≠ 0 → (∀ t : F, ψ (algebraMap F (Ad F) t) = 0) →\n    ¬ ∃ γ : (Matrix (Fin 2) (Fin 2) F)ˣ, ∀ u : Matrix I I (Ad F), N u →\n      let g := embed (γ.val.map (algebraMap F (Ad F)))\n      let h := embed (γ.inv.map (algebraMap F (Ad F)))\n      N (g * u * h) ∧ ψ (firstRoot u) = ψ (standardArg (g * u * h))",
+  "solution": {
+    "problem_id": "mo-162312",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-162312.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:04:52.717206+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:14:05Z"
+}

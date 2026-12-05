@@ -1,0 +1,36 @@
+{
+  "id": "mo-204638",
+  "title": "Holomorphic extension of a section of a line bundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/204638",
+  "module": "OMAStatements.S_mo_204638",
+  "file": "statements/mo-204638.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-204638.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "let $(X,g,\\omega)$ be a non compact complete K\\\"ahler manifold of dimension $m\\geq3$. Let $\\nabla$ the covariant derivative wrt $g$ and $Riem$ the curvature tensor of $g$. Suppose that \n\\begin{equation}\n|\\nabla^{n}Riem|_{g}\\leq C_{n} \\qquad n\\in\\mathbb{N} \\textrm{ and }C_{n}>0\n\\end{equation}\ni.e. the curvature tensor and all of its derivatives are uniformly bounded. Let moreover $\\mathcal{L}$ be a holomorphic line bundle over $X$. Let $K\\subset X$ be a compact analytic subvariety of dimension $m-1$ and $\\sigma$ be a section of $\\mathcal{L}|_{X\\setminus K}$ such that $\\sigma\\neq 0$ everywhere. \n\nIs $\\sigma$ extendable to a holomorphic section of $\\mathcal{L}$?",
+  "lean": "theorem main : ∀ f : Cover → ℂ, invariantOn away f → DifferentiableOn ℂ f away →\n    (∀ p ∈ away, f p ≠ 0) → ∃ g : Cover → ℂ, invariantOn Set.univ g ∧\n    Differentiable ℂ g ∧ Set.EqOn g f away",
+  "solution": {
+    "problem_id": "mo-204638",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-204638.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:05:26.11939+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:14:04Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-111284",
+  "title": "What about lax-coherence results?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/111284",
+  "module": "OMAStatements.S_mo_111284",
+  "file": "statements/mo-111284.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-111284.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As well know in category theory (see Mac Lane book) there are (very useful, and theoretically deep) coherent theorem for various categorical setting: monoidal, symmetric monoidal, braided monoidal (tortile..) bicategory, and pseudofunctor (coherence of canonical morphisms of a pseudofunctors and these of its codomain bicategory, a further case about is ifrations by clivage...).\n\nWhat about the (partial of course) coherence criterion of a lax.functor between bicategories (lax. generalization of the pseudo.functor result )?",
+  "lean": "theorem main : ∀ (F : LaxFunctor B C) {a b : B} (x : Expr B a b) {p q}, Pasting F x p → Pasting F x q → p = q",
+  "solution": {
+    "problem_id": "mo-111284",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-111284.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:04:26.517279+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:14:07Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2608.30571",
+  "title": "Last two pieces of the puzzle for unsolvability of a system of two quadratic (in)equalities",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2608.30571",
+  "module": "OMAStatements.S_arxiv_2608_30571",
+  "file": "statements/arxiv-2608.30571.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2608.30571.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Two challenging cases remain open: the nonhomogeneous Calabi Theorem which determines when $\\{f(x)=0\\}\\cap \\{g(x)=0\\}=\\emptyset $; and the nonhomogeneous (strict) Finsler lemma to determine whether $\\{f(x)\\leq 0\\}\\cap \\{g(x)=0\\}=\\emptyset .$ The paper provides the answers to both, in theorems and algorithms.\n\nGiven two quadratic functions \\( f(x) = x^T Ax + 2a^T x + a_0 \\) and \\( g(x) = x^T Bx + 2b^T x + b_0 ,\\) each associated with either the strict inequality ($<0$); non-strict inequality ($\\leq 0$); or the equality ($=0$), it is a fundamental question to ask whether or not the joint system has a solution. For homogeneous quadratic systems ($a=b=0,~a_0=b_0=0$), starting from Finsler's lemma in 1936 until Yuan's alternative lemma in 1990, all combinations of the unsolvability for $\\{x\\in \\mathbb{R} ^n\\mid x^T Ax \\mathbin{\\star } 0\\}\\cap \\{x\\in \\mathbb{R} ^n\\mid x^T Bx \\mathbin{\\#} 0\\}\\subset \\{0\\}$, where $\\star $ and $\\#$ can be any of $\\{<,\\leq ,=\\}$, have been shown to possess either a positive definite or a positive semi-definite matrix pencil of $A$ and $B.$ Extensions to nonhomogeneous quadratic systems $\\{x\\in \\mathbb{R} ^n\\mid f(x) \\mathbin{\\star } 0\\}\\cap \\{x\\in \\mathbb{R} ^n\\mid g(x) \\mathbin{\\#} 0\\}=\\emptyset $ have been done for several cases already. Two challenging cases remain open: the nonhomogeneous Calabi …",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsHermitian) (b : Fin n → ℝ)\n    (V : Matrix (Fin n) (Fin (n - 1)) ℝ) (P : Matrix (Fin n) (Fin n) ℝ),\n    (Finset.univ.filter fun i => hA.eigenvalues i < 0).card = 1 →\n    b ≠ 0 →\n    Set.range V.mulVec = {y | b ⬝ᵥ y = 0} →\n    A * P * A = A → P * A * P = P → (A * P)ᵀ = A * P → (P * A)ᵀ = P * A →\n    ((Vᵀ * A * V).PosSemidef ↔ (b ∈ Set.range A.mulVec ∧ b ⬝ᵥ (P *ᵥ b) ≤ 0))",
+  "solution": {
+    "problem_id": "arxiv-2608.30571",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193020",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T11:58:22.075827+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:14:02Z"
+}

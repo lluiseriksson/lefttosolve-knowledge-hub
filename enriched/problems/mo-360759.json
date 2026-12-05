@@ -1,0 +1,37 @@
+{
+  "id": "mo-360759",
+  "title": "eigenvectors of a graph Laplacian VS Fourier basis",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/360759",
+  "module": "OMAStatements.S_mo_360759",
+  "file": "statements/mo-360759.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360759.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Could you please illustrate the following statement: \n the eigenvectors of a\ngraph Laplacian behave similarly to a Fourier basis, motivating\nthe development of graph-based Fourier analysis theory.",
+  "lean": "theorem main : ∀ {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    ∃ (b : OrthonormalBasis V ℝ (EuclideanSpace ℝ V)) (freq : V → ℝ),\n      (∀ j, G.lapMatrix ℝ *ᵥ ⇑(b j) = freq j • ⇑(b j)) ∧\n      ∀ x : EuclideanSpace ℝ V,\n        (∑ j, b.repr x j • b j) = x ∧\n        (∑ j, ‖b.repr x j‖ ^ 2) = ‖x‖ ^ 2 ∧\n        (G.lapMatrix ℝ) *ᵥ ⇑x = ∑ j, (freq j * b.repr x j) • ⇑(b j)",
+  "solution": {
+    "problem_id": "mo-360759",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193203",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:58:22.818424+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:13:52Z"
+}

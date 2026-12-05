@@ -1,0 +1,37 @@
+{
+  "id": "mo-107013",
+  "title": "Birth-Death Process associated with Orthogonal Polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/107013",
+  "module": "OMAStatements.S_mo_107013",
+  "file": "statements/mo-107013.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-107013.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have read in various places the following objects are related:\n\n• orthogonal polynomials\n\n• birth-death processes\n\n• Lattice paths\n\n• continued fractions\n\nAfter a lot of searching online, I found sketches about the various relationships\n\n• the moments of orthogonal polynomials count weighted lattice paths\n\n• the Kolmogoroff forward/backward equations of birth-death process can be solved using orthogonal polynomials of a given weight.\n\nHowever the papers have been hard to decipher, such as this one by Karlin and McGregor, or the first few pages in this paper by Fabrice Gullemin. \nThe birth-death process on \n\n$$ 1 \\rightleftharpoons 2 \\rightleftharpoons 3 \\rightleftharpoons 4 \\rightleftharpoons \\dots $$\n\nwhere $\\mathrm{Rate}(n \\to n+1)=\\lambda_n, \\mathrm{Rate}(n+1 \\to n)=\\mu_n, \\mathrm{Rate}(n \\circlearrowleft)=-(\\mu_n + \\lambda_n)$ \n\nThe Karlin and McGregor showed you can find orthogonal polynomials $Q_n(x)$ with respect to a measure $\\mu(dx)$ that solve the transition probabilities (the odds of starting at m and winding up at n at time t)\n\n$$ \\mathbb{P}(\\Lambda(t) = n | \\Lambda(0) = m) = \\pi_n \\int_0^\\infty e^{-tx} Q_n(x)Q_m(x) \\mu(dx)$$\n\nThey even figured out a way to construct …",
+  "lean": "theorem main : ∀ (P : ℕ → ℝ → ℝ), Legendre P →\n  KM (fun n x => P n (1-x)) (fun n => ((n:ℝ)+1)/(2*n+1)) (fun n => (n:ℝ)/(2*n+1))",
+  "solution": {
+    "problem_id": "mo-107013",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-107013.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:04:23.93877+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:14:00Z"
+}

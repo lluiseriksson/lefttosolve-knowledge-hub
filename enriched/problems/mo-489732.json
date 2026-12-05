@@ -1,0 +1,37 @@
+{
+  "id": "mo-489732",
+  "title": "Explicit description of the boundary of (p+1,q+1)-biregular trees",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/489732",
+  "module": "OMAStatements.S_mo_489732",
+  "file": "statements/mo-489732.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489732.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am studying the boundary of biregular trees, particularly those arising as Bruhat-Tits buildings, and I have a question about their explicit description, on par with what we know about regular trees.\n\nBackground\n\nFor a prime $p$, the Bruhat-Tits building associated with $\\text{PGL}(2, \\mathbb{Q}_p)$ is a $(p+1)$-regular tree. Its boundary has a well-understood structure: it can be identified with $\\mathbb{P}^1(\\mathbb{Q}_p)$, the projective line over the $p$-adic numbers.\n\nMore concretely, we know that:\n\n• The boundary points correspond to equivalence classes of geodesic rays\n\n• There is a natural action of $\\text{PGL}(2, \\mathbb{Q}_p)$ on this boundary\n\n• Each boundary point has an intuitive description in terms of $p$-adic expansions, where each \"turn\" in a geodesic path corresponds to a digit in the power-series expansion of the boundary point which belongs to the $p$-adic field\n\nMain topic\n\nI'm interested in understanding the boundary of a $(p+1,q+1)$-biregular tree where $p$ and $q$ may or may not be coprime. I'm interested in an answer in general, but also for the case where $q=p^3$, as this tree arises as the Bruhat-Tits building associated with $\\text{PU}(3,E)$ when $p$ …",
+  "lean": "theorem main :\n  ∀ (p q : ℕ) (T : RootedLevels p q),\n    ∃ e : Ray T ≃ ((n : ℕ) → Fin (digitCount p q n)),\n      ∀ (a : Ray T) n, (T.child n (a.1 n) (e a n)).1 = a.1 (n + 1)",
+  "solution": {
+    "problem_id": "mo-489732",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193265",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:58:19.805553+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:14:11Z"
+}

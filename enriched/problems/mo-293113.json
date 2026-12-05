@@ -1,0 +1,37 @@
+{
+  "id": "mo-293113",
+  "title": "Number of orthogonal operators in representations of the Unitary Group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/293113",
+  "module": "OMAStatements.S_mo_293113",
+  "file": "statements/mo-293113.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293113.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G={\\rm SU}(d)$ be the unitary group and $\\rho(g)$ an irreducible representation of $g\\in G$ in a $D$ dimensional Hilbert space $V$. Let $e_i\\in V$ be the diagonal matrix whose only non-zero diagonal entry is the $i$-th element and $i=1,\\dots,D$. \n\nSuppose that I have $N$ discrete group elements $g_\\alpha$ and $$E_{i\\alpha} = \\rho(g_\\alpha)\\,e_i\\, \\rho(g_\\alpha)^\\dagger.$$\nWhat is the number of linearly independent operators? \nOr, alternatively, what is the number or orthogonal operators? Namely the number of linearly independent operators $A\\in V$ such that\n$$ {\\rm Tr}[A E_{i\\alpha}] = 0, ~ ~ \\forall i=1,\\dots,D, \\forall \\alpha=1,\\dots,N. $$\n\nI have done numerical simulations with Haar randomly generated $g_\\alpha$, and found that the number of orthogonal operators is always a constant number, for fixed $D,d,N$.\nIs there a way to calculate this number?\n\nI expected that the minimal $N$ to obtain $D^2$ linearly independent operators $E_{i\\alpha}$ was $N=D$, but that's not the case. For example for SU(2), $D=2J+1$ where $J$ is the spin and the minimal $N$ is $N=4J+1$. What is the reason behind this number?",
+  "lean": "theorem main :\n    (∀ N : ℕ, N ≤ 2 → ∀ g : Fin N → SU2, Module.finrank ℂ (Submodule.span ℂ (ops g)) < 4) ∧\n    (∃ g : Fin 3 → SU2, Module.finrank ℂ (Submodule.span ℂ (ops g)) = 4)",
+  "solution": {
+    "problem_id": "mo-293113",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193290",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:58:17.739147+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:13:53Z"
+}

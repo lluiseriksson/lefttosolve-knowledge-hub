@@ -1,0 +1,36 @@
+{
+  "id": "mo-128285",
+  "title": "The first eigenvalue of a branching process matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/128285",
+  "module": "OMAStatements.S_mo_128285",
+  "file": "statements/mo-128285.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-128285.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be the real square matrix of a typed branching process, such that $M_{ij}$ is the expected value of offspring of type $j$ emanating from type $i$.\n\nWe know that if the first eigenvalue if $M$ is smaller than 1, then all types will be extinct, and if it is larger than 1, then with positive probability some types won't get extinct.\n\nIs there some interpretation of the eigenvalue other than that? (its actual value.)",
+  "lean": "theorem main : ∀ (d : ℕ) [NeZero d] (M : Matrix (Fin d) (Fin d) ℝ),\n    (∀ i j, 0 ≤ M i j) →\n    Filter.Tendsto\n      (fun n : ℕ => ENNReal.rpow (↑‖((M.map Complex.ofRealHom) ^ n)‖₊) (1 / (n : ℝ)))\n      Filter.atTop (nhds (spectralRadius ℂ (M.map Complex.ofRealHom)))",
+  "solution": {
+    "problem_id": "mo-128285",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-128285.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:04:37.506224+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:13:55Z"
+}

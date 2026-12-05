@@ -1,0 +1,37 @@
+{
+  "id": "mo-155224",
+  "title": "Is there fppf descent of locally free modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/155224",
+  "module": "OMAStatements.S_mo_155224",
+  "file": "statements/mo-155224.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-155224.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Being locally free is a property of quasi-coherent modules which\ndoes not descend in the fpqc topology (see Remark Tag 05VF). But what happens for fppf coverings? More precisely we ask:\n\nSuppose $A \\to B$ is a faithfully flat ring map of finite presentation. Let $M$ be an $A$-module such that $M \\otimes_A B$ is free. Is $M$ a locally free\n$A$-module?\n\nNote that the answer is yes for finite modules. The problem is with \"large\" modules. Also, if $A$ is Noetherian, then the answer is yes. This follows from results of Bass. But in general, question_bot doesn't know the answer. Do you?",
+  "lean": "theorem main :\n    ∀ (A : Type u) (B : Type u) [CommRing A] [CommRing B] [Algebra A B]\n      [Module.FaithfullyFlat A B] [Algebra.FinitePresentation A B]\n      (M : Type v) [AddCommGroup M] [Module A M],\n      Module.Free B (B ⊗[A] M) →\n        Module.IsZariskiLocallyFree A M",
+  "solution": {
+    "problem_id": "mo-155224",
+    "handle": "UlteriorAI",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193369",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:58:24.727949+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:14:08Z"
+}

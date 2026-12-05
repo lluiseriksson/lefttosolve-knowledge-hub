@@ -1,0 +1,36 @@
+{
+  "id": "mo-273830",
+  "title": "Gaussian integrals and Showing $ \\int f({\\vec {x}})e^{\\left(-{\\frac {1}{2}}\\sum \\limits _{i,j=1}^{n}A_{ij}x_{i}x_{j}\\right)}d^{n}x=e^{D}f|_{x=0}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/273830",
+  "module": "OMAStatements.S_mo_273830",
+  "file": "statements/mo-273830.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-273830.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is related to my other question on tackling a gaussian integral for $f(w,u)=\\frac{1}{w-u}$.\n\n Q1 Suggestions on evaluating gaussian integrals with \"nice\" functions (not necessarily polynomials)\n $$\\int_{\\mathbb{R}^{d}} e^{-|x-c|^{2}}f(x)dx.$$\n\nAre there any books on this class of integrals to help me get ideas? In the wiki article, there is an uncited statement:\n\n$$ \\int f({\\vec {x}})e^{\\left(-{\\frac {1}{2}}\\sum \\limits _{i,j=1}^{n}A_{ij}x_{i}x_{j}\\right)}d^{n}x={\\sqrt {(2\\pi )^{n} \\over \\det A}}\\,\\left.e^{\\left({1 \\over 2}\\sum \\limits _{i,j=1}^{n}(A^{-1})_{ij}{\\partial \\over \\partial x_{i}}{\\partial \\over \\partial x_{j}}\\right)}f({\\vec {x}})\\right|_{{\\vec {x}}=0}$$\nfor some analytic function f, provided it satisfies some appropriate bounds on its growth and some other technical criteria. (It works for some functions and fails for others. Polynomials are fine.) The exponential over a differential operator is understood as a power series.\n\n Q2 Any ideas about which growth conditions they are referring to? Please include a reference if possible, so that I can include it at the wiki article. \n\nBookwise, I found:\n\n1)Gaussian Integrals: Ultracold Quantum Fields,\n\n2)Lectures on …",
+  "lean": "theorem main : ∀ a : ℝ, 0 < a → ∀ f : Polynomial ℝ,\n    ∫ x : ℝ, f.eval x * Real.exp (-(1 / 2) * a * x ^ 2) =\n      Real.sqrt (2 * Real.pi / a) *\n        ∑ k ∈ Finset.range (f.natDegree + 1),\n          (1 / (2 * a)) ^ k / (k.factorial : ℝ) * (derivative^[2 * k] f).eval 0",
+  "solution": {
+    "problem_id": "mo-273830",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193289",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:58:21.416788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:14:10Z"
+}

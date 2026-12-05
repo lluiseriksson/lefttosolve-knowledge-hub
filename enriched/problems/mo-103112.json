@@ -1,0 +1,36 @@
+{
+  "id": "mo-103112",
+  "title": "Are there analogous theorems and/or techniques for solving fractional differential equations involving the Riesz Derivative?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/103112",
+  "module": "OMAStatements.S_mo_103112",
+  "file": "statements/mo-103112.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-103112.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We want to know if there exists a fundamental theorem of fractional calculus for the Riesz Derivative (a type of fractional Laplacian), e.g. there exists an operator $L$ such that\n$-L_a^b((-\\Delta)^\\beta f)=f(b)-f(a)$\nor something similar, where the fractional laplacian is defined via a Fourier space:\n\n\\begin{eqnarray}\n-(-\\Delta)^\\beta f = -{\\mathcal{F}}^{-1}((|q|^{2\\beta}\\mathcal{F}(f)),\n\\end{eqnarray}\nwhere $q$ is the variable in the Fourier domain.\n\nSecondly, although the Riesz derivative is a left inverse for the Riesz potential, is there a way to get the right inverse? We need to solve some simple fractional differential equations, namely:\n\n\\begin{eqnarray}\n-(-\\Delta)^\\beta H&=&H,\\;\\lim_{|x|\\to\\infty}H=0,\n\\end{eqnarray}\nand another equation that we try to solve is\n\\begin{eqnarray}\n-(-\\Delta)^\\beta H&=&c,\\; c\\in\\mathbb{R}.\n\\end{eqnarray} \nDo we need to use other definitions of the fractional derivative for this to work nicely? One criterion that we need is that the fractional derivative should approach the classical derivative when the fractional exponent approaches an integer.",
+  "lean": "theorem main : ∀ (β : ℝ), 0 < β → ∀ f : ℝ → ℂ, Continuous f → Integrable f → Continuous (𝓕 f) → Integrable (𝓕 f) → Integrable (fun q => -(symbol β q * 𝓕 f q)) → Integrable (riesz β f) → (∀ x, -potential β (riesz β f) x = f x) ∧ (∀ a b, -intervalOp β a b (riesz β f) = f b - f a)",
+  "solution": {
+    "problem_id": "mo-103112",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-103112.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T12:04:21.218644+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:14:07Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-445347",
+  "title": "Which cellular embeddings of Eulerian graphs have bipartite duals?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/445347",
+  "module": "OMAStatements.S_mo_445347",
+  "file": "statements/mo-445347.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-445347.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well-known that a plane graph $G$ is Eulerian if and only if its (geometric) dual $G^*$ is bipartite.\n\nI am interested in generalisations of this result to cellular embeddings of Eulerian graphs in orientable surfaces.\n\nOne generalisation is given by Metsidik [1]: A cellularly embedded graph $G$ is Eulerian if and only if its dual graph $G^*$ is an even-face graph.\n\n(even-face graph means that each face has a boundary of even length)\n\nWhat conditions ensure that the dual of a cellularly embedded Eulerian graph is bipartite?\n\nIs this studied? (References to papers dealing with related notions would be appreciated).\n\nI understand that there is significant amount on work on topics such as partial duals and ribbon graphs. But, since I am not familar with those works, I don't know if results on them answer this question (at least indirectly).\n\nPS: One necessary and sufficient condition is the existence of an Eulerian orientation of $G$ such that in-edges and out-edges alternate in the rotation at each vertex. This type of embedding of an oriented Eulerian graph is called an 'embedding' of Eulerian digraph in [2].\n\nReferences\n\n[1] Metsidik, M. Eulerian and Even-Face Graph Partial …",
+  "lean": "theorem main :\n  ∀ {D : Type*} (rev next : Equiv.Perm D)\n    (_hrev : ∀ d, rev (rev d) = d),\n    (∃ color : Face rev next → Bool, ∀ d : D,\n      color (Quot.mk _ (rev d)) = !(color (Quot.mk _ d))) ↔\n    (∃ outgoing : D → Bool, (∀ d, outgoing (rev d) = !(outgoing d)) ∧\n      (∀ d, outgoing (next d) = !(outgoing d)))",
+  "solution": {
+    "problem_id": "mo-445347",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193235",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:58:24.036374+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:14:01Z"
+}

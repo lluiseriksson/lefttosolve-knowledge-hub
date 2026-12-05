@@ -1,0 +1,36 @@
+{
+  "id": "mo-142923",
+  "title": "Coim factorization of a morphism in a complete well-powered category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/142923",
+  "module": "OMAStatements.S_mo_142923",
+  "file": "statements/mo-142923.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-142923.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a complete, cocomplete and well-powered category with zero object consider the canonical factorization of a morphism $f=k\\circ \\mathrm{Coim}(f)$. Does cocomplete+complete+well-powered guarantee that $k$ is a monomorphism?",
+  "lean": "theorem main :\n    ∀ (C : Type 1) [Category.{0} C] [HasLimits C] [HasColimits C] [WellPowered.{0} C]\n      [HasZeroObject C] [HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y),\n      Mono (Abelian.factorThruCoimage f)",
+  "solution": {
+    "problem_id": "mo-142923",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193181",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:58:23.342524+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:14:10Z"
+}

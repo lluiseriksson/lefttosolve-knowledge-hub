@@ -1,0 +1,36 @@
+{
+  "id": "mo-117288",
+  "title": "Grassmannian of oriented real $k$-planes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/117288",
+  "module": "OMAStatements.S_mo_117288",
+  "file": "statements/mo-117288.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-117288.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Grassmann manifold $\\widetilde{Gr}(k,\\Bbb{R}^n)$ of oriented $k$-planes in $\\Bbb{R}^n$ is a double cover of the Grassmann manifold $Gr(k,\\Bbb{R}^n)$ of non-oriented $k$-planes. We can give $\\widetilde{Gr}(k,\\Bbb{R}^n)$ the covering metric making the covering a local isometry. \n\nIs it possible to describe the geodesics in $\\widetilde{Gr}(k,\\Bbb{R}^n)$ simply in terms of the geodesics in the non-oriented $Gr(k,\\Bbb{R}^n)$?",
+  "lean": "theorem main : ∀ (k n : ℕ), 0 < k → k < n →\n  ∀ [MetricSpace (Plane k n)] [MetricSpace (OrPlane k n)],\n  (∀ x : OrPlane k n, ∃ u ∈ 𝓝 x, ∀ a ∈ u, ∀ b ∈ u, dist a.1 b.1 = dist a b) →\n  ∀ (g : ℝ → OrPlane k n), Continuous g → ∀ c : ℝ, 0 ≤ c →\n  (Geod c g ↔ Geod c (fun t => (g t).1))",
+  "solution": {
+    "problem_id": "mo-117288",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-117288.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T12:04:31.816303+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:13:57Z"
+}

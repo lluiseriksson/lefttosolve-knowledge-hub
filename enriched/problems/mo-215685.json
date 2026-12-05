@@ -1,0 +1,37 @@
+{
+  "id": "mo-215685",
+  "title": "Hardy space, Lebesgue space for $p<1$,",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/215685",
+  "module": "OMAStatements.S_mo_215685",
+  "file": "statements/mo-215685.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-215685.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We denote $\\mathcal D'(\\mathbb R^n)$ the space of distributions, and $\\mathcal D(\\mathbb R^n)$ the space of smooth, compactly supported functions. \n\nLet $\\rho\\in \\mathcal D'(\\mathbb R^n)$ such that for any function $\\varphi \\in \\mathcal D(\\mathbb R^n)$, the convolution $\\varphi * \\rho$ is a function in $L^p$ where $p<1$. For any $\\varphi \\in \\mathcal D(\\mathbb R^n)$ and $t>0$, we define $\\varphi_t(x)=t^{-n}\\varphi(x/t)$. \n\nWe suppose that for any $\\varphi \\in \\mathcal D(\\mathbb R^n)$ such that $\\int_{\\mathbb R^n} \\varphi=1$, the family of functions $\\rho_t=\\varphi_t*\\rho\\in L^p$ is such that $\\rho_t \\to \\tilde \\rho$ in $L^p$ as $t\\to 0$, where $\\tilde \\rho \\in L^p$.\n\nSince $\\varphi_t$ is a sequence converging to $\\delta_0$ in $\\mathcal E'(\\mathbb R^n)$ (the space of distributions with compact support), we also have $\\rho_t \\to \\rho$ in $\\mathcal D'(\\mathbb R^n)$ as $t\\to 0$.\n\nSince $p<1$, in general $\\tilde \\rho$ does not define a distribution (it is not necessarily locally integrable). However, we would like to say that in some sense, $\\tilde \\rho = \\rho$. This equality is easily deduced (in the sense of distributions) from Hölder's inequality when $p\\geq 1$. \n\nI have come across …",
+  "lean": "theorem main : ∀ f : ℝ → ℝ, ContDiff ℝ ∞ f → HasCompactSupport f →\n    MemLp f (1/2) volume ∧ ((∫ x, f x) = 1 →\n    (Tendsto (fun t => mass (dil f t)) (𝓝[>] 0) (𝓝 0) ∧\n     ¬ BddAbove (Set.range (fun t : {t : ℝ // 0 < t} => mass (dil f t)))))",
+  "solution": {
+    "problem_id": "mo-215685",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-215685.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:05:33.743793+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:14:03Z"
+}

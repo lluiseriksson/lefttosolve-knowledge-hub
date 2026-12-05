@@ -1,0 +1,36 @@
+{
+  "id": "mo-230986",
+  "title": "Recover Poisson bracket on $C[G]$ using the Lie cobracket $\\delta: g \\to \\Lambda^2 g$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/230986",
+  "module": "OMAStatements.S_mo_230986",
+  "file": "statements/mo-230986.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-230986.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By a theorem of Drinfeld, there is a one to one correspondence between Lie bialgebras and Poisson Lie groups. Therefore given a Lie cobracket $\\delta: g \\to \\Lambda^2 g$, there is a Poisson bracket on $C[G]$ corresponding to $\\delta$, where $G$ is a Lie group and $g$ the Lie algebra of $G$. I would like to figure out how to compute the Poisson bracket on $C[G]$ using $\\delta$ explicitly. \n\nWe can recover the cobracket on $g$ using the Poisson bracket on a Poisson Lie group $G$ easily. For example, consider $G = SL_2$. There is a Poisson bracket on $C[SL_2]$:\n\\begin{align}\n&　\\{x_{11}, x_{12}\\} = -1/2 x_{11} x_{12}, \\\\\n&　\\{x_{11}, x_{21}\\} = -1/2 x_{11} x_{21}, \\\\\n&　\\{x_{11}, x_{22}\\} = - x_{12} x_{21}, \\\\\n&　\\{x_{12}, x_{21}\\} = 0, \\\\\n&　\\{x_{12}, x_{22}\\} = -1/2 x_{12} x_{22}, \\\\\n&　\\{x_{21}, x_{22}\\} = -1/2 x_{21} x_{22}.\n\\end{align}\nThe corresponding cobracket $\\delta$ on $sl_2 = \\text{Span}(e,f,h)$ is\n\\begin{align}\n& \\delta(e) = -1/2 h \\wedge e, \\\\\n& \\delta(f) = -1/2 h \\wedge f, \\\\\n& \\delta(h) = 0.\n\\end{align}\nThe procedure is as follows (I learned this from Theo Johnson-Freyd). Choose local coordinates on $G$ centered at the identity. For example, choose:\n\\begin{align}\ny_{11} & = …",
+  "lean": "theorem main : (∀ r : R, recover (cob r) = r) ∧ ∀ δ : D, (∀ u v, δ E u v = -w H E u v / 2 ∧ δ F u v = -w H F u v / 2 ∧ δ H u v = 0) → (∀ X ∈ ({E,F,H} : Set M), cob (recover δ) X = δ X) ∧ ∀ g : M, g.det = 1 →\n bracket δ g (0,0) (0,1) = -(g 0 0 * g 0 1)/2 ∧ bracket δ g (0,0) (1,0) = -(g 0 0 * g 1 0)/2 ∧ bracket δ g (0,0) (1,1) = -(g 0 1 * g 1 0) ∧ bracket δ g (0,1) (1,0) = 0 ∧ bracket δ g (0,1) (1,1) = -(g 0 1 * g 1 1)/2 ∧ bracket δ g (1,0) (1,1) = -(g 1 0 * g 1 1)/2",
+  "solution": {
+    "problem_id": "mo-230986",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-230986.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T12:05:42.903187+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:14:00Z"
+}

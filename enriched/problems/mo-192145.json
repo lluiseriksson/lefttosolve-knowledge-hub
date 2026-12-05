@@ -1,0 +1,36 @@
+{
+  "id": "mo-192145",
+  "title": "conic structure at infinity for non-closed unbounded semi-algebraic sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/192145",
+  "module": "OMAStatements.S_mo_192145",
+  "file": "statements/mo-192145.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-192145.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X\\subseteq\\mathbb{R}^k$ be a non-closed, unbounded semi-algebraic subset. Then it seems to me that Proposition 5.49 on p. 189 of the book Algorithms in Real Algebraic Geometry still holds true for $X$:\n\n (Conic structure theorem at infinity) There exists an $r\\in \\mathbb{R}$ such that for all $r'\\geq r$, there is a semi-algebraic deformation retraction from $X$ to $X_{r'}:=X\\cap \\overline{B_k(0,r')}$\n and a semi-algebraic deformation retraction from $X_{r'}$ to $X_{r}$. \n\nIn the book the Proposition above is stated only under the additional assumption that $X$ is closed.\n\nTentative proof Consider the inclusions $\\mathbb{R}^k\\subseteq S^k\\subseteq \\mathbb{R}^{k+1}$. The map $\\iota:x\\mapsto \\frac{x}{||x||^2}$ for $x\\in \\mathbb{R}^k$, extends to a semi-algebraic automorphism $\\iota:S^k\\rightarrow S^k$ of the $k$-dimensional sphere. Therefore, $\\iota(X)\\cap\\mathbb{R}^k\\subseteq\\mathbb{R}^{k}$ is a semi-algebraic set such that $0\\in \\iota(X)$ is a non-isolated point of $\\iota(X)$ (because $X$ was unbounded by assumption). Finally, one may apply the local conic structure theorem (Prop. 5.48 of the same book) to finish the argument. \n\nQuestion: Is the proof above correct ?",
+  "lean": "theorem main : ∀ (k : ℕ), 0 < k → ∀ X : Set (E k), SA k X → ¬ IsClosed X →\n    (∀ R : ℝ, ∃ x ∈ X, R < ‖x‖) →\n    (0 : E k) ∉ chartImage X ∧ (0 : E k) ∈ closure (chartImage X)",
+  "solution": {
+    "problem_id": "mo-192145",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-192145.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:05:03.279509+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:14:05Z"
+}

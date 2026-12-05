@@ -1,0 +1,36 @@
+{
+  "id": "mo-297454",
+  "title": "Is there any precedent in mathematics where closed-form relations between trigonometric and inverse trigonometric functions arise?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/297454",
+  "module": "OMAStatements.S_mo_297454",
+  "file": "statements/mo-297454.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-297454.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is connected to my current research where unexpectedly there arise connections between trigonometric/hyperbolic functions and their inverses.\n\nIn short, if we introduce some element $\\tau$ and a linear operator \"standard part\" that has the following property: \n\n$$\\operatorname{st}(\\tau+y)^x=-x\\zeta(1-x,1/2+y)$$\n\nfor any real or complex numbers $y$ and $x$, we can find the \"standard part\" of any power and analytic function of $\\tau$.\n\nAs such, the following interesting relation arises (among others):\n\n$$\\operatorname{st} \\frac1\\pi\\ln \\left(\\frac{\\tau +\\frac{z}{\\pi }}{\\tau -\\frac{z}{\\pi }}\\right)=\\tan z$$\n\nThere are other similarly striking relations.\n\nIt is purely technical and can be derived from the mentioned above power rule. I wonder, whether there were other cases when in some algebraic system one could see logarithms be connected to exponents or trigonometric functions to inverse trigonometric in closed form.",
+  "lean": "theorem main : ∀ x : ℝ,\n    Real.sin (2 * Real.arctan x) = 2 * x / (1 + x ^ 2) ∧\n    ((Real.arctan x : ℝ) : ℂ) =\n      -(Complex.I) / 2 * Complex.log ((1 + (x : ℂ) * Complex.I) /\n        (1 - (x : ℂ) * Complex.I))",
+  "solution": {
+    "problem_id": "mo-297454",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193054",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:58:23.411745+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:14:09Z"
+}
