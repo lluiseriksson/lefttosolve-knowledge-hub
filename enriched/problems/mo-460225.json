@@ -1,0 +1,36 @@
+{
+  "id": "mo-460225",
+  "title": "Representations and action on Grassmannians",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/460225",
+  "module": "OMAStatements.S_mo_460225",
+  "file": "statements/mo-460225.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460225.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\SO{SO}\\DeclareMathOperator\\Gr{Gr}$I came across a problem that could be formulated in term of Grassmannians, I would be very glad to have your opinion about it.\n\nI have an irreducible representation of $G = \\SO(k)$, $k\\ge 3$ on some complex vector space $V$ of dimension $n\\ge 4$. Assume this is a real representation i.e. there is $U$ real of dimension $n$ invariant by $G$ with $U \\oplus \\sqrt{-1}U = V$.\n\nI would like to show that the following thing is not possibile.\n\nThere is a two dimensional real subspace $\\Sigma\\subseteq U$ and an $n-2$ dimensional real subspace $\\tau$ of $U$ such that if we consider the induced action of $G$ on the Grassmannian $\\Gr(2,U)$, $\\Sigma\\subseteq\\tau$ and the $G$ orbit of $\\Sigma$ in the Grassmannian $\\Gr(2,U)$ is contained in the Plücker hyperplane section of spaces intersection $\\tau$ non trivially.\n\nI think I proved this for $\\SO(3)$ and $\\SO(4)$.\n\nSaid differently, can I have two not trivial $G$ invariant orthogonal (with respect to the invariant inner product ) subspaces of $\\bigwedge\\nolimits^2 U$ such that the image in $P(\\bigwedge\\nolimits^2 U)$ of both subspaces intersect the Grassmannian?",
+  "lean": "theorem main :\n    ¬ (∀ (k n : ℕ), 3 ≤ k → 4 ≤ n →\n      ∀ (ρ : Matrix.specialOrthogonalGroup (Fin k) ℝ →* Matrix (Fin n) (Fin n) ℝ),\n      Continuous ρ →\n      (∀ W : Submodule ℂ (Fin n → ℂ),\n        (∀ (g : Matrix.specialOrthogonalGroup (Fin k) ℝ) (v : Fin n → ℂ),\n          v ∈ W → Matrix.mulVec (fun i j : Fin n => ((ρ g i j : ℝ) : ℂ)) v ∈ W) →\n        W = ⊥ ∨ W = ⊤) →\n      ¬ (∃ σ τ : Submodule ℝ (Fin n → ℝ),\n        Module.finrank ℝ σ = 2 ∧ Module.finrank ℝ τ = n - 2 ∧ σ ≤ τ ∧\n        ∀ g : Matrix.specialOrthogonalGroup (Fin k) ℝ,\n          ∃ v : Fin n → ℝ, v ∈ σ ∧ v ≠ 0 ∧ Matrix.mulVec (ρ g) v ∈ τ))",
+  "solution": {
+    "problem_id": "mo-460225",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175074",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:17:31.775374+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:08:05Z"
+}

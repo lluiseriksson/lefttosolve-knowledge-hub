@@ -1,0 +1,36 @@
+{
+  "id": "mo-210000",
+  "title": "Can the product of a simple and a non-simple indecomposable representation be semisimple?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/210000",
+  "module": "OMAStatements.S_mo_210000",
+  "file": "statements/mo-210000.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-210000.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider two (possibly infinite-dimensional) representations $\\rho$, $\\pi$ of a semisimple Lie algebra $\\mathfrak{g}$, with $\\rho$ irreducible and $\\pi$ indecomposable but not irreducible (i.e., not simple). Are there any circumstances under which the product representation $\\rho\\otimes\\pi$ can be semisimple (isomorphic to a direct sum of irreducible representations)?\n\nIn other words: is the product of a simple and a non-semisimple representation always non-semisimple?\n\nMotivation\n\nI'm working in particular with $\\mathfrak{spin}(3,1)$. The situation is the following: I have a class of irreducible finite-dimensional representations (the $\\rho$ above) that I know how to couple with generic irreducible representations $\\sigma$ (that is, I know under which conditions the resulting representation is semisimple or not).\n\nI need to find out if the product $\\rho_1\\otimes\\rho_2\\otimes\\sigma$ is semisimple: if $\\rho_2\\otimes\\sigma$ is, then I can consider the product with $\\rho_1$ for each one of the irreducibles in the decomposition to obtain the answer; if, however, $\\rho_2\\otimes\\sigma$ is indecomposable but not irreducible, can I be sure that $\\rho_1\\otimes\\rho_2\\otimes\\sigma$ is not …",
+  "lean": "theorem main :\n    ∃ (K : Type) (fk : Field K),\n      letI := fk\n      ∃ (L : Type) (rl : LieRing L),\n        letI := rl\n        ∃ al : LieAlgebra K L,\n          letI := al\n          CharZero K ∧ FiniteDimensional K L ∧ LieAlgebra.IsSemisimple K L ∧\n            ∃ (V W : Type) (av : AddCommGroup V) (aw : AddCommGroup W),\n              letI := av\n              letI := aw\n              ∃ (mv : Module K V) (mw : Module K W)\n                (bv : LieRingModule L V) (bw : LieRingModule L W),\n                letI := mv\n                letI := mw\n                letI := bv\n                letI := bw\n                ∃ (lv : LieModule K L V) (lw : LieModule K L W),\n                  letI := lv\n                  letI := lw\n                  Nontrivial V ∧ IsSimpleOrder (LieSubmodule K L V) ∧\n                    (∃ P : LieSubmodule K L W, P ≠ ⊥ ∧ P ≠ ⊤) ∧\n                    (∀ P Q : LieSubmodule K L W,\n                      IsCompl P Q → P = ⊥ ∨ Q = ⊥) ∧\n                    sSup {P : LieSubmodule K L (V ⊗[K] W) | IsAtom P} = ⊤",
+  "solution": {
+    "problem_id": "mo-210000",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175202",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:20:46.306091+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:08:01Z"
+}

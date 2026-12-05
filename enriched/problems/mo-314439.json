@@ -1,0 +1,37 @@
+{
+  "id": "mo-314439",
+  "title": "geodesic balls in the conformal change",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/314439",
+  "module": "OMAStatements.S_mo_314439",
+  "file": "statements/mo-314439.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314439.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a compact smooth Riemannian manifold $(\\mathcal{M}, g)$. We consider a conformal change of the metric. Let $\\tilde{g}=\\phi g$, where $\\phi$ is smooth and positive. Moreover, it satisfies $C_1\\leq \\|\\phi\\|_{C^2}\\leq C_2$ for some positive constants $C_1$ and $C_2$. The geodesic ball in metric $g$ is denoted as $B_r(p)$. Denote the geodesic ball in the conformal metric $\\tilde{g}$ as $\\tilde{B}_r(p)$. I am wondering if we have\n$$ B_{c_1r}(p)\\subset \\tilde{B}_r(p)\\subset B_{c_2r}(p)$$\nfor some positive constants $c_1$ and $c_2$ in a small neighborhood of $p$ by assuming $c_1$ is small and $c_2$ is a little large. I am also curious about how the conformal change is related to the exponential map.\n\nThanks a lot in advance for your insights.",
+  "lean": "theorem main : ∀ {X : Type*} (d d' : X → X → ℝ) (A B r : ℝ) (p : X),\n    0 < A → 0 < B → (∀ x y, A*d x y ≤ d' x y ∧ d' x y ≤ B*d x y) →\n    {x | d p x < r/B} ⊆ {x | d' p x < r} ∧\n    {x | d' p x < r} ⊆ {x | d p x < r/A}",
+  "solution": {
+    "problem_id": "mo-314439",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-314439.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:24:06.19026+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:07:57Z"
+}

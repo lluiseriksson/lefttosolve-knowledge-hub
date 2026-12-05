@@ -1,0 +1,37 @@
+{
+  "id": "mo-489396",
+  "title": "Long-term behaviour of the heat equation for unbounded initial data",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/489396",
+  "module": "OMAStatements.S_mo_489396",
+  "file": "statements/mo-489396.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489396.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the heat equation\n\\begin{equation}\n\\partial_t u(t,x) = \\Delta u(t,x)\n\\\\\nu(0,x) = f(x)\n\\end{equation}\non the whole space $\\mathbb{R}^d$. It is for example well known that for any $f\\in C_0(\\mathbb{R}^d)$ the solution $u(t) := u(t,\\cdot)$ converges to $0$ in the supremum norm as $t\\to \\infty$, i.e., $\\lim_{t \\to \\infty}\\lVert u(t)\\rVert_\\infty = 0$.\n\nBut what happens if one considers unbounded initial data? To make sure that nothing too bad happens, let us restrict ourselves to $f \\in C_p^\\infty(\\mathbb{R}^d)$, the space of all smooth functions $f$ such that $\\partial^\\alpha f$ is of at most polynomial growth for all $\\alpha \\in \\mathbb{N}_0^d$.\n\nFor this class of initial data one can still show uniqueness and the solution is given by convolution of the initial datum with the heat kernel. Let us from now on denote the heat semigroup on $C_p^\\infty$ by $(P_t)_{t\\geq 0}$. If we now assume that $u(t) = P_t f$ converges to a function $f^*$ in $C^\\infty_p$, then the limit $f^*$ is harmonic, i.e., $\\Delta f^* \\equiv 0$.\n\nIn this setting, I am interested in the following question:\n\nLet $f\\in C^\\infty_p$ and let $(t_n)_{n \\in \\mathbb{N}}$ be a sequence of times, with $t_n \\uparrow …",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 1 ≤ d →\n    ∀ (f fStar : EuclideanSpace ℝ (Fin d) → ℝ),\n      IsPolyGrowthSmooth f →\n      IsPolyGrowthSmooth fStar →\n      ∀ (t : ℕ → ℝ),\n        StrictMono t →\n        (∀ n, 0 < t n) →\n        Filter.Tendsto t Filter.atTop Filter.atTop →\n        TendstoInCpInfty (fun n => heatSemigroup (t n) f) fStar →\n        ∀ x, laplacian fStar x = 0",
+  "solution": {
+    "problem_id": "mo-489396",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175209",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:20:44.006323+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:08:02Z"
+}

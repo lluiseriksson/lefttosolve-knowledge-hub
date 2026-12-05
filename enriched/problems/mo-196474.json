@@ -1,0 +1,37 @@
+{
+  "id": "mo-196474",
+  "title": "When do two lattices have the same stabilizer in the diagonal torus?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/196474",
+  "module": "OMAStatements.S_mo_196474",
+  "file": "statements/mo-196474.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-196474.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is moved from MSE, where I asked and didn't receive an answer (see https://math.stackexchange.com/questions/1145151/lattices-in-mathbbq-pn-with-the-same-stabilizer)\n\nLet $T$ be the diagonal torus in $G = GL_n(\\mathbb{Q}_p)$, and consider the action of $G$ on the set of (full-rank) lattices $\\Lambda\\subset \\mathbb{Q}_p^n$. Let $\\Lambda$ and $\\Lambda'$ be full-rank sublattices ($\\mathbb{Z}_p$-submodules of rank $n$) such $Stab_T(\\Lambda) = Stab_T(\\Lambda')$. Is it true that $\\Lambda' = t\\cdot \\Lambda$ for some $t\\in T$?\n\nThis is true when $n = 2$ and $p > 2$; to see this, if $\\{e_1,\\, e_2\\}$ is the standard basis and $\\Lambda$ any lattice, we can always take a basis of the form\n$$\\{p^re_1,\\, \\alpha e_1 + p^s e_2\\}$$\nwhere $r,\\, s\\in \\mathbb{Z}$ and $\\alpha$ is chosen modulo $p^s$; at this point you can check directly that $\\Lambda$ and $\\Lambda'$ have the same stabilizer if and only if $v_p(\\alpha) - r = v_p(\\alpha') - r'$, and any two such lattices are in the same $T$-orbit.\n\nIf this is known, I'd love a reference.\n\nEDITED: When $p = 2$, this is false, even when $n = 2$, in view of JWitte's example below. I'm still interested in the case where $p > 2$.",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime], 2 < p → ∀ (n : ℕ) (L L' : Lattice p n),\n    Full L → Full L' → (∀ u, Related u L L ↔ Related u L' L') →\n    ∃ u, Related u L L'",
+  "solution": {
+    "problem_id": "mo-196474",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-196474.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:23:54.399307+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:08:00Z"
+}

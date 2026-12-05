@@ -1,0 +1,36 @@
+{
+  "id": "mo-444337",
+  "title": "On the weighted Hilbert inequality a la Montgomery and Vaughan",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/444337",
+  "module": "OMAStatements.S_mo_444337",
+  "file": "statements/mo-444337.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444337.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The weighted Hilbert inequality estimates the norm of the skew-hermitian matrix\n$$B :=\\left[ \\frac{\\delta_m^{1/2} \\delta_n^{1/2}}{x_m-x_n} \\right]_{m,n}$$\non $\\ell_2$, where $x_1,\\ldots$ is a finite sequence of distinct real numbers, $B$ has zero diagonals (the same hereafter), and\n$$\\delta_m := \\min\\{ |x_m-x_n | : n\\neq m\\}.$$\nFor the background, see the reference [1,2,3] and the posts Does a proof of Selberg's 3.2 inequality exist?\nand Schur's proof of Hilbert's inequality: streamlining? .\nAfter the work by Montgomery and Vaughan, Preissmann [1] found a bound\n$$\\| B \\|_{2,2}\\le (\\frac{\\pi^2}{3}+2\\|C\\|_{2,2})^{1/2}\\le \n\\pi(1+\\frac{2}{3}(\\frac{6}{5})^{1/2})^{1/2}\\approx 1.32\\pi,$$\nwhere $\\|\\,\\cdot\\,\\|_{p,p}$ denotes the operator norm on $\\ell_p$ and\n$$C := \\left[ \\frac{\\delta_m^{3/2} \\delta_n^{1/2}}{(x_m-x_n)^2} \\right]_{m,n}.$$\nMore precisely, Preissmann [1] estimated\n$$\\| C \\|_{2,2}\\le \\frac{\\pi^2}{3}(1+(\\frac{6}{5})^{1/2}).$$\nThis is not optimal. It is conjectured that $\\| B \\|_{2,2}\\le\\pi$.\n(However, it is proved in [3] that $\\| C\\|_{2,2}>\\pi^2/3$.)\nActually, combined with an interpolation method (see below), Preissmann's proof can be optimized a bit and give a slightly better …",
+  "lean": "theorem main :\n    ∀ (N : ℕ) (x : Fin N → ℝ), 2 ≤ N → Function.Injective x →\n      ∀ a b : Fin N → ℂ,\n        ‖∑ m, ∑ n, (B x m n : ℂ) * a n * starRingEnd ℂ (b m)‖ ≤\n          Real.pi * Real.sqrt (∑ n, ‖a n‖ ^ 2) * Real.sqrt (∑ m, ‖b m‖ ^ 2)",
+  "solution": {
+    "problem_id": "mo-444337",
+    "handle": "tomduenas",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175098",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:17:34.344548+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:08:04Z"
+}

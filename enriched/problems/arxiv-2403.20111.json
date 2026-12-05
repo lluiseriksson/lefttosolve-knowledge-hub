@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2403.20111",
+  "title": "Divisibility of Integer Laurent Polynomials, Homoclinic Points, and Lacunary Independence",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 39,
+  "ref": "https://arxiv.org/abs/2403.20111",
+  "module": "OMAStatements.S_arxiv_2403_20111",
+  "file": "statements/arxiv-2403.20111.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2403.20111.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Without the atorality assumption our methods fail, and it is unknown whether our results hold without this assumption.\n\nLet $f$, $p$, and $q$ be Laurent polynomials with integer coefficients in one or several variables, and suppose that $f$ divides $p+q$. We establish sufficient conditions to guarantee that $f$ individually divides $p$ and $q$. These conditions involve a bound on coefficients, a separation between the supports of $p$ and $q$, and, surprisingly, a requirement on the complex variety of $f$ called atorality satisfied by many but not all polynomials. Our proof involves a related dynamical system and the fundamental dynamical notion of homoclinic point. Without the atorality assumption our methods fail, and it is unknown whether our results hold without this assumption.",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 1 ≤ d → ∀ f : Laurent d, Irreducible f → HasQuasiInverse f →\n      ∀ H : ℕ, 1 ≤ H → ∃ M : ℕ, 1 ≤ M ∧\n        ∀ (S T : Set (Exponent d)), S.Nonempty → T.Nonempty →\n          (∀ a ∈ S, ∀ b ∈ T, ∃ i : Fin d, M ≤ (a i - b i).natAbs) →\n          ∀ (p q : Laurent d), InSupportWithBound p S H → InSupportWithBound q T H →\n            f ∣ p + q → f ∣ p ∧ f ∣ q",
+  "solution": {
+    "problem_id": "arxiv-2403.20111",
+    "handle": "rodolfoquint",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81200",
+    "points": 39,
+    "contributors": null,
+    "created_at": "2026-12-05T10:40:09.498479+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:07:56Z"
+}

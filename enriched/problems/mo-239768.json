@@ -1,0 +1,36 @@
+{
+  "id": "mo-239768",
+  "title": "Reflexive subspaces of dual spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/239768",
+  "module": "OMAStatements.S_mo_239768",
+  "file": "statements/mo-239768.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239768.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $X$ is a Banach space, is it true that $X^{*}$ must contain an infinite dimensional reflexive subspace? I know of Gowers' example of a Banach space not containing $c_0$, $l_1$, or reflexive, but I cannot tell if it is a dual space.",
+  "lean": "theorem main :\n    ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X],\n      ¬ FiniteDimensional ℝ X →\n        ∃ Y : Subspace ℝ (StrongDual ℝ X),\n          ¬ FiniteDimensional ℝ Y ∧ IsReflexive Y",
+  "solution": {
+    "problem_id": "mo-239768",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174935",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:14:09.422795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:08:07Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-294229",
+  "title": "Iterated automorphism groups of finite groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/294229",
+  "module": "OMAStatements.S_mo_294229",
+  "file": "statements/mo-294229.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-294229.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{G}$ be the set of isomorphism classes of finite groups.\n\nThere is an operation $\\mathrm{Aut} : \\mathcal{G} \\rightarrow \\mathcal{G}$ which gives the automorphism group of a given group, up to isomorphism. In the most general setting, my question is:\n\n What possible eventual behaviour can arise from iterating the operation $\\mathrm{Aut}$?\n\nMore precisely, there is a trichotomy of possible eventual behaviours:\n\n• Static: a group such as $D_8$ or $S_8$, which is isomorphic to its automorphism group.\n\n• Periodic: a group which enters a cycle of length $\\geq 2$.\n\n• Divergent: a group which never enters a cycle, and therefore grows without bound.\n\nI can exhibit lots of examples of static groups, and groups which eventually evolve into static groups after many steps, such as:\n\n$$ C_{2879} \\mapsto C_{2878} \\mapsto C_{1438} \\mapsto C_{718} \\mapsto C_{358} \\mapsto C_{178} \\mapsto C_{88} \\\\ \\mapsto C_2 \\times C_2 \\times C_2 \\times C_5 \\mapsto PSL(2,7) \\times C_4 \\mapsto PGL(2, 7) \\times C_2 $$\n\nHowever, I don't have any examples of periodic or divergent groups.\n\n• Does there exist a periodic group (duplicate of Periodic Automorphism Towers )?\n\n• Does there exist a divergent …",
+  "lean": "theorem main :\n    ∀ i j : ℕ, i < j → ¬ IterIso (Multiplicative (ZMod 41)) i j",
+  "solution": {
+    "problem_id": "mo-294229",
+    "handle": "xor2k",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175065",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:17:34.311815+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:08:05Z"
+}

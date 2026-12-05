@@ -1,0 +1,37 @@
+{
+  "id": "mo-339538",
+  "title": "Question about regular representation of compact group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/339538",
+  "module": "OMAStatements.S_mo_339538",
+  "file": "statements/mo-339538.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339538.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I first define the setting for my question. Let $G$ be a compact group with probability Haar measure $\\mu_G$. Denote by $\\lambda$ the left regular representation on $L^2(G)$ defined for $f \\in L^2(G)$ and $g \\in G$ by $$(\\lambda(g) f)(x) = f(g^{-1}x)$$ for $x \\in G$. For $f \\in L^2(G)$ we denote by $f^{*}$ the function defined by $f^{*}(g) = \\overline{f(g^{-1})}$ for $g \\in G$. Moreover, for $f_1,f_2 \\in L^2(G)$ we define the convolution $f_1*f_2$ as $$(f_1 * f_2)(g) = \\int f_1(h)f_2(h^{-1}g) \\, d\\mu_G(h)$$\n\nFor my question, let $V \\subset L^2(G)$ be a finite dimensional subrepresentation of $\\lambda$ of the form $V = \\langle \\lambda(G)v \\rangle $ for some $v \\in L^2(G)$. How to prove the following claim?\n\nClaim: There exists a unique function $f_v \\in C(G)$ with the properties that $$f_v = f_v * f_v = f_v^{*} \\quad\\text{ and }\\quad C(G) * f_v = V.$$ Moreover $$\\dim(V) = ||f_v||_2^2.$$\n\nRemark: This statement appears in the 1988 paper by Cowling, Haagerup, Howe called \"Almost $L^2$ matrix coefficients\" right at the beginning of the proof of Theorem 2 on Page 105.",
+  "lean": "theorem main : ∀ (v : H μ) [FiniteDimensional ℂ (cyclic μ v)],\n    ∃ f : C(G,ℂ), kernelFor μ (cyclic μ v) f ∧\n      (∀ h : C(G,ℂ), kernelFor μ (cyclic μ v) h → h = f) ∧\n      (Module.finrank ℂ (cyclic μ v) : ℝ) = ‖ContinuousMap.toLp 2 μ ℂ f‖ ^ 2",
+  "solution": {
+    "problem_id": "mo-339538",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174842",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:11:04.42812+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:08:08Z"
+}

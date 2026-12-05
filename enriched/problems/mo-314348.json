@@ -1,0 +1,36 @@
+{
+  "id": "mo-314348",
+  "title": "Dual of the space of affine functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/314348",
+  "module": "OMAStatements.S_mo_314348",
+  "file": "statements/mo-314348.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314348.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M^+(D)$ be the space of all positive measures on a closed convex subset $D$ of a locally convex topological vector space $E$. Two measure $\\mu, \\nu\\in M^+(D)$ one can define a partial ordering $\\mu\\prec\\nu$ if $\\mu(f)\\leq\\nu(f)$ for all continuous convex functions $f$ on $D$. It can be proved every positive measure is dominated by a positive maximal measure. A signed measure $\\tau$ on $D$ is said to be a boundary measure if $|\\tau|$ is maximal.\n\nSuppose $A(D)$ be the space of all Real-valued affine functions on $D$. With respect to the sup norm, it is a Banach space. Is it true that the dual space of $A(D)$ none other than the space of all Boundary measures on $D$? \n\nIs there any finer result available if $D$ is a Choquet simplex?",
+  "lean": "theorem main : ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [MeasurableSpace E] [BorelSpace E] (D : Set E),\n    IsCompact D → Convex ℝ D → ∀ μ ν : SignedMeasure E,\n    Boundary D μ → Boundary D ν →\n    (∀ f : E → ℝ, ContinuousOn f D → AffineOn D f → Evaluation μ f = Evaluation ν f) →\n    μ = ν",
+  "solution": {
+    "problem_id": "mo-314348",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-314348.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:24:04.969264+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:07:59Z"
+}

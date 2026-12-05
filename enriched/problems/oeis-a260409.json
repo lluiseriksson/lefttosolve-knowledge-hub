@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a260409",
+  "title": "A260409: Bisection of A260310.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A260409",
+  "module": "OMAStatements.S_oeis_a260409",
+  "file": "statements/oeis-a260409.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a260409.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: when a(n) is composite, A260408(n) is prime and vice versa. No contradictions in the first 10000 terms.",
+  "lean": "theorem main :\n    ∀ x y : ℕ, listedPair x y → (¬ y.Prime ↔ x.Prime)",
+  "solution": {
+    "problem_id": "oeis-a260409",
+    "handle": "Aijy0264561",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181071",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T10:56:17.907786+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:08:09Z"
+}

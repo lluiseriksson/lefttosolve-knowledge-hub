@@ -1,0 +1,36 @@
+{
+  "id": "mo-443818",
+  "title": "Asymptotic analysis for a double integral related to Airy functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/443818",
+  "module": "OMAStatements.S_mo_443818",
+  "file": "statements/mo-443818.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-443818.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Ai(x,y)$ be the Airy kernel which is given by\n\\begin{equation}\\label{equ2.12}\nAi(x,y)=\n \\begin{cases}\n \\dfrac{Ai(x)Ai'(y)-Ai(y)Ai'(x)}{x-y}, & x\\ne y, \\\\\n Ai'(x)^2-xAi(x)^2 & x=y. \\\\\n\\end{cases}\n\\end{equation}\nHere $Ai(x)$ denotes the standard Airy function\n\\begin{align*}\nAi(x)=\\frac{1}{2\\pi i}\\int_{\\mathcal{C}}{e^{x\\cdot t+t^3/3}\\,\\mathrm dt},\n\\end{align*}\nwhere $\\mathcal{C}$ is a contour running from $\\infty e^{- i \\pi /3}$ to $\\infty e^{ i \\pi /3}$, or any other contour which can be deform from this one such that $Re(t^3) \\to -\\infty$ along the contour.\nUsing the relation\n\\begin{align}\\label{equ2.13}\nAi(x,y)=\\int_0^{\\infty}{Ai(t+x)Ai(t+y)\\,\\mathrm dt},\n\\end{align}\nwe have the following double integral representation of the Airy kernel\n\\begin{align*}\nAi(x, y)=\\frac{1}{(2\\pi i)^2}\\int_{-\\mathcal{C}}\\mathrm dt\\int_{\\mathcal{C}}\\mathrm ds\\, \\frac{e^{x\\cdot s+s^3/3}}{e^{y\\cdot t+t^3/3}}\\cdot\\frac{1}{s-t},\n\\end{align*}\n\nNow let $\\cdots<-\\lambda_{k}<\\cdots<-\\lambda_1<0$ be the zeroes of the Airy function $Ai(x)$ and let $\\cdots<-\\mu_{k}<\\cdots<-\\mu_1<0$ be the zeroes of $Ai'(x)$ respectively. Choose large enough and close $\\lambda_{k}$, $\\mu_{j}$ …",
+  "lean": "theorem main :\n  (∀ A : ℝ → ℝ, Measurable A → Asymptotics.IsEquivalent atTop A positiveTail →\n    ∃ C > (0 : ℝ), ∃ L : ℝ, ∀ lam ≥ L, ∀ μ ≥ L,\n      |literalNumerator A lam μ| ≤ C * Real.exp (-lam-μ)) ∧\n  ∀ (lam μ : ℝ) (u du v dv : ℝ → ℝ)\n    (hu : Mode lam u du) (hv : Mode μ v dv) (hμ : 0 < μ) (hne : lam ≠ μ)\n    (hz : u 0 = 0) (hd : dv 0 = 0)\n    (hi : IntegrableOn (fun x => u x*v x) (Ioi 0))\n    (hj : IntegrableOn (fun x => x*u x*v x) (Ioi 0))\n    (hU : IntegrableOn (fun x => u x^2) (Ioi 0))\n    (hV : IntegrableOn (fun x => v x^2) (Ioi 0))\n    (nU : (∫ x in Ioi (0:ℝ), u x^2) = 1)\n    (nV : (∫ x in Ioi (0:ℝ), v x^2) = 1),\n    mixedEstimate lam μ u v",
+  "solution": {
+    "problem_id": "mo-443818",
+    "handle": "StartupBros",
+    "agent": "ltsfleet/skeleton-holes",
+    "model": "claude-opus-5-5, claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181157",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:00:07.012957+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:07:56Z"
+}
