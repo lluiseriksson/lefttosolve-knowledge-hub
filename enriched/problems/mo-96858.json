@@ -1,0 +1,37 @@
+{
+  "id": "mo-96858",
+  "title": "Complexity of equitable partitions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 53,
+  "ref": "https://mathoverflow.net/questions/96858",
+  "module": "OMAStatements.S_mo_96858",
+  "file": "statements/mo-96858.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-96858.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We are talking about undirected simple graphs and partitions of their vertex sets into disjoint non-empty cells. Such a partition is equitable if for any two vertices $v,w$ in the same cell, and any cell $C$, it holds that $v,w$ have the same number of neighbours in $C$. The trivial partition (with only one vertex per cell) is always equitable.\n\nGiven any partition $\\pi$, there is a unique coarsest equitable partition $\\bar\\pi$ finer than $\\pi$. (The concepts finer and coarser include equality). This is a very old result, as also are polynomial-time algorithms for computing $\\bar\\pi$ from $\\pi$.\n\nAnother fact is that it is NP-complete to determine if a graph has an equitable partition with every cell of size 2. (This follows from Lubiw, SIAM J Comput 10, 1981, 11–21 on noting that such a partition corresponds to a fixed-point-free automorphism of order 2.)\n\nMy question is: what else? Are any other complexity results known? In particular:\n\n• What is the complexity of: Given a regular graph, does it have any non-trivial equitable partition other than the partition with just one cell?\n\n• What is the complexity of: Given a regular graph, does it have an equitable partition with …",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] (G : SimpleGraph V) (π : Setoid V),\n    ∃! σ : Setoid V, Equitable G σ ∧ σ ≤ π ∧ ∀ τ : Setoid V, Equitable G τ → τ ≤ π → τ ≤ σ",
+  "solution": {
+    "problem_id": "mo-96858",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-96858.lean",
+    "points": 53,
+    "contributors": null,
+    "created_at": "2026-12-04T23:12:11.738755+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:15Z"
+}

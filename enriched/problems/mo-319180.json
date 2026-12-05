@@ -1,0 +1,36 @@
+{
+  "id": "mo-319180",
+  "title": "Refining monotone-light factorizations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/319180",
+  "module": "OMAStatements.S_mo_319180",
+  "file": "statements/mo-319180.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-319180.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:X\\to Y$ be a continuous map between topological spaces. Consider the quotient map $\\pi:X\\twoheadrightarrow X/E$ given by decomposing the fibers of $f$ to their connected components.\n\nIn Lemma 6.2.21 his book, Engelking proves that when $f:X\\to Y$ is closed and has compact fibers, and $X$ is moreover Hausdorff, then $\\pi$ is closed. The end of the proof makes crucial use of $f$ being closed.\n\nOn page 102 of the book Dynamic Topology by Whyburn & Duda, it is proved that if the connected components of the fibers of $f$ are compact, and $X,Y$ are Hausdorff with $X$ also locally compact, then $\\pi$ is closed.\n\nWhyburn's argument does not assume $f$ is closed and assumes $X$ is merely locally compact Hausdorff instead of compact (which would make $f$ closed). Closedness is circumvented by dealing with a closed subset of a compact fiber and using the fact a continuous image of a compact space into a Hausdorff space is closed.\n\nIt somehow feels possible to remove the assumptions on $X,Y$ and replace them by assumptions on $f$ without assuming $f$ is closed and still have $\\pi$ be closed.\n\nDefinition. Say a continuous map $f:X\\to Y$ is locally (universally) closed if for any open …",
+  "lean": "theorem main :\n    (∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y),\n      Continuous f → IsSeparatedMap f → LocallyUniversallyClosed f →\n      (∀ y : Y, IsCompact (f ⁻¹' {y})) → PiClosed f) ∧\n    ¬ (∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y),\n      Continuous f → IsSeparatedMap f → LocallyUniversallyClosed f → PiClosed f)",
+  "solution": {
+    "problem_id": "mo-319180",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/138783",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T23:28:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:12Z"
+}

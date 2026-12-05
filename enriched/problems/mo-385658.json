@@ -1,0 +1,36 @@
+{
+  "id": "mo-385658",
+  "title": "Does there always exist a(n uniform) polynomial that makes a positive definite symmetric matrix with polynomial entries into a sum of squares?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/385658",
+  "module": "OMAStatements.S_mo_385658",
+  "file": "statements/mo-385658.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385658.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that I have a square and positive definite for every evaluation $x\\in\\mathbb{R}^{n}$ symmetric matrix $M(x)\\in(\\mathbb{R}[x])^{s\\times s}.$\n\n• Does there always exist a polynomial $p(x)\\in\\mathbb{R}[x]$ such that $p(x)M(x)$ is a sum of squares?\n\n• Can we chose this polynomial uniformly for every matrix up to some exponent, i.e., does there exist $p(x)\\in\\mathbb{R}[x]$ such that for every such matrix $M(x)$ there exist $k$ such that $p(x)^kM(x)$ is a sum of squares matrix?\n\nI know that the there are several Positivstellensätze that can achieve these things when $s=1$ (which is the just polynomial case) but I am not sure if this is doable for matrix polynomials.",
+  "lean": "theorem main :\n    (∀ (n s : ℕ), 0 < n → 0 < s →\n      ∀ M : Matrix (Fin s) (Fin s) (MvPolynomial (Fin n) ℝ),\n        M.IsSymm → (∀ x : Fin n → ℝ, (evalMatrix M x).PosDef) →\n        ∃ p : MvPolynomial (Fin n) ℝ, p ≠ 0 ∧ IsMatrixSOS (p • M)) ∧\n    (∀ (n s : ℕ), 0 < n → 0 < s →\n      ∃ p : MvPolynomial (Fin n) ℝ, p ≠ 0 ∧\n        ∀ M : Matrix (Fin s) (Fin s) (MvPolynomial (Fin n) ℝ),\n          M.IsSymm → (∀ x : Fin n → ℝ, (evalMatrix M x).PosDef) →\n          ∃ k : ℕ, IsMatrixSOS ((p ^ k) • M))",
+  "solution": {
+    "problem_id": "mo-385658",
+    "handle": "parker-spec",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177236",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:03:44.641691+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:05Z"
+}

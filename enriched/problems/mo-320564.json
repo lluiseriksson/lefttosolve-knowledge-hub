@@ -1,0 +1,36 @@
+{
+  "id": "mo-320564",
+  "title": "Is $A[b/a]$ a Krull domain?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/320564",
+  "module": "OMAStatements.S_mo_320564",
+  "file": "statements/mo-320564.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320564.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is $A[X]/(aX+b)$ a Krull domain when $A$ is and when $a\\in A-\\{0\\}, b\\in A-Aa$ are such that $Aa$ and $Aa+Ab$ are prime ideals of $A$?\n\nThis is stated as Proposition 8 in Pierre Samuel, \"Sur les anneaux factoriels\", Bulletin de la S. M. F., tome 89 (1961), p. 155-173. (Much the same argument appears in Bourbaki, Commutative Algebra, as exercises 13 and 15 for §1 of Ch.VII.)\n\nSamuel notes that $A[X]/(aX+b) \\cong B := A[b/a]$, $a$ is a also a prime element of $B$, and the ring $B[a^{-1}] = A[a^{-1}]$ is again a Krull domain - all true enough.\n\nHe then refers back to Remark 2 to Proposition 2 of the same paper, to conclude from the fact that $B = B[a^{-1}]\\cap B_{Ba}$ that $B$ is Krull. However, in the Remark it is assumed that $B$ has the ACCP (the maximal condition for principal ideals). Indeed, this will guarantee that $B_{Ba}$ is a DVR (discrete valuation ring).\n\nFor $B_{Ba}$ to be a DVR, it is necessary and sufficient that $\\bigcap_{n\\in\\mathbb{N}} Ba^{n} = 0$, and this is easily seen to be equivalent to $\\bigcap_{n}\\mathfrak p^{n} = 0$ in $A$, where $\\mathfrak p$ denotes the prime ideal $Aa+Ab$ of $A$.\n\nAny counterexamples with $\\bigcap_{n}\\mathfrak p^{n} \\neq 0$ for such a …",
+  "lean": "theorem main :\n    ∀ (A : Type) [CommRing A] (a b : A),\n      IsKrullDomain A →\n      a ≠ 0 →\n      b ∉ Ideal.span {a} →\n      (Ideal.span {a}).IsPrime →\n      (Ideal.span {a, b}).IsPrime →\n      IsKrullDomain\n        (Polynomial A ⧸ Ideal.span {Polynomial.C a * Polynomial.X + Polynomial.C b})",
+  "solution": {
+    "problem_id": "mo-320564",
+    "handle": "parker-spec",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177310",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:03:45.895112+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:24Z"
+}

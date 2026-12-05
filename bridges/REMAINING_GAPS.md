@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-05T05:57:41Z` (Cycle #172).
+Updated `2026-12-05T06:08:38Z` (Cycle #173).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,33 +67,33 @@ Updated `2026-12-05T05:57:41Z` (Cycle #172).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `583` steps solved in last 24h (`3892` total solved steps)
-- **`Erdos101.erdos_101`**: `152` steps solved in last 24h (`1244` total solved steps)
-- **`Erdos396.erdos_396`**: `124` steps solved in last 24h (`984` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `115` steps solved in last 24h (`990` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `23` steps solved in last 24h (`124` total solved steps)
+- **`Erdos1052.erdos_1052`**: `586` steps solved in last 24h (`3894` total solved steps)
+- **`Erdos101.erdos_101`**: `153` steps solved in last 24h (`1244` total solved steps)
+- **`Erdos396.erdos_396`**: `126` steps solved in last 24h (`985` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `112` steps solved in last 24h (`990` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `24` steps solved in last 24h (`125` total solved steps)
+- **`Erdos1.erdos_1.variants.least_N_9`**: `15` steps solved in last 24h (`332` total solved steps)
 - **`Green14.W_3_15`**: `15` steps solved in last 24h (`48` total solved steps)
 - **`oeis-a263979`**: `13` steps solved in last 24h (`35` total solved steps)
-- **`Erdos1.erdos_1.variants.least_N_9`**: `13` steps solved in last 24h (`332` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `11` steps solved in last 24h (`119` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `11` steps solved in last 24h (`41` total solved steps)
 - **`CongruentNumber.Tunnell_odd`**: `11` steps solved in last 24h (`12` total solved steps)
 - **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `7` steps solved in last 24h (`16` total solved steps)
+- **`AlspachConjecture.alspach_conjecture.variants.even`**: `6` steps solved in last 24h (`47` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `6` steps solved in last 24h (`75` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `6` steps solved in last 24h (`39` total solved steps)
 - **`Erdos1135.erdos_1135`**: `5` steps solved in last 24h (`31` total solved steps)
 - **`Green14.W_3_19`**: `5` steps solved in last 24h (`5` total solved steps)
-- **`AlspachConjecture.alspach_conjecture.variants.even`**: `5` steps solved in last 24h (`46` total solved steps)
 - **`Erdos19.erdos_19`**: `5` steps solved in last 24h (`10` total solved steps)
 - **`Erdos723.erdos_723.variants.leq_11`**: `5` steps solved in last 24h (`99` total solved steps)
 - **`Erdos1160.erdos_1160.variants.sum`**: `5` steps solved in last 24h (`202` total solved steps)
+- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `4` steps solved in last 24h (`56` total solved steps)
 - **`oeis-a175019`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors`**: `4` steps solved in last 24h (`11` total solved steps)
 - **`Erdos704.erdos_704.variants.davies_lower`**: `4` steps solved in last 24h (`10` total solved steps)
 - **`opg-coloring-the-union-of-degenerate-graphs`**: `4` steps solved in last 24h (`6` total solved steps)
+- **`erdos-558`**: `3` steps solved in last 24h (`3` total solved steps)
+- **`oeis-a393831`**: `3` steps solved in last 24h (`4` total solved steps)
 - **`oeis-a227036`**: `3` steps solved in last 24h (`3` total solved steps)
 - **`Erdos104.erdos_104`**: `3` steps solved in last 24h (`6` total solved steps)
 - **`ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable`**: `3` steps solved in last 24h (`14` total solved steps)
-- **`Erdos23.erdos_23.variants.n5`**: `3` steps solved in last 24h (`19` total solved steps)
-- **`wp-halperin-conjecture-on-rational-serre-spectral-sequences-of-certain-fibrations`**: `3` steps solved in last 24h (`3` total solved steps)
-- **`Erdos59.erdos_59.variants.big_o`**: `3` steps solved in last 24h (`3` total solved steps)

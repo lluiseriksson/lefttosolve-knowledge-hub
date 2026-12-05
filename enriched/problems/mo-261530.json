@@ -1,0 +1,37 @@
+{
+  "id": "mo-261530",
+  "title": "The number of faces in a Farey diagram/graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/261530",
+  "module": "OMAStatements.S_mo_261530",
+  "file": "statements/mo-261530.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-261530.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A Farey line of order $(m, n)$ is a line given by an equation $ux + vy + w = 0$ with $u, v, w ∈ \\mathbb{Z}$, $-m \\leq u \\leq m$, $-n \\leq v \\leq n$ and which intersects the border of $[0, 1]^2$ in at least two points.\n\nA Farey diagram of order $(m, n)$ is a planar graph whose vertices are intersection points of Farey lines of order $(m, n)$ in $[0, 1]^2$ and the edges are the segments of the Farey lines connecting two consecutive vertices.\n\nThis paper gives an upper bound on the number of vertices and faces in a Farey diagram. \n\nI am looking for any results/ideas which would help to estimate asymptotically the number of faces of a Farey diagram. Also, it seems that all faces of a Farey diagram are triangles or quadrangles, and it would be helpful to have an explanation of this observation.\n\nThe Farey diagram of (3,3)-order",
+  "lean": "theorem main : ∀ m n : ℕ, ∀ p ∈ faceRegion m n,\n    (Set.extremePoints ℝ (closure (connectedComponentIn (faceRegion m n) p))).ncard = 3 ∨\n    (Set.extremePoints ℝ (closure (connectedComponentIn (faceRegion m n) p))).ncard = 4",
+  "solution": {
+    "problem_id": "mo-261530",
+    "handle": "indexasuna",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168131",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T23:17:31.806675+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:13Z"
+}

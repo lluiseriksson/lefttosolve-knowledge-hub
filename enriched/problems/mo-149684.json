@@ -1,0 +1,36 @@
+{
+  "id": "mo-149684",
+  "title": "Hamiltonian Matroids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/149684",
+  "module": "OMAStatements.S_mo_149684",
+  "file": "statements/mo-149684.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-149684.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Similar to graphs, a Matroid $M$ is said to be Hamiltonian if there is a base $B$ of $M$ and $e \\in M-B$ such that $B + e$ is a cycle of $M$. Is there any literature on this? \n\nEDIT: Actually my interest is in finding literature on matroids with the following property:\n\nBoth $M$ and $M^*$ are Hamiltonian and they share a Hamiltonian cycle i.e. there is $C$ which is a Hamiltonian cycle of both $M$ and $M^*$\n\nAre there any characterization of such matroids?",
+  "lean": "theorem main : ∀ {α : Type*} (M : Matroid α),\n    (∃ C : Set α, M.IsCircuit C ∧ M.Spanning C ∧ M✶.IsCircuit C ∧ M✶.Spanning C) ↔\n    (∃ C : Set α, C.Nonempty ∧ C ⊆ M.E ∧\n      ∀ e ∈ C, M.IsBase (C \\ {e}) ∧ M.IsBase (insert e (M.E \\ C)))",
+  "solution": {
+    "problem_id": "mo-149684",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177073",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:52:54.776216+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:20Z"
+}

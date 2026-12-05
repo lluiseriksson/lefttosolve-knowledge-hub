@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a063909",
+  "title": "A063909: Primes p such that 2*p - 5 is also prime.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 24,
+  "points": 24,
+  "ref": "https://oeis.org/A063909",
+  "module": "OMAStatements.S_oeis_a063909",
+  "file": "statements/oeis-a063909.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a063909.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are several interesting computer generated conjectures for this sequence at Jon Maiga's Sequence Machine site.",
+  "lean": "theorem main : Statement",
+  "solution": {
+    "problem_id": "oeis-a063909",
+    "handle": "pankajarm",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167237",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-04T23:21:23.05407+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:12Z"
+}

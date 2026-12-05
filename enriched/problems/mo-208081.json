@@ -1,0 +1,37 @@
+{
+  "id": "mo-208081",
+  "title": "Question related to $h$-invariant of a form",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/208081",
+  "module": "OMAStatements.S_mo_208081",
+  "file": "statements/mo-208081.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208081.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field. \nGiven a form $f \\in k[x_1, ..., x_n]$ of degree at least $2$, we define the\nSchmidt rank, also known as the $h$-invariant, $h_k(f)$ to be the\nleast positive integer $h$ such that $f$ can be written identically as\n$$\nf = u_1 v_1 + ... + u_h v_h,\n$$\nwhere each $u_i$ and $v_i$ are forms in $k[x_1, ..., x_n]$ of degree at least $1$.\nFor example, this comes up in the paper \"The density of integer points on homogeneous varieties\" by Wolfgang Schmidt.\n\nIt can be easily shown that\n$$\nh-1 \\leq h_k(f |_{x_j = 0}) \\leq h \\leq n.\n$$\nLet $i_1, ..., i_n$ be the integers $1$ to $n$ in any order. We have by the above inequalities that\n$$\nh = h_k({f}) \\geq h_k({f} |_{x_{i_1}=0}) \\geq h_k( {f} |_{x_{i_1}, x_{i_2}=0}) \\geq ... \\geq h_k( {f} |_{x_{i_1}, x_{i_2}, ..., x_{i_n} =0}) = 0,\n$$\nwhere at each step in the above chain of inequalities, either the value stays the same or decreases by $1$.\n\nI am interested in proving the following:\nLet $f \\in k[x_1, ..., x_n]$ be a form of degree $d>1$. Suppose positive integers $C$ and $M$ are given,\nand $h = h_k(f) > XC$ (where $X$ is sufficiently large with respect to $M$). Suppose also\nthat $h_k(\\mathbf{f}|_{x_j = 0}) = h - 1$ for all $1 …",
+  "lean": "theorem main : ∀ (k : Type) [Field k] (n : ℕ) (f : MvPolynomial (Fin n) k) (d : ℕ),\n    2 ≤ d → f.IsHomogeneous d → ∀ j : Fin n,\n      schmidtRank f - 1 ≤ schmidtRank (restrict j f) ∧\n        schmidtRank (restrict j f) ≤ schmidtRank f ∧ schmidtRank f ≤ n",
+  "solution": {
+    "problem_id": "mo-208081",
+    "handle": "zarnab222-dev",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177023",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:52:51.485193+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:23Z"
+}

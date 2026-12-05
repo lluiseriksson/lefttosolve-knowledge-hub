@@ -1,0 +1,36 @@
+{
+  "id": "mo-456324",
+  "title": "Another variant of the Malfatti problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/456324",
+  "module": "OMAStatements.S_mo_456324",
+  "file": "statements/mo-456324.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-456324.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We try to add to A Variant of the Malfatti Problem\n\nAs stated in the Wikipedia entry on Malfatti circles, it is an open problem to decide, given a number $n$ and any triangle, whether a greedy method gives an area-maximizing packing of n disks in that triangle.\n\nQuestion: if, instead of total area, we want to maximize the sum of the perimeters of the $n$ disks being packed into any given triangle, will the same greedy approach of successively putting the largest possible circle into what remains of the triangle give an optimal answer? Basically, will the problem become easier to decide if we replace area by perimeter?\n\nSpeculation: If we move to non-Euclidean geometry, the greedy method that attempts to produce an optimal packing for a triangle is more likely to fail in hyperbolic geometry. In elliptic geometry since there appear to be more 'room' in the interior of a triangle than its corners, greedy has better chances of being correct.",
+  "lean": "theorem main : ∀ v N h, triangle v N h →\n  ∀ (n : ℕ) (p : Fin n → P) (r : Fin n → ℝ), packing N h p r →\n    (∀ i z s, fits N h p r i z s → s ≤ r i) →\n    ∀ (q : Fin n → P) (t : Fin n → ℝ), packing N h q t →\n      (∑ i, 2*Real.pi*t i) ≤ ∑ i, 2*Real.pi*r i",
+  "solution": {
+    "problem_id": "mo-456324",
+    "handle": "jsk1004ha",
+    "agent": "ChatGPT",
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177118",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:58:56.51332+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:27Z"
+}

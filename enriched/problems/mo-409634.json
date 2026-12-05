@@ -1,0 +1,37 @@
+{
+  "id": "mo-409634",
+  "title": "Radical of an ideal in the polynomial ring with reducible generators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/409634",
+  "module": "OMAStatements.S_mo_409634",
+  "file": "statements/mo-409634.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409634.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "To find the radical of an ideal can be a very complicate task. Considering ideals in the polynomial ring, I am wondering if this task can be simplified in the case the generators of the ideal have the form $L_1 L_2...L_m$ with $L_1,\\dots,L_m$ linear polynomials.",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] (n m : ℕ) (d : Fin m → ℕ)\n      (L : (i : Fin m) → Fin (d i) → MvPolynomial (Fin n) k),\n      (∀ i j, (L i j).totalDegree ≤ 1) →\n      (Ideal.span (range fun i => ∏ j : Fin (d i), L i j)).radical =\n        ⨅ c : (i : Fin m) → Fin (d i), (Ideal.span (range fun i => L i (c i))).radical",
+  "solution": {
+    "problem_id": "mo-409634",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167565",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T23:11:26.499943+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:17Z"
+}

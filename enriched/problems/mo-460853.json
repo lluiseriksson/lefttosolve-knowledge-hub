@@ -1,0 +1,36 @@
+{
+  "id": "mo-460853",
+  "title": "Can we construct close martingales if their terminal marginal laws are close?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/460853",
+  "module": "OMAStatements.S_mo_460853",
+  "file": "statements/mo-460853.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460853.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M=(M_t)_{0\\le t\\le 1}$ be a real-valued continuous martingale. Let $\\mu := {\\rm Law}(M_1)$ and $\\varepsilon \\in (0,1)$. For any $\\nu$ satisfying $W_2(\\mu,\\nu)\\le \\varepsilon$, can we construct two continuous martingales $X, Y$ (on suitable probability space) such that\n\n$${\\rm Law}(X)={\\rm Law}(M),\\quad {\\rm Law}(Y_1)=\\nu,\\quad \\mathbb E\\big[\\sup_{0\\le t\\le 1}|X_t-Y_t|^2\\big]\\le 8\\varepsilon^2?$$\n\nPS : We assume $\\mu,\\nu$ both admit finite second order moment, and $W_2$ denotes the Wasserstein distance of order $2$.\n\nSome thoughts : As mentioned below, the difficult step is to construct a \"continuous\" martingale by taking conditional expectation. I did some attempts as follows :\n\nStep 1. Take first a discrete martingale, denoted by $M^n:=(M^n_{t_k})_{0\\le k\\le n}$ such that ${\\rm Law}(M)\\approx {\\rm Law}(M^n)$;\n\nStep 2. Using the result Can every discrete martingale be embedded in a continuous martingale? where we notice that we approximate further $M^n$ by a continuous martingale $N^n$ whose natural filtration can be quite \"Brownian\";\n\nStep 3. Approximate $N^n_1$ by $Y_1$ (using Skorokhod representation theorem) and then take conditional expectation of $Y_1$ with respect to …",
+  "lean": "theorem main :\n    ∀ (Ω : Type u) [MeasurableSpace Ω] (P : Measure Ω) (M : Ω → Paths),\n      IsProbabilityMeasure P → IsContinuousMartingale P M →\n      ∀ (ν : Measure ℝ) (ε : ℝ),\n        IsProbabilityMeasure ν → 0 < ε → ε < 1 →\n        let μ := P.map (fun ω => M ω 1)\n        MemLp id 2 μ → MemLp id 2 ν →\n        wassersteinSquared μ ν ≤ ENNReal.ofReal (ε ^ 2) →\n        ∃ (Ω' : Type u) (m' : MeasurableSpace Ω'),\n          letI : MeasurableSpace Ω' := m'\n          ∃ (Q : Measure Ω') (X Y : Ω' → Paths),\n            IsProbabilityMeasure Q ∧ IsContinuousMartingale Q X ∧\n            IsContinuousMartingale Q Y ∧\n            Q.map X = P.map M ∧ Q.map (fun ω => Y ω 1) = ν ∧\n            (∫⁻ ω, ENNReal.ofReal (dist (X ω) (Y ω) ^ 2) ∂Q) ≤\n              ENNReal.ofReal (8 * ε ^ 2)",
+  "solution": {
+    "problem_id": "mo-460853",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12912#proofs/mo-460853.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T23:25:43.34533+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:12Z"
+}

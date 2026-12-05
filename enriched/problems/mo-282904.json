@@ -1,0 +1,36 @@
+{
+  "id": "mo-282904",
+  "title": "About prime numbers and the sums of three distinct cubes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282904",
+  "module": "OMAStatements.S_mo_282904",
+  "file": "statements/mo-282904.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282904.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am not a professional mathematician, but I believe this question is not something unprofessional (for example, like solving for $x$ in the following: $\\sqrt{x} + \\sqrt{15 + x} = 15$) if you know what I mean. The reason being is because I cannot find solutions to the following equation through a not so exhausting algebraic method (for example, trial and error): $$a^3 + b^3 + c^3 = \\left\\{d^3 : a, b, c, d \\in \\mathbf{P}\\right\\}$$ $\\mathbf{P}$ denotes the set of prime numbers, and I can only try to find solutions through some computer power using Ramanujan's Formula for certain integer solutions to the equation. This is where I found only one solution for which $0 < a < b < c \\leqslant 2000$. $$193^3 + 461^3 + 631^3 = 709^3$$ However I grew curious to see whether there are other solutions. I have found many other near-solutions where $a, b, c, d$ are all prime except for one of the variables. Let the non-prime equal $k$ where $k = a, b, c$ or $d$, then it seems like $k$ is always the product of two primes, thus $k$ is semi-prime. And in my search, I have only come across one solution where $k$ is the product of two adjacent (neighbouring) primes. $$109^3 + 293^3 + 437^3 = …",
+  "lean": "theorem main : ∀ a b c d : ℕ, 0 < a → 0 < b → 0 < c → a ^ 3 + b ^ 3 + c ^ 3 = d ^ 3 →\n    (3 ∣ a → 3 ∣ b ∨ 3 ∣ c ∨ 3 ∣ d) ∧ (3 ∣ b → 3 ∣ a ∨ 3 ∣ c ∨ 3 ∣ d) ∧\n    (3 ∣ c → 3 ∣ a ∨ 3 ∣ b ∨ 3 ∣ d) ∧ (3 ∣ d → 3 ∣ a ∨ 3 ∣ b ∨ 3 ∣ c)",
+  "solution": {
+    "problem_id": "mo-282904",
+    "handle": "t1c1",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/79954",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:48:14.382017+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:09Z"
+}

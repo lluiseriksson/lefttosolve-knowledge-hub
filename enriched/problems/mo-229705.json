@@ -1,0 +1,36 @@
+{
+  "id": "mo-229705",
+  "title": "Density of ratios of an arbitrary increasing sequence of prime numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/229705",
+  "module": "OMAStatements.S_mo_229705",
+  "file": "statements/mo-229705.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-229705.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that the set $\\left\\{ \\frac{p}{q} : p,q \\textrm{ prime numbers }\\right\\}$ is dense in the positive real numbers $\\mathbb{R}_{>0}$. Not having a background in number theory, I ask myself the following:\n\nLet $\\mathbf{p}:=\\{p_n\\}_{n\\geq 1}$ be a strictly increasing sequence of prime numbers.\n\nIs there any sensible condition I could impose on $\\mathbf{p}:=\\{p_n\\}_{n\\geq 1}$ such that the set $ A(\\mathbf{p}):=\\left\\{ \\frac{p_n}{p_m} : m,n\\geq 1\\right\\}$ is dense in $\\mathbb{R}_{>0}$?",
+  "lean": "theorem main :\n    ∃ p : ℕ → ℕ, StrictMono p ∧ (∀ n, (p n).Prime) ∧\n      ∀ m n : ℕ, ((p n : ℝ) / (p m : ℝ)) ∉ Set.Ioo (1 / 2 : ℝ) 1",
+  "solution": {
+    "problem_id": "mo-229705",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177168",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:58:56.490253+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:07Z"
+}

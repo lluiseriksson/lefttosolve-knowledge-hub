@@ -1,0 +1,36 @@
+{
+  "id": "mo-249207",
+  "title": "Homeomorphism Between $C([0,1])$ and $C([0,1]^2)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/249207",
+  "module": "OMAStatements.S_mo_249207",
+  "file": "statements/mo-249207.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249207.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that there cannot be a homeomorphism between $\\mathbb{R}$ and $\\mathbb{R^2}$ because if we remove the origin from $\\mathbb{R}$ the space becomes disconnected, but if we remove the origin from $\\mathbb{R^2}$ the resulting space is connected.\n\nMy question is, does there exist an analogous result showing that there cannot be a homeomorphism between $C([0,1])$ and $C([0,1]^2)$ where the sets of continuous functions have the topology induced by the sup-norm $\\|f\\| = \\max_{x} |f(x)|$?",
+  "lean": "theorem main :\n    IsEmpty (C(Set.Icc (0 : ℝ) 1, ℝ) ≃ₜ C(Set.Icc (0 : ℝ) 1 × Set.Icc (0 : ℝ) 1, ℝ))",
+  "solution": {
+    "problem_id": "mo-249207",
+    "handle": "parker-spec",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177314",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:03:46.646509+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:24Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-81919",
+  "title": "Can you randomly sample graphs with quadratic growth?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/81919",
+  "module": "OMAStatements.S_mo_81919",
+  "file": "statements/mo-81919.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-81919.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{G}$ be the set of all infinite connected graphs with the following properties:\n\n• Every vertex has $4$ neighbors\n\n• For every vertex, there are $8$ vertices that have distance exactly $2$ from it.\n\n• For every vertex, there are $12$ vertices that have distance exactly $3$ from it.\n\n• ...\n\n• For every vertex, there are $4n$ vertices that have distance exactly $n$ from it.\n\n• ...\n\nIn other words, the size of any ball of radius $r$ is required to be $r^2+(r+1)^2$. As an example, the infinite square grid is an element of $\\mathcal{G}$.\n\nLet $\\mathcal{G}_r$ be the set of radius $r$ balls that occur as subgraphs of graphs in $\\mathcal{G}$.\n\nIs there a nice (efficient) way to randomly produce graphs in $\\mathcal{G}_r$, such that every graph in $\\mathcal{G}_r$ has a nonzero chance of being produced?",
+  "lean": "theorem main : grid.Connected ∧\n    ∀ (v : ℤ × ℤ) (n : ℕ), 1 ≤ n → {w : ℤ × ℤ | grid.dist v w = n}.ncard = 4 * n",
+  "solution": {
+    "problem_id": "mo-81919",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-81919.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T23:11:47.76424+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:17Z"
+}

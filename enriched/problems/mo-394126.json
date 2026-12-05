@@ -1,0 +1,36 @@
+{
+  "id": "mo-394126",
+  "title": "Characterization of tempered distributions from tempered sequences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/394126",
+  "module": "OMAStatements.S_mo_394126",
+  "file": "statements/mo-394126.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394126.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{D}(\\mathbb{R})$ be the space of compactly supported and infinitely smooth functions for its usual topology. Let\n$\\mathcal{D}'(\\mathbb{R})$ be the topological dual of $\\mathcal{D}(\\mathbb{R})$, i.e. the space of Schwartz' distributions. We also consider the space of smooth and rapidly decaying functions $\\mathcal{S}(\\mathbb{R})$ and its dual, the space $\\mathcal{S}'(\\mathbb{R})$ of tempered distributions.\n\nBy analogy, we define the space $\\mathcal{S}(\\mathbb{Z})$ of rapidly decaying sequences and its dual, the space $\\mathcal{S}'(\\mathbb{Z})$ of tempered sequences (i.e. sequences that are bounded by some polynomial).\n\nI am wondering if the following characterization is correct.\n\nConjecture: A distribution $f \\in \\mathcal{D}'(\\mathbb{R})$ is tempered if and only if, for any $\\varphi \\in \\mathcal{D}(\\mathbb{R})$, the sequence $(\\langle f, \\varphi (\\cdot - k) \\rangle)_{k \\in \\mathbb{Z}} \\in \\mathcal{S}'(\\mathbb{Z})$.\n\nI could prove the direct implication, but not the other one. And I could also not provide a counterexample. Any insight is welcome.",
+  "lean": "theorem main :\n    ∀ f : 𝓓'((⊤ : Opens ℝ), ℂ), IsTempered f ↔ HasTemperedTranslateSequences f",
+  "solution": {
+    "problem_id": "mo-394126",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177137",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:58:56.352098+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:28Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-352231",
+  "title": "Cardinality of the set of continuous functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/352231",
+  "module": "OMAStatements.S_mo_352231",
+  "file": "statements/mo-352231.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352231.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $(X,\\tau)$ and $(Y,\\sigma)$ are topological spaces. Let $F(X,Y)$ be the set of continuous functions $X\\rightarrow Y$. I want to compute the cardinality of $F(X,Y)$. It depends not only on cardinalities $|X|$ and $|Y|$ but on the topologies as well: just imagine what happens if $X$ or $Y$ is discrete.\n\nQuestion: is it possible to write some \"topological invariants\" $|\\tau|$ and $|\\sigma|$ that yield the following explicit formula:\n$$|F(X,Y)| = \\Theta (|X|,|Y|,|\\tau|,|\\sigma|)$$ \n\nI am sorry for being sloppy: I really need to clarify what a formula is. Ideally, $|\\tau|$ would be a collection of cardinals and the formula will be given in the cardinal arithmetic. However, I would be glad to have any other method of computing the cardinality. Thus, \"the formula\" may be something more general.",
+  "lean": "theorem main : ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],\n    #(C(X, Y)) = Cardinal.sum (fun P : Opens Y → Opens X =>\n      Cardinal.prod fun x : X => #(profileFiber P x))",
+  "solution": {
+    "problem_id": "mo-352231",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181177#proofs/mo-352231.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T05:45:19.666774+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:30Z"
+}

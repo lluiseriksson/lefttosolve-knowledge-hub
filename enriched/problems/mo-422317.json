@@ -1,0 +1,36 @@
+{
+  "id": "mo-422317",
+  "title": "How far is a countably infinite reduced abelian $p$-group from being an infinite direct sum?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/422317",
+  "module": "OMAStatements.S_mo_422317",
+  "file": "statements/mo-422317.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422317.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question Let $G$ be a countably infinite reduced abelian $p$-group. Is it always possible to write it has an infinite direct sums of non-trivial groups? If it is not true, how far is $G$ from being an infinite direct sum?\n\nOn one hand, by Prüfer's second theorem, the answer is true if $G$ has no elements of infinite height.\nOn the other hand, if $G$ has an element of infinite heigth and $G\\cong\\bigoplus_{i\\geq 1} L_i$, at least one of the $L_i$ has an element of infinite height (and is decomposable).\n\nNow, any reduced $G$ with an element of infinite height can be factored has $G= G_1\\times H_1$ with $H_1$ cyclic. In fact, on can take $H_1=C_{p^n}$ whenever $G$ has an element of order $p$ and height $n-1$. Since $G_1$ contains an element of infinite height, we can repeat this procedure. That is, for all $j\\geq 1$ we have a decomposition\n$$G=G_j\\oplus\\bigoplus_{i=1}^jH_i.$$\nLet $K$ be the intersection of the decreasing sequence $(G_i)_{i\\geq 1}$. Then $G$ contains the direct sum $K\\oplus\\bigoplus_{i\\geq1}H_i$. If the $H_i$ have bounded orders, $\\bigoplus_{i\\geq1}H_i$ is a direct factor of $G$ and we are done.\nWe can assume that this is the case as soon as $G$ has infinitely many …",
+  "lean": "theorem main :\n    ∀ (p : ℕ) (G : Type) [AddCommGroup G] [Countable G] [Infinite G],\n      p.Prime → IsAddPGroup p G → IsReduced G →\n        ∃ (ι : Type) (_ : Infinite ι) (H : ι → AddSubgroup G),\n          (∀ i, H i ≠ ⊥) ∧ DirectSum.IsInternal H",
+  "solution": {
+    "problem_id": "mo-422317",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177264",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T06:03:46.656477+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:06Z"
+}

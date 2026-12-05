@@ -1,0 +1,37 @@
+{
+  "id": "mo-87548",
+  "title": "Catalan objects associated to a univariate polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/87548",
+  "module": "OMAStatements.S_mo_87548",
+  "file": "statements/mo-87548.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-87548.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a monic degree $n$ polynomial $f(z)$ with no double roots, and a phase $0\\leq \\theta < \\pi$, there are natural constructions which associate to this data:\n\na noncrossing matching on $2n$ vertices, and\n\na triangulation of an $n+2$-gon. \n\nThese objects are both counted by Catalan numbers, leading me to feel that there should be some connection. It is not the case that the fibres of the two maps are the same, and I will say more below about how they are clearly different. My question is: what is the connection? \n\nLet me now explain the constructions. Consider the points $z$ in $\\mathbb C$ such that arg($\\pm f(z)$)$=\\theta$. Generically, this consists of $n$ unbounded curves, which, for large $|z|$, are evenly-spaces spokes of a wheel (with $2n$ spokes), and therefore can be interpreted as giving rise to a noncrossing matching. See Martin, Savitt, Singer and Savitt. As you tune $\\theta$, the matchings change in a nicely controlled way, as pairs of components meet and reconnect. Tuning from $\\theta=0$\nto $\\theta=\\pi$ results in $n-1$ of these reconnections, and the total effect is to rotate the diagram by one step. \n\nNow we consider how to produce the triangulation. I found out …",
+  "lean": "theorem main : ∀ n : ℕ, (BinaryTree.treesOfNumNodesEq n).card = catalan n",
+  "solution": {
+    "problem_id": "mo-87548",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-87548.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T23:11:55.08109+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:16Z"
+}

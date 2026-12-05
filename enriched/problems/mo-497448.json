@@ -1,0 +1,37 @@
+{
+  "id": "mo-497448",
+  "title": "Can image closures of polynomial maps of affine spaces always be surjectively parametrized?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/497448",
+  "module": "OMAStatements.S_mo_497448",
+  "file": "statements/mo-497448.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-497448.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a crosspost from my previous math.SE post.\n\nConsider an affine variety $X \\subseteq \\mathbb A^m$ (say, over $\\mathbb C$) that is the image closure of a polynomial map\n$$\\phi \\colon \\mathbb A^n \\to \\mathbb A^m, \\qquad X = \\overline{\\phi(\\mathbb A^n)}.$$\nIt is well-known that the (set-theoretic) image $\\phi(\\mathbb A^n)$ need not be (locally) closed but merely constructible. A standard example is $n=m=2$, $\\phi(x,y) = (x,xy)$.\n\nQuestion: If $X$ is of this form, then is there another map $\\psi \\colon \\mathbb A^N \\to \\mathbb A^m$ with $\\psi(\\mathbb A^N) = X$ (so actually surjective onto $X$)?\n\nFor $n=1$ this is true because any image of a map from $\\mathbb A^1$ is closed, see for example here. In the standard example above we can take $N=2$ and $\\psi(x,y)=(x,y).$ We suspect that the answer is no in general, but could not come up with any counterexample. We are also interested in criteria for when this is indeed possible.",
+  "lean": "theorem main :\n    ∀ (m n : ℕ) (p : Fin m → MvPolynomial (Fin n) ℂ),\n      ∃ (N : ℕ) (q : Fin m → MvPolynomial (Fin N) ℂ),\n        Set.range (evaluateMap q) = zariskiClosure (Set.range (evaluateMap p))",
+  "solution": {
+    "problem_id": "mo-497448",
+    "handle": "parton69",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167296",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:36:26.956975+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:11Z"
+}

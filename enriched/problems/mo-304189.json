@@ -1,0 +1,37 @@
+{
+  "id": "mo-304189",
+  "title": "Is there a converse of Abhyankar-Moh-Suzuki theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/304189",
+  "module": "OMAStatements.S_mo_304189",
+  "file": "statements/mo-304189.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304189.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following question is the same as this question; I ask it here, since I have not got any comments there (I really apologize if I should have waited some more time before asking it here; it is just that recently I have asked there also several related questions without getting any comments).\n\nLet $f=f(t),g=g(t) \\in k[t]$, $k$ is a field of characteristic zero.\n\nThe well-known theorem of Abhyankar-Moh-Suzuki says the following:\nIf $k[f,g]=k[t]$, then $\\deg(f) | \\deg(g)$ or $\\deg(g) | \\deg (f)$. (Actually, there is a version in any characteristic, but characteristic zero is good enough for me. Moreover, in view of the second remark below, perhaps it is better to assume that $k$ is also algebraically closed).\n\n Is there some kind of converse, namely, something like: \n If $\\deg(f) | \\deg(g)$ or $\\deg(g) | \\deg (f)$ and $f$ and $g$ satisfy property $P$, then $k[f,g]=k[t]$?\n\nOf course, property $P$ must include: $k(f,g)=k(t)$, but this alone is not enough, as $(f,g)=(t^6+t^2,t^3)$ shows; indeed, $k(t^6+t^2,t^3)=k(t^2,t^3)=k(t)$ but $k[t^6+t^2,t^3] \\subsetneq k[t]$.\nNotice that the condition that $\\deg(g) | \\deg(f)$ is quite 'artificial' since we just added $t^6=(t^3)^2$ to $t^2$, and …",
+  "lean": "theorem main : ∀ (k : Type) [Field k],\n    IntermediateField.adjoin k\n        {(RatFunc.X ^ 6 + RatFunc.X ^ 2 : RatFunc k), (RatFunc.X ^ 3 : RatFunc k)} = ⊤ ∧\n      Algebra.adjoin k\n        {(Polynomial.X ^ 6 + Polynomial.X ^ 2 : Polynomial k), (Polynomial.X ^ 3 : Polynomial k)} ≠ ⊤",
+  "solution": {
+    "problem_id": "mo-304189",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177170",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:58:57.275467+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:25Z"
+}

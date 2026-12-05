@@ -1,0 +1,37 @@
+{
+  "id": "mo-475054",
+  "title": "Bounded solutions of nonlinear third-order ODEs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/475054",
+  "module": "OMAStatements.S_mo_475054",
+  "file": "statements/mo-475054.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-475054.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in understanding the behavior of solutions to certain nonlinear third-order ODEs. Specifically, I am curious about conditions that guarantee all solutions remain bounded for $t \\in [0, +\\infty) $.\n\nTo provide some background, consider the following examples of linear ODEs:\n\n• $ x' = -x $\n\n• $ x'' = -x $\n\nThe solutions to both of these equations are bounded on $[0, +\\infty) $. Intuitively, the negative sign on the right-hand side acts as a \"negative feedback mechanism,\" pulling the solutions back towards the origin when they become too large.\n\nConversely, if we change the sign:\n\n• $ x' = x $\n\n• $ x'' = x $\n\nWe can easily see that these equations have unbounded solutions on $ [0, +\\infty) $.\n\nHowever, this intuition does not always hold. For instance, consider the third-order linear ODE:\n\n$$ x''' = -x $$\n\nDespite the negative feedback, the general solution includes terms that grow without bound as $ t \\to +\\infty $.\n\nMy question is:\n\nCan this phenomenon be extended to nonlinear ODEs? Specifically, does there exist a function $ f(x) $ such that the nonlinear third-order ODE:\n\n$$ x''' = -f(x) $$\n\nhas all its solutions bounded for $ t \\in [0, +\\infty) $?\n\nI am aware …",
+  "lean": "theorem main :\n    ∃ f : ℝ → ℝ,\n      LocallyLipschitz f ∧\n      (∀ x₀ v₀ a₀ : ℝ, ∃ x v a : ℝ → ℝ,\n        x 0 = x₀ ∧ v 0 = v₀ ∧ a 0 = a₀ ∧ IsThirdOrderSol f x v a) ∧\n      (∀ x v a : ℝ → ℝ, IsThirdOrderSol f x v a →\n        ∃ M : ℝ, ∀ t ≥ 0, |x t| ≤ M)",
+  "solution": {
+    "problem_id": "mo-475054",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177272",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:03:42.771445+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:25Z"
+}

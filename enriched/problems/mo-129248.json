@@ -1,0 +1,36 @@
+{
+  "id": "mo-129248",
+  "title": "On a differential inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/129248",
+  "module": "OMAStatements.S_mo_129248",
+  "file": "statements/mo-129248.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-129248.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question has probabilistic origins, but it would take too long to elaborate. $\\newcommand{\\ii}{\\boldsymbol{i}}$ $\\newcommand{\\bR}{\\mathbb{R}}$ $\\newcommand{\\eS}{\\mathscr{S}}$ \n\nFix a nonnegative Schwartz function $w:\\bR\\to \\bR$. For any positive integer $m$ let $V_m:\\bR^m\\to\\bR$ denote the Fourier transform of \n\n$$ w_m:\\bR^m\\to\\bR,\\;\\; w_m(x)=w(|x|^2/2). $$\n\nMore precisely\n\n$$ V_m(\\xi)=\\int_{\\bR^m} e^{-\\ii (x,\\xi)} w(|x|^2/2) dx. $$\n\n$V_m$ is an $O(m)$-invariant Schwartz function on $\\bR^m$ so that it has the form \n\n$$ V_m(\\xi)= f_m\\bigl(|\\xi|^2/2\\bigr), $$\n\nwhere $f_m$ is a smooth one-variable function, $[0,\\infty)\\ni r\\mapsto f_m(r)\\in\\bR$. \n\nThe function $f_m=f_{m,w}$ depends on the initial $w$. The dependence $w\\mapsto f_{m,w}$ is linear and can be explicitly described in terms of the Hankel transforms.\n\nDenote $\\newcommand{\\eF}{\\mathscr{F}}$ by $\\eF$ the class of $C^2$-functions $f:[0,\\infty)\\to \\bR$ such that\n\n$$ f'(0)< f'(r)+2rf''(r)<-f'(0),\\;\\;\\forall r>0. \\tag{1} $$\n\nIf we set $r=t^2/2$, $g(t)= f(r)=f(t^2/2)$, then \n$$ g''(t)=f'(t^2/2)+t^2f''(t^2/2)=f'(r)+2rf''(r), $$ \n\nand we can rephrase the above inequality as\n\n$$ |g''(t)|<|g''(0)|,\\;\\;\\forall t>0. …",
+  "lean": "theorem main :\n    ∃ w : SchwartzMap ℝ ℝ,\n      (∀ s : ℝ, 0 ≤ w s) ∧\n      (¬ ∀ k : ℕ, ∀ s : ℝ, 0 < s → 0 ≤ (-1 : ℝ) ^ k * iteratedDeriv k (⇑w) s) ∧\n      ∀ (n : ℕ) (t : ℝ), 0 < t →\n        |∫ x : EuclideanSpace ℝ (Fin (n + 1)),\n            (x 0) ^ 2 * w (‖x‖ ^ 2 / 2) * Real.cos (t * x 0)| <\n          ∫ x : EuclideanSpace ℝ (Fin (n + 1)), (x 0) ^ 2 * w (‖x‖ ^ 2 / 2)",
+  "solution": {
+    "problem_id": "mo-129248",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177123",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:58:56.22375+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:28Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-297929",
+  "title": "Set of subsequences with the same ultrafilter limit of the original sequence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/297929",
+  "module": "OMAStatements.S_mo_297929",
+  "file": "statements/mo-297929.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-297929.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathscr{U}$ be a free ultrafilter on the positive integers $\\mathbf{N}$ and fix $U \\in \\mathscr{U}$ such that $U$ is not cofinite (thanks J.D.Hamkins for the correction.)\n\nConsider the natural bijection between $(0,1]$ and the infinite $\\{0,1\\}$-sequences with infinitely many ones (written in base $2$).\n\nDefine also the sequence $x=(x_n)$ by $x_n=0$ if $n \\in U$ and $x_n=1$ otherwise, so that $x$ is $\\mathscr{U}$-convergent to $0$.\n\nHence, for each $\\omega \\in (0,1]$, we can consider the subsequence $x \\upharpoonright \\omega:=(x_{n_k})$, where the index $n_k$ is taken iff there is a $1$ in the corresponding representation of $\\omega$.\n\n Question. Is it possible that \n $$\nS:=\\left\\{\\omega \\in (0,1]:\\, (x\\upharpoonright \\omega)\\, \\text{ is }\\mathscr{U}-\\text{convergent to }0 \\right\\}\n$$ \n is not a meager set?",
+  "lean": "theorem main :\n    ∃ (𝒰 : Ultrafilter ℕ) (U : Set ℕ),\n      (𝒰 : Filter ℕ) ≤ Filter.cofinite ∧ U ∈ 𝒰 ∧ Uᶜ.Infinite ∧\n      ¬ IsMeagre {ω : ℝ | ω ∈ Set.Ioc (0 : ℝ) 1 ∧\n          Filter.Tendsto\n            (fun k : ℕ => Set.indicator Uᶜ (fun _ => (1 : ℝ)) (Nat.nth (fun n => n ∈ oneSet ω) k))\n            (𝒰 : Filter ℕ) (nhds 0)}",
+  "solution": {
+    "problem_id": "mo-297929",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177179",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:58:56.506784+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:08:27Z"
+}
