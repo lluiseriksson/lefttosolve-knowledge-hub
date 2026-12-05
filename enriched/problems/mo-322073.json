@@ -1,0 +1,36 @@
+{
+  "id": "mo-322073",
+  "title": "How many exceptional conductors are there?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/322073",
+  "module": "OMAStatements.S_mo_322073",
+  "file": "statements/mo-322073.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322073.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We say that a conductor $q$ is exceptional if there is a primitive quadratic character $\\chi$ modulo $q$ such that $L(s,\\chi)$ has a real zero $\\beta$ such that $\\beta > 1-c/\\log q$ (where $c$ is some tiny absolute constant).\n\nWe know from a result of Landau that if there is a sequence of such $q$, say $(q_i)$, then $q_{i+1}> q_i^C$ for some $C$ (another absolute constant).\n\nIt follows that the number of exceptional conductors $q$ in $[1,N]$ is $O(\\log\\log N)$. \n\n Is any better (unconditional) upper bound than this known, on the number of exceptional conductors in the interval $[1,N]$?\n\nIt is, of course, conjectured that there are no exceptional conductors at all.",
+  "lean": "theorem main : ∃ c : ℝ, 0 < c ∧\n    ∀ {q : ℕ}, 2 ≤ q → (hn : NeZero q) →\n      ∀ χ : DirichletCharacter ℂ q, χ.IsPrimitive → χ.IsQuadratic →\n        ∀ β : ℝ, 1 - c / Real.log (q : ℝ) < β → β < 1 →\n          χ.LFunction (β : ℂ) ≠ 0",
+  "solution": {
+    "problem_id": "mo-322073",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178206",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T07:14:27.583564+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:27:22Z"
+}

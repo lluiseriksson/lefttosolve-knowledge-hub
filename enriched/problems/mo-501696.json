@@ -1,0 +1,37 @@
+{
+  "id": "mo-501696",
+  "title": "When does a module homomorphism on a product module into the ground ring depend only on finitely many coordinates?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/501696",
+  "module": "OMAStatements.S_mo_501696",
+  "file": "statements/mo-501696.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-501696.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Obviously we assume the axiom of choice as it is obviously true.\n\nConsider a commutative unital ring $R$ with $0_R\\neq 1_R$.\nThe set $R^\\mathbb{N}$ of all functions from $\\mathbb{N}$ to $R$ is an $R$-module when endowed with pointwise addition and scalar multiplication.\n\nI want to understand the module $H:= \\operatorname{Hom}_R(R^\\mathbb{N},R)$, which consists of all $R$-linear maps from $R^\\mathbb{N}$ to $R$.\n\nIt is clear that every point evaluation map $\\pi_k : R^\\mathbb{N} \\to R$ is in $H$.\nIt follows that every finite linear combination $\\sum_{k=1}^n \\alpha_k \\pi_k$ with $n\\in\\mathbb{N}$ and $\\alpha_k\\in R$ is in $H$.\n\nMy question is\n\nIs it true that every $\\varphi\\in H$ is a finite linear combination of point evaluations?\n\nPartial results:\n\n• When $R$ is a field, then the answer is no. Just use Zorn to get a basis of the vector space $R^\\mathbb{N}$ and construct a linear map that depends on all coordinates. (It is even true that the dimension of the dual dual space of $R^\\mathbb{N}$ is at least the cardinality of the continuum, while the point evaluations span only a countably dimensional subspace. So in a way, \"most\" linear functionals are counter-examples.)\n\n• When …",
+  "lean": "theorem main : ¬ ∀ (R : Type) [CommRing R] [Nontrivial R] (φ : (ℕ → R) →ₗ[R] R),\n    ∃ (s : Finset ℕ) (α : ℕ → R), ∀ x : ℕ → R, φ x = ∑ k ∈ s, α k * x k",
+  "solution": {
+    "problem_id": "mo-501696",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178317",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:21:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:26:45Z"
+}

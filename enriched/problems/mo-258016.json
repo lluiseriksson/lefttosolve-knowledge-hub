@@ -1,0 +1,36 @@
+{
+  "id": "mo-258016",
+  "title": "The probability of having $\\omega(z_1\\dotsb z_\\kappa)<\\kappa$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/258016",
+  "module": "OMAStatements.S_mo_258016",
+  "file": "statements/mo-258016.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-258016.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The problem below is suggested by this one. \n\nSuppose that we are given $2k$ integers $x_1,\\dotsc,y_k$, and we want to find an integer $a$ so that $\\gcd(a+x_i,a+y_i)>1$ for each $i\\in[1,k]$. This is certainly possible if the product of any $\\kappa$ of the differences $y_i-x_i$ has at least $\\kappa$ distinct prime factors, for each $\\kappa\\in[1,k]$: for, by Hall's theorem, we can then associate with each $i\\in[1,k]$ a prime $p_i\\mid y_i-x_i$ so that all primes $p_1,\\dotsc,p_k$ are pairwise distinct, and then use the Chinese Remainder Theorem to find $a$ subject to $a\\equiv -x_i\\pmod{p_i}$, $i\\in[1,k]$.\n\nIntuitively, I would expect that for the ``random'' choice of $x_1,\\dotsc,y_k$ this should be possible. Can something of this sort be proved rigorously?\n\n Fix an integer $k\\ge 1$ and choose $z_1,\\dotsc,z_k\\in[1,N]$ at random, for $N$ large (or consider $[N,2N]$ instead). What is the probability that for every $\\kappa\\in[1,k]$, the product of any $\\kappa$ of the numbers $z_i$ has at least $\\kappa$ distinct prime factors?\n\nIf $k=1$, then the probability is $1-N^{-1}$ trivially; if $k=2$, then it still seems to be $1-O(N^{-1})$, in a slightly less obvious way. For any fixed $k$, the …",
+  "lean": "theorem main : ∀ (k : ℕ) (x y : Fin k → ℤ),\n    (∀ S : Finset (Fin k), S.card ≤ (∏ i ∈ S, (y i - x i)).natAbs.primeFactors.card) →\n      ∃ a : ℤ, ∀ i, 1 < Int.gcd (a + x i) (a + y i)",
+  "solution": {
+    "problem_id": "mo-258016",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178230",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:14:30.136135+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:27:13Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-471673",
+  "title": "Least number of circles required to cover a continuous function on $[a,b]$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/471673",
+  "module": "OMAStatements.S_mo_471673",
+  "file": "statements/mo-471673.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471673.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked this question on MSE here.\n\nGiven a continuous function $f :[a,b]\\to\\mathbb{R}$, what is the least number of closed circles with fixed radius $r$ required to cover the graph of $f$?\n\nIt is easy to prove (by using the extreme value theorem) that only finitely many circles are required to cover the graph of $f$, but how can I find the least number of circles? I don't think a closed form exists , but is there a solution, like an indefinite integral? If there isn't, is there an algorithm that can solve this problem?",
+  "lean": "theorem main :\n    ∀ (a b r : ℝ) (f : ℝ → ℝ), a ≤ b → ContinuousOn f (Set.Icc a b) → 0 < r →\n      ∃ s : Finset (EuclideanSpace ℝ (Fin 2)),\n        ∀ x ∈ Set.Icc a b, ∃ c ∈ s, dist !₂[x, f x] c ≤ r",
+  "solution": {
+    "problem_id": "mo-471673",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178228",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:17:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:27:19Z"
+}

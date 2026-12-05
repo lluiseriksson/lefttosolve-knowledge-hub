@@ -1,0 +1,36 @@
+{
+  "id": "mo-343295",
+  "title": "Do these Zariski-dense subgroups of complex Chevalley group have non-empty intersection with this Bruhat cell?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/343295",
+  "module": "OMAStatements.S_mo_343295",
+  "file": "statements/mo-343295.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343295.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a complex Chevalley group (not necessarily adjoint type) with $\\operatorname{\\mathbb{C}-rank}\\geq2$ and let $H$ be a normal subgroup of $G(\\mathbb Z)$ with a finite index (so $H$ is Zariski dense in $G$). \n\nLet $T$ a maximal torus in $G$ and $B$ a Borel subgroup containing $T$, let $w_{\\alpha_1},...,w_{\\alpha_n}$ represent the simple reflections of the Weyl group in $G$.\nFrom Steinberg's 1967-68 Yale lectures $w_α(t)=x_α(t)x_{−α}(−t^{−1})x_α(t),w_α:=w_α(1)$ where $x_α(t)$ is the root element in $G$.\n\nDenote $w:=w_{\\alpha_1}\\cdots w_{\\alpha_n}$ now\n\n is it true that $H∩BwB$ is necessarily non-empty?\n\nThe answer can be positive if the answer to this is positive:\n\n does $\\bigcup_{A\\in G(\\mathbb{Z})} A^{-1}BwBA$ Zariski-dense in $G$?\n\nWhen $G=\\operatorname{SL}_{n}(\\mathbb C)$ we get that $w$ is the permutation matrix of $(123..n)$ when $B$ is the upper triangular matrices and $T$ the diagonal matrices. Then since $J=\\{A\\in \\operatorname{SL}_{n}(\\mathbb C)|\\operatorname{disc}(A)\\neq 0\\}$ is Zariski open there is a $g\\in J\\cap H$ and since every element of $J(\\mathbb Z)$ is similar in $\\operatorname{SL}_{n}(\\mathbb Z)$ to some $b_1wb_2$ ,$b_i\\in B$ and $H$ is normal, we get …",
+  "lean": "theorem main : ∀ (H : Subgroup GZ), H.Normal → H.FiniteIndex →\n    ∀ P : M, P.det = 1 → ∃ a ∈ H, ∃ U V : M, borel U ∧ borel V ∧\n      matC a * P = P * (U * c * V)",
+  "solution": {
+    "problem_id": "mo-343295",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-343295.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:44:43.844783+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:26:57Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-476199",
+  "title": "Solving a system of exponential Diophantine equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/476199",
+  "module": "OMAStatements.S_mo_476199",
+  "file": "statements/mo-476199.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476199.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to find solutions to the system $p^x+q=q^y+r=r^z+p$ where $p,q,r$ are primes and $x,y,z$ are integers greater than $2$.\n\nSo far, I have only found that at most one among $x$, $y$, and $z$ can be even (factoring the two even powers), and if all of them are odd numbers, then there is only one residual class for $p$, $q$, and $r$ modulo $24$ (i.e., $a^x \\equiv a \\pmod{24}$ if $x$ is odd and $a$ coprime to $24$).\\\nAny references to similar problems or ideas to make progress would be appreciated!",
+  "lean": "theorem main :\n    ∀ p q r x y z : ℕ, p.Prime → q.Prime → r.Prime →\n      Nat.Coprime p 24 → Nat.Coprime q 24 → Nat.Coprime r 24 →\n      2 < x → 2 < y → 2 < z → Odd x → Odd y → Odd z →\n      p ^ x + q = q ^ y + r → q ^ y + r = r ^ z + p →\n      p % 24 = q % 24 ∧ q % 24 = r % 24",
+  "solution": {
+    "problem_id": "mo-476199",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178319",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:21:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:26:47Z"
+}

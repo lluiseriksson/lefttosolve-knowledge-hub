@@ -1,0 +1,36 @@
+{
+  "id": "mo-190890",
+  "title": "Zeta function double product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/190890",
+  "module": "OMAStatements.S_mo_190890",
+  "file": "statements/mo-190890.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-190890.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it possible to write the following double product in terms of the zeta function?\n\n\\begin{align}\n&\\prod_{i=1}^{\\infty}\\prod_{j=1}^{\\infty} \\frac{1}{1-(p_i\\ p_j)^{-s}}\n\\end{align}\n\nExtending the zeta function to semiprimes with\n\n\\begin{align}\n&\\prod _{i=1}^{\\infty}\\dfrac{1}{1 -\\ q_{i}^{\\ \\ -s}}\\\\\n\\end{align}\n\nwhere $q$ runs through the semiprimes is rewritable as\n\n\\begin{align}\n&\\left( \\prod_{i=1}^{\\infty}\\prod_{j=1}^{\\infty} \\frac{1}{1-(p_i\\ p_j)^{-s}}\\right)^{1/2}\\left( \\prod_{i=1}^{\\infty} \\frac{1}{1-(p_i{^2})^{-s}}\\right)^{1/2}\n\\end{align}\n\nThe last part can clearly be rewritten as $\\zeta(2s)^{1/2}$, but I don't know how I can rewrite the first part in terms of the zeta function.\n\nIn addition, I believe it may be that the triprime zeta function\n\n\\begin{align}\n&\\prod_{\\Omega(q)=3}^{}\\dfrac{1}{1 -\\ q^{\\ -s}}\\\\\n\\end{align}\n\ncan be written\n\n\\begin{align}\n&\\left(\\prod_{i=1}^{\\infty} \\prod_{j=1}^{\\infty}\\prod_{k=1}^{\\infty} \\frac{1}{1-(p_i\\ p_j\\ p_k)^{-s}}\\right)^{1/6}\\left( \\prod_{i=1}^{\\infty}\\prod_{j=1}^{\\infty} \\frac{1}{1-(p_i^{\\ 2}\\ p_j)^{-s}}\\right)^{1/2}\\left( \\prod_{i=1}^{\\infty} \\frac{1}{1-(p_i{^3})^{-s}}\\right)^{1/3}\n\\end{align}\n\nand the …",
+  "lean": "theorem main : ∀ S : Finset ℕ, (∀ p ∈ S, p.Prime) → ∀ s : ℝ, 1 < s →\n    ∏ q ∈ semiprimesOver S, eulerFactor s q =\n      (∏ i ∈ S, ∏ j ∈ S, eulerFactor s (i * j)) ^ (1 / 2 : ℝ) *\n        (∏ i ∈ S, eulerFactor s (i ^ 2)) ^ (1 / 2 : ℝ)",
+  "solution": {
+    "problem_id": "mo-190890",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-190890.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:32.449024+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:26:53Z"
+}

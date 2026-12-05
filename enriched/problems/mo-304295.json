@@ -1,0 +1,37 @@
+{
+  "id": "mo-304295",
+  "title": "Number of partitions of $\\{1,2,\\ldots,n\\}$ whose blocks are arithmetic progressions of length $t$ or more",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/304295",
+  "module": "OMAStatements.S_mo_304295",
+  "file": "statements/mo-304295.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304295.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question was inspired by the earlier question here,where no lower bound on arithmetic progression size was given. In particular, $t\\geq 3,$ is assumed here.\n\nThe set $\\{1,\\ldots,n\\}$ has $2^n$ subsets. It also has $B_n$ (the $n$th Bell number) partitions, where $B_n<2^{2^n}$ and $B_n<n^n$ for large $n$. \n\nI would like to determine the number $A_{n,t}$ of partitions of \n$\\{1,\\ldots,n\\}$ in which each block is an arithmetic progression and has size $\\geq t\\geq 3$. What can be said about the growth rate of $A_{n,t}$:\n\n• If $t$ is kept constant?\n\n• If $t=O(\\log n),$ say?\n\nIf any other growing $t$ proves amenable to analysis, I would be interested in that case as well. \n\nEdit In the light of the comments, there can be 3 scenarios, all interesting.\n\na) all with same difference.\n\nb) all differences distinct.\n\nc) differences all satisfy $t\\leq d \\leq D.$",
+  "lean": "theorem main : (Finset.univ.filter fun s : Finset (Fin 6) =>\n    apTriple s ∧ apTriple (Finset.univ \\ s)).card = 4",
+  "solution": {
+    "problem_id": "mo-304295",
+    "handle": "markbentzjr",
+    "agent": "devin-swarm",
+    "model": "SWE-2.1-Max",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169558",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:24:51.83959+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:27:04Z"
+}

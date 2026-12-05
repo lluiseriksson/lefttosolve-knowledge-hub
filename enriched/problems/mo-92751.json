@@ -1,0 +1,36 @@
+{
+  "id": "mo-92751",
+  "title": "Finite Field Grassmannians as Homogeneous Spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/92751",
+  "module": "OMAStatements.S_mo_92751",
+  "file": "statements/mo-92751.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-92751.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the real Grassmannian Gr$(N,k)$ we have the well-known isomorphism \n$$\n\\text{Gr}(N,k) = O(N)/(O(k) \\times O(N-k))\n$$ \nFor the complex case, we have\n$$\n\\text{Gr}(N,k) = U(N)/(U(k) \\times U(N-k))\n$$ \nI would like to know if anything like this holds in the finite field setting, ie can the finite field Grassmannians be described as a homogeneous space of an algebraic group over a finite field, or something like this?",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [Finite K] (n k : ℕ)\n    (P : Submodule K (Fin n → K)), Module.finrank K P = k →\n    Nonempty ({Q : Submodule K (Fin n → K) // Module.finrank K Q = k} ≃\n      ((Fin n → K) ≃ₗ[K] (Fin n → K)) ⧸\n        MulAction.stabilizer ((Fin n → K) ≃ₗ[K] (Fin n → K)) P)",
+  "solution": {
+    "problem_id": "mo-92751",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-92751.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T23:12:03.72347+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:27:10Z"
+}

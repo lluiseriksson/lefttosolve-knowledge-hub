@@ -1,0 +1,36 @@
+{
+  "id": "mo-432243",
+  "title": "The map $\\mathbb{Z}[S] \\rightarrow \\lim_i \\mathbb{Z}[S_i]$ is injective",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/432243",
+  "module": "OMAStatements.S_mo_432243",
+  "file": "statements/mo-432243.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432243.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the proof of proposition 2.1. of Analytic.pdf there is the following map: Let $S = \\lim_i S_i$ a profinite set. Let $p_i: S \\rightarrow S_i$ be the projection. We can define the following map using the universal property of the limit and of the free abelian group:\n\\begin{align*}\n\\iota_T: \\mathbb{Z}[\\mathrm{Cont}(T,S)] &\\longrightarrow \\lim_i \\underline{\\mathbb{Z}[S_i]}(T) =\\lim_i \\mathrm{Cont}(T,\\mathbb{Z}[S_i]) \\\\\n\\sum_{k \\leq N} n_k [f_k] &\\longmapsto \\left( t \\mapsto \\sum_{k \\leq N} n_k [p_i(f_k(t))] \\right)_i \n\\end{align*}\nIn the proof professors Scholze and Clausen claim that the first step is to check that this map is injective for $T = *$ a point, but I could not prove it. What I managed to do is to show that for $N = 1,2,3,4,5$ if $\\sum_{k \\leq N} n_k [f_k]$ is in the kernel, then $n_k = 0$. But with my method is necessary to separate in a lot of cases and for arbitrary $N$ it gets messy.\n\nHow to prove that $\\iota_*$ is injective?",
+  "lean": "theorem main : ∀ {I : Type u} [SmallCategory I] [IsCofiltered I] (F : I ⥤ FintypeCat.{u})\n    (c : Cone (F ⋙ FintypeCat.toProfinite)), IsLimit c →\n    Function.Injective (iota F c)",
+  "solution": {
+    "problem_id": "mo-432243",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178291",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:21:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:27:17Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-302049",
+  "title": "Refined f- and h-partition polynomials of the associahedra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/302049",
+  "module": "OMAStatements.S_mo_302049",
+  "file": "statements/mo-302049.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302049.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The f-polynomials, $F_n(x)$ (cf. OEIS A126216, A033282, and A086810), and the h-polynomials, $H_n(x)$ (cf. A001263, the Narayana polynomials), of the family of simple convex polytopes the associahedra for the Coxeter group $A_n$, or Stasheff polytopes, are related by the simple analytic equation\n\n$$F_n(x-1) = H_n(x).$$\n\nMcCammond in \"Noncrossing partitions in surprising locations\" presents a geometric/combinatoric path between the f- and h-polynomials of associahedra.\n\nThe f-polynomial $F_n(x)$ enumerates (is the o.g.f. of) the number of k-dimensional faces of the n-dimensional associahedron. Refined, signed versions of the f-polynomials for the associahedra, enumerating and labelling to a finer degree the faces of the associahedra, are given in A133437 as \n\n$$FP_n(a_1,a_2,...) = (1/n!) [g(x)D_x]^n x|_{x=0}$$\n\nwith\n\n$$g(x) = 1 / D_x f(x)= 1/ [a_1 + 2a_2 x + \\cdots].$$\n\nThese partition polynomials give the coefficients of the power series that is the formal compositional inverse of the formal power series, or ordinary generating functions (o.g.f.s), \n\n$$f(x) = a_1 x + a_2 x^2 + \\cdots $$\n\nand also correspond to enumerating dissections by polygons of polygons (see \"Polygonal …",
+  "lean": "theorem main : ∃ e : FTree ≃ Blocks, ∀ t,\n    (e t).vertices = t.leaves ∧ (e t).sizes.map Nat.succ = t.arities",
+  "solution": {
+    "problem_id": "mo-302049",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-302049.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:44:37.374119+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:26:58Z"
+}

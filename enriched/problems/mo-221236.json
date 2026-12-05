@@ -1,0 +1,37 @@
+{
+  "id": "mo-221236",
+  "title": "The cofinality of $(\\mathbb{N}^\\kappa,\\le)$ for uncountable $\\kappa$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/221236",
+  "module": "OMAStatements.S_mo_221236",
+  "file": "statements/mo-221236.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-221236.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a partially ordered set $P$, a set $A\\subseteq P$ is cofinal if for each element of $P$ there is a larger element in $A$. The cofinality of $P$, ${\\rm cof}(P)$, is the minimal cardinality of a cofinal family in $P$.\n\nLet $\\kappa$ be an infinite cardinal number.\nConsider the set $\\mathbb{N}^\\kappa$ of all functions from $\\kappa$ to $\\mathbb{N}$ (equivalently, $\\kappa$-sequences of natural numbers), with the pointwise partial order: $f\\le g$ if $f(\\alpha)\\le g(\\alpha)$ for all $\\alpha<\\kappa$.\n\nLet \n$$f(\\kappa):={\\rm cof}(\\mathbb{N}^\\kappa,\\le).$$\nThe cardinal $f(\\aleph_0)$ is the well-understood dominating number $\\mathfrak{d}$, which is consistently any cardinal of uncountable cofinality that is not larger than the continuum (see Blass).\n\nBasic facts include:\n\n• For cardinal numbers $\\kappa\\le\\mu$, we have that $f(\\kappa)\\le f(\\mu)$:\nA projection of a cofinal family in $\\mathbb{N}^\\mu$ on the first $\\kappa$ corrdinates is cofinal in $\\mathbb{N}^\\kappa$.\n\n• $\\kappa<f(\\kappa)$: Given $\\{h_\\alpha:\\alpha<\\kappa\\}\\subseteq\\mathbb{N}^\\kappa$, define $h(\\alpha):=h_\\alpha(\\alpha)+1$ for all $\\alpha<\\kappa$.\n\n• The value of $f(\\kappa)$ with \"$\\le$\" replaced by eventual dominance …",
+  "lean": "theorem main : ∀ (κ : Type*) [Infinite κ], Cardinal.mk κ < Order.cof (κ → ℕ)",
+  "solution": {
+    "problem_id": "mo-221236",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178273",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T07:17:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:27:20Z"
+}

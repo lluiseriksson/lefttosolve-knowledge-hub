@@ -1,0 +1,36 @@
+{
+  "id": "mo-200814",
+  "title": "Factorization of antiderivative of minimal polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/200814",
+  "module": "OMAStatements.S_mo_200814",
+  "file": "statements/mo-200814.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200814.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In any totally real number field, is there an element whose minimal polynomial has the property that its antiderivative factors completely over the rationals?\n(I’ll let you choose whichever constant of integration you want).\n\nI actually need the answer for a discrete antiderivative (i.e. the inverse of q(z+1)-q(z)).\nI was able to show this for quadratic number fields, but it seems nontrivial even then.",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] [NumberField K] [NumberField.IsTotallyReal K],\n      ∃ α : K, IntermediateField.adjoin ℚ {α} = ⊤ ∧\n        ∃ F : ℚ[X], derivative F = minpoly ℚ α ∧ F.Splits",
+  "solution": {
+    "problem_id": "mo-200814",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168683",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:24:43.494597+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:27:06Z"
+}

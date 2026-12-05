@@ -1,0 +1,36 @@
+{
+  "id": "mo-124959",
+  "title": "Smallest class of rings closed under familiar operations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/124959",
+  "module": "OMAStatements.S_mo_124959",
+  "file": "statements/mo-124959.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-124959.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I start out with the ring $\\mathbb{Z}$, and call $\\mathcal{C}$ the smallest collection of (commutative, unital) rings closed under the following list of operations (which I am aware has some redundancy):\n\n • Localization\n\n • Taking quotients\n\n • Adding a variable: $A\\mapsto A[X]$\n\n • Completion with respect to an ideal\n\n • Tensor products\n\n • More generally: finite limits and colimits\n\nSince the tensor product of noetherian rings can be non-noetherian, I'm not even sure if everything in $\\mathcal{C}$ is noetherian. \n\n • Is there an easy-to-state characterization of which rings are in \n $\\mathcal{C}$? \n\n • Can much be said about what \"nice\" properties rings in $\\mathcal{C}$ have? \n (I'm interpreting \"nice\" pretty loosely here). \n\nI apologize in advance if this is well-known: even an answer of the form \"this is all worked out in [X]\" would be appreciated. \n\nEdit: I would also be quite happy if anything could be said about $\\mathcal{C}$ if we drop condition 6. \n\nEdit: It looks like my naive hope that the objects of $\\mathcal{C}$ might be \"nice\" is rather hopeless. If we drop conditions 5 and 6, then certainly everything in $\\mathcal{C}$ is noetherian. Here is one way in which …",
+  "lean": "theorem main : ¬ IsNoetherianRing pullback",
+  "solution": {
+    "problem_id": "mo-124959",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-124959.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:21.426576+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:26:55Z"
+}

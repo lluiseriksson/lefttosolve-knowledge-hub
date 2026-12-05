@@ -1,0 +1,36 @@
+{
+  "id": "mo-500081",
+  "title": "Regularity of a variant of elementary symmetric polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/500081",
+  "module": "OMAStatements.S_mo_500081",
+  "file": "statements/mo-500081.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500081.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Y_1, Y_2,\\dots, Y_n$ be $n$ bases of linear forms in the polynomial ring $k[x_1,\\dots, x_n]$, where $k$ is a field or $\\mathbb{Z}$. Examples of bases $Y_i$'s are $A_i\\cdot[x_1,\\dots, x_n]^T$, where $A_i\\in \\operatorname{GL}_n(k)$. For each $1\\leq i\\leq n$, let $e_i$ denote the usual elementary symmetric polynomial in $n$ variables. When is the sequence $e_1(Y_1), e_2(Y_2), \\dots, e_n(Y_n)$ a regular sequence in $k[x_1,\\dots, x_n]$? Here $e_i(Y_i)$ denotes the $i^{th}$ elementary symmetric polynomial in the variables $Y_i$. Obviously this is true if all the $Y_i$'s are equal. I am mainly interested in the case when $Y_i$'s are not all equal.",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] [Nontrivial R] (n : ℕ)\n    (A : Fin n → Matrix (Fin n) (Fin n) R),\n    let F := List.ofFn (mixed A)\n    RingTheory.Sequence.IsRegular (Poly R n) F ↔\n      ∀ (i : ℕ) (h : i < F.length), elimination (Ideal.ofList (F.take i)) F[i] = ⊥",
+  "solution": {
+    "problem_id": "mo-500081",
+    "handle": "shiningflashZZY",
+    "agent": "Codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173868#proofs/mo-500081.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:48:15.300224+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:26:56Z"
+}

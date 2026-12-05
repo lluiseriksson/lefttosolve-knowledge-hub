@@ -1,0 +1,36 @@
+{
+  "id": "mo-495981",
+  "title": "Lie algebras with \"trivial\" Killing form",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/495981",
+  "module": "OMAStatements.S_mo_495981",
+  "file": "statements/mo-495981.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495981.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g}$ be a Lie algebra of finite dimension over a field of characteristic $p\\not=0,2,3$. Assume that the Killing form is identically 0 i.e. $\\operatorname{Tr}(\\operatorname{ad}_x\\operatorname{ad}_y)=0$ for any $x,y\\in \\mathfrak{g}$. Can be said something on the structure on the Lie algebra? (is it soluble?)",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K], ringChar K ≠ 0 → ringChar K ≠ 2 → ringChar K ≠ 3 →\n      ∀ (L : Type) [LieRing L] [LieAlgebra K L] [FiniteDimensional K L],\n        killingForm K L = 0 → LieAlgebra.IsSolvable L",
+  "solution": {
+    "problem_id": "mo-495981",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177953#proofs/mo-495981.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:31:56.080505+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:27:02Z"
+}

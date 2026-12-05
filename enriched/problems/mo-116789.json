@@ -1,0 +1,36 @@
+{
+  "id": "mo-116789",
+  "title": "A generalization of the SET problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/116789",
+  "module": "OMAStatements.S_mo_116789",
+  "file": "statements/mo-116789.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-116789.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the lattice point problem, given $n$ and $d$, one seeks to find the least positive integer $f(n,d)$ such that every collection of $f(n,d)$ $d$-tuples of integers contains $n$ whose average is an integer $d$-tuple (geometrically, the centroid is a lattice point). Erdos, Ziv, and Ginsberg (1961) proved that $f(n,1)=2n-1$. In 2003 Christian Reiher and Carlos di Fiore proved that $f(n,2)=4n-3$. In the SET game, invented by Marsha Falco, there are 81 cards with four attributes of three types each. A set consists of three cards which, in each attribute, all agree or all disagree. The problem of finding the minimum number of cards that force a set is almost the same as the problem of finding $f(3,4)$, except in the SET problem repeated elements are not allowed. Davis and Maclagan, in The Mathematical Intelligencer, 25, No. 3, 2003, 33-40, state that the smallest number of cards that force a set is 21, and they prove that in the 5-dimensional version, the smallest number is 46. The authors mention that the SET problem can be generalized in different directions. Let us say that $g(n,d)$ is the least positive integer such that every collection of $g(n,d)$ $d$-tuples of integers chosen …",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → IsLeast {m : ℕ | 0 < m ∧ Forces n 1 m} (2 * n - 1)",
+  "solution": {
+    "problem_id": "mo-116789",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178211",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T07:14:29.880599+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:27:21Z"
+}

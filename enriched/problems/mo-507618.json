@@ -1,0 +1,37 @@
+{
+  "id": "mo-507618",
+  "title": "projective limit for pre-hilbert space and linear contraction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/507618",
+  "module": "OMAStatements.S_mo_507618",
+  "file": "statements/mo-507618.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507618.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A classic result establishes the existence of projective limits in the category of Hilbert spaces with linear contractions.\n\nI don't have a reference for this; I have a construction valid for pre-Hilbert spaces with linear contractions. Perhaps it's the same construction?\nWould a reader be kind enough to provide me with an easily accessible reference for the Hilbert case?\n\nMy construction is based on a result by Jordan and von Neumann (1935) which shows that a normed space is derived from an inner product if and only if it satisfies the parallelogram identity.\n\nI am, of course, not an expert on these matters (!) and Jochen Wengenroth's answer leaves me utterly perplexed.\nIn a very naïve way, I understand that the definition of the notion of projective limit on which Jochen relies is such that if a category has projective limits, then it has products.\n\nMy question is relative to the definition of the notion of “projective system in a category” given in the nLab.\n\nAnd I don't see why, with this definition, the existence of projective limits implies the existence of products. The set of indices is directed upwards.\nCan someone enlighten me?",
+  "lean": "theorem main :\n    ∀ (𝕜 : Type) [RCLike 𝕜],\n      (∀ (ι : Type) [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]\n        (H : ι → Type) [∀ i, NormedAddCommGroup (H i)] [∀ i, InnerProductSpace 𝕜 (H i)]\n        (T : ∀ (i j : ι), i ≤ j → H j →L[𝕜] H i),\n        (∀ i j h, IsContraction (T i j h)) →\n        (∀ i x, T i i le_rfl x = x) →\n        (∀ i j k (hij : i ≤ j) (hjk : j ≤ k) x, T i j hij (T j k hjk x) = T i k (hij.trans hjk) x) →\n        ∃ (L : Type) (_ : NormedAddCommGroup L) (_ : InnerProductSpace 𝕜 L)\n          (π : ∀ i, L →L[𝕜] H i),\n          ((∀ i, CompleteSpace (H i)) → CompleteSpace L) ∧\n          (∀ i, IsContraction (π i)) ∧\n          (∀ i j h x, T i j h (π j x) = π i x) ∧\n          ∀ (X : Type) [NormedAddCommGroup X] [InnerProductSpace 𝕜 X] (f : ∀ i, X →L[𝕜] H i),\n            (∀ i, IsContraction (f i)) →\n            (∀ i j h x, T i j h (f j x) = f i x) →\n            ∃! u : X →L[𝕜] L, IsContraction u ∧ ∀ i x, π i (u x) = f i x) ∧\n      ¬ (∃ (L : Type) (_ : NormedAddCommGroup L) (_ : InnerProductSpace 𝕜 L)\n            (p q : L →L[𝕜] 𝕜),\n          IsContraction p ∧ IsContraction q ∧\n          ∀ (f g : 𝕜 →L[𝕜] 𝕜), IsContraction f → IsContraction g →\n            ∃ u : 𝕜 →L[𝕜] L, IsContraction u ∧ ∀ x, p (u x) = f x ∧ q (u x) = g x)",
+  "solution": {
+    "problem_id": "mo-507618",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177953#proofs/mo-507618.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T00:31:56.96379+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:27:01Z"
+}

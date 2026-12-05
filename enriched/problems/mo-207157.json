@@ -1,0 +1,36 @@
+{
+  "id": "mo-207157",
+  "title": "Expressing a convex Polytope as a sublevel set of a function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/207157",
+  "module": "OMAStatements.S_mo_207157",
+  "file": "statements/mo-207157.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207157.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given an n-dimensional polytope $P$ in $\\mathbb R^n$, Given as a convex hull of a finite set of points, $S$ I would like to construct an expliict formula for a function $f\\colon \\mathbb R^n \\to \\mathbb R$ such that $P=\\left\\{x\\in\\mathbb R^n \\Big|\\ f(x) \\le 1\\right\\}$\nIs there any nice known closed formula? It seems that there should be one in existance, as everything is piecewise linear.\n\nMoreover, I would like to ask the same question in the case P is given as intersections of half planes (hence, the data I have are normal vectors to the plane and distance from the origin)\n\nThanks",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (s : Finset (E n)), s.Nonempty →\n       ∀ x : E n, (fromVertices s x ≤ 1 ↔\n         x ∈ convexHull ℝ (s : Set (E n)))) ∧\n    (∀ (n m : ℕ) (a : Fin m → E n →ₗ[ℝ] ℝ) (b : Fin m → ℝ),\n       ∀ x : E n, (fromHalfspaces a b x ≤ 1 ↔\n         ∀ i : Fin m, a i x ≤ b i))",
+  "solution": {
+    "problem_id": "mo-207157",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178204",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T07:14:27.675267+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:27:15Z"
+}

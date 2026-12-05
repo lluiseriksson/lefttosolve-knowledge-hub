@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a166245",
+  "title": "A166245: Numbers n such that the Collatz trajectory of n (iterate T(k)=k/2 if k is even, (3k+1)/2 if k is odd, A014682, starting at n and s",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 30,
+  "ref": "https://oeis.org/A166245",
+  "module": "OMAStatements.S_oeis_a166245",
+  "file": "statements/oeis-a166245.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a166245.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let T(n)=n/2 if n is even, (3n+1)/2 if n is odd. This function is the same as the one in the Collatz conjecture, 3x+1 problem, Kakutani's Problem, Syracuse problem etc. Then x is an element of the sequence iff T^k(x) <= x for all k. Several conjectures relating to the 3x+1 problem can be restated in terms of this set. For example: There are no nontrivial cycles iff the <= can be replaced with < in the definition of the sequence for x>2. x has bounded trajectory iff T^k(x) is an element of the sequence for some k. These two statements together are equivalent to the Collatz conjecture.",
+  "lean": "theorem main :\n    (noNontrivialCycles ↔ strictAtMembers) ∧\n    (∀ x : ℕ, 0 < x → ((∃ b : ℕ, ∀ k : ℕ, step^[k] x ≤ b) ↔ reachesMember x)) ∧\n    (collatzConjecture ↔ strictAtMembers ∧ ∀ x : ℕ, 0 < x → reachesMember x)",
+  "solution": {
+    "problem_id": "oeis-a166245",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77655",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-04T23:23:29.11625+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:27:07Z"
+}

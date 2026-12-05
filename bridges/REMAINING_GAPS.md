@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-05T07:16:07Z` (Cycle #179).
+Updated `2026-12-05T07:27:34Z` (Cycle #180).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -52,6 +52,8 @@ Updated `2026-12-05T07:16:07Z` (Cycle #179).
   - Open step: `oeis-a002070.R1.H2`
 - **`Erdos824.erdos_824.variants.pollack_pomerance`** (1 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap)
   - Open step: `Erdos824.erdos_824.variants.pollack_pomerance.R1.H1`
+- **`oeis-a398550`** (1 open steps remaining; repos: positive-grassmannian-plucker-chasm)
+  - Open step: `oeis-a398550.R1.H1`
 - **`AuslanderReiten.auslander_reiten.variants.normal`** (1 open steps remaining; repos: grid-nogo-combinatorial-certificates-v2, ac0-not-in-bqac0-qpoly-certificates, mathlib-plane-tree-catalan)
   - Open step: `AuslanderReiten.auslander_reiten.variants.normal.R1.H1`
 - **`oeis-a038667`** (1 open steps remaining; repos: analytic-slice-partition-rank-separations-finite-fields, det-matrix-product-verification-certificates, point-span-tangent-absorption, respaldo-point-span-tangent-absorption)
@@ -62,19 +64,17 @@ Updated `2026-12-05T07:16:07Z` (Cycle #179).
   - Open step: `oeis-a272084.R1.H2`
 - **`oeis-a338139`** (1 open steps remaining; repos: choi-tensor-power-positivity-and-indecomposability, nearly-optimal-integer-roots-certificates, positive-grassmannian-plucker-chasm, vinogradov-two-source-extractors-certificates)
   - Open step: `oeis-a338139.R1.H2`
-- **`oeis-a377236`** (1 open steps remaining; repos: paper144-pythagorean-hl-pairs)
-  - Open step: `oeis-a377236.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `579` steps solved in last 24h (`3903` total solved steps)
-- **`Erdos101.erdos_101`**: `153` steps solved in last 24h (`1244` total solved steps)
-- **`Erdos396.erdos_396`**: `129` steps solved in last 24h (`987` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `113` steps solved in last 24h (`990` total solved steps)
+- **`Erdos1052.erdos_1052`**: `578` steps solved in last 24h (`3903` total solved steps)
+- **`Erdos101.erdos_101`**: `154` steps solved in last 24h (`1245` total solved steps)
+- **`Erdos396.erdos_396`**: `130` steps solved in last 24h (`988` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `113` steps solved in last 24h (`991` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `22` steps solved in last 24h (`125` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `17` steps solved in last 24h (`332` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `13` steps solved in last 24h (`116` total solved steps)
-- **`oeis-a263979`**: `13` steps solved in last 24h (`35` total solved steps)
+- **`oeis-a263979`**: `12` steps solved in last 24h (`35` total solved steps)
 - **`Green14.W_3_15`**: `12` steps solved in last 24h (`48` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `11` steps solved in last 24h (`41` total solved steps)
 - **`CongruentNumber.Tunnell_odd`**: `11` steps solved in last 24h (`12` total solved steps)
