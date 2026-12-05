@@ -1,0 +1,37 @@
+{
+  "id": "mo-458529",
+  "title": "The $n$-th reproducing kernel of orthogonal polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/458529",
+  "module": "OMAStatements.S_mo_458529",
+  "file": "statements/mo-458529.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458529.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $N$ be a non negative integer. Define the sequence of monic orthogonal polynomials $\\{P_n(x)\\}_{n}$ with respect to the inner product\n$$\n \\langle f , g\\rangle =\\sum^{N}_{k=0}{f(k)g(k)\\rho(k)}\n$$\nwhere $\\rho$ is a weight function.\n\nDefinition : The $n$-th reproducing kernel is defined by\n$$\n\\mathcal{K}_n(x,y) =\\sum_{k=0}^{n}{\\frac{P_k(x)P_k(y)}{\\|P_k\\|^2}}.\n$$\nHere, $\\|\\cdot\\|$ stands for the Euclidean norm. We use the following notation for every pair $i,j \\ge 0$:\n$$\n\\mathcal{K}^{(i,j)}_n (x, y) = \\Delta^i_x\\big(\\Delta^j_y(\\mathcal{K}_n(x, y))\\big)=\\sum_{k=0}^{n}{\\frac{\\Delta^i(P_k(x))\\Delta^j(P_k(y))}{\\|P_k\\|^2}}\n$$\nwith $\\Delta f(x)=f(x+1)-f(x)$ and $\\Delta^j (f(x))=\\Delta (\\Delta^{j-1} f(x))$.\n\nConcerning the families of orthogonal polynomials, a Christoffel-Darboux formula is also available\n\nProposition : For all $n$ , it holds that : if $x\\neq y$\n$$\n\\mathcal{K}_n(x,y)=\\frac{P_{n+1}(x)P_n(y)-P_{n+1}(y)P_n(x)}{(x-y)\\|P_n\\|^2} \\label{1}\\tag{$\\ast$}\n$$\n\nShow that : For all $0\\le n\\le N$ and $x\\neq y$, there exists $\\mathcal{A}^{(j)}_n (x, y)$ and $\\mathcal{B}^{(j)}_n (x, y)$, such that :\n$$\\mathcal{K}^{(0,j)}_{n-1} (x,y) = \\mathcal{A}^{(j)}_n (x, y)P_n(x)\n …",
+  "lean": "theorem main : ∀ (N : ℕ) (w : ℕ → ℝ) (P : ℕ → Polynomial ℝ), (∀ i ≤ N, 0 < w i) → (∀ i ≤ N, (P i).Monic ∧ (P i).natDegree = i ∧ 0 < ip N w (P i) (P i)) → (∀ i j, i < j → j ≤ N → ip N w (P i) (P j) = 0) → (∀ m < N, ∀ x y : ℝ, x ≠ y → K N w P m x y = ((P (m+1)).eval x * (P m).eval y - (P (m+1)).eval y * (P m).eval x) / ((x-y)*ip N w (P m) (P m))) → ∀ m < N, ∀ j : ℕ, ∃ A B : ℝ → ℝ → ℝ, ∀ x y, D j (K N w P m x) y = A x y * (P (m+1)).eval x + B x y * (P m).eval x",
+  "solution": {
+    "problem_id": "mo-458529",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-458529.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:06:56.230352+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:12Z"
+}

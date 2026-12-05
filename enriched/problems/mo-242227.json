@@ -1,0 +1,37 @@
+{
+  "id": "mo-242227",
+  "title": "Finding good high-dimensional sphere coverings in Euclidean space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/242227",
+  "module": "OMAStatements.S_mo_242227",
+  "file": "statements/mo-242227.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-242227.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we want to cover the unit sphere $\\mathcal{S}^{d-1} := \\{\\mathbf{x} \\in \\mathbb{R}^d: \\|\\mathbf{x}\\|_2 = 1\\}$ with spherical caps $\\mathcal{C}_{\\mathbf{y}} := \\{\\mathbf{x} \\in \\mathcal{S}^{d-1}: \\langle \\mathbf{x}, \\mathbf{y} \\rangle \\geq \\alpha\\}$ for a given parameter $\\alpha \\in (0, 1)$. Each spherical cap roughly covers a fraction $(1 - \\alpha^2)^{d/2}$ of the unit sphere, so $T = (1 - \\alpha^2)^{-d/2}$ vectors sampled at random from the sphere would form a decent covering of the unit sphere. However, some areas would not be covered by such a set of random spherical caps, some areas would be covered several times, and it feels like there should be better ways to obtain better sphere packings than sampling vectors at random. \n\nMy problem is: given $\\alpha$ (or $T$) and $d$, generate a better sphere covering code $C = \\{\\mathbf{y}_1, \\mathbf{y}_2, \\dots, \\mathbf{y}_T\\}$ than what you would get by sampling vectors at random from the sphere. At this point I am open to almost any time complexity for generating such a set (exponential in $d$ might even be ok), and also I'd welcome practical, heuristic tweaks to improve a given code $C$ to a better code $C' = f(C)$ by making …",
+  "lean": "theorem main : ∀ (d k : ℕ), 1 ≤ d → 0 < k → ∀ a : ℝ, 0 < a → a < 1 →\n    ∀ (μ : Measure (S d)) [IsProbabilityMeasure μ] [μ.IsOpenPosMeasure],\n    MeasurePreserving opp μ μ → ∀ x : S d,\n    (Measure.pi (fun _ : Fin k => μ)) {ys | ∀ i, ys i ∈ miss x a ∧ opp (ys i) ∈ miss x a} <\n    (Measure.pi (fun _ : Fin (2*k) => μ)) {ys | ∀ i, ys i ∈ miss x a}",
+  "solution": {
+    "problem_id": "mo-242227",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-242227.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:02:34.379509+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:24Z"
+}

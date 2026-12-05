@@ -1,0 +1,37 @@
+{
+  "id": "mo-509903",
+  "title": "What is the correct category of \"complete objects\"?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/509903",
+  "module": "OMAStatements.S_mo_509903",
+  "file": "statements/mo-509903.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509903.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a vector space equipped with a decreasing filtration\n$$\nV = F_0V \\supseteq F_1V \\supseteq F_2 V \\supseteq \\cdots.\n$$\nWe may endow $V$ with a topology by taking the above sequence of subspaces as a neighborhood basis of $0$. The completion $\\hat{V}$ is then defined as the set of equivalence classes of Cauchy sequences in $V$. Equivalently, $\\hat{V}$ is the limit of the inverse system\n$$\n\\cdots \\to V / F_2V \\to V / F_1V \\to V / F_0V.\n$$\nWe say $V$ is complete with respect to the chosen filtration if $V = \\hat{V}$.\n\nQuestion: What is the correct category to work in when talking about \"complete objects\"? For the above example of vector spaces, here are the candidates I've thought of:\n\n• The category of complete topological vector spaces (or its subcategory consisting of topological vector spaces admitting a neighborhood basis of subspaces).\n\n• The category of complete filtered vector spaces where morphisms are maps which respect the filtrations.\n\n• The category of \"pro\" objects in the category of vector spaces.\n\nSecretly, I want to understand complete objects in the context of homological algebra. The situation is exactly as I described above except everything is equipped …",
+  "lean": "theorem main : ∀ (F : ℕ → Submodule K V) (G : ℕ → Submodule K W)\n    (_ : F 0 = ⊤) (_ : G 0 = ⊤) (_ : ∀ n, F (n+1) ≤ F n) (d : ∀ n, G (n+1) ≤ G n),\n    Function.Bijective (diag G d) → ∃ e : {f : V →ₗ[K] W // ∀ n, ∃ i, F i ≤ (G n).comap f} ≃ Data F G d,\n    ∀ f n x, (e f).val n x = (G n).mkQ (f.val x)",
+  "solution": {
+    "problem_id": "mo-509903",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-509903.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:08:28.87313+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:26Z"
+}

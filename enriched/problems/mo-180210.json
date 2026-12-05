@@ -1,0 +1,36 @@
+{
+  "id": "mo-180210",
+  "title": "Casimirs of Poisson brackets obtained via Poisson reduction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/180210",
+  "module": "OMAStatements.S_mo_180210",
+  "file": "statements/mo-180210.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180210.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that a Lie group $G$ acts freely and properly on a symplectic manifold $P$ via symplectomorphisms. Suppose further that we have at our disposal an $\\text{Ad}^*$-equivariant momentum map $\\mu:P\\rightarrow\\mathfrak{g}^*$.\n\nIn this setting, the poisson bracket on $P$, $\\{\\cdot,\\cdot\\}_P$, descends to a Poisson bracket on the orbit space $P/G$, $\\{\\cdot,\\cdot\\}_{P/G}$, that is uniquely determined by the formula $$ \\pi^*\\{F,G\\}_{P/G}=\\{\\pi^*F,\\pi^*G\\}_P,$$\nwhere $\\pi:P\\rightarrow P/G$ is the quotient map and $F,G\\in C^\\infty(P/G)$. \n\nBecause $P$ is symplectic, the bracket $\\{\\cdot,\\cdot\\}_P$ does not have any Casimirs. On the other hand, the reduced bracket $\\{\\cdot,\\cdot\\}_{P/G}$ has a natural class of Casimirs given in terms of the momentum map $\\mu$ as follows. Let $C^\\infty_G(\\mathfrak{g}^*)\\subset C^\\infty(\\mathfrak{g}^*)$ be the smooth functions on $\\mathfrak{g}^*$ that are invariant under the coadjoint action. For each $A\\in C^\\infty_G(\\mathfrak{g}^*)$, the function $A\\circ\\mu:P\\rightarrow\\mathbb{R}$ is $G$-invariant, which implies that it descends to a function $C_A$ on the quotient $P/G$ characterized by the equation $$\\pi^*C_A=A\\circ\\mu.$$ It is straightforward to …",
+  "lean": "theorem main :\n  (∀ t p, act t p = p → t = 0) ∧\n  Topology.IsClosedEmbedding (fun z : ℝ × Plane => (act z.1 z.2,z.2)) ∧\n  (∀ p, density p ≠ 0) ∧ (∀ t p, density (act t p) = density p ∧ mu (act t p) = mu p) ∧\n  (∀ p : Plane, deriv (fun y => mu (p.1,y)) p.2 = density p) ∧\n  (∀ p q : Plane, p.2 = q.2 ↔ ∃ t, act t p = q) ∧\n  (∀ F H : ℝ → ℝ, ∀ p, bracket (F ∘ Prod.snd) (H ∘ Prod.snd) p = 0) ∧\n  ∃ C : ℝ → ℝ, ContDiff ℝ ∞ C ∧\n    (∀ H : ℝ → ℝ, ∀ p, bracket (C ∘ Prod.snd) (H ∘ Prod.snd) p = 0) ∧\n    ¬ ∃ A : ℝ → ℝ, ContDiff ℝ ∞ A ∧ ∀ p : Plane, C p.2 = A (mu p)",
+  "solution": {
+    "problem_id": "mo-180210",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-180210.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:01:06.668964+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:24Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-407036",
+  "title": "Homomorphism from a product of spin groups to a bigger spin group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/407036",
+  "module": "OMAStatements.S_mo_407036",
+  "file": "statements/mo-407036.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407036.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the paper \"Essential dimension of spinor and clifford groups\" by Chernousov and Merkurjev, it says that there is a natural homomorphism\n\n$\\operatorname{Spin}(n)\\times \\operatorname{Spin}(m)\\to \\operatorname{Spin}(n+m)$.\n\nOf course, we know that there is a natural homomorphism\n$\\operatorname{SO}(n)\\times \\operatorname{SO}(m)\\to \\operatorname{SO}(n+m)$ but it doesn't directly tell us that there also exists spin version. What is the homomorphism written above?",
+  "lean": "theorem main : ∀ n m : ℕ, 0 < n → 0 < m → let Q := eucl n; let P := eucl m; ∃ F : (Spin Q × Spin P) →* Spin (Q.prod P), ∀ x y, (F (x,y)).val.val = CliffordAlgebra.map (left Q P) x.val.val * CliffordAlgebra.map (right Q P) y.val.val",
+  "solution": {
+    "problem_id": "mo-407036",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-407036.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:05:34.878905+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:15Z"
+}

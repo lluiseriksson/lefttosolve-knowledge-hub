@@ -1,0 +1,36 @@
+{
+  "id": "mo-351384",
+  "title": "Characterization of geometric morphisms without referring explicitly to the left adjoint?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/351384",
+  "module": "OMAStatements.S_mo_351384",
+  "file": "statements/mo-351384.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351384.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a functor $f_\\ast : \\mathcal E \\to \\mathcal F$ between toposes is called a geometric morphism if it has a left exact left adjoint $f^\\ast$. Is there an intrinsic characterization of such functors which doesn't refer explicitly to the left adjoint? Let's assume our toposes are Grothendieck.\n\nOf course, the condition that $f_\\ast: \\mathcal E \\to \\mathcal F$ admit a left adjoint $f^\\ast$ is equivalent, by the adjoint functor theorem, to the condition that $f_\\ast$ preserves limits and sufficiently-filtered colimits. But I don't know how to encode the condition that $f^\\ast$ preserves finite limits purely in terms of $f_\\ast$.\n\nAgain by the adjoint functor theorem, one can say when $f^\\ast: \\mathcal F \\to \\mathcal E$ is the left adjoint of a geometric morphism $f_\\ast$ without referring to $f_\\ast$ directly -- it means that $f^\\ast$ preserves colimits and finite limits. I'm looking for something similar which refers only to $f_\\ast$ and not to $f^\\ast$.\n\nI'm also interested in the $\\infty$-topos version of this question. It would also be interesting to know the answer when $\\mathcal E, \\mathcal F$ are Grothendieck abelian categories rather than toposes.",
+  "lean": "theorem main : ∀ {E F : Type u} [Category.{v} E] [Category.{v} F] [Abelian E] [Abelian F] [EnoughInjectives E] (G : E ⥤ F) [G.IsRightAdjoint], (∃ (L : F ⥤ E) (_ : L ⊣ G), L.PreservesMonomorphisms) ↔ ∀ (I : E) [Injective I], Injective (G.obj I)",
+  "solution": {
+    "problem_id": "mo-351384",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-351384.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T08:04:42.304136+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:22Z"
+}

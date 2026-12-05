@@ -1,0 +1,37 @@
+{
+  "id": "mo-104258",
+  "title": "The meaning of  a \"subcomplex\" of the Cartan-Eilenberg of a Lie algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/104258",
+  "module": "OMAStatements.S_mo_104258",
+  "file": "statements/mo-104258.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-104258.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g}$ be a finite dimensional real Lie algebra, and $\\mathfrak{g}^* $ be the dual vector space. We have the standard Cartan-Eilenberg complex \n$(\\wedge^{\\cdot} \\mathfrak{g}^* ,\\text{d}_{CE})$ where the differential is given by the dual of the Lie bracket.\n\nNow assume that we have a Lie subalgebra $\\mathfrak{k}\\subset \\mathfrak{g}$ and a $\\mathfrak{k}$ invariant complement $\\mathfrak{p}\\subset \\mathfrak{g}$. That is:\n$$\n\\mathfrak{g}=\\mathfrak{k}\\oplus\\mathfrak{p}\n$$\nas vector spaces, $[\\mathfrak{k},\\mathfrak{k}]\\subset \\mathfrak{k}$ and $[\\mathfrak{k},\\mathfrak{p}]\\subset \\mathfrak{p}$. Remember that in general $[\\mathfrak{p},\\mathfrak{p}]\\nsubseteq$$\\mathfrak{p}$.\n\nWe can construct $\\wedge^{\\cdot} \\mathfrak{p}^* $ and define a derivative on it as follows.\nFor any $ \\theta \\in \\wedge^k \\mathfrak{p}^* $, use the split $\n\\mathfrak{g}^* =\\mathfrak{k}^* \\oplus\\mathfrak{p}^*\n$ we can treat $\\theta $ as an element in $\\wedge^k \\mathfrak{g}^* $, take the Cartan-Eilenberg differential, we get $\\text{d}_{CE}\\theta \\in \\wedge^{k+1} \\mathfrak{g}^* $.\nAgain use $\n\\mathfrak{g}^* =\\mathfrak{k}^* \\oplus\\mathfrak{p}^*\n$ we get\n$$\n\\wedge^{k+1} \\mathfrak{g}^* = \\bigoplus_{i=0}^{k+1} …",
+  "lean": "theorem main : ∀ (G : Type*) [LieRing G] [LieAlgebra ℝ G] [FiniteDimensional ℝ G] (K : LieSubalgebra ℝ G) (P : Submodule ℝ G) (h : IsCompl P K.toSubmodule) (inv : ∀ (u : K) (v : P), ⁅(u:G),(v:G)⁆ ∈ P) (f : Module.Dual ℝ P) (x y z : P),\n  let R := fun a b c : P => (⟨⁅(curvature K P h a b : G),(c:G)⁆, inv _ _⟩ : P)\n  dTwo K P h (dOne K P h f) x y z = f (R x y z + R y z x + R z x y)",
+  "solution": {
+    "problem_id": "mo-104258",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-104258.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T07:59:57.803566+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:13Z"
+}

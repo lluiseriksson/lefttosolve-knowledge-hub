@@ -1,0 +1,36 @@
+{
+  "id": "mo-323797",
+  "title": "Uniform $L_\\infty$ bound on eigenfunctions of HS integral operator (Mercer's Theorem)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/323797",
+  "module": "OMAStatements.S_mo_323797",
+  "file": "statements/mo-323797.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323797.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question extends this one: 1. In Hermann Koenig's book: Eigenvalue distribution of compact operators (page 145), the Mercer's theorem is stated with an extra claim. Given a Mercer's kernel $k$, the Hilbert-Schmidt integral operator is defined as\n\n$T_k: (T_k f)(x) = \\int_y k(x,y) f(y) dy$\n\nThen the book claims that the eigenfunctions for $T_k$ are uniformly bounded in the $L_\\infty$ norm: $\\sup_{n} \\|f_n\\|_\\infty < \\infty$. Here eigenfunctions $f_n$ have unit $L_2$ norm. See a scanned copy of the page here: 2.\n\nThe answers in the above link have constructed a counter-example. However I'm wondering if there is any natural condition we can put on the kernel in order to guarantee the uniform boundedness. For example, it surely holds true for the standard Gaussian RBF kernel. But how about the kernel $k(x,y) = \\frac{1}{2-x^\\top y}$ over the unit ball in $R^n$? It's sometimes called inverse kernel, but I don't want to confuse with the \"inverse of the kernel\".",
+  "lean": "theorem main : ∀ (X : Type*) [MetricSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ] [μ.IsOpenPosMeasure] (k : X → X → ℝ),\n  Continuous (Function.uncurry k) → (∀ x y, k x y = k y x) →\n  (∀ (n : ℕ) (x : Fin n → X) (c : Fin n → ℝ), 0 ≤ ∑ i, ∑ j, c i * c j * k (x i) (x j)) →\n  (∀ x y : X, ∃ e : X ≃ₜ X, e x = y ∧ MeasurePreserving e μ μ ∧ ∀ a b, k (e a) (e b) = k a b) →\n  (∀ (l : ℝ), l ≠ 0 → ∀ f g : X → ℝ, Continuous f → Continuous g → (∃ x, f x ≠ 0) → (∀ x, T μ k f x = l * f x) → (∀ x, T μ k g x = l * g x) → ∃ c : ℝ, ∀ x, g x = c * f x) →\n  ∀ (l : ℝ) (f : X → ℝ), l ≠ 0 → Continuous f → (∀ x, T μ k f x = l * f x) → (∫ x, f x ^ 2 ∂μ) = 1 → ∀ x, |f x| ≤ 1",
+  "solution": {
+    "problem_id": "mo-323797",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-323797.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:04:02.974565+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:16Z"
+}

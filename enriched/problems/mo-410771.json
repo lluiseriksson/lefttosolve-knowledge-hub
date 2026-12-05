@@ -1,0 +1,37 @@
+{
+  "id": "mo-410771",
+  "title": "How to interpret compositional diagrams for quantum sets algebraically",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/410771",
+  "module": "OMAStatements.S_mo_410771",
+  "file": "statements/mo-410771.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-410771.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\id}{\\mathrm{id}}$My reference for this post is Musto, Reutter and Verdon's A compositional approach to quantum functions, arXiv:1711.07945. Questions are in bold below. Allow me to begin with a bit of background. Taking inspiration from Gelfand duality for commutative $C^*$-algebras, we take the notion of a quantum set to be a Frobenius algebra, which is defined to be a finite dimensional Hilbert space $H$, which is a unital algebra, with multiplication $\\mu : H\\otimes H\\to H$ and unit $\\eta : \\mathbb{C}\\to H$, that has a co-multiplication $\\delta : H\\to H\\otimes H$ and co-unit $\\epsilon : H\\to \\mathbb{C}$, and satisfies the Frobenius condition:\n$$(\\mu\\otimes \\id)(\\id\\otimes\\delta) = \\delta\\circ\\mu = (\\id\\otimes \\mu)(\\delta\\otimes \\id).$$\nA SSFA is a special symmetric Frobenius algebra (which is just a special class of Frobenius algebras (see the above arXiv reference)). Given a linear function $f : A\\to B$ between SSFA's $A$ and $B$, the dagger $f^\\dagger : B^*\\to A^*$ is just the Hilbert space adjoint of $f$. Then $\\delta = m^\\dagger$ and $\\epsilon = \\eta^\\dagger$.\n\nThere is a diagrammatic approach to the formulation a Frobenius algebra, which involves replacing …",
+  "lean": "theorem main : ∀ {I J A B : Type*} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]\n    [NormedRing A] [InnerProductSpace ℂ A] [StarRing A] [StarModule ℂ A] [Nontrivial A]\n    [NormedRing B] [InnerProductSpace ℂ B] [StarRing B] [StarModule ℂ B] [Nontrivial B]\n    (e : OrthonormalBasis I ℂ A) (g : OrthonormalBasis J ℂ B)\n    (hA : ∀ x y z : A, inner ℂ (x*y) z = inner ℂ x (z * star y))\n    (hB : ∀ x y z : B, inner ℂ (x*y) z = inner ℂ x (z * star y)) (f : Matrix J I ℂ),\n    (∀ a i, ((cup e).mulVec (star a)) i = inner ℂ (e i) (star (coords e a))) ∧\n    ((∀ a, coords g (f.mulVec ((cup e).mulVec (star a))) = star (coords g (f.mulVec a))) ↔\n      f * cup e = cup g * f.conjTranspose.transpose) ∧\n    ((∀ b, coords e (f.conjTranspose.mulVec ((cup g).mulVec (star b))) = star (coords e (f.conjTranspose.mulVec b))) ↔\n      f.conjTranspose * cup g = cup e * f.transpose)",
+  "solution": {
+    "problem_id": "mo-410771",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-410771.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:05:57.203985+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:25Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-433893",
+  "title": "Long exact sequence in Borel-Moore homology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/433893",
+  "module": "OMAStatements.S_mo_433893",
+  "file": "statements/mo-433893.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-433893.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Wikipedia page for Borel-Moore homology states that for a locally compact set $X$ and a closed subset $Z$, if we write $U = X \\setminus Z$ we have the following long exact sequence\n\n$$\\cdots \\to H^{BM}_n(Z) \\to H^{BM}_n(X) \\to H^{BM}_n(U) \\to H^{BM}_{n-1}(Z) \\to \\cdots$$\n\nThe reference given there is Iversen's book, where the definition of Borel-More is the sheaf theoretic one. However, I'm interested in the definition via locally finite chains, and was wondering if there is a description of the boundary map in these terms. I have some idea of what it might be, thinking of $\\overline X$ as a compactification of $U$ with whose boundary is $\\partial X \\cup Z$, but I'm not being able to fill in the details and furthermore the compactification is a bit inconvenient for the purpose I have in mind, so it would be nice to find a description directly in terms of locally finite chains.",
+  "lean": "theorem main : ∀ (X U : Type) [TopologicalSpace X] [T2Space X]\n    [LocallyCompactSpace X] [TotallyDisconnectedSpace X] [TopologicalSpace U]\n    (i : U → X), Topology.IsOpenEmbedding i →\n    ∃ r : weights X →+ weights U, Function.Surjective r",
+  "solution": {
+    "problem_id": "mo-433893",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-433893.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:06:26.725769+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:28Z"
+}

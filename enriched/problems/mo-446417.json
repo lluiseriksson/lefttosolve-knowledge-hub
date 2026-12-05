@@ -1,0 +1,36 @@
+{
+  "id": "mo-446417",
+  "title": "PCA-like method for filtering known variances",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/446417",
+  "module": "OMAStatements.S_mo_446417",
+  "file": "statements/mo-446417.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446417.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Principal Component Analysis is used to reduced the dimensions of atmospheric pressure grids (lat X long X time) into their most important modes of behaviour (e.g, the North Atlantic Oscillation is the PC1 of the North Atlantic pressure field).\n\nI would like to know if there is a way to find the modes/splits of variance within a dataset (such as pressure grids) that are most explained by a seperate dataset. I suppose the analogy would be the cross-correlation compared to the autocorrelation.\n\nThanks!",
+  "lean": "theorem main : ∀ {m n k : ℕ} [NeZero m] [NeZero n] [NeZero k]\n    (X : E n →L[ℝ] E m) (Y : E k →L[ℝ] E m),\n    let P := (LinearMap.range Y.toLinearMap).starProjection\n    let F := P.comp X\n    let A := F.adjoint.comp F\n    ∃ (b : OrthonormalBasis (Fin n) ℝ (E n)) (L : Fin n → ℝ), Antitone L ∧\n      (∀ i, A (b i) = L i • b i) ∧\n      (∀ v, ‖F v‖ ^ 2 = ∑ i, L i * (b.repr v i)^2) ∧\n      ∀ i v, ‖v‖ = 1 → (∀ j < i, b.repr v j = 0) → ‖F v‖ ^ 2 ≤ L i",
+  "solution": {
+    "problem_id": "mo-446417",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-446417.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:06:43.282992+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:14Z"
+}

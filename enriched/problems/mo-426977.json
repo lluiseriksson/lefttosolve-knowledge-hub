@@ -1,0 +1,37 @@
+{
+  "id": "mo-426977",
+  "title": "Norm of the Lipschitz-Killing differential forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/426977",
+  "module": "OMAStatements.S_mo_426977",
+  "file": "statements/mo-426977.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426977.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently learning about the theory of Normal Cycles which makes use of the language of currents and differential forms. They are defined in the following way\n\nThe Lipschitz-Killing curvature form of order $k \\in\\{0, \\ldots, d-1\\}$ is the $(d-1)$-form $\\varphi_{k}$ on $\\mathbb{R}^{2 d}$ given by\n$$\n\\begin{aligned}\n&\\left\\langle a_{1} \\wedge \\cdots \\wedge a_{d-1}, \\varphi_{k}(x, n)\\right\\rangle \\\\\n&=\\frac{1}{(d-k) \\omega_{d-k}} \\sum_{\\substack{j_{1}+\\cdots+j_{d-1}=d-k-1 \\\\\nj_{i} \\in\\{0,1\\}}}\\left\\langle\\pi_{j_{1}}\\left(a_{1}\\right) \\wedge \\cdots \\wedge \\pi_{j_{d-1}}\\left(a_{d-1}\\right) \\wedge n, \\Omega_{d}\\right\\rangle,\n\\end{aligned}\n$$\n$a_{1}, \\ldots, a_{d-1} \\in \\mathbb{R}^{2 d},(x, n) \\in \\mathbb{R}^{2 d}$. Since $\\varphi_{k}(x, n)$ does not depend on the first vector coordinate $x$, we write usually only $\\varphi_{k}(n)$. In particular,\n$$\n\\varphi_{0}=\\left(d \\omega_{d}\\right)^{-1}\\left(\\pi_{1}\\right)^{\\#}\\left(\\mathrm{id} \\sqsupset \\Omega_{d}\\right) .\n$$\n\nwith $\\pi_0$ (resp $\\pi_1$) are the projection on the first component (resp. the second) of $\\mathbb{R}^d \\times \\mathbb{R}^d$, and $\\Omega_d$ the classical volume form of $\\mathbb{R}^d$.\n\nI would like to compute their …",
+  "lean": "theorem main : ∀ (m k : ℕ) (_ : k ≤ m) (n : EuclideanSpace ℝ (Fin (m+1))),\n  let ω := (MeasureTheory.volume (Metric.ball (0 : EuclideanSpace ℝ (Fin (m+1-k))) 1)).toReal\n  ‖form m k n ω‖ = Real.sqrt (m.choose k) * ‖n‖ / ((m+1-k : ℕ) * ω)",
+  "solution": {
+    "problem_id": "mo-426977",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-426977.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:06:15.03079+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:18Z"
+}

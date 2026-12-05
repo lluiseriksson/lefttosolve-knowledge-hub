@@ -1,0 +1,36 @@
+{
+  "id": "mo-489736",
+  "title": "Decomposition of a gauge-invariant 3-dimensional spin network state over the Wigner matrix elements",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/489736",
+  "module": "OMAStatements.S_mo_489736",
+  "file": "statements/mo-489736.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489736.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Below follows the passage of Rovelli and Vidotto's Covariant Loop Quantum Gravity that I do not understand. To give the context, let me clarify that a state $\\psi$ is a function in $L^2[\\text{SU}(2)^L]$, defined over a graph with $L$ edges (called ''links'' in this context) dressed with $\\text{SU}(2)$ elements — that is, to each link $l$ we associate an $\\text{SU}(2)$ element $U_l$ — and with $N$ trivalent vertices (called ''nodes'' in this context).\nThe point of this passage is to employ Peter-Weyl's theorem to decompose such a state $\\psi$, knowing that additionaly it is invariant under the action of $\\text{SU}(2)$ at any of its nodes, that is, under the simultaneous action of an element of $\\text{SU}(2)$ on all the $\\{U_l\\}$ corresponding to all edges $\\{l\\}$ meeting at any arbitrary node. This latter action encodes the gauge invariance of the theory.\n\nMy question is quite simple. Equation (5.29) gives the decomposition of $\\psi$ and — as it should be the case — every index $j,m,n$ is summed over. However, following their introduction of the $3j$-symbols due to the aforementioned gauge invariance, the authors end up with (5.32), where the indices $n_1,\\dots,n_L$ are not summed …",
+  "lean": "theorem main : ∀ {V E : Type} [Fintype V] [Fintype E] [Nonempty V] [Nonempty E] [DecidableEq V] [DecidableEq E]\n    (p : V × Fin 3 ≃ E ⊕ E) (j : E → ℕ)\n    (R : (s : E ⊕ E) → SU → Mag j s → Mag j s → ℂ)\n    (I : (v : V) → Slot p j v → ℂ) (b : ∀ v, Slot p j v) (hb : ∀ v, I v (b v) ≠ 0)\n    (line : ∀ v (f : Slot p j v → ℂ), (∀ g a, (∑ t, (∏ k, R (p (v,k)) g (a k) (t k)) * f t) = f a) → ∃ c : ℂ, ∀ a, f a = c * I v a)\n    (A : (∀ v, Slot p j v) → ℂ)\n    (inv : ∀ v x g (a : Slot p j v), (∑ t, (∏ k, R (p (v,k)) g (a k) (t k)) * A (Function.update x v t)) = A (Function.update x v a)),\n    ∃ C : ℂ, ∀ (D : (e : E) → Fin (j e + 1) → Fin (j e + 1) → ℂ),\n    (∑ m : (e : E) → Fin (j e + 1), ∑ n : (e : E) → Fin (j e + 1),\n      A (fun v k => Sum.rec (motive := Mag j) m n (p (v,k))) * ∏ e, D e (m e) (n e)) =\n    ∑ m : (e : E) → Fin (j e + 1), ∑ n : (e : E) → Fin (j e + 1),\n      C * (∏ v, I v (fun k => Sum.rec (motive := Mag j) m n (p (v,k)))) * ∏ e, D e (m e) (n e)",
+  "solution": {
+    "problem_id": "mo-489736",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-489736.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:08:01.58566+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:03Z"
+}

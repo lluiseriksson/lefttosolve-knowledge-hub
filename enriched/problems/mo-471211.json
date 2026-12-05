@@ -1,0 +1,36 @@
+{
+  "id": "mo-471211",
+  "title": "Elliptic regularity theory in $\\mathbb{R}^2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/471211",
+  "module": "OMAStatements.S_mo_471211",
+  "file": "statements/mo-471211.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471211.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I recently encountered two papers discussing elliptic PDEs and variational methods. The first paper claims that according to regularity theory, the solution to $-\\Delta u = ug(u^2)$ in $\\mathbb{R}^2$ belongs to $W_{\\text{loc}}^{2,q}(\\mathbb{R}^2)$ for any $q > 2$, provided $g(s)\\leq Ce^{Cs}$ for some positive constant $C$.\n\nThe second paper suggests that if $g(s)\\leq Ce^{Cs^2}$ for some positive constant $C$, then the variational functional $$J(u)=\\int_{\\Omega}\\Big{[} \\frac{1}{2}|\\nabla u|^2+ \\chi_{\\{u>1\\}}(x)-G((u-1)_+) \\Big{]}dx$$\nis well defined on the Sobolev space $H_{0}^1(\\Omega)$, where $\\Omega \\subset \\mathbb{R}^2$ is a smooth bounded domain, $(u-1)_+$ is the positive part of $u-1$, and $G$ is the primitive of $g$.\n\nI am somewhat perplexed by these claims. It seems to me that they rely on the Moser-Trudinger inequality. However, the Moser-Trudinger inequality typically requires that the constant $C$ in $e^{Cu^2}$ satisfies $C < 4\\pi$, but there is no such restriction on $C$ in these claims.\n\n(Page 6 of 14): The first paper\n\n(Page 2 of 32): The second paper\n\nCould someone clarify how these claims are justified given the growth rates of $g(s)$? Are there alternative …",
+  "lean": "theorem main : ∀ (D : Set Plane), IsOpen D → Bornology.IsBounded D →\n  ∀ (H : Type) [NormedAddCommGroup H] [NormedSpace ℝ H] (f : H → Plane → ℝ),\n  (∀ u, AEStronglyMeasurable (f u) (volume.restrict D)) →\n  (∀ (a : ℝ) (u v : H), f (a • (u-v)) =ᵐ[volume.restrict D] fun x => a*(f u x-f v x)) →\n  (∀ (u : H) (ε : ℝ), 0 < ε → ∃ (v : H) (B : ℝ), ‖u-v‖ < ε ∧ ∀ᵐ x ∂volume.restrict D, |f v x| ≤ B) →\n  (∀ (w : H), ‖w‖ ≤ 1 → IntegrableOn (fun x => Real.exp (4*Real.pi*(f w x)^2)) D) →\n  ∀ u (C : ℝ), 0 < C → IntegrableOn (fun x => Real.exp (C*(f u x)^2)) D",
+  "solution": {
+    "problem_id": "mo-471211",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-471211.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:07:11.467618+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:17Z"
+}

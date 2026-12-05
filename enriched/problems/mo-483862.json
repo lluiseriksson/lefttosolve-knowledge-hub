@@ -1,0 +1,36 @@
+{
+  "id": "mo-483862",
+  "title": "What are non-archimedean norms on $\\mathbb{R}$, whose restriction to $\\mathbb{Q}$ is trivial?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483862",
+  "module": "OMAStatements.S_mo_483862",
+  "file": "statements/mo-483862.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483862.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I wonder if there is any classification result on non-archimedean norms on $\\mathbb{R}$, with trivial restriction to $\\mathbb{Q}$? Any references or examples would be welcomed!\n\nSome examples of such norms can be defined as follows: for each transcendence number $t$, we consider $\\mathbb{Q}(t)\\subset \\mathbb{R}$, which is isomorphic to $\\mathbb{Q}(T)$. Fix a prime number $p$ and define a norm on $f(T)\\in Q[T]$ by $|f(T)|=p^{ \\deg(f)}$. Extend this norm from $\\mathbb{Q}(t)$ to $\\mathbb{R}$. Then this defines a non-trivial non-archimedean norm on $\\mathbb{R}$, whose restriction to $\\mathbb{Q}$ is trivial.",
+  "lean": "theorem main : ∀ (N : ℝ → ℝ), IsNorm N ↔\n  ∃! L : ℝ →ₗ[ℚ] ℝ, (∀ q : ℚ, q ≠ 0 → L (Real.log (q : ℝ)) = 0) ∧\n    (∀ t : ℝ, t ≠ 0 → 1+t ≠ 0 → L (Real.log t) ≤ 0 → L (Real.log (1+t)) ≤ 0) ∧ N = candidate L",
+  "solution": {
+    "problem_id": "mo-483862",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-483862.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:07:25.38671+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:26Z"
+}

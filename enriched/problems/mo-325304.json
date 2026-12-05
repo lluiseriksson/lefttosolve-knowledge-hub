@@ -1,0 +1,37 @@
+{
+  "id": "mo-325304",
+  "title": "The Zariski Riemann Space, but with Local Rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/325304",
+  "module": "OMAStatements.S_mo_325304",
+  "file": "statements/mo-325304.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325304.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Zariski Riemann space, while an abandoned approach, has lead to later developments and generalizations, including $\\text{Spv}$ (the space of valuations) and Huber's work. In studying it, I would like to know what fails if we erase the assumption that points are valuation rings, and instead make a topological space on the local subrings.\n\nSuppose we wanted to make a topological space on the local subrings of a field. Which desirable properties of the Zariski Riemann space $\\text{Zar}(K)$ fail when we try to make a topological space on the local rings contained in a field instead of the valuation rings contained in a field Specifically, suppose we let $\\text{Loc}(K)$ of a field $K$ be the topological space whose points are local rings, and whose open sets are unions of sets of the form $V(f_1, ..., f_n) = \\{ R \\subset K \\text{ a local ring } : f_1, ..., f_n \\in R \\}$. This is completely analogous to the construction of the Zariski Riemann space. Also, the Zariski Riemann space will be a subspace of this one.\n\nOne approach here would be the historical one: Zariski had Riemann surfaces in mind when creating the Riemann-Zariski space, and using local rings does not generalize this …",
+  "lean": "theorem main : (∀ (K : Type*) [Field K] (a : K), Z a ∪ Z a⁻¹ = Set.univ) ∧\n    V Complex.I ∪ V Complex.I⁻¹ ≠ Set.univ",
+  "solution": {
+    "problem_id": "mo-325304",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-325304.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:04:17.734945+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:02Z"
+}

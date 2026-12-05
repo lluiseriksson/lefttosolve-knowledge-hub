@@ -1,0 +1,36 @@
+{
+  "id": "mo-247852",
+  "title": "Minimizing the cost of clustering a hypergraph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/247852",
+  "module": "OMAStatements.S_mo_247852",
+  "file": "statements/mo-247852.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247852.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background and notation:\n\nWhenever I speak of a hypergraph $G$, I mean a pair of finite sets $V_G,E_G$ and a function $g\\colon E_G\\to\\mathbb{P}(V_G)\\;$ assigning each edge a subset of vertices. \n\nIf $v\\in V_G$ is a vertex, let $E_v=\\{e\\in E_G\\mid v\\in g(e)\\}\\;$ be the set of edges containing $v$; the cardinality $\\#E_v$ is called the degree of $v$. \n\nFor $n\\in\\mathbb{N}$, let $E^n_G=\\{e\\in E_G\\mid\\#g(e)=n\\}\\;$ denote the set of $n$-ary edges. Suppose $v\\in V_G$ is a vertex; we denote by $E^1_v=E_v\\cap E^1_G$ the set of singleton edges at $v$.\n\nClustering, its cost, and the goal:\n\nWe define an operation on hypergraphs, called clustering: contracting a set of vertices and removing the resultant singleton edges. This operation can be repeated until the hypergraph is a single vertex with no edges, which we call the point. The process of clustering until we reach the point will be called a complete reduction of $G$. Each time we cluster, there is an associated cost, which we explain at the bottom of this section. The cost of a complete reduction is the maximum cost incurred in the process. The goal is to find a strategy that minimizes the cost of completely reducing $G$.\n\nGiven a …",
+  "lean": "theorem main : ∀ {n m} (hn : 0 < n) (g : Fin m → Block n) (k : ℕ), dp g k (mass (start n m)) (start n m) = true ↔ Red g k (start n m)",
+  "solution": {
+    "problem_id": "mo-247852",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-247852.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:02:42.434019+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:09Z"
+}

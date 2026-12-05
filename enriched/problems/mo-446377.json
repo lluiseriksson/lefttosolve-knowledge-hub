@@ -1,0 +1,37 @@
+{
+  "id": "mo-446377",
+  "title": "Barycenter maps that are \"submultiplicative\" with respect to group actions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/446377",
+  "module": "OMAStatements.S_mo_446377",
+  "file": "statements/mo-446377.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446377.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background and notation\n\nFor a set $X$, we denote $\\mathcal{P} (X)$ to be the finitely supported measures on $X$, i.e., $\\nu \\in \\mathcal{P} (X)$ is of the form\n$$\\nu = \\sum_{i=1}^n a_i \\delta_{x_i},$$\nwhere $a_1, ..., a_n \\in [0,1], \\sum a_i =1$ and $x_1,..., x_n \\in X$. Given a group $\\Gamma$ acting on $X$, $\\mu \\in \\mathcal{P} (\\Gamma)$ and $\\nu \\in \\mathcal{P} (X)$, we define $\\mu * \\nu \\in \\mathcal{P} (X)$ in the usual way, i.e., if $\\nu = \\sum_{i=1}^n a_i \\delta_{x_i}$ and $\\mu = \\sum_{j=1}^{k} b_j \\delta_{g_j}$, then\n$$\\mu * \\nu = \\sum_{j=1}^{k} \\sum_{i=1}^n b_j a_i \\delta_{g_j x_i}.$$\n\nFollowing Mendel and Naor, Section 1.2, we define a barycentric map to be a map $\\rm bar : \\mathcal{P} (X) \\rightarrow X$ such that $\\rm bar (\\delta_x) = x, \\forall x \\in X$. For a metric space $(X,d)$ and a constant $p \\in [1, \\infty)$, a barycentric map $\\rm bar : \\mathcal{P} (X) \\rightarrow X$ is called a $W_p$ barycentric map, if there is a constant $C \\geq 1$ such that for every $\\nu_1, \\nu_2 \\in \\mathcal{P} (X)$ it holds that\n$$d (\\rm bar (\\nu_1), \\rm bar (\\nu_2)) \\leq C W_p (\\nu_1, \\nu_2),$$\nwhere $W_p$ is the Wasserstein $p$ metric, i.e.,\n$$W_p (\\nu_1, \\nu_2) = \\inf_{\\nu \\in ( \\nu_1 …",
+  "lean": "theorem main : ∀ (X E G : Type*) [MetricSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E] [Group G] [Countable G] [MulAction G X] (f : X → E) (K L : ℝ), 0 < K → 0 < L →\n  (∀ x y, dist (f x) (f y) ≤ K * dist x y) → (∀ x y, dist x y ≤ L * dist (f x) (f y)) →\n  Convex ℝ (Set.range f) → (∀ g : G, Isometry (fun x : X => g • x)) →\n  (∀ g : G, ∃ (T : E →ₗ[ℝ] E) (v : E), ∀ x, f (g • x) = T (f x) + v) →\n  ∃ B : Law X → X, (∀ x, B (point x) = x) ∧\n    (∀ (a b : Law X) (c : a.I → b.I → ℝ), (∀ i j, 0 ≤ c i j) → (∀ i, ∑ j, c i j = a.w i) → (∀ j, ∑ i, c i j = b.w j) → dist (B a) (B b) ≤ (L*K) * ∑ i, ∑ j, c i j * dist (a.x i) (b.x j)) ∧\n    (∀ (m : Law G) (a : Law X), B (conv m a) = B (conv m (point (B a))))",
+  "solution": {
+    "problem_id": "mo-446377",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-446377.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:06:39.682632+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:27Z"
+}

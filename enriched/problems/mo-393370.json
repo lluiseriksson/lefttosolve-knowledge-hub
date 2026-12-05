@@ -1,0 +1,36 @@
+{
+  "id": "mo-393370",
+  "title": "A Poisson structure induced by double Poisson bracket",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/393370",
+  "module": "OMAStatements.S_mo_393370",
+  "file": "statements/mo-393370.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393370.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Sym{Sym}$Let $k$ be a field of characteristic zero. In Van den Bergh's paper Double Poisson algebras, it is shown that a double Poisson bracket on an unital associative algebra $A$ induces a Poisson structure on the $n$-dimensional representation space of $A$.\n\nLet $A=k[t]$. There is a double Poisson bracket given by\n$$\\{\\{t,\\,t\\}\\}=t^2\\otimes t-t\\otimes t^2\\,.$$\nMoreover, the $n$-dimensional representation space of $k[t]$ can be identified with $M_n(k)$, the space of $n\\times n$ matrices. And the ring of functions is $\\Sym (M^\\ast_n(k))$. Explicitly, the induced Poisson structure is given by\n$$[E^\\ast_{ij},\\,E^\\ast_{kl}]\\,=\\,\\sum_r E^\\ast_{kr}E^\\ast_{rj}E^\\ast_{il}-E^\\ast_{kj}E^\\ast_{ir}E^\\ast_{rl}\\,.$$\nOne can identify $M^\\ast_n(k)$ with $M_n(k)$ via the trace pairing. Hence this is also a Poisson structure on $\\Sym (M_n(k))$.\n\nMy question is that are there any interpretations of this Poisson bracket on $\\Sym (M^\\ast_n(k))$ (or $\\Sym (M_n(k))$)? Thanks in advance.",
+  "lean": "theorem main : ∀ {k : Type*} [Field k] [CharZero k] {n : ℕ} (_ : 0 < n)\n    (X : Mat k n),\n    (∀ i j a b : Fin n, cubic X (Matrix.single j i 1) a b =\n      ∑ r, (X a r * X r j * X i b - X a j * X i r * X r b)) ∧\n    (∀ Y : Mat k n, X * Y = 1 → Y * X = 1 → ∀ A : Mat k n,\n      invDiff Y (cubic X (invDiff Y A)) = A * Y - Y * A)",
+  "solution": {
+    "problem_id": "mo-393370",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-393370.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:05:18.63711+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:11Z"
+}

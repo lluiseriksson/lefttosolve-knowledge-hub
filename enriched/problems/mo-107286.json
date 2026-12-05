@@ -1,0 +1,36 @@
+{
+  "id": "mo-107286",
+  "title": "Characterization of the sequences in the equivalence classe of the zero element in higher extension groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/107286",
+  "module": "OMAStatements.S_mo_107286",
+  "file": "statements/mo-107286.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-107286.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello,\n\nI am looking for a characterization of the long exact sequences in the equivalence classe of the zero element (for the Baer sum) in $Ext^n(U,V)$ for $n>1$.\n\nIf $n=1$, then these are the split short exact sequences.\n\nIf $n>1$, then the trivial extension\n$$0 \\to V \\to V \\to 0 \\to ... \\to 0 \\to U \\to U \\to 0$$\nis a representative of the zero class, but how to characterizes the others ?\n\nThanks",
+  "lean": "theorem main : ∀ {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C] {n : ℕ} (_ : 0 < n) {V : C} (S : ShortComplex C) (h : S.ShortExact) (t : Chain n S.X₁ V),\n    (Chain.step S h t).cls = (0 : Ext.{w} S.X₃ V (n+1)) ↔ ∃ e : Ext.{w} S.X₂ V n, (Ext.mk₀ S.f).comp e (by omega) = t.cls",
+  "solution": {
+    "problem_id": "mo-107286",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-107286.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:00:03.061175+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:17Z"
+}

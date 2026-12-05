@@ -1,0 +1,37 @@
+{
+  "id": "mo-390097",
+  "title": "Tensors of minimal rank in Schur modules $S_{\\lambda}V \\subset V^{\\otimes |\\lambda|}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/390097",
+  "module": "OMAStatements.S_mo_390097",
+  "file": "statements/mo-390097.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390097.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that for a vector space $V$ with $\\dim(V)=n+1$ the $GL(V)-$module $V^{\\otimes d}$ splits as a sum of irreducible representations (with suitable multiplicities) $S_{\\lambda}V$, where $\\lambda=(\\lambda_1,\\dots,\\lambda_r)$ is a partition of $d$ (with suitable properties).\nFor example in the case $d=2$ we have that $$V \\otimes V=Sym^2(V) \\oplus \\bigwedge^2(V)$$ associated to partitions $(2,0)$ and $(1,1)$.\nLet $S_{n,d}$ denote the Segre variety of tensors in $V^{\\otimes d}$ parametrizing tensors of rank $1$, i.e. tensors of the form $$T=v_1 \\otimes \\dots \\otimes v_d$$\nWe say that a tensor $T$ has rank $r$ if $T=\\alpha_1T_1+\\dots \\alpha_rT_r$ where $T_i$ are tensors of rank $1$ and $r$ is the minimum among such expressions. Similar we define the border rank $bRank(T)=r$ if $T$ can be written as a limit of tensors of rank $r$.\n\nNow for the example where $d=2$ we have that $$Sym^2(V) \\cap S_{n,d}=V_{n,d}$$ is the Veronese variety parametrizing symmetric tensors that are power of linear forms, i.e. $T=v^2$. In this case the minimal rank of tensors $T \\in Sym^2(V)$ is exactly $1$, the best possible. However for the second module we have that $$\\bigwedge^2(V) \\cap S_{n,d}= …",
+  "lean": "theorem main : ∀ (d n : ℕ) (lam : Fin n → ℕ) (row : Fin d → Fin n) (col : Fin d → ℕ),\n  0 < d → Antitone lam → Function.Injective (fun i => (row i, col i)) →\n  (∀ j k, k < lam j ↔ ∃ i, row i = j ∧ col i = k) →\n  let R := (groupSet col).card\n  ∃ T : Tensor d n, T ≠ 0 ∧ T ∈ Set.range (young (fun i => (row i).val) col) ∧ T ∈ low R ∧ T ∈ closure (low R)",
+  "solution": {
+    "problem_id": "mo-390097",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-390097.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:05:14.362073+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:12Z"
+}

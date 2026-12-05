@@ -1,0 +1,36 @@
+{
+  "id": "mo-327076",
+  "title": "Is Colding-Minicozzi entropy continuous w.r.t. $C^\\infty$ convergenge?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/327076",
+  "module": "OMAStatements.S_mo_327076",
+  "file": "statements/mo-327076.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327076.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For an hypersurface $\\Sigma^n \\subseteq \\mathbb{R}^{n+1}$ the entropy introduced by Colding and Minicozzi (see their paper) is defined as \n\n$$\n\\lambda(\\Sigma) := \\sup_{x_0 \\in \\mathbb{R}^{n+1} \\\\ t_0 \\in \\mathbb{R}_+} \\frac{1}{(4 \\pi t_0)^{\\frac{n}{2}}}\\int_{\\Sigma} e^{-\\frac{|x - x_0|^2}{4t_0}}.\n$$\n\nIf $(\\Sigma_j)_j$ is a sequence of surfaces smoothly converging to a hypersurface $\\Sigma$, is it true that $\\lim_{j \\rightarrow \\infty}\\lambda(\\Sigma_j) = \\lambda(\\Sigma)$ ?\n\nEDIT: I guess the answer is negative. In fact take $\\tilde{\\Sigma}$ a hyperplane with a sphere connected by a small neck and define $\\Sigma_j$ to be $\\tilde{\\Sigma}$ translated in such a way that as $j$ increases, the sphere escape at infinity. Then the entropy of each $\\Sigma_j$ is going to be equal to the entropy of $\\tilde{\\Sigma}$ which I believe should be strictly greater than 1, while $\\lambda(\\Sigma)=1$. Is this a valid counterexample?",
+  "lean": "theorem main : ∃ (S : ℕ → Finset ℝ) (L : Finset ℝ), L.Nonempty ∧ (∀ j, (S j).Nonempty) ∧\n  (∀ R : ℝ, ∀ᶠ j in atTop, ∀ p : ℝ × ℝ, |p.2| ≤ R → (p ∈ surface (S j) ↔ p ∈ surface L)) ∧\n  ¬ Tendsto (fun j => entropy (S j)) atTop (𝓝 (entropy L))",
+  "solution": {
+    "problem_id": "mo-327076",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-327076.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:04:24.506564+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:19Z"
+}

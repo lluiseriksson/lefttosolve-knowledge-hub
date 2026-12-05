@@ -1,0 +1,37 @@
+{
+  "id": "mo-369263",
+  "title": "Localization of Chow groups and flat base change",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/369263",
+  "module": "OMAStatements.S_mo_369263",
+  "file": "statements/mo-369263.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369263.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For any flat morphism $f:X\\rightarrow Y$, we have a flat pullback of Chow groups\n$$Ch^i(Y)\\rightarrow Ch^i(X).$$\nA particular example of this is of course an open immersion $U\\rightarrow X$. In that case we in fact know that the induced morphism on Chow groups is surjective (and we also know the kernel). Hence I'm curious if this localization property is also true for finer topologies, i.e. how fine can we make our topology such that we still have surjectivity of restriction?\n\nI think this fails already for the Nisnevich topology. Consider a scheme $X$ and the Nisnevich open\n$$X\\coprod X\\rightarrow X$$\nthen we don't get a surjection\n$$Ch^i(X)\\rightarrow Ch^i(X\\coprod X)\\cong Ch^i(X)\\times Ch^i(X), \\quad [D]\\mapsto ([D],[D]).$$\nThe main examples I would like to be able to apply this would be for a flat base change, i.e. if $X$ is defined over some field $k$, and we compare the chow groups\n$$Ch^i(X) \\rightarrow Ch^i(X\\times_{\\text{Spec} k} \\text{Spec } l)$$\nfor some (possibly infinite) field extension $l/k$.",
+  "lean": "theorem main : ∀ (k K L : Type) [Field k] [Field K] [Field L] [Algebra k K]\n    [Algebra k L] [FiniteDimensional k K] [Algebra.IsSeparable k K] [IsAlgClosed L],\n    Function.Surjective (baseChange k K L)",
+  "solution": {
+    "problem_id": "mo-369263",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-369263.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:04:59.010101+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:21Z"
+}

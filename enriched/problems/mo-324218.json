@@ -1,0 +1,36 @@
+{
+  "id": "mo-324218",
+  "title": "Decomposition of the group of Bogoliubov transformations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/324218",
+  "module": "OMAStatements.S_mo_324218",
+  "file": "statements/mo-324218.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324218.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the fermion Fock space $\\mathcal{F}=\\bigoplus_{k\\ge 0}\\bigwedge^k\\mathfrak{h}$ of some finite-dimensional 1-particle Hilbert space $\\mathfrak{h}$. The group $\\mathrm{Bog}(\\mathcal{F})$ of Bogoliubov transformations can be defined as the set of unitary maps $U$ on $\\mathcal{F}$ for which there are linear maps $u:\\mathfrak{h}\\to\\mathfrak{h}$ and $v:\\mathfrak{h}\\to\\mathfrak{h}^*$ such that $$Ua^*(f)U^*=a^*(uf)+a(J^*(v(f)))\\quad\\forall f\\in\\mathfrak{h},$$\nwhere $a^*,a:\\mathfrak{h}\\to\\mathcal{B}(\\mathcal{F})$ denote the usual fermion creation- and annihilation operators and $J:\\mathfrak{h}\\to\\mathfrak{h}^*$ denotes the Riesz isomorphism. It is not hard to see that these $u$ and $v$ define a unitary map $\\Phi(U)\\in U(\\mathfrak{h}\\oplus\\mathfrak{h}^*)$ commuting with $\\mathcal{J}$, where\n$$\\Phi(U):=\\begin{pmatrix}u&J^*vJ^*\\\\ v&JuJ^*\\end{pmatrix},\\quad\\mathcal{J}:=\\begin{pmatrix}0&J^*\\\\J&0\\end{pmatrix}.$$\n\nDefining $G:=\\{A\\in U(\\mathfrak{h}\\oplus\\mathfrak{h}^*)\\mid A\\mathcal{J}=\\mathcal{J}A\\}$, it turns out that $\\Phi$ defines a short exact sequence of Lie groups $$1\\to\\mathbb{S}^1\\to\\mathrm{Bog}(\\mathcal{F})\\to G\\to 1,$$\nNow my question is: does this sequence split (or, put …",
+  "lean": "theorem main : ¬ ∃ s : M → M, (∀ A, good A → s A * (s A).conjTranspose = 1) ∧\n    (∀ A B, good A → good B → s (A * B) = s A * s B) ∧\n    (∀ A, good A → s A * C = (A 0 0 • C + A 1 0 • D) * s A ∧\n      s A * D = (A 0 1 • C + A 1 1 • D) * s A)",
+  "solution": {
+    "problem_id": "mo-324218",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-324218.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:04:06.397743+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:19Z"
+}

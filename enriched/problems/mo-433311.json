@@ -1,0 +1,37 @@
+{
+  "id": "mo-433311",
+  "title": "Schur polynomials are polynomials but also sequences on a lattice?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/433311",
+  "module": "OMAStatements.S_mo_433311",
+  "file": "statements/mo-433311.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-433311.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Monomial symmetric polynomials in $n$ variables $x_1, \\ldots x_n$ form a natural basis for the space $\\mathcal{S}_n$ of symmetric polynomials in $n$ variables and are defined by additive symmetrization of the function $x^{\\lambda} = x_1^{\\lambda_1} x_2^{\\lambda_2} \\ldots x_n^{\\lambda_n}$. Here $\\lambda$ is a sequence of $n$ nonnegative numbers, arranged in non-increasing order.(i.e a partition of some integer with number of parts $l(\\lambda) \\le n$)\n\nPower sum polynomials $p_\\lambda$ on $n$ variables also form a basis for $\\mathcal{S}_n$\n\nand are defined as\n$p_\\lambda = \\prod_{i=1}^n p_{\\lambda_i}$, where $p_r = \\sum_{i=1}^n x_i^r$.\n\nSchur functions $s_\\lambda$ (polynomials), indexed by partitions $\\lambda$ of at most $n$ parts, form a basis of the space of symmetric polynomials, are characterized uniquely by two properties:\n\n• $\\langle s_\\lambda, s_\\mu \\rangle = 0$ when $\\lambda \\neq \\mu$, where the inner product is defined on the power sum basis by $\\langle p_\\lambda, p_\\mu \\rangle = \\delta_{\\lambda,\\mu} z_\\lambda$, and $z_\\lambda = \\prod_{i=1}^n i^{\\alpha_i} \\alpha_i !$, where $\\alpha_i$ is the number of parts in $\\lambda$ whose lengths all equal $i$. Notice $n!/z_\\lambda$ is …",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n →\n  (∀ p : MvPolynomial (Fin n) ℚ, (∀ a : Exp n, sequence p (wt a) = p.coeff a) ∧ polynomial (sequence p) = p) ∧\n  (∀ f : Weight n →₀ ℚ, (∀ w ∈ f.support, ∀ i, 0 ≤ w i) → sequence (polynomial f) = f)",
+  "solution": {
+    "problem_id": "mo-433311",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-433311.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:06:21.825801+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:20Z"
+}

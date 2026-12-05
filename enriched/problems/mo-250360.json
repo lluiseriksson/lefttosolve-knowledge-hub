@@ -1,0 +1,36 @@
+{
+  "id": "mo-250360",
+  "title": "Estimation on Carnot-Carathéodory metric induced on $\\mathbb{R}^3$ by Martinet vector fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/250360",
+  "module": "OMAStatements.S_mo_250360",
+  "file": "statements/mo-250360.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250360.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "At page 763 of Trace theorems for vector fields - R. Monti, D. Morbidelli the Carnot-Carathéodory metric $d$ induced on $\\mathbb{R}^2$ by the vector fields $$X_1 = \\partial_x \\ \\text{ and } \\ X_2 = |x|^\\alpha \\partial_y, \\ \\alpha >0$$ is computed rather explicitely. In particular they say:\n\n Lemma. Let $\\lambda >0$. For all $(x,y), (\\xi, \\eta) \\in \\mathbb{R}^2$ with $|x|\\ge|\\xi|$ $$d((x,y),(\\xi,\\eta)) \\simeq |x-\\xi| + \\frac{|y-\\eta|}{|x|^\\alpha} \\quad \\text{ if } \\quad |x|^{\\alpha +1} \\ge \\lambda |y-\\eta|$$and $$d((x,y),(\\xi,\\eta)) \\simeq |x-\\xi| + |y-\\eta|^{1/(\\alpha+1)} \\quad \\text{ if } \\quad |x|^{\\alpha +1} < \\lambda |y-\\eta|$$where the equivalence constants depend on $\\lambda$. \n\nWhat I would like to know is if there exists a similar way to estimate the CC metric $\\hat{d}$ induced on $\\mathbb{R}^3$ by the vector fields (called Martinet field - see e.g. Control of Nonholonomic Systems: from Sub-Riemannian Geometry to Motion Planning - F. Jean, page 18) $$X_1 = \\partial_x \\ \\text{ and } \\ X_2 = \\partial_y + x^2 \\partial_z.$$",
+  "lean": "theorem main : ∀ p q : Pt, ∀ r : ℝ, 0 < r → (Travel p q r → Box p q r) ∧ (Box p q r → ∃ t ≤ 6*r, Travel p q t)",
+  "solution": {
+    "problem_id": "mo-250360",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-250360.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:02:44.599982+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:23Z"
+}

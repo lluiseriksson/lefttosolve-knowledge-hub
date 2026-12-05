@@ -1,0 +1,37 @@
+{
+  "id": "mo-369340",
+  "title": "Spectrum of the Witten Laplacian on compact Riemannian manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/369340",
+  "module": "OMAStatements.S_mo_369340",
+  "file": "statements/mo-369340.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369340.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Below I have given what I am calling as the ${\\rm Witten{-}Laplacian}_{s,p}$ on a Riemannian manifold $(M,g)$ for any constant $s >0$ and $p \\in C^2(M,g)$\n\n• How generally is it true that this ${\\rm Witten{-}Laplacian}_{s,p}$ is positive semi-definite?\n\n• And when the above is true are there examples of compact manifolds and (preferably ``usual\") functions on them $p$ s.t we know the exact spectrum of the corresponding ${\\rm Witten{-}Laplacian}_{s,p}$? (or at least a lower bounds on its smallest non-zero eigenvalue)\n\nBy \"usual\" functions I mean we do not assume that $f$ is Morse or that $f$ satisfies the confining or the Villani condition or such. And I happy to know if the above is known even for just spheres or AdS.\n\nFor ``nice\" real valued functions $f$ on $(M,g)$ we have for the square of the gradient of $f$,\n\n$\\Vert {\\nabla_g f} \\Vert ^2 = g(\\nabla_g f,\\nabla_g f) =  \\sum_{j=1}^n  \\sum_{i=1}^n g^{ij} \\partial_i f  \\partial_j  f$\n\nand the Laplacian of $f$ being,\n\n$\\nabla_g^2 f := \\frac{1}{\\sqrt{\\det(g)}} \\sum_{i,j=1}^n \\frac{\\partial }{\\partial x_i} \\left (  \\sqrt{\\det(g)} g^{ij} \\frac{f}{\\partial x_j}\\right )$\n\nwhere we define the metric as $g = [g_{ij}] = g \\left ( …",
+  "lean": "theorem main :\n  (∀ (M : Type) [MeasurableSpace M] (μ : Measure M) (C : (M → ℝ) → Prop)\n    (lap : (M → ℝ) → M → ℝ) (G : (M → ℝ) → (M → ℝ) → M → ℝ),\n    (∀ f, C f → C (fun x => f x ^ 2)) →\n    (∀ f g, C f → C g → Integrable (fun x => f x * lap g x) μ ∧ Integrable (G f g) μ ∧\n      (∫ x, f x * lap g x ∂μ) = -(∫ x, G f g x ∂μ)) →\n    (∀ f g x, C f → C g → G (fun z => f z ^ 2) g x = 2 * f x * G f g x) →\n    (∀ f g x a b, C f → C g → 0 ≤ a^2 * G f f x + a*b*(2*G f g x) + b^2*G g g x) →\n    ∀ (s : ℝ) (p h : M → ℝ), 0 < s → C p → C h → Integrable (fun x => h x ^ 2 * G p p x) μ →\n    0 ≤ ∫ x, h x * (-s^2 * lap h x + (G p p x - s * lap p x) * h x) ∂μ) ∧\n  (∀ (s L l : ℝ) (h : ℝ → ℝ), 0 < s → 0 < L → 0 < l → ContDiff ℝ 2 h →\n    h L = h 0 → deriv h L = deriv h 0 → (∃ x ∈ Set.Icc 0 L, h x ≠ 0) →\n    (∀ x ∈ Set.Icc 0 L, -s^2 * deriv (deriv h) x = l * h x) → s^2 / L^2 ≤ l)",
+  "solution": {
+    "problem_id": "mo-369340",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-369340.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:05:02.010907+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:08Z"
+}

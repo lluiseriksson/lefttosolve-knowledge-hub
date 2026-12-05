@@ -1,0 +1,36 @@
+{
+  "id": "mo-355996",
+  "title": "Gurevich's entropy and topological entropy in a countable Markov shift",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/355996",
+  "module": "OMAStatements.S_mo_355996",
+  "file": "statements/mo-355996.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355996.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Good afternoon, I understand that Gurevich's entropy and topological entropy coincide when the countable Markov shift is topologically mixing (right?)\n\nDoes anyone know of an example or a reference where Gurevich's entropy and topological entropy in a Markov accounting change do not coincide.\n\nFor a definition of Gurevich's entropy see the second section of https://arxiv.org/pdf/1806.00214.pdf (the original paper is in Russian).",
+  "lean": "theorem main : ∃ G : Graph, (∀ v, G v v) ∧ GBound G 1 ∧ ¬ TBound G 1",
+  "solution": {
+    "problem_id": "mo-355996",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-355996.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:04:44.976264+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:18Z"
+}

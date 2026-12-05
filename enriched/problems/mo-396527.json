@@ -1,0 +1,36 @@
+{
+  "id": "mo-396527",
+  "title": "Does this operator have a continuous, localized eigenfunction with negative eigenvalue?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/396527",
+  "module": "OMAStatements.S_mo_396527",
+  "file": "statements/mo-396527.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396527.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking at a class of operators\n$$\nL[f](x)=af_{xxxx}-bf_{xx}+\\frac{d}{dx}(\\delta(x)f_x)\n$$ , a<0,b<0,\non the real line, where $\\delta$ is Dirac-delta.\n\nI am interested in ruling out the possibility that this operator has a continuous localized eigenfunction with negative Eigenvalue.\nLocalized means it goes to 0 as $|x|\\rightarrow \\infty$.\n\nAway from origin, a candidate is\n$$\nv(x)=c\\exp(-k|x|)\n$$ for some appropriate $k$. However, when looking at its behavior near origin, if I compute\n$$\n\\int_{-\\epsilon}^{\\epsilon}\\frac{d}{dx}(\\delta(x)v_x)dx=\\frac{1}{2\\epsilon}(v_x(\\epsilon)-v_x(-\\epsilon))=\\frac{1}{2\\epsilon}(2c),\n$$ the term blows up as $\\epsilon\\rightarrow 0$ Hence we conclude no continuous localized eigenfunctions exist. Here I have approximated Dirac-delta by a constant function of width $w=2\\epsilon$ and height $1/w$.\n\nOn the other hand, if I consider a discontinuous candidate\n$$\nv(x)=\\operatorname{sign}(x)\\cdot c\\exp(-k|x|),\n$$\nthe limit of the same integral is now = $ \\frac{1}{2\\epsilon}(v_x(\\epsilon)-v_x(-\\epsilon))=\\frac{1}{2\\epsilon}(c-c)= 0$. Hence, this candidate is a localized eigenfunction.\n\nIs the above logic accurate or am I missing something ? What do i need …",
+  "lean": "theorem main : ∀ a b e : ℝ, a < 0 → b < 0 → e < 0 → ∃ k w : ℝ, 0 < k ∧ 0 < w ∧\n  (∀ z : ℝ, a*z^4-b*z^2-e = a*(z^2-k^2)*(z^2+w^2)) ∧\n  ∀ (L R : Modes) (t : ℝ), Tendsto (wave k w L) atTop (𝓝 0) → Tendsto (wave k w R) atTop (𝓝 0) →\n  wave k w L 0 = wave k w R 0 → a*(j1 k w R+j1 k w L)=0 →\n  a*(j2 k w R-j2 k w L)+t=0 → a*(j3 k w R+j3 k w L)-b*(j1 k w R+j1 k w L)=0 →\n  ∀ x : ℝ, wave k w L x = 0 ∧ wave k w R x = 0",
+  "solution": {
+    "problem_id": "mo-396527",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-396527.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T08:05:22.372563+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:12:16Z"
+}
