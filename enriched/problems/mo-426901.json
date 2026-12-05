@@ -1,0 +1,36 @@
+{
+  "id": "mo-426901",
+  "title": "Given $A \\hookrightarrow X$ and $B \\hookrightarrow X$ with trivial intersection, when is $A \\sqcup B \\to X$ also a monomorphism?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/426901",
+  "module": "OMAStatements.S_mo_426901",
+  "file": "statements/mo-426901.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426901.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The purpose of this question is to find some general conditions on a category $\\mathcal C$ such that the following result is provable.\n\nConsider two monomorphisms $i : A \\hookrightarrow X$ and $j : B \\hookrightarrow X$, with trivial intersection in the sense that they have a pullback which is an initial object. Suppose also we have a coproduct $A \\sqcup B$.\n\nI would like to know some additional assumptions on $\\mathcal C$ that allow me to conclude that the universal morphism $A \\sqcup B \\to X$ is also a monomorphism.\n\nIn particular, these conditions should allow for the case $C = \\mathsf{Vect}$, and otherwise \"the more general the better\".",
+  "lean": "theorem main :\n    ∀ (C : Type u) [Category.{v} C] [Preadditive C]\n      (A B X : C) (i : A ⟶ X) (j : B ⟶ X) [Mono i] [Mono j]\n      [HasPullback i j] [HasBinaryCoproduct A B],\n      IsInitial (pullback i j) → Mono (coprod.desc i j)",
+  "solution": {
+    "problem_id": "mo-426901",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176697",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:37:03.309118+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:46:20Z"
+}

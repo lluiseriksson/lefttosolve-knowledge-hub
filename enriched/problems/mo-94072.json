@@ -1,0 +1,36 @@
+{
+  "id": "mo-94072",
+  "title": "Dimension of fiber over projection of affine variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/94072",
+  "module": "OMAStatements.S_mo_94072",
+  "file": "statements/mo-94072.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-94072.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be an irreducible variety of dimension $k$ living in $\\mathbb{F}^n$ for some algebraically closed field $\\mathbb{F}$. Let $\\pi: \\mathbb{F}^n \\to \\mathbb{F}^m$ be projection onto the first $m$ coordinates. Suppose the dimension of the Zariski closure of $\\pi(V)$ is equal to $j$. Is it true that for every $x \\in \\pi(V)$, the fiber $\\pi^{-1}(x) \\cap V$ has dimension $k-j$? If not, what is a counterexample?",
+  "lean": "theorem main : ¬ ∀ (F : Type) [Field F] [IsAlgClosed F] (n m : ℕ) (hmn : m ≤ n)\n    (V : Set (Fin n → F)) (k j : ℕ),\n    (∃ I : Ideal (MvPolynomial (Fin n) F), V = zeroLocus F I) →\n    (vanishingIdeal F V).IsPrime →\n    dim V = k → dim (proj hmn '' V) = j →\n    ∀ x ∈ proj hmn '' V, dim (V ∩ proj hmn ⁻¹' {x}) = ((k - j : ℕ) : WithBot ℕ∞)",
+  "solution": {
+    "problem_id": "mo-94072",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176692",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:37:02.872554+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:46:21Z"
+}

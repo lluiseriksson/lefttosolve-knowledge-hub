@@ -1,0 +1,37 @@
+{
+  "id": "mo-446786",
+  "title": "Product of locally Borel sets locally Borel",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/446786",
+  "module": "OMAStatements.S_mo_446786",
+  "file": "statements/mo-446786.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446786.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a locally compact Hausdorff space with a fixed Radon measure (= Borel measure that is finite on compact subsets, inner regular on open subsets and outer regular on Borel sets) $\\mu$ . A subset $E\\subseteq X$ is called locally Borel iff $E \\cap A$ is a Borel subset of $X$ for every Borel subset $A$ of finite $\\mu$-measure.\n\nSuppose now that also $Y$ is a locally compact Hausdorff space and $F\\subseteq Y$ is locally Borel with respect to a fixed Radon measure $\\nu$ on $Y$.\n\nIs it true that $E\\times F$ is locally Borel in the product space $X\\times Y$ with respect to the product Radon measure $\\mu\\times \\nu$? I can prove this in the $\\sigma$-compact or second countable case, but the general case is still unclear to me.\n\nIn other words, given $A\\subseteq X \\times Y$ with $(\\mu\\times \\nu)(A) < \\infty$, why is $A \\cap (E\\times F)$ a Borel subset? Or is this not true at all? I am mainly interested in the case where $\\mu = \\nu$ is Haar measure on a locally compact Hausdorff group.\n\nNote that if $K\\subseteq X \\times Y$ is compact, then $K\\subseteq K_1\\times K_2$ where $K_1, K_2$ are the projections of $K$ onto its components. Hence,\n$$K \\cap (E\\times F)= K\\cap ((K_1\\cap E)\\times …",
+  "lean": "theorem main : ∀ (X : Type u) (Y : Type v)\n    [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]\n    [TopologicalSpace Y] [T2Space Y] [LocallyCompactSpace Y],\n    letI : MeasurableSpace X := borel X\n    letI : MeasurableSpace Y := borel Y\n    letI : MeasurableSpace (X × Y) := borel (X × Y)\n    ∀ (μ : Measure X) (ν : Measure Y) (ρ : Measure (X × Y)),\n      μ.Regular → ν.Regular → ρ.Regular →\n      (∀ (K : Set X) (L : Set Y), IsCompact K → IsCompact L →\n        ρ (K ×ˢ L) = μ K * ν L) →\n      ∀ (E : Set X) (F : Set Y), LocallyBorel μ E → LocallyBorel ν F →\n        LocallyBorel ρ (E ×ˢ F)",
+  "solution": {
+    "problem_id": "mo-446786",
+    "handle": "bdolan02",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176779",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T05:40:43.078395+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:46:18Z"
+}

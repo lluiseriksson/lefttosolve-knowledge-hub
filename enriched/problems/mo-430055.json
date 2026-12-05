@@ -1,0 +1,37 @@
+{
+  "id": "mo-430055",
+  "title": "Right spectral gap of vector of two independent Markov chains",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/430055",
+  "module": "OMAStatements.S_mo_430055",
+  "file": "statements/mo-430055.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430055.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X_i)$ be a stationary Markov chain on $S$ (a potentially uncountable space with a Borel sigma algebra) with stationary distribution $\\pi$ and transition kernel $P$. Let $(Y_i)$ be a stationary Markov chain with the same stationary distribution and transition kernel, independent of $(X_i)$. Then $((X_i, Y_i))$ is also a stationary Markov chain, with stationary distribution $\\pi'$ and transition kernel $P'$. I suppose it's straightforward that $\\pi' = \\pi\\times \\pi$ is just the product measure on $S^2$. For $P'$ we have\n$$P'((x,y), A\\times B) = P(x, A)\\cdot P(y, B),$$\nso that $P'((x,y), \\cdot)$ is a product measure as well.\nNow suppose $P$ has positive right spectral gap $1-\\lambda_r>0.$ $\\lambda_r$ here is the supremum of the spectrum of $(P+P^*)/2$, which we view as an operator\n$$A_2\\to A_2,\\quad \\text{ where }\\quad A_2:=\\{f\\in \\mathcal{L}^2(\\pi): \\pi(f)=0\\} \\quad\\text{ and }\\quad Pf:=\\int f(x)P(\\cdot, dx).$$\nI want to find the right spectral gap of $P'$, preferably in terms of $\\lambda_r$. How could I calculate this?\n\nIf that is difficult, is there perhaps an easier way to show that the right spectral gap of $P'$ is also positive? That is my eventual goal.\n\nMy initial …",
+  "lean": "theorem main : ∀ (S : Type) [TopologicalSpace S] [MeasurableSpace S] [BorelSpace S]\n    (π : Measure S) [IsProbabilityMeasure π] (P : Kernel S S) [IsMarkovKernel P]\n    (P' : Kernel (S × S) (S × S)),\n    P.Invariant π → (∀ x y, P' (x, y) = (P x).prod (P y)) →\n    PosRightGap π P → PosRightGap (π.prod π) P'",
+  "solution": {
+    "problem_id": "mo-430055",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142726",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:40:44.453561+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:45:49Z"
+}

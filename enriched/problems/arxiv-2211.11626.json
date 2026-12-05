@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2211.11626",
+  "title": "Representability of the Direct Sum of $q$-Matroids",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2211.11626",
+  "module": "OMAStatements.S_arxiv_2211_11626",
+  "file": "statements/arxiv-2211.11626.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2211.11626.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It remains an open question whether representability of the direct sum can be characterized by the given $q$-matroids.\n\nWhile there are many parallels between matroid theory and $q$-matroid theory, most notably on the level of cryptomorphisms, there are substantial differences when it comes to the direct sum. The direct sum of $q$-matroids has been introduced in the literature only recently. In this short note we show that the direct sum of representable $q$-matroids may not be representable. It remains an open question whether representability of the direct sum can be characterized by the given $q$-matroids.",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] [Finite K] [Algebra F K],\n      ¬ ∃ g : (V × V) →ₗ[F] (Fin 4 → K),\n        ∀ U, sumIndependent U ↔ imageRank K g U = Module.finrank F U",
+  "solution": {
+    "problem_id": "arxiv-2211.11626",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116641",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T05:40:45.968268+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:46:01Z"
+}

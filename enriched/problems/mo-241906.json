@@ -1,0 +1,37 @@
+{
+  "id": "mo-241906",
+  "title": "Equivalent Definitions of the Gaussian Surface Measure for Regular Sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/241906",
+  "module": "OMAStatements.S_mo_241906",
+  "file": "statements/mo-241906.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-241906.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I wonder if the following definitions of the Gaussian surface measure are equivalent.\n\nFirst, let $\\mathbb{R}^n$ be the Euclidean space and $A \\subseteq \\mathbb{R}^n$ be a sufficiently regular set, e.g., has smooth boundary or is convex. We define the $\\epsilon$-neighbor of $A$ in the $\\ell_p$ sense as\n\\begin{align}\nA^{\\epsilon}_p = \\{ y \\in \\mathbb{R}^n \\colon \\text{there exists}~ x \\in A ~\\text{such that}~ \\| x - y \\|_{p} \\leq \\epsilon \\},\n\\end{align}\nwhere $1\\leq p\\ \\leq + \\infty$. We denote $\\gamma$ as the standard $n$-dimensional Gaussian measure $N(0, I_n)$, then the Gaussian surface measure is defined as \n\\begin{align}\n\\tau (A) = \\lim_{\\epsilon \\rightarrow 0} \\frac{ \\gamma( A^{\\epsilon}_p \\setminus A) }{ \\epsilon}.\n\\end{align}\n\nSecond, another definition of Gaussian surface measure is \n\\begin{align}\n\\tau (A) = \\int _{\\partial A} \\varphi(x) \\mathrm{d}\\sigma(x),\n\\end{align}\nwhere $\\varphi$ is the density of $N(0, I_n)$ and $\\mathrm{d}\\sigma(x)$ is the standard surface measure in $\\mathbb{R}^n$.\n\nIn ``On the maximal perimeter of a convex set in R\nn with respect to a Gaussian measure'' it is shown that these two notions are equivalent for $p =2$, that is, the neighbors are …",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → ∀ p : ℝ≥0∞, 1 ≤ p →\n    ∀ A : Set (EuclideanSpace ℝ (Fin n)), Convex ℝ A → IsClosed A → (interior A).Nonempty →\n      Tendsto (fun ε : ℝ =>\n          ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin n)) (lpNbhd p A ε \\ A) /\n            ENNReal.ofReal ε)\n        (𝓝[>] 0)\n        (𝓝 (∫⁻ x in frontier A, ENNReal.ofReal (gaussDensity n x) ∂surfaceMeasure n))",
+  "solution": {
+    "problem_id": "mo-241906",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176679",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:37:02.49591+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:46:22Z"
+}

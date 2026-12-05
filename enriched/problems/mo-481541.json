@@ -1,0 +1,36 @@
+{
+  "id": "mo-481541",
+  "title": "When does a short exact sequence of abelian groups with $B\\cong A\\oplus C$ split?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/481541",
+  "module": "OMAStatements.S_mo_481541",
+  "file": "statements/mo-481541.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481541.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\hspace{20pt}$Duplicate on stackexchange.\n\nThis question, in a way, extends this one. The question is what are some sufficient conditions on the abelian group $B$ so that if $B\\cong A\\oplus C$ and a sequence\n$$0\\longrightarrow A\\longrightarrow B\\longrightarrow C\\longrightarrow 0$$\nis exact, then it splits?\n\nOne of the answers to the linked question claims that a sufficient condition is that $B$ is finitely generated. Where can I find some more extensive, or ongoing work on similar results with weaker sufficient conditions on $B$? Also, if you know some other sufficient condition, please tell it in an answer.\n\nExample:\n\nIs $B\\leq\\mathbb{Q}^n$, for some $n\\in\\mathbb{N}$, a sufficient condition?",
+  "lean": "theorem main : ∀ (n : ℕ) (B : AddSubgroup (Fin n → ℚ)) (A C : Type) [AddCommGroup A] [AddCommGroup C]\n    (f : A →+ B) (g : B →+ C),\n    Function.Injective f → Function.Surjective g → f.range = g.ker →\n    Nonempty (B ≃+ A × C) →\n    ∃ s : C →+ B, g.comp s = AddMonoidHom.id C",
+  "solution": {
+    "problem_id": "mo-481541",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131772",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:40:45.547264+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:46:06Z"
+}

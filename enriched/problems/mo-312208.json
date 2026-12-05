@@ -1,0 +1,36 @@
+{
+  "id": "mo-312208",
+  "title": "Which pair of ternary quadratic forms in Bhargava's theory parameterize the ring of integers of the quartic number field of discriminant $225$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/312208",
+  "module": "OMAStatements.S_mo_312208",
+  "file": "statements/mo-312208.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312208.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The binary quartic form $\\mathcal{V} = (a, b, c, d, e)$ has the same discriminant $D$ as the binary cubic form \n\\begin{equation}\\label{resolvform}\n\\mathcal{C} = \\left( 1, - c, b d - 4 a e, 4 a c e - a d^2 - b^2 e \\right) . \n\\end{equation}\nThe Hessian $\\mathcal{Q}$ of $\\mathcal{C}$ and the Jacobian $\\mathcal{F}$ of $\\mathcal{C}$ have $\\mathcal{Q}(1, 0) = i$ and $\\mathcal{F}(1, 0) = - j$. Since $\\mathcal{C}(1, 0) = 1$, the identity $j^2 + 27 D = 4 i^3$ is a consequence of Cayley's syzygy $\\mathcal{F}^2 + 27 D \\mathcal{C}^2 = 4 \\mathcal{Q}^3$. The forms $\\mathcal{V}$ and $\\mathcal{C}$ parameterize rings. The matrices \n\\begin{equation*}\nM_4 = \\left(\n\\begin{array}{cccc}\n u & -a e z & -e (a y+b z) & -e (a x+b y+c z) \\\\\n x & u-b x-c y-d z & -c x-d y-e z & -d x-e y \\\\\n y & a x & u-c y-d z & -d y-e z \\\\\n z & a y & a x+b y & u-d z \\\\\n\\end{array}\n\\right) ,\n\\end{equation*}\nand \n\\begin{equation*}\nM_3 = \\left(\n\\begin{array}{ccc}\n U & -k Y & c k Y-k X \\\\\n X & U+c X-(b d-4 a e) Y & -(b d-4 a e) X-k Y \\\\\n Y & X & U-(b d-4 a e) Y \\\\\n\\end{array}\n\\right) ,\n\\end{equation*}\nwhere $k = 4 a c e - a d^2 - b^2 e$, take care of multiplication in each of these rings via matrix multiplication; the $\\alpha = u …",
+  "lean": "theorem main : ∀ a r₁ r₂ r₃ r₄ : ℂ,\n    (res a (-a * (r₁ + r₂ + r₃ + r₄))\n      (a * (r₁ * r₂ + r₁ * r₃ + r₁ * r₄ + r₂ * r₃ + r₂ * r₄ + r₃ * r₄))\n      (-a * (r₁ * r₂ * r₃ + r₁ * r₂ * r₄ + r₁ * r₃ * r₄ + r₂ * r₃ * r₄))\n      (a * (r₁ * r₂ * r₃ * r₄))).discr =\n    a ^ 6 * ((r₁ - r₂) * (r₁ - r₃) * (r₁ - r₄) * (r₂ - r₃) * (r₂ - r₄) * (r₃ - r₄)) ^ 2",
+  "solution": {
+    "problem_id": "mo-312208",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176889",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:43:56.254502+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:46:04Z"
+}

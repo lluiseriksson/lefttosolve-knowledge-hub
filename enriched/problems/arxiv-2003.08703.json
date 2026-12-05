@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2003.08703",
+  "title": "Automorphic forms for some even unimodular lattices",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2003.08703",
+  "module": "OMAStatements.S_arxiv_2003_08703",
+  "file": "statements/arxiv-2003.08703.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2003.08703.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture most of the global Arthur parameters, and prove several of them using theta series, in the manner of Ikeda and Yamana.\n\nWe look at genera of even unimodular lattices of rank $12$ over the ring of integers of $\\mathbb{Q}(\\sqrt{5})$ and of rank $8$ over the ring of integers of $\\mathbb{Q}(\\sqrt{3})$, using Kneser neighbours to diagonalise spaces of scalar-valued algebraic modular forms. We conjecture most of the global Arthur parameters, and prove several of them using theta series, in the manner of Ikeda and Yamana. We find instances of congruences for non-parallel weight Hilbert modular forms. Turning to the genus of Hermitian lattices of rank $12$ over the Eisenstein integers, even and unimodular over $\\mathbb{Z}$, we prove a conjecture of Hentschel, Krieg and Nebe, identifying a certain linear combination of theta series as an Hermitian Ikeda lift, and we prove that another is an Hermitian Miyawaki lift.",
+  "lean": "theorem main : ∀ {R : Type*} [CommRing R] (τ : R), τ ^ 2 = τ + 1 →\n    IsUnit (5 : R) → (gram τ).det = 1 ∧\n      ∃ P : Matrix (Fin 4) (Fin 4) R, IsUnit P.det ∧\n        P.transpose * gram τ * P = blocks τ",
+  "solution": {
+    "problem_id": "arxiv-2003.08703",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145806",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T05:40:45.334809+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:46:18Z"
+}

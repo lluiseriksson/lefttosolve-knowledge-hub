@@ -1,0 +1,36 @@
+{
+  "id": "mo-18124",
+  "title": "Diagonally-cyclic Steiner Latin squares",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/18124",
+  "module": "OMAStatements.S_mo_18124",
+  "file": "statements/mo-18124.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-18124.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A Steiner triple system is a decomposition of $K_n$ into $K_3$, such as $S=\\{013,026,045,124,156,235,346\\}$. Steiner triple systems give rise to a Steiner Latin squares, such as $L$ below.\n\n\\[L=\\left(\\begin{matrix}\n0 & 3 & 6 & 1 & \\bf{5} & 4 & 2 \\\\\\\\\n3 & 1 & 4 & 0 & 2 & \\bf{6} & 5 \\\\\\\\\n6 & 4 & 2 & 5 & 1 & 3 & \\bf{0} \\\\\\\\\n\\bf{1} & 0 & 5 & 3 & 6 & 2 & 4 \\\\\\\\\n5 & \\bf{2} & 1 & 6 & 4 & 0 & 3 \\\\\\\\\n4 & 6 & \\bf{3} & 2 & 0 & 5 & 1 \\\\\\\\\n2 & 5 & 0 & \\bf{4} & 3 & 1 & 6\n\\end{matrix}\\right)\\]\n\nWe define $L=(l_{ij})$ by $l_{ii}=i$ for all $i$ and $l_{ij}=k$ whenever $ijk$ is a triangle in $S$.\n\nNote: Typically, Steiner Latin squares are viewed in an algebraic context and referred to as \"Steiner quasigroups\" -- Steiner quasigroups correspond to isomorphism classes of Steiner Latin squares, whereas for this question, I'm interested in the \"labelled\" case.\n\nIn some instances, such as $L$ above, the Latin square obtained is a diagonally-cyclic Latin square. That is, $L$ satisfies the identity $l_{(i+1)(j+1)}=l_{ij}+1 \\pmod n$, for all $i,j \\in \\mathbb{Z}_n$, where the indices are taken modulo $n$ also. I've highlighted (in bold) an orbit of an entry of $L$ under this symmetry.\n\n Which Steiner triple …",
+  "lean": "theorem main :\n    (∀ (n : ℕ), 0 < n → ∀ f : ZMod n → ZMod n,\n      FirstRow f ↔ f 0 = 0 ∧ Function.Involutive f ∧ ∀ y, f y = y + f (-y)) ∧\n    (∃ f : ZMod 7 → ZMod 7,\n      Function.Involutive f ∧ Function.Bijective (fun y => f y - y) ∧\n      (∀ y, f y = y ↔ y = 0) ∧ ¬ FirstRow f)",
+  "solution": {
+    "problem_id": "mo-18124",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176674",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T05:37:02.998086+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:46:21Z"
+}

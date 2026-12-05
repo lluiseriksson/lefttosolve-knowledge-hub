@@ -1,0 +1,36 @@
+{
+  "id": "mo-330657",
+  "title": "Universal structure of fractal spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/330657",
+  "module": "OMAStatements.S_mo_330657",
+  "file": "statements/mo-330657.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330657.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the same way that we can say manifolds are made of pieces that look like $\\mathbb{R}^n$, is there any way to say that spaces with the same hausdorff dimension are made up of pieces that look the same? Formally, I mean something like:\n\n For $\\alpha \\in \\mathbb{R}^+$, consider the category of (compact, ...) spaces with Hausdorff dimension $\\alpha$ where the maps are bi-lipshitz. Is there an object in this category with a bi-lipshitz map to every other?\n\nThe reason for the maps being bi-lipshitz is that if we have a bi-lipshitz map $f : X \\to Y$, then the hausdorff dimension of the domain is the same as its image $\\text{dim}_H (X) = \\text{dim}_H (f(X))$. In particular, this statement is saying that for every $\\alpha$ there is a 'prototypical' space of dimension $\\alpha$ such that all spaces with dimension $\\alpha$ have a piece that looks like the prototype.\n\nA (further) condition that I'm not sure is necessary but might help is to only consider spaces which are 'everywhere dimension $\\alpha$', in that all balls in the space have dimension $\\alpha$. Even in the $\\alpha = 1$ case, (where you would hope that if the spaces are all compact and everywhere dimension $1$ that the initial …",
+  "lean": "theorem main :\n    ¬ (∀ α : ℝ≥0, 0 < α →\n      ∃ (X : Type u) (mX : MetricSpace X),\n        letI : MetricSpace X := mX\n        CompactSpace X ∧ dimH (univ : Set X) = (α : ℝ≥0∞) ∧\n          ∀ (Y : Type u) (mY : MetricSpace Y),\n            letI : MetricSpace Y := mY\n            CompactSpace Y → dimH (univ : Set Y) = (α : ℝ≥0∞) →\n              ∃ (f : X → Y) (C L : ℝ≥0), LipschitzWith C f ∧ AntilipschitzWith L f)",
+  "solution": {
+    "problem_id": "mo-330657",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176841",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:43:56.397154+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:46:13Z"
+}

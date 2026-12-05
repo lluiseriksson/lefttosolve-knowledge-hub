@@ -1,0 +1,36 @@
+{
+  "id": "mo-96597",
+  "title": "Computing the norm of the columns of an implicitly defined matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/96597",
+  "module": "OMAStatements.S_mo_96597",
+  "file": "statements/mo-96597.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-96597.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have an $n \\times n$ matrix $M = \\Sigma W$ where $\\Sigma$ is diagonal and $W$ orthogonal. $W$ is implicitly defined, i.e. I can only perform matrix-vector products (but I also have access to $W^T$).\n\nI need to compute the norms $\\|M^i\\|$ of the columns of $M$ so that I can use them to find an upper bound on $\\|Mx\\|$ for a given vector $x$.\n\nOf course I can compute $\\|M e_i\\|$ for all $i$, but this would require $n$ matrix-vector products. \n\nAn alternative would be to compute the diagonal of $M^T M = W^T \\Sigma^2 W$. I found this paper which shows how to estimate the diagonal of a matrix using only a small number of matrix-vector products with random vectors, but it is still in the order of hundreds, if not worse (and the result is approximate).\n\nIs there a way to exploit the structure of my matrix to obtain a more efficient solution?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (σ : Fin n → ℝ), Function.Injective (fun i => σ i ^ 2) →\n      (∃ step output, Computes σ (n - 1) step output) ∧\n      ∀ k, k + 2 ≤ n → ∀ step output, ¬ Computes σ k step output",
+  "solution": {
+    "problem_id": "mo-96597",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176583",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:33:20.688776+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:46:00Z"
+}

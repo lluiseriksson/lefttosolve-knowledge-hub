@@ -1,0 +1,36 @@
+{
+  "id": "mo-121899",
+  "title": "Extending simplicial complex to a manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/121899",
+  "module": "OMAStatements.S_mo_121899",
+  "file": "statements/mo-121899.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-121899.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Y$ be a simplicial complex contained in a simplex $S\\subseteq \\mathbb{R}^n$. Can I find a simplicial complex $X\\supseteq Y$ s.t. $|X|=|S|$? Moreover, can I do it without introducing new vertices, apart from $Y^{(0)}$ and $S^{(0)}$?\n\nIf this is too basic for this site, let me know please. Thanks.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (Y : Geometry.SimplicialComplex ℝ (Fin n → ℝ)) (S : Finset (Fin n → ℝ)),\n      AffineIndependent ℝ ((↑) : S → Fin n → ℝ) →\n      Y.space ⊆ convexHull ℝ (S : Set (Fin n → ℝ)) →\n      ∃ X : Geometry.SimplicialComplex ℝ (Fin n → ℝ),\n        Y.faces ⊆ X.faces ∧\n        X.space = convexHull ℝ (S : Set (Fin n → ℝ)) ∧\n        X.vertices ⊆ Y.vertices ∪ (S : Set (Fin n → ℝ))",
+  "solution": {
+    "problem_id": "mo-121899",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/119806",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:40:47.031861+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:46:14Z"
+}

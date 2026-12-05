@@ -1,0 +1,37 @@
+{
+  "id": "mo-375676",
+  "title": "Showing that for measurable $\\Omega \\subseteq \\mathbb{R}^n$, $L^1(\\Omega; C_0(\\mathbb{R}^n))$ is separable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/375676",
+  "module": "OMAStatements.S_mo_375676",
+  "file": "statements/mo-375676.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375676.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here we're integrating \"Banach-valued\" functions $u: \\Omega \\rightarrow C_0(\\mathbb{R}^n))$ , and by $u \\in L^1(\\Omega; C_0(\\mathbb{R}^n))$ I mean that\n\n$$\\int_{x \\in \\Omega} \\| u(x) \\|_{\\infty} < \\infty. $$\n\nIn the middle of a proof in\n\n• Ball J.M. (1989) A version of the fundamental theorem for young measures. In: Rascle M., Serre D., Slemrod M. (eds) PDEs and Continuum Models of Phase Transitions, Lecture Notes in Physics 344, Springer, doi:10.1007/BFb0024945, author pdf,\n\nthe author used this with no explanation, and I don't think it's obvious although I might be missing something. I've tried taking a given $u: \\Omega \\rightarrow C_0(\\mathbb{R}^n)$, and identifying with it a function from $\\Omega \\times \\mathbb{R}^n$ to $\\mathbb{R}$ by $u(x, A) = u(x)(A)$ in an attempt to get $L^1(\\Omega; C_0(\\mathbb{R}^n)) \\subseteq L^1(\\Omega \\times \\mathbb{R}^n, \\mathbb{R})$ and use the separability of the latter space. I think this breaks down because you can't use that $\\| \\cdot \\|_{L^1} \\leq \\| \\cdot \\|_{L^{\\infty}}$ since $\\mathbb{R}^n$ is not of finite measure, although there might be a way of using $u(x) \\in C_0(\\mathbb{R}^N)$ I can't see how to get this to fall out. Finally I suspect …",
+  "lean": "theorem main : ∀ (n : ℕ) (Ω : Set (EuclideanSpace ℝ (Fin n))), NullMeasurableSet Ω volume →\n    TopologicalSpace.SeparableSpace\n      (Lp (C₀(EuclideanSpace ℝ (Fin n), ℝ)) 1 (volume.restrict Ω))",
+  "solution": {
+    "problem_id": "mo-375676",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176863",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:43:57.336343+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:46:11Z"
+}

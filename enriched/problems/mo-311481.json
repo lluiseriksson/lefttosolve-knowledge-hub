@@ -1,0 +1,36 @@
+{
+  "id": "mo-311481",
+  "title": "Positive splitting of Sobolev convergence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/311481",
+  "module": "OMAStatements.S_mo_311481",
+  "file": "statements/mo-311481.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311481.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f,g,h \\in H^1(\\mathbb{R}^n)$ be non-negative Sobolev functions such that $f^2 = g^2 + h^2$. Let also $\\{f_k\\} \\subseteq H^1(\\mathbb{R}^n)$ be non-negative Sobolev functions such that $f_k \\to f$ w.r.t. the strong $H^1$ topology. Is it true that there exist $g_k, h_k$ such that $f_k^2 = g_k^2 + h_k^2$, and $g_k \\to g$, $h_k \\to h$?\n\nNote: if we state the analogous problem for $L^2(\\mathbb{R}^n)$, then the answer is yes, letting\n$$\ng_k = \\frac{g}{f} f_k, \\hspace{1cm} h_k = \\frac{h}{f} f_k.\n$$",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 1 ≤ n →\n    ∀ (f g h : (Fin n → ℝ) → ℝ),\n      InH1 f → InH1 g → InH1 h →\n      (∀ᵐ x ∂(volume : Measure (Fin n → ℝ)), 0 ≤ f x) →\n      (∀ᵐ x ∂(volume : Measure (Fin n → ℝ)), 0 ≤ g x) →\n      (∀ᵐ x ∂(volume : Measure (Fin n → ℝ)), 0 ≤ h x) →\n      (∀ᵐ x ∂(volume : Measure (Fin n → ℝ)), (f x) ^ 2 = (g x) ^ 2 + (h x) ^ 2) →\n      ∀ (fSeq : ℕ → (Fin n → ℝ) → ℝ),\n        (∀ k, ∀ᵐ x ∂(volume : Measure (Fin n → ℝ)), 0 ≤ fSeq k x) →\n        TendstoH1 fSeq f →\n        ∃ (gSeq hSeq : ℕ → (Fin n → ℝ) → ℝ),\n          (∀ k, ∀ᵐ x ∂(volume : Measure (Fin n → ℝ)), 0 ≤ gSeq k x) ∧\n          (∀ k, ∀ᵐ x ∂(volume : Measure (Fin n → ℝ)), 0 ≤ hSeq k x) ∧\n          (∀ k, ∀ᵐ x ∂(volume : Measure (Fin n → ℝ)),\n            (fSeq k x) ^ 2 = (gSeq k x) ^ 2 + (hSeq k x) ^ 2) ∧\n          TendstoH1 gSeq g ∧\n          TendstoH1 hSeq h",
+  "solution": {
+    "problem_id": "mo-311481",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176862",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:43:55.867544+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:45:55Z"
+}

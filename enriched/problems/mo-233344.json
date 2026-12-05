@@ -1,0 +1,36 @@
+{
+  "id": "mo-233344",
+  "title": "Efficiently calculate the trace of the product of two large but symmetric matrices, one of which is an inverse",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/233344",
+  "module": "OMAStatements.S_mo_233344",
+  "file": "statements/mo-233344.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-233344.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Sorry about the long title. I need to calculate the trace of $M(M+D)^{-1}$, where $M$ is a dense symmetric matrix, and $D$ is a diagonal matrix. The main issue is the dimension could be large (usually in the hundreds to thousands range) so computing the inverse could be quite expensive especially because the trace needs to be computed iteratively. Is there any efficient algorithm to do this?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ) (d : Fin n → ℝ),\n      Mᵀ = M → (M + diagonal d).det ≠ 0 →\n      (M * (M + diagonal d)⁻¹).trace =\n        (det ((M + diagonal d).map C + (X : ℝ[X]) • M.map C)).coeff 1 /\n          (M + diagonal d).det",
+  "solution": {
+    "problem_id": "mo-233344",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176696",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:37:02.454187+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:45:58Z"
+}

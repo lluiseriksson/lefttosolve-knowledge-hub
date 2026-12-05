@@ -1,0 +1,37 @@
+{
+  "id": "mo-451279",
+  "title": "Leibniz rule bound for the inverse of the Laplacian?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/451279",
+  "module": "OMAStatements.S_mo_451279",
+  "file": "statements/mo-451279.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-451279.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f, g \\in L^2[\\mathbb{T}^2]$ be real-valued functions without zero modes. That is, $\\int_{\\mathbb{T}^2}f=\\int_{\\mathbb{T}^2}g=0$. Here, ${\\mathbb{T}^2}$ is the $2$-dimensional torus $[\\mathbb{R}/\\mathbb{Z}]^2$.\n\nNow, consider the quantity\n\\begin{equation}\n(-\\Delta)^{-3}\\Bigl[ fg- \\int_{\\mathbb{T}^2} fg \\Bigr] \\in W^{6,1}[\\mathbb{T}^2]\n\\end{equation}\n\nThen I wonder if it is possible to find positive constants $C_i$'s independent of $f,g$ such that\n\\begin{equation}\n\\Bigl \\lVert (-\\Delta)^{-3}\\Bigl[ fg- \\int_{\\mathbb{T}^2} fg \\Bigr] \\Bigr \\rVert_1 \\leq \\sum_{i=0}^3 C_i\\lVert \\Delta^{-3+i} f \\rVert_2 \\lVert \\Delta^{-i} g \\rVert_2 \n\\end{equation}\n\nI tried to use the Fourier expansion, but the product turns into convolution and things seem to get tricky...All references I looked for deal only with the Leibniz rule for the fractional Laplacian of positive exponent.\n\nCould anyone help me with the negative exponent case?",
+  "lean": "theorem main : ∃ C : Fin 4 → ℝ, (∀ i, 0 < C i) ∧\n    ∀ f g : UnitAddTorus (Fin 2) → ℝ, MemLp f 2 volume → MemLp g 2 volume →\n      ∫ x, f x = 0 → ∫ x, g x = 0 →\n      ∫ x, ‖invLap3 (fun y => ((f y * g y - ∫ t, f t * g t : ℝ) : ℂ)) x‖\n        ≤ ∑ i : Fin 4, C i * normInvLap (3 - (i : ℕ)) f * normInvLap (i : ℕ) g",
+  "solution": {
+    "problem_id": "mo-451279",
+    "handle": "YevhenDiachenko0",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176662",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:33:22.084128+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:46:02Z"
+}

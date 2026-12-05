@@ -1,0 +1,36 @@
+{
+  "id": "mo-210671",
+  "title": "The inter-request time distribution after aggregating some arrivals in the renewal process",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/210671",
+  "module": "OMAStatements.S_mo_210671",
+  "file": "statements/mo-210671.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-210671.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow-up question of the question \"Aggregate arrivals from a Poisson Process\"\n\nThe inter-arrival time of a renewal process, $t$, conforms to a general distribution, denoted by PDF $f(t)$.\n\nNext we aggregate the requests according to the following pattern: from the first arrival, within the fixed-length time interval $T$, the requests in this interval are aggregated to the first arrival. In other words, the requests in this interval are removed except the first one. This procedure repeats for the rest arrivals. The following figure illustrates this aggregation pattern.\n\nMy question is, what is the distribution of the inter-arrival times after the request aggregation? What if $T$ is a random variable?\n\nIf accurate distribution functions are difficult to obtain, is there any approximate ways to do this? Can I just assume that the output process has the same inter-arrival distribution with the input one, but with smaller request rate since a portion of the arrivals are removed.",
+  "lean": "theorem main : ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] (G : ℕ → Ω → ℝ) (T : Ω → ℝ),\n    (∀ n, Measurable (G n)) → Measurable T →\n    (∀ n ω, 0 < G n ω) → (∀ ω, 0 ≤ T ω) →\n    ∀ (h : ∀ ω, ∃ n : ℕ, T ω < arrival G (n + 1) ω) (x : ℝ),\n      μ {ω | retainedGap G T h ω ≤ x} =\n        ∑' n : ℕ, μ {ω | arrival G n ω ≤ T ω ∧\n          T ω < arrival G (n + 1) ω ∧ arrival G (n + 1) ω ≤ x}",
+  "solution": {
+    "problem_id": "mo-210671",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181177#proofs/mo-210671.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:45:17.138718+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:46:09Z"
+}

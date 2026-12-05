@@ -1,0 +1,36 @@
+{
+  "id": "mo-290942",
+  "title": "Any two faces of the standard simplex are \"homotopic\"?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/290942",
+  "module": "OMAStatements.S_mo_290942",
+  "file": "statements/mo-290942.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290942.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It's intuitively clear that any two faces of the standard simplex are homotopic, more formally, for any $0\\le i<j\\le n$, there should be a (surjective) map in the category of simplicial sets,\n\n $h:\\Delta^{n-1}\\times\\Delta^{1}\\rightarrow\\Delta^{n}$ such that $h\\circ (1\\times d^1)=d^i, h\\circ (1\\times d^0)=d^j$. This map should fix the intersection of the i- and j-faces, which is a $\\Delta^{n-2}$.\n\nHere $1\\times d^s: \\Delta^{n-1}\\cong\\Delta^{n-1}\\times\\Delta^{0}\\rightarrow\\Delta^{n-1}\\times\\Delta^{1}, s=0, 1$ are the inclusions of the endpoints of the standard 1-simplex; and the maps $d^i, d^j:\\Delta^{n-1}\\rightarrow\\Delta^{n}$ are also the coface maps.\n\nDrawing a picture, I think $\\Delta^{n}$ should be a quotient of the prism $\\Delta^{n-1}\\times\\Delta^{1}$, possibly by collapsing some non-degenerate n-simplices except only one of them, to a point, but I can't make this intuition rigorous. Could you make this precise?\n\nIn fact, I want to define a notion of path components of a Kan complex. In the literature, I only find the definition of $\\pi_0$, which only involves the 0-simplices. I want to define path components of a Kan complex, all of which should then also be a (connected) Kan …",
+  "lean": "theorem main : ∀ (m : ℕ) (i j : Fin (m + 2)), i < j →\n    (¬ ∃ h : (Δ[m] ⊗ Δ[1] : SSet.{u}) ⟶ Δ[m + 1],\n        SSet.ι₀ ≫ h = SSet.stdSimplex.δ i ∧ SSet.ι₁ ≫ h = SSet.stdSimplex.δ j) ∧\n    (∃! h : (Δ[m] ⊗ Δ[1] : SSet.{u}) ⟶ Δ[m + 1],\n        SSet.ι₀ ≫ h = SSet.stdSimplex.δ j ∧ SSet.ι₁ ≫ h = SSet.stdSimplex.δ i) ∧\n    ∀ h : (Δ[m] ⊗ Δ[1] : SSet.{u}) ⟶ Δ[m + 1],\n      SSet.ι₀ ≫ h = SSet.stdSimplex.δ j → SSet.ι₁ ≫ h = SSet.stdSimplex.δ i →\n        ∀ k : ℕ, Function.Surjective (h.app (Opposite.op ⦋k⦌))",
+  "solution": {
+    "problem_id": "mo-290942",
+    "handle": "indexasuna",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176913",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:44:00.315874+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:46:10Z"
+}

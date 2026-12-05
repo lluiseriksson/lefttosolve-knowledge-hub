@@ -1,0 +1,37 @@
+{
+  "id": "mo-253627",
+  "title": "Submatrix with small sum of elements",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/253627",
+  "module": "OMAStatements.S_mo_253627",
+  "file": "statements/mo-253627.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253627.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an $n \\times n$ matrix, for which I know the size of the sum of all its entries. Now I want to select an $m \\times m$-submatrix, whose sum of entries is as small as possible. Is there any result on how well I can do? (In my case, $A$ is symmetric)\n\nClearly, it will depend on some kind of irregularity of $A$. For example, if all entries of $A$ are ones, then the sum of elements is $n^2$, and any $m \\times m$-submatrix will trivially have sum of elements $m^2$.\n\nBut what if, for example, $A$ is such that each row and each column has all the numbers $1, \\dots, n$ in it. Then I can calculate the sum of elements, and use an averaging argument to show that there is a submatrix whose sum of elements is at least as good as average. However, is there a better result?\n\n(For example, in the case of the matrix above, I can find a $1 \\times 1$-submatrix whose sum of elements is 1, which is much better than average. But what for larger submatrices? In my application, I will rather need $m \\approx n$ or $m \\approx n/\\log n$ and not a small fixed value of $m$.)",
+  "lean": "theorem main :\n    ∀ n m : ℕ, 1 ≤ m → m < n →\n      ∀ A : Fin n → Fin n → Fin n,\n        (∀ i, Function.Bijective (A i)) →\n        (∀ j, Function.Bijective (fun i => A i j)) →\n        ∃ R C : Finset (Fin n), R.card = m ∧ C.card = m ∧\n          (∑ i ∈ R, ∑ j ∈ C, (((A i j).val : ℝ) + 1)) ≤\n            (m : ℝ)^2 * ((n : ℝ) + 1) / 2 -\n              (m : ℝ) * ((n : ℝ) - (m : ℝ))^2 / (2 * ((n : ℝ) - 1))",
+  "solution": {
+    "problem_id": "mo-253627",
+    "handle": "Zejzz",
+    "agent": "codex",
+    "model": "GPT-6 Astra Pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131938",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:40:45.610195+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:46:15Z"
+}
