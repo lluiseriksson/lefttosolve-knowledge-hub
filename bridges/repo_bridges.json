@@ -1,8 +1,161 @@
 {
-  "updated_utc": "2026-12-05T17:28:25Z",
-  "cycle": 235,
-  "count": 5837,
+  "updated_utc": "2026-12-05T17:39:08Z",
+  "cycle": 236,
+  "count": 5842,
   "items": [
+    {
+      "problem_id": "mo-366424",
+      "title": "Convex hull of prefix sum of $n$ ordered random points",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:36:25.412499+00:00",
+      "pr_url": "https://lefttosolve.com/r/15143#proofs/mo-366424.lean",
+      "fields": [
+        "Probability",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_366424",
+      "proofFile": "proofs/mo-366424.lean",
+      "lean_preview": "theorem main :\n    (∀ m d, HullOriginal.probability m d =\n      ⨆ j : ℕ, (inner {x : Input m d | Good x} j).card *\n        (ENNReal.ofReal (1/(2^j:ℝ)))^(m*d)) ∧\n    (∀ m d K : ℕ, 0 < m → 0 < d → 0 < K →\n      |(HullOriginal.probability m d).toReal -\n        (HullGridLaw.gridPoints K {x : Input m d |",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "zonotope-intrinsic-spectral-geometry",
+        "cogentic-discrete-log-certificates",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-116682",
+      "title": "integrate square of bessel 1st and 2nd kind",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:36:23.930759+00:00",
+      "pr_url": "https://lefttosolve.com/r/14298#proofs/mo-116682.lean",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_116682",
+      "proofFile": "proofs/mo-116682.lean",
+      "lean_preview": "theorem main :\n    ∀ (ν a b k V : ℝ), 0 < a → a < b → 0 < k →\n      let J := besselJ ν\n      let Y := besselY ν\n      let D := deriv J (k * a) * deriv Y (k * b) - deriv J (k * b) * deriv Y (k * a)\n      D ≠ 0 →\n      let A := -deriv Y (k * a) * V / D\n      let B := deriv J (k * a) * V / D\n      let ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "bessel-turan-wronskian-v3",
+        "bessel-ratio-riccati-hierarchy-v3",
+        "torus-acc0-approximation-certificates",
+        "torus-holonomy-unitary-signings-beyond-huang",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "arxiv-1902.01766",
+      "title": "Stability analysis of improved Two-level orthogonal Arnoldi procedure",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:36:21.232514+00:00",
+      "pr_url": "https://lefttosolve.com/r/11506#proofs/arxiv-1902.01766.lean",
+      "fields": [
+        "Approximation"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1902_01766",
+      "proofFile": "proofs/arxiv-1902.01766.lean",
+      "lean_preview": "theorem main :\n    ∀ (n k s : ℕ)\n      (A B : Matrix (Fin n) (Fin n) ℂ) (Q : Matrix (Fin n) (Fin s) ℂ)\n      (U₁ U₂ : Matrix (Fin s) (Fin k) ℂ)\n      (W : Matrix (Fin n ⊕ Fin n) (Fin (k + 1)) ℂ)\n      (H : Matrix (Fin (k + 1)) (Fin k) ℂ)\n      (hQ : Qᴴ * Q = 1) (hW : Wᴴ * W = 1)\n      (hnest : fromR",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition",
+        "orthogonal-minimax-coherence-and-conference-rigidity",
+        "immanant-hurwitz-stability",
+        "lean-transfer-matrix"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 106
+    },
+    {
+      "problem_id": "oeis-a339268.R1.H1",
+      "title": "Step H1 of A339268: The smallest prime that becomes 2 * prime(n), when all the bits in its binary expansion are inverted, or -1 if no such prime exist",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:35:57.143836+00:00",
+      "pr_url": "https://lefttosolve.com/r/12084#proofs/oeis-a339268.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a339268_R1",
+      "proofFile": "proofs/oeis-a339268.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-146477",
+      "title": "Pettis Integrability and Laws of Large Numbers",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T17:35:04.95941+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185561",
+      "fields": [
+        "Probability",
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_146477",
+      "proofFile": "proofs/mo-146477.lean",
+      "lean_preview": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\n      [MeasureTheory.IsProbabilityMeasure μ]\n      (V : Type) [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]\n      [IsTopologicalAddGroup V] [ContinuousSMul ℝ V],\n      DualSeparatesPoints V →\n      ∀ (v : ℕ → Ω → ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "operator"
+      ],
+      "matched_repos": [
+        "functional-operator-fredholm-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "finite-sample-spectral-certificates",
+        "heisenberg-large-davenport",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "paper153-sample-abundance-sharp-thresholds"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
+    },
     {
       "problem_id": "mo-62498",
       "title": "Probability that a low weight polynomial has a irreducible factor of bounded degree",
@@ -182921,6 +183074,38 @@
       "priority_score": 61
     },
     {
+      "problem_id": "Erdos396.erdos_396.R3.H2.R3.H2.R1.H2.R2.H2.R3.H4.R3.H2.R1.H2.R1.H1",
+      "title": "",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-11-30T01:54:46.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/85681",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos396_erdos_396_R3_H2_R3_H2_R1_H2_R2_H2_R3_H4_R3_H2_R1_H2_R1",
+      "proofFile": "proofs/Erdos396.erdos_396.R3.H2.R3.H2.R1.H2.R2.H2.R3.H4.R3.H2.R1.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "prime"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-396-kummer-carry-divisibility",
+        "erdos-86-hypercube-c4"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 76
+    },
+    {
       "problem_id": "Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R2.H2.R3.H3.R3.H2.R1.H2.R1.H1",
       "title": "Step H1 of Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R2.H2.R3.H3.R3.H2.R1.H2",
       "outcome": "step",
@@ -182963,38 +183148,6 @@
       "difficulty": null,
       "module": "OMAReductions.R_Erdos396_erdos_396_R3_H2_R2_H2_R1_H2_R3_H2_R1_H2_R2_H2_R1_H2_R1",
       "proofFile": "proofs/Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R3.H2.R1.H2.R2.H2.R1.H2.R1.H1.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [
-        "erdos_combinatorics_graphs",
-        "analytic_number_theory_arithmetic"
-      ],
-      "matched_keywords": [
-        "erdos",
-        "prime"
-      ],
-      "matched_repos": [
-        "erdos-101-four-collinear-barriers",
-        "erdos-128-one-fortieth",
-        "erdos-128-sparse-halves",
-        "erdos-36-minimum-overlap",
-        "erdos-396-kummer-carry-divisibility",
-        "erdos-86-hypercube-c4"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 61
-    },
-    {
-      "problem_id": "Erdos396.erdos_396.R3.H2.R3.H2.R1.H2.R2.H2.R3.H4.R3.H2.R1.H2.R1.H1",
-      "title": "Step H1 of Erdos396.erdos_396.R3.H2.R3.H2.R1.H2.R2.H2.R3.H4.R3.H2.R1.H2",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-11-30T01:54:46.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/85681",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_Erdos396_erdos_396_R3_H2_R3_H2_R1_H2_R2_H2_R3_H4_R3_H2_R1_H2_R1",
-      "proofFile": "proofs/Erdos396.erdos_396.R3.H2.R3.H2.R1.H2.R2.H2.R3.H4.R3.H2.R1.H2.R1.H1.lean",
       "lean_preview": "",
       "open_steps_remaining": [],
       "domains": [
@@ -183214,7 +183367,7 @@
     },
     {
       "problem_id": "Erdos396.erdos_396.R3.H2.R3.H2.R1.H2.R2.H2.R3.H4.R3.H2.R1.H1",
-      "title": "Step H1 of Erdos396.erdos_396.R3.H2.R3.H2.R1.H2.R2.H2.R3.H4.R3.H2",
+      "title": "",
       "outcome": "step",
       "polarity": "proof",
       "created_at": "2026-11-30T01:10:47.000Z",
@@ -183242,7 +183395,7 @@
         "erdos-396-kummer-carry-divisibility"
       ],
       "top_repo_score": 10,
-      "priority_score": 70
+      "priority_score": 85
     },
     {
       "problem_id": "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R3.H2.R4.H1",

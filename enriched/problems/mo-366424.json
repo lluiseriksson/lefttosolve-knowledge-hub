@@ -1,0 +1,37 @@
+{
+  "id": "mo-366424",
+  "title": "Convex hull of prefix sum of $n$ ordered random points",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/366424",
+  "module": "OMAStatements.S_mo_366424",
+  "file": "statements/mo-366424.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-366424.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have $n$ ordered realizations of a random variable uniformly distributed over the unit cube $P = (p_1, p_2, \\cdots, p_n), p_i \\in [0,1]^d $. And we obtain the prefix sum $S = (p_1, p_1+p_2, \\cdots, \\sum_{i=1}^n p_i)$.\n\nWhat is the probability that the convex hull of $S$ has all of the $n$ points of $S$ as extreme points?\n\nI tried some brutal force enumeration with small n. Since $\\{S\\}$ is bounded by a Zonotope $Z = \\{G*P: G \\in [0, 1]^n\\}$, i also plotted the $Z$\n\n$n=6, d=2, p_i \\sim (Uniform(0, 1) \\times Uniform(0, 1)) $, and on the left, it's density distribution of extreme points from all $n!$ different permutation and on the right, it's density distribution of extreme points of $Z$",
+  "lean": "theorem main :\n    (∀ m d, HullOriginal.probability m d =\n      ⨆ j : ℕ, (inner {x : Input m d | Good x} j).card *\n        (ENNReal.ofReal (1/(2^j:ℝ)))^(m*d)) ∧\n    (∀ m d K : ℕ, 0 < m → 0 < d → 0 < K →\n      |(HullOriginal.probability m d).toReal -\n        (HullGridLaw.gridPoints K {x : Input m d | Good x}).card/(K:ℝ)^(m*d)| ≤\n        HullGridBound.error m (min d m) K) ∧\n    (∀ m d : ℕ, 0 < m → 0 < d →\n      Tendsto (fun K : ℕ => (HullGridLaw.gridPoints K {x : Input m d | Good x}).card/(K:ℝ)^(m*d))\n        atTop (𝓝 (HullOriginal.probability m d).toReal)) ∧\n    (∀ m d, m ≤ d → HullOriginal.probability m d = 1) ∧\n    (∀ m, 2 ≤ m → 2/(m.factorial:ℝ) ≤ (HullOriginal.probability m 2).toReal) ∧\n    (∀ m, 0 < m → volume.real (HullPlanarRate.iidEvent m) =\n      ((((2*(m-1)).choose (m-1) : ℕ):ℝ)/m.factorial)^2 →\n      (HullOriginal.probability m 2).toReal ≤ HullPlanarRate.valtrUpper m) ∧\n    (∀ v : Fin 4 → ℝ × ℝ, (∀ i, 0 < (v i).1) →\n      (∀ (σ : Equiv.Perm (Fin 4)) (i j k : Fin 5), i < j → j < k →\n        HullFiveGeometry.turn (HullFive.prefixPath v σ i) (HullFive.prefixPath v σ j)\n          (HullFive.prefixPath v σ k) ≠ 0) →\n      (HullFive.successful v).card = 6 ∨ (HullFive.successful v).card = 8) ∧\n    ((∀ᶠ m : ℕ in atTop, volume.real (HullPlanarRate.iidEvent m) =\n      ((((2*(m-1)).choose (m-1) : ℕ):ℝ)/m.factorial)^2) →\n      Tendsto (fun m : ℕ => Real.log (HullOriginal.probability m 2).toReal /\n        (((m:ℝ)+1)*Real.log ((m:ℝ)+1))) atTop (𝓝 (-1)))",
+  "solution": {
+    "problem_id": "mo-366424",
+    "handle": "laurilehtinen",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/15143#proofs/mo-366424.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T17:36:25.412499+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:38:54Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-146477",
+  "title": "Pettis Integrability and Laws of Large Numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/146477",
+  "module": "OMAStatements.S_mo_146477",
+  "file": "statements/mo-146477.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-146477.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\Omega, \\mathcal F, \\mathbb P)$ be a probability space, and let $V$ be a topological vector space with a dual space that separates points. Let $v_n : \\Omega \\to V$ be a sequence of Pettis integrable random variables, and write $\\mathbb E[v_n]$ for the Pettis integral of $v_n$ (over $X$). Note that $\\mathbb E[v_n]$ is a (non-random) vector in $V$, and is not a scalar value.\n\nLet $\\bar v_N := \\frac{1}{N} \\sum_{n=1}^N v_n$ denote the sample average. By linearity, $\\bar v_N$ is Pettis integrable, and $\\mathbb E[\\bar v_N] = \\frac{1}{N} \\sum_{n=1}^N \\mathbb E[v_n]$ in $V$. \n\nSuppose that the partial sums $\\frac{1}{N} \\sum_{n=1}^N \\mathbb E[\\bar v_n]$ converge absolutely in the topology of $V$, in the sense that all rearrangements of the sum converge to a single vector $\\lambda \\in V$. The Weak Law of Large Numbers implies that $\\langle \\varphi, \\mathbb E[\\bar v_N] - \\lambda \\rangle \\to 0$ for every functional $\\varphi \\in V^*$. Consequently, $\\mathbb E[\\bar v_N] \\to \\lambda$ in the weak topology on $V$.\n\nDoes it follow that $\\mathbb E[\\bar v_N] \\to \\lambda$ in the original topology on $V$? My intuition says no: weak convergence does not imply convergence. Still, I'm having trouble …",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\n      [MeasureTheory.IsProbabilityMeasure μ]\n      (V : Type) [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]\n      [IsTopologicalAddGroup V] [ContinuousSMul ℝ V],\n      DualSeparatesPoints V →\n      ∀ (v : ℕ → Ω → V) (E_v : ℕ → V) (lam : V),\n        (∀ n, HasPettisIntegral μ (v n) (E_v n)) →\n        (∀ N, HasPettisIntegral μ (sampleAvg v N) (cesaroAvg E_v N)) →\n        (∀ σ : Equiv.Perm ℕ,\n          Filter.Tendsto\n            (fun N : ℕ => cesaroAvg (fun n => cesaroAvg E_v (σ n)) N)\n            Filter.atTop (nhds lam)) →\n        (∀ φ : V →L[ℝ] ℝ,\n          Filter.Tendsto (fun N : ℕ => φ (cesaroAvg E_v N)) Filter.atTop (nhds (φ lam))) →\n        Filter.Tendsto (fun N : ℕ => cesaroAvg E_v N) Filter.atTop (nhds lam)",
+  "solution": {
+    "problem_id": "mo-146477",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185561",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T17:35:04.95941+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:38:57Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1902.01766",
+  "title": "Stability analysis of improved Two-level orthogonal Arnoldi procedure",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1902.01766",
+  "module": "OMAStatements.S_arxiv_1902_01766",
+  "file": "statements/arxiv-1902.01766.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1902.01766.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A stability analysis of the second-order Krylov subspace's orthonormal basis in TOAR with respect to the coefficient matrices of a quadratic problem remain open; see Lu et al.\n\nThe SOAR method for computing an orthonormal basis of a second-order Krylov subspace can be numerically unstable (see Lu et al. (2016)). In the Two-level orthogonal Arnoldi(TOAR) procedure, an alternative to SOAR, the problem of instability had circumvented. A stability analysis of the second-order Krylov subspace's orthonormal basis in TOAR with respect to the coefficient matrices of a quadratic problem remain open; see Lu et al. (2016). This paper proposes the Improved-TOAR method(I-TOAR) and solves the said open problem for I-TOAR.",
+  "lean": "theorem main :\n    ∀ (n k s : ℕ)\n      (A B : Matrix (Fin n) (Fin n) ℂ) (Q : Matrix (Fin n) (Fin s) ℂ)\n      (U₁ U₂ : Matrix (Fin s) (Fin k) ℂ)\n      (W : Matrix (Fin n ⊕ Fin n) (Fin (k + 1)) ℂ)\n      (H : Matrix (Fin (k + 1)) (Fin k) ℂ)\n      (hQ : Qᴴ * Q = 1) (hW : Wᴴ * W = 1)\n      (hnest : fromRows (Q * U₁) (Q * U₂) = W.submatrix id Fin.castSucc)\n      (hArnoldi : fromBlocks A B 1 0 * fromRows (Q * U₁) (Q * U₂) = W * H)\n      (hH : ∀ i j, j.val + 1 < i.val → H i j = 0),\n      ∀ i j : Fin k, j.val + 1 < i.val →\n        (U₁ᴴ * Qᴴ * (A * (Q * U₁) + B * (Q * U₂)) + U₂ᴴ * U₁) i j = 0",
+  "solution": {
+    "problem_id": "arxiv-1902.01766",
+    "handle": "follperson",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11506#proofs/arxiv-1902.01766.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-05T17:36:21.232514+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:38:53Z"
+}

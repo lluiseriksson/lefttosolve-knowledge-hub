@@ -1,0 +1,36 @@
+{
+  "id": "mo-116682",
+  "title": "integrate square of bessel 1st and 2nd kind",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/116682",
+  "module": "OMAStatements.S_mo_116682",
+  "file": "statements/mo-116682.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-116682.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Has anyone ever solved the integral of square of Bessel and Neumann functions? This is for standing wave analysis on a cylindrical object.\n\nI need to integrate $(AJ(kr) + BY(kr))^2$ from $r=a$ to $r=b$, where $$A = \\frac{-Y'(ka) V}{J'(ka)Y'(kb) - J'(kb)Y'(ka)}$$ and $$B= \\frac{J'(ka) V}{J'(ka)Y'(kb) - J'(kb)Y'(ka)},$$ where $V$ is the velocity constant, and $a$ and $b$ are the radii of the torus.\n\n$J(kr)$ is the Bessel function of the 1st kind and $Y(kr)$ is of the 2nd kind. $J'(\\,\\cdot\\,)$ and $Y'(\\,\\cdot\\,)$ are the first derivatives of these functions.\n\nThanks.",
+  "lean": "theorem main :\n    ∀ (ν a b k V : ℝ), 0 < a → a < b → 0 < k →\n      let J := besselJ ν\n      let Y := besselY ν\n      let D := deriv J (k * a) * deriv Y (k * b) - deriv J (k * b) * deriv Y (k * a)\n      D ≠ 0 →\n      let A := -deriv Y (k * a) * V / D\n      let B := deriv J (k * a) * V / D\n      let c := (a + b) / 2\n      let q := (b - a) / (b + a)\n      let κ := k * c\n      let u₀ := A * J κ + B * Y κ\n      let u₁ := κ * (A * deriv J κ + B * deriv Y κ)\n      HasSum (integralTerm ν κ u₀ u₁ c q)\n        (∫ r in a..b, (A * J (k * r) + B * Y (k * r)) ^ 2)",
+  "solution": {
+    "problem_id": "mo-116682",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/14298#proofs/mo-116682.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T17:36:23.930759+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:38:56Z"
+}
