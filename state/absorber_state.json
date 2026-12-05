@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 264,
-  "last_cycle_utc": "2026-12-05T22:42:23Z",
+  "cycles_run": 265,
+  "last_cycle_utc": "2026-12-05T22:52:53Z",
   "last_total_solved": 39521,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 10250,
+    "pending": 10252,
     "misstated": 1926,
     "known": 8056,
     "warmup": 82,
-    "step": 16114
+    "step": 16112
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -19031,6 +19031,7 @@
     "mo-221778",
     "mo-221795",
     "mo-221874",
+    "mo-221884",
     "mo-221918",
     "mo-221963",
     "mo-221989",
@@ -23172,6 +23173,7 @@
     "mo-423623",
     "mo-423659",
     "mo-423682",
+    "mo-423730",
     "mo-423839",
     "mo-42387",
     "mo-423870",
@@ -24694,6 +24696,8 @@
     "mo-492660",
     "mo-492751",
     "mo-494943",
+    "mo-494950.R1.H1",
+    "mo-494950.R1.H3",
     "mo-494956",
     "mo-494966",
     "mo-495000",
@@ -39695,21 +39699,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 165,
-      "utc": "2026-12-05T04:40:11Z",
-      "total_solved": 37084,
-      "new_absorbed": 177,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 2693,
-        "pending": 9138,
-        "misstated": 1918,
-        "known": 7943,
-        "warmup": 82,
-        "step": 15310
-      }
-    },
-    {
       "cycle": 166,
       "utc": "2026-12-05T04:51:13Z",
       "total_solved": 37153,
@@ -41192,6 +41181,21 @@
         "known": 8056,
         "warmup": 82,
         "step": 16114
+      }
+    },
+    {
+      "cycle": 265,
+      "utc": "2026-12-05T22:52:53Z",
+      "total_solved": 39521,
+      "new_absorbed": 4,
+      "enriched_now": 4,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 10252,
+        "misstated": 1926,
+        "known": 8056,
+        "warmup": 82,
+        "step": 16112
       }
     }
   ]

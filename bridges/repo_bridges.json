@@ -1,14 +1,123 @@
 {
-  "updated_utc": "2026-12-05T22:42:22Z",
-  "cycle": 264,
-  "count": 6179,
+  "updated_utc": "2026-12-05T22:52:53Z",
+  "cycle": 265,
+  "count": 6183,
   "items": [
+    {
+      "problem_id": "mo-423730",
+      "title": "What is the interpretation of Jacobi Identity on sympletic manifold?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:51:21.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200966",
+      "fields": [
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_423730",
+      "proofFile": "proofs/mo-423730.lean",
+      "lean_preview": "theorem main : ∀ {R : Type*} [CommRing R] (D E : Derivation ℤ R R) (c : R) (hcD : D c = 0) (hcE : E c = 0) (hcomm : ∀ a, D (E a) = E (D a)) (a b d : R),\n    bracket D E c a (bracket D E c b d) +\n    bracket D E c b (bracket D E c d a) +\n    bracket D E c d (bracket D E c a b) = 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "rack",
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "quantum-entropic-metric-geometry",
+        "jacobi-christoffel-toda-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "choi-tensor-power-positivity-and-indecomposability"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-221884",
+      "title": "Modifying monkey saddles",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:47:21.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200949",
+      "fields": [
+        "Differential Geometry",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_221884",
+      "proofFile": "proofs/mo-221884.lean",
+      "lean_preview": "theorem main : ∀ x y : ℝ,\n    (6*x)*(-6*x)-(-6*y)^2 = -36*(x^2+y^2) ∧\n    (3*x^2-3*y^2)^2+(-6*x*y)^2 = 9*(x^2+y^2)^2 ∧\n    ((x ≠ 0 ∨ y ≠ 0) → (6*x)*(-6*x)-(-6*y)^2 < 0)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "complex-polynomial-szego-mahler-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "quantum-entropic-metric-geometry",
+        "boolean-fourier-arrow-geometry",
+        "coding-discrete-information-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-494950.R1.H3",
+      "title": "Step H3 of To cover the surface of a cube with mutually congruent planar convex regions",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:45:45.562487+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175798#proofs/mo-494950.R1.H3.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_mo_494950_R1",
+      "proofFile": "proofs/mo-494950.R1.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "convex-variational-ball-geometry"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "mo-494950.R1.H1",
+      "title": "Step H1 of To cover the surface of a cube with mutually congruent planar convex regions",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:45:44.112812+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175798#proofs/mo-494950.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_mo_494950_R1",
+      "proofFile": "proofs/mo-494950.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "convex-variational-ball-geometry"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
     {
       "problem_id": "mo-1265",
       "title": "The existence of primitive and sufficiently ample line bundles on K3 surfaces?",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T22:39:08.000Z",
+      "created_at": "2026-12-05T22:39:09.969043+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200850",
       "fields": [
         "Algebraic Geometry",
@@ -42,7 +151,7 @@
       "title": "Verlinde formulae on complex surfaces: K-theoretic invariants",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T22:36:17.000Z",
+      "created_at": "2026-12-05T22:36:20.614052+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200812",
       "fields": [
         "Algebraic Geometry"
@@ -70,7 +179,7 @@
       "title": "A384327: Minimal Trips Around The Collatz Galaxy: a(n) is the minimal cycle length containing n. Each step in the cycle must be either to t",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T22:36:14.000Z",
+      "created_at": "2026-12-05T22:36:15.392687+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200236",
       "fields": [
         "Number Theory"

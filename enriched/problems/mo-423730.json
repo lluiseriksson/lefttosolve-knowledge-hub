@@ -1,0 +1,36 @@
+{
+  "id": "mo-423730",
+  "title": "What is the interpretation of Jacobi Identity on sympletic manifold?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/423730",
+  "module": "OMAStatements.S_mo_423730",
+  "file": "statements/mo-423730.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423730.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Context (pg-321):\n\nWe have a manifold with an anti symmetric metric tensor/sympletic form $S$ with components in a basis $S_{ab}$ satisfying the property that\n\n$$dS=0$$\n\nWhere $d$ is the exterior derivative.\n\nThe components of the inverse of metric tensor in the same basis is given as $S^{ab}$\n\nQuestion :\n\nIn page-322 , the following equation is given as the Poisson bracket of two scalar field:\n\n$$ \\{\\Phi, \\Psi \\} = - \\frac12 S^{ab} \\nabla_a \\Phi \\nabla_b \\Psi$$\n\nFrom this, we find a Jacobi identity for three Scalar fields:\n\n$$ \\{ \\Theta, \\{ \\Phi, \\Psi \\} \\} + \\{ \\Phi , \\{ \\Psi , \\Theta \\} \\} + \\{ \\Psi , \\{ \\Theta, \\Phi\\} \\}=0$$\n\nWhat does the above expression mean actually? Could perhaps a geometric explanation be given?\n\nI have asked a related question previously on MSE\n\nBook is Roger Penrose's Road to Reality.",
+  "lean": "theorem main : ∀ {R : Type*} [CommRing R] (D E : Derivation ℤ R R) (c : R) (hcD : D c = 0) (hcE : E c = 0) (hcomm : ∀ a, D (E a) = E (D a)) (a b d : R),\n    bracket D E c a (bracket D E c b d) +\n    bracket D E c b (bracket D E c d a) +\n    bracket D E c d (bracket D E c a b) = 0",
+  "solution": {
+    "problem_id": "mo-423730",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200966",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T22:51:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:52:40Z"
+}

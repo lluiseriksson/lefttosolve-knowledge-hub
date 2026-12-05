@@ -1,9 +1,15 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-05T22:42:23Z` (Cycle #264). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-05T22:52:53Z` (Cycle #265). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (2902 enriched items)
+## Domain: `algebra_complexity_coding_info` (2904 enriched items)
 
+- **`mo-423730`** (`pending` / `proof`, 2026-12-05) — What is the interpretation of Jacobi Identity on sympletic manifold?
+  - Repos: `quantum-entropic-metric-geometry`, `jacobi-christoffel-toda-geometry`, `differential-spectral-isoperimetric-geometry`, `harmonic-uncertainty-frame-geometry` | Detail: `enriched/problems/mo-423730.json`
+  - Lean: `theorem main : ∀ {R : Type*} [CommRing R] (D E : Derivation ℤ R R) (c : R) (hcD : D c = 0) (hcE : E c = 0) (hcomm : ∀ a, D (E a) = E (D a)) (a b d : R),     bracket D E c a (bracke`
+- **`mo-221884`** (`pending` / `proof`, 2026-12-05) — Modifying monkey saddles
+  - Repos: `complex-polynomial-szego-mahler-geometry`, `differential-spectral-isoperimetric-geometry`, `curve-isoperimetric-csf-geometry`, `quantum-entropic-metric-geometry` | Detail: `enriched/problems/mo-221884.json`
+  - Lean: `theorem main : ∀ x y : ℝ,     (6*x)*(-6*x)-(-6*y)^2 = -36*(x^2+y^2) ∧     (3*x^2-3*y^2)^2+(-6*x*y)^2 = 9*(x^2+y^2)^2 ∧     ((x ≠ 0 ∨ y ≠ 0) → (6*x)*(-6*x)-(-6*y)^2 < 0)`
 - **`mo-1265`** (`pending` / `proof`, 2026-12-05) — The existence of primitive and sufficiently ample line bundles on K3 surfaces?
   - Repos: `coding-theory-delsarte-ml-geometry`, `npt-bound-entanglement-sharp-dimension-family`, `boolean-fourier-arrow-geometry`, `coding-discrete-information-geometry` | Detail: `enriched/problems/mo-1265.json`
   - Lean: `theorem main : ∀ k : ℕ, 1 ≤ k → ¬ ∃ m : ℕ, 2 * k * (2 * k + 3) = m ^ 2`
@@ -57,12 +63,6 @@ Updated `2026-12-05T22:42:23Z` (Cycle #264). Each entry includes the Lean 4 theo
 - **`mo-463784`** (`pending` / `proof`, 2026-12-05) — Simple Grothendieck-Riemann-Roch computation with relative Todd class
   - Repos: `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry`, `curve-isoperimetric-csf-geometry`, `frame-erasure-grassmannian-geometry` | Detail: `enriched/problems/mo-463784.json`
   - Lean: `theorem main : ∀ t : ℚ,     (1 + t/2 + t^2/12) * (1 - t/2 + t^2/6 - t^3/24) =       1 - t^4/144 - t^5/288`
-- **`mo-369287`** (`pending` / `proof`, 2026-12-05) — What are the John ellipsoids for a pair of (9- and 15-dimensional) convex sets of $4 \times 4$ positive-definite matrices?
-  - Repos: `coding-discrete-information-geometry`, `quantum-entropic-metric-geometry`, `quantum-modular-divergence-geometry`, `convex-variational-ball-geometry` | Detail: `enriched/problems/mo-369287.json`
-  - Lean: `theorem main : JohnEqInsphere ℝ ∧ JohnEqInsphere ℂ`
-- **`mo-145576`** (`pending` / `proof`, 2026-12-05) — Scaling-Invariant Orbits of Semisimple Group Representations
-  - Repos: `coding-theory-delsarte-ml-geometry`, `lie-algebra-trainability-certificates`, `classical-lie-gauge-matching-chasm`, `coding-discrete-information-geometry` | Detail: `enriched/problems/mo-145576.json`
-  - Lean: `theorem main : ∀ (G V : Type) [Group G] [AddCommGroup V] [Module ℂ V]     (ρ : Representation ℂ G V) (v : V),     ∃ (H : Subgroup G) (χ : H →* ℂˣ),       (∀ g, g ∈ H ↔ ∃ c : ℂˣ, ρ `
 
 ## Domain: `analytic_number_theory_arithmetic` (1813 enriched items)
 
@@ -175,8 +175,12 @@ Updated `2026-12-05T22:42:23Z` (Cycle #264). Each entry includes the Lean 4 theo
   - Repos: `legendre-symbol-determinants-certificates`, `det-matrix-product-verification-certificates`, `matrix-logdet-means-resolvent-perron`, `spectral-graph-extremal-geometry` | Detail: `enriched/problems/mo-478454.json`
   - Lean: `theorem main :     ∀ (p q : ℕ) [Fact q.Prime], p.Prime → p ≠ q → p % 4 = 1 → q % 4 = 1 →       legendreSym q (p : ℤ) = 1 → ∀ i : ZMod q, i ^ 2 = -1 →       ∀ a0 a1 a2 a3 : ℤ, 0 < a`
 
-## Domain: `general` (1083 enriched items)
+## Domain: `general` (1085 enriched items)
 
+- **`mo-494950.R1.H3`** (`step` / `proof`, 2026-12-05) — Step H3 of To cover the surface of a cube with mutually congruent planar convex regions
+  - Repos: `convex-variational-ball-geometry` | Detail: `enriched/problems/mo-494950.R1.H3.json`
+- **`mo-494950.R1.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of To cover the surface of a cube with mutually congruent planar convex regions
+  - Repos: `convex-variational-ball-geometry` | Detail: `enriched/problems/mo-494950.R1.H1.json`
 - **`arxiv-1903.03869`** (`pending` / `proof`, 2026-12-05) — Verlinde formulae on complex surfaces: K-theoretic invariants
   - Repos: `coding-theory-delsarte-ml-geometry`, `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/arxiv-1903.03869.json`
   - Lean: `theorem main : ∀ (f : PowerSeries ℂ) (r : ℤ),     (∑ k ∈ Finset.range 4, C (Complex.I ^ (k * (r % 4).toNat) / 4) *         rescale (Complex.I ^ k) f) =       mk (fun n => if ((n : `
@@ -230,12 +234,6 @@ Updated `2026-12-05T22:42:23Z` (Cycle #264). Each entry includes the Lean 4 theo
 - **`oeis-a382715`** (`pending` / `proof`, 2026-12-05) — A382715: The term in A377091 that immediately precedes n, or 0 if n does not appear in A377091.
   - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/oeis-a382715.json`
   - Lean: `theorem main : ∀ z : ℤ, ∃ n : ℕ, a n = z`
-- **`mo-319168`** (`pending` / `proof`, 2026-12-05) — Distributions of "sequential" binomials
-  - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `erdos-128-one-fortieth`, `jsp-000419-random-poly-max`, `lean-rooted-tree-polymer-expansion` | Detail: `enriched/problems/mo-319168.json`
-  - Lean: `theorem main : ∀ n k d : ℕ, k < n →     Nat.card {a : Fin n → Fin d → Bool // ∃ w : Fin d → Bool,       k < ((Finset.univ : Finset (Fin n)).filter fun i => a i = w).card} ≤     (2 `
-- **`mo-446424`** (`pending` / `proof`, 2026-12-05) — Distribution of square roots (mod m) on small intervals (with respect to m)
-  - Repos: `nearly-optimal-integer-roots-certificates`, `extensive-form-nfce-sharp-gap-and-hardness`, `heisenberg-large-davenport`, `nfce-extensive-form-sharp-gap-and-support` | Detail: `enriched/problems/mo-446424.json`
-  - Lean: `theorem main : (Finset.Icc 1 100 |>.filter     (fun x : ℕ => x^2 % 101 ∈ Finset.Icc 1 4)) =       ({1, 2, 99, 100} : Finset ℕ)`
 
 ## Domain: `spectral_matrix_operator_pde` (1689 enriched items)
 

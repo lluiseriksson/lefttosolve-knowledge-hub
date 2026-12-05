@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-05T22:42:23Z` (Cycle #264).
+Updated `2026-12-05T22:52:53Z` (Cycle #265).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -68,10 +68,10 @@ Updated `2026-12-05T22:42:23Z` (Cycle #264).
 ## Top Active Reduction Trees (Last 24h Surge)
 
 - **`Erdos1052.erdos_1052`**: `328` steps solved in last 24h (`3921` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `95` steps solved in last 24h (`1003` total solved steps)
-- **`Erdos396.erdos_396`**: `86` steps solved in last 24h (`993` total solved steps)
-- **`Erdos101.erdos_101`**: `62` steps solved in last 24h (`1236` total solved steps)
-- **`Erdos1.erdos_1.variants.least_N_9`**: `29` steps solved in last 24h (`332` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `94` steps solved in last 24h (`1003` total solved steps)
+- **`Erdos396.erdos_396`**: `86` steps solved in last 24h (`992` total solved steps)
+- **`Erdos101.erdos_101`**: `62` steps solved in last 24h (`1233` total solved steps)
+- **`Erdos1.erdos_1.variants.least_N_9`**: `33` steps solved in last 24h (`332` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `18` steps solved in last 24h (`129` total solved steps)
 - **`CongruentNumber.Tunnell_odd`**: `13` steps solved in last 24h (`14` total solved steps)
 - **`oeis-a263979`**: `11` steps solved in last 24h (`36` total solved steps)
