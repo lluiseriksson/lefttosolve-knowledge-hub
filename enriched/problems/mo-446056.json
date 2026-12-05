@@ -1,0 +1,36 @@
+{
+  "id": "mo-446056",
+  "title": "Criterion for unicity and existence of pre-image in multivariate cryptography",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/446056",
+  "module": "OMAStatements.S_mo_446056",
+  "file": "statements/mo-446056.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446056.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Repost from math.stackexchange since no one could help me there and it concerns my research.\n\nI am reading Ding's Multivariate Public Key Cryptosystems and in the book the author explains the so-called bipolar construction where one chooses three maps to construct encryption and signature schemes.\nThe vector spaces we consider are $\\mathbb{F}^n$ and $\\mathbb{F}^m$ where $\\mathbb{F}:=\\mathbb{F}_q$ is a finite field. Two of those maps are affine (usually denoted $\\mathcal{S}:\\mathbb{F}^m\\to\\mathbb{F}^m$ and $\\mathcal{T}:\\mathbb{F}^n\\to\\mathbb{F}^n$) and the third one $\\mathcal{F}:\\mathbb{F}^n\\to\\mathbb{F}^m$ (usually called the central map) is a system of $m$ multivariate quadratic polynomials in $n$ variables that is supposed to be \"easily invertible\". One then considers the public key $\\mathcal{P}=\\mathcal{S}\\circ\\mathcal{F}\\circ\\mathcal{T}$. To encrypt a message $\\mathbf{w}\\in\\mathbb{F}^n$ one then simply computes $\\mathbf{z}=\\mathcal{P}(\\mathbf{z})$. The decryption then follows recursively by setting $\\mathbf{x} = \\mathcal{S}^{-1}(\\mathbf{w})$ and so on.\n\nThen, the author makes the following claim:\n\nIf $m\\geq n$, the pre-image of $\\mathbf{x}$ by $\\mathcal{F}$ i.e. …",
+  "lean": "theorem main : ∀ n m : ℕ, 0 < n → 0 < m →\n    ∃ P : Fin m → MvPolynomial (Fin n) (ZMod 3),\n      (∀ i, (P i).totalDegree = 2) ∧\n      let F := fun (x : Fin n → ZMod 3) (i : Fin m) => MvPolynomial.eval x (P i)\n      (n ≤ m → ¬ Function.Injective F) ∧ (m ≤ n → ¬ Function.Surjective F)",
+  "solution": {
+    "problem_id": "mo-446056",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-446056.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:32:19.427317+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:42Z"
+}

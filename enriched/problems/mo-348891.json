@@ -1,0 +1,36 @@
+{
+  "id": "mo-348891",
+  "title": "Distance queries to reconstruct an unknown graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/348891",
+  "module": "OMAStatements.S_mo_348891",
+  "file": "statements/mo-348891.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-348891.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite, simple, connected, undirected graph on $n$ vertices.\nSuppose your goal is to determine $G$ uniquely\nvia queries.\nEach query choses a $v_i$, and returns the shortest distances (number of edges)\nfrom $v_i$ to each other $v_j$, $j \\neq i$.\nSo, for a $4$-vertex graph, a $v_1$ query might return this\n(indices on 1st row, distances on 2nd row):\n$$\n\\left[\n\\begin{array}{cccc}\n 1 & 2 & 3 & 4 \\\\\n 0 & 1 & 1 & 2 \\\\\n\\end{array}\n\\right]\n$$\n\nThis data is compatible with graphs (a), (b), (c), (d) above,\nbut not (e), because the distance from $v_1$ to $v_4$ should\nbe $2$, not $1$.\nIf now we query distances from $v_2$, and receive this information,\n$$\n\\left[\n\\begin{array}{cccc}\n 1 & 2 & 3 & 4 \\\\\n 1 & 0 & 2 & 1 \\\\\n\\end{array}\n\\right]\n$$\nthen only (a) and (c) are compatible. One more query seems\nnecessary to pin down which.\n\nUnder the scenario where the user chooses each query after\nreviewing the results of the previous queries:\n\n Q1. Are there classes of graphs on $n$ vertices that require $n$ queries\n to pin down their structure?\n\nI believe if one knows the complete distance matrix, then \nthe adjacency matrix is determined, and so\n$G$ is determined.\n\n Q2. Can sub-linear queries …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (G H : SimpleGraph (Fin n)) (queried : Finset (Fin n)),\n      G.Connected → H.Connected → n - 1 ≤ queried.card →\n      AgreeOnRows G H queried → G = H) ∧\n    (∀ (n : ℕ) (queried : Finset (Fin n)), 3 ≤ n → queried.card ≤ n - 2 →\n      ∃ H : SimpleGraph (Fin n), H.Connected ∧ H ≠ ⊤ ∧ AgreeOnRows ⊤ H queried)",
+  "solution": {
+    "problem_id": "mo-348891",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178789",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:37:44.339443+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:26Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-392387",
+  "title": "Does the Ackermann function count something?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/392387",
+  "module": "OMAStatements.S_mo_392387",
+  "file": "statements/mo-392387.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392387.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathrm{FinSet}$ be the category of finite sets.\n\nA finite set structure is a faithful functor $F\\colon C\\to \\mathrm{FinSet}$ such that, for any $n\\geq 1$, there are only finitely many isomorphism classes of objects $F$ maps to $\\{1, \\dots, n\\}$.\n\nQuestion. Is there a natural finite set structure realizing the Ackermann function (or some other computable function growing faster\nthan any primitive recursive function)?",
+  "lean": "theorem main : carrier.Faithful ∧ (∀ x y : Discrete Shape, Nonempty (x ≅ y) ↔ x = y) ∧\n (∀ n, Finite (Fiber n) ∧ Nat.card (Fiber n) = reach (n+1) n - n) ∧\n ∀ f : ℕ → ℕ, Nat.Primrec f → ∃ N, ∀ n ≥ N, f n < Nat.card (Fiber n)",
+  "solution": {
+    "problem_id": "mo-392387",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-392387.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T08:29:51.823425+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:46Z"
+}

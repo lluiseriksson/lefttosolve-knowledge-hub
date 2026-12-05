@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2504.18108",
+  "title": "Translation length formula for two-generated groups acting on trees",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2504.18108",
+  "module": "OMAStatements.S_arxiv_2504_18108",
+  "file": "statements/arxiv-2504.18108.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2504.18108.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Based on this, we state a conjecture that would lead to a description of $\\mathrm{Aut}{(F_2)}$-orbits in the Culler-Vogtmann outer space.\n\nWe investigate translation length functions for two-generated groups acting by isometries on $Λ$-trees, where $Λ$ is a totally ordered abelian group. In this context, we provide an explicit formula for the translation length of any element of the group, under certain assumptions on the translation lengths of its generators and their products. Our approach is purely combinatorial and uses only the defining axioms of pseudo-lengths. As shown by Parry, pseudo-lengths coincide with the translation length functions for actions on $Λ$-trees. Furthermore, we prove that, under certain conditions on four elements $α, β, γ, δ\\in Λ$, there exists a unique pseudo-length on the free group $F(a,b)$ assigning these values to $a$, $b$, $ab$, $ab^{-1}$, respectively. Applications include results on properly discontinuous actions and discrete free groups of isometries. We also develop an algorithmic approach to studying translation length functions arising from free actions on $\\mathbb{R}$-trees. Based on this, we state a conjecture that would lead to a description of $\\mathrm{Aut}{(F_2)}$-orbits in the Culler-Vogtmann outer space.",
+  "lean": "theorem main : ∀ l : F₂ → ℝ, IsPurelyHyperbolic l →\n    ∃! l' : F₂ → ℝ, IsPurelyHyperbolic l' ∧ IsNormalized l' ∧\n      ∃ σ : F₂ ≃* F₂, l' = l ∘ σ",
+  "solution": {
+    "problem_id": "arxiv-2504.18108",
+    "handle": "changeMa37",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181255#proofs/arxiv-2504.18108.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T08:35:02.455788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:26Z"
+}

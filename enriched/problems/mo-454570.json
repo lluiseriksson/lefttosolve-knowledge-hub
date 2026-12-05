@@ -1,0 +1,37 @@
+{
+  "id": "mo-454570",
+  "title": "What is the topology on the space of differential forms $\\Omega^2(M)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/454570",
+  "module": "OMAStatements.S_mo_454570",
+  "file": "statements/mo-454570.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-454570.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have posted this question on MSE one year ago, but till now I did not received an answer. Therefore I have decided to post it here.\n\nI have difficulty in understanding the meaning of \"A continuous family of symplectic forms\". I have seen this in many papers on symplectic geometry.\n\nDoes it mean, we have a one parameter family $\\omega_t$, $t\\in [a,b]$ of symplectic forms? If in that case why the word continuity though?\n Or does it mean we have a continuous map $f:[a,b]\\to \\Omega^2_\\text{Symp}$, where $\\Omega^2_\\text{Symp}$ is the space of all symplectic forms on an ambient manifold? But in this case what is the topology of $\\Omega^2_\\text{Symp}$?\n\nCan anyone please help clarify the definition for continuous family.\n\nI have a strong sense that my second interpretation is the right one. But the thing is I don't know the topology of the space of differential forms $\\Omega(M)$ on $M$. This might be a standard topology because I have seen in McDuff's book Introduction to symplectic topology, assumes that $\\Omega^2(M)$ is a topological space.",
+  "lean": "theorem main : ∀ {P : Type*} [TopologicalSpace P] (f : P → Symp E M), Continuous f ↔ ∀ (c : M) (k : ℕ), Continuous (fun p : P × (chartAt E c).target => jet (f p.1).val c k p.2)",
+  "solution": {
+    "problem_id": "mo-454570",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-454570.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:32:43.813767+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:41Z"
+}

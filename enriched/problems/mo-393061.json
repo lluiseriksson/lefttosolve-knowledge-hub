@@ -1,0 +1,37 @@
+{
+  "id": "mo-393061",
+  "title": "What goes wrong with this alternate proof of Dirichlet's Theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/393061",
+  "module": "OMAStatements.S_mo_393061",
+  "file": "statements/mo-393061.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393061.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I had an idea for an alternate proof of Dirichlet's theorem, but something goes wrong. Dirichlet's theorem on primes in arithmetic progression says that for $ m,a \\in \\mathbb{N} $ which are relatively prime, there are infinitely many primes $ q \\equiv a \\pmod{m} $. Here is an abbreviated version. If anyone is curious about more details I am more than glad to provide them.\n\nDefine an action $ \\beta $ of $ \\mu_{m} $ on $ \\mathbb{A}^{n}_{k} $ as follows. If $ \\mu_{m} \\cong \\operatorname{Spec}(k[t]_{t}/ \\langle t^{m}-1 \\rangle) $ as a scheme, and $ p_{i} $ is the $ i $-th prime natural number, then the co-action $ \\beta^{\\sharp} $ is the one below:\n\\begin{equation*}\n\\beta^{\\sharp}(x_{i}) = \\overline{t}^{p_{i}-a}x_{i}.\n\\end{equation*}\nThis defines an action of $ \\mu_{m} $ on $ \\mathbb{A}^{n}_{k} $ (If someone needs the details, I can provide them). If $ \\mathbb{A}^{n}_{k} \\cong \\operatorname{Spec}(\\operatorname{Sym}(\\mathbf{V}^{\\ast})) $, then $ \\dim_{k}\\left(\\left(\\mathbf{V}^{\\ast}\\right)^{\\mu_{m}}\\right) $ is equal to the number of primes $ q \\in \\{2,3,5,p_{4},\\dots,p_{n}\\} $ such that $ q \\equiv a \\pmod{m} $ (this is one of the details that I am abbreviating).\n\nThe idea is then to …",
+  "lean": "theorem main : ∀ m a n : ℕ, 1 < m → 0 < a → 0 < n → Nat.Coprime m a →\n    AddSubgroup.closure (Set.range (@weight m a n)) = ⊤ →\n    ∀ d : Fin n → ℕ, (∀ i, 0 < d i ∧ d i • weight m a i = 0 ∧ (weight m a i = 0 → d i = 1)) →\n    Nat.card (secondary m a d) ≤ Nat.card (low m a n)",
+  "solution": {
+    "problem_id": "mo-393061",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-393061.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T08:29:56.035531+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:45Z"
+}

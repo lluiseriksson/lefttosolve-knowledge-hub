@@ -1,0 +1,36 @@
+{
+  "id": "mo-405635",
+  "title": "Lifting isogeny over étale cover",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/405635",
+  "module": "OMAStatements.S_mo_405635",
+  "file": "statements/mo-405635.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-405635.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am in the situation where I need to lift a particular isogeny over an étale cover, and I am not sure how to justify the existence of such a lift. I am trying to fill in the details of the proof of Proposition 2.1.4 in Mars-Springer's Character sheaves, which computes the Kummer local systems on a torus.\n\nLet $k = \\overline{\\mathbb{F}}_p$ and let $T = k^\\times$ be an algebraic torus of rank 1. I have a Galois étale covering $p : Y \\to T$ which is cyclic of degree dividing $m$, for some $m$ coprime to $p$. Because the corresponding extension of function fields $k(Y) / k(T)$ is also cyclic of degree dividing $m$, Kummer theory says that I can find some $x \\in k(T)$ such that $k(Y) = k(T)(x^{\\frac{1}{m}})$. Because $p$ is unramified, $x$ can have neither poles nor zeroes. Because it has no poles, it is actually regular, so $x \\in k[T] = k[y,y^{-1}]$. Writing $x$ has a sum of monomials, we note that if $x$ has more than one monomial summand, we can factor out a polynomial which then has a nonzero root, contradicting the fact that $x$ has no roots in $T$. Thus $x$ is actually a monomial, i.e. a character of $T$.\n\nThe authors seem to think it immediately follows that the $m^{th}$ power …",
+  "lean": "theorem main : ∀ (p m : ℕ) [Fact p.Prime] (_ : 0 < m) (_ : m.Coprime p)\n    (k Ω : Type) [Field k] [IsAlgClosed k] [CharP k p] [Field Ω] [Algebra k Ω]\n    (s t z : Ωˣ) (_ : Transcendental k (s : Ω)) (_ : s^m = t)\n    (i : ℤ) (_ : z^m = t^i)\n    (F : IntermediateField k Ω) (_ : (coord (k := k) s).toSubring ≤ F.toSubfield.toSubring)\n    [Algebra (coord (k := k) s) F] (_ : ∀ a, (algebraMap (coord (k := k) s) F a : Ω) = a)\n    [IsFractionRing (coord (k := k) s) F] [IsIntegrallyClosed (coord (k := k) s)]\n    (B : Subalgebra k Ω) (_ : coord (k := k) t ≤ B) (_ : ∀ b ∈ B, IsIntegral (coord (k := k) t) b)\n    (_ : IntermediateField.adjoin k (B : Set Ω) = IntermediateField.adjoin k ({(t : Ω), (z : Ω)} : Set Ω)),\n    B ≤ coord (k := k) s",
+  "solution": {
+    "problem_id": "mo-405635",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-405635.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:30:05.196172+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:44Z"
+}

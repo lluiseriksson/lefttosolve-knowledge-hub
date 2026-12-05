@@ -1,0 +1,36 @@
+{
+  "id": "mo-450626",
+  "title": "Almost sure convergence of a recursively defined sequence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/450626",
+  "module": "OMAStatements.S_mo_450626",
+  "file": "statements/mo-450626.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450626.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X_k)_{k\\ge 1}$ be a sequence of i.i.d. positive random variables of exponential distribution $\\mathcal E(1)$, i.e.\n\n$$\\mathbb P[X_k>x]=e^{-x},\\quad \\forall x\\ge 0.$$\n\nFix some $s\\ge 0$. For every $n\\ge 1$, let $A^n_0:=\\emptyset$ and define by recurrence the random sets\n\n$$A^n_k:=\\left\\{X_k\\le s+ \\frac 1 n \\sum_{i=0}^{k-1}I_{A^n_i}\\right\\},\\quad \\forall 1\\le k\\le n,$$\n\nwhere $I_{A}$, for $A\\subset\\mathbb R$, denotes the indicator function on $A$, i.e. $I_{A}(x)=1$ for $x\\in A$ and $I_{A}(x)=0$ for $x\\notin A$. Define further\n\n$$S_n:=\\frac 1 n \\sum_{i=1}^{n}I_{A^n_i}.$$\n\nCan we prove or disprove that $\\lim_{n\\to\\infty}S_n$ exists almost surely?\n\nPS : For every $n\\ge 1$, one has $I_{A_{0}^{n}}=0=I_{A_{0}^{n+1}}$,$I_{A_{1}^{n}}=I_{A_{1}^{n+1}}$, and thus\n\n$$I_{A_{2}^{n}} \\ge I_{A_{2}^{n+1}}.$$\n\nBy definition, it follows that\n\n$$A_{3}^{n}=\\left\\{X_3\\le s+ \\frac 1 n (I_{A^n_1}+I_{A^n_2})\\right\\} \\supset \\left\\{X_3\\le s+ \\frac 1 {n+1} (I_{A_{1}^{n+1}}+I_{A_{2}^{n+1}})\\right\\}=A_{3}^{n+1},$$\n\nand thus $I_{A_{3}^{n}} \\ge I_{A_{3}^{n+1}}$. By recurrence, one obtains $I_{A_{i}^{n}} \\ge I_{A_{i}^{n+1}}$ for all $i=0,1,\\ldots, n$. Therefore,\n\n$$S_{n+1} \\le \\frac {I_{A_{n+1}^{n+1}}} {n+1} …",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (X : ℕ → Ω → ℝ),\n      (∀ k, Measurable (X k)) → iIndepFun X μ →\n      (∀ k, IdentDistrib (X k) (X 0) μ μ) →\n      (∀ (k : ℕ) (x : ℝ), 0 ≤ x →\n        (μ {ω | x < X k ω}).toReal = Real.exp (-x)) →\n      ∀ s : ℝ, 0 ≤ s →\n        ∀ᵐ ω ∂μ, ∃ l : ℝ, Tendsto (fun n => score X s n ω n) atTop (nhds l)",
+  "solution": {
+    "problem_id": "mo-450626",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176240#proofs/mo-450626.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:36:44.308508+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:47Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-391329",
+  "title": "Half-integer Fourier transform",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/391329",
+  "module": "OMAStatements.S_mo_391329",
+  "file": "statements/mo-391329.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-391329.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we want to carry out the (generalized) Fourier transform of a function defined in the domain $\\mathbb{T}\\times\\tfrac12\\mathbb{Z}$, i.e. dependent on the arguments $\\phi\\in\\left(-\\pi,+\\pi\\right]$ (or other $2\\pi$ length interval) and $\\psi\\in\\tfrac12\\mathbb{Z}=\\pm\\left\\{0,\\tfrac12,1,\\tfrac32,\\dots\\right\\}$. A suitable $\\phi$ transform is a Fourier series, and a suitable $\\psi$ transform is a Fourier sequence transform or discrete-time Fourier transform. I have doubts about the latter.\n\nThe thing is $\\psi\\in\\tfrac12\\mathbb{Z}$, not $\\mathbb{Z}$ itself. I do not think it makes a big difference, but some issues may be spotted.\n\nThe first question is if it can be done just like this:\n$$\n\\sum_{\\psi\\in\\tfrac12\\mathbb{Z}}{e^{-i\\psi\\psi'}f\\left(\\psi\\right)}=\\sum_{\\psi\\in\\mathbb{Z}}{e^{-i\\psi\\psi'}f\\left(\\psi\\right)}+\\sum_{\\psi\\in\\tfrac12\\mathbb{Z}\\backslash\\mathbb{Z}}{e^{-i\\psi\\psi'}f\\left(\\psi\\right)}=\\sum_{\\psi\\in\\mathbb{Z}}{e^{-i\\psi\\psi'}f\\left(\\psi\\right)}+\\sum_{\\psi\\in\\mathbb{Z}}{e^{-i\\left(\\psi+\\tfrac12\\right)\\psi'}f\\left(\\left(\\psi+\\tfrac12\\right)\\right)}\n$$\n\nThe second question is how to understand this transformation with $e^{-i\\left(\\psi+\\tfrac12\\right)\\psi'}$. I realize …",
+  "lean": "theorem main : ∀ f : ℤ → ℂ, Summable (fun j => ‖f j‖) →\n    (∀ θ, transform f θ = evenPart f θ + oddPart f θ) ∧\n    Function.Periodic (transform f) (4 * Real.pi) ∧\n    Function.Periodic (evenPart f) (2 * Real.pi) ∧\n    (∀ θ, oddPart f (θ + 2 * Real.pi) = -oddPart f θ) ∧\n    (∀ m : ℤ, ((4 * Real.pi : ℝ) : ℂ)⁻¹ *\n      (∫ θ in 0..(4 * Real.pi), phase ((m : ℝ) / 2 * θ) * transform f θ) = f m)",
+  "solution": {
+    "problem_id": "mo-391329",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178812",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:37:42.264286+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:29Z"
+}

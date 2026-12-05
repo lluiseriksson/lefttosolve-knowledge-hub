@@ -1,0 +1,36 @@
+{
+  "id": "mo-440501",
+  "title": "Two notions of stability",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/440501",
+  "module": "OMAStatements.S_mo_440501",
+  "file": "statements/mo-440501.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-440501.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Q$ be a finite quiver (i.e. an oriented graph). A representation of $Q$ is by definition a module over the path algebra of $Q$. More concretely, a representation associates to every vertex $v \\in Q$ a vector space $M_v$, and to every arrow $\\alpha: v \\to w$ a map $M_v \\to M_w$.\n\nGiven a “dimension vector” $d: |Q| \\to \\mathbb{N}$, one can consider a “moduli space” of all quiver representations of dimension vector $d$ by taking $$\n\\bigoplus_{\\alpha: v \\to w} \\operatorname{Hom}(\\mathbb{R}^{d(v)}, \\mathbb{R}^{d(w)})$$ and quotienting by the natural action of $\\bigoplus_{v \\in |Q|} \\operatorname{GL}_{d(v)}(k)$.\n\nIn general, the quotient is not a variety. However one can hope to get a variety after restricting to “stable objects”. There are two notions of stable objects which one might consider: (i) GIT stability, (ii) Bridgeland stability.\n\nQuestion: are these stable loci the same (and if not, how are these related)?",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] [Quiver V] [∀ i j : V, Finite (i ⟶ j)] (d : V → ℕ) (A : Rep d) (θ : V → ℤ), 0 < mass d → weight θ d = 0 →\n    (GITStable A θ ↔ PhaseStable A θ)",
+  "solution": {
+    "problem_id": "mo-440501",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-440501.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:32:11.11554+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:43Z"
+}

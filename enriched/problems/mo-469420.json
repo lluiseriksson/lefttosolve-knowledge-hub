@@ -1,0 +1,36 @@
+{
+  "id": "mo-469420",
+  "title": "Effective Erdős–Kac theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/469420",
+  "module": "OMAStatements.S_mo_469420",
+  "file": "statements/mo-469420.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-469420.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have some number $N$ and some integer $k>0$. I want to know what fraction of numbers up to $N$ have more than $k$ prime factors. (In my application, with repetition, but the $\\omega$ version is interesting too.) How can I find this?\n\nFor gigantic $N$ it's probably reasonable to estimate this with Erdős–Kac: on average numbers in this range have $\\log\\log N +$ $B_3$ prime factors with a standard deviation of $\\sqrt{\\log\\log N}$ and so subtract, divide, and look up a Z-score to estimate. For tiny $N$ you can just calculate. But are there any good results for numbers in the middle?\n\nMy current application is embarrassingly small, $N\\approx10^{16}$ and $k=9$, but no doubt the most interesting cases are a good deal larger.",
+  "lean": "theorem main : ∀ N k : ℕ, 0 < N → 0 < k →\n    (((Finset.Icc 1 N).filter (fun n => k < n.primeFactorsList.length)).card : ℚ) / N =\n    ((N - (1 + ∑ j ∈ Finset.range k, products j 2 N) : ℕ) : ℚ) / N",
+  "solution": {
+    "problem_id": "mo-469420",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-469420.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:33:04.037476+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:40Z"
+}

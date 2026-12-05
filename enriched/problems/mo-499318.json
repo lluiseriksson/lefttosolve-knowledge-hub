@@ -1,0 +1,36 @@
+{
+  "id": "mo-499318",
+  "title": "A higher dimensional version of the Bruhat decomposition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/499318",
+  "module": "OMAStatements.S_mo_499318",
+  "file": "statements/mo-499318.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499318.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The classical Bruhat decomposition states that every invertible matrix $M$ over a field $K$ can be written as $M= U_1 P U_2$ with $U_i$ upper triangular matrices and $P$ a permutation matrix. We can view matrices as 2-tensors and higher dimensional analogues of matrices as $n$-tensors.\n\nQuestion: Is there a higher dimensional version of the Bruhat decomposition for $n$-tensors?",
+  "lean": "theorem main : ∃ F : ℕ → Tensor, (∀ n, disc (F n) ≠ 0) ∧\n  ∀ n m, ∀ U V W : M, upper U → upper V → upper W → act U V W (F n) = F m → n = m",
+  "solution": {
+    "problem_id": "mo-499318",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-499318.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:33:54.710897+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:31Z"
+}

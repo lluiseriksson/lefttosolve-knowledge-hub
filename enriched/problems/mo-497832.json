@@ -1,0 +1,36 @@
+{
+  "id": "mo-497832",
+  "title": "Twisting map of the fibre bundle associated to a twisted Cartesian product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/497832",
+  "module": "OMAStatements.S_mo_497832",
+  "file": "statements/mo-497832.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-497832.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Simplicial Objects in Algebraic Topology, May describes an equivalence between fibre bundles and twisted Cartesian products (TCPs). A TCP $E(\\tau) = F \\times_\\tau B$ with structure group $G$ is of course a fibre bundle with atlas determined by $\\beta(b) = 1 \\times \\overline{b} : F \\times \\Delta^n \\to E(\\tau)$. May defines the twisting map $\\tau_i$ of an atlas $\\left\\{a(b) : F \\times \\Delta^n \\to E^{\\overline b}\\right\\}_{b \\in B_n}$ for a fibre bundle $E \\to B$ by\n$$\\widetilde{\\tau_i(b)} := (\\tau_i(b), \\mathrm{pr}) = a(\\partial_ib)^{-1} \\circ a_i(b) : F \\times \\Delta^{n - 1} \\to F \\times \\Delta^{n - 1},$$\nwhere $\\partial_i$ is a face map of the base space $B$ and $a_i(b) : F \\times \\Delta^{n - 1} \\to E^{\\overline{\\partial_i b}}$ is an isomorphism commuting with the projections onto $\\Delta^n$ and with the maps induced by the coface map $\\delta^i : \\Delta^{n - 1} \\to \\Delta^n$ and the \"chart\" $a(b)$. May then says that the twisting map of the atlas agrees with the twisting map $\\tau$ of the TCP (i.e., $\\tau_i(b)$ is the corresponding identity for $i > 0$, and $\\tau_0(b) = \\tau(b)$ after identifying $\\tau(b)$ with its image under $G \\to A(F)$). I think I'm misunderstanding …",
+  "lean": "theorem main : ∀ (B G F : Simp) [∀ n, Group (G.obj n)] [∀ n, MulAction (G.obj n) (F.obj n)] (T : TCP B G F) (m n : ℕ) (i : Fin (n+2)) (b : B.obj (n+1)) (u : Op m n) (x : F.obj m), (chart T (B.res (face i) b) u).symm (chart T b ((face i).comp u) x) = if i = 0 then G.res u (T.tau b) • x else x",
+  "solution": {
+    "problem_id": "mo-497832",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-497832.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:33:51.776392+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:39Z"
+}

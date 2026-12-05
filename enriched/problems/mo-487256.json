@@ -1,0 +1,36 @@
+{
+  "id": "mo-487256",
+  "title": "Integrability of projected distributions in principal bundles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/487256",
+  "module": "OMAStatements.S_mo_487256",
+  "file": "statements/mo-487256.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487256.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\pi: P \\to K$ be a principal $G$-bundle, and let $D$ be a regular integrable distribution on $P$. Denote by $D'$ the distribution on $K$ obtained by projecting $D$ via the differential of $\\pi$.\n\nMy question is: What conditions must $D'$ satisfy to be integrable?\n\nI suspect that such a condition on $D$ should involve some transversality requirement with respect to the $G$-orbits in $P$. However, the precise nature of this condition remains unclear to me.\n\nAre there any references where I can find a detailed discussion of this problem?",
+  "lean": "theorem main : ∀ (π : P → K) (r : ℕ) (D : ∀ p : P, Submodule ℝ (TangentSpace I p))\n    (B : ∀ k : K, Submodule ℝ (TangentSpace L k)), 0 < r → Function.Surjective π → ContMDiff I L ∞ π →\n    Integral r D → (∀ p, (D p).map (mfderiv I L π p).toLinearMap = B (π p)) →\n    (∀ p, Set.InjOn (mfderiv I L π p) (D p)) → Integral r B",
+  "solution": {
+    "problem_id": "mo-487256",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-487256.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:33:42.444803+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:48Z"
+}

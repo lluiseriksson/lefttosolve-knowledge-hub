@@ -1,0 +1,36 @@
+{
+  "id": "mo-416500",
+  "title": "Show that $M_X(t) = 2 E \\left[ e^{tX} \\Phi( aX-t) \\right], \\forall t \\in \\mathbb{R}$ iff $X$ is Gaussian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/416500",
+  "module": "OMAStatements.S_mo_416500",
+  "file": "statements/mo-416500.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416500.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M_X(t)$ denote the moment generating function of a random variable $X$. Now suppose that the following expression holds: for a given $a>0$\n\\begin{align}\nM_X(t) = 2 E \\left[ e^{tX} \\Phi( aX-t) \\right], \\forall t \\in \\mathbb{R}\n\\end{align}\nwhere $\\Phi$ is cdf of the standard normal.\n\nCan we show that the only random variable that satisfies the above is Gaussian? The forward direction (i.e., evaluating with Gaussian) is not very difficult to show. However, the backward direction has been challenging.\n\nProof of the direct part: Choose $X$ to be zero mean Gaussian where variance $\\sigma^2$ will be selected a bit later. Then, let $Z$ be standard normal, and note\n\\begin{align}\n2 E \\left[ e^{tX} \\Phi( aX-t) \\right]\n&= 2 E \\left[ e^{tX} 1_{\\{Z \\le aX-t\\}} \\right]\\\\\n&= 2 E \\left[ E[ e^{tX} 1_{\\{Z \\le aX-t\\}}|Z] \\right]\\\\\n&= 2 E \\left[ E \\left[ e^{tX} |Z, \\{Z \\le aX-t\\}\\right] P[Z \\le aX-t|Z] \\right]\\\\\n\\end{align}\n\nNow, the following is just the moment generating function of a truncated Gaussian\n\\begin{align}\nE \\left[ e^{tX} |Z, \\{Z \\le aX-t\\}\\right]= e^{\\sigma^2\\frac{t^2}{2}} \\frac{1-\\Phi(\\frac{Z+t}{a\\sigma}-\\sigma t)}{1-\\Phi(\\frac{Z+t}{a\\sigma})}\n\\end{align}\nAlso note that $P[Z \\le …",
+  "lean": "theorem main :\n    ∀ (a : ℝ), 0 < a → ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ],\n      (∀ t : ℝ, Integrable (fun x => Real.exp (t * x)) μ) →\n      (∀ t : ℝ, ∫ x, Real.exp (t * x) ∂μ =\n        2 * ∫ x, Real.exp (t * x) * Phi (a * x - t) ∂μ) →\n      ∃ (m : ℝ) (v : NNReal), μ = gaussianReal m v",
+  "solution": {
+    "problem_id": "mo-416500",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178793",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T08:37:44.354136+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:37Z"
+}

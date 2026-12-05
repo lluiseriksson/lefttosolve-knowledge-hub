@@ -1,0 +1,36 @@
+{
+  "id": "mo-245434",
+  "title": "$I=mI$, when I is not finitely generated",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/245434",
+  "module": "OMAStatements.S_mo_245434",
+  "file": "statements/mo-245434.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-245434.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(R,m)$ be a commutative local ring with unit. Suppose $I$ is an ideal (not finitely generated). If $I=mI$, what can we say about $I$? Can we conclude something interesting?\n\nIf $I$ were finitely generated, then Nakayama's lemma would imply $I=0$, so I am interested in the case when $I$ is not finitely generated. \n\nAny reference would be appreciated. Thanks\n\nI asked this question on math.stackexchange.com.",
+  "lean": "theorem main :\n    (∀ (R : Type) [CommRing R] [IsLocalRing R] (I : Ideal R), I.FG →\n        I = IsLocalRing.maximalIdeal R * I → I = ⊥) ∧\n    (∀ (R : Type) [CommRing R] (p : ℕ) [Fact p.Prime] [CharP R p] [PerfectRing R p]\n        (P : Ideal R), P.IsPrime → P * P = P) ∧\n    (∀ (R : Type) [CommRing R] [IsLocalRing R] (p : ℕ) [Fact p.Prime] [CharP R p]\n        [PerfectRing R p] (P : Ideal R), P.IsPrime → IsLocalRing.maximalIdeal R * P = P)",
+  "solution": {
+    "problem_id": "mo-245434",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178784",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:39:14.837399+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:35Z"
+}

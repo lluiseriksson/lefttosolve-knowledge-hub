@@ -1,0 +1,36 @@
+{
+  "id": "mo-463503",
+  "title": "Techniques for computing integrals on $G/K$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/463503",
+  "module": "OMAStatements.S_mo_463503",
+  "file": "statements/mo-463503.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463503.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Edit: I originally tried writing a simpler question, but to make more clear what I want I wrote the general question below\n\nLet $G$ be a compact group with compact subgroup $K\\subseteq G$ (everything over $\\mathbb{R}$, finite-dimensional).\n\nThen the homogeneous space $G/K$ has a unique invariant volume form up to scalar, call it $\\omega$. I am interested in techniques for computing $\\int\\limits_{G/K}f\\omega$, where $f$ is a $K$-invariant function on $G/K$.\n\nLet $T'\\subseteq K$ be a maximal torus of $K$, and let $T\\subseteq G$ be a maximal torus of $G$ containing $T'$.\n\nMy question is: are there any known techniques for computing this integral by reduction to an integral over $T/T'$ via some result like in the Weyl integral formula?\n\nI would expect that\n$$\n\\int\\limits_{G/K}f\\omega=\\int\\limits_{T/T'} u(t)\\cdot f|_{T/T'}\\omega_{T/T'}\n$$\nwhere $\\omega_{T/T'}$ is an invariant volume form on $T/T'$ (depending on $\\omega$), $f|_{T/T'}$ is the restriction of $f$ to $T/T'$, and $u(t)$ is some function on $T/T'$ that depends on the particular form of $G/K$.\n\nOne can think of the Weyl integral formula then as the case when we take $G\\times G/G$.",
+  "lean": "theorem main : ∀ (H : Type*) [Group H] [TopologicalSpace H] [T2Space H]\n    [IsTopologicalGroup H] [CompactSpace H] [ConnectedSpace H]\n    [MeasurableSpace H] [BorelSpace H], (∃ x y : H, x*y ≠ y*x) →\n    ∀ (A : Subgroup H) [CompactSpace A] [IsMulCommutative A]\n    (μ : Measure H) [μ.IsHaarMeasure] (ν : Measure A),\n    ¬ ∃ u : A → ℝ, ∀ f : H → ℝ, Continuous f →\n      (∫ x, f x ∂μ) = ∫ t, u t * f t ∂ν",
+  "solution": {
+    "problem_id": "mo-463503",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-463503.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:32:59.254945+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:49Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-446857",
+  "title": "A question related to Ros's two-piece property",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/446857",
+  "module": "OMAStatements.S_mo_446857",
+  "file": "statements/mo-446857.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446857.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In 1995 Ros proved that minimal surfaces in the round three-sphere $S^3$ enjoy a two-piece property: any hyperplane $\\Pi \\subset \\mathbf{R}^4$ divides every minimal surface $\\Sigma \\subset S^3$ into two connected components. (The same result in fact holds in any dimension.) This is (to me) almost miraculous, because it does not assume that $\\Pi$ intersects $\\Sigma$ transversally. I have been trying to get a better understanding on this; my question arose in this context.\n\nLet $\\Pi \\subset \\mathbf{R}^4$ be a plane that is orthogonal to a minimal surface $\\Sigma \\subset \\mathbf{R}^3$ at some point $p$ say. Does $\\Pi$ meet $\\Sigma$ transversally, or can they be tangent at some other point?",
+  "lean": "theorem main : ∃ f u v a b c, MinimalPatch f u v a b c ∧ ∃ (N : A) (s t r w : ℝ), N ≠ 0 ∧ lift (f s t) ≠ lift (f r w) ∧ dot4 N (lift (f s t)) = 0 ∧ dot4 N (lift (f r w)) = 0 ∧ N ∈ Submodule.span ℝ {lift (u s t), lift (v s t)} ∧ dot4 N (lift (u r w)) = 0 ∧ dot4 N (lift (v r w)) = 0",
+  "solution": {
+    "problem_id": "mo-446857",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-446857.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:32:22.915495+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:42Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-478727",
+  "title": "A question on essentially self-adjoint differential operators of the type $\\Delta=D^{\\ast}D$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/478727",
+  "module": "OMAStatements.S_mo_478727",
+  "file": "statements/mo-478727.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478727.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,g)$ be a smooth (connected, complete, oriented) Riemannian manifold and let $D:C^{\\infty}(M)\\to C^{\\infty}(M)$ be a linear partial differential operator, which I view as an operator in $L^{2}(M)$ with dense domain $C^{\\infty}_{c}(M)$, i.e.\n$$D:C^{\\infty}_{c}(M)\\to L^{2}(M).$$\n\nLet us denote its formal adjoint by $D^{t}:C^{\\infty}_{c}(M)\\to L^{2}(M)$. Last but not least, I am defining the operator\n$$\\Delta=D^{t}D:C^{\\infty}_{c}(M)\\to L^{2}(M).$$\n\nIf you want to think about an example, take $d$ to be the exterior derivative of functions in which case $\\Delta$ is the (Hodge) Laplacian of functions. But my question is more general. In my particular case, the operators $D$ and $D^{t}$ do not fit nicely into any complex for instance.\n\nNow, lets say someone is interested to prove that $\\Delta$ is essentially self-adjoint. The usual strategy for such questions, for example applied in Gaffney's original proof on essentially self-adjointness of the Hodge Laplacian, is to show that the $L^{2}$-closures of $D$ and $D^{t}$ are proper $L^{2}$-adjoints in the Hilbert space sense, or equivalently, to show that $D_{\\mathrm{min}}=D_{\\mathrm{max}}$ where $D_{\\mathrm{min}}:=\\overline{D}$ …",
+  "lean": "theorem main : ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (V : Submodule ℂ H) (_ : Dense (V : Set H)) (A B : V →ₗ[ℂ] V),\n    (∀ u v : V, ⟪(A u : H), (v : H)⟫_ℂ = ⟪(u : H), (B v : H)⟫_ℂ) →\n    closure (Graph V (B.comp A)) = AdjGraph V (B.comp A) →\n    closure (Graph V A) = AdjGraph V B",
+  "solution": {
+    "problem_id": "mo-478727",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-478727.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:33:37.262384+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:30Z"
+}

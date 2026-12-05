@@ -1,0 +1,36 @@
+{
+  "id": "mo-371240",
+  "title": "Which sums-of-two-squares are totients?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/371240",
+  "module": "OMAStatements.S_mo_371240",
+  "file": "statements/mo-371240.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371240.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the two subsets of the natural numbers $A$, $B$ given by\n$$A = \\{n \\in \\mathbb{N} \\mathrel: \\text{$\\exists x,y \\in \\mathbb{Z}$ s.t. $n = x^2 + y^2$}\\}$$\nand\n$$B = \\{n \\in \\mathbb{N} : \\exists m \\in \\mathbb{N} \\text{ s.t. } n = \\phi(m)\\}$$\nwhere $\\phi$ is the Euler totient function.\n\nWe know that the intersection of the two sets $A$, $B$ contains infinitely many elements. Indeed, for $C \\subset \\mathbb{N}$, put $C(X)$ for the number of elements in $C$ satisfying $n \\leq X$. Then\n$$(A \\cap B)(X) \\gg X (\\log X)^{-3/2},$$\nsince for a prime $p$ of the form $p = x^2 + y^2 + 1$, we have $p-1 \\in A \\cap B$, since $\\phi(p) = p-1$. The density comes from a theorem of H. Iwaniec from 1972; see also the update On a theorem of Bredihin and Linnik by Friedlander and Iwaniec.\n\nBy multiplicativity, if $p_1, \\cdots, p_k$ are primes of the above form then\n\n$$\\displaystyle \\phi(p_1 \\cdots p_k) \\in A \\cap B.$$\n\nIs there a nice way to characterize the set $A \\cap B$? Failing that, what is a better estimate for the density of $A \\cap B$?",
+  "lean": "theorem main : ∀ P : Finset ℕ, (∀ p ∈ P, p.Prime ∧ ∃ x y : ℤ, (p : ℤ) = x ^ 2 + y ^ 2 + 1) →\n    (∃ x y : ℤ, ((∏ p ∈ P, p).totient : ℤ) = x ^ 2 + y ^ 2) ∧\n    ∃ m : ℕ, m.totient = (∏ p ∈ P, p).totient",
+  "solution": {
+    "problem_id": "mo-371240",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178756",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:38:57.417294+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:36Z"
+}

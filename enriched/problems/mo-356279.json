@@ -1,0 +1,36 @@
+{
+  "id": "mo-356279",
+  "title": "On 'fair bisectors' of planar convex regions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/356279",
+  "module": "OMAStatements.S_mo_356279",
+  "file": "statements/mo-356279.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-356279.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definitions (https://www.ias.ac.in/article/fulltext/pmsc/122/03/0459-0467):\n\nGiven a planar convex region $C$ (could be smooth or polygonal), an area bisector of $C$ is any line that partitions $C$ into 2 pieces of equal area. A 'fair bisector' is a line that partitions $C$ into 2 pieces of equal area and equal perimeter.\n\nThru every point on the boundary of $C$, an area bisector can be drawn (for a description of their properties, please see 'Mathematical Omnibus' by Fuchs and Tabachnikov, Lecture 11). But it can be seen that a convex planar region can have just a single fair bisector (eg. for a thin isosceles triangle, the only fair bisector is the bisector of its apex angle) or a finite number of them (in which case, their number is necessarily odd as can be seen from simple continuity arguments; see reference at the top) or infinitely many.\n\nObservations: For regions with a center of symmetry such as a circular disk or ellipse or regular polygon with even number of sides, all fair bisectors are concurrent. But, numerically, we see that for a general convex region $C$ with finitely many fair bisectors, the fair bisectors are not necessarily concurrent but usually very close to …",
+  "lean": "theorem main : ∃ A B C : ℝ × ℝ, 0 < area A B C ∧\n    ∀ n : ℕ, ∃ t : Fin n → ℝ, Function.Injective t ∧\n      ∀ i, 0 < t i ∧ t i < 1 ∧ HasCut A B C (t i)",
+  "solution": {
+    "problem_id": "mo-356279",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178815",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T08:40:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:33Z"
+}

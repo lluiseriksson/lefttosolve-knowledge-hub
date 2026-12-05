@@ -1,0 +1,36 @@
+{
+  "id": "mo-478154",
+  "title": "Curvature of geodesic spheres",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/478154",
+  "module": "OMAStatements.S_mo_478154",
+  "file": "statements/mo-478154.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478154.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\mathbb{R}^d$ is given a Riemannian metric $g$. Fix a point $p \\in \\mathbb{R}^d$, fix two tangent vectors $v,w \\in T_p \\mathbb{R}^d$ with $\\langle v, w \\rangle_g = 0$, and consider the function $c_t(s) = \\exp_p( t[ (\\cos s) v + (\\sin s) w ] )$, where $\\exp$ is the exponential map induced by the metric $g$. It is possible to obtain a control on $c_t'(0)$ using the theory of Jacobi fields / Rauch comparison type techniques, and one has $|c_t'(0)| \\lesssim t$. Is it also possible to obtain a bound of the form $|c_t''(0)| \\lesssim t$ for small $t$? The motivation here is studying the curvature of the 'geodesic spheres'\n\n$$ S_p(t) = \\{ x \\in \\mathbb{R}^d: d_g(p,x) = t \\} $$\n\nwhen $t$ is small.",
+  "lean": "theorem main : ∀ (d : ℕ) (expP : E d → E d) (v w : E d),\n    ContDiffAt ℝ 3 expP 0 →\n    (fun t : ℝ => deriv (deriv (fun s : ℝ => expP (t • (Real.cos s • v + Real.sin s • w)))) 0) =O[𝓝 0] (fun t : ℝ => t)",
+  "solution": {
+    "problem_id": "mo-478154",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-478154.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:33:12.608981+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:39Z"
+}

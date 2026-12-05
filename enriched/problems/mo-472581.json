@@ -1,0 +1,37 @@
+{
+  "id": "mo-472581",
+  "title": "A variant of Schwarz's theorem on generators of smooth $G$-invariant functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/472581",
+  "module": "OMAStatements.S_mo_472581",
+  "file": "statements/mo-472581.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472581.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a finite dimensional euclidean space and let $G\\subset O(V)$ be a finite (or compact) group, let $\\mathbb{R}[V]$ be the algebra of polynomial functions on $V$. If $E\\subset \\mathcal{C}^\\infty(V)$ is a sub algebra, we denote by $E^G$ the sub-algebra of $G$-invariant function of $E$.\n\nA theorem of Schwarz says:\n\nTheorem : Let $(P_1,\\dotsc,P_k)$ be a system of generators of $\\mathbb{R}[V]^G$ as an algebra over $\\mathbb{R}$, then $\\mathcal{C}^\\infty(V)^G$ is \"smoothly generated\" by $(P_1,\\dotsc,P_k)$ in the sense that the map:\n\n$$\\begin{align}\\mathcal{C}^\\infty(\\mathbb{R}^k)&\\to \\mathcal{C}^\\infty(V)^G\\\\\\\\ g&\\mapsto g(P_1,\\dots,P_k)\n\\end{align}$$\nis surjective (and continuous in the right topologies).\n\nThere is also another proof by Bierstone in case $G$ is finite (although the proof only works at the level of germs of smooth functions if I understand correctly).\n\nMy question relates to the extension of this kind of results to subalgebras of smooth functions.\n\nQuestion\n\nLet $E\\subset \\mathcal{C}^\\infty(V)$ be such that $(E\\cap \\mathbb{R}[V])^G$ is generated as an algebra over $\\mathbb{R}$ by $(Q_1,\\dots,Q_k)$, under what conditions on $E$ and $G$ is $E^G$\n\"smoothly …",
+  "lean": "theorem main : ∀ (n k : ℕ), 0 < n → 0 < k →\n    ∀ (G : Subgroup (Space n ≃ₗᵢ[ℝ] Space n)), G.carrier.Finite →\n    ∀ (E : Subalgebra ℝ (Space n → ℝ)), (∀ f ∈ E, ContDiff ℝ ⊤ f) →\n    ∀ Q : Fin k → Space n → ℝ,\n    (∀ p, p ∈ Algebra.adjoin ℝ (Set.range Q) ↔ p ∈ E ∧ p ∈ polyFns n ∧ invariant G p) →\n    (∀ f ∈ E, invariant G f → ∀ K : Set (Space n), IsCompact K → ∀ ε : ℝ, 0 < ε →\n      ∃ p ∈ E, p ∈ polyFns n ∧ invariant G p ∧ ∀ x ∈ K, |p x - f x| < ε) →\n    (∃ s : (Fin k → ℝ) → Space n, ContDiff ℝ ⊤ s ∧\n      ∀ x i, Q i (s (fun j => Q j x)) = Q i x) →\n    ∀ f ∈ E, invariant G f → ∃ g : (Fin k → ℝ) → ℝ, ContDiff ℝ ⊤ g ∧\n      ∀ x, f x = g (fun i => Q i x)",
+  "solution": {
+    "problem_id": "mo-472581",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-472581.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:33:08.419579+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:48Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-444067",
+  "title": "Transnormal foliation with non-smooth transnormal function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/444067",
+  "module": "OMAStatements.S_mo_444067",
+  "file": "statements/mo-444067.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444067.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in results regarding transnormal foliations on a Riemannian (smooth, connected and complete) manifold $(M,g)$. More specifically, a smooth function $f:M\\to{\\bf R}$ is called transnormal if there exists a smooth function $b:f(M)\\to{\\bf R}$ such that $\\|\\nabla f\\|^2=b\\circ f$. From [Wan], this induces a particularly nice decomposition of $M$ into level sets of $f$.\n\nI'm interested in a special case of this decomposition. I take $M$ to be closed, and $L$ is a Riemannian submanifold which is isometrically embedded and totally geodesic (actually, $L$ is the fix-point set of an isometric involution on $M$). $\\phi$ denotes the squared-distance function to $L$: $$\\forall y\\in M,\\;\\phi(y)=\\min_{x\\in L}\\mathrm{dist}(x,y)^2.$$\nI will let $T=\\max\\phi$ and $N=\\{y\\in M\\mid0<\\phi(y)<T\\}$. I consider $h:{}]0,T[{}\\to{\\bf R}$ to be a smooth non-decreasing diffeomorphism defined by $h(x)=\\tan\\left(\\frac{\\pi}{T}(x-T/2)\\right)$. Then, if $b(x)=4(1+x^2)^2h^{-1}(x)^2$, we have: $$\\|\\nabla\\psi\\|=b\\circ\\psi$$\non $N$, provided that $\\psi$ is indeed smooth on $N$ (by using that $\\sqrt{\\phi}$ is solution to the Eikonal equation wherever it is smooth). In that case, $\\psi$ is transnormal and I …",
+  "lean": "theorem main : ∃ p : P, 0 < phi p ∧ phi p < T ∧ ¬ DifferentiableAt ℝ psi p",
+  "solution": {
+    "problem_id": "mo-444067",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-444067.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:32:14.619431+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:44:43Z"
+}
