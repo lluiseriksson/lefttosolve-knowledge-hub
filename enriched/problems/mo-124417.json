@@ -1,0 +1,37 @@
+{
+  "id": "mo-124417",
+  "title": "Simple groups analogous to fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/124417",
+  "module": "OMAStatements.S_mo_124417",
+  "file": "statements/mo-124417.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-124417.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I recently realized for the first time (while teaching my undergraduate abstract algebra course) that simple groups and fields share the analogous property that neither has (nontrivial) factor groups/rings. Likewise, any homomorphism from a simple group or a field is either the 0 map or an embedding (which of course is just a corollary to my previous statement). \n\n1) Has this relationship ever served as motivation for some line of research?\n\nIt makes sense that $\\mathbb{Z}_p$ is both a simple group and a field.\n\n2) Are there groups analogous to larger fields, say, $\\mathbb{Q}$ or $\\mathbb{Z}_p[\\sqrt{q}]$?\n\n3) On the other hand, there are nonabelian simple groups and, of course, the sporadic groups. Are there fields (or types of fields) then corresponding to the various types of simple groups?\n\nOr maybe this is all just a coincidence and/or dead-end?",
+  "lean": "theorem main : ∃ H : AddSubgroup ℚ, (1:ℚ) ∈ H ∧ (1/2:ℚ) ∉ H",
+  "solution": {
+    "problem_id": "mo-124417",
+    "handle": "peva3",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200337",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T21:20:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:22:30Z"
+}

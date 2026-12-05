@@ -1,0 +1,36 @@
+{
+  "id": "mo-403352",
+  "title": "An approximation problem w.r.t marginal distribution of coordinates of uniform random vector on high-dimensional unit-sphere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/403352",
+  "module": "OMAStatements.S_mo_403352",
+  "file": "statements/mo-403352.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403352.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X=(X_1,\\ldots,X_d)$ be uniformly distributed on the sphere of radius $\\sqrt{d}$ in $\\mathbb R^d$. Fix a \"sufficiently integrable\" function $h:\\mathbb R \\to \\mathbb R$, and define another function $f:[-1,1] \\to \\mathbb R$ by\n$$\nf(q)=E[h(X_1)h(qX_1 + (1-q^2)^{1/2} X_2)].\n$$\n\nExamples\n\n• If $h(z) \\equiv \\mathrm{sign}(z)$, then one can show that $f(q) \\equiv \\arcsin(q)/pi$.\n\n• If $h(z) \\equiv 1[z \\ge 0]$, then $f(q) \\equiv \\arccos(-q)/(2\\pi)$\n\n• If $h(z) \\equiv z$, then one can easily show that $f(q) \\equiv q/2$. More generally, if $h(z) \\equiv z^k$ (for an integer $z \\ge 0$), then\n$$\nf(q) \\equiv k!2^k (-i\\cos\\alpha)^k P_k(-i\\tan\\alpha),\n$$\nwhere $\\alpha = \\arcsin(q)$, $i = \\sqrt{-1}$ is the imaginary unit, and $P_k$ is the $k$th Legendre polynomial.\n\n• ...\n\nThe problem\n\nNow, suppose $f$ is smooth around $0$ and define the coefficients\n$$\n\\alpha_d := f(0),\\,\\beta_d := f'(0),\\,\\gamma_d := f(1),\n$$\nwhere we've emphasized the fact that these coefficients depend on the dimension $d$.\n\nGoal. I'm interested in the limit of these coefficients when $d \\to \\infty$.\n\nTo this end, further suppose $h$ is smooth on $\\mathbb R$ and define more coefficients\n$$\n\\begin{split}\na &:= (E[h(G)])^2 …",
+  "lean": "theorem main : ∀ h : ℝ → ℝ, Measurable h →\n    Integrable (fun x => h x ^ 2 * gaussianDensity x) →\n    (∀ d : ℕ, 8 ≤ d → HasDerivAt (correlation d h)\n      (∫ p : ℝ×ℝ, h p.1 * h p.2 * (((d:ℝ)-2)/(2*Real.pi*(d:ℝ)) *\n        (((d:ℝ)-4)/(d:ℝ)) * p.1 * p.2 * weight d 6 (p.1^2+p.2^2))) 0) ∧\n    Tendsto (fun d : ℕ => correlation d h 0) atTop\n      (𝓝 ((∫ x : ℝ, h x * gaussianDensity x)^2)) ∧\n    Tendsto (fun d : ℕ => deriv (correlation d h) 0) atTop\n      (𝓝 ((∫ x : ℝ, x * h x * gaussianDensity x)^2)) ∧\n    Tendsto (fun d : ℕ => correlation d h 1) atTop\n      (𝓝 (∫ x : ℝ, h x^2 * gaussianDensity x))",
+  "solution": {
+    "problem_id": "mo-403352",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13324#proofs/mo-403352.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T21:10:44.736985+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:22:43Z"
+}

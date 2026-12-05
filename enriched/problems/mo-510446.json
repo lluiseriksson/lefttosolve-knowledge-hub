@@ -1,0 +1,36 @@
+{
+  "id": "mo-510446",
+  "title": "Statistics of truncated unitary symmetric matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/510446",
+  "module": "OMAStatements.S_mo_510446",
+  "file": "statements/mo-510446.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510446.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The \"truncated circular ensemble\" starts with a complex unitary matrix and deletes a certain number of rows together with the corresponding columns. The simplest nontrivial case is a $3\\times 3$ matrix $U$ from which one deletes the third row and the third column, to obtain a sub-unitary $2\\times 2$ matrix $S$. For the physics application I have in mind (chaotic scattering in a quantum dot), the matrix $U=VV^\\top$ is complex unitary and symmetric, with $V$ drawn uniformly with the Haar measure from the unitary group (\"circular orthogonal ensemble\", COE).\n\nThe two eigenvalues of $SS^\\dagger$ are 1 and $\\lambda$, with $\\lambda$ uniform in $(0,1)$ (unitarity of $U$ pins one of the singular values of $S$ to unity). Hence $\\operatorname{Tr}SS^\\dagger$ is uniformly distributed between 1 and 2. Now I consider a \"twisted trace\",\n$$T=\\tfrac{1}{2}\\operatorname{Tr}SσS^\\dagger\\sigma,\\;\\;\\text{with}\\;\\;\\sigma={{1\\;\\;\\;0}\\choose{\\;0\\;-1}},$$\nand ask for the probability density function of $T$. I know the answer,\n\\begin{equation}\nP(T)=\n\\begin{cases}\n2-\\sqrt{2(1-T)}, & -1< T< \\tfrac{1}{2},\\\\\n\\sqrt{2(1-T)}, & \\tfrac{1}{2}< T< 1,\\\\\n0, & |T|>1,\n\\end{cases}\n\\end{equation}\nobtained by a direct …",
+  "lean": "theorem main :\n    ∀ U ∈ Matrix.unitaryGroup (Fin 3) ℂ, ∃ v : Fin 2 → ℂ, v ≠ 0 ∧\n      (trunc U * (trunc U).conjTranspose).mulVec v = v",
+  "solution": {
+    "problem_id": "mo-510446",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182647#proofs/mo-510446.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T21:04:37.131206+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:22:32Z"
+}

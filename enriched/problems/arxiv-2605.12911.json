@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2605.12911",
+  "title": "Diagrammatic technique for Vogel's universality",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2605.12911",
+  "module": "OMAStatements.S_arxiv_2605_12911",
+  "file": "statements/arxiv-2605.12911.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2605.12911.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Although this hypothesis remains open, it is known that many quantities in Lie theory admit universal descriptions.\n\nIn his 1999 preprint \"Universal Lie Algebra\", P. Vogel put forward a hypothesis on the existence of a universal Lie algebra. Although this hypothesis remains open, it is known that many quantities in Lie theory admit universal descriptions. Remarkably, almost all such universal formulas have been obtained through the representation theory of simple Lie (super)algebras, whereas Vogel's original framework was based on a more abstract diagrammatic algebra. Nevertheless, the diagrammatic approach has received little attention over the past two decades, since the last contributions by P. Vogel and J. Kneissler. In this work, we revive the diagrammatic technique grounded in Vogel's $Λ$-algebra and show that it enables truly universal computations. We examine numerous examples and discuss them.",
+  "lean": "theorem main :\n    ∀ {L I : Type*} [LieRing L] [LieAlgebra ℂ L] [Fintype I] (X : Module.Basis I ℂ L),\n      primitiveCoproduct (∑ i, ι ℂ (X i) ^ 2) =\n        ∑ i, ((ι ℂ (X i) ^ 2) ⊗ₜ[ℂ] 1 + 1 ⊗ₜ[ℂ] (ι ℂ (X i) ^ 2) +\n          2 • (ι ℂ (X i) ⊗ₜ[ℂ] ι ℂ (X i)))",
+  "solution": {
+    "problem_id": "arxiv-2605.12911",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187415",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T21:12:43.619618+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:22:42Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-478454",
+  "title": "Ramanujan graph element in $\\mathsf{PSL}(2, \\mathbb{Z}_q)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/478454",
+  "module": "OMAStatements.S_mo_478454",
+  "file": "statements/mo-478454.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478454.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to follow the construction of the Ramanujan graph $X^{p, q}$ given in the paper 1. The first few steps of the construction proceed as follows:\n\n• Let $p$, $q$ be two unequal primes that are congruent to $1\\text{ mod }4$;\n\n• Let $i$ be an integer such that $i^2\\equiv-1\\text{ mod }q$;\n\n• Find all $p+1$ integer solutions to the equation $a_0^2+a_1^2+a_2^2+a_3^2=p$ for which $a_0>0$ is odd and $a_j$ is even for $j=1, 2, 3$;\n\n• For each such solution $\\alpha = (a_0, a_1, a_2, a_3)$, form the matrix $\\tilde{\\alpha} = \\left(\\begin{matrix}a_0 +i a_1 & a_2+i a_3 \\\\ -a_2+i a_3 & a_0 - i a_1\\end{matrix}\\right)$ as an element of $\\mathsf{PGL}(2, \\mathbb{Z}_q)$.\n\nIt is then claimed that when the Legendre symbol $\\left(\\frac{p}{q}\\right)=1$ then all the matrices $\\tilde{\\alpha}$ in fact lie in the group $\\mathsf{PSL}(2, \\mathbb{Z}_q)$. However, I am unable to verify this claim for the following example.\n\nTake $p=17$, $q=13$, and $i=5$. Then $p\\equiv 1 \\text{ mod }4$, $q\\equiv 1 \\text{ mod }4$, $\\left(\\frac{p}{q}\\right)=1$ and $i^2=-1\\text{ mod }q$ as required. The $p+1=18$ different solutions to the equation in part (3) are given by\n$$\n\\alpha = (1, \\pm 4, 0, 0), (1, 0, \\pm 4, 0), …",
+  "lean": "theorem main :\n    ∀ (p q : ℕ) [Fact q.Prime], p.Prime → p ≠ q → p % 4 = 1 → q % 4 = 1 →\n      legendreSym q (p : ℤ) = 1 → ∀ i : ZMod q, i ^ 2 = -1 →\n      ∀ a0 a1 a2 a3 : ℤ, 0 < a0 → a0 % 2 = 1 → a1 % 2 = 0 → a2 % 2 = 0 → a3 % 2 = 0 →\n      a0 ^ 2 + a1 ^ 2 + a2 ^ 2 + a3 ^ 2 = p →\n      ∃ c : ZMod q, c ≠ 0 ∧\n        (c • !![(a0 : ZMod q) + i * (a1 : ZMod q), (a2 : ZMod q) + i * (a3 : ZMod q);\n          -(a2 : ZMod q) + i * (a3 : ZMod q), (a0 : ZMod q) - i * (a1 : ZMod q)]).det = 1",
+  "solution": {
+    "problem_id": "mo-478454",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84211",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:55:32.55501+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:22:29Z"
+}

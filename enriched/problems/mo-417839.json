@@ -1,0 +1,36 @@
+{
+  "id": "mo-417839",
+  "title": "Local rings vs local Banach algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/417839",
+  "module": "OMAStatements.S_mo_417839",
+  "file": "statements/mo-417839.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-417839.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\rad{rad}$Suppose $R$ is a ring and let $R^{-1}$ be the set of invertibles in $R$. Then we know there are examples of noncommutative rings st $R = R^{-} \\cup \\rad R$, where $\\rad R$ is the Jacobson radical of $R$ - See chapter 7 of Lam's A first course in noncommutative rings. My question is this - are there examples of noncommutative Banach algebras $A$, such that $A = A^{-1} \\cup \\rad A$? And if so, can someone point me to a book that discusses these. I would expect it to be called a 'local' Banach algebra, but I don't seem to find that term in standard textbooks like Palmer's. Thanks",
+  "lean": "theorem main :\n    ∃ (A : Type) (s : NormedRing A),\n      letI : NormedRing A := s\n      Nonempty (NormedAlgebra ℂ A) ∧ CompleteSpace A ∧\n        (∃ x y : A, x * y ≠ y * x) ∧\n        (∀ x : A, IsUnit x ∨ (∀ J : Ideal A, IsCoatom J → x ∈ J))",
+  "solution": {
+    "problem_id": "mo-417839",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84374",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T21:07:07.786783+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:22:27Z"
+}

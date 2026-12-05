@@ -1,0 +1,37 @@
+{
+  "id": "mo-412499",
+  "title": "Calculating permanents via Branch and Bound",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/412499",
+  "module": "OMAStatements.S_mo_412499",
+  "file": "statements/mo-412499.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412499.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Permanents can be interpreted as counting directed cycle covers of an asymmetric graph with unit cost edge weights.\n\nThat interpretation leads to a branch and bound algorithm for calculating the permanent.\n\nI observed that the execution time depends crucially on the order in which the adjacency lists are encountered during recursion, namely that the algorithm is fastest, if the adjacency lists are encountered according to ascending vertex-degrees and slowest if encountered according to descending vertex-degrees; the times were obtained via the following python program:\n\n [code] \nwhich printed\n\n [code] \n\nQuestions:\n\n• how does the Branch and Bound calculation of the permanent compare to the calculation via Ryser's formula, i.e. how does the quotient of eexecution times grow as a function of $n$?\n\n• has the impact of ordering of the adjacency lists on the performance of Branch and Bound \"exploration\" of directed graphs been noticed before in the sense that it is\n\naccounted for as a preprocessing step of combinatorial algorithms?",
+  "lean": "theorem main :\n    (∀ n : ℕ, 0 < n →\n      (∀ rows : List (Finset (Fin n)), rows.length = n → run rows ≤ 2*n*n.factorial) ∧\n      n*n.factorial ≤ run (List.replicate n (Finset.univ : Finset (Fin n))) ∧\n      run ((List.finRange n).map fun i => {i}) = n) ∧\n    (run ascending = 10 ∧ run ascendingSwap = 7 ∧\n      run descending = 70 ∧ run descendingSwap = 72)",
+  "solution": {
+    "problem_id": "mo-412499",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200251",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T21:20:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:22:34Z"
+}

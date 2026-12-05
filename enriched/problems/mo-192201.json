@@ -1,0 +1,36 @@
+{
+  "id": "mo-192201",
+  "title": "Are these identities Newton series?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/192201",
+  "module": "OMAStatements.S_mo_192201",
+  "file": "statements/mo-192201.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-192201.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Newton series is the following expansion of a function:\n\n$$f(x)=\\sum_{k=0}^\\infty \\binom{x}k \\Delta^k [f]\\left (0\\right)=\\sum_{n=0}^{\\infty} {x\\choose n} \\sum_{k=0}^n{n\\choose k}(-1)^{k-n}f(k)$$\n\nNow from this paper we have the following identities for Zeta and Digamma functions:\n\n$$\\zeta (s)={\\frac 1{s-1}}\\sum _{{n=0}}^{\\infty }{\\frac 1{n+1}}\\sum _{{k=0}}^{n}{n \\choose k}{(-1)^{k} \\frac {1}{(k+1)^{{s-1}}}}$$\n\n$$\\psi(z)=\\sum_{n=0}^\\infty \\frac1{n+1} \\sum_{k=0}^n {n\\choose k}(-1)^k\\ln(z+k)$$\n\nThey seem to be strikingly similar to Newton's series, especially if we re-write them the following way:\n\n$$\\zeta (s)={\\frac 1{s-1}}\\sum _{{n=0}}^{\\infty }{-1 \\choose n}(-1)^{-n}{\\frac 1{n+1}}\\sum _{{k=0}}^{n}{n \\choose k}{(-1)^{k} \\frac {1}{(k+1)^{{s-1}}}}$$\n\n$$\\psi(z)=\\sum_{n=0}^\\infty {-1 \\choose n}(-1)^{-n}\\frac1{n+1} \\sum_{k=0}^n {n\\choose k}(-1)^{k}\\ln(z+k)$$\n\nGiven the noticed similarity between Newton's series and Fourier transform this seems similar to the Fourier differintegral:\n\n$$f^{(s)}(x)=\\frac{1}{2\\pi}\\int_{-\\infty}^{+\\infty} e^{- i \\omega x}(-i \\omega)^s\\int_{-\\infty}^{+\\infty}e^{i\\omega t}f(t)dt \\, d\\omega$$\n\nThus I wonder whether the given formulas can be interpreted as doing …",
+  "lean": "theorem main : ∀ (f : Polynomial ℚ) (m : ℕ),\n    (newtonDivide f).eval (m : ℚ) =\n      (1 / ((m + 1 : ℕ) : ℚ)) *\n        Finset.sum (Finset.range (m + 1)) (fun k => f.eval (k : ℚ))",
+  "solution": {
+    "problem_id": "mo-192201",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200245",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T21:20:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:22:35Z"
+}

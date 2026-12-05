@@ -1,0 +1,36 @@
+{
+  "id": "mo-186445",
+  "title": "Interpretation for a condition in fluid dynamics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/186445",
+  "module": "OMAStatements.S_mo_186445",
+  "file": "statements/mo-186445.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-186445.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been working with some mathematical models in biology and fluid mechanics. My problem is about\nthe interpretation of a condition that I found for a vector\nrepresenting the velocity of a fluid. The exact question is the next:\n\nLet $\\mathbf{u=(}u_{1},u_{2},u_{3})$ be a vector field representing the\nvelocity of a fluid. After making some accounts with models using partial\ndifferential equations, I found that the matrix\n\\begin{equation}\n-A:=\\frac{1}{2}\\left( \\frac{\\partial u^{j}}{\\partial x_{i}}+\\frac{\\partial\nu^{i}}{\\partial x_{j}}\\right) _{i,j=1,2,3}%\n\\\n\\end{equation}\nshould be positive definite. Does this condition has a physical interpretation\nin fluid dynamics or tensors?\n\nAny comment or reference will be highly appreciate!",
+  "lean": "theorem main : ∀ J : Matrix (Fin 3) (Fin 3) ℝ,\n    (∀ v : Fin 3 → ℝ, v ≠ 0 → 0 < ∑ i, ∑ j, v i * (-(J i j + J j i)/2) * v j) →\n    (∑ i, J i i) < 0",
+  "solution": {
+    "problem_id": "mo-186445",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200302",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T21:20:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:22:40Z"
+}
