@@ -1,0 +1,37 @@
+{
+  "id": "mo-79644",
+  "title": "When does $\\operatorname{Aut}(M)$ preserve a linear order?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/79644",
+  "module": "OMAStatements.S_mo_79644",
+  "file": "statements/mo-79644.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-79644.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a general-type question: \nLet $M$ be a countable structure that is ultrahomogeneous, i.e. every (partial) isomorphism between finitely generated substructures of $M$ extends to an automorphism of $M$. Also, let $\\operatorname{Aut}(M)$ be the group of automorphisms of $M$ equipped with the pointwise convergence topology. \n\nI want to know necessary and/or sufficient conditions under which $\\operatorname{Aut}(M)$ preserves a linear ordering on $\\mathbb{N}$, in the sense that $\\operatorname{Aut}(M)$ preserves $(\\mathbb{N},\\prec)$ iff for every $n,m\\in\\mathbb{N}$ and for every $g\\in \\operatorname{Aut}(M)$, $$n\\prec m\\Leftrightarrow g(n)\\prec g(m).$$",
+  "lean": "theorem main : ∀ G : Subgroup (Equiv.Perm ℕ),\n    (∃ r : ℕ → ℕ → Prop, StrictOrder r ∧\n      ∀ (g : G) x y, r x y ↔ r (g.val x) (g.val y)) ↔ ∀ n, Window G n",
+  "solution": {
+    "problem_id": "mo-79644",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-79644.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:06:12.790042+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:41:03Z"
+}

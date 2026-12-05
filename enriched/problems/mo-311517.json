@@ -1,0 +1,37 @@
+{
+  "id": "mo-311517",
+  "title": "Is there a way to reduce this problem to two variables through functions coming from arithmetic?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/311517",
+  "module": "OMAStatements.S_mo_311517",
+  "file": "statements/mo-311517.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311517.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider following diophantine equation in $\\mathbb Z[x,y,z]$ in three integer variables $x,y,z$\n\n$$x^2+L(y,z)x+L_1(y)L_2(z)=0$$ where $L(y,z)$ is a non-homogeneous linear polynomial in $y,z$ and $L_1(y),L_2(z)$ are linear non-homogeneous in $y,z$ respectively.\n\nIn general such an equation is difficult to solve if $x,y,z$ are independent.\n\nHowever suppose that there are univariate linear non-homogeneous polynomials $L'(y)$ and $L''(z)$ such that if $(x^*,y^*,z^*)$ is a solution to the three variable diophantine equation then\n\n• $GCD(L'(y^*),L''(z^*)=1$\n\n• There exists $a,b\\in\\mathbb Z_{>1}$ with $a|L'(y^*)$ and $b|L''(z^*)$ such that $ab=x^*$\n\n• With $\\overline x^*=\\frac{L'(y^*)}{a}\\frac{L''(z^*)}{b}$ we have $(\\overline x^*,y^*,z^*)$ also a solution\n\nholds always. Then the unknown $x$ depends on $y,z$ and so in principle we should be able to eliminate $x$ and make this as a two variable quadratic diophantine equation.\n\n• One cannot say there is no small degree algebraic relation between $x$ and $y,z$ since we have already provided one by the quadratic equation. Unless we provide a different relation we cannot use elimination theory. However there is arithmetic relation. There is …",
+  "lean": "theorem main : ∀ (a b c d e f g : ℤ),\n    (a ≠ 0 ∨ b ≠ 0) → c ≠ 0 → d ≠ 0 → e ≠ 0 → f ≠ 0 → g ≠ 0 →\n    let L := fun y z : ℤ ↦ a * y + b * z + c\n    let P := fun y : ℤ ↦ d * y + e\n    let Q := fun z : ℤ ↦ f * z + g\n    factorSwapCondition L P Q →\n    ∀ y z : ℤ,\n      (∃ x : ℤ, equation L P Q x y z) ↔ equation L P Q (candidate L P Q y z) y z",
+  "solution": {
+    "problem_id": "mo-311517",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177519",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:31:01.855514+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:41:09Z"
+}

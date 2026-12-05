@@ -1,0 +1,36 @@
+{
+  "id": "mo-421897",
+  "title": "A minimal size of a set of tuples for an upper bound of a distance between any pair of elements",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/421897",
+  "module": "OMAStatements.S_mo_421897",
+  "file": "statements/mo-421897.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421897.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T_i^n$ denote a particular tuple of $n$ natural numbers (here $i < n!$ and we assume that the tuple contains all elements of the set $\\{0, 1, \\ldots, n-2, n-1\\}$, i.e. there are no duplicates). For example, $$\\begin{array}{l}\nT_0^4 = (0,1,2,3),\\\\\nT_1^4 = (0,1,3,2),\\\\\n \\ldots \\\\\nT_{23}^4 = (3,2,1,0).\n\\end{array}$$\n\n(It does not matter how the tuples are enumerated; the example above implies the lexicographic order.)\n\nThen $S_n$ denotes the set $\\{T_0^n, T_1^n, \\ldots, T_{n!-2}^n, T_{n!-1}^n\\}.$ The cardinality of $S_n$ is equal to $n!$\n\nAssuming that $(x, y)$ are two different elements of a given tuple $T$, let $d(T, x, y)$ denote the number of elements between $x$ and $y$ in $T$. For example, if $T = (3, 0, 1, 4, 2)$, we have $$\\begin{array}{l}\nd(T, 3, 0) = d(T, 1, 0) = d(T, 2, 4) = d(T, 4, 2) = 0,\\\\\nd(T, 3, 2) = 3.\n\\end{array}$$\n\nA subset $s$ of $S_n$ is called an “$[n, k]$-set” if and only if for any pair $(x, y)$ of elements of the set $\\{0, 1, \\ldots, n-2, n-1\\}$ there exists an element $t \\in s$ such that $d(t, x, y) \\leq k$.\n\nQuestion: given an arbitrary natural number $n > 2$ and a natural number $k$ such that $0 \\leq k \\le n - 3$, what is the minimal cardinality …",
+  "lean": "theorem main : ∀ n k r : ℕ,\n    (0 < coverCount n k r) ↔\n      ∃ S : Finset (Equiv.Perm (Fin n)), S.card = r ∧ covers k S",
+  "solution": {
+    "problem_id": "mo-421897",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177522",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:30:54.678707+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:41:12Z"
+}

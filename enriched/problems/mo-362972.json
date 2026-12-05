@@ -1,0 +1,37 @@
+{
+  "id": "mo-362972",
+  "title": "Sobolev extension from a discrete set of points",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/362972",
+  "module": "OMAStatements.S_mo_362972",
+  "file": "statements/mo-362972.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362972.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $1 > \\alpha > 0$ and fix some $C > 0$. Consider $\\Omega \\subset \\mathbb{R}^n$ a bounded domain and $Y \\subset \\Omega$ a discrete (finite) set of points. For $f: Y \\to \\mathbb{R}$ define\n$$\\|f\\|_{C^\\alpha(Y)} := \\sup_{y \\in Y} |f(y)| + \\sup_{y\\neq z \\in Y} \\frac{|f(y) - f(z)|}{|y - z|^\\alpha}.$$\nIs there an extension map $E: C^\\alpha(Y) \\to H^s(\\Omega)$, where $s = n/2 + \\alpha$, such that $Ef|_Y = f$, and there is a $C_1 = C_1(C, \\Omega) > 0$ (independent of $Y$)\n$$\\|f\\|_{C^\\alpha(Y)} \\leq C \\implies \\|Ef\\|_{H^s(\\Omega)} \\leq C_1.$$\nWe require that $C_1$ is independent of $Y$; here $H^s$ denotes the Sobolev space of index $s$. In case of a negative answer, what is the optimal Sobolev exponent $s$ one can get on the right hand side (we always require the extension to be continuous so we may define the restriction)?\n\nSome comments about the problem. Firstly, one can easily check that the extension defined as\n$$Ef(x) := \\min_{y \\in Y} \\Big(f(y) + |x - y|^\\alpha \\|f\\|_{C^\\alpha(Y)}\\Big)$$\nsatisfies the required properties as a map $E: C^\\alpha(Y) \\to C^\\alpha(\\Omega) \\subset H^{\\alpha - \\varepsilon}(\\Omega)$, for any $\\varepsilon > 0$. So the question has positive answer for $s = …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 1 ≤ n →\n    ∀ (α : ℝ), 0 < α → α < 1 →\n    ∀ (Ω : Set (EuclideanSpace ℝ (Fin n))),\n      IsOpen Ω → IsConnected Ω → Bornology.IsBounded Ω →\n    ∀ (C : ℝ), 0 < C →\n      ∃ (C₁ : ℝ), 0 < C₁ ∧\n        ∀ (Y : Finset (EuclideanSpace ℝ (Fin n))), (↑Y : Set _) ⊆ Ω →\n          ∀ f : EuclideanSpace ℝ (Fin n) → ℝ,\n            HolderNormLe α Y f C →\n            ∃ u : EuclideanSpace ℝ (Fin n) → ℝ,\n              (∀ y ∈ Y, u y = f y) ∧\n              HasSobolevNormLe ((n : ℝ) / 2 + α) C₁ u",
+  "solution": {
+    "problem_id": "mo-362972",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177438",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:34:01.513156+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:40:51Z"
+}

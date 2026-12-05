@@ -1,0 +1,37 @@
+{
+  "id": "mo-179089",
+  "title": "Linear transformation of a polyhedral cone",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/179089",
+  "module": "OMAStatements.S_mo_179089",
+  "file": "statements/mo-179089.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-179089.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a polyhedral cone in $\\mathbb{R}^m$ with H- and V-representations\n\n$C = \\{x : A x \\le 0 \\} = \\{R y : y \\ge 0\\}.$\n\nThe pair $(A,R)$ is referred to as a double description (DD) pair of the cone $C$.\n\nLet $T: \\mathbb{R}^m \\to \\mathbb{R}^n$, $m \\ge n$, be a linear transformation, and $C' = \\{Tx: x \\in C\\}$ be the image of the cone $C$ under $T$. What is the DD pair $(A',R')$ of the resulting polyhedral cone $C'$?\n\nOf course, $R' = TR$ and we can use this to compute $A'$ numerically. What I am after is a rather algebraic answer on how to characterize $A'$ directly in terms of $A$ and (some pseudoinverse of) $T$.",
+  "lean": "theorem main :\n    ∀ (m n p q : ℕ), n ≤ m →\n    ∀ (A : Matrix (Fin p) (Fin m) ℝ) (R : Matrix (Fin m) (Fin q) ℝ)\n      (T : Matrix (Fin n) (Fin m) ℝ),\n      (∀ x : Fin m → ℝ, A.mulVec x ≤ 0 ↔ ∃ y : Fin q → ℝ, 0 ≤ y ∧ R.mulVec y = x) →\n      ∀ z : Fin n → ℝ,\n        ((∃ x : Fin m → ℝ, A.mulVec x ≤ 0 ∧ T.mulVec x = z) ↔\n          ∀ r ∈ imageRows A T, dotProduct r z ≤ 0) ∧\n        ((∃ x : Fin m → ℝ, A.mulVec x ≤ 0 ∧ T.mulVec x = z) ↔\n          ∃ y : Fin q → ℝ, 0 ≤ y ∧ (T * R).mulVec y = z)",
+  "solution": {
+    "problem_id": "mo-179089",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145675",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:38:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:41:06Z"
+}

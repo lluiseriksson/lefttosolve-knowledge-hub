@@ -1,0 +1,36 @@
+{
+  "id": "mo-427093",
+  "title": "Hardy–Littlewood Tauberian theorem for Laplace transform",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/427093",
+  "module": "OMAStatements.S_mo_427093",
+  "file": "statements/mo-427093.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427093.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Hardy–Littlewood Tauberian theorem for Laplace transform in Chapter XIII in \"An Introduction to Probability Theory and Its Applications\" by Feller reads as follows\n\nLet $F : [0,\\infty) \\to \\mathbb{R}$ of bounded variation, $p \\geq 0$ be real number and\n$$\\omega_F(s) = \\int^\\infty_0 e^{-st} d F(t).$$\nThen each of the relations\n$$ \\dfrac{\\omega_F(\\tau \\lambda)}{\\omega_F(\\tau)} \\to \\lambda^{-p}\\hspace{15pt} \\text{as $\\tau \\to 0$}.$$\n$$ \\dfrac{F(tx)}{F(t)} \\to x^{p} \\hspace{15pt} \\text{as $t \\to \\infty$}.$$\nimplies the other as well as\n$$ \\omega_F(1/t) \\sim F(t) \\Gamma(p+1) \\hspace{15pt} \\text{as $t \\to \\infty$}.$$\n\nI have three questions.\n\n• First, generally, what is the condition for the existence of an inverse Laplace transform?\n\n• Second, I am so doubious that this Tauberian theorem is true for $p=0$. The inverse Laplace transform of $1$ is $\\delta(t)$: then, in this case is it true that\n$$\n\\dfrac{\\omega_F(\\tau \\lambda)}{\\omega_F(\\tau)} \\to 1 \\implies \\dfrac{F(tx)}{F(t)} \\to H(t)\n$$\nwhere $H(t)$ is the Heaviside step function, rather than converging to $1$?\n\n• Finally, the third question is: do the Tauberian theorem for the Laplace transform holds in the form\n$$\nF(s) = …",
+  "lean": "theorem main :\n    ∀ (p : ℝ) (f : ℝ → ℝ), 0 < p →\n      (∀ t : ℝ, 0 < t → 0 ≤ f t) →\n      (∀ s : ℝ, 0 < s → IntegrableOn (fun t => Real.exp (-(s * t)) * f t) (Ioi 0)) →\n      (∀ lam : ℝ, 0 < lam →\n        Tendsto (fun τ => laplace f (τ * lam) / laplace f τ) (𝓝[>] 0) (𝓝 (lam ^ (-p)))) →\n      Asymptotics.IsEquivalent atTop (fun t => laplace f (1 / t))\n        (fun t => t * f t * Real.Gamma p)",
+  "solution": {
+    "problem_id": "mo-427093",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-427093.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:04:52.41113+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:41:06Z"
+}

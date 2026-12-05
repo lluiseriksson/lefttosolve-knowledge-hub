@@ -1,0 +1,36 @@
+{
+  "id": "mo-334560",
+  "title": "Sequential prize searching",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/334560",
+  "module": "OMAStatements.S_mo_334560",
+  "file": "statements/mo-334560.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334560.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are $N$ rooms. In each room $i$, with probability $p_i$ one can find a prize. The cost of searching room $i$ for the prize is $c_i$. A user can search at most $n$ out of $N$ rooms. If a prize is found, he gets a unit reward and stops searching. The problem is to find the sequence of rooms to be searched so as to maximize his expected utility defined as the reward minus the cost. \n\nMathematically, suppose the user searches rooms $1$ to $n$ sequentially, his overall utility can be written as:\n$$U=1-(1-p_1)(1-p_2)\\cdots(1-p_n)-[p_1c_1+(1-p_1)p_2(c_1+c_2)+\\cdots+(1-p_1)\\cdots(1-p_{n-2})p_{n-1}(c_1+\\cdots+c_{n-1})+(1-p_1)\\cdots(1-p_{n-2})(1-p_{n-1})(c_1+\\cdots+c_n)].$$ \n\nWith some algebraic operations and by defining $q_i=1-p_i$, the problem of maximizing $U$ can be mapped to the problem of minimizing the following function $V$:\n$$V=q_1\\cdots q_n+(c_1+q_1c_2+q_1q_2c_3+\\cdots+q_1\\cdots q_{n-1}c_n).$$\n\nMy question is how to solve the combinatorial optimization problem of minimizing $V$? Is there any known problem that can help?",
+  "lean": "theorem main : ∀ (rooms : List Room) (n : ℕ),\n    ∃ plan : List Room, plan.Subperm rooms ∧ plan.length ≤ n ∧\n      utility plan = best (ordered rooms) n ∧\n      ∀ other : List Room, other.Subperm rooms → other.length ≤ n →\n        utility other ≤ utility plan",
+  "solution": {
+    "problem_id": "mo-334560",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177539",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:30:58.75153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:41:12Z"
+}

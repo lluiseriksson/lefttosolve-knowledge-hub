@@ -1,0 +1,37 @@
+{
+  "id": "mo-454661",
+  "title": "Subgroups of the symmetric group and binary relations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/454661",
+  "module": "OMAStatements.S_mo_454661",
+  "file": "statements/mo-454661.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-454661.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivation\n\nThe following came up in my work recently. (NB this is the motivation, not the question I'm asking. You can skip to the actual question below, which is self-contained, but not self-motivating.)\n\nTake a symmetric group $S_n$ and some subgroup $H < S_n$. Can we find a binary relation $\\sim_H$ on $\\{1,\\dots,n\\}$ so that a permutation $f \\in S_n$ satisfies $f \\in H$ precisely if it preserves $\\sim_H$, i.e. if $x \\sim_H y$ implies $f(x) \\sim_H f(y)$ for all $x,y \\in \\{1,\\dots,n\\}$?\n\nNow, the analogous question for transformation monoids has a straightforward negative answer: the number of transformation monoids on the four-element set is known, and vastly exceeds the number of possible binary relations on the four-element set.\n\nOne can show by a direct proof that the question above also has a negative answer. While there are no counterexamples among the subgroups of $S_2$ and $S_3$, one already cannot characterize $\\langle(123),(12)(34)\\rangle < S_4$ as a set of permutations that preserve a relation: any relation on $\\{1,2,3,4\\}$ that is preserved by the two permutations generating this subgroup is in fact preserved by all elements of $S_4$.\n\nHowever, this raises another …",
+  "lean": "theorem main :\n    (∀ R : Fin 4 → Fin 4 → Prop,\n      (∀ x y, R x y →\n        R ((Equiv.swap (0 : Fin 4) 2 * Equiv.swap 0 1 : Equiv.Perm (Fin 4)) x)\n          ((Equiv.swap (0 : Fin 4) 2 * Equiv.swap 0 1 : Equiv.Perm (Fin 4)) y)) →\n      (∀ x y, R x y →\n        R ((Equiv.swap (0 : Fin 4) 1 * Equiv.swap 2 3 : Equiv.Perm (Fin 4)) x)\n          ((Equiv.swap (0 : Fin 4) 1 * Equiv.swap 2 3 : Equiv.Perm (Fin 4)) y)) →\n      ∀ f : Equiv.Perm (Fin 4), ∀ x y, R x y → R (f x) (f y)) ∧\n    ¬ ∀ (n : ℕ) (H : Subgroup (Equiv.Perm (Fin n))),\n      ∃ R : Fin n → Fin n → Prop,\n        ∀ f : Equiv.Perm (Fin n), f ∈ H ↔ ∀ x y, R x y → R (f x) (f y)",
+  "solution": {
+    "problem_id": "mo-454661",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177472",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:31:00.464125+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:41:11Z"
+}

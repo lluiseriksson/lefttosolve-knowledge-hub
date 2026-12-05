@@ -1,0 +1,36 @@
+{
+  "id": "mo-214373",
+  "title": "Non averaging sequences in finite groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/214373",
+  "module": "OMAStatements.S_mo_214373",
+  "file": "statements/mo-214373.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-214373.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us say that a non averaging sequence in a group $G$ is a sequence $x_1, \\dots, x_n$ such that \n$$x_i^2 \\neq x_j x_k$$\nfor any indices $i, j, k$ such that two at least are distinct. My question is: given $n$, what is the smallest group having a non-averaging sequence of length $n$?\n\nHas this question been already tackled in the literature, maybe under a different name?\n\nThere are some partial results (we can build cyclic groups with non-averaging sequence based on the existence of non-averaging sequences in $\\mathbb{Z}$), but I would like to know if there exist more \"optimal\" results.",
+  "lean": "theorem main :\n    ∀ n : ℕ, ∃ x : Fin (2 ^ n) → (Fin n → ZMod 3),\n      Function.Injective x ∧\n      (∀ i m, x i m = 0 ∨ x i m = 1) ∧\n      ∀ i j k : Fin (2 ^ n), ¬ (i = j ∧ j = k) → x i + x i ≠ x j + x k",
+  "solution": {
+    "problem_id": "mo-214373",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177518",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:31:00.630174+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:40:51Z"
+}

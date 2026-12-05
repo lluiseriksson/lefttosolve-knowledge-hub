@@ -1,0 +1,36 @@
+{
+  "id": "mo-56638",
+  "title": "Product of positive commuting operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/56638",
+  "module": "OMAStatements.S_mo_56638",
+  "file": "statements/mo-56638.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-56638.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ and $B$ be positive commuting bounded operators on a Hilbert space. It can be shown by functional calculus that $AB=A^{1/2}BA^{1/2},$ so that $AB$ is again positive. If $A$ and $B$ are not bounded, it is known to be false. (Can be easily proved by showing the existence of a certain \"bad\" $*$-representation of $\\mathbb{C}[x,y]$.) It would be good to have an explicit example of such operators (e.g. differential operators on the Schwarz space). My question is:\n\ngive an example of linear operators $A,B$ on a (infinite-dimensional, complex) unitary space $V$ such that:\n1) $\\langle A\\varphi,\\varphi\\rangle\\geq 0,\\ \\langle B\\varphi,\\varphi\\rangle\\geq 0, \\forall\\varphi\\in V;$\n\n2) $AB\\varphi=BA\\varphi,\\ \\forall\\varphi\\in V;$ \n3) $\\langle AB\\psi,\\psi\\rangle< 0$ for some $\\psi\\in V.$\n\nUnfortunately, I even have no link for the existence of such operators.",
+  "lean": "theorem main :\n    ∃ (V : Type) (g : NormedAddCommGroup V),\n      letI : NormedAddCommGroup V := g\n      ∃ h : InnerProductSpace ℂ V,\n        letI : InnerProductSpace ℂ V := h\n        (¬ Module.Finite ℂ V) ∧\n          ∃ A B : V →ₗ[ℂ] V,\n            (∀ v : V, ∃ r : ℝ, 0 ≤ r ∧ ⟪A v, v⟫_ℂ = (r : ℂ)) ∧\n            (∀ v : V, ∃ r : ℝ, 0 ≤ r ∧ ⟪B v, v⟫_ℂ = (r : ℂ)) ∧\n            (∀ v : V, A (B v) = B (A v)) ∧\n            (∃ v : V, ∃ r : ℝ, r < 0 ∧ ⟪A (B v), v⟫_ℂ = (r : ℂ))",
+  "solution": {
+    "problem_id": "mo-56638",
+    "handle": "xor2k",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177447",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:34:04.192851+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:40:48Z"
+}

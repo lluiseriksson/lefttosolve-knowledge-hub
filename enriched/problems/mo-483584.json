@@ -1,0 +1,37 @@
+{
+  "id": "mo-483584",
+  "title": "Pólya's orchard problem among Gaussian primes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483584",
+  "module": "OMAStatements.S_mo_483584",
+  "file": "statements/mo-483584.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483584.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Quoting myself from an earlier post:\n\nPólya's orchard problem asks for which radius $r$ of trees at each lattice point within a distance $R$ of the origin block all lines of sight to the exterior of the orchard. It has been established that rays to infinity are completely blocked iff\n$r \\ge 1/\\sqrt{R^2 + 1}$, when $R$ is an integer.\n\nQ. Now I pose a variation of the same question, but for trees\nat each Gaussian prime.\n\nHere's an example for $R=10$. I set the tree radius to $0.31$, but the two thin\nred cones are not blocked: rays can reach beyond $R$. Increasing $r$ to\n$0.332$ closes up the sliver between primes $(3,0)$ and $(6,1)$,\nblocking all rays out to $R$.\n\nI've made similar computations by overlaying on a red background\nthe blue blocking cones for each\nprime, and gradually increasing $r$ until no underlying red cone remains.\n\nThis is a very crude calculation method, but it suggests that the $r \\approx 1/R$\nbehavior for lattice point trees does not hold for Gaussian primes.\nIn fact, $r$ seems to be constant (about $0.318$) for $20 \\le R \\le 100$,\nthe limit of my calculations.",
+  "lean": "theorem main : ∀ R r : ℝ, 0 ≤ R → 0 ≤ r →\n    (blocked R r ↔ 2 ≤ R^2 ∧ criticalSq (R^2) ≤ r^2)",
+  "solution": {
+    "problem_id": "mo-483584",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-483584.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:37.438425+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:41:05Z"
+}

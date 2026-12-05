@@ -1,0 +1,37 @@
+{
+  "id": "mo-496458",
+  "title": "Thrackle for trees",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/496458",
+  "module": "OMAStatements.S_mo_496458",
+  "file": "statements/mo-496458.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496458.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that we are given in the plane a set of $n$ points, $P$, and $m$ topological trees that pairwise intersect exactly once such that each leaf of each tree is from $P$.\n\nIs it true that $m\\le n$?\n\nNote that if each tree consists of a single edge, then we get back the original thrackle conjecture.\n\nThe question was originally posed in this paper; it also appeared on the Emléktábla workshop.",
+  "lean": "theorem main :\n    ∀ (P : Finset Plane) (m : ℕ) (T : Fin m → DrawnTree),\n      (∀ i, leavesIn (T i) P) →\n      (∀ i j, i ≠ j →\n        ∃ p : Plane, Set.range (T i).draw ∩ Set.range (T j).draw = {p}) →\n      m ≤ P.card",
+  "solution": {
+    "problem_id": "mo-496458",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177444",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:34:02.765027+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:41:08Z"
+}

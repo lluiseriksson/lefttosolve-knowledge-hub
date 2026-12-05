@@ -1,0 +1,37 @@
+{
+  "id": "mo-429251",
+  "title": "Circles with many points from an additive subgroup of $\\mathbb{R}^2.$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/429251",
+  "module": "OMAStatements.S_mo_429251",
+  "file": "statements/mo-429251.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429251.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a point set in the plane, defined by three distinct, non-zero vectors $v_1,v_2,v_3\\in \\mathbb{R}^2.$\n$$L_n=\\{a_1v_1+a_2v_2+a_3v_3 | a_1,a_2,a_3\\in\\{0,1,\\ldots,n\\}\\}$$ What is the largest possible number of points of $L_n$ on a circle?\n\nIt should be $n^{o(1)},$ but I don't know how to prove it. If we had two vectors only, then the statement is true, the largest intersection with a circle is $n^\\varepsilon$ (where $\\varepsilon \\rightarrow 0$ as $n\\rightarrow \\infty$), but it would be still very interesting to see a simple proof for that.",
+  "lean": "theorem main :\n    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧\n      ∀ n : ℕ, 0 < n → ∀ v : Fin 3 → Plane, Function.Injective v → (∀ i, v i ≠ 0) →\n        ∀ (center : Plane) (r : ℝ), 0 < r →\n          ((pointSet n v ∩ Metric.sphere center r).ncard : ℝ) ≤ C * (n : ℝ) ^ ε",
+  "solution": {
+    "problem_id": "mo-429251",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174947",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:14:06.358875+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:41:01Z"
+}

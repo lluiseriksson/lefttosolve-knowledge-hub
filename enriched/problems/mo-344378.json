@@ -1,0 +1,36 @@
+{
+  "id": "mo-344378",
+  "title": "Hilbert's solution of Waring's problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/344378",
+  "module": "OMAStatements.S_mo_344378",
+  "file": "statements/mo-344378.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344378.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What actually is the strategy of Hilbert's method of solution to Waring's problem? I do not read German, so I do not understand what he says. But I was told that it is different from the Hardy Littlewood circle method.",
+  "lean": "theorem main : ∀ n : ℕ, ∃ a b c d : ℕ, a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = n",
+  "solution": {
+    "problem_id": "mo-344378",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-344378.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:25:49.158556+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:40:57Z"
+}

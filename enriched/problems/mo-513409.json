@@ -1,0 +1,37 @@
+{
+  "id": "mo-513409",
+  "title": "Existence of matroids representable over $\\Bbb{R}$ but not over the real algebraic numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/513409",
+  "module": "OMAStatements.S_mo_513409",
+  "file": "statements/mo-513409.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-513409.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are examples of matroids which can be represented by real vectors but cannot be represented by rational vectors. One such example is the Perles matroid, which cannot be represented over $\\mathbb{Q}$ but can be represented over $\\mathbb{R}$. In fact, the Perles matroid is representable over $\\mathbb{Q}[\\sqrt{5}]$. I have seen other such examples, but in each case they are always representable over some finite extension of $\\mathbb{Q}$, hence my question:\n\nAre there (finite) matroids representable over $\\mathbb{R}$ but not over $\\mathbb{R}\\cap\\overline{\\mathbb{Q}}$?\n\nIn other words, is there a matroid whose representations all have a vector with a transcendental coordinate?\n\nIf so, do you have an example?",
+  "lean": "theorem main : ∀ (n : ℕ) (M : Matroid (Fin n)),\n    RepresentableOver ℝ M → RepresentableOver (algebraicClosure ℚ ℝ) M",
+  "solution": {
+    "problem_id": "mo-513409",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-513409.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:56.542503+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:41:04Z"
+}

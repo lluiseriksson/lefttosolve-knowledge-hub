@@ -1,0 +1,37 @@
+{
+  "id": "mo-311941",
+  "title": "Ideals of orders in number fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/311941",
+  "module": "OMAStatements.S_mo_311941",
+  "file": "statements/mo-311941.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311941.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a number field with ring of integers $\\mathcal{O}_K$. Let $\\mathcal{O}$ be an order of $K$ and $A$ a proper ideal of $\\mathcal{O}$, by which I mean that $\\mathcal{O} = \\{\\alpha \\in K : \\alpha A \\subseteq A\\}$.\n\nQuestion:\n\n Does there exist an invertible ideal $I$ of $\\mathcal{O}$, such that\n $I\\subseteq A$ and $I\\mathcal{O}_K = A\\mathcal{O}_K$?\n\nThe answer is yes for quadratic fields $K$, since then every proper ideal of every order is invertible. Here is an example in degree 3 that motivated this question for me.\n\nExample:\n\n Let $K=\\mathbb{Q}(\\sqrt[3]{2})$ with $\\mathcal{O}_K=\\mathbb{Z}[\\sqrt[3]{2}]$ and consider the order\n\n $\\mathcal{O}=\\mathbb{Z}+2\\mathcal{O}_K=\\langle 1,2\\sqrt[3]{2},2\\sqrt[3]{2}^2\\rangle_\\mathbb{Z}$.\n\n By Example 3.5 of the document\n\n http://www.math.uconn.edu/~kconrad/blurbs/gradnumthy/conductor.pdf\n\n on Keith Conrad's webpage, the $\\mathbb{Z}$-module\n\n $A = \\langle 8, 2\\sqrt[3]{2}, 2\\sqrt[3]{2}^2 \\rangle_\\mathbb{Z}$\n\n is an ideal of $\\mathcal{O}$ that is proper and not invertible. Moreover,\n\n $A\\mathcal{O}_K = \\langle 8, 2\\sqrt[3]{2}, 2\\sqrt[3]{2}^2 \\rangle_\\mathbb{Z} \\langle 1,\\sqrt[3]{2}, \\sqrt[3]{2}^2 \\rangle_\\mathbb{Z} = \\langle 4, …",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [NumberField K] (O : Subalgebra ℤ K),\n    (∀ x ∈ O, IsIntegral ℤ x) →\n    (∃ n : ℕ, 0 < n ∧ ∀ x : 𝓞 K, (n:K)*(x:K) ∈ O) →\n    ∀ A : Submodule O K, (∀ x ∈ A, x ∈ O) →\n      (∀ x : K, x ∈ O ↔ ∀ a ∈ A, x*a ∈ A) →\n        ∃ I : Submodule O K, IsUnit I ∧ I ≤ A ∧\n          Submodule.span (𝓞 K) (I : Set K) = Submodule.span (𝓞 K) (A : Set K)",
+  "solution": {
+    "problem_id": "mo-311941",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175018",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:17:32.18897+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:41:00Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a131396",
+  "title": "A131396: Positions of n-th positive integer in A131394, minus 1.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A131396",
+  "module": "OMAStatements.S_oeis_a131396",
+  "file": "statements/oeis-a131396.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a131396.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If A131394 is a permutation of the integers, as conjectured, then A131396 is the complement of A131397.",
+  "lean": "theorem main : A131394_is_permutation → A131396_is_complement_of_A131397",
+  "solution": {
+    "problem_id": "oeis-a131396",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177475",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-05T06:31:00.637292+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:41:10Z"
+}

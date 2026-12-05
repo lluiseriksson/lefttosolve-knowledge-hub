@@ -1,0 +1,36 @@
+{
+  "id": "mo-180785",
+  "title": "Is there such thing as the Gorensteinification of a one-dimensional local ring?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/180785",
+  "module": "OMAStatements.S_mo_180785",
+  "file": "statements/mo-180785.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180785.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "That is, given $A$ local, reduced and one-dimensional, is there a finite extension $A\\to B$ where $B$ is Gorenstein?",
+  "lean": "theorem main :\n    ∀ (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsReduced A],\n      ringKrullDim A = 1 →\n        ∃ (B : Type u) (_ : CommRing B) (_ : Algebra A B),\n          Function.Injective (algebraMap A B) ∧ Module.Finite A B ∧ IsGorenstein B",
+  "solution": {
+    "problem_id": "mo-180785",
+    "handle": "xor2k",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175289",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:24:41.67714+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:40:59Z"
+}

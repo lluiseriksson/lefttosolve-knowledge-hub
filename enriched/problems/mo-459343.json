@@ -1,0 +1,36 @@
+{
+  "id": "mo-459343",
+  "title": "Linear equation among divisors of a positive integer",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/459343",
+  "module": "OMAStatements.S_mo_459343",
+  "file": "statements/mo-459343.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459343.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $a,b,c$ be co-prime positive integers and let $\\theta \\in (1/4, 1/3)$ be a real number. For each positive integer $k$, does there exist a positive integer $N$ such that the linear diophantine equation\n\n$$\\displaystyle ax - by = c$$\n\nhas at least $k$ solutions with $x, y$ dividing $N$, and $N^\\theta \\ll x,y \\ll N^\\theta$?\n\nWithout the bound on the solutions, the answer is clearly yes. Indeed, simply take any solution $(x_0, y_0)$ of the LDE and generate a sequence $(x_0 + jb, y_0 + ja)$ for $j = 1, \\cdots, k$ and let\n\n$$\\displaystyle N = x_0 y_0(x_0 + b)(y_0 + a) \\cdots (x_0 + kb)(y_0 + ka).$$\n\nHowever, this construction doesn't work with the size restrictions, since the \"obvious\" solutions above will eventually be too small for $k$ large.\n\nThis is a special instance of an $S$-unit equation, known to always have finitely many solutions but generally not uniformly bounded, but this is far more restrictive since the solutions have to be rational integers, and the exponents have to be bounded.",
+  "lean": "theorem main :\n    ∀ a b c : ℕ, 0 < a → 0 < b → 0 < c → Nat.Coprime a b → ∀ k : ℕ, ∃ N : ℕ, 0 < N ∧\n      k ≤ ((N.divisors ×ˢ N.divisors).filter\n        (fun p : ℕ × ℕ => (a : ℤ) * p.1 - b * p.2 = c)).card",
+  "solution": {
+    "problem_id": "mo-459343",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177473",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:31:00.729789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:41:10Z"
+}

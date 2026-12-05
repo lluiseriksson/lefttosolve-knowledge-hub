@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a391714",
+  "title": "A391714: Numerators of the convergents given by treating A072193 as continued fraction coefficients after the leading 0.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A391714",
+  "module": "OMAStatements.S_oeis_a391714",
+  "file": "statements/oeis-a391714.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a391714.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: Limit{n->oo} a(n)^(1/n) = Lévy's constant (A086702). - Corrected by Jwalin Bhatt_, Jun 23 2026",
+  "lean": "theorem main : Filter.Tendsto (fun n : ℕ => ((a n : ℝ)) ^ (1 / (n : ℝ))) Filter.atTop (nhds levy)",
+  "solution": {
+    "problem_id": "oeis-a391714",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177451",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T06:34:01.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a391714.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ ε : ℝ, 0 < ε → ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M →\n    (6 * Real.log 2 / Real.pi ^ 2 - ε) * ((M : ℝ) ^ 2 * Real.log M) ≤\n      ∑ m ∈ Finset.Icc 2 M, ∑ k ∈ Finset.Ico 1 m, ((cfList k m).length : ℝ)"
+    },
+    {
+      "id": "oeis-a391714.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ ε : ℝ, 0 < ε → ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M →\n    ∑ m ∈ Finset.Icc 2 M, ∑ k ∈ Finset.Ico 1 m, ((cfList k m).length : ℝ) ≤\n      (6 * Real.log 2 / Real.pi ^ 2 + ε) * ((M : ℝ) ^ 2 * Real.log M)"
+    }
+  ],
+  "enriched_utc": "2026-12-05T06:41:09Z"
+}

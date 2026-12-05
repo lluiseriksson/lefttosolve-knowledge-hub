@@ -1,0 +1,37 @@
+{
+  "id": "mo-468656",
+  "title": "Concentration inequalities for functions of random binary strings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/468656",
+  "module": "OMAStatements.S_mo_468656",
+  "file": "statements/mo-468656.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468656.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X_1,\\ldots,X_n)$ be a vector in $\\{0,1\\}^n$ drawn uniformly at random among all vectors with exactly $k$ $1'$s. I am interested in inequalities for tail probabilities for the random variables $X,Y$, where:\n$$X=\\sum_{i=1}^{n}X_{i}X_{i+1}$$\nand\n$$Y=\\#\\{\\text{number of} \\,(0,1,1) \\,\\text{consecutive strings in the random vector}\\}.$$\nFor things to be properly defines assume that $X_{i+n}=X_i$.\n\nAre there some stardard exponential bounds for tail probabilities of such random variables (say, $\\mathbb{P}(X>x)$)?",
+  "lean": "theorem main : ∃ c : ℝ, 0 < c ∧\n    ∀ (n k : ℕ), 0 < n → k ≤ n → ∀ t : ℝ, 0 ≤ t →\n      upperTail n k (pairs n) t ≤ Real.exp (-c * t ^ 2 / n) ∧\n      upperTail n k (triples n) t ≤ Real.exp (-c * t ^ 2 / n)",
+  "solution": {
+    "problem_id": "mo-468656",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-468656.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:16.581262+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:41:06Z"
+}

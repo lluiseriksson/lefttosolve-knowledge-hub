@@ -1,0 +1,36 @@
+{
+  "id": "mo-141377",
+  "title": "A problem in Galois Geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/141377",
+  "module": "OMAStatements.S_mo_141377",
+  "file": "statements/mo-141377.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-141377.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a prime $p$, out of $N$ vectors of length $p^k$ over $\\Bbb F_2$ of Hamming weight $w^{k}$ that are chosen, how many vectors can there be with pairwise Hamming distance at least $2w^{k}$ given that for every vector there are exactly $(2w-1)^k-1$ vectors that are less than Hamming distance $2w^{k}$ where $w \\geq 2$? \n\nHas this problem been studied and are there good tools to study this problem for tight upper and lower bounds?",
+  "lean": "theorem main : ∀ p k w N : ℕ, p.Prime → 2 ≤ w → ∀ a : ℕ, ∀ countSelf : Bool,\n    attainable N (p^k) (w^k) ((2*w-1)^k-1) a countSelf ↔\n    a ∈ spectrum N (p^k) (w^k) ((2*w-1)^k-1) countSelf",
+  "solution": {
+    "problem_id": "mo-141377",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177446",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:34:03.307343+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:40:49Z"
+}

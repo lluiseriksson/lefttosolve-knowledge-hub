@@ -1,0 +1,37 @@
+{
+  "id": "mo-334899",
+  "title": "Smith Normal Form of a Cayley Graph of the Symmetric Group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/334899",
+  "module": "OMAStatements.S_mo_334899",
+  "file": "statements/mo-334899.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334899.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A_n$ be the adjacency matrix of the Cayley graph $\\text{Cay}(S_n,C_n)$ where $C_n \\subseteq S_n$ is the conjugacy class of $n$-cycles of the symmetric group $S_n$. Since the generating set of this Cayley graph is a conjugacy class, it is not too difficult to use the representation theory of $S_n$ to elegantly count the number of nonzero eigenvalues of $A$:\n\n$$ \\text{rank}(A_n) = \\binom{n-1}{0}^2 + \\binom{n-1}{1}^2 + \\cdots + \\binom{n-1}{n-1}^2 = \\binom{2(n-1)}{n-1}.$$\n\nI am interested in the rank of $A_n$ modulo $p$ where $p$ is an odd prime for all $n$. One way to determine this would be to compute the Smith Normal Form of $A_n$ (over $\\mathbb{Z}$). Let $D_n = \\text{diag}(s_1,s_2,\\cdots,s_r,0,\\cdots,0)$ such that $s_i | s_{i+1}$ for all $1 \\leq i < r := \\text{rank}(A)$ be the Smith Normal Form of $A_n$. Computations for small $n$ show that the nonzero $s_i$'s are all powers of 2, which might suggest that $\\text{rank}_p(A_n) = \\text{rank}(A_n)$ for all $n$ and odd primes $p$. \n\nIt seems unlikely that one can divine unimodular matrices $U_n,V_n$ such that $D_n = U_nA_nV_n$ for all $n$, so I would like to think of $A_n$ as an endomorphism of the group algebra …",
+  "lean": "theorem main :\n    ∀ (n p : ℕ), 2 ≤ n → p.Prime → p ≠ 2 →\n      (adj n (ZMod p)).rank = (adj n ℚ).rank",
+  "solution": {
+    "problem_id": "mo-334899",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177435",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T06:34:01.528967+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:40:46Z"
+}

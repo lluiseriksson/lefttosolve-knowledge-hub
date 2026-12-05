@@ -1,0 +1,37 @@
+{
+  "id": "mo-339798",
+  "title": "Closure of the space of holomorphic functions on the open disk in $\\mathbb{C}$ with respect to a Hardy-space-like semi-norm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/339798",
+  "module": "OMAStatements.S_mo_339798",
+  "file": "statements/mo-339798.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339798.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{A}\\left(\\mathbb{D}\\right)$ denote the vector space over $\\mathbb{C}$ of all holomorphic functions $f:\\mathbb{D}\\rightarrow\\mathbb{C}$. Define the following semi-norm:$$\\left\\Vert f\\right\\Vert \\overset{\\textrm{def}}{=}\\sqrt{\\lim_{r\\uparrow1}\\left(1-r\\right)\\int_{0}^{1}\\left|f\\left(re^{2\\pi it}\\right)\\right|^{2}dt}$$ and let $\\mathcal{H}\\left(\\mathbb{D}\\right)$ denote the closure of the quotient of the subset of functions in $\\mathcal{A}\\left(\\mathbb{D}\\right)$ with finite semi-norm by the kernel of said semi-norm.\n\nNow, writing $\\mathbb{N}_{0}$ to denote the set of all non-negative integers, for any $V\\subseteq\\mathbb{N}_{0}$, write:$$\\varsigma_{V}\\left(z\\right)\\overset{\\textrm{def}}{=}\\sum_{v\\in V}z^{v}$$ I call such a function a “digital function” (its coefficients are $0$s and $1$s), a.k.a. the “set-series of $V$”. Then, define: $$\\mathcal{D}\\left(\\mathbb{D}\\right)\\overset{\\textrm{def}}{=}\\left\\{ \\varsigma_{V}:V\\subseteq\\mathbb{N}_{0}\\right\\}$$ as the set of all digital functions.\n\nWith these definitions:\n\n(1) Are there any functions in $\\mathcal{A}\\left(\\mathbb{D}\\right)$ which are not in $\\mathcal{H}\\left(\\mathbb{D}\\right)$?\n\n(2) Is …",
+  "lean": "theorem main : ∃ f : ℂ → ℂ, DifferentiableOn ℂ f (Metric.ball 0 1) ∧\n    Filter.Tendsto\n      (fun r : ℝ => (1 - r) *\n        ∫ t in (0:ℝ)..1, ‖f (r * Complex.exp (2 * Real.pi * t * Complex.I))‖ ^ 2)\n      (nhdsWithin 1 (Set.Iio 1)) Filter.atTop",
+  "solution": {
+    "problem_id": "mo-339798",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-339798.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:25:42.297598+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:40:58Z"
+}

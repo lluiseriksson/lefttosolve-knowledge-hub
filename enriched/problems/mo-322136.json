@@ -1,0 +1,36 @@
+{
+  "id": "mo-322136",
+  "title": "Does the pushforward of the Haar measure of a semisimple compact Lie group along a character determine the character?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/322136",
+  "module": "OMAStatements.S_mo_322136",
+  "file": "statements/mo-322136.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322136.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a connected compact semisimple Lie group.\nLet $V$ be a faithful representation of $G$,\nwith character $\\chi \\colon G \\to \\mathbb{C}$.\n\nLet $\\mu_G$ be the normalized left Haar measure. (So $\\mu_G(G) = 1$.)\nWe can consider the pushforward of $\\mu_G$ along $\\chi$.\nThis gives a measure $\\chi_* \\mu_G$ on $\\mathbb{C}$ whose support is the compact set $\\chi(G)$.\n\n Question. Does the measure $\\chi_*\\mu_G$ uniquely determine the character $\\chi$?\n\nRemarks. (i) Note that this is false if $G = S^1$.\nIf $\\chi_n$ is the character $z \\mapsto z^n$ ($n \\ne 0$),\nthen $\\chi_{n,*}\\mu_{S^1}$ is the same as $\\chi_{1,*}\\mu_{S^1}$. So all non-trivial characters give rise to the same measure.\nIn particular, it seems important to require that $G$ is semisimple.\n\n(ii) I am not sure if the hypothesis \"connected\" is necessary. But my gut feeling says that things might go horribly wrong if $G$ is a non-trivial finite group.\n\n(iii) Similarly, I don't know if the hypothesis \"compact\" is necessary. (Of course, if one removes this hypothesis, then it the claim that $\\chi_*\\mu_G$ has compact support is no longer true.)",
+  "lean": "theorem main :\n    ∀ n : ℤ, n ≠ 0 →\n      Measure.map (fun x : AddCircle (1 : ℝ) => ((AddCircle.toCircle x ^ n : Circle) : ℂ)) volume =\n        Measure.map (fun x : AddCircle (1 : ℝ) => ((AddCircle.toCircle x : Circle) : ℂ)) volume",
+  "solution": {
+    "problem_id": "mo-322136",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-322136.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:24:36.380133+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:41:00Z"
+}
