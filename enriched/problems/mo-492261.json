@@ -1,0 +1,37 @@
+{
+  "id": "mo-492261",
+  "title": "Is there a universal LCCB (locally compact, countably based) sober space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/492261",
+  "module": "OMAStatements.S_mo_492261",
+  "file": "statements/mo-492261.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492261.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By LC, I mean that every neighbourhood (of a point, or compact subspace) contains a compact neighbourhood.\n\nEvery locally-closed (open $\\cap$ closed) subspace of a LC space is LC. Similarly for locally-closed subspaces of a sober space. And of course, every subspace of a CB space is CB.\n\nConversely, if we replace \"sober\" by \"Hausdorff\", then the Hilbert cube $H$ is a LCCB Hausdorff space such that every LCCB Hausdorff space embeds as a locally-closed subspace. As a bonus, $H$ itself is compact, and every compact LCCB Hausdorff space embeds as a closed subspace. Even nicer, $H$ is homogeneous (its homeomorphism group is transitive) and $H^\\omega \\cong H$. I imagine all this can be characterized by a universal property, though I haven't seen it written down.\n\nIt's then natural to wonder: is there some space which plays the role of $H$ for sober LCCB spaces?\n\nI'm happy to lose or weaken the bonus and even-nicer properties since, for example, compact subspaces of a sober space need not be closed, and a countable product of LC spaces need not be LC.",
+  "lean": "theorem main :\n    ∃ (U : Type u) (tU : TopologicalSpace U),\n      letI : TopologicalSpace U := tU\n      IsLocallyCompactCountablyBasedSober U ∧\n        ∀ (X : Type u) (tX : TopologicalSpace X),\n          letI : TopologicalSpace X := tX\n          IsLocallyCompactCountablyBasedSober X →\n          ∃ f : X → U, Topology.IsEmbedding f ∧ IsLocallyClosed (Set.range f)",
+  "solution": {
+    "problem_id": "mo-492261",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177628",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:41:49.973086+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:53:03Z"
+}

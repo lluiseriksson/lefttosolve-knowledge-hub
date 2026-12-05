@@ -1,0 +1,37 @@
+{
+  "id": "mo-181449",
+  "title": "Non-trivial bounds for polynomials at a fixed point",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/181449",
+  "module": "OMAStatements.S_mo_181449",
+  "file": "statements/mo-181449.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181449.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f$ be a polynomial of degree $d$. Of course $|f(z)|\\sim C|z|^d$ as $|z|\\rightarrow\\infty$ but also, since any polynomial is completely determined by its values at any $d+1$ points, we may ask how the modulus of all polynomials at some fixed point $z$ is related to their maximum moduli at $d+1$ fixed points $\\{z_k\\}_{k=0}^{d}$ as $d\\rightarrow\\infty$. \n\nThe case I have in mind is that in which $z=-1$ and $z_k=k$ for $k\\in[0,d]$. Using Lagrange's formula or linear dependence directly, we have \n\n$$f(-1)=\\sum_{k=0}^d{d+1\\choose k+1}(-1)^kf(k),$$ \n\nwhich gives us \n$$|f(-1)|\\leq (2^{d+1}-1)\\max_{k\\in[0,d]}|f(k)|.$$\nThis is the kind of inequality I am looking for, that is, an inequality of the form \n\n$$|f(-1)|\\leq g(d)\\max_{k\\in[0,d]}|f(k)|.$$ \n\nIn general, the function $2^{d+1}-1$ is best possible because one can obtain an equality by fixing $f(k)=f(0)(-1)^k$ for $k\\in[0,d]$. In fact equality occurs if and only $f$ is this polynomial.\n\nSo, putting $f(z)=\\sum_{n=0}^{d}c_nz^n$, the maximum of\n\n$$m(f)=\\min_{k\\in[0,d]}\\left|\\frac{\\sum_{n=0}^{d}c_n(-1)^n}{\\sum_{n=0}^{d}c_nk^n}\\right|$$\n\nover all sequences $\\{c_n\\}\\in\\mathbb{C}^d$ occurs if and only if $\\{c_n\\}$ is the unique (up to a …",
+  "lean": "theorem main : ∀ (d : ℕ) (f : Polynomial ℂ), f.natDegree ≤ d →\n    f.eval (-1) = ∑ k ∈ Finset.range (d + 1),\n        ((d + 1).choose (k + 1) : ℂ) * (-1) ^ k * f.eval (k : ℂ) ∧\n    ∀ M : ℝ, (∀ k ≤ d, ‖f.eval (k : ℂ)‖ ≤ M) → ‖f.eval (-1)‖ ≤ (2 ^ (d + 1) - 1) * M",
+  "solution": {
+    "problem_id": "mo-181449",
+    "handle": "zarnab222-dev",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172733",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T02:35:41.448699+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:52:59Z"
+}

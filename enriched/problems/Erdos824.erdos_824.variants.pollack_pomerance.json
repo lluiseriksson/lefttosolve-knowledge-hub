@@ -1,0 +1,72 @@
+{
+  "id": "Erdos824.erdos_824.variants.pollack_pomerance",
+  "title": "Erdős Problem 824 — pollack pomerance",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 31,
+  "fame": 54,
+  "points": 20,
+  "ref": "https://www.erdosproblems.com/824",
+  "module": "FormalConjectures.ErdosProblems.«824»",
+  "file": "FormalConjectures/ErdosProblems/824.lean",
+  "line": 82,
+  "proofFile": "proofs/Erdos824.erdos_824.variants.pollack_pomerance.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Pollack and Pomerance [PoPo16, Section 6] proved that $h(x)/x \\to \\infty$, answering a question\nof Erdős [Er59c].",
+  "lean": "theorem erdos_824.variants.pollack_pomerance :\n    Tendsto (fun x : ℕ ↦ (h x : ℝ) / (x : ℝ)) atTop atTop",
+  "solution": {
+    "problem_id": "Erdos824.erdos_824.variants.pollack_pomerance",
+    "handle": "dogaozden",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114297#closed",
+    "points": 2,
+    "contributors": [
+      "apullin",
+      "dogaozden"
+    ],
+    "created_at": "2026-12-05T06:38:36.893489+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos824.erdos_824.variants.pollack_pomerance.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "(∀ K : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → K * n ≤ Erdos824.h n) →\n    Tendsto (fun n : ℕ ↦ ((Erdos824.h n : ℕ) : ℝ) / (n : ℝ)) atTop atTop"
+    },
+    {
+      "id": "Erdos824.erdos_824.variants.pollack_pomerance.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ K : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → K * n ≤ Erdos824.h n"
+    },
+    {
+      "id": "Erdos824.erdos_824.variants.pollack_pomerance.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ᶠ y : ℕ in atTop, ∃ P : Finset ℕ, y^129 ≤ P.card^10 ∧\n  ∀ p ∈ P, p.Prime ∧ p ≤ y^13 ∧ ∀ q ∈ (p+1).primeFactors, q ≤ y^4\n\n/-- Numerical scale selection. M is the required size of a single divisor-sum fiber.\nAll quantities here are ordinary "
+    },
+    {
+      "id": "Erdos824.erdos_824.variants.pollack_pomerance.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ K Y : ℕ, ∀ᶠ x : ℕ in atTop, ∃ y d : ℕ, Y ≤ y ∧ y^4 ≤ Nat.log 2 x ∧\n  (y^13)^(3*d) < x ∧ ∀ n : ℕ, n ≤ y^13 → y^129 ≤ n^10 → ∃ M : ℕ,\n    ((Nat.log 2 (x^2)+2)^(y^4+1))*M ≤ n.choose (3*d) ∧\n      2*2^(3*d)*(n+1)^(2*d) < M ∧ 2*(2*K*x+1)*(n+1)"
+    }
+  ],
+  "enriched_utc": "2026-12-05T06:52:59Z"
+}

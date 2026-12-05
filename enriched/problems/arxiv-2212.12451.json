@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2212.12451",
+  "title": "Two families of Dirac-like operators for Drinfeld's Hecke algebra",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2212.12451",
+  "module": "OMAStatements.S_arxiv_2212_12451",
+  "file": "statements/arxiv-2212.12451.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2212.12451.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An open question is whether non-zero warped Dirac cohomology can determine the infinitesimal character akin to the fact that non-zero Dirac cohomology does.\n\nIn this paper, we define two generalisations of Dirac operators for Drinfeld's Hecke algebra. One generalisation, Parthasarathy operators inherit the notion of the Dirac inequality. The second generalisation, warped Dirac operators are such that every unitary module must have a non-zero warped Dirac cohomology. An open question is whether non-zero warped Dirac cohomology can determine the infinitesimal character akin to the fact that non-zero Dirac cohomology does. For a type $A$ Hecke algebra we give a family of operators in each class.",
+  "lean": "theorem main : ∀ (R : Type) [Ring R] (n : ℕ) (M : Fin n → R),\n    (∀ i j, i ≠ j → M i * M j = -(M j * M i)) →\n      ∀ k : ℕ, Odd k → ∑ i, (M i ^ 2) ^ k = (∑ i, M i ^ k) ^ 2",
+  "solution": {
+    "problem_id": "arxiv-2212.12451",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177568",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T06:38:33.466787+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:52:47Z"
+}

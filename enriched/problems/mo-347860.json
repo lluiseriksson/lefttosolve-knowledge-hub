@@ -1,0 +1,36 @@
+{
+  "id": "mo-347860",
+  "title": "What does a partial map classifier look like as a sheaf?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/347860",
+  "module": "OMAStatements.S_mo_347860",
+  "file": "statements/mo-347860.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347860.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "[Cross-posted from M.SE, where it didn't get an answer]\n\nIn constructive logic, it's possible for a set $X$ to satisfy $$\\forall x,y \\in X.\\, x = y$$ while being non-trivial. Such a set is called a subsingleton. Now consider the set of all subsingletons over a set $S$, denoted $S_\\perp$. The question is, what are its sections in a sheaf topos? Or rather, how do the sections of $S$ relate to the sections of $S_\\perp$?\n\nI have a guess: The sections of an open subset $U$ of $S_\\perp$ are pairs $(V, f)$ where $V$ is an open subset of $U$ and $f$ is a section of $V$ in the sheaf $S$.\n\nI guess one could compute what the sections are by applying Kripke-Joyal semantics to the expression $\\{X \\in \\mathcal P(S) \\mid \\forall x,y \\in X.\\, x=y\\}$. I'm trying to figure out how to do that from Page 22 of this: https://rawgit.com/iblech/internal-methods/master/notes.pdf",
+  "lean": "theorem main : ∀ (X : TopCat.{u}) (S : X.Sheaf (Type v)) (U : Opens X),\n    ∃ e : SubsingletonSections S U ≃ PartialSection S U, ∀ A, Describes A (e A)",
+  "solution": {
+    "problem_id": "mo-347860",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139682",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:45:39.965545+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:53:06Z"
+}

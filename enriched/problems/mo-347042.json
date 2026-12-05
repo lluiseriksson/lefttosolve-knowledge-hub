@@ -1,0 +1,36 @@
+{
+  "id": "mo-347042",
+  "title": "$L^p$ estimates for $\\bar\\partial$ operator on $\\mathbb{C}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/347042",
+  "module": "OMAStatements.S_mo_347042",
+  "file": "statements/mo-347042.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347042.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When $p=2$ we have the following Hörmander's theorem.\n\n Thm : Let $X$ be a connected open set in $\\mathbb{C}$ and let $a >0$.\n If $f \\in L^2_{\\mathrm{loc}}(X)$ and $$\\int_X |f(z)|^2\n(1+|z|^2)^{2-a} d\\lambda(z) < \\infty, $$ then the\n Cauchy-Riemann equation $\\bar\\partial u = f$ has a solution $u \\in L^2_{\\mathrm{loc}}(X)$ such that $$ a \\int_X |u(z)|^2 \n(1+|z|^2)^{-a} d\\lambda(z) \\leq \\int_X |f(z)|^2\n(1+|z|^2)^{2-a} d\\lambda(z).$$\n\nWhen $1<p<\\infty$, I found the same type of estimates but in $\\mathbb{C}^n$ and with more assumptions on $X$ (like \"$X$ is a strongly pseudo-convex domain with regular boundary\").\n\nMy question is : can I have the same estimates in $\\mathbb{C}$ for general open connected sets $X$ when $1<p<\\infty$?",
+  "lean": "theorem main :\n    ∀ p : ℝ, 1 < p → p < 2 → ∀ a : ℝ, 0 < a → a ≤ 1 - p / 2 →\n      ∀ b : ℝ, ∀ C : ℝ≥0, ¬ HormanderLpEstimate p a b C",
+  "solution": {
+    "problem_id": "mo-347042",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177563",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:38:32.576701+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:52:48Z"
+}

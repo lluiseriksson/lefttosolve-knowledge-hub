@@ -1,0 +1,37 @@
+{
+  "id": "mo-491233",
+  "title": "Stably complex representations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/491233",
+  "module": "OMAStatements.S_mo_491233",
+  "file": "statements/mo-491233.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491233.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Gamma$ be a finite group and suppose $V$ is a finite-dimensional real $\\Gamma$-representation. If there exists a finite-dimensional complex $\\Gamma$-representation $W$ such that $V \\oplus W$ is isomorphic to a complex $\\Gamma$-representation as a real representation, is $V$ isomorphic to a complex representation?",
+  "lean": "theorem main :\n    ∀ {Γ V : Type} [Group Γ] [Finite Γ] [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]\n      (ρV : Representation ℝ Γ V),\n      (∃ (W U : Type) (_ : AddCommGroup W) (_ : Module ℂ W) (_ : FiniteDimensional ℂ W)\n         (_ : AddCommGroup U) (_ : Module ℂ U) (_ : FiniteDimensional ℂ U)\n         (ρW : Representation ℂ Γ W) (ρU : Representation ℂ Γ U),\n         Nonempty ((ρV.prod (realify ρW)).Equiv (realify ρU))) →\n      ∃ (X : Type) (_ : AddCommGroup X) (_ : Module ℂ X) (_ : FiniteDimensional ℂ X)\n        (ρX : Representation ℂ Γ X),\n        Nonempty (ρV.Equiv (realify ρX))",
+  "solution": {
+    "problem_id": "mo-491233",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130195",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:45:46.118613+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:53:05Z"
+}

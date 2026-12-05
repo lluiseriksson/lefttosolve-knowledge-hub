@@ -1,0 +1,37 @@
+{
+  "id": "mo-301586",
+  "title": "Separating stars and large intersections of cycles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/301586",
+  "module": "OMAStatements.S_mo_301586",
+  "file": "statements/mo-301586.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301586.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Gamma$ be a finite simplicial graph. For every $k \\geq 0$, let $C_k(\\Gamma)$ denote the graph whose vertices are the induced cycles of $\\Gamma$ and whose edges link two cycles if their intersection contains a path of length $k$. For instance, if $k=0$ one gets the intersection graph of the induced cycles of $\\Gamma$.\n\n Question: Suppose that $\\mathrm{girth}(\\Gamma) \\geq 5$. Is it true that $C_3(\\Gamma)$ is connected whenever $\\Gamma$ does not contain a separating star?\n\nHeuristically, it seems plausible that $C_k(\\Gamma)$ should be connected if the minimal size of a connected separating subgraph of $\\Gamma$ is \"large\" compared to $k$. \n\nRemark 1: The question has a positive answer if the cycles in the definition of $C_k(\\Gamma)$ are not required to be induced.\n\nRemark 2: The condition on the girth in the question cannot be removed as can be seen from the case where $\\Gamma$ is the one-skeleton on a $3$-cube.",
+  "lean": "theorem main :\n    ∀ n : ℕ, ∀ G : SimpleGraph (Fin n), (5 : ℕ∞) ≤ G.egirth →\n      (∀ v : Fin n, (G.induce {w | w ≠ v ∧ ¬ G.Adj v w}).Preconnected) →\n      ∀ C D : InducedCycle G, Relation.ReflTransGen sharesThreeEdgePath C D",
+  "solution": {
+    "problem_id": "mo-301586",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177693",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:45:44.377594+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:53:00Z"
+}

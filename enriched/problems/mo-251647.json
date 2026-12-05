@@ -1,0 +1,37 @@
+{
+  "id": "mo-251647",
+  "title": "Metric extensions of Littlewood's conjecture",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/251647",
+  "module": "OMAStatements.S_mo_251647",
+  "file": "statements/mo-251647.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-251647.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Littlewood's conjecture on simultaneous rational approximation to a pair of real numbers,\n$$\n\\liminf_{n \\in \\mathbb{N}} \\, n \\cdot \\mathrm{dist}(n\\alpha,\\mathbb{Z}) \\cdot \\mathrm{dist}(n\\beta, \\mathbb{Z}) = 0,\n$$\nhas remained one of the outstanding open problems in Diophantine Approximations. A natural extension of it, considered by Cassels and Swinnerton-Dyer in the 1950s, turns out exactly equivalent to a conjectured rigidity property in higher rank hyperbolic homogeneous dynamics: all bounded orbits of the Weyl chamber flow on $\\mathrm{SL}(3,\\mathbb{R})/\\mathrm{SL}(3,\\mathbb{Z})$ are closed (or, one could say, 'periodic'). The best result on the problem, the Einsiedler-Katok-Lindenstrauss theorem that the conjecture holds for all pairs $(\\alpha,\\beta)$ outside of a set of zero Hausdorff dimension, has come from this ergodic theory avenue. However, special cases such as $(\\sqrt{2},\\sqrt{3})$ have remained unsolved.\n\nIt is also possible to extend the problem in a direction completely disjoint from homogeneous dynamics. Observe that if $(\\alpha,\\beta)$ is a counterexample to Littlewood's conjecture then, for a large enough constant $C < \\infty$, \n$$\nP_n : \\, (x_n,y_n) = …",
+  "lean": "theorem main :\n    ∃ (B : ℝ) (x y : ℕ → ℝ),\n      0 < B ∧ (∀ n, |x n| ≤ B ∧ |y n| ≤ B) ∧\n      ∀ n m : ℕ, n ≠ m →\n        1 / |(n : ℝ) - (m : ℝ)| ≤ |x n - x m| * |y n - y m|",
+  "solution": {
+    "problem_id": "mo-251647",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173160",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:46:00.237844+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:52:56Z"
+}

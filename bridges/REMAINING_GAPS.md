@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-05T06:42:18Z` (Cycle #176).
+Updated `2026-12-05T06:53:14Z` (Cycle #177).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -50,6 +50,8 @@ Updated `2026-12-05T06:42:18Z` (Cycle #176).
   - Open step: `oeis-a071234.R1.H2`
 - **`oeis-a002070`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, det-matrix-product-verification-certificates)
   - Open step: `oeis-a002070.R1.H2`
+- **`Erdos824.erdos_824.variants.pollack_pomerance`** (1 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap)
+  - Open step: `Erdos824.erdos_824.variants.pollack_pomerance.R1.H1`
 - **`AuslanderReiten.auslander_reiten.variants.normal`** (1 open steps remaining; repos: grid-nogo-combinatorial-certificates-v2, ac0-not-in-bqac0-qpoly-certificates, mathlib-plane-tree-catalan)
   - Open step: `AuslanderReiten.auslander_reiten.variants.normal.R1.H1`
 - **`oeis-a038667`** (1 open steps remaining; repos: analytic-slice-partition-rank-separations-finite-fields, det-matrix-product-verification-certificates, point-span-tangent-absorption, respaldo-point-span-tangent-absorption)
@@ -62,30 +64,28 @@ Updated `2026-12-05T06:42:18Z` (Cycle #176).
   - Open step: `oeis-a338139.R1.H2`
 - **`oeis-a377236`** (1 open steps remaining; repos: paper144-pythagorean-hl-pairs)
   - Open step: `oeis-a377236.R1.H2`
-- **`Erdos643.erdos_643.variants.exact_t_ge_four`** (1 open steps remaining; repos: erdos-128-one-fortieth, erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap)
-  - Open step: `Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `579` steps solved in last 24h (`3895` total solved steps)
+- **`Erdos1052.erdos_1052`**: `579` steps solved in last 24h (`3897` total solved steps)
 - **`Erdos101.erdos_101`**: `153` steps solved in last 24h (`1244` total solved steps)
-- **`Erdos396.erdos_396`**: `127` steps solved in last 24h (`984` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `114` steps solved in last 24h (`990` total solved steps)
+- **`Erdos396.erdos_396`**: `127` steps solved in last 24h (`985` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `113` steps solved in last 24h (`990` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `22` steps solved in last 24h (`125` total solved steps)
-- **`Erdos1.erdos_1.variants.least_N_9`**: `15` steps solved in last 24h (`332` total solved steps)
+- **`Erdos1.erdos_1.variants.least_N_9`**: `17` steps solved in last 24h (`332` total solved steps)
 - **`oeis-a263979`**: `13` steps solved in last 24h (`35` total solved steps)
 - **`Green14.W_3_15`**: `12` steps solved in last 24h (`48` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `11` steps solved in last 24h (`114` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `11` steps solved in last 24h (`41` total solved steps)
 - **`CongruentNumber.Tunnell_odd`**: `11` steps solved in last 24h (`12` total solved steps)
-- **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `7` steps solved in last 24h (`16` total solved steps)
+- **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `8` steps solved in last 24h (`17` total solved steps)
+- **`Erdos1160.erdos_1160.variants.sum`**: `6` steps solved in last 24h (`203` total solved steps)
 - **`AlspachConjecture.alspach_conjecture.variants.even`**: `6` steps solved in last 24h (`47` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `6` steps solved in last 24h (`75` total solved steps)
 - **`Erdos1135.erdos_1135`**: `5` steps solved in last 24h (`31` total solved steps)
 - **`Green14.W_3_19`**: `5` steps solved in last 24h (`5` total solved steps)
 - **`Erdos19.erdos_19`**: `5` steps solved in last 24h (`10` total solved steps)
 - **`Erdos723.erdos_723.variants.leq_11`**: `5` steps solved in last 24h (`99` total solved steps)
-- **`Erdos1160.erdos_1160.variants.sum`**: `5` steps solved in last 24h (`202` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `5` steps solved in last 24h (`39` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `4` steps solved in last 24h (`56` total solved steps)
 - **`oeis-a175019`**: `4` steps solved in last 24h (`4` total solved steps)

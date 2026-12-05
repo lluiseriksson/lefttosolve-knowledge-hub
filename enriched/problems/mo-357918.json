@@ -1,0 +1,37 @@
+{
+  "id": "mo-357918",
+  "title": "Finding invariant closed subspace which are also subgroups for the action of $\\text{SL}(2, \\Bbb Z)$ on $\\Bbb R^n\\times \\Bbb R^n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/357918",
+  "module": "OMAStatements.S_mo_357918",
+  "file": "statements/mo-357918.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-357918.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I recently came across to the following action of $\\text{SL}(2,\\Bbb Z)$ on the space $\\Bbb R^n\\times\\Bbb R^n$ defined as\n$$ \n\\begin{pmatrix}\na & b \\\\\nc & d\n\\end{pmatrix}\\cdot \\big(v,\\,w\\big)\\mapsto \\big(dv-cw,\\,-bv+aw\\big)=\\big(v,\\,w\\big)\n\\begin{pmatrix}\na & b \\\\\nc & d\n\\end{pmatrix}^{-1}\n$$ where $v=(v_1,\\dots,v_n),\\, w=(w_1,\\dots,w_n)\\in \\Bbb R^n$.\n\nI would like to determine the $\\text{SL}(2,\\Bbb Z)$-invariant closed subsets. \n\nSome examples\n\nOf course the trivial subspaces $\\{0\\}$ and $\\Bbb R^n\\times\\Bbb R^n$ are among these. One can easily check that every linear subspace of the form $V\\times V$, where $V<\\Bbb R^n$ is invariant under these action. On the other hand, if $V,W<\\Bbb R^n$ are different subspaces, then $V\\times W$ is not invariant.\nSimilarly, if $\\Lambda$ is any lattice in $\\Bbb R^n$, then $\\Lambda\\times\\Lambda$ is also invariant. \n\nNot only, considering $\\Bbb R^n\\times\\Bbb R^n$ as $\\Bbb R^2\\times\\cdots\\times\\Bbb R^2$, where $\\big(v,\\,w\\big)$ is identified with $\\big(\\big(v_1,\\,w_1\\big),\\dots,\\big(v_n,\\,w_n\\big)\\big)$, if $\\Lambda$ is a lattice in $\\Bbb R^2$, the $n$-times product $\\Lambda\\times\\cdots\\times\\Lambda$ is $\\text{SL}(2,\\Bbb Z)$-invariant. \n\nThese are some …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (H : AddSubgroup ((Fin n → ℝ) × (Fin n → ℝ))),\n      IsClosed (H : Set ((Fin n → ℝ) × (Fin n → ℝ))) →\n      ((∀ (a b c d : ℤ), a * d - b * c = 1 →\n        ∀ v w : Fin n → ℝ, (v, w) ∈ H →\n          (d • v - c • w, a • w - b • v) ∈ H) ↔\n      ∃ K : AddSubgroup (Fin n → ℝ), IsClosed (K : Set (Fin n → ℝ)) ∧ H = K.prod K)",
+  "solution": {
+    "problem_id": "mo-357918",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172891",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:39:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:52:58Z"
+}

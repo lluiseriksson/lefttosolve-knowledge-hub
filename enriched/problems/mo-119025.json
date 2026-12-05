@@ -1,0 +1,36 @@
+{
+  "id": "mo-119025",
+  "title": "Convergence rate for product of stochastic matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/119025",
+  "module": "OMAStatements.S_mo_119025",
+  "file": "statements/mo-119025.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-119025.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi,\n\nI have a system of the form $$x(t+1) = A(t + 1) x(t),$$ for $t \\geq 1$, and some fixed initial condition $x(1)$. Here $A (t)$ is a time-varying $m \\times m$ matrix that is stochastic at all times $t$ (so row sums are $1$). \nIn fact, I know that the matrices $A(t)$ are primitive, in that each has only one eigenvalue at $1$, and the other eigenvalues are $< 1$. (The matrices come from graph Laplacians.) \n\nI'm interested in number of iterations until $x(t)$ converges to a stable point where all its entries are equal to a constant. This convergence is closely related to the product of matrices $\\prod_t A(t)$, for $t = 1, 2, \\ldots$. \nMy goal is to upper bound the convergence rate of the $x$'s as a function of the minimum second eigenvalue $\\min_t \\lambda_2(t)$ over all the matrices $A(t)$. This dependence seems to be a known result in the literature, but I cannot find a reference to it or a simple way of proving it.\n\nThanks!",
+  "lean": "theorem main :\n    ¬ ∃ rate : ℝ → ℕ → ℝ,\n      (∀ r ∈ Set.Ico (0 : ℝ) 1, Tendsto (rate r) atTop (𝓝 0)) ∧\n      ∀ (m : ℕ) (A : ℕ → Matrix (Fin m) (Fin m) ℝ) (x : ℕ → Fin m → ℝ)\n        (s : ℕ → ℝ) (r : ℝ),\n        (∀ t, A t ∈ rowStochastic ℝ (Fin m)) →\n        (∀ t, ∃ k : ℕ, 0 < k ∧ ∀ i j, 0 < (A t ^ k) i j) →\n        (∀ t, SecondModulus (A t) (s t) ∧ s t < 1) →\n        IsLeast (Set.range s) r →\n        (∀ t, x (t + 1) = A t *ᵥ x t) →\n        ∃ c : ℝ, ∀ i, (fun t => x t i - c) =O[atTop] (rate r)",
+  "solution": {
+    "problem_id": "mo-119025",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177584",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T06:38:34.356789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:53:03Z"
+}

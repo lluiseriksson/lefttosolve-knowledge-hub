@@ -1,0 +1,36 @@
+{
+  "id": "mo-473372",
+  "title": "Zeros of the derivative of the characteristic polynomial of a unitary matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/473372",
+  "module": "OMAStatements.S_mo_473372",
+  "file": "statements/mo-473372.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473372.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There's a productive analogy between the zeros of the Riemann zeta function $\\zeta(s)$ and the zeros of the characteristic polynomial $p(z)$ of a unitary matrix $A$, and even the zeros of their respective derivatives. In this analogy the critical line $\\text{re}(s)=1/2$ corresponds to the unit circle $|z|=1$. More precisely, the analogy relates zeros of $\\zeta(s)$ at height $T$ in the critical strip and zeros of $p(z)$ when $A$ is $n$ by $n$, for $n\\approx \\log(T)$. For simplicity we will assume the Riemann Hypothesis, in the strong form that the zeros are also simple.\n\nIn 1998, Soundararajan showed that if $1/2+i\\gamma^-$, $1/2+i\\gamma^+$ are consecutive zeros of $\\zeta(s)$, $T=(\\gamma^++\\gamma^-)/2$, then there is at most one zero $\\rho^\\prime$ in the box\n$$\n\\{s=\\sigma+it\\,|\\, 1/2<\\sigma<1/2+1/\\log T,\\, \\gamma^-\\le t\\le \\gamma^+\\}.\n$$\n\nIs there an analog of this? For generality we state the question for polynomials without reference to any matrix: Suppose $p(z)$ is degree $n$ with all its roots on the unit circle. Let $\\exp(i\\theta^-)$, $\\exp(i\\theta^+)$ be consecutive roots, in the obvious sense of the counterclockwise orientation on the unit circle. Is there a theorem that …",
+  "lean": "theorem main : ∀ (n : ℕ), 1 ≤ n → ∀ p : ℂ[X], p.natDegree = n → (∀ z ∈ p.roots, ‖z‖ = 1) →\n    ∀ θm θp : ℝ, θm < θp → θp ≤ θm + 2 * Real.pi →\n      p.IsRoot (exp (θm * I)) → p.IsRoot (exp (θp * I)) →\n      (∀ φ : ℝ, θm < φ → φ < θp → ¬ p.IsRoot (exp (φ * I))) →\n      (open Classical in (p.derivative.roots.filter (· ∈ sector n θm θp)).card) ≤ 1",
+  "solution": {
+    "problem_id": "mo-473372",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141738",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:45:41.233002+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:52:45Z"
+}

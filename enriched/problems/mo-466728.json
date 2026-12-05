@@ -1,0 +1,37 @@
+{
+  "id": "mo-466728",
+  "title": "Finite approximability of graphs with finitely many automorphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/466728",
+  "module": "OMAStatements.S_mo_466728",
+  "file": "statements/mo-466728.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466728.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this question, all graphs are understood to be simple and undirected, and have countably many vertices and edges, but not necessarily finite.\n\nLet $G = (V, E)$ be a graph. It is clear that any finite part of this graph can be captured by a finite graph. More precisely, if $F \\subset V$ is a finite set, then there exists a finite graph $G_0 = (V_0, E_0)$ where $F \\subset V_0$ and $v_1, v_2 \\in F$ are adjacent in $G$ iff they are adjacent in $G_0$. Of course, one may just take $G_0$ to be subgraph of $G$ induced by $F$. This can be understood as saying graphs are finitely approximable.\n\nHowever, if one wish to study the actions of groups on graphs, the correct question would be to ask whether a graph equipped with a group action is \"finitely approximable\", in the sense that whether: given a group $\\Gamma$ acting on a graph $G = (V, E)$, a finite subset $F \\subset V$, and a finite subset $\\Gamma_0 \\subset \\Gamma$, it is possible to construct a finite graph $G_0 = (V_0, E_0)$ equipped with an action $\\alpha: \\Gamma \\curvearrowright G_0$ and with $F \\subset V_0$, s.t. $v_1, v_2 \\in F$ are adjacent in $G$ iff they are adjacent in $G_0$, and furthermore if $v \\in F$, $g \\in \\Gamma_0$, …",
+  "lean": "theorem main : ∀ (V : Type*) [Countable V] (G : SimpleGraph V) (F : Finset V) (n : ℕ)\n    (φ : Fin n → (G ≃g G)),\n    ∃ (V₀ : Type) (_ : Finite V₀) (G₀ : SimpleGraph V₀) (ι : F ↪ V₀) (ψ : Fin n → (G₀ ≃g G₀)),\n      (∀ v₁ v₂ : F, G.Adj v₁ v₂ ↔ G₀.Adj (ι v₁) (ι v₂)) ∧\n      (∀ (i : Fin n) (v : F) (h : φ i v ∈ F), ψ i (ι v) = ι ⟨φ i v, h⟩)",
+  "solution": {
+    "problem_id": "mo-466728",
+    "handle": "sobrien032",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164174",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-05T06:45:43.120862+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:53:06Z"
+}

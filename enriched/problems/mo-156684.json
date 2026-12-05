@@ -1,0 +1,37 @@
+{
+  "id": "mo-156684",
+  "title": "Find the following transformation $G$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/156684",
+  "module": "OMAStatements.S_mo_156684",
+  "file": "statements/mo-156684.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-156684.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked this question 6 days ago on math.stackexchange.com (https://math.stackexchange.com/questions/656585/find-the-following-transformation-g). I didn't get any answers yet, so I'm posting here.\n\nI'm not sure if I'm writing this problem properly, so any suggestions or modifications are much appreciated, but here is what I have:\n\nLet $\\mathbf{y=Gx}$, where $\\mathbf{G} \\in \\mathbb{C}^{N\\times N}$ and $\\mathbf{x}\\in \\mathbb{C}^{N\\times 1}$ is a random vector. Also let $\\mathbf{A} \\in \\mathbb{C}^{M\\times N}, M<N$ be a known matrix. Define the error between the original vector $\\mathbf{x}$ and the resulting vector $\\mathbf{y}$ as: $$\\mathbf{\\epsilon=x-y=(I-G)x}=[\\epsilon_1,\\epsilon_2,...,\\epsilon_N]^T$$The data in $\\mathbf{x}$ are independent and identically distributed, i.e, $E\\{\\mathbf{x^Hx}\\}=\\mathbf{I}$. I want to find G that minimizes\n$$\\displaystyle\\min_{\\mathbf{G}} \\|\\mathbf{AG}\\|_F^2 $$ subject to two constraints: \n\n(i) an average mean square error $E{\\mathbf{\\|\\epsilon\\|_2^2}}=\\gamma$. I can write this constraint as $\\mathbf{\\|(I-G)\\|_F^2}=\\gamma$\n\n(ii) a uniform or constant average error for every entry in $\\mathbf{\\epsilon}$, i.e, …",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (n : ℕ) (x : Ω → Fin n → ℂ) (G : Matrix (Fin n) (Fin n) ℂ),\n      iIndepFun (fun (j : Fin n) ω => x ω j) μ →\n      (∀ j k, IdentDistrib (fun ω => x ω j) (fun ω => x ω k) μ μ) →\n      (∀ j k, Integrable (fun ω => x ω j * conj (x ω k)) μ) →\n      (∀ j k, (∫ ω, x ω j * conj (x ω k) ∂μ) = if j = k then 1 else 0) →\n      ∀ i, (∫ ω, ‖((1 - G).mulVec (x ω)) i‖ ^ 2 ∂μ) =\n        ∑ j, ‖(1 - G) i j‖ ^ 2",
+  "solution": {
+    "problem_id": "mo-156684",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177587",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:38:34.944789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:53:08Z"
+}

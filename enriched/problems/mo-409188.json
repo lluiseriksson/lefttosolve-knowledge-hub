@@ -1,0 +1,36 @@
+{
+  "id": "mo-409188",
+  "title": "Dilation of a Voronoi cell in a nilpotent Lie group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/409188",
+  "module": "OMAStatements.S_mo_409188",
+  "file": "statements/mo-409188.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409188.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $N$ be a nilpotent Lie group equipped with some left-invariant metric $d$ and a family of dilations $\\{\\delta_t\\}_{t \\in \\mathbb{R}_+}$. Suppose that there is a collection of points $\\{x_i\\} \\subset N$ such that $d(x_i, x_j) > M,\\, i \\ne j$ for some large constant $M$. Take one of the points, say $x_0$, and consider the Voronoi cell $V = \\{x \\in N \\mid d(x, x_0) < d(x, x_i) \\mbox{ for every } i \\ne 0\\}$. Now dilate the cell using $x_0$ as a center, i.e. consider $V_t = x_0\\delta_t(x_0^{-1}V)$. Is it true that if $t < 1$ (but can be very close to it) and $C > 0$ is given, we can find $M$ large enough that $d(V_t, N \\setminus V) > C$ (for any choice of $\\{x_i\\}$)?\n\nIn fact, is it even true that $V_t \\subset V$?\n\nIf I understand correctly, by [1] we might as well assume that $N$ is stratified and $d$ is the Carnot-Caratheodory metric. In that case, metric $d$ obeys the nice scaling law\n$$d(\\delta_t(x), \\delta_t(y)) = td(x, y).$$\n\n[1] Emmanuel Breuillard, Geometry of locally compact groups of polynomial growth and shape of large balls, Groups Geom. Dyn. 8 (2014), 669–732",
+  "lean": "theorem main :\n    ModelChecks ∧ ∀ M : ℝ, 0 < M → ∃ (a g : H), M < Kdist 0 a ∧\n      Kdist 0 g < Kdist a g ∧ Kdist a (dil (1 / 2) g) < Kdist 0 (dil (1 / 2) g)",
+  "solution": {
+    "problem_id": "mo-409188",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-409188.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:04:40.234291+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:52:51Z"
+}

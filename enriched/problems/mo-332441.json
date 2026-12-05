@@ -1,0 +1,37 @@
+{
+  "id": "mo-332441",
+  "title": "Shifts-induced group of a toroidal cube",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/332441",
+  "module": "OMAStatements.S_mo_332441",
+  "file": "statements/mo-332441.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332441.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $[n]^d$ -- a $d$-dimensional toroidal cube with side length $n$ divided into $n^d$ unit cubes. Define $k$-shift as a following permutation type on unit cubes: choose $S \\subset [n]$ with $|S| = k$, $i \\in S$, and assign a number $y_j \\in [n]$ to every $j \\not \\in S$. For a unit cube $(x_1, \\ldots, x_d)$, we change $x_i$ to $x_i + 1$ with looping over the edge if $x_j = y_j$ for every $j \\not \\in S$, otherwise the cube stays in place. For instance, a $1$-shift in a toroidal square would be cyclic shift of a row or a column, a $2$-shift in a toroidal 3D cube is a shift of a planar layer, and so on.\n\nLet $G_d(n, k)$ be the group induced by all possible $k$-shifts in $[n]^d$. This question is concerned with identifying $G_d(n, k)$, or at least some of its properties.\n\n• In which cases can one identify $G_d(n, k)$? What is its size, simple subgroups, composition series?\n\n• Clearly, for any $k \\in [d - 1]$ we have that $G_d(n, k + 1)$ is a subgroup $G_d(n, k)$. Can we answer some of the questions above about $G_d(n, k) / G_d(n, k + 1)$? Are there $n, k, d$ such that the quotient above is trivial?\n\n• Given a permutation $\\sigma \\in \\mathrm{Sym}([n]^d)$, can one efficiently …",
+  "lean": "theorem main : ∃ n d k : ℕ, 2 ≤ n ∧ 1 ≤ k ∧ k < d ∧ G n d k = G n d (k + 1)",
+  "solution": {
+    "problem_id": "mo-332441",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-332441.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:59.470531+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:52:53Z"
+}

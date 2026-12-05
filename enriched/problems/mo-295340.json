@@ -1,0 +1,37 @@
+{
+  "id": "mo-295340",
+  "title": "Similarities between isomorphism classes of homeomorphic directed graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/295340",
+  "module": "OMAStatements.S_mo_295340",
+  "file": "statements/mo-295340.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-295340.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "To clarify, I'm speaking of homeomorphisms in a graph theoretic context, defined by subdivisions of arcs in a directed graph. A subdivision of an arc $(x,z)$ in a directed graph is obtained by removing $(x,z)$ from the arc-set and adding both $(x,y)$ and $(y,z)$. This is the definition in [BJG2009; page 10]; intuitively, we add a vertex $y$ different from all existing vertices in the \"middle\" of our arrow, and then give it an arrow-\"head\" that is pointed in the same direction as the other \"head\". While given any directed graph $G=(V,E)$ when I say an automorphism of $G$ what I am referring to is those permutations in a subgroup $\\text{Aut}(G)\\subseteq \\text{Sym}(V)$ that is given as follows:\n\n            $\\text{Aut}(G)=\\left\\{\\sigma\\in \\text{Sym}(V):\\forall x,y\\in V\\left[(x,y)\\in E\\iff (\\sigma(x),\\sigma(y))\\in E\\right]\\right\\}$\n\nWith that said, after observing different ways in which automorphisms of digraphs permute certain subgraphs I've noticed a number of relationships between homeomorphisms and automorphisms, for instance if $G$ is a finite(*) directed acyclic graph, then all of the orbits of the action $\\text{Aut}(R)$ on the vertex-set $V$ must be anti-chains of the poset …",
+  "lean": "theorem main : ∀ (V W : Type*) [Finite V] [Finite W] (G : Digraph V) (H : Digraph W),\n    Nonempty (G.Adj ≃r H.Adj) ↔ Nonempty ((subdivide G).Adj ≃r (subdivide H).Adj)",
+  "solution": {
+    "problem_id": "mo-295340",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/147043",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:45:44.413793+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:53:00Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2409.00645",
+  "title": "On isomorphisms of $m$-Cayley digraphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2409.00645",
+  "module": "OMAStatements.S_arxiv_2409_00645",
+  "file": "statements/arxiv-2409.00645.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2409.00645.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Note that 1DCI-groups are just DCI-groups, and the classification of finite DCI-groups is a long-standing open problem that has been worked on a lot.\n\nThe isomorphism problem for digraphs is a fundamental problem in graph theory. This problem for Cayley digraphs has been extensively investigated over the last half a century. In this paper, we consider this problem for $m$-Cayley digraphs which are generalization of Cayley digraphs. Let $m$ be a positive integer. A digraph admitting a group $G$ of automorphisms acting semiregularly on the vertices with exactly $m$ orbits is called an $m$-Cayley digraph of $G$. In particular, $1$-Cayley digraph is just the Cayley digraph. We first characterize the normalizer of $G$ in the full automorphism group of an $m$-Cayley digraph of a finite group $G$. This generalizes a similar result for Cayley digraph achieved by Godsil in 1981. Then we use this to study the isomorphisms of $m$-Cayley digraphs. The CI-property of a Cayley digraph (CI stands for `Cayley isomorphism') and the DCI-groups (whose Cayley digraphs are all CI-digraphs) are two key topics in the study of isomorphisms of Cayley digraphs. We generalize these concepts into $m$-Cayley digraphs by defining $m$CI- and $m$PCI-digraphs, and correspondingly, $m$DCI- and $m$PDCI-groups. Analogues to Babai's criterion for CI-digraphs are …",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Fintype G] (m : ℕ) (S : Fin m → Fin m → Set G),\n    (∀ i, (1 : G) ∉ S i i) → ∀ n : Equiv.Perm (Fin m × G),\n    (IsAut S n ∧ Normalizes m n) ↔\n      ∃ α : G ≃* G, ∃ σ : Equiv.Perm (Fin m), ∃ h : Fin m → G,\n        (∀ i x, n (i, x) = (σ i, h i * α x)) ∧\n        ∀ i j, S (σ i) (σ j) = {t | ∃ s ∈ S i j, t = h j * α s * (h i)⁻¹}",
+  "solution": {
+    "problem_id": "arxiv-2409.00645",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173570",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T02:57:24.005171+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:52:55Z"
+}

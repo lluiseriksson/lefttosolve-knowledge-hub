@@ -1,0 +1,36 @@
+{
+  "id": "mo-508591",
+  "title": "A version of Rosser's trick in computability",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/508591",
+  "module": "OMAStatements.S_mo_508591",
+  "file": "statements/mo-508591.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-508591.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While thinking about various problems in computability, I have twice encountered the following “trick” which I can illustrate on a simple but amusing proposition:\n\nProposition: Let $h\\colon\\mathbb{N} \\dashrightarrow \\mathbb{N}$ be a partial computable function such that (for all $e$), $\\varphi_e(0){\\downarrow}$ implies $h(e){\\downarrow} = \\varphi_e(0)$ (but note that when $\\varphi_e(0){\\uparrow}$ then $h(e)$ is allowed be defined and there are no constraints on it). Then there exists $s\\colon\\mathbb{N} \\to \\mathbb{N}$ total computable such that $h(s(e)) \\simeq \\varphi_e(0)$ for all $e$ (meaning that the LHS is defined iff the RHS is, and then they are equal).\n\n[The $(0)$ are just there because it's unconventional to talk about computable functions of 0 arguments, of course.]\n\nProof. The trick is the following. Given a program $e$, define a program $e^*$ as follows. Run two processes in parallel: one of them (call it ①) attempts to compute $\\varphi_e(0)$, and one (call it ②) attempts to compute $h(e^*)+1$ where the reference to the program $e^*$ we are defining is legitimate thanks to Kleene's recursion theorem; if either one of ① or ② terminates, return the value computed (by …",
+  "lean": "theorem main : ∀ h : ℕ → Part ℕ, Partrec h →\n    (∀ e v, v ∈ evalZero e → v ∈ h e) →\n    ∃ s : ℕ → ℕ, Computable s ∧ ∀ e, h (s e) = evalZero e",
+  "solution": {
+    "problem_id": "mo-508591",
+    "handle": "kenja-b",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (high)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/138589",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:45:39.516497+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:53:06Z"
+}

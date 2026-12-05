@@ -1,0 +1,36 @@
+{
+  "id": "mo-272830",
+  "title": "Is the exp map for the Lie group of positive functions on a manifold a global diffeo?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/272830",
+  "module": "OMAStatements.S_mo_272830",
+  "file": "statements/mo-272830.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272830.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked this question on math stack exchange but figured I might get a quicker answer here. I included a bit more information at the end. Thank you for your help!\n\nAs I understand it, for the Lie group of positive real numbers under multiplication, the exp map from its Lie algebra as a vector space of all real numbers to this group is a global diffeomorphism.\n\nI am tempted to think that the same conclusion would hold for the infinite-dimensional Lie group (in the IHL or Frechet sense, if appropriate) of positive real-valued functions on a (compact) manifold under multiplication whose Lie algebra is the vector space of all real-valued functions. Assume proper Sobolev spaces are used, just for the peace of mind. \n\nAccording to Khesin and Wendt's \"Geometry of infinite-dimensional groups\", this is a particular example of what they call \"current group/algebra\". In the general case, the exp map from the current algebra to its current group is not even surjective. However, is it surjective -- and hopefully even a global diffeomorphism -- for this particular example? \n\nWhile it is a yes or no question, a little further explanation will certainly be appreciated.",
+  "lean": "theorem main : ∀ (n : ℕ) (M : Type*) [TopologicalSpace M] [ChartedSpace (Model n) M]\n    [IsManifold (𝓘(ℝ, Model n)) ∞ M] [T2Space M] [SecondCountableTopology M] [CompactSpace M],\n    ∃ e : SmoothFun n M ≃ PositiveFun n M,\n      (∀ f x, (e f).val x = Real.exp (f.val x)) ∧\n      (∀ c : ℝ → SmoothFun n M,\n        SmoothFamily n M (fun p => (c p.1).val p.2) →\n        SmoothFamily n M (fun p => (e (c p.1)).val p.2)) ∧\n      (∀ c : ℝ → PositiveFun n M,\n        SmoothFamily n M (fun p => (c p.1).val p.2) →\n        SmoothFamily n M (fun p => (e.symm (c p.1)).val p.2))",
+  "solution": {
+    "problem_id": "mo-272830",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139202",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:45:39.404223+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:52:46Z"
+}

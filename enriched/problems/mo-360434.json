@@ -1,0 +1,36 @@
+{
+  "id": "mo-360434",
+  "title": "The expected size of a subtree of any labelled rooted tree",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/360434",
+  "module": "OMAStatements.S_mo_360434",
+  "file": "statements/mo-360434.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360434.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the set of labelled rooted trees of size $n$, $\\mathcal{T}_n$. Let $r$ be the root of each tree $T=(V,E)\\in\\mathcal{T}$, $r\\in V(T)$, and let $n(u)$ be the number of vertices of the subtree $T(u)$ of $T$ (then, $n(r)=n=|V(T)|$, and $n(l)=1$ if $l\\in V$ is a leaf of $T$). For any such tree $n(u)$ is easy to compute.\n\nI would like to know whether there are results on the expected size of a subtree (chosen uniformly at random) of a labelled rooted tree, over the space of uniformly random labelled rooted trees. I'm interested in both closed-form formulae and the methods used for their derivation since I need to evaluate other expected values over the same space of trees. I'm mostly interested in exact formulae, but asymptotic results are also welcome. My search on the internet has been fruitless so far, so any help is appreciated.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → expectedSubtreeSize n = candidate n",
+  "solution": {
+    "problem_id": "mo-360434",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-360434.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:04:17.957037+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:52:51Z"
+}

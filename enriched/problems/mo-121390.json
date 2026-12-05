@@ -1,0 +1,36 @@
+{
+  "id": "mo-121390",
+  "title": "Semirings where solving linear systems is in P",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/121390",
+  "module": "OMAStatements.S_mo_121390",
+  "file": "statements/mo-121390.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-121390.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Solving linear systems appears hard in semirings.\n\nIn $\\mathbb{N}_0 (+,\\times)$ it is NP-complete via reduction to 1-in-3 SAT.\n\nIn the min-plus semiring the complexity is $ NP \\cap coNP$ according to this\n\n Are there nontrivial semirings where solving linear systems is in P?\n\nIs they exist I would be interested what constraints they can encode.\n\nAdded clarification\n\nBy \"linear system\" mean a system of linear equations of the form:\n$$ c_1 \\otimes x_1 \\oplus c_2 \\otimes x_2 \\oplus \\cdots \\oplus c_n \\otimes x_n = c_{n+1}$$\nwhere $c_i$ are constants and $x_i$ are variables.\nIf the standard definition is other, say $A x = B x$, would accept an answer about\nthe standard definition.\n\nBy \"solving a linear system\" system mean finding at least one solution or claim that no solution\nexist. Though finding some kind of \"basis\" for all solutions would be interesting too.",
+  "lean": "theorem main : ∀ (m n : ℕ) (C : Fin m → Fin n → Bool) (b : Fin m → Bool),\n    (∃ x : Fin n → Bool, ∀ i, (∃ j, C i j = true ∧ x j = true) ↔ b i = true) ↔\n    (∀ i, b i = true → ∃ j, C i j = true ∧ ∀ k, b k = false → C k j = false)",
+  "solution": {
+    "problem_id": "mo-121390",
+    "handle": "samuelkahessay",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173533",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:53:52.980101+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:52:56Z"
+}
