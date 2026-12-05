@@ -1,0 +1,37 @@
+{
+  "id": "mo-381631",
+  "title": "Are two degree sequences compatible, for random simple graph generation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/381631",
+  "module": "OMAStatements.S_mo_381631",
+  "file": "statements/mo-381631.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381631.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a set $V$ of $n$ vertices, and three degree sequences $a_i$, $b_i$ and $c_i$ such that $c_i = a_i+b_i$, $i=1..n$.\n\nAssume these degree sequences are graphical: there exist simple graphs (no loop, no multiple edge) with degree sequence $a_i$, $b_i$, and $c_i$.\n\nHow to decide if there exists a simple graph $G_c=(V,E_c)$ with degree sequence $c_i$ being the disjoint union of two graphs $G_a = (V,E_a)$ and $G_b = (V,E_b)$ with degree sequence $a_i$ and $b_i$, respectively?\n\nIf such a triplet of graphs exists, how to find an instance? How to uniformly sample a random one?\n\n(Disjoint union means here that $E_a \\cup E_b = E_c$ and $E_a \\cap E_b = \\emptyset$; $E_a$ and $E_b$ form a partition of $E_c$.)\n\n(This is a follow-up of the discussion where we established that there is not always such graphs.)\n\n(A bit of motivation. We encounter this problem in the context of a benchmark generation for anomalous subgraph detection: the graph $G_a$ represents normal links, the graph $G_b$ represents anomalous ones that we want to detect, and the graph $G_c$ is our problem input. We use various parameters to build $G_a$ and $G_b$, thus $G_c$, and check if we are able to find $G_b$ in $G_c$.)",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (a b : Fin n → ℕ), Graphical a → Graphical b → Graphical (a + b) →\n      ∃ Ga Gb : SimpleGraph (Fin n), Disjoint Ga Gb ∧ HasDegrees Ga a ∧ HasDegrees Gb b",
+  "solution": {
+    "problem_id": "mo-381631",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176185",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:01:32.512594+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:13:04Z"
+}

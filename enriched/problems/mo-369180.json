@@ -1,0 +1,36 @@
+{
+  "id": "mo-369180",
+  "title": "Frêchet differentiability of the composition on a suitable Banach space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/369180",
+  "module": "OMAStatements.S_mo_369180",
+  "file": "statements/mo-369180.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369180.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be a real Banach space included in the space of functions $C^1$ of $\\mathbb R\\to \\mathbb R $ and and $T:E\\to E$ defined by $T(f)=f\\circ f$. I am looking for an example of space E such that T is differentiable on E.\n\nBy developing, $T(f+h)$ we find\n\n$$T(f(x)+h(x))=f(f(x))+h(f(x))+f'(f(x)).h(x)+h'(f(x)).h(x)+o(h(x))$$\nbut the term $h'(f(x)).h(x)$ is not linear on h and it seems that $DT_{f}\\left(h\\right)=\\left(f'\\circ f\\right)\\times h+\\left(h\\circ f\\right)$ but we need a space where $(h'\\circ f).h=o(h)$\n\nI thought of the subspace of $C^{\\infty}(\\mathbb R, \\mathbb R)$ formed of bounded functions of which all derivatives are bounded, provided with the norm $f\\mapsto \\|f\\|_{\\infty} + \\|f'\\|_{\\infty}$ but this space is not complete space\n\nedit\n\nAs suggested by Giorgio Metafune , I start with Gateaux differentiability . Let\n$E=C_b$ (bounded and continuous functions with the sup-norm). Let $g\\in E$ and f be a function derivable on $\\mathbb R$. By developping\n$$ (T(f+tg)-T(f))(x)=f(f(x)+tg(x))+tg(f(x)+tg(x))-f(f(x)) \n$$ then $$\\lim_{t\\to0}\\frac{(T(f+tg)-T(f))(x)}{t}=\\lim_{t\\to0}\\frac{f(f(x)+tg(x))-f(f(x)) }{t}+g(f(x))\\\\= f'(f(x)).g(x)+g(f(x)) $$\n\nThen $$\\qquad D_G(T)f(g)=g (f'\\circ …",
+  "lean": "theorem main : ∀ f : ZeroAtInftyContinuousMap ℝ ℝ, ContDiff ℝ 1 (f : ℝ → ℝ) →\n    DifferentiableAt ℝ T f",
+  "solution": {
+    "problem_id": "mo-369180",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176155",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:01:29.664133+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:13:04Z"
+}

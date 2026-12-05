@@ -1,0 +1,37 @@
+{
+  "id": "mo-220160",
+  "title": "Additive combinatorics and a Diophantine equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/220160",
+  "module": "OMAStatements.S_mo_220160",
+  "file": "statements/mo-220160.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-220160.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(n_k)_{1 \\leq k \\leq N}$ be a sequence of distinct positive integers. For $v \\in \\mathbb{Z}$ set\n$$\nA_N(v) = \\# \\Big\\{ (k,\\ell) \\in \\{1, \\dots, N\\}^2, ~k \\neq \\ell:\\quad n_k - n_\\ell = v \\Big\\}.\n$$\n\nAssume that \n$$\n\\sum_{v \\in \\mathbb{Z}} A_N(v)^2 \\geq \\varepsilon N^{3}\n$$\nfor some $\\varepsilon > 0$. (Assume that $\\varepsilon$ is fixed and $N$ is \"very large\".)\n\nQuestion: Does the sequence $(n_k)$ necessarily have a strong arithmetic substructure? In particular, does there necessarily exist a number $w$ such that all the numbers \n$$\nA_N(w), \\quad A_N(2 w), \\quad A_N(M w)\n$$\nfor some \"large\" value of $M$ all are \"large\"? (If so, please provide something quantitative, such as: $A_N(h w) \\geq const(\\varepsilon)N$ for all $h \\leq H(N)$ for a certain function $H$.)\n\n(Remarks: the natural example of a sequence for which $\\sum A_N(v)^2$ is large is the sequence $(1, 2, \\dots, N)$. For this sequence we clearly have the desired phenomenon. Note that the given lower bound for $\\sum A_N(v)^2$ is quite strong, since trivially $\\sum A_N(v)^2 \\leq N^3$ by the fact that all $n_k$'s are different.)",
+  "lean": "theorem main : ∀ (N : ℕ) (n : Fin N → ℕ), (∀ k, 0 < n k) → Function.Injective n →\n    ∑ v ∈ diffs n, A n v ^ 2 ≤ N ^ 3",
+  "solution": {
+    "problem_id": "mo-220160",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176096",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:01:29.020699+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:13:15Z"
+}

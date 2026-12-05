@@ -1,0 +1,36 @@
+{
+  "id": "mo-231738",
+  "title": "On a matrix algorithm involving rank-one projections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/231738",
+  "module": "OMAStatements.S_mo_231738",
+  "file": "statements/mo-231738.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231738.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\{v_i\\}_{i=1}^N$ be a set of $n$-dimensional real vectors spanning $\\mathbb{R}^n$. Let $p\\in [0,1]$ be a rational number and consider the iteration\n\\begin{equation}\nX_{k+1}=\\frac{1}{N}\\sum_{i=1}^N \\frac{X_k^{p}v_i v_i^\\top X_k^{p}}{v_i^\\top X_k^{2p}v_i},\\quad X_0=\\frac{1}{n}I_n\\qquad (\\star)\n\\end{equation}\n(Given a positive semi-definite matrix $Y$, $Y^p$, $p\\in\\mathbb{Q},\\ p\\in (0,1)$, denotes the principal matrix $p$-th root of $Y$).\nIf we denote by $\\Pi_y:=\\frac{y y^\\top}{y^\\top y}$ the orthogonal projection onto $\\mathrm{span}\\{y\\}$, $y\\in\\mathbb{R}^n$, then ($\\star$) can be seen as an arithmetic mean of rank-one orthogonal projections each one projecting onto $\\mathrm{span}\\{X_k^p v_i\\}$, namely\n\\begin{equation}\nX_{k+1}=\\frac{1}{N}\\sum_{i=1}^N \\Pi_{X_k^p v_i},\\quad X_0=\\frac{1}{n}I_n\\qquad (\\star\\star)\n\\end{equation}\nNotice that ($\\star$) sends positive definite matrices to positive definite matrices and is trace-preserving (namely its trace is always 1). \n\nFirst, I would like to know if similar algorithms have been studied somewhere in the literature. In particular, I would be interested in the convergence properties of ($\\star$). Note that, since ($\\star$) maps …",
+  "lean": "theorem main : ¬ (∀ (n N : ℕ), 0 < n → 0 < N →\n    ∀ v : Fin N → Fin n → ℝ,\n      Function.Injective v →\n      (∀ a, v a ≠ 0) →\n      Submodule.span ℝ (Set.range v) = ⊤ →\n      (¬ Pairwise (fun a b => v a ⬝ᵥ v b = 0)) →\n      ∃ L : Matrix (Fin n) (Fin n) ℝ,\n        L.transpose = L ∧ L * L = L ∧ L.rank = 1 ∧\n        Tendsto (fun k : ℕ => (step v)^[k] (initial n)) atTop (𝓝 L))",
+  "solution": {
+    "problem_id": "mo-231738",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-231738.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:07.478398+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:13:07Z"
+}

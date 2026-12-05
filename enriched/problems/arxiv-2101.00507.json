@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2101.00507",
+  "title": "Minimizing the number of complete bipartite graphs in a $K_s$-saturated graph",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2101.00507",
+  "module": "OMAStatements.S_arxiv_2101_00507",
+  "file": "statements/arxiv-2101.00507.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2101.00507.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "General estimates on the number of copies of $K_{a,b}$ in a $K_s$-saturated graph are also obtained, but finding an asymptotic formula remains open.\n\nA graph $G$ is $F$-saturated if it contains no copy of $F$ as a subgraph but the addition of any new edge to $G$ creates a copy of $F$. We prove that for $s \\geq 3$ and $t \\geq 2$, the minimum number of copies of $K_{1,t}$ in a $K_s$-saturated graph is $Θ( n^{t/2})$. More precise results are obtained when $t = 2$ where the problem is related to Moore graphs with diameter 2 and girth 5. We prove that for $s \\geq 4$ and $t \\geq 3$, the minimum number of copies of $K_{2,t}$ in an $n$-vertex $K_s$-saturated graph is at least $Ω( n^{t/5 + 8/5})$ and at most $O(n^{t/2 + 3/2})$. These results answer a question of Chakraborti and Loh. General estimates on the number of copies of $K_{a,b}$ in a $K_s$-saturated graph are also obtained, but finding an asymptotic formula remains open.",
+  "lean": "theorem main : ∀ n s : ℕ, 4 ≤ s → s ≤ n →\n    IsLeast {N : ℕ | ∃ G : SimpleGraph (Fin n), KSaturated G s ∧\n        copies (completeBipartiteGraph (Fin 1) (Fin 2)) G = N}\n      ((s - 2) * Nat.choose (n - 1) 2 + (n - s + 2) * Nat.choose (s - 2) 2)",
+  "solution": {
+    "problem_id": "arxiv-2101.00507",
+    "handle": "yongukpark",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171129",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T01:42:45.221005+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:13:09Z"
+}

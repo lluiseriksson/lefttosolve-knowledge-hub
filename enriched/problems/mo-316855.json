@@ -1,0 +1,36 @@
+{
+  "id": "mo-316855",
+  "title": "Find a condition such that the spectral radius for a special matrix is smaller than 1 (or a matrix norm smaller than 1)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/316855",
+  "module": "OMAStatements.S_mo_316855",
+  "file": "statements/mo-316855.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316855.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We need a help to find a reasonable condition such that the spectral radius for a special matrix $\\mathbf{J} \\otimes\\hat{\\mathbf{G}}\\hat{\\mathbf{W}} + \\mathbf{I}\\otimes\\mathbf{\\hat{H}}$ is smaller than 1. Here $\\otimes$ is tensor product. These matrices $\\bf J$, $\\hat{\\bf{G}}$, $\\hat{\\bf{H}}$ are defined below. I am thinking about if there is a matrix norm $\\|\\|$ such that $\\|\\mathbf{J} \\otimes\\hat{\\mathbf{G}}\\hat{\\mathbf{W}} + \\mathbf{I}\\otimes\\mathbf{\\hat{H}}\\| < 1$, because spectral radius is smaller than any matrix norm. \n\n• $\\bf {J}$ is a general real-valued square matrix. We can assume the the maximum absolute value in $\\bf {J}$ is smaller than some threshold $\\epsilon > 0$, but it is NOT allowed to assume $\\bf J$ is some special type of matrix such as \"symmetric matrix\", \"positive-definite matrix\" or \"non-negative matrix\". $\\bf I$ is an identity matrix of the same size as $\\bf J$. \n\n• Let $\\hat{\\bf H}$ be a $p\\hat{N}\\times p \\hat{N}$ sparse matrix consisting of $p\\times p$ blocks, where each block is of size $\\hat{N}\\times\\hat{N}$. The values in $\\hat{\\bf H}$ is illustrated below (sorry I missed the coefficient before):\n\n• Let $\\hat{\\mathbf{G}}=\\begin{pmatrix}\n{\\bf G} & & & …",
+  "lean": "theorem main : ∀ d p N : ℕ, 0 < d → 0 < p → 0 < N → ∀ h : ℝ, 0 < h →\n    ∀ (J : Matrix (Fin d) (Fin d) ℝ) (w : Fin N → ℝ),\n    (∀ j, 0 ≤ w j) → (∑ j, w j) = 1 →\n    (∀ (a : Fin d) (b : Fin p) (i : Fin N),\n      (∑ k, |J a k|) * (∑ j, |green h i j| * w j * barrier p N (coord b j)) <\n        ((i.val:ℝ)+1)*((N:ℝ)-i.val)) →\n    ∀ (z : ℂ) (v : Fin d → ℕ → ℂ), (∀ a, v a 0 = 0 ∧ v a (p*N+1) = 0) →\n    (∃ (a : Fin d) (b : Fin p) (i : Fin N), v a (coord b i) ≠ 0) →\n    (∀ (a : Fin d) (b : Fin p) (i : Fin N),\n      z * v a (coord b i) = action J h w v a b i) → ‖z‖ < 1",
+  "solution": {
+    "problem_id": "mo-316855",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "stmt4-snipe-gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171128",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T01:42:45.518981+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:13:08Z"
+}

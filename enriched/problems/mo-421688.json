@@ -1,0 +1,36 @@
+{
+  "id": "mo-421688",
+  "title": "Finding when a certain product in a cyclotomic field is equal to one",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/421688",
+  "module": "OMAStatements.S_mo_421688",
+  "file": "statements/mo-421688.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421688.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the following, fix $m\\geq 2$, and let $a_{0},\\dots,a_{m-1}\\in\\mathbb{Z}$ be such that $\\sum_{k=0}^{m-1}a_{k}=0$. I would like to find the exact conditions on the $a_{k}$ so that the following equation holds:\n\n$$\\prod_{k=0}^{m-1}(1+\\zeta_{m}^{k})^{a_{k}}=1,\\qquad (**)$$\n\nwhere $\\zeta_{m}=e^{2\\pi i/m}$. In other words, I would like to find a set of relations, say $R$, among $\\{a_{k}\\}$ so that $(**)$ holds if and only if $R$ holds.\n\nHere's what I was able to deduce so far:\n\n• For $m$ even, we must have that $a_{m/2}=0$, since otherwise the above product must be zero.\n\n• For $m$ an odd prime, I was able to deduce that we must have $a_{0}=0$ by noting that the norms of both sides of $(**)$ with respect to the field extension $\\mathbb{Q}(\\zeta_{m})/\\mathbb{Q}$ must equal $1$.\n\n• For general $m$, one can rewrite $(**)$ as follows:\n\n$$1=\\prod_{k=0}^{m-1}(1+\\zeta_{m}^{k})^{a_{k}}=2^{a_{0}}\\prod_{k=0}^{\\lfloor\\frac{m-1}{2}\\rfloor}(1+\\zeta_{m}^{k})^{a_{k}}(1+\\zeta_{m}^{-k})^{a_{m-k}}$$\n\n$$=2^{a_{0}}\\prod_{k=0}^{\\lfloor\\frac{m-1}{2}\\rfloor}((\\zeta_{2m}^{k})^{a_{k}}(\\zeta_{2m}^{k}+\\zeta_{2m}^{-k})^{a_{k}})((\\zeta_{2m}^{-k})^{a_{m-k}}(\\zeta_{2m}^{k}+\\zeta_{2m}^{-k})^{a_{m-k}})$$\n$$=\\Big(\\ze …",
+  "lean": "theorem main : ∀ (m : ℕ) (a : ℕ → ℤ), 2 ≤ m →\n    (∑ k ∈ Finset.range m, a k) = 0 →\n    let ζ : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / m)\n    (∏ k ∈ Finset.range m, (1 + ζ ^ k) ^ a k) = 1 ↔\n      (∀ k : ℕ, k < m → 2 * k = m → a k = 0) ∧\n      ∀ j : ℕ, j < m.totient → (relationRemainder m a).coeff j = 0",
+  "solution": {
+    "problem_id": "mo-421688",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176153",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:01:32.218117+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:13:16Z"
+}

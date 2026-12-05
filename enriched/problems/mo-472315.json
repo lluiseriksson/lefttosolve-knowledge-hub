@@ -1,0 +1,37 @@
+{
+  "id": "mo-472315",
+  "title": "Sum of Betti numbers and certain short exact sequence of modules of finite length over regular local ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/472315",
+  "module": "OMAStatements.S_mo_472315",
+  "file": "statements/mo-472315.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472315.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $N$ be a module of finite length over a regular local ring $R$ of characteristic $0$. Let $M$ be an $R$-module which fits into a short exact sequence $0\\to N^{\\oplus a}\\to M \\to N^{\\oplus b}\\to 0$ for some positive integers $a, b$. Then, is it true that $\\sum_{i=0}^\\infty \\beta^R_i(M) \\ge \\sum_{i=0}^\\infty \\beta^R_i(N) $ ?\n\nHere, $\\beta_i^R(-)$ denotes the Betti numbers, hence each of the infinite sums are actually finite since $R$ is regular.",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] [IsRegularLocalRing R] [CharZero R]\n      (N : Type) [AddCommGroup N] [Module R N]\n      (M : Type) [AddCommGroup M] [Module R M]\n      (a b : ℕ), 0 < a → 0 < b →\n      IsFiniteLength R N →\n      ∀ (f : (Fin a → N) →ₗ[R] M) (g : M →ₗ[R] (Fin b → N)),\n        Function.Injective f →\n        Function.Surjective g →\n        Function.Exact f g →\n        (∑' i : ℕ, betti R N i) ≤ (∑' i : ℕ, betti R M i)",
+  "solution": {
+    "problem_id": "mo-472315",
+    "handle": "parker-spec",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176208",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:01:32.496461+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:13:16Z"
+}

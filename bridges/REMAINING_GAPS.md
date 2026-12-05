@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-05T05:02:36Z` (Cycle #167).
+Updated `2026-12-05T05:13:28Z` (Cycle #168).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,10 +67,10 @@ Updated `2026-12-05T05:02:36Z` (Cycle #167).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `566` steps solved in last 24h (`3875` total solved steps)
+- **`Erdos1052.erdos_1052`**: `567` steps solved in last 24h (`3876` total solved steps)
 - **`Erdos101.erdos_101`**: `149` steps solved in last 24h (`1241` total solved steps)
-- **`Erdos396.erdos_396`**: `121` steps solved in last 24h (`970` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `112` steps solved in last 24h (`984` total solved steps)
+- **`Erdos396.erdos_396`**: `119` steps solved in last 24h (`970` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `111` steps solved in last 24h (`984` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `23` steps solved in last 24h (`124` total solved steps)
 - **`Green14.W_3_15`**: `15` steps solved in last 24h (`48` total solved steps)
 - **`oeis-a263979`**: `13` steps solved in last 24h (`35` total solved steps)
@@ -90,10 +90,10 @@ Updated `2026-12-05T05:02:36Z` (Cycle #167).
 - **`Erdos704.erdos_704.variants.davies_lower`**: `4` steps solved in last 24h (`10` total solved steps)
 - **`Erdos1135.erdos_1135`**: `4` steps solved in last 24h (`30` total solved steps)
 - **`opg-coloring-the-union-of-degenerate-graphs`**: `4` steps solved in last 24h (`6` total solved steps)
+- **`ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable`**: `3` steps solved in last 24h (`14` total solved steps)
 - **`Erdos23.erdos_23.variants.n5`**: `3` steps solved in last 24h (`19` total solved steps)
 - **`wp-halperin-conjecture-on-rational-serre-spectral-sequences-of-certain-fibrations`**: `3` steps solved in last 24h (`3` total solved steps)
 - **`Erdos59.erdos_59.variants.big_o`**: `3` steps solved in last 24h (`3` total solved steps)
 - **`Erdos556.erdos_556.variants.benevides_skokan_large_even`**: `3` steps solved in last 24h (`18` total solved steps)
 - **`Erdos7.erdos_7`**: `3` steps solved in last 24h (`8` total solved steps)
 - **`mo-94765`**: `3` steps solved in last 24h (`7` total solved steps)
-- **`arxiv-1804.07104`**: `3` steps solved in last 24h (`4` total solved steps)

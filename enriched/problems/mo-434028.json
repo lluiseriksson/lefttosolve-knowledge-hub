@@ -1,0 +1,36 @@
+{
+  "id": "mo-434028",
+  "title": "Colouring Gaussian integers according to a numeral system based on powers of $-1+i$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/434028",
+  "module": "OMAStatements.S_mo_434028",
+  "file": "statements/mo-434028.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434028.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is easy to check that every Gaussian integer can be written uniquely as a finite sum of the form $\\sum_{n\\geq 0}\\epsilon_n(-1+i)^n$ for ‘digits’ $\\epsilon_n$ in $\\lbrace 0,1\\rbrace$.\n\nThe sequence $\\epsilon_0,\\epsilon_1,\\dotsc$\ncan be computed by the algorithm:\n\n [code] \nChanging the above pseudocode slightly by stopping (for non-zero $z$\nin $\\mathbb Z[i]$) when $z$ is among the fourth-roots of unity $\\lbrace \\pm 1,\\pm i\\rbrace$ and coloring the initial Gaussian integer with yellow, green, red, blue if the algorithm stops with $1$, $-1$, $i$, $-i$ yields the following picture (for Gaussian integers with real and imaginary values in $\\lbrace -100,100\\rbrace$):\n\nStriking features (experimentally on the picture):\n\nThe picture is fractal in nature (this is more or less obvious from the definition, the picture should be approximately invariant (perhaps up to a colour permutation) under multiplication by $-1+i$).\n\n‘Connected components’ (defined in the obvious way) are bounded\nexcept for green (corresponding to $-1$ if I am not mistaken) where there seem to be three infinite components meeting\nat the origin.\n\nThere is a sort of curious symmetry of order $3$ (up to a dilatation).\n\nAre …",
+  "lean": "theorem main : ∀ z : GaussianInt, ∃! s : Finset ℕ, ∑ n ∈ s, (⟨-1, 1⟩ : GaussianInt) ^ n = z",
+  "solution": {
+    "problem_id": "mo-434028",
+    "handle": "zarnab222-dev",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176188",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T05:01:29.011404+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:13:03Z"
+}

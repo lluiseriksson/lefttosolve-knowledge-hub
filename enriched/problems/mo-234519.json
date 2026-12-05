@@ -1,0 +1,37 @@
+{
+  "id": "mo-234519",
+  "title": "Detecting a module for the free group algebra on a finite quotient",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/234519",
+  "module": "OMAStatements.S_mo_234519",
+  "file": "statements/mo-234519.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-234519.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F_2$ be the free group on two generators $x,y$ and let $R$ be the group algebra $\\mathbf{Q}[F_2]$. Let $a,b,c$ be integers. Then define a right $R$-module\n\n$M = R / (ax + by + c) R$.\n\nI am interested in the question of whether $M$ is \"detected\" by finite quotients of $F_2$. That is; given $(a,b,c)$, does there exist a surjection $f$ from $F_2$ to a finite group $G$ such that $M \\otimes_{\\mathbf{Q}[F_2]} \\mathbf{Q}[G]$ is nontrivial? There are some necessary conditions that aren't hard to check; for instance, a,b,c need to satisfy the triangle inequality with respect to any valuation on $\\mathbf{Z}$. But are these conditions sufficient? For example, what if $(a,b,c) = (5,6,7)$; how would I check in this case whether $M$ is detected on some finite quotient of $F_2$?\n\nOf course I am also interested in other elements of R, not just linear combinations of $x,y$, and $1$; but this seems like the simplest interesting case.\n\nRemarks:\n\n• This question has a lot in common with this one; but in the older question, we are really asking about integral group rings, where invertibility is harder to come by.\n\n• The question is also related (at least in my mind) to questions about virtual …",
+  "lean": "theorem main : ∃ (G : Type) (_ : Group G) (_ : Finite G)\n    (f : FreeGroup Bool →* G), Function.Surjective f ∧\n    ¬ ∃ h : MonoidAlgebra ℚ G,\n      (MonoidAlgebra.single (f (FreeGroup.of true)) 5 +\n        MonoidAlgebra.single (f (FreeGroup.of false)) 6 +\n        MonoidAlgebra.single 1 7) * h = 1",
+  "solution": {
+    "problem_id": "mo-234519",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-234519.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:11.099621+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:13:05Z"
+}

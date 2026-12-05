@@ -1,0 +1,36 @@
+{
+  "id": "mo-150238",
+  "title": "Inverting a matrix with entries equal to positive or negative infinity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/150238",
+  "module": "OMAStatements.S_mo_150238",
+  "file": "statements/mo-150238.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-150238.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to define an inverse on matrices whose entries may be positive or negative infinity.\n\nTo formulate my problem precisely, suppose that I have a matrix $A$ and another matrix $B$. How do I easily compute $\\lim_{x\\to\\infty} (A+xB)^{-1}$?\n\nOf course this is not so interesting if $B$ is invertible. It is easy to see that, in this case, $\\frac{1}{x}A + B$ is invertible for a suitably large $x$ and the inverse converge to that of $B$. So here the limit equals to $0$.\n\nAnother special case is if $B$ is diagonal with $k>0$ zero eigenvalues, ordered to the top. Here the limit equals to a 2x2 block matrix where the first block is the inverse of $A_{11}$, i.e. the corresponding block of $A$; and the other elements are all 0.\n\nThe problem is, how do I handle the special case? When is there a limit, and what does it equal to? Has this been investigated anywhere?",
+  "lean": "theorem main : (∀ t : ℝ, M t * N t = 1 ∧ N t * M t = 1 ∧ N t 0 0 = -t) ∧\n    (∀ b : ℝ, ∃ t : ℝ, 0 ≤ t ∧ N t 0 0 < b)",
+  "solution": {
+    "problem_id": "mo-150238",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "stmt4-snipe-gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171060",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T01:38:47.885966+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:13:09Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-210286",
+  "title": "Searching information on a certain function with a fixed point property connecting Moebius $\\mu$ and Fibonacci numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/210286",
+  "module": "OMAStatements.S_mo_210286",
+  "file": "statements/mo-210286.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-210286.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mu$ be the Moebius function and define for $1\\leq n\\in\\mathbb{N}$\n\n$$\nf(n) =\n\\left\\{\n\\begin{array}{ll}\n\\mu\\left(\\frac{n}{2}\\right) + \\mu\\left(\\frac{n}{4}\\right), & n\\equiv 0, 4, 8\\mod 12, \\\\\n0, & n\\equiv 2, 10\\mod 12, \\\\\n\\mu(n) + \\mu\\left(\\frac{n}{3}\\right), & n\\equiv 3, 9\\mod 12, \\\\\n\\mu\\left(\\frac{n}{3}\\right), & n\\equiv 6\\mod 12, \\\\\n\\mu(n), & n\\equiv 1, 5, 7, 11\\mod 12.\n\\end{array}\n\\right.\n$$\nThe first values of this function are\n$$\n1, 0, 0, 0, -1, -1, -1, -1, -1, 0, -1, 0, -1, 0, 0, 0, -1, 1, -1, 0, 0, 0, -1, 1, \\ldots\n$$\nand it satifies the following fixed point equation\n$$\n\\sum_{\\alpha(d)=n}f(d) = f(n)\n$$\nwhere $\\alpha(d)$ is the first index $n$ such that $d$ divides the Fibonacci number with index $n$ and no Fibonacci number with smaller index. Sometimes $\\alpha$ is called the rank of apparition.\n\nQ: Has this function been investigated? Maybe in a different context? If possible, please provide a reference.\n\nOEIS did not help.\n\nMotivation: Sums similar to the above can e.g be found in this question of mine on SE https://math.stackexchange.com/questions/1151893/connection-between-eulers-totient-function-and-fibonacci-numbers or in this question of mine on MO Sum of the …",
+  "lean": "theorem main : ∀ n ∈ Finset.Icc 1 20,\n    ∑ d ∈ (Nat.fib n).divisors.filter (fun d => HasRank d n), f d = f n",
+  "solution": {
+    "problem_id": "mo-210286",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176211",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:01:32.337343+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:13:03Z"
+}

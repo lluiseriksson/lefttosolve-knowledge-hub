@@ -1,0 +1,36 @@
+{
+  "id": "mo-217725",
+  "title": "Is there a nice way to invert this expression?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/217725",
+  "module": "OMAStatements.S_mo_217725",
+  "file": "statements/mo-217725.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-217725.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us first define the Euler polynomials to be the polynomials $P_n(q)$ that satisfy\n$$\n\\frac{qP_n(q)}{(1 - q)^{n+1}} = \\Big(q\\frac{d}{dq}\\Big)^n\\frac{q}{1 - q}.\n$$\n\nFor example, $P_0(q) = P_1(q) = 1$, and $P_2(q) = 1 + q$. One should note that these polynomials are always palindromic, and of degree $n - 1$, and satisfy a pretty easy-to-determine recursion from the above definition.\n\nNext, let us consider the following expression.\n$$\nT_n(q, x) = (1 - q)^{2n + 2} - x^2 q P_{2n+1}(q)\n$$\nFor $n = 0$, this is simply\n$$\n(1 - q)^2 - x^2q = 1 - (x^2 + 2)q + q^2.\n$$\nWe note that this polynomial is also palindromic (as $(1 - q)^{2n + 2}$ is), and so we can factor it as\n$$\nT_n(q, x) = \\prod_{j=0}^n(1 - \\zeta_j q)(1 - \\zeta_j^{-1} q)\n$$\nfor some expressions $\\zeta_j$.\n\nThe goal is now to write $x$ as a function of these $\\zeta_j$. For example, if $n = 0$, then we have\n$$\n1 - (x^2 + 2)q + q^2 = (1 - \\zeta q)(1 - \\zeta^{-1} q)\n$$\nor\n$$\nx^2 = \\zeta + \\zeta^{-1} - 2 \\iff x = \\zeta^{1/2} - \\zeta^{-1/2}\n$$\nwhich is a nice and simple expression.\n\nFor higher $n$, let us define $\\mu_j = \\zeta_j^{1/2} - \\zeta_j^{-1/2}$, and so $\\mu_j^2 = \\zeta_j + \\zeta_j^{-1} - 2$. Then, for example, for $n = 1$ we …",
+  "lean": "theorem main : ∀ (n : ℕ) (x : ℂ) (ζ : Fin (n + 1) → ℂ),\n    (∀ j, ζ j ≠ 0) →\n    (1 - X) ^ (2 * n + 2) - C (x ^ 2) * X * eulerian (2 * n + 1) =\n      (∏ j, (1 - C (ζ j) * X) * (1 - C (ζ j)⁻¹ * X)) →\n    x ^ 2 = ∑ j, (ζ j + (ζ j)⁻¹ - 2) ∧\n    x ^ 2 = (-1 : ℂ) ^ n * (∏ j, (ζ j + (ζ j)⁻¹ - 2)) / ((2 * n + 1).factorial : ℂ) ∧\n    ∀ j, ζ j * (eulerian (2 * n + 1)).eval (ζ j) ≠ 0 ∧\n      x ^ 2 = (1 - ζ j) ^ (2 * n + 2) / (ζ j * (eulerian (2 * n + 1)).eval (ζ j))",
+  "solution": {
+    "problem_id": "mo-217725",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176204",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:01:31.297774+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:13:17Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-233082",
+  "title": "Optimization of a function of a positive definite matrix and its inverse",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/233082",
+  "module": "OMAStatements.S_mo_233082",
+  "file": "statements/mo-233082.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-233082.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is a little ill-posed, but I've been playing with some equations and am just wondering if this resembles any known problems that have been solved.\n\nSuppose I have two real, positive definite (square) matrices $\\mathbf{A}$ and $\\mathbf{C}$, and I wish to find another real, positive definite matrix $\\mathbf{B}$ such that\n$\\mathbf{A B} + \\mathbf{B}^{-1}\\mathbf{C}$ is as close as possible to identity.\n\nI'll entertain any reasonable definition of \"close\" that makes the problem tractable. Maybe minimization of $\\| \\mathbf{A B} + \\mathbf{B}^{-1}\\mathbf{C} - \\mathbb{I} \\|$ for some choice of norm. \n\nDoes anyone have any insight or experience with such a problem?\n\nThanks,\n\nNick",
+  "lean": "theorem main : ∀ (n : ℕ) (A C : Matrix (Fin n) (Fin n) ℝ),\n    A.PosDef → C.PosDef →\n    ∃ (T : Matrix (Fin n) (Fin n) ℝ) (d : Fin n → ℝ),\n      IsUnit T ∧ A = T * T.transpose ∧\n      T.transpose * C * T = Matrix.diagonal d ∧ (∀ i, 0 < d i) ∧\n      let B := T.transpose⁻¹ * Matrix.diagonal (best ∘ d) * T⁻¹\n      B.PosDef ∧ loss A B C T = ∑ i, (max 0 (2 * Real.sqrt (d i) - 1)) ^ 2 ∧\n      ∀ X : Matrix (Fin n) (Fin n) ℝ, X.PosDef → loss A B C T ≤ loss A X C T",
+  "solution": {
+    "problem_id": "mo-233082",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-233082.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:08.794288+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:13:06Z"
+}

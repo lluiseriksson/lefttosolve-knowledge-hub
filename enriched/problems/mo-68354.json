@@ -1,0 +1,37 @@
+{
+  "id": "mo-68354",
+  "title": "Can finitely many hermitian  (positive-semidefinite) operators always be embedded into a small dimensional space preserving inner product?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/68354",
+  "module": "OMAStatements.S_mo_68354",
+  "file": "statements/mo-68354.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-68354.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given $n$ hermitian (positive-semidefinite) operators $Q_1,\\cdots,Q_n$ in finite dimensional Hilbert space (the dimension can be very large), is there a mapping $\\phi$ maps $Q_i$ to $P_i$, which preserves inner product, i.e. $\\langle P_i, P_j\\rangle =\\langle Q_i,Q_j\\rangle$, and all $P_i$'s are hermitian (positive-semidefinite) operators staying in a smaller dimensional space, say $poly(n)$ ?\n\nFurther question, given $n^2$ real numbers $c_{ij}$ $1\\leq i,j\\leq n$, how to decide if there exist $n$ hermitian (positive-semidefinite) operators $P_1,\\cdots,P_n$ satisfying $\\langle P_i,P_j\\rangle=c_{ij}$? If exists, what is the minimum dimension of operators?\n\nFor vectors, the questions above are trivial. I wonder if there are any known results for operators? Thanks.",
+  "lean": "theorem main : ∀ c₁₁ c₁₂ c₂₂ : ℝ,\n    (∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ a ^ 2 = c₁₁ ∧ a * b = c₁₂ ∧ b ^ 2 = c₂₂) ↔\n    0 ≤ c₁₁ ∧ 0 ≤ c₁₂ ∧ 0 ≤ c₂₂ ∧ c₁₂ ^ 2 = c₁₁ * c₂₂",
+  "solution": {
+    "problem_id": "mo-68354",
+    "handle": "brandontomlin2",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170692",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T01:25:36.447359+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:13:11Z"
+}

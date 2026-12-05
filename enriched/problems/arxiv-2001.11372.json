@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2001.11372",
+  "title": "Fused braids and centralisers of tensor representations of $U_q(gl_N)$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2001.11372",
+  "module": "OMAStatements.S_arxiv_2001_11372",
+  "file": "statements/arxiv-2001.11372.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2001.11372.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We exhibit a simple explicit element that we conjecture to generate the kernel from the fused Hecke algebra to the centraliser.\n\nWe present in this paper the algebra of fused permutations and its deformation the fused Hecke algebra. The first one is defined on a set of combinatorial objects that we call fused permutations, and its deformation is defined on a set of topological objects that we call fused braids. We use these algebras to prove a Schur--Weyl duality theorem for any tensor products of any symmetrised powers of the natural representation of $U_q(gl_N)$. Then we proceed to the study of the fused Hecke algebras and in particular, we describe explicitely the irreducible representations and the branching rules. Finally, we aim to an algebraic description of the centralisers of the tensor products of $U_q(gl_N)$-representations under consideration. We exhibit a simple explicit element that we conjecture to generate the kernel from the fused Hecke algebra to the centraliser. We prove this conjecture in some cases and in particular, we obtain a description of the centraliser of any tensor products of any finite-dimensional representations of $U_q(sl_2)$.",
+  "lean": "theorem main : ∀ lam mu : YoungDiagram, mu ≤ lam →\n    ∀ t t' : skewCells lam mu → ℕ, IsStandard lam mu t → IsStandard lam mu t' →\n      Relation.ReflTransGen (Step lam mu) t t'",
+  "solution": {
+    "problem_id": "arxiv-2001.11372",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "stmt4-snipe-gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170572",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T01:17:57.746976+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:13:11Z"
+}
