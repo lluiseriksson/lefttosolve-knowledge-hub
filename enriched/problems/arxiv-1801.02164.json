@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1801.02164",
+  "title": "Spectrality of product domains and Fuglede's conjecture for convex polytopes",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1801.02164",
+  "module": "OMAStatements.S_arxiv_1801_02164",
+  "file": "statements/arxiv-1801.02164.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1801.02164.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This suggests a conjecture that a product set $Ω= A \\times B$ is spectral if and only if the factors $A$ and $B$ are both spectral sets. We discuss this result in connection with the conjecture that a convex polytope $Ω$ is spectral if and only if it can tile by translations.\n\nA set $Ω\\subset \\mathbb{R}^d$ is said to be spectral if the space $L^2(Ω)$ has an orthogonal basis of exponential functions. It is well-known that in many respects, spectral sets \"behave like\" sets which can tile the space by translations. This suggests a conjecture that a product set $Ω= A \\times B$ is spectral if and only if the factors $A$ and $B$ are both spectral sets. We recently proved this in the case when $A$ is an interval in dimension one. The main result of the present paper is that the conjecture is true also when $A$ is a convex polygon in two dimensions. We discuss this result in connection with the conjecture that a convex polytope $Ω$ is spectral if and only if it can tile by translations.",
+  "lean": "theorem main : ∀ (d e : ℕ) (A : Set (Fin d → ℝ)) (B : Set (Fin e → ℝ)),\n    MeasurableSet A → MeasurableSet B →\n    0 < volume A → volume A < ⊤ → 0 < volume B → volume B < ⊤ →\n    (IsSpectral (volume : Measure ((Fin d → ℝ) × (Fin e → ℝ)))\n        (fun l x => dot l.1 x.1 + dot l.2 x.2) (A ×ˢ B) ↔\n      (IsSpectral (volume : Measure (Fin d → ℝ)) dot A ∧\n        IsSpectral (volume : Measure (Fin e → ℝ)) dot B))",
+  "solution": {
+    "problem_id": "arxiv-1801.02164",
+    "handle": "xor2k",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171253",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-05T01:50:38.312112+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:33:39Z"
+}

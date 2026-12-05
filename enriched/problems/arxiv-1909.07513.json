@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1909.07513",
+  "title": "Estimation of Wasserstein distances in the Spiked Transport Model",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1909.07513",
+  "module": "OMAStatements.S_arxiv_1909_07513",
+  "file": "statements/arxiv-1909.07513.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1909.07513.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also give evidence for a statistical-computational gap and conjecture that any computationally efficient estimator is bound to suffer from the curse of dimensionality.\n\nWe propose a new statistical model, the spiked transport model, which formalizes the assumption that two probability distributions differ only on a low-dimensional subspace. We study the minimax rate of estimation for the Wasserstein distance under this model and show that this low-dimensional structure can be exploited to avoid the curse of dimensionality. As a byproduct of our minimax analysis, we establish a lower bound showing that, in the absence of such structure, the plug-in estimator is nearly rate-optimal for estimating the Wasserstein distance in high dimension. We also give evidence for a statistical-computational gap and conjecture that any computationally efficient estimator is bound to suffer from the curse of dimensionality.",
+  "lean": "theorem main : ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (X X' : Ω → ℝ) (ε : ℝ), 0 < ε → ε ≤ 1 / 6 → Measurable X → Measurable X' →\n    (∀ᵐ ω ∂P, 1 ≤ X ω) → (∀ᵐ ω ∂P, 1 ≤ X' ω) →\n    (∫ ω, 1 / X ω ∂P) - (∫ ω, 1 / X' ω ∂P) ≥ 1 / 2 →\n    (0 ≤ ∫ ω, 1 / ((ε⁻¹ * X ω - 1) * (ε⁻¹ * X ω - 2)) ∂P ∧\n      ∫ ω, 1 / ((ε⁻¹ * X ω - 1) * (ε⁻¹ * X ω - 2)) ∂P ≤ 9 / 5 * ε ^ 2) ∧\n    (0 ≤ ∫ ω, 1 / ((ε⁻¹ * X' ω - 1) * (ε⁻¹ * X' ω - 2)) ∂P ∧\n      ∫ ω, 1 / ((ε⁻¹ * X' ω - 1) * (ε⁻¹ * X' ω - 2)) ∂P ≤ 9 / 5 * ε ^ 2) ∧\n    (∫ ω, 1 / (ε⁻¹ * X ω - 2) ∂P) - (∫ ω, 1 / (ε⁻¹ * X' ω - 1) ∂P) ≥ 3 / 10 * ε",
+  "solution": {
+    "problem_id": "arxiv-1909.07513",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-1909.07513.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T23:03:48.629947+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:33:44Z"
+}

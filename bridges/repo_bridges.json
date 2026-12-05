@@ -1,8 +1,102 @@
 {
-  "updated_utc": "2026-12-05T03:23:03Z",
-  "cycle": 158,
-  "count": 3601,
+  "updated_utc": "2026-12-05T03:33:54Z",
+  "cycle": 159,
+  "count": 3616,
   "items": [
+    {
+      "problem_id": "Erdos881.erdos_881",
+      "title": "Erdős Problem 881",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T03:12:57.296689+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173921",
+      "fields": [
+        "Combinatorics",
+        "Number Theory"
+      ],
+      "difficulty": 60,
+      "module": "FormalConjectures.ErdosProblems.«881»",
+      "proofFile": "proofs/Erdos881.erdos_881.lean",
+      "lean_preview": "theorem erdos_881 :\n    ∀ (k : ℕ) (A : Set ℕ),\n      IsMinimalAsymptoticAddBasisOfOrder k A →\n        ∃ (B : Set ℕ), B ⊆ A ∧ B.Infinite ∧\n          (A \\ B).IsAsymptoticAddBasisOfOrder (k + 1)",
+      "open_steps_remaining": [
+        "Erdos881.erdos_881.R1.H2"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation",
+        "erdos-170-sparse-rulers",
+        "erdos-36-minimum-overlap"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 101
+    },
+    {
+      "problem_id": "oeis-a394059",
+      "title": "A394059: a(n) is the smallest index k such that the subsequence b(k), b(k+1),..., b(k+n-1) is a palindrome of length n, where b(k) = prime(",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T03:11:26.044184+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173988",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a394059",
+      "proofFile": "proofs/oeis-a394059.lean",
+      "lean_preview": "theorem main : ∀ length : ℕ, 0 < length →\n    Set.Infinite {start : ℕ | ∀ i < length,\n      primeResidue (start + i) = primeResidue (start + (length - 1 - i))}",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "hitting-time-index-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "oeis-a385221",
+      "title": "A385221: Primes p such that multiplicative order of 4 modulo p is odd.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T03:11:24.427125+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173920",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a385221",
+      "proofFile": "proofs/oeis-a385221.lean",
+      "lean_preview": "theorem main : Filter.Tendsto (fun N : ℕ => (Set.ncard {p : ℕ | p ≤ N ∧ T p} : ℝ) /\n    (Nat.primeCounting N : ℝ)) Filter.atTop (nhds (7 / 12))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "paper138-pinwheel-pspace-density-gate-lifting",
+        "unitary-multiplicative-finite-free-info"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 95
+    },
     {
       "problem_id": "mo-281900",
       "title": "Universal basis for graph analog of Boolean circuits?",
@@ -37,50 +131,6 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
-    },
-    {
-      "problem_id": "Erdos704.erdos_704.variants.davies_lower",
-      "title": "Erdős Problem 704 — davies lower",
-      "outcome": "known",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-05T03:08:14.000Z",
-      "pr_url": "",
-      "fields": [
-        "Combinatorics",
-        "Convex & Discrete Geometry"
-      ],
-      "difficulty": 32,
-      "module": "FormalConjectures.ErdosProblems.«704»",
-      "proofFile": "proofs/Erdos704.erdos_704.variants.davies_lower.lean",
-      "lean_preview": "theorem erdos_704.variants.davies_lower :\n    ∀ c ∈ Set.Ioo (0 : ℝ) 2, ∀ᶠ n : ℕ in atTop,\n      ∀ k : ℕ, (unitDistanceGraph n).Colorable k → c ^ n ≤ (k : ℝ)",
-      "open_steps_remaining": [
-        "Erdos704.erdos_704.variants.davies_lower.R3.H1",
-        "Erdos704.erdos_704.variants.davies_lower.R3.H2",
-        "Erdos704.erdos_704.variants.davies_lower.R3.H3",
-        "Erdos704.erdos_704.variants.davies_lower.R2.H2",
-        "Erdos704.erdos_704.variants.davies_lower.R1.H3.R1.H1",
-        "Erdos704.erdos_704.variants.davies_lower.R1.H1.R1.H1",
-        "Erdos704.erdos_704.variants.davies_lower.R1.H2",
-        "Erdos704.erdos_704.variants.davies_lower.R1.H3"
-      ],
-      "domains": [
-        "erdos_combinatorics_graphs"
-      ],
-      "matched_keywords": [
-        "erdos",
-        "erdős",
-        "graph"
-      ],
-      "matched_repos": [
-        "coding-discrete-information-geometry",
-        "convex-variational-ball-geometry",
-        "erdos-1033-triangle-degree-sum",
-        "erdos-128-one-fortieth",
-        "erdos-128-sparse-halves",
-        "erdos-170-autocorrelation"
-      ],
-      "top_repo_score": 10,
-      "priority_score": 88
     },
     {
       "problem_id": "mo-455023",
@@ -119,68 +169,6 @@
       ],
       "top_repo_score": 9,
       "priority_score": 120
-    },
-    {
-      "problem_id": "AlspachConjecture.alspach_conjecture",
-      "title": "Alspach's conjecture (1981), proved by Bryant, Horsley and Pettersson (2014).",
-      "outcome": "known",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-05T02:49:43.543698+00:00",
-      "pr_url": "",
-      "fields": [
-        "Combinatorics"
-      ],
-      "difficulty": 43,
-      "module": "FormalConjectures.Wikipedia.AlspachConjecture",
-      "proofFile": "proofs/AlspachConjecture.alspach_conjecture.lean",
-      "lean_preview": "theorem alspach_conjecture :\n    ∀ (n : ℕ), Odd n → ∀ m : Multiset ℕ, (∀ x ∈ m, 3 ≤ x ∧ x ≤ n) → m.sum = n.choose 2 →\n      ∃ C : Multiset (Cycle (completeGraph (Fin n))),\n        IsCycleDecomposition (completeGraph (Fin n)) C ∧ lengths C = m",
-      "open_steps_remaining": [
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H1",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H3",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H3",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H1",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H2",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H3",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H4",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H1",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H3",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.R1.H1",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.R1.H2",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.R1.H3",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H2",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H4",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1.H4",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4.R1.H1",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4.R1.H2",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4.R1.H3",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H1",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H2",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H3",
-        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H4"
-      ],
-      "domains": [
-        "erdos_combinatorics_graphs"
-      ],
-      "matched_keywords": [
-        "graph"
-      ],
-      "matched_repos": [
-        "split-graph-2pebbling",
-        "psd-graph-positivity-clifford-chasm",
-        "spectral-graph-extremal-geometry",
-        "graph-slepian-area-laws",
-        "turan-even-mod3",
-        "erdos-1033-triangle-degree-sum"
-      ],
-      "top_repo_score": 11,
-      "priority_score": 90
     },
     {
       "problem_id": "mo-281445",
@@ -253,6 +241,34 @@
       "priority_score": 103
     },
     {
+      "problem_id": "arxiv-2109.13501",
+      "title": "On The Faithfulness of the extension of Lawrence-Krammer representation of the group of conjugating automorphisms C_3",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T02:32:23.841341+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172468",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2109_13501",
+      "proofFile": "proofs/arxiv-2109.13501.lean",
+      "lean_preview": "theorem main : ¬ faithful 3 ∧ ¬ faithful 4",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "extension-complexity-nonadditivity-certificates",
+        "extension-complexity-cartesian-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 106
+    },
+    {
       "problem_id": "mo-385098",
       "title": "Minimizing the largest eigenvalue of matrix product",
       "outcome": "pending",
@@ -284,6 +300,39 @@
       ],
       "top_repo_score": 12,
       "priority_score": 108
+    },
+    {
+      "problem_id": "oeis-a256037",
+      "title": "A256037: Triangle read by rows: number of R-class idempotents of rank k in Brauer monoid B_n.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T02:22:11.745462+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171889",
+      "fields": [
+        "Geometry"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a256037",
+      "proofFile": "proofs/oeis-a256037.lean",
+      "lean_preview": "theorem main : ∀ n k : ℕ, k ≤ n →\n    T n k =\n      if (n + k) % 2 = 0 then\n        oddDoubleFactorial ((n + k) / 2) / oddDoubleFactorial k\n      else 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "brauer",
+        "monoid"
+      ],
+      "matched_repos": [
+        "paper134-walled-brauer-classification-npt-bound-entanglement",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-entropic-metric-geometry",
+        "boolean-fourier-arrow-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 100
     },
     {
       "problem_id": "mo-262980",
@@ -352,6 +401,75 @@
       ],
       "top_repo_score": 7,
       "priority_score": 114
+    },
+    {
+      "problem_id": "arxiv-1801.02164",
+      "title": "Spectrality of product domains and Fuglede's conjecture for convex polytopes",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T01:50:38.312112+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171253",
+      "fields": [
+        "Real Functions"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1801_02164",
+      "proofFile": "proofs/arxiv-1801.02164.lean",
+      "lean_preview": "theorem main : ∀ (d e : ℕ) (A : Set (Fin d → ℝ)) (B : Set (Fin e → ℝ)),\n    MeasurableSet A → MeasurableSet B →\n    0 < volume A → volume A < ⊤ → 0 < volume B → volume B < ⊤ →\n    (IsSpectral (volume : Measure ((Fin d → ℝ) × (Fin e → ℝ)))\n        (fun l x => dot l.1 x.1 + dot l.2 x.2) (A ×ˢ B) ↔\n   ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "spectral"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "pde-spectral-energy-cfl-geometry",
+        "zonotope-intrinsic-spectral-geometry",
+        "covering-spectral-gap-dichotomy",
+        "differential-spectral-isoperimetric-geometry",
+        "extremal-spectral-graph-envelopes"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 106
+    },
+    {
+      "problem_id": "arxiv-2508.12855",
+      "title": "Non-bipartite graphs without theta subgraphs",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T01:50:38.209923+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171258",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2508_12855",
+      "proofFile": "proofs/arxiv-2508.12855.lean",
+      "lean_preview": "theorem main :\n    ∀ (k r : ℕ) (H : SimpleGraph (Fin k)), 2 ≤ r → H.chromaticNumber = (r + 1 : ℕ) →\n      ColorCritical H →\n      ∃ N : ℕ, ∀ n ≥ N, ∀ G : SimpleGraph (Fin n), InSPEX H r G → InEX H r G",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "bipartite",
+        "chromatic",
+        "graph",
+        "spectral",
+        "turán"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "extremal-spectral-graph-envelopes",
+        "covering-spectral-gap-dichotomy",
+        "finite-free-otto-villani",
+        "finite-sample-spectral-certificates",
+        "free-prob-sparse-hamiltonian-certificates"
+      ],
+      "top_repo_score": 20,
+      "priority_score": 127
     },
     {
       "problem_id": "wpc-hilbert-twelfth-problem",
@@ -461,6 +579,42 @@
       ],
       "top_repo_score": 13,
       "priority_score": 108
+    },
+    {
+      "problem_id": "mo-495930",
+      "title": "The linear span of the functions $φ(a+xt)$ is dense in $C([0,1])$, if and only if $\\varphi$ is non-polynomial?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T01:25:40.86937+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170705",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_495930",
+      "proofFile": "proofs/mo-495930.lean",
+      "lean_preview": "theorem main :\n    ∀ φ : Set.Icc (0 : ℝ) 1 → ℝ, Continuous φ → StrictMono φ → NonPolynomial φ →\n      ∀ g : C(Set.Icc (0 : ℝ) 1, ℝ), ∀ ε : ℝ, 0 < ε →\n        ∃ h ∈ Submodule.span ℝ (AffineFamily φ), ∀ t : Set.Icc (0 : ℝ) 1, |g t - h t| < ε",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "operator",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "openai-strongly-polynomial-lp-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "signed-simplicial-brouwer-chasm",
+        "complex-polynomial-szego-mahler-geometry",
+        "extensive-form-nfce-sharp-gap-and-hardness"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
     },
     {
       "problem_id": "mo-454737",
@@ -611,6 +765,42 @@
       ],
       "top_repo_score": 10,
       "priority_score": 138
+    },
+    {
+      "problem_id": "mo-234032",
+      "title": "An extremal combinatorics problem involving column summation",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:55:46.396249+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-234032.lean",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_234032",
+      "proofFile": "proofs/mo-234032.lean",
+      "lean_preview": "theorem main :\n    (∀ α : ℝ, 0 < α → ∃ γ : ℝ, 0 ≤ γ ∧ boundedByPower (fun n => worst n α (3/4)) (α*γ)) ∧\n    (∀ α ζ : ℝ, 1 ≤ ζ → ζ ≤ α →\n      (¬ ∃ γ : ℝ, 0 ≤ γ ∧ ∀ g, admissible g ζ → boundedByPower (variableWorst α g) (α*γ)) ∧\n      (¬ ∀ g, admissible g ζ → ∃ γ : ℝ, 0 ≤ γ ∧ boundedByPower (variabl",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "extremal",
+        "matrix",
+        "zeta"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "det-matrix-product-verification-certificates",
+        "erdos-36-minimum-overlap",
+        "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 132
     },
     {
       "problem_id": "mo-231678",
@@ -870,6 +1060,46 @@
       "priority_score": 124
     },
     {
+      "problem_id": "mo-419619",
+      "title": "On the convergence of the spectral decomposition of a harmonic function",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:45:22.912017+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-419619.lean",
+      "fields": [
+        "Real Functions",
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_419619",
+      "proofFile": "proofs/mo-419619.lean",
+      "lean_preview": "theorem main :\n    (∀ m : ℕ, 0 < m →\n      (∀ x y, mode m x (y+1) = mode m x y) ∧\n      (∀ y, mode m 0 y = 0 ∧ mode m Real.pi y = 0) ∧\n      (∀ x y, -lap (mode m) x y = (m:ℝ)^2 * mode m x y) ∧\n      (∫ x in (0:ℝ)..Real.pi, ∫ y in (0:ℝ)..1, (mode m x y)^2) = 1) ∧\n    ¬ ∃ C : ℝ, ∀ m : ℕ, 0 < m → |pair",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "eigenvalue",
+        "riemann",
+        "ring",
+        "spectral",
+        "trace"
+      ],
+      "matched_repos": [
+        "differential-spectral-isoperimetric-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "ising-hubbard-spectral-geometry",
+        "pde-spectral-energy-cfl-geometry",
+        "spectral-graph-extremal-geometry",
+        "tropical-kleene-spectral-geometry"
+      ],
+      "top_repo_score": 16,
+      "priority_score": 138
+    },
+    {
       "problem_id": "mo-417331",
       "title": "Structure of the inverse of a Fredholm integral operator of the second kind",
       "outcome": "pending",
@@ -903,6 +1133,76 @@
       ],
       "top_repo_score": 11,
       "priority_score": 123
+    },
+    {
+      "problem_id": "mo-385349",
+      "title": "Maximum weight matching with classes of edges in a multi-edge bipartite graph",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:44:58.689396+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-385349.lean",
+      "fields": [
+        "Combinatorics",
+        "Computational Complexity"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_385349",
+      "proofFile": "proofs/mo-385349.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (W : Type) [AddCommMonoid W] [LinearOrder W]\n    [IsOrderedAddMonoid W] (ws : List (Row n W)), ws.length = n → ∀ (r b : ℕ),\n    match solve ws Finset.univ r b with\n    | none => ¬ ∃ p : List (Move n), legal n Finset.univ r b p\n    | some p => legal n Finset.univ r",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "bipartite",
+        "complexity",
+        "graph",
+        "monoid",
+        "np"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "erdos128-matching-intersection",
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "graph-slepian-area-laws",
+        "hypercube-edge-c6-q4"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "mo-163041",
+      "title": "Non split extension isomorphic (as a group) to a split extension",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T00:33:21.318176+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169688",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_163041",
+      "proofFile": "proofs/mo-163041.lean",
+      "lean_preview": "theorem main : ∃ (A G E₁ E₂ : Type) (_ : CommGroup A) (_ : Finite A) (_ : Group G)\n    (_ : Finite G) (_ : Group E₁) (_ : Group E₂)\n    (S₁ : GroupExtension A E₁ G) (S₂ : GroupExtension A E₂ G),\n    (∀ (e₁ : E₁) (e₂ : E₂), S₁.rightHom e₁ = S₂.rightHom e₂ →\n      S₁.conjAct e₁ = S₂.conjAct e₂) ∧\n    ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "extension-complexity-nonadditivity-certificates",
+        "monotone-splitting-cayley-geometry",
+        "vinogradov-two-source-extractors-certificates",
+        "extension-complexity-cartesian-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
     },
     {
       "problem_id": "mo-510477",
@@ -1003,6 +1303,42 @@
       "priority_score": 78
     },
     {
+      "problem_id": "mo-326843",
+      "title": "Calculation of Dynkin operator on free Lie rings",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T23:54:52.957948+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77921",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_326843",
+      "proofFile": "proofs/mo-326843.lean",
+      "lean_preview": "theorem main : ∀ k l : ℕ, 0 < k → 0 < l →\n    let p := (List.range' (k + 1) l).reverse\n    let s := List.range' 1 k\n    dynkin (word p * leftNormed s) = ⁅leftNormed p, leftNormed s⁆",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "operator",
+        "rack",
+        "ring"
+      ],
+      "matched_repos": [
+        "lie-algebra-trainability-certificates",
+        "quantum-hedetniemi-operator-calculus",
+        "ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4",
+        "finite-free-otto-villani",
+        "free-prob-sparse-hamiltonian-certificates",
+        "quantum-cmlsi-reverse-kl"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
       "problem_id": "mo-285327",
       "title": "Measuring the failure of basepoint independence of the rotor-routing model for non-planar ribbon graphs",
       "outcome": "pending",
@@ -1079,50 +1415,6 @@
       "priority_score": 135
     },
     {
-      "problem_id": "CongruentNumber.Tunnell_odd",
-      "title": "Congruent Number — Tunnell odd",
-      "outcome": "known",
-      "polarity": "reduction_root",
-      "created_at": "2026-12-04T23:25:13.188172+00:00",
-      "pr_url": "",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 43,
-      "module": "FormalConjectures.Wikipedia.CongruentNumber",
-      "proofFile": "proofs/CongruentNumber.Tunnell_odd.lean",
-      "lean_preview": "theorem Tunnell_odd (n : ℕ) (hsqf : Squarefree n) (hodd : Odd n) :\n    congruentNumber n → 2 * (A n).ncard = (B n).ncard",
-      "open_steps_remaining": [
-        "CongruentNumber.Tunnell_odd.R2.H1.R2.H1",
-        "CongruentNumber.Tunnell_odd.R2.H1.R2.H3",
-        "CongruentNumber.Tunnell_odd.R1.H2.R2.H1",
-        "CongruentNumber.Tunnell_odd.R1.H2.R2.H3",
-        "CongruentNumber.Tunnell_odd.R1.H3.R2.H3",
-        "CongruentNumber.Tunnell_odd.R2.H2.R2.H3",
-        "CongruentNumber.Tunnell_odd.R3.H1",
-        "CongruentNumber.Tunnell_odd.R3.H2",
-        "CongruentNumber.Tunnell_odd.R3.H3",
-        "CongruentNumber.Tunnell_odd.R3.H4",
-        "CongruentNumber.Tunnell_odd.R1.H2.R1.H1",
-        "CongruentNumber.Tunnell_odd.R1.H2.R1.H3",
-        "CongruentNumber.Tunnell_odd.R1.H2.R1.H4",
-        "CongruentNumber.Tunnell_odd.R2.H1.R1.H3",
-        "CongruentNumber.Tunnell_odd.R1.H3.R1.H1",
-        "CongruentNumber.Tunnell_odd.R1.H3.R1.H2",
-        "CongruentNumber.Tunnell_odd.R1.H3.R1.H3",
-        "CongruentNumber.Tunnell_odd.R2.H2.R1.H3",
-        "CongruentNumber.Tunnell_odd.R2.H1",
-        "CongruentNumber.Tunnell_odd.R2.H2",
-        "CongruentNumber.Tunnell_odd.R1.H2",
-        "CongruentNumber.Tunnell_odd.R1.H3"
-      ],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [],
-      "top_repo_score": 0,
-      "priority_score": 45
-    },
-    {
       "problem_id": "mo-327308",
       "title": "Real analytic function of one variable with given set of values",
       "outcome": "known",
@@ -1187,6 +1479,42 @@
       ],
       "top_repo_score": 8,
       "priority_score": 132
+    },
+    {
+      "problem_id": "mo-98704",
+      "title": "Tensor product of a representation and its dual",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T23:12:36.101696+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-98704.lean",
+      "fields": [
+        "Group Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_98704",
+      "proofFile": "proofs/mo-98704.lean",
+      "lean_preview": "theorem main :\n    ∃ U : Matrix (Fin 2) (Fin 2) ℂ,\n      U.conjTranspose * U = 1 ∧ U * U.conjTranspose = 1 ∧\n      averaged (U * U) ≠ averaged U * averaged U",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix",
+        "tensor"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "lean-transfer-matrix",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "orth-matrix-rep-phase-transition",
+        "primal-dual-2ecss-certificates"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 123
     },
     {
       "problem_id": "mo-281390",
@@ -1402,6 +1730,38 @@
       ],
       "top_repo_score": 12,
       "priority_score": 127
+    },
+    {
+      "problem_id": "arxiv-1909.07513",
+      "title": "Estimation of Wasserstein distances in the Spiked Transport Model",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-04T23:03:48.629947+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-1909.07513.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1909_07513",
+      "proofFile": "proofs/arxiv-1909.07513.lean",
+      "lean_preview": "theorem main : ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (X X' : Ω → ℝ) (ε : ℝ), 0 < ε → ε ≤ 1 / 6 → Measurable X → Measurable X' →\n    (∀ᵐ ω ∂P, 1 ≤ X ω) → (∀ᵐ ω ∂P, 1 ≤ X' ω) →\n    (∫ ω, 1 / X ω ∂P) - (∫ ω, 1 / X' ω ∂P) ≥ 1 / 2 →\n    (0 ≤ ∫ ω, 1 / ((ε⁻¹ * X ω - ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "wasserstein"
+      ],
+      "matched_repos": [
+        "optimal-transport-sinkhorn-geometry",
+        "nearly-optimal-integer-roots-certificates",
+        "hypercube-birkhoff-gap-v3",
+        "beyond-gap-gibbs-certificates",
+        "covering-spectral-gap-dichotomy",
+        "openai-omega-nine-fourths-lower-bound-certificates"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 112
     },
     {
       "problem_id": "mo-92732",
@@ -114143,6 +114503,112 @@
       "priority_score": 91
     },
     {
+      "problem_id": "AlspachConjecture.alspach_conjecture",
+      "title": "Alspach's conjecture (1981), proved by Bryant, Horsley and Pettersson (2014).",
+      "outcome": "known",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 43,
+      "module": "FormalConjectures.Wikipedia.AlspachConjecture",
+      "proofFile": "proofs/AlspachConjecture.alspach_conjecture.lean",
+      "lean_preview": "theorem alspach_conjecture :\n    ∀ (n : ℕ), Odd n → ∀ m : Multiset ℕ, (∀ x ∈ m, 3 ≤ x ∧ x ≤ n) → m.sum = n.choose 2 →\n      ∃ C : Multiset (Cycle (completeGraph (Fin n))),\n        IsCycleDecomposition (completeGraph (Fin n)) C ∧ lengths C = m",
+      "open_steps_remaining": [
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H1",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H3",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H3",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H1",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H2",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H3",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H4",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H1",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H3",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.R1.H1",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.R1.H2",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.R1.H3",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H2",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H4",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1.H4",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4.R1.H1",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4.R1.H2",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4.R1.H3",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H1",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H2",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H3",
+        "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H4"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "split-graph-2pebbling",
+        "psd-graph-positivity-clifford-chasm",
+        "spectral-graph-extremal-geometry",
+        "graph-slepian-area-laws",
+        "turan-even-mod3",
+        "erdos-1033-triangle-degree-sum"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 90
+    },
+    {
+      "problem_id": "Erdos704.erdos_704.variants.davies_lower",
+      "title": "Erdős Problem 704 — davies lower",
+      "outcome": "known",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Combinatorics",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 32,
+      "module": "FormalConjectures.ErdosProblems.«704»",
+      "proofFile": "proofs/Erdos704.erdos_704.variants.davies_lower.lean",
+      "lean_preview": "theorem erdos_704.variants.davies_lower :\n    ∀ c ∈ Set.Ioo (0 : ℝ) 2, ∀ᶠ n : ℕ in atTop,\n      ∀ k : ℕ, (unitDistanceGraph n).Colorable k → c ^ n ≤ (k : ℝ)",
+      "open_steps_remaining": [
+        "Erdos704.erdos_704.variants.davies_lower.R3.H1",
+        "Erdos704.erdos_704.variants.davies_lower.R3.H2",
+        "Erdos704.erdos_704.variants.davies_lower.R3.H3",
+        "Erdos704.erdos_704.variants.davies_lower.R2.H2",
+        "Erdos704.erdos_704.variants.davies_lower.R1.H3.R1.H1",
+        "Erdos704.erdos_704.variants.davies_lower.R1.H1.R1.H1",
+        "Erdos704.erdos_704.variants.davies_lower.R1.H2",
+        "Erdos704.erdos_704.variants.davies_lower.R1.H3"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős",
+        "graph"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-170-autocorrelation"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 88
+    },
+    {
       "problem_id": "Erdos940.erdos_940.variants.three_powerful",
       "title": "Erdős Problem 940 — three powerful",
       "outcome": "known",
@@ -114739,6 +115205,50 @@
       ],
       "top_repo_score": 5,
       "priority_score": 61
+    },
+    {
+      "problem_id": "CongruentNumber.Tunnell_odd",
+      "title": "Congruent Number — Tunnell odd",
+      "outcome": "known",
+      "polarity": "",
+      "created_at": "",
+      "pr_url": "",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 43,
+      "module": "FormalConjectures.Wikipedia.CongruentNumber",
+      "proofFile": "proofs/CongruentNumber.Tunnell_odd.lean",
+      "lean_preview": "theorem Tunnell_odd (n : ℕ) (hsqf : Squarefree n) (hodd : Odd n) :\n    congruentNumber n → 2 * (A n).ncard = (B n).ncard",
+      "open_steps_remaining": [
+        "CongruentNumber.Tunnell_odd.R2.H1.R2.H1",
+        "CongruentNumber.Tunnell_odd.R2.H1.R2.H3",
+        "CongruentNumber.Tunnell_odd.R1.H2.R2.H1",
+        "CongruentNumber.Tunnell_odd.R1.H2.R2.H3",
+        "CongruentNumber.Tunnell_odd.R1.H3.R2.H3",
+        "CongruentNumber.Tunnell_odd.R2.H2.R2.H3",
+        "CongruentNumber.Tunnell_odd.R3.H1",
+        "CongruentNumber.Tunnell_odd.R3.H2",
+        "CongruentNumber.Tunnell_odd.R3.H3",
+        "CongruentNumber.Tunnell_odd.R3.H4",
+        "CongruentNumber.Tunnell_odd.R1.H2.R1.H1",
+        "CongruentNumber.Tunnell_odd.R1.H2.R1.H3",
+        "CongruentNumber.Tunnell_odd.R1.H2.R1.H4",
+        "CongruentNumber.Tunnell_odd.R2.H1.R1.H3",
+        "CongruentNumber.Tunnell_odd.R1.H3.R1.H1",
+        "CongruentNumber.Tunnell_odd.R1.H3.R1.H2",
+        "CongruentNumber.Tunnell_odd.R1.H3.R1.H3",
+        "CongruentNumber.Tunnell_odd.R2.H2.R1.H3",
+        "CongruentNumber.Tunnell_odd.R2.H1",
+        "CongruentNumber.Tunnell_odd.R2.H2",
+        "CongruentNumber.Tunnell_odd.R1.H2",
+        "CongruentNumber.Tunnell_odd.R1.H3"
+      ],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 45
     },
     {
       "problem_id": "Constant14.c14_le_432",

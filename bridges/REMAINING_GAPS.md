@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-05T03:23:04Z` (Cycle #158).
+Updated `2026-12-05T03:33:54Z` (Cycle #159).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -32,6 +32,8 @@ Updated `2026-12-05T03:23:04Z` (Cycle #158).
   - Open step: `oeis-a293659.R1.H2`
 - **`oeis-a335360`** (1 open steps remaining; repos: paper150-higher-dim-partitions)
   - Open step: `oeis-a335360.R1.H2`
+- **`Erdos881.erdos_881`** (1 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap)
+  - Open step: `Erdos881.erdos_881.R1.H2`
 - **`Green4.large_green_4`** (1 open steps remaining; repos: det-matrix-product-verification-certificates, envy-free-five-agent-certificates, green-problem-22-certified-ramsey-v2, heisenberg-large-davenport, unitary-multiplicative-finite-free-info, erdos-142-ap-free-behrend-barriers)
   - Open step: `Green4.large_green_4.R2.H2`
 - **`oeis-a319882`** (1 open steps remaining; repos: paper144-pythagorean-hl-pairs, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, ac0-not-in-bqac0-qpoly-certificates, respaldo-lean-gaussian-field)
@@ -62,14 +64,12 @@ Updated `2026-12-05T03:23:04Z` (Cycle #158).
   - Open step: `Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.R1.H2`
 - **`Green97.green_97.variants.eberhard_manners_mrazovic`** (1 open steps remaining; repos: paper144-pythagorean-hl-pairs, unary-tracker-t-count-lower-bounds, green-problem-22-certified-ramsey-v2, green-problem-37-certified-v2, toroidal-complex-elliptope-doc-ppt2, turan-even-mod3)
   - Open step: `Green97.green_97.variants.eberhard_manners_mrazovic.R2.H2`
-- **`oeis-a325116`** (1 open steps remaining; repos: turan-even-mod3)
-  - Open step: `oeis-a325116.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `526` steps solved in last 24h (`3844` total solved steps)
+- **`Erdos1052.erdos_1052`**: `524` steps solved in last 24h (`3844` total solved steps)
 - **`Erdos101.erdos_101`**: `131` steps solved in last 24h (`1222` total solved steps)
-- **`Erdos396.erdos_396`**: `120` steps solved in last 24h (`966` total solved steps)
+- **`Erdos396.erdos_396`**: `119` steps solved in last 24h (`966` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `111` steps solved in last 24h (`980` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `22` steps solved in last 24h (`123` total solved steps)
 - **`Green14.W_3_15`**: `15` steps solved in last 24h (`48` total solved steps)

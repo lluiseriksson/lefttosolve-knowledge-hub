@@ -1,0 +1,37 @@
+{
+  "id": "mo-385349",
+  "title": "Maximum weight matching with classes of edges in a multi-edge bipartite graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/385349",
+  "module": "OMAStatements.S_mo_385349",
+  "file": "statements/mo-385349.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385349.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a multi-edge bipartite graph $G = (L, R, E)$, with $|L| = |R| = n$, such that any $x \\in L, y \\in R$ have precisely two edges in $E$, $(x, y)_r, (x,y)_b$. We can imagine that we are assigning these edges a \"color\".\n\nGiven that each edge $e \\in E$ has a weight assigned to it $w(e)$, is it possible to find the maximum weight matching in this graph, subject to constraints on the number of $r$ edges and $b$ edges?\n\nI believe I have a proof that this problem is NP hard (reduction to 3-matching) when I can freely adjust the number of colors, but in the case of two colors, I haven't been able to find anything. I've been searching for the past couple of days for any existing literature on similar problems with no avail. I would appreciate any suggestions or directions in moving forward.",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (W : Type) [AddCommMonoid W] [LinearOrder W]\n    [IsOrderedAddMonoid W] (ws : List (Row n W)), ws.length = n → ∀ (r b : ℕ),\n    match solve ws Finset.univ r b with\n    | none => ¬ ∃ p : List (Move n), legal n Finset.univ r b p\n    | some p => legal n Finset.univ r b p ∧ ∀ q, legal n Finset.univ r b q → score ws q ≤ score ws p",
+  "solution": {
+    "problem_id": "mo-385349",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-385349.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:44:58.689396+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:33:43Z"
+}

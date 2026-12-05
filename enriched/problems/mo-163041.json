@@ -1,0 +1,36 @@
+{
+  "id": "mo-163041",
+  "title": "Non split extension isomorphic (as a group) to a split extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/163041",
+  "module": "OMAStatements.S_mo_163041",
+  "file": "statements/mo-163041.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-163041.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\def\\Z{\\mathbb{Z}}$\nLet $A$ be a finite abelian group and $G$ a finite group acting on $A$.\nThen the extension $0 \\to A \\to E \\to G \\to 1$ is splits if and only if the corresponding $2$-cocycle is trivial in $H^2(G,A)$.\n\nDoes there exist such a split extension $E$ such that $E$ can also be seen as a non split extension (for the same action of $G$ on $A$)? Or in other words, can we find two groups $G$ and $A$, and an action of $G$ on $A$ such that there exists $\\alpha_1,\\alpha_2 \\in H^2(G,A)$ which corresponds to the same group $E$, and with $\\alpha_1=0$?\n\nWith help from user gro-tsen, I can say the following:\n\n• In the answer here:\nhttps://math.stackexchange.com/questions/131881/group-extensions/131895#131895\none can find two extensions of $G=(\\Z/p\\Z)^2$ by $A=(\\Z/p\\Z)^2$, isomorphic as groups, and one splits and the other not. Unfortunately the action by $G$ on $A$ is different, so this does not quite answer my question.\n\n• In the answer here: Extensions isomorphic as groups but not congruent or pseudo-congruent one can find that there exist non pseudo congruent extensions (but isomorphic as groups), even for the trivial action, even for an abelian extension $E$. But in this …",
+  "lean": "theorem main : ∃ (A G E₁ E₂ : Type) (_ : CommGroup A) (_ : Finite A) (_ : Group G)\n    (_ : Finite G) (_ : Group E₁) (_ : Group E₂)\n    (S₁ : GroupExtension A E₁ G) (S₂ : GroupExtension A E₂ G),\n    (∀ (e₁ : E₁) (e₂ : E₂), S₁.rightHom e₁ = S₂.rightHom e₂ →\n      S₁.conjAct e₁ = S₂.conjAct e₂) ∧\n    Nonempty S₁.Splitting ∧ IsEmpty S₂.Splitting ∧ Nonempty (E₁ ≃* E₂)",
+  "solution": {
+    "problem_id": "mo-163041",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169688",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T00:33:21.318176+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:33:43Z"
+}

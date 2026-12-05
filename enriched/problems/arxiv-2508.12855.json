@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2508.12855",
+  "title": "Non-bipartite graphs without theta subgraphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2508.12855",
+  "module": "OMAStatements.S_arxiv_2508_12855",
+  "file": "statements/arxiv-2508.12855.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2508.12855.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is natural to conjecture that ${\\rm SPEX}_{r+1}(n,H)\\subseteq {\\rm EX}_{r+1}(n,H)$ for arbitrary color-critical graph $H$ with $χ(H)=r+1\\geq 3$.\n\nFix a color-critical graph $H$ with $χ(H)=r+1\\geq 3$. Simonovits' chromatic critical edge theorem and Nikiforov's spectral chromatic critical edge theorem imply that $T_{n,r}$ is the extremal graph with the maximum size and the maximum spectral radius over all $H$-free graphs of order $n$, respectively. Since $T_{n,r}$ is $r$-partite, it is interesting to study the Turán number and the spectral Turán number of a color-critical graph $H$ in non-$r$-partite graphs. Denote by ${\\rm EX}_{r+1}(n,H)$ (resp. ${\\rm SPEX}_{r+1}(n,H)$) the family of $n$-vertex $H$-free non-$r$-partite graphs with the maximum size (resp. spectral radius). Brouwer showed that any graph in $\\mathrm{EX}_{r+1}(n,K_{r+1})$ is of size $e(T_{n,r})-\\lfloor\\frac{n}{r}\\rfloor+1$ for $n\\geq 2r+1$. Lin, Ning and Wu [Combin. Probab. Comput. 30 (2) (2021) 258--270], and Li and Peng [SIAM J. Discrete Math. 37 (2023) 2462--2485] characterized the unique graph in $\\mathrm{SPEX}_{r+1}(n,K_{r+1})$ for $r\\geq 2$. Particularly, the unique graph is of size $e(T_{n,r})-\\lfloor\\frac{n}{r}\\rfloor+1$. Thus $\\mathrm{SPEX}_{r+1}(n,K_{r+1})\\subseteq \\mathrm{EX}_{r+1}(n,K_{r+1})$. It is natural to conjecture that ${\\rm …",
+  "lean": "theorem main :\n    ∀ (k r : ℕ) (H : SimpleGraph (Fin k)), 2 ≤ r → H.chromaticNumber = (r + 1 : ℕ) →\n      ColorCritical H →\n      ∃ N : ℕ, ∀ n ≥ N, ∀ G : SimpleGraph (Fin n), InSPEX H r G → InEX H r G",
+  "solution": {
+    "problem_id": "arxiv-2508.12855",
+    "handle": "xor2k",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171258",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T01:50:38.209923+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:33:39Z"
+}

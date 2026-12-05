@@ -1,0 +1,36 @@
+{
+  "id": "mo-326843",
+  "title": "Calculation of Dynkin operator on free Lie rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/326843",
+  "module": "OMAStatements.S_mo_326843",
+  "file": "statements/mo-326843.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326843.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a free associative ${\\mathbb Z}$-algebra on generators $I = \\{ x_i ~:~ I \\in {\\mathbb N} \\}$. Setting the usual bracket $[a,b] = ab-ba$, it forms a free Lie ring $A^{(-)}$. The Dynkin operator $\\delta : A \\rightarrow A^{(-)}$ on associative monomials in the free generating set $I$ is defined as $\\delta (x_{i_1} x_{i_2} \\dotsc x_{i_m}) = [\\dotsc [x_{i_1}, x_{i_2}], \\dotsc, x_{i_m}]$ (left normed commutator). I am trying to understand a proof of the following lemma in book by E.I.Khukhro ($p$-automorphisms of finite $p$-groups) stating : $\\delta(x_{k+1}[x_1, \\dotsc, x_k]) = [x_{k+1}, [x_1, \\dotsc, x_k]]$. \n\nThe step while we prove $\\delta (x_{k+1} x_k [x_1, \\dotsc, x_{k-1}]) = [[x_{k+1}, x_k], [x_1, \\dotsc, x_{k-1}]]$, the argument says \"we replace $x_{k+1}x_k$ by the commutator $[x_{k+1}, x_k]$ and then regard this commutator as a new variable, which implies this step. \n\nThe replacement seems to change the definition of Dynkin operator by changing the variables. It is unclear how to derive this step. On another thought, a direct approach seems to look like a modified version of the lemma, which require another proof. \n\nIs there any general formula for $\\delta(x_{k+l} …",
+  "lean": "theorem main : ∀ k l : ℕ, 0 < k → 0 < l →\n    let p := (List.range' (k + 1) l).reverse\n    let s := List.range' 1 k\n    dynkin (word p * leftNormed s) = ⁅leftNormed p, leftNormed s⁆",
+  "solution": {
+    "problem_id": "mo-326843",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77921",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:54:52.957948+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:33:34Z"
+}

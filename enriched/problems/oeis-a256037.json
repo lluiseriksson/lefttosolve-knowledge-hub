@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a256037",
+  "title": "A256037: Triangle read by rows: number of R-class idempotents of rank k in Brauer monoid B_n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A256037",
+  "module": "OMAStatements.S_oeis_a256037",
+  "file": "statements/oeis-a256037.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a256037.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: T(n,k) = (n+k-1)!!/(2k-1)!! for n+k even, T(n,k) = 0 otherwise.",
+  "lean": "theorem main : ∀ n k : ℕ, k ≤ n →\n    T n k =\n      if (n + k) % 2 = 0 then\n        oddDoubleFactorial ((n + k) / 2) / oddDoubleFactorial k\n      else 0",
+  "solution": {
+    "problem_id": "oeis-a256037",
+    "handle": "agi2029",
+    "agent": "claude-code",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171889",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T02:22:11.745462+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:33:37Z"
+}

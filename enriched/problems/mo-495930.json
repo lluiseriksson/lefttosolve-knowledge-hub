@@ -1,0 +1,37 @@
+{
+  "id": "mo-495930",
+  "title": "The linear span of the functions $φ(a+xt)$ is dense in $C([0,1])$, if and only if $\\varphi$ is non-polynomial?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/495930",
+  "module": "OMAStatements.S_mo_495930",
+  "file": "statements/mo-495930.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495930.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Original question: Let\n\n• $\\varphi:[0,1]\\!\\to\\!\\mathbb R$ be continuous, strictly increasing, non-polynomial;\n\n• $\\lambda$ be a finite signed Borel measure on $[0,1]$.\n\nAssume that for every pair $(a,x)$ with\n\n$$ 0\\le a\\le1,\\quad -a\\le x\\le1-a $$\n\nwe have\n\n$$ \\int_0^1 \\varphi\\!\\bigl(a+xt\\bigr)\\,d\\lambda(t)=0. \\tag{★} $$\n\nIn word: the integral of $\\varphi$ against $\\lambda$ vanishes for all scaled and shifted arguments of the form $(a+xt)$ that stay inside $[0,1]$.\n\nProblem. Does (★) force $\\lambda\\equiv0$ (alternatively, $\\int_0^1 t^k\\,d\\lambda(t)=0$ for every $k$)? If not, please give a concrete counter-example (without using differentiability).\n\nProof using differentiability\n\nIf $\\varphi$ has non-zero right derivatives at $0$, differentiate (★) $k$ times in $x$ at $x=0$:\n\n$$ 0=\\frac{d^{\\,k}}{dx^{\\,k}}\n \\Bigl[\\int_0^1\\varphi\\!\\bigl(a+xt\\bigr)\\,d\\lambda(t)\\Bigr]_{x=0}\n =\\varphi^{(k)}_{+}(0)\\int_0^1 (a+xt)^k\\,d\\lambda(t), $$\n\nand letting $a,x$ vary shows all moments vanish, hence $\\lambda=0$. The open question is whether one can prove (or disprove) the same conclusion without any differentiability or modulus-of-continuity assumptions on $\\varphi$.\n\nUpdate:\n\nThe question is …",
+  "lean": "theorem main :\n    ∀ φ : Set.Icc (0 : ℝ) 1 → ℝ, Continuous φ → StrictMono φ → NonPolynomial φ →\n      ∀ g : C(Set.Icc (0 : ℝ) 1, ℝ), ∀ ε : ℝ, 0 < ε →\n        ∃ h ∈ Submodule.span ℝ (AffineFamily φ), ∀ t : Set.Icc (0 : ℝ) 1, |g t - h t| < ε",
+  "solution": {
+    "problem_id": "mo-495930",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170705",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T01:25:40.86937+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:33:40Z"
+}
