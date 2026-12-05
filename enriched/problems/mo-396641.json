@@ -1,0 +1,37 @@
+{
+  "id": "mo-396641",
+  "title": "Can there be a non-trivial $A_\\infty$-algebra which is Z/2-graded?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/396641",
+  "module": "OMAStatements.S_mo_396641",
+  "file": "statements/mo-396641.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396641.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am not used to $A_\\infty$-algebras, so I am sorry if this is a stupid question. It seems that an $A_\\infty$-algebra $A$ is typically a $\\mathbb Z$-graded vector space $A$ along with morphisms\n\n$$ m_k: A^{\\otimes k}\\longrightarrow A$$\n\nof degree $(2-k)$, satisfying some equations.\n\nBecause of the degree $(2-k)$, it is clear that if I want $A$ to be concentrated in degree $0$, then all $m_k=0$ for $k\\ne 2$.\n\nBut what if I suppose that $A$ is $\\mathbb Z/2$-graded instead of $\\mathbb Z$-graded and $A$ is concentrated in degree $0$? In other words: $A=A_{\\bar{0}}\\oplus A_{\\bar{1}}$ with $A_{\\bar{1}}=0$.\n\nIn that case, since $m_k:A^{\\otimes k}\\longrightarrow A$ has to have degree $(2-k)$, I think it means that $m_k=0$ when $k$ is odd.\n\nSo my definition would look like this: A $\\mathbb Z/2$-graded $A_\\infty$ algebra consists of a $\\mathbb Z/2$-graded vector space $B=B_{\\bar{0}}\\oplus \nB_{\\bar{1}}$ and morphisms\n\n$$ m_k: B^{\\otimes k}\\longrightarrow B $$\n\nof degree $(2-k)=k$ (mod $2$) and satisfying the usual conditions.\n\nNow, I want to consider those $\\mathbb Z/2$-graded $A_\\infty$-algebras such that $B_{\\bar{1}}=0$. In that case, $m_k=0$ whenever $k$ is odd.\n\nDoes this make sense or …",
+  "lean": "theorem main :\n    ∃ (K : Type) (_ : Field K) (V : Type) (_ : AddCommGroup V) (_ : Module K V)\n      (m : (n : ℕ) → MultilinearMap K (fun _ : Fin n => V) V),\n      m 0 = 0 ∧ (∀ n, Odd n → m n = 0) ∧ stasheff m ∧\n        ∃ n, 2 < n ∧ m n ≠ 0",
+  "solution": {
+    "problem_id": "mo-396641",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180830",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T10:46:27.810531+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:56:57Z"
+}

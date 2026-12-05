@@ -1,0 +1,36 @@
+{
+  "id": "mo-67334",
+  "title": "A generalization of covering designs  and lottery wheels",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/67334",
+  "module": "OMAStatements.S_mo_67334",
+  "file": "statements/mo-67334.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-67334.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is inspired by a recent problem . A $(v,k,t)$ covering design is a pair $(V,B)$ where $V$ is a set of $v$ points and $B$ is a family of $k$ point subsets (called blocks) such that every t points from $V$ is in at least one common block. The La Jolla covering repository lists (among other things) the best known covering designs (judged by fewest blocks) for many $v \\lt 100, k\\le 25$ $t \\le 8$. In this question I am only interested in $t=2.$\n\nTo avoid some trivialities later I'd like to relax the definition and allow blocks to have less than $k$ points. For example $B=\\lbrace 12345,12678,13458,34567 \\rbrace$ is an optimal $(8,5,2)$ covering design under the usual definition but under the relaxed definition would not be optimal because the first block can be reduced to $2345$ and still leave all pairs covered. \n\nThe question raised in the recent problem was to find a minimal family of 5 point blocks from a 50 point set such that each of the $\\binom{50}{5}$ 5-point sets has at least one pair in at least one common block. I manage to get it to $42$ blocks and Douglas Zare to 37 blocks. The technique was to partition the points into $4$ groups, choose a good $ (v,5,2)$ …",
+  "lean": "theorem main :\n    (∀ b ∈ ({{1, 2, 3, 4, 5}, {1, 2, 6, 7, 8}, {1, 3, 4, 5, 8}, {3, 4, 5, 6, 7}} :\n        Finset (Finset ℕ)), b.card = 5 ∧ b ⊆ V) ∧\n    CoversPairs {{1, 2, 3, 4, 5}, {1, 2, 6, 7, 8}, {1, 3, 4, 5, 8}, {3, 4, 5, 6, 7}} ∧\n    (∀ F : Finset (Finset ℕ), (∀ b ∈ F, b.card = 5 ∧ b ⊆ V) → CoversPairs F → 4 ≤ F.card) ∧\n    CoversPairs {{2, 3, 4, 5}, {1, 2, 6, 7, 8}, {1, 3, 4, 5, 8}, {3, 4, 5, 6, 7}}",
+  "solution": {
+    "problem_id": "mo-67334",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180896",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T10:46:23.135273+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:56:45Z"
+}

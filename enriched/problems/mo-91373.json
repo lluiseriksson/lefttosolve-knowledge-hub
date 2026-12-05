@@ -1,0 +1,36 @@
+{
+  "id": "mo-91373",
+  "title": "A non-distinct system of representative edges",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/91373",
+  "module": "OMAStatements.S_mo_91373",
+  "file": "statements/mo-91373.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-91373.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following problem:\n\nLet $ \\mathcal{G} = (G_{i})\\_{i} $ be a collection of graphs on the same vertex set. I would like to find a \"system of representative edges\" $ f : \\mathcal{G} \\rightarrow \\bigcup_{i} E(G_{i}) $ such that $ f(G_{i}) \\in E(G_{i}) $ and for each $ i, j $ either $ f(G_{i}) = f(G_{j}) $ or $ f(G_{i}) \\cap f(G_{j}) = \\emptyset $.\n\nIn other words, out of each graph we choose one representative edge. Edges $ e_{1} $ and $ e_{2} $ chosen for any two graphs need to either be non-overlapping or identiacal.\n\nThis clearly looks very similar to special case of a system of distinct representatives for hypergraphs. However, as noted above, in my case the edges need not be distinct.\n\nAn even more specialized case of this problem, where each $ G_{i} $ is a biclique naturally emerges when considering CNF formulae (in this case the two partitions contain positive and negative literals respectively).\n\nQuestions: Has such or similar problem been considered in the literature? What theorems apart from Kőnig's theorem and Hall's marriage theorem could serve as existence criteria or analysis tools for the presented problem.\n\nI will be most grateful for your help.",
+  "lean": "theorem main : ∀ (ι α : Type) [Fintype ι] [DecidableEq α] (t : ι → Finset α),\n    (∀ s : Finset ι, s.card ≤ (s.biUnion t).card) → ∃ f : ι → α, Function.Injective f ∧ ∀ x, f x ∈ t x",
+  "solution": {
+    "problem_id": "mo-91373",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180745",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T10:47:25.926848+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:56:56Z"
+}

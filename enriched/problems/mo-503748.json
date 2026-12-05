@@ -1,0 +1,37 @@
+{
+  "id": "mo-503748",
+  "title": "Control of an ODE to attain target",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/503748",
+  "module": "OMAStatements.S_mo_503748",
+  "file": "statements/mo-503748.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503748.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following ODE system:\n$$\n\\begin{aligned}\ndR_1(t) &= -\\lambda_1 R_1(t)\\,dt + \\lambda_1 \\left( \\beta_0 - \\beta_1 R_1(t) + \\beta_2 R_2(t) \\right) C\\,dt, \\\\\ndR_2(t) &= -\\lambda_2 R_2(t)\\,dt + \\lambda_2 \\left( \\beta_0 - \\beta_1 R_1(t) + \\beta_2 R_2(t) \\right)^2 dt.\n\\end{aligned}\n$$\nwith $\\beta_0, \\beta_1, \\beta_2$ positive.\nAssume that at time zero, the quantity\n$$\n\\phi_0 := \\beta_0 - \\beta_1 R_1(0) + \\beta_2 R_2(0)\n$$\nis strictly negative. I wonder if I can chose $C$ negative enough, so that $R_1$ reachs some fixed $r^* \\in \\mathbb{R}^+$.\n\nThe intuition is that, under an Euler scheme, the first time step allows $ R_1(t) $ to increase arbitrarily fast by choosing $ C$ sufficiently negative, while $ R_2(t) $ remains under control for short times.\n\nHow can this intuition be made rigorous in continuous time?",
+  "lean": "theorem main :\n    ∀ (l₁ l₂ β₀ β₁ β₂ a b r : ℝ), 0 < l₁ → 0 < l₂ → 0 < β₀ → 0 < β₁ → 0 < β₂ →\n      β₀ - β₁ * a + β₂ * b < 0 → a < r →\n      ∃ C₀ : ℝ, C₀ < 0 ∧ ∀ C : ℝ, C ≤ C₀ →\n        ∃ t : ℝ, 0 < t ∧ ∃ R₁ R₂ : ℝ → ℝ, R₁ 0 = a ∧ R₂ 0 = b ∧\n          (∀ s ∈ Set.Icc (0 : ℝ) t,\n            HasDerivWithinAt R₁\n              (-l₁ * R₁ s + l₁ * (β₀ - β₁ * R₁ s + β₂ * R₂ s) * C) (Set.Icc 0 t) s ∧\n            HasDerivWithinAt R₂\n              (-l₂ * R₂ s + l₂ * (β₀ - β₁ * R₁ s + β₂ * R₂ s) ^ 2) (Set.Icc 0 t) s) ∧\n          R₁ t = r",
+  "solution": {
+    "problem_id": "mo-503748",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180789",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T10:50:15.120097+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:56:52Z"
+}

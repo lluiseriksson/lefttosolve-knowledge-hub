@@ -1,0 +1,36 @@
+{
+  "id": "mo-403543",
+  "title": "Reconstructing elements of $\\mathbb Q$ in $\\mathbb Z_p$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/403543",
+  "module": "OMAStatements.S_mo_403543",
+  "file": "statements/mo-403543.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403543.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Can a rational number $a/b$ (with $b$ coprime to a prime number $p$) be recovered efficiently from a $p$-adic expansion of the form\n$$\\frac{a}{b}=\\sum_{j=0}^\\infty x_jp^j,\\ x_j\\in\\{0,\\ldots,p-1\\}\\ ?$$\n\n(The prime $p$ is typically fairly small.)\n\nSuppose I have an approximation\n$\\sum_{j=0}^Nx_jp^j$ congruent to $a/b\\pmod{p^{N+1}}$\nsuch that $N\\log p>\\log a+\\log b$ (where the inequality is not too sharp, say the difference is at least equal to some not too small constant $C=C(p)$), can I recover $a$ and $b$ easily from its first $(N+1)$ $p$-adic digits $x_0,\\ldots,x_n$ in $\\{0,\\ldots,p-1\\}$?\n\nIn a perfect world this would be done by an analogue of the continued fraction expansion. I am ignorant if such a thing\nsurvived the Big-Bang.\n\nThis would be useful in some circonstances where $p$-adic computations are much easier than computations with real (or rational) numbers.",
+  "lean": "theorem main :\n    (∀ (p N : ℕ) (x : Fin (N + 1) → ℕ) (a : ℤ) (b : ℕ),\n      2 ≤ p →\n      (∀ j, x j < p) →\n      0 < b →\n      Nat.Coprime a.natAbs b →\n      (b : ℤ) * (padicTrunc p N x : ℤ) ≡ a [ZMOD (p ^ (N + 1) : ℤ)] →\n      2 * a.natAbs * b < p ^ (N + 1) →\n      eeaR (p ^ (N + 1)) (padicTrunc p N x) (2 * Nat.log 2 (p ^ (N + 1)) + 2) = 0 ∧\n      ∃ k : ℕ, 1 ≤ k ∧ k ≤ 2 * Nat.log 2 (p ^ (N + 1)) + 2 ∧\n        eeaR (p ^ (N + 1)) (padicTrunc p N x) k = a.natAbs ∧\n        (eeaT (p ^ (N + 1)) (padicTrunc p N x) k).natAbs = b ∧\n        eeaT (p ^ (N + 1)) (padicTrunc p N x) k ≠ 0 ∧\n        a * eeaT (p ^ (N + 1)) (padicTrunc p N x) k =\n          (b : ℤ) * (eeaR (p ^ (N + 1)) (padicTrunc p N x) k : ℤ) ∧\n        (eeaR (p ^ (N + 1)) (padicTrunc p N x) k : ℚ) /\n          (eeaT (p ^ (N + 1)) (padicTrunc p N x) k : ℚ) = (a : ℚ) / (b : ℚ)) ∧\n    (∀ (p N A B : ℕ) (x : Fin (N + 1) → ℕ) (a : ℤ) (b : ℕ),\n      2 ≤ p →\n      (∀ j, x j < p) →\n      2 * A * B < p ^ (N + 1) →\n      0 < b →\n      Nat.Coprime a.natAbs b →\n      a.natAbs ≤ A →\n      b ≤ B →\n      (b : ℤ) * (padicTrunc p N x : ℤ) ≡ a [ZMOD (p ^ (N + 1) : ℤ)] →\n      (∀ (a' : ℤ) (b' : ℕ), 0 < b' → a'.natAbs ≤ A → b' ≤ B →\n        (b' : ℤ) * (padicTrunc p N x : ℤ) ≡ a' [ZMOD (p ^ (N + 1) : ℤ)] →\n        a' * (b : ℤ) = a * (b' : ℤ) ∧ (a' : ℚ) / (b' : ℚ) = (a : ℚ) / (b : ℚ)) ∧\n      (let M := p ^ (N + 1)\n       let u := padicTrunc p N x\n       let k := wangIndex M u A\n       1 ≤ k ∧ k ≤ 2 * Nat.log 2 M + 2 ∧\n       eeaR M u k = a.natAbs ∧\n       (eeaT M u k).natAbs = b ∧\n       eeaT M u k ≠ 0 ∧\n       a * eeaT M u k = (b : ℤ) * (eeaR M u k : ℤ) ∧\n       wangReconstruct M u A = (a : ℚ) / (b : ℚ))) ∧\n    (∀ (p : ℕ) (C : ℝ), 2 ≤ p →\n      ∃ (N : ℕ) (x : Fin (N + 1) → ℕ) (a₁ : ℤ) (b₁ : ℕ) (a₂ : ℤ) (b₂ : ℕ),\n        (∀ j, x j < p) ∧\n        0 < b₁ ∧ 0 < b₂ ∧\n        Nat.Coprime b₁ p ∧ Nat.Coprime b₂ p ∧\n        Nat.Coprime a₁.natAbs b₁ ∧ Nat.Coprime a₂.natAbs b₂ ∧\n        (b₁ : ℤ) * (padicTrunc p N x : ℤ) ≡ a₁ [ZMOD (p ^ (N + 1) : ℤ)] ∧\n        (b₂ : ℤ) * (padicTrunc p N x : ℤ) ≡ a₂ [ZMOD (p ^ (N + 1) : ℤ)] ∧\n        C * (a₁.natAbs : ℝ) * (b₁ : ℝ) < (p ^ (N + 1) : ℝ) ∧\n        C * (a₂.natAbs : ℝ) * (b₂ : ℝ) < (p ^ (N + 1) : ℝ) ∧\n        (a₁ : ℚ) / (b₁ : ℚ) ≠ (a₂ : ℚ) / (b₂ : ℚ))",
+  "solution": {
+    "problem_id": "mo-403543",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180880",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T10:46:21.972282+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:56:59Z"
+}

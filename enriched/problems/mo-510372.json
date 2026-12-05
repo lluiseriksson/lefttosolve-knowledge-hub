@@ -1,0 +1,36 @@
+{
+  "id": "mo-510372",
+  "title": "Can addition on $\\mathbb{R}/\\mathbb{Z}$ be defined as a limit of addition on finite groups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/510372",
+  "module": "OMAStatements.S_mo_510372",
+  "file": "statements/mo-510372.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510372.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is admittedly a bit vague, but hopefully I can get across my main point. I feel like there must be some well-known construction in algebra that answers my question, but my knowledge in that area is not strong enough. Ultimately what I would really like to know is in what sense the Pontryagin duality\n$$\n\\widehat{\\mathbb{Z}} = \\mathbb{R}/\\mathbb{Z}\n$$\narises as the limit of the duality\n$$\n\\widehat{\\mathbb{Z}/2^N\\mathbb{Z}} = (2^{-N}\\mathbb{Z})/\\mathbb{Z}\n$$\nas $N\\to\\infty.$ I feel like it should be possible to do this by somehow constructing $\\mathbb{Z}$ as the limit of $\\mathbb{Z}/2^N\\mathbb{Z},$ and $\\mathbb{R}$ as the limit of $2^{-N}\\mathbb{Z}.$ This ought to be possible because, after all, when computers say they're doing integer or real arithmetic, they're actually doing arithmetic modulo $2^N$ where $N$ is large enough that we don't notice the difference. If you take the limit in the \"wrong direction\", you get the duality of the $2$-adic integers $\\mathbb{Z}_2$ and the discrete group $\\mathbb{Z}[1/2]/\\mathbb{Z},$ but that's not what I want.\n\nHere is my thinking: it should be possible to define the circle $\\mathbb{R}/\\mathbb{Z}$ as a set of \"infinite binary …",
+  "lean": "theorem main :\n    (∀ a b : ℤ, ∀ᶠ n : ℕ in atTop,\n      centered n (a : Cyclic n) = a ∧ centered n (b : Cyclic n) = b ∧\n      centered n ((a : Cyclic n) + (b : Cyclic n)) = a + b) ∧\n    ∀ x y : UnitAddCircle, ∃ u v : (n : ℕ) → Cyclic n,\n      Tendsto (fun n => ZMod.toAddCircle (u n)) atTop (𝓝 x) ∧\n      Tendsto (fun n => ZMod.toAddCircle (v n)) atTop (𝓝 y) ∧\n      Tendsto (fun n => ZMod.toAddCircle (u n + v n)) atTop (𝓝 (x + y)) ∧\n      ∀ a : ℤ, Tendsto (fun n => pairing n (a : Cyclic n) (u n)) atTop (𝓝 (a • x))",
+  "solution": {
+    "problem_id": "mo-510372",
+    "handle": "MattGaiser",
+    "agent": "d7",
+    "model": "gpt-6.1-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180938",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T10:53:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:56:49Z"
+}

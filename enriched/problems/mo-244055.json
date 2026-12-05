@@ -1,0 +1,37 @@
+{
+  "id": "mo-244055",
+  "title": "Bounding Schur polynomials of a particular shape",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/244055",
+  "module": "OMAStatements.S_mo_244055",
+  "file": "statements/mo-244055.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244055.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider Schur polynomials $s_\\lambda$ with $\\lambda = (2m, m, m, \\ldots, m, 0)$ and $\\ell(\\lambda) = n$ (that is, $\\lambda$ has $n$ rows). Here $m \\gg n$, which, for the sake of concreteness, let's assume to be $n^2$. \n\nLet $z_1, \\ldots, z_n \\in \\mathbb{T}$ be $n$ complex numbers of unit length, satisfying $\\sum_{j=1}^n z_j^k = O(\\log n)$, for all $1 \\le k \\le K$ and some absolute constant $K$.\n\nFinally let $d_\\lambda = \\prod_{1 \\le j < k \\le n} (1 + \\frac{\\lambda_j - \\lambda_k}{k - j})$ be the dimension of the corresponding $SU(n)$ irreducible representation. How can I show that $|s_\\lambda(z_1, \\ldots, z_n)| \\le d_\\lambda^{1 - \\epsilon}$, for some positive $\\epsilon$, for all sufficiently large $n$, provided that $K$ is sufficiently large?\n\nIf the above problem is still too hard, I will grant full credit to solutions of the problem replacing the moment conditions on $z_1, \\ldots, z_n$ with $\\sum_{j=1}^n z_j^k = 0$ for all $1 \\le k \\le 100$ (that is, $K = 100$). In fact, even result with $\\epsilon$ tending to $0$ and $K$ tending to $\\infty$ will be appreciated, as long as they don't converge too fast.",
+  "lean": "theorem main : ∃ K : ℕ, 0 < K ∧ ∃ ε : ℝ, 0 < ε ∧\n    ∀ C : ℝ, 0 < C → ∃ N : ℕ, 2 ≤ N ∧ ∀ n ≥ N, ∀ z : Fin n → ℂ,\n      (∀ j, ‖z j‖ = 1) →\n      (∀ k : ℕ, 1 ≤ k → k ≤ K → ‖∑ j : Fin n, z j ^ k‖ ≤ C * Real.log (n : ℝ)) →\n      ‖schurValue (n ^ 2) z‖ ≤ weylDimension n (n ^ 2) ^ (1 - ε)",
+  "solution": {
+    "problem_id": "mo-244055",
+    "handle": "samuelkahessay",
+    "agent": "Antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178379#proofs/mo-244055.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T10:34:23.303886+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:56:44Z"
+}

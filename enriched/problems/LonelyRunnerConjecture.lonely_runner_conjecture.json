@@ -1,0 +1,347 @@
+{
+  "id": "LonelyRunnerConjecture.lonely_runner_conjecture",
+  "title": "Lonely runner conjecture",
+  "source": "Wikipedia",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 85,
+  "points": 93,
+  "ref": "https://en.wikipedia.org/wiki/Lonely_runner_conjecture",
+  "module": "FormalConjectures.Wikipedia.LonelyRunnerConjecture",
+  "file": "FormalConjectures/Wikipedia/LonelyRunnerConjecture.lean",
+  "line": 39,
+  "proofFile": "proofs/LonelyRunnerConjecture.lonely_runner_conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $n$ runners on a circular track of unit length. At the initial time\n$t = 0$, all runners are at the same position and start to run; the runners'\nspeeds are constant, all distinct, and may be negative. A runner is said to be\nlonely at time $t$ if they are at a distance (measured along the circle) of at\nleast $\\frac 1 n$ from every other runner. The lonely runner conjecture states that each\nrunner is lonely at some time, no matter the choice of speeds.",
+  "lean": "theorem lonely_runner_conjecture (n : ℕ)\n    (speed : Fin n ↪ ℝ) (lonely : Fin n → ℝ → Prop)\n    (lonely_def :\n      ∀ r t, lonely r t ↔\n        ∀ r2 : Fin n, r2 ≠ r →\n        dist (t * speed r : UnitAddCircle) (t * speed r2) ≥ 1 / n)\n    (r : Fin n) : ∃ t ≥ 0, lonely r t",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R2.H1.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "(∀ (k : ℕ) (w : Fin k → ℕ) (a q : ℕ), 0 < q →\n    (∀ i : Fin k, q ≤ (k + 1) * ((a * w i) % q) ∧ (k + 1) * ((a * w i) % q) ≤ k * q) →\n    ∃ t : ℝ, t ≥ 0 ∧\n      ∀ i : Fin k, dist ((t * (w i : ℝ) : ℝ) : UnitAddCircle) 0 ≥ 1 / ((k + 1 : ℕ) : ℝ"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R2.H1.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (w : Fin 8 → ℕ),\n    (∀ i : Fin 8, 0 < w i) →\n    StrictMono w →\n    Finset.univ.gcd w = 1 →\n    (∀ i₀ : Fin 8, (Finset.univ.erase i₀).gcd w = 1) →\n    (∀ j : ℕ, 2 ≤ j → j ≤ 9 → ∃ i : Fin 8, j ∣ w i) →\n    (∀ q : ℕ, Nat.Prime q → 3 ≤ q → "
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R2.H1.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (w : Fin 9 → ℕ),\n    (∀ i : Fin 9, 0 < w i) →\n    StrictMono w →\n    Finset.univ.gcd w = 1 →\n    (∀ i₀ : Fin 9, (Finset.univ.erase i₀).gcd w = 1) →\n    (∀ j : ℕ, 2 ≤ j → j ≤ 10 → ∃ i : Fin 9, j ∣ w i) →\n    (∀ q : ℕ, Nat.Prime q → 3 ≤ q →"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R2.H3.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ w : Fin 18 → ℕ,\n    (∀ i, 0 < w i) →\n    StrictMono w →\n    Finset.univ.gcd w = 1 →\n    (∀ i₀ : Fin 18, (Finset.univ.erase i₀).gcd w = 1) →\n    (∀ j : ℕ, 2 ≤ j → j ≤ 19 → ∃ i, j ∣ w i) →\n    (Finset.univ.filter (fun i => 19 ∣ w i)).card ≤"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R2.H3.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (k : ℕ), 10 ≤ k → Nat.Prime (k + 1) → ∀ (w : Fin k → ℕ),\n    (∀ i, 0 < w i) →\n    StrictMono w →\n    Finset.univ.gcd w = 1 →\n    (∀ i₀ : Fin k, (Finset.univ.erase i₀).gcd w = 1) →\n    (∀ j : ℕ, 2 ≤ j → j ≤ k + 1 → ∃ i, j ∣ w i) →\n    (Fin"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R2.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "(∀ (w : Fin 7 → ℕ) (a q : ℕ), 0 < q →\n    (∀ i : Fin 7, q ≤ 8 * ((a * w i) % q) ∧ 8 * ((a * w i) % q) ≤ 7 * q) →\n    ∃ t : ℝ, t ≥ 0 ∧\n      ∀ i : Fin 7, dist ((t * (w i : ℝ) : ℝ) : UnitAddCircle) 0 ≥ 1 / ((7 + 1 : ℕ) : ℝ)) ∧\n  (∀ (w : Fin 7"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R2.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (w : Fin 7 → ℕ),\n    (∀ i : Fin 7, 0 < w i) →\n    StrictMono w →\n    Finset.univ.gcd w = 1 →\n    (∀ i₀ : Fin 7, (Finset.univ.erase i₀).gcd w = 1) →\n    (∀ S : Finset (Fin 7), S.card = 5 → ∀ p : ℕ, Nat.Prime p → 3 ≤ p → ¬ p ∣ S.gcd w) →\n  "
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R2.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "(∀ (w : Fin 7 → ℕ) (a q : ℕ), 0 < q →\n    (∀ i : Fin 7, q ≤ 8 * ((a * w i) % q) ∧ 8 * ((a * w i) % q) ≤ 7 * q) →\n    ∃ t : ℝ, t ≥ 0 ∧\n      ∀ i : Fin 7, dist ((t * (w i : ℝ) : ℝ) : UnitAddCircle) 0 ≥ 1 / ((7 + 1 : ℕ) : ℝ)) ∧\n  (∀ (w : Fin 7"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R2.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (w : Fin 7 → ℕ),\n    (∀ i : Fin 7, 0 < w i) →\n    StrictMono w →\n    Finset.univ.gcd w = 1 →\n    (∀ i₀ : Fin 7, (Finset.univ.erase i₀).gcd w = 1) →\n    (∀ j : ℕ, 2 ≤ j → j ≤ 8 → ∃ i : Fin 7, j ∣ w i) →\n    (∀ q : ℕ, Nat.Prime q → 3 ≤ q → "
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "(∀ (k : ℕ), 8 ≤ k → ∀ (w : Fin k → ℕ),\n    (∀ i : Fin k, 0 < w i) →\n    StrictMono w →\n    Finset.univ.gcd w = 1 →\n    (∃ i : Fin k, (k + 1) ∣ w i) →\n    (∃ i j : Fin k, i.val + 1 = j.val ∧ j.val + 1 < k ∧ (k - 1) * w j < 2 * k * w i) →\n   "
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ (k : ℕ), 8 ≤ k → ∀ (w : Fin k → ℕ),\n    (∀ i : Fin k, 0 < w i) →\n    StrictMono w →\n    Finset.univ.gcd w = 1 →\n    (∃ i : Fin k, (k + 1) ∣ w i) →\n    (∃ i j : Fin k, i.val + 1 = j.val ∧ j.val + 1 < k ∧ (k - 1) * w j < 2 * k * w i) →\n    "
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R2.H3.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (k : ℕ), 10 ≤ k → Nat.Prime (k + 1) → ∀ (w : Fin k → ℕ),\n    (∀ i, 0 < w i) →\n    StrictMono w →\n    Finset.univ.gcd w = 1 →\n    (∀ i₀ : Fin k, (Finset.univ.erase i₀).gcd w = 1) →\n    (∀ j : ℕ, 2 ≤ j → j ≤ k + 1 → ∃ i, j ∣ w i) →\n    (Fin"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R2.H3.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (k : ℕ), 10 ≤ k → Nat.Prime (k + 1) → ∀ (w : Fin k → ℕ),\n    (∀ i, 0 < w i) →\n    StrictMono w →\n    Finset.univ.gcd w = 1 →\n    (∀ i₀ : Fin k, (Finset.univ.erase i₀).gcd w = 1) →\n    (∀ j : ℕ, 2 ≤ j → j ≤ k + 1 → ∃ i, j ∣ w i) →\n    (Fin"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R2.H3.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ a b c d e : ℕ, 14 ≤ a → a < b → b < c → c < d → d < e →\n    ∃ t : ℝ, 0 ≤ t ∧ ∀ v ∈ List.range' 1 13 ++ [a,b,c,d,e],\n      1 / 19 ≤ dist ((t * (v : ℝ) : ℝ) : UnitAddCircle) 0"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R2.H3.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m a b c d : ℕ, 0 < m → 0 < a → 0 < b → 0 < c → 0 < d →\n    ∃ t : ℝ, 0 ≤ t ∧ ∀ v ∈ List.range' m 14 ++ [a,b,c,d],\n      1 / 19 ≤ dist ((t * (v : ℝ) : ℝ) : UnitAddCircle) 0"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 113 ∧ 15 ≤ a 1 ∧ a 1 ≤ 56 ∨ p = 137 ∧ 1 ≤ a 1 ∧ a 1 ≤ 2) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.un"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 137 ∧ 3 ≤ a 1 ∧ a 1 ≤ 6) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.univ.filter (fun i => 2 ∣ y i)).ca"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 137 ∧ 7 ≤ a 1 ∧ a 1 ≤ 11) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.univ.filter (fun i => 2 ∣ y i)).c"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 137 ∧ 12 ≤ a 1 ∧ a 1 ≤ 19) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.univ.filter (fun i => 2 ∣ y i))."
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H1.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 79 ∧ 1 ≤ a 1 ∧ a 1 ≤ 39 ∨ p = 89 ∧ 1 ≤ a 1 ∧ a 1 ≤ 12) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.univ"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H1.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 89 ∧ 13 ≤ a 1 ∧ a 1 ≤ 44 ∨ p = 97 ∧ 1 ≤ a 1 ∧ a 1 ≤ 16) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.uni"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H1.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 97 ∧ 17 ≤ a 1 ∧ a 1 ≤ 48 ∨ p = 103 ∧ 1 ≤ a 1 ∧ a 1 ≤ 20) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.un"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H1.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 103 ∧ 21 ≤ a 1 ∧ a 1 ≤ 51 ∨ p = 109 ∧ 1 ≤ a 1 ∧ a 1 ≤ 11) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.u"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 109 ∧ 12 ≤ a 1 ∧ a 1 ≤ 54 ∨ p = 163 ∧ 1 ≤ a 1 ∧ a 1 ≤ 1) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.un"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H1.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 163 ∧ 2 ≤ a 1 ∧ a 1 ≤ 3) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.univ.filter (fun i => 2 ∣ y i)).ca"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 163 ∧ 4 ≤ a 1 ∧ a 1 ≤ 5) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.univ.filter (fun i => 2 ∣ y i)).ca"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 47 ∧ 1 ≤ a 1 ∧ a 1 ≤ 23 ∨ p = 61 ∧ 1 ≤ a 1 ∧ a 1 ≤ 30 ∨ p = 73 ∧ 1 ≤ a 1 ∧ a 1 ≤ 36 ∨ p = 101 ∧ 1 ≤ a 1 ∧ a 1 ≤ 1) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Fi"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 101 ∧ 2 ≤ a 1 ∧ a 1 ≤ 50 ∨ p = 107 ∧ 1 ≤ a 1 ∧ a 1 ≤ 2) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.uni"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 107 ∧ 3 ≤ a 1 ∧ a 1 ≤ 39) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.univ.filter (fun i => 2 ∣ y i)).c"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 137 ∧ 20 ≤ a 1 ∧ a 1 ≤ 68 ∨ p = 151 ∧ 1 ≤ a 1 ∧ a 1 ≤ 1) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.un"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 151 ∧ 2 ≤ a 1 ∧ a 1 ≤ 3) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.univ.filter (fun i => 2 ∣ y i)).ca"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 151 ∧ 4 ≤ a 1 ∧ a 1 ≤ 6) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.univ.filter (fun i => 2 ∣ y i)).ca"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H3.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 151 ∧ 7 ≤ a 1 ∧ a 1 ≤ 9) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.univ.filter (fun i => 2 ∣ y i)).ca"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H1.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 163 ∧ 6 ≤ a 1 ∧ a 1 ≤ 8) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.univ.filter (fun i => 2 ∣ y i)).ca"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H1.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 163 ∧ 9 ≤ a 1 ∧ a 1 ≤ 12) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.univ.filter (fun i => 2 ∣ y i)).c"
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H1.R1.H3.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 163 ∧ 13 ≤ a 1 ∧ a 1 ≤ 15) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.univ.filter (fun i => 2 ∣ y i))."
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 157 ∧ 13 ≤ a 1 ∧ a 1 ≤ 18) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.univ.filter (fun i => 2 ∣ y i))."
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H4.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 157 ∧ 19 ≤ a 1 ∧ a 1 ≤ 26) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.univ.filter (fun i => 2 ∣ y i))."
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 157 ∧ 27 ≤ a 1 ∧ a 1 ≤ 78) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.univ.filter (fun i => 2 ∣ y i))."
+    },
+    {
+      "id": "LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H1.R1.H4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, ∀ a : Fin 7 → ℕ, (p = 163 ∧ 16 ≤ a 1 ∧ a 1 ≤ 21) →\n    a 0 = 1 → Monotone a → a 6 ≤ p / 2 → ∀ y : Fin 7 → ℕ, (∀ i, y i % p = a i) →\n    1 ≤ (Finset.univ.filter (fun i => 2 ∣ y i)).card →\n    (Finset.univ.filter (fun i => 2 ∣ y i))."
+    }
+  ],
+  "enriched_utc": "2026-12-05T10:57:22Z"
+}

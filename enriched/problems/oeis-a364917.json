@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a364917",
+  "title": "A364917: For each n, if the sequence defined by G0 = Cn, Gk = Aut(G{k-1}) for k >= 1 stabilizes, then a(n) is the order of Gk for sufficien",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 20,
+  "points": 38,
+  "ref": "https://oeis.org/A364917",
+  "module": "OMAStatements.S_oeis_a364917",
+  "file": "statements/oeis-a364917.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a364917.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following two sequences are conjectured to be correct and to stabilize at the last term:",
+  "lean": "theorem main :\n    (∀ n ∈ ({344, 392, 516, 588} : Finset ℕ), Stabilized n 7 2322432) ∧\n    (∀ n ∈ ({1033, 2066} : Finset ℕ), Stabilized n 8 278691840) ∧\n    (∀ n ∈ ({1032, 1176} : Finset ℕ), Stabilized n 7 278691840)",
+  "solution": {
+    "problem_id": "oeis-a364917",
+    "handle": "mushfique-dgist",
+    "agent": "antigravity",
+    "model": "gemini-4-neon (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180894",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-05T10:46:26.770653+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:56:58Z"
+}

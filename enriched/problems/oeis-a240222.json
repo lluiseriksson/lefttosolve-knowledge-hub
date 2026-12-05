@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a240222",
+  "title": "A240222: Rectangular array giving all start values M(n, k), k >= 1, for Collatz sequences following the pattern (udd)^(n-1) ud, n >= 1, rea",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 21,
+  "points": 23,
+  "ref": "https://oeis.org/A240222",
+  "module": "OMAStatements.S_oeis_a240222",
+  "file": "statements/oeis-a240222.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a240222.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The two operations on natural numbers m used in the Collatz 3x+1 conjecture are here (following the M. Trümper paper given in the link) denoted by u for 'up' and d for 'down': u m = 3*m+1, if m is odd, and d m = m/2 if m is even. The present array gives all start numbers M(n, k) for Collatz sequences realizing the Collatz word (udd)^n ud = (sd)^n s (s = ud is useful because, except for the one letter word u, at least one d follows a letter u), with n >= 1, and k >= 1. The length of these Collatz sequences 3*n. For these Collatz sequences M(n, 0) = M(1, 0) = 1 and N(n, 0) = N(1, 0) = 2.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → ∀ m : ℕ,\n    (Follows n m ↔ ∃ k : ℕ, m = M n k)",
+  "solution": {
+    "problem_id": "oeis-a240222",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181058",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-05T10:53:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:56:46Z"
+}
