@@ -1,0 +1,37 @@
+{
+  "id": "mo-321191",
+  "title": "Proving that the exterior algebra is symmetric via the polynomial ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/321191",
+  "module": "OMAStatements.S_mo_321191",
+  "file": "statements/mo-321191.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321191.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a finite dimensional algebra $A$ over a field $K$ is called Frobenius in case $A \\cong D(A)$ as right modules, and it is called symmetric in case $A \\cong D(A)$ as bimodules (where $D=Hom_K(-,K)$).\n\nIt is known that the Koszul dual algebra $A^{!}$ of an Artin-Schelter regular Koszulalgebra $A$ is a finite dimensional Frobenius algebra.\n\nQuestion 1: In case $A=K[x_1,...,x_n]$ is the polnyomial ring in $n$ variables over a field $K$ of characteristic 0, $A^{!}$ is an exterior algebra and in case I made no mistake this should be symmetric if and only if $n$ is odd. My question is whether one can prove this just by looking at $K[x_1,...,x_n]$. Or asked differently: What property corresponds to being symmetric in $K[x_1,...,x_n]$, if there is any? (so $K[x_1,...,x_n]$ should have this property only for odd $n$)\n\nQuestion 2 (more general): Is there a condition on $A$ that describes when $A^{!}$ is a symmetric algebra?",
+  "lean": "theorem main :\n    (∀ (K : Type*) [Field K] [CharZero K] (n : ℕ),\n      (IsSymmetric K (ExteriorAlgebra K (Fin n → K)) ↔ cyclicJacobian K n = 1) ∧\n      (cyclicJacobian K n = 1 ↔\n        ∃ d : ℕ, ringKrullDim (MvPolynomial (Fin n) K) = d ∧ (d = 0 ∨ Odd d))) ∧\n    (∀ (K I : Type*) [Field K] [Fintype I] (R : Submodule K (I × I → K))\n      [FiniteDimensional K (QuadraticDual R)],\n      IsSymmetric K (QuadraticDual R) ↔ HasCyclicTable R)",
+  "solution": {
+    "problem_id": "mo-321191",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84468",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T21:18:39.271424+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:33:28Z"
+}

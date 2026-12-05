@@ -1,0 +1,37 @@
+{
+  "id": "mo-409207",
+  "title": "Weakening of weak Lefschetz theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/409207",
+  "module": "OMAStatements.S_mo_409207",
+  "file": "statements/mo-409207.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409207.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there some sort of general condition that implies for a closed immersion of projective complex varieties $i:Z\\hookrightarrow X$, the map on the $n$-th homology sends non $p$-divisible elements to non $p$-divisible ones? I am particularly interested in the non-torsion elements i.e. for the generators of the non-torsion part of $H_n(Z)$ their image is either torsion or non $p$-divisible non-torsion. (for some prime $p$)\n\nThis is a weakening of the weak Lefschetz which gives us an isomorphism on the homology, so I am expecting the conditions for something like this to be much more relaxed than the Lefschetz's theorem, for example I am interested in the cases where the varieties are not necessarily smooth or irreducible.\n\nAnother situation that this can happen is when the homology of the closed sub-variety split injects into the homology of the larger variety. Are there conditions studying when this kind of split injection can happen? (for example when the closed sub-variety is a retract of the larger one.)",
+  "lean": "theorem main :\n    ∀ (A B : Type) [AddCommGroup A] [AddCommGroup B]\n      (f : A →+ B) (g : B →+ A) (p : ℕ) (d : ℤ),\n      p.Prime → IsCoprime d (p : ℤ) →\n      (∀ x : A, g (f x) = d • x) →\n      ∀ x : A, (¬ ∃ y : A, (p : ℤ) • y = x) →\n        ¬ ∃ y : B, (p : ℤ) • y = f x",
+  "solution": {
+    "problem_id": "mo-409207",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200368",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T21:26:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:33:46Z"
+}

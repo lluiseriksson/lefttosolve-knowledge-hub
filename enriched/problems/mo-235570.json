@@ -1,0 +1,36 @@
+{
+  "id": "mo-235570",
+  "title": "The necessary sufficient condition for recurrence of a Markovian random walk",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/235570",
+  "module": "OMAStatements.S_mo_235570",
+  "file": "statements/mo-235570.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235570.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\sigma_{1},\\sigma_{2},...$are i.i.d random variables.$S_{0}=0$. Define $S_{n}=S_{0}+\\sum_{i=1}^{n}\\sigma_{i}$, then ${S_{n}}$ is a Markovian random walk. \n\nI want to figure out the necessary sufficient condition for $S_{n}$ to be recurrent.\n\nIt seems natural that if $\\mu = E(\\sigma_{1})\\neq0$, $S_{n}$ must be trasient (By central-limit theorem, $S_{n} \\rightarrow N(n\\mu,n^{2}\\sigma^{2})$ and the chance for $S_{n}$ to return $0$ decays exponentially, so $E_{0}(V_{0}) = \\sum_{n=1}^{\\infty}P_{0}({S_{n}=0}) < \\infty$).\n\nAnd that makes $\\mu=0$ a necessary requirement, which seems natural, too. \n\nBut the question is, is it sufficient? How to prove it or find a counter example? Are there any other properties equivalent to the recurrence of $S_{n}$? \n\nOnly the sketch of the proof is necessary should it be too long or too complicated (detailed proof can be provided by book references or external links). Some intuitive remarks are most appreciated.\n\n************************** Update on 4/8/2016 ***************************\n\nIt seems that I forgot to mention the type of $\\sigma_{n}$, some specifications are expected in subsequent answers(one of the two following):\n\n• $\\sigma_{n}$ is …",
+  "lean": "theorem main : ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (σ : ℕ → Ω → ℤ), (∀ i, Measurable (σ i)) → iIndepFun σ P →\n    (∀ i, IdentDistrib (σ i) (σ 0) P P) →\n    Integrable (fun ω => (σ 0 ω : ℝ)) P → (∫ ω, (σ 0 ω : ℝ) ∂P) = 0 →\n    (∑' n : ℕ, P {ω | (∑ i ∈ Finset.range (n + 1), σ i ω) = 0}) = ⊤",
+  "solution": {
+    "problem_id": "mo-235570",
+    "handle": "jacklarmer",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174246#proofs/mo-235570.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T07:37:17.550514+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:33:45Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-421771",
+  "title": "Handling sums of correlated random variables with a directed path structure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/421771",
+  "module": "OMAStatements.S_mo_421771",
+  "file": "statements/mo-421771.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421771.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently, I've been seeing random variables with the following correlation structure based on directed paths on a graph. For example, there are $16$ directed paths \"directed downwards from the peak\" reaching the $n=4$ steps row in the following image:\n\nFor each edge $e$ of the graph, assign a random variable $X_e$. These $X_e$ are i.i.d. Bernoulli, taking on the value $1$ with probability $1-q$ and the value $-1$ with probability $q$. I'm generally considering $q$ relatively small but independent of graph properties, such as $q=.1$, say, and in general $q<1/2$. Thus with high probability a plurality of the $X_e$ are $1$.\n\nFor a directed path $P$ starting at the top and ending at the bottom row of this graph, I assign the value $\\prod_{e \\in P} X_e $; i.e. the \"value\" of a path is the product of the edges. My interest is in the probability that the sum of the values of the paths $P$ are positive, i.e. $\\mathbb{P}\\left[\\sum_{P} \\prod_{e \\in P} X_e >0\\right]$, in the limit that the graph becomes \"large\" at a fixed small $q$.\n\nFor example, consider a family of the graph above where the bottom row is $n$ directed steps from the peak, then I am curious about\n\n$$\\lim_{n \\to \\infty} …",
+  "lean": "theorem main : ∀ (d : ℕ), 0 < d → ∀ q : ℝ, 0 < q → q < 1/2 → ∀ (Ω : ℕ → Type) [∀ n, Fintype (Ω n)] (w : (n : ℕ) → Ω n → ℝ), (∀ n x, 0 ≤ w n x) → (∀ n, ∑ x, w n x = 1) → ∀ a : (n : ℕ) → Ω n → Fin d → ℤ, ¬ Filter.Tendsto (fun n => ∑ x, w n x * avg q d (win (a n x))) Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "mo-421771",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-421771.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:06:07.117797+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:33:44Z"
+}

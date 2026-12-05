@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2402.05108",
+  "title": "A topological algorithm for the Fourier transform of Stokes data at infinity",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2402.05108",
+  "module": "OMAStatements.S_arxiv_2402_05108",
+  "file": "statements/arxiv-2402.05108.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2402.05108.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that these isomorphisms are compatible with the quasi-Hamiltonian structure on the wild character varieties.\n\nWe give a topological description of the behaviour of Stokes matrices under the Fourier transform from infinity to infinity in a large number of cases of one level. This explicit, algorithmic statement is obtained by building on a recent result of T. Mochizuki about the Fourier transform of Stokes data of irregular connections on the Riemann sphere and by using the language of Stokes local systems due to P. Boalch. In particular, this induces explicit isomorphisms between wild character varieties, in a much larger range of examples than those for which such isomorphisms have previously been written down. We conjecture that these isomorphisms are compatible with the quasi-Hamiltonian structure on the wild character varieties.",
+  "lean": "theorem main : ∀ τ τhat : ℂ, τ ≠ 0 → τhat ≠ 0 →\n    ((∃ s, rankThreeProduct τ s = 1) ↔ τ = 1) ∧\n    ((∃ t, rankTwoProduct τhat t = 1) ↔ τhat = 1)",
+  "solution": {
+    "problem_id": "arxiv-2402.05108",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193434",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T21:29:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:33:31Z"
+}

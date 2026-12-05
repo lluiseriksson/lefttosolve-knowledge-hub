@@ -1,0 +1,36 @@
+{
+  "id": "mo-30421",
+  "title": "In which categories is every coalgebra a sum of its finite-dimensional subcoalgebras?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/30421",
+  "module": "OMAStatements.S_mo_30421",
+  "file": "statements/mo-30421.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-30421.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal V$ be a reasonably nice category — I'm interested in the case when $\\mathcal V$ is $\\mathbb K$-linear for some field $\\mathbb K$, abelian, and has all products and coproducts (hence all limits and colimits, as it is abelian), but I don't mind if you demand similar or weaker properties — with a reasonably nice monoidal structure $\\otimes$. Recall that a (counital coassiciative) coalgebra in $\\mathcal V$ is an object $A\\in\\mathcal V$ along with maps $A \\to 1$ and $A \\to A\\otimes A$ that are coassiciative and counital in the sense that certain diagrams commute. The notion of homomorphism of coalgebras is obvious.\n\nWhen $\\mathcal V = \\text{VECT}$ is the category of vector spaces, then coalgebras satisfy a particular fundamental property that makes them essentially easy. Namely, any coalgebra is $\\text{VECT}$ is the (vector space) sum of its finite-dimensional subcoalgebras. On the other hand, the corresponding statement in $\\text{VECT}^{\\rm op}$ fails: it is not true that every algebra in $\\text{VECT}$ is a pullback of its finite-dimensional quotient algebras. This is in spite of the fact that for many purposes $\\text{VECT}$ and $\\text{VECT}^{\\rm op}$ are equally nice …",
+  "lean": "theorem main : ∀ (K : Type u) [Field K],\n  (∀ (V : Type u) [AddCommGroup V] [Module K V] [Coalgebra K V] (x : V), ∃ S : Submodule K V, Module.Finite K S ∧ stable K V S ∧ x ∈ S) →\n  ∀ (G V : Type u) [Group G] [Finite G] [AddCommGroup V] [Module K V] [Coalgebra K V]\n    (ρ : G →* (V ≃ₗ[K] V)),\n    (∀ g x, Coalgebra.counit (R := K) (ρ g x) = Coalgebra.counit (R := K) x) →\n    (∀ g x, Coalgebra.comul (R := K) (ρ g x) = TensorProduct.map (ρ g).toLinearMap (ρ g).toLinearMap (Coalgebra.comul (R := K) x)) →\n    ∀ x : V, ∃ S : Submodule K V, Module.Finite K S ∧ stable K V S ∧ (∀ g y, y ∈ S → ρ g y ∈ S) ∧ x ∈ S",
+  "solution": {
+    "problem_id": "mo-30421",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-30421.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T16:35:19.277788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:33:38Z"
+}

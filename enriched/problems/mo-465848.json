@@ -1,0 +1,37 @@
+{
+  "id": "mo-465848",
+  "title": "Problem 1.8 from Kirby's list",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/465848",
+  "module": "OMAStatements.S_mo_465848",
+  "file": "statements/mo-465848.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-465848.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Context\n\nI looked through a book called \"Problems in Low-Dimensional Topology\", where Rob Kirby lists a set of problems. He provides a list of problems, states their conjectures, and describes any progress on the problems. The book was published in 1995, so I don't know if some of the problems that Kirby stated are still open or proven. \nThere is one problem that stood out for me.\n\nProblem 1.8 (Stallings)\n\nSuppose $\\beta$ is a word in the generators $\\sigma_1 , . . . , \\sigma_{n−1}$ and their inverses in the braid group $B_n$. If the length of $\\beta$ is minimal over all words representing the same element of $B_n$, call β minimal.\n\nConjecture: If the last letter of a minimal word $\\beta$ is $\\sigma_i^\\epsilon$, then the word $\\beta\\sigma_i$ is again minimal $(\\epsilon = \\pm1)$.\n\nQuestion\n\nMy question is about the status of the conjecture. Kirby states that this is still an open problem. Has this conjecture been proven since then? I tried to look for stalling conjectures on the internet, but I couldn't find a webpage that talks about this problem. Is there a different name for this conjecture?",
+  "lean": "theorem main : ∀ (n : ℕ), 2 ≤ n → ∀ (u : List (Fin (n-1) × Bool))\n  (i : Fin (n-1)) (ε : Bool), Minimal (u ++ [(i, ε)]) →\n  Minimal ((u ++ [(i, ε)]) ++ [(i, true)])",
+  "solution": {
+    "problem_id": "mo-465848",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194329",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:37.858387+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:33:39Z"
+}

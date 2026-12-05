@@ -1,0 +1,37 @@
+{
+  "id": "mo-293723",
+  "title": "If $H$ and $Z$ are closed subgroups generating $G$, is $H \\times Z \\rightarrow G$ an open map?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/293723",
+  "module": "OMAStatements.S_mo_293723",
+  "file": "statements/mo-293723.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293723.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a Hausdorff topological group with center $Z$ and closed subgroup $H$. Suppose that $H.Z = G$. Is the product map\n\n$$H \\times Z \\rightarrow G$$\n\nnecessarily an open map? That is, can we identify with $G$ as a quotient group of $H \\times Z$?",
+  "lean": "theorem main :\n    ¬ (∀ (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n        [T2Space G] (H : Subgroup G),\n      IsClosed (H : Set G) →\n      (∀ g : G, ∃ h : H, ∃ z : Subgroup.center G, (h : G) * (z : G) = g) →\n      IsOpenMap (fun p : H × Subgroup.center G => (p.1 : G) * (p.2 : G)))",
+  "solution": {
+    "problem_id": "mo-293723",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84472",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T21:18:53.400771+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:33:32Z"
+}

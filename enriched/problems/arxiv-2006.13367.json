@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2006.13367",
+  "title": "The reflection representation in the homology of subword order",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2006.13367",
+  "module": "OMAStatements.S_arxiv_2006_13367",
+  "file": "statements/arxiv-2006.13367.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2006.13367.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We show that the homology module for words of bounded length, over an alphabet of size $n,$ decomposes into a sum of tensor powers of the $S_n$-irreducible $S_{(n-1,1)}$ indexed by the partition $(n-1,1),$ recovering, as a special case, a theorem of Björner and Stanley for words of length at most $k.$ For arbitrary ranks we show that the homology is an integer combination of positive tensor powers of the reflection representation $S_{(n-1,1)}$, and conjecture that this combination is nonnegative. We prove that the action on the rank-selected chains of subword order is a nonnegative integer combination of tensor powers of $S_{(n-1,1)}$, and show that its Frobenius characteristic is $h$-positive and supported on the set $T_{1}(n)=\\{h_λ: λ=(n-r, 1^r), r\\ge 1\\}.$ Our most definitive result describes the Frobenius characteristic of the homology for an arbitrary set of ranks, plus or minus one copy of the Schur function $s_{(n-1,1)},$ as an integer combination of the set $T_{2}(n)=\\{h_λ: λ=(n-r, 1^r), r\\ge 2\\}.$ We conjecture that this combination is nonnegative, establishing this fact for particular cases.\n\nWe investigate the homology representation of the symmetric group on rank-selected subposets of subword order. We show that the homology module for words of bounded length, over an alphabet of size $n,$ decomposes into a sum of …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 2 ≤ n → ∀ T : Finset ℕ, T.Nonempty → (∀ t ∈ T, 0 < t) →\n      ∃ (D : ℕ) (c b : ℕ → ℕ), ∀ σ : Equiv.Perm (Fin n),\n        let m := (Finset.univ.filter (fun i : Fin n => σ i = i)).card\n        let x := (m : ℤ) - 1\n        homologyCharacter T x = ∑ j ∈ Finset.Icc 1 D, (c j : ℤ) * x ^ j ∧\n        homologyCharacter T x + (-1 : ℤ) ^ T.card * x =\n          ∑ r ∈ Finset.Icc 2 n, (b r : ℤ) * (m.descFactorial r : ℤ)",
+  "solution": {
+    "problem_id": "arxiv-2006.13367",
+    "handle": "ryouiki",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173673",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T02:57:23.855616+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:33:33Z"
+}

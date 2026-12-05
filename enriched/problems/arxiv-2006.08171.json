@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2006.08171",
+  "title": "On the convergence of series of dependent random variables",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2006.08171",
+  "module": "OMAStatements.S_arxiv_2006_08171",
+  "file": "statements/arxiv-2006.08171.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2006.08171.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This has been extended to some cases of dependent variables (namely negatively associated random variables) but in the general setting of dependent variables, the problem remains open.\n\nGiven a sequence $(X_n)$ of symmetrical random variables taking values in a Hilbert space, an interesting open problem is to determine the conditions under which the series $\\sum_{n=1}^\\infty X_n$ is almost surely convergent. For independent random variables, it is well-known that if $\\sum_{n=1}^\\infty \\mathbb{E}(\\|X_n\\|^2) <\\infty$, then $\\sum_{n=1}^\\infty X_n$ converges almost surely. This has been extended to some cases of dependent variables (namely negatively associated random variables) but in the general setting of dependent variables, the problem remains open. This paper considers the case where each variable $X_n$ is given as a linear combination $a_{n,1}Z_1+ \\ldots +a_{n,n}Z_n$ where $(Z_n)$ is a sequence of independent symmetrical random variables of unit variance and $(a_{n,k})$ are constants. For Gaussian random variables, this is the general setting. We obtain a sufficient condition for the almost sure convergence of $\\sum_{n=1}^\\infty X_n$ which is also sufficient for the almost sure convergence of $\\sum_{n=1}^\\infty \\pm X_n$ for all (non-random) changes of sign. The result is based on an important bound of the mean of the random …",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℂ E] (a : ℕ → ℕ → ℂ) (z : ℕ → E) (N : ℕ),\n      1 ≤ N →\n      (∀ i ∈ Finset.Icc 1 N,\n          ∑ j ∈ Finset.Icc 1 i, ∑ k ∈ Finset.Icc 1 j, a j k • z k =\n            ∑ n ∈ Finset.Icc 1 N, ∑ k ∈ Finset.Icc 1 (i + 1 - n), a (n + k - 1) k • z k) ∧\n      (Finset.Icc 1 N).sup (fun i => ‖∑ j ∈ Finset.Icc 1 i, ∑ k ∈ Finset.Icc 1 j, a j k • z k‖₊) ≤\n        ∑ n ∈ Finset.Icc 1 N,\n          (Finset.Icc 1 N).sup\n            (fun i => ‖∑ k ∈ Finset.Icc 1 (i + 1 - n), a (n + k - 1) k • z k‖₊)",
+  "solution": {
+    "problem_id": "arxiv-2006.08171",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200300",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T21:20:37.224905+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:33:34Z"
+}

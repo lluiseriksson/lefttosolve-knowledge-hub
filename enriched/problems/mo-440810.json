@@ -1,0 +1,37 @@
+{
+  "id": "mo-440810",
+  "title": "Confusion about D-affineness and jet sheaves on projective line",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/440810",
+  "module": "OMAStatements.S_mo_440810",
+  "file": "statements/mo-440810.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-440810.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have encountered what feels like a very basic confusion relating to the Beilinson Bersnstein localisation theorem.\n\nThis theorem in particular states that if $F$ is a $D_{\\mathbb{P}^{1}}$ module, assumed quasi-coherent as an $\\mathcal{O}$-module, then $H^{1}(\\mathbb{P^{1}},F)=0$.\n\nNow let $F$ be an arbitrary quasi-coherent sheaf on $\\mathbb{P}^{1}$ and let $JF\\rightarrow F$ denote the sheaf of jets of $F$. This can be defined as $\\pi_{1*}\\pi_{2}^{*}F$, where $\\pi_{i}$ are the projections from the formal neighbourhood of the diagonal inside $\\mathbb{P}^{1}\\times\\mathbb{P}^{1}$. This has a flat connection and so defines a $D$-module on $\\mathbb{P}^{1}$, this is explained in the introduction to Bezrukavnikov and Kaledin's Fedosov Quantization paper. On the other hand, it appears to surject naturally onto $F$, and so induces a surjection on $H^{1}$, as there is no $H^{2}$ obstructing this.\n\nNow this clearly contradicts my understanding of the BB localisation theorem. As far as I can tell, there are no finiteness assumptions in the localisation theorem and so this doesn't seem to resolve the issue.\n\nThe only thing I can think that might explain it is a confusion whereby one is really …",
+  "lean": "theorem main : ∃ s : PowerSeries B, ∀ (n : ℕ) (f : PowerSeries A),\n  PowerSeries.C (algebraMap A B (Polynomial.X ^ n)) * s ≠ res f",
+  "solution": {
+    "problem_id": "mo-440810",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-440810.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:06:31.583564+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:33:44Z"
+}

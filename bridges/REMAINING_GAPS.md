@@ -1,16 +1,16 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-05T21:23:00Z` (Cycle #257).
+Updated `2026-12-05T21:33:55Z` (Cycle #258).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
-- **`arxiv-2107.05744`** (1 open steps remaining; repos: dense-sidon-projective-barriers, hbar-perfect-edmonds-clifford, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, dense-clustering-dyadic-gap-v3, erdos-1052-unitary-perfect-obstructions)
+- **`arxiv-2107.05744`** (1 open steps remaining; repos: dense-sidon-projective-barriers, hbar-perfect-edmonds-clifford, projective-cayley-bacharach-ricci, respaldo-riemann-prime-resolvent, riemann-prime-resolvent, dense-clustering-dyadic-gap-v3)
   - Open step: `arxiv-2107.05744.R3.H1`
 - **`mo-512924`** (1 open steps remaining; repos: ramanujan-fp-nullity-isogeny, orth-matrix-rep-phase-transition, spectral-graph-extremal-geometry, biased-graph-lorentzian-wall-chasm, det-matrix-product-verification-certificates, graph-slepian-area-laws)
   - Open step: `mo-512924.R1.H2`
 - **`Erdos1056.erdos_1056.variants.noll_simmons`** (1 open steps remaining; repos: erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers)
   - Open step: `Erdos1056.erdos_1056.variants.noll_simmons.R1.H2`
-- **`Erdos1159.erdos_1159`** (1 open steps remaining; repos: ternary-cap-set-growth-certificates, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation)
+- **`Erdos1159.erdos_1159`** (1 open steps remaining; repos: ternary-cap-set-growth-certificates, jsp-000493-determined-lines, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves)
   - Open step: `Erdos1159.erdos_1159.R2.H1`
 - **`Erdos911.erdos_911`** (1 open steps remaining; repos: erdos-128-one-fortieth, spectral-graph-extremal-geometry, biased-graph-lorentzian-wall-chasm, c89c-ramsey-k6-bilinear-refinement, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum)
   - Open step: `Erdos911.erdos_911.R1.H2`
@@ -48,17 +48,17 @@ Updated `2026-12-05T21:23:00Z` (Cycle #257).
   - Open step: `oeis-a055940.R1.H1`
 - **`oeis-a071234`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent)
   - Open step: `oeis-a071234.R1.H2`
-- **`oeis-a002070`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, det-matrix-product-verification-certificates)
+- **`oeis-a002070`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, det-matrix-product-verification-certificates, direct-sum-spectral-fanout-memory-v2)
   - Open step: `oeis-a002070.R1.H2`
+- **`AuslanderReiten.auslander_reiten.variants.normal`** (1 open steps remaining; repos: projective-cayley-bacharach-ricci, grid-nogo-combinatorial-certificates-v2, ac0-not-in-bqac0-qpoly-certificates, mathlib-plane-tree-catalan)
+  - Open step: `AuslanderReiten.auslander_reiten.variants.normal.R1.H1`
 - **`Erdos824.erdos_824.variants.pollack_pomerance`** (1 open steps remaining; repos: erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-128-one-fortieth, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers)
   - Open step: `Erdos824.erdos_824.variants.pollack_pomerance.R1.H1`
 - **`oeis-a398550`** (1 open steps remaining; repos: positive-grassmannian-plucker-chasm)
   - Open step: `oeis-a398550.R1.H1`
-- **`AuslanderReiten.auslander_reiten.variants.normal`** (1 open steps remaining; repos: grid-nogo-combinatorial-certificates-v2, ac0-not-in-bqac0-qpoly-certificates, mathlib-plane-tree-catalan)
-  - Open step: `AuslanderReiten.auslander_reiten.variants.normal.R1.H1`
 - **`oeis-a038667`** (1 open steps remaining; repos: analytic-slice-partition-rank-separations-finite-fields, det-matrix-product-verification-certificates, point-span-tangent-absorption, respaldo-point-span-tangent-absorption)
   - Open step: `oeis-a038667.R1.H2`
-- **`oeis-a270559`** (1 open steps remaining; repos: nearly-optimal-integer-roots-certificates, positive-grassmannian-plucker-chasm)
+- **`oeis-a270559`** (1 open steps remaining; repos: direct-sum-spectral-fanout-memory-v2, nearly-optimal-integer-roots-certificates, positive-grassmannian-plucker-chasm)
   - Open step: `oeis-a270559.R1.H2`
 - **`oeis-a272084`** (1 open steps remaining; repos: openai-tape-int-mult-certificates)
   - Open step: `oeis-a272084.R1.H2`
@@ -67,9 +67,9 @@ Updated `2026-12-05T21:23:00Z` (Cycle #257).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `367` steps solved in last 24h (`3920` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `98` steps solved in last 24h (`1005` total solved steps)
-- **`Erdos396.erdos_396`**: `96` steps solved in last 24h (`993` total solved steps)
+- **`Erdos1052.erdos_1052`**: `368` steps solved in last 24h (`3920` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `99` steps solved in last 24h (`1005` total solved steps)
+- **`Erdos396.erdos_396`**: `98` steps solved in last 24h (`993` total solved steps)
 - **`Erdos101.erdos_101`**: `64` steps solved in last 24h (`1239` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `27` steps solved in last 24h (`332` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `19` steps solved in last 24h (`129` total solved steps)

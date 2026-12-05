@@ -1,0 +1,37 @@
+{
+  "id": "mo-405621",
+  "title": "Minimization of second-order unifiers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/405621",
+  "module": "OMAStatements.S_mo_405621",
+  "file": "statements/mo-405621.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-405621.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We know that first-order unification is decidable.\nMore generally, if there exists a unifier for a first-order unification problem, then there exists a most general unifier.\n\nI'm interested in the following generalization to second-order unification:\n\nGiven a second-order unification problem with a unifier $\\sigma$, when can we find a \"most general generalization\" of $\\sigma$?\n\nFix a second-order theory with a single base sort $\\mathrm{tm}$ and without equations.\nIt consists of a collection of function symbols with second-order types.\n(More generally I'm interested in this question for free dependently-sorted second-order algebraic theories, i.e. dependent type theories without definitional equalities.)\n\nFor example we can consider the signature of unityped lambda calculus with two constants $a,b$:\n\n• $\\mathrm{app} : \\mathrm{tm} \\to \\mathrm{tm} \\to \\mathrm{tm}$\n\n• $\\mathrm{lam} : (\\mathrm{tm} → \\mathrm{tm}) → \\mathrm{tm}$\n\n• $a : \\mathrm{tm}$\n\n• $b : \\mathrm{tm}$\n\nNote that I only consider theories without equations, so the $\\beta$- and $\\eta$-rules are not included in this signature.\n\nA metacontext is a context whose variables (called metavariables) have first-order types.\n\nA …",
+  "lean": "theorem main : ∀ (D : Ctx) (x : Pair D), Unifies x → ∃ (E : Ctx) (r : Pair E), Unifies r ∧ Factors x r ∧ ∀ (F : Ctx) (z : Pair F), Unifies z → Factors x z → Factors z r",
+  "solution": {
+    "problem_id": "mo-405621",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-405621.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:09:27.878373+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:33:43Z"
+}
