@@ -1,0 +1,36 @@
+{
+  "id": "mo-424659",
+  "title": "How can I show that the exponents are not blowing up?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/424659",
+  "module": "OMAStatements.S_mo_424659",
+  "file": "statements/mo-424659.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424659.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have this situation: supposing that $\\Omega$, is an open, bounded subset of $\\mathbb{R}^N$, $N>2$. Given $t_0>0$ and $\\overline{n}>0$, let's consider $\\overline{t}=t_0+1$, $m>\\overline{t}$ and $n>\\max\\{\\overline{t}, \\overline{n}\\}$. We are also considering $\\gamma>1$ and $2^{*}:=2N/(N-2)>\\gamma+2$ and $p$, $q$ such that\n\n• $\\gamma+2<p<\\frac{2^*}{2}(\\gamma+2)$\n\n• $\\gamma+2<q<\\min\\{p,2^*\\}$.\n\nTaking $u_{m,n}$ as a weak solution of some Dirichlet problem. Assuming that $u_{m,n}\\in L^{r}(\\Omega)$ for some $r>1$ and choosing $r-q>0$, I proved that $u_{m,n}\\in L^{\\frac{r-1+2}{2}2^*}(\\Omega)$, with\n\n\\begin{equation*}\\scriptsize\n|u_{m,n}|_{L^{\\frac{r-q+2}{2}2^*}(\\Omega)}\\leq \\left(\\frac{(r-q+2)^2}{4\\alpha^2 (r-q+1)}\\right)^{\\frac{1}{r-q+2}}n^{\\frac{p-q}{r-q+2}}|u_{m,n}|_{L^r(\\Omega)}^{\\frac{r}{r-q+2}}\\tag{1}\\label{1}\n\\end{equation*}\n\nwhere, $\\alpha>0$. Now, supposing that $u_{m,n}\\in H_{0}^{1}(\\Omega)$ by Sobolev embedding we also have that, $u_{m,n}\\in L^{2^*}(\\Omega)$. Until here everything was ok.\nThe problem starts after this situation: I had used Moser iteration (I'm not sure if this is the best solution). So, let me explain:\nChoosing $r=r_0=2^*$, I deduced that $u_{m,n}\\in …",
+  "lean": "theorem main :\n    ∀ (N : ℕ) (_hN : 2 < N),\n    let S := 2 * (N : ℝ) / ((N : ℝ) - 2)\n    let a := S / 2\n    ∀ (γ p q : ℝ), 1 < γ → γ + 2 < S → γ + 2 < p → p < a * (γ + 2) →\n      γ + 2 < q → q < min p S →\n    ∀ (r : ℕ → ℝ), r 0 = S → (∀ k, r (k + 1) = a * (r k + 2 - q)) →\n    let F := a * (q - 2) / (a - 1)\n    let D := S - F\n    0 < D ∧\n    (∀ k : ℕ, (∑ i ∈ Finset.range k, a ^ (i + 1)) = a * (a ^ k - 1) / (a - 1)) ∧\n    Tendsto (fun k : ℕ => (∑ i ∈ Finset.range k, a ^ (i + 1)) / r k)\n      atTop (𝓝 (a / ((a - 1) * D))) ∧\n    Tendsto (fun k : ℕ => a ^ k * r 0 / r k) atTop (𝓝 (S / D))",
+  "solution": {
+    "problem_id": "mo-424659",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-424659.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:04:47.30701+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:19:03Z"
+}

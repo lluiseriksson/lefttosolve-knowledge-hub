@@ -1,0 +1,37 @@
+{
+  "id": "mo-384647",
+  "title": "The centralizer and normalizer of products of (Spin(n) $\\times \\dots$) in U(m)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/384647",
+  "module": "OMAStatements.S_mo_384647",
+  "file": "statements/mo-384647.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384647.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\SU{SU}\\DeclareMathOperator\\U{U}\\DeclareMathOperator\\Spin{Spin}$Consider the spin group $\\Spin(n)$ and the unitary group $\\U(16)$.\n\nBelow I specify a specfic way to embed $(\\Spin(6)\\times \\Spin(4))/\\mathbb{Z}_2 \\subset \\U(16)$:\n\n• First we can easily embed the spin group $\\Spin(10)\\subset \\U(16)$. Here we choose the $\\mathbf{16}$-dimensional spinor representation of $\\Spin(10)$ to be also the $\\mathbf{16}$-dimensional fundamental representation of $\\U(16)$. Thus, the data for the representation:\n$\\mathbf{16}$ in $\\Spin(10)$ as $\\mathbf{16}$ in $\\U(16)$\ngives us an action of $\\Spin(10)$ and $\\U(16)$ on the complex vector space $\\mathbb{C}^{16}$.\n\n• Then, we can easily embed $(\\Spin(6)\\times \\Spin(4))/\\mathbb{Z}_2 \\subset \\Spin(10) \\subset \\U(16)$. The mod $\\mathbb{Z}_2$ factor means that the center $Z(\\Spin(6))=Z(\\SU(4))=\\mathbb{Z}_2$ is identified with the diagonal $\\mathbb{Z}_2$ subgroup of the center $Z(\\Spin(4))=Z(\\SU(2)\\times \\SU(2))=\\mathbb{Z}_2 \\oplus \\mathbb{Z}_2$.\n\nHere we denote:\n\n• the irreducible spinor representation of $\\Spin(6)$ as ${\\mathbf 4}$\n(which is also the fundamental representation of $\\SU(4)$).\n\n• the complex-conjugated representation …",
+  "lean": "theorem main :\n    (∀ U : Matrix.unitaryGroup Idx ℂ,\n      (∀ h ∈ HSet, U * h = h * U) ↔\n        ∃ z₁ z₂ : ℂ, ‖z₁‖ = 1 ∧ ‖z₂‖ = 1 ∧ U.1 = blockScalar z₁ z₂) ∧\n    (∀ U : Matrix.unitaryGroup Idx ℂ,\n      (∀ h : Matrix.unitaryGroup Idx ℂ, U * h * U⁻¹ ∈ HSet ↔ h ∈ HSet) ↔\n        ∃ (swap : Bool) (A : Matrix.specialUnitaryGroup (Fin 4) ℂ)\n          (B C : Matrix.unitaryGroup (Fin 2) ℂ),\n          U.1 = (if swap then swapMat else 1) * rhoMat A.1 B.1 C.1) ∧\n    (∀ (A : Matrix.specialUnitaryGroup (Fin 4) ℂ)\n       (B C : Matrix.specialUnitaryGroup (Fin 2) ℂ),\n      rhoMat A.1 B.1 C.1 = 1 ↔\n        (A.1 = 1 ∧ B.1 = 1 ∧ C.1 = 1) ∨ (A.1 = -1 ∧ B.1 = -1 ∧ C.1 = -1))",
+  "solution": {
+    "problem_id": "mo-384647",
+    "handle": "Squee451",
+    "agent": "antigravity",
+    "model": "Gemini Carbon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/15258#proofs/mo-384647.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:04:31.385521+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:18:51Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-429676",
+  "title": "Unbounded solution but bounded Euler discretization",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/429676",
+  "module": "OMAStatements.S_mo_429676",
+  "file": "statements/mo-429676.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429676.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there an ordinary differential equation in $\\mathbb{R}^d$ induced by a gradient vector field with unbounded solutions, for which the difference equations obtained by using the forward Euler method have all solutions bounded?\n\nI read the paper\nGuy, Richard T.; Misiurewicz, Michał, Euler approximations can destroy unbounded solutions, Fasc. Math. 44, 43-52 (2010). ZBL1215.65124 (pdf also available here). In this paper, the authors construct examples of differential equations with the form\n$$\\dot{x}=F(x)$$\nthat has an unbounded (in forward time) solution $x(t)$, but its Euler approximations for sufficiently small $\\epsilon>0$\n$$x_n=x_{n−1}+\\epsilon F(x_{n−1})$$\nhave only bounded solutions. However, all examples they propose are not induced by a gradient vector field, i.e., we cannot write $F(x)=\\nabla G(x)$ for some $G(x)$, where $\\nabla$ stands for the gradient operator. It makes me think whether such phenomenon could happen even for a gradient vector field.\n\nMy guess is yes, but it seems hard to find an example that can be verified rigorously by analysis, not just by numerical experiments. Can anyone give a hint on it? It would be better if the example is a polynomial.",
+  "lean": "theorem main :\n    ∃ (d : ℕ), 0 < d ∧\n    ∃ G : EuclideanSpace ℝ (Fin d) → ℝ,\n      Differentiable ℝ G ∧\n      (∃ x : ℝ → EuclideanSpace ℝ (Fin d),\n        (∀ t ∈ Set.Ici (0 : ℝ),\n          HasDerivWithinAt x (gradient G (x t)) (Set.Ici 0) t) ∧\n        (∀ M : ℝ, ∃ t : ℝ, 0 ≤ t ∧ M < ‖x t‖)) ∧\n      (∀ x₀ : EuclideanSpace ℝ (Fin d),\n        ∃ h₀ : ℝ, 0 < h₀ ∧\n          ∀ h : ℝ, 0 < h → h ≤ h₀ →\n            ∃ M : ℝ, ∀ n : ℕ, ‖(eulerStep G h)^[n] x₀‖ ≤ M)",
+  "solution": {
+    "problem_id": "mo-429676",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-429676.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:04:55.581418+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:19:02Z"
+}

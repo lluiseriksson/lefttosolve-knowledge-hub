@@ -1,0 +1,37 @@
+{
+  "id": "mo-495692",
+  "title": "Is there an exact formula for the geometric mean of two complex semi definite matrices?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/495692",
+  "module": "OMAStatements.S_mo_495692",
+  "file": "statements/mo-495692.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495692.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I found it interesting that there is a concept of geometric mean for positive definite matrices. At first I wanted to see if it was possible to extend it to semi definite matrices which I was able to do in Maple thanks to this 2010 paper https://epubs.siam.org/doi/abs/10.1137/080731347.\n\nUnfortunately, this definition does not work with complex matrices. I have tried some various methods to modify the algorithm but to no avail.\n\nI was curious if anyone knows the approach as to how to tackle geometric means for complex semi definite matrices exactly. I saw some paper introduce some ways to numerically approach a solution by adding a small error term and it works but I wanted to know if there is an exact formula similar to the one I saw in the paper attached above.",
+  "lean": "theorem main :\n    ∀ (m : ℕ) (A B : Matrix (Fin m) (Fin m) ℂ) (hA : A.PosSemidef) (hB : B.PosSemidef),\n     \n    ∃ G : Matrix (Fin m) (Fin m) ℂ,\n      G ∈ AndoSet A B ∧ (∀ X ∈ AndoSet A B, LoewnerLE X G) ∧\n      (∀ ε : ℝ, 0 < ε → ∃ X, IsPDGeomMean (A + (ε : ℂ) • 1) (B + (ε : ℂ) • 1) X) ∧\n      ∀ g : ℝ → Matrix (Fin m) (Fin m) ℂ,\n        (∀ ε : ℝ, 0 < ε → IsPDGeomMean (A + (ε : ℂ) • 1) (B + (ε : ℂ) • 1) (g ε)) →\n        Tendsto g (𝓝[>] 0) (𝓝 G)",
+  "solution": {
+    "problem_id": "mo-495692",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-495692.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:49.125795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:18:57Z"
+}

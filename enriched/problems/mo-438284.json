@@ -1,0 +1,36 @@
+{
+  "id": "mo-438284",
+  "title": "Regularity of the spherical mean of a compactly-supported function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/438284",
+  "module": "OMAStatements.S_mo_438284",
+  "file": "statements/mo-438284.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-438284.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The problem\n\nConsider a $C²$ function $f: X \\to \\mathbb{R}$, for some compact set $X \\subset \\mathbb{R}^d$ with $C^1$ boundary, say $\\partial X$. I am only interested in $d\\in \\{2,3\\}$.\n\nThen, consider the quantity -- called the spherical mean,\n\n$$\nf_x(t) := \\int_{S^{d-1}} f(x + t \\omega) \\mathbb{1}(x + t \\omega\\in X ) \\mathrm{d}\\sigma^{d-1}(\\omega).\n$$\nWhat is known about the regularity of of the map $X \\to \\mathbb{R}: x\\mapsto f_x(t)$?\nIn particular, if the function $f$ is bounded below on $X$, can the map be $C^{1,\\alpha}$ (differentiable with $\\alpha$-Hölder gradient) for almost all $t \\in [0, \\operatorname{diam}(X)]$. If yes, what is the maximal value of $\\alpha$?\nCan we get a better $\\alpha$ if $\\partial X$ is $C^2$? Can one get a grasp of the dependency on $t$ of the Hölder constant, when defined?\n\nAttempt\nI tried to find some references. I can find counterexamples where it does not work for certain $t$'s, hence the statement for almost all $t$. I also tried to do the computations by hand relying on the definitions. I end up dealing with differences of indicators on sets which are quite tedious and I am wondering if there is no theorem in (harmonic) analysis that already …",
+  "lean": "theorem main : ∀ t : ℝ, 0 < t → t < 1 →\n    ¬ DifferentiableAt ℝ (ballMean t) (1-t)",
+  "solution": {
+    "problem_id": "mo-438284",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-438284.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:02.305044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:19:01Z"
+}

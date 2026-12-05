@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-05T11:08:22Z` (Cycle #200). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-05T11:19:21Z` (Cycle #201). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (2293 enriched items)
+## Domain: `algebra_complexity_coding_info` (2302 enriched items)
 
+- **`mo-384647`** (`pending` / `proof`, 2026-12-05) — The centralizer and normalizer of products of (Spin(n) $\times \dots$) in U(m)
+  - Repos: `jordan-spin-factor-and-lie-border-rank`, `matrix-logdet-means-resolvent-perron`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-384647.json`
+  - Lean: `theorem main :     (∀ U : Matrix.unitaryGroup Idx ℂ,       (∀ h ∈ HSet, U * h = h * U) ↔         ∃ z₁ z₂ : ℂ, ‖z₁‖ = 1 ∧ ‖z₂‖ = 1 ∧ U.1 = blockScalar z₁ z₂) ∧     (∀ U : Matrix.uni`
 - **`LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H1.R1.H3.R1.H3`** (`step` / `proof`, 2026-12-05) — Step H3 of LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H1.R1.H3
   - Repos: `monotone-splitting-cayley-geometry`, `paper152-monotone-crossing-extremality-rydberg` | Detail: `enriched/problems/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H1.R1.H3.R1.H3.json`
 - **`mo-338935`** (`pending` / `proof`, 2026-12-05) — Polynomials vanishing almost everywhere
@@ -58,11 +61,8 @@ Updated `2026-12-05T11:08:22Z` (Cycle #200). Each entry includes the Lean 4 theo
 - **`mo-436673`** (`pending` / `proof`, 2026-12-05) — Effect of the surjectivity of Galois representation
   - Repos: `det-matrix-product-verification-certificates`, `radical-turnpike-galois-barriers-and-sdp`, `curve-isoperimetric-csf-geometry`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-436673.json`
   - Lean: `theorem main :     ∀ (K : Type) [Field K] [NumberField K]       (Kbar : Type) [Field Kbar] [Algebra K Kbar] [IsAlgClosure K Kbar] [DecidableEq Kbar]       (E : WeierstrassCurve K) `
-- **`mo-420754`** (`pending` / `proof`, 2026-12-05) — Complexity of singular value decomposition using matrix multiplication oracles
-  - Repos: `det-matrix-product-verification-certificates`, `extension-complexity-cartesian-certificates`, `extension-complexity-nonadditivity-certificates`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-420754.json`
-  - Lean: `theorem main : ∀ n p : ℕ, solves n p n ∧ ∀ k < n, ¬solves n p k`
 
-## Domain: `analytic_number_theory_arithmetic` (1495 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (1497 enriched items)
 
 - **`oeis-a045637.R1.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of A045637: Primes of the form p^2 + 4, where p is prime.
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `extensive-form-nfce-sharp-gap-and-hardness`, `nfce-extensive-form-sharp-gap-and-support` | Detail: `enriched/problems/oeis-a045637.R1.H1.json`
@@ -117,7 +117,7 @@ Updated `2026-12-05T11:08:22Z` (Cycle #200). Each entry includes the Lean 4 theo
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `ac0-not-in-bqac0-qpoly-certificates`, `asymptotic-spectrum-geometry-certificates` | Detail: `enriched/problems/oeis-a368916.json`
   - Lean: `theorem main :     valuationHypothesis →       Tendsto mean atTop         (𝓝 (tprod (fun p : {q : ℕ // q.Prime} => 1 - 1 / (p.val : ℝ) ^ (1 + p.val))))`
 
-## Domain: `erdos_combinatorics_graphs` (1151 enriched items)
+## Domain: `erdos_combinatorics_graphs` (1153 enriched items)
 
 - **`Erdos1165.erdos_1165.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of Erdos1165.erdos_1165.R1.H1
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1165.erdos_1165.R1.H1.R1.H1.json`
@@ -164,8 +164,14 @@ Updated `2026-12-05T11:08:22Z` (Cycle #200). Each entry includes the Lean 4 theo
 - **`Erdos644.erdos_644.parts.ii.R1.H1.R2.H2`** (`step` / `proof`, 2026-12-05) — Step H2 of Erdos644.erdos_644.parts.ii.R1.H1
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos644.erdos_644.parts.ii.R1.H1.R2.H2.json`
 
-## Domain: `general` (829 enriched items)
+## Domain: `general` (836 enriched items)
 
+- **`oeis-a248593`** (`pending` / `proof`, 2026-12-05) — A248593: Least positive integer m such that m + n divides F(m), where F(m) is the m-th Fibonacci number given by A000045.
+  - Repos: `nearly-optimal-integer-roots-certificates`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a248593.json`
+  - Lean: `theorem main : ∀ n : ℕ, 0 < n →     ((∃ m : ℕ, 0 < m ∧ m + n ∣ Nat.fib m) ∧       (n ∉ ({1, 2, 3, 9} : Finset ℕ) → a n ≤ n * (n - 1)))`
+  - **Open reduction steps remaining (3):** `oeis-a248593.R1.H2.R1.H2.R1.H1, oeis-a248593.R1.H2.R1.H2.R1.H2, oeis-a248593.R1.H2.R1.H2`
+- **`oeis-a248593.R1.H2`** (`step` / `proof`, 2026-12-05) — Step H2 of A248593: Least positive integer m such that m + n divides F(m), where F(m) is the m-th Fibonacci number given by A000045.
+  - Repos: `nearly-optimal-integer-roots-certificates`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/oeis-a248593.R1.H2.json`
 - **`mo-443818`** (`pending` / `proof`, 2026-12-05) — Asymptotic analysis for a double integral related to Airy functions
   - Repos: `harmonic-uncertainty-frame-geometry`, `asymptotic-mms-allocation-certificates-v2`, `asymptotic-spectrum-geometry-certificates`, `asymptotic-spectrum-sharp-spanning-and-poly-mult` | Detail: `enriched/problems/mo-443818.json`
   - Lean: `theorem main :   (∀ A : ℝ → ℝ, Measurable A → Asymptotics.IsEquivalent atTop A positiveTail →     ∃ C > (0 : ℝ), ∃ L : ℝ, ∀ lam ≥ L, ∀ μ ≥ L,       |literalNumerator A lam μ| ≤ C *`
@@ -218,14 +224,12 @@ Updated `2026-12-05T11:08:22Z` (Cycle #200). Each entry includes the Lean 4 theo
 - **`mo-468110`** (`pending` / `proof`, 2026-12-05) — Solving $\psi_{xxx} + (u(x) - (ik)^3))\psi = 0$ for $x > 0$, $k \in \mathbb C$, and $u(x)$ smooth
   - Repos: `grh-lean-linear-window-sharp-bounds`, `erdos-128-one-fortieth`, `hodge-conjecture-research-front`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/mo-468110.json`
   - Lean: `theorem main :     ∀ (u : ℝ → ℝ) (k : ℂ) (j : Fin 3) (ψ : ℝ → ℂ),       Continuous u → k ≠ 0 → Continuous ψ →       (∀ x : ℝ, 0 ≤ x →         ψ x = cexp (I * alpha ^ (j : ℕ) * k * `
-- **`oeis-a262395`** (`pending` / `proof`, 2026-12-05) — A262395: Difference between the numbers of trees on n vertices with an even number and an odd number of leaves.
-  - Repos: `turan-even-mod3`, `unary-tracker-t-count-lower-bounds` | Detail: `enriched/problems/oeis-a262395.json`
-  - Lean: `theorem main : ∀ n : ℕ, 2 ≤ n → count n false ≤ count n true`
-- **`OeisA245212.conjecture.R2.H2.R2.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of OeisA245212.conjecture.R2.H2
-  - Repos: none | Detail: `enriched/problems/OeisA245212.conjecture.R2.H2.R2.H1.json`
 
-## Domain: `spectral_matrix_operator_pde` (1318 enriched items)
+## Domain: `spectral_matrix_operator_pde` (1325 enriched items)
 
+- **`mo-384647`** (`pending` / `proof`, 2026-12-05) — The centralizer and normalizer of products of (Spin(n) $\times \dots$) in U(m)
+  - Repos: `jordan-spin-factor-and-lie-border-rank`, `matrix-logdet-means-resolvent-perron`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-384647.json`
+  - Lean: `theorem main :     (∀ U : Matrix.unitaryGroup Idx ℂ,       (∀ h ∈ HSet, U * h = h * U) ↔         ∃ z₁ z₂ : ℂ, ‖z₁‖ = 1 ∧ ‖z₂‖ = 1 ∧ U.1 = blockScalar z₁ z₂) ∧     (∀ U : Matrix.uni`
 - **`mo-392003`** (`pending` / `proof`, 2026-12-05) — Boundary conditions for singular Sturm-Liouville problem (boundary behavior of eigenfunctions)
   - Repos: `coding-discrete-information-geometry`, `jacobi-christoffel-toda-geometry`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates` | Detail: `enriched/problems/mo-392003.json`
   - Lean: `theorem main :     ∀ R a : ℝ, 0 < R → 0 < a →     ∀ θ : ℝ → ℝ,       ContDiffOn ℝ ∞ θ (Set.Ioo 0 R) →       (∀ t ∈ Set.Ioo 0 R, 0 < θ t) → HasPowerEndpoints R a θ →     ∀ eigenvalu`
@@ -283,12 +287,12 @@ Updated `2026-12-05T11:08:22Z` (Cycle #200). Each entry includes the Lean 4 theo
 - **`mo-421637`** (`pending` / `disproof`, 2026-12-05) — A distribution $\pi \propto \exp(-f)$ satisfies log-Sobolev inequality, does $\exp(-af)$ also satisfy LSI?
   - Repos: `coding-discrete-information-geometry`, `openai-strongly-polynomial-lp-certificates`, `quantum-divergence-synchronization-dichotomy`, `quantum-hedetniemi-operator-calculus` | Detail: `enriched/problems/mo-421637.json`
   - Lean: `theorem main : ∀ (n : ℕ), 0 < n → ∀ (V : Space n → ℝ) (a rate : ℝ),     Measurable V → 0 < a → 0 < rate →     Integrable (fun x => Real.exp (-V x)) volume →     Integrable (fun x =`
-- **`mo-491660`** (`pending` / `proof`, 2026-12-05) — Rationality and stable rationality in first-order logic
-  - Repos: `coding-theory-delsarte-ml-geometry`, `qst-resolvent-monotones-complete-convertibility`, `quantum-entropic-metric-geometry`, `vinogradov-two-source-extractors-certificates` | Detail: `enriched/problems/mo-491660.json`
-  - Lean: `theorem main :     (letI := Ring.compatibleRingOfRing (AlgebraicClosure ℚ)      letI := Ring.compatibleRingOfRing (AlgebraicClosure (RatFunc ℚ))      Language.ElementarilyEquivalen`
 
-## Domain: `yang_mills_lattice_qft` (156 enriched items)
+## Domain: `yang_mills_lattice_qft` (157 enriched items)
 
+- **`mo-384647`** (`pending` / `proof`, 2026-12-05) — The centralizer and normalizer of products of (Spin(n) $\times \dots$) in U(m)
+  - Repos: `jordan-spin-factor-and-lie-border-rank`, `matrix-logdet-means-resolvent-perron`, `det-matrix-product-verification-certificates`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-384647.json`
+  - Lean: `theorem main :     (∀ U : Matrix.unitaryGroup Idx ℂ,       (∀ h ∈ HSet, U * h = h * U) ↔         ∃ z₁ z₂ : ℂ, ‖z₁‖ = 1 ∧ ‖z₂‖ = 1 ∧ U.1 = blockScalar z₁ z₂) ∧     (∀ U : Matrix.uni`
 - **`mo-244055`** (`pending` / `proof`, 2026-12-05) — Bounding Schur polynomials of a particular shape
   - Repos: `heisenberg-large-davenport`, `npt-bound-entanglement-sharp-dimension-family`, `schur-weyl-qudit-maxcut-plateaus`, `positive-grassmannian-plucker-chasm` | Detail: `enriched/problems/mo-244055.json`
   - Lean: `theorem main : ∃ K : ℕ, 0 < K ∧ ∃ ε : ℝ, 0 < ε ∧     ∀ C : ℝ, 0 < C → ∃ N : ℕ, 2 ≤ N ∧ ∀ n ≥ N, ∀ z : Fin n → ℂ,       (∀ j, ‖z j‖ = 1) →       (∀ k : ℕ, 1 ≤ k → k ≤ K → ‖∑ j : Fin`
@@ -346,7 +350,4 @@ Updated `2026-12-05T11:08:22Z` (Cycle #200). Each entry includes the Lean 4 theo
 - **`mo-269702`** (`pending` / `proof`, 2026-12-05) — Geometric and holomorphic structure of $\mathbb{C} \rtimes \mathbb{C} \setminus \{ 0 \}$
   - Repos: `quantum-entropic-metric-geometry`, `differential-spectral-isoperimetric-geometry`, `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry` | Detail: `enriched/problems/mo-269702.json`
   - Lean: `theorem main : ∃ p : Path, Geodesic p ∧ (∀ t, (p t).1 = 0) ∧     (¬ ∃ T : ℝ, 0 < T ∧ Function.Periodic p T) ∧     Filter.Tendsto p Filter.atTop (nhds (0,0)) ∧     ¬ ∃ u : ℂ, Filter`
-- **`mo-180210`** (`pending` / `proof`, 2026-12-05) — Casimirs of Poisson brackets obtained via Poisson reduction
-  - Repos: `dynamical-contraction-symplectic-geometry`, `coadjoint-flag-manifold-synchronization`, `symplectic-shadow-energy-geometry`, `differential-spectral-isoperimetric-geometry` | Detail: `enriched/problems/mo-180210.json`
-  - Lean: `theorem main :   (∀ t p, act t p = p → t = 0) ∧   Topology.IsClosedEmbedding (fun z : ℝ × Plane => (act z.1 z.2,z.2)) ∧   (∀ p, density p ≠ 0) ∧ (∀ t p, density (act t p) = density`
 

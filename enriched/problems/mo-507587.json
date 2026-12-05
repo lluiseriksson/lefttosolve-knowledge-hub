@@ -1,0 +1,36 @@
+{
+  "id": "mo-507587",
+  "title": "Sharp $L^{\\infty}$ Bernstein inequality for bandlimited functions with 2D square symmetry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/507587",
+  "module": "OMAStatements.S_mo_507587",
+  "file": "statements/mo-507587.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507587.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow-up to this question. Based on that question, the following sharp $L^{\\infty}$ Bernstein inequality for bandlimited functions is known:\n\nSuppose $f(x)$ is a smooth function $\\mathbb{R}^n \\rightarrow \\mathbb{R}$ such that $\\hat{f}$ exists and is supported on the ball of radius $A$ centered at the origin. Then\n$$\n\\| \\partial^{\\alpha} f\\|_{\\infty} \\le 2 \\pi A \\|f\\|_{\\infty}.\n$$\nfor any first-order partial derivative $\\partial^{\\alpha}$.\n\nHere, we use the convention that the Fourier transform is\n$$\n\\hat{f}(k) = \\int_{\\mathbb{R}^n} f(x) e^{-2 \\pi i \\langle k, x \\rangle} \\, dx.\n$$\n\nI'm interested in the 2D case $n = 2$. No matter the dimension, the extremal functions are precisely trig functions; in particular trig functions with one-dimensional behavior. For example, for $n = 2$, extremal functions include $f(x,y) = \\cos(2 \\pi A x)$ or $f(x,y) = \\sin(2 \\pi A y)$.\n\nMy question: If we impose some simple 2D symmetry constraints such as symmetry under the dihedral group $D_4$, or maybe just $\\pi/2$ rotational symmetry, in order to exclude these \"1D\" extremal trig functions, can the Bernstein inequality be rigorously sharpened, and if so, is there existing literature?\n\nIn …",
+  "lean": "theorem main : ∀ (radius bound : ℝ) (f : Plane → ℝ), 0 ≤ radius → 0 ≤ bound →\n    ContDiff ℝ ∞ f → squareSymmetric f → frequencyBall f radius →\n    (∀ point, |f point| ≤ bound) → ∀ (point : Plane) (axis : Fin 2),\n    |fderiv ℝ f point (EuclideanSpace.single axis 1)| ≤ Real.sqrt 2 * Real.pi * radius * bound",
+  "solution": {
+    "problem_id": "mo-507587",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-507587.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:54.961091+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:18:57Z"
+}

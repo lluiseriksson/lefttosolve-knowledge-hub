@@ -1,0 +1,37 @@
+{
+  "id": "mo-425658",
+  "title": "Sudakov's lower bound type inequality for supremum of Chi-squared random variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/425658",
+  "module": "OMAStatements.S_mo_425658",
+  "file": "statements/mo-425658.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425658.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\varepsilon$ be $n$-dimensional standard Gaussian veector, i.e., $\\varepsilon \\sim N_n(0, I_n)$. Let $\\mathcal{P}$ be a subset of symmetric projection matrices in $\\mathbb{R}^{n \\times n}$ with $|\\mathcal{P}| = K$. Also, assume that $\\operatorname{rank}(P) =s$ for all $P \\in \\mathcal{P}$. Next, for a projection matrix $P \\in \\mathcal{P}$, define the random variable $Z_P = \\varepsilon^\\top P \\varepsilon$, which follows $\\chi^2_s$ distribution. My question is can we find a lower bound for\n$$\n\\mathbb{E} \\left(\\max_{P \\in \\mathcal{P}} Z_P\\right),\n$$\nin terms of a some sort of packing entropy of the set $\\mathcal{P}$. My conjecture is the following:\n$$\n\\mathbb{E} \\left(\\max_{P \\in \\mathcal{P}} Z_P\\right) \\geq s+ C\\sup_{\\delta>0} \\delta^2 \\log M(\\delta, \\mathcal{P}, \\Vert \\cdot\\Vert), \\quad (\\text{$C$ is positive universal constant})\n$$\nwhere $ M(\\delta, \\mathcal{P}, \\Vert \\cdot\\Vert)$ is an appropriate packing, or it could be some other quantity that captures the notion of minimum separability of the space $\\mathcal{P}$. My initial try was to somehow use Sudakov's lower bound. For that, I did the following:\n\\begin{align}\\tag{*}\n\\mathbb{E} \\left(\\max_{P \\in \\mathcal{P}} Z_P\\right) …",
+  "lean": "theorem main :\n    ∃ C : ℝ, 0 < C ∧\n      ∀ (n s : ℕ) (P : Finset (Mat n)) (hP : P.Nonempty),\n        (∀ A ∈ P, A.transpose = A ∧ A * A = A ∧ A.rank = s) →\n        ∀ (δ : ℝ), 0 < δ →\n          ∀ T : Finset (Mat n), T ⊆ P → T.Nonempty →\n            (∀ A ∈ T, ∀ B ∈ T, A ≠ B → δ ≤ ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (A - B)‖) →\n            (s : ℝ) + C * δ ^ 2 * Real.log (T.card : ℝ) ≤\n              ∫ x, maxQuadratic P hP x ∂(stdGaussian (Vec n))",
+  "solution": {
+    "problem_id": "mo-425658",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-425658.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:04:48.859332+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:19:03Z"
+}

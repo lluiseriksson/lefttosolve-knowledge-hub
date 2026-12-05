@@ -1,0 +1,36 @@
+{
+  "id": "mo-454576",
+  "title": "Number of partitions of set restricted by sum of square of part size",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/454576",
+  "module": "OMAStatements.S_mo_454576",
+  "file": "statements/mo-454576.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-454576.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p_1^{a_1}p_2^{a_2}\\cdots$ denotes the integer partition of $n$, i.e. $a_1p_1+a_2p_2+\\cdots=n$. Or equivalently $m_1+m_2+\\cdots=n$. It is known that the number of partitions of set $\\{x_1,x_2,\\cdots,x_n\\}$ corresponding to $p_1^{a_1}p_2^{a_2}\\cdots$ (i.e. there are $a_i$ length-$p_i$ parts in the partition) is $$\\frac{n!}{(p_1!)^{a_1}\\cdots(p_l!)^{a_l}a_1!\\cdots a_l!}$$\n\nNow, after obtain partitions the set $\\{x_1,x_2,\\cdots,x_n\\}$, we consider assign values from $\\{1,2,\\cdots,L\\}$ to the elements, such that if elements are in the same part, then the value should be the same; if the element are in different part, then the value should be different. Thus there are in total $\\binom{L}{\\sum_{i=1}^l a_i}(\\sum_{i=1}^l a_i)!\\frac{n!}{(p_1!)^{a_1}\\cdots(p_l!)^{a_l}a_1!\\cdots a_l!}$ valued-assigned set partitions.\n\nFor example consider $n=3$ and partition $\\{x_1,x_2\\}\\{x_3\\}$, we want to assign values from $\\{1,\\cdots,L\\}$ to them such that $x_1=x_2$ and $x_1\\neq x_3$, $x_2\\neq x_3$. Thus there are $\\binom{L}{2}2!$ ways of assignments.\n\nQuestion 1 considers adding additional constraint on set partitions and compute how many valued-assigned set partitions are there. Specifically, …",
+  "lean": "theorem main : ∀ (n L N : ℕ), assignmentCount n L N ≤\n    ∑ m ∈ range (n+1), n.choose m * (L^(n-m) * (2*m.choose (m/2)))",
+  "solution": {
+    "problem_id": "mo-454576",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-454576.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:07.234637+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:19:00Z"
+}

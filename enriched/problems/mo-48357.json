@@ -1,0 +1,36 @@
+{
+  "id": "mo-48357",
+  "title": "Summation of a series of floor functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/48357",
+  "module": "OMAStatements.S_mo_48357",
+  "file": "statements/mo-48357.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-48357.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is sort of a borderline question that could fit here, in cstheory, or even on stackoverflow, but this site looks like the best bet.\n\nHere's a sum:\n\n$$\\sum_{k=N}^{xN} \\lfloor \\frac{N^2}{k} \\rfloor $$\n\nwhere N is an integer and x is a small number, $x\\\\ll N$. (For simplicity, let's assume x=2.)\n\nWithout the floor function, this is more or less trivial, it's just $N^2 \\ln{x}$ + discretization corrections, which can be computed. The floor function really throws the wrench in the works.\n\nDoes anyone know / can anyone think of an algorithm to compute the sum faster than $O(N)$? \n\nThere's a curious pattern in the differences between consecutive terms, it can be used to speed up the summation by a constant factor, but it does not seem to allow us to go below $O(N)$.",
+  "lean": "theorem main : ∀ (N : ℕ), 0 < N → ∀ (x : ℝ), 1 ≤ x → ∀ (M : ℕ), x * N = M →\n    (∑ k ∈ Finset.Icc N M, ((N ^ 2 / k : ℕ) : ℝ)) =\n      (∑ k ∈ Finset.Icc (⌊(N : ℝ) / x⌋₊ + 1) N, ((N ^ 2 / k : ℕ) : ℝ)) + N -\n        x * N * Int.fract ((N : ℝ) / x)",
+  "solution": {
+    "problem_id": "mo-48357",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-48357.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:35.419169+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:18:58Z"
+}

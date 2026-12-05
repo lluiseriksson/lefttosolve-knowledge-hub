@@ -1,0 +1,37 @@
+{
+  "id": "mo-456495",
+  "title": "When do these ODE have positive solutions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/456495",
+  "module": "OMAStatements.S_mo_456495",
+  "file": "statements/mo-456495.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-456495.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the ODE \\begin{equation} x'' + q(t) x = 0 \\end{equation} in the unit interval $(0,1)$, with a potential function $q(t) = 4\\pi^2 - \\frac{Ct}{(1 - t)^2}$ depending on a positive constant $C > 0$.\n\nCan you estimate the critical value $C_0$ which ensures that for $C > C_0$, the solution to the ODE with $x(0) = 0$ and $x'(0) = 1$ is strictly positive in $(0,1)$? I am mainly looking for a 'good' upper bound for $C_0$, and I would be most curious about arguments that could also apply to similar potential functions, such as in (1).\n\nAs I see it, the terms $4 \\pi^2$ and $-C/(1 - t)^2$ are competing in the ODE, with the first making solutions oscillate, and the second forcing exponential divergence or decay. My question is how to determine the critical value of $C$ above which the second part dominates.\n\nComments. (1) Alexandre Eremenko is right to point out in the comments that there is a trade-off. To know the precise value of $C_0$, one needs to solve the equation exactly. I would be more interested in a robust argument, which would give a 'reasonable' approximation of $C_0$, but would also be flexible enough to apply to similar potentials, say if for $a,b > …",
+  "lean": "theorem main :\n    ∃ C₀ : ℝ, 0 < C₀ ∧ ∀ C : ℝ, C₀ < C →\n      (∃ x v : ℝ → ℝ, IsSolution C x v) ∧\n      ∀ x v : ℝ → ℝ, IsSolution C x v →\n        ∀ t ∈ Set.Ioo (0 : ℝ) 1, 0 < x t",
+  "solution": {
+    "problem_id": "mo-456495",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-456495.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:08.500081+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:19:00Z"
+}

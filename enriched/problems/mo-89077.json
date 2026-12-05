@@ -1,0 +1,37 @@
+{
+  "id": "mo-89077",
+  "title": "A closure operation on subsets of ${\\Bbb Z}[x]$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/89077",
+  "module": "OMAStatements.S_mo_89077",
+  "file": "statements/mo-89077.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-89077.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a(n infinite) set $S\\subset {\\Bbb Z}[x]$ (integer polynomials), write $R_S$ for the topological closure of the set of all complex roots of all $p\\in S$. Then write $\\hat{S}$ for the set of all integer polynomials $q$ such that $q$ has all its roots in $R_S$.\n\nCan one (nicely) characterize $\\hat{S}$ in terms of $S$? Sorry to be vague, but a nice characterization for me should stay in the domain of integer arithmetic, so express itself in terms of polynomial coefficients without an appeal to the complex numbers. (Perhaps someone knows a paradigm that allows me to ask this more objectively?)",
+  "lean": "theorem main : ∀ (S : Set (Polynomial ℤ)) (q : Polynomial ℤ),\n    {x | root q x} ⊆ closure {x | ∃ p ∈ S, root p x} ↔\n    ∀ a b r : ℚ, test q a b r → ∃ p ∈ S, test p a b r",
+  "solution": {
+    "problem_id": "mo-89077",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-89077.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:06:18.927474+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:18:53Z"
+}
