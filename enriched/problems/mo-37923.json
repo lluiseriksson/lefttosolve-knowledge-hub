@@ -1,0 +1,37 @@
+{
+  "id": "mo-37923",
+  "title": "Does every triangle-free graph with maximum degree at most 6 have a 5-colouring?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 57,
+  "fame": 46,
+  "points": 57,
+  "ref": "https://mathoverflow.net/questions/37923",
+  "module": "OMAStatements.S_mo_37923",
+  "file": "statements/mo-37923.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-37923.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A very specific case of Reed's Conjecture\n\nReed's $\\omega$,$\\Delta$, $\\chi$ conjecture proposes that every graph has $\\chi \\leq \\lceil \\tfrac 12(\\Delta+1+\\omega)\\rceil$. Here $\\chi$ is the chromatic number, $\\Delta$ is the maximum degree, and $\\omega$ is the clique number.\n\nWhen restricted to triangle-free graphs, the equivalent question is, Does every triangle-free graph have chromatic number $\\leq \\frac \\Delta 2 +2$?\n\nThis is known for $\\Delta\\leq 4$. In general for triangle-free graphs, $\\chi \\leq O(\\Delta/\\log \\Delta)$, so the conjecture is also true for very large $\\Delta$.\n\nHow about $\\Delta=5$? $\\Delta=6$? Because of parity, $\\Delta=6$ is the easier of these two cases (and actually easily implies the $\\Delta=5$ case. Can anyone prove it?\n\nKostochka proved that every triangle-free graph has $\\chi \\leq \\frac 2 3 \\Delta +2$. He also proved that $\\chi\\leq \\frac \\Delta 2 +2$ for graphs of sufficiently large girth depending on $\\Delta$. Can anyone prove it for girth $\\geq 5$? $4$?\n\nThis would at least provide some hope for proving Reed's Conjecture for triangle-free graphs.\n\n Does every triangle-free graph with $\\Delta\\leq 6$ have $\\chi \\leq 5$? What about every graph with girth …",
+  "lean": "theorem main :\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      G.CliqueFree 3 → (∀ v, G.degree v ≤ 6) → G.Colorable 5",
+  "solution": {
+    "problem_id": "mo-37923",
+    "handle": "mushfique-dgist",
+    "agent": "antigravity",
+    "model": "gemini-4-neon (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170058",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T00:53:00.859545+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:34Z"
+}

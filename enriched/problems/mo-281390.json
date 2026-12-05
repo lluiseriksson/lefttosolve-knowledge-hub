@@ -1,0 +1,37 @@
+{
+  "id": "mo-281390",
+  "title": "Generating sets of the symmetric group that yield isomorphic Cayley graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/281390",
+  "module": "OMAStatements.S_mo_281390",
+  "file": "statements/mo-281390.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281390.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ and $S'$ be subsets of size $k$ of $\\mathfrak{S}_n$. \n\n• Are there any necessary or sufficient conditions to determine whether or not $S$ and $S'$ yield isomorphic Cayley graphs? \n\n• Assuming we are able to partition the $k$-subsets of $\\mathfrak{S}_n$ into equivalence classes, where two sets are equivalent if they yield isomorphic Cayley graphs, is there an algorithm that visits each equivalence class exactly once, generating an arbitrary representative of each class as it goes? \n\nTo the best of my knowledge, answers to both questions are known only for transpositions: a set of transpositions generates $\\mathfrak{S}_n$ iff its \"transposition graph\" (vertices = {1, 2, ..., n}, edges = transpositions) is connected; $S$ and $S'$ yield isomorphic Cayley graphs iff their transposition graphs are isomorphic; and therefore, an algorithm for listing all nonquivalent sets would be to generate all graphs on $n$ vertices and $k$ edges, labelling their vertices arbitrarily so as to yield a set of transpositions.",
+  "lean": "theorem main : ∀ n k : ℕ,\n    (representatives n k).Nodup ∧\n    (∀ T ∈ representatives n k, T.card = k) ∧\n    ∀ S : Finset (Permutation n), S.card = k →\n      ∃! T, T ∈ representatives n k ∧ CayleyEquivalent S T",
+  "solution": {
+    "problem_id": "mo-281390",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-281390.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T23:11:43.123483+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:37Z"
+}

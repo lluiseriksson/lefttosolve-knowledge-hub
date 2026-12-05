@@ -1,0 +1,36 @@
+{
+  "id": "mo-92732",
+  "title": "Perron Frobenius with one negative pair of entries",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/92732",
+  "module": "OMAStatements.S_mo_92732",
+  "file": "statements/mo-92732.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-92732.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose you have a real symmetric matrix $A$ which is positive except for $a_{ij},a_{ji}$, who are negative. \n\nWhile it is not generally true that the eigenvector of the dominant eigenvalue of $A$ is positive (I have a 7x7 counterexample which I can post if somebody cares for it), I wonder if under some additional assumptions (maybe on the value of the negative entries), this eigenvector can be proved to be positive?",
+  "lean": "theorem main : ∀ (n : ℕ) (a b c : Fin n) (A : Matrix (Fin n) (Fin n) ℝ)\n    (α M β r : ℝ), a ≠ b → c ≠ a → c ≠ b → A.IsSymm →\n    0 < α → 0 < β → 0 < r → 2 * β * M < α ^ 2 →\n    (∀ i j, exceptional a b i j → A i j = -β) →\n    (∀ i j, ¬ exceptional a b i j → α ≤ A i j ∧ A i j ≤ M) →\n    (∀ i, ∑ j, A i j = r) →\n    ∃ v : Fin n → ℝ, (∀ i, 0 < v i) ∧ A *ᵥ v = r • v ∧\n      ∀ μ ∈ spectrum ℝ A, |μ| ≤ r",
+  "solution": {
+    "problem_id": "mo-92732",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178753#proofs/mo-92732.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T23:00:02.600805+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:56Z"
+}

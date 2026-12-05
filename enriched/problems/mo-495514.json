@@ -1,0 +1,36 @@
+{
+  "id": "mo-495514",
+  "title": "Local Artinian ring as an algebra over its residue field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/495514",
+  "module": "OMAStatements.S_mo_495514",
+  "file": "statements/mo-495514.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495514.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an equicharacteristic local Artinian ring and let $k$ be its residue field. It is well-known that the quotient map $A\\to k$ admits a section $\\sigma$, turning $A$ into a $k$-algebra.\n\nQuestion: does the isomorphism class of this $k$-algebra structure depend on $\\sigma$ ? Otherwise said, given $\\tau$ another section of the quotient map, does there exist a ring automorphism $\\varphi$ of $A$ such that $\\tau=\\varphi\\circ \\sigma$ ?",
+  "lean": "theorem main :\n    ∀ (A : Type) [CommRing A] [IsLocalRing A] [IsArtinianRing A]\n      (σ τ : IsLocalRing.ResidueField A →+* A),\n      (IsLocalRing.residue A).comp σ = RingHom.id _ →\n      (IsLocalRing.residue A).comp τ = RingHom.id _ →\n      ∃ φ : A ≃+* A, (φ : A →+* A).comp σ = τ",
+  "solution": {
+    "problem_id": "mo-495514",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171550",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T02:11:11.56243+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:41Z"
+}

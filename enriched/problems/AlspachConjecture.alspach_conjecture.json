@@ -1,0 +1,347 @@
+{
+  "id": "AlspachConjecture.alspach_conjecture",
+  "title": "Alspach's conjecture (1981), proved by Bryant, Horsley and Pettersson (2014).",
+  "source": "Wikipedia",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 43,
+  "fame": 85,
+  "points": 36,
+  "ref": "https://en.wikipedia.org/wiki/Alspach%27s_conjecture",
+  "module": "FormalConjectures.Wikipedia.AlspachConjecture",
+  "file": "FormalConjectures/Wikipedia/AlspachConjecture.lean",
+  "line": 63,
+  "proofFile": "proofs/AlspachConjecture.alspach_conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "**Alspach's conjecture (1981), proved by Bryant, Horsley and Pettersson (2014).**\n\nLet $n$ be odd and let $m_1, \\dots, m_t$ be integers with $3 \\le m_i \\le n$ and\n$m_1 + \\dots + m_t = \\binom{n}{2}$. Then the complete graph $K_n$ decomposes into cycles of\nlengths $m_1, \\dots, m_t$. (These conditions are clearly necessary: $K_n$ has all degrees even\nonly for odd $n$, and its edges must be split exactly among the cycles.)",
+  "lean": "theorem alspach_conjecture :\n    ∀ (n : ℕ), Odd n → ∀ m : Multiset ℕ, (∀ x ∈ m, 3 ≤ x ∧ x ≤ n) → m.sum = n.choose 2 →\n      ∃ C : Multiset (Cycle (completeGraph (Fin n))),\n        IsCycleDecomposition (completeGraph (Fin n)) C ∧ lengths C = m",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let K := completeGraph (Fin n)\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H4.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let K := completeGraph (Fin n)\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H4.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let K := completeGraph (Fin n)\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g : SimpleGraph (Fin n)) (m : Multise"
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g : SimpleGraph (Fin n)) (m : Multise"
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g : SimpleGraph (Fin n)) (m : Multise"
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let K := completeGraph (Fin n)\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let K := completeGraph (Fin n)\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let K := completeGraph (Fin n)\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let K := completeGraph (Fin n)\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let W := Fin 15\n    let closed := fun (m : ℕ) (L : List (W × W)) => ∀ h : W → W,\n      let E : Multiset (Sym2 W) := (L.map (fun p => s(p.1,p.2)) : Multiset _).map (Sym2.map h)\n      E.Nodup ∧ (∀ e ∈ E, ¬e.IsDiag) → ∀ {k : ℕ} (f : W ↪ Fin k)"
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let W := Fin 15\n    let closed := fun (m : ℕ) (L : List (W × W)) => ∀ h : W → W,\n      let E : Multiset (Sym2 W) := (L.map (fun p => s(p.1,p.2)) : Multiset _).map (Sym2.map h)\n      E.Nodup ∧ (∀ e ∈ E, ¬e.IsDiag) → ∀ {k : ℕ} (f : W ↪ Fin k)"
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let W := Fin 15\n    let closed := fun (m : ℕ) (L : List (W × W)) => ∀ h : W → W,\n      let E : Multiset (Sym2 W) := (L.map (fun p => s(p.1,p.2)) : Multiset _).map (Sym2.map h)\n      E.Nodup ∧ (∀ e ∈ E, ¬e.IsDiag) → ∀ {k : ℕ} (f : W ↪ Fin k)"
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H4.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let W := Fin 15\n    let closed := fun (m : ℕ) (L : List (W × W)) => ∀ h : W → W,\n      let E : Multiset (Sym2 W) := (L.map (fun p => s(p.1,p.2)) : Multiset _).map (Sym2.map h)\n      E.Nodup ∧ (∀ e ∈ E, ¬e.IsDiag) → ∀ {k : ℕ} (f : W ↪ Fin k)"
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), 15 ≤ n →\n    let realizes := fun (k : ℕ) (m : Multiset ℕ) =>\n      (Odd k → ∃ C : Multiset (Cycle (completeGraph (Fin k))), IsCycleDecomposition _ C ∧ lengths C = m) ∧\n      (Even k → ∀ I : (completeGraph (Fin k)).Subgraph, I.IsP"
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), 15 ≤ n →\n    let realizes := fun (k : ℕ) (m : Multiset ℕ) =>\n      (Odd k → ∃ C : Multiset (Cycle (completeGraph (Fin k))), IsCycleDecomposition _ C ∧ lengths C = m) ∧\n      (Even k → ∀ I : (completeGraph (Fin k)).Subgraph, I.IsP"
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), 15 ≤ n →\n    let realizes := fun (k : ℕ) (m : Multiset ℕ) =>\n      (Odd k → ∃ C : Multiset (Cycle (completeGraph (Fin k))), IsCycleDecomposition _ C ∧ lengths C = m) ∧\n      (Even k → ∀ I : (completeGraph (Fin k)).Subgraph, I.IsP"
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let K := completeGraph (Fin n)\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let K := completeGraph (Fin n)\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let K := completeGraph (Fin n)\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let K := completeGraph (Fin n)\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), 15 ≤ n →\n    let realizes := fun (k : ℕ) (m : Multiset ℕ) =>\n      (Odd k → ∃ C : Multiset (Cycle (completeGraph (Fin k))), IsCycleDecomposition _ C ∧ lengths C = m) ∧\n      (Even k → ∀ I : (completeGraph (Fin k)).Subgraph, I.IsP"
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), 15 ≤ n →\n    let realizes := fun (k : ℕ) (m : Multiset ℕ) =>\n      (Odd k → ∃ C : Multiset (Cycle (completeGraph (Fin k))), IsCycleDecomposition _ C ∧ lengths C = m) ∧\n      (Even k → ∀ I : (completeGraph (Fin k)).Subgraph, I.IsP"
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), 15 ≤ n →\n    let realizes := fun (k : ℕ) (m : Multiset ℕ) =>\n      (Odd k → ∃ C : Multiset (Cycle (completeGraph (Fin k))), IsCycleDecomposition _ C ∧ lengths C = m) ∧\n      (Even k → ∀ I : (completeGraph (Fin k)).Subgraph, I.IsP"
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g : SimpleGraph (Fin n)) (m : Multise"
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g : SimpleGraph (Fin n)) (m : Multise"
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g : SimpleGraph (Fin n)) (m : Multise"
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g : SimpleGraph (Fin n)) (m : Multise"
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let K := completeGraph (Fin n)\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let K := completeGraph (Fin n)\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let K := completeGraph (Fin n)\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let K := completeGraph (Fin n)\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Odd n → 15 ≤ n → ∀ [NeZero n],\n    let G := fun (S : Finset ℕ) => circulantGraph (G := Fin n) {d | d.val ∈ S}\n    let J := fun w : ℕ => if w = 5 ∨ w = 6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w\n    let R := fun "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Odd n → 15 ≤ n → ∀ [NeZero n],\n    let G := fun (S : Finset ℕ) => circulantGraph (G := Fin n) {d | d.val ∈ S}\n    let J := fun w : ℕ => if w = 5 ∨ w = 6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w\n    let R := fun "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Odd n → 15 ≤ n → ∀ [NeZero n],\n    let G := fun (S : Finset ℕ) => circulantGraph (G := Fin n) {d | d.val ∈ S}\n    let J := fun w : ℕ => if w = 5 ∨ w = 6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w\n    let R := fun "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Odd n → 15 ≤ n → ∀ [NeZero n],\n    let G := fun (S : Finset ℕ) => circulantGraph (G := Fin n) {d | d.val ∈ S}\n    let J := fun w : ℕ => if w = 5 ∨ w = 6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w\n    let R := fun "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Odd n → 15 ≤ n → ∀ [NeZero n],\n    let G := fun (S : Finset ℕ) => circulantGraph (G := Fin n) {d | d.val ∈ S}\n    let J := fun w : ℕ => if w = 5 ∨ w = 6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w\n    let R := fun "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Odd n → 15 ≤ n → ∀ [NeZero n],\n    let G := fun (S : Finset ℕ) => circulantGraph (G := Fin n) {d | d.val ∈ S}\n    let J := fun w : ℕ => if w = 5 ∨ w = 6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w\n    let R := fun "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Odd n → 15 ≤ n → ∀ [NeZero n],\n    let G := fun (S : Finset ℕ) => circulantGraph (G := Fin n) {d | d.val ∈ S}\n    let J := fun w : ℕ => if w = 5 ∨ w = 6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w\n    let R := fun "
+    },
+    {
+      "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n : ℕ), Odd n → 15 ≤ n → ∀ [NeZero n],\n    let G := fun (S : Finset ℕ) => circulantGraph (G := Fin n) {d | d.val ∈ S}\n    let J := fun w : ℕ => if w = 5 ∨ w = 6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w\n    let R := fun "
+    }
+  ],
+  "enriched_utc": "2026-12-05T03:23:03Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2012.03279",
+  "title": "Fundamental group of Galois covers of degree $6$ surfaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2012.03279",
+  "module": "OMAStatements.S_arxiv_2012_03279",
+  "file": "statements/arxiv-2012.03279.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2012.03279.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We formulate a conjecture regarding the structure of the fundamental groups of the Galois covers based on our findings.\n\nIn this paper we consider the Galois covers of algebraic surfaces of degree 6, with all associated planar degenerations. We compute the fundamental groups of those Galois covers, using their degeneration. We show that for 8 types of degenerations the fundamental group of the Galois cover is non-trivial and for 20 types it is trivial. Moreover, we compute the Chern numbers of all the surfaces with this type of degeneration and prove that the signatures of all their Galois covers are negative. We formulate a conjecture regarding the structure of the fundamental groups of the Galois covers based on our findings. With an appendix by the authors listing the detailed computations and an appendix by Guo Zhiming classifying degree 6 planar degenerations.",
+  "lean": "theorem main : ∃ ι : Type, Nonempty (monodromy.ker ≃* Multiplicative (FreeAbelianGroup ι))",
+  "solution": {
+    "problem_id": "arxiv-2012.03279",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/arxiv-2012.03279.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:16.349564+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:46Z"
+}

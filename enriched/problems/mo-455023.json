@@ -1,0 +1,37 @@
+{
+  "id": "mo-455023",
+  "title": "Positivity of the Fourier transform: prove or disprove that $\\operatorname{Re}(\\overline{\\widehat{u}}(\\xi) \\widehat{F\\circ u}(\\xi))\\geq0$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/455023",
+  "module": "OMAStatements.S_mo_455023",
+  "file": "statements/mo-455023.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455023.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F:[0,\\infty) \\to[0,\\infty)$ be increasing, $C^1$ and $L-$Lipschitz with $F(0)=0$. Let $u\\in L^1 (\\Bbb R^d)$, $u\\geq0$ so that $F\\circ u\\in L^1 (\\Bbb R^d)$\n\nI would like to prove (or disprove) that\n\\begin{align*}\n\\operatorname{Re}\\big(\\overline{\\widehat{u}}(\\xi) \\widehat{F\\circ u}(\\xi)\\big)\\geq0\\qquad\\text{for all $\\xi\\in \\Bbb R^d$}\n\\end{align*}\nNote that for $\\tilde{u}(x)=u(-x)$,\n\\begin{align*}\n\\operatorname{Re}\\big(\\overline{\\widehat{u}}(\\xi) \\widehat{F\\circ u}(\\xi)\\big)= \\operatorname{Re}\\big( \\widehat{\\tilde{u}* F\\circ u}(\\xi)\\big)= \\widehat{\\tilde{u}* F\\circ u}(\\xi)+ \\widehat{F\\circ \\tilde{u}* u}(\\xi). \n\\end{align*}\n\nPS.\nThis problem is suggested by the decay of generalized porous medium equation $$\\partial_t u= \\Delta F\\circ u.$$\nIn the Fourier variables we expect the time decay $|\\widehat{u(t)}|^2\\leq c |\\widehat{u(0)}|^2$.\nThe latter is true if we have $$\\partial_t |\\widehat{u}(\\xi)|^2= -2|\\xi|^2\\operatorname{Re}\\big(\\overline{\\widehat{u}}(\\xi) \\widehat{F\\circ u}(\\xi)\\big)\\leq 0.$$\n\nMy main problem can be resolved if one shows that\n$|\\widehat{u(t)}|^2\\leq c |\\widehat{u(0)}|^2,\\, c>0$.\n\nAny idea, partial answer or reference it warmly appreciated.",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 1 ≤ d →\n    ∀ (F : ℝ → ℝ) (L : NNReal),\n      F 0 = 0 →\n      (∀ y ≥ 0, 0 ≤ F y) →\n      MonotoneOn F (Set.Ici 0) →\n      ContDiffOn ℝ 1 F (Set.Ici 0) →\n      LipschitzOnWith L F (Set.Ici 0) →\n      ∀ (u : EuclideanSpace ℝ (Fin d) → ℝ),\n        (∀ x, 0 ≤ u x) →\n        MeasureTheory.Integrable u →\n        MeasureTheory.Integrable (F ∘ u) →\n        ∀ ξ : EuclideanSpace ℝ (Fin d),\n          0 ≤ (starRingEnd ℂ (fourierHat u ξ) * fourierHat (F ∘ u) ξ).re",
+  "solution": {
+    "problem_id": "mo-455023",
+    "handle": "thechendev-tech",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176457#proofs/mo-455023.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:50:42.23227+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:39Z"
+}

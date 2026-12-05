@@ -1,0 +1,36 @@
+{
+  "id": "mo-234993",
+  "title": "Monoid prime ideals and prime congruences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/234993",
+  "module": "OMAStatements.S_mo_234993",
+  "file": "statements/mo-234993.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-234993.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was wondering what the connection is between the notion of \"prime congruence\" on a monoid, and the notion of \"prime ideal\" in a monoid. Starting from a prime ideal $P$ in a monoid $M$, one can naturally define a congruence $\\sim_P$ from $P$ (the Reese congruence), but that doesn't seem to be a prime congruence. Is there another connection ?\n\nThanks !",
+  "lean": "theorem main : ∀ (M : Type) [CommMonoidWithZero M],\n    (∀ (N : Type) [MonoidWithZero N] [IsCancelMulZero N] [Nontrivial N] (f : M →*₀ N),\n      PrimeIdeal {x | f x = 0}) ∧\n    (∀ P : Set M, PrimeIdeal P ↔ ∃ χ : M →*₀ ZMod 2, ∀ x, χ x = 0 ↔ x ∈ P) ∧\n    ∃ P : Set (ZMod 2 × ZMod 2), PrimeIdeal P ∧\n      ∃ a x y, a ∉ P ∧ x ∉ P ∧ y ∉ P ∧ x ≠ y ∧ a * x = a * y",
+  "solution": {
+    "problem_id": "mo-234993",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-234993.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T23:10:02.903689+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:48Z"
+}

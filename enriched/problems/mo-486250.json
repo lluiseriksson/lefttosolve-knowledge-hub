@@ -1,0 +1,37 @@
+{
+  "id": "mo-486250",
+  "title": "Is there a pair of non-isomorphic torsion-free hyperbolic groups that have isomorphic von Neumann algebras?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/486250",
+  "module": "OMAStatements.S_mo_486250",
+  "file": "statements/mo-486250.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486250.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By the uniqueness of the hyperfinite ${\\rm II}_1$ factor [Co76], the group von Neumann algebra $ L(G) $ is isomorphic to $ L(S_{\\infty}) $ for every ICC amenable group $ G $.\n\nIn contrast, Popa's deformation/rigidity theory has identified a large class of group ${\\rm II}_1$ factors $ L(G) $ that remember the group $ G $ itself, as discussed in [IPV13]. Such a group is now referred to as $ W^* $-superrigid.\n\nFinding examples of non-isomorphic ICC groups with isomorphic von Neumann algebras—without involving amenable groups—proves to be challenging. Therefore, it is reasonable to consider a class of groups that is, in some sense, perpendicular to the class of amenable groups.\n\nAn ICC (countable) group that is both amenable and has property (T) is trivial. However, it is conjectured in [Co82] that ICC groups with property (T) are $ W^* $-superrigid. Moreover, as noted in [IPV13], this remains an open question and is widely believed to be true. Consequently, this class seems too extreme. Uncountably many non-isomorphic $ W^* $-superrigid ICC groups with property (T) were recently identified in [CIOS23I].\n\nLet $ H $ be a non-trivial subgroup of a torsion-free hyperbolic group. …",
+  "lean": "theorem main :\n    ∃ (G H : Type) (groupG : Group G) (groupH : Group H),\n      letI := groupG\n      letI := groupH\n      wordHyperbolic G ∧ wordHyperbolic H ∧\n        (∀ g : G, ∀ k : ℕ, 0 < k → g ^ k = 1 → g = 1) ∧\n        (∀ h : H, ∀ k : ℕ, 0 < k → h ^ k = 1 → h = 1) ∧\n        ¬ Nonempty (G ≃* H) ∧\n        Nonempty (↥(groupVonNeumann G) ≃⋆ₐ[ℂ] ↥(groupVonNeumann H))",
+  "solution": {
+    "problem_id": "mo-486250",
+    "handle": "borkchop",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167870",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T23:14:21.185399+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:47Z"
+}

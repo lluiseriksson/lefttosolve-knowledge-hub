@@ -1,0 +1,37 @@
+{
+  "id": "mo-285327",
+  "title": "Measuring the failure of basepoint independence of the rotor-routing model for non-planar ribbon graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/285327",
+  "module": "OMAStatements.S_mo_285327",
+  "file": "statements/mo-285327.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-285327.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this question from 2012, Jordan Ellenberg asks if the set of spanning trees of a graph $G$ is naturally a torsor for the critical group (also called the sandpile group or the picard group $Pic^0(G)$) of $G$. In other words, is the action described by the rotor-routing process in \"Chip-Firing and Rotor-Routing on Directed Graphs\" by Alexander E. Holroyd, Lionel Levine, Karola Meszaros, Yuval Peres, James Propp and David B. Wilson independent of the basepoint vertex chosen? \n\nA lovely answer is given in \"Rotor-routing and spanning trees on planar graphs\" by Melody Chan, Thomas Church, Joshua A. Grochow:\n\n The $Pic^0(G)$-torsor structure is independent of the basepoint vertex $v$ if and only if $G$ is a planar ribbon graph.\n\nI highly recommend reading Jordan's question and the resulting discussion for a better summary of the required background. Here's what this question is about.\n\nWe can rephrase this result as follows: Let $\\mathcal{T}$ be the set of spanning trees of $G$, and $D \\in Pic^0(G)$. Define the map $\\phi_D: V(G) \\rightarrow Aut(\\mathcal{T})$ by $\\phi_D(v) = D_v$. That is, we send a vertex to the action of $D$ on $\\mathcal{T}$ with basepoint vertex $v$. Then the …",
+  "lean": "theorem main :\n    (∀ {V A T : Type*} [Fintype V] [AddCommGroup A] [Finite A]\n      (ρ : RootActions V A T),\n      (∀ (a : A) (k : ℤ), distinctRootActions ρ (k • a) ≤ distinctRootActions ρ a) ∧\n      (∀ a b : A, AddSubgroup.zmultiples a = AddSubgroup.zmultiples b →\n        distinctRootActions ρ a = distinctRootActions ρ b) ∧\n      (∀ (t₀ : T) (label : V → A ≃ T),\n        (∀ v a, (Additive.toMul (ρ v a)) t₀ = label v a) →\n        ∀ (u v : V) (a : A), (ρ u a = ρ v a ↔\n          ∀ x : A, (label u).symm (label v (x + a)) = (label u).symm (label v x) + a)) ∧\n      (∀ r : Setoid V,\n        exactPatternCount ρ r =\n          (Nat.card {a : A // ∀ u v, r.r u v ↔ ρ u a = ρ v a} : ℤ))) ∧\n    (∀ (m : ℕ) (σ τ : Equiv.Perm (Fin m)), 0 < m → orderOf σ = m → orderOf τ = m →\n      ∃ d : ℕ, 0 < d ∧ d ∣ m ∧ ∀ k : ℤ,\n        Nat.card (Set.range (edgeBundleAction σ τ k)) = if (d : ℤ) ∣ k then 1 else 2) ∧\n    (∀ (m : ℕ) (σ : Equiv.Perm (Fin m)), 0 < m → orderOf σ = m →\n      ∀ k : ℤ, Nat.card (Set.range (edgeBundleAction σ σ k)) =\n        if (m : ℤ) ∣ 2 * k then 1 else 2)",
+  "solution": {
+    "problem_id": "mo-285327",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/145863",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:28:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:36Z"
+}

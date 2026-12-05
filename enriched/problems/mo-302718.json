@@ -1,0 +1,37 @@
+{
+  "id": "mo-302718",
+  "title": "Fast computation of matrix product $AXA^T$ with fixed $A$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/302718",
+  "module": "OMAStatements.S_mo_302718",
+  "file": "statements/mo-302718.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302718.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have two $n$-by-$n$ matrices $X$ and $A$, where $A$ is known and $X$ may change in different invocations, and we want to compute $AXA^T$. Is there an algorithm that beats the naive one of computing $AX$, then multiply the result by $A^T$?",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] (n : ℕ) (A X : Matrix (Fin n) (Fin n) R),\n      Matrix.fromBlocks 0 1 A 0 * Matrix.fromBlocks 0 X X 0 *\n          (Matrix.fromBlocks 0 1 A 0).transpose =\n        Matrix.fromBlocks 0 (X * A.transpose) (A * X) 0",
+  "solution": {
+    "problem_id": "mo-302718",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-302718.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:07.077578+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:53Z"
+}

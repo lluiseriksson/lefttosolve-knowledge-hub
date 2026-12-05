@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2401.10507",
+  "title": "A scaling limit of $\\mathrm{SU}(2)$ lattice Yang-Mills-Higgs theory",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2401.10507",
+  "module": "OMAStatements.S_arxiv_2401_10507",
+  "file": "statements/arxiv-2401.10507.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2401.10507.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question of constructing a non-Gaussian scaling limit remains open.\n\nThe construction of non-Abelian Euclidean Yang-Mills theories in dimension four, as scaling limits of lattice Yang-Mills theories or otherwise, is a central open question of mathematical physics. This paper takes the following small step towards this goal. In any dimension $d\\ge 2$, we construct a scaling limit of $\\mathrm{SU}(2)$ lattice Yang-Mills theory coupled to a Higgs field (under the degenerate potential) transforming in the fundamental representation of $\\mathrm{SU}(2)$. After unitary gauge fixing and taking the lattice spacing $\\varepsilon\\to 0$, and simultaneously taking the gauge coupling constant $g\\to 0$ and the Higgs length $α\\to \\infty$ in such a manner that $αg$ is always equal to $c\\varepsilon$ for some fixed $c$ and $g= O(\\varepsilon^{50d})$, a stereographic projection of the gauge field is shown to converge to a massive Gaussian field. This gives the first construction of a scaling limit of a non-Abelian lattice Yang-Mills theory in a dimension higher than two, as well as the first rigorous proof of mass generation by the Higgs mechanism in such a theory. Analogous results are proved for $\\mathrm{U}(1)$ theory as well. The question of constructing a non-Gaussian scaling limit remains open.",
+  "lean": "theorem main :\n    ∀ n : ℕ,\n      (∀ x : EuclideanSpace ℝ (Fin n),\n        (P n x).1 ^ 2 + ‖(P n x).2‖ ^ 2 = 1 ∧\n        (∃ s : ℝ, 0 ≤ s ∧ s ≤ 1 ∧ P n x = (s * 1 + (1 - s) * (-1), s • x + (1 - s) • 0)) ∧\n        P n x ≠ (-1, 0) ∧\n        (∀ s : ℝ, (s * 1 + (1 - s) * (-1)) ^ 2 + ‖s • x + (1 - s) • (0 : EuclideanSpace ℝ (Fin n))‖ ^ 2 = 1 →\n          ((s * 1 + (1 - s) * (-1), s • x + (1 - s) • 0) : ℝ × EuclideanSpace ℝ (Fin n)) ≠ (-1, 0) →\n          ((s * 1 + (1 - s) * (-1), s • x + (1 - s) • 0) : ℝ × EuclideanSpace ℝ (Fin n)) = P n x) ∧\n        sigma n (P n x) = x) ∧\n      (∀ y : ℝ × EuclideanSpace ℝ (Fin n), y.1 ^ 2 + ‖y.2‖ ^ 2 = 1 → y ≠ (-1, 0) →\n        (∃ s : ℝ, ((1 : ℝ), sigma n y) = (s * y.1 + (1 - s) * (-1), s • y.2 + (1 - s) • 0)) ∧\n        P n (sigma n y) = y) ∧\n      (∀ (x : EuclideanSpace ℝ (Fin n)) (t : ℝ), -1 < t → t ≤ 1 →\n        ((P n x).1 ≤ t ↔ 4 * (1 - t) / (1 + t) ≤ ‖x‖ ^ 2))",
+  "solution": {
+    "problem_id": "arxiv-2401.10507",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2401.10507.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T23:05:17.107684+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:55Z"
+}

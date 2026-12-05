@@ -1,0 +1,36 @@
+{
+  "id": "mo-510477",
+  "title": "Ordering property of prime-valued gaps in the even-sopfr sequence — is this known?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/510477",
+  "module": "OMAStatements.S_mo_510477",
+  "file": "statements/mo-510477.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510477.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am studying the arithmetic function $\\DeclareMathOperator{\\sopfr}{sopfr}\\sopfr(n)$ (sum of prime factors with multiplicity, OEIS A001414) and have observed an ordering property of the even-$\\sopfr$ gap sequence that seems distinct from the classical bounded prime gap results. I want to check whether this is known before writing it up.\n\nThis is not a question about bounded gaps between primes. The phenomenon I am describing concerns a different sequence — gaps between consecutive integers with even $\\sopfr$ values — and a different kind of ordering, not the size of prime gaps in the usual sense.\n\nSetup. Let $E = \\{n \\ge 2 \\mid \\sopfr(n) \\equiv 0 \\pmod 2\\}$, enumerated as ${e_1\\ < e_2 < \\cdots}$. Define the gap sequence $g(k) = e_{k+1} − e_k$. The prime-valued terms of this gap sequence include each prime, and their first occurrences appear in ascending order — with at most a small number of exceptions where a prime first appears out of order.\n\nObserved phenomenon (bounded prime debt). Define $D(p)$ as the number of gap steps between when prime $p$ first \"becomes owed\" (all smaller primes have already had their first occurrence as a gap value) and when p itself first appears as a …",
+  "lean": "theorem main : ∃ C : ℕ, ∀ p : ℕ, p.Prime →\n    (∃ i : ℕ, gap i = p) ∧ debt p ≤ C",
+  "solution": {
+    "problem_id": "mo-510477",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177953#proofs/mo-510477.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:31:57.863041+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:46Z"
+}

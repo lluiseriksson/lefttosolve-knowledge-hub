@@ -1,0 +1,36 @@
+{
+  "id": "mo-417331",
+  "title": "Structure of the inverse of a Fredholm integral operator of the second kind",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/417331",
+  "module": "OMAStatements.S_mo_417331",
+  "file": "statements/mo-417331.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-417331.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "NOTE: Cross-posted on Mathematics Stack Exchange\n\nI am trying to solve an equation of the form\n$$ (\\mathbb{I} + K)\\phi = f $$\nwhere $(\\mathbb{I} + K): L^2([0,1];\\mathbb{R}) \\rightarrow L^2([0,1];\\mathbb{R}) $ is a Fredholm integral operator of the second kind, $\\mathbb{I}$ is the identity in $L^2([0,1];\\mathbb{R})$, and $f$ and $\\phi$ are $L^2([0,1];\\mathbb{R})$ functions. I am considering, in particular, that the equation I want to solve is\n$$ \\phi(x)+\\int_0^1k(x,y)\\phi(y) dy = f(x) $$ for a.e. $x\\in[0,1]$, with $k\\in H^1([0,1]\\times[0,1];\\mathbb{R})$ (the regularity of the kernel is specific to the problem I am considering but I don't think it hurts).\n\nMy question is the following: assuming a solution exists and is unique (i.e. $-1\\notin \\sigma(K)$), is there any specific structure that we can a priori assume for the inverse operator w.l.o.g. ? For instance, does the solution satisfy an integral equation\n$$ \\phi(x)= f(x) + \\int_0^1 l(x,y)f(y) dy $$\nfor some $l\\in H^1([0,1]\\times[0,1];\\mathbb{R})$ ?\n\nI know that if K were a Volterra integral (with integration limits from $0$ to $x$), one would look for an inverse of the form identity + Volterra integral but I haven't been able to …",
+  "lean": "theorem main : ∀ (b : HilbertBasis ℕ ℝ H),\n    (∀ i, (b i : ℝ → ℝ) =ᵐ[μ] mode i) →\n    ∀ (r c : ℕ → H) (K : H →L[ℝ] H), energy r → energy c → kernelOf b r c K →\n    ∀ (A : H ≃L[ℝ] H), (∀ f, A f = f + K f) →\n    ∃ (s t : ℕ → H) (L : H →L[ℝ] H), energy s ∧ energy t ∧ kernelOf b s t L ∧\n      (∀ f, A.symm f = f + L f) ∧\n      (∀ f : H, HasSum (fun i => inner ℝ (s i) f • b i) (A.symm f - f))",
+  "solution": {
+    "problem_id": "mo-417331",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-417331.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:45:21.233453+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:54Z"
+}

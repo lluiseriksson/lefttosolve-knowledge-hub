@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2404.19556",
+  "title": "A logarithmic approximation of linearly ordered colourings",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2404.19556",
+  "module": "OMAStatements.S_arxiv_2404_19556",
+  "file": "statements/arxiv-2404.19556.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2404.19556.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Barto, Batistelli, and Berg conjectured that it is NP-hard to find an LO $k$-colouring of an LO 2-colourable 3-uniform hypergraph for any constant $k\\geq 2$ [STACS'21] but even the case $k=3$ is still open.\n\nA linearly ordered (LO) $k$-colouring of a hypergraph assigns to each vertex a colour from the set $\\{0,1,\\ldots,k-1\\}$ in such a way that each hyperedge has a unique maximum element. Barto, Batistelli, and Berg conjectured that it is NP-hard to find an LO $k$-colouring of an LO 2-colourable 3-uniform hypergraph for any constant $k\\geq 2$ [STACS'21] but even the case $k=3$ is still open. Nakajima and Živný gave polynomial-time algorithms for finding, given an LO 2-colourable 3-uniform hypergraph, an LO colouring with $O^*(\\sqrt{n})$ colours [ICALP'22] and an LO colouring with $O^*(\\sqrt[3]{n})$ colours [ACM ToCT'23]. Very recently, Louis, Newman, and Ray gave an SDP-based algorithm with $O^*(\\sqrt[5]{n})$ colours [FSTTCS'24]. We present two simple polynomial-time algorithms that find an LO colouring with $O(\\log_2(n))$ colours, which is an exponential improvement.",
+  "lean": "theorem main :\n    ∀ (V : Type) (E : Set (Finset V)) (u : V → ℝ) (m M : ℝ),\n      (∀ e ∈ E, e.card = 3) →\n      (∀ e ∈ E, ∑ x ∈ e, u x = 0) →\n      0 < m →\n      (∀ x, m ≤ |u x| ∧ |u x| ≤ M) →\n      ∃ c : V → ℕ, (∀ x, (c x : ℝ) ≤ 1 + Real.logb 2 (M / m)) ∧ IsLOColouring E c",
+  "solution": {
+    "problem_id": "arxiv-2404.19556",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (some files: gpt-6.2-sol)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177667#proofs/arxiv-2404.19556.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T22:54:11.079945+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:48Z"
+}

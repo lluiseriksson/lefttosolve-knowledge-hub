@@ -1,0 +1,299 @@
+{
+  "id": "CongruentNumber.Tunnell_odd",
+  "title": "Congruent Number — Tunnell odd",
+  "source": "Wikipedia",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 43,
+  "fame": 85,
+  "points": 43,
+  "ref": "https://en.wikipedia.org/wiki/Congruent_number",
+  "module": "FormalConjectures.Wikipedia.CongruentNumber",
+  "file": "FormalConjectures/Wikipedia/CongruentNumber.lean",
+  "line": 105,
+  "proofFile": "proofs/CongruentNumber.Tunnell_odd.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Tunnell's theorem (necessary condition) for odd squarefree congruent numbers.",
+  "lean": "theorem Tunnell_odd (n : ℕ) (hsqf : Squarefree n) (hodd : Odd n) :\n    congruentNumber n → 2 * (A n).ncard = (B n).ncard",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "CongruentNumber.Tunnell_odd.R2.H1.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ n : ℕ, Squarefree n → Odd n → (n % 8 = 1 ∨ n % 8 = 3) →\n    Module.Finite ℤ (⟨0, 0, 0, -(n : ℚ) ^ 2, 0⟩ : WeierstrassCurve ℚ).toAffine.Point"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R2.H1.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ n : ℕ, Squarefree n → Odd n → (n % 8 = 1 ∨ n % 8 = 3) →\n    ∃ (N : ℕ) (_ : NeZero N)\n      (f : CuspForm (CongruenceSubgroup.Gamma0 N : Subgroup (GL (Fin 2) ℝ)) 2),\n      ∀ m : ℕ, 1 ≤ m →\n        (UpperHalfPlane.qExpansion 1 f).coeff m =\n"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R2.H1.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ n : ℕ, Squarefree n → Odd n → (n % 8 = 1 ∨ n % 8 = 3) →\n    1 ≤ Module.finrank ℤ (⟨0, 0, 0, -(n : ℚ) ^ 2, 0⟩ : WeierstrassCurve ℚ).toAffine.Point →\n    ∀ (N : ℕ) [NeZero N]\n      (f : CuspForm (CongruenceSubgroup.Gamma0 N : Subgroup (GL ("
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R1.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (n : ℕ), n ≠ 0 →\n    Module.Finite ℤ (⟨0, 0, 0, -((n : ℚ) ^ 2), 0⟩ : WeierstrassCurve ℚ).toAffine.Point"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R1.H2.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (n : ℕ), n ≠ 0 →\n    ∃ (N : ℕ) (_ : NeZero N)\n      (f : CuspForm (CongruenceSubgroup.Gamma0 N : Subgroup (GL (Fin 2) ℝ)) 2),\n      ∀ m : ℕ, 1 ≤ m →\n        (UpperHalfPlane.qExpansion 1 f).coeff m =\n          (((⟨0, 0, 0, -((n : ℚ) ^ 2), "
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R1.H2.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (n : ℕ), n ≠ 0 →\n    1 ≤ Module.finrank ℤ (⟨0, 0, 0, -((n : ℚ) ^ 2), 0⟩ : WeierstrassCurve ℚ).toAffine.Point →\n    ∀ (N : ℕ) [NeZero N]\n      (f : CuspForm (CongruenceSubgroup.Gamma0 N : Subgroup (GL (Fin 2) ℝ)) 2),\n      (∀ m : ℕ, 1 ≤ m "
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R1.H3.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (n : ℕ), Squarefree n → Odd n →\n    ∃ (N : ℕ) (_ : NeZero N)\n      (f : CuspForm (CongruenceSubgroup.Gamma0 N : Subgroup (GL (Fin 2) ℝ)) 2),\n      ∀ m : ℕ, 1 ≤ m →\n        (UpperHalfPlane.qExpansion 1 f).coeff m =\n          (((⟨0, 0, 0, -"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R1.H3.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (n : ℕ), Squarefree n → Odd n → (n % 8 = 5 ∨ n % 8 = 7) →\n    ∀ L : ℂ → ℂ, Differentiable ℂ L →\n      (∀ s : ℂ, 2 < s.re → L s = (⟨0, 0, 0, -((n : ℚ) ^ 2), 0⟩ : WeierstrassCurve ℚ).LSeries s) →\n      ∃ N : ℕ, 0 < N ∧\n        ∀ s : ℂ, 0 < "
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R1.H3.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (n : ℕ), Squarefree n → Odd n → (n % 8 = 1 ∨ n % 8 = 3) →\n    ∀ L : ℂ → ℂ, Differentiable ℂ L →\n      (∀ s : ℂ, 2 < s.re → L s = (⟨0, 0, 0, -((n : ℚ) ^ 2), 0⟩ : WeierstrassCurve ℚ).LSeries s) →\n      (L 1 = 0 ↔ 2 * (CongruentNumber.A n).n"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R2.H2.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ n : ℕ, Squarefree n → Odd n → (n % 8 = 1 ∨ n % 8 = 3) →\n    let W : WeierstrassCurve ℚ := ⟨0, 0, 0, -(n : ℚ) ^ 2, 0⟩\n    ∃ L : ℂ → ℂ, AnalyticOnNhd ℂ L {s : ℂ | (1 / 2 : ℝ) < s.re} ∧\n      ∀ s : ℂ, 2 < s.re → L s = W.LSeries s"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R2.H2.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ n : ℕ, (n = 1 ∨ (n.Prime ∧ n % 8 = 3)) →\n    let W : WeierstrassCurve ℚ := ⟨0, 0, 0, -(n : ℚ) ^ 2, 0⟩\n    ∀ L : ℂ → ℂ, AnalyticOnNhd ℂ L {s : ℂ | (1 / 2 : ℝ) < s.re} →\n      (∀ s : ℂ, 2 < s.re → L s = W.LSeries s) → L 1 ≠ 0"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R2.H2.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ n : ℕ, Squarefree n → Odd n → ((1 < n ∧ n % 8 = 1) ∨ (n % 8 = 3 ∧ ¬ n.Prime)) →\n    let W : WeierstrassCurve ℚ := ⟨0, 0, 0, -(n : ℚ) ^ 2, 0⟩\n    ∀ L : ℂ → ℂ, AnalyticOnNhd ℂ L {s : ℂ | (1 / 2 : ℝ) < s.re} →\n      (∀ s : ℂ, 2 < s.re → L s "
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ n : ℕ, Squarefree n → (n % 8 = 1 ∨ n % 8 = 3) →\n  ∃ Γ : Subgroup (GL (Fin 2) ℝ), Γ.IsArithmetic ∧ Γ.strictWidthInfty = 1 ∧\n    ∃ F : CuspForm Γ 2,\n    let a := fun m : ℕ => (qExpansion 1 F).coeff m\n    a 1 = 1 ∧\n    (∀ i j : ℕ, i.Coprime "
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ n : ℕ, Squarefree n → (n%8=1 ∨ n%8=3) →\n    n≠1 → ∀ L : ℂ → ℂ, (AnalyticOnNhd ℂ L Set.univ ∧ ∀ s : ℝ, 2 < s →\n    HasProd (fun p : Nat.Primes =>\n      if p.val ∣ 2*n then (1 : ℂ) else\n        letI : NeZero p.val := ⟨p.property.ne_zero⟩\n  "
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R3.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ n : ℕ, Squarefree n → (n%8=1 ∨ n%8=3) →\n    n≠1 → ∀ P : (⟨0,0,0,-(n:ℚ)^2,0⟩ : WeierstrassCurve ℚ).toAffine.Point, ¬ IsOfFinAddOrder P →\n    ∀ L : ℂ → ℂ, (AnalyticOnNhd ℂ L Set.univ ∧ ∀ s : ℝ, 2 < s →\n    HasProd (fun p : Nat.Primes =>\n   "
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R3.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ n : ℕ, Squarefree n → (n % 8 = 1 ∨ n % 8 = 3) → ∀ L : ℂ → ℂ,\n    (AnalyticOnNhd ℂ L Set.univ ∧ ∀ s : ℝ, 2 < s →\n      HasProd (fun p : Nat.Primes =>\n        if p.val ∣ 2 * n then (1 : ℂ) else\n          letI : NeZero p.val := ⟨p.property.n"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ n : ℕ, n≠0 → ∃ d b : ℕ, Squarefree d ∧ b≠0 ∧ b^2*d=n ∧\n    (⟨0,0,0,-((n:ℚ)^2),0⟩ : WeierstrassCurve ℚ).LFunction=(⟨0,0,0,-((d:ℚ)^2),0⟩ : WeierstrassCurve ℚ).LFunction ∧ Nonempty ((⟨0,0,0,-((n:ℚ)^2),0⟩ : WeierstrassCurve ℚ).toAffine.Point "
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ d : ℕ, Squarefree d → 5≤d%8 → ∀ L:ℂ→ℂ, Differentiable ℂ L →\n    (∀ s:ℂ, 2<s.re → L s=(⟨0,0,0,-((d:ℚ)^2),0⟩ : WeierstrassCurve ℚ).LSeries s) → L 1=0"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ d:ℕ, (d=1 ∨ d=2 ∨ ((d.Prime ∧ d%8=3) ∨ ∃ p:ℕ, p.Prime ∧ p%8=5 ∧ d=2*p)) →\n    ∀ P : (⟨0,0,0,-((d:ℚ)^2),0⟩ : WeierstrassCurve ℚ).toAffine.Point, (2:ℕ) • P=0"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ d:ℕ, 2<d → Squarefree d → (d%8=1 ∨ d%8=2 ∨ d%8=3) →\n    ¬((d.Prime ∧ d%8=3) ∨ ∃ p:ℕ, p.Prime ∧ p%8=5 ∧ d=2*p) →\n    ∀ L:ℂ→ℂ, Differentiable ℂ L → (∀ s:ℂ, 2<s.re → L s=(⟨0,0,0,-((d:ℚ)^2),0⟩ : WeierstrassCurve ℚ).LSeries s) →\n    (∃ P : (⟨0"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R2.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ n : ℕ, Squarefree n → Odd n →\n  let E : WeierstrassCurve ℚ := ⟨0,0,0,-(n:ℚ)^2,0⟩\n  ∃ L : ℂ→ℂ, (∀ s, AnalyticAt ℂ L s) ∧ (∀ s : ℂ, 2<s.re → L s=E.LSeries s) ∧\n    ∃ z:ℤ, 4*L 1=(z:ℂ)*(((∫ x in Set.Ioi (n:ℝ), (Real.sqrt (x^3-(n:ℝ)^2*x))⁻¹):ℝ"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R2.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (n:ℕ) (hn:0<n), Squarefree n → Odd n →\n  letI : NeZero (4*n) := ⟨Nat.ne_of_gt (Nat.mul_pos (by decide) hn)⟩\n  let f : ℂ := (4*n:ℕ)\n  let a : ℂ := (1+3*(4*n):ℕ)\n  let Λ : Submodule ℤ ℂ := Submodule.span ℤ {f,f*Complex.I}\n  let ζ (z : ℂ) :="
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R2.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (n:ℕ) (hn:1<n), Squarefree n → Odd n → (n%8=1 ∨ n%8=3) →\n  letI : NeZero (4*n) := ⟨Nat.ne_of_gt (Nat.mul_pos (by decide) (by omega))⟩\n  let f : ℂ := (4*n:ℕ)\n  let a : ℂ := (1+3*(4*n):ℕ)\n  let Λ : Submodule ℤ ℂ := Submodule.span ℤ {f,f*Com"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ n:ℕ, Squarefree n → (n%8=5 ∨ n%8=7) →\n  ∃ L:ℂ→ℂ, Differentiable ℂ L ∧\n      (∀ s:ℂ, 2<s.re → L s=(⟨0,0,0,-(n:ℚ)^2,0⟩:WeierstrassCurve ℚ).LSeries s) ∧\n    L 1=0 ∧ 2*(CongruentNumber.A n).ncard=(CongruentNumber.B n).ncard"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∃ M:ℤ→ℤ→ℤ→ℤ→ℂ, ((∀ a b d:ℤ, a*d=1 → M a b 0 d=Complex.I^(b*d)) ∧\n    ∀ a b c d:ℤ, a*d-2*b*c=1 → ∀ j:ℤ,\n      M (a+2*j*c) (b+j*d) c d=Complex.I^j*M a b c d ∧\n      M a b (c+j*a) (d+2*j*b)=1+Complex.I^(-j)*(M a b c d-1)) ∧\n  ∀ n:ℕ, ∀ hs:Squar"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ M:ℤ→ℤ→ℤ→ℤ→ℂ, ((∀ a b d:ℤ, a*d=1 → M a b 0 d=Complex.I^(b*d)) ∧\n    ∀ a b c d:ℤ, a*d-2*b*c=1 → ∀ j:ℤ,\n      M (a+2*j*c) (b+j*d) c d=Complex.I^j*M a b c d ∧\n      M a b (c+j*a) (d+2*j*b)=1+Complex.I^(-j)*(M a b c d-1)) →\n  ∀ n:ℕ, ∀ hs:Squar"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R2.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ n : ℕ, Squarefree n → Odd n →\n  let E : WeierstrassCurve ℚ := ⟨0,0,0,-(n:ℚ)^2,0⟩\n  ∃ L : ℂ → ℂ, (∀ z, AnalyticAt ℂ L z) ∧ ∀ s : ℂ, 2 < s.re → L s = E.LSeries s"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R2.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ p : ℕ, p.Prime → p%8=3 →\n  let E : WeierstrassCurve ℚ := ⟨0,0,0,-(p:ℚ)^2,0⟩\n  ∃ L : ℂ → ℂ, (∀ z, AnalyticAt ℂ L z) ∧\n    (∀ s : ℂ, 2 < s.re → L s = E.LSeries s) ∧ L 1 ≠ 0 ∧\n    (2*((CongruentNumber.A p).ncard : ℤ) - (CongruentNumber.B p)."
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R2.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ n : ℕ, Squarefree n → Odd n → (n%8=1 ∨ (n%8=3 ∧ ¬n.Prime)) →\n  let E : WeierstrassCurve ℚ := ⟨0,0,0,-(n:ℚ)^2,0⟩\n  ∀ L : ℂ → ℂ, (∀ z, AnalyticAt ℂ L z) → (∀ s : ℂ, 2 < s.re → L s = E.LSeries s) →\n    (L 1 = 0 ↔ (2*((CongruentNumber.A n).nc"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, Squarefree n → Odd n → (n % 8 = 1 ∨ n % 8 = 3) →\n    let W : WeierstrassCurve ℚ := ⟨0, 0, 0, -(n : ℚ) ^ 2, 0⟩\n    (∃ P : W.toAffine.Point, ∀ m : ℕ, 0 < m → m • P ≠ 0) →\n    ∃ L : ℂ → ℂ, AnalyticOnNhd ℂ L {s : ℂ | (1 / 2 : ℝ) < s.re"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, Squarefree n → Odd n → (n % 8 = 1 ∨ n % 8 = 3) →\n    let W : WeierstrassCurve ℚ := ⟨0, 0, 0, -(n : ℚ) ^ 2, 0⟩\n    ∃ L : ℂ → ℂ, AnalyticOnNhd ℂ L {s : ℂ | (1 / 2 : ℝ) < s.re} ∧\n      (∀ s : ℂ, 2 < s.re → L s = W.LSeries s) ∧\n      ∃"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ (n : ℕ), n ≠ 0 →\n    ∀ (P : (⟨0, 0, 0, -((n : ℚ) ^ 2), 0⟩ : WeierstrassCurve ℚ).toAffine.Point) (m : ℕ),\n      0 < m → m • P = 0 → (2 : ℕ) • P = 0"
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ (n : ℕ), n ≠ 0 →\n    ∀ (L : ℂ → ℂ), Differentiable ℂ L →\n      (∀ s : ℂ, 2 < s.re → L s = (⟨0, 0, 0, -((n : ℚ) ^ 2), 0⟩ : WeierstrassCurve ℚ).LSeries s) →\n      (∃ P : (⟨0, 0, 0, -((n : ℚ) ^ 2), 0⟩ : WeierstrassCurve ℚ).toAffine.Point,\n  "
+    },
+    {
+      "id": "CongruentNumber.Tunnell_odd.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ (n : ℕ), Squarefree n → Odd n →\n    ∃ (L : ℂ → ℂ) (K : ℂ),\n      Differentiable ℂ L ∧\n      (∀ s : ℂ, 2 < s.re → L s = (⟨0, 0, 0, -((n : ℚ) ^ 2), 0⟩ : WeierstrassCurve ℚ).LSeries s) ∧\n      K ≠ 0 ∧\n      L 1 = K * ((2 * (CongruentNumber.A"
+    }
+  ],
+  "enriched_utc": "2026-12-05T03:23:02Z"
+}

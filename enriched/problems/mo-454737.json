@@ -1,0 +1,37 @@
+{
+  "id": "mo-454737",
+  "title": "(Non)complete abelian groups in the “transfinite p-adic topology”",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/454737",
+  "module": "OMAStatements.S_mo_454737",
+  "file": "statements/mo-454737.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-454737.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For an abelian group $A,$ a prime $p$ and an ordinal $\\alpha,$ we recursively define $p^\\alpha A$ as a subgroup of $A$ such that $p^0A=A,$\n$$p^{\\alpha+1}A=p(p^\\alpha A) \\hspace{5mm} \\text{and} \\hspace{5mm} p^\\lambda A= \\bigcap_{\\alpha<\\lambda} p^\\alpha A$$\nfor a limit ordinal $\\lambda.$\nIt is known that for any ordinal $\\alpha$ there is an abelian group $A$ such that $p^\\beta A\\ne p^\\alpha A$ for $\\beta<\\alpha$ (it is related to Ulm’s theorems, see also Example 3.2 in Chapter 11 in \"Fuchs. Abelian groups. Springer, 2015\").\n\nFor a limit ordinal $\\lambda$ we define the $p$-adic $\\lambda$-completion as a limit\n$$ \\hat{A}^\\lambda_p = \\underset{\\alpha<\\lambda}{\\rm lim} \\: A/p^\\alpha A.$$\nIn these terms the ordinary $p$-adic completion is the $p$-adic $\\omega$-completion.\n\nWe say that an abelian group $A$ is $p$-adic $\\lambda$-quasi-complete, if the the map $A\\to \\hat A^\\lambda_p$ is an epimorphism. I am interested in examples of abelian groups which are quasi-complete with respect to some countable limit ordinal and not quasi-complete with respect to some bigger countable limit ordinal.\n\nModifying the example from the book of Fuchs, I can construct an example of an abelian group $A$ …",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → ∃ (A : Type) (_ : AddCommGroup A),\n    (∀ a : ℕ → A, (∀ n, a (n + 1) - a n ∈ pPow p A n) →\n      ∃ x : A, ∀ n, x - a n ∈ pPow p A n) ∧\n    ¬ (∀ a : ℕ → A, (∀ n, a (n + 1) - a n ∈ pOmegaPlus p A n) →\n      ∃ x : A, ∀ n, x - a n ∈ pOmegaPlus p A n)",
+  "solution": {
+    "problem_id": "mo-454737",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-454737.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:32.993298+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:36Z"
+}

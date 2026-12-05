@@ -1,0 +1,37 @@
+{
+  "id": "mo-134972",
+  "title": "Matrix-tree for matrices with constant diagonal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/134972",
+  "module": "OMAStatements.S_mo_134972",
+  "file": "statements/mo-134972.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-134972.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've got a symmetric matrix $A$ whose entries are in $\\{0,-1,1\\}$, with the diagonal entries all equal to $1$. I'm interested in finding a combinatorial description of the entries of the inverse of $A$ (when it exists). \n\nNow the snag is that this looks tantalizingly close to a matrix-tree type problem but not quite, because in a matrix-tree type problem each diagonal entry is equal to the negative of the sum of the off-diagonal entries in its row. I could not find a good way to reduce my problem to this case because nothing prevents the off-diagonal sum from being zero in my case, so scaling seems to be out of the question and additive changes would probably destroy any structure.\n\nIs there some other way to relate my problem to matrix-tree?",
+  "lean": "theorem main :\n    ∀ (V : Type) [Fintype V] [DecidableEq V] (A : Matrix V V ℝ),\n      A.IsSymm → (∀ i j, A i j ∈ ({-1, 0, 1} : Set ℝ)) → (∀ i, A i i = 1) →\n        (weights A).IsSymm ∧\n        (laplacian (weights A)).submatrix Option.some Option.some = A ∧\n        (A.det ≠ 0 → ∀ i j,\n          A⁻¹ i j = A.det⁻¹ * ∑ σ ∈ univ.filter (fun σ : Equiv.Perm V => σ i = j),\n            Equiv.Perm.sign σ • ∏ k ∈ univ.erase i, A (σ k) k)",
+  "solution": {
+    "problem_id": "mo-134972",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-134972.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-04T23:07:40.518998+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:55Z"
+}

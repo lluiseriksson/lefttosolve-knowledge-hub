@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2007.01660",
+  "title": "On Extensions of Yang-Mills-Type Theories, Their Spaces and Their Categories",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2007.01660",
+  "module": "OMAStatements.S_arxiv_2007_01660",
+  "file": "statements/arxiv-2007.01660.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2007.01660.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that this bundle can be continuously embedded into a trivial bundle.\n\nIn this paper we consider the classification problem of extensions of Yang-Mills-type (YMT) theories. For us, a YMT theory differs from the classical Yang-Mills theories by allowing an arbitrary pairing on the curvature. The space of YMT theories with a prescribed gauge group $G$ and instanton sector $P$ is classified, an upper bound to its rank is given and it is compared with the space of Yang-Mills theories. We present extensions of YMT theories as a simple and unified approach to many different notions of deformations and addition of correction terms previously discussed in the literature. A relation between these extensions and emergence phenomena in the sense of arXiv:2004.13144 is presented. We consider the space of all extensions of a fixed YMT theory $S^G$ and we prove that for every additive group action of $\\mathbb{G}$ in $\\mathbb{R}$ and every commutative and unital ring $R$, this space has an induced structure of $R[\\mathbb{G}]$-module bundle. We conjecture that this bundle can be continuously embedded into a trivial bundle. Morphisms between extensions of a fixed YMT theory are defined in such a way that they define a category of extensions. It is proved that this category is a reflective subcategory of a slice category, reflecting some properties of its limits and colimits.",
+  "lean": "theorem main : ∀ (P A C H G Ghat V F B : Type) [TopologicalSpace P] [CompactSpace P]\n    [MetricSpace A] [CompleteSpace A] [AddCommGroup C] [Group H] [MulAction H A]\n    [Group G] [Group Ghat] [AddCommGroup F] [Module ℝ F]\n    [AddCommGroup B] [Module ℝ B]\n    (includeGauge : G →* Ghat) (vertical : A → P → V → V)\n    (curvature : C → F) (pairing : F →ₗ[ℝ] F →ₗ[ℝ] B)\n    (integrate : B →ₗ[ℝ] ℝ),\n    Function.Injective includeGauge →\n    {a | ∀ p v, vertical a p v = v}.Nonempty →\n    Embedding (ymtAction curvature pairing integrate)\n      {a | ∀ p v, vertical a p v = v} (fun (h : H) (a : A) => h • a)\n      (powerSetTopology A)",
+  "solution": {
+    "problem_id": "arxiv-2007.01660",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177953#proofs/arxiv-2007.01660.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T00:31:39.823075+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:54Z"
+}

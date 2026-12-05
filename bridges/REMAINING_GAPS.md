@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-04T22:59:48Z` (Cycle #157).
+Updated `2026-12-05T03:23:04Z` (Cycle #158).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -46,6 +46,8 @@ Updated `2026-12-04T22:59:48Z` (Cycle #157).
   - Open step: `oeis-a071234.R1.H2`
 - **`oeis-a002070`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, riemann-prime-resolvent, det-matrix-product-verification-certificates)
   - Open step: `oeis-a002070.R1.H2`
+- **`AuslanderReiten.auslander_reiten.variants.normal`** (1 open steps remaining; repos: grid-nogo-combinatorial-certificates-v2, ac0-not-in-bqac0-qpoly-certificates, mathlib-plane-tree-catalan)
+  - Open step: `AuslanderReiten.auslander_reiten.variants.normal.R1.H1`
 - **`oeis-a038667`** (1 open steps remaining; repos: analytic-slice-partition-rank-separations-finite-fields, det-matrix-product-verification-certificates, point-span-tangent-absorption, respaldo-point-span-tangent-absorption)
   - Open step: `oeis-a038667.R1.H2`
 - **`oeis-a270559`** (1 open steps remaining; repos: nearly-optimal-integer-roots-certificates, positive-grassmannian-plucker-chasm)
@@ -58,8 +60,6 @@ Updated `2026-12-04T22:59:48Z` (Cycle #157).
   - Open step: `oeis-a377236.R1.H2`
 - **`Erdos643.erdos_643.variants.exact_t_ge_four`** (1 open steps remaining; repos: erdos-128-one-fortieth, erdos-1033-triangle-degree-sum, erdos-128-sparse-halves, erdos-170-autocorrelation, erdos-170-sparse-rulers, erdos-36-minimum-overlap)
   - Open step: `Erdos643.erdos_643.variants.exact_t_ge_four.R1.H1.R1.H2`
-- **`AuslanderReiten.auslander_reiten.variants.normal`** (1 open steps remaining; repos: ac0-not-in-bqac0-qpoly-certificates, mathlib-plane-tree-catalan)
-  - Open step: `AuslanderReiten.auslander_reiten.variants.normal.R1.H1`
 - **`Green97.green_97.variants.eberhard_manners_mrazovic`** (1 open steps remaining; repos: paper144-pythagorean-hl-pairs, unary-tracker-t-count-lower-bounds, green-problem-22-certified-ramsey-v2, green-problem-37-certified-v2, toroidal-complex-elliptope-doc-ppt2, turan-even-mod3)
   - Open step: `Green97.green_97.variants.eberhard_manners_mrazovic.R2.H2`
 - **`oeis-a325116`** (1 open steps remaining; repos: turan-even-mod3)
@@ -67,33 +67,33 @@ Updated `2026-12-04T22:59:48Z` (Cycle #157).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `384` steps solved in last 24h (`3729` total solved steps)
-- **`Erdos101.erdos_101`**: `120` steps solved in last 24h (`1210` total solved steps)
-- **`Erdos396.erdos_396`**: `96` steps solved in last 24h (`958` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `55` steps solved in last 24h (`957` total solved steps)
+- **`Erdos1052.erdos_1052`**: `526` steps solved in last 24h (`3844` total solved steps)
+- **`Erdos101.erdos_101`**: `131` steps solved in last 24h (`1222` total solved steps)
+- **`Erdos396.erdos_396`**: `120` steps solved in last 24h (`966` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `111` steps solved in last 24h (`980` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `22` steps solved in last 24h (`123` total solved steps)
-- **`Green14.W_3_15`**: `12` steps solved in last 24h (`45` total solved steps)
-- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `10` steps solved in last 24h (`40` total solved steps)
-- **`Erdos1.erdos_1.variants.least_N_9`**: `8` steps solved in last 24h (`327` total solved steps)
+- **`Green14.W_3_15`**: `15` steps solved in last 24h (`48` total solved steps)
+- **`Erdos1.erdos_1.variants.least_N_9`**: `12` steps solved in last 24h (`331` total solved steps)
+- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `11` steps solved in last 24h (`41` total solved steps)
+- **`CongruentNumber.Tunnell_odd`**: `11` steps solved in last 24h (`12` total solved steps)
+- **`oeis-a263979`**: `8` steps solved in last 24h (`30` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `8` steps solved in last 24h (`116` total solved steps)
-- **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `6` steps solved in last 24h (`15` total solved steps)
+- **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `7` steps solved in last 24h (`16` total solved steps)
+- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `6` steps solved in last 24h (`39` total solved steps)
+- **`Erdos1160.erdos_1160.variants.sum`**: `5` steps solved in last 24h (`202` total solved steps)
+- **`AlspachConjecture.alspach_conjecture`**: `5` steps solved in last 24h (`75` total solved steps)
+- **`Erdos704.erdos_704.variants.davies_lower`**: `4` steps solved in last 24h (`10` total solved steps)
+- **`Erdos723.erdos_723.variants.leq_11`**: `4` steps solved in last 24h (`98` total solved steps)
+- **`Erdos1135.erdos_1135`**: `4` steps solved in last 24h (`30` total solved steps)
 - **`opg-coloring-the-union-of-degenerate-graphs`**: `4` steps solved in last 24h (`6` total solved steps)
-- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `4` steps solved in last 24h (`38` total solved steps)
+- **`mo-94765`**: `3` steps solved in last 24h (`7` total solved steps)
+- **`arxiv-1804.07104`**: `3` steps solved in last 24h (`4` total solved steps)
+- **`opg-partitioning-planar-digraphs`**: `3` steps solved in last 24h (`3` total solved steps)
+- **`oeis-a265402`**: `3` steps solved in last 24h (`5` total solved steps)
+- **`Erdos19.erdos_19`**: `3` steps solved in last 24h (`8` total solved steps)
+- **`opg-jones-conjecture`**: `3` steps solved in last 24h (`3` total solved steps)
 - **`CernyConjecture.cerny_conjecture`**: `3` steps solved in last 24h (`7` total solved steps)
-- **`ConjugacyClassSizes.conjClassSizes_iff_sym_three_solvable`**: `3` steps solved in last 24h (`12` total solved steps)
 - **`Erdos1182.erdos_1182.variants.small_values`**: `3` steps solved in last 24h (`24` total solved steps)
 - **`Erdos687.erdos_687.variants.maier_pomerance`**: `3` steps solved in last 24h (`28` total solved steps)
-- **`oeis-a263979`**: `3` steps solved in last 24h (`25` total solved steps)
 - **`Erdos360.erdos_360`**: `3` steps solved in last 24h (`12` total solved steps)
-- **`opg-a-nowhere-zero-point-in-a-linear-mapping`**: `2` steps solved in last 24h (`8` total solved steps)
-- **`WrittenOnTheWallII.GraphConjecture189.conjecture189`**: `2` steps solved in last 24h (`23` total solved steps)
-- **`oeis-a093328`**: `2` steps solved in last 24h (`6` total solved steps)
-- **`oeis-a364118`**: `2` steps solved in last 24h (`2` total solved steps)
-- **`Erdos951.erdos_951`**: `2` steps solved in last 24h (`4` total solved steps)
-- **`oeis-a155904`**: `2` steps solved in last 24h (`2` total solved steps)
-- **`Erdos359.erdos_359.parts.i`**: `2` steps solved in last 24h (`2` total solved steps)
-- **`Erdos238.erdos_238`**: `2` steps solved in last 24h (`2` total solved steps)
-- **`oeis-a265402`**: `2` steps solved in last 24h (`4` total solved steps)
-- **`Erdos642.erdos_642`**: `2` steps solved in last 24h (`3` total solved steps)
-- **`oeis-a399659`**: `2` steps solved in last 24h (`2` total solved steps)
-- **`oeis-a073409`**: `2` steps solved in last 24h (`2` total solved steps)
+- **`Erdos564.erdos_564`**: `2` steps solved in last 24h (`4` total solved steps)

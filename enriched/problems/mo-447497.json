@@ -1,0 +1,36 @@
+{
+  "id": "mo-447497",
+  "title": "Endomorphisms of the multiplicative group over a non-reduced complex analytic space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/447497",
+  "module": "OMAStatements.S_mo_447497",
+  "file": "statements/mo-447497.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447497.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S_n$ be the (usually) non-reduced complex analytic space corresponding to the ring $\\mathbb{C}[X]/(X^{n+1})$ (the underlying topological space of $S_n$ is a point, and $S_0$ is a reduced point).\n\nLet $G_n$ denote the product $\\mathbb{G}_m \\times S_n$ in the category of complex analytic spaces, which we consider as a complex analytic group space over $S_n$. ($\\mathbb{G}_m$ is the multiplicative group over $\\mathbb{C}$.)\n\nLet $\\operatorname{End}_{S_n}(G_n)$ denote the endomorphisms of $G_n$ in the category of complex analytic groups over $S_n$.\n\nQuestion. Is it true that $\\operatorname{End}_{S_n}(G_n) \\cong \\mathbb{Z}$?\n\nEquivalently, is the map $\\operatorname{End}_{S_n}(G_n) \\to \\operatorname{End}_{S_0}(G_0)$ (induced by base change $S_0 \\to S_n$) injective? (I know that this map is surjective, and that $\\operatorname{End}_{S_0}(G_0) = \\operatorname{End}(\\mathbb{G}_m) \\cong \\mathbb{Z}$.)\n\nIdeally I'd like a reference which states this directly, or from which I can deduce it quickly.\n\nI can think of two ways to try to prove this:\n\n• Direct calculation in the Hopf algebra. I think I could probably work this out, but I would prefer to cite a reference if one exists.\n\n• If I …",
+  "lean": "theorem main : ∀ (n : ℕ) (f g : ℕ → ℂ → ℂ),\n    IsEndomorphism n f → IsEndomorphism n g →\n    (∀ z : ℂ, z ≠ 0 → f 0 z = g 0 z) →\n    ∀ k ≤ n, ∀ z : ℂ, z ≠ 0 → f k z = g k z",
+  "solution": {
+    "problem_id": "mo-447497",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-447497.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:32.228481+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:52Z"
+}

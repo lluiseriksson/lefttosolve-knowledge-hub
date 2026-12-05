@@ -1,0 +1,37 @@
+{
+  "id": "mo-194246",
+  "title": "The geometry of the holomorph of a Lie group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/194246",
+  "module": "OMAStatements.S_mo_194246",
+  "file": "statements/mo-194246.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194246.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Every Lie group $G$ is naturally contained in its holomorph Hol($G$) = $G \\rtimes $ Aut($G$)\n\nIs Hol$(G)$ always a Lie group?\n\nIf the answer is yes our main questions:\n\n1.For a left invariant metric $g$ of Hol($G$), are there always two left invariant metrics $g_{1}$ and $g_{2}$ of $G$ and Aut($G$), respectively such that $g$ is conformal to the product of $g_{1}$ and $g_{2}$? (motivated by $G=\\mathbb{R}$, as an example of this situation)\n\n• For what type of Lie groups, $G$ is a totally geodesic submanifold of its holomorph? As we see, $G=\\mathbb{R}$ does not satisfies this property, but to what extent those Lie groups with this propery are studied?\n\n3.Motivated by Poincare upper halph plane $\\mathbb{H}^{2}\\simeq \\mathbb{R} \\rtimes \\mathbb{R}^{+}$, is it true to say that Aut($G$) is always a totally geodesic submanifold of Hol($G$)?\n\nAnd finally: can one write the lie algebra of Hol($G$) in term of Lie algebras of $G$ and $Aut(G)$ and also the natural action of $Aut(G)$ on the Lie algebra of $G$?",
+  "lean": "theorem main : ∀ g : Metric, g.LeftInvariant →\n    ∃ (h k : ℝ → ℝ) (f : Plane → ℝ),\n      ContDiff ℝ ∞ h ∧ ContDiffOn ℝ ∞ k {a | a ≠ 0} ∧ ContDiffOn ℝ ∞ f carrier ∧\n      (∀ x, 0 < h x) ∧ (∀ a ≠ 0, 0 < k a) ∧ (∀ p ∈ carrier, 0 < f p) ∧\n      (∀ b x, h (b+x) = h x) ∧ (∀ a ≠ 0, ∀ t ≠ 0, k (a*t)*a^2 = k t) ∧\n      ∀ p ∈ carrier, ∀ u v : Plane,\n        g.pair p u v = f p * (h p.1*u.1*v.1 + k p.2*u.2*v.2)",
+  "solution": {
+    "problem_id": "mo-194246",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-194246.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:24.322428+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:45Z"
+}

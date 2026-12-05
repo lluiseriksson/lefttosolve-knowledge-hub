@@ -1,0 +1,36 @@
+{
+  "id": "mo-281900",
+  "title": "Universal basis for graph analog of Boolean circuits?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/281900",
+  "module": "OMAStatements.S_mo_281900",
+  "file": "statements/mo-281900.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281900.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The NAND gate is universal for Boolean circuits. That means that any function $2^n \\to 2$ can be built out of NAND gates.\n\nLet $\\Omega$ be the subgraph classifier, i.e., the graph with two vertices $t$, $f$ and five edges $\\mbox{in}\\colon t\\to t$, $\\mbox{out}_1\\colon t\\to t$, $\\mbox{out}_2\\colon t\\to f$, $\\mbox{out}_3\\colon f\\to t$, $\\mbox{out}_4\\colon f\\to f$. There's obviously a finite set of operations that covers all graph homomorphisms from $\\Omega^n \\to \\Omega$, because the set of all operations of that form is finite. But how small can that set be?",
+  "lean": "theorem main : ∀ a b : Bool,\n    nand a a = !a ∧ nand (nand a b) (nand a b) = (a && b) ∧\n    nand (nand a a) (nand b b) = (a || b)",
+  "solution": {
+    "problem_id": "mo-281900",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173793",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T03:08:18.644885+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:37Z"
+}

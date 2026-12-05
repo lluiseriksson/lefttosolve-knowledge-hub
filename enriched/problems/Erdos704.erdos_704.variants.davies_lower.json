@@ -1,0 +1,124 @@
+{
+  "id": "Erdos704.erdos_704.variants.davies_lower",
+  "title": "Erdős Problem 704 — davies lower",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 32,
+  "fame": 55,
+  "points": 22,
+  "ref": "https://www.erdosproblems.com/704",
+  "module": "FormalConjectures.ErdosProblems.«704»",
+  "file": "FormalConjectures/ErdosProblems/704.lean",
+  "line": 125,
+  "proofFile": "proofs/Erdos704.erdos_704.variants.davies_lower.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Davies [Da26, Theorem 1.4] proved\n$$\\chi(G_n) \\geq (2 + o(1))^n,$$\nimproving the bound of Raigorodskii (see `Erdos704.erdos_704.variants.raigorodskii`): for every\n$0 < c < 2$ we have $\\chi(G_n) \\geq c^n$ for all large $n$.",
+  "lean": "theorem erdos_704.variants.davies_lower :\n    ∀ c ∈ Set.Ioo (0 : ℝ) 2, ∀ᶠ n : ℕ in atTop,\n      ∀ k : ℕ, (unitDistanceGraph n).Colorable k → c ^ n ≤ (k : ℝ)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos704.erdos_704.variants.davies_lower.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (d : ℕ), 5 ≤ d → ∀ k : ℕ, (Erdos704.unitDistanceGraph d).Colorable k →\n    ∃ f : (Fin d → ℝ) → Fin k,\n      (∀ i, MeasurableSet (f ⁻¹' {i})) ∧\n      ∀ x y, dist (WithLp.toLp 2 x) (WithLp.toLp 2 y) = 1 → f x ≠ f y"
+    },
+    {
+      "id": "Erdos704.erdos_704.variants.davies_lower.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (d : ℕ), 5 ≤ d → ∀ (N : ℕ) (K : Set (Fin d → ℝ)),\n    IsCompact K → K ⊆ Icc 0 (fun _ => (N : ℝ)) →\n    (∀ x ∈ K, ∀ y ∈ K, dist (WithLp.toLp 2 x) (WithLp.toLp 2 y) ≠ 1) →\n    let δ : ℝ := volume.real K / ((N : ℝ) + 2) ^ d\n    let Ω : ℝ → ℝ"
+    },
+    {
+      "id": "Erdos704.erdos_704.variants.davies_lower.R3.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ c ∈ Ioo (0 : ℝ) 2, ∀ᶠ d : ℕ in atTop,\n    let Ω : ℝ → ℝ := fun t =>\n      (∫ u in (-1 : ℝ)..1, Real.cos (2 * Real.pi * t * u) *\n        (1 - u ^ 2) ^ (((d : ℝ) - 3) / 2)) /\n      (∫ u in (-1 : ℝ)..1, (1 - u ^ 2) ^ (((d : ℝ) - 3) / 2))\n   "
+    },
+    {
+      "id": "Erdos704.erdos_704.variants.davies_lower.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "(∀ m : ℕ, ∀ᶠ n : ℕ in Filter.atTop,\n      ∀ k : ℕ, (Erdos704.unitDistanceGraph n).Colorable k → (2 * m + 1) ^ n ≤ k * (m + 1) ^ n) →\n    ∀ c ∈ Set.Ioo (0 : ℝ) 2, ∀ᶠ n : ℕ in Filter.atTop,\n      ∀ k : ℕ, (Erdos704.unitDistanceGraph n).Colora"
+    },
+    {
+      "id": "Erdos704.erdos_704.variants.davies_lower.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ m : ℕ, ∀ᶠ n : ℕ in Filter.atTop,\n      ∀ k : ℕ, (Erdos704.unitDistanceGraph n).Colorable k → (2 * m + 1) ^ n ≤ k * (m + 1) ^ n"
+    },
+    {
+      "id": "Erdos704.erdos_704.variants.davies_lower.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ d : ℕ, 5 ≤ d →\n  let sq (w : (Fin d → ℤ)) : ℝ := ∑ i, (w i : ℝ)^2\n  let Sim (L : ℕ) (A : (Matrix (Fin d) (Fin d) ℤ)) := ∀ w : (Fin d → ℤ), sq (A *ᵥ w) = (L:ℝ)^2 * sq w\n  let pull (A : (Matrix (Fin d) (Fin d) ℤ)) (θ : Fin d → ℝ) (j : Fin d"
+    },
+    {
+      "id": "Erdos704.erdos_704.variants.davies_lower.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ d : ℕ, 5 ≤ d →\n  let sq (w : (Fin d → ℤ)) : ℝ := ∑ i, (w i : ℝ)^2\n  let Sim (L : ℕ) (A : (Matrix (Fin d) (Fin d) ℤ)) := ∀ w : (Fin d → ℤ), sq (A *ᵥ w) = (L:ℝ)^2 * sq w\n  let phase (w : (Fin d → ℤ)) (θ : Fin d → ℝ) :=\n    Real.cos (2*Real."
+    },
+    {
+      "id": "Erdos704.erdos_704.variants.davies_lower.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∃ (d₀ : ℕ) (L : ℕ → ℕ) (j : ∀ d : ℕ, Fin (L d) → ℝ),\n    (∀ d : ℕ, d₀ ≤ d →\n      let ν : ℝ := (d : ℝ) / 2 - 1\n      let Ω : ℝ → ℝ := fun t =>\n        (∫ u in (-1 : ℝ)..1, Real.cos (2 * Real.pi * t * u) * (1 - u ^ 2) ^ (((d : ℝ) - 3) / 2)) "
+    },
+    {
+      "id": "Erdos704.erdos_704.variants.davies_lower.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∃ (μ : Measure ℝ), IsFiniteMeasure μ ∧\n    μ (Set.Icc (0 : ℝ) 1) = ENNReal.ofReal (1 / 2) ∧\n    μ (Set.Icc (0 : ℝ) 1)ᶜ = 0 ∧\n    (∀ f : ℝ → ℝ, Continuous f →\n      ∫ t in Set.Icc (1 / 4 : ℝ) 1, f t ∂μ =\n        ∫ t in (1 / 4 : ℝ)..1, f t * "
+    },
+    {
+      "id": "Erdos704.erdos_704.variants.davies_lower.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ c ∈ Set.Ioo (0 : ℝ) 2, ∀ᶠ d : ℕ in atTop,\n    let Ω : ℝ → ℝ := fun t =>\n      (∫ u in (-1 : ℝ)..1, Real.cos (2 * Real.pi * t * u) * (1 - u ^ 2) ^ (((d : ℝ) - 3) / 2)) /\n      (∫ u in (-1 : ℝ)..1, (1 - u ^ 2) ^ (((d : ℝ) - 3) / 2))\n    ∃ ("
+    },
+    {
+      "id": "Erdos704.erdos_704.variants.davies_lower.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ (d : ℕ), 5 ≤ d →\n    let Ω : ℝ → ℝ := fun t =>\n      (∫ u in (-1 : ℝ)..1, Real.cos (2 * Real.pi * t * u) * (1 - u ^ 2) ^ (((d : ℝ) - 3) / 2)) /\n      (∫ u in (-1 : ℝ)..1, (1 - u ^ 2) ^ (((d : ℝ) - 3) / 2))\n    ∀ (P : Polynomial ℝ) (B : ℝ)"
+    },
+    {
+      "id": "Erdos704.erdos_704.variants.davies_lower.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ (d : ℕ), 5 ≤ d →\n    let Ω : ℝ → ℝ := fun t =>\n      (∫ u in (-1 : ℝ)..1, Real.cos (2 * Real.pi * t * u) * (1 - u ^ 2) ^ (((d : ℝ) - 3) / 2)) /\n      (∫ u in (-1 : ℝ)..1, (1 - u ^ 2) ^ (((d : ℝ) - 3) / 2))\n    ∀ (W : Finset (Fin d → ℤ)) ("
+    }
+  ],
+  "enriched_utc": "2026-12-05T03:23:03Z"
+}

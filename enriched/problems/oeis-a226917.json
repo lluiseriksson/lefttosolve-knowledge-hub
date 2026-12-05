@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a226917",
+  "title": "A226917: Number of non-sphere-homeomorphic crossing optimal 2-page book drawings of complete graph K_{2n+1}.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 8,
+  "points": 24,
+  "ref": "https://oeis.org/A226917",
+  "module": "OMAStatements.S_oeis_a226917",
+  "file": "statements/oeis-a226917.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a226917.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) = 4*a(n-1) - 2*a(n-2) - 8*a(n-3) + 8*a(n-4); g.f.: -x^2*(5*x^3-5*x^2+1) / ((2*x-1)^2*(2*x^2-1)).",
+  "lean": "theorem main :\n    PowerSeries.mk a * ((2 * X - 1) ^ 2 * (2 * X ^ 2 - 1)) = (-(X ^ 2 * (5 * X ^ 3 - 5 * X ^ 2 + 1)) : PowerSeries ℤ)",
+  "solution": {
+    "problem_id": "oeis-a226917",
+    "handle": "Aijy0264561",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172927",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-05T02:39:16.226774+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:56Z"
+}

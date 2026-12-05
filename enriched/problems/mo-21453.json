@@ -1,0 +1,36 @@
+{
+  "id": "mo-21453",
+  "title": "For which Lie groups is the convolution of any two nonzero integrable compactly supported functions nonzero?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/21453",
+  "module": "OMAStatements.S_mo_21453",
+  "file": "statements/mo-21453.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-21453.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Titchmarsh convolution theorem implies that the convolution of two nonzero functions $f,g\\in L^1(\\mathbb R)$ with compact support is nonzero. There is a generalization of this theorem to the case of $f,g\\in L^1(\\mathbb R^n)$ with compact support.\n\nNow, consider a Lie group $G$ endowed with its Haar measure, and $p\\geq1$. We may formulate a property\n\n (T1) If $f,g\\in L^p(G)$ are nonzero and compactly supported, the convolution $f*g$ is nonzero.\n\nThis is true for $G=\\mathbb R^n$, but fails for abelian groups of the form $G=\\mathbb R^n \\times \\mathbb T^m$, where $\\mathbb T^m$ is the $m$-dimensional torus, and $m>0$. [Counterexample: let $f$ be the characteristic function of $K\\times \\mathbb T^m$, where $K\\subseteq \\mathbb R^n$ is compact, and $g(x,y)=f(x,y)h(y)$, where $h\\in L^p(\\mathbb T^m)$ and $\\int_{\\mathbb T^m}h =0$]. \n\nHowever, we may strengthen the assumptions in (T1), obtaining\n\n (T2) There exists an open set $U\\subseteq G$ with compact closure, such that if $f,g\\in L^p(G)$ are nonzero and supported in left translates of $U$, the convolution $f*g$ is nonzero.\n\nThis is actually true for any abelian Lie group $G$, since in this case $G$ is locally isomorphic to $\\mathbb …",
+  "lean": "theorem main :\n    ∀ (T : ℝ) [Fact (0 < T)], ∃ f g : AddCircle T → ℂ,\n      Continuous f ∧ Continuous g ∧ (∀ p : ENNReal, MemLp f p ∧ MemLp g p) ∧\n      ¬ (f =ᵐ[volume] 0) ∧ ¬ (g =ᵐ[volume] 0) ∧\n      ∀ x : AddCircle T, ∫ t, f t * g (x - t) = 0",
+  "solution": {
+    "problem_id": "mo-21453",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-21453.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:36.57041+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:44Z"
+}

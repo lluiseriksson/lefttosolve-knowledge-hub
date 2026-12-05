@@ -1,0 +1,37 @@
+{
+  "id": "mo-231678",
+  "title": "Spectral radius of the product of a right stochastic matrix and a block diagonal matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/231678",
+  "module": "OMAStatements.S_mo_231678",
+  "file": "statements/mo-231678.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231678.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us define the following matrix:\n\n$C=AB$\n\nwhere $B$ is a block diagonal matrix with $N$ blocks, $B_1$, $B_2$ … $B_N$, each of dimensions $M \\times M$. I know that $B_k = I_M - \\mu R_k$ with $R_k$ equals to a hermitian matrix and $\\mu$ some positive constant. Moreover, I know that the the entries of the matrix $A$ are non-negative real numbers. I also know that the matrix $A$ is right stochastic, i.e., the sum of the elements in each row equals one. In particular, the matrix has the following structure \n\n$A=blkdiag\\{A_g \\otimes I_{M-1},I_N\\}$ \n\nwhere $\\otimes$ denotes the Kronecker product, $I_{M-1}$ is an $(M-1 \\times M-1)$ identity matrix, $I_N$ equals an $(N\\times N)$ identity matrix, $A_g$ denotes a $(N\\times N)$ right stochastic matrix with non-negative real entries and $blkdiag\\{.\\}$ equals a block diagonal matrix.\n\nWould all this information help to get a result independent of the dimensions of $A$, i.e., $MN$?\nCan I say that the spectral radius of C is smaller than one for some values of $\\mu$? If so, can I determine the range of values of $\\mu$ under which the spectral radius of $C$ is smaller than one?",
+  "lean": "theorem main : ∀ (M N : Type) [Fintype M] [Fintype N] [DecidableEq M] [DecidableEq N]\n    [Nonempty M] [Nonempty N] (A : Matrix (M × N) (M × N) ℝ),\n    (∀ i j, 0 ≤ A i j) → (∀ i, ∑ j, A i j = 1) →\n      ∃ R : N → Matrix M M ℂ, (∀ k, (R k).IsHermitian) ∧\n        ∀ μ : ℝ, 0 < μ →\n          1 ≤ spectralRadius ℂ\n            (A.map Complex.ofReal * blockDiagonal (fun k => 1 - (μ : ℂ) • R k))",
+  "solution": {
+    "problem_id": "mo-231678",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-231678.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:44.801934+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T03:22:53Z"
+}
