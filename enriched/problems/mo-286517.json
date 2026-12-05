@@ -1,0 +1,36 @@
+{
+  "id": "mo-286517",
+  "title": "Maximizing a subset of the binary vector space such that no sum of four distinct elements is zero",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/286517",
+  "module": "OMAStatements.S_mo_286517",
+  "file": "statements/mo-286517.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-286517.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have researched a problem for about 2 years, and I want to know if there exists any previous results (I can't seem to find any). The problem goes:\n\nWhat is the largest subset of a $2k$-dimensional vector space over the binary field $\\mathbb{F}_2$ such that no four distinct elements in the subset sum to zero? \n\nI have made an upper bound, and I want to know if there exists any at the moment.",
+  "lean": "theorem main :\n    ∀ k : ℕ, k ≠ 0 →\n      Module.finrank (ZMod 2) (GaloisField 2 k × GaloisField 2 k) = 2 * k ∧\n      ∃ S : Finset (GaloisField 2 k × GaloisField 2 k), S.card = 2 ^ k - 1 ∧\n        ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S,\n          a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d → a + b + c + d ≠ 0",
+  "solution": {
+    "problem_id": "mo-286517",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code + codex",
+    "model": "gpt-6.2-astra (some files: claude-opus-5-5, gpt-6.2-sol)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175756#proofs/mo-286517.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T22:20:27.163704+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:55:27Z"
+}

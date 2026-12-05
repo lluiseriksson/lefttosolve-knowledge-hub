@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2207.03926",
+  "title": "On the Universality of Random Persistence Diagrams",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2207.03926",
+  "module": "OMAStatements.S_arxiv_2207_03926",
+  "file": "statements/arxiv-2207.03926.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2207.03926.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Despite much effort, this is still largely an open problem.\n\nOne of the most elusive challenges within the area of topological data analysis is understanding the distribution of persistence diagrams. Despite much effort, this is still largely an open problem. In this paper, we present a series of novel conjectures regarding the behavior of persistence diagrams arising from random point-clouds. We claim that these diagrams obey a universal probability law, and include an explicit expression as a candidate for what this law is. We back these conjectures with an exhaustive set of experiments, including both simulated and real data. We demonstrate the power of these conjectures by proposing a new hypothesis testing framework for individual features within persistence diagrams.",
+  "lean": "theorem main :\n    IsProbabilityMeasure lgumbel ∧\n    (∀ x : ℝ, lgumbel (Set.Iic x) = ENNReal.ofReal (lgumbelCDF x)) ∧\n    (∀ x : ℝ, lgumbel (Set.Ici x) = ENNReal.ofReal (Real.exp (-Real.exp x))) ∧\n    lgumbel.map Real.exp = ProbabilityTheory.expMeasure 1 ∧\n    (∀ x : ℝ, 0 < x → x < 1 → lgumbelCDF (Real.log (Real.log (1 / x))) = 1 - x)",
+  "solution": {
+    "problem_id": "arxiv-2207.03926",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2207.03926.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T23:04:09.693111+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:55:25Z"
+}

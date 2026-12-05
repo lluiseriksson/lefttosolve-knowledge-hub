@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a349823",
+  "title": "A349823: First differences of A230624.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A349823",
+  "module": "OMAStatements.S_oeis_a349823",
+  "file": "statements/oeis-a349823.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a349823.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This sequence could certainly be divided by 2, just as we divided A230624 itself by 2 to get A349821. But there is a reason for not dividing this by 2: it appears that, for any power of 2, from a certain point on, the sequence is divisible by that power of 2. At present this only a conjecture. But it may provide a clue to the structure of this sequence and therefore of A230624.",
+  "lean": "theorem main : Set.Infinite {k : ℕ | P k} →\n    ∀ e : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → (2 : ℤ) ^ e ∣ a n",
+  "solution": {
+    "problem_id": "oeis-a349823",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84598",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T21:36:04.630798+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:55:14Z"
+}

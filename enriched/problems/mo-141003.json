@@ -1,0 +1,37 @@
+{
+  "id": "mo-141003",
+  "title": "square-tiled surfaces and the Euler phi function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/141003",
+  "module": "OMAStatements.S_mo_141003",
+  "file": "statements/mo-141003.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-141003.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Billiards in Rectangles with Barriers, Eskin-Masur-Schmoll count the number of primitive square-tiled surfaces with two cone points with angle $4\\pi$ for one cone point with angle $6\\pi$: (See also):\n\n$$ \\begin{array}{crlr}\nN_d^P(1,1) &=& \\frac{1}{3} d^3(d-1) \\prod_{p|d} \\left( 1 - \\frac{1}{p^2}\\right) \\\\\nN_d^P(2) &=& \\frac{3}{8} d^2(d-2) \\prod_{p|d} \\left( 1 - \\frac{1}{p^2}\\right) \\end{array}$$\n\nWhere $\\sum_{r|d} \\frac{\\mu(r)}{r^2} = \\prod_{p|d} \\left( 1 - \\frac{1}{p^2}\\right) $\n\nIt is mentioned these exact formulas can be derived from The Character of the Infinite Wedge by Bloch and Okounkov. \n\nTheir main result is stated very generally thru an n-point function, related to the theta function \n\n$$ \\Theta(t):= \\eta(q)^{-3}\\sum_{n \\in \\mathbb{Z}}(-1)^n q^{\\frac{(n + \\frac{1}{2})^2}{2} } x^{n + \\frac{1}{2} }= (q)_\\infty^{-2}\\left(\\sqrt{x} - \\frac{1}{\\sqrt{x}}\\right)(qx)_\\infty (q/x)_\\infty$$\n\nThe original derivation in EMS is rather oblique using the Siegel-Veech formula\n\n\\[ \\frac{1}{\\tilde{\\mu}(\\mathcal{M}(S))}\\int_{\\mathcal{M}(S)}\\hat{f}d\\tilde{\\mu} = k(S) \\int_{\\mathbb{R}^2} f \\]\n\nAre there derivations of this fact, possibly without resorting to moduli spaces or vertex …",
+  "lean": "theorem main : ∀ d : ℕ, 0 < d →\n    ∑ r ∈ d.divisors, (ArithmeticFunction.moebius r : ℚ) / (r : ℚ) ^ 2 =\n      ∏ p ∈ d.primeFactors, (1 - 1 / (p : ℚ) ^ 2)",
+  "solution": {
+    "problem_id": "mo-141003",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200432",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T21:43:30.590813+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:55:10Z"
+}

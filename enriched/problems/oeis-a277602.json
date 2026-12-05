@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a277602",
+  "title": "A277602: List of indices n such that A092488(n) < A068527(n).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A277602",
+  "module": "OMAStatements.S_oeis_a277602",
+  "file": "statements/oeis-a277602.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a277602.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From David A. Corneth, Oct 26 2016: A092488(n) <= A068527(n) for all n. Numbers in this sequence are numbers of the form k^2 + m where m is fairly small compared to k^2 and less than 2k + 1. For m < 2k + 1, if k^2 + m isn't in the sequence then k^2 + m + 1 isn't either. Conjecture: 1 <= m <= t for some t < 2k+1.",
+  "lean": "theorem main :\n    (∀ n : ℕ, 1 ≤ n → A092488 n ≤ A068527 n) ∧\n    (∀ k m : ℕ, 1 ≤ k → 1 ≤ m → m + 1 < 2 * k + 1 →\n      ¬ InSeq (k ^ 2 + m) → ¬ InSeq (k ^ 2 + m + 1))",
+  "solution": {
+    "problem_id": "oeis-a277602",
+    "handle": "SulkBash",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76915",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-04T21:49:03.720487+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:55:27Z"
+}

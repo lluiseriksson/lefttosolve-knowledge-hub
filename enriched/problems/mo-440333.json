@@ -1,0 +1,36 @@
+{
+  "id": "mo-440333",
+  "title": "Fractional integrals and $\\sum f(n) n^x$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/440333",
+  "module": "OMAStatements.S_mo_440333",
+  "file": "statements/mo-440333.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-440333.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Preamble\n\nThe following is a rather unrigorous way to obtain the Euler-Maclaurin formula. Consider some $\\sum_{n=1}^\\infty f(n)$. We may rewrite this as\n$$\\sum_{n=1}^\\infty f(n)=\\sum_{n=1}^\\infty \\sum_{k=0}^\\infty \\frac{f^{(k)}(0)}{k!}n^k=\\sum_{k=0}^\\infty \\frac{f^{(k)}(0)}{k!} \\sum_{n=0}^\\infty n^k = \\sum_{k=0}^\\infty \\frac{f^{(k)}(0)}{k!} \\zeta(-k)$$\nNotice, however, that the inner sum is divergent, and it has been replaced by its analytical continuation. I consider this case in general here. The main thing I will take from that link is that, because we have replaced a divergent series by its analytical continuation, we must pick up the pole due to $\\zeta$ at $k=-1$. I will return to this point later. For now, let us just look at the sum.\n\nWe have that\n$$\\sum f(n) = \\sum \\frac{f^{k}(0)}{k!} \\zeta(-k) = -\\sum \\frac{f^{(k)}(0)}{k!} \\frac{B_{k+1}}{k+1} = -\\sum_{k=0}^\\infty \\frac{f^{(2k-1)}(0)}{(2k)!} B_{2k}$$\nWe use that the Bernoulli numbers can be written in terms of the zeta function and that all odd Bernoulli numbers are zero except the first one. At this point, we have the E-M formula, but missing the integral. That term comes from the pole of the $\\zeta$ function. Consider …",
+  "lean": "theorem main :\n    ¬ (∀ f : ℕ → ℝ, (Function.support f).Finite → ∀ k : ℕ, 1 ≤ k → ∀ s : ℕ,\n        H^[k] f s = ∑' n : ℕ, ((n + 1).choose (k - 1) : ℝ) * f (s + n)) ∧\n      ¬ (∀ f : ℕ → ℝ, (Function.support f).Finite →\n        ∑' n : ℕ, (n : ℝ) ^ 2 * f n = 2 * H^[3] f 0 - H^[2] f 0 + H f 0)",
+  "solution": {
+    "problem_id": "mo-440333",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-440333.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:29.703548+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:55:19Z"
+}

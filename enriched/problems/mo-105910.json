@@ -1,0 +1,36 @@
+{
+  "id": "mo-105910",
+  "title": "Rigid-body matching algorithm and clustering algorithm with groups of lines in 3D",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/105910",
+  "module": "OMAStatements.S_mo_105910",
+  "file": "statements/mo-105910.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-105910.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've been struggling with this problem for weeks, and couldn't find an appropriate algorithm to solve it. Could you guys please give me some advices or suggestions in addressing this question. Or if you know anyone who could answer this question, please send it to them. I really need the solution as I have been trying to figure it out for quite long time :| Many thanks.\n\nAs can be seen in the picture below, I have more than 200 lines in 3D. They consist of 3 different groups of lines, and the common property of the lines in each group is that they pass close to the same point. However, in this problem, we don't know which line belongs to which group. What is given are only the 3D coordinates (x,y,z) of the 2 ends of all the lines.\n\nMy job is to find an algorithm to match/fit/register a triangle (a rigid body) to those lines such that the sum of the sum of distances between 3 vertexes of the triangle and their corresponding lines is minimized. In some cases, one vertex may be the closest point in a group, but the other vertexes would be dragged further away from their corresponding lines (because they are in a rigid body), thus this sum will not be minimal. What I need is the best …",
+  "lean": "theorem main : ∀ {n : ℕ} (model : Fin 3 → Point3)\n    (anchor direction : Fin n → Point3) (budget : ℝ)\n    (_ : ∀ i, 0 < normSq (direction i)),\n    (∃ (pose : Fin 3 → Point3) (g : Fin n → Fin 3) (t : Fin n → ℝ),\n      congruent model pose ∧ Function.Surjective g ∧\n      ∑ i, Real.sqrt (originalResidualSq (pose (g i)) (anchor i) (direction i) (t i))\n        ≤ budget) ↔\n    (∃ (pose : Fin 3 → Point3) (g : Fin n → Fin 3) (s : Fin n → ℝ),\n      congruent model pose ∧ Function.Surjective g ∧\n      (∀ i, 0 ≤ s i ∧ perpSq (pose (g i)) (anchor i) (direction i) ≤\n        normSq (direction i) * s i ^ 2) ∧ (∑ i, s i) ≤ budget)",
+  "solution": {
+    "problem_id": "mo-105910",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200493",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T21:46:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:55:09Z"
+}

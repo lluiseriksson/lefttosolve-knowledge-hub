@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2302.05791",
+  "title": "The BAR approach for multiclass queueing networks with SBP service policies",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2302.05791",
+  "module": "OMAStatements.S_arxiv_2302_05791",
+  "file": "statements/arxiv-2302.05791.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2302.05791.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Whether such a relationship holds generally is an open problem.\n\nThe basic adjoint relationship (BAR) approach is an analysis technique based on the stationary equation of a Markov process. This approach was introduced to study heavy-traffic, steady-state convergence of generalized Jackson networks in which each service station has a single job class. We extend it to multiclass queueing networks operating under static-buffer-priority (SBP) service disciplines. Our extension makes a connection with Palm distributions that allows one to attack a difficulty arising from queue-length truncation, which appears to be unavoidable in the multiclass setting. For multiclass queueing networks operating under SBP service disciplines, our BAR approach provides an alternative to the \"interchange of limits\" approach that has dominated the literature in the last twenty years. The BAR approach can produce sharp results and allows one to establish steady-state convergence under three additional conditions: stability, state space collapse (SSC) and a certain matrix being \"tight.\" These three conditions do not appear to depend on the interarrival and service-time distributions beyond their means, and their verification can be studied as three separate modules. In particular, they can be studied in a simpler, continuous-time Markov chain setting …",
+  "lean": "theorem main :\n    ∀ m1 m2 m3 m4 m5 : ℝ, 0 < m1 → 0 < m2 → 0 < m3 → 0 < m4 → 0 < m5 →\n      m1 + m3 + m5 = 1 → m2 + m4 = 1 → m2 + m5 < 1 →\n      (∀ θ1 θ4 : ℝ, ∃! h : ℝ × ℝ × ℝ, LinSys m1 m2 m3 m4 m5 θ1 h.1 h.2.1 θ4 h.2.2) ∧\n      (ThetaL m1 m4 m5).Nonempty ∧ IsOpen (ThetaL m1 m4 m5) ∧\n      (∀ θ1 θ4 θ2 θ3 θ5 : ℝ, (θ1, θ4) ∈ ThetaL m1 m4 m5 →\n        LinSys m1 m2 m3 m4 m5 θ1 θ2 θ3 θ4 θ5 → θ2 < 0 ∧ θ3 < 0 ∧ θ5 < 0)",
+  "solution": {
+    "problem_id": "arxiv-2302.05791",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2302.05791.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T23:04:13.136853+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:55:24Z"
+}

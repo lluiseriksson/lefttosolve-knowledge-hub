@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 259,
-  "last_cycle_utc": "2026-12-05T21:44:47Z",
-  "last_total_solved": 39450,
+  "cycles_run": 260,
+  "last_cycle_utc": "2026-12-05T21:57:04Z",
+  "last_total_solved": 39457,
   "last_by_outcome": {
-    "open": 3034,
-    "pending": 10252,
+    "open": 3080,
+    "pending": 10212,
     "misstated": 1925,
     "known": 8054,
     "warmup": 82,
-    "step": 16103
+    "step": 16104
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -6832,6 +6832,7 @@
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H1",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1",
+    "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1.R1.H3",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H4.R1.H1",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H1",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H1.R1.H1",
@@ -17420,6 +17421,7 @@
     "mo-105715",
     "mo-105854",
     "mo-105906",
+    "mo-105910",
     "mo-106066",
     "mo-106117",
     "mo-106201",
@@ -17872,6 +17874,7 @@
     "mo-140790",
     "mo-140819",
     "mo-140854",
+    "mo-141003",
     "mo-141010",
     "mo-141030",
     "mo-141051",
@@ -18275,6 +18278,7 @@
     "mo-173033",
     "mo-173052",
     "mo-173101",
+    "mo-173225",
     "mo-173229",
     "mo-173259",
     "mo-173283",
@@ -19363,6 +19367,7 @@
     "mo-241856",
     "mo-241861",
     "mo-241862",
+    "mo-241877",
     "mo-241906",
     "mo-241944",
     "mo-242004",
@@ -22605,6 +22610,7 @@
     "mo-397550",
     "mo-397714",
     "mo-397839",
+    "mo-397881",
     "mo-397906",
     "mo-397916",
     "mo-397935",
@@ -23891,6 +23897,7 @@
     "mo-459818",
     "mo-459829",
     "mo-459833",
+    "mo-459869",
     "mo-460002",
     "mo-460021",
     "mo-460043",
@@ -38144,6 +38151,7 @@
     "oeis-a373308",
     "oeis-a373312",
     "oeis-a373350",
+    "oeis-a373350.R1.H1",
     "oeis-a373350.R1.H2",
     "oeis-a373390",
     "oeis-a373421.R1.H1",
@@ -39617,21 +39625,6 @@
     "wpc-vp-vs-vnp.R1.H2.R1.H2.R1.H2.R1.H1"
   ],
   "cycle_history": [
-    {
-      "cycle": 160,
-      "utc": "2026-12-05T03:44:39Z",
-      "total_solved": 36563,
-      "new_absorbed": 4,
-      "enriched_now": 19,
-      "by_outcome": {
-        "open": 2693,
-        "pending": 8781,
-        "misstated": 1918,
-        "known": 7933,
-        "warmup": 82,
-        "step": 15156
-      }
-    },
     {
       "cycle": 161,
       "utc": "2026-12-05T03:55:49Z",
@@ -41115,6 +41108,21 @@
         "known": 8054,
         "warmup": 82,
         "step": 16103
+      }
+    },
+    {
+      "cycle": 260,
+      "utc": "2026-12-05T21:57:04Z",
+      "total_solved": 39457,
+      "new_absorbed": 8,
+      "enriched_now": 23,
+      "by_outcome": {
+        "open": 3080,
+        "pending": 10212,
+        "misstated": 1925,
+        "known": 8054,
+        "warmup": 82,
+        "step": 16104
       }
     }
   ]

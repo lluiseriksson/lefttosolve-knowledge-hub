@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1908.08481",
+  "title": "Rayleigh Random Flights on the Poisson line SIRSN",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1908.08481",
+  "module": "OMAStatements.S_arxiv_1908_08481",
+  "file": "statements/arxiv-1908.08481.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1908.08481.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A natural one-parameter family of such RRF (with scale-invariant dynamics) can be viewed as producing \"randomly-broken local geodesics\" on the SIRSN; we aim to shed some light on a conjecture that a (non-broken) geodesic on such a SIRSN will never come to a complete stop en route.\n\nWe study scale-invariant Rayleigh Random Flights (\"RRF\") in random environments given by planar Scale-Invariant Random Spatial Networks (\"SIRSN\") based on speed-marked Poisson line processes. A natural one-parameter family of such RRF (with scale-invariant dynamics) can be viewed as producing \"randomly-broken local geodesics\" on the SIRSN; we aim to shed some light on a conjecture that a (non-broken) geodesic on such a SIRSN will never come to a complete stop en route. (If true, then all such geodesics can be represented as doubly-infinite sequences of sequentially connected line segments. This would justify a natural procedure for computing geodesics.) The family of these RRF (\"SIRSNRRF\"), is introduced via a novel axiomatic theory of abstract scattering representations for Markov chains (itself of independent interest). Palm conditioning (specifically the Mecke-Slivnyak theorem for Palm probabilities of Poisson point processes) and ideas from the ergodic theory of random walks in random environments are used to show that at a critical value of the …",
+  "lean": "theorem main : ∀ {S : Type*} [Countable S] (rev : S → S)\n    (s π : S → ℝ) (ω : S → S → ℝ)\n    (_involution : Function.Involutive rev) (_noFixed : ∀ a, rev a ≠ a)\n    (hs : ∀ a, s a ∈ Set.Ioc 0 1) (_hπ : ∀ a, 0 < π a)\n    (_hω : ∀ a b, ω a b ∈ Set.Icc 0 1) (_noSelf : ∀ a, ω a a = 0)\n    (hnoReverse : ∀ a, ω a (rev a) = 0)\n    (_rows : ∀ a, HasSum (fun b => ω a b * s b) 1)\n    (_stationary : ∀ b, HasSum (fun a => π a * (ω a b * s b)) (π b))\n    (_symmetricMass : ∀ a, π a = π (rev a))\n    (hbalance : ∀ a b, a ≠ b →\n      π a * (ω a (rev b) * s (rev b)) = π b * (ω b (rev a) * s (rev a)))\n    (hunbiased : ∀ a b, ω a (rev b) = ω b (rev a))\n    {a b : S} (hab : sameClass rev ω a b),\n    π a / s (rev a) = π b / s (rev b)",
+  "solution": {
+    "problem_id": "arxiv-1908.08481",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144807",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T21:01:26.222688+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:55:30Z"
+}

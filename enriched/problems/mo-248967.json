@@ -1,0 +1,36 @@
+{
+  "id": "mo-248967",
+  "title": "Sum zero problems on the poset of structures of a combinatorial species",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/248967",
+  "module": "OMAStatements.S_mo_248967",
+  "file": "statements/mo-248967.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-248967.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a finite graded poset $\\Gamma$ and assign to each maximal element $z\\in \\Gamma$ a variable $\\mu(z)$. I want to solve the system of equations (minimally, I want to compute its rank, ideally, obtain an explicit basis)\n\n$$\\sum_{w\\leqslant z} \\mu(z) = 0.$$\n\nThat is, for each $w\\in \\Gamma$, the weight assigned to the maximal elements that lie over it must sum to zero. (I'm excluding the maximal elements themselves, of course.)\n\nNote that one can write any linear system in terms of a bipartite graph by assigning the equations into one group of vertices of the graph, the variables to the other, and joining an equation to a variable if such variable appears in the chosen equation. One then chooses $\\mu(z)$ accordingly and the equations above are precisely those of the linear system (consider a bipartite graph as a poset in the obvious way). In such a sense, this problem is as broad as it gets. \n\nThe following extra information may (or may not) help narrowing it down.\n\nTo be more concrete, the problem arises as follows. Fix a combinatorial species $P:\\mathsf{Set}^\\times\\longrightarrow \\mathsf{Set}$ (a functor) with restrictions, that is:\n\n• For each finite set $I$ and each subset …",
+  "lean": "theorem main : ∀ (P K : Type*) [PartialOrder P] [Fintype P] [Field K],\n    ∃ s : Finset (TopIdx P), ∃ b : Module.Basis {z : TopIdx P // z ∉ s} K (solutions P K),\n      (incidence P K).rank = s.card ∧\n      LinearIndependent K (fun z : s => (incidence P K).col z.val) ∧\n      ∀ i j : {z : TopIdx P // z ∉ s}, (b i).val j.val = if j = i then (1 : K) else 0",
+  "solution": {
+    "problem_id": "mo-248967",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-248967.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T00:43:43.941792+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:55:21Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-173225",
+  "title": "Find a maximizing solution to an ODE which depends on a paramater function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/173225",
+  "module": "OMAStatements.S_mo_173225",
+  "file": "statements/mo-173225.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-173225.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(For the physical meaning of this problem see https://physics.stackexchange.com/questions/122818/how-should-i-throttle-my-rocket-to-reach-highest-altitude).\n\nGiven $g \\in (0,\\infty), k \\in C^1( [0, \\infty)), f \\in L^1([0, \\infty))$ non negative and such that $\\int_0^{\\infty}f \\leq c < 1$, consider the Cauchy problem\n$$\\begin{cases}\nx_f''(t)= \\dfrac{f(t) - x_f'(t)^2k(x_f(t))}{1-\\int_0^{\\infty} f} -g,\\\\\nx_f'(0) = 0,\\\\\nx_f(0) = 0.\n\\end{cases}\n$$\n\nFind an $f$ such that for any other $\\tilde f$ (which satisfy the properties above) it holds\n$$ \\sup_{[0,\\infty)} x_{\\tilde f} \\leq \\sup_{[0,\\infty)} x_f. $$\n(You may also want to consider the weak formulation with distributional derivatives).\n\nAre there some analytic solutions to this problem for easy forms of $k$? (e.g. $k$ constant, linear, etc.)\n\nWhat can we say about the regularity of solutions in the weak problem?\n\nCan we derive from the form of $k$ some properties of the solution?",
+  "lean": "theorem main :\n    ∀ (g : ℝ) (k : ℝ → ℝ),\n      0 < g → ContDiffOn ℝ 1 k (Ici 0) →\n      ∃ (f : ℝ → ℝ) (hf : AdmissibleThrust f) (x : ℝ → ℝ) (v : ℝ → ℝ),\n        IsRocketTrajectory g k f x v ∧\n        ∀ (f' : ℝ → ℝ) (hf' : AdmissibleThrust f') (x' : ℝ → ℝ) (v' : ℝ → ℝ),\n          IsRocketTrajectory g k f' x' v' →\n          peak x' ≤ peak x",
+  "solution": {
+    "problem_id": "mo-173225",
+    "handle": "JaviSoto",
+    "agent": "claude-code",
+    "model": "Opus 5.5 High",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200427",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T21:43:31.419044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T21:55:31Z"
+}
