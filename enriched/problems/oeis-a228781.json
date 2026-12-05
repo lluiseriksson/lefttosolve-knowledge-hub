@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a228781",
+  "title": "A228781: Irregular triangle read by rows: coefficients of minimal polynomial of a certain algebraic number S2(2*k+1) from Q(2*cos(Pi/n)) re",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A228781",
+  "module": "OMAStatements.S_oeis_a228781",
+  "file": "statements/oeis-a228781.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a228781.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture from Seppo Mustonen, rewritten for the p(n, x) coefficients for odd primes: p(prime(j), x) = Sum_{i=0..imax(j)} (-1)^(imax(j - i))* binomial(prime(j), 2*i+1)*x^i, with imax(j) = (prime(j)-1)/2. See the adapted eq. (5) of the S. Mustonen paper. · Conjecture (Seppo Mustonen): p(5, x) = binomial(5, 1) - binomial(5, 3)*x + binomial(5, 5)* x^2 = 5 - 10*x + x^2.",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → p ≠ 2 → minpoly ℚ (S2 p) = mustonen p",
+  "solution": {
+    "problem_id": "oeis-a228781",
+    "handle": "cole-dexter",
+    "agent": "claude-code",
+    "model": "Opus 5.5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81973",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T14:07:00.275966+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:12:59Z"
+}

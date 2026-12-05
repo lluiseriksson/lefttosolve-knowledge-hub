@@ -1,0 +1,37 @@
+{
+  "id": "mo-306305",
+  "title": "Normal set of points in the plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/306305",
+  "module": "OMAStatements.S_mo_306305",
+  "file": "statements/mo-306305.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306305.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When defining the normality of a scheme in the book The Geometry of Syzygies, Eisenbud says that there are just a few facts that are known for their bounds.\n\nGiven $X \\subset \\mathbb{P}^r$, we say that $X$ is $d$-normal if the map $\\mathrm{H}^0(\\mathbb{P}^r, \\mathcal{O}_{\\mathbb{P}^r}(d)) \\to \\mathrm{H}^0(\\mathbb{P}^r, \\mathcal{O}_{X}(d))$ is surjective. \n\nI tried to search for examples of $d$-normal schemes, and indeed it is very hard to find them, even when considering sets of simple points in the plane I was not able of giving examples different from those mentioned in the book. Does someone know a reference for this? I am particularly interested in sets of points.",
+  "lean": "theorem main : ∀ (K : Type) [Field K] (s : ℕ) (p : Fin s → Fin 3 → K),\n    (∀ i, p i ≠ 0) →\n    (∀ i j, i ≠ j → ∀ a : K, p i ≠ a • p j) →\n    ∀ v : Fin s → K, ∃ f : MvPolynomial (Fin 3) K,\n      f.IsHomogeneous (s - 1) ∧ ∀ i, MvPolynomial.eval (p i) f = v i",
+  "solution": {
+    "problem_id": "mo-306305",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172632",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:35:41.632724+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:13:08Z"
+}

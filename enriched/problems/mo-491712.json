@@ -1,0 +1,36 @@
+{
+  "id": "mo-491712",
+  "title": "Group algebra representations that preserve involution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/491712",
+  "module": "OMAStatements.S_mo_491712",
+  "file": "statements/mo-491712.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491712.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is based on my unanswered post here.\n\nLet $K$ be a field equipped with an involution $\\bar{}$, which may be the identity. Suppose $(V,b)$ consists of a $K$-vector space $V$ together with a nondegenerate bilinear or sesquilinear form $b: V \\times V \\to K$, depending on whether $\\bar{}$ is nontrivial or trivial. The endomorphism algebra $\\operatorname{End}_K(V)$ admits an adjoint involution with respect to $b$ whenever $b$ is symmetric or skew-symmetric. In this setting, we refer to $(V,b)$ as a reflexive space.\n\nA representation $\\rho$ of a finite group $G$ on a reflexive space $(V,b)$ is called isometric if it is $b$-invariant, i.e., for all $g\\in G$ ,\n$$b(\\rho_gu,\\rho_gv)=b(u,v)\\ \\ ; \\forall u, v \\in V.$$\n\nThis representation extends to $*$-algebra representation $$\\rho: KG \\to \\operatorname{End}_K(V)$$ from the group algebra $KG$ with canonical involution to the endomorphism algebra.\n\nIf an irreducible-representation decomposition of $V$ is given by $$V \\cong \\bigoplus_{i=1}^k W_i^{n_i},$$\nthen the Wedderburn–Artin theorem implies:\n$$\\operatorname{End}_{KG}(V) \\cong \\bigoplus_{i=1}^k \\operatorname{Mat}_{n_i}(\\operatorname{End}_{KG}(W_i))\\cong \\bigoplus_{i=1}^k …",
+  "lean": "theorem main : gen * gen = 1 ∧ (∀ a : A, ∃ r t : ℝ, a = r • (1 : A) + t • gen) ∧\n    (∀ a : A, a * a = 0 → a = 0) ∧ gram.transpose = gram ∧ gram.det ≠ 0 ∧\n    (action gen).transpose * gram * action gen = gram ∧ (∀ X : M, commutes X) ∧\n    ¬ ∃ f : M ≃ₐ[ℝ] M, ∀ X Y : M, Y.transpose * gram = gram * X → f Y = (f X).transpose",
+  "solution": {
+    "problem_id": "mo-491712",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174064#proofs/mo-491712.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T02:32:02.685714+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:13:09Z"
+}

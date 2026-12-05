@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1807.05121",
+  "title": "The relative canonical resolution: Macaulay2-package, experiments and conjectures",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1807.05121",
+  "module": "OMAStatements.S_arxiv_1807_05121",
+  "file": "statements/arxiv-1807.05121.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1807.05121.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In particular, for curves of genus $g=n\\cdot k +1$ and pencils of degree $k$ for $n\\ge 1$, we conjecture that the syzygy divisors on the Hurwitz space $\\mathscr{H}_{g,k}$ constructed by Deopurkar and Patel all have the same support.\n\nThis short note provides a quick introduction to relative canonical resolutions of curves on rational normal scrolls. We present our Macaulay2-package which computes the relative canonical resolution associated to a curve and a pencil of divisors. Most of our experimental data can be found on a dedicated webpage. We end with a list of conjectural shapes of relative canonical resolutions. In particular, for curves of genus $g=n\\cdot k +1$ and pencils of degree $k$ for $n\\ge 1$, we conjecture that the syzygy divisors on the Hurwitz space $\\mathscr{H}_{g,k}$ constructed by Deopurkar and Patel all have the same support.",
+  "lean": "theorem main : ∀ k i : ℕ, 1 ≤ i → i + 3 ≤ k →\n    betaSchreyer k i = rankN k i ∧\n      coeffA k i = 1 / (6 * (k : ℚ)) * rankN k i * (Nat.choose (k - 4) (i - 1) : ℚ)",
+  "solution": {
+    "problem_id": "arxiv-1807.05121",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-1807.05121.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-05T13:07:24.446335+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:13:06Z"
+}

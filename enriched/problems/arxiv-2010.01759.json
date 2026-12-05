@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2010.01759",
+  "title": "$K$-theoretic Catalan functions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2010.01759",
+  "module": "OMAStatements.S_arxiv_2010_01759",
+  "file": "statements/arxiv-2010.01759.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2010.01759.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Building on work of Ikeda-Iwao-Maeno, we conjecture that this second basis gives the images of the Lenart-Maeno quantum Grothendieck polynomials under a $K$-theoretic analog of the Peterson isomorphism.\n\nWe prove that the $K$-$k$-Schur functions are part of a family of inhomogenous symmetric functions whose top homogeneous components are Catalan functions, the Euler characteristics of certain vector bundles on the flag variety. Lam-Schilling-Shimozono identified the $K$-$k$-Schur functions as Schubert representatives for $K$-homology of the affine Grassmannian for SL$_{k+1}$. Our perspective reveals that the $K$-$k$-Schur functions satisfy a shift invariance property, and we deduce positivity of their branching coefficients from a positivity result of Baldwin and Kumar. We further show that a slight adjustment of our formulation for $K$-$k$-Schur functions produces a second shift-invariant basis which conjecturally has both positive branching and a rectangle factorization property. Building on work of Ikeda-Iwao-Maeno, we conjecture that this second basis gives the images of the Lenart-Maeno quantum Grothendieck polynomials under a $K$-theoretic analog of the Peterson isomorphism.",
+  "lean": "theorem main : ∀ (n r s : ℕ), 0 < s → ∀ (γ : Fin s → ℤ),\n    (∏ j : Fin s, integerCoeff (γ j) ((1 - X) ^ r * kSeries n (r + j.val))) =\n    ∏ j : Fin s, integerCoeff (γ j) (kSeries n j.val)",
+  "solution": {
+    "problem_id": "arxiv-2010.01759",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-2010.01759.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T13:07:32.110009+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:13:05Z"
+}

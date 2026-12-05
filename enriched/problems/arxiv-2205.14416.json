@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2205.14416",
+  "title": "When is the convex hull of a Lévy path smooth?",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2205.14416",
+  "module": "OMAStatements.S_arxiv_2205_14416",
+  "file": "statements/arxiv-2205.14416.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2205.14416.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we conjecture that an infinite variation Lévy process is either strongly eroded or abrupt, a claim implied by Vigon's point-hitting conjecture.\n\nWe characterise, in terms of their transition laws, the class of one-dimensional Lévy processes whose graph has a continuously differentiable (planar) convex hull. We show that this phenomenon is exhibited by a broad class of infinite variation Lévy processes and depends subtly on the behaviour of the Lévy measure at zero. We introduce a class of strongly eroded Lévy processes, whose Dini derivatives vanish at every local minimum of the trajectory for all perturbations with a linear drift, and prove that these are precisely the processes with smooth convex hulls. We study how the smoothness of the convex hull can break and construct examples exhibiting a variety of smooth/non-smooth behaviours. Finally, we conjecture that an infinite variation Lévy process is either strongly eroded or abrupt, a claim implied by Vigon's point-hitting conjecture. In the finite variation case, we characterise the points of smoothness of the hull in terms of the Lévy measure.",
+  "lean": "theorem main : ∀ (q : ℝ) (z w : ℂ), 0 < q → 0 ≤ z.re → 0 ≤ w.re → ‖z - w‖ ≤ q →\n    (1 / ((q : ℂ) + z)).re ≤ 8 * (1 / ((q : ℂ) + w)).re",
+  "solution": {
+    "problem_id": "arxiv-2205.14416",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-2205.14416.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T13:07:43.955829+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:13:03Z"
+}

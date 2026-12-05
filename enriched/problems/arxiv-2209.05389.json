@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2209.05389",
+  "title": "Comment on the Uniqueness of the Ground State Solutions of a Fractional NLS with a Harmonic Potential",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2209.05389",
+  "module": "OMAStatements.S_arxiv_2209_05389",
+  "file": "statements/arxiv-2209.05389.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2209.05389.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It has remained an open question for years. [3] and [5] were quite recently able to prove the existence of the ground state solutions and to derive important properties but they failed to address the uniqueness. [3] left it as an open question, and [5] run numerical simulations that were in favor of the uniqueness.\n\nThe uniqueness of the positive ground state solutions of fractional Shrodinger equations with a harmonic potential has not been covered by the breakthrough method developed in [1, 2]. It has remained an open question for years. [3] and [5] were quite recently able to prove the existence of the ground state solutions and to derive important properties but they failed to address the uniqueness. [3] left it as an open question, and [5] run numerical simulations that were in favor of the uniqueness. Very recently, the authors of this note developed a general and unified method to prove the uniqueness of the ground state solutions of a large class of variational problems, they also exhibited many examples to which their approach applies. After the publication of [4], some colleagues reached out to us to know whether our method applies to the fractional Shrodinger equation with a harmonic potential. In this short note, we will explain how it applies, and we will also state some existence/ non-existence and multiplicity solutions of the normalized",
+  "lean": "theorem main : ∀ (N : ℕ) (s q lam A B C D : ℝ), 1 ≤ N → 0 < s → s ≤ 1 →\n    2 + 4 * s / N < q → (N - 2 * s) * q < 2 * N →\n    0 ≤ A → 0 ≤ B → 0 ≤ C → 0 ≤ D →\n    A + B = lam * C + D →\n    (N - 2 * s) * A + (N + 2) * B = N * lam * C + 2 * N / q * D →\n    s * A = B + (q - 2) / (2 * q) * N * D ∧\n    2 * (1 + s) * B - 2 * s * lam * C = (2 * N / q - (N - 2 * s)) * D ∧\n    0 < kexp N s q ∧\n    Φ lam q A B C D = (1 + s) / (2 * s) * (1 + kexp N s q) * B - (1 + kexp N s q) * lam / 2 * C ∧\n    - (1 + kexp N s q) * lam / 2 * C ≤ Φ lam q A B C D",
+  "solution": {
+    "problem_id": "arxiv-2209.05389",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-2209.05389.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T13:07:48.33482+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:13:03Z"
+}

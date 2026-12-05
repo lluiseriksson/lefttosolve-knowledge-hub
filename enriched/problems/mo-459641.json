@@ -1,0 +1,36 @@
+{
+  "id": "mo-459641",
+  "title": "How to define the Sobolev quotient space $H^s(Γ)/{\\mathbb R}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/459641",
+  "module": "OMAStatements.S_mo_459641",
+  "file": "statements/mo-459641.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459641.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Gamma$ be the boundary of a Lipschitz domain $\\Omega\\subset \\mathbb R^3$. Denote by $H^s(\\Gamma)$ the usual scalar Sobolev space for $s\\in\\mathbb R$. I want to know the definition of the quotient space $H^s(\\Gamma)/\\mathbb R$ used in the paper \"Décomposition de H-1/2div (Γ) et nature de l'opérateur de Steklov-Poincaré du problème extérieur de l'étectromagnétisme\" by Armel de la Bourdonnaye. Does it consist of all functions of the form $u+c$ where $u\\in H^s(\\Gamma)$ and $c\\in\\mathbb R$?",
+  "lean": "theorem main : ∀ (H : Type*) [AddCommGroup H] [Module ℝ H]\n    (k : ℝ →ₗ[ℝ] H), Function.Injective k →\n    (∀ q : H ⧸ k.range, ∃ u : H,\n      {v : H | k.range.mkQ v = q} = Set.range (fun c : ℝ => u + k c)) ∧\n    (∀ u v : H, k.range.mkQ u = k.range.mkQ v ↔ ∃ c : ℝ, v = u + k c) ∧\n    Set.range (fun p : H × ℝ => p.1 + k p.2) = Set.univ",
+  "solution": {
+    "problem_id": "mo-459641",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174064#proofs/mo-459641.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:32:00.484995+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:13:09Z"
+}

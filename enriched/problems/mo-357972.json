@@ -1,0 +1,37 @@
+{
+  "id": "mo-357972",
+  "title": "Proving the existence of a dual for an infinite linear program",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/357972",
+  "module": "OMAStatements.S_mo_357972",
+  "file": "statements/mo-357972.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-357972.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am concerned with proving the existence of the dual of an infinite linear program. In addition to the writings of Rockafellar, Luenberger, and Boyd & Vandenberghe on: subdifferentials, Legendre-Fenchel transforms and the convex conjugate of a function, indicator functions, support functions/hyperplanes etc, I have consulted the following resources that seem to address this problem directly:\n\n• http://web.mit.edu/mitter/www/publications/113_convex_optimization_RALC.pdf (Chapter 3)\n\n• https://sites.math.washington.edu/~rtr/papers/rtr054-ConjugateDuality.pdf (Theorem 11 on page 34)\n\nWhile I am able to follow the development of the duality formalism developed therein, I am having trouble explicitly proving the existence of a dual problem for my infinite linear program in $\\ell_1$. I know the dual problem ought to be in $\\ell_\\infty$, if it exists, but I am unsure how to proceed with an explicit formulation. Rockafellar's Conjugate Duality SIAM Publication only requires continuity of the optimal value function in the infinite dimensional case. My objective function $f:\\ell_1\\to\\mathbb{R}$, which I seek to minimize, in the variable $x=\\{x_{ij}\\}\\in \\ell_1$, with $\\{a_{ij}\\}\\in\\ell_1$ …",
+  "lean": "theorem main :\n    (∀ {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]\n      [NormedAddCommGroup Y] [NormedSpace ℝ Y]\n      (A : X →L[ℝ] Y) (c : X →L[ℝ] ℝ),\n      (∃ y : Y →L[ℝ] ℝ, ∀ x, y (A x) = c x) ↔\n        ∃ M : ℝ, 0 ≤ M ∧ ∀ x, ‖c x‖ ≤ M * ‖A x‖) ∧\n    (Summable (fun n : ℕ ↦ |(1 / 2 : ℝ)^n|) ∧\n      (∀ x : ℕ → ℝ, Summable (fun n ↦ |x n|) →\n        (∀ n, (1 / 4 : ℝ)^n * x n = 0) → (∑' n, (1 / 2 : ℝ)^n * x n) = 0) ∧\n      ¬ ∃ y : ℕ → ℝ, (∃ M : ℝ, ∀ n, |y n| ≤ M) ∧\n        ∀ n, (1 / 4 : ℝ)^n * y n = (1 / 2 : ℝ)^n)",
+  "solution": {
+    "problem_id": "mo-357972",
+    "handle": "pq321",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174924#proofs/mo-357972.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T14:06:53.478371+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:13:01Z"
+}
