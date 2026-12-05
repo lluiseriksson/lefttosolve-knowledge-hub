@@ -1,0 +1,36 @@
+{
+  "id": "mo-375789",
+  "title": "Volume of double cosets $BwB$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/375789",
+  "module": "OMAStatements.S_mo_375789",
+  "file": "statements/mo-375789.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375789.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Macdonald's book \"Spherical functions on a group of $p$-adic type\", Prop. (3.1.7), it is stated that if $w=w_1\\dots w_r$ is a reduced word for $w\\in W$ (the affine Weyl group), and if $q(w)=(BwB:B)$ (here $B$ is the standard Iwahori subgroup), then $q(w)=q(w_1)\\dots q(w_r)$.\n\nI don't understand the proof. The proof is by induction on the length of $w$: If $\\alpha$ is a simple (affine) root, and $w\\in W$, are such that $l(w_\\alpha w)>l(w)$ then $Bw_\\alpha wB=Bw_\\alpha BBwB$. Since $w_\\alpha\\ne w$ the cosets $BwB$ and $Bw_\\alpha B$ are disjoint, and therefore $q(w_\\alpha w)=q(w_\\alpha)q(w)$.\n\nMy question is how the fact that the cosets $BwB$ and $Bw_\\alpha B$ are disjoint implies $q(w_\\alpha w)=q(w_\\alpha)q(w)$.\n\nEdit: Note that it is not true in general that if $G$ is a group and $B$ is a subgroup, and $BxB$ and $ByB$ are disjoint, then $(BxByB:B)=(BxB:B)(ByB:B)$. It is easy to see that if $BxB=\\cup x_iB$ and $ByB=\\cup y_iB$ (disjoint unions) then $BxByB=\\cup x_iy_jB$, but it could be that this union is not a disjoint union.",
+  "lean": "theorem main :\n    ¬ ∀ (G : Type) [Group G] [Finite G] (B : Subgroup G) (x y : G),\n      Disjoint ((B : Set G) * ({x} : Set G) * (B : Set G))\n        ((B : Set G) * ({y} : Set G) * (B : Set G)) →\n        Nat.card ↥((B : Set G) * ({x} : Set G) * (B : Set G) * ({y} : Set G) * (B : Set G)) *\n            Nat.card B =\n          Nat.card ↥((B : Set G) * ({x} : Set G) * (B : Set G)) *\n            Nat.card ↥((B : Set G) * ({y} : Set G) * (B : Set G))",
+  "solution": {
+    "problem_id": "mo-375789",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177972",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:58:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:04:44Z"
+}

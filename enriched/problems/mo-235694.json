@@ -1,0 +1,37 @@
+{
+  "id": "mo-235694",
+  "title": "LCH topologies on Groups that are not group topologies",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/235694",
+  "module": "OMAStatements.S_mo_235694",
+  "file": "statements/mo-235694.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235694.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Ellis's 1957 paper on Locally Compact Transformation groups proves the following: \n\nA locally compact hausdorff topology on a group $(G, \\cdot)$ for which left and right multiplication are (separately) continuous, is a group topology.\n\nIn other words, LCH semitopological groups are topological groups.\n\nI am interested in examples demonstrating obstructions to extending this result. Specifically, I want to know if there are `nice' examples of LCH topologies on groups such that:\n\ni) left multiplication is continuous but right is not\n\nii) left multiplication is continuous but the inverse map is not.\n\nIn the literature, I've found there is extensive work weakening the topological conditions. However, I've not seen examples of the above situations keeping LCH.\n\nAny help finding such examples is greatly appreciated. Thanks!",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [TopologicalSpace G],\n      ((∀ g : G, Continuous fun x => g * x) → (∀ g : G, Continuous fun x => x * g) →\n          Continuous fun x : G => x⁻¹) ∧\n      ((∀ g : G, Continuous fun x => g * x) → (Continuous fun x : G => x⁻¹) →\n          ∀ g : G, Continuous fun x => x * g) ∧\n      ((∀ g : G, Continuous fun x => x * g) → (Continuous fun x : G => x⁻¹) →\n          ∀ g : G, Continuous fun x => g * x)",
+  "solution": {
+    "problem_id": "mo-235694",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177838",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:54:59.072461+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:04:06Z"
+}

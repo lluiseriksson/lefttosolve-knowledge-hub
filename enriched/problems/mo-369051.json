@@ -1,0 +1,37 @@
+{
+  "id": "mo-369051",
+  "title": "Hyper-degree sequences: How to count them and how to construct hyper-graphs from them?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/369051",
+  "module": "OMAStatements.S_mo_369051",
+  "file": "statements/mo-369051.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369051.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From an answer to this question I have learned how to ask this question properly.\n\nConsider a $k$-uniform hypergraph on $n$ nodes, i.e. a family of $k$-subsets of $[n]= \\{1,2,\\dots,n\\}$ (the hyperedges).\n\nConsider a sequence $\\langle a_1, a_2, \\dots a_n \\rangle$ giving the numbers of hyperedges that node $i\\in [n]$ is contained in. In the case of $k=2$ this is the classical degree sequence. So let me call the sequence a hyper-degree sequence when $k\\leq n$ is arbitrary.\n\nIt obviously holds that $a_i \\leq \\binom{n-1}{k-1}$.\n\nFor $k=2$ we know by the handshaking lemma that $\\sum_i a_i = 0 \\text{ mod } 2$, and I assume that this holds for all $k$: $\\sum_i a_i = 0 \\text{ mod } k$.\n\nMy question is fourfold:\n\n• What's the best known algorithm (probably not \"efficient\") to check if a given sequence $\\langle a_1, a_2, \\dots a_n \\rangle$ with $a_i \\leq \\binom{n-1}{k-1}$ and $\\sum_i a_i = 0 \\text{ mod } k$ is the hyper-degree sequence of some $k$-uniform hypergraph on $n$ nodes?\n\n• Even though it may be hard to tell exactly how many of such sequences are hyper-degree sequences, there may be a definite fraction for $n \\rightarrow \\infty$. How could this fraction be calculated?\n\n• Before …",
+  "lean": "theorem main :\n    ∀ (n k : ℕ) (E : Finset (Finset (Fin n))), (∀ e ∈ E, e.card = k) →\n      (∀ i : Fin n, (E.filter (fun e => i ∈ e)).card ≤ (n - 1).choose (k - 1)) ∧\n      k ∣ ∑ i : Fin n, (E.filter (fun e => i ∈ e)).card",
+  "solution": {
+    "problem_id": "mo-369051",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177924",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:54:57.970377+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:03:56Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2202.09920",
+  "title": "Finite variations on the isoperimetric problem",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2202.09920",
+  "module": "OMAStatements.S_arxiv_2202_09920",
+  "file": "statements/arxiv-2202.09920.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2202.09920.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The solution of these problems is known if the competing regions are general convex disks, however several of these problems are still open if the competing regions are polygons with at most a given number of sides.\n\nThe isoperimetric problem asks for the maximum area of a region of given perimeter. It is natural to consider other measurements of a region, such as the diameter and width, and ask for the extreme value of one when another is fixed. The solution of these problems is known if the competing regions are general convex disks, however several of these problems are still open if the competing regions are polygons with at most a given number of sides. The present work surveys these problems.",
+  "lean": "theorem main :\n    (∀ (d : ℝ) (A B C D : EuclideanSpace ℝ (Fin 2)),\n        DiamLe A B C D d → quadArea A B C D ≤ d ^ 2 / 2) ∧\n    (∀ d : ℝ, 0 < d → ∃ A B C D : EuclideanSpace ℝ (Fin 2),\n        LeftTurn A B C ∧ LeftTurn B C D ∧ LeftTurn C D A ∧ LeftTurn D A B ∧\n        DiamLe A B C D d ∧ dist A C = d ∧ quadArea A B C D = d ^ 2 / 2) ∧\n    (∀ (d : ℝ) (A B C D : EuclideanSpace ℝ (Fin 2)), DiamLe A B C D d →\n        quadArea A B C D = d ^ 2 / 2 →\n        dist A C = d ∧ dist B D = d ∧ inner ℝ (C - A) (D - B) = 0)",
+  "solution": {
+    "problem_id": "arxiv-2202.09920",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177720",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T06:48:39.408386+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:04:29Z"
+}

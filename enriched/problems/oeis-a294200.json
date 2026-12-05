@@ -1,0 +1,56 @@
+{
+  "id": "oeis-a294200",
+  "title": "A294200: Primes p such that 2^p - 2 is a practical number.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A294200",
+  "module": "OMAStatements.S_oeis_a294200",
+  "file": "statements/oeis-a294200.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a294200.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: The sequence has infinitely many terms. In other words, there are infinitely many practical numbers of the form 2^p - 2 with p prime.",
+  "lean": "theorem main : {p : ℕ | p.Prime ∧ IsPractical (2 ^ p - 2)}.Infinite",
+  "solution": {
+    "problem_id": "oeis-a294200",
+    "handle": "Krgrocon",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/25224#closed",
+    "points": 4,
+    "contributors": [
+      "Krgrocon",
+      "xor2k"
+    ],
+    "created_at": "2026-12-05T06:48:40.405108+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a294200.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "{p : ℕ | p.Prime ∧ ∃ l : List ℕ, l.prod = p-1 ∧\n  ∀ i : Fin l.length, l[i].Prime ∧ l[i] ≤ max 2 (l.take i.val).prod}.Infinite"
+    },
+    {
+      "id": "oeis-a294200.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ l : List ℕ,\n  (∀ i : Fin l.length, l[i].Prime ∧ l[i] ≤ max 2 (l.take i.val).prod) →\n    OMA.S_oeis_a294200.IsPractical (2*(2^l.prod-1))"
+    }
+  ],
+  "enriched_utc": "2026-12-05T07:04:26Z"
+}

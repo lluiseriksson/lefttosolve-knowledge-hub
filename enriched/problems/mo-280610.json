@@ -1,0 +1,36 @@
+{
+  "id": "mo-280610",
+  "title": "Dimension of roots of irreducible Schur polynomial on unit circle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/280610",
+  "module": "OMAStatements.S_mo_280610",
+  "file": "statements/mo-280610.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-280610.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $s_\\lambda(x_1,\\ldots,x_n)$ be a Schur polynomial in $\\mathbb{C}[x_1,\\ldots,x_n]$ with $\\lambda=(\\lambda_1\\geq\\lambda_2\\geq\\ldots\\geq\\lambda_n=0)$ and $\\gcd(\\lambda_1+n-1,\\lambda_2+n-2,\\dots,\\lambda_n)=1$. Set of its roots on the unit $n$-circle is specified with\n$$\nV=\\left\\{(\\theta_1,\\ldots,\\theta_n)\\in[0,2\\pi]^n\\big|s_{\\lambda}\\left(e^{j\\ \\theta_1},\\ldots,e^{j\\ \\theta_n}\\right)=0\\right\\}.\n$$\nConsidering $I=\\{i\\ |\\lambda_i\\geq i\\}$,\n$$\nV_i=\\left\\{(\\theta_1,\\ldots,\\theta_n)\\Bigg|\\theta_k=\\cfrac{2\\pi k}{\\lambda_i+n-i}\\text{ for }k=1,\\ldots,n\\right\\},\\quad i\\in I\n$$\nare subsets of $V$, because the last and $i$th rows (by Wikipedia notation) of Generalized Vandermonde Determinant are identical to $[1,\\ldots,1]$. Also it is obvious: $\\dim \\cup_{i\\in I}V_i=1$. \n\nQuestion: \n\n• Is it true that $\\cup_{i\\in I}V_i=V$?\n\n• If the first statement is not true, what is the dimension of $V$?\n\n• If specifying the $\\dim V$ is not possible, does there exist an informative upper bound for it?",
+  "lean": "theorem main :\n    ∀ (m : ℕ) (l : Fin (m+1) → ℕ), Antitone l → l (Fin.last m) = 0 →\n      Finset.univ.gcd (exponent l) = 1 →\n      ∀ θ : Fin (m+1) → ℝ, (∀ j, θ j ∈ Set.Icc 0 (2 * Real.pi)) →\n        (schur l (fun j => Complex.exp ((θ j : ℂ) * Complex.I)) = 0 ↔\n          ∃ i : Fin (m+1), i.val + 1 ≤ l i ∧ ∀ k : Fin (m+1),\n            θ k = 2 * Real.pi * (k.val + 1 : ℕ) / (exponent l i : ℝ))",
+  "solution": {
+    "problem_id": "mo-280610",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177927",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:54:58.804349+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:03:47Z"
+}

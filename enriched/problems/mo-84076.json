@@ -1,0 +1,37 @@
+{
+  "id": "mo-84076",
+  "title": "Computation of the Euler characteristic of a specific real variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/84076",
+  "module": "OMAStatements.S_mo_84076",
+  "file": "statements/mo-84076.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-84076.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I think computation of the Euler characteristic of a real variety is not a problem in theory.\n\nThere are some nice papers like J.W. Bruce, Euler characteristics of real varieties.\n\nBut suppose we have, say, a very specific real nonsingular hypersurface, given by a polynomial, or a nice family of such hypersurfaces. What is the least cumbersome approach to computation of $\\chi(V)$? One can surely count the critical points of an appropriate Morse function, but I hope it's not the only possible way.\n\n(Since I am talking about dealing with specific examples, here's one:\n$f (X_1,\\ldots,X_n) = X_1^3 - X_1 + \\cdots + X_n^3 - X_n = 0$, where $n$ is odd.)\n\nUpdate: the original motivation is the following: the well-known results by Oleĭnik, Petrovskiĭ, Milnor, and Thom give upper bounds on $\\chi (V)$ or $b(V) = \\sum_i b_i (V)$ that are exponential in $n$. It is easy to see that this is unavoidable, e.g. $(X_1^2 - X_1)^2 + \\cdots + (X_n^2 - X_n)^2 = 0$ is an equation of degree $4$ that defines exactly $2^n$ isolated points in $\\mathbb{R}^n$. I was interested in specific families of real algebraic sets with large $\\chi (V)$ or $b (V)$ defined by one equation of degree $3$. I couldn't find an …",
+  "lean": "theorem main : ∀ n : ℕ, {x : Fin n → ℝ | ∑ i, (x i ^ 2 - x i) ^ 2 = 0}.ncard = 2 ^ n",
+  "solution": {
+    "problem_id": "mo-84076",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177839",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T06:54:59.06904+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:04:19Z"
+}

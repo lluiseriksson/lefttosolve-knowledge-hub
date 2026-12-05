@@ -1,0 +1,36 @@
+{
+  "id": "mo-91066",
+  "title": "Certain type of regular languages",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/91066",
+  "module": "OMAStatements.S_mo_91066",
+  "file": "statements/mo-91066.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-91066.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Dear All,\n\nthere is one type of regular languages, over $\\{a,b\\}$, which appear naturally in what I am studying, so if anybody could recognise them, or say any sort of their characterisation, that would be great.\n\nSo, our languages $L\\subseteq (a+b)^*$ are defined as follows:\n\n(0) First we choose some $n\\geq 0$ and new letters $x_1,\\ldots,x_n$ (if $n=0$, then we just basically don't choose any new letters);\n\n(1) We choose words $w_i\\in (a+b)^*$ for all $1\\leq i\\leq n$;\n\n(2) Let $\\phi$ be the homomorphism lifting the assignment $a\\mapsto a$, $b\\mapsto b$, $x_i\\mapsto w_i$;\n\n(3) Find a finite set $F$ from $(a+b+x_1+\\cdots+x_n)^*$;\n\n(4) Let $K=(a+b+x_1+\\cdots+x_n)^{*}-(a+b+x_1+\\cdots+x_n)^{*}F(a+b+x_1+\\cdots+x_n)^{*}$\n\n(5) Finally $L=\\phi(K)$.\n\nIt is quite easy to see that $ba^+b$ cannot be obtained this way.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (w : Fin n → List AB) (F : Finset (List (AB ⊕ Fin n))),\n      phi w '' {u | ∀ f ∈ F, ¬ f <:+: u} ≠ baPlusB",
+  "solution": {
+    "problem_id": "mo-91066",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177724",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T06:48:38.451529+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:04:54Z"
+}

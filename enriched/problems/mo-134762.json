@@ -1,0 +1,36 @@
+{
+  "id": "mo-134762",
+  "title": "bounding the absolute value of a trigonometric polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/134762",
+  "module": "OMAStatements.S_mo_134762",
+  "file": "statements/mo-134762.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-134762.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a function $f:[0,1]\\rightarrow \\mathbb{C}$ and points $t_0,t_1,\\ldots,t_n\\in[0,1]$\n\\begin{equation*}\nf(t)=\\prod_{k=1}^n\\frac{(e^{2\\pi i t}-e^{2\\pi i t_k})}{(e^{2\\pi i t_0}-e^{2\\pi i t_k})}\n\\end{equation*}\nI would like to derive conditions on $t_0,t_1,\\ldots,t_n$ under which $|f(t)|< 1$ for all $t\\in[0,t_0)\\cup(t_0,1]$. (note that $f(t_0)=1$ by construction).\n\nI'm looking for conditions like \n\n1) smallest constant $c$ such that\n\n$min_{k,\\ell}|t_k-t_\\ell|\\ge c/n$\n\nsuffices, (with the distance meant to be circular that is |0.9-0.1|=0.2). \n\nor\n\n2) more sophisticated conditions like:\n\n$D_{n+1}(t_0,t_1,\\ldots,t_n)$ needs to be small. The discrepancy of a a finite sequence of real numbers $x_1,x_2,\\ldots,x_N\\in[0,1]$ is defined as \n\\begin{equation*}\nD_N(x_1,x_2,\\ldots,x_N)=\\underset{0\\le\\alpha<\\beta\\le 1}{sup}\\bigg|\\frac{A([\\alpha,\\beta);N)}{N}-(\\beta-\\alpha)\\bigg|,\n\\end{equation*}\nwith $A([\\alpha,\\beta);N)$ denoting the number of $x_i$ such that $x_i\\in[\\alpha,\\beta)$ (Based on section 2 of Uniform Distribution of Sequences by Kuipers and Niederreiter).",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → ∀ u v : Fin n → ℝ,\n    (∀ i, u i ^ 2 + v i ^ 2 = 1) → (∀ i, u i ≠ 1) →\n    ((∀ x y : ℝ, x^2 + y^2 = 1 → (x ≠ 1 ∨ y ≠ 0) →\n      productAt u v x y < productAt u v 1 0) ↔\n    ∀ s : ℝ, polynomialTest u v s)",
+  "solution": {
+    "problem_id": "mo-134762",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177968",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:58:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:03:49Z"
+}

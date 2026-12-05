@@ -1,0 +1,36 @@
+{
+  "id": "mo-164805",
+  "title": "How to get the Expectation of the normalization of some log-normal-distributions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/164805",
+  "module": "OMAStatements.S_mo_164805",
+  "file": "statements/mo-164805.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-164805.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Problem Definition:\nSuppose that a random variable of multivariate Gaussian distribution $X \\sim N(\\Sigma,\\mu)$, $\\Sigma$ is the covariance matrix, and $\\mu$ is the mean. For each $x_i$ from $X$, $x_i \\sim N(\\sigma^2,\\nu)$, where $\\sigma^2$ is the variance and $\\nu$ is the mean of $x_i$. So we can get the Expection $E[e^{x_i}] = e^{\\nu + \\frac{\\sigma^2}{2}}$, because $e^{x_i}$ follows a log normal distribution.\n\nQuestion: Randomly select some $x_i$ from $X$, what is the Expectation $E[\\frac{e^{x_i}}{\\sum_{(i,...,j)}e^{x_j}}]$?\n\nFor example: we pick up $x_1$, $x_4$, $x_9$, $x_{18}$, what is the $E[\\frac{e^{x_1}}{e^{x_1}+e^{x_4}+e^{x_9}+e^{x_{18}}}]$, or $E[\\frac{e^{x_9}}{e^{x_1}+e^{x_4}+e^{x_9}+e^{x_{18}}}]$, or like this.\n\nAnyone can help me? Thanks a lot!",
+  "lean": "theorem main : (∀ k : ℕ, 2 ≤ k → ∀ (i : Fin k) (σ : ℝ), 0 ≤ σ →\n    IsGreatest {v : ℝ | ∃ S : Matrix (Fin k) (Fin k) ℝ,\n      S.PosSemidef ∧ (∀ j, S j j = σ^2) ∧ v = meanShare S i} (upper k σ)) ∧\n    (∀ k : ℕ, 0 < k → ∀ (i : Fin k) (S : Matrix (Fin k) (Fin k) ℝ), S.PosSemidef →\n      ∀ N : ℕ, |meanShare S i -\n        ∫ x, approximation i N x ∂(multivariateGaussian 0 S)| ≤ (1-1/(k : ℝ))^N) ∧\n    (∀ (S : Matrix (Fin 3) (Fin 3) ℝ) (σ : ℝ), S.PosSemidef →\n      (∀ j, S j j = σ^2) → (meanShare S 0 ≤ meanShare S 1 ↔ S 1 2 ≤ S 0 2))",
+  "solution": {
+    "problem_id": "mo-164805",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177942",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:58:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:04:39Z"
+}

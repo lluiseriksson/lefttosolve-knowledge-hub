@@ -1,0 +1,36 @@
+{
+  "id": "mo-488219",
+  "title": "Every open cover has a $\\sigma$-discrete locally finite open refinement",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/488219",
+  "module": "OMAStatements.S_mo_488219",
+  "file": "statements/mo-488219.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488219.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering what sort of spaces have the following property:\n\nEvery open cover has a $\\sigma$-discrete locally finite open refinement.\n\nThe main inspiration is metric spaces for which this is true. Lets call spaces for which this is true almost fully normal, where the name is justified by the following proposition.\n\nA space is fully normal iff every open cover has a $\\sigma$-discrete locally finite cozero refinement.\n\n$$\\text{almost fully normal}\\implies\\text{paracompact}$$\n\n$$\\text{normal paracompact}\\iff\\text{fully normal}\\implies\\text{almost fully normal}$$\n\n$$\\text{finite}\\implies\\text{Lindelof paracompact}\\implies\\text{almost fully normal}$$\n\nThere are finite spaces which are not fully normal. I don't know of an example which would be paracompact and not almost fully normal, though.",
+  "lean": "theorem main :\n    ∃ (X : Type) (t : TopologicalSpace X),\n      @ParacompactSpace X t ∧ ¬ @AlmostFullyNormal X t",
+  "solution": {
+    "problem_id": "mo-488219",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177732",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:48:38.440185+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:04:34Z"
+}

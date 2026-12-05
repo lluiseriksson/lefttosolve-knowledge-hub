@@ -1,0 +1,36 @@
+{
+  "id": "mo-176179",
+  "title": "representable functions on FinGrp",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/176179",
+  "module": "OMAStatements.S_mo_176179",
+  "file": "statements/mo-176179.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-176179.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We look at functions $f: \\text{FinGrp} \\rightarrow \\mathbb{N}$ such that $f$ is constant on isomorphism classes.\n\nLet's say that $f$ is representable if there is a (possibly infinite) group $K$ such that $f(G)=\\left | Hom(K,G) \\right|$ for any finite group $G$.\n\nLet's also say that $f$ is semirepresentable if it is the (pointwise) quotient of representable functions.\n\nNote that both classes of representable functions and semirepresentable functions are closed by pointwise multiplication.\n\nMy question is, given a function $f$, when we can say that it is representable? or semirepresentable?\n\nHere are some clearly necessary assumptions:\n\n• If $f$ is semirepresentable, then for any $p$ prime and $k\\geq1$ natural, it happens that $f(C_{p^k})=p^l$ for some $l$.\n\n• If $f$ is representable, then $G \\subset H$ implies $f(G)\\leq f(H)$\n\n• If $f$ is semirepresentable, then $f(G \\times H)=f(G)f(H)$.",
+  "lean": "theorem main :\n    (∀ f : FinGrpFun, IsSemirepresentable f → ∀ (p k : ℕ) [Fact p.Prime], 1 ≤ k →\n      ∃ l : ℕ, f (Multiplicative (ZMod (p ^ k))) = p ^ l) ∧\n    (∀ f : FinGrpFun, IsRepresentable f → ∀ (G H : Type) [Group G] [Finite G] [Group H] [Finite H]\n      (i : G →* H), Function.Injective i → f G ≤ f H) ∧\n    (∀ f : FinGrpFun, IsSemirepresentable f → ∀ (G H : Type) [Group G] [Finite G] [Group H]\n      [Finite H], f (G × H) = f G * f H)",
+  "solution": {
+    "problem_id": "mo-176179",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177850",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:54:59.113492+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:04:48Z"
+}

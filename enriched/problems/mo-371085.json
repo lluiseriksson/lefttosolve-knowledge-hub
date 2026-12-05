@@ -1,0 +1,36 @@
+{
+  "id": "mo-371085",
+  "title": "Isomorphism of algebras depending on the field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/371085",
+  "module": "OMAStatements.S_mo_371085",
+  "file": "statements/mo-371085.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371085.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a finite set of primes (where 0 is also a prime, but 1 is not!).\nAre there two quiver algebra $A_1=KQ/I_1$ and $A_2=KQ/I_2$ such that the coefficeints of the generators of the ideals $I_1$ and $I_2$ contain only field elements 1 and -1 and are admissible for any field $K$ and we have $KQ/I_1 \\cong KQ/I_2$ iff $K$ has characteristic $p \\notin X$?\n\nI am only aware of such an example for $X= \\{2 \\}$, namely the penny farthing algebras. Are there any other examples?\n\nIs it true that in case $A_1$ and $A_2$ are representation-finite for any $K$, such a thing can only happen for $X= \\{ 2\\}$?\n\nHere is the example of the penny-farthing algebras:\n\nLet $Q$ be the quiver with 2 vertices 1 and 2 and arrows $a$ from 2 to 1 and $b$ from 1 to 2 and $y$ from 2 to 2. Let $I_1=\\langle ab-y^2,ba\\rangle$ and $I_2=\\langle ab-y^2,y^4,ba-bya\\rangle$.\n\nQuestion: What is the best way to show that $KQ/I_2$ is isomorphic to $KQ/I_2$ iff $K$ has characteristic different from 2?\n\nOf course it is possible with brute froce, but maybe there is an elementary nice way (I am not aware of an elementary invariant to distinguish those two algebras in characteristic 2).\n\nThis is exercise 8 in chapter III the …",
+  "lean": "theorem main :\n    ∀ X : Finset ℕ, (∀ p ∈ X, p = 0 ∨ Nat.Prime p) →\n      ∃ (q : FiniteQuiver) (s t : Relations q),\n        signedPaths q s ∧ signedPaths q t ∧\n        ∀ (K : Type) [Field K], nilpotentArrows q s K ∧ nilpotentArrows q t K ∧\n          (Nonempty (BoundAlgebra q s K ≃ₐ[K] BoundAlgebra q t K) ↔ ringChar K ∉ X)",
+  "solution": {
+    "problem_id": "mo-371085",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177914",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:54:58.793342+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:04:22Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-487112",
+  "title": "On the smallest positive solution of $x! \\equiv (2x)! \\pmod{N}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/487112",
+  "module": "OMAStatements.S_mo_487112",
+  "file": "statements/mo-487112.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487112.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For natural $N$ define $\\rho(N)$ to be the smallest positive solution\nof $x! \\equiv (2x)! \\pmod{N}$\n\n$\\rho(N) \\le N$ since $N!$ vanishes.\n\nQ1 Are there any closed form properties of $\\rho(N)$ known?\n\nQ2 Is there sufficiently large set of primes such that\n$\\rho(p)=O(p^C)$ for constant $C<1$?\n\nThe sequence doesn't appear in OEIS.\n\nFactorial $a(n)=n!$ satisfies $a(1)=1,a(n)=n a(n-1)$\nand iterates of $a(n)$ potentially might be related to\nthe birthday paradox similar to cycle in Pollard's $\\rho$\nmethods for factorization and discrete logarithms.",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → 2 < p →\n    Int.ModEq (p : ℤ) (((p - 1) / 2).factorial : ℤ) (-1) →\n      sInf {x : ℕ | 0 < x ∧ Int.ModEq (p : ℤ) (x.factorial : ℤ) ((2 * x).factorial : ℤ)}\n        ≤ (p - 1) / 2",
+  "solution": {
+    "problem_id": "mo-487112",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177777",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:48:38.952894+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:04:32Z"
+}

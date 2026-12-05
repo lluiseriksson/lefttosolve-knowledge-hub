@@ -1,0 +1,36 @@
+{
+  "id": "mo-291783",
+  "title": "Limiting halves of a connected space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/291783",
+  "module": "OMAStatements.S_mo_291783",
+  "file": "statements/mo-291783.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291783.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be connected metric space.\n\nLet $U$ be an open subset of $X$.\n\nLet $$Y=\\big(\\{0\\}\\times \\overline U\\big)\\cup \\big(\\{1/n:n=1,2,3,...\\}\\times X\\setminus U\\big)$$ with subspace topology from $\\mathbb R \\times X$. \n\nIs it necessarily true that $\\{0\\}\\times \\overline U\\subseteq A$ whenever $A$ is a closed-and-open subset of $Y$ such that $A\\cap (\\{0\\}\\times \\overline U)\\neq\\varnothing$?\n\nWhat I do know is that the answer is YES if $\\partial U$, the $X$-boundary of $U$, is compact. I have not been able to prove it otherwise, so maybe there is a counterexample?",
+  "lean": "theorem main :\n    ¬ (∀ (X : Type) [MetricSpace X] [ConnectedSpace X] (U : Set X),\n      IsOpen U → ∀ A : Set (layers U), IsClopen A →\n        (A ∩ base U).Nonempty → base U ⊆ A)",
+  "solution": {
+    "problem_id": "mo-291783",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178064",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T07:01:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:04:12Z"
+}

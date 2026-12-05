@@ -1,0 +1,37 @@
+{
+  "id": "mo-59256",
+  "title": "problem with non linear pde",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/59256",
+  "module": "OMAStatements.S_mo_59256",
+  "file": "statements/mo-59256.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-59256.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following pde which i cannot solve. any suggestions, tips on how to approach a solution?\n\n$$\\left(1-x^3 \\frac{\\partial y}{\\partial x} \\partial_{y}\\right) f(y(x))-1/4 \\left(1-\\frac{1}{x^3 (\\frac{\\partial y}{\\partial x})} \\partial_y\\right) (\\partial_y f(y(x)))^2 =b^2$$\nor in a cleaner way:\n$$ \\left(1-w(y)\\partial_y\\right)f(y)-1/4\\left(1-\\frac{1}{w(y)}\\partial_y \\right) \\left(\\partial_y f(y)\\right)^2=b^2 $$\nwith \n$$ w(y)=x^3\\frac{\\partial y}{\\partial x}, \\ \\ y=y(x), \\ \\ b=const. $$\n\n--Edited from comments---\nThis question comes from a problem in classical general relativity, involving an Ad$S_5$ background metric. The differential equation comes from trying to embed a string in this background. The function $f$ is related to the shape of the string, whereas $y$ and $x$ are related to the worldsheet coordinates. The unknowns are both $f$, and $y$.",
+  "lean": "theorem main :\n    ∀ b : ℝ,\n    (∀ f : ℝ → ℝ, ContDiff ℝ 2 f → ∀ (y : ℝ → ℝ) (x : ℝ), x ≠ 0 → deriv y x ≠ 0 →\n      (lhs f y x = b ^ 2 ↔\n        (deriv f (y x) = 0 ∧ f (y x) = b ^ 2) ∨\n        (deriv f (y x) ≠ 0 ∧ 0 ≤ disc b f (y x) ∧\n          (x ^ 3 * deriv y x = rootP b f (y x) ∨ x ^ 3 * deriv y x = rootM b f (y x))))) ∧\n    (∀ f : ℝ → ℝ, ContDiff ℝ 3 f → ∀ x₀ y₀ : ℝ, x₀ ≠ 0 → deriv f y₀ ≠ 0 → 0 < disc b f y₀ →\n      ∃ y : ℝ → ℝ, y x₀ = y₀ ∧ ∃ ε > 0, ∀ x ∈ Ioo (x₀ - ε) (x₀ + ε),\n        DifferentiableAt ℝ y x ∧ deriv y x ≠ 0 ∧ lhs f y x = b ^ 2)",
+  "solution": {
+    "problem_id": "mo-59256",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177860",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:54:57.975783+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:04:09Z"
+}

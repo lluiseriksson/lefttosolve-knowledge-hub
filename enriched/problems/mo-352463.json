@@ -1,0 +1,37 @@
+{
+  "id": "mo-352463",
+  "title": "The Octahedral Axiom in group theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/352463",
+  "module": "OMAStatements.S_mo_352463",
+  "file": "statements/mo-352463.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352463.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\require{AMScd}$Here are two results about groups: \n\n(The third isomorphism theorem) Suppose that I have $A \\triangleleft B \\triangleleft C$ and $A \\triangleleft C$. Then $C/B \\cong (C/A)/(B/A)$. \n\n(An exercise I just assigned my students) Suppose that we have $X \\triangleleft Z$ and $Y \\triangleleft Z$ with $X \\cap Y = 1$. Then $(Z/X)/Y \\cong (Z/Y)/X$. \n\n Vague question a student just asked me: Is there some general context in which to think of these results and why they look similar?\n\nWe can write these as diagrams with exact rows and columns:\n\\begin{gather}\n\\begin{CD}\n@. @. 1 @. 1 \\\\\n@. @. @VVV @VVV \\\\\n1 @>>> A @>>> B @>>> B/A @>>> 1 \\\\\n@. @| @VVV @VVV \\\\\n1 @>>> A @>>> C @>>> C/A @>>> 1 \\\\\n@. @. @VVV @VVV \\\\\n@. @. C/B @>\\cong>> (C/A)/(B/A) \\\\\n@. @. @VVV @VVV \\\\\n@. @. 1 @. 1\n\\end{CD} \\\\\n\\begin{CD}\n@. @. 1 @. 1 \\\\\n@. @. @VVV @VVV \\\\\n@. @. X @= X \\\\\n@. @. @VVV @VVV \\\\\n1 @>>> Y @>>> Z @>>> Z/Y @>>> 1 \\\\\n@. @| @VVV @VVV \\\\\n1 @>>> Y @>>> Z/X @>>> (Z/X)/Y \\cong (Z/Y)/X @>>> 1 \\\\\n@. @. @VVV @VVV \\\\\n@. @. 1 @. 1\n\\end{CD}\n\\end{gather}\nIf we were in an abelian category, these would be two forms of the octahedral axiom. \n\n Vague but more technical question: Is there something like a …",
+  "lean": "theorem main :\n    ∀ (Z : Type) [Group Z] (X Y : Subgroup Z) [X.Normal] [Y.Normal], X ⊓ Y = ⊥ →\n      Nonempty ((Z ⧸ X) ⧸ Y.map (QuotientGroup.mk' X) ≃* (Z ⧸ Y) ⧸ X.map (QuotientGroup.mk' Y))",
+  "solution": {
+    "problem_id": "mo-352463",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178013",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T07:01:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:04:18Z"
+}

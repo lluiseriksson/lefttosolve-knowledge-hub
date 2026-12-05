@@ -1,0 +1,36 @@
+{
+  "id": "mo-51281",
+  "title": "For what sub-$\\sigma$-algebra are these two measures equivalent?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/51281",
+  "module": "OMAStatements.S_mo_51281",
+  "file": "statements/mo-51281.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-51281.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In two statistics papers (linked inline below) I have come across two definitions of certain probability measures. I conjecture that for particular choices of the construction that they are equivalent but am struggling to show so in the most general case.\n\nMOTIVATION\n\nI'm studying generalizations of conditioning for updating subjective probability distributions. My goal is to adapt these methods for practical statistical analysis; the previous literature is primarily scholarly/academic. My measure theory not being what it should, I'm running into a technical difficulty and I think the audience here can help. \n\nI will begin by describing the case of a finite partition before moving on to the case that is bothering me, the uncountable setting. \n\nTHE GIBBS POSTERIOR\n(see Jiang and Tanner [via Wayback Machine] tech report)\n\nOne definitions I'm dealing with is that of a Gibbs posterior, which has density w.r.t. Lebesgue measure:\n$$\\omega(d\\beta) = \\exp{(-R_Y(\\beta))}\\pi(d\\beta) / \\int_{\\beta \\in \\Omega} \\exp{(-R_Y(\\beta))}\\pi(d\\beta),$$\nwhere $\\beta \\in \\Omega \\subseteq \\mathbb{R}^k$ and $R$ is a function from $\\Omega \\rightarrow \\mathbb{R}$. The subscript $Y$ attached to $R$ is just a …",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n      [IsProbabilityMeasure μ] (R : Ω → ℝ), Measurable R →\n      Integrable (fun x ↦ Real.exp (-R x)) μ →\n    ∀ s : Set Ω, MeasurableSet s →\n      let ν := μ.tilted (fun x ↦ -R x)\n      (ν s).toReal =\n        ∫ x, (condExp (MeasurableSpace.comap R inferInstance) μ\n          (s.indicator (fun _ ↦ (1 : ℝ)))) x ∂ν",
+  "solution": {
+    "problem_id": "mo-51281",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177925",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:54:59.015369+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:04:21Z"
+}

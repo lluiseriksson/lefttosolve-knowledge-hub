@@ -1,0 +1,36 @@
+{
+  "id": "mo-437473",
+  "title": "Is a monad functor also known as a monad map?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/437473",
+  "module": "OMAStatements.S_mo_437473",
+  "file": "statements/mo-437473.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437473.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a monad $M_S = \\langle S , \\eta_S, \\mu_S \\rangle$. I want to map this monad to another monad, $M_Q = \\langle Q , \\eta_Q, \\mu_Q \\rangle$. What is the minimum I have to define to give this monad map? Can it be defined just with a natural transformation $F: S \\rightarrow Q$. Is there a freedom to just map one or both of the natural transformations to new natural transformations?\n\nI am looking at Street 72 and in it he defines a monad functor.\n\nIs this the same as a monad map? If so, it looks like you need to define a natural transformation $\\phi: S \\rightarrow Q$, since $U$ in their notation is identity if we stay on the same base category. Is the monad functor the same as a monad map? I mean, are they saying that a monad functor takes a monad to another monad always? Why don't we have the freedom to change the natural transformations to give a new monad? Why don't we have to check/change the natural transformations?",
+  "lean": "theorem main : ∀ {C : Type u} [Category.{v} C] (T S : Monad C)\n    (φ : (𝟭 C ⋙ T.toFunctor) ⟶ (S.toFunctor ⋙ 𝟭 C)),\n    StreetLaws T S φ ↔ ∃! f : MonadHom T S, ∀ X : C, f.app X = φ.app X",
+  "solution": {
+    "problem_id": "mo-437473",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177926",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:54:57.991984+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:04:49Z"
+}

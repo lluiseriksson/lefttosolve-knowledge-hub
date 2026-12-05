@@ -1,0 +1,36 @@
+{
+  "id": "mo-321453",
+  "title": "Fiber-bundle : continuity of transition maps and inverse in general",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/321453",
+  "module": "OMAStatements.S_mo_321453",
+  "file": "statements/mo-321453.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321453.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(E,\\pi,B)$ be a locally trivial fibration, with fiber a topological space $F$, $\\Phi_i$ and $\\Phi_j$ two trivializations over $U_i$ and $U_j$. The transition map from $i$ to $j$ is the homeomorphism $$\\Phi_{ji} \\colon U_i \\cap U_j \\times F \\to U_i \\cap U_j \\times F, \\quad (x,y) \\mapsto (x,\\phi_{ji,x}(y)), \\quad \\phi_{ji,x} \\in Homeo(F).$$\nSince $pr_2 \\circ \\Phi_{ji}$ is continuous, from the exponential law $Top(U_i \\times F, F) \\to Top(U_i \\to F^F)$, with the compact-open topology on $F^F$ and its trace on $Homeo(F) \\subset F^F$, there is a continuous map $$\\phi_{ji} \\colon U_i \\cap U_j \\to Homeo(F), \\quad x \\mapsto \\phi_{ji,x}.$$\nIn general $Homeo(F)$ is not a topological group because in general the composition is not continuous (it is if $F$ is locally compact) and the inverse map is not continuous (it is if $F$ is compact, or non-compact but locally compact and locally connexe), and we cannot assume that the map\n$$\\psi_{ji} \\colon U_i \\cap U_j \\to Homeo(F), \\quad x \\mapsto \\psi_{ji}(x) = (\\phi_{ji,x})^{-1}$$ is continuous. But since $\\Phi_{ji,x}$ is a homeomorphism, its inverse is the continuous map $$\\Psi_{ij} \\colon U_i \\cap U_j \\times F \\to U_i \\cap U_j \\times F,\\quad …",
+  "lean": "theorem main :\n    (∀ (B : Type u) (F : Type v) (E : Type w) [TopologicalSpace B] [TopologicalSpace F]\n      [TopologicalSpace E] (proj : E → B),\n      (∀ b : B, ∃ e : Trivialization F proj, b ∈ e.baseSet) →\n      ∀ ei ej : Trivialization F proj,\n        Continuous fun x : ↥(ei.baseSet ∩ ej.baseSet) =>\n          toCO (transition ei ej x.2.1 x.2.2).symm) ∧\n    (∀ (B : Type u) (F : Type v) (E : Type w) [TopologicalSpace B] [TopologicalSpace F]\n      [TopologicalSpace E] (proj : E → B),\n      (∀ b : B, ∃ e : Trivialization F proj, b ∈ e.baseSet) →\n      ∀ ei ej ek : Trivialization F proj,\n        Continuous fun x : ↥(ei.baseSet ∩ ej.baseSet ∩ ek.baseSet) =>\n          toCO ((transition ei ej x.2.1.1 x.2.1.2).trans\n            (transition ej ek x.2.1.2 x.2.2)))",
+  "solution": {
+    "problem_id": "mo-321453",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177851",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T06:54:58.41022+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:04:23Z"
+}
