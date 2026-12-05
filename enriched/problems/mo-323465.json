@@ -1,0 +1,37 @@
+{
+  "id": "mo-323465",
+  "title": "Hardy-Littlewood in Sobolev Spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/323465",
+  "module": "OMAStatements.S_mo_323465",
+  "file": "statements/mo-323465.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323465.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For an application in kinetic theory I have to apply the Hardy-Littlewood-Sobolev(H-L-S) for $q=\\infty$. The dimension is $3$ and H-L-S inequality says that for $1<p<q<\\infty$ and $0<\\nu<3$ such that $$\\frac{1}{q}=\\frac{1}{p}-\\frac{3-\\nu}{3}$$ we have \n$$\\left\\Vert\\int |v-v_*|^{-\\nu} f(v_*) d v_*\\right\\Vert_{L^q_v}\\leq \\Vert f\\Vert_{L^p_v}$$\nQuestion: Is the following inequality true?\n$$\\left\\Vert\\int |v-v_*|^{-\\nu} f(v_*) d v_*\\right\\Vert_{L^\\infty_v}\\leq \\Vert f\\Vert_{H^{s(\\nu)}}$$\n\nI would also be interested in how this $s$ depends on $\\nu$, more specifically if we have $\\nu<2$ can we arrange $s<1/2$? Note that if H-L-S did apply in the case of infinity then for $\\nu=2$, we would have\n$$\\left\\Vert\\int |v-v_*|^{-\\nu} f(v_*) d v_*\\right\\Vert_{L^\\infty_v} \\leq {\\Vert f\\Vert_{L^3_v}}$$ which by sobolev embedding corresponds to $1/2$ derivatives. So hopefully for $\\nu<2$ we can arrange $s<1/2$.\n\nP.S.- There is a similar question asked for Lorentz spaces but I would like to know either the equivalent result for sobolev space or if there is an embedding $H^s \\hookrightarrow L^{p,1}$. \n\nHardy-Littlewood-Sobolev inequality in Lorentz spaces\n\nEdit: I think I have a partial answer to the …",
+  "lean": "theorem main : ∀ ν : ℝ, 0 < ν → ν < 3 → ∃ s : ℝ, ∃ C : ℝ,\n    ∀ (f : SchwartzMap V ℂ) (v : V), ‖riesz ν f v‖ ≤ C * sobolevNorm s f",
+  "solution": {
+    "problem_id": "mo-323465",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194425",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:35.400126+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:19:00Z"
+}

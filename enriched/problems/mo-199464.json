@@ -1,0 +1,36 @@
+{
+  "id": "mo-199464",
+  "title": "Commutator with Hilbert transform",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/199464",
+  "module": "OMAStatements.S_mo_199464",
+  "file": "statements/mo-199464.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-199464.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be Hilbert transform on $L^p({R})$. It is well known that commutator of $H$ and function $b\\in BMO$ is a bounded operator in $L^p({R})$:\n$$\\|[H,b] u\\|_p\\leq c_p\\|b\\|_{BMO}\\|u\\|_p, 1<p<\\infty. $$\nMy question is there any information about constant $c_p$ ? I am especially interested in the case $b\\in L^\\infty$.",
+  "lean": "theorem main : ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)], 1 < p → p < ⊤ →\n    ∀ (H : Lp ℂ p (volume : Measure ℝ) →L[ℂ] Lp ℂ p (volume : Measure ℝ))\n    (b : Lp ℂ ⊤ (volume : Measure ℝ)) (u : Lp ℂ p (volume : Measure ℝ)),\n    ‖H (b • u) - b • H u‖ ≤ 2 * ‖H‖ * ‖b‖ * ‖u‖",
+  "solution": {
+    "problem_id": "mo-199464",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194472",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:35.467099+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:19:11Z"
+}

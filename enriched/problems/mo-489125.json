@@ -1,0 +1,37 @@
+{
+  "id": "mo-489125",
+  "title": "Smooth families of Morse-Smale pairs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/489125",
+  "module": "OMAStatements.S_mo_489125",
+  "file": "statements/mo-489125.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489125.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $(f_t)_{t\\in [0,1]}$ is a smooth family of Morse functions on a closed manifold $M$, does there necessarily exist a smooth family of Riemannian metrics $(g_t)_{t\\in[0,1]}$ so that $(f_t,g_t)$ is a Morse-Smale pair for each $t\\in[0,1]$?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (M : Type) [TopologicalSpace M] [CompactSpace M] [T2Space M]\n      [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (𝓡 n) (⊤ : ℕ∞) M]\n      (f : ℝ → M → ℝ),\n      ContMDiff ((𝓘(ℝ, ℝ)).prod (𝓡 n)) (𝓘(ℝ, ℝ)) (⊤ : ℕ∞)\n        (fun q : ℝ × M => f q.1 q.2) →\n      (∀ t ∈ Set.Icc (0 : ℝ) 1, IsMorse n (f t)) →\n      ∃ g : ℝ → (p : M) → TangentSpace (𝓡 n) p →L[ℝ] TangentSpace (𝓡 n) p →L[ℝ] ℝ,\n        IsSmoothRiemannianMetricFamily n g ∧\n        ∀ t ∈ Set.Icc (0 : ℝ) 1, IsMorseSmale n (f t) (g t)",
+  "solution": {
+    "problem_id": "mo-489125",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194576",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:32.95779+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:19:18Z"
+}

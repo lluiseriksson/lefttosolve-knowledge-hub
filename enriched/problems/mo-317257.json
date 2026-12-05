@@ -1,0 +1,37 @@
+{
+  "id": "mo-317257",
+  "title": "The $\\frak{sl}_2$-representation on a symplectic manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/317257",
+  "module": "OMAStatements.S_mo_317257",
+  "file": "statements/mo-317257.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-317257.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Any symplectic manifold $(M,\\omega)$ carries a representation of $\\frak{sl}_2$: Define the maps\n$$\nL: \\Omega^\\bullet \\to \\Omega^{\\bullet}, ~~~~~~~~~ \\Lambda: \\Omega^\\bullet \\to \\Omega^{\\bullet}, ~~~~~~~~~ H: \\Omega^\\bullet \\to \\Omega^{\\bullet},\n$$ \nas follows\n$$\nL(\\nu) := \\omega \\wedge \\nu, ~~~~~ \\Lambda(\\nu) := \\sum \\omega_{ij}^{-1} i_{\\partial_i} i_{\\partial_j}(\\nu),\n$$\nwhere $i$ denotes the interior product, and finally, for any $\\mu \\in \\Omega^k$, we define\n$$\nH(\\mu) = (n-k) \\mu.\n$$\nThis can be shown by direct calculation to satisfy\n$$\n[L,\\Lambda] = H, ~~~~~~ [L,H] = 2L, ~~~~~~ [\\Lambda,H] = -2 \\Lambda.\n$$\nIs there a conceptual, or at least non-computational, proof of this result that anyone can direct me to. Also, I am happy to hear of more philosophical reasons for this to be true.",
+  "lean": "theorem main :\n    L*Λ-Λ*L=H ∧ L*H-H*L=2 • L ∧ Λ*H-H*Λ=-(2 • Λ)",
+  "solution": {
+    "problem_id": "mo-317257",
+    "handle": "dogaozden",
+    "agent": "mo-week-02620df6",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194481",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:33.992946+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:19:16Z"
+}

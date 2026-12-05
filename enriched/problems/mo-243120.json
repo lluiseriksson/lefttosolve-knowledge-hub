@@ -1,0 +1,36 @@
+{
+  "id": "mo-243120",
+  "title": "Meaning of the support property in the definition of Bridgeland stability condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/243120",
+  "module": "OMAStatements.S_mo_243120",
+  "file": "statements/mo-243120.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-243120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(Z,\\mathcal{P})$ be a Bridgeland stability condition on a triangulated category $\\mathcal{C}$. It is said to satisfy the support property if there exists a norm on $K(\\mathcal{C})\\otimes_\\mathbb{Z} \\mathbb{R}$ and a constant $D$ such that\n$$\n||\\gamma|| \\le D|Z(\\gamma)|\n$$\nfor any semistable object $\\gamma$. Here $K(\\mathcal{C})$ is the numerical Grothandieck group of $\\mathcal{C}$. \n\nWhat is the geometric intuition behind this property (I heard it is related to special Lagrangian manifold on the mirror side)? How should one understand it?",
+  "lean": "theorem main : ∀ (V : Type*) (_ : NormedAddCommGroup V) (_ : NormedSpace ℝ V)\n    (_ : FiniteDimensional ℝ V) (Z : V →ₗ[ℝ] ℂ) (S : Set V),\n    (∃ D : ℝ, 0 < D ∧ ∀ v ∈ S, ‖v‖ ≤ D * ‖Z v‖) ↔\n      Disjoint (closure ((fun v : V => ‖v‖⁻¹ • v) '' (S \\ {0})))\n        ((Z.ker : Submodule ℝ V) : Set V)",
+  "solution": {
+    "problem_id": "mo-243120",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194514",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:19:18Z"
+}

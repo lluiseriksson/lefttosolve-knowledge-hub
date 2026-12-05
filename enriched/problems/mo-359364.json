@@ -1,0 +1,37 @@
+{
+  "id": "mo-359364",
+  "title": "intersection of left and right orthogonals of a module",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/359364",
+  "module": "OMAStatements.S_mo_359364",
+  "file": "statements/mo-359364.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359364.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Ext{Ext}$Let $(R, m)$ be a commutative Noetherian Gorenstein local ring and let $M$ be an $R$-module. Let\n${^\\perp M}$ and $M^\\perp$ be respectively the left and the right orthogonal classes of $M$ defined by vanishing of the $\\Ext$ functor; namely, $M^\\perp$ consists of those $R$-modules $X$ such that $\\Ext^1_R(M, X)=0$, and ${^\\perp M}$ is defined dually. \nDoes anybody have particular information on the (homological) properties of ${^\\perp M} \\cap M^\\perp$?\nAny reference to relevant papers or books is highly appreciated even in case of particular assumptions on $M$.",
+  "lean": "theorem main :\n    ∀ (R : Type*) [Ring R] (M : ModuleCat R),\n      (∀ (S : ShortComplex (ModuleCat R)), S.ShortExact →\n        InBoth R M S.X₁ → InBoth R M S.X₃ → InBoth R M S.X₂) ∧\n      (∀ (X Y : ModuleCat R), Retract X Y →\n        InBoth R M Y → InBoth R M X)",
+  "solution": {
+    "problem_id": "mo-359364",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194593",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:19:19Z"
+}

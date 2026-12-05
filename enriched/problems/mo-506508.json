@@ -1,0 +1,36 @@
+{
+  "id": "mo-506508",
+  "title": "Zeros of polynomials in derivatives of L-functions, beyond automorphic case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/506508",
+  "module": "OMAStatements.S_mo_506508",
+  "file": "statements/mo-506508.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506508.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Last week on arXiv a rather interesting preprint was posted: Zeros of Polynomials in Derivatives of Automorphic $L$-functions by Dong, Wattanawanichkul, and Zaharescu. In short, it establishes a Riemann-von Mangoldt type formula for any Dirichlet series which can be represented as a polynomial in derivatives of automorphic $L$-functions, up to some technical conditions. Specifically, for any such Dirichlet series $F(s)$, there are some constants $\\alpha_1,\\alpha_2$ such that the number of (nontrivial) zeros of $F$ with imaginary part between $0$ and $T$ is $\\alpha_1 T\\log T+\\alpha_2 T+O(\\log T)$.\n\nI lack the fluency in analytic methods needed to properly follow the proofs, however looking at the paper, I was surprised to find out how, overall, the methods used seem relatively simple. In particular, this paper doesn't really use any automorphic theory, and seems to only use, from within a black box, analytic results about them, like moment estimates.\n\nThis makes me wonder whether one may be able to isolate exactly which analytic properties are essential to the result. In particular, many of the properties used are reminiscent of the conditions defining the Selberg class, so I'll …",
+  "lean": "theorem main :\n    ∀ (u v k : ℕ) (D : Fin u → SelbergData) (c : Fin v → ℂ)\n      (e : Fin v → Fin u → Fin (k + 1) → ℕ) (j₀ : Fin v),\n      (∀ i, IsSelberg (D i)) → (∀ j, c j ≠ 0) →\n      let rank : Fin v → ℝ := fun j => ∑ i, degree (D i) * (∑ l, (e j i l : ℝ))\n      let F : ℂ → ℂ := fun s =>\n        ∑ j, c j * ∏ i, ∏ l : Fin (k + 1), (iteratedDeriv l.val (D i).L s) ^ e j i l\n      0 < rank j₀ → (∀ j, j ≠ j₀ → rank j < rank j₀) →\n      ∀ (a : ℕ → ℂ) (n₀ : ℕ), 1 ≤ n₀ → a n₀ ≠ 0 →\n        (∀ n : ℕ, 1 ≤ n → n < n₀ → a n = 0) →\n        (∀ s : ℂ, 1 < s.re → LSeriesSummable a s ∧ F s = LSeries a s) →\n        let γ := ∑ i, logConductor (D i) * (∑ l, (e j₀ i l : ℝ))\n        let α₁ := rank j₀ / (2 * Real.pi)\n        let α₂ := (γ - rank j₀ * Real.log (2 * Real.pi * Real.exp 1) - Real.log n₀) /\n          (2 * Real.pi)\n        ∃ A B H C : ℝ, A < 0 ∧ 1 < B ∧ 2 ≤ H ∧ 0 < C ∧\n          (∀ z : ℂ, H < z.im → F z = 0 → A < z.re ∧ z.re < B) ∧\n          (∀ T : ℝ, H ≤ T →\n            |(countZeros F {z | A < z.re ∧ z.re < B ∧ H < z.im ∧ z.im < T} : ℝ) -\n              (α₁ * T * Real.log T + α₂ * T)| ≤ C * Real.log T) ∧\n          ((∀ i, SecondMoment (D i).L) →\n            ∃ C' T₀ : ℝ, 0 < C' ∧ H ≤ T₀ ∧\n              ∀ T δ : ℝ, T₀ ≤ T → 0 < δ →\n                (countZeros F {z | T < z.im ∧ z.im < 2 * T ∧\n                  δ < |z.re - 1 / 2|} : ℝ) ≤ C' * T * Real.log (Real.log T) / δ)",
+  "solution": {
+    "problem_id": "mo-506508",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194544",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:35.622574+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:18:51Z"
+}

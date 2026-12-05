@@ -1,0 +1,36 @@
+{
+  "id": "mo-428756",
+  "title": "Action on étale fundamental group is conjugation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/428756",
+  "module": "OMAStatements.S_mo_428756",
+  "file": "statements/mo-428756.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-428756.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a quasi-compact, quasi-separated connected scheme and let $\\bar{x}$ be a geometric point. Denote by $\\pi_1(X,\\bar{x})$ the étale fundamental group, defined as the automorphism group of the fiber functor $$\\bar{x}: \\mathrm{FÉt}_X \\to \\mathrm{Set},$$ where $\\mathrm{FÉt}_X$ is the category of schemes finite étale over $X$.\n\nSuppose now that I have an element $\\sigma \\in \\pi_1(X,\\bar{x})$ and suppose that $\\sigma$ lies in the center. Then for any $Y/X$ finite étale, $\\sigma$ induces an automorphism of $Y$ over $X$, which we call $\\sigma_Y$.\n\nSince $\\sigma_Y$ is an automorphism of $Y$, we get a map $$(\\sigma_Y)_\\ast: \\pi_1(Y,\\bar{y}) \\to \\pi_1(Y,\\sigma_y(\\bar{y})).$$ Composing with the choice of a path $\\gamma:\\bar{y} \\to \\sigma_y(\\bar{y})$, we get an automorphism\n$$(\\sigma'_Y)_\\ast = \\gamma_\\ast \\circ (\\sigma_Y)_\\ast : \\pi_1(Y,\\bar{y}) \\to \\pi_1(Y,\\bar{y}).$$\n\nI have seen it claimed in Curves and their fundamental groups pg. 133, proof of Lemma, by Faltings that the automorphism $(\\sigma'_Y)_\\ast$ is inner. I don't see why this is true, could someone help explain the argument?",
+  "lean": "theorem main :\n    ∀ {G A : Type*} [Group G] [MulAction G A]\n      (σ : G), (∀ t : G, σ * t = t * σ) → ∀ y : A,\n      ∀ g : G, g • (σ • y) = y →\n        ∃ k : MulAction.stabilizer G y,\n          ∀ h : MulAction.stabilizer G y,\n            g * (h : G) * g⁻¹ =\n              ((k * h * k⁻¹ : MulAction.stabilizer G y) : G)",
+  "solution": {
+    "problem_id": "mo-428756",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194402",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:36.556887+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:19:04Z"
+}

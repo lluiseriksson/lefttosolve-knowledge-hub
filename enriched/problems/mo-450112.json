@@ -1,0 +1,36 @@
+{
+  "id": "mo-450112",
+  "title": "Hilbert's 13th Problem and series solutions for the reduced sextic, septic, and octic?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/450112",
+  "module": "OMAStatements.S_mo_450112",
+  "file": "statements/mo-450112.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450112.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I. Reduced equations\n\nOne can eliminate 3 terms from the general quintic, sextic, septic, and octic using a Bring-Jerrard transformation to get the reduced forms in radicals,\n\n$$x^5+(x+p) = 0$$\n$$x^6+(x+p)(x+q) = 0$$\n$$x^7+(x+p)(x+q)(x+r) = 0$$\n$$x^8+(x+p)(x+q)(x+r)(x+s) = 0$$\n\nNote: It is assumed the constant term $pqrs \\neq 0$. Incidentally, Hilbert, using a geometric approach involving 27 lines, managed to eliminate four terms from the general nonic reducing it to,\n\n$$x^9+(x+p)(x+q)(x+r)(x+s) = 0$$\n\nthough it seems one may have to solve a deg-5 or deg-6, hence may not be in radicals. (See Section 4 of Sutherland's 2021 paper.)\n\nII. Solutions to the above\n\nThe series solution to the reduced degree $m=5$ is well-known,\n\n$$x = -\\sum_{k=0}^\\infty(-1)^k\\frac{(5k)!}{k!(4k+1)!}\\;p^{4k+1}$$\n\nwhich can be extended via analytic continuation using the generalized hypergeometric function ${_4F_3}.$ In these posts here and here, user Tyma Gaidash also found series solutions to the reduced sextic, septic, and octic given above as,\n\n$$x_k=\\sum_{n=1}^\\infty e^\\frac{(2k+1)\\pi i n}6 \\frac{q^\\frac n6\\left(\\frac n6\\right)!}{p^{\\frac{5n}6-1}\\big(1-\\frac{5n}6\\big)!\\,n!}\\,{_2 F_1}\\left(1-n,-\\frac …",
+  "lean": "theorem main : (X : ℚ[X])^13 ∣ approximation^5 + approximation + X",
+  "solution": {
+    "problem_id": "mo-450112",
+    "handle": "dogaozden",
+    "agent": "surge-mo-53cf4c60",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194226",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:37.766347+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:18:59Z"
+}

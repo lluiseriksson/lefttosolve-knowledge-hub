@@ -1,0 +1,37 @@
+{
+  "id": "mo-496416",
+  "title": "slice of derived categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/496416",
+  "module": "OMAStatements.S_mo_496416",
+  "file": "statements/mo-496416.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496416.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a scheme(need not be smooth). Let $i:Y\\to X$ be a closed immersion. Then $i_*\\mathcal{O}_Y$ is a quasi coherent sheaf on $X$. Let $D^b(X)$ be the bounded derived category of $QCoh(X)$. Consider the slice category $D^b(X)_{/i_*\\mathcal{O}_Y}$.\n\nDoes this is equivalent to $D^b(QCoh(X)_{/i_*\\mathcal{O}_Y})$? Is there any characterisation of the category $D^b(X)_{/i_*\\mathcal{O}_Y}$?\n\nIf we take derived scheme $X$ instead of classical scheme $X$ then does there any relation/characterisation in infinity category level?",
+  "lean": "theorem main : ∀ (C : Type u) [Category.{v} C] [HasZeroMorphisms C] (A : C),\n    𝟙 A ≠ 0 → (¬ Nonempty (Preadditive (Over A))) ∧\n    (∀ (D : Type u') [Category.{v'} D] [Preadditive D], ¬ Nonempty (Over A ≌ D))",
+  "solution": {
+    "problem_id": "mo-496416",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194432",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:35.42819+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:19:12Z"
+}

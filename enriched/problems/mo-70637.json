@@ -1,0 +1,36 @@
+{
+  "id": "mo-70637",
+  "title": "A polytope associated with the Hadamard Transform",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/70637",
+  "module": "OMAStatements.S_mo_70637",
+  "file": "statements/mo-70637.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-70637.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In an investigation of whether or not a subset $V$ of \"Hamming Space\" $M_n = \\mathbb{F}_2^n$ is a tile (i.e. whether $M_n$ can be written as a disjoint partition of translates of $V$) in http://arxiv.org/abs/0911.1388 , the following polyhedron arises:\n\nThe variables $x_i$ are indexed by $i \\in M_n$. The inequalities are\n\n$ x_i \\ge 0$ for all $i \\in M_n$.\n\n$\\sum_{i \\in M_n} \\chi(i) x_i \\ge 0$ for all additive characters $\\chi: M_n \\rightarrow \\pm 1$.\n\nThis comes up when $f_A: M_n \\rightarrow \\{0,1\\}$ is the characteristic function of a subset $A$ of $M_n$ (in this case the putative complement $A$ which is the set of elements for which would translate $V$ to create a partition of $M_n$). Then $x_i =f_A \\ast f_A(i)$ gives an element of the above polyhedron. This polyhedron is homogeneous, so it is convenient to add the additional constraints to make it a polytope:\n\n$x_0 = a$ for some $a >0 $ and $\\sum_{i \\in M_n} x_i = b$ for some $b>0$.\n\nIn the case that the $x_i$ come from a function like the $f_A$ above (associated with a subset $A$) we have $a = |A|$ and $b = |A|^2$. I'm wondering if there's a nice description of this polytope -- for example a description of its vertices/faces, …",
+  "lean": "theorem main : ∀ (n : ℕ) (a b : ℝ), 0 < a → 0 < b → ∀ x ∈ slice n a b,\n  (∀ y ∈ slice n a b, ∀ z ∈ slice n a b, y + z = x + x → y = z) ↔\n    ∀ d : G n → ℝ, d 0 = 0 → (∑ i, d i) = 0 →\n      (∀ c, hadamard n c x = 0 → hadamard n c d = 0) → d = 0",
+  "solution": {
+    "problem_id": "mo-70637",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194653",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:10:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:18:56Z"
+}

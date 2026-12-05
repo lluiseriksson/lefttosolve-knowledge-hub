@@ -1,0 +1,36 @@
+{
+  "id": "mo-477616",
+  "title": "Splitting of counit-trace map for $\\ell$-adic sheaf $\\Bbb Q_{\\ell}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/477616",
+  "module": "OMAStatements.S_mo_477616",
+  "file": "statements/mo-477616.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477616.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question about following argument on page 3 in paper arxiv.org/abs/1702.04404 by Will Sawin (Proposition 3):\n\nThe claim is that for a finite, dominant map $f:X \\to Y$ between varieties $X,Y$ over $k =\\Bbb F_p$ composition of the adjunction counit and trace maps\n\n$$ \\Bbb{Q}_l \\to Rf_*f^* \\Bbb{Q}_l=Rf_{!}f^*\\Bbb{Q}_l \\to \\Bbb{Q}_l $$\n\non level of derived cat of constructible $\\ell$-sheaves ($\\ell$ coprime to $p$) admits a splitting, ie $\\Bbb{Q}_l$ as constant $\\ell$-sheaf is a summand of the middle term (middle equality is due to finite is proper).\n\nQuestion: Why here can it be deduced that it splits?\n\nA result in SGA 4 shows that this composition is given by multiplication by degree of $f$. But the question is why this implies splitting? Note that derived category – as additive triangulated category – is not abelian so we cannot just use splitting argument.\n\nMotivation: This appears to be an example for a sheaf for which admitting the splitting behavior I was looking for here some time ago.",
+  "lean": "theorem main :\n    ∀ {C : Type*} [Category C] [Preadditive C] [Linear ℚ C]\n      {X Y : C} (f : X ⟶ Y) (g : Y ⟶ X) (d : ℚ),\n      d ≠ 0 → f ≫ g = d • 𝟙 X → IsSplitMono f",
+  "solution": {
+    "problem_id": "mo-477616",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194371",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:35.55253+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:18:53Z"
+}

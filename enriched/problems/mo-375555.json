@@ -1,0 +1,37 @@
+{
+  "id": "mo-375555",
+  "title": "Why trace is more natural than (preferred to) determinant for smooth map $f:M\\to N$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/375555",
+  "module": "OMAStatements.S_mo_375555",
+  "file": "statements/mo-375555.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375555.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Cross-post from MSE.\n\nFor a continuous map $f:(M,g)\\to (N,h)$, between Riemannian manifolds $(M,g)$ and $(N,h)$ we can pullback $h$ by $f$. Most experts take the trace from this new tensor and work with it, i.e. $\\operatorname{tr}_g(f^*h)$ which I think is equal to $\\lvert df\\rvert^2$. I think there is a simple reason from Linear Algebra that perhaps I missed it that\n\nQuestion: why they use trace (e.g. see this, this and this posts) and not determinant or any other operator?\n\nOne primary reason is that it is similar to $\\operatorname{tr} A^tB$ that is an inner product over $n\\times n$ matrices.\n\nIn the case of energy density of harmonic maps, $e(f)\\mathrel{:=}\\frac{1}{2}\\lvert df\\rvert^2$ is very natural operator because it is similar to (up to a constant $m$) the kinetic energy formula $E=\\frac{1}{2}mv^2$ in physics.\n\nBut these are not sufficient to not consider the determinant (or any other operator) case. I want to know: Is the following expression meaningful and can it reveal nice properties of the space as well as trace case? or that is same as trace case?\n$$K(f)\\mathrel{:=}\\int_M\\det_g(f^*h)d\\mathrm{vol}_g.$$\n\nIt is also helpful remember that the trace is $\\sum_i\\lambda_i$ …",
+  "lean": "theorem main :\n    (∀ (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ),\n      Matrix.trace (A.transpose * A) =\n        ∑ j : Fin n, ‖(WithLp.toLp 2 (fun i : Fin m => A i j) : EuclideanSpace ℝ (Fin m))‖ ^ 2) ∧\n    (∀ (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ), 0 ≤ (A.transpose * A).det) ∧\n    (∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ), (A.transpose * A).det = A.det ^ 2) ∧\n    (∀ (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ), m < n → (A.transpose * A).det = 0) ∧\n    (∀ (m n : ℕ) (A : Matrix (Fin m) (Fin n) ℝ)\n      (Q : Matrix (Fin n) (Fin n) ℝ), Q * Q.transpose = 1 →\n      Matrix.trace ((A * Q).transpose * (A * Q)) = Matrix.trace (A.transpose * A) ∧\n      ((A * Q).transpose * (A * Q)).det = (A.transpose * A).det) ∧\n    (∀ (X : Type) [MeasurableSpace X] (μ : MeasureTheory.Measure X)\n      (m n : ℕ) (A : X → Matrix (Fin m) (Fin n) ℝ),\n      0 ≤ ∫ x, ((A x).transpose * A x).det ∂μ) ∧\n    (∀ (X : Type) [MeasurableSpace X] (μ : MeasureTheory.Measure X)\n      (m n : ℕ) (A : X → Matrix (Fin m) (Fin n) ℝ),\n      m < n → (∫ x, ((A x).transpose * A x).det ∂μ) = 0)",
+  "solution": {
+    "problem_id": "mo-375555",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194473",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:35.810148+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:19:05Z"
+}

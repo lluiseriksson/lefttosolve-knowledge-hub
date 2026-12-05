@@ -1,0 +1,36 @@
+{
+  "id": "mo-20098",
+  "title": "Simplicial Representations of (Hyper)Graph Complexes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/20098",
+  "module": "OMAStatements.S_mo_20098",
+  "file": "statements/mo-20098.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-20098.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For graph complexes, which are families of graph [on a fixed number of vertices n] closed under the deletion of edges, there is a natural simplicial complex capturing that information. Specifically, this family forms a subcomplex of the simplex on $\\binom{n}{2}$ vertices, with each vertex corresponding to an edge and each face in the simplex corresponding to a particular graph [where the dimension of the face is precisely the number of edges in the graph minus 1.] The family being closed under deletion of edges translates nicely into the family (a set of faces) truly being a subcomplex. As a result, each monotone graph property corresponds to a tangible, often combinatorially interesting simplicial complex.\n\n[For an excellent survey of results on graph complexes, see Simplicial Complexes of Graphs, by Bjorner's student, Jakob Jonsson.]\n\nFor pure dimensional hypergraphs, a similar subcomplex can be constructed. A (d-1)-dimensional pure hypergraph family will sit as a subcomplex inside a simplex of dimension $\\left(\\binom{n}{d}-1\\right)$, now with each vertex in the simplex corresponding to a (d-1)-dimensional face - so again, any monotone (pure) hypergraph property can be examined …",
+  "lean": "theorem main : ∀ (n d : ℕ) (F : Set (Finset (Edge n d))),\n    (∀ G ∈ F, ∀ e ∈ G, G.erase e ∈ F) ↔\n    (∀ G ∈ F, ∀ H ⊆ G, H ∈ F)",
+  "solution": {
+    "problem_id": "mo-20098",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194494",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:34.155353+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:18:55Z"
+}

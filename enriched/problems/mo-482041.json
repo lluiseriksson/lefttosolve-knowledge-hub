@@ -1,0 +1,36 @@
+{
+  "id": "mo-482041",
+  "title": "What is the trace of the category of divisibility posets?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/482041",
+  "module": "OMAStatements.S_mo_482041",
+  "file": "statements/mo-482041.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482041.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\Tr}{\\mathrm{Tr}}$Lately I've been trying to gather more examples of centres and traces, hoping to write a comprehensive treatment on those on Clowder.\n\nOne of the examples I've been trying to understand better is the category of divisibility posets $\\mathcal{D}$, which is defined as follows.\n\n• For each $n\\in\\mathbb{N}_{\\geq1}$, let $D_n$ be the poset consisting of the set $\\{1,\\ldots,n\\}$ together with the preorder $\\preceq$ given by declaring $k\\preceq\\ell$ if $k$ divides $\\ell$.\n\n• Then, let $\\mathcal{D}$ be the full subcategory of the category $\\mathsf{Pos}$ of posets and monotone maps spanned by the posets $D_n$ for all $n\\in\\mathbb{N}_{\\geq1}$.\n\nRecalling the definitions, the center of $\\mathcal{D}$ is defined as\n\\begin{align*}\n\\mathrm{Z}(\\mathcal{D})&\\overset{\\scriptstyle\\mathrm{def}}{=}\\int_{D_n\\in\\mathcal{D}}\\mathrm{Hom}_{\\mathcal{D}}(D_n,D_n)\\\\\n&\\cong\\mathrm{Nat}(\\mathrm{id}_{\\mathcal{D}},\\mathrm{id}_{\\mathcal{D}}),\n\\end{align*}\nwhile the trace of $\\mathcal{D}$ is defined …",
+  "lean": "theorem main : Nonempty (Trace ≃ ℕ)",
+  "solution": {
+    "problem_id": "mo-482041",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194533",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:33.320462+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:19:17Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-72584",
+  "title": "Hamiltonians of compatible Poisson tensors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/72584",
+  "module": "OMAStatements.S_mo_72584",
+  "file": "statements/mo-72584.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-72584.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi!\n\nGiven two Poisson tensors $\\pi_0$ and $\\pi$ (on a Lie group $G$) ; if the two tensors are compatible, i.e.\n$$[\\pi_0,\\pi]=0$$\nwhat are the relations between their hamiltonians ?\n\nIf we denote by $X_f$ and $H_f$ the hamiltonians of $f\\in C^\\infty(G)$, with respect to $\\pi_0$ and $\\pi$, what can we say about the lie bracket $[X_f,H_f]$ ?\n\nAll what I managed to do is to use the graded Jacobi identity, for the Schouten bracket, to show that\n$$\\mathscr{L}_{H_f}\\pi_0=\\mathscr{L}_{X_f}\\pi$$\n\nAny suggestions?",
+  "lean": "theorem main :\n    ∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n      (G : Type*) [Group G] [TopologicalSpace G] [T2Space G] [SecondCountableTopology G]\n      [ChartedSpace E G] [LieGroup (𝓘(ℝ, E)) ∞ G]\n      (P Q : HamiltonianMap C^∞⟮𝓘(ℝ, E), G; ℝ⟯),\n      IsPoisson P → IsPoisson Q → IsPoisson (P + Q) → ∀ f g h,\n        tensorLieDerivative (Q f) P g h = -tensorLieDerivative (P f) Q g h ∧\n        ⁅Q f, P g⁆ h = P (Q f g) h + tensorLieDerivative (Q f) P g h ∧\n        ⁅Q f, P g⁆ h = -Q (P g f) h - tensorLieDerivative (P g) Q f h",
+  "solution": {
+    "problem_id": "mo-72584",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194350",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:35.73253+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:19:09Z"
+}

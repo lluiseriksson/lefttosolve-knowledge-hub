@@ -1,0 +1,37 @@
+{
+  "id": "mo-364032",
+  "title": "Projective objects for compact po-spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/364032",
+  "module": "OMAStatements.S_mo_364032",
+  "file": "statements/mo-364032.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364032.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider the following definition: a compact po-space is a pair $(X,\\leq)$ where $X$ is a compact space and $\\leq$ is an order, closed on $X^2$. Then, we can consider the category $KPoSp$ whose objects are compact po-spaces and whose morphisms are increasing continuous functions.\n\nMoreover, let us denote by $KHaus$ the category of compact Hausdorff spaces with continuous functions.\n\nIt is known that the projective objects in $KHaus$ are the compact Hausdorff spaces which are extremally disconnected, in the sense that the closure of an open set is also open. (I have it from section 7 of Stone duality and Gleason covers through de Vries duality).\n\nI would like to know if there is somewhere a similar result for the category $KPoSp$ ?",
+  "lean": "theorem main : ∀ (X : Type u) [TopologicalSpace X] [PartialOrder X]\n    [CompactSpace X] [OrderClosedTopology X],\n    ProjectiveForSurjections X ↔\n      ExtremallyDisconnected X ∧ (∀ x y : X, x ≤ y → x = y)",
+  "solution": {
+    "problem_id": "mo-364032",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194451",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:41.074153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:19:22Z"
+}

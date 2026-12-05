@@ -1,0 +1,37 @@
+{
+  "id": "mo-362278",
+  "title": "Estimates for tensors using local coordinates",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/362278",
+  "module": "OMAStatements.S_mo_362278",
+  "file": "statements/mo-362278.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362278.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that we have a Kähler manifold $(M, \\omega_0)$ and another $(1,1)$ form $\\eta$ on $M$. Let $\\varphi$ be a smooth function such that $\\omega_{\\varphi} = \\omega_0 + i \\partial \\bar \\partial \\varphi$ is positive. Denote the metric tensor of $\\omega_0$ by $g_{i \\bar j}$ and $g_0^{i \\bar j} = \\delta_{i j}$, first derivative of $g_0$ vanishes and $\\partial_{i} \\bar \\partial_{j} \\varphi = \\varphi_{i \\bar j}= \\varphi_{i \\bar i}$ if $i = j$ and $0$ if $ i \\neq j$.\n\nMy question is about how to properly estimate tensorial quantity in local coordinates: \n\nFor instance if we look at and $\\sum_{i}\\frac{R_{i \\bar i j \\bar k} \\varphi_{j} \\varphi_{\\bar k}}{1+\\varphi_{i \\bar i}}$, one can estimate:\n\n$\\sum_{i}\\frac{R_{i \\bar i j \\bar k} \\varphi_{j} \\varphi_{\\bar k}}{1+\\varphi_{i \\bar i}} \\geq -C |\\partial \\varphi|^2 \\sum_{i} \\frac{1}{1+\\varphi_{i \\bar i}}$\n\nwhere $R_{i \\bar i j \\bar k} = -\\partial_{j} \\partial_{\\bar k} g_{i \\bar i} + g^{p \\bar q}\\partial_{j} g_{i \\bar q} \\partial_{\\bar k} g_{p \\bar i}$\n\n1). How to make sense of this $C$ here? Is it coming from the bound on $|R_{i \\bar i j \\bar k}|$? I do not think it make sense to give bounds to individual component function of tensors which …",
+  "lean": "theorem main : ∀ (n : ℕ) (R : Fin n → Fin n → Fin n → ℂ) (v : Fin n → ℂ)\n    (h : Fin n → ℝ), (∀ i, 0 < 1 + h i) → ∀ (B : ℝ), 0 ≤ B →\n    (∀ i j k, ‖R i j k‖ ≤ B) →\n    -((n : ℝ) * B) * (∑ j, ‖v j‖ ^ 2) * (∑ i, 1 / (1 + h i)) ≤\n      ∑ i, (∑ j, ∑ k, (R i j k * v j * (starRingEnd ℂ) (v k)).re) / (1 + h i)",
+  "solution": {
+    "problem_id": "mo-362278",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193914",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:07:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:18:56Z"
+}

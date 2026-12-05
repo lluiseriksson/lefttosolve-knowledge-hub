@@ -1,0 +1,36 @@
+{
+  "id": "mo-326516",
+  "title": "Simple transfinite generalization of $p$-adic integers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/326516",
+  "module": "OMAStatements.S_mo_326516",
+  "file": "statements/mo-326516.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326516.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One way to define the ring of $p$-adic integers is as a quotient of the formal power series semiring $\\Bbb N[[x]]/(x-p)$. One can likewise start with the formal power series ring $\\Bbb Z[[x]]/(x-p)$ and get the same result.\n\nIt's fairly easy to see why these definition yields the right ring; it is basically equivalent to creating the ring of formal power series (which allows for infinite formal sums in powers of $x$, and then sets $x=p$).\n\nWe can replace either of the above with commutative ordinals using natural addition and multiplication, which I will just call $\\textbf{Ord}$. In the first situation, we use this semiring to get $\\textbf{Ord}[[x]]/(x-p)$. In the second situation, we can use the Grothendieck ring of this semiring, $K[\\textbf{Ord}]$, to get the ring $K[\\textbf{Ord}][[x]]/(x-p)$.\n\nIn both cases $p$ can be any ordinal, even $\\omega$ or anything else.\n\nMy questions:\n\n• With the naturals and integers, the two definitions yield the same result for any $p \\neq 0$. That is, even if you only start with the naturals, after taking the quotient, you get negative numbers anyway as infinite formal sums of natural numbers. For which $p$, if any, do the two definitions yield the …",
+  "lean": "theorem main : ∀ p : OrdinalCoefficients.{u},\n    (¬ ∃ s : OrdinalSeriesQuotient p, 1 + s = 0) ∧\n      ¬ Nonempty (OrdinalSeriesQuotient p ≃+* SignedSeriesQuotient p)",
+  "solution": {
+    "problem_id": "mo-326516",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194426",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:34.0058+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:19:14Z"
+}

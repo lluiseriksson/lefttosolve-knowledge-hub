@@ -1,0 +1,36 @@
+{
+  "id": "mo-491943",
+  "title": "Degree of bisector curve of two plane algebraic curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/491943",
+  "module": "OMAStatements.S_mo_491943",
+  "file": "statements/mo-491943.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491943.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume $C_1$ and $C_2$ are two plane algebraic curves in $E = \\mathbb{A}^2$, the affine plane, given by equations $f(x,y) = 0$ and $g(x,y) = 0$ of degrees $d$ and $e$ respectively.\n\nNow the bisector curve $B$ of $C_1$ and $C_2$ is the locus in $E$ of all points $P$ such that there are points $Q_1, Q_2$ on $C_1,C_2$ for which the line segments $\\overline{PQ_1}$ and $\\overline{PQ_2}$ have the same length and $\\overline{PQ_1}, \\overline{PQ_2}$ is normal to $C_1, C_2$ at $Q_1,Q_2$.\n\nNow the question is: If $B$ is given by a polynomial $h(x,y) = 0$ what is the degree of $h$ expressed by $d, e$?\n\nIn formulas one could write\n\n\\begin{align}\nf(x,y) & = 0 \\\\\ng(x',y') & = 0 \\\\\n-f_y \\,(u - x) + f_x \\, (v - y) &= 0 \\\\\n-g_{y'} \\, (u - x') + g_{x'} \\, (v - y') &= 0 \\\\\n(u-x)^2 + (v-y)^2 &= (u-x')^2 + (v-y')^2\n\\end{align}\n\nEliminating $x,y,x',y'$ from these gives an equation $h(u,v) = 0$ for the bisector.\n\nCounting degrees naively this gives a degree $d_B = 2 (d e)^2$ for the \"big\" variety in $x,y,x',y',u,v$ and therefore \"naively\" also for its projection to $E$.\n\nI also tried an \"alternative\" counting, inspired from a similar count for an offset curve, namely consider $u - x,\\ldots,v-y'$ as …",
+  "lean": "theorem main : ¬ ∃ D : ℕ → ℕ → ℕ, ∀ f g : PlanePoly,\n    (∃ h, DefinesBisector f g h) →\n    ∃ h, DefinesBisector f g h ∧ h.totalDegree = D f.totalDegree g.totalDegree ∧\n      ∀ k, DefinesBisector f g k → h.totalDegree ≤ k.totalDegree",
+  "solution": {
+    "problem_id": "mo-491943",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194539",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:35.76879+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:19:06Z"
+}

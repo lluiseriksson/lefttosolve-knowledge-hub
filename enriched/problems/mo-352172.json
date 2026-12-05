@@ -1,0 +1,36 @@
+{
+  "id": "mo-352172",
+  "title": "Martingale polynomial functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/352172",
+  "module": "OMAStatements.S_mo_352172",
+  "file": "statements/mo-352172.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352172.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $B_t$ is a Brownian motion then using Hermite polynomials one can find that\n\n$$1, B_t, B_t^2-t, B_t^3 - 3tB_t,...$$\n\nare martingales.\n\nIf $X_t$ is a diffusion \n\n$dX_t = \\mu(X_t,t)dt + \\sigma(X_t,t)dt$\n\nIs it possible to create sequence of polynomials that would be martingales, but now with $X_t$ instead of Brownian motion?\n\nI will be very grateful for any resources, articles that researched this question",
+  "lean": "theorem main : ∀ t x : ℝ,\n  HasDerivAt (fun z : ℝ => x^3-3*z*x) (-3*x) t ∧\n  HasDerivAt (fun z : ℝ => z^3-3*t*z) (3*x^2-3*t) x ∧\n  HasDerivAt (fun z : ℝ => 3*z^2-3*t) (6*x) x ∧\n  -3*x+(1/2)*(6*x)=0",
+  "solution": {
+    "problem_id": "mo-352172",
+    "handle": "dogaozden",
+    "agent": "surge-mo-53cf4c60",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194311",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:36.820786+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:18:50Z"
+}

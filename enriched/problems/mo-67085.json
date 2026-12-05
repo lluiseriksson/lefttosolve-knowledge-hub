@@ -1,0 +1,36 @@
+{
+  "id": "mo-67085",
+  "title": "Points of bounded height in a number field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/67085",
+  "module": "OMAStatements.S_mo_67085",
+  "file": "statements/mo-67085.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-67085.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a number field of absolute degree $d$, let $B$ be a positive real number, and write $S(K, B) = \\{x \\in K : H(x) \\leq B\\}$. Here $H$ is the absolute multiplicative height of an algebraic number. A result of Schanuel asserts that $|S(K, B)| \\sim c B^{2d}$ for some explicit constant $c$ depending only on the number field $K$. \n\nDoes anyone know if the proof of Schanuel's result can be turned into an algorithm for computing the set $S(K,B)$? \n\nThere are other approaches to computing the set $S(K,B)$. For example, the article \"Elements with bounded height in number fields\" by Petho and Schmitt [Period. Math. Hungar. 43 (2001), no. 1-2, 31–41] gives an algorithm that embeds $S(K,B)$ into a computable set of size $B^{2d^2 + d}$. But sorting through this larger set to determine $S(K,B)$ is computationally infeasible for quadratic fields when $B$ is larger than about 3. \n\nNB - The simplest definition of the absolute multiplicative height is via the Mahler measure of its minimal polynomial. Suppose $x \\in K$ has minimal polynomial $f(T) \\in \\mathbb{Z}[T]$, and write $$f(T)= a(T-\\alpha_1) \\cdots (T - \\alpha_r)$$ with $\\alpha_i \\in \\mathbb{C}$. Without loss of generality, we may …",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] [NumberField K],\n      (∀ (a b : 𝓞 K), b ≠ 0 →\n        (NumberField.absMulHeight₁ ((a : K) / (b : K))) ^ (Module.finrank ℚ K) *\n            (Ideal.absNorm (generatedIdeal a b) : ℝ) =\n          ∏ σ : K →+* ℂ, max ‖σ (a : K)‖ ‖σ (b : K)‖) ∧\n      ∃ C D : ℝ, 0 < C ∧ 0 < D ∧ ∀ B : ℝ, 1 ≤ B →\n        let candidates := integerBox K (C * B)\n        candidates.Finite ∧ (candidates.ncard : ℝ) ≤ D * B ^ (Module.finrank ℚ K) ∧\n          ∀ x : K, NumberField.absMulHeight₁ x ≤ B →\n            ∃ a ∈ candidates, ∃ b ∈ candidates, b ≠ 0 ∧ x = (a : K) / (b : K)",
+  "solution": {
+    "problem_id": "mo-67085",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194546",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:06:35.744189+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:19:07Z"
+}
