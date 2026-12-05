@@ -1,14 +1,396 @@
 {
-  "updated_utc": "2026-12-05T20:28:31Z",
-  "cycle": 252,
-  "count": 5918,
+  "updated_utc": "2026-12-05T20:39:20Z",
+  "cycle": 253,
+  "count": 5933,
   "items": [
+    {
+      "problem_id": "mo-384150",
+      "title": "Taylor's theorem for embedded manifolds",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:36:12.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199860",
+      "fields": [
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_384150",
+      "proofFile": "proofs/mo-384150.lean",
+      "lean_preview": "theorem main : ∀ (f : ℝ → ℝ) (x x₀ : ℝ) (n : ℕ), x₀ ≠ x → ContDiffOn ℝ n f (Set.uIcc x₀ x) →\n    DifferentiableOn ℝ (iteratedDerivWithin n f (Set.uIcc x₀ x)) (Set.uIoo x₀ x) →\n    ∃ x' ∈ Set.uIoo x₀ x, f x - taylorWithinEval f n (Set.uIcc x₀ x) x₀ x =\n      iteratedDerivWithin (n + 1) f (Set.uIcc x₀",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "riemann"
+      ],
+      "matched_repos": [
+        "point-span-tangent-absorption",
+        "respaldo-point-span-tangent-absorption",
+        "differential-spectral-isoperimetric-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "stochastic-martingale-markov-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-146434",
+      "title": "About arithmetic-geometric mean",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:34:10.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199922",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_146434",
+      "proofFile": "proofs/mo-146434.lean",
+      "lean_preview": "theorem main : ∀ x y : ℝ, 0 ≤ x → 0 ≤ y → Real.sqrt (x * y) ≤ (x + y) / 2",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "openai-tape-int-mult-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "mo-383232",
+      "title": "Which limits distribute over which colimits in $Set$? How about in $Spaces$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:34:09.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199951",
+      "fields": [
+        "General Algebra",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_383232",
+      "proofFile": "proofs/mo-383232.lean",
+      "lean_preview": "theorem main : ∀ (J K : Type) [SmallCategory J] [SmallCategory K] [FinCategory J] [IsFiltered K]\n    (F : J × K ⥤ Type), IsIso (colimitLimitToLimitColimit F)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "mo-100776",
+      "title": "braids and dynamics of roots of a polynomial",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:34:06.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199955",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_100776",
+      "proofFile": "proofs/mo-100776.lean",
+      "lean_preview": "theorem main : ∀ f : Polynomial ℂ, 0 < f.degree → ∃ z : ℂ, f.IsRoot z",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "complex-polynomial-szego-mahler-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "polynomial-master-equations-certificates",
+        "quantum-entropic-metric-geometry",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R2.H2.R1.H1",
+      "title": "Step H1 of CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R2.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:32:02.272475+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176669#proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R2.H2.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_CollatzConjecture_collatz_conjecture_R3_H2_R1_H3_R2_H2_R1",
+      "proofFile": "proofs/CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R2.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "collatz"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "oeis-a341658.R2.H2",
+      "title": "Step H2 of A341658: Primes p such that p^2 - 1 has 32 divisors.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:31:03.045595+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176483#proofs/oeis-a341658.R2.H2.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a341658_R2",
+      "proofFile": "proofs/oeis-a341658.R2.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "oeis-a341658.R2.H1",
+      "title": "Step H1 of A341658: Primes p such that p^2 - 1 has 32 divisors.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:30:59.203893+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176483#proofs/oeis-a341658.R2.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a341658_R2",
+      "proofFile": "proofs/oeis-a341658.R2.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a356639",
+      "title": "A356639: Number of integer sequences b with b(1) = 1, b(m) > 0 and b(m+1) - b(m) > 0, of length n which transform under the map S into a no",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T20:28:02.325402+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84058",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a356639",
+      "proofFile": "proofs/oeis-a356639.lean",
+      "lean_preview": "theorem main :\n    (∃ c : ℕ → ℕ, IsTransformPair A137326 c) ∧\n    IsTransformPair (fun m => A066332 (m + 1)) A300902 ∧\n    IsTransformPair A208147 (fun m => A308546 (m - 1)) ∧\n    (∃ c : ℕ → ℕ, IsTransformPair A057895 c) ∧\n    (∃ c : ℕ → ℕ, IsTransformPair A349080 c) ∧\n    (∃ c : ℕ → ℕ, IsTransformP",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "nearly-optimal-integer-roots-certificates",
+        "paper144-pythagorean-hl-pairs"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "mo-362873",
+      "title": "Finding integer solutions to $n=a^3+b^3+c^3-3abc = (a+b+c)(a^2+b^2+c^2-ab-ac-bc)$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:27:46.319398+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84041",
+      "fields": [
+        "Number Theory",
+        "Computational Complexity"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_362873",
+      "proofFile": "proofs/mo-362873.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℤ, (∃ a b c : ℤ, n = a ^ 3 + b ^ 3 + c ^ 3 - 3 * a * b * c) ↔\n      (n % 9 ≠ 3 ∧ n % 9 ≠ 6)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "abc",
+        "complexity",
+        "group",
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 138
+    },
+    {
+      "problem_id": "mo-457936",
+      "title": "Distribution of peaks in Dyck paths",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:26:08.994839+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199834",
+      "fields": [
+        "Combinatorics",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_457936",
+      "proofFile": "proofs/mo-457936.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, Fintype.card {p : DyckWord // p.semilength = n} = catalan n",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "rack"
+      ],
+      "matched_repos": [
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "openai-tensor-asymptotic-spectrum-certificates",
+        "paper144-pythagorean-hl-pairs",
+        "paper145-double-bracket-flows",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "coding-theory-delsarte-ml-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-280634",
+      "title": "How can I describe the monodromy of this variation of singular curves?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:26:02.557411+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199781",
+      "fields": [
+        "Algebraic Geometry",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_280634",
+      "proofFile": "proofs/mo-280634.lean",
+      "lean_preview": "theorem main : ∀ t : ℚ,\n  (f t).eval 1 = 0 ∧ (f t).derivative.eval 1 = 0 ∧\n  (f t).derivative.derivative.eval 1 = 12*(t-1) ∧\n  (f 1).derivative.derivative.derivative.eval 1 = -36",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "elliptic"
+      ],
+      "matched_repos": [
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "stochastic-martingale-markov-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "dynamical-contraction-symplectic-geometry",
+        "point-span-tangent-absorption"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-394324",
+      "title": "Can this weakish system of arithmetic express multiplication for second-sort numbers?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T20:25:58.192026+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-394324.lean",
+      "fields": [
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_394324",
+      "proofFile": "proofs/mo-394324.lean",
+      "lean_preview": "theorem main : ∀ s : ℕ, 1 < s → ∃ p : P, ∀ a b c : ℕ, a*b = c ↔ prov s a b c p",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "ring"
+      ],
+      "matched_repos": [
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "tape-multiplication-certificates",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-230512",
+      "title": "Set of Special Unitary Matrices that are dense in SU(4) and obey certain relations",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:23:18.172875+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199745",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_230512",
+      "proofFile": "proofs/mo-230512.lean",
+      "lean_preview": "theorem main : ∀ (R : Type) [Semiring R] (N : ℕ) (U : ℕ → Matrix (Fin 4) (Fin 4) R),\n    3 ≤ N →\n    (∀ i j, 1 ≤ i → j ≤ N → i + 1 < j → U i * U j = U j * U i) →\n    U 1 * U N = U N * U 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "ring"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
+        "respaldo-lean-transfer-matrix",
+        "unitary-multiplicative-finite-free-info",
+        "dense-clustering-dyadic-gap-v3"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
     {
       "problem_id": "mo-265384",
       "title": "Reflection formula for the Hurwitz zeta function and odd zeta values",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T20:23:15.000Z",
+      "created_at": "2026-12-05T20:23:17.389536+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199729",
       "fields": [
         "Harmonic Analysis",
@@ -39,6 +421,94 @@
       ],
       "top_repo_score": 9,
       "priority_score": 120
+    },
+    {
+      "problem_id": "mo-193957",
+      "title": "Special sets of involutions generating ${\\rm S}_n$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:23:17.228589+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199813",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_193957",
+      "proofFile": "proofs/mo-193957.lean",
+      "lean_preview": "theorem main : ∀ g : Equiv.Perm (Fin 3), g * g = 1 →\n    Subgroup.closure ({g} : Set (Equiv.Perm (Fin 3))) ≠ ⊤",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "positive-grassmannian-plucker-chasm",
+        "respaldo-rooted-tree-catalan-closure",
+        "signed-perm-maximality-f4-bridge"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "Erdos101.erdos_101.R3.H2.R3.H2.R3.H3.R2.H1.R3.H3.R2.H2",
+      "title": "Step H2 of Erdos101.erdos_101.R3.H2.R3.H2.R3.H3.R2.H1.R3.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:23:17.20576+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199749",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos101_erdos_101_R3_H2_R3_H2_R3_H3_R2_H1_R3_H3_R2",
+      "proofFile": "proofs/Erdos101.erdos_101.R3.H2.R3.H2.R3.H3.R2.H1.R3.H3.R2.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-396-kummer-carry-divisibility",
+        "erdos-86-hypercube-c4"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-348654",
+      "title": "Representations of $\\mathbb Z^2$ in ${\\rm Symp}(S^2)$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:23:17.080828+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199691",
+      "fields": [
+        "General Topology",
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_348654",
+      "proofFile": "proofs/mo-348654.lean",
+      "lean_preview": "theorem main : ∀ α β : ℝ,\n    Continuous (fun t : ℝ => axisRotation (t * α)) ∧\n    Continuous (fun t : ℝ => axisRotation (t * β)) ∧\n    axisRotation 0 = 1 ∧\n    (∀ t, (axisRotation (t * α))ᵀ * axisRotation (t * α) = 1 ∧\n      (axisRotation (t * α)).det = 1 ∧\n      (axisRotation (t * β))ᵀ * axisRotat",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "differential-spectral-isoperimetric-geometry",
+        "coding-discrete-information-geometry",
+        "coding-krawtchouk-chi2-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "frame-erasure-grassmannian-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 87
     },
     {
       "problem_id": "mo-42696",
@@ -74,40 +544,6 @@
       ],
       "top_repo_score": 9,
       "priority_score": 120
-    },
-    {
-      "problem_id": "mo-230512",
-      "title": "Set of Special Unitary Matrices that are dense in SU(4) and obey certain relations",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-05T20:23:15.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199745",
-      "fields": [
-        "General Algebra"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_230512",
-      "proofFile": "proofs/mo-230512.lean",
-      "lean_preview": "theorem main : ∀ (R : Type) [Semiring R] (N : ℕ) (U : ℕ → Matrix (Fin 4) (Fin 4) R),\n    3 ≤ N →\n    (∀ i j, 1 ≤ i → j ≤ N → i + 1 < j → U i * U j = U j * U i) →\n    U 1 * U N = U N * U 1",
-      "open_steps_remaining": [],
-      "domains": [
-        "spectral_matrix_operator_pde",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "matrix",
-        "ring"
-      ],
-      "matched_repos": [
-        "det-matrix-product-verification-certificates",
-        "lean-transfer-matrix",
-        "orth-matrix-rep-phase-transition",
-        "respaldo-lean-transfer-matrix",
-        "unitary-multiplicative-finite-free-info",
-        "dense-clustering-dyadic-gap-v3"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 114
     },
     {
       "problem_id": "mo-263940",
@@ -209,92 +645,32 @@
       "priority_score": 102
     },
     {
-      "problem_id": "mo-193957",
-      "title": "Special sets of involutions generating ${\\rm S}_n$",
+      "problem_id": "mo-149763",
+      "title": "What classes of complex manifolds are known to be definable in an o-minimal expansion of the real field?",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T20:23:15.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199813",
+      "created_at": "2026-12-05T20:22:17.50839+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-149763.lean",
       "fields": [
-        "Group Theory"
+        "Logic & Foundations"
       ],
       "difficulty": 55,
-      "module": "OMAStatements.S_mo_193957",
-      "proofFile": "proofs/mo-193957.lean",
-      "lean_preview": "theorem main : ∀ g : Equiv.Perm (Fin 3), g * g = 1 →\n    Subgroup.closure ({g} : Set (Equiv.Perm (Fin 3))) ≠ ⊤",
-      "open_steps_remaining": [],
-      "domains": [
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "group"
-      ],
-      "matched_repos": [
-        "positive-grassmannian-plucker-chasm",
-        "respaldo-rooted-tree-catalan-closure",
-        "signed-perm-maximality-f4-bridge"
-      ],
-      "top_repo_score": 5,
-      "priority_score": 93
-    },
-    {
-      "problem_id": "mo-348654",
-      "title": "Representations of $\\mathbb Z^2$ in ${\\rm Symp}(S^2)$",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-05T20:23:15.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199691",
-      "fields": [
-        "General Topology",
-        "Differential Geometry"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_348654",
-      "proofFile": "proofs/mo-348654.lean",
-      "lean_preview": "theorem main : ∀ α β : ℝ,\n    Continuous (fun t : ℝ => axisRotation (t * α)) ∧\n    Continuous (fun t : ℝ => axisRotation (t * β)) ∧\n    axisRotation 0 = 1 ∧\n    (∀ t, (axisRotation (t * α))ᵀ * axisRotation (t * α) = 1 ∧\n      (axisRotation (t * α)).det = 1 ∧\n      (axisRotation (t * β))ᵀ * axisRotat",
+      "module": "OMAStatements.S_mo_149763",
+      "proofFile": "proofs/mo-149763.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (_ : 0 < n) (M : Type*) [TopologicalSpace M] [T2Space M] [LocallyCompactSpace M] [SecondCountableTopology M] [ChartedSpace (E n) M] [IsManifold (𝓘(ℂ, E n)) ω M] [Nonempty M] [ConnectedSpace M], ∀ d (c : M → Fin d → ℝ), Function.Injective c → ProjectionCondition (n := n) d c ",
       "open_steps_remaining": [],
       "domains": [],
       "matched_keywords": [],
       "matched_repos": [
-        "differential-spectral-isoperimetric-geometry",
-        "coding-discrete-information-geometry",
-        "coding-krawtchouk-chi2-geometry",
-        "convex-variational-ball-geometry",
-        "curve-isoperimetric-csf-geometry",
-        "frame-erasure-grassmannian-geometry"
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "respaldo-lean-gaussian-field"
       ],
-      "top_repo_score": 8,
-      "priority_score": 87
-    },
-    {
-      "problem_id": "Erdos101.erdos_101.R3.H2.R3.H2.R3.H3.R2.H1.R3.H3.R2.H2",
-      "title": "Step H2 of Erdos101.erdos_101.R3.H2.R3.H2.R3.H3.R2.H1.R3.H3",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-05T20:23:15.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199749",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_Erdos101_erdos_101_R3_H2_R3_H2_R3_H3_R2_H1_R3_H3_R2",
-      "proofFile": "proofs/Erdos101.erdos_101.R3.H2.R3.H2.R3.H3.R2.H1.R3.H3.R2.H2.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [
-        "erdos_combinatorics_graphs"
-      ],
-      "matched_keywords": [
-        "erdos"
-      ],
-      "matched_repos": [
-        "erdos-101-four-collinear-barriers",
-        "erdos-128-one-fortieth",
-        "erdos-128-sparse-halves",
-        "erdos-36-minimum-overlap",
-        "erdos-396-kummer-carry-divisibility",
-        "erdos-86-hypercube-c4"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 46
+      "top_repo_score": 5,
+      "priority_score": 78
     },
     {
       "problem_id": "DirichletCharacter.simple_prop_one_hundred.R1.H1.R1.H1",
@@ -656,6 +1032,65 @@
       ],
       "top_repo_score": 8,
       "priority_score": 102
+    },
+    {
+      "problem_id": "mo-64976",
+      "title": "Linear irreducible representations of residually finite groups",
+      "outcome": "known",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T20:16:22.959352+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83928",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_64976",
+      "proofFile": "proofs/mo-64976.lean",
+      "lean_preview": "theorem main :\n    ∀ (G : Type) [Group G], Group.ResiduallyFinite G →\n      ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n        (ρ : G →* (H ≃ₗᵢ[ℂ] H)),\n        IsIrreducible ρ → FiniteDimensional ℂ H",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "unitary-multiplicative-finite-free-info",
+        "grh-lean-linear-window-sharp-bounds",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "linear-swap-regret-polyhedral-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 84
+    },
+    {
+      "problem_id": "oeis-a333650",
+      "title": "A333650: Triangle read by rows: T(n,k) gives the number of domino towers of height k consisting of n bricks.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:14:49.67366+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83841",
+      "fields": [
+        "Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_oeis_a333650",
+      "proofFile": "proofs/oeis-a333650.lean",
+      "lean_preview": "theorem main :\n    (∀ n : ℕ, 2 ≤ n → A333650 n 2 = A000071 (n + 2)) ∧\n    (∀ n : ℕ, 2 ≤ n → (A333650 n (n - 1) : ℤ) = A339252 (n - 2)) ∧\n    (∀ n : ℕ, 3 ≤ n → (A333650 n (n - 2) : ℤ) = A339254 (n - 3)) ∧\n    (∀ n : ℕ, 4 ≤ n → (A333650 n (n - 3) : ℤ) = A339029 (n - 4))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "boolean-fourier-arrow-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "erdos-1033-triangle-degree-sum",
+        "frame-erasure-grassmannian-geometry"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
     },
     {
       "problem_id": "mo-414814",

@@ -1,0 +1,36 @@
+{
+  "id": "mo-64976",
+  "title": "Linear irreducible representations of residually finite groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/64976",
+  "module": "OMAStatements.S_mo_64976",
+  "file": "statements/mo-64976.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-64976.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi,\n Is it true that all irreducible unitary representations of a residually finite group are finite dimensional? \n\nActually I suspect that it is not, but cannot find any example.",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G], Group.ResiduallyFinite G →\n      ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n        (ρ : G →* (H ≃ₗᵢ[ℂ] H)),\n        IsIrreducible ρ → FiniteDimensional ℂ H",
+  "solution": {
+    "problem_id": "mo-64976",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83928",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-05T20:16:22.959352+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:39:06Z"
+}

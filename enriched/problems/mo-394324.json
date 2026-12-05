@@ -1,0 +1,36 @@
+{
+  "id": "mo-394324",
+  "title": "Can this weakish system of arithmetic express multiplication for second-sort numbers?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/394324",
+  "module": "OMAStatements.S_mo_394324",
+  "file": "statements/mo-394324.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394324.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a 2-sorted first-order logic with equality (for first-sort entities). The first sort consists of numbers, the second sort (which will be capitalized) of unary functions. There is one constant, the first-sort $0$. There is one predicate, 2-ary $<$ relating first-sort things, representing “less than”. The only second-sort terms are second-sort (capitalized) variables, and the first-sort terms are just $0$, first-sort variables, and strings of the form $F(t)$, where $F$ is a second-sort term and $t$ is a first-sort term.\n\nTo be precise about the logic, use (say) Cook and Nguyen, Logical Foundations of Proof Complexity\n\nThe mathematical axioms are:\n\n• $\\forall x \\thinspace ¬ x < 0$\n\n• $\\forall x \\forall y (x = y \\lor x < y \\lor y < x)$\n\n• $\\forall x \\forall y \\forall z (x < y \\land y < z \\Rightarrow x < z)$\n\n• Induction: $\\phi(0) \\land \\forall n \\forall m (\\phi(n) \\land \\sigma n,m \\Rightarrow \\phi(m)) \\Rightarrow \\forall n \\phi(n)$\n\nwhere: $\\ \\sigma x,y$ abbreviates $x < y \\land ¬\\exists z(x < z \\land z < y) $\n\n• Replacement: $\\forall F \\forall c \\forall i \\exists G \\thinspace (G(i) = c \\land F =_i G)$\n\nwhere: $\\ F =_i G$ abbreviates $\\forall x (x ≠ i \\Rightarrow F(x) = …",
+  "lean": "theorem main : ∀ s : ℕ, 1 < s → ∃ p : P, ∀ a b c : ℕ, a*b = c ↔ prov s a b c p",
+  "solution": {
+    "problem_id": "mo-394324",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-394324.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T20:25:58.192026+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:39:03Z"
+}

@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 252,
-  "last_cycle_utc": "2026-12-05T20:28:31Z",
-  "last_total_solved": 39326,
+  "cycles_run": 253,
+  "last_cycle_utc": "2026-12-05T20:39:20Z",
+  "last_total_solved": 39337,
   "last_by_outcome": {
-    "open": 2824,
-    "pending": 10422,
+    "open": 2839,
+    "pending": 10414,
     "misstated": 1924,
-    "known": 8014,
+    "known": 8015,
     "warmup": 82,
-    "step": 16060
+    "step": 16063
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -695,6 +695,7 @@
     "CollatzConjecture.collatz_conjecture.R3.H2.R1.H2",
     "CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R1.H1",
     "CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R2.H1",
+    "CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R2.H2.R1.H1",
     "CollatzConjecture.collatz_conjecture.R3.H2.R1.H3.R3.H1",
     "ColossallyAbundantNumber.alaoglu_erdos_prime_or_semiprime_ratio",
     "ColossallyAbundantNumber.alaoglu_erdos_prime_powers_rational_conjecture.R1.H1.R1.H1",
@@ -17323,6 +17324,7 @@
     "mo-100494",
     "mo-100687",
     "mo-100712",
+    "mo-100776",
     "mo-100816",
     "mo-100816.R1.H1",
     "mo-100816.R1.H2",
@@ -17905,6 +17907,7 @@
     "mo-146175",
     "mo-146285",
     "mo-146314",
+    "mo-146434",
     "mo-146444",
     "mo-146467",
     "mo-146477",
@@ -17941,6 +17944,7 @@
     "mo-149684",
     "mo-149701",
     "mo-149732",
+    "mo-149763",
     "mo-149809",
     "mo-150048",
     "mo-150061",
@@ -20028,6 +20032,7 @@
     "mo-280454",
     "mo-280515",
     "mo-280610",
+    "mo-280634",
     "mo-280714",
     "mo-280717",
     "mo-280952",
@@ -22223,6 +22228,7 @@
     "mo-383109",
     "mo-383132",
     "mo-383213",
+    "mo-383232",
     "mo-383262",
     "mo-383336",
     "mo-383352",
@@ -22243,6 +22249,7 @@
     "mo-383982",
     "mo-383985",
     "mo-384121",
+    "mo-384150",
     "mo-384166",
     "mo-384171",
     "mo-384300",
@@ -22451,6 +22458,7 @@
     "mo-394047",
     "mo-394126",
     "mo-394240",
+    "mo-394324",
     "mo-394327",
     "mo-394331",
     "mo-394346",
@@ -23762,6 +23770,7 @@
     "mo-457634",
     "mo-457847",
     "mo-457882",
+    "mo-457936",
     "mo-458150",
     "mo-458204",
     "mo-458246",
@@ -36957,6 +36966,8 @@
     "oeis-a341522",
     "oeis-a341541",
     "oeis-a341658.R1.H2",
+    "oeis-a341658.R2.H1",
+    "oeis-a341658.R2.H2",
     "oeis-a341723",
     "oeis-a341724",
     "oeis-a341743",
@@ -39496,21 +39507,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 153,
-      "utc": "2026-12-04T22:14:55Z",
-      "total_solved": 35331,
-      "new_absorbed": 38,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 2693,
-        "pending": 8154,
-        "misstated": 1918,
-        "known": 7848,
-        "warmup": 82,
-        "step": 14636
-      }
-    },
-    {
       "cycle": 154,
       "utc": "2026-12-04T22:26:00Z",
       "total_solved": 35422,
@@ -40993,6 +40989,21 @@
         "known": 8014,
         "warmup": 82,
         "step": 16060
+      }
+    },
+    {
+      "cycle": 253,
+      "utc": "2026-12-05T20:39:20Z",
+      "total_solved": 39337,
+      "new_absorbed": 11,
+      "enriched_now": 15,
+      "by_outcome": {
+        "open": 2839,
+        "pending": 10414,
+        "misstated": 1924,
+        "known": 8015,
+        "warmup": 82,
+        "step": 16063
       }
     }
   ]

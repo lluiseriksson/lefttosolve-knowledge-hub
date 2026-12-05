@@ -1,0 +1,37 @@
+{
+  "id": "mo-383232",
+  "title": "Which limits distribute over which colimits in $Set$? How about in $Spaces$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/383232",
+  "module": "OMAStatements.S_mo_383232",
+  "file": "statements/mo-383232.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383232.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've never really thought much about distributivity of limits and colimits -- I tend to think more about commutativity of limits and colimits. This question makes me want to change that.\n\nThe question of which limits commute with which colimits in the category of sets has a complicated answer, but important special cases which are not so complicated. This leads to the title question:\n\nQuestion:\n\n• Which limits distribute over which colimits in the 1-category $Set$?\n\n• Which limits distribute over which colimits in the $\\infty$-category $Spaces$?\n\nIs it complicated like with commutativity? Or is it maybe simpler? If it's complicated, are there good simplifying assumptions one can make?",
+  "lean": "theorem main : ∀ (J K : Type) [SmallCategory J] [SmallCategory K] [FinCategory J] [IsFiltered K]\n    (F : J × K ⥤ Type), IsIso (colimitLimitToLimitColimit F)",
+  "solution": {
+    "problem_id": "mo-383232",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199951",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T20:34:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:39:10Z"
+}
