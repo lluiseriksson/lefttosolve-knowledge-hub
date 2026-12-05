@@ -1,0 +1,36 @@
+{
+  "id": "mo-100494",
+  "title": "Preduals of $\\ell_1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/100494",
+  "module": "OMAStatements.S_mo_100494",
+  "file": "statements/mo-100494.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-100494.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The space $\\ell_1$ has loads of (isomorphic) predulas. They can be as weird as possible but I am interested in Banach lattices.\n\nQuestion: Let $X$ be a Banach lattice with dual isomorphic to $\\ell_1$. Must $X$ be isomorphic to $C(K)$ for some countable $K$?\n\nWell, the classical Bourgain-Delbaen spaces are not good candidates because they have no copies of $c_0$, hence they are not isomorphic to a Banach lattice (a Banach lattice without a copy of $c_0$ is weakly sequentially complete and weakly sequentially Banach lattices are complemented in their biduals).",
+  "lean": "theorem main :\n    ∀ (X : Type u)\n      [NormedAddCommGroup X] [Lattice X] [IsOrderedAddMonoid X] [HasSolidNorm X]\n      [NormedSpace ℝ X] [PosSMulMono ℝ X] [CompleteSpace X],\n      Nonempty (StrongDual ℝ X ≃L[ℝ] lp (fun _ : ℕ => ℝ) 1) →\n      ∃ (K : Type) (_ : TopologicalSpace K) (_ : CompactSpace K) (_ : T2Space K),\n        Countable K ∧ Nonempty (X ≃L[ℝ] C(K, ℝ))",
+  "solution": {
+    "problem_id": "mo-100494",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179572",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:26:47.548363+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:40:07Z"
+}

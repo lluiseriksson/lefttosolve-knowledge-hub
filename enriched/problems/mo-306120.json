@@ -1,0 +1,36 @@
+{
+  "id": "mo-306120",
+  "title": "Rationality of power series whose coefficients are the ranks of a sequence of matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/306120",
+  "module": "OMAStatements.S_mo_306120",
+  "file": "statements/mo-306120.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently, I stumbled several times about the problem to decide whether a certain formal power series\n$$ f = \\sum_{n=0}^\\infty d_n T^n \\in \\mathbb{Q}[\\![T]\\!]$$\nis actually a rational function, where the $d_n = \\dim_k(\\ker(A_n))$ are the dimensions of kernels of a sequence of $k$-linear maps $A_n\\colon k^{b_n} \\to k^{b_n}$ over some field $k$. More precisely, the $A_n$ arise as follows: Let $R$ be an infinite dimensional $k$-algebra and let $A\\colon R^b \\to R^b$ be an $R$-linear map. Take a decreasing sequence of ideals $I_n \\subseteq R$ of finite codimension and consider the induced maps $A_n \\colon (R/I_n)^b \\to (R/I_n)^b$. \n\n(To provide some context:\nI became interested in this in the setting of Lück's approximation theorem where $R = k[G]$ the group ring of an infinite residually finite group $G$ and $R/I_n = k[G/G_n]$ are group rings of a sequence finite quotients.)\n\nAt the moment I have no idea where to look for suitable methods. The case of Hilbert series of graded modules seems to be related, but I don't know how to apply it. \n\nQuestion 1: Do you know examples where the rationality of a power series has been studied whose coefficients where given by the kernel dimensions …",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] (r : ℕ),\n    (∀ g : MvPolynomial (Fin r) k, isRational (kernelSeries k MvPolynomial.X g)) ∧\n    (∀ g : MvPowerSeries (Fin r) k, isRational (kernelSeries k MvPowerSeries.X g))",
+  "solution": {
+    "problem_id": "mo-306120",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-306120.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:34:38.724224+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:39:56Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a378944",
+  "title": "A378944: Triangle read by rows: T(n,k) = number of stamp foldings with stamp #1 first, n stamps and stamp #2 covered by exactly one fold. k",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A378944",
+  "module": "OMAStatements.S_oeis_a378944",
+  "file": "statements/oeis-a378944.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a378944.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The conjectured formula for the numbers in T(n,k) involves two unsolved sequences, semi-meanders and meandric numbers.",
+  "lean": "theorem main : ∀ n k : ℕ, 2 ≤ k → 2 * k + 1 ≤ n →\n    coveredCount n k = 2 * semiMeanders (n + 1 - 2 * k) * meanders (k - 1)",
+  "solution": {
+    "problem_id": "oeis-a378944",
+    "handle": "bdolan02",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176665",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T05:33:22.421075+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:39:57Z"
+}

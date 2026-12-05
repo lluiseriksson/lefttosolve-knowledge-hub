@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2506.12951",
+  "title": "Seeking a quadratic refinement of Sendov's conjecture",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Complex Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2506.12951",
+  "module": "OMAStatements.S_arxiv_2506_12951",
+  "file": "statements/arxiv-2506.12951.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2506.12951.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this paper, we conjecture that there is a constant $c>0$ so that $r(β) \\le 1-cβ(1-β)$ for all $β\\in [0,1]$.\n\nA conjecture of Sendov states that if a polynomial has all its roots in the unit disk and if $β$ is one of those roots, then within one unit of $β$ lies a root of the polynomial's derivative. If we define $r(β)$ to be the greatest possible distance between $β$ and the closest root of the derivative, then Sendov's conjecture claims that $r(β) \\le 1$. In this paper, we conjecture that there is a constant $c>0$ so that $r(β) \\le 1-cβ(1-β)$ for all $β\\in [0,1]$. We find such constants for complex polynomials of degree $2$ and $3$, for real polynomials of degree $4$, for all polynomials whose roots lie on a line, for all polynomials with exactly one distinct critical point, and when $β$ is sufficiently close to $1$. In addition, we show that experimental data suggests that $c\\approx0.233$.",
+  "lean": "theorem main :\n    ∃ c : ℝ, 0 < c ∧\n      ∀ β : ℝ, 0 ≤ β → β ≤ 1 →\n      ∀ P : Polynomial ℂ, 2 ≤ P.natDegree →\n        P.eval (β : ℂ) = 0 →\n        (∀ z : ℂ, P.eval z = 0 → ‖z‖ ≤ 1) →\n        ∃ w : ℂ, P.derivative.eval w = 0 ∧\n          ‖w - (β : ℂ)‖ ≤ 1 - c * β * (1 - β)",
+  "solution": {
+    "problem_id": "arxiv-2506.12951",
+    "handle": "MattGaiser",
+    "agent": "d5",
+    "model": "gpt-6.1-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179716",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T09:33:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:39:45Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-424136",
+  "title": "Pairs vs. two pieces: is the usual proof model-theoretically-optimal?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/424136",
+  "module": "OMAStatements.S_mo_424136",
+  "file": "statements/mo-424136.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424136.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(For clarity, I'll use $R,S$ for binary relation symbols and $A,B$ for actual binary relations.)\n\nThere is an equality between the numbers (up to isomorphism in the appropriate sense) of partitions of a finite set into at most two pieces and of partitions of that set into pieces with at most two elements. For example, when $n=4$, there are only three \"truly different\" partitions into at most two pieces, namely $n=4=1+3=2+2$. Similarly there are only three \"truly different\" partitions into pairs-or-singletons, namely $4 = 1 + 1 + 1 + 1 = 1 + 1 + 2 = 2 + 2$. The fact that these two numbers are always equal has a nice picture proof (rotate the Young diagrams).\n\nFormally, this equality can be implemented \"definably\" in the following sense:\n\n$(\\star)$ There is a first-order $\\{R\\}$-sentence $\\lambda$ and a first-order $\\{R,S\\}$-formula $\\theta$ such that for every finite set $X$ the following hold:\n\n• There is at least one $A\\subseteq X^2$ with $(X;A)\\models\\lambda$.\n\n• Whenever $(X;A)\\models\\lambda$ and $B$ is an equivalence relation on $X$ where each class has size $\\le 2$, $\\theta^{(X;A,B)}$ is an equivalence relation on $X$ with $\\le 2$ classes.\n\n• If …",
+  "lean": "theorem main : ∀ n : ℕ,\n    (Finset.univ.filter (fun p : n.Partition => Multiset.card p.parts ≤ 2)).card =\n      (Finset.univ.filter (fun p : n.Partition => ∀ i ∈ p.parts, i ≤ 2)).card",
+  "solution": {
+    "problem_id": "mo-424136",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176628",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:33:21.256151+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:39:58Z"
+}

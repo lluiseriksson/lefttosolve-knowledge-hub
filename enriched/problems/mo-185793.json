@@ -1,0 +1,36 @@
+{
+  "id": "mo-185793",
+  "title": "Cramer's theorem in Hilbert spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/185793",
+  "module": "OMAStatements.S_mo_185793",
+  "file": "statements/mo-185793.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-185793.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested under what conditions Cramer's theorem applies in random variables taking values in Hilbert spaces. Following these lecture notes, but using a Hilbert space:\n\nLet $X_1,X_2,\\cdots$, be i.i.d. random vectors taking values in a Hilbert space $(\\mathcal{H},(\\cdot,\\cdot))$ and $\\mathcal{B}$ the Borel algebra. Denote $\\mu=E[X_1]$ and $S_n=\\frac{1}{n}[X_1+\\cdots+X_n]$. Let $\\{\\mu_n\\}_{n=1}^\\infty$ be the distribution of $S_n$.\n\nThe cumulant generating function and its domain are given by\n\\begin{align*}\n\\Lambda(\\lambda) &= \\log E[\\exp(\\lambda,X_1)] \\quad \\text{and}\\\\\n\\mathcal{D}_\\Lambda &= \\{\\lambda \\in \\mathcal{H} : \\Lambda(\\lambda) < \\infty\\}\n\\end{align*}\nrespectively.\nThe Fenchel-Legendre transform and its domain are defined as \n\\begin{align*}\n\\Lambda^*(x) &= \\sup\\limits_{\\lambda \\in \\mathcal{H}}\\{(\\lambda, x)-\\Lambda(\\lambda)\\}\\\\\n\\mathcal{D}_\\Lambda^* &= \\{x \\in \\mathcal{H} : \\Lambda^*(x) < \\infty\\}\n\\end{align*}\nrespectively.\n\nDoes the following theorem (2.1.6 in the lecture notes) still hold?\n\n If $0\\in \\text{interior }\\mathcal{D}_\\Lambda$, then $\\{\\mu_n\\}_{n=1}^\\infty$ satisfies the large deviations principle with good rate function $\\Lambda^*$: For all …",
+  "lean": "theorem main :\n    ∀ (H Ω : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n        [CompleteSpace H] [MeasurableSpace H] [BorelSpace H] [MeasurableSpace Ω]\n        (P : Measure Ω) [IsProbabilityMeasure P] (X : ℕ → Ω → H),\n        (∀ n, Measurable (X n)) → Integrable (X 0) P →\n        iIndepFun X P → (∀ n, IdentDistrib (X n) (X 0) P P) →\n        (0 : H) ∈ interior {u : H | cumulant P (X 0) u < ⊤} →\n        (∀ c : ℝ, IsCompact {x : H | rate P (X 0) x ≤ (c : EReal)}) ∧\n        (∀ s : Set H, MeasurableSet s →\n          -sInf (rate P (X 0) '' (interior s)) ≤\n            Filter.liminf (scaledLog P X s) Filter.atTop ∧\n          Filter.limsup (scaledLog P X s) Filter.atTop ≤\n            -sInf (rate P (X 0) '' (closure s)))",
+  "solution": {
+    "problem_id": "mo-185793",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175681",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:35:26.939849+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:40:01Z"
+}

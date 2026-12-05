@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a220672",
+  "title": "A220672: Coefficients of powers of x^2 of polynomials, called h(2,n,x^2), appearing in a conjecture on alternating sums of fifth powers of ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A220672",
+  "module": "OMAStatements.S_oeis_a220672",
+  "file": "statements/oeis-a220672.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a220672.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A generalized Melham conjecture involving fifth powers (m=2) of odd-indexed Chebyshev S polynomials (see A049310) is H(2,n,x^2):= (x^2-3)*(x^4-5*x^2+5)*sum(((-1)^k)*(S(2*k-1,x)/x)^(2*m+1), k=0..n)/((1 - (-1)^n*S(2*n,x))/x^2)^2 = h(2,n,x^2) - 3*z(n) + 8*z(n)^2 + 4*z(n)^3, with z(n):= ((-1)^n)*S(2*n,x), and h an integer polynomial of degree 3*n. · The present array a(n,p) appears as h(2,n,x^2) = sum(a(n,p)*x^(2*p),p=0..3*n), n >= 1. The entry a(0,0) := -14 has been used because, in accordance with the original Melham conjecture (see a comment on A220671), h(2,n,i^2), with the imaginary unit i, is conjectured to be -14, for all n >= 1. · a(n,p) = [x^(2p)] h(0,2,n,x^2), with the polynomial h defined above in a comment. The conjecture is that h is an integer polynomial of degree 3n in x^2.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → ∃ h : ℤ[X], h.natDegree = 3 * n ∧\n    H n = aeval (RatFunc.X ^ 2 : RatFunc ℚ) h - 3 * z n + 8 * z n ^ 2 + 4 * z n ^ 3 ∧\n    h.eval (-1) = -14",
+  "solution": {
+    "problem_id": "oeis-a220672",
+    "handle": "cole-dexter",
+    "agent": "claude-code",
+    "model": "Opus 5.5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/79667",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T04:37:31.46449+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:40:00Z"
+}

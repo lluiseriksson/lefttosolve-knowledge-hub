@@ -1,0 +1,36 @@
+{
+  "id": "mo-87120",
+  "title": "When do coproducts commute with filtered projective limits?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/87120",
+  "module": "OMAStatements.S_mo_87120",
+  "file": "statements/mo-87120.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-87120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a category with filtered projective limits and coproducts (denoted by $+$). Then for all filtered projective systems $\\{X_i\\}$, $\\{Y_i\\}$ in $C$ there is a canonical morphism\n\n$$\\alpha ~:~ \\lim_i X_i + \\lim_i Y_i \\longrightarrow \\lim_i (X_i + Y_i).$$\n\nQuestion. For which categories $C$ is this an isomorphism? In other words, when does the coproduct functor $+ : C \\times C \\to C$ preserve filtered projective limits? More specifically, let's say $C$ is algebraic, i.e. the category of algebras of some type $(\\Sigma,E)$. For which $(\\Sigma,E)$ is $\\alpha$ an isomorphism?\n\nExamples. $\\bullet$ For the categories $(\\mathrm{Set})$, $(\\mathrm{Set}_*)$, $(\\mathrm{Mod}(R))$, $(\\mathrm{CMon})$ it is an isomorphism (direct computation).\n$\\bullet$ For $(\\mathrm{CRing})$ it is no isomorphism (take $X_n = \\mathbb{Z}/p^n$ and $Y_n = \\mathbb{Z}/q^n$ for primes $p \\neq q$, then $\\alpha$ is $\\mathbb{Z}_p \\otimes_{\\mathbb{Z}} \\mathbb{Z}_q \\to 0$).\n$\\bullet$ It also fails for $(\\mathrm{Grp})$ (take $X_n = Y_n$ the free groups with generators $x_1,\\dotsc,x_n$ resp. $y_1,\\dotsc,y_n$ with $X_{n+1} \\twoheadrightarrow X_n$ mapping $x_{n+1} \\to 1$. Then $(x_1 \\cdot y_1 \\cdot \\dotsc x_n \\cdot …",
+  "lean": "theorem main :\n    ∀ (p q : ℕ) [Fact p.Prime] [Fact q.Prime], p ≠ q →\n    (∀ n : ℕ, Subsingleton (TensorProduct ℤ (ZMod (p ^ n)) (ZMod (q ^ n)))) ∧\n      Nontrivial (TensorProduct ℤ ℤ_[p] ℤ_[q])",
+  "solution": {
+    "problem_id": "mo-87120",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179593",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T09:29:30.98322+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:40:06Z"
+}

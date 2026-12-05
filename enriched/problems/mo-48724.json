@@ -1,0 +1,36 @@
+{
+  "id": "mo-48724",
+  "title": "convergence of finite difference method for boundary value ODE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/48724",
+  "module": "OMAStatements.S_mo_48724",
+  "file": "statements/mo-48724.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-48724.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have to solve $d^2y/dx^2= f(y,x)$ where $f$ is Lipschitz and $y(0) =a, y(1) =b$, using finite difference method, i.e., by discretizing the problem into $y_{i+1} - 2y_i + y_{i-1} = h^2f(y_i,x_i)$, with equal spacing. How do we show it converges, i.e., $\\lim_n \\max_{i \\le n} |y(x_i) - y_i| = 0$? You can assume there is a unique twice differentiable solution, but I would like to know what happens when the solution is not unique as well. This seems quite a bit harder than the initial value problem situation.\n\nI understand this is probably a very basic question in numerical analysis, but I just couldn't find a good reference that covers this general case. There has been a paper on this subject, http://www.jstor.org/stable/2004339?seq=3, but I found their proof for the boundary value problem difficult to follow (note that the proof does not mention a or b at all).",
+  "lean": "theorem main :\n    ∀ (f : ℝ → ℝ → ℝ),\n    (∃ L : NNReal, LipschitzOnWith L (fun p : ℝ × ℝ => f p.1 p.2)\n      (Set.univ ×ˢ Set.Icc (0 : ℝ) 1)) →\n    ∀ (a b : ℝ) (y : ℝ → ℝ), IsSolution f a b y →\n    (∀ z : ℝ → ℝ, IsSolution f a b z → Set.EqOn z y (Set.Icc 0 1)) →\n    ∀ u : ℕ → ℕ → ℝ, (∀ n, IsDiscreteSolution f a b n (u n)) →\n      Filter.Tendsto (fun n => maxError y n (u n)) Filter.atTop (nhds 0)",
+  "solution": {
+    "problem_id": "mo-48724",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-48724.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T05:34:40.39989+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:39:55Z"
+}

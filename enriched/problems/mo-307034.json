@@ -1,0 +1,37 @@
+{
+  "id": "mo-307034",
+  "title": "Intersection of two varieties in $\\mathbf{F}_q^n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/307034",
+  "module": "OMAStatements.S_mo_307034",
+  "file": "statements/mo-307034.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-307034.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we identify $\\mathbf{F}_q^n$ with $\\mathbf{F}_{q^n}$. Let $X_n$ be the irreducible hypersurface defined by $Nx=1$ where $N$ is the norm map. There is an analogous hypersurface $X_{n-1}$ in $\\mathbf{F}_q^{n-1}$. Embed $\\mathbf{F}_q^{n-1}$ in $\\mathbf{F}_q^n$ via your favourite linear map, so that $X_{n-1}$ becomes a codimension-2 variety in $\\mathbf{F}_q^n$. Will $X_n \\cap X_{n-1}$ be nonempty?\n\nMorally I think that $X_n \\cap X_{n-1}$ ought to be an irreducible variety of codimension $3$, which should therefore contain lots of points by Lang--Weil provided $n\\geq 4$. But I don't know how to rule out $X_n \\cap X_{n-1}$ being reducible.\n\nAlgebraic geometry is very far from my usual skill set, so please have mercy on me if this question is dumb.",
+  "lean": "theorem main :\n    ∀ (F E E' : Type) [Field F] [Fintype F] [Field E] [Field E'] [Algebra F E] [Algebra F E']\n      (n : ℕ), 4 ≤ n → Module.finrank F E = n → Module.finrank F E' = n - 1 →\n      ∀ L : E' →ₗ[F] E, Function.Injective L →\n        ∃ y : E', Algebra.norm F y = 1 ∧ Algebra.norm F (L y) = 1",
+  "solution": {
+    "problem_id": "mo-307034",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179498",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T09:26:47.742651+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:39:49Z"
+}

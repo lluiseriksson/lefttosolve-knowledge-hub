@@ -1,0 +1,37 @@
+{
+  "id": "mo-168261",
+  "title": "Linear dynamical system with discontinuous coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/168261",
+  "module": "OMAStatements.S_mo_168261",
+  "file": "statements/mo-168261.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-168261.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am solving a linear dynamical system $X'=A(t) X$, where $t$ is the independent variable and $A(t)$ is a square matrix. Some of the coefficients of $A(t)$ have a discontinuity at a certain value of $t$. I have a heuristic argument as to why the solutions of this system are continuous. Namely, it goes like this: if $X$ is discontinuous, then $X'$ will involve a $\\delta$-function, which will not work if I insert it in my system. I am looking for a reference, which would give me theorems I could apply to show that the solutions are continuous.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n →\n    ∀ J : Set ℝ, IsOpen J → J.OrdConnected → J.Nonempty →\n    ∀ (A : ℝ → Matrix (Fin n) (Fin n) ℝ) (x : ℝ → Fin n → ℝ),\n      IsWeakSolutionOn A x J →\n      ∃ y : ℝ → Fin n → ℝ,\n        ContinuousOn y J ∧\n        (∀ᵐ t ∂(MeasureTheory.volume.restrict J), y t = x t) ∧\n        (∀ s ∈ J, ∀ t ∈ J,\n          y t = y s + ∫ r in s..t, (A r).mulVec (y r))",
+  "solution": {
+    "problem_id": "mo-168261",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-168261.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:34:36.219908+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:39:57Z"
+}

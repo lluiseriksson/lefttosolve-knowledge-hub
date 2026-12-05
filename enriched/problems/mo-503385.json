@@ -1,0 +1,36 @@
+{
+  "id": "mo-503385",
+  "title": "On norms such that $(x_n)$ weakly convergent to $x$ and $\\|x_n\\|\\to \\|x\\|$ imply $\\|x_n-x\\|\\to 0$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/503385",
+  "module": "OMAStatements.S_mo_503385",
+  "file": "statements/mo-503385.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503385.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us say that a norm $\\|\\cdot\\|$ on $X$ is nice if each sequence $(x_n)$ weakly convergent to $x$ with $\\|x_n\\|\\to \\|x\\|$ is norm convergent.\n\nUsing $\\|x\\|^2=\\langle x,x\\rangle$, it is easy to check that the norm of a pre-Hilbert space is nice, but $\\|\\cdot\\|_\\infty$ on $c_0$ is not nice, and each infinite dimensional pre-Hilbert space admits an equivalent norm which is not nice.\n\nI am interested in properties of a norm implying that it is nice.",
+  "lean": "theorem main : ∀ (𝕜 : Type*) [RCLike 𝕜] (E : Type*) [NormedAddCommGroup E]\n    [InnerProductSpace 𝕜 E] (x : ℕ → E) (l : E),\n    (∀ f : E →L[𝕜] 𝕜, Filter.Tendsto (fun n => f (x n)) Filter.atTop (nhds (f l))) →\n    Filter.Tendsto (fun n => ‖x n‖) Filter.atTop (nhds ‖l‖) →\n    Filter.Tendsto (fun n => ‖x n - l‖) Filter.atTop (nhds 0)",
+  "solution": {
+    "problem_id": "mo-503385",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179644",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T09:33:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:40:05Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-432960",
+  "title": "An ultrafilter on $\\omega_1$ with a nice Fubini product with an ultrafilter on $\\omega$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/432960",
+  "module": "OMAStatements.S_mo_432960",
+  "file": "statements/mo-432960.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432960.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix an ultrafilter $U$ on $\\omega$ (that is, $U$ is an ultrafilter on the Boolean algebra of all subsets of $\\omega$).\n\nLet $(f_\\alpha \\mid \\alpha < \\omega_1)$ be an increasing sequence in $\\mathbb{R}^\\omega$ w.r.t. the order $<_U$ defined by an ultrafilter $U$, that is, $f <_U g$ iff $\\{n < \\omega \\mid f(n) < g(n) \\} \\in U$.\n\nBy \"Good limit\" of an uncountable sequence of elements of an ultrafilter, for each $\\eta< \\omega_1$, we get a ultrafilter $\\mathcal{F}_\\eta$ on $\\omega_1$ such that $\\{n< \\omega \\mid \\{\\alpha < \\omega_1 \\mid f_\\eta(n) < f_\\alpha(n) \\} \\in \\ \\mathcal{F}_\\eta \\} \\in U $.\n\nMy question is: Is there an ultrafilter $\\mathcal{F}$ on $\\omega_1$ such that $\\{ \\eta < \\omega_1 \\mid \\{n< \\omega \\mid \\{\\alpha < \\omega_1 \\mid f_\\eta(n) < f_\\alpha(n) \\} \\in \\ \\mathcal{F} \\} \\in U \\} \\in \\mathcal{F}$ ?",
+  "lean": "theorem main : ∀ (U : Ultrafilter ℕ) (f : Index → ℕ → ℝ),\n    (∀ a b : Index, a < b → {n : ℕ | f a n < f b n} ∈ U) →\n    ∃ F : Ultrafilter Index,\n      {η : Index | {n : ℕ | {a : Index | f η n < f a n} ∈ F} ∈ U} ∈ F",
+  "solution": {
+    "problem_id": "mo-432960",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179601",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T09:33:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:39:44Z"
+}

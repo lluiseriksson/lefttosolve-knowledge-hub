@@ -1,0 +1,37 @@
+{
+  "id": "mo-498362",
+  "title": "Subgroups of $S_\\omega$, without (CH)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/498362",
+  "module": "OMAStatements.S_mo_498362",
+  "file": "statements/mo-498362.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498362.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the collection $\\omega$ of non-negative integers, we let $S_\\omega$ be the group of bijections $f:\\omega\\to\\omega$ with composition, and we let $F_\\omega$ be the (normal) subgroup of $S_\\omega$ consisting of bijections with finite support, that is $$F_\\omega = \\{\\pi\\in S_\\omega: (\\exists N\\in \\omega)(\\forall k\\geq N)\\pi(k) = k\\}.$$ Note that $F_\\omega$ is countably infinite, and every group of smaller cardinality (i.e., every finite group) is isomorphic to a subgroup of $F_\\omega$.\n\nAssuming ${\\sf (CH)}$, a similar statement holds for $S_\\omega$:\n\n(S) Every group of cardinality $< 2^{\\aleph_0}$ is isomorphic to a subgroup of $S_\\omega$.\n\nDoes (S) also hold if we do not assume ${\\sf (CH)}$?",
+  "lean": "theorem main :\n    (∀ (G : Type) [Group G], Cardinal.mk G < Cardinal.continuum →\n        ∃ f : G →* Equiv.Perm ℕ, Function.Injective f) ↔\n      (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum",
+  "solution": {
+    "problem_id": "mo-498362",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179670",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:33:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:39:43Z"
+}

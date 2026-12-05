@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2312.17054",
+  "title": "Some unimodal sequences of Kronecker coefficients",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2312.17054",
+  "module": "OMAStatements.S_arxiv_2312_17054",
+  "file": "statements/arxiv-2312.17054.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2312.17054.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture unimodality for some sequences of generalized Kronecker coefficients and prove it for partitions with at most two columns.\n\nWe conjecture unimodality for some sequences of generalized Kronecker coefficients and prove it for partitions with at most two columns. The proof is based on a hard Lefschetz property for corresponding highest weight spaces. We also study more general Lefschetz properties, show implications to a higher-dimensional analogue of the Alon--Tarsi conjecture on Latin squares and give related positivity results.",
+  "lean": "theorem main :\n    ∀ (d k m : ℕ) (parts : Fin d → List ℕ),\n      ∀ (hd : 3 ≤ d), Odd d → Even k → m ≤ k ^ d / 2 →\n      (∀ i, (parts i).sum = m ∧ (parts i).Pairwise (· ≥ ·) ∧\n        ∀ r ∈ parts i, 0 < r ∧ r ≤ k) →\n      let a := Finset.univ.sup fun i => (parts i).length\n      let b := Finset.univ.inf' (Finset.univ_nonempty_iff.mpr (show Nonempty (Fin d) from\n        ⟨⟨0, by omega⟩⟩)) fun i => (parts i).count k\n      UnimodalOn (shiftedCoefficient k d parts) (-(b : ℤ)) ((k ^ (d - 1) : ℕ) - (a : ℤ))",
+  "solution": {
+    "problem_id": "arxiv-2312.17054",
+    "handle": "avivorly",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175666",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T04:35:28.549199+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:40:01Z"
+}

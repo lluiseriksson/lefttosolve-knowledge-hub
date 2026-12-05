@@ -1,0 +1,36 @@
+{
+  "id": "mo-323927",
+  "title": "Trace of the adjoint action is an eigenvalue in $\\mathrm{U}(L)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/323927",
+  "module": "OMAStatements.S_mo_323927",
+  "file": "statements/mo-323927.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323927.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L$ be a finite-dimentional complex Lie algebra. $\\forall x \\in L$, one defines the adjoint action of $x$ on $L$ as the map\n$\\mathrm{ad}_x : L \\to L, \\text{ with } \\mathrm{ad}_x(y) = [x,y]$\nfor any $y$ in $L$. Let $tr (\\mathrm{ad}_x)$ be the trace of the adjoint action of $x$ on $L$ for any $x \\in L$. I'm interested in the following question. \n\nIs there a non-zero element $e$ in the universal enveloping algebra $\\mathrm{U}(L)$ such that\n$$xe-ex = tr (\\mathrm{ad}_x)e$$\nin $\\mathrm{U}(L)$, for any $x \\in L$.\n\nI only know that it is true in the following special cases.\n\n(1) The trace of the adjoint action is zero, eg. $L$ is semisimple or nilpotent.\n\n(2) $\\exists$ $n$, such that $L^n$(the $n$th term of lower central series) $\\subseteq$ the center of $L^1 = [L,L]$.\n\n(3) $\\exists$ $n$ and $\\{e_1,\\dots,e_m\\}$ is a basis of $L^n$, such that \n$$e = \\sum_{\\sigma \\in S_m} (-1)^{|\\sigma|} e_{\\sigma1} \\cdots e_{\\sigma m}$$\nis a non-zero element in $\\mathrm{U}(L)$.",
+  "lean": "theorem main : ∀ (L : Type) [LieRing L] [LieAlgebra ℂ L] [FiniteDimensional ℂ L],\n    ∃ e : UniversalEnvelopingAlgebra ℂ L, e ≠ 0 ∧ ∀ x : L,\n      UniversalEnvelopingAlgebra.ι ℂ x * e - e * UniversalEnvelopingAlgebra.ι ℂ x =\n        LinearMap.trace ℂ L (LieAlgebra.ad ℂ L x) • e",
+  "solution": {
+    "problem_id": "mo-323927",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175633",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:35:29.996134+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:40:00Z"
+}

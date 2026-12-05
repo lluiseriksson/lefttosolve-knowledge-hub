@@ -1,0 +1,37 @@
+{
+  "id": "mo-445584",
+  "title": "Is $f^{-a}$ locally integrable if $f\\geq 0$ has a unique stationary point ( a minimum) at which the Hessian is positive definite, $0<a<d/2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/445584",
+  "module": "OMAStatements.S_mo_445584",
+  "file": "statements/mo-445584.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-445584.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $0<a<d/2$, let $B$ be the unit ball in $\\mathbb{R}^{d}$ centered at the origin, and let $f:B \\to [0,\\infty[$ be a a smooth function such that\n\n(1) $f(x)\\geq f(0).$\n\n(2) $\\nabla f(x)\\neq 0,\\quad \\forall x\\neq 0.$\n\n(3) The Hessian matrix $D^2 f(0)$ is positive definite.\n\nI am trying to prove $f^{-a}$ is integrable on $B$. I am obviously interested in the case $f(0)=0$.\n\nSince $0$ is a minimum of $f$ we necessarily have $\\nabla f(0)=0$. So there exists $\\xi \\in B$ such that\n$$f(x)=f(0)+x^T D^2 f(0) x+ \\sum_{|\\alpha|=3}\\frac{x^{\\alpha}}{\\alpha !} D^{\\alpha}f(\\xi),\\quad x \\in B.$$\n\nSince $D^2f(0)$ is positive definite, there exists $C>0$ such that $x^T D^2f(0)x\\geq C|x|^2$. And, for $x \\in B^{\\prime}$, a small enough ball centered at $0$, we have\n$$|\\sum_{|\\alpha|=3}\\frac{x^{\\alpha}}{\\alpha !} D^{\\alpha}f(\\xi)|<\\frac{1}{2} C|x|^2. \\qquad (1)$$ So, for $x \\in B^{\\prime}$, we have\n$$f(x)\\geq \\frac{1}{2} C|x|^2.$$\n\nSo we have the integral\n\n$$\\int_{B^{\\prime}}f^{-a} \\lesssim \\int_{B^{\\prime}}|x|^{-2 a}dx.$$\nWe are done with this part by the assumption $2a<d$.\n\nWhat about the easier integral\n$$\\int_{B\\setminus B^{\\prime}}f^{-a}$$\n\nEdit: I think the answer to my question is simple. This …",
+  "lean": "theorem main : ∀ (d : ℕ) (a : ℝ) (f : EuclideanSpace ℝ (Fin d) → ℝ),\n    0 < a → a < d / 2 →\n    ContDiffOn ℝ ∞ f (ball 0 1) →\n    (∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin d)) 1, 0 ≤ f x) →\n    (∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin d)) 1, f 0 ≤ f x) →\n    (∀ x ∈ ball (0 : EuclideanSpace ℝ (Fin d)) 1, x ≠ 0 → fderiv ℝ f x ≠ 0) →\n    (∀ v : EuclideanSpace ℝ (Fin d), v ≠ 0 → 0 < fderiv ℝ (fderiv ℝ f) 0 v v) →\n    LocallyIntegrableOn (fun x => f x ^ (-a)) (ball 0 1) volume",
+  "solution": {
+    "problem_id": "mo-445584",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179648",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:33:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:39:45Z"
+}

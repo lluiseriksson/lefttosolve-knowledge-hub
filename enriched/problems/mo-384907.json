@@ -1,0 +1,37 @@
+{
+  "id": "mo-384907",
+  "title": "Regular conjugacy classes and irreducible representations in the infinite, projective case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/384907",
+  "module": "OMAStatements.S_mo_384907",
+  "file": "statements/mo-384907.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384907.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be an algebraically closed field and $G$ a (not necessarily finite) group. Let $\\alpha\\colon G\\times G\\to k^*$ be a multiplier, meaning that\n\n• $\\alpha(s,t)\\alpha(st,r)=\\alpha(s,tr)\\alpha(t,r)$ for all $s,t,r\\in G$;\n\n• $\\alpha(e,s)=\\alpha(s,e)=1$ for all $s\\in G$.\n\nAn element $a\\in G$ is said to be $\\alpha$-regular if $\\alpha(x,a)=\\alpha(a,x)$ for all $x$ in the centralizer of $a$ in $G$. Note that conjugation preserves $\\alpha$-regularity, so we may speak of $\\alpha$-regular conjugacy classes.\n\nA projective $\\alpha$-representation of $G$ is a map $\\pi\\colon G\\to GL(n,k)$ satisfying\n$$\\pi(s)\\pi(t)=\\alpha(s,t)\\pi(s,t)$$\nfor all $s,t\\in G$. In the case of the trivial multiplier $\\alpha\\equiv 1$, we get ordinary linear representations.\n\nI would like to know, for a given $\\alpha$, how abundant $\\alpha$-regular conjugacy classes are.\n\nAs I understand, when $G$ is finite, the number of irreducible linear representations of $G$ is equal to the number of conjugacy classes of $G$. Furthermore, the number of irreducible projective $\\alpha$-representations of $G$ is equal to the number of $\\alpha$-regular conjugacy classes of $G$.\n\nWith this in mind, let me start by asking:\n\nQuestion …",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] [IsAlgClosed k] (G : Type*) [Group G]\n    (α : G → G → kˣ),\n    (∀ s t r : G, α s t * α (s * t) r = α s (t * r) * α t r) →\n    (∀ s : G, α 1 s = 1 ∧ α s 1 = 1) →\n    ∀ a g : G, (∀ x : G, x * a = a * x → α x a = α a x) →\n      ∀ x : G, x * (g * a * g⁻¹) = (g * a * g⁻¹) * x →\n        α x (g * a * g⁻¹) = α (g * a * g⁻¹) x",
+  "solution": {
+    "problem_id": "mo-384907",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179519",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T09:26:44.97199+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:40:07Z"
+}

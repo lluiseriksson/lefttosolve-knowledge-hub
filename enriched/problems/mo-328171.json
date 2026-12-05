@@ -1,0 +1,36 @@
+{
+  "id": "mo-328171",
+  "title": "About $E(G)$ for a finite $p$-group $G$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/328171",
+  "module": "OMAStatements.S_mo_328171",
+  "file": "statements/mo-328171.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-328171.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For any group $G$, the absolute center $L(G)$ of $G$ is defined as\n$$L(G) = \\lbrace g\\in G\\mid \\alpha(g)=g,\\forall\\alpha\\in Aut(G)\n\\rbrace$$, where $Aut(G)$ denote the group of all automorphisms of\n$G$. An automorphism $\\alpha$ of $G$ is called an absolute central\nautomorphism if $g^{-1}\\alpha(g)\\in L(G)$ for all $g\\in G$. Let\n$Var(G)$ denote the group of all absolute central automorphisms of\n$G$. Let\n$$C_{Aut(G)}(Var(G))= \\lbrace \\alpha\\in Aut(G)\\mid\\alpha\\beta =\n\\beta\\alpha, \\forall\\beta \\in Var(G)\\rbrace$$ denote the centralizer\nof $Var(G)$ in $Aut(G)$.\nLet $$E(G)=[G,C_{Aut(G)}(Var(G))]=\\langle g^{-1}\\alpha(g)\\mid g\\in\nG, \\alpha\\in C_{Aut(G)}(Var(G))\\rangle.$$ One can easily see that\n$E(G)$ is a characteristic subgroup of $G$ containing the derived\ngroup $G^{\\prime}=[G,Inn(G)]$. Let $G$ be a finite $p$-group, how to calculate $E(G)$ in GAP?",
+  "lean": "theorem main : ∀ (G : Type*) [Group G], (E G).Characteristic ∧ commutator G ≤ E G",
+  "solution": {
+    "problem_id": "mo-328171",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179518",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T09:26:47.948653+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:39:48Z"
+}

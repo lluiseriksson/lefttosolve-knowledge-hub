@@ -1,0 +1,37 @@
+{
+  "id": "mo-416024",
+  "title": "Solving $x^k+y^k+z^k=w^k$ non-trivially in strictly positive integers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/416024",
+  "module": "OMAStatements.S_mo_416024",
+  "file": "statements/mo-416024.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416024.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the equation $x^k+y^k+z^k=w^k$ in $x$, $y$, $z$ and $w$ with $k\\in\\mathbb{N}_{\\geq2}$.\n\nIf we look for solutions that are strictly positive and non-trivial i.e. $x\\neq-y$, $x\\neq w$ etc... then using Mathematica it's easy to find solutions for $2\\leq k\\leq4$ but not for $k\\geq5$:\n\n$$\n\\begin{equation}\n\\begin{aligned}\n&\\{k=2:\\{x\\to 6,y\\to 3,z\\to 2,w\\to 7\\}\\},\\\\ &\\{k=3:\\{x\\to 6,y\\to 8,z\\to 1,w\\to 9\\}\\},\\\\ &\\{k=4:\\{x\\to 18796760,y\\to 2682440,z\\to 15365639,w\\to 20615673\\}\\}\n\\end{aligned}\n\\end{equation}\n$$\n\nFor $k=2$ we also have an infinite number of non-trivial solutions - see this answer for a complete parametrisation.\n\nThis raises the questions:\n\nFor $k=3,4$ does the equation have an infinite number of strictly positive non-trivial solutions?\n\nFor $k\\geq5$ can it be proved that there are no strictly positive non-trivial solutions?\n\nAnalogous to the case for FLT, that the 4-variable ABC conjecture could show that we have only finitely many non-trivial solutions for $k$ large enough but I haven't worked this out in detail.\n\nUpdate: After Alexander Kalmynin's comment it occurred to me that $k=3$ and $k=4$ could have parametrisations. On searching I found this answer for $k=3$ …",
+  "lean": "theorem main : Set.Infinite {p : ℕ × ℕ × ℕ × ℕ | 0 < p.1 ∧ 0 < p.2.1 ∧ 0 < p.2.2.1 ∧ 0 < p.2.2.2 ∧\n    Nat.gcd (Nat.gcd p.1 p.2.1) (Nat.gcd p.2.2.1 p.2.2.2) = 1 ∧\n    p.1 ^ 3 + p.2.1 ^ 3 + p.2.2.1 ^ 3 = p.2.2.2 ^ 3}",
+  "solution": {
+    "problem_id": "mo-416024",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176585",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:33:21.222398+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:39:58Z"
+}

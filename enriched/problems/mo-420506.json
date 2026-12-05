@@ -1,0 +1,37 @@
+{
+  "id": "mo-420506",
+  "title": "Is every quasi-nilpotent element in a C$^*$-algebra a norm-limit of nilpotent elements?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/420506",
+  "module": "OMAStatements.S_mo_420506",
+  "file": "statements/mo-420506.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420506.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a C$^*$-algebra. I have seen theorems either stating or implying that if $A$ is the algebra of bounded linear operators on a separable Hilbert space (Herrero et al.), or the Calkin algebra, or an AF-C$^*$-algebra (Skoufranis), then every quasi-nilpotent element in $A$ is a norm-limit of nilpotent elements. Is the general case known: is every quasi-nilpotent element in a C$^*$-algebra a norm-limit of nilpotent elements?",
+  "lean": "theorem main : ∀ (A : Type) [CStarAlgebra A] (a : A),\n    spectralRadius ℂ a = 0 → a ∈ closure {x : A | IsNilpotent x}",
+  "solution": {
+    "problem_id": "mo-420506",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179526",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:26:44.331749+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:40:08Z"
+}
