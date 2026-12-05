@@ -1,0 +1,37 @@
+{
+  "id": "mo-470400",
+  "title": "Estimating a solution to Euler-type ODE #2",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/470400",
+  "module": "OMAStatements.S_mo_470400",
+  "file": "statements/mo-470400.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470400.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a similar question to this but with a different ODE.\n\nLet $f$ be a continuous function in $L^2([1,\\infty)$ satisfying $\\sup_{r\\geq 1} r|f(r)| <\\infty$. Let $\\ell$ be a positive integer, $R>1$, and $a$ be a real number.\n\nLet $u(r)$ be a function on $[R,\\infty)$ solving the following IVP:\n$$(r^2-1)u''(r)+2ru'(r) - \\ell(\\ell+1) u(r) = f(r), \\quad r\\in [R,\\infty)$$\n$$u(R)= a, \\quad \\lim_{r\\to \\infty} u(r) = 0$$\n\nWe should be able to estimate the solution $u$ by $f$ and $a$. I want to understand precisely how $\\ell$ will appear in this estimate.\n\nI am speculating the following: there exists a constant $C$ independent of $\\ell$, $a$, $u$ and $f$ satisfying\n$$\\ell \\sup_{r\\geq R}r|u(r)| + \\sup_{r\\geq R}r^2|u'(r)| \\leq C(\\ell^{-1}\\sup_{r\\geq R} r|f(r)| + \\ell^{-1}\\lVert f\\rVert_{L^2} + \\ell|a|)$$\n\nCan anyone verify if this is true? How would I prove this estimate (or the correct one in case the above is incorrect)?\n\nThe solutions to the homogeneous problem are the Legendre polynomials of the first and second kind $P_{\\ell}$, $Q_{\\ell}$. We can use the method variation of parameters to get\n\n$$u(r) = AQ_{\\ell}(r) + P_{\\ell}(r) \\int_{r}^{\\infty} Q_{\\ell}(t) f(t)W(t)^{-1}(t^2-1)^{-1}dt …",
+  "lean": "theorem main :\n    ∀ R : ℝ, 1 < R → ∃ C : ℝ, 0 < C ∧\n      ∀ (ℓ : ℕ), 0 < ℓ → ∀ (a : ℝ) (f u du ddu : ℝ → ℝ),\n        ContinuousOn f (Ici (1 : ℝ)) →\n        MemLp f 2 (volume.restrict (Ici (1 : ℝ))) →\n        BddAbove ((fun r : ℝ => r * |f r|) '' Ici (1 : ℝ)) →\n        (∀ r ∈ Ici R, HasDerivWithinAt u (du r) (Ici R) r ∧\n          HasDerivWithinAt du (ddu r) (Ici R) r ∧\n          (r ^ 2 - 1) * ddu r + 2 * r * du r -\n            (ℓ : ℝ) * ((ℓ : ℝ) + 1) * u r = f r) →\n        u R = a → Filter.Tendsto u Filter.atTop (𝓝 0) →\n        (ℓ : ℝ) * sSup ((fun r : ℝ => r * |u r|) '' Ici R) +\n          sSup ((fun r : ℝ => r ^ 2 * |du r|) '' Ici R) ≤\n          C * ((ℓ : ℝ)⁻¹ * sSup ((fun r : ℝ => r * |f r|) '' Ici R) +\n            (ℓ : ℝ)⁻¹ * (eLpNorm f 2 (volume.restrict (Ici (1 : ℝ)))).toReal +\n            (ℓ : ℝ) * |a|)",
+  "solution": {
+    "problem_id": "mo-470400",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174493",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T03:56:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:06:26Z"
+}

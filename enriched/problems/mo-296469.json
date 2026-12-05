@@ -1,0 +1,36 @@
+{
+  "id": "mo-296469",
+  "title": "Structure of modules over Iwasawa algebra $\\mathbb{Z}_p[[T]]$ when taken mod $p$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/296469",
+  "module": "OMAStatements.S_mo_296469",
+  "file": "statements/mo-296469.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-296469.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A \\in M_n(\\mathbb{Z}_p)$ be a nonsingular matrix which is nilpotent mod $p$, so $A^r \\in pM_n(\\mathbb{Z}_p)$ for some $r$. Then $\\mathbb{Z}_p[[T]]$ acts on $\\mathbb{Z}_p^n$ with $T$ acting by $A$. If I take $M/pM$, or equivalently tensor with $\\mathbb{F}_p[[T]]$, then since $\\mathbb{F}_p[[T]]$ is a local ring I get a decomposition of the form $\\bigoplus_i \\mathbb{F}_p[[T]]/(T^{n_i})$. However, the structure theorem for modules over the Iwasawa algebra tells us that there is a quasi-isomorphism (i.e. a $\\mathbb{Z}_p[[T]]$-module map with finite kernel and cokernel)\n$$M \\to \\bigoplus_{i} \\mathbb{Z}_p[[T]]/(f_i(T)^{n_i})$$\nwhere the $f_i$ are either distinguished polynomials (there is no free part and no $p$-torsion do to the initial assumptions on $M$). If I take the module $\\bigoplus_{i} \\mathbb{Z}_p[[T]]/(f_i(T)^{n_i})$ and reduce mod $p$ to get an $\\mathbb{F}_p[[T]]$-module, then it's already in the form $\\bigoplus_i \\mathbb{F}_p[[T]]/(\\bar{f}_i(T)^{n_i})$ (where the $\\bar{f}_i$'s are just powers of $T$ since the $f_i$ were distinguished polynomials). \n\nMy question is, is the $\\mathbb{F}_p[[T]]$-module I get by reducing $\\bigoplus_{i} \\mathbb{Z}_p[[T]]/(f_i(T)^{n_i})$ mod …",
+  "lean": "theorem main :\n    ∃ (M D P : Matrix (Fin 2) (Fin 2) ℤ_[2]),\n      D = diagonal ![2, 4] ∧ M.det ≠ 0 ∧ D.det ≠ 0 ∧\n      (M.map PadicInt.toZMod) ^ 2 = 0 ∧\n      P * M = D * P ∧\n      Function.Injective (fun x => P *ᵥ x) ∧\n      (∀ x : Fin 2 → ℤ_[2], ∃ b : Fin 2, ∃ y : Fin 2 → ℤ_[2],\n        x = ![(b.val : ℤ_[2]), 0] + P *ᵥ y) ∧\n      ¬ (∃ e : (Fin 2 → ZMod 2) ≃ₗ[ZMod 2] (Fin 2 → ZMod 2),\n          ∀ x, e ((M.map PadicInt.toZMod) *ᵥ x) = (D.map PadicInt.toZMod) *ᵥ e x)",
+  "solution": {
+    "problem_id": "mo-296469",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174344",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T03:52:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:06:35Z"
+}

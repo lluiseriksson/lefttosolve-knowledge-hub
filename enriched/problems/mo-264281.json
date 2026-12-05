@@ -1,0 +1,36 @@
+{
+  "id": "mo-264281",
+  "title": "Translations of rings of integers by algebraic integers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/264281",
+  "module": "OMAStatements.S_mo_264281",
+  "file": "statements/mo-264281.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264281.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am curious about a set of related elementary questions in algebraic number theory about translations of rings of integers of number fields by elements algebraic over them. The most basic one is this: suppose that $L / K$ is an extension of number fields, and $\\alpha$ is an element of the ring of integers $\\mathcal{O}_{L}$ with $\\alpha \\notin K$. Then for how many elements $t \\in \\mathcal{O}_{K}$ is $\\alpha + t$ a unit in $\\mathcal{O}_{L}$? I strongly suspect that there can only be finitely many such $t \\in \\mathcal{O}_{K}$ (it is easy to show that this is the case when $K = \\mathbb{Q}$ or $K$ is an imaginary quadratic field so that it has finitely many units), but I don't see how to prove this.\n\nA more general question would be the following. Given a finite set $S$ of primes of $K$ and $\\alpha \\in \\mathcal{O}_{L} \\setminus \\mathcal{O}_{K}$ as before, for how many $t \\in \\mathcal{O}_{K}$ is the ideal $(\\alpha + t) \\subset \\mathcal{O}_{L}$ divisible only by primes lying over $S$?",
+  "lean": "theorem main :\n    ∀ (L : Type) [Field L] [NumberField L] (K : Subfield L) (α : 𝓞 L),\n      (α : L) ∉ K →\n        Set.Finite {t : 𝓞 L | (t : L) ∈ K ∧ IsUnit (α + t)}",
+  "solution": {
+    "problem_id": "mo-264281",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174388",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T03:52:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:06:30Z"
+}

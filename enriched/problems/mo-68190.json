@@ -1,0 +1,36 @@
+{
+  "id": "mo-68190",
+  "title": "BM and interpretation of stopping time sigma algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/68190",
+  "module": "OMAStatements.S_mo_68190",
+  "file": "statements/mo-68190.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-68190.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $H$ and $K$ are open subsets of $\\mathbb{R}^d$ containing the origin with $H\\subset K$, $B_t$ a standard Brownian motion starting at the origin, $\\mathcal{F}_t$ its canonical filtration, and $\\tau_H$ and $\\tau_K$ the first exit times.\n\nFor some fixed time $t>0$, I'm having trouble interpreting the r.v. $\\mathbb{E}[1_{t\\leq \\tau_K}|\\mathcal{F}_{t\\wedge\\tau_H}]$. Specifically, if I'm given some event $E$ (not necessarily $\\mathcal{F}_{t\\wedge\\tau_H}$-measurable), is there a way to interpret the expectation $\\mathbb{E}[1_E\\mathbb{E}[1_{t\\leq \\tau_K}|\\mathcal{F}_{t\\wedge\\tau_H}]]$?\n\nI understand the abstract definition of conditional expectation, and I apologize for the somewhat imprecise phrasing, but I'm looking for some intuition on how to interpret conditioning on such a stopping time $\\sigma$-algebra. Thank you.",
+  "lean": "theorem main : ∀ (Ω : Type u) [m₀ : MeasurableSpace Ω] (μ : Measure Ω)\n    [IsProbabilityMeasure μ] (m : MeasurableSpace Ω), m ≤ m₀ →\n    ∀ A E : Set Ω, MeasurableSet[m₀] A → MeasurableSet[m₀] E →\n    ((∫ x, eventIndicator E x * (μ[eventIndicator A | m]) x ∂μ) =\n      (∫ x, (μ[eventIndicator E | m]) x * (μ[eventIndicator A | m]) x ∂μ)) ∧\n    ((∫ x, eventIndicator E x * (μ[eventIndicator A | m]) x ∂μ) =\n      (∫ x, eventIndicator A x * (μ[eventIndicator E | m]) x ∂μ))",
+  "solution": {
+    "problem_id": "mo-68190",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174214",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T03:49:50.832562+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:06:33Z"
+}

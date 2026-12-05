@@ -1,0 +1,36 @@
+{
+  "id": "mo-139918",
+  "title": "Techniques for showing optimality of given packing",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/139918",
+  "module": "OMAStatements.S_mo_139918",
+  "file": "statements/mo-139918.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-139918.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are some natural packing problems that have been asked in mathematics. Some of them are:\n\n1)How many balls can be placed with in a cube?\n\n2)How many equidistant points can be place on the surface of a sphere?\n\n3)How many code points can one have asymptotically for a length n code with minimum distance(itself defined in various ways) d over an alphabet of size q?\n\nThere are many other generalizations to packing in spaces of different characteristics.\n\nMy question is given a packing, what are some of the most useful (avoiding exhaustive search) techniques available to show that packing is NOT optimal?",
+  "lean": "theorem main :\n  ∀ (X : Type u) [Fintype X] (R : X → X → Prop)\n      (S : Finset X) (B : ℕ),\n    (∀ x : X, R x x) →\n    (∀ x y : X, R x y → R y x) →\n    IsPacking R S →\n    (∀ x ∈ S, (forbidden R x).card ≤ B) →\n    S.card * B < Fintype.card X →\n      ∃ T : Finset X,\n        S ⊆ T ∧ IsPacking R T ∧ S.card < T.card",
+  "solution": {
+    "problem_id": "mo-139918",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174184",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T03:49:52.095544+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:06:36Z"
+}

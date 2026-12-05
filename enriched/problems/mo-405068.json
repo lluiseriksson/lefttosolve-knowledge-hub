@@ -1,0 +1,37 @@
+{
+  "id": "mo-405068",
+  "title": "Division algorithm for multivariable power series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/405068",
+  "module": "OMAStatements.S_mo_405068",
+  "file": "statements/mo-405068.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-405068.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{Z}_p$ be the ring of $p$-adic integers. Consider the ring $R=\\mathbb{Z}_p[[T]]$. Let $f,g \\in R$ and assume that $f=a_0+a_1T+...$ with $a_i \\in p\\mathbb{Z}_p$ for $0\\le i \\le n-1$, but $a_n \\notin p\\mathbb{Z}_p$. Then we may uniquely write $$g=qf+r$$ where $q \\in R$ and $r \\in \\mathbb{Z}_p[T]$ is a polynomial of degree at most $n-1$\n\nThe proof of this result may be found in Washington's \"Introduction to Cyclotomic Fields\". I am interested in a division algorithm for the ring $S=\\mathbb{Z}_p[[T_1, T_2,...,T_m]]$. Is there an appropriate formulation of something like the above result for this ring $S$?",
+  "lean": "theorem main : ∀ (p m : ℕ) [Fact p.Prime]\n    (f g : MvPowerSeries (Fin m) (PadicInt p)),\n    IsUnit (MvPowerSeries.constantCoeff f) → ∃! q, q*f=g",
+  "solution": {
+    "problem_id": "mo-405068",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174304",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T03:53:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:06:29Z"
+}

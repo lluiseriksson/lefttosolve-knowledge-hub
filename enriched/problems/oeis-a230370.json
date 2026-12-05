@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a230370",
+  "title": "A230370: Voids left after packing 3 curves coins patterns (3c3s type) into fountain of coins base n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 8,
+  "points": 24,
+  "ref": "https://oeis.org/A230370",
+  "module": "OMAStatements.S_oeis_a230370",
+  "file": "statements/oeis-a230370.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a230370.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "G.f.: x^3*(11*x^8 - 5*x^7 - 21*x^6 + 6*x^5 + 9*x^4 + x^2 + 3*x + 3)/((1-x)*(1-x^2)^2) (conjectured). Ralf Stephan, Oct 19 2013",
+  "lean": "theorem main :\n    PowerSeries.mk (fun n => a n) * ((1 - X) * (1 - X ^ 2) ^ 2) =\n      X ^ 3 * (11 * X ^ 8 - 5 * X ^ 7 - 21 * X ^ 6 + 6 * X ^ 5 + 9 * X ^ 4 + X ^ 2 + 3 * X + 3)",
+  "solution": {
+    "problem_id": "oeis-a230370",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174483",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-05T03:56:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:06:26Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-462475",
+  "title": "Positive boolean satisfiability problem : finding minimal solutions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/462475",
+  "module": "OMAStatements.S_mo_462475",
+  "file": "statements/mo-462475.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462475.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider, over a finite set of boolean variables $X$, a Boolean system in CNF (conjunctive normal form) whose clauses only contain non-negated literals.\n\nFor every assignment of the variables which satisfies the system, one may consider the set of variables equal to true : these form a subposet of the poset of all variables.\n\nQA) I would like to know the complexity (NP-complete, #P-complete etc.) of the following problems: find a satisfying assignment of the variables such that the set of variables to true is\n\n• minimal with respect to inclusion\n\n• of minimum cardinal among all solutions\n\nQB) Can one construct such a system with both several inclusion-minimal solutions of non minimal cardinal and several cardinal-minimal solutions?\n\nI am especially interested in those systems with the following \"planarity / connectedness restrictions\": the variables are the vertices of a planar graph whose faces have degree 4\nand the variables in any clause must form a connected subgraph.\n\nWhat do questions A and B become in this context?\n\nPS : I am rather new to these satisfiability questions, I consulted a few references online (relevant Wikipédia pages, the \"Handbook of satisfiability\", courses …",
+  "lean": "theorem main :\n    ∃ (n : ℕ) (C : List (Finset (Fin n))) (T₁ T₂ U₁ U₂ : Finset (Fin n)),\n      T₁ ≠ T₂ ∧ U₁ ≠ U₂ ∧\n      -- `T₁` and `T₂` are solutions of minimum cardinality\n      (∀ c ∈ C, (c ∩ T₁).Nonempty) ∧ (∀ c ∈ C, (c ∩ T₂).Nonempty) ∧\n      (∀ S : Finset (Fin n), (∀ c ∈ C, (c ∩ S).Nonempty) → T₁.card ≤ S.card ∧ T₂.card ≤ S.card) ∧\n      -- `U₁` and `U₂` are inclusion-minimal solutions\n      (∀ c ∈ C, (c ∩ U₁).Nonempty) ∧ (∀ c ∈ C, (c ∩ U₂).Nonempty) ∧\n      (∀ S : Finset (Fin n), S ⊂ U₁ → ¬ ∀ c ∈ C, (c ∩ S).Nonempty) ∧\n      (∀ S : Finset (Fin n), S ⊂ U₂ → ¬ ∀ c ∈ C, (c ∩ S).Nonempty) ∧\n      -- neither `U₁` nor `U₂` has minimum cardinality\n      (∃ S : Finset (Fin n), (∀ c ∈ C, (c ∩ S).Nonempty) ∧ S.card < U₁.card) ∧\n      (∃ S : Finset (Fin n), (∀ c ∈ C, (c ∩ S).Nonempty) ∧ S.card < U₂.card)",
+  "solution": {
+    "problem_id": "mo-462475",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174209",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T03:49:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:06:22Z"
+}

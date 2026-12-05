@@ -1,0 +1,36 @@
+{
+  "id": "mo-293692",
+  "title": "Elements of a group than can achieve all orders in its quotients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/293692",
+  "module": "OMAStatements.S_mo_293692",
+  "file": "statements/mo-293692.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293692.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a group. For different purposes I am now interested in a quite natural property that the elements in $G$ may or may not have, and I would like to ask if there is a standard terminology for that.\n\nI say that an element $g\\in G$ is nice if it has infinite order, and moreover the following holds: for every $k>0$, the image $[g]$ in $G/_{N(g^k)}$ has order $k$ (and not some smaller divisor of $k$). Here $N(g^k)$ is of course the normal closure of $g^k$.\n\nI would like to know if there is some standard terminology, and whether this property has been studied in some cases. I am interested mostly in finitely presented groups.\n\nSome examples: \n\n• \nIf $g$ is nice in some quotient of $G$, then it is nice also in $G$. \n• If $g$ has infinite order in the abelianisation of $G$, then it is nice. \n• By This paper of Baumslag, Morgan, and Shalen, many elements in the free product of two cyclic groups are nice.\n\nEdit. As pointed out by YCor in the comments, $g$ is nice iff all natural numbers may be realised as orders of $[g]$ in some quotient of $G$ (as in the title).",
+  "lean": "theorem main :\n    ∀ {G : Type} [Group G] (g : G),\n      (orderOf g = 0 ∧\n          ∀ k : ℕ, 0 < k →\n            orderOf (QuotientGroup.mk g : G ⧸ Subgroup.normalClosure {g ^ k}) = k) ↔\n        ∀ k : ℕ, 0 < k → ∃ N : Subgroup G, ∃ _ : N.Normal,\n          orderOf (QuotientGroup.mk g : G ⧸ N) = k",
+  "solution": {
+    "problem_id": "mo-293692",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174188",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T03:49:51.264849+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:06:32Z"
+}

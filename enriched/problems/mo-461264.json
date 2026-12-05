@@ -1,0 +1,36 @@
+{
+  "id": "mo-461264",
+  "title": "A variant of the social golfer problem and the kirkman schoolgirl problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/461264",
+  "module": "OMAStatements.S_mo_461264",
+  "file": "statements/mo-461264.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461264.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I came across the following simple question that seems to be open:\n\nLet $U$ be a set of $n$ elements.\nLet $P_1$ be a partition of $U$ into $k\\le n$ \"blocks\" (i.e. disjoint subsets) and let $P_2 \\ne P_1$ be another distinct partition of $U$ into $k$ blocks.\n\nQuestion: How large can we choose $k$ such that there exist $x,y \\in U$ with the property that $x$ and $y$ are contained in a block in $P_1$ and also contained in a block of $P_2$?\n\nRemarks:\n\n• An equivalent way to think about this is how large we need to choose $n$ as a function of $k$ to ensure that there exist such blocks with common elements.\n\n• Clearly, for any constant $k$, we can make $n$ large enough to ensure the existence of such $x,y$ that lie in the same block in both partitions. I am much more interested in the case where $k$ is a function that grows with $n$. For instance, is it still true if $k \\ge \\sqrt{n}$?\n\n• This seems to be related to the social golfer problem, defined as follows: \"32 golfers play golf once a week in groups of 4. Schedule these golfers to play for as many weeks as possible without any two golfers playing together in a group more than once.\" However, I could not find asymptotic bounds for …",
+  "lean": "theorem main : ∀ n k : ℕ, 2 ≤ k → k < n → (Forced n k ↔ k ^ 2 < n)",
+  "solution": {
+    "problem_id": "mo-461264",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174345",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T03:52:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:06:36Z"
+}

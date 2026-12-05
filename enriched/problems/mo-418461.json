@@ -1,0 +1,36 @@
+{
+  "id": "mo-418461",
+  "title": "Transversality of Slodowy-type slice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/418461",
+  "module": "OMAStatements.S_mo_418461",
+  "file": "statements/mo-418461.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418461.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $x$ be a nilpotent element in $\\mathfrak{g}=\\mathfrak{gl}_n$ and $y$ some arbitrary element in $\\mathfrak{g}$. Let $Z_\\mathfrak{g}(x)$ be the centralizer of $x$ in $\\mathfrak{g}$ and consider the affine space $y+Z_\\mathfrak{g}(x)$. I'd like to understand the intersection of this affine space with the nilpotent cone $\\mathcal{N}$, specifically its dimension. When $y$ is nilpotent and forms an $\\mathfrak{sl}_2$ triple with $x$ and some semisimple $h$, this is exactly the Slodowy slice and the intersection is transverse and has the expected dimension.\n\nBut this condition on $y$ seems quite restrictive, and I would like to understand how crucial it is. For example, for the case I am really interested in, suppose we do away with the nilpotency of $y$, but do assume that the commutator $[x,y]$ satisfies that $[x,y]+I$ has rank 1, (and thus, $[x,y]$ is semisimple). Can we say something about the intersection of the affine slice with the nilpotent cone in this case?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (x y : Matrix (Fin n) (Fin n) ℂ),\n      IsNilpotent x → (x * y - y * x + 1).rank = 1 → x ^ (n - 1) ≠ 0",
+  "solution": {
+    "problem_id": "mo-418461",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174210",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T03:49:51.377463+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:06:31Z"
+}

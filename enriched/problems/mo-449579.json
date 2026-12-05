@@ -1,0 +1,37 @@
+{
+  "id": "mo-449579",
+  "title": "Weight transfer proof of Turán’s theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/449579",
+  "module": "OMAStatements.S_mo_449579",
+  "file": "statements/mo-449579.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449579.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Turán’s theorem, which states that a $K_{p+1}$-free graph contains at most $(1-1/p)\\frac{N^2}{2}$ edges, can be proven in many different ways, as pointed out, for example in M. Aigner, G. M. Ziegler, Proofs from THE BOOK. One of the proofs (3rd) looks in the following way:\n\n—— The recapitulation of the proof ——\n\nStep 1. Squeeze $w$ to a clique.\n\n• Introduce some weights $w_i$ to the vertices, such that $w_i\\geq 0$ and $\\sum w_i=1$, so it can be also considered as a probability distribution $\\mathbf{w}$. Then, the aim is to maximise the Lagrangian (see discussion below) $$f(\\mathbf{w}) = \\sum\\limits_{v_iv_j\\in E} w_iw_j$$\n\n• Introduce some notion of weight transfer (actually, we take two non-connected vertices and transfer weight from the vertex with small weight to another vertex with large weight). It turns out that after this operation, the Lagrangian increases.\n\n• Repeat this procedure and note that $w$ is concentrated on a clique when we cannot do an operation.\n\nStep 2. Equidistribution on the clique.\n\n• Consider two vertices in the clique of distinct weights: $(v_i,w_i^\\ast)$ and $(v_j,w_j^\\ast)$ where $w^\\ast$ is the resulting distribution from step 1. Then we perform …",
+  "lean": "theorem main : ∀ (V : Type*) [Fintype V] (G : SimpleGraph V) (p : ℕ), 0 < p →\n    G.CliqueFree (p + 1) →\n    (G.edgeSet.ncard : ℝ) ≤ (1 - 1 / (p : ℝ)) * (Fintype.card V : ℝ) ^ 2 / 2",
+  "solution": {
+    "problem_id": "mo-449579",
+    "handle": "zarnab222-dev",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174186",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T03:49:51.237066+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:06:25Z"
+}

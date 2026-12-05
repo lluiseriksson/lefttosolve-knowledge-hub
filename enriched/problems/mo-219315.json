@@ -1,0 +1,36 @@
+{
+  "id": "mo-219315",
+  "title": "Aligned roots of irreducible polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/219315",
+  "module": "OMAStatements.S_mo_219315",
+  "file": "statements/mo-219315.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219315.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known from this famous question that the roots of a random polynomial tend to be close to the unit circle. So I was wondering in a somewhat converse sense: for an irreducible polynomial, is it possible that many roots are collinear (on a line other than the real or the imaginary axis)?\n\nNow, if we take for instance a Chebyshev polynomial $T_k(x^n-1)$, we get trivially $k$ roots on each of the $n$ rays from $O$ through each $n$th root of unity, see e.g. here for $k=5,n=7$ (left picture). But what if we want roots on a line which are not collinear with the origin, i.e. not proportional over $\\mathbb R$? (And of course mere linear shifts should be excluded, like replacing in such a polynomial $x$ by $x-1$.)\n\nWe can easily get twice four of them on vertical lines, e.g. for the minimal polynomial of $ \\dfrac{1+i}{\\sqrt[4]{2}}+(\\sqrt{2}+1)i $, which is $x^8+12 x^6+16 x^5+42 x^4+32 x^3+68 x^2+112 x+73$ (right picture).\n\nThis raises several questions (remember that it is all about irreducible polynomials, so we could talk as well of the Galois conjugates of a given algebraic number):\n\nAssuming that the pattern has no rotational symmetry and taking the word 'line' to exclude …",
+  "lean": "theorem main : ∀ k n : ℕ, 1 ≤ k → 1 ≤ n → ∀ w : ℂ, w ^ n = 1 →\n    ∃ S : Finset ℂ, S.card = k ∧ ∀ z ∈ S,\n      ((Polynomial.Chebyshev.T ℂ k).comp (X ^ n - 1)).eval z = 0 ∧\n        ∃ r : ℝ, 0 < r ∧ z = (r : ℂ) * w",
+  "solution": {
+    "problem_id": "mo-219315",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174482",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T03:56:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:06:23Z"
+}

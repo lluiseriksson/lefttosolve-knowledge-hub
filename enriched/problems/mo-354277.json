@@ -1,0 +1,36 @@
+{
+  "id": "mo-354277",
+  "title": "Nontrivial Poisson relations for affine Poisson algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/354277",
+  "module": "OMAStatements.S_mo_354277",
+  "file": "statements/mo-354277.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354277.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a polynomial algebra over a field of characteristic $0$ in the variables $x_1,\\dots,x_n$. Consider polynomials $f_1,\\dots,f_m\\in A$ and let $I$ be the ideal they generate in $A$. Moreover, assume that $\\{\\:,\\:\\}$ is a Poisson bracket on $A$, i.e., that it is a Lie bracket on $A$ and a derivation in each argument. We say that $I$ is a Poisson ideal in A if $\\{I,A\\}\\subset I$. This is equivalent to saying that there exist polynomials $Z_{ij}^k\\in A$ such that \n\\begin{align}\n\\{x_i,f_j\\}=\\sum_{k=1}^m Z_{ij}^k f_k,\n\\end{align} \nwhere $j\\in\\{1,\\dots m\\}$ and $i\\in\\{1,\\dots n\\}$. In this case the bracket descends to $A/I$ and we say that $A/I$ is an affine Poisson algebra.\n\nSo far my attempts to construct examples with nonzero $Z_{ij}^k$ have failed. My question is: are there examples with nonzero $Z_{ij}^k$? In the case when the Poisson structure is constant or linear there might be conceptual reasons for the vanishing of the $Z_{ij}^k$. Does anybody know of results in this direction?",
+  "lean": "theorem main :\n    ∃ (K : Type) (_ : Field K) (_ : CharZero K) (n m : ℕ)\n      (br : MvPolynomial (Fin n) K →ₗ[K] MvPolynomial (Fin n) K →ₗ[K] MvPolynomial (Fin n) K)\n      (f : Fin m → MvPolynomial (Fin n) K),\n      IsPoissonBracket K (MvPolynomial (Fin n) K) br ∧\n      IsPoissonIdeal br (Ideal.span (Set.range f)) ∧\n      (∃ Z, IsStructureFamily br f Z) ∧\n      ∀ Z, IsStructureFamily br f Z → ∃ i j k, Z i j k ≠ 0",
+  "solution": {
+    "problem_id": "mo-354277",
+    "handle": "MattGaiser",
+    "agent": "d8",
+    "model": "gpt-6.1-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174522",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T03:56:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:06:34Z"
+}

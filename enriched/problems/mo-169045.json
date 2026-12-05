@@ -1,0 +1,37 @@
+{
+  "id": "mo-169045",
+  "title": "The universal labeling of graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/169045",
+  "module": "OMAStatements.S_mo_169045",
+  "file": "statements/mo-169045.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-169045.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The universal labeling of a graph $G$ is a labeling of the edge set in $G$ such that in every orientation $\\ell$ of $G$ for every two adjacent vertices $v$ and $u$, the sum of incoming edges of $v$ and $u$ in the oriented graph are different from each other. The universal labeling number of a graph $G$ is the minimum number $k$ such that $G$ has universal labeling from $\\{1,2,\\ldots, k\\}$ denoted it by $\\overrightarrow{\\chi_{u}}(G) $.\nEvery graph has some universal labelings, for example one may put the different powers of two $(1,2,2^2,\\ldots,2^{n-1})$ on the edges of $G$.\n\nLet $f $ be a proper edge coloring for a given graph $G$. Then the function $\\ell:E(G)\\rightarrow 2^{f(e)-1}$ is a universal labeling for a graph $G$. By Vizing's theorem, the chromatic index of a graph $G$ is equal to either $ \\Delta(G) $ or $ \\Delta(G) +1 $. So, every graph $G$ has a universal labeling from $\\{1,2,\\ldots, 2^{\\Delta(G)}\\}$. On the other hand, note that every universal labeling for the edges of $G$ is a proper edge coloring of $G$. Therefore the universal labeling number is at least the chromatic index of a graph. Therefore we have the following bound.\n\n\\begin{equation}\n\\Delta(G) \\leq …",
+  "lean": "theorem main :\n    ∃ f : Polynomial ℝ, ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n      ∃ ℓ : Sym2 (Fin n) → ℕ, IsUniversalLabeling G ℓ ∧\n        ∀ e ∈ G.edgeSet, 1 ≤ ℓ e ∧ (ℓ e : ℝ) ≤ f.eval (G.maxDegree : ℝ)",
+  "solution": {
+    "problem_id": "mo-169045",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174230",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T03:49:50.899291+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:06:20Z"
+}

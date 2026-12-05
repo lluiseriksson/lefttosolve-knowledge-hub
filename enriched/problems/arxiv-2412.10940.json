@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2412.10940",
+  "title": "The Wehrl-type entropy conjecture for symmetric $SU(N)$ coherent states: cases of equality and stability",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Functional Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2412.10940",
+  "module": "OMAStatements.S_arxiv_2412_10940",
+  "file": "statements/arxiv-2412.10940.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2412.10940.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, the uniqueness of the minimizers remained an open problem when $N\\geq 3$.\n\nLieb and Solovej proved that, for the symmetric $SU(N)$ representations, the corresponding Wehrl-type entropy is minimized by symmetric coherent states. However, the uniqueness of the minimizers remained an open problem when $N\\geq 3$. In this note, we complete the proof of the Wehrl entropy conjecture for such representations by showing that symmetric coherent states are, in fact, the only minimizers. We also provide an application to the maximum concentration of holomorphic polynomials and deduce a corresponding Faber-Krahn inequality. A sharp quantitative form of the bound by Lieb and Solovej is also proved.",
+  "lean": "theorem main :\n    ∀ (n m : ℕ), 1 ≤ m →\n      ∀ (μ : Measure (SU n)) [IsProbabilityMeasure μ] [Measure.IsMulLeftInvariant μ],\n      ∀ Φ : ℝ → ℝ, StrictConvexOn ℝ (Set.Icc (0 : ℝ) 1) Φ →\n      ∀ ρ : Matrix (TensorIndex n m) (TensorIndex n m) ℂ,\n        ρ.PosSemidef → ρ.trace = 1 → SupportedOnSymmetricTensors ρ →\n        (((∫ U : SU n, Φ (husimi ρ U) ∂μ) =\n          ∫ s in (0 : ℝ)..1, Φ ((1 - s ^ (1 / ((n : ℝ) + 1))) ^ m)) ↔\n          ∃ z : Fin (n + 2) → ℂ, (∑ a : Fin (n + 2), ‖z a‖ ^ 2) = 1 ∧\n            ρ = coherentMatrix z)",
+  "solution": {
+    "problem_id": "arxiv-2412.10940",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174162",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T03:49:51.462023+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:06:17Z"
+}

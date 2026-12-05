@@ -1,0 +1,37 @@
+{
+  "id": "mo-487298",
+  "title": "Distance minimizing curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/487298",
+  "module": "OMAStatements.S_mo_487298",
+  "file": "statements/mo-487298.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487298.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a distance minimizing curve $\\gamma$ on a Riemannian manifold. If $\\gamma$ is only assumed to be rectifiable, is it true that $\\gamma$ is smooth? From any Riemannian geometry class, one knows that any piecewise smooth curve that is distance minimizing must be smooth. In general, is it possible to improve the regularity for such rectifiable curves?",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n      (M : Type) [EMetricSpace M] [SecondCountableTopology M] [ChartedSpace E M]\n      [IsManifold 𝓘(ℝ, E) ∞ M]\n      [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, E) x)]\n      [IsContMDiffRiemannianBundle 𝓘(ℝ, E) ∞ E (fun x : M ↦ TangentSpace 𝓘(ℝ, E) x)]\n      [IsRiemannianManifold 𝓘(ℝ, E) M]\n      (a b : ℝ) (γ : ℝ → M),\n      a ≤ b → ContinuousOn γ (Icc a b) → BoundedVariationOn γ (Icc a b) →\n      eVariationOn γ (Icc a b) = edist (γ a) (γ b) →\n      ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ γ (Icc a b)",
+  "solution": {
+    "problem_id": "mo-487298",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174260",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T03:49:50.649145+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:06:34Z"
+}
