@@ -1,0 +1,36 @@
+{
+  "id": "mo-64349",
+  "title": "Multiplying two probability distributions represented by particles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/64349",
+  "module": "OMAStatements.S_mo_64349",
+  "file": "statements/mo-64349.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-64349.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello,\n\nI have two probability distributions p1(x) and p2(x) given by (x_1i, w_1i) and (x_2i, w_2i) respectively, i.e. they are both represented by sets of particles. I need to create the pdf p(x) = p1(x) . p2(x), their product. I read that for functions supported on integers (these would be like the delta functions of the particles), multiplying is the same as convolution. But I still can't figure out how to create a new pdf represented by (x_i, w_i) from these two sets. Can somebody give me some ideas?\n\nThanks",
+  "lean": "theorem main : ∀ (X : Type) [DecidableEq X] (P Q : Particles X),\n    (∀ p ∈ P, 0 ≤ p.2) → (∀ q ∈ Q, 0 ≤ q.2) →\n    let R := matchParticles P Q\n    (∀ x, mass R x = mass P x * mass Q x) ∧\n    (0 < total R ↔ ∃ x, 0 < mass P x ∧ 0 < mass Q x) ∧\n    (0 < total R → total (normalize R) = 1 ∧\n      ∀ x, mass (normalize R) x = mass P x * mass Q x / total R)",
+  "solution": {
+    "problem_id": "mo-64349",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181661",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T11:32:01.623393+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:40:57Z"
+}

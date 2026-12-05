@@ -1,0 +1,36 @@
+{
+  "id": "mo-38952",
+  "title": "\"probabilistic\" density of primes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/38952",
+  "module": "OMAStatements.S_mo_38952",
+  "file": "statements/mo-38952.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-38952.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A certain set $\\cal P$ of primes is defined by two assumedly independent conditions:\n\nThe first condition on a prime $p$ can be characterized in terms of the type of splitting of $p$ in certain Galois extensions of $\\Bbb Q$. The natural density of the bigger set ${\\cal P}^\\prime$ of primes satisfying this condition can be estimated under the usual independence hypotheses using Cebotarev's theorem.\n\nLet $v$ be a non-zero vector in ${\\Bbb Z}^2$. For each $p\\in{\\cal P}^\\prime$ a certain $1$-dimensional subspace $V_p\\subset({\\Bbb Z}/p{\\Bbb Z})^2$ is defined. The second condition is then that $p\\in{\\cal P}$ if and only if $v\\bmod p\\in V_p$.\n\nThus, a prime $p\\in{\\cal P}^\\prime$ is actually in $\\cal P$ with \"probability\" $c_p=\\frac1{p+1}$.\n\nI am tempted to consider the quantity\n$$\n\\delta({\\cal P})=\\lim_{n\\to\\infty}\\frac\n{\\sum_{p\\in{\\cal P}^\\prime_n}\\ c_p}\n{|\\hbox{primes $\\leq n$}|}\n$$\nwhere ${\\cal P}^\\prime_n={\\cal P}^\\prime\\cap\\[1,\\ldots,n\\]$. What is unclear to me is if this may be taken as a good estimate (or \"guess\") of the natural density of $\\cal P$ or not.",
+  "lean": "theorem main :\n    ∃ (v : ℤ × ℤ) (_ : v ≠ 0),\n      (∀ p : ℕ, ∀ hp : p.Prime,\n        letI : Fact p.Prime := ⟨hp⟩\n        ∃ V : Submodule (ZMod p) (ZMod p × ZMod p),\n          Module.finrank (ZMod p) V = 1 ∧ ((v.1 : ZMod p), (v.2 : ZMod p)) ∈ V) ∧\n      Tendsto (fun n : ℕ => (n : ℝ)⁻¹ *\n        ∑ i ∈ Finset.range n, ((Nat.nth Nat.Prime i : ℝ) + 1)⁻¹) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-38952",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181315",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:29:21.315096+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:40:50Z"
+}

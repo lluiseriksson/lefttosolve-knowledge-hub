@@ -1,0 +1,37 @@
+{
+  "id": "mo-236709",
+  "title": "Conditions for continuity of non-simple eigenvectors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/236709",
+  "module": "OMAStatements.S_mo_236709",
+  "file": "statements/mo-236709.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236709.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here, https://math.stackexchange.com/a/1146455, it is noted that eigenprojections are continuous, but eigenvectors are not. Are there any conditions where the eigenvalues are not simple, but the eigenvectors are continuous?\n\nFor example, assume we're using the $\\infty$ norm and the eigenvectors are assumed to be normalized to some constant $c$. If $v_P$ and $v_Q$ are the first eigenvectors of $P$ and $Q$, then $||v_P−v_Q||_{\\infty}$ is always less than some constant, for example, $c+1$. Can we claim continuity in this case?\n\nEDIT:\n\nTo clarify, given that the eigenprojections of $P$ and $Q$, call them $R_P$ and $R_Q$, are continuous functions of $P$ and $Q$, doesn't this imply continuity of the eigenvectors under certain conditions? For example, if we note that $||R_P-R_Q||_{\\infty} < \\delta$, for some constant $\\delta$, then this implies a constant bound on $||v_P-v_Q||_{\\infty}$ as well. While continuity may not be the best term to use to describe their relationship with $P$ and $Q$, all the eigenvectors are \"close\".",
+  "lean": "theorem main : ∀ {T E : Type} [TopologicalSpace T] [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (A P : T → E →L[ℝ] E) (eigenvalue : T → ℝ) (t₀ : T) (v₀ : E),\n    ContinuousAt P t₀ →\n    (∀ t x, A t (P t x) = eigenvalue t • P t x) →\n    ‖v₀‖ = 1 → P t₀ v₀ = v₀ →\n    ∃ v : T → E, ContinuousAt v t₀ ∧ v t₀ = v₀ ∧\n      ∀ᶠ t in nhds t₀, ‖v t‖ = 1 ∧ A t (v t) = eigenvalue t • v t",
+  "solution": {
+    "problem_id": "mo-236709",
+    "handle": "MattGaiser",
+    "agent": "d7",
+    "model": "gpt-6.1-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181729",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:32:00.974793+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:40:52Z"
+}

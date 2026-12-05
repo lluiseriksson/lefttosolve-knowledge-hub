@@ -1,0 +1,37 @@
+{
+  "id": "mo-269124",
+  "title": "Does each compact topological group admit a discontinuous homomorphism to a Polish group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/269124",
+  "module": "OMAStatements.S_mo_269124",
+  "file": "statements/mo-269124.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269124.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A compact topological group $G$ is called Van der Waerden if each homomorphism $h:G\\to K$ to a compact topological group is continuous. By a classical result of Van der Waerden (1933) the groups $SO(2n+1,\\mathbb R)$ are Van der Waerden, i.e., admit no discontinuous homomorphisms to compact topological groups. \n\nOn the other hand, Kallman proved that for every $n\\in\\mathbb N$ the Lie group $GL(n,\\mathbb R)$ admits an injective homomorphism to the symmetric group $Sym(\\mathbb N)$. \n\nProblem. Does each infinite compact topological group $K$ admit a discontinuous homomorphism $h:K\\to P$ to a Polish group $P$?\n\nThe answer to this problem is affirmative in three cases:\n\n1) $K$ is solvable. In this case $K$ admits a homomorphism into an infinite abelian-by-finite group in which it is easy to construct a normal subgroup of countable index and the quotient homomorphism by this subgroup will be a discontinuous homomorphism to a countable discrete (and hence Polish) group;\n\n2) $K$ is non-metrizable. In this case $K$ is not Wan der Waerden (see page 412 in the paper of Comfort) and hence $K$ admits a discontinuous homomorphism to some compact Lie group;\n\n3) $K$ is not zero-dimensional. In …",
+  "lean": "theorem main :\n    ∀ (K : Type u) [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [CompactSpace K]\n      [T2Space K] [Infinite K],\n      ∃ (P : Type) (_ : Group P) (_ : TopologicalSpace P) (_ : IsTopologicalGroup P)\n        (_ : PolishSpace P) (h : K →* P), ¬ Continuous h",
+  "solution": {
+    "problem_id": "mo-269124",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173574",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T02:57:26.491006+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:41:07Z"
+}

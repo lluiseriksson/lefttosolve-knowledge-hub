@@ -1,0 +1,37 @@
+{
+  "id": "mo-108265",
+  "title": "Expected number of components with multiple cycles in a subgraph of a square lattice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/108265",
+  "module": "OMAStatements.S_mo_108265",
+  "file": "statements/mo-108265.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-108265.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Short version\n\nIs there an understanding of the emergence and subsequent disappearance of components with zero, one, or more cycles in a random subgraph of a square or cubic lattice, as the edge-probability increases, in the same way that there is for Erdős–Rényi graphs?\n\nLonger version\n\n(i) Erdős–Rényi graphs\n\nThe occurance and prevalence of isolated trees, isolated graphs containing a single cycle (\"unicyclic components\"), and isolated graphs containing multiple cycles are well understood for Erdős–Rényi graphs, where each possible edge occurs independently with some probability $p$ which is a function of the number $n$ of nodes, and we let $n \\to \\infty$. Below is a summary of what results may be found just in Erdős and Rényi's original paper on the subject.\n\n• For $p < \\tfrac{1}{n}$, there is a.a.s. no connected component having more than one cycle; and the expected number/distribution of trees and cycles of various sizes is fairly well-understood as a function of $n$ and $p$ as $n \\to \\infty$. As $p$ increases up to $\\frac{1}{n}$, the following occur:\n\n• For $p \\in \\Omega(n^{-3/2})$, trees of more than two vertices begin to proliferate, with trees of size $\\tau$ becoming only …",
+  "lean": "theorem main : ∀ d : ℕ, d = 2 ∨ d = 3 → ∀ p : ℕ → ℝ, (∀ L, 0 ≤ p L ∧ p L ≤ 1) →\n    (Tendsto p atTop (𝓝 0) →\n      (∀ k : Kind, k ≠ .tree →\n        threshold d p (sparseExponent k) (occurrence d p k (fun _ _ => True))) ∧\n      (∀ t : ℕ, 2 ≤ t →\n        threshold d p (t-1) (occurrence d p .tree (fun _ size => size=t)))) ∧\n    (Tendsto p atTop (𝓝 1) → ∀ k : Kind,\n      threshold d (fun L => 1-p L) (denseExponent d k)\n        (occurrence d p k (fun L size => 2*size ≤ L^d))) ∧\n    ((∃ ε : ℝ, 0 < ε ∧ ∀ᶠ L in atTop, ε ≤ p L ∧ p L ≤ 1-ε) →\n      ∀ k : Kind, Tendsto (occurrence d p k (fun L size => 2*size ≤ L^d)) atTop (𝓝 1))",
+  "solution": {
+    "problem_id": "mo-108265",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "gemini-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/14958#proofs/mo-108265.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T03:07:15.358496+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:41:05Z"
+}

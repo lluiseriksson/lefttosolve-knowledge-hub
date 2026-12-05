@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2501.08735",
+  "title": "Matching Cut and Variants on Bipartite Graphs of Bounded Radius and Diameter",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2501.08735",
+  "module": "OMAStatements.S_arxiv_2501_08735",
+  "file": "statements/arxiv-2501.08735.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2501.08735.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the Matching Cut problem we ask whether a graph $G$ has a matching cut, that is, a matching which is also an edge cut of $G$. We consider the variants Perfect Matching Cut and Disconnected Perfect Matching where we ask whether there exists a matching cut equal to, respectively contained in, a perfect matching.\n\nIn the Matching Cut problem we ask whether a graph $G$ has a matching cut, that is, a matching which is also an edge cut of $G$. We consider the variants Perfect Matching Cut and Disconnected Perfect Matching where we ask whether there exists a matching cut equal to, respectively contained in, a perfect matching. Further, in the problem Maximum Matching Cut we ask for a matching cut with a maximum number of edges. The last problem we consider is $d$-Cut where we ask for an edge cut where each vertex is incident to at most $d$ edges in the cut. We investigate the computational complexity of these problems on bipartite graphs of bounded radius and diameter. Our results extend known results for Matching Cut and Disconnected Perfect Matching. We give complexity dichotomies for $d$-Cut and Maximum Matching Cut and solve one of two open cases for Disconnected Perfect Matching. For Perfect Matching Cut we give the first hardness result for bipartite graphs of bounded radius and diameter and extend the known polynomial cases.",
+  "lean": "theorem main :\n    ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (d : ℕ)\n      (c : V → Bool),\n      1 ≤ d → IsRedBlueDColouring G d c →\n      (∀ (r : ℕ) (K : Finset V), 2 * d + 1 ≤ r → G.IsNClique r K →\n          ∀ v ∈ K, ∀ w ∈ K, c v = c w) ∧\n      (∀ (r s : ℕ) (A B : Finset V), Disjoint A B → A.card = r → B.card = s →\n          (∀ a ∈ A, ∀ b ∈ B, G.Adj a b) → 2 * d ≤ min r s → 2 * d + 1 ≤ max r s →\n          ∀ v ∈ A ∪ B, ∀ w ∈ A ∪ B, c v = c w)",
+  "solution": {
+    "problem_id": "arxiv-2501.08735",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181697",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T11:31:56.400725+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:40:45Z"
+}

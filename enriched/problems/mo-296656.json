@@ -1,0 +1,36 @@
+{
+  "id": "mo-296656",
+  "title": "Is every $b$-discrete space $X$ with countable injective weight basically disconnected?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/296656",
+  "module": "OMAStatements.S_mo_296656",
+  "file": "statements/mo-296656.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-296656.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a space $X$ is called basically disconnected [1] if every cozero-set has an open closure. \nAccording to Tkačuk [2], a space $X$ said to be $b$-discrete if every countable subset of $X$ is closed (equivalently, closed and discrete) and $C^∗$-embedded in $X$. Note that if $X$ is basically disconnected then $X$ is $b$-discrete [1].\n\nIs every $b$-discrete space $X$ with countable injective weight basically disconnected?\n\n[1] L. Gillman, M. Jerison, Rings of continuous functions, The University Series in Higher Mathematics. Princeton, New Jersey: D. Van Nostrand Co., Inc., 1960. 300 p \n\n[2] V.V. Tkachuk, The spaces $C_p(X)$: decomposition into a countable union of bounded subspaces and completeness properties, Topology and its Applications, n 22, (1986), 241–253",
+  "lean": "theorem main :\n    ∀ (X : Type u) [TopologicalSpace X] [T35Space X],\n      BDiscrete X → HasCountableInjectiveWeight X → BasicallyDisconnected X",
+  "solution": {
+    "problem_id": "mo-296656",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173746",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T03:00:28.819001+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:41:06Z"
+}

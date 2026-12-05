@@ -1,0 +1,36 @@
+{
+  "id": "mo-23556",
+  "title": "Convergence to a (unique?) fixed point?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/23556",
+  "module": "OMAStatements.S_mo_23556",
+  "file": "statements/mo-23556.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-23556.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a given $N\\times P$ matrix $X$ (full rank with columns ${\\bf x}_p$, $p=1,\\ldots,P$), a given vector ${\\bf y}\\in R^N$ and a thresholding function $\\eta_\\lambda(|x|)=(|x|-\\lambda)_+$ with $\\lambda>0$.\n\nStart with a vector ${\\boldsymbol \\alpha \\in R^P}$, define ${\\bf r}_{-p}({\\boldsymbol \\alpha})={\\bf y}-X {\\boldsymbol \\alpha}+ \\alpha_p {\\bf x}_p$, and define a sequence of vectors that changes only one entries to the current iterate, say the $p$th one, to\n$$\n\\alpha_p^{\\rm new} =\\frac{{\\bf r}_{-p}({\\boldsymbol \\alpha}^{\\rm old})^{\\rm T} {\\bf x}_p}{ \\|{\\bf x}_p \\|_2^2 } \\left \\{\\frac{\\eta_{\\lambda}(|{\\bf r}_{-p}({\\boldsymbol \\alpha}^{\\rm old})^{\\rm T} {\\bf x}_p|)}{ |{\\bf r}_{-p}({\\boldsymbol \\alpha}^{\\rm old})^{\\rm T} {\\bf x}_p|}\\right \\}^\\gamma.\n$$\nRepeat with a cycling rule, successively letting $p=1,2,\\ldots, P, 1,2 \\ldots$\n\nNote that the case $\\gamma=0$ amounts to solving the least squares problem\n$$\n\\min_{\\boldsymbol \\alpha \\in R^P} \\| {\\bf y}- X {\\boldsymbol \\alpha}\\|_2^2,\n$$\nby a coordinate descent algorithm; also the case $\\gamma=1$ amounts to solving the $\\ell_1$-penalized least squares problem\n$$\n\\min_{\\boldsymbol \\alpha \\in R^P} \\frac{1}{2}\\| {\\bf y}- X {\\boldsymbol …",
+  "lean": "theorem main : ∀ (n p : ℕ) (X : Fin (p+1) → Fin n → ℝ) (y : Fin n → ℝ)\n    (lam gamma : ℝ), LinearIndependent ℝ X → 0 < lam → 0 ≤ gamma →\n    (∀ a, ∃ b, (∀ i, coefficient X y lam gamma b i = b i) ∧\n      Filter.Tendsto (trajectory X y lam gamma a) Filter.atTop (nhds b)) ∧\n    (∀ b c, (∀ i, coefficient X y lam gamma b i = b i) →\n      (∀ i, coefficient X y lam gamma c i = c i) → b = c)",
+  "solution": {
+    "problem_id": "mo-23556",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-23556.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:13.915851+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:40:59Z"
+}

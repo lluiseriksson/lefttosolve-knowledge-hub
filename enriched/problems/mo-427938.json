@@ -1,0 +1,37 @@
+{
+  "id": "mo-427938",
+  "title": "A uniqueness result for the Neumann problem for the Laplace equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/427938",
+  "module": "OMAStatements.S_mo_427938",
+  "file": "statements/mo-427938.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427938.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega \\subset \\mathbb{R}^{3}$ be a $C^{1}$-domain, not necessarily bounded. Consider solutions $\\phi : \\overline{\\Omega} \\to \\mathbb{R}$, $\\phi \\in C^{\\infty}(\\Omega) \\cap C^{1}(\\overline{\\Omega})$, $\\nabla\\phi \\in L^{2}(\\Omega)$, to the Neumann problem\n\\begin{align}\n\\Delta \\phi (x) &= 0 &&\\text{ in } \\Omega \\\\\n\\nabla_{\\! n} \\phi(x) &= g(x) &&\\text{ in } \\partial \\Omega\n\\end{align}\nI want to prove that $\\nabla \\phi$ is unique in this case.\n\nThe standard approach to proving this in bounded domains is to take two solutions to the above problem, say $\\phi$ and $\\psi$, and investigate the convergent integral\n\\begin{align}\nI = \\int_{\\Omega} \\lvert \\nabla \\phi - \\nabla \\psi \\rvert^{2} \\, d^{3}x.\n\\end{align}\nUsing the divergence theorem, we find that\n\\begin{align}\nI = \\int_{\\partial \\Omega} (\\phi - \\psi) (\\nabla_{\\! n} \\phi - \\nabla_{\\! n} \\psi) \\, d^{2}x = 0,\n\\end{align}\nsuch that we must have $\\nabla \\phi = \\nabla \\psi$ in $\\Omega$, and by continuity, in $\\overline{\\Omega}$.\n\nIs this proof valid when $\\Omega$ is unbounded?",
+  "lean": "theorem main :\n    ∀ (Ω : Set (Fin 3 → ℝ)) (ν : (Fin 3 → ℝ) → (Fin 3 → ℝ))\n      (g φ ψ : (Fin 3 → ℝ) → ℝ),\n      IsC1Domain Ω ν →\n      IsNeumannSolution Ω ν g φ →\n      IsNeumannSolution Ω ν g ψ →\n      ∀ x ∈ Ω, grad φ x = grad ψ x",
+  "solution": {
+    "problem_id": "mo-427938",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182118",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:35:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:41:11Z"
+}

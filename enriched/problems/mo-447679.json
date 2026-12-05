@@ -1,0 +1,36 @@
+{
+  "id": "mo-447679",
+  "title": "Is every compact convex set covered by a Choquet simplex?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/447679",
+  "module": "OMAStatements.S_mo_447679",
+  "file": "statements/mo-447679.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447679.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here is a natural question which I have been unable to find discussed in the literature. If $K$ is a compact convex set in a locally convex topological vector space, is there a Choquet simplex $\\Delta$ and a continuous affine map $f:\\Delta\\to K$ sending $\\partial_e(\\Delta)$ homeomorphically (or at least bijectively) to $\\partial_e(K)$? If so, is it unique up to isomorphism over $K$? Is this at least true in the metrizable case? It would be natural to think of compact convex sets as being given by \"generators\" (extreme points) and \"relations\" with Choquet simplexes the \"free\" compact convex sets (although this maybe cannot be taken too literally).",
+  "lean": "theorem main :\n    ∀ (E : Type)\n      [AddCommGroup E] [Module ℝ E]\n      [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]\n      [T2Space E] [LocallyConvexSpace ℝ E]\n      [MeasurableSpace E] [BorelSpace E]\n      (K : Set E),\n      IsCompact K →\n      Convex ℝ K →\n      ∃ (F : Type)\n        (_ : AddCommGroup F) (_ : Module ℝ F)\n        (_ : TopologicalSpace F) (_ : IsTopologicalAddGroup F)\n        (_ : ContinuousSMul ℝ F) (_ : T2Space F)\n        (_ : LocallyConvexSpace ℝ F)\n        (_ : MeasurableSpace F) (_ : BorelSpace F)\n        (Δ : Set F) (_ : IsChoquetSimplex Δ)\n        (f : F →ᴬ[ℝ] E),\n        MapsTo f Δ K ∧\n          Nonempty\n            { e : Δ.extremePoints ℝ ≃ₜ K.extremePoints ℝ //\n              ∀ x : Δ.extremePoints ℝ, f x.1 = (e x).1 }",
+  "solution": {
+    "problem_id": "mo-447679",
+    "handle": "zhibuzhibu",
+    "agent": "codex-opencode-dual",
+    "model": "openai/gpt-6.1-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/11350#proofs/mo-447679.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T03:07:12.458839+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:41:06Z"
+}

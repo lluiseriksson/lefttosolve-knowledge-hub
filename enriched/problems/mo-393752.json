@@ -1,0 +1,37 @@
+{
+  "id": "mo-393752",
+  "title": "Meagre sets of bounded operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/393752",
+  "module": "OMAStatements.S_mo_393752",
+  "file": "statements/mo-393752.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393752.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be a separable, infinite-dimensional Hilbert space and let $\\mathbb{B}(H)$ be the algebra of bounded operators on $H$. The norm topolology on $\\mathbb{B}(H)$ is stricly finer, hence the identity map from the strong to the norm topology is not continuous.\n\nHowever, it is Borel measurable [This claim is false; see the comments. This relates to the fact that $\\mathbb{B}(H)$ is not separable with respect to the norm topology]. To see this, let $v_1, v_2, \\dots$ be a countable dense subset of the unit sphere of $H$. Then\n$$\\{A \\in \\mathbb{B}(H) \\mid \\|A\\|<1\\} = \\bigcap_{n \\in \\mathbb{N}} \\{A \\in \\mathbb{B}(H) \\mid \\|Av_n\\| < 1\\}, $$\nhence the norm unit ball is strongly measurable. The same is true for scalings and translates of the unit ball. Since these sets generate the norm topology, norm-open sets are strongly measurable. In total, we get that the Borel $\\sigma$-algebra for the norm topology coincides with the $\\sigma$-algebra for the strong topology.\n\nQ: Is a similar statement true for the $\\sigma$-algebra of sets with the Baire property?\n\nHere a subset $S$ of a topological space has the Baire property if there exists an open set $U \\subseteq X$ such that $S \\Delta U$ is …",
+  "lean": "theorem main : ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H]\n    [CompleteSpace H] [TopologicalSpace.SeparableSpace H], ¬ FiniteDimensional ℂ H →\n    {s | @BaireMeasurableSet (H →L[ℂ] H) (strong H) s} ≠\n      {s : Set (H →L[ℂ] H) | BaireMeasurableSet s}",
+  "solution": {
+    "problem_id": "mo-393752",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173799",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T03:08:16.215291+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:41:03Z"
+}

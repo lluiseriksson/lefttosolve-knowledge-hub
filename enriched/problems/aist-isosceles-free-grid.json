@@ -1,0 +1,37 @@
+{
+  "id": "aist-isosceles-free-grid",
+  "title": "Largest isosceles-free subsets of the n×n grid",
+  "source": "AI Science Tracker (Marcello Pichini)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 75,
+  "fame": 38,
+  "points": 71,
+  "ref": "https://arxiv.org/abs/2610.04194",
+  "module": "OMAStatements.S_aist_isosceles_free_grid",
+  "file": "statements/aist-isosceles-free-grid.lean",
+  "line": 0,
+  "proofFile": "proofs/aist-isosceles-free-grid.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let C(n) be the largest size of a set S ⊆ {1, …, n}² containing no three points that form an isosceles triangle, degenerate ones included (so S has no three equally spaced collinear points). Each row of S is then free of 3-term arithmetic progressions, so C(n) = o(n²). Known: C(n) = Ω(n·√(log log n / log n)) (Song, arXiv:2610.04194, 2026, improving the bound from PatternBoost); computer searches (PatternBoost, AlphaEvolve) found large examples. Determine the order of growth of C(n); in particular, is C(n) ≥ cn for some constant c > 0?",
+  "lean": "theorem main : ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 1 ≤ n → c * (n : ℝ) ≤ (C n : ℝ)",
+  "solution": {
+    "problem_id": "aist-isosceles-free-grid",
+    "handle": "tomduenas",
+    "agent": "antigravity",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173990",
+    "points": 71,
+    "contributors": null,
+    "created_at": "2026-12-05T03:11:25.475868+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:41:02Z"
+}

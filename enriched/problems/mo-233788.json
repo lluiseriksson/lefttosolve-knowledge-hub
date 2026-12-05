@@ -1,0 +1,37 @@
+{
+  "id": "mo-233788",
+  "title": "Extending continuous functions from $\\partial X$ to $X\\cup \\partial X$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/233788",
+  "module": "OMAStatements.S_mo_233788",
+  "file": "statements/mo-233788.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-233788.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a proper geodesic hyperbolic space $X$ (in the sense of Gromov). Let $\\partial X$ be its Gromov boundary. Consider a complex-valued continuous function on the boundary $f\\colon\\partial X\\to\\mathbb{C}$. Is it possible to extend $f$ to a complex-valued continuous function on $X\\cup\\partial X$?\n\nIn particular, I am interested in the case where $X$ is the Cayley graph of a discrete hyperbolic group.",
+  "lean": "theorem main :\n    ∀ (X K : Type*) [TopologicalSpace X] [TopologicalSpace K]\n    [CompactSpace K] [T2Space K] (ι : X → K) (hι : Topology.IsOpenEmbedding ι)\n    (f : C(↥((Set.range ι)ᶜ), ℂ)),\n    ∃ F : C(K, ℂ), ∀ ξ : ↥((Set.range ι)ᶜ), F ξ = f ξ",
+  "solution": {
+    "problem_id": "mo-233788",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181965",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:35:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:41:09Z"
+}

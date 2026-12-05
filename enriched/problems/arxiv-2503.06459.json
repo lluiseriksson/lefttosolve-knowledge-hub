@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2503.06459",
+  "title": "Deterministically approximating the volume of a Kostka polytope",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2503.06459",
+  "module": "OMAStatements.S_arxiv_2503_06459",
+  "file": "statements/arxiv-2503.06459.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2503.06459.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Polynomial-time deterministic approximation of volumes of polytopes, up to an approximation factor that grows at most sub-exponentially with the dimension, remains an open problem.\n\nPolynomial-time deterministic approximation of volumes of polytopes, up to an approximation factor that grows at most sub-exponentially with the dimension, remains an open problem. Recent work on this question has focused on identifying interesting classes of polytopes for which such approximation algorithms can be obtained. In this paper, we focus on one such class of polytopes: the Kostka polytopes. The volumes of Kostka polytopes appear naturally in questions of random matrix theory, in the context of evaluating the probability density that a random Hermitian matrix with fixed spectrum $λ$ has a given diagonal $μ$ (the so-called randomized Schur-Horn problem): the corresponding Kostka polytope is denoted $\\mathrm{GT}(λ, μ)$. We give a polynomial-time deterministic algorithm for approximating the volume of a ($Ω(n^2)$ dimensional) Kostka polytope $\\mathrm{GT}(λ, μ)$ to within a multiplicative factor of $\\exp(O(n\\log n))$, when $λ$ is an integral partition with $n$ parts, with entries bounded above by a polynomial in $n$, and $μ$ is an integer vector lying in the interior of the permutohedron (i.e., convex hull of all permutations) of $λ$. The …",
+  "lean": "theorem main : ∀ z : ℝ, 0 < z →\n    |Real.log (1 - Real.exp (-z))| ≤ max 1 (Real.log (2 / z))",
+  "solution": {
+    "problem_id": "arxiv-2503.06459",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181658",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T11:32:01.826796+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:40:55Z"
+}

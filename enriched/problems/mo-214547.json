@@ -1,0 +1,37 @@
+{
+  "id": "mo-214547",
+  "title": "Is a function $u\\in \\mathrm{SBV}(\\Omega)$ with these additional properties essentially bounded?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/214547",
+  "module": "OMAStatements.S_mo_214547",
+  "file": "statements/mo-214547.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-214547.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Some related earlier discussion can be found here. \n\nLet $\\Omega\\subset \\mathbb R^N$ be open bounded with smooth boundary, $\\mathcal H^{N-1}(\\partial\\Omega)<\\infty$ and $u\\in SBV(\\Omega)$. Then\n$$\nDu = \\nabla u\\mathcal L^N\\lfloor\\Omega + (u^+-u^-)\\nu_u\\mathcal H^{N-1}\\lfloor S_u,\n$$\nwhere $S_u$ is the jump set of $u$, $\\nu_u$ is a measurable field of normals on $S_u$, and $u^+$ and $u^-$ are the corresponding one-sided approximate limits.\nIn addition, suppose the following three properties: $$\\|T(u)\\|_{L^\\infty(\\partial \\Omega)}< C_1\\tag 1$$\n$$\n\\|\\nabla u\\|_{L^\\infty(\\Omega)}<C_2 \\tag 2\n$$ \n$$\n\\int_{S_u}|u^+-u^-|\\,d\\mathcal H^{N-1}<C_3 \\tag 3\n$$\nHere $C_1$, $C_2$, and $C_3$ are positive constants and $T$ denotes the trace operator.\n\n Question: Can I estimate $\\|u\\|_{L^\\infty}$ by the constants $C_1$, $C_2$, $C_3$ and constants that depend on $N$ and $\\Omega$? If yes, can I further weaken (2) to \n $$\n\\int_\\Omega|\\nabla u|^2<C_2 ?\n$$\n\nThank you!",
+  "lean": "theorem main : ∀ (N : ℕ), 1 ≤ N → ∀ (Ω : Set (E N)), IsOpen Ω → Bornology.IsBounded Ω →\n    SmoothBoundary Ω →\n    MeasureTheory.Measure.hausdorffMeasure ((N : ℝ) - 1) (frontier Ω) < ⊤ →\n    ∀ C₁ C₂ C₃ : ℝ, 0 < C₁ → 0 < C₂ → 0 < C₃ →\n    ∃ M : ℝ, ∀ (u : E N → ℝ) (g ν : E N → E N) (up um t : E N → ℝ),\n      SBVDecomp Ω u g ν up um →\n      (∀ᵐ x ∂((MeasureTheory.Measure.hausdorffMeasure ((N : ℝ) - 1)).restrict (frontier Ω)),\n        Filter.Tendsto (fun r : ℝ => (r ^ N)⁻¹ *\n          ∫ y in Ω ∩ Metric.ball x r, |u y - t x| ∂MeasureTheory.volume)\n          (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)) →\n      (∃ c < C₁, ∀ᵐ x ∂((MeasureTheory.Measure.hausdorffMeasure ((N : ℝ) - 1)).restrict\n          (frontier Ω)), |t x| ≤ c) →\n      (∃ c < C₂, ∀ᵐ x ∂(MeasureTheory.volume.restrict Ω), ‖g x‖ ≤ c) →\n      (∫ x in JumpSet Ω u, |up x - um x|\n          ∂(MeasureTheory.Measure.hausdorffMeasure ((N : ℝ) - 1))) < C₃ →\n      ∀ᵐ x ∂(MeasureTheory.volume.restrict Ω), |u x| ≤ M",
+  "solution": {
+    "problem_id": "mo-214547",
+    "handle": "zhibuzhibu",
+    "agent": "codex-opencode-dual",
+    "model": "openai/gpt-6.1-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/11519#proofs/mo-214547.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T03:08:08.710782+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:41:05Z"
+}

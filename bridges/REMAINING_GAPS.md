@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-05T11:30:16Z` (Cycle #202).
+Updated `2026-12-05T11:41:28Z` (Cycle #203).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,19 +67,19 @@ Updated `2026-12-05T11:30:16Z` (Cycle #202).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `551` steps solved in last 24h (`3910` total solved steps)
-- **`Erdos101.erdos_101`**: `150` steps solved in last 24h (`1251` total solved steps)
+- **`Erdos1052.erdos_1052`**: `553` steps solved in last 24h (`3912` total solved steps)
+- **`Erdos101.erdos_101`**: `148` steps solved in last 24h (`1251` total solved steps)
 - **`Erdos396.erdos_396`**: `126` steps solved in last 24h (`993` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `120` steps solved in last 24h (`1003` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `120` steps solved in last 24h (`1004` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `26` steps solved in last 24h (`332` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `24` steps solved in last 24h (`127` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `22` steps solved in last 24h (`128` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `23` steps solved in last 24h (`129` total solved steps)
 - **`CongruentNumber.Tunnell_odd`**: `13` steps solved in last 24h (`14` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `11` steps solved in last 24h (`41` total solved steps)
 - **`oeis-a263979`**: `10` steps solved in last 24h (`35` total solved steps)
-- **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `9` steps solved in last 24h (`18` total solved steps)
-- **`AlspachConjecture.alspach_conjecture.variants.even`**: `8` steps solved in last 24h (`47` total solved steps)
+- **`AlspachConjecture.alspach_conjecture.variants.even`**: `9` steps solved in last 24h (`48` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `8` steps solved in last 24h (`45` total solved steps)
+- **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `8` steps solved in last 24h (`18` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `6` steps solved in last 24h (`58` total solved steps)
 - **`Erdos1160.erdos_1160.variants.sum`**: `6` steps solved in last 24h (`203` total solved steps)
 - **`BealConjecture.beal_conjecture`**: `5` steps solved in last 24h (`18` total solved steps)

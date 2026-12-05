@@ -1,0 +1,37 @@
+{
+  "id": "mo-460002",
+  "title": "Circulant matrix inverse in $\\mathrm{GF}(p)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/460002",
+  "module": "OMAStatements.S_mo_460002",
+  "file": "statements/mo-460002.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460002.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\GF{GF}$For a polynomial $C(x)=c_0+\\dots+c_n x^n$, consider a circulant matrix $C$ such that\n$$\nC= \\begin{pmatrix}\nc_0 & c_{n-1} & \\cdots & c_2 & c_1 \\\\\nc_1 & c_0 & c_{n-1} & & c_2 \\\\\n\\vdots & c_1 & c_0 & \\ddots & \\vdots \\\\\nc_{n-2} & & \\ddots & \\ddots & c_{n-1} \\\\\nc_{n-1} & c_{n-2} & \\cdots & c_1 & c_0 \\\\\n\\end{pmatrix}\n$$\nIts inverse is also a circulant matrix formed from the polynomial $C^{-1}(x) \\pmod{x^n-1}$.\n\nA classic way to find $C^{-1}(x)$ computationally is to perform discrete Fourier transform on $C(x)$, then invert the resulting values, and make the inverse transform. If one of the values is $0$, then the matrix is not invertible.\n\nI'm considering circular matrices with elements from $\\GF(p)$, meaning that we would need to look for an inverse in the ring $\\mathbb Z_p[x]/(x^n-1)$ rather than $\\mathbb C[x]/(x^n-1)$. A significant caveat here is that unless $n$ divides $p-1$, it is not possible to conduct NTT over $\\GF(p)$. So far, some ways to consider on how to do this:\n\n• Use extended Euclidean algorithm to find $C^{-1}(x) \\pmod{x^n-1}$. Best-known algorithm (half-GCD) for this seems to work in $O(n \\log^2 n)$ for this, is pretty complicated and has …",
+  "lean": "theorem main : ∀ p n : ℕ, p.Prime → ∀ v w : Fin (n + 1) → ZMod p,\n    Matrix.circulant v * Matrix.circulant w = Matrix.circulant (Matrix.mulVec (Matrix.circulant v) w) ∧\n      Matrix.circulant v * Matrix.circulant w = Matrix.circulant w * Matrix.circulant v",
+  "solution": {
+    "problem_id": "mo-460002",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181592",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:28:27.862041+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:40:49Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a217475",
+  "title": "A217475: Coefficients of polynomials in a Melham conjecture.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A217475",
+  "module": "OMAStatements.S_oeis_a217475",
+  "file": "statements/oeis-a217475.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a217475.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The table a(m,l) lists the coefficients of these polynomials for m=1..6. Thus the conjecture is certainly true for m=1..6. · a(m,l) = [x^l]P(2*m-1,x), m>-1, l=0..2*m-1, with the polynomial P appearing in the Melham conjecture stated in the comment section. · Row 7: 851104689248 -394334131664 -1639772952576 174968334112 1989709620800 248542106736 -1492625407328 -403454346592 685716714144 253835649760 -178045414624 -78968332608 20108749408 10054374704. Thus conjecture is true for m=7 as well.",
+  "lean": "theorem main :\n    ∀ m : ℕ, 1 ≤ m → ∃ P : Polynomial ℤ, P.natDegree = 2 * m - 1 ∧\n      ∀ n : ℕ, (∏ i ∈ Finset.range (m + 1), lucas (2 * i + 1)) *\n          ∑ k ∈ Finset.range (n + 1), (Nat.fib (2 * k) : ℤ) ^ (2 * m + 1) =\n        ((Nat.fib (2 * n + 1) : ℤ) - 1) ^ 2 * P.eval (Nat.fib (2 * n + 1) : ℤ)",
+  "solution": {
+    "problem_id": "oeis-a217475",
+    "handle": "weizj99",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/79389",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T03:48:31.209967+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:41:02Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-306218",
+  "title": "What is the dimension of a subspace of the product of $n$ linearly ordered compacta",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/306218",
+  "module": "OMAStatements.S_mo_306218",
+  "file": "statements/mo-306218.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306218.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is motivated by this problem of Dominic van der Zypen.\n\nProblem. Let $X=\\prod_{i=1}^nX_i$ be the Tychonoff product of linearly ordered compact Hausdorff spaces $X_1,\\dots,X_n$. Is it true that each subspace $Y\\subset X$ has large inductive dimension $\\mathrm{Ind}(Y)\\le n$ and the covering dimension $\\mathrm{dim}(Y)\\le n$?\n\nRemark 1. By induction it can be shown that each subspace $Y$ of $X$ has small inductive dimension $\\mathrm{ind}(Y)\\le n$.",
+  "lean": "theorem main : ∀ (ι : Type) (X : ι → Type) [∀ i, TopologicalSpace (X i)] [∀ i, CompactSpace (X i)], CompactSpace (∀ i, X i)",
+  "solution": {
+    "problem_id": "mo-306218",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181371",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T11:32:29.880913+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:40:55Z"
+}

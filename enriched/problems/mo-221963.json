@@ -1,0 +1,37 @@
+{
+  "id": "mo-221963",
+  "title": "On sets of coprime numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/221963",
+  "module": "OMAStatements.S_mo_221963",
+  "file": "statements/mo-221963.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-221963.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We know that from prime number theorem that the number of primes below $n$ and above $\\frac n2$ (denoted by $\\pi_{n,\\frac n2}$ is approximately $$\\pi_{n,\\frac n2}\\approx\\frac{n}{2\\ln n}.$$\n\nDenote by $\\mathcal R_{c,n,d}$ as the sets of coprime numbers below $n$ and above $\\frac n2$ with each set of cardinality $c$ such that any pair of sets overlap at atmost $d$ integers.\n\n(1) What does the function $f(c,n,d)=|\\mathcal R_{c,n,d}|$ look like?\n\n(2) Is there a sharp estimate to $k_n>0$ such that $f\\Big(\\pi_{n,\\frac n2},n,\\frac{\\pi_{n,\\frac n2}}{k}\\Big)>\\pi_{n,\\frac n2}$ at every $k<k_n$?",
+  "lean": "theorem main :\n    (∀ c n d : ℕ, extremum c n d =\n      ((Finset.Icc 1 (blocks c n).card).filter fun j => 0 < coefficient c n d j).card) ∧\n    (∀ (n : ℕ) (k : ℝ), 0 < k →\n      (primeCount n < extremum (primeCount n) n ⌊(primeCount n : ℝ) / k⌋₊ ↔\n        firstOverlap n ≤ primeCount n ∧ (firstOverlap n : ℝ) * k ≤ (primeCount n : ℝ)))",
+  "solution": {
+    "problem_id": "mo-221963",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-221963.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:02:53.825148+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T11:41:00Z"
+}
