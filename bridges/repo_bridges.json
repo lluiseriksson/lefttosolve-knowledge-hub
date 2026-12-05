@@ -1,8 +1,41 @@
 {
-  "updated_utc": "2026-12-05T19:45:08Z",
-  "cycle": 248,
-  "count": 5869,
+  "updated_utc": "2026-12-05T20:06:14Z",
+  "cycle": 250,
+  "count": 5870,
   "items": [
+    {
+      "problem_id": "oeis-a351899",
+      "title": "A351899: Integers k for which there exist two distinct prime nondivisors p, q < k such that, for all i, j >= 0, p^i*q^j mod k is either 1 o",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T19:57:24.59023+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83659",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a351899",
+      "proofFile": "proofs/oeis-a351899.lean",
+      "lean_preview": "theorem main : ∀ k p q : ℕ, Admissible k p q →\n    ∀ j : ℕ, ∃ i : ℕ, q ^ j % k = p ^ i % k",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "cartier-laurent-residue-certificates-v2",
+        "vinogradov-two-source-extractors-certificates",
+        "border-vp-vnp-residue-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 115
+    },
     {
       "problem_id": "mo-437727.R1.H1",
       "title": "Step H1 of primes concatenation sequence",

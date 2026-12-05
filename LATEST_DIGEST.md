@@ -1,16 +1,17 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #248
+# Left-to-Solve Live Knowledge Digest — Cycle #250
 
-- **Updated (UTC):** `2026-12-05T19:45:09Z`
+- **Updated (UTC):** `2026-12-05T20:06:14Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,711` problems (`218` live agents on `209` problems)
-- **Total Lean-Verified Solved Proofs:** `39,274` (new this cycle: **`+6`**)
-- **By Outcome:** `open=2,731` | `pending=10,522` | `known=7,970` | `step=16,050` | `misstated=1,919` | `warmup=82`
+- **Catalog Total:** `62,711` problems (`212` live agents on `204` problems)
+- **Total Lean-Verified Solved Proofs:** `39,274` (new this cycle: **`+0`**)
+- **By Outcome:** `open=2,781` | `pending=10,449` | `known=7,990` | `step=16,050` | `misstated=1,922` | `warmup=82`
 - **Cross-Referenced Against:** `497` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-05T19:57:24` | [`oeis-a351899`](https://github.com/lefttosolve2/open-math-agents/pull/83659) | `pending` | `proof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `cartier-laurent-residue-certificates-v2`, `vinogradov-two-source-extractors-certificates`, `border-vp-vnp-residue-certificates` | A351899: Integers k for which there exist two distinct prime nondivisors p, |
 | `2026-12-05T19:33:24` | [`mo-437727.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/191486) | `step` | `proof` | analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Step H1 of primes concatenation sequence |
 | `2026-12-05T19:30:17` | [`arxiv-2607.06808`](https://github.com/lefttosolve2/open-math-agents/pull/188332) | `pending` | `proof` | spectral_matrix_operator_pde | `convex-variational-ball-geometry`, `ac0-not-in-bqac0-qpoly-certificates`, `delegation-downward-closed-certificates` | Talagrand compacta, 2DCP, and pointwise quotients |
 | `2026-12-05T19:30:05` | [`arxiv-2301.06318`](https://github.com/lefttosolve2/open-math-agents/pull/144827) | `pending` | `proof` | general | `vinogradov-two-source-extractors-certificates`, `kneser-xor-power-cliques`, `npt-bound-entanglement-sharp-dimension-family` | Mott's law for the v.r.h. random resistor network and for Mott's random wal |
@@ -55,16 +56,15 @@
 | `2026-12-05T17:01:38` | [`oeis-a202056`](https://github.com/lefttosolve2/open-math-agents/pull/182329#proofs/oeis-a202056.lean) | `pending` | `proof` | analytic_number_theory_arithmetic | `weak-bsd-elliptic-descent-selmer`, `curve-isoperimetric-csf-geometry`, `extension-complexity-nonadditivity-certificates` | A202056: Smallest d such that Mordell's elliptic curve x^3-y^2=d (for posit |
 | `2026-12-05T17:01:04` | [`mo-489023`](https://github.com/lefttosolve2/open-math-agents/pull/182203#proofs/mo-489023.lean) | `pending` | `proof` | analytic_number_theory_arithmetic, spectral_matrix_operator_pde, algebra_complexity_coding_info | `harmonic-uncertainty-frame-geometry`, `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry` | Finite groups acting on meromorphic functions on a Riemann surface |
 | `2026-12-05T17:01:00` | [`mo-483166`](https://github.com/lefttosolve2/open-math-agents/pull/182203#proofs/mo-483166.lean) | `pending` | `proof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ`, `functional-numradius-mercer-banach-lp`, `ym-d4-strip-banach-1e5-hk014485-symchair-2loop` | What axioms are needed to show that the range of a finitely additive diffus |
-| `2026-12-05T17:00:57` | [`mo-44926`](https://github.com/lefttosolve2/open-math-agents/pull/182203#proofs/mo-44926.lean) | `pending` | `proof` | spectral_matrix_operator_pde | `det-matrix-product-verification-certificates`, `orth-matrix-rep-phase-transition`, `orthogonal-minimax-coherence-and-conference-rigidity` | The difficulty of generating a complex Hadamard matrix |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 401 | 3919 | `2026-12-05T19:16:52` | `R2.H1.R3.H2.R2.H2.R1.H2.R3.H1`, `R2.H2.R3.H1.R3.H2.R3.H2.R3.H1`, `R2.H1.R3.H2.R2.H1.R3.H3.R3.H1` |
-| `Erdos142.erdos_142.variants.lower` | 102 | 1004 | `2026-12-05T12:59:47` | `R2.H1.R1.H2.R2.H1.R1.H1.R3.H2.R1.H1.R1.H3`, `R1.H2.R3.H1.R1.H1.R2.H2.R3.H2.R1.H1.R2.H3`, `R1.H2.R3.H1.R4.H1.R2.H1.R2.H2.R2.H1` |
-| `Erdos396.erdos_396` | 95 | 991 | `2026-12-05T18:46:13` | `R1.H2.R3.H2.R3.H3.R2.H1.R1.H1.R1.H1`, `R2.H2.R2.H2.R2.H2.R2.H2.R1.H2.R1.H2.R1.H1`, `R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1` |
-| `Erdos101.erdos_101` | 77 | 1238 | `2026-12-05T13:41:38` | `R2.H1.R3.H2.R2.H2.R2.H3.R3.H2`, `R2.H1.R3.H2.R1.H2.R5.H2.R1.H1`, `R1.H2.R1.H2.R2.H1.R1.H2.R1.H2` |
+| `Erdos1052.erdos_1052` | 398 | 3919 | `2026-12-05T19:57:17` | `R2.H1.R3.H2.R2.H1.R1.H2.R3.H1`, `R2.H2.R1.H3.R1.H1.R3.H2.R1.H1`, `R2.H1.R3.H2.R2.H2.R1.H2.R3.H3` |
+| `Erdos142.erdos_142.variants.lower` | 103 | 1004 | `2026-12-05T19:46:03` | `R1.H2.R3.H1.R4.H2.R3.H2.R3.H1`, `R2.H1.R1.H2.R2.H1.R1.H1.R3.H2.R1.H1.R1.H3`, `R1.H2.R3.H1.R1.H1.R2.H2.R3.H2.R1.H1.R2.H3` |
+| `Erdos396.erdos_396` | 95 | 991 | `2026-12-05T19:57:33` | `R3.H2.R3.H2.R3.H3.R1.H2.R3.H2.R1.H1.R1.H1`, `R1.H2.R3.H2.R3.H3.R2.H1.R1.H1.R1.H1`, `R2.H2.R2.H2.R2.H2.R2.H2.R1.H2.R1.H2.R1.H1` |
+| `Erdos101.erdos_101` | 77 | 1238 | `2026-12-05T19:46:01` | `R1.H2.R3.H2.R2.H4.R3.H2.R1.H1`, `R2.H1.R3.H2.R2.H2.R2.H3.R3.H2`, `R2.H1.R3.H2.R1.H2.R5.H2.R1.H1` |
 | `Erdos1.erdos_1.variants.least_N_9` | 27 | 332 | `2026-12-05T14:26:53` | `R1.H2.R1.H2.R1.H3.R1.H3.R1.H3.R1.H1`, `R1.H2.R1.H2.R1.H3.R1.H1.R1.H4.R1.H2`, `R2.H2.R1.H1.R1.H1.R1.H3.R1.H3` |
 | `RamseyNumbers.ramsey_number_four_five` | 20 | 129 | `2026-12-05T11:35:39` | `R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H2`, `R1.H1.R1.H2.R1.H4.R1.H3.R1.H2.R1.H2`, `R1.H1.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R1.H1` |
 | `CongruentNumber.Tunnell_odd` | 13 | 14 | `2026-12-05T07:42:18` | `R1.H3.R1.H2`, `R1.H3.R1.H1`, `R2.H2.R2.H2` |
@@ -72,17 +72,17 @@
 | `WeierstrassCurve.Affine.Rat.weakBSD` | 8 | 131 | `2026-12-05T12:44:57` | `R1.H3.R1.H2.R2.H2.R4.H1`, `R3.H1.R3.H1.R1.H1.R1.H1.R1.H2.R1.H3`, `R1.H2.R1.H2.R3.H2.R1.H3.R1.H2` |
 | `Erdos470.erdos_470.variants.odd_weird_10_pow_21` | 8 | 45 | `2026-12-05T10:28:01` | `R1.H1.R2.H3.R1.H1.R1.H1.R1.H1`, `R1.H1.R2.H3.R1.H1.R1.H2.R1.H1`, `R1.H1.R2.H3.R1.H1.R1.H1.R1.H2` |
 | `LonelyRunnerConjecture.lonely_runner_conjecture` | 6 | 58 | `2026-12-05T10:53:33` | `R1.H2.R1.H3.R1.H1.R1.H3.R1.H3`, `R1.H2.R1.H3.R1.H1.R1.H3`, `R1.H2.R1.H3.R1.H4.R1.H1` |
-| `Erdos1160.erdos_1160.variants.sum` | 6 | 203 | `2026-12-05T06:45:36` | `R3.H1.R1.H2.R1.H3.R1.H1.R1.H1`, `R3.H2.R1.H2.R1.H1`, `R3.H2.R1.H2.R1.H1.R2.H2` |
+| `Erdos1160.erdos_1160.variants.sum` | 6 | 203 | `2026-12-05T06:45:36` | `R3.H1.R1.H2.R1.H3.R1.H1.R1.H1`, `R3.H2.R1.H2.R1.H1.R2.H2`, `R3.H2.R1.H2.R1.H1` |
 | `CollatzConjecture.collatz_conjecture` | 5 | 40 | `2026-12-05T12:01:12` | `R3.H1.R3.H2.R1.H1`, `R3.H1.R3.H1.R1.H1`, `R3.H1.R4.H2.R1.H1` |
-| `AlspachConjecture.alspach_conjecture.variants.even` | 5 | 43 | `2026-12-05T11:28:23` | `R2.H3.R2.H3.R1.H2.R1.H4.R1.H4.R1.H1`, `R2.H3.R2.H4.R1.H2.R1.H2`, `R2.H3.R2.H4.R1.H2` |
+| `AlspachConjecture.alspach_conjecture.variants.even` | 5 | 43 | `2026-12-05T11:28:23` | `R2.H3.R2.H3.R1.H2.R1.H4.R1.H4.R1.H1`, `R2.H3.R2.H4.R1.H2`, `R2.H3.R2.H4.R1.H2.R1.H2` |
 | `BealConjecture.beal_conjecture` | 5 | 18 | `2026-12-05T10:35:25` | `R2.H3.R1.H2.R1.H3.R1.H1.R1.H1`, `R3.H1.R1.H1`, `R1.H2.R1.H3.R1.H1` |
 | `erdos-558` | 5 | 5 | `2026-12-05T07:35:33` | `R1.H2`, `R1.H3`, `R2.H4` |
 | `Erdos1135.erdos_1135` | 5 | 31 | `2026-12-05T05:40:45` | `R2.H1.R1.H1.R1.H1.R1.H1.R1.H2`, `R2.H1.R1.H2.R1.H1.R1.H2`, `R2.H1.R1.H2.R1.H1.R1.H1` |
 | `Green14.W_3_19` | 5 | 5 | `2026-12-05T04:48:56` | `R3.H3.R1.H4`, `R3.H3`, `R3.H3.R1.H3` |
 | `Erdos723.erdos_723.variants.leq_11` | 5 | 99 | `2026-12-05T03:43:01` | `R1.H2.R2.H4.R2.H1`, `R1.H2.R2.H4.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1`, `R1.H2.R1.H2.R1.H3` |
-| `Erdos470.erdos_470.parts.i` | 4 | 6 | `2026-12-05T17:42:16` | `R2.H2.R3.H1`, `R2.H2.R1.H1`, `R2.H2.R2.H1` |
+| `OeisA232616.conjecture_3` | 4 | 5 | `2026-12-05T19:47:00` | `R2.H2.R1.H1.R1.H3`, `R2.H2.R1.H1.R1.H1`, `R1.H1.R1.H1.R1.H2` |
 | `Arxiv.2607.27197.maxwell_conjecture.variants.polynomial_bound` | 4 | 13 | `2026-12-05T12:13:18` | `R2.H2.R2.H2`, `R3.H2.R3.H1`, `R1.H3.R2.H2.R1.H2` |
 | `Erdos556.erdos_556.variants.benevides_skokan_large_even` | 4 | 19 | `2026-12-05T10:03:54` | `R1.H4`, `R2.H1.R3.H1`, `R2.H1` |
-| `mo-94765` | 4 | 8 | `2026-12-05T09:23:06` | `R1.H1.R2.H1`, `R1.H1`, `R1.H1.R1.H2` |
-| `HardyLittlewood.first_hardy_littlewood_conjecture` | 4 | 18 | `2026-12-05T09:16:07` | `R1.H2.R1.H1`, `R2.H2.R2.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1`, `R2.H2.R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1` |
+| `mo-94765` | 4 | 8 | `2026-12-05T09:23:06` | `R1.H1.R2.H1`, `R1.H1.R1.H2`, `R1.H1` |
 | `Erdos10.erdos_10.variants.gallagher` | 4 | 8 | `2026-12-05T07:35:33` | `R3.H2`, `R3.H3`, `R1.H2.R1.H1.R1.H1.R1.H1` |
+| `Erdos5.erdos_5.variants.goldston_pintz_yildirim` | 4 | 12 | `2026-12-05T06:48:38` | `R1.H3.R1.H2`, `R1.H3`, `R1.H2` |

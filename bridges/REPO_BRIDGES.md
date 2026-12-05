@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-05T19:45:09Z` (Cycle #248). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-05T20:06:14Z` (Cycle #250). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (2754 enriched items)
+## Domain: `algebra_complexity_coding_info` (2755 enriched items)
 
+- **`oeis-a351899`** (`pending` / `proof`, 2026-12-05) — A351899: Integers k for which there exist two distinct prime nondivisors p, q < k such that, for all i, j >= 0, p^i*q^j mod k is either 1 o
+  - Repos: `cartier-laurent-residue-certificates-v2`, `vinogradov-two-source-extractors-certificates`, `border-vp-vnp-residue-certificates`, `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a351899.json`
+  - Lean: `theorem main : ∀ k p q : ℕ, Admissible k p q →     ∀ j : ℕ, ∃ i : ℕ, q ^ j % k = p ^ i % k`
 - **`mo-441049`** (`pending` / `proof`, 2026-12-05) — A possible invariant associated to a compact group
   - Repos: `complex-polynomial-szego-mahler-geometry`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `lean-rooted-tree-polymer-expansion` | Detail: `enriched/problems/mo-441049.json`
   - Lean: `theorem main :     (¬ ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]       [CompactSpace G] [T2Space G], admitsAction G) ∧     (∀ n, fullAverageZero n) ∧     ∀ `
@@ -59,12 +62,12 @@ Updated `2026-12-05T19:45:09Z` (Cycle #248). Each entry includes the Lean 4 theo
 - **`mo-209080`** (`pending` / `proof`, 2026-12-05) — Nonlinear least square with quadratic equality constraint
   - Repos: `coding-discrete-information-geometry`, `matrix-verification-sharp-constant-and-nonscalar`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-209080.json`
   - Lean: `theorem main :     ∀ (m d : ℕ) (Z : Fin (m + 1) → Fin (d + 5) → ℝ) (X : Samples m d),       (feasible X ∧ ∀ Y, feasible Y → objective Z X ≤ objective Z Y) ↔       (∃ σ τ, signPiece`
-- **`mo-420673`** (`pending` / `proof`, 2026-12-05) — Running maximum/supremum of Brownian motion: add information to make it a Markov process?
-  - Repos: `coding-discrete-information-geometry`, `sis-epidemic-markov-geometry`, `stochastic-martingale-markov-geometry`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/mo-420673.json`
-  - Lean: `theorem main :     (∀ (a s : ℝ) (ha : 0 < a) (hs : 0 ≤ s),       lifetimeTail (a+s) / lifetimeTail a = survival a s) ∧     (∀ (a s t : ℝ) (ha : 0 < a) (hs : 0 ≤ s),       survival `
 
-## Domain: `analytic_number_theory_arithmetic` (1721 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (1722 enriched items)
 
+- **`oeis-a351899`** (`pending` / `proof`, 2026-12-05) — A351899: Integers k for which there exist two distinct prime nondivisors p, q < k such that, for all i, j >= 0, p^i*q^j mod k is either 1 o
+  - Repos: `cartier-laurent-residue-certificates-v2`, `vinogradov-two-source-extractors-certificates`, `border-vp-vnp-residue-certificates`, `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a351899.json`
+  - Lean: `theorem main : ∀ k p q : ℕ, Admissible k p q →     ∀ j : ℕ, ∃ i : ℕ, q ^ j % k = p ^ i % k`
 - **`mo-437727.R1.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of primes concatenation sequence
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/mo-437727.R1.H1.json`
 - **`oeis-a379404.R1.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of A379404: Rectangular array, by descending antidiagonals: the Type 2 runlength index array of A039702 (primes mod 4); see Comments.
@@ -114,9 +117,6 @@ Updated `2026-12-05T19:45:09Z` (Cycle #248). Each entry includes the Lean 4 theo
 - **`mo-114714`** (`pending` / `disproof`, 2026-12-05) — Question about the function $\zeta(s) \pm \dfrac{1}{\zeta(1-s)}$
   - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `ym-d4-strip-banach-1e5-hk014485-symchair-2loop`, `canonical-stiefel-lie-synchronization-dichotomy`, `classical-lie-gauge-matching-chasm` | Detail: `enriched/problems/mo-114714.json`
   - Lean: `theorem main : Claim`
-- **`mo-65931`** (`pending` / `proof`, 2026-12-05) — Renewal process: domination by product measure
-  - Repos: `det-matrix-product-verification-certificates`, `orth-matrix-rep-phase-transition`, `matrix-logdet-means-resolvent-perron`, `pascal-repeated-entries-sharp-density` | Detail: `enriched/problems/mo-65931.json`
-  - Lean: `theorem main :     (∀ (gap : ℕ → ℝ) (hg : Summable gap) (hNonneg : ∀ i, 0 ≤ gap i)         (hSum : (∑' i, gap i) = 1) (_hUnit : 0 < gap 0) (hTail : Summable (gapTail gap)),       l`
 
 ## Domain: `erdos_combinatorics_graphs` (1262 enriched items)
 
