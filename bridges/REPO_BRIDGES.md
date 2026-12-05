@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-05T19:23:45Z` (Cycle #246). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-05T19:34:27Z` (Cycle #247). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (2752 enriched items)
+## Domain: `algebra_complexity_coding_info` (2753 enriched items)
 
+- **`mo-409299`** (`pending` / `disproof`, 2026-12-05) — Does absolute retract imply convex structure?
+  - Repos: `coding-discrete-information-geometry`, `quantum-entropic-metric-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-409299.json`
+  - Lean: `theorem main : ∀ (X : Type u) [MetricSpace X],     IsMetricAR X → IsLocallyMetricAR X → HasVanDeVelConvexity X`
 - **`ConjugacyClassSizes.conjClassSizes_iff_sym_three.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of ConjugacyClassSizes.conjClassSizes_iff_sym_three.R1.H2
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `turan-even-mod3`, `ym-d4-zero-margin-alln-osfp-infvol-su11dk-sym-v24-z2l-mc` | Detail: `enriched/problems/ConjugacyClassSizes.conjClassSizes_iff_sym_three.R1.H2.R1.H1.json`
 - **`mo-264952`** (`pending` / `disproof`, 2026-12-05) — Do all fields with internal absolute values arise as ordered fields or like $\mathbb{C}$ from them?
@@ -59,9 +62,6 @@ Updated `2026-12-05T19:23:45Z` (Cycle #246). Each entry includes the Lean 4 theo
 - **`mo-365853`** (`pending` / `proof`, 2026-12-05) — Representing a continuous time-inhomogeneous Markov chain by a stochastic integral
   - Repos: `stochastic-martingale-markov-geometry`, `markov-perturbation-variance-geometry`, `vinogradov-two-source-extractors-certificates`, `hypergraph-sre-orbit-phase-transition` | Detail: `enriched/problems/mo-365853.json`
   - Lean: `theorem main :     (∀ (ι Z : Type*) [Fintype ι] [DecidableEq ι] [DecidableEq Z]       (rates : Rates Z) (encode : Z → ℝ) (x : ι → Z) (ms : List (Mark ι Z)) (i : ι),       encode (m`
-- **`mo-307910`** (`pending` / `proof`, 2026-12-05) — A variant of the optimal transport
-  - Repos: `optimal-transport-sinkhorn-geometry`, `harmonic-uncertainty-frame-geometry`, `deterministic-dlp-optimal-collision-potentials-and-newton-filtering`, `openai-strassen-nine-fourths-certificates` | Detail: `enriched/problems/mo-307910.json`
-  - Lean: `theorem main :     (∀ (a b c d x : ℝ), a < b → c < d → x ∈ Icc a b → x ∈ Icc c d →       feasible a b c d x (comonotone a b c d x) ∧       ∀ r : Row, feasible a b c d x r →        `
 
 ## Domain: `analytic_number_theory_arithmetic` (1718 enriched items)
 
@@ -176,8 +176,14 @@ Updated `2026-12-05T19:23:45Z` (Cycle #246). Each entry includes the Lean 4 theo
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R1.H1.R1.H4.R41.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R1.H1.R1.H4
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth`, `erdos-128-sparse-halves`, `erdos-36-minimum-overlap` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H1.R1.H1.R1.H4.R41.H1.json`
 
-## Domain: `general` (1010 enriched items)
+## Domain: `general` (1012 enriched items)
 
+- **`mo-239649`** (`pending` / `proof`, 2026-12-05) — Integral Expression in Complex Dynamics
+  - Repos: `harmonic-uncertainty-frame-geometry`, `nfce-extensive-form-sharp-gap-and-support`, `quantum-entropic-metric-geometry`, `delegation-downward-closed-certificates` | Detail: `enriched/problems/mo-239649.json`
+  - Lean: `theorem main : ∀ (f g z : ℂ), g ≠ 0 →     Complex.normSq (f / g - z) /       ((1 + Complex.normSq (f / g)) * (1 + Complex.normSq z)) =     Complex.normSq (f - z*g) /       ((Comple`
+- **`mo-397280`** (`pending` / `proof`, 2026-12-05) — How to analytically prove chaos
+  - Repos: `dynamical-contraction-symplectic-geometry`, `erdos128-matching-intersection`, `point-span-tangent-absorption`, `respaldo-point-span-tangent-absorption` | Detail: `enriched/problems/mo-397280.json`
+  - Lean: `theorem main : ∀ (θ x : ℕ → ℝ),   (∀ n, x (n+1) = x n / 4 + Real.sin (Real.pi * (θ n + x n / 2))^2 + 1/100) →   ∀ n, (1/75 : ℝ) + (1/4 : ℝ)^n * (x 0 - 1/75) ≤ x n ∧     x n ≤ (101/`
 - **`mo-393400`** (`pending` / `proof`, 2026-12-05) — question about commutative diagram in category theory
   - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `delegation-downward-closed-certificates`, `downward-closed-delegation-certificates-v2`, `erdos86-c4-full-q4` | Detail: `enriched/problems/mo-393400.json`
   - Lean: `theorem main :     ∀ {D : Type u} [Category.{v} D] [Abelian D]       (S : ShortComplex D) (hS : S.ShortExact)       {Y X : D} (i : Y ⟶ X) (p : X ⟶ S.X₁) (hi : i ≫ p = 0),       (Sh`
@@ -230,15 +236,15 @@ Updated `2026-12-05T19:23:45Z` (Cycle #246). Each entry includes the Lean 4 theo
 - **`mo-339422`** (`pending` / `proof`, 2026-12-05) — Rough classification of Peano Curves
   - Repos: `curve-isoperimetric-csf-geometry`, `grh-lean-linear-window-sharp-bounds`, `ac0-not-in-bqac0-qpoly-certificates`, `bessel-ratio-riccati-hierarchy-v3` | Detail: `enriched/problems/mo-339422.json`
   - Lean: `theorem main : ∀ p q : C(unitInterval, Square), Function.Surjective p → Function.Surjective q →     ((∀ s t, p s = p t ↔ q s = q t) ↔ ∃ h : Square ≃ₜ Square, ∀ t, h (p t) = q t)`
-- **`mo-316721`** (`pending` / `proof`, 2026-12-05) — Interior gradient estimate of mean curvature equation
-  - Repos: `differential-spectral-isoperimetric-geometry`, `quantum-entropic-metric-geometry`, `convex-variational-ball-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-316721.json`
-  - Lean: `theorem main : ∀ n : ℕ, 1 ≤ n → ∃ C₁ C₂ : ℝ, 0 < C₁ ∧ 0 < C₂ ∧ ∀ (T : ℝ) (w : ℝ → E n → ℝ), 0 < T → (∀ t ∈ Icc 0 T, ContDiff ℝ 2 (w t)) → (∀ y, Continuous (fun t => w t y)) → (∀ t `
-- **`mo-178502`** (`pending` / `disproof`, 2026-12-05) — Lifting commutative diagrams of functors from the homotopy level to the "higher" level
-  - Repos: `grh-lean-linear-window-sharp-bounds`, `boolean-fourier-arrow-geometry`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `erdos86-c4-full-q4` | Detail: `enriched/problems/mo-178502.json`
-  - Lean: `theorem main : ∀ (a b c : M) (α : Sq a b) (β : Sq a c) (g : Bar b c),     compBar g α.toBar = β.toBar → ∃ γ : Sq b c, γ.toBar = g ∧ sameClass (compSq γ α) β`
 
-## Domain: `spectral_matrix_operator_pde` (1600 enriched items)
+## Domain: `spectral_matrix_operator_pde` (1602 enriched items)
 
+- **`mo-309660`** (`pending` / `proof`, 2026-12-05) — Matrices that admit a power that is symmetric
+  - Repos: `cartan-symmetric-space-synchronization`, `curve-isoperimetric-csf-geometry`, `det-matrix-product-verification-certificates`, `entropic-games-qre-geometry` | Detail: `enriched/problems/mo-309660.json`
+  - Lean: `theorem main :     ∀ n : ℕ, 2 ≤ n →       powerSymmetricDim n n = ((n ^ 2 - n + 1 : ℕ) : WithBot ℕ∞) ∧         ∀ k : ℕ, 2 ≤ k → powerSymmetricDim n k ≤ ((n ^ 2 - n + 1 : ℕ) : WithB`
+- **`mo-332325`** (`pending` / `proof`, 2026-12-05) — Concentration inequality for max component of a multivariate Gaussian in the general case
+  - Repos: `openai-omega-nine-fourths-lower-bound-certificates`, `statistical-learning-concentration-geometry`, `det-matrix-product-verification-certificates`, `gaussian-steering-analytic-saturation-and-chsh` | Detail: `enriched/problems/mo-332325.json`
+  - Lean: `theorem main : ∀ (d : ℕ) (μ : EuclideanSpace ℝ (Fin (d + 1)))     (S : Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ),   S.PosSemidef → variance (coordinateMax (d := d)) (multivariateGaussi`
 - **`mo-264952`** (`pending` / `disproof`, 2026-12-05) — Do all fields with internal absolute values arise as ordered fields or like $\mathbb{C}$ from them?
   - Repos: `non-tracial-kms-ancilla-collapse-ricci`, `analytic-slice-partition-rank-separations-finite-fields`, `hyperplane-arrangement-traversal-certificates`, `respaldo-lean-gaussian-field` | Detail: `enriched/problems/mo-264952.json`
   - Lean: `theorem main :     ∀ (F : Type) [Field F] (E : Subring F) [LinearOrder E] [IsOrderedRing E] (abs : F → E),       E ≠ ⊤ →       (∀ x : E, 0 ≤ x → abs (x : F) = x) →       (∀ z : F, `
@@ -293,12 +299,6 @@ Updated `2026-12-05T19:23:45Z` (Cycle #246). Each entry includes the Lean 4 theo
 - **`mo-99273`** (`pending` / `proof`, 2026-12-05) — What information can one recover from the induced map on homology?
   - Repos: `det-matrix-product-verification-certificates`, `dynamical-contraction-symplectic-geometry`, `coding-discrete-information-geometry`, `orth-matrix-rep-phase-transition` | Detail: `enriched/problems/mo-99273.json`
   - Lean: `theorem main : ∀ (X : TopCat.{0}) (f : End X) (F : TopCat.{0} ⥤ ModuleCat.{0} ℚ)     (d : ℕ) (γ : (Fin d → ℚ) ≃ₗ[ℚ] F.obj X) (A : Matrix (Fin d) (Fin d) ℚ),     (∀ v, F.map f (γ v)`
-- **`mo-63636`** (`pending` / `disproof`, 2026-12-05) — What groups are Lie groups?
-  - Repos: `classical-lie-gauge-matching-chasm`, `non-tracial-kms-ancilla-collapse-ricci`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/mo-63636.json`
-  - Lean: `theorem main : ∀ (E F G H : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]     [AddGrou`
-- **`mo-496691`** (`pending` / `proof`, 2026-12-05) — Exceptional isometries between modular curves
-  - Repos: `quantum-modular-divergence-geometry`, `boolean-fourier-arrow-geometry`, `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry` | Detail: `enriched/problems/mo-496691.json`
-  - Lean: `theorem main : ∀ p : ℕ, 2 ≤ p → ∃ C : M, C.det = 1 ∧ conjSet C (Gamma p) ⊆ integralSL ∧   ∀ D ∈ integralSL, conjSet D (Gamma p) ≠ conjSet C (Gamma p)`
 
 ## Domain: `yang_mills_lattice_qft` (193 enriched items)
 

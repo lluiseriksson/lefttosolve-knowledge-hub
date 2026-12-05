@@ -1,0 +1,37 @@
+{
+  "id": "mo-409299",
+  "title": "Does absolute retract imply convex structure?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/409299",
+  "module": "OMAStatements.S_mo_409299",
+  "file": "statements/mo-409299.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409299.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the theory of selection, it is known that any compact absolute retract (AR) carries a convexity structure defined by E. Michael. It is also known that a convex structure\ndeveloped by Van de Vel requires a space which is both globally and locally an AR. Therefore, AR alone does not guarantee the convexity in the manner of Van de Vel. But what if we allow the space to be locally AR? More specifically, my question is\n\nQuestion\nDoes a metric space which is both globally and locally an AR have S$_4$ convex structure with\ncompact polytopes and with connected convex sets?\n\nThe motivation is seeking a (partial) converse of the following theorem of Van de Vel.\n\nTheorem Let $X$ be metrizable space which have S$_4$ convex structure with compact polytopes and with connected convex sets. Then each nonempty convex set in $X$ is an AR.\n\nHere are some definition just for the convenience of the readers.\nThe axiomatic convex structure defined by Van de Vel is: A family $\\mathcal{C}$ of subsets of a set $Y$ is called a convexity on $Y$ if:\n\nThe convex structure in the manner of Michael can be formalized as:",
+  "lean": "theorem main : ∀ (X : Type u) [MetricSpace X],\n    IsMetricAR X → IsLocallyMetricAR X → HasVanDeVelConvexity X",
+  "solution": {
+    "problem_id": "mo-409299",
+    "handle": "TeranUpchurch",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188108",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T19:20:52.807233+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T19:34:15Z"
+}

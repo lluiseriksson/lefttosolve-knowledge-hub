@@ -1,14 +1,168 @@
 {
-  "updated_utc": "2026-12-05T19:23:45Z",
-  "cycle": 246,
-  "count": 5858,
+  "updated_utc": "2026-12-05T19:34:27Z",
+  "cycle": 247,
+  "count": 5863,
   "items": [
+    {
+      "problem_id": "mo-409299",
+      "title": "Does absolute retract imply convex structure?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T19:20:52.807233+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188108",
+      "fields": [
+        "General Topology",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_409299",
+      "proofFile": "proofs/mo-409299.lean",
+      "lean_preview": "theorem main : ∀ (X : Type u) [MetricSpace X],\n    IsMetricAR X → IsLocallyMetricAR X → HasVanDeVelConvexity X",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "quantum-entropic-metric-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "npt-bound-entanglement-sharp-dimension-family"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-239649",
+      "title": "Integral Expression in Complex Dynamics",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T19:20:16.055229+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/190356",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_239649",
+      "proofFile": "proofs/mo-239649.lean",
+      "lean_preview": "theorem main : ∀ (f g z : ℂ), g ≠ 0 →\n    Complex.normSq (f / g - z) /\n      ((1 + Complex.normSq (f / g)) * (1 + Complex.normSq z)) =\n    Complex.normSq (f - z*g) /\n      ((Complex.normSq f + Complex.normSq g) * (1 + Complex.normSq z))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "quantum-entropic-metric-geometry",
+        "delegation-downward-closed-certificates",
+        "downward-closed-delegation-certificates-v2",
+        "equiangular-lines-sharp-fixed-angle-families"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-309660",
+      "title": "Matrices that admit a power that is symmetric",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T19:19:38.931344+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183880",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_309660",
+      "proofFile": "proofs/mo-309660.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, 2 ≤ n →\n      powerSymmetricDim n n = ((n ^ 2 - n + 1 : ℕ) : WithBot ℕ∞) ∧\n        ∀ k : ℕ, 2 ≤ k → powerSymmetricDim n k ≤ ((n ^ 2 - n + 1 : ℕ) : WithBot ℕ∞)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "cartan-symmetric-space-synchronization",
+        "curve-isoperimetric-csf-geometry",
+        "det-matrix-product-verification-certificates",
+        "entropic-games-qre-geometry",
+        "frame-erasure-grassmannian-geometry",
+        "functional-operator-fredholm-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-397280",
+      "title": "How to analytically prove chaos",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T19:19:10.13134+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/190206",
+      "fields": [
+        "Dynamical Systems"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_397280",
+      "proofFile": "proofs/mo-397280.lean",
+      "lean_preview": "theorem main : ∀ (θ x : ℕ → ℝ),\n  (∀ n, x (n+1) = x n / 4 + Real.sin (Real.pi * (θ n + x n / 2))^2 + 1/100) →\n  ∀ n, (1/75 : ℝ) + (1/4 : ℝ)^n * (x 0 - 1/75) ≤ x n ∧\n    x n ≤ (101/75 : ℝ) + (1/4 : ℝ)^n * (x 0 - 101/75)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "erdos128-matching-intersection",
+        "point-span-tangent-absorption",
+        "respaldo-point-span-tangent-absorption"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-332325",
+      "title": "Concentration inequality for max component of a multivariate Gaussian in the general case",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T19:18:44.07779+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191750",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_332325",
+      "proofFile": "proofs/mo-332325.lean",
+      "lean_preview": "theorem main : ∀ (d : ℕ) (μ : EuclideanSpace ℝ (Fin (d + 1)))\n    (S : Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ),\n  S.PosSemidef → variance (coordinateMax (d := d)) (multivariateGaussian μ S) ≤ Matrix.trace S",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "psd",
+        "trace"
+      ],
+      "matched_repos": [
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "statistical-learning-concentration-geometry",
+        "det-matrix-product-verification-certificates",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
     {
       "problem_id": "Erdos19.erdos_19.variants.large_n.R1.H1.R1.H2.R1.H2",
       "title": "Step H2 of Erdos19.erdos_19.variants.large_n.R1.H1.R1.H2",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-05T19:15:55.000Z",
+      "created_at": "2026-12-05T19:16:00.062669+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184323",
       "fields": [],
       "difficulty": null,
@@ -38,7 +192,7 @@
       "title": "Step H1 of ConjugacyClassSizes.conjClassSizes_iff_sym_three.R1.H2",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-05T19:12:08.000Z",
+      "created_at": "2026-12-05T19:12:10.783788+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188716",
       "fields": [],
       "difficulty": null,

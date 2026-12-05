@@ -1,0 +1,36 @@
+{
+  "id": "mo-332325",
+  "title": "Concentration inequality for max component of a multivariate Gaussian in the general case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/332325",
+  "module": "OMAStatements.S_mo_332325",
+  "file": "statements/mo-332325.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332325.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking to bound the variance of the maximum component of a vector distributed multivariate Gaussian in the general case where the Gaussian distribution has arbitrary mean and full covariance matrix.\n\nSpecifically, let $X \\sim N(\\mathbf{\\mu}, \\Sigma)$ where $\\mu \\in \\mathbb{R}^d$ and $\\Sigma$ is an arbitrary PSD matrix. I am hoping to bound the distance between $\\|x\\|_\\infty$ and $\\mathbb{E}\\,\\|X\\|_\\infty$, in other words$$\n\\mathbb{E}_{x \\sim N(\\mu,\\Sigma)}\\,\\left|\\left(\\max_{i=1, \\ldots, d} x_i\\right) - \\left(\\mathbb{E}_{x \\sim N(\\mu,\\Sigma)}\\,[\\max_{i=1,\\ldots,d} X_i]\\right) \\right|^2.\n$$\n\nAll references I've come across seem to handle the special case of $X$ being centered (zero mean) and usually with spherical covariance matrix:\n\n• https://www.math.ucla.edu/~biskup/PIMS/PDFs/lecture6.pdf\n\n• https://people.eecs.berkeley.edu/~stephentu/blog/probability-theory/2017/10/16/upper-and-lower-tails-gaussian-maxima.html\n\n• Concentration inequality for maximum of gaussians\n\nAny references or suggestions are gladly welcomed.",
+  "lean": "theorem main : ∀ (d : ℕ) (μ : EuclideanSpace ℝ (Fin (d + 1)))\n    (S : Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ),\n  S.PosSemidef → variance (coordinateMax (d := d)) (multivariateGaussian μ S) ≤ Matrix.trace S",
+  "solution": {
+    "problem_id": "mo-332325",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191750",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T19:18:44.07779+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T19:34:17Z"
+}
