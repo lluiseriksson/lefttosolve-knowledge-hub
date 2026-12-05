@@ -1,0 +1,36 @@
+{
+  "id": "mo-397550",
+  "title": "When is a right lifting property closed under pushouts?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/397550",
+  "module": "OMAStatements.S_mo_397550",
+  "file": "statements/mo-397550.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-397550.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A class of morphisms defined by a right Quillen lifting property (weak orthogonality)\nis always closed under pullbacks (limits); under what assumptions will it be closed under pushouts (colimits)? In a model category it makes sense to use fibrant replacement and ask when will it be closed under taking fibrant replacement of pushouts or colimits.\n\nMore particularly:\n\nCall a morphism $f$ good iff\n$f \\perp C \\vee D \\rightarrow \\top $ whenever\n$f \\perp C \\rightarrow \\top $ and $f \\perp D \\rightarrow \\top $,\nfor arbitrary objects $C$ and $D$; here $\\top $ denotes the terminal object, and $\\perp $ denotes the Quillen lifting property (weak orthogonality), i.e. for morphisms $f$ and $g$\n$f \\perp g$ says that $f$ has the right Quillen lifting property with respect to $g$, or, in another terminology, $f$ is right weakly orthogonal to $g$.\n\nIn a model category, call a morphism $f$ good iff\nfor arbitrary objects $C$ and $D$\n$f \\perp C \\rightarrow \\top $ and $f \\perp D \\rightarrow \\top $,\nimplies that\n\n$f \\perp (C \\vee D)^{(f)} \\rightarrow \\top $ where\n$(C \\vee D)^{(f)} $ is the fibrant replacement of $C \\vee D$,\ni.e. there is a sequence of morphisms\n$C \\vee D\\xrightarrow{(ac)} (C \\vee …",
+  "lean": "theorem main : ∀ {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] (f : C(X, Y)),\n    (∀ (A B : Type u) [TopologicalSpace A] [TopologicalSpace B],\n      LiftsAgainstTerminal f A → LiftsAgainstTerminal f B →\n        LiftsAgainstTerminal f (A ⊕ B)) ↔ Function.Injective f",
+  "solution": {
+    "problem_id": "mo-397550",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/139970",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T14:55:18.471536+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:07:38Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-118316",
+  "title": "L^p norms of Littlewood-Paley blocks",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/118316",
+  "module": "OMAStatements.S_mo_118316",
+  "file": "statements/mo-118316.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-118316.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it possible to show that all the $L^p(\\mathbb{R}^n)$ norms of a given Littlewood-Paley block are equivalent or else find a counterexample? One inequality follows from the Bernstein inequalities if working on the spatial side, whereas working on the frequency side an analogous inequality follows simply from Holder's inequality.\n\nBy Littlewood-Paley blocks I mean functions whose Fourier transform is supported in an annulus. They're typically denoted $\\widehat{\\Delta_jf}(\\xi)=\\varphi(\\xi/2^j)\\hat{f}(\\xi)$ for a block supported in $\\{2^{j-1}\\leq|\\xi|\\leq 2^{j+1}\\}$.\n\nThis is true on the torus, i.e. periodic functions. In this case, the assertion follows from the fact that $\\ell^p$ norms of sequences with finitely many terms are all equivalent, i.e. if $(a_j)=(\\dots,a_{-n},\\dots,a_0,\\dots,a_n,\\dots)$, then $c_n||(a_j)||_{\\ell^p}\\leq||(a_j)||_{\\ell^q}\\leq C_N||(a_j)||_{\\ell^p}$. \n\nSo it would seem surprising if it weren't true in $\\mathbb{R}^n$, though I can't seem to supply a proof for it or otherwise.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (j : ℤ) (p q : ℝ≥0∞), 0 < n → 1 ≤ p → 1 ≤ q →\n      ∃ C : ℝ, 0 < C ∧ ∀ f : EuclideanSpace ℝ (Fin n) → ℂ, MemLp f p volume →\n        (∀ φ : SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ, HasCompactSupport (φ : _ → ℂ) →\n          Disjoint (tsupport (φ : _ → ℂ))\n            {ξ : EuclideanSpace ℝ (Fin n) | (2 : ℝ) ^ (j - 1) ≤ ‖ξ‖ ∧ ‖ξ‖ ≤ (2 : ℝ) ^ (j + 1)} →\n          (∫ x, f x * (𝓕 (φ : _ → ℂ)) x) = 0) →\n        eLpNorm f q volume ≤ ENNReal.ofReal C * eLpNorm f p volume",
+  "solution": {
+    "problem_id": "mo-118316",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142585",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T14:58:25.780383+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:07:37Z"
+}

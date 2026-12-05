@@ -1,0 +1,37 @@
+{
+  "id": "mo-233818",
+  "title": "Can primes be (almost) random sequence in von Mises sense?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/233818",
+  "module": "OMAStatements.S_mo_233818",
+  "file": "statements/mo-233818.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-233818.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Random models for primes (such as Cramer's model) have been extensively used for informal justification of various conjectures involving primes. It is crucial to understand in what sense sequence of primes 2,3,5,7,..., or, equivalently, sequence 01101010001..., where $a_n=1$ if $n$ is prime and $a_n=0$ otherwise, can be considered as \"random sequence\". In fact, even define what exactly is \"random sequence\" is a non-trivial problem. The first noticeable definition is due to Richard von Mises, and states that infinite binary sequence $x=x_1x_2...$ is random, if \n(a) the limiting density of 1-s is $1/2$, and\n(b) the limiting density of 1-s is $1/2$ in any admissible subsequence of $x$. Here, \"admissible\" subsequence is defined informally as a rule, which, given $x_1, x_2, ..., x_{n-1}$, decides whether to include $x_n$ in the subsequence. For example, we can include every $x_n$ that follows immediately after $001$. However, if we allow any subsequence to be admissible, we could choose one consisting with $1$-s only, and property (b) would fail. In a sense, choosing such subsequence would be a \"cheating\". Von Mises, however, never gave fully formal definition of \"admissible\". Church …",
+  "lean": "theorem main :\n    (∀ s : Finset ℕ, (∀ p ∈ s, Nat.Prime p) → Tendsto (sieveFreq s) atTop\n      (𝓝 (∏ p ∈ s, (1 - 1 / (p : ℝ))))) ∧ ¬ Tendsto ratio atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-233818",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-233818.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:34.727265+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:07:52Z"
+}

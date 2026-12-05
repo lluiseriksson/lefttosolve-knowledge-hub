@@ -1,0 +1,36 @@
+{
+  "id": "mo-256412",
+  "title": "Can one bound the minimal degree of a solution to an inhomogeneous linear equation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/256412",
+  "module": "OMAStatements.S_mo_256412",
+  "file": "statements/mo-256412.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-256412.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $A = \\cup_{i\\in \\mathbb N} A_{\\leq i}$ is a filtered algebra and $M = \\cup_{i\\in \\mathbb N} M_{\\leq i}$ a filtered $A$-module. In my case, I know $A$ to be Noetherian and $M$ to be finitely generated. I have a fixed element $a\\in A$ and for various elements $m\\in M$ I am interested in the equation $ax = m$ (of course solving for variable $x\\in M$).\n\nIt might of course happen that $ax = m$ has no solutions, and it might happen that it has many solutions of arbitrarily large filtration. I would like to prove an a priori bound of the following form: if $m \\in M_{\\leq i}$, then, if there is a solution $x\\in M$ to $ax = m$, then there is a solution $x\\in M_{\\leq j}$ for some $j$ depending on $i$ and $a$ (and $A$ and $M$) but not $m$.\n\nI don't expect that this type of a priori bound on the filtration degree of a minimal solution will hold for arbitrary actions and modules. Are there specific properties of $A,M$ that might be checkable that would guarantee such bounds?",
+  "lean": "theorem main :\n    (∀ (K M : Type) [Ring K] [AddCommGroup M] [Module K M]\n      (F : ℕ → Submodule K M), Monotone F → (∀ x : M, ∃ i, x ∈ F i) →\n      (∀ i, IsNoetherian K (F i)) → ∀ φ : M →ₗ[K] M, ∀ i, ∃ j,\n        ∀ m ∈ F i, (∃ x, φ x = m) → ∃ x ∈ F j, φ x = m) ∧\n    (IsNoetherianRing PlaneRing ∧ Module.Finite PlaneRing PlaneRing ∧\n      ∃ F : ℕ → Submodule ℚ PlaneRing,\n        Monotone F ∧ (∀ x : PlaneRing, ∃ i, x ∈ F i) ∧\n        (∀ x : PlaneRing, x ∈ F 0 ↔ ∃ c : ℚ, x = Polynomial.C (Polynomial.C c)) ∧\n        (∀ i j, ∀ x ∈ F i, ∀ y ∈ F j, x * y ∈ F (i + j)) ∧\n        ∀ j, ∃ m ∈ F 1, (∃ x : PlaneRing, Polynomial.X * x = m) ∧\n          ∀ x ∈ F j, Polynomial.X * x ≠ m)",
+  "solution": {
+    "problem_id": "mo-256412",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-256412.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:54.299227+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:07:43Z"
+}

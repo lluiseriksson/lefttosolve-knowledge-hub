@@ -1,0 +1,36 @@
+{
+  "id": "mo-209974",
+  "title": "Finding singularities from power series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/209974",
+  "module": "OMAStatements.S_mo_209974",
+  "file": "statements/mo-209974.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209974.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am sorry beforehand for the length of my post, but I thought I should give some details. I try to figure out where are the singularities of a rather complicated power series.\n\nThis series comes from a linear operator that acts on a somehow strange space. I won't try to motivate the problem because I don't think it is important here.\n\nThe operator acts on functions of the following form.\n$$f(\\tau,t;s)=\\sum_{m\\ge0}\\sum_{k\\ge0}\\left( a_{m,k} \\frac{t^k s^m}{\\tau^{m+k+1}} + b_{m,k}\\frac{s^{m+k}}{\\tau^m t^{k+1}} \\right)$$\nWhere $\\tau$ and $t$ are considered complex coefficients and can be set to be however big is convenient, they can even be considered to be positive. The only variable is considered to be $s$. So the assumption is that given some $\\tau$ and $t$, $f(\\tau,t;s)$ is an entire function of $s$.\n\nLet $\\Gamma(z)=\\sum_{n\\ge0} \\gamma_n z^n$, be a function analytic around 0 with isolated singularities and $\\alpha= \\partial_s^{-1} \\partial_t$. Then we define the formal operator\n$$\\Gamma(\\alpha)=\\sum_{n\\ge0} \\gamma_n \\alpha^n.$$\nThis operator is linear and we get\n$$\\Gamma(\\alpha)[f(\\tau,t;s)]=A(\\tau,t;s)+B(\\tau,t;s)$$\nwith\n$$A(\\tau,t;s)=\\sum_{m\\ge0}\\sum_{k\\ge0}\\sum_{n\\ge0} …",
+  "lean": "theorem main : (∀ s : ℂ, HasSum (fun k : ℕ => (2/3 : ℂ)^k * s^0) 3) ∧\n    (∀ z : ℂ, ‖z‖ < 1 → HasSum (fun j : ℕ => z^j) (1-z)⁻¹) ∧\n    (∀ z : ℂ, z ≠ 1 → AnalyticAt ℂ (fun w : ℂ => (1-w)⁻¹) z) ∧\n    (¬ Summable (fun k : ℕ => row k (1/2 : ℂ)))",
+  "solution": {
+    "problem_id": "mo-209974",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-209974.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:35.11332+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:07:51Z"
+}

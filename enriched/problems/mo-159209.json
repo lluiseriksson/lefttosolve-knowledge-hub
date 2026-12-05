@@ -1,0 +1,36 @@
+{
+  "id": "mo-159209",
+  "title": "Which endomorphism algebras are not Morita-trivial?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/159209",
+  "module": "OMAStatements.S_mo_159209",
+  "file": "statements/mo-159209.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-159209.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal C$ be a symmetric monoidal category — for example, $\\mathcal C$ might be the category of $R$-modules for a commutative ring $R$. At a minimum, I request further that:\n\n• $\\mathcal C$ is closed under coequalizers. (I generally assume moreover that all of my categories are closed under all colimits.)\n\n• the tensor structure distributes over coequalizers. (I generally assume moreover that my monoidal categories are closed monoidal, meaning that $X\\otimes$ has a left adjoint for all objects $X$; this implies that tensoring distributes over all colimits.)\n\nSuppose that $X \\in \\mathcal C$ is a dualizable object, with dual $X^*$. Then the endomorphism algebra of $X$ is $A = X^* \\otimes X \\in \\mathcal C$, with multiplication \n$$ A \\otimes A = X^* \\otimes X \\otimes X^* \\otimes X \\overset{ X^* \\otimes \\mathrm{ev} \\otimes X}\\longrightarrow X^* \\otimes \\mathbf 1 \\otimes X = A $$\nand unit $\\mathrm{coev}: \\mathbf 1 \\to X^* \\otimes X = A$. Note in particular that $A$ is a unital associative algebra object in $\\mathcal C$.\n\nFor any associative algebra $B \\in \\mathcal C$, recall that a left module for $B$ is an object $M \\in \\mathcal C$ along with an action $B \\otimes M \\to M$ which …",
+  "lean": "theorem main : ∀ (S T : Type u) [CommRing S] [CommRing T] [Nontrivial S] [Nontrivial T],\n    IsExample (RingHom.fst S T) ∧ IsExample (RingHom.snd S T)",
+  "solution": {
+    "problem_id": "mo-159209",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136668",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T14:55:17.612431+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:07:38Z"
+}

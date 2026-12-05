@@ -1,0 +1,36 @@
+{
+  "id": "mo-235845",
+  "title": "Algorithm to generate random polynomials which has root in Q(a) where a is another algebraic number",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/235845",
+  "module": "OMAStatements.S_mo_235845",
+  "file": "statements/mo-235845.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235845.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose you are given an algebraic number $\\alpha$ . It is represented by $(p(x),(a,b),r)$ where $p(x)$ is its minimal polynomial. $a+ ib$ is an approximation of $\\alpha$ such that there is no other root of $p(x)$ than $\\alpha$ in $r$-radius of $a+ib$ i.e. $ B(a+ib,r)$ only contains one root of p(x) and that is $\\alpha$ itself. Is there any algorithm to generate a polynomial randomly which has one root in $\\mathbb{Q}(\\alpha)$ ? If so what is the complexity of finding its representation also along with generating the polynomial itself?",
+  "lean": "theorem main :\n    ∀ (α center : ℂ) (radius : ℝ), IsIntegral ℚ α →\n      dist α center < radius →\n      (∀ z : ℂ, dist z center < radius →\n        aeval z (minpoly ℚ α) = 0 → z = α) →\n      ∀ r : ℚ,\n        let q := (minpoly ℚ α).comp (X - C r)\n        let β := α + (r : ℂ)\n        let center' := center + (r : ℂ)\n        β ∈ IntermediateField.adjoin ℚ ({α} : Set ℂ) ∧\n        q = minpoly ℚ β ∧ q.natDegree = (minpoly ℚ α).natDegree ∧\n        dist β center' < radius ∧\n        ∀ z : ℂ, dist z center' < radius → aeval z q = 0 → z = β",
+  "solution": {
+    "problem_id": "mo-235845",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-235845.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:47.88452+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:07:45Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-331201",
+  "title": "Trying to understand why Eisenstein series is well defined",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/331201",
+  "module": "OMAStatements.S_mo_331201",
+  "file": "statements/mo-331201.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331201.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am struggling to see why Eisenstein series is well defined, and I would greatly appreciate clarification. \n\nLet \n$$\nE(x, \\lambda) = \\sum_{\\delta \\in P(\\mathbb{Q}) \\backslash G(\\mathbb{Q}) }\ne^{\\langle H_P(\\delta x), \\lambda + \\rho_P\\rangle},\n$$\nwhere $x \\in G(\\mathbb{A}_{\\mathbb{Q}})$ and $\\lambda \\in X^*(M)_{\\mathbb{Q}}$. I want to understand why $e^{\\langle H_P(\\delta x), \\lambda + \\rho_P\\rangle}$ is well defined with $\\delta \\in P(\\mathbb{Q}) \\backslash G(\\mathbb{Q})$. \n\n$H_P: G(\\mathbb{A}_{\\mathbb{Q}}) \\rightarrow \\mathfrak{a}_M$ is defined by \nsending $nmk \\mapsto H_M(m)$.\n$nmk$ is from the Iwasawa decomposition of $G(\\mathbb{A}_{\\mathbb{Q}})$ and \n$\\langle H_M(m), \\lambda\\rangle = \\log \\lvert\\lambda(m)\\rvert$. I am struggling to see how this is well defined on $P(\\mathbb{Q}) \\backslash G(\\mathbb{Q})$.\n\nPS. Here $G$ is a connected reductive group defined over $\\mathbb{Q}$, $P$ is a parabolic subgroup, and $P=MN$ is a Levi decomposition.",
+  "lean": "theorem main : ∀ (G A : Type*) [Group G] [Group A] (i : G →* A)\n    (P : Subgroup G) (B K : Subgroup A) (j : P →* B)\n    (hj : ∀ p : P, (j p : A) = i p)\n    (iw : ∀ a : A, ∃ b : B, ∃ k : K, a = (b : A) * k)\n    (X : Type*) (χ : X → P →* ℚˣ) (normχ : X → B →* ℝ)\n    (rat : ∀ c p, normχ c (j p) =\n      (∏ w : InfinitePlace ℚ, w (χ c p : ℚ) ^ w.mult) * ∏ᶠ w : FinitePlace ℚ, w (χ c p : ℚ))\n    (H : A → X → ℝ) (height : ∀ (b : B) (k : K) c, H ((b : A) * k) c = Real.log (normχ c b))\n    (pairing : (X → ℝ) → ℝ) (x : A),\n    ∃! F : Quotient (QuotientGroup.rightRel P) → ℝ, ∀ g : G,\n      F (Quotient.mk (QuotientGroup.rightRel P) g) = Real.exp (pairing (H (i g * x)))",
+  "solution": {
+    "problem_id": "mo-331201",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-331201.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:56.141762+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:07:43Z"
+}

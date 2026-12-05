@@ -1,0 +1,36 @@
+{
+  "id": "mo-261818",
+  "title": "Has anybody studied continued fractions in function spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/261818",
+  "module": "OMAStatements.S_mo_261818",
+  "file": "statements/mo-261818.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-261818.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the text below, define $f^\\infty(x) = \\lim_{n\\to\\infty} f^n(x)$ where $f^n = \\underbrace{f \\circ \\ldots \\circ f}_{n}$.\n\nUsually 'continued fraction' means continued fraction in $\\mathbb{R}$. For example, consider $f(x) = 1+1/x$ where $x \\in \\mathbb{R}$. In that case, for all $x > 0$, we have $f^\\infty(x) = [1;1,1,1,\\ldots] = \\Phi = \\frac{1+\\sqrt{5}}{2}$.\n\nNow consider another $f(x) = 1 + 1/x$ that seems to have the same formula as above, but here $x \\in \\mathbb{R} \\to \\mathbb{R}$ instead. It should be imaginable that for some $x$, we have $f^\\infty(x) = \\hat\\Phi$ where $\\hat\\Phi$ is the constant function that always gives $\\Phi$. In other words, we can think of $f^\\infty(x)$ as a continued fraction in the function space $\\mathbb{R} \\to \\mathbb{R}$.\n\nHas anybody studied such continued fractions in function spaces? I googled for some obvious keywords such as 'continued fraction in function space', but I didn't seem to find anything about what I described above.",
+  "lean": "theorem main :\n    ∀ x : ℝ, 0 < x →\n      Tendsto (fun n : ℕ => (fun y : ℝ => 1 + 1 / y)^[n] x) atTop (𝓝 ((1 + Real.sqrt 5) / 2))",
+  "solution": {
+    "problem_id": "mo-261818",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-261818.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:56.422295+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:07:41Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-14722",
+  "title": "Integrable solutions to an elliptic PDE on divergence form have a definite sign",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/14722",
+  "module": "OMAStatements.S_mo_14722",
+  "file": "statements/mo-14722.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-14722.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f\\colon\\mathbb{R}^n\\to\\mathbb{R}^n$ be a smooth, bounded vector field. Further, let $u\\colon\\mathbb{R}^n\\to\\mathbb{R}$ satisfy $$-\\Delta u=\\operatorname{div}(fu).$$\nIf $u\\in L^1(\\mathbb{R}^n)$, then $u$ has one sign, i.e., either $u>0$ everywhere, or $u<0$ everywhere, or $u=0$ everywhere.\n\nI have a direct proof of this for $n=1$. For $n>1$, I have a proof using the theory of parabolic equations (see below). My question: Is there a direct proof using only the theory of elliptic PDEs?\n\n(Edited to assume $f$ bounded and fix the case $n=1$ below.)\n\nFor $n=1$, my proof goes as follows. The equation is $-u''=(fu)'$, which integrates to $u'+fu=A$ for some constant $A$. If $u$ changes sign then we may without loss of generality take $u(0)=0$. Thus $$u(x)=A\\int_0^x e^{F(t)-F(x)}\\,dt$$ where $F'=f$. If $|f|\\le c$ then $F(t)-F(x)\\ge c(t-x)$ for $t<x$, so $u(x)\\ge Ac^{-1}(1-e^{-cx})$ when $x>0$, and hence $u\\notin L^1$ (unless $A=0$). \n\nFor $n>1$, my only proof is much more involved. Here is a brief outline. Assume the conclusion is wrong, so we can write $u=u_+-u_-$ with $u_\\pm\\ge0$ everywhere and neither identically zero, and $u_+u_-=0$ everywhere.\n\nNow let $v_\\pm$ solve …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 1 ≤ n →\n      ∀ (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))\n        (u : EuclideanSpace ℝ (Fin n) → ℝ),\n        ContDiff ℝ (⊤ : ℕ∞) f →\n        (∃ C : ℝ, ∀ x, ‖f x‖ ≤ C) →\n        ContDiff ℝ 2 u →\n        (∀ x, -(Laplacian.laplacian u x) = divergence (fun y => u y • f y) x) →\n        MeasureTheory.Integrable u →\n        (∀ x, 0 < u x) ∨ (∀ x, u x < 0) ∨ (∀ x, u x = 0)",
+  "solution": {
+    "problem_id": "mo-14722",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168818",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T14:58:29.492058+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:07:36Z"
+}

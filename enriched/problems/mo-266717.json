@@ -1,0 +1,36 @@
+{
+  "id": "mo-266717",
+  "title": "Clarke generalized Jacobian of an inverse function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/266717",
+  "module": "OMAStatements.S_mo_266717",
+  "file": "statements/mo-266717.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266717.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a Lipschitz function $f: X \\rightarrow X$, Clarke's generalized Jacobian at $x$ is defined as the convex hull of the following set:\n\n$$\\delta f (x) = \\text{convex hull} \\left \\{\\lim_{x_i \\rightarrow x} Jf(x_i) : x_i \\rightarrow x, f \\text{ is differentiable at } x_i \\right\\}.$$\n\nClarke's inverse function theorem says that if every matrix in $\\delta f(x)$ is invertible, then there is a Lipschitz inverse function $f^{-1}$ on some neighborhood of $x$.\n\nIt seems natural to guess that the generalized Jacobian of the inverse function $f^{-1}$ is just the convex hull of the inverses of all the matrices in the generalized Jacobian of $f$. That is,\n\n$$\\delta (f^{-1}) (x) = \\text{convex hull} \\{M^{-1} : M \\in \\delta f \\}.$$\n\nIs this true? If not, are there some special cases where it holds? I can't find it in Clarke's papers or anywhere else.",
+  "lean": "theorem main :\n    ¬ ∀ (n : ℕ) (f g : (Fin n → ℝ) → (Fin n → ℝ)) (x : Fin n → ℝ),\n      (∃ K, LipschitzWith K f) →\n      (∃ K, LipschitzWith K g) →\n      Function.LeftInverse g f →\n      Function.RightInverse g f →\n      (∀ M ∈ clarkeJacobian f x, IsUnit M) →\n      clarkeJacobian g (f x) =\n        convexHull ℝ {N | ∃ M ∈ clarkeJacobian f x, M * N = 1 ∧ N * M = 1}",
+  "solution": {
+    "problem_id": "mo-266717",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-266717.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:58.45312+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:07:40Z"
+}

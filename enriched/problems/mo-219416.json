@@ -1,0 +1,37 @@
+{
+  "id": "mo-219416",
+  "title": "Green's functions on linear subspaces and relations to boundary conditions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/219416",
+  "module": "OMAStatements.S_mo_219416",
+  "file": "statements/mo-219416.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219416.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the Laplacian $-\\Delta$ on (in a suitable sense) twice differentiable functions subject to homogeneous Dirichlet boundary conditions $\\mathscr{H}=\\{f : f(0)=f(1)=0\\}$. We can identify the Green's function of $-\\Delta$ to be\n\n$$\\mathcal{G}(s, t) = \\min(s, t) - st.$$\n\nThis Green's function will of course work for solving the Poisson equation on any linear subspace of $\\mathscr{H}$, but it is the distributional form of the Green's function—we may be able to find a functional form of the Green's function that seem more appropriate for a given subspace.\n\nFor example, if we consider the subspace of functions $f\\in\\mathscr{H}$ such that $\\int_0^1 f(t)\\,\\mathrm{d}t =0$, we can find a functional form of the Green's function on this subspace that obeys the integral condition:\n\n$$\\mathcal{G}(s, t) = \\min(s, t) - st− 3(1 − s)s(1 − t)t.$$\n\nNow for my question, if we consider the Green's function for the Laplacian on the functions $f\\in\\mathscr{H}$ which are also subject to homogeneous Neumann boundary conditions $f'(0)=f'(1)=0$, I cannot find a functional form of the Green's function that obeys both types of conditions. Does such a form exist?\n\nThrough some applications, I have an …",
+  "lean": "theorem main : ∃ G : ℝ → ℝ → ℝ,\n    (∀ s t : ℝ, G s t = min s t - s * t - s * (1 - s) ^ 2 + s * (1 - s) * (1 - 2 * s) * t) ∧\n    (∀ f : ℝ → ℝ, ContDiff ℝ 2 f → f 0 = 0 → f 1 = 0 → deriv f 0 = 0 → deriv f 1 = 0 →\n      ∀ s ∈ Set.Icc (0 : ℝ) 1, f s = ∫ t in (0 : ℝ)..1, G s t * (-(deriv (deriv f) t))) ∧\n    (∀ t ∈ Set.Ioo (0 : ℝ) 1, G 0 t = 0 ∧ G 1 t = 0 ∧\n      HasDerivWithinAt (fun s => G s t) 0 (Set.Icc 0 1) 0 ∧\n      HasDerivWithinAt (fun s => G s t) 0 (Set.Icc 0 1) 1)",
+  "solution": {
+    "problem_id": "mo-219416",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-219416.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:39.820316+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:07:48Z"
+}

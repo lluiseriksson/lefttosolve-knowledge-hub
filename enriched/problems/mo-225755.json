@@ -1,0 +1,36 @@
+{
+  "id": "mo-225755",
+  "title": "Is the (super-)symmetric power of the exterior algebra free?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/225755",
+  "module": "OMAStatements.S_mo_225755",
+  "file": "statements/mo-225755.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-225755.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a vector space over $k$ of dimension $m$. (I'm only interested in the case $k=\\mathbb{Q}$.) Let $R:=\\Lambda^*V$ be the exterior algebra. It carries the structure of a supercommutative ring: $R=R^+\\oplus R^{-}$, where both the odd and the even part have $k$-dimension $2^{m-1}$. We define a multiplication on $R^{\\otimes n}$ by $(\\alpha_1\\otimes\\cdots\\otimes\\alpha_n)\\cdot (\\beta_1\\otimes\\cdots\\otimes\\beta_n) =\\pm (\\alpha_1\\beta_1\\otimes\\cdots\\alpha_n\\beta_n)$, where the sign comes from reordering factors of odd degree. The symmetric group $\\mathfrak{S}_n$ acts on $R^{\\otimes n}$ by permuting the factors such that a transposition of two factors of odd degrees yields a negative sign.\n\nThe supersymmetric power $S^nR$ is defined as the quotient of $R^{\\otimes n}$ by this action. Over $k=\\mathbb{Q}$ this is the same as taking the subspace of invariants. The canonical inclusion of $V$ in $S^nR$ gives $S^nR$ the structure of a $R$-algebra.\n\nNow I conjecture that $S^nR$ is free as a module over $R$ for $n\\geq 1$. \n\nLet me give evidence to this. As a $k$-vector space, $ S^nR$ can be decomposed as:\n$$ S^nR = \\bigoplus_{p+q=n} \\text{Sym}^p(R^+)\\otimes \\Lambda^q(R^{-}).\n$$\nThe …",
+  "lean": "theorem main :\n    ∀ (V : Type) [AddCommGroup V] [Module ℚ V] [Module.Finite ℚ V] (n : ℕ),\n      1 ≤ n →\n      @Module.Free (ExteriorAlgebra ℚ V) (supersymPower V n) _ _ (supersymModule V n)",
+  "solution": {
+    "problem_id": "mo-225755",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-225755.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:40.370791+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:07:48Z"
+}

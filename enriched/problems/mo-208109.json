@@ -1,0 +1,36 @@
+{
+  "id": "mo-208109",
+  "title": "Relation between Euclidean distance matrices and squared-distance matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/208109",
+  "module": "OMAStatements.S_mo_208109",
+  "file": "statements/mo-208109.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208109.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us refer to $D$ as the matrix with $D_{ij} = ||x_i - x_j||_2$ and $H = D \\circ D$ e.g. the matrix with $H_{ij} = ||x_i - x_j||_2^2$ as its entries. Are the spectra of these matrices related at all? I suppose this question could be stated more generally in terms of Hadamard products.\n\nIn many papers, such as this one, $H$ is called a Euclidean Distance Matrices (EDM). Why? This matrix contains squared distances, not distances.\n\nIt seems that $H$ is more interesting to study for many reasons, such as the relationship between PCA and MDS. It is also clear that $H$ has been studied quite thoroughly.\n\nThis unaccepted answer is the only thing I can find which appears to relate these matrices, but, I am skeptical that it is correct. In particular, I believe when they write $D^2$ they mean $H$. If it is not a mistake, can someone clarify the definition of the matrix J? Unfortunately I cannot comment on the thread to ask this since I do not have enough reputation.",
+  "lean": "theorem main : ∀ (n d : ℕ) (x : Fin n → EuclideanSpace ℝ (Fin d)),\n    ∃ (hD : (D x).IsHermitian) (hH : (H x).IsHermitian),\n      let sD := ∑ i, (hD.eigenvalues i)^2\n      let sH := ∑ i, (hH.eigenvalues i)^2\n      sD = ∑ i, ∑ j, H x i j ∧\n      sH ≤ sD^2 ∧ sD^2 ≤ (n : ℝ)^2 * sH",
+  "solution": {
+    "problem_id": "mo-208109",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-208109.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:34.424545+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:07:52Z"
+}

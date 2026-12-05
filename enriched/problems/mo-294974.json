@@ -1,0 +1,36 @@
+{
+  "id": "mo-294974",
+  "title": "Is there a \"big open cell\" analogue for parabolic subgroups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/294974",
+  "module": "OMAStatements.S_mo_294974",
+  "file": "statements/mo-294974.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-294974.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a reductive group over a $p$-adic field. Let $P$ be a parabolic subgroup of $G$ containing a minimal parabolic $P_0$. Let $S$ be a maximal split torus of $P_0$, and let $\\Delta$ be a set of simple roots of $S$ corresponding to $P_0$, with $\\theta \\subseteq \\Delta$ corresponding to $P$. \n\nThere is a unique $w$ in the Weyl group $W = N(S)/Z(S)$ such that $w$ maps $\\theta$ into $\\Delta$, and sends $\\Delta - \\theta$ to negative roots. Is the double coset $PwP$ always open in $G$?\n\nConsider the special case where $G$ is quasisplit and $P = P_0$ is a Borel subgroup. In that case, $\\theta = \\emptyset$, and the $w$ described above is just the long element, in which case $PwP$ is open as the \"big cell.\"",
+  "lean": "theorem main : ∀ {G R : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    (B P N : Subgroup G) (act : N →* Equiv.Perm R) (neg : R → R)\n    (Δ θ pos : Set R) (long levi w : N),\n    B ≤ P → θ ⊆ Δ → (∀ n ∈ act.ker, (n : G) ∈ P) →\n    (levi : G) ∈ P → IsOpen (cell B (long : G)) →\n    (∀ a ∈ Δ, act long (neg a) ∈ Δ) →\n    (∀ a ∈ pos, ∃ b ∈ pos, act long a = neg b) →\n    (∀ a ∈ θ, ∃ b ∈ θ, act levi a = neg b) →\n    (∀ a ∈ Δ \\ θ, act levi a ∈ pos) →\n    (∀ n : N, (∀ a ∈ θ, act n a ∈ Δ) →\n      (∀ a ∈ Δ \\ θ, ∃ b ∈ pos, act n a = neg b) → act n = act w) →\n    IsOpen (cell P (w : G))",
+  "solution": {
+    "problem_id": "mo-294974",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-294974.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:44.467919+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:07:46Z"
+}

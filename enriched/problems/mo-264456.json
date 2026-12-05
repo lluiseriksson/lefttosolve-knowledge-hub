@@ -1,0 +1,37 @@
+{
+  "id": "mo-264456",
+  "title": "Minimum number of generators for a gloablly generated sheaf over a curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/264456",
+  "module": "OMAStatements.S_mo_264456",
+  "file": "statements/mo-264456.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264456.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth, projective curve over an algebraically closed field and $E$ be a globally generated locally free sheaf of rank $r$. Is it always possible to write $E$ as the quotient of $r+1$ copies of the structure sheaf\n$\\mathcal{O}_X^{\\oplus r+1}$?",
+  "lean": "theorem main : ∀ (k P V : Type) [Field k] [IsAlgClosed k] [Infinite P] [AddCommGroup V] [Module k V] (r : ℕ) (ev : Ev k P V r),\n    (∀ p, Function.Surjective (ev p)) →\n    (∀ (n : ℕ) (s : Fin n → V) (p : P), ∀ᶠ q in cofinite, Module.finrank k (fiberSpan ev s p) ≤ Module.finrank k (fiberSpan ev s q)) →\n    ∃ s : Fin (r+1) → V, ∀ p, fiberSpan ev s p = ⊤",
+  "solution": {
+    "problem_id": "mo-264456",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-264456.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:37.679795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:07:49Z"
+}
