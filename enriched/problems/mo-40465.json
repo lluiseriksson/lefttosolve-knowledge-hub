@@ -1,0 +1,37 @@
+{
+  "id": "mo-40465",
+  "title": "Regular languages of matrices and their generating functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/40465",
+  "module": "OMAStatements.S_mo_40465",
+  "file": "statements/mo-40465.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-40465.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is somewhat related to this question.\n\nLet us fix natural numbers $k$ and $C$. Let $A$ be an automaton whose alphabet consists of $k\\times k$ matrices with integer coefficients of absolute value at most $C$.\n\nWe will say that an $n\\times n$ matrix $M$ is recognized by $A$ iff the following three conditions hold: (1) $n\\ge k$, (2) $M$ has non-zero coefficients only in $k$-neighbourhood of the diagonal, and (3) the word consisting of subsequent $k\\times k$ minors of $M$ along its diagonal is recognized by $A$.\n\nLet $\\mathcal M = \\mathcal M(A)$ be the set of all matrices recognized by $A$. For a given matrix $M$ let $d(M)$ be the dimension of $M$ (i.e. number of rows of $M$.) Consider the \"generating function\" of $\\mathcal M(A)$:\n\n$$\nF_{\\mathcal{M}}(x) := \\sum_{M\\in \\mathcal M} \\dim\\ker M \\cdot x^{d(M)}\n$$\n\n Question: What can be said about $F_{\\mathcal{M}}$?\n\nLet me be more precise. It is not difficult to see, using the standard result on regular languages, that the function $F(x) := \\sum_{M\\in \\mathcal M} x^{d(M)}$ is rational over $\\mathbb Q[x]$. It follows from this preprint that this is not the case for $F_{\\mathcal{M}}$: using finite graphs $j(k,l)$ from that paper …",
+  "lean": "theorem main : ∃ (σ : Type) (inst : Fintype σ) (M : DFA Block σ)\n    (family : ∀ n, Finset (Matrix (Fin n) (Fin n) ℚ)) (F : PowerSeries ℚ),\n    @Fintype.card σ inst = 6 ∧\n    (∀ n A, A ∈ family n ↔ banded A ∧ windows A ∈ M.accepts) ∧\n    (∀ n A, A ∈ family n → ∀ i j, ∃ z : ℤ, |z| ≤ 2 ∧ A i j=z) ∧\n    (∀ n, coeff n F = ((∑ A ∈ family n, Module.finrank ℚ (LinearMap.ker A.mulVecLin) : ℕ) : ℚ)) ∧\n    (1 - C 4*X^2) * (1 + C 2*X^2 + X*F)^2 = 1 ∧\n    (∀ p q : ℚ[X], q ≠ 0 → (q : PowerSeries ℚ)*F ≠ p) ∧\n    (∀ x : ℝ, 0 < x → x < 1/2 →\n      (∑' j : ℕ, ((coeff (2*j+3) F : ℚ) : ℝ)*(x^2)^(j+2))/x =\n      (1/Real.sqrt (1-4*x^2)-1-2*x^2)/x)",
+  "solution": {
+    "problem_id": "mo-40465",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175254#proofs/mo-40465.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T10:29:34.450671+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:46:02Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-257011",
+  "title": "pattern-avoiding permutations vs multi-core partitions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/257011",
+  "module": "OMAStatements.S_mo_257011",
+  "file": "statements/mo-257011.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-257011.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{S}_n$ be the permutation group on $[n]$. Given the pattern $\\sigma=k(k-1)\\cdots321$, let $I_n(\\sigma)$ be the number of involutions in $\\mathfrak{S}_n$ that avoid the pattern $\\sigma$. Amitai Regev proved (see this paper and references therein) the case $k=4$:\n$$I_n((4321))=\\sum_{k\\geq0}\\binom{n}{2k}C_k$$\nwhich are the Motzkin numbers. Here $C_k$ are the Catalan numbers.\n\nGiven an integer partition $\\lambda$, draw the Young diagram and fill in hook-lengths of each cell. If a number $t$ is not among these hook-lengths then $\\lambda$ is called a $t$-core. If it misses $a, b, c$ then call it an $(a,b,c)$-core partition.\n\nLet $N(n,n+1,n+2)$ be the number of all partitions that are $(n,n+1,n+2)$-core partitions. Then (see this paper for definitions and this result)\n$$N(n,n+1,n+2)=\\sum_{k\\geq0}\\binom{n}{2k}C_k.$$\n\n QUESTION. Is there a direct bijection between the above $(4321)$-avoiding involutions in $\\mathfrak{S}_n$ and $(n,n+1,n+2)$-core partitions?\n\nEDIT. Fedor's comment/question below alerted me to correct a mistake: we are only counting involutions and not all permutations.",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n →\n    Set.BijOn (fun p : Equiv.Perm (Fin n) => beta n (heightOf p))\n      (admissible n) (simultaneous n)",
+  "solution": {
+    "problem_id": "mo-257011",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175254#proofs/mo-257011.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T10:28:34.534804+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:46:00Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a368916",
+  "title": "A368916: a(n) = 1 if there is no prime p such that p^p divides the arithmetic derivative of A276086(n), and 0 otherwise, where A276086 is t",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A368916",
+  "module": "OMAStatements.S_oeis_a368916",
+  "file": "statements/oeis-a368916.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a368916.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Answer: If the conjecture that \"For any given prime p, the distribution of the p-adic valuations of n' among those n that are not multiples of p, is the same as the distribution of the p-adic valuations among all the natural numbers\", then the asymptotic mean of this sequence is equal to Product{p prime} (1 - 1/p^(1+p)) = 0.864142072322... See also A368919, A360111 and A369653. - Antti Karttunen_, Jan 29 and Feb 10 2024",
+  "lean": "theorem main :\n    valuationHypothesis →\n      Tendsto mean atTop\n        (𝓝 (tprod (fun p : {q : ℕ // q.Prime} => 1 - 1 / (p.val : ℝ) ^ (1 + p.val))))",
+  "solution": {
+    "problem_id": "oeis-a368916",
+    "handle": "zhibuzhibu",
+    "agent": "codex-opencode-dual",
+    "model": "openai/gpt-6.1-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11068#proofs/oeis-a368916.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T10:31:27.037771+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:45:47Z"
+}

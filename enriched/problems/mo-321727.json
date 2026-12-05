@@ -1,0 +1,36 @@
+{
+  "id": "mo-321727",
+  "title": "Averaging the Mobius function on arithmetic progressions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/321727",
+  "module": "OMAStatements.S_mo_321727",
+  "file": "statements/mo-321727.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321727.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Mobius function $\\mu\\colon \\mathbb{N}\\to\\{-1,0,1\\}$ is given by $\\mu(n)=(-1)^{k}$ if $n$ is the product of $k$ distinct prime numbers, and $\\mu(n)=0$ otherwise. It is classical that for all $a,b\\in\\mathbb{N}$, we have that\n$$\\lim_{N\\to\\infty}\\frac{1}{N}\\sum_{n=1}^{N}\\mu(an+b)=0.$$\n\nThe Mobius function can also be defined on any integer ring. Let $K$ be an algebraic number field and $O_{K}$ be its ring of integers. We can define the Mobius function $\\mu_{K}\\colon O_{K}\\to\\{-1,0,1\\}$ by $\\mu_{K}(n)=(-1)^{k}$ if the ideal $(n)$ is the product of $k$ distinct prime ideals of $O_{K}$, and $\\mu_{K}(n)=0$ otherwise. My question is, is there an generalization of the equality \n$$\\lim_{N\\to\\infty}\\frac{1}{N}\\sum_{n=1}^{N}\\mu(an+b)=0$$\nfor $\\mu_{K}$?",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [NumberField K] (a b : 𝓞 K), a ≠ 0 →\n    Tendsto (fun N : ℕ => (∑ i ∈ Finset.range N, mobius K (a * (i : 𝓞 K) + b)) / (N : ℝ))\n      atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-321727",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180620",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T10:31:12.744647+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:45:59Z"
+}

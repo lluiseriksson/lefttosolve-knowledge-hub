@@ -1,0 +1,36 @@
+{
+  "id": "mo-355355",
+  "title": "For $\\mathcal{L}^1$-a.e. $t\\in\\mathbf R$, is $n-1$ the Hausdorff dimension of level sets of a locally Lipschitz function $f:\\mathbf R^n\\to\\mathbf R$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/355355",
+  "module": "OMAStatements.S_mo_355355",
+  "file": "statements/mo-355355.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355355.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:\\mathbf R^n\\to\\mathbf R$ be a locally Lipchitz function. Denote $\\mathrm H^n$ the $n$-dimensional Hausdorff measure. We know that for any $\\mathrm H^n$-measurable subset $A\\subset\\mathbf R^n$, for $\\mathcal{L}^1$-a.e. $t\\in\\mathbf R$, $A\\cap f^{-1}（t)$ is $\\mathrm H^{n-1}$-measurable.\n\nThanks to Gerald Edgar's comment, I should ask: For $\\mathcal{L}^1$-a.e. $t\\in\\mathbf R$, $f^{-1}(t)$ is empty or has Hausdorff dimension $n-1$?",
+  "lean": "theorem main : ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ), LocallyLipschitz f →\n    ∀ᵐ t : ℝ ∂volume, f ⁻¹' {t} = ∅ ∨ dimH (f ⁻¹' {t}) = ↑n",
+  "solution": {
+    "problem_id": "mo-355355",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143162",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T10:35:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:45:46Z"
+}

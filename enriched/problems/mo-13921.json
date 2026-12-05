@@ -1,0 +1,37 @@
+{
+  "id": "mo-13921",
+  "title": "convergence rate in Wiener's approximation theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/13921",
+  "module": "OMAStatements.S_mo_13921",
+  "file": "statements/mo-13921.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-13921.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Wiener has the following fantastic results about approximations using translation families: \n\nGiven a function $h: \\mathbb{R} \\to \\mathbb{R}$, the set $\\{\\sum a_i h(\\cdot - x_i): a_i, x_i \\in \\mathbb{R}\\}$ is\n\ni) dense in $L^1(\\mathbb{R})$ if and only if the Fourier transform of $h$ has no zeros. \n\nii) dense in $L^2(\\mathbb{R})$ if and only if zeros of the Fourier transform of $h$ has zero Lebesgue measure.\n\nAfter this, a further step is natually about the speed of convergence, i.e., how fast does the error vanishes with respect to the the number of translates. Now let us focus on the $L^1$ case and take $h = \\varphi$ to be the standard normal density whose Fourier transform does not vanish on the real line. Given a function $f \\in L^1(\\mathbb{R})$, the error of the optimal $m$-term approximation is\n\n$\\mathop{\\inf}\\limits_{a_i, x_i \\in \\mathbb{R}} \\left\\|f - \\sum_{i=1}^m a_i h(\\cdot - x_i)\\right\\|_1$.\n\nMy question is whether there is any way to lower bound this quantity. Of course, there won't be any meaningful conclusion without assumptions on $f$ (e.g., $f$ is a finite-mixture of translates of $\\varphi$, then it is trivial). So let us consider $f = g * \\varphi$ for some smooth …",
+  "lean": "theorem main : (∀ {m:ℕ} (a x:Fin m→ℝ) {T:ℝ}, 0<T →\n    2*T*gaussianPDFReal 0 1 T/((m:ℝ)+1)*Real.exp (-((m:ℝ)*(Real.pi/T))^2/2) ≤ errorL1 a x) ∧\n  (∀ {m:ℕ}, 0 < m → ∀ a x:Fin m→ℝ,\n    Real.sqrt (2*(m:ℝ))/((m:ℝ)+1)*Real.exp (-Real.pi*m) ≤ errorL1 a x) ∧\n  ∀ a x:Fin 0→ℝ, errorL1 a x=1",
+  "solution": {
+    "problem_id": "mo-13921",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175254#proofs/mo-13921.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T10:28:17.377539+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:46:02Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-194467",
+  "title": "Lower bound on the number of k-plexes in a Latin square",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/194467",
+  "module": "OMAStatements.S_mo_194467",
+  "file": "statements/mo-194467.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194467.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an order-$n$ Latin square. A $k$-plex of $A$ is a set of entries , $k$ from each row and column and $k$ from each symbol.\n\nMy question is: Is there a Latin square with a large number of $k$-plexes?\n\nMore specifically, I am interested in this question for $k = \\lambda n$ for some constant $0<\\lambda\\leq 1$ and for $n$ tending to infinity, and I want to show that the number of plexes is at least\n$$\ne^{-o(n^2)} \\cdot \\binom{n^2}{\\lambda n^2}\n$$\n\nInitially, I thought that every Latin square should have many plexes. My intuition was that if each entry is chosen uniformly at random with probability $\\lambda$, then the following events should be positively correlated.\n\n$A$ - There are $\\lambda n$ entries in each row.\n\n$B$ - There are $\\lambda n$ entries in each column.\n\n$C$ - There are $\\lambda n$ entries with each symbol.\n\nIndeed, a paper by Ordentlich and Roth shows that $A$ and $B$ are positively correlated, and the same reasoning can show the same for $A,C$ and $B,C$. However, the paper \"A Generalisation of Transversals for Latin Squares\" by Wanless contains a construction of Latin squares with no $k$-plex when $k$ is odd, so the above argument can't hold for every Latin …",
+  "lean": "theorem main : ∀ t : ℝ, 0 < t → t ≤ 1 → ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n k : ℕ, N ≤ n →\n    (k : ℝ) = t * n → ∃ L : Fin n → Fin n → Fin n, IsLatin L ∧\n      Real.exp (-ε * (n : ℝ) ^ 2) * ((n ^ 2).choose (k * n) : ℝ) ≤ (plexCount L k : ℝ)",
+  "solution": {
+    "problem_id": "mo-194467",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/151213",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T10:35:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:45:57Z"
+}

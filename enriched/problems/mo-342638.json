@@ -1,0 +1,36 @@
+{
+  "id": "mo-342638",
+  "title": "Large-scale projected minimum-eigenvalue computations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/342638",
+  "module": "OMAStatements.S_mo_342638",
+  "file": "statements/mo-342638.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342638.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in efficient numerical procedures for solving large-scale instances of the following projected minimum-eigenvalue problem:\n\n$$\\mu := \\min_{v \\in \\mbox{ker}(A)} \\frac{v^T H v}{\\lVert v \\rVert^2}$$\n\nwhere $H$ is a symmetric $n \\times n$ matrix and $A$ is a (possibly rank-deficient) $m \\times n$ matrix. I am aware that $\\mu$ can (in principle) be straightforwardly determined as:\n\n$$\\mu = \\lambda_{\\min}\\left(Z^T H Z\\right)$$\n\nwhere $Z$ is a $n \\times p$ matrix whose columns form an orthonormal basis for $\\mbox{ker}(A)$; however, for my intended use case, matrices $H$ and $A$ are sufficiently large that performing an orthogonal decomposition of $A$ will be prohibitively expensive. On the other hand, I assume that I can perform matrix-vector multiplications with each of these efficiently, and that I have available to me efficiently-computable preconditioning operators for $H$ and/or the block matrix:\n\n$$\\begin{pmatrix}\nH & A^T \\\\\nA & 0\n\\end{pmatrix}$$,\n\nand possibly $A$ as well.\n\nApologies if this is a somewhat trivial question: this seems like the kind of problem has likely been studied before, but I have not yet come across anything in the literature that seems to …",
+  "lean": "theorem main : ∀ (H : E →L[ℝ] E) (A : E →L[ℝ] F), IsSelfAdjoint H →\n    let K := LinearMap.ker A.toLinearMap\n    K≠⊥ →\n      IsLeastEigenvalue (compression H K) (constrained H K) ∧\n      (∀ t : ℝ, IsLeastEigenvalue (penaltyOperator H A t) (penalized H A t)) ∧\n      Monotone (penalized H A) ∧\n      Tendsto (penalized H A) atTop (𝓝 (constrained H K)) ∧\n      (∃ σ : ℝ, 0<σ ∧ ∀ u ∈ Kᗮ, σ*‖u‖≤‖A u‖) ∧\n      ∀ σ t : ℝ, 0<σ → (∀ u ∈ Kᗮ, σ*‖u‖≤‖A u‖) → 0<t*σ^2-2*‖H‖ →\n        penalized H A t≤constrained H K ∧\n        constrained H K≤penalized H A t+‖H‖^2/(t*σ^2-2*‖H‖)",
+  "solution": {
+    "problem_id": "mo-342638",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175254#proofs/mo-342638.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T10:29:24.647669+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:45:55Z"
+}

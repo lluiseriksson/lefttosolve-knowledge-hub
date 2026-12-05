@@ -1,0 +1,36 @@
+{
+  "id": "mo-436673",
+  "title": "Effect of the surjectivity of Galois representation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/436673",
+  "module": "OMAStatements.S_mo_436673",
+  "file": "statements/mo-436673.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436673.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be any arbitrary number field and $E$ be any elliptic curve over it. For any integer $m,$ consider the well-known Galois representation\n$$\\rho:\\text{Gal}(\\overline{K}/K)\\to \\text{GL}_2(\\mathbb{Z}/m\\mathbb{Z}),$$\ngiven by the action on $\\text{Gal}(\\overline{K}/K)$ on $E[m].$ Then we know from Weil-pairing that $\\zeta_m\\in K(E[m])$ and $\\sigma(\\zeta_m)=\\zeta_m^{\\det(\\rho(\\sigma))},$ where $\\zeta_m$ is the primitive $m^{\\text{th}}$ root of unity. Now suppose that $\\text{im}(\\rho)=\\text{GL}_2(\\mathbb{Z}/m\\mathbb{Z}).$ Then isn't it true that the fixed field of $\\text{SL}_2(\\mathbb{Z}/m\\mathbb{Z})$ correspond to $K(\\zeta_m)$?",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] [NumberField K]\n      (Kbar : Type) [Field Kbar] [Algebra K Kbar] [IsAlgClosure K Kbar] [DecidableEq Kbar]\n      (E : WeierstrassCurve K) [E.IsElliptic]\n      (m : ℕ) (hm : 0 < m)\n      (b : AddSubgroup.torsionBy (E.toAffine⁄Kbar).Point m ≃+ (Fin 2 → ZMod m))\n      (ρ : (Kbar ≃ₐ[K] Kbar) →* Matrix.GeneralLinearGroup (Fin 2) (ZMod m))\n      (hρ : ∀ (σ : Kbar ≃ₐ[K] Kbar) (P : AddSubgroup.torsionBy (E.toAffine⁄Kbar).Point m),\n        b (galAct E m σ P) = Matrix.mulVec (ρ σ : Matrix (Fin 2) (Fin 2) (ZMod m)) (b P))\n      (ζ : Kbar) (hζ : IsPrimitiveRoot ζ m)\n      (hw : ∀ σ : Kbar ≃ₐ[K] Kbar,\n        σ ζ = ζ ^ (Matrix.det (ρ σ : Matrix (Fin 2) (Fin 2) (ZMod m))).val)\n      (hsurj : Function.Surjective ρ),\n      IntermediateField.fixedField (Subgroup.comap ρ (SL2inGL m)) =\n        IntermediateField.adjoin K {ζ}",
+  "solution": {
+    "problem_id": "mo-436673",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180608",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T10:31:11.653573+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:45:45Z"
+}

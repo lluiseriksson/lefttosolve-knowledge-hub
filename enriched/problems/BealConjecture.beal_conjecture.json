@@ -1,0 +1,347 @@
+{
+  "id": "BealConjecture.beal_conjecture",
+  "title": "Beal conjecture",
+  "source": "Wikipedia",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 58,
+  "fame": 85,
+  "points": 93,
+  "ref": "https://en.wikipedia.org/wiki/Beal_conjecture",
+  "module": "FormalConjectures.Wikipedia.BealConjecture",
+  "file": "FormalConjectures/Wikipedia/BealConjecture.lean",
+  "line": 39,
+  "proofFile": "proofs/BealConjecture.beal_conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The **Beal Conjecture**: if we are given positive integers $A, B, C, x, y, z$ such that\n$x, y, z > 2$ and $A^x + B^y = C^z$ then $A, B, C$ have a common divisor.",
+  "lean": "theorem beal_conjecture : bealConjecture",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "BealConjecture.beal_conjecture.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ p a b c : ℕ, p.Prime → 5 ≤ p → ¬ (2 * p + 1).Prime → ¬ (4 * p + 1).Prime →\n    ¬ (8 * p + 1).Prime → ¬ (10 * p + 1).Prime → ¬ (14 * p + 1).Prime → ¬ (16 * p + 1).Prime →\n    0 < a → 0 < b → 0 < c → a.Coprime b → ¬ p ∣ a * b * c → a ^ p + "
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R1.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ p a b c : ℕ, p.Prime → 5 ≤ p → 0 < a → 0 < b → 0 < c →\n    a.Coprime b → p ∣ a * b * c → a ^ p + b ^ p ≠ c ^ p"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R1.H1.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (p : ℕ) (a b c : ℤ), p.Prime → 5 ≤ p → a ≠ 0 → b ≠ 0 → c ≠ 0 → IsCoprime a b →\n    a ^ p + b ^ p ≠ c ^ 3"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R1.H1.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ {a b c x y z : ℕ}, 0 < a → 0 < b → 0 < c → a.Coprime b →\n    2 < x → 2 < y → 2 < z → x.Prime → y.Prime → z.Prime → x ≤ y →\n    (x ≠ 5 ∨ y ≤ 109 ∨ z ≠ 3 ∨ b % 2 ≠ 1 ∨ ¬b.Coprime 15 ∨ 3 ∣ c) →\n    ¬ (x = y ∧ (z = x ∨ z = 3)) → ¬ (y = z ∧ x "
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R1.H1.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ p a b c : ℕ, p.Prime → 5 ≤ p → 0 < a → 0 < b → 0 < c → a.Coprime b →\n    (p ∣ a * b * c ∨ (¬ (2 * p + 1).Prime ∧ ¬ (4 * p + 1).Prime ∧ ¬ (8 * p + 1).Prime ∧\n      ¬ (10 * p + 1).Prime ∧ ¬ (14 * p + 1).Prime ∧ ¬ (16 * p + 1).Prime)) →\n    "
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R1.H1.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ (p : ℕ) (a b c : ℤ), p.Prime → 5 ≤ p → a ≠ 0 → b ≠ 0 → c ≠ 0 →\n    a ^ p + b ^ p = c ^ 3 → ∃ q : ℕ, q.Prime ∧ (q : ℤ) ∣ a ∧ (q : ℤ) ∣ b ∧ (q : ℤ) ∣ c"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R1.H1.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ (p : ℕ) (a b c : ℤ), p.Prime → 5 ≤ p → a ≠ 0 → b ≠ 0 → c ≠ 0 →\n    a ^ 3 + b ^ 3 = c ^ p → ∃ q : ℕ, q.Prime ∧ (q : ℤ) ∣ a ∧ (q : ℤ) ∣ b ∧ (q : ℤ) ∣ c"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R1.H1.R2.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ {A B C x y z : ℕ}, A ≠ 0 → B ≠ 0 → C ≠ 0 →\n    (2 < x ∧ x.Prime) → (2 < y ∧ y.Prime) → (2 < z ∧ z.Prime) →\n    ¬ (x = y ∧ (z = x ∨ z = 3 ∨ x = 3)) → ¬ (x = z ∧ (y = 3 ∨ x = 3)) →\n    ¬ (y = z ∧ (x = 3 ∨ y = 3)) →\n    A ^ x + B ^ y = C ^ z"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H2.R2.H1.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ x y a b : ℤ, Nat.Coprime x.natAbs y.natAbs →\n    x+y=a^3 → x^4-x^3*y+x^2*y^2-x*y^3+y^4=b^3 → x*y*(x+y)=0"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H2.R2.H1.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ x y a b : ℤ, Nat.Coprime x.natAbs y.natAbs →\n    x+y=25*a^3 → x^4-x^3*y+x^2*y^2-x*y^3+y^4=5*b^3 → x*y*(x+y)=0"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R3.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ p : ℕ, p.Prime → 5 ≤ p → FermatLastTheoremFor p"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R3.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ p u v w : ℕ, p.Prime → 5 ≤ p → 0 < u → 0 < v → u.Coprime v →\n    u ^ p + v ^ p ≠ w ^ 3 ∧ u ^ p + v ^ p ≠ w ^ 4"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R3.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ r u v w : ℕ, (r = 4 ∨ (r.Prime ∧ 5 ≤ r)) → 0 < u → 0 < v → u.Coprime v →\n    u ^ 3 + v ^ 3 ≠ w ^ r"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R3.H4.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ u v p r s t : ℕ, 0 < u → 0 < v → u.Coprime v → p.Prime → 5 ≤ p →\n    r.Prime → 5 ≤ r → r ≠ p → p ∣ u + v → (u + v) * p = s ^ r →\n    ¬ p ∣ t → 1 < t → (∀ q : ℕ, q.Prime → q ∣ t → 2 * p ∣ q - 1) →\n    (u ^ p + v ^ p) / (u + v) ≠ p * t ^ r"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R3.H3.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ p a b c : ℕ, p.Prime → 5 ≤ p → 0 < a → 0 < b → 0 < c → a.Coprime b →\n    (p ∣ a * b * c ∨ (¬ (2 * p + 1).Prime ∧ ¬ (4 * p + 1).Prime ∧ ¬ (8 * p + 1).Prime ∧\n      ¬ (10 * p + 1).Prime ∧ ¬ (14 * p + 1).Prime ∧ ¬ (16 * p + 1).Prime)) →\n    "
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R3.H3.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ p u v w : ℕ, p.Prime → 5 ≤ p → 0 < u → 0 < v → u.Coprime v →\n    u ^ p + v ^ p ≠ w ^ 3 ∧ u ^ p + v ^ p ≠ w ^ 4"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R3.H3.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ r u v w : ℕ, (r = 4 ∨ (r.Prime ∧ 5 ≤ r)) → 0 < u → 0 < v → u.Coprime v →\n    u ^ 3 + v ^ 3 ≠ w ^ r"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R3.H3.R2.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ u v p r s t : ℕ, 0 < u → 0 < v → u.Coprime v → p.Prime → 5 ≤ p →\n    r.Prime → 5 ≤ r → r ≠ p → ¬ p ∣ u + v → u + v = s ^ r →\n    1 < t → (∀ q : ℕ, q.Prime → q ∣ t → 2 * p ∣ q - 1) →\n    (u ^ p + v ^ p) / (u + v) ≠ t ^ r"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {v m t : ℕ}, 0 < v → 0 < m → Nat.Coprime (25 * m) v → ¬ 5 ∣ t →\n    let d := 25 * m\n    5 * v ^ 4 + d * (10 * v ^ 3 + 10 * v ^ 2 * d + 5 * v * d ^ 2 + d ^ 3) = 5 * t ^ 3 →\n    t ^ 3 % 25 = v ^ 4 % 25 ∧ (∀ p : ℕ, p.Prime → p ∣ t → p % 5 = "
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {v s t : ℕ}, 0 < v → 0 < s → 0 < t → Nat.Coprime (25 * s ^ 3) v → ¬ 5 ∣ t →\n    (if s % 3 = 0 then v % 9 = 1 ∨ v % 9 = 8\n     else v % 9 = 3 * s ^ 3 % 9 ∨ (v + s ^ 3) % 9 = 0) →\n    t ^ 3 % 25 = v ^ 4 % 25 → (∀ p : ℕ, p.Prime → p ∣ t → p "
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H1.R1.H1.R1.H1.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ x y z : ℤ, IsCoprime x y → IsCoprime x z → IsCoprime y z →\n    x ^ 3 + y^3 = z ^ 5 → 0 < x + y → 0 < z"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H1.R1.H1.R1.H1.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ x y z : ℤ, IsCoprime x y → IsCoprime x z → IsCoprime y z →\n    x ^ 3 + y^3 = z ^ 5 → 0 < x + y → ¬ (3 : ℤ) ∣ x + y"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H1.R1.H1.R1.H1.R2.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ x y z : ℤ, IsCoprime x y → x ^ 3 + y^3 = z ^ 5 → 0 < x + y → 0 < z →\n    ¬ (3 : ℤ) ∣ x + y →\n    ∃ u v : ℕ, ∃ t : ℤ, 0 < u ∧ 0 < v ∧\n      x + y = (u : ℤ) ^ 5 ∧ 4 * (v : ℤ) ^ 5 = (u : ℤ) ^ 10 + 3 * t ^ 2 ∧\n      z = (u : ℤ) * v"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R3.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ a b c i j r : ℕ, 0 < a → 0 < b → 0 < c → a.Coprime b →\n    (i = 4 ∨ (i.Prime ∧ Odd i)) → (j = 4 ∨ (j.Prime ∧ Odd j)) →\n    (r = 4 ∨ (r.Prime ∧ Odd r)) → i < j → a ^ i + b ^ j = c ^ r →\n    (a.Coprime c ∧ b.Coprime c) ∧\n    (2 ≤ c ∧ 2 ≤ ma"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R3.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ a b c i j r : ℕ, 0 < a → 0 < b → 0 < c → a.Coprime b →\n    (i = 4 ∨ (i.Prime ∧ Odd i)) → (j = 4 ∨ (j.Prime ∧ Odd j)) →\n    (r = 4 ∨ (r.Prime ∧ Odd r)) → i < j →\n    (a.Coprime c ∧ b.Coprime c) →\n    (2 ≤ c ∧ 2 ≤ max a b) →\n    ((j = 4 → i"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R3.H3.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ a b s t : ℕ, 0 < a → 0 < b → a.Coprime b → ¬ 3 ∣ a + b → a + b = s ^ 3 → 2 ≤ t →\n    (a ^ 3 + b ^ 3) / (a + b) ≠ t ^ 3"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R3.H3.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ a b k r s t : ℕ, 0 < a → 0 < b → a.Coprime b → k.Prime → Odd k → k ≠ 7 → k ≠ 3 →\n    (r = 4 ∨ (r.Prime ∧ Odd r)) → ¬ k ∣ a + b → a + b = s ^ r → r = k → 2 ≤ t →\n    (a ^ k + b ^ k) / (a + b) ≠ t ^ r"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R3.H3.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ a b k r s t : ℕ, 0 < a → 0 < b → a.Coprime b → k.Prime → Odd k → k ≠ 7 →\n    (r = 4 ∨ (r.Prime ∧ Odd r)) → ¬ k ∣ a + b → a + b = s ^ r → r ≠ k → 2 ≤ t →\n    (a ^ k + b ^ k) / (a + b) ≠ t ^ r"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R2.H3.R1.H3.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {a b p q : Nat}, 1 < a → 1 < b → a % 2 = 1 → b % 2 = 1 →\n    Nat.gcd a b = 1 → a % 8 + b % 8 = 8 →\n    2 < p → p < q → Nat.Prime p → Nat.Prime q → (p ≠ 3 ∨ q ≠ 5) →\n    (p ≠ 3 ∨ q ≠ 7) → a ^ p + b ^ q ≠ 8"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R2.H3.R1.H3.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {a b p q k : Nat}, 1 < a → 1 < b → a % 2 = 1 → b % 2 = 1 →\n    Nat.gcd a b = 1 → a % 8 + b % 8 = 8 →\n    2 < p → p < q → Nat.Prime p → Nat.Prime q → 3 < k → (p ≠ 3 ∨ q ≠ 5) →\n    (p ≠ 3 ∨ q ≠ 7) → a ^ p + b ^ q ≠ 2 ^ k"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H3.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ u v z : ℤ, u.natAbs.Coprime v.natAbs → u % 2 = 1 → v % 2 = 1 →\n    u ^ 3 + v ^ 3 = 2 * z ^ 5 → z ≠ 0 → ∃ a b : ℤ, a ≠ 0 ∧\n      ((u + v = 2 * a ^ 5 ∧ u ^ 2 - u * v + v ^ 2 = b ^ 5) ∨\n        (u + v = 2 * 81 * a ^ 5 ∧ u ^ 2 - u * v + v ^ 2"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H3.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ x y : ℚ, y ^ 2 = 3 * (x ^ 5 - 1) → y = 0"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H3.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ x y : ℚ, y ^ 2 ≠ x ^ 5 - 3 ^ 7"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ {p u v w : ℕ}, p.Prime → 5 ≤ p → 0 < u → u < v → 0 < w →\n  u % 2 = 1 → v % 2 = 1 → w % 2 = 1 → u.Coprime v →\n  (∀ q : ℕ, q.Prime → q ∣ w → q % 4 = 1) →\n  (u ^ 2) ^ p + (v ^ 2) ^ p ≠ 2 * w ^ p"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ {p u v w k : ℕ}, p.Prime → 5 ≤ p → 1 ≤ k → 0 < u → 0 < v → 0 < w →\n  u % 2 = 1 → v % 2 = 1 → w % 2 = 1 → u.Coprime v →\n  w % 8 = 1 → (∀ q : ℕ, q.Prime → q ∣ w → q % 4 = 1) →\n  (u ^ 2) ^ p + 2 ^ (2 * p * k - 6) * (v ^ 2) ^ p ≠ w ^ p"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R1.H2.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ {A B C p q : ℕ}, A ≠ 0 → B ≠ 0 → C ≠ 0 →\n    2 < p → p.Prime → 2 < q → q.Prime →\n    A^4 + B^p = C^q → Nat.gcd A B ≠ 1 →\n    ∃ r : ℕ, r.Prime ∧ r ∣ A ∧ r ∣ B ∧ r ∣ C"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R1.H2.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ {A B C p q : ℕ}, A ≠ 0 → B ≠ 0 → C ≠ 0 →\n    2 < p → p.Prime → 2 < q → q.Prime →\n    Nat.gcd A B = 1 → A^4 + B^p ≠ C^q"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R1.H2.R1.H1.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A B C p : ℕ, A ≠ 0 → B ≠ 0 → C ≠ 0 → 2 < p → p.Prime →\n    A.Coprime B → p % 4 = 1 → A^4 + B^4 ≠ C^p"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R1.H2.R1.H1.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ A B C p : ℕ, A ≠ 0 → B ≠ 0 → C ≠ 0 → 2 < p → p.Prime →\n    A.Coprime B → p % 4 = 3 → A^4 + B^4 ≠ C^p"
+    },
+    {
+      "id": "BealConjecture.beal_conjecture.R2.H3.R1.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ {a b m : Nat}, 1 < a → 1 < b → a % 2 = 1 → b % 2 = 1 →\n    Nat.gcd a b = 1 → a % 8 + b % 8 = 8 → a^3 + b^5 ≠ (2^m)^2"
+    }
+  ],
+  "enriched_utc": "2026-12-05T10:46:17Z"
+}

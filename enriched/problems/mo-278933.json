@@ -1,0 +1,37 @@
+{
+  "id": "mo-278933",
+  "title": "Quantum Optimization as approximating $\\mathbb{CP}^{2^n -1}$ with the orbits of a subgroup of SU($2^n$)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/278933",
+  "module": "OMAStatements.S_mo_278933",
+  "file": "statements/mo-278933.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278933.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For example given a great circle within the sphere, we can think about computing the average distance of a point on the sphere from the great circle. Slightly more generally, given a subgroup $H \\subset $ SU(n) and a point $p \\in \\mathbb{CP}^{n-1}$ one can think about the subspace $Hp$ consisting of the images $hp$ where $h \\in H$. Then we can ask how closely $Hp$ approximates $\\mathbb{CP}^{n-1}$ under the Fubini-Study metric. I am interested both in the farthest a point in $q \\in \\mathbb{CP}^{n-1}$ could be from $Hp$ and in the average distance from a point in $\\mathbb{CP}^{n-1}$ to $Hp$.\n\nThis problem is highly relevant for understanding the capacity of near-term quantum computers. In this context, we can understand the subgroup $H$ as the restricted set of gate operations we are permitted to apply and $p \\in \\mathbb{CP}^{n-1}$ as the initial quantum state to which we apply gates, so that the approximation question corresponds to how accurately we can reach any state given limited resources.\n\nIn particular, this corresponds to finding a worse-case bound on the Quantum Approximate Optimization Algorithm.\n\nAddendum\n\nIn particular I am interested in subgroups of SU($2^n$). The …",
+  "lean": "theorem main :\n    ∀ initial : BellState, unitState initial →\n      (∀ target : BellState, unitState target →\n        ∃ out : BellState, inOrbit initial out ∧ leastMass initial ≤ fidelity target out) ∧\n      (∃ target : BellState, unitState target ∧\n        ∀ out : BellState, inOrbit initial out → fidelity target out ≤ leastMass initial)",
+  "solution": {
+    "problem_id": "mo-278933",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174981#proofs/mo-278933.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T10:23:37.271081+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:45:51Z"
+}

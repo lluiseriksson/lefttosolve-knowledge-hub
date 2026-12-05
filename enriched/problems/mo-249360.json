@@ -1,0 +1,36 @@
+{
+  "id": "mo-249360",
+  "title": "When can I find a continuously-varying basis of eigenvectors for a non-simple eigenvalue?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/249360",
+  "module": "OMAStatements.S_mo_249360",
+  "file": "statements/mo-249360.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249360.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is related to my last question that went sadly unanswered (Is my matrix perturbation analysis legitimate?).\n\nAgain, I have a matrix whose entries are integer polynomials in a single real variable. In this situation, the determinant and (the entries of) any suitably normalised eigenvectors associated with simple eigenvalues vary continuously with the variable.\n\nHowever it may be the case with a higher-dimensional eigenspace that there is no possible choice of basis such that each vector in the basis has continuously varying entries. The small examples that I know have the property that at the point of discontinuity two eigenvalues collide forming a 2-dimensional eigenspace and then as the parameter increases further, they split again but now with two completely different eigenvectors. \n\nHowever I cannot find any criteria that enable one distinguish between the two situations - when it is possible to find a \"continuous basis\" and when it isn't?\n\nNumerically (by computer) my troublesome eigenspace admits a continuous basis, but numerical is not enough...\n\nADDED INFORMATION\n\nHere is a Mathematica plot of the 6 smallest (in magnitude) eigenvalues of my matrix as the variable …",
+  "lean": "theorem main : (∀ (A : X → E →L[𝕜] E) (s : X → 𝕜), Continuous A → Continuous s → ∀ (p:X) (d:ℕ),\n    (∃ U : Set X, IsOpen U ∧ p∈U ∧ ∃ v : X → Fin d → E,\n      FrameOn (fun x => Module.End.eigenspace (A x).toLinearMap (s x)) U v) ↔\n      ∀ᶠ x in 𝓝 p, Module.finrank 𝕜 (Module.End.eigenspace (A x).toLinearMap (s x))=d) ∧\n  (∀ {a b : ℝ}, a≤b → ∀ (A : Icc a b → E →L[𝕜] E) (s : Icc a b → 𝕜),\n    Continuous A → Continuous s → ∀ d:ℕ,\n    (∃ v : Icc a b → Fin d → E, (∀ i, Continuous (fun x => v x i)) ∧\n      ∀ x, IsFrame (Module.End.eigenspace (A x).toLinearMap (s x)) (v x)) ↔\n      ∀ x, Module.finrank 𝕜 (Module.End.eigenspace (A x).toLinearMap (s x))=d) ∧\n  ∀ {n:ℕ} (P : Matrix (Fin n) (Fin n) (Polynomial ℤ)) {a b:ℝ}, a≤b →\n    ∀ (s : Icc a b → 𝕜), Continuous s → ∀ d:ℕ,\n    (∃ v : Icc a b → Fin d → EuclideanSpace 𝕜 (Fin n), (∀ i, Continuous (fun x => v x i)) ∧\n      ∀ x : Icc a b, IsFrame (Module.End.eigenspace (polynomialMatrix (𝕜:=𝕜) P (x:ℝ)).toLinearMap (s x)) (v x)) ↔\n      ∀ x : Icc a b, Module.finrank 𝕜 (Module.End.eigenspace (polynomialMatrix (𝕜:=𝕜) P (x:ℝ)).toLinearMap (s x))=d",
+  "solution": {
+    "problem_id": "mo-249360",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175254#proofs/mo-249360.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T10:28:22.087154+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:45:55Z"
+}

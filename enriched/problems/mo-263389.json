@@ -1,0 +1,37 @@
+{
+  "id": "mo-263389",
+  "title": "Lot sizing problem: how to add these cuts efficiently",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/263389",
+  "module": "OMAStatements.S_mo_263389",
+  "file": "statements/mo-263389.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-263389.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the set of constraints of the uncapacitated lot sizing problem (Wayback Machine):\n$$\n\\{(x,s,y)\\in \\mathbb{R}^n_+ \\times \\mathbb{R}^n_+ \\times \\mathbb{B}^n \\;|\\;s_{t-1}+x_t = d_t+s_t,\\; x_t \\le My_t,\\; t=1,\\cdots,n\\},\n$$\nwhere $x_t$ represent the production variables, $s_t$ the stock variables, and $y_t$ the binary production variables.\n\nIn Wolsey's book Integer Programming, on page 225, the following cuts are defined for the uncapacitated lot sizing problem:\n$$\ns_{k-1}\\ge \\left( \\sum_{t=k}^{\\ell}\\right)(1-y_k-\\cdots - y_{\\ell})\\quad \\mbox{for}\\; 1\\le k \\le \\ell \\le n\n$$\n\nI have ran tests on random instances and added all of the above cuts at the root node to see how effective they are. It turns out that in many cases, it actually increases the computation times, as many of these valid inequalities are unnecessary but still processed.\n\nMy question is: is there an efficient strategy to only choose a subset of these cuts? Is fixing $k$ and $\\ell$ randomly a good strategy for example?\n\nNote: I don't want to add the cuts in a dynamic fashion, I am adding them at the root node.",
+  "lean": "theorem main : ∀ (d Y : ℕ → ℝ) (N : ℕ),\n    (∀ i, 0 ≤ d i) → Monotone Y → (∀ i, Y (i + 1) ≤ Y i + 1) →\n    (∀ i j, i ≤ j → productRhs d Y i j ≤ wolseyRhs d Y i j) ∧\n    (∀ i k j l, i ≤ k → j ≤ l →\n      productRhs d Y i l + productRhs d Y k j ≤\n        productRhs d Y i j + productRhs d Y k l) ∧\n    ∃ productEnd cumulativeEnd : ℕ → ℕ,\n      (∀ i, i < N → Rightmost (productRhs d Y) N i (productEnd i)) ∧\n      (∀ i, i < N → ThresholdEnd Y N i (cumulativeEnd i) ∧\n        RowMax (wolseyRhs d Y) N i (cumulativeEnd i)) ∧\n      (∀ i k, i ≤ k → k < N → productEnd i ≤ productEnd k ∧\n        cumulativeEnd i ≤ cumulativeEnd k) ∧\n      (∀ stock : ℕ → ℝ,\n        (AllCuts (productRhs d Y) stock N ↔\n          ∀ i, i < N → productRhs d Y i (productEnd i) ≤ stock i) ∧\n        (AllCuts (wolseyRhs d Y) stock N ↔\n          ∀ i, i < N → wolseyRhs d Y i (cumulativeEnd i) ≤ stock i))",
+  "solution": {
+    "problem_id": "mo-263389",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174981#proofs/mo-263389.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T10:23:33.854157+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:46:04Z"
+}

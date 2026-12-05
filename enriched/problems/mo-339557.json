@@ -1,0 +1,36 @@
+{
+  "id": "mo-339557",
+  "title": "Optimization with weaker oracle than projection",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/339557",
+  "module": "OMAStatements.S_mo_339557",
+  "file": "statements/mo-339557.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339557.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking to solve the optimization problem\n$$\nmin_{x \\in C} ~ f(x),\n$$\nwhere $C \\subset R^n$ is a closed, convex, bounded set and $f : R^n \\to R$ a Lipschitz differentiable (nonconvex) function. \n\nIn my problem, $C$ is the solution set of a difficult convex optimization problem, so the projection onto $C$ and also a linear minimization oracle are intractable to compute in closed-form, thus projected gradient or Frank-Wolfe methods are not applicable. \n\nHowever, I can efficiently compute a separating hyperplane between a point $\\bar x$ and the set $C$. My question is whether iterations of the type\n\n$$\n\\bar x^{t+1} = x^t - \\alpha_t \\nabla f(x^t),\n$$\n$$\nx^{t+1} = \\text{proj}_H(\\bar x^{t+1}),\n$$\nhave been analyzed in literature or have hope of converging to a stationary point. Here $\\{ \\alpha_t \\}$ is a suitable vanishing step-size sequence, and $proj_H$ the projection onto a separating half-space to the set $C$ at point $\\bar x^{t+1}$.",
+  "lean": "theorem main :\n    (∀ x y : Point, (objective x - objective y) ^ 2 ≤ sqDistance x y) ∧\n    (∀ x h : Point, objective (x.1 + h.1, x.2 + h.2) - objective x = dot (-1, 0) h) ∧\n    (∀ steps : ℕ → ℝ, (∀ t, 0 < steps t) →\n      ∃ iterates normals : ℕ → Point,\n        iterates 0 = (0, 0) ∧\n        (∀ t, SeparatingProjection (normals t) (advance (steps t) (iterates t)) (iterates (t + 1))) ∧\n        (∀ t, (iterates t).1 + steps t / 2 ≤ (iterates (t + 1)).1) ∧\n        (Tendsto (fun t => ∑ j ∈ Finset.range t, steps j) atTop atTop →\n          Tendsto (fun t => (iterates t).1) atTop atTop)) ∧\n    (∃ oracle : Point → Point, ∃ (steps : ℕ → ℝ) (iterates : ℕ → Point),\n      (∀ z : Point, z ≠ (0, 0) → 0 < dot (oracle z) z) ∧\n      iterates 0 = (0, 0) ∧\n      (∀ t, 0 < steps t) ∧ Tendsto steps atTop (nhds 0) ∧\n      (∀ t, let z := advance (steps t) (iterates t)\n        SeparatingProjection (oracle z) z (iterates (t + 1))) ∧\n      Tendsto (fun t => (iterates t).1) atTop atTop)",
+  "solution": {
+    "problem_id": "mo-339557",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174981#proofs/mo-339557.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T10:23:41.884824+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:46:03Z"
+}

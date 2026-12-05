@@ -1,0 +1,36 @@
+{
+  "id": "mo-429333",
+  "title": "What does a Lipschitz barrier imply about boundary regularity of a domain?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/429333",
+  "module": "OMAStatements.S_mo_429333",
+  "file": "statements/mo-429333.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429333.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the Dirichlet problem for Laplace's equation in a bounded domain $\\Omega \\subset \\mathbb R^n$:\n$$\n-\\Delta u = 0, \\quad x \\in \\Omega,\n$$\nwith $u = \\phi$ on $\\partial\\Omega$, and $\\phi$ is continuous on $\\partial\\Omega$. For a boundary point $y$, if a barrier $w_y$ exists, i.e. a superharmonic function that is continuous on $\\bar \\Omega$ with $w_y(y) = 0$ and $w_y(x) > 0$ for $x\\in \\partial\\Omega \\setminus \\{y\\}$, then we know $y$ is a regular point: $\\lim_{x\\to y, x\\in \\Omega} u(x) = \\phi(y)$. From this, we conclude some quantitative thickness of the exterior of $\\Omega$ near $y$, in that the Wiener series diverges:\n$$\n\\sum_{i=1}^\\infty 2^{i(n-2)} \\mbox{Cap}((B_{2^{-i}}(y) \\setminus B_{2^{-i-1}}(y)) \\setminus \\Omega) = \\infty,\n$$\nwhere $\\mbox{Cap}$ is the harmonic capacity.\n\nMy question: If we assume in addition that $w_y$ is Lipschitz continuous, can we say anything more about the regularity of $\\partial \\Omega$? For example, can we conclude stronger quantitative thickness for $\\mathbb R^n \\setminus \\Omega$ at $y$, such as a lower bound on the Lebesgue density?",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → ∀ (Ω : Set (Vec n)) (y : Vec n) (w : Vec n → ℝ),\n    IsOpen Ω → IsConnected Ω → IsBounded Ω → y ∈ frontier Ω →\n    ContinuousOn w (closure Ω) → (∃ K : ℝ≥0, LipschitzOnWith K w (closure Ω)) →\n    Superharmonic Ω w → w y = 0 → (∀ z ∈ frontier Ω, z ≠ y → 0 < w z) →\n    ∃ c > (0:ℝ), ∃ r₀ > (0:ℝ), ∀ r : ℝ, 0 < r → r < r₀ →\n      ENNReal.ofReal c * volume (Metric.ball y r) ≤ volume (Metric.ball y r \\ Ω)",
+  "solution": {
+    "problem_id": "mo-429333",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159148",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T10:35:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:45:52Z"
+}

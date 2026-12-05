@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2608.14145",
+  "title": "The Richelot isogeny graph and paramodular forms of weight 3: Atkin-Lehner signs and certified spectra",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2608.14145",
+  "module": "OMAStatements.S_arxiv_2608_14145",
+  "file": "statements/arxiv-2608.14145.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2608.14145.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Refining Ibukiyama's conjectures, we conjecture the automorphic origin and the $R(π)$-sign of every eigenvalue: Eisenstein, Saito-Kurokawa, Yoshida and paramodular eigenvalues, and pairs of type-Va eigensystems that only $R(π)$ separates.\n\nThe Richelot $(2,2)$-isogeny graph $G_p$ of superspecial abelian surfaces in characteristic $p$ is the genus-2 analogue of the supersingular isogeny graph: its weighted adjacency matrix is a Brandt matrix for a compact inner form of $\\mathrm{GSp}_4$, and it commutes with an Atkin-Lehner involution $R(π)$. Refining Ibukiyama's conjectures, we conjecture the automorphic origin and the $R(π)$-sign of every eigenvalue: Eisenstein, Saito-Kurokawa, Yoshida and paramodular eigenvalues, and pairs of type-Va eigensystems that only $R(π)$ separates. We compute $G_p$ at 33 primes, with up to 2176 vertices, and certify the predicted eigenvalues and signs in exact arithmetic; at $p=167$ and $173$, where the sign prediction first becomes non-trivial, the graph carries the predicted eigenvalue $-8$ with sign $-1$. For every prime we prove that each type-Va parameter contributes exactly one eigenline of each $R(π)$-sign, a closed formula for the trace of $R(π)$, and a Fricke sign bias. If no further CAP representations occur, the non-trivial spectrum lies in $[-8\\sqrt{2}, 6+4\\sqrt{2}]$, both ends being sharp …",
+  "lean": "theorem main : ∀ (h : ℕ) (M : Matrix (Fin h) (Fin h) ℝ) (e : Fin h → ℝ), (∀ i, 0 < e i) →\n    (Mestre M e →\n      (S M e)ᵀ = S M e ∧\n      Mᵀ = (diagonal e)⁻¹ * M * diagonal e ∧\n      (M.charpoly = (S M e).charpoly ∧\n        ∃ P : Matrix (Fin h) (Fin h) ℝ, IsUnit P ∧ ∃ d : Fin h → ℝ, M = P * diagonal d * P⁻¹) ∧\n      SelfAdj M e ∧\n      (∀ i j, (0 < S M e i j ↔ 0 < M i j) ∧ (0 < M i j ↔ 0 < M j i))) ∧\n    ((S M e)ᵀ = S M e ↔ Mestre M e) ∧\n    (SelfAdj M e ↔ Mestre M e)",
+  "solution": {
+    "problem_id": "arxiv-2608.14145",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180633",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T10:31:09.220141+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:45:43Z"
+}

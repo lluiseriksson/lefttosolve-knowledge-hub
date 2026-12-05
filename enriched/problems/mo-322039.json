@@ -1,0 +1,37 @@
+{
+  "id": "mo-322039",
+  "title": "Distribution of point knowing target in optimal matching",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/322039",
+  "module": "OMAStatements.S_mo_322039",
+  "file": "statements/mo-322039.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322039.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am a young PhD student in statistics.\nRecently, papers (Ambrosio, Stra and Trevisan; Talagrand; Ledoux to cite but a few) tackled the problem of finding the expected cost in an optimal matching, which is a first-order global understanding of what is going on.\n\nI am wondering if anything is known (I found no paper about this) about the following problem.\n\nConsider an i.i.d. sample $\\{X_i\\}_{i=1}^n$ where each $X_i$ is a random variable whose distribution is the uniform over $[0,1]^2$. For simplicity we assume $n=k^2, \\ k\\in \\mathbb{N}$. Also set $G$, the grid defined as $G:= \\{0,\\frac{1}{k-1},\\frac{2}{k-1},\\cdots,\\frac{k-1}{k-1}\\} \\times \\{0,\\frac{1}{k-1},\\frac{2}{k-1},\\cdots,\\frac{k-1}{k-1}\\} $. Each point of the grid is identified by an (unimportant) index in $\\{1,2,...,n\\}$. \nThe optimal matching $\\pi \\in S_n$ ($S_n$ being the set of permutations) is such that\n$$ \\sum_{i=1}^n d(X_i ,G_{\\pi(i)})^2=\\inf_{\\pi^*\\in S_n} \\sum_{i=1}^n d(X_i ,G_{\\pi^*(i)})². $$\nThe question of interest is to find the p.d.f of ${X_i}$ knowing that it was matched with $G_{\\pi(i)}$ and $\\pi$ is optimal in the sense defined above.\n\nSimulations suggest that a normal r.v. should asymptotically appear for …",
+  "lean": "theorem main : ∀ (n d : ℕ) (g : Space (n+1) d) (hg : Function.Injective g)\n    (i : Fin (n+1)),\n    Convex ℝ (polytope g) ∧ 0 < volume (assigned g i) ∧ Measurable (density g i) ∧\n    (∫⁻ x, density g i x) = 1 ∧\n    ∀ B : Set (Pt d), MeasurableSet B →\n      volume (assigned g i ∩ {z | z i ∈ B}) =\n        volume (assigned g i) * ∫⁻ x in B, density g i x",
+  "solution": {
+    "problem_id": "mo-322039",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175254#proofs/mo-322039.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T10:28:59.809899+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:46:00Z"
+}

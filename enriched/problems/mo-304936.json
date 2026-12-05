@@ -1,0 +1,37 @@
+{
+  "id": "mo-304936",
+  "title": "A question about whether an operator can be lipschitz or not",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/304936",
+  "module": "OMAStatements.S_mo_304936",
+  "file": "statements/mo-304936.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304936.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let assume $ X= \\Omega \\times (0,T) $ where $\\Omega \\subset \\mathbb{R} $ is a bounded open set and $T>0$.\n\nNow define the operator $ \\mathcal{A} : C^{‎\\sigma‎, \\sigma‎/2‎}(‎X‎) \\to C^{‎\\sigma‎, \\sigma‎/2‎‎}(‎X‎) $ in the following way:\n\n $$\n‎‎‎\\mathcal{A}‎‎(\\phi)(t, ‎x)= \\\\ \\nonumber‎ A_0(x) ‎‎\\mathcal{B}(\\phi)(t, ‎x, ‎0)+ \\int_0^t ‎a(s, ‎x)‎b(s, ‎x) ‎| ‎\\phi(s, ‎x)| ‎‎\\mathcal{B}(\\phi)(t,x,s) ‎ds\n$$\n\nsuch that\n\n $$ ‎\\mathcal{B}(\\phi)(t,x,s)=\\chi‎_{[s, T]}(t) \\, \\exp\\Big(-\\int_s^t ‎\\frac{a(\\zeta,x) b(\\zeta, x)}{c(\\zeta, x)}\\vert ‎\\phi(\\zeta, ‎x)\\vert ‎\\: ‎d‎\\zeta‎\\Big) ‎ \\\\ \\nonumber‎ \n\\times \\exp \\Big(-\\int_s^t [d(\\zeta, x)+‎e‎(‎\\zeta‎, x)+f(\\zeta, x) \\chi‎_{‎\\omega‎}]\\: d‎\\zeta ‎\\Big)‎.$$\n\nwhere \n\n$$ a(t,x) , b(t,x) , c(t,x), d(t,x), e(t,x), f(t,x) \\in C^{‎\\sigma‎, \\sigma‎/2‎} (‎\\overline{\\Omega} ‎\\times ‎(0, ‎T)‎),$$\n\n$\\omega \\subset \\Omega$ and $A_0 \\in C^{‎\\sigma‎}(‎\\overline{\\Omega}‎).$ \n\nIn solving a problem related to my thesis, for proving existence of a local solution by classical Contraction Mapping Theorem, I need to prove that the above operator is lipschitz with the standard norm of $C^{‎\\sigma‎, \\sigma‎/2‎‎}$, but I can't succeed. \n\nCan someone help me to know …",
+  "lean": "theorem main : ∀ (σ T : ℝ) (Ω ω : Set ℝ) (a b c d e f : Field) (A₀ : ℝ → ℝ),\n    σ ∈ Ioo 0 1 → 0<T → IsOpen Ω → Bornology.IsBounded Ω → ω ⊆ Ω →\n    (∀ v ∈ [a,b,c,d,e,f], ∃ M, Bound σ (closure Ω) T v M) →\n    (∃ m>0, ∀ t ∈ Ioo 0 T, ∀ x ∈ closure Ω, m≤c t x) →\n    (∃ M, Bound σ (closure Ω) T (fun _ => A₀) M) →\n    (∀ u, (∃ M, Bound σ Ω T u M) → ∃ M, Bound σ Ω T (op T ω a b c d e f A₀ u) M) ∧\n    ∃ L ≥ 0, ∀ u v, (∃ M, Bound σ Ω T u M) → (∃ M, Bound σ Ω T v M) →\n      ∀ M, Bound σ Ω T (fun t x => u t x-v t x) M →\n        Bound σ Ω T (fun t x => op T ω a b c d e f A₀ u t x-op T ω a b c d e f A₀ v t x) (L*M)",
+  "solution": {
+    "problem_id": "mo-304936",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156614",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T10:35:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:45:47Z"
+}
