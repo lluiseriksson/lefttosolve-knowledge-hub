@@ -1,0 +1,37 @@
+{
+  "id": "mo-233632",
+  "title": "Complexity of $\\mathbb{Z}^n$ tilings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/233632",
+  "module": "OMAStatements.S_mo_233632",
+  "file": "statements/mo-233632.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-233632.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{T} \\subset \\mathbb{Z}^n$ be a finite set. Let $\\Lambda \\subset \\mathbb{Z}^n$ be a full rank lattice.\n We say that $\\mathcal{T}$ is a $\\Lambda$-tile for $\\mathbb{Z}^n$ if the following two conditions are satisfied:\n\n(i) $(\\mathcal{T} + \\lambda_1) \\cap (\\mathcal{T} + \\lambda_2) = \\emptyset$ for all $\\lambda_1,\\lambda_2 \\in \\Lambda$ with $\\lambda_1 \\neq \\lambda_2$.\n\n(ii) $\\bigcup_{\\lambda \\in \\Lambda}{(T+\\lambda)} = \\mathbb{Z}^n$.\n\nThere are many interesting open problems concerning tiles. For instance, a 40 year old conjecture of Golomb and Welch states that the $\\ell_1$ ball (in $\\mathbb{Z}^n$) of radius $r$ does not tile $\\mathbb{Z}^n$ unless $r = 1$ or $n = 2$.\n\nMy question is what is the complexity of the following problem: Given $n$ and $\\mathcal{T}$, decide whether there exists $\\Lambda$ such that $\\mathcal{T}$ is a $\\Lambda$-tile for $\\mathbb{Z}^n$. Is there a reference for that?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℤ) (T : Finset (Fin n → ℤ)), A.det ≠ 0 →\n      (IsTile T (Set.range A.mulVec) ↔\n        T.card = A.det.natAbs ∧\n          ∀ u ∈ T, ∀ v ∈ T, u ≠ v → u - v ∉ Set.range A.mulVec)",
+  "solution": {
+    "problem_id": "mo-233632",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-233632.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:45.860467+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:34:54Z"
+}

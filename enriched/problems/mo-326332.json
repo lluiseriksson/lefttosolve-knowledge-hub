@@ -1,0 +1,37 @@
+{
+  "id": "mo-326332",
+  "title": "Sunflower / $\\Delta$-system lemma in a more general poset?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/326332",
+  "module": "OMAStatements.S_mo_326332",
+  "file": "statements/mo-326332.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326332.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The sunflower lemma (or $\\Delta$-system lemma) may be viewed as a statement about the poset $P_\\omega(\\omega_1)$, and the generalized sunflower lemma may be viewed as a statement about the poset $P_\\lambda(\\kappa)$ for $\\kappa$ sufficiently large compared to $\\lambda$. Is there a version which holds in more general posets $P$?\n\nIf the poset $P$ is a lattice, then what I'm looking for is a theorem that under certain conditions, a subset $X \\subseteq P$ has a \"large\" subset $Y \\subseteq X$ whose pairwise meets are constant. If $P$ is not a lattice, it becomes a little bit less clear, but for example, one might state a theorem that under certain conditions on a subset $X \\subseteq P$, there is a $p \\in P$ and a \"large\" $Y \\subseteq X \\cap P_{\\geq p}$ such that $Y$ forms a strong antichain in $P_{\\geq p}$.\n\nThe conditions on $X$ would presumably say that $X$ is \"large\" and its elements are \"small\" in some sense.",
+  "lean": "theorem main :\n    ∀ (P : Type) [SemilatticeInf P] (F : Set P) (k : ℕ), F.Infinite →\n      (∀ x ∈ F, ∃ s : Finset P, (s : Set P) = Set.Iic x ∧ s.card ≤ k) →\n      ∃ T ⊆ F, T.Infinite ∧ ∃ r : P, T.Pairwise (fun x y => x ⊓ y = r)",
+  "solution": {
+    "problem_id": "mo-326332",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-326332.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:14.871982+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:34:49Z"
+}

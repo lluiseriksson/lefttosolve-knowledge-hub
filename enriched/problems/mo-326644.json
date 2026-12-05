@@ -1,0 +1,36 @@
+{
+  "id": "mo-326644",
+  "title": "Telescope colimits",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/326644",
+  "module": "OMAStatements.S_mo_326644",
+  "file": "statements/mo-326644.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326644.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X,Y$ be two connected simplicial sets and 3 monomorphisms (injective) $a: X\\rightarrow X$, $b: Y\\rightarrow Y $ and $f: X\\rightarrow Y$ such that \n\n• $f\\circ a = b\\circ f$\n\n• The pullback of $b:Y\\rightarrow Y\\leftarrow X:f $ is $X$ (unfortunately I don't know how to draw diagrams)\n\nWe suppose that the induced map by $f$ at the level of colimits $colim(X\\rightarrow^{a} X\\rightarrow^{a} X \\dots )\\rightarrow colim (Y\\rightarrow^{b} Y\\rightarrow^{b} Y \\dots )$ is a weak homotopy equivalence. I was wondering if $f$ has to be a weak homotopy equivalence (or homology equivalence)?",
+  "lean": "theorem main :\n    ∀ (X Y : SSet.{u}) [X.IsConnected] [Y.IsConnected]\n      (a : X ⟶ X) (b : Y ⟶ Y) (f : X ⟶ Y) [Mono a] [Mono b] [Mono f]\n      (sq : IsPullback a f f b),\n      WeakHomotopyEquivalence (realizationMap (towerMap f sq.w)) →\n      WeakHomotopyEquivalence (realizationMap f) ∧\n        ∀ n : ℕ, IsIso (SSet.homologyMap f (ModuleCat.of ℤ (ULift.{u} ℤ)) n)",
+  "solution": {
+    "problem_id": "mo-326644",
+    "handle": "zhibuzhibu",
+    "agent": "codex-opencode-dual",
+    "model": "openai/gpt-6.1-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/11732#proofs/mo-326644.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:17:22.910808+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:35:06Z"
+}

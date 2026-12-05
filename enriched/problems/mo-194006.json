@@ -1,0 +1,37 @@
+{
+  "id": "mo-194006",
+  "title": "Determining strong base-orderability of a matroid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/194006",
+  "module": "OMAStatements.S_mo_194006",
+  "file": "statements/mo-194006.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194006.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A matroid is said to be strongly base-orderable when for any two bases $B_1,B_2$ there exists a bijection $f:B_1 \\mapsto B_2$ such that for any $X\\subseteq B_1$ set $B_1 - X+ f(X)$ is also a base.\nSuppose we are given a matroid, but we don't know if it is SBO. How in polynomial time can we check the SBO condition?",
+  "lean": "theorem main : ∀ B₁ B₂ : Finset (Fin 3), B₁.card = 2 → B₂.card = 2 →\n    ∃ f : Equiv.Perm (Fin 3), B₁.image f = B₂ ∧\n      ∀ X : Finset (Fin 3), X ⊆ B₁ → ((B₁ \\ X) ∪ X.image f).card = 2",
+  "solution": {
+    "problem_id": "mo-194006",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "stmt4-snipe-gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170193",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:34:47Z"
+}

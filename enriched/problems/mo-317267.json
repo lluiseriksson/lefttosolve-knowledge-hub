@@ -1,0 +1,36 @@
+{
+  "id": "mo-317267",
+  "title": "Hecke operators that lower level",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/317267",
+  "module": "OMAStatements.S_mo_317267",
+  "file": "statements/mo-317267.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-317267.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working with weakly holomorphic modular functions (weight $=0$) $f \\in M_0(\\Gamma(N), \\chi)$ of level $N$ with some character $\\chi$ (We can ignore the character for now). Let $f \\in M_0(\\Gamma(N))$ and let $M|N$. Clearly $M_0(\\Gamma(M)) \\subset M_0(\\Gamma(N))$. \n\nQuestion: Can I construct Hecke operators that lower level, that is a map\n$T:M_0(\\Gamma(N)) \\to M_0(\\Gamma(M)) $?\n\nThe Atkin-Lehner-Li theory gives an embedding $M_0(\\Gamma(M)) \\to M_0(\\Gamma(N))$ via a \"scaling map\", $f(\\tau) \\to f(d \\tau)$ where $d|(N/M)$, but I am looking for operators that go the other way. An obvious map is the inverse map $f(\\tau) \\to f(\\tau/d)$ but are there other non-trivial and interesting operators that could be constructed or have been constructed in literature?\n\nIn more concrete terms, maps between modular functions with $q$-expansions, \n$$q^{1/N}(\\sum_{m=-n}^{\\infty} a_m q^m) \\to q^{1/M}(\\sum_{m=-n'}^{\\infty} a'_m q^m)$$",
+  "lean": "theorem main : ∀ M N : ℕ, [NeZero M] → [NeZero N] → M ∣ N → ∃ r : Image M N → G,\n  (∀ i, r i ∈ CongruenceSubgroup.Gamma M ∧ red N (r i) = i.val) ∧\n  ∀ f : ℍ → ℂ, Weak N f → Weak M (fun z => ∑ i, f (r i • z))",
+  "solution": {
+    "problem_id": "mo-317267",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-317267.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:47.853179+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:34:54Z"
+}

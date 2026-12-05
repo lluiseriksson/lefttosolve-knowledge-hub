@@ -1,0 +1,36 @@
+{
+  "id": "mo-368779",
+  "title": "Optimal Directed Graph with Maximum Number of Interactions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368779",
+  "module": "OMAStatements.S_mo_368779",
+  "file": "statements/mo-368779.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368779.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definitions:\n\n• The number of interactions of a directed graph $(V,E)$, denoted by $\\operatorname{inter}(V,E)$ is defined by\n$$\n\\operatorname{inter}(V,E) = \\sum_{e,f\\in V} I_{\\gamma{[e,f]}},\n$$\nwhere $I_{\\gamma[e,f]}=1$ if there exists a path in $(V,E)$ beginning at $e$ and ending at $f$, and takes value $0$ otherwise.\n\n• We say that two elements $e,f\\in V$ are connected if there is a path beginning at $e$ and ending at $f$; i.e.: $I_{[e,f]}=1$.\n\nQuestion:\n\nLet $V_1,V_2$ be non-empty finite sets of the same cardinalty and $N\\geq |V|$ be a fixed positive integer. If we're allowed to add nodes to $V_1\\cup V_2$ (so suppose $V_1\\cup V_2$ is contained in a very large but finite set $V$) how can we construct the graph $(V^{\\star},E^{\\star})$ with:\n\n• Exactly N edges,\n\n• Every member of $V_1$ is connected to some member of $V_2$,\n\n• There is no path from $V_2$ to $V_1$,\n\n• If a graph $(V,E)$ satisfies $1-3$ then\n$$\n\\operatorname{inter}(V,E) \\leq \\operatorname{inter}(V^{\\star},E^{\\star})\n.\n$$",
+  "lean": "theorem main : ∀ (n N : ℕ) (A B : Finset (Fin n)), A.Nonempty → B.Nonempty →\n    A.card = B.card → n ≤ N →\n    ((best A B N = none ↔ ¬ ∃ E, Feasible A B N E) ∧\n      ∀ E ∈ best A B N, Feasible A B N E ∧\n        ∀ F, Feasible A B N F → interactions F ≤ interactions E)",
+  "solution": {
+    "problem_id": "mo-368779",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-368779.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:17.849797+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:34:49Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-324203",
+  "title": "Integrals of power towers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/324203",
+  "module": "OMAStatements.S_mo_324203",
+  "file": "statements/mo-324203.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324203.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's assume $x\\in[0,1]$, and restrict all functions of $x$ that we consider to this domain. Consider a sequence $\\mathcal S_n$ of sets of functions, where $n^{\\text{th}}$ element is the set of all functions constructed from $n$ instances of the variable $x$ using exponentiation and parentheses. For example,\n$$\\small\n\\color{gray}{\\mathcal S_1=}\\left\\{x\\right\\}\\color{gray}{,\\quad\\mathcal S_2=}\\left\\{x^x\\right\\}\\color{gray}{,\\quad\\mathcal S_3=}\\left\\{x^{x^x},\\left(x^x\\right)^x\\right\\}\\color{gray}{,\\quad\\mathcal S_4=}\\left\\{x^{x^{x^x}},x^{\\left(x^x\\right)^x},\\left(x^x\\right)^{x^x},\\left(\\left(x^x\\right)^x\\right)^x\\right\\}\\color{gray}{,}\\\\\\small\\color{gray}{\\mathcal S_5=}\\left\\{x^{x^{x^{x^x}}},x^{x^{\\left(x^x\\right)^x}},x^{\\left(x^x\\right)^{x^x}},x^{\\left(\\left(x^x\\right)^x\\right)^x},\\left(x^x\\right)^{x^{x^x}},\\left(x^x\\right)^{\\left(x^x\\right)^x},\\left(x^{x^x}\\right)^{x^x},\\left(\\left(x^x\\right)^x\\right)^{x^x},\\left(\\left(\\left(x^x\\right)^x\\right)^x\\right)^x\\right\\}\\color{gray}{,\\,\\text{etc.}}$$\nNote that different parenthesizations can still result in functions that are identical on $[0,1]$ — we consider them as the same function (it appears in the set only once). The cardinality of …",
+  "lean": "theorem main : ∃ g : ℝ → ℝ, ∀ s ∈ Set.Icc (0 : ℝ) 1,\n    Filter.Tendsto (fun n => graph n s) Filter.atTop (nhds (g s))",
+  "solution": {
+    "problem_id": "mo-324203",
+    "handle": "parton69",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13589#proofs/mo-324203.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T05:18:25.438052+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:35:05Z"
+}

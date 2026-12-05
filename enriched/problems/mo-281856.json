@@ -1,0 +1,36 @@
+{
+  "id": "mo-281856",
+  "title": "Torsors for discrete groups in the etale topology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/281856",
+  "module": "OMAStatements.S_mo_281856",
+  "file": "statements/mo-281856.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281856.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a smooth variety over $\\mathbb C$ or a smooth quasi-projective integral scheme over Spec $\\mathbb{Z}$.\n\nLet $G$ be an (abstract) discrete group. For instance, $G =\\mathbb{Z}^n$ or $G$ a finite index torsionfree subgroup of $SL_2(\\mathbb{Z})$. I want to exclude finite groups, but also infinite products of finite groups. (Actually, I am only interested in non-abelian torsionfree Fuchsian groups.)\n\nIs every $G$-torsor over $S$ trivial for the etale topology on $S$? If not, what are some interesting examples?",
+  "lean": "theorem main : ∀ (P G X : Type*) [Group P] [TopologicalSpace P] [CompactSpace P]\n    [Group G] [Nonempty X] [TopologicalSpace X] [DiscreteTopology X]\n    [MulAction P X] [MulAction G X],\n    (∀ g : G, IsOfFinOrder g → g = 1) →\n    (∀ x y : X, ∃! g : G, g • x = y) →\n    (∀ (p : P) (g : G) (x : X), p • (g • x) = g • (p • x)) →\n    (∀ x : X, Continuous (fun p : P => p • x)) →\n    ∃ x : X, ∀ p : P, p • x = x",
+  "solution": {
+    "problem_id": "mo-281856",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-281856.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:39.304047+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:34:55Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-175866",
+  "title": "Cholesky decomposition of a large covariance matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/175866",
+  "module": "OMAStatements.S_mo_175866",
+  "file": "statements/mo-175866.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-175866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a tricky problem concerning a covariance matrix cholesky decomposition.\n\nWhat I need is to obtain the cholesky decomposition of the estimated variance matrix of the set of samples stored in a matrix $P$, i.e.:\n\n$$\n\\begin{align}\nInput: & & P \\in R^{D \\times n} & & (\\text{$D$ ... sample dimensionality, $n$ - number of samples)} \\\\\nOutput: & & L \\in R^{D \\times 1} & & var(P) = LL'\n\\end{align}\n$$\n\nThe tricky part is that in my problem $D$ is extremely large thus the covariance matrix $cov(P)$ does not fit into the memory. The neat thing is that the only output I need in the end is the cholesky decomposition $L$ vector.\n\nI imagine that the solution to this problem could be a direct estimate of the $L$ vector without the need to compute the actual covariance matrix ... If yes could anybody please point me to a solution/reference?\n\nMany thanks\n\nDavid",
+  "lean": "theorem main :\n    ∀ (d n : ℕ) (P : Matrix (Fin d) (Fin n) ℝ),\n      ((∃ l : Fin d → ℝ, ∀ i j, covariance P i j = l i * l j) ↔\n        ∃ (a : Fin d → ℝ) (u : Fin n → ℝ), ∀ i k, P i k = a i * u k) ∧\n      (∀ j, 0 < covariance P j j →\n        (∃ l : Fin d → ℝ, ∀ i k, covariance P i k = l i * l k) →\n        ∀ i k, covariance P i k =\n          (covariance P i j / Real.sqrt (covariance P j j)) *\n            (covariance P k j / Real.sqrt (covariance P j j)))",
+  "solution": {
+    "problem_id": "mo-175866",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-175866.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:30.436304+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:34:56Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-436138",
+  "title": "Detecting symmetries in polynomials that lead to nice geometric properties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/436138",
+  "module": "OMAStatements.S_mo_436138",
+  "file": "statements/mo-436138.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436138.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If we plot the single variable polynomial $p(x) = (x^2-1)^2$, it is easy to see that it has a nice property: all of its local minima are actually global minima.\n\nIn particular, it has precisely two local minima due to symmetry the $x\\to -x$, and all of them have the same globally optimal function value. In fact, for this simple example, if we have $p(x) = (x^2+x^n-1)^2$ where $n$ is even, then we will see that this nice property still holds. Proving such a property directly (that all local min and global min) is easy in the single variable case. You can basically just check all the critical points.\n\nHowever, for multivariable polynomials this property seems more difficult to check. For instance, consider $p(x,y) = (x^2-1)^2+4x^2y^2+y^4$. It is again easy to see from the graph that it has exactly the same property: all local minima are also global minima. In this case you can still prove it directly by computing the gradient and the Hessian. However, for more variables this process becomes tedious.\n\nMy question is simple. Is there a general way to check these kind of properties purely using symmetries of the polynomial itself? I would appreciate some pointers to results in this …",
+  "lean": "theorem main : ∀ z : ℝ × ℝ, IsLocalMin (fun w : ℝ × ℝ => p w.1 w.2) z →\n    ∀ w : ℝ × ℝ, p z.1 z.2 ≤ p w.1 w.2",
+  "solution": {
+    "problem_id": "mo-436138",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176519",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T05:26:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:34:57Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-470850",
+  "title": "Closed form expression for A099398",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470850",
+  "module": "OMAStatements.S_mo_470850",
+  "file": "statements/mo-470850.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470850.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to derive a closed form expression for A099398, I came up with the following\n\n$$\\frac{\\lambda (2 n)!}{n! (n+1)! (k n-1) \\left(2^n-\\sum _{p=0}^{n+1} \\left\\lfloor \\frac{(n+1)!}{2 p! (n-p+1)!}\\right\\rfloor \\right)}$$\n\nwhere $\\lambda = 1$, $k = 2$. It is very close, except that at \"certain\" positions, there are divisions by 3 ($\\{1,\\frac{1}{3},1,1,\\frac{7}{3},3,33,\\frac{143}{3},143,221,\\frac{4199}{3},2261,7429,\\frac{37145}{3},334305\\}$). These positions seem to be described by A356447.\n\nIs there an adjustment to the above expression to address this issue?\n\nIf you are interested, here is the corresponding Mathematica function:\n\n [code] \nNote: I have not proved that it is correct except for confirming the (near-)equivalence (because of the issue mentioned above) of the sequences for substantially large $n$.",
+  "lean": "theorem main : (List.range 15).map (fun i => A (i + 1)) =\n    [1, 1 / 3, 1, 1, 7 / 3, 3, 33, 143 / 3, 143, 221, 4199 / 3, 2261, 7429, 37145 / 3, 334305]",
+  "solution": {
+    "problem_id": "mo-470850",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176520",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:26:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:34:58Z"
+}

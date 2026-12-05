@@ -1,0 +1,37 @@
+{
+  "id": "mo-232048",
+  "title": "Artin approximation vs implicit function theorem in the class of analytic functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/232048",
+  "module": "OMAStatements.S_mo_232048",
+  "file": "statements/mo-232048.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-232048.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked this on math stackexchange but I had no luck, so I am posting my question also here.\n\nI am not an algebraist so my question might be stupid. I am doing mainly complex analysis and recently I was informed about the existence of Artin's theorem and it sounded like it could be of interest to me. I have found a survey on the subject and I started reading it. Here's the link.\n\nSo to the actual theorem (section 1.1)\n\n Let $\\mathbb{k}$ be a field of characteristic 0 and let $f(x,y)$ be a vector of convergent power series in two variables $x$ and $y$. Assume given a formal power series $\\hat{y}(x)$ vanishing at 0,\n $$f(x,\\hat{y}(x))=0.$$\n Then for any $c\\in\\mathbb{N}$, there exists a convergent power series solution $\\tilde{y}(x)$\n $$f(x,\\tilde{y}(x))=0$$\n which coincides with $\\hat{y}(x)$ up to degree $c$,\n $$\\hat{y}(x)\\equiv \\tilde{y}(x) \\mbox{ mod }x^c. $$\n\nI really care only for the case where $k=\\mathbb{C}$. Using the implicit function theorem for some analytic $f$ we get the existence of an analytic solution as long as the Jacobian has full rank at 0. If on the other hand the Jacobian does not have full rank then we generically get some king of branching and this means that …",
+  "lean": "theorem main : ¬ ∃ y : PowerSeries ℂ, PowerSeries.X ^ 2 - y ^ 3 = 0",
+  "solution": {
+    "problem_id": "mo-232048",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-232048.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:45.352709+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:34:55Z"
+}

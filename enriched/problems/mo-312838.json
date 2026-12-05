@@ -1,0 +1,37 @@
+{
+  "id": "mo-312838",
+  "title": "C.c.-ness of a forcing notion based on an atomless complete Boolean algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/312838",
+  "module": "OMAStatements.S_mo_312838",
+  "file": "statements/mo-312838.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312838.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given $\\mathbb{B} = \\langle B, \\wedge, \\vee, \\neg, 0, 1 \\rangle$ an atomless complete Boolean algebra that has a $< \\mkern-4mu \\kappa$-closed dense subset and is $\\kappa^+$-c.c., we define a forcing notion $\\mathbb{P} = \\langle P, \\leq \\rangle$, as follows:\n\n• a condition $p \\in P$ is any partial function from $B^-$ into $B^- \\times B^-$ (where $B^- = B - \\{1\\}$) such that \n\n• $|dom(p)| < \\kappa$,\n\n• whenever we have $a, b \\in dom(p)$, $a \\vee b \\neq 1$, $p(a) = (a_0, a_1)$ and $p(b) = (b_0, b_1)$, we must also have $a_0 \\wedge b_1 = 0$ and $a_1 \\wedge b_0 = 0$,\n\n• (optional) for all $a \\in dom(p)$, if $p(a) = (a_0, a_1)$ then $a_0 \\vee a_1 = a$.\n\n• $p \\leq q$ iff $p$ extends $q$ as a function.\n\nWhat can we say about the c.c.-ness of $\\mathbb{P}$? Also, what additional assumptions on $\\mathbb{B}$ and on $\\kappa$ are sufficient to make $\\mathbb{P}$ $\\kappa^+$-c.c.?\n\nEDIT: I try to describe better what the conditions of the forcing entail, and made requirement 3. optional if it helps with answering the questions without that requirement. This is motivated by comments from Andreas Blass.",
+  "lean": "theorem main :\n    ∀ (B : Type) [CompleteBooleanAlgebra B] [Nontrivial B],\n      (∀ x : B, x ≠ ⊥ → ∃ y, ⊥ < y ∧ y < x) →\n        ∃ a : ℕ → B, StrictAnti a ∧ (∀ n, a n ≠ ⊥) ∧ ∀ c : B, (∀ n, c ≤ a n) → c = ⊥",
+  "solution": {
+    "problem_id": "mo-312838",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-312838.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:11.027745+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:34:50Z"
+}

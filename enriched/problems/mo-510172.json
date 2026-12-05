@@ -1,0 +1,36 @@
+{
+  "id": "mo-510172",
+  "title": "Local compactness of a dense complete Archimedean ordered abelian group with finite covering dimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/510172",
+  "module": "OMAStatements.S_mo_510172",
+  "file": "statements/mo-510172.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510172.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(G, +, \\leq)$ be a densely ordered abelian group satisfying the following conditions:\n\nDedekind completeness: every non-empty subset of $G$ that is bounded above has a supremum in $G$.\nArchimedean property: for all $a, b > 0$ in $G$ there exists $n \\in \\mathbb{N}$ with $na > b$.\n$G$ is equipped with the order topology, under which it is a Hausdorff topological group.\n$G$ has finite covering dimension: $\\dim(G) < \\infty$.\n\nBy Holder's theorem, a one-dimensional Dedekind-complete Archimedean ordered group is isomorphic to $\\mathbb{R}$. Dedekind completeness forces $G$ to be connected in the order topology. The example $\\mathbb{Q}^n$ with lexicographic order shows that dropping completeness allows Archimedean ordered groups that are neither locally compact nor connected in any useful sense, so completeness is doing real work.\n\nThe question I cannot resolve is the following.\n\nDoes a densely ordered, Dedekind-complete, Archimedean topological abelian group of finite covering dimension necessarily admit a locally compact group topology compatible with its algebraic and order structure? Equivalently, must such a group be isomorphic as a topological group to $\\mathbb{R}^{n}$ for some …",
+  "lean": "theorem main : ∀ (G : Type*) [AddCommGroup G] [ConditionallyCompleteLinearOrder G]\n    [IsOrderedAddMonoid G] [DenselyOrdered G] [TopologicalSpace G]\n    [OrderTopology G] [T2Space G] [IsTopologicalAddGroup G],\n    (∀ a b : G, 0 < a → 0 < b → ∃ n : ℕ, b < n • a) →\n    finiteCoveringDimension G →\n    ∃ t : TopologicalSpace G,\n      letI : TopologicalSpace G := t\n      OrderTopology G ∧ IsTopologicalAddGroup G ∧ LocallyCompactSpace G",
+  "solution": {
+    "problem_id": "mo-510172",
+    "handle": "max-otc",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176534",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:30:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:34:44Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-231627",
+  "title": "Eigenvalues of the D'Alembertian operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/231627",
+  "module": "OMAStatements.S_mo_231627",
+  "file": "statements/mo-231627.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231627.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question about the spectral theory of the D'Alembertian operator on a Lorentzian manifolds (say the spacetime $M^{3+1}$) given by $$\\square = -\\partial_{t}^2 + \\Delta$$ for the metric $g=(-+++)$. We consider this operator on a $4$-torus (i.e. the quotient of $\\mathbb{R}^4$ by a lattice).\nFollowing the analogy with the usual Laplacian, we have a family of eigenfunctions given by $e_m(x^\\mu)=e^{2i\\pi(x^{\\mu},m)_g}$ for $m\\in \\mathbb{Z}^4$ which are periodic both spacelike and timelike with periods given by the lattice. The torus is compact (for the topology induced on $M^{3+1}$) so necessarily the spectrum is discrete. My questions are:\n\n1) Does the spectrum of $\\square$ has a physical interpretation?\n\n2) Can it be used to solve the wave equation $\\square u = 0$ on the $4$-torus?",
+  "lean": "theorem main : ∀ k : ℤ, Set.Finite {m : Mode | lorentzEigenvalue m = k}",
+  "solution": {
+    "problem_id": "mo-231627",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-231627.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:26.271387+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T05:34:56Z"
+}

@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-05T05:24:19Z` (Cycle #169).
+Updated `2026-12-05T05:35:20Z` (Cycle #170).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,9 +67,9 @@ Updated `2026-12-05T05:24:19Z` (Cycle #169).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `569` steps solved in last 24h (`3878` total solved steps)
+- **`Erdos1052.erdos_1052`**: `573` steps solved in last 24h (`3882` total solved steps)
 - **`Erdos101.erdos_101`**: `149` steps solved in last 24h (`1241` total solved steps)
-- **`Erdos396.erdos_396`**: `116` steps solved in last 24h (`970` total solved steps)
+- **`Erdos396.erdos_396`**: `113` steps solved in last 24h (`970` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `111` steps solved in last 24h (`984` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `23` steps solved in last 24h (`124` total solved steps)
 - **`Green14.W_3_15`**: `15` steps solved in last 24h (`48` total solved steps)
@@ -79,13 +79,13 @@ Updated `2026-12-05T05:24:19Z` (Cycle #169).
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `11` steps solved in last 24h (`41` total solved steps)
 - **`CongruentNumber.Tunnell_odd`**: `11` steps solved in last 24h (`12` total solved steps)
 - **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `7` steps solved in last 24h (`16` total solved steps)
+- **`AlspachConjecture.alspach_conjecture`**: `6` steps solved in last 24h (`75` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `6` steps solved in last 24h (`39` total solved steps)
 - **`Green14.W_3_19`**: `5` steps solved in last 24h (`5` total solved steps)
 - **`AlspachConjecture.alspach_conjecture.variants.even`**: `5` steps solved in last 24h (`46` total solved steps)
 - **`Erdos19.erdos_19`**: `5` steps solved in last 24h (`10` total solved steps)
 - **`Erdos723.erdos_723.variants.leq_11`**: `5` steps solved in last 24h (`99` total solved steps)
 - **`Erdos1160.erdos_1160.variants.sum`**: `5` steps solved in last 24h (`202` total solved steps)
-- **`AlspachConjecture.alspach_conjecture`**: `5` steps solved in last 24h (`75` total solved steps)
 - **`oeis-a175019`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors`**: `4` steps solved in last 24h (`11` total solved steps)
 - **`Erdos704.erdos_704.variants.davies_lower`**: `4` steps solved in last 24h (`10` total solved steps)
