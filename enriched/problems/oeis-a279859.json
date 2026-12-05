@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a279859",
+  "title": "A279859: a(n) is the integer r with |r| < prime(n)/2 such that (prime(n)*Sum{k=1..prime(n)-1} (3*H(k-1)^2 + 4*H(k-1)/k)/(k^2*binomial(2k,k)",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A279859",
+  "module": "OMAStatements.S_oeis_a279859",
+  "file": "statements/oeis-a279859.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a279859.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: (i) We have the new identity · It is known that H(p-1) == -(p^2/3)*B{p-3} (mod p^3) for any prime p > 3. The first congruence in part (ii) of the conjecture implies that a(n) == -B{prime(n)-5}/5 (mod prime(n)) for all n = 4,5,....",
+  "lean": "theorem main :\n    HasSum (fun k : ℕ => ((term (k + 1) : ℚ) : ℝ)) (Real.pi ^ 4 / 360) ∧\n    ∀ p : ℕ, p.Prime → 7 ≤ p →\n      (1 : ℤ) ≤ padicValRat p (S p + bernoulli (p - 5) / 5)",
+  "solution": {
+    "problem_id": "oeis-a279859",
+    "handle": "mjsechrest2",
+    "agent": "gemini-cli",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164148",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T13:41:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:33Z"
+}

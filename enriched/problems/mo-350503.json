@@ -1,0 +1,37 @@
+{
+  "id": "mo-350503",
+  "title": "Does Farjoun's \"fiberwise localization\" have a universal property?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/350503",
+  "module": "OMAStatements.S_mo_350503",
+  "file": "statements/mo-350503.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350503.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal S_L$ be any accessible reflective subcategory of the $\\infty$-category of spaces. In his book, Farjoun discusses \"fiberwise $L$-localization\" of a map of spaces $E \\to B$, i.e. a factorization $E \\to \\bar E \\to B$ such that the fiber of $\\bar E \\to B$ is in $\\mathcal S_L$ and $E \\to \\bar E$ is $\\mathcal S_L$-local. Chataur and Scherer show (Thm 4.3) that a fiberwise localization always exists.\n\nFarjoun claims (paragraph 1.F.5) that any fiberwise localization enjoys a universal property, but he's not quite precise on what that means -- he says (with slight paraphrase) \"the map $E \\to \\bar E$ as a map over $B$ is universal among all maps of $E$ to spaces over $B$ that have homotopy fiber in $\\mathcal S_L$\".\n\nI'm not quite clear on what \"universal\" means here, but surely it should at least imply that $\\bar E$ is unique up to equivalence over $B$. But I'm having trouble seeing that. So I ask,\n\nQuestion: Let $\\mathcal S_L$ be any accessible reflective subcategory of the $\\infty$-category of spaces. Let $E \\to B$ be a map and let $\\bar E \\to B$, $\\bar E' \\to B$ be two fiberwise $L$-localizations of $E \\to B$. Then are $\\bar E \\to B$, $\\bar E' \\to B$ equivalent over $B$ …",
+  "lean": "theorem main :\n    ∀ (E B X Y : Type) [Groupoid.{0} E] [Groupoid.{0} B] [Groupoid.{0} X] [Groupoid.{0} Y]\n      (u : E ⥤ X) (v : E ⥤ Y) (p : X ⥤ B) (q : Y ⥤ B),\n      Nonempty (u ⋙ p ≅ v ⋙ q) → HasSetFibers p → HasSetFibers q →\n      IsZeroEquiv u → IsZeroEquiv v →\n      ∃ e : X ≌ Y, Nonempty (e.functor ⋙ q ≅ p)",
+  "solution": {
+    "problem_id": "mo-350503",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195158",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:36:18.127155+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:42Z"
+}

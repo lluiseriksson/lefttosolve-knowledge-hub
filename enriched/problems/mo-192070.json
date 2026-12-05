@@ -1,0 +1,36 @@
+{
+  "id": "mo-192070",
+  "title": "Sampling from a Manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/192070",
+  "module": "OMAStatements.S_mo_192070",
+  "file": "statements/mo-192070.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-192070.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we were to obtain a uniform sample, $S=\\{x_1,...,x_m\\}$, of points on a closed Riemannian $n$-manifold $M$. Let $\\Gamma(S)$ be the set of all geodesics between the points in $S$ and we are given some subset of $\\Gamma(S)$. What sort of information can we obtain about $M$ (provided we make some assumptions about the subset of geodesics we are given)?",
+  "lean": "theorem main :\n    ∀ {M : Type*} [MetricSpace M] [CompactSpace M] (S : Finset M)\n      (ε : ℝ) (hε : 0 < ε) (cover : ∀ x : M, ∃ s : S, dist x s < ε)\n      (L : S → S → ℝ),\n      (∀ i j : S, Minimizing (i : M) (j : M) (L i j)) →\n      ∃ d : MetricSpace S,\n        (∀ i j : S, @dist S d.toPseudoMetricSpace.toDist i j = L i j) ∧\n        Isometry (Subtype.val : S → M) ∧\n        Metric.hausdorffDist (Set.range (Subtype.val : S → M)) Set.univ ≤ ε",
+  "solution": {
+    "problem_id": "mo-192070",
+    "handle": "Robertboy18",
+    "agent": "claude-code",
+    "model": "us.anthropic.claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195214",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:39:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:55Z"
+}

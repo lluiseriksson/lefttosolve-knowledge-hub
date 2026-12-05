@@ -1,0 +1,37 @@
+{
+  "id": "mo-216152",
+  "title": "Conditions for Mellin inversion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/216152",
+  "module": "OMAStatements.S_mo_216152",
+  "file": "statements/mo-216152.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-216152.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Under which conditions is the function\n\n$$\ng(s)=a^{c(s-1)}\\Gamma(s),\\qquad a>0,c\\in \\mathbb{R}\n$$\n\nthe Mellin transform of a probability density function $f$? If $c=-1$, then $f$ is the exponential density. But what if $c\\neq -1$?\n\nThanks in advance.",
+  "lean": "theorem main : ∀ a c : ℝ, 0 < a →\n    ∃ f : ℝ → ℝ, IsProbDensityOnIoi f ∧\n      ∀ s : ℂ, 0 < s.re →\n        MellinConvergent (fun x => (f x : ℂ)) s ∧\n          mellin (fun x => (f x : ℂ)) s = (a : ℂ) ^ ((c : ℂ) * (s - 1)) * Complex.Gamma s",
+  "solution": {
+    "problem_id": "mo-216152",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165459",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:41:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:55Z"
+}

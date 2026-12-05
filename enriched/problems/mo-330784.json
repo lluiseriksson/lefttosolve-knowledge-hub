@@ -1,0 +1,37 @@
+{
+  "id": "mo-330784",
+  "title": "An edge coloring problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/330784",
+  "module": "OMAStatements.S_mo_330784",
+  "file": "statements/mo-330784.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330784.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "1) Suppose you have a simple graph $G$ with max degree $\\Delta(G)=k-1$ and chromatic index $\\chi’(G)=k$. Let $v\\in V(G)$ be a vertex incident with edges $a, b\\in E(G)$. Can you find an edge $k$-coloring which is proper except for having $a, b$ of the same color? And what if you assume the restriction that $|V(G)|=k$? If the answer is “yes”, how do you prove it? (M. Winter has provided a partial answer).\n\n2) Suppose you have a simple graph $G$ with max degree $\\Delta(G)=k-1$ and chromatic index $\\chi’(G)=k$. Let $v\\in V(G)$ be a vertex incident with edges $a, b, c\\in E(G)$. Can you find an edge $k$-coloring which is proper except for having $a, b, c$ of the same color? And what if you assume the restriction that $|V(G)|=k$? Furthermore, what if $G=K_k$, the complete graph on $k$ vertices? If the answer is “yes”, how do you prove it? \n\nThere is a generalization of these questions which I would like to prove, but I guess this is a good starting point.",
+  "lean": "theorem main :\n    (∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ),\n      G.maxDegree + 1 = k → G.lineGraph.chromaticNumber = k →\n      ∀ (v : V) (a b : G.edgeSet), a ≠ b → v ∈ (a : Sym2 V) → v ∈ (b : Sym2 V) →\n        ∃ col : G.edgeSet → Fin k, AlmostProper G {a, b} col) ∧\n    (∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ),\n      G.maxDegree + 1 = k → G.lineGraph.chromaticNumber = k →\n      ∀ (v : V) (a b c : G.edgeSet), a ≠ b → a ≠ c → b ≠ c →\n        v ∈ (a : Sym2 V) → v ∈ (b : Sym2 V) → v ∈ (c : Sym2 V) →\n        ∃ col : G.edgeSet → Fin k, AlmostProper G {a, b, c} col)",
+  "solution": {
+    "problem_id": "mo-330784",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/126395",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T13:41:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:32Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-144057",
+  "title": "The associated graded of a mixed Hodge module",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/144057",
+  "module": "OMAStatements.S_mo_144057",
+  "file": "statements/mo-144057.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-144057.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Unfortunately this question will be a bit vague, since the question revolves around a memory of something I may have heard in a talk (long time ago).\n\nLet $X$ be a smooth complex variety. Let $MHM(X)$ be Saito's category of mixed Hodge modules on $X$. Let $M\\in MHM(X)$. Part of the data of $M$ consists of $D$-module with a canonical good filtration (the Hodge filtration). In particular, on taking the associated graded of this filtration I can obtain a quasi-coherent sheaf on $T^*X$ (even $\\mathbb{C}^*$-equivariant but for the moment let me ignore that).\n\nWhat sort of full/faithfulness properties does taking this associated graded have? Of course, in general it's not going to be nicely behaved, but can something nice be said if I am only looking at morphisms/extensions between irreducible mixed Hodge modules (basically irreducible perverse sheaves).\n\nI seem to vaguely recall a talk in which the speaker mentioned something along these lines and attributed it to Simpson. Does this ring any bells with anyone?\n\nNote there are a number of different categories and extension groups floating around here. For instance, there are extension groups in $D(MHM(X))$, $D(X)$, $D_{Qcoh}(T^*X)$ and …",
+  "lean": "theorem main : ¬ Function.Surjective\n    (fun f : ℚ →ₗ[ℚ] ℚ => (f 1 : ℂ) • (LinearMap.id : ℂ →ₗ[ℂ] ℂ))",
+  "solution": {
+    "problem_id": "mo-144057",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194950",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:38:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:39Z"
+}

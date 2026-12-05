@@ -1,0 +1,37 @@
+{
+  "id": "mo-451943",
+  "title": "The monochromatic principle and the axiom of choice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/451943",
+  "module": "OMAStatements.S_mo_451943",
+  "file": "statements/mo-451943.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-451943.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For any set $A\\neq\\emptyset$, denote by $[A]^A$ the collection of sets $B\\subseteq A$ such that there is a bijection $\\varphi:B\\to A$. If ${\\cal S}\\subseteq [A]^A$, we say that $B\\in[A]^A$ is monochromatic with respect to ${\\cal S}$ if either\n\n• ${\\cal P}(B)\\cap {\\cal S} = \\emptyset$, or\n\n• $\\big({\\cal P}(B)\\cap[A]^A\\big) \\subseteq {\\cal S}$.\n\nConsider the following statement in ${\\sf (ZF)}$:\n\n(Non-Mono) If $A$ is an infinite set, then there is ${\\cal S}\\subseteq [A]^A$ such that no $B\\in[A]^A$ is monochromatic with respect to ${\\cal S}$.\n\n(Non-Mono) is false for finite sets $A$ because $[A]^A = \\{A\\}$. On the other hand, (Non-Mono) is a theorem of ${\\sf (ZF) + (AC)}$.\n\nQuestion. In ${\\sf (ZF)}$, does (Non-Mono) imply the Axiom of Choice, the Partition Priniple or the weaker Dual Cantor-Bernstein theorem?",
+  "lean": "theorem main :\n    ∀ (α : Type) (A : Set α), A.Infinite →\n      ∃ S : Set (Set α), S ⊆ Big A ∧ ∀ B ∈ Big A, ¬ Mono A S B",
+  "solution": {
+    "problem_id": "mo-451943",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-451943.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:09:25.410785+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:49Z"
+}

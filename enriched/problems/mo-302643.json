@@ -1,0 +1,37 @@
+{
+  "id": "mo-302643",
+  "title": "Isogeny of Drinfeld module",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/302643",
+  "module": "OMAStatements.S_mo_302643",
+  "file": "statements/mo-302643.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302643.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\phi$ be a Drinfeld module over a function field $K$. It is known that if the rank of $\\phi$ is 1, then it is isomorphic over $K$ to one defined over $O_K$. Is it true that if the rank of $\\phi$ is arbitrary, then it is isogenous over $K$ to one defined over $O_K$?",
+  "lean": "theorem main : ∀ {F A R K : Type*} [Field F] [CommRing A] [Algebra F A] [Algebra.FiniteType F A]\n    [CommRing R] [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K]\n    (φ : A → K[X]) (hadd : ∀ a b, φ (a+b) = φ a + φ b)\n    (hmul : ∀ a b, φ (a*b) = (φ a).comp (φ b))\n    (hF : ∀ c : F, ∃ r : R, φ (algebraMap F A c) = C (algebraMap R K r) * X)\n    (h0 : ∀ a, (φ a).coeff 0 = 0)\n    (h1 : ∀ a, ∃ r : R, algebraMap R K r = (φ a).coeff 1),\n    ∃ d : K, d ≠ 0 ∧ ∀ a, ∃ P : R[X], (φ a).comp (C d * X) = C d * P.map (algebraMap R K)",
+  "solution": {
+    "problem_id": "mo-302643",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195102",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:38:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:41Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-55147",
+  "title": "On random Dirichlet distributions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/55147",
+  "module": "OMAStatements.S_mo_55147",
+  "file": "statements/mo-55147.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-55147.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix a dimension $d\\ge2$. \n\n• Let $Q_d$ denote the positive quadrant of $\\mathbb{R}^d$, that is, $Q_d$ is the set of points $\\mathbf{x}=(x_i)_i$ in $\\mathbb{R}^d$ such that $x_i>0$ for every $i$. \n\n• For every $\\mathbf{x}$ in $Q_d$, let $|\\mathbf{x}|=x_1+\\ldots+x_d$. \n\n• Let $\\Delta_d$ denote the set of points $\\mathbf{x}$ in $Q_d$ such that $|\\mathbf{x}|=1$. \n\n• For every $\\mathbf{a}$ and $\\mathbf{b}$ in $Q_d$, define $\\mathbf{a}\\cdot \\mathbf{b}$ in $Q_d$ by $(\\mathbf{a}\\cdot \\mathbf{b})_i=a_ib_i$ for every $i$.\n\n• For every $\\mathbf{a}$ in $Q_d$, let $\\mathrm{Dir}(\\mathbf{a})$ denote the Dirichlet distribution of parameter $\\mathbf{a}$.\n\nThe problem in a nutshell \n\nFix $\\mathbf{a}$ and $\\mathbf{b}$ in $Q_d$. Choose a random parameter $\\mathbf{u}$ in $\\Delta_d$ with distribution $\\mathrm{Dir}(\\mathbf{a})$. Then choose a random point $\\mathbf{X}$ in $\\Delta_d$ with distribution $\\mathrm{Dir}(\\mathbf{b}\\cdot \\mathbf{u})$. \n\n My aim is to understand the (absolute) distribution of $\\mathbf{X}$.\n\nSome more notations \n\nFor every $\\mathbf{a}=(a_i)_i$ in $Q_d$, $\\mathrm{Dir}(\\mathbf{a})$ is the absolutely continuous probability measure on $\\Delta_d$ whose density $f(\\ |\\mathbf{a})$ at …",
+  "lean": "theorem main : ∀ x : ℝ, x ∈ Ioo 0 1 →\r\n    let L := Real.log (x/(1-x))\r\n    let D := L^2 + Real.pi^2\r\n    (∫ u in (0:ℝ)..1, betaPDFReal u (1-u) x * betaPDFReal 2 1 u) =\r\n      2/(x*D^2) * (Real.exp L*(D-2*L)-2*L)",
+  "solution": {
+    "problem_id": "mo-55147",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-55147.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T13:10:07.022846+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:44Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-124188",
+  "title": "question about circular law",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/124188",
+  "module": "OMAStatements.S_mo_124188",
+  "file": "statements/mo-124188.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-124188.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi,\n\nI have a question about the circular law.\nConsider $A_n=[x_{ij}]$ a sequence of random matrices where $x_{ij}$ are iid with mean $0$ and variance $1$. Consider $\\lambda_{n,1},\\dots,\\lambda_{n,n}$ the eigenvalues of $\\frac{1}{\\sqrt{n}} A_n$ and \n$\\mu_n$ the random measure $\\frac{1}{n}\\sum_{k=1}^n \\delta_{\\lambda_{n,k}}$ on $\\mathbb{C}$.\nThe circular law (see the paper of Tao-Vu-Krishnapur, 2010, annals of proba) states that \nfor each test function $f:\\mathbb{C}\\rightarrow \\\\mathbb{C}$ one has almost surely \n$$ \\lim\\limits_{n\\rightarrow +\\infty} \\int_{\\mathbb{C}} f(z) d\\mu_n = \\frac{1}{\\pi} \\int_{p^2+q^2\\leq 1} f(p+iq) dpdq $$\n\nBy test function, we mean continuous and compactly supported. Is the same conclusion also true if $f$ is the caracteristic function of a closed subset of $\\mathbb{C}$ ?\nHere is a simple example, consider a closed subset $F\\subset \\mathbb{C}$\nwith zero Lebesgue measure, is it true that \n$$\\lim\\limits_{n\\rightarrow +\\infty} \\mathbb{P}( \\forall k \\in [1,n], \\lambda_{n,k}\\in F ) =0 $$\n\nThanks,",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n        (X : ℕ × ℕ → Ω → ℂ),\n        (∀ i, Measurable (X i)) →\n        iIndepFun X P →\n        (∀ i, IdentDistrib (X i) (X (0, 0)) P P) →\n        (∫ ω, X (0, 0) ω ∂P) = 0 →\n        (∫ ω, ‖X (0, 0) ω‖ ^ 2 ∂P) = 1 →\n        ∀ F : Set ℂ, IsClosed F →\n          ∀ᵐ ω ∂P, Tendsto (fun n => spectralMass X n ω F) atTop\n            (𝓝 ((volume (F ∩ Metric.closedBall (0 : ℂ) 1)).toReal / Real.pi))",
+  "solution": {
+    "problem_id": "mo-124188",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142634",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:41:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:54Z"
+}

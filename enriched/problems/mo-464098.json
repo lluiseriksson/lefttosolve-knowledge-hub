@@ -1,0 +1,37 @@
+{
+  "id": "mo-464098",
+  "title": "Is every free additive action on the affine space conjugate to a translation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/464098",
+  "module": "OMAStatements.S_mo_464098",
+  "file": "statements/mo-464098.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-464098.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is every free action of the additive group $\\mathbb{G}_a$ on the affine space $\\mathbb{A}^3$ conjugate to a translation?\n\nIn characteristic zero, the answer is yes, and is due to Kaliman. [Kaliman, S. \"Free C+-actions on C^3 are translations.\" Invent. math. 156, 163–173 (2004).] What happens over an algebraically closed field of positive characteristic ?\n\nEDIT: One can of course ask the same question for the affine plane $\\mathbb{A}^2$. In characteristic 0, a result of Rentschler [R. Rentschler, Operations du groupe additif sur le plan affine, C.R. Acad. Soc. Paris, 267 (1968), 384-387.] proves that every $\\mathbb{G}_a$ action on $\\mathbb{A}^2$ is conjugate to $(x,y)\\mapsto (x,y+tq(x))$, for some polynomial $q$. In particular, it is free if and only if it conjugate to a translation. In characteristic $p>0$, a result of Miyanishi [M. Miyanishi \"G_a-action of the affine plane\", Nagoya Math. J.\nVol. 41 (1971), 97-100] proves that every action is conjugate to $(x,y)\\mapsto (x,y+tq_0(x)+t^pq_1(x)+...+t^{p^n}q_n(x))$ for some polynomials $q_1,...,q_n$. In particular, if it is free then it is a conjugate to a translation.",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] [IsAlgClosed k],\n      ringChar k ≠ 0 →\n      ∀ μ : GaAction k, μ.IsFree → μ.IsConjugateToTranslation",
+  "solution": {
+    "problem_id": "mo-464098",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-464098.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:09:39.742596+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:45Z"
+}

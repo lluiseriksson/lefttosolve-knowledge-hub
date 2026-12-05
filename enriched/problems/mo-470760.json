@@ -1,0 +1,37 @@
+{
+  "id": "mo-470760",
+  "title": "Rate of convergence of mollified distributions in Besov spaces with negative regularity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470760",
+  "module": "OMAStatements.S_mo_470760",
+  "file": "statements/mo-470760.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470760.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a standard mollifier $\\rho_\\delta$ and a distribution $ u \\in B^\\alpha_{ p, p}$ with $\\alpha<0$, $p \\in [1, \\infty]$ and $B^\\alpha_{p,p}$ is a not-homogeneous Besov space, I'm trying to prove that\n$$\n\\| u-u_\\delta \\|_{B^{\\beta}_{p,p}} \\lesssim \\delta^{|\\beta-\\alpha|} \\|u\\|_{B^{\\alpha}_{p,p}}\n$$\nwith $\\beta< \\alpha$.\n\nIf $\\alpha>0$ It is possible to procede as in this question to find such estimate and the negative regularity case can be treated by duality, but, as my final objective is to treat pathwise solution of non linear PSDE-s (in the spirit of this paper) I'm looking for a more direct approach (e.g. based on the Littlewood-Paley decomposition of the function).\n\nAll the reference I have found only treat the case with positive regularity and I'm wondering if a proof of such kind of estimate already exists and in which way the problem can be tackled.",
+  "lean": "theorem main : ∃ ρ u : ℝ → ℝ, IsMollifier ρ ∧ ContDiff ℝ ∞ u ∧\n    (∀ x, |u x| ≤ 1) ∧ BddAbove (heatValues 1 u) ∧\n    (∀ δ > 0, BddAbove (heatValues 3 (fun x => u x - mollify ρ u δ x))) ∧\n    ∀ C η : ℝ, 0 < C → 0 < η → ∃ δ : ℝ, 0 < δ ∧ δ < η ∧\n      C*δ^4*heatNorm 1 u < heatNorm 3 (fun x => u x - mollify ρ u δ x)",
+  "solution": {
+    "problem_id": "mo-470760",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133258",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:41:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:36Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-409781",
+  "title": "Bounds on exponential and character sums of ratio of linear recurrences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/409781",
+  "module": "OMAStatements.S_mo_409781",
+  "file": "statements/mo-409781.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409781.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{F}_q$ be a finite field of $q$ elements, let $\\chi$ be a non-trivial additive character of $\\mathbb{F}_q$, and let $\\psi$ be a non-trivial multiplicative character of $\\mathbb{F}_q$. Also, let $a(x)$ be a linear recurrence of order $n$ with period $t$ in $\\mathbb{F}_q$.\n\nIt is known [1, Chapter 5] that the upper bounds\n$$\\left|\\sum_{x=1}^t \\chi(a(x))\\right| \\leq q^{n/2}$$\nand\n$$\\left|\\sum_{x=1}^t \\psi(a(x))\\right| \\leq q^{(n-1)/2} |G_\\mu|$$\nhold (here $G_\\mu$ is the group of multipliers of $a(x)$, that is, the group of $v \\in \\mathbb{F}_q^*$ such that there exists an integer $h_v \\geq 0$ for which $a(x + h_v) = v\\, a(x)$ for every integer $x \\geq 1$).\n\nIf $b(x)$ is another linear recurrence of order $n$ with period $t$ in $\\mathbb{F}_q$, what is known about upper bounds for\n$$\\left|\\sum_{x=1;b(x) \\neq 0}^t \\chi(a(x)/b(x))\\right|$$\nand\n$$\\left|\\sum_{x=1;b(x) \\neq 0}^t \\psi(a(x) / b(x))\\right| \\quad ?$$\n\nFor the second quantity, one can write\n\n$$\\left|\\sum_{x=1\\;b(x) \\neq 0}^t \\psi(a(x) / b(x))\\right| = \\left|\\frac1{t}\\sum_{j=1}^t\\sum_{x=1}^t \\psi(a(x))e(jx/t) \\overline{\\sum_{y=1}^t \\psi(b(y))e(jy/t)}\\right|$$\n$$\\leq \\max_{j} \\left|\\sum_{x=1}^t \\psi(a(x))e(jx/t)\\right| …",
+  "lean": "theorem main :\n    ∀ (F : Type) [Field F] [Fintype F] [DecidableEq F]\n      (χ : AddChar F ℂ) (ψ : MulChar F ℂ),\n      (∃ z, χ z ≠ 1) → (∃ z : F, z ≠ 0 ∧ ψ z ≠ 1) →\n      ∀ (n t : ℕ) (b : ℕ → F), HasOrder n b → HasPeriod t b →\n      (∀ a : ℕ → F, HasOrder n a → HasPeriod t a →\n        ‖∑ x ∈ support t b, χ (a x / b x)‖ ≤ ((support t b).card : ℝ) ∧\n        ‖∑ x ∈ support t b, ψ (a x / b x)‖ ≤ ((support t b).card : ℝ)) ∧\n      (∀ v : F, v ≠ 0 →\n        HasOrder n (fun x => v * b x) ∧ HasPeriod t (fun x => v * b x) ∧\n        ‖∑ x ∈ support t b, χ ((v * b x) / b x)‖ = ((support t b).card : ℝ) ∧\n        ‖∑ x ∈ support t b, ψ ((v * b x) / b x)‖ = ((support t b).card : ℝ))",
+  "solution": {
+    "problem_id": "mo-409781",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195208",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:40:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:38Z"
+}

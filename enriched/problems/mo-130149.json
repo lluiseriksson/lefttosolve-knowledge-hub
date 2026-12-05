@@ -1,0 +1,37 @@
+{
+  "id": "mo-130149",
+  "title": "Algebraic conditions of separability",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/130149",
+  "module": "OMAStatements.S_mo_130149",
+  "file": "statements/mo-130149.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-130149.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a real vector space (without any norm), and $Y$ be a convex subset of $X$, $0\\notin Y$. The goal is to find a hyperplane $L$ passing through 0 such that $Y$ lies in a closed halfspace bounded by $L$. Under which conditions is it always possible? Usual Hahn-Banach theorem requires that $Y$ has a non-empty algebraic interior, i.e. there exists $p\\in Y$ such that for any $x\\in X$ the point $p+t(x-p)$ belongs to $Y$ for small enough $t>0$. But there are important cases, when the statement is still true, while algebraic interior is empty. Example: $Y$ is a cone of non-negative functions in $L^p$, shifted by any non-zero non-negative function. Are there general algebraic conditions, which cover this case and garantee the existence of separating hyperplane?",
+  "lean": "theorem main : ∀ {X : Type*} [AddCommGroup X] [Module ℝ X] (Y : Set X),\n    Convex ℝ Y → Y.Nonempty → ∀ (q : Seminorm ℝ X) (r : ℝ),\n    0 < r → (∀ y ∈ Y, r ≤ q y) →\n    ∃ f : X →ₗ[ℝ] ℝ, f ≠ 0 ∧ ∀ y ∈ Y, 0 ≤ f y",
+  "solution": {
+    "problem_id": "mo-130149",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195147",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:37:46.19971+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:56Z"
+}

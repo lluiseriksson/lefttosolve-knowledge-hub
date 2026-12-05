@@ -1,0 +1,36 @@
+{
+  "id": "mo-419667",
+  "title": "Solution or existence for a second-order semilinear PDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/419667",
+  "module": "OMAStatements.S_mo_419667",
+  "file": "statements/mo-419667.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419667.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following PDE:$$0=u_t+u_{yy}+u_{xx}+(x-y)u_y+y^{-\\frac{3}{2}}u^2+1,$$ with $t \\in [0,T], $ and a terminal condition $u_T=-1$ for all $x$ and $y.$ The domain for $x$ and $y$ can be bounded if needed, and the original problem allows to add more boundary conditions on the first derivatives if that can help. \n\nIdeally I would like to find a solution of course, however if I can manage to find an existence / unicity result, even in a weak sense, I would be more than happy. I am open to fixed-point theorems, bootstraps arguments to show regularity ...\n\nIt would be highly appreciated if the answer contains a brief explanation, although I'd be satisfied with just the references.",
+  "lean": "theorem main : ∀ (u v : ℝ) (h1 : v + u^2 / (1 * Real.sqrt 1) + 1 = 0) (h4 : v + u^2 / (4 * Real.sqrt 4) + 1 = 0),\n    u = 0 ∧ v = -1",
+  "solution": {
+    "problem_id": "mo-419667",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-419667.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:09:06.593016+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-492423",
+  "title": "Does the weak law of large numbers hold for finitely additive probabilities?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/492423",
+  "module": "OMAStatements.S_mo_492423",
+  "file": "statements/mo-492423.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492423.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $P$ is a finitely additive probability measure on a space $\\Omega$. $P$ is defined on a Boolean algebra of subsets of $\\Omega$, not necessarily a $\\sigma$-algebra. We can compute integrals against $P$ of real-valued functions on $\\Omega$ using the same definition as in standard measure theory. A function is measurable if the inverse image of every interval is measurable, and we compute the integral of such functions as follows: for bounded functions, by upper and lower approximations by simple functions, and then for unbounded nonnegative functions, taking sups of lower approximations by bounded functions, and then breaking general functions into the negative and nonnegative parts.\n\nSuppose $X_0,X_1,X_2,\\dots$ are i.i.d. random variables on $\\Omega$, with $E(|X_0|)<\\infty$, under the same definition as usual. If we assume the variance is finite, then the argument for the weak law of large numbers using Chebyshev's inequality seems to go through as usual. But for the general law just assuming integrability, the argument I found in a textbook uses some integral convergence theorems that definitely fail in general for non-countably-additive measures. So my question is:\n\nUnder …",
+  "lean": "theorem main :\n    ∀ (Ω : Type) (P : FinAddProb Ω) (X : ℕ → Ω → ℝ),\n      (∀ i, IsMeasurable P.𝒜 (X i)) →\n      (∀ n, IsMeasurable P.𝒜 (fun ω => ∑ i ∈ Finset.range n, X i ω)) →\n      (∀ i, IdentDist P (X i) (X 0)) →\n      Indep P X →\n      IsIntegrable P (X 0) →\n      ∀ ε : ℝ, 0 < ε →\n        Filter.Tendsto\n          (fun n : ℕ =>\n            P.prob {ω | ε ≤ |(∑ i ∈ Finset.range n, X i ω) / (n : ℝ) - faIntegral P (X 0)|})\n          Filter.atTop (nhds 0)",
+  "solution": {
+    "problem_id": "mo-492423",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-492423.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T13:09:55.200792+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:44Z"
+}

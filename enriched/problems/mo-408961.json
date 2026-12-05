@@ -1,0 +1,36 @@
+{
+  "id": "mo-408961",
+  "title": "Estimating from below positive moments of \"clipped\" divisor function on subsets of $\\{1,2,\\ldots,x\\}$ with positive density",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/408961",
+  "module": "OMAStatements.S_mo_408961",
+  "file": "statements/mo-408961.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408961.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question here about estimating positive moments of the divisor function on sets of nonzero density $A\\subset \\{1,2,\\ldots,x\\}$ was answered giving\n$$\nS_a(x):=\\sum_{n \\in A} d(n)^a \\geq |A|(\\ln x)^{a(\\ln 2-\\delta)}\\quad (1)\n$$\nfor any $\\delta>0,$ arbitrarily small.\n\nThis relies on the fact that after removing rare large values the divisor function in\n$\\{1,2,\\ldots x\\}$ is essentially of size $(\\ln x)^{\\ln 2}$ on average.\n\nWhat if I now \"clip\" the divisor function at level $m=(\\ln n)^{2 \\ln 2}$? So consider lower bounding the sum\n$$\nS_{a,m}(x):=\\sum_{n \\in A} \\left\\{\\max(d(n),m)\\right\\}^a\n$$\n\nIt seems to me that this should make no difference to the lower bound in (1), but I am not sure how to make this rigorous.",
+  "lean": "theorem main : ∀ (x c a δ : ℝ) (A : Finset ℕ),\n    1 ≤ x → 0 < c → 0 < a → 0 < δ →\n    (∀ n ∈ A, 1 ≤ n ∧ (n : ℝ) ≤ x) → c * x ≤ (A.card : ℝ) →\n    (A.card : ℝ) * (Real.log x) ^ (a * (Real.log 2 - δ)) ≤\n        ∑ n ∈ A, (n.divisors.card : ℝ) ^ a →\n    (A.card : ℝ) * (Real.log x) ^ (a * (Real.log 2 - δ)) ≤\n      ∑ n ∈ A, (max (n.divisors.card : ℝ) ((Real.log n) ^ (2 * Real.log 2))) ^ a",
+  "solution": {
+    "problem_id": "mo-408961",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-408961.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:09:01.252519+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:52Z"
+}

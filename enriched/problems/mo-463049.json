@@ -1,0 +1,36 @@
+{
+  "id": "mo-463049",
+  "title": "Combining (generalized) Polya enumeration with invariant properties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/463049",
+  "module": "OMAStatements.S_mo_463049",
+  "file": "statements/mo-463049.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463049.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's say we want to enumerate maps $f$ between two finite sets $X$ and $Y$ modulo the action of groups $G$ on $X$ and $H$ on $Y$. Additionally we want $f$ to satisfy a certain property $P$ that is invariant with respect to both actions.\n\nWithout the property restriction, the problem is solved with generalized PET (De Bruijn theorem or the Power Group Enumeration theorem). Without the actions, the problem is often approachable with the inclusion-exclusion principle. However, I'm puzzled with how to do both at the same time.\n\nExample. For integers $m>n>0$, let $X = \\{1, 2, \\dots, 2n\\}$ with $G = L\\times R$, where $L$ and $R$ are some subgroups of $S_n$ independently acting on the numbers $\\leq n$ and on the numbers $>n$ in $X$, respectively, and let $Y=\\{1,2,\\dots,m\\}$ with $H=S_m$ shuffling the whole $Y$. Then let $P$ be the property that $f(1), f(2), \\dots, f(n)$ are pairwise distinct.\n\nHere I think I can enumerate $f$'s in some easy cases like $L=R=S_n$, but not in general.",
+  "lean": "theorem main : ∀ (G H X Y : Type*) [Group G] [Group H]\n    [Fintype X] [Fintype Y] [MulAction G X] [MulAction H Y]\n    (P : (X → Y) → Prop)\n    (hP : ∀ (g : G) (h : H) (f : X → Y), P f → P (relabel g h f)),\n    Nat.card (admissibleOrbits P hP) = orbitCountFormula G H P",
+  "solution": {
+    "problem_id": "mo-463049",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-463049.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:09:35.350949+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:47Z"
+}

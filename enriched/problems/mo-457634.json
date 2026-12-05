@@ -1,0 +1,36 @@
+{
+  "id": "mo-457634",
+  "title": "Efficient decoding of the E8/Leech lattice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/457634",
+  "module": "OMAStatements.S_mo_457634",
+  "file": "statements/mo-457634.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457634.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background:\n\nOur goal is to quantize a sequence of floating point numbers generated i.i.d. from a standard Gaussian source and minimize the MSE reconstruction error. We can use two bits for each sample. Moreover, we need to decode efficiently on a GPU, so variable-length codes should be avoided since they are not very parallelizable. However, we can pool samples together, e.g. encode a vector in $\\mathbb{R}^8$ with 16 bits.\n\nSince it's a memoryless source, a natural idea is to quantize each sample with two bits. However, empirical experiments indicate that we can get a lower MSE by encoding blocks of 8 samples with the intersection of the E8 lattice and an L-2 ball of radius $\\sqrt{10}$ around the origin (bonus question: why is it better than quantizing each sample separately?). The problem is how to decode the quantized samples efficiently, or more specifically, how to map the 16-bit pattern to a vector in E8. A straightforward idea is to use a codebook of size $2^{16} = 65536$. However, observe that all vectors in E8 have an even number of negative components, so we can store the sign for each component with 7 bits and calculate the last one through parity. For the remaining 9 …",
+  "lean": "theorem main :\n    ∀ x ∈ E8, ∑ i, x i ^ 2 ≤ 10 →\n      Even (Finset.univ.filter (fun i => x i < 0)).card",
+  "solution": {
+    "problem_id": "mo-457634",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-457634.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:09:32.035361+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:48Z"
+}

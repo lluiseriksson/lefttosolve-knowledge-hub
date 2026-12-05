@@ -1,0 +1,36 @@
+{
+  "id": "mo-232216",
+  "title": "Spectrum of sum of fixed matrices with random signs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/232216",
+  "module": "OMAStatements.S_mo_232216",
+  "file": "statements/mo-232216.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-232216.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A_1,\\ldots,A_k$ be a given sequence of $N$-by-$N$ Hermitian matrices. Assume all have spectrum contained in $[-1,-\\delta] \\cup [+\\delta,+1]$ for some $\\delta>0$. Let $$A=\\frac{1}{\\sqrt{k}} \\sum\\limits_{i=1}^k \\sigma_i A_i,$$ where the $\\sigma_i$ are independent random variables, each chosen to equal $+1$ with probability $1/2$ and $-1$ with probability $1/2$.\n\nCan you prove \"For every $\\epsilon'>0$ and $p>0$, there is a $\\delta'>0$ and a $k_0$ such that for all $k \\geq k_0$, with probability at least $1-p$ the matrix $A$ has at most $\\epsilon' N$ of its eigenvalues smaller than $\\delta'$ in absolute value\"? The quantities $k_0,\\delta'$ should not depend on the particular sequence of matrices $A_i$, and should not depend on $N$. The quantities $k_0,\\delta'$ may depend on $\\delta$. Stated colloquially, I am asking: \"Each $A_i$ has no small eigenvalues; can you prove that it is unlikely that $A$ has more than a few small eigenvalues?\"\n\nA few remarks: if the $A_i$ all commute, then this can be handled by a central limit theorem. Work in a simultaneous eigenbasis of the $A_i$, then each diagonal entry has variance at least $\\delta^2$, so the diagonal entries of $A_i$ also have …",
+  "lean": "theorem main :\n    ∀ δ : ℝ, 0 < δ → ∀ ε' p : ℝ, 0 < ε' → 0 < p →\n      ∃ δ' : ℝ, 0 < δ' ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → 0 < k → ∀ N : ℕ, 0 < N →\n        ∀ M : Fin k → Matrix (Fin N) (Fin N) ℂ,\n          (∀ i, (M i).IsHermitian) →\n          (∀ i, ∀ z ∈ spectrum ℂ (M i), δ ≤ ‖z‖ ∧ ‖z‖ ≤ 1) →\n          (1 - p) * (2 : ℝ) ^ k ≤\n            (({s : Fin k → Bool | (smallCount (signedSum M s) δ' : ℝ) ≤ ε' * (N : ℝ)} :\n              Set (Fin k → Bool)).ncard : ℝ)",
+  "solution": {
+    "problem_id": "mo-232216",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142895",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:41:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:37Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-309443",
+  "title": "How to define (and compute) the Cartan-Killing form of the group of volume-preserving diffeomorphisms?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/309443",
+  "module": "OMAStatements.S_mo_309443",
+  "file": "statements/mo-309443.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309443.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question was raised a while ago in a blog post by Terry Tao on the Euler-Arnold equation and he called it \"quite tricky\". \n\nHas anyone in the meantime tried to formulate this question precisely, or to work it out?\n\nI'm sketching here what I suppose the precise question should be (suggestions for improvement are very welcome). Let $M$ be a smooth orientable manifold and $\\mu$ a volume form. Denote by\n\n$$\\mathfrak{g}=\\text{SVect(M)}=\\{X\\in \\text{Vect}(M)|\\mathcal{L}_X\\mu=0\\}$$\n\nthe Lie algebra of divergence-free vector fields. The adjoint action of $\\mathfrak{g}$ on itself is given by\n\n$$ad: \\mathfrak{g}\\times\\mathfrak{g}\\to\\mathfrak{g}, \\quad ad(X)(Y)=[X,Y]=\\mathcal{L}_XY. $$\n\nThus, the Cartan-Killing form evaluated on $X,Y\\in\\mathfrak{g}$ should be related to the product of Lie derivative operators $\\mathcal{L}_X\\mathcal{L}_Y$.\n\nSome basic questions are \n\n• How to define the Cartan-Killing form? Suppose that $M$ is compact and $g$ is a Riemannian metric on $g$. We may regard the completion of $\\mathfrak{g}$ to a Hilbert space with inner product $\\langle X,Y \\rangle=\\int_Mg(X,Y)\\mu$ (if $M$ is not compact, consider the sub-algebra of square integrable vector fields). Is …",
+  "lean": "theorem main :\n    ∀ (H : Type*) [NormedAddCommGroup H] [NormedSpace ℝ H]\n      (ι : shears →ₗ[ℝ] H), Function.Injective ι →\n      ¬ ∃ A : H →L[ℝ] H, ∀ f g : shears,\n        (g : ℝ → ℝ) = deriv (deriv (f : ℝ → ℝ)) → A (ι f) = ι g",
+  "solution": {
+    "problem_id": "mo-309443",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194982",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:37:20.274671+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:35Z"
+}

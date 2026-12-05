@@ -1,0 +1,37 @@
+{
+  "id": "mo-78215",
+  "title": "Algorithm for keeping a concrete version of Euclid's argument simple",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/78215",
+  "module": "OMAStatements.S_mo_78215",
+  "file": "statements/mo-78215.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-78215.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(A version of this same question was posted to stackexchange.)\n\nSuppose we do what Euclid wrote about: starting with a finite set of primes, multiply them, add or subtract 1, factor the result, append the prime factors to the list, then start over with the larger list and iterate. (In Euclid's version one added, not subtracted, 1. But contrary to what is sometimes reported, he didn't necessarily start with the smallest $n$ primes, but rather with an arbitrary finite set of primes.)\n\nNow let's add a goal of trying to avoid large primes. We'd rather have many small primes than a few large ones. We might tolerate a large prime if after appending it to the list and going on to the next step, we get a large number of small ones.\n\nIs there some systematic way of choosing the initial set and the sequences of \"${}+1$\"s and \"${}-1$\"s to avoid large primes in favor of large numbers of small primes?\n\nJust doing some doodling, I found this:\n\nStart with $\\lbrace 5,7\\rbrace$. Get $35$, subtract $1$, so we get $\\lbrace2,5,7,17\\rbrace$.\n\nSo we get $1190$. Subtract $1$, so that we get $\\lbrace2,5,7,17,29,41\\rbrace$.\n\nSo now we get $1414910$. Subtracting $1$ would give us a prime bigger than …",
+  "lean": "theorem main :\n    stepMinus {5, 7} = {2, 5, 7, 17} ∧\n    stepMinus {2, 5, 7, 17} = {2, 5, 7, 17, 29, 41} ∧\n    stepMinus {5, 11} = {2, 3, 5, 11} ∧\n    stepMinus {2, 3, 5, 11} = {2, 3, 5, 7, 11, 47} ∧\n    stepMinus {2, 3, 5, 7, 11, 47} = {2, 3, 5, 7, 11, 47, 151, 719} ∧\n    stepMinus {2, 3, 5, 7, 11, 47, 151, 719} ≠\n      {2, 3, 5, 7, 11, 47, 67, 79, 151, 719, 1249, 1783} ∧\n    stepPlus {2, 3, 5, 7, 11, 47, 151, 719} =\n      {2, 3, 5, 7, 11, 47, 67, 79, 151, 719, 1249, 1783}",
+  "solution": {
+    "problem_id": "mo-78215",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-78215.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:10:15.546381+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:43Z"
+}

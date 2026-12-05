@@ -1,0 +1,37 @@
+{
+  "id": "mo-405292",
+  "title": "Automorphism group in finite dimensional case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/405292",
+  "module": "OMAStatements.S_mo_405292",
+  "file": "statements/mo-405292.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-405292.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a field, $G_a := (K, +)$ be the additive group of $K$, and $X$ an affine variety.\n\nI found the following claim: if $X$ admits a non-trivial $G_a$-action and $\\dim(X) \\ge 2$, then the group $\\operatorname{Aut}(X)$ is infinite dimensional.\n\nReference: The automorphism group of a rigid affine variety, by I. Arzhantsev and S. Gaifullin.\n\nQuestion: How do I see/prove this claim in a simple way?",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime],\n      Infinite (MvPolynomial (Fin 2) (ZMod p) ≃ₐ[ZMod p] MvPolynomial (Fin 2) (ZMod p))",
+  "solution": {
+    "problem_id": "mo-405292",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-405292.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:08:58.306521+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:53Z"
+}

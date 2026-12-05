@@ -1,0 +1,37 @@
+{
+  "id": "mo-453478",
+  "title": "Graphon convergence of uniform weighted graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/453478",
+  "module": "OMAStatements.S_mo_453478",
+  "file": "statements/mo-453478.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453478.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question that I need at some point my research. Suppose that the upper-triangular entries of an $n\\times n$ symmetric matrix $A$ are i.i.d. Uniform$(0,1)$. Does the weighted graph with weighted adjacency $A$ converge to a graphon as $n\\rightarrow \\infty$, and if so, how does the limiting graphon look like? Also, can the uniform distribution be generalized to some other distributions? Thanks in advance!",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (X : ∀ n : ℕ, Edge n → Ω → ℝ) (m : ℝ), m ∈ Set.Icc (0 : ℝ) 1 →\n      (∀ n, iIndepFun (X n) μ) →\n      (∀ n e, Measurable (X n e)) →\n      (∀ n e, ∀ᵐ ω ∂μ, X n e ω ∈ Set.Icc (0 : ℝ) 1) →\n      (∀ n e, ∫ ω, X n e ω ∂μ = m) →\n      ∀ᵐ ω ∂μ, ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,\n        ∀ S T : Cut n, |centeredCut (X n) m S T ω| < ε * ((n : ℝ) + 1)^2",
+  "solution": {
+    "problem_id": "mo-453478",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-453478.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:09:28.737085+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:51:49Z"
+}
