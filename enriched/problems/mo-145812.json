@@ -1,0 +1,36 @@
+{
+  "id": "mo-145812",
+  "title": "minimal graded projective resolution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/145812",
+  "module": "OMAStatements.S_mo_145812",
+  "file": "statements/mo-145812.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-145812.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we are given a positively graded $k$ algebra $\\bigoplus_{i\\ge 0}A_i$ such that $A_0$ has finite global dimension. Furthermore all $A_i$ are finite dimensional and $A$ is generated in degree 0 and 1 i.e. $A_1A_i=A_{i+1}$.\n\nNow the question:\n\nDoes every finitely generated graded $A$ module $M$ admit a minimal graded projective resolution \n$...\\rightarrow P^{i+1}\\rightarrow P^i\\rightarrow ...\\rightarrow P^0\\rightarrow M\\rightarrow 0$ such that $P^{i+1}$ is mapped to $A_+P^i$ for all $i$ ?\n\nI know that this is true if $A_0$ is semisimple but I found nothing about what happens in the case where $A_0$ has finite global dimension.\n\nI would be deeply grateful for any information or literature.",
+  "lean": "theorem main : (∀ M : Rep, ∃ (K P : Rep) (i : Mor K P) (p : Mor P M), Proj K ∧ Proj P ∧ Onto p ∧ Function.Injective i.x ∧ Function.Injective i.y ∧ LinearMap.range i.x = LinearMap.ker p.x ∧ LinearMap.range i.y = LinearMap.ker p.y) ∧ ¬ ∃ (Q P : Rep) (i : Mor Q P) (p : Mor P S), Proj P ∧ Onto p ∧ i.x = 0 ∧ i.y = 0 ∧ LinearMap.range i.x = LinearMap.ker p.x ∧ LinearMap.range i.y = LinearMap.ker p.y",
+  "solution": {
+    "problem_id": "mo-145812",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-145812.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:33:04.013331+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:07:47Z"
+}

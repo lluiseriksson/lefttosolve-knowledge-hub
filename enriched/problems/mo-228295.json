@@ -1,0 +1,37 @@
+{
+  "id": "mo-228295",
+  "title": "Degree of GL(n,C) irreducible representations for Young diagrams with less than r rows",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/228295",
+  "module": "OMAStatements.S_mo_228295",
+  "file": "statements/mo-228295.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-228295.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathsf Y_{N,r}$ be the set of all Young diagrams with $N$ boxes and no more than $r$ rows. Let $d_y$ be the degree of the irreducible representation of GL(n) corresponding to the Young diagram $y$. \n\nQuestion: Is there a closed formula for $s_{N,r,n}:=\\sum_{y \\in \\mathsf Y_{N,r}} \\, d_y$, with $2\\le r\\le n$? Or a good lower bound in the large N limit? \n\n(I am looking for the generalization of the formula $s_{N,2,2} = (N/2+1)^2$, $N$ even, to general $r$ and $n$)",
+  "lean": "theorem main : ∀ m : ℕ, (∑ k ∈ Finset.range (m+1), (2*k+1)) = (m+1)^2",
+  "solution": {
+    "problem_id": "mo-228295",
+    "handle": "caa1982",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/103985",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T22:00:23.591191+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:07:36Z"
+}

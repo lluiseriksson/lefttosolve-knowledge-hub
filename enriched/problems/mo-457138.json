@@ -1,0 +1,36 @@
+{
+  "id": "mo-457138",
+  "title": "Sequence of real-rooted polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/457138",
+  "module": "OMAStatements.S_mo_457138",
+  "file": "statements/mo-457138.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457138.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've been interested in proving a log-concavity result via proving that certain family of polynomials is real-rooted. By performing a sequence of transformations, I can reduce that problem to proving that the following very concrete family of polynomials are real-rooted.\n\n$$p_n(t) = p_{n-1}(t) + \\frac{t}{2} \\cdot \\sum_{j=2}^{n-2} \\binom{n}{j}\\, p_j(t)\\, p_{n-j}(t).$$\n\nWith initial conditions $p_1(t)=p_2(t) = 1$. The first few values are:\n\n$p_3(t) = 1$, $p_4(t) = 3t+1$, $p_5(t) = 13t+1$, $p_6(t) = 45t^2+38t+1$, $p_7(t) = 423t^2+94t+1$, $p_8(t) = 1575t^3+2425t^2+213t+1$.\n\nI have tried many of the usual techniques to tackle this, without too much luck. Any suggestions are more than welcome. (It seems to be the case that the zeros of $p_n(t)$ always interlace those of $p_{n+1}(t)$, but of course I haven't been able to show it).\n\nEDIT: The bounty would also be awarded if someone can prove the log-concavity of the coefficients of each $p_n(t)$ (independently of the real-rootedness).",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → (p n).roots.card = (p n).natDegree",
+  "solution": {
+    "problem_id": "mo-457138",
+    "handle": "RoaringRagnar",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84716",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T21:49:15.287+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:07:22Z"
+}

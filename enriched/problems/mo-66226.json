@@ -1,0 +1,36 @@
+{
+  "id": "mo-66226",
+  "title": "Quasi-algebraic closure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/66226",
+  "module": "OMAStatements.S_mo_66226",
+  "file": "statements/mo-66226.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-66226.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in $C_1$ fields. First of all a field $F$ is called $C_1$ field if every non-constant homogeneous polynomial $P$ over $F$ has a non-trivial zero provided the number of its variables is more than its degree and a field $F$ is called $strongly$ $C_1$ field if every polynomial without constant term $P$ over $F$ has a non-trivial zero provided the number of its variables is more than its degree. So my question is:\n\n Question: Is there any $C_1$ field which is not $strongly$ $C_1$?\n\nThe reason why I asked this is that every field I know which is $C_1$ especially $K(X)$, $K((X))$ and $F_q$ with $K$ algebraic closed is at least $strongly$ $C_1$.",
+  "lean": "theorem main : ∀ c : Fin 6 → ZMod 2, ∃ x : Fin 3 → ZMod 2,\n    x ≠ 0 ∧ evalQuad c x = 0",
+  "solution": {
+    "problem_id": "mo-66226",
+    "handle": "User0000003",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/198981",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T22:04:07.011223+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:07:33Z"
+}

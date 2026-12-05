@@ -1,0 +1,36 @@
+{
+  "id": "mo-227828",
+  "title": "Interplay between CLT and convergence in Total Variation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/227828",
+  "module": "OMAStatements.S_mo_227828",
+  "file": "statements/mo-227828.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-227828.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a random variable $X$ with bounded moments such that $E[X] = 0, E[X^2] = 1$, let $F_n$ denote the distribution $\\sum\\limits_{i=1}^d\\frac{X_i}{\\sqrt{n}}$ where each $X_i$ is an independent copy of $X$. It is known that as $n \\to \\infty$, $F_n$ converges in distribution to a standard Gaussian.\n\nThe Berry-Esseen inequality then gives us a quantitative estimate for the rate of convergence. If $\\Phi$ denotes the standard Gaussian distribution we have::\n$$\\sup|F_n - \\Phi| \\leq C \\frac{1}{\\sqrt{n}} $$\n\nWhere (throught the discussion) $C$ is a positive constant depending on the moments of $X$.\n\nWe may also look at a stronger type of convergence. Namely, convergence in total variation (in the $L_1$ norm). Clearly, without further demands from $X$, nothing can be expected. However, some sufficient conditions can be found. For example, when $X$ satisfies a Poincare type inequality or when $X$ has a finite Kullback-Leibler divergence from $\\Phi$. In both those cases one may use the Entropic Central Limit Theorem (as stated here, http://arxiv.org/pdf/1105.4119v2.pdf, for example) to give a similar bound on the total variation distance.\n$$||F_n - \\Phi||_{\\mathrm{TV}} \\leq C …",
+  "lean": "theorem main : ∀ (μ ν : Measure ℝ) [NullSingletonClass ν] (s : Set ℝ),\n    s.Countable → μ sᶜ = 0 → μ ⟂ₘ ν",
+  "solution": {
+    "problem_id": "mo-227828",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200149",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T22:04:07.099008+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:08:00Z"
+}

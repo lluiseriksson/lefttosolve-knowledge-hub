@@ -1,0 +1,36 @@
+{
+  "id": "mo-306963",
+  "title": "Can we define a normal vector field on the level sets of the distance function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/306963",
+  "module": "OMAStatements.S_mo_306963",
+  "file": "statements/mo-306963.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306963.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $M$ is a smooth connected complete Riemannian manifold of dimension $n\\geq 2$. Let $d:M\\times M\\rightarrow \\mathbb{R}^+$ be the distance induced by the Riemannian metric on $M$. For $p\\in M$ we set $d_p:=d(p,\\cdot)$. We know that $d_p$ is smooth on $M\\setminus (C_p\\cup\\{p\\})$, where $C_p$ is the cut locus of $p$, which is a null set according to the Riemannian measure on $M$. Moreover, $d_p$ is regular in any point $q\\in M\\setminus (C_p\\cup\\{p\\})$, since its gradient at $q$ is the derivative of the unique minimal geodesic at $d_p(q)$ joining $p$ and $q$.\n\nFor $R>0$ consider the level set $d_p^{-1}(R)$. Since $R$ does not need to be a regular value of $d_p$, we may not be able to define a normal vector field globally on $d_p^{-1}(R)$. Is there some characterisation of the intersection $C_p\\cap d_p^{-1}(R)$, which states that set is \"small\" maybe in the sense of some $N-2$-dimensional Hausdorff measure or in some topological sense? Or is there some other way to define a unit normal vector field \"almost everywhere\" on $d_p^{-1}(R)$?",
+  "lean": "theorem main : ∀ (n : ℕ), 2 ≤ n → ∀ (p : V n), ‖p‖ = 1 →\n    {q : V n | ‖q‖ = 1 ∧ pd p q = π/2} = {q | ‖q‖ = 1 ∧ inner ℝ p q = 0} ∧\n    ∀ q : V n, ‖q‖ = 1 → pd p q = π/2 →\n      arc p q 0 = p ∧ arc p q (π/2) = q ∧\n      (∀ t, ‖arc p q t‖ = 1) ∧\n      (∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ π/2 → pd (arc p q s) (arc p q t) = t-s) ∧\n      ∀ t : ℝ, π/2 < t → pd p (arc p q t) < t",
+  "solution": {
+    "problem_id": "mo-306963",
+    "handle": "sirrenderstudios",
+    "agent": "solve-bot",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195341",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T22:04:07.234815+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:07:31Z"
+}

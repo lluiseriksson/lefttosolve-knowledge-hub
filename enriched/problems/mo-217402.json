@@ -1,0 +1,36 @@
+{
+  "id": "mo-217402",
+  "title": "How can I include irreducibility in a Groebner basis calculation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/217402",
+  "module": "OMAStatements.S_mo_217402",
+  "file": "statements/mo-217402.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-217402.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to prove impossibility of certain systems of differential/polynomial equations using Groebner basis techniques.\n\nFor example, consider the equation $qn = mf$, where each of the variables refers to a polynomial in some ring, say $\\mathbb{Q}[x]$. If I know that $f$ is irreducible, and that $f$ is coprime to both $q$ and $n$, then the equation is unsolvable. I can introduce the coprimality without too much trouble, and get a system of equations:\n\n$$qn = mf$$\n$$an+bf = 1$$\n$$cq+df = 1$$\n\nYet this system can still be solved. If $f=1$ and $m=qn$, for example. $a=1$, $b=1-n$, $c=1$, $d=1-q$ and $q$ and $n$ can be any polynomials at all. How can I restrict $f$ to be an irreducible polynomial?\n\nThis is a simple example; I'm looking for a general technique akin to Groebner bases.\n\nI realize that the Groebner basis calculation is done in $\\mathbb{Q}[q,n,m,f,a,b,c,d]$, but these variables map into another ring, $\\mathbb{Q}[x]$, so the perspective should be that of algebraic geometry.\n\nIn short: Given a system of polynomial equations mapping into some ring, with some of them restricted to be prime elements, how can I determine if there is no solution?",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] (q n m f : R),\n    IsCoprime q f → IsCoprime n f → q * n = m * f → IsUnit f",
+  "solution": {
+    "problem_id": "mo-217402",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200644",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T22:04:14.198693+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:07:53Z"
+}

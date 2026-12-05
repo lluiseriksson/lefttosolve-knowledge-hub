@@ -1,0 +1,36 @@
+{
+  "id": "mo-242862",
+  "title": "Decay of the Fourier transform of a surface area measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/242862",
+  "module": "OMAStatements.S_mo_242862",
+  "file": "statements/mo-242862.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-242862.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mu$ be a surface area measure of a manifold $M\\hookrightarrow\\mathbb{R}^{n+1}$. If $M$ is the unit sphere $S^n$, it's known that surprisingly the Fourier transform of $\\mu$ decays: $$|\\hat\\mu(\\xi)|\\le\\ |\\xi|^{(1-n)/2}.$$\n\nThis decay appears to hold for any hyper-surface with non-zero Gaussian curvature. \n\nLet us now consider a manifold $M$ of dimension $1\\le \\dim M < n+1$.\nI know that there is a result that in that case $$|\\hat\\mu(\\xi)|^2\\le |\\xi|^{\\frac 1k}$$ where $k$ is the type of the manifold. Are there any other (\"better\") results about the decay of such measures that is when $M$ is not a hyper-surface? In particular I'm concerned with results that connect the decay with the dimension of $M$.",
+  "lean": "theorem main : ∀ (μ : Measure (Fin 3 → ℝ)) [IsProbabilityMeasure μ],\n    (∀ᵐ x ∂μ, x 0 = 0) → ∀ t : ℝ,\n    (∫ x, Complex.exp (Complex.I * ((t * x 0 : ℝ) : ℂ)) ∂μ) = 1",
+  "solution": {
+    "problem_id": "mo-242862",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200502",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T21:50:08.655442+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:07:26Z"
+}

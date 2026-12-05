@@ -1,0 +1,36 @@
+{
+  "id": "mo-235586",
+  "title": "What is meant by a Lie group acting by affine transformations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/235586",
+  "module": "OMAStatements.S_mo_235586",
+  "file": "statements/mo-235586.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235586.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is a continuation of this one, where I did not receive a complete answer so am moving to MO. I am trying to understand a paper by JP Szaro that was referred to there, and in particular, what is meant by the action of a Lie group on an affine manifold by affine transformations. \n\nI'm assuming Szaro's definition of $n$-dimensional affine manifold $M$ coincides with the Wikipedia definition, meaning that $M$ can be covered by an atlas of coordinate charts whose transition functions are in $Aff(\\Bbb R^n)$. The general statement I'm having trouble with is \"assume that a Lie group $G$ acts on $M$ (complete in sense of Wikipedia) by affine transformations\", e.g., see Corollary 3.7 of Szaro's paper. \n\nObviously $Aff(\\Bbb R^n)$ acts on the universal cover of any complete affine manifold (just $\\Bbb R^n$) and so $G$ may act by affine transformations after factoring through this one. However, I have no feel whatsoever for the conditions under which $G$ descends to an action on $M$—nor precisely what is meant by \"acts by affine transformations\". Is the statement a local one saying that in each affine coordinate chart $\\{x_i\\}$ the components of the generating vector field are …",
+  "lean": "theorem main : ∀ a b : ℝ,\n    (∀ x y : ℝ, (∃ n : ℤ, x - y = n) → ∃ n : ℤ, (a * x + b) - (a * y + b) = n) ↔\n    (∃ k : ℤ, a = k)",
+  "solution": {
+    "problem_id": "mo-235586",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200639",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T22:04:09.843344+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:07:19Z"
+}

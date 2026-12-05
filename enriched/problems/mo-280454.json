@@ -1,0 +1,36 @@
+{
+  "id": "mo-280454",
+  "title": "What is nice in projective manifolds?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/280454",
+  "module": "OMAStatements.S_mo_280454",
+  "file": "statements/mo-280454.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-280454.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am current studying the Calabi-Yau theorem and some of its consequences. One of the most significant results is the one that states that every Calabi-Yau manifold is projective.\n\nAnother interesting result, if I am not mistaken, is the one proved by Nash that states that any smooth manifold admits an embedding as an algebraic variety.\n\nMy question is: is possible to determine information on the geometry and topology of manifolds by analysing their algebraic descriptions? The fact that Calabi-Yau manifolds are projective suggests that perhaps the correct context for studying such manifolds is the algebraic one.\n\nWhat do I gain by knowing that a complex manifold is projective?\n\nI am so sorry if this question is vague at all, but this is a truly real question for someone who doesn't know anything about algebraic geometry.",
+  "lean": "theorem main : ∀ (n : ℕ) (ι : Type) (F : ι → MvPolynomial (Fin (n+1)) ℂ) (d : ι → ℕ),\n  (∀ i (c : ℂ) (x : V n), MvPolynomial.eval (c • x) (F i) = c ^ d i * MvPolynomial.eval x (F i)) →\n  IsCompact ((Quot.mk (rel n)) '' {x : NZ n | ∀ i, MvPolynomial.eval x.val (F i) = 0})",
+  "solution": {
+    "problem_id": "mo-280454",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170812#proofs/mo-280454.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-03T23:46:44.597519+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:07:46Z"
+}

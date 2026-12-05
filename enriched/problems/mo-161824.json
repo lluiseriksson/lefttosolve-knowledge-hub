@@ -1,0 +1,37 @@
+{
+  "id": "mo-161824",
+  "title": "Random square submatrices of a Hadamard matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/161824",
+  "module": "OMAStatements.S_mo_161824",
+  "file": "statements/mo-161824.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-161824.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question: For $N$ be a power of $2$, let $A$ be a random $d \\times d$ submatrix of the $N \\times N$ Hadamard matrix (the matrix of the Hadamard/Walsh-Fourier transform). What is the best known upper bound on the probability that $A$ is singular? The range of $d$ I'm asking about is, say, $\\log N \\leq d \\leq N^{0.001}$.\n\nOther stuff:\nOne might hope that there is a universal constant $c < 1$ such that the probability is at most $c^d$. I'm not even close to this: at the risk of asking a trivial question, is it known or straightforward to show that the probability goes to $0$ as $N$ (and thus $d$) approach $\\infty$?\n\nA couple things that I am aware of:\n\n• If $d$ is \"small\" (certainly at most $\\frac12\\log N$; maybe a more stringent bound is required), then this paper of Frankl, Rödl, and Wilson says that the distribution of $A$ is very close to that of a random matrix with i.i.d. uniform $\\pm 1$ entries. \n\n• For non-square random submatrices, this book chapter by Vershynin has a few results. This case is pretty interesting in compressed sensing and well-studied in terms of restricted isometry properties. However, I have been unable to find anything that applies to the case of square …",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℤ), A.IsHadamard → 2 < n → 4 ∣ n",
+  "solution": {
+    "problem_id": "mo-161824",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200105",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T22:04:07.250106+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:07:23Z"
+}
