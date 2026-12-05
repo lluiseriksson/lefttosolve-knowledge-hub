@@ -1,0 +1,36 @@
+{
+  "id": "mo-311013",
+  "title": "Elkies points in the plane of a triangle $ABC$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/311013",
+  "module": "OMAStatements.S_mo_311013",
+  "file": "statements/mo-311013.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311013.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Noam Elkies proved that if $x,y,z$ are positive numbers, then there is a unique point $P$ inside $ABC$ such that the inradii $r_a,r_b,r_c$ of the triangles $BPC, CPA, APB,$ respectively, satisfy \n\n$$ r_a : r_b : r_c = x : y : z.$$\n\nCan someone find barycentric coordinates for Elkies points?\n\nElkies's proof appears in Math. Mag. 60 (1987), 117. I'd especially like to have such coordinates when $x : y : z$ are barycentric coordinates of a well-known point, such as the incenter, centroid, circumcenter, Fermat point, or a Hofstadter point.",
+  "lean": "theorem main : ∀ (g : ℝ × ℝ × ℝ) (x y z : ℝ), 0 < g.1 → g.2.1^2 < g.1*g.2.2 → 0<x → 0<y → 0<z → ∀ p ∈ tri, err g x y z p = 0 → (∀ t ∈ tri, err g x y z t = 0 → t = p) →\n  let h : ℝ → ℝ := fun t => max 0 (min 1 t)\n  coord (err g x y z) (fun t => h t.1) = p.1 ∧ coord (err g x y z) (fun t => h t.2) = p.2",
+  "solution": {
+    "problem_id": "mo-311013",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-311013.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:27:49.81989+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:34Z"
+}

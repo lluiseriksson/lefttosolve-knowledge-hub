@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a280866",
+  "title": "A280866: Lexicographically earliest sequence of distinct terms such that, for any prime p, any run of consecutive multiples of p has at lea",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 20,
+  "ref": "https://oeis.org/A280866",
+  "module": "OMAStatements.S_oeis_a280866",
+  "file": "statements/oeis-a280866.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a280866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectured to be a permutation of the natural numbers.",
+  "lean": "theorem main : Function.Injective a ∧ Set.range a = {x : ℕ | 0 < x}",
+  "solution": {
+    "problem_id": "oeis-a280866",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/80649",
+    "points": 20,
+    "contributors": null,
+    "created_at": "2026-12-05T08:16:37.174679+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:32Z"
+}

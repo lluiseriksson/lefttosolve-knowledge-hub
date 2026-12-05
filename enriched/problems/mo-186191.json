@@ -1,0 +1,37 @@
+{
+  "id": "mo-186191",
+  "title": "Rank of a sequence of covariance matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/186191",
+  "module": "OMAStatements.S_mo_186191",
+  "file": "statements/mo-186191.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-186191.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_i$ ($i=1, \\dots$) be an orthonormal basis for $L^2(\\Omega, \\mathbb P)$. In particular, it holds that \n$$\\mathbb E[X_iX_j] = \\delta_{ij}.$$\nNow take $Z\\in L^2(\\Omega, \\mathbb P)$ and define $\\tilde X_i:=ZX_i$. Let $\\Sigma_m$ be the covariance matrix of $\\tilde X_1, \\dots, \\tilde X_m$. Are there conditions on $Z$ ensuring that the rank of $\\Sigma_m$ is bounded in $m$?",
+  "lean": "theorem main : ∀ (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : HilbertBasis ℕ ℝ (Lp ℝ 2 μ)) (Z : Lp ℝ 2 μ) (s : Finset Ω),\n    (∀ a ∈ s, MeasurableSet ({a} : Set Ω)) →\n    (∀ᵐ ω ∂μ, Z ω ≠ 0 → ω ∈ s) →\n    (∀ i : ℕ, MemLp (fun ω => Z ω * X i ω) 2 μ) ∧\n    ∀ m : ℕ, (Matrix.of fun i j : Fin m =>\n      covariance (fun ω => Z ω * X i.val ω) (fun ω => Z ω * X j.val ω) μ).rank ≤ s.card",
+  "solution": {
+    "problem_id": "mo-186191",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "stmt4-snipe-gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171075",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T01:42:43.230854+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:44Z"
+}

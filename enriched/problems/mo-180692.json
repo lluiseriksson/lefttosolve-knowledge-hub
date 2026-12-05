@@ -1,0 +1,37 @@
+{
+  "id": "mo-180692",
+  "title": "Differential operator with codimension 2 singularity in the domain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/180692",
+  "module": "OMAStatements.S_mo_180692",
+  "file": "statements/mo-180692.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180692.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The soft version of the question is as follows: suppose I have a linear operator, and I know it is a 'nice' differential operator on its domain minus a singular set of codimension two. Does the operator behave 'nicely'? \n\nConcrete example: Consider the flat torus $T:=\\mathbb{R}^n / \\mathbb{Z}^n$ (locally looks like $\\mathbb{R}^n$ but I don't have to worry about a boundary or compactness). Let $T_{sing}:=\\{x \\in T: x_1=x_2=0 \\mod \\mathbb{Z} \\}$ a set of codimension 2 and let $T_{in}=T \\setminus T_{sing}$ denote the remainder of the space. \n\nAssume $D: L^2(T) \\rightarrow L^2(T)$ is a linear operator. Assume that on $T_{in}$ the operator $D$ is a smooth differential operator of degree $2$, that is $D= \\sum_{|\\alpha|\\le 2}a_{\\alpha}(x) \\partial^{\\alpha}$, where $\\alpha$ is a multiindex, assume the coefficient functions $a_{\\alpha}(x)$ are smooth and bounded on $T_{in}$. \n\nQuestion: If $D$ is uniformly elliptic on $T_{in}$, that is $-\\sum_{|\\alpha|=2}a_{\\alpha}(x)\\xi^{\\alpha} \\ge c |\\xi|^2$, can I conclude that $D$ has discrete spectrum bounded from below?",
+  "lean": "theorem main : ∃ b : ℝ, ∀ r : ℝ, r < b → ∀ h : H, ∃ u v : H, graph u v ∧ v - (r : ℂ) • u = h",
+  "solution": {
+    "problem_id": "mo-180692",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-180692.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:26:22.921+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:29Z"
+}

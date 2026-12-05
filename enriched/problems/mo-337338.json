@@ -1,0 +1,36 @@
+{
+  "id": "mo-337338",
+  "title": "Sobolev tensor spaces and finite ranks",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/337338",
+  "module": "OMAStatements.S_mo_337338",
+  "file": "statements/mo-337338.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337338.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $W^{2,2}(\\Omega_i)$, $\\Omega_i = [-1,1]$, $i = 1,\\ldots,d$ be the Sobolev spaces of twice weakly differentiable, square integrable functions. Let further $\\otimes_a$ denote the algebraic tensor product (in other words, the non-topological one) and $\\Omega = \\Omega_1 \\times \\ldots \\times \\Omega_d = [-1,1]^d$.\n\nAll functions in the space $\\mathcal{W} := W^{2,2}(\\Omega_1) \\otimes_a \\ldots \\otimes_a W^{2,2}(\\Omega_d)$ are continuous, i.e. $\\mathcal{W} \\subset C^0(\\Omega)$. The induced norm $\\|\\cdot\\|_{\\mathcal{W}}$ is stronger than the norm $\\|\\cdot\\|_{2,2}$ on $W^{2,2}(\\Omega)$.\n\n• Is $\\mathcal{W}$ dense in $W^{2,2}(\\Omega)$ (with respect to the norm $\\|\\cdot\\|_{2,2}$). Is hence $\\overline{\\mathcal{W}}^{\\|\\cdot\\|_{2,2}} = W^{2,2}(\\Omega)$? \n\n• Is the semi norm $|\\cdot|_{2,2}$, defined via $|u|_{2,2}^2 := \\sum_{|\\alpha| = 2} \\|D^{\\alpha} u\\|_{L^2}^2$, equivalent to $\\|\\cdot\\|_{2,2}$ on the quotient space of functions that only differ by a constant function? \n\n• Let $r \\in \\mathbb{N}$, $$\\mathcal{W}_r := \\bigcap_{\\mu = 1}^{d-1} \\{ \\phi \\in \\mathcal{W} \\mid \\exists g_i \\in W^{2,2}(\\Omega_1) \\otimes_a \\ldots \\otimes_a W^{2,2}(\\Omega_\\mu), \\exists h_i \\in W^{2,2}(\\Omega_{\\mu+1}) …",
+  "lean": "theorem main : ¬ ∃ K : ℝ, 0 < K ∧ ∀ f : ℝ → ℝ, ContDiff ℝ ⊤ f →\n    sInf (Set.range (fun c : ℝ => fullSq (fun x => f x - c))) ≤ K * sq (deriv (deriv f))",
+  "solution": {
+    "problem_id": "mo-337338",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-337338.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:28:15.779994+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:27Z"
+}

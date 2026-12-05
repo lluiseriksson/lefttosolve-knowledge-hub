@@ -1,0 +1,37 @@
+{
+  "id": "mo-142316",
+  "title": "Degree of a cone over the set of rank $r$ $n\\times n$ matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/142316",
+  "module": "OMAStatements.S_mo_142316",
+  "file": "statements/mo-142316.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-142316.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_r\\subset Mat_{n\\times n}(C)$ denote the variety of rank at most $r$ matrices, set $k=n-r$ and assume $n\\geq k^2-1$. Consider the cone over $X_r$ with vertex spanned by the first $k^2-1$ entries of the diagonal, that is consider the join of $X_r$ with the $k^2-1$ dimensional linear space spanned by those diagonal entries. Let $[k^k]$ denote the ${\\frak S}_{k^2}$-module corresponding to the square Young diagram. The degree of the cone equals $dim[k^k]*(n-\\frac 12(k^2-1))$. Is there a geometric or representation-theoretic explanation for these dimensions? (For cones with smaller vertices there are similar, but more complicated formulae.)",
+  "lean": "theorem main :\n    ∀ k : ℕ, 2 ≤ k →\n      Even (Nat.card {T : Fin k × Fin k ≃ Fin (k * k) // Monotone T})",
+  "solution": {
+    "problem_id": "mo-142316",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-142316.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:27.135434+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:45Z"
+}

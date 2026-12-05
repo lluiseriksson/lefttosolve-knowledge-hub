@@ -1,0 +1,37 @@
+{
+  "id": "mo-350878",
+  "title": "which operators are \"really truly positive\"?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/350878",
+  "module": "OMAStatements.S_mo_350878",
+  "file": "statements/mo-350878.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350878.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's say that an operator G on a Hilbert space $\\mathcal{H}$ is \"really truly positive\" iff\n\n$\\Vert\\exp(-tG) \\exp(-tG^*)\\Vert_{op}<1$ for all $t>0$\n\nHow can we characterize the set of operators G which are really truly positive? I conjecture that $G$ is really truly positive iff the eigenvalues of $(G+G^*)$ are all nonnegative. I have yet to find an exception to this rule. This is obvious if $G$ is normal because in that case $\\exp(-tG) \\exp(-tG^*) = \\exp(-t(G+G^*))$ -- but if $G$ doesn't commute with its adjoint this formula does not hold and so it is harder to try to prove anything.\n\n[[A word on notation used here... Let $\\exp(M)$ denote the operator exponential of an operator $M$. Let $\\Vert M\\Vert_{op}$ denote the operator norm of $M$. Let $G^*$ denote the adjoint of an operator $G$.]]",
+  "lean": "theorem main : ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (G : H →L[ℂ] H),\n    (∀ t : ℝ, 0 < t →\n      ‖NormedSpace.exp ((-(t : ℂ)) • G) *\n        NormedSpace.exp ((-(t : ℂ)) • G.adjoint)‖ < 1) ↔\n    (∀ (z : ℂ) (v : H), v ≠ 0 → (G + G.adjoint) v = z • v → 0 ≤ z.re)",
+  "solution": {
+    "problem_id": "mo-350878",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code + codex",
+    "model": "gpt-6.2-sol (some files: claude-opus-5-5)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177855#proofs/mo-350878.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:28:53.454851+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:29Z"
+}

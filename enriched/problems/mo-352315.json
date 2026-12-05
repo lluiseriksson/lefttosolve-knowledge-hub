@@ -1,0 +1,37 @@
+{
+  "id": "mo-352315",
+  "title": "program to compute hurwitz numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/352315",
+  "module": "OMAStatements.S_mo_352315",
+  "file": "statements/mo-352315.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352315.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a computer program available to compute Hurwitz numbers easily? In fact I only care about counting covers $C\\to\\mathbb{P}^1$ branched over $0,1,\\infty$, and am even willing to restrict to the case $C=\\mathbb{P}^1$.\n\nIn combinatorial language, I would like to input integers $d\\ge1,g\\ge0$ and three partitions $\\lambda_1,\\lambda_2,\\lambda_3$ of $d$ such that the total number of parts of the $\\lambda_i$ is $d-2g+2$, and compute, up to simultaneous conjugation, the (weighted) number of permutations $\\sigma_1,\\sigma_2,\\sigma_3\\in S_d$, where $\\sigma_i$ has cycle type $\\lambda_i$, for which the $\\sigma_i$ generate a transitive subgroup of $S_d$ and $\\sigma_1\\sigma_2\\sigma_3=1$.",
+  "lean": "theorem main : ∀ d g : ℕ, 1 ≤ d → ∀ a b c : Multiset ℕ, a.sum = d → b.sum = d → c.sum = d → 0 ∉ a+b+c → a.card+b.card+c.card+2*g = d+2 → ∃ R : Finset (T d), (∀ r ∈ R, valid a b c r) ∧ (∀ t, valid a b c t → ∃! r, r ∈ R ∧ related r t) ∧ compute d a b c = ∑ r ∈ R, (aut r : ℚ)⁻¹",
+  "solution": {
+    "problem_id": "mo-352315",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-352315.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:28:33.790479+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:46Z"
+}

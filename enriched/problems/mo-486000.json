@@ -1,0 +1,36 @@
+{
+  "id": "mo-486000",
+  "title": "Local points of Fermat curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/486000",
+  "module": "OMAStatements.S_mo_486000",
+  "file": "statements/mo-486000.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486000.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A classical theorem of Schur in Ramsey theory implies that for every fixed natural number $n \\geq 3$ there exists a prime $q$ such that for every rational prime $p \\geq q$ the equation $x^n + y^n = z^n$ has a solution $(x,y,z) \\in \\mathbb{F}_p^3$ such that $x y z \\neq 0$. Let $p_n$ be the smallest such prime. To the best of my knowledge, the best upper bound currently available for $p_n$ is something of the form $p_n \\leq 2 \\lceil n! n e \\rceil$, which can be obtained combining a result due to Bornsztein with Bertrand's postulate. One could argue that this upper bound is quite big, and therefore still leaves quite many ``small primes'' to be checked if one wants to address the following question.\n\nQuestion: Let $S$ be the set of integers $n \\geq 3$ such that Fermat's equation $x^n + y^n = z^n$ admits non-trivial solutions modulo every prime $p \\geq 3$. Is $S$ infinite? Is the intersection between $S$ and the set of irregular primes $\\mathcal{P}_\\text{irr}$ also infinite?\n\nOf course, $p=2$ has to be excluded from the previous discussion, which corresponds to the fact that any putative integral solution to Fermat's equation cannot be given by three odd numbers $x,y,z$. Furthermore, …",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → 5 ≤ p →\n    ¬ (∀ q : ℕ, q.Prime → 3 ≤ q →\n      ∃ x y z : ZMod q, x * y * z ≠ 0 ∧ x ^ (p - 1) + y ^ (p - 1) = z ^ (p - 1))",
+  "solution": {
+    "problem_id": "mo-486000",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178703",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:24:37.4568+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:34Z"
+}

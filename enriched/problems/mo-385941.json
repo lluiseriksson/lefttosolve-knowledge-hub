@@ -1,0 +1,36 @@
+{
+  "id": "mo-385941",
+  "title": "Finding metric to make a submanifold minimal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/385941",
+  "module": "OMAStatements.S_mo_385941",
+  "file": "statements/mo-385941.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385941.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to ask a question, which I am not sure if there exist some known results (that I could not locate).\n\nGiven a smooth embedded submanifold $M$ in $\\mathbb R^n,$ is it always possible to find a Riemannian metric $g$ on $\\mathbb R^n$ such that $M,$ as a Riemannian submanifold of $(\\mathbb R^n,g),$ is minimal?\n\nMore generally, one may replace $\\mathbb R^n$ with an arbitrary smooth manifold, but I am not even sure if this problem is open in the euclidean case.\n\nAny comments or ideas are welcome!",
+  "lean": "theorem main : ∀ (U : Set ℝ) (f d a : ℝ → ℝ), IsOpen U → U.Nonempty → ContDiffOn ℝ ∞ f U →\n    (∀ t ∈ U, HasDerivAt f (d t) t) → (∀ t ∈ U, HasDerivAt d (a t) t) →\n    ∃ m : MetricData, ∀ t ∈ U, a t + bend m (t,f t) (d t) 1 = d t * bend m (t,f t) (d t) 0",
+  "solution": {
+    "problem_id": "mo-385941",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-385941.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:28:48.884495+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:45Z"
+}

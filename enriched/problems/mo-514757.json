@@ -1,0 +1,36 @@
+{
+  "id": "mo-514757",
+  "title": "Hit-n-Run sampling on a polytope defined by pairwise constraints on the coordinates",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/514757",
+  "module": "OMAStatements.S_mo_514757",
+  "file": "statements/mo-514757.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-514757.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let\n\n$$\nx=(x_1,\\ldots,x_n)\\in[0,1]^n\n$$\n\nand fix $\\varepsilon>0$. I associate to $x$ a matrix $M(x)$ defined by\n\n$$\nM_{ij}(x)=\n\\begin{cases}\n-1,& x_i-x_j<-\\varepsilon,\\\\\n0,& |x_i-x_j|\\le \\varepsilon,\\\\\n+1,& x_i-x_j>\\varepsilon.\n\\end{cases}\n$$\n\nI would like to sample uniformly from the set of points\n\n$$\ny=(y_1,\\ldots,y_n)\\in[0,1]^n\n$$\n\nthat have the same matrix $M(y)=M(x)$, in other words such that, for every $i,j$,\n\n$$\n\\begin{cases}\ny_i-y_j<-\\varepsilon,& \\text{if } M_{ij}(x)=-1,\\\\\n|y_i-y_j|\\le \\varepsilon,& \\text{if } M_{ij}(x)=0,\\\\\ny_i-y_j>\\varepsilon,& \\text{if } M_{ij}(x)=+1.\n\\end{cases}\n$$\n\nThis defines a convex region in $[0,1]^n$, with boundaries of the form\n\n$$\ny_i-y_j=\\pm\\varepsilon.\n$$\n\nand $y_i=0$, or $y_i=1$.\n\nI would like to generate points uniformly from this region.\n\nOne possibility is hit-and-run sampling: which was designed for any set defined by the constraints $Ax\\leq b$: you start from the original point $x$, choose a random direction, find the segment of that line contained in the feasible region, choose a point uniformly on that segment, and repeat.\n\n• If I run hit-and-run from the initial $x$, will it eventually approximate well a uniform distribution, or is …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ (ε : ℝ), 0 < ε →\n      (∀ x : Fin n → ℝ, inCube x →\n        0 < shrink ε x ∧ shrink ε x < 1 ∧\n        sameCell ε x (interiorStart ε x) ∧\n        ∃ r : ℝ, 0 < r ∧ ∀ y : Fin n → ℝ, (∀ i, |y i - interiorStart ε x i| < r) →\n          sameCell ε x y) ∧\n      (∀ v : Fin n → ℝ, (∀ i, v i ≠ 0) →\n        (nontrivialChord ε v ↔ uniformSigns (directionSigns v))) ∧\n      successProbability n = 2 / (2 : ℝ) ^ n ∧\n      expectedAttempts n = (2 : ℝ) ^ (n - 1)",
+  "solution": {
+    "problem_id": "mo-514757",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175547#proofs/mo-514757.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:23:58.776142+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:49Z"
+}

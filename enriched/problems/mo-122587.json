@@ -1,0 +1,37 @@
+{
+  "id": "mo-122587",
+  "title": "Homogeneity degree one functions of a matrix argument",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/122587",
+  "module": "OMAStatements.S_mo_122587",
+  "file": "statements/mo-122587.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-122587.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in homogeneity degree one (scalar-valued) functions of a matrix argument. The simplest setup is as follows. Let $X$ be a symmetric $3\\times 3$ matrix with real entries. Let $f$ be a real-valued function $f(X)\\in{\\mathbb R}$ that takes the same value on the matrices related by an orthogonal transformation, i.e. $f(O X O^T)=f(X), \\forall O\\in {\\rm SO}(3)$. In addition, let $f$ be a function of homogeneity degree one, i.e. $f(\\alpha X)=\\alpha f(X)$. As such, these functions can be thought of as (symmetric) homogeneity degree one functions of the eigenvalues $X=O \\,{\\rm diag}(\\lambda_1,\\lambda_2,\\lambda_3) O^T$, $f(X)=f(\\lambda_1,\\lambda_2,\\lambda_3)$, or as functions on (a quotient of) the real projective space ${\\mathbb RP}^2$ with $\\lambda_1,\\lambda_2,\\lambda_3$ being the homogeneous coordinates. However, this way of thinking about these functions is not very well suited for practical manipulations, e.g. for the problem of computing the matrices of partial derivatives $\\partial f^k/\\partial X\\partial X \\ldots \\partial X$. \n\nQuestion 1: Is there some representation (e.g. some sort of integral transform) of such functions that makes computations of partial derivatives …",
+  "lean": "theorem main :\n (∀ (f : M → ℝ), (∀ O A, rot O → A.IsSymm → f (O*A*O.transpose) = f A) → (∀ (a : ℝ) (A : M), A.IsSymm → f (a • A) = a*f A) →\n ∀ (L : M →ₗ[ℝ] ℝ) (hs : List M), (∀ H ∈ hs, H.IsSymm) → ∀ X : M, X.IsSymm → L X ≠ 0 → mixed f hs X = (L X)^((1:ℤ)-hs.length) * profile L f hs ((L X)⁻¹ • X)) ∧\n (∀ (X : M) (h : X.PosDef), IsLeast {v : ℝ | ∃ w : Fin 3 → ℝ, (∀ i, 0 < w i) ∧ ∑ i, w i = 1 ∧ v = ∑ i, h.isHermitian.eigenvalues i / w i} (val X h))",
+  "solution": {
+    "problem_id": "mo-122587",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-122587.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:25:26.751656+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:29Z"
+}

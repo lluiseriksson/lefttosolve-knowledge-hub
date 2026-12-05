@@ -1,0 +1,36 @@
+{
+  "id": "mo-282048",
+  "title": "A Lemma on convex domain which is a Lipschitz domain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/282048",
+  "module": "OMAStatements.S_mo_282048",
+  "file": "statements/mo-282048.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282048.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading the following paper:\nhttps://docs.wixstatic.com/ugd/1de1d9_cd82cb002eaa4eefa9af574eb5efdff2.pdf\n\nI am stuck on the proof of lemma 2.3 on page 6.\n\nI don't see why does the property (i) of Lipschitz domain is satisfied?\n(it's listed on the bottom of page 5), what is $\\delta:=\\delta(d,R)$ explicitly?\n\nI don't understand the last paragraph:\n\n Now, for any $x\\in \\partial \\Omega \\cap U_j$, the cone defined by the convex closure of $x\\cup B(0,1)$ is contained in the closure of $\\Omega$.\n Any head angle $\\alpha$ of this cone satisfies $\\sin(\\alpha/2)\\ge 1/R$ and thus the boundary is $Lip 1$ function with $M:=M(d,R)$.\n\nCan you elaborate on the two sentences in the quote above? and with the specifics, cause I don't see why the convex closure of $x\\cup B(0,1)$ cannot exceed the closure of $\\Omega$; I also don't see how did they arrive at the inequality in the last sentence of $\\sin(\\alpha/2)$, perhaps I am missing something from elementary geometry. why is the boundary $Lip1$?\n\nThanks.",
+  "lean": "theorem main : ∀ (d : ℕ), 0 < d → ∀ (Ω : Set (E d)) (R : ℝ), IsOpen Ω → Convex ℝ Ω → 1 ≤ R → Ω ⊆ closedBall 0 R → ball 0 1 ⊆ Ω → ∀ x ∈ frontier Ω,\n convexHull ℝ ({x} ∪ ball 0 1) ⊆ closure Ω ∧\n (∀ u : E d, ‖u‖ = 1 → inner ℝ x u < 0 → ‖x‖ ^ 2 - (inner ℝ x u)^2 < ‖x‖^2 / R^2 → ∃ a : ℝ, 0 < a ∧ x + a • u ∈ convexHull ℝ ({x} ∪ ball 0 1)) ∧\n ∃ f : E d → ℝ, (∀ z, ‖z‖ < 1/2 → inner ℝ z x = 0 → ∀ t : ℝ, 0 ≤ t → t ≤ 2 → (z + t • x ∈ frontier Ω ↔ t = f z)) ∧\n (∀ z w, ‖z‖ < 1/2 → ‖w‖ < 1/2 → inner ℝ z x = 0 → inner ℝ w x = 0 → |f z - f w| * ‖x‖ ≤ (4*R)*‖z-w‖)",
+  "solution": {
+    "problem_id": "mo-282048",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-282048.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:27:29.708037+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:35Z"
+}

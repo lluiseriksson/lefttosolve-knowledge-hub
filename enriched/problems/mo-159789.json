@@ -1,0 +1,37 @@
+{
+  "id": "mo-159789",
+  "title": "Gradient descent-like optimization on a convex landscape with noisy sampling",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/159789",
+  "module": "OMAStatements.S_mo_159789",
+  "file": "statements/mo-159789.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-159789.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a rewrite of the original positing (below), and is crossposted to (https://cstheory.stackexchange.com/questions/21496/gradient-descent-like-optimization-on-a-convex-landscape-with-noisy-sampling):\n\nI have a strictly convex function $f(x,y)$, i.e. something like $f(\\theta,\\phi) \\approx t_1 Sin[\\theta] + t_2 Sin[\\phi]$ (where $(\\theta,\\phi) \\in [0,\\pi]$ and $(t_1,t_2) \\in \\mathbb{R}^+$), with a global minimum at some $h_{min}=(x_{min},y_{min})$. \n\nWe now play a kind of guessing game where you provide me some $h^*$ on a plane that is guaranteed to be within a distance $R$ of $h_{min}$, and I provide you with a coordinate $c_i = (x_i,y_i)$ that corresponds to a \"guess\" for the value of $h_{min}$. You then provide me the value $j_i = f(x_i,y_i) + q_i$ where $q_i \\in \\mathbb{R}$ corresponds to Gaussian noise drawn from a distribution with parameters $(\\mu_n,\\sigma_n)$, e.g. we could have $(\\mu_n,\\sigma_n) = (0,1)$. If it simplifies things, I suppose we could instead draw $q_i$ from some uniform distribution s.t. $q_i \\in [A,B]$.\n\nIf you only allow me to perform $k$ guesses: what is my optimal strategy for guessing a set of coordinates $(c_1, c_2, ..., c_k)$ s.t. $c_k$ minimizes …",
+  "lean": "theorem main : ∀ (k : ℕ) (_ : 0 < k) (c a b : Plane) (R : ℝ), 0 < R → dist c a ≤ R → dist c b ≤ R → dist a b = 2*R →\n (∃ s : Rule (k-1), ∀ h, dist c h ≤ R → ∀ y, dist (s.guess y) h ≤ R) ∧\n ∀ (s : Rule (k-1)) (r : ℝ), 0 ≤ r → r < R → ∃ (f : Plane → ℝ) (h : Plane), StrictConvexOn ℝ Set.univ f ∧ Continuous f ∧ IsMinOn f Set.univ h ∧ dist c h ≤ R ∧ ENNReal.ofReal r < risk s f h",
+  "solution": {
+    "problem_id": "mo-159789",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-159789.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T08:26:18.321595+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:38Z"
+}

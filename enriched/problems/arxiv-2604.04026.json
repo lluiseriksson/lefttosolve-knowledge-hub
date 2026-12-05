@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2604.04026",
+  "title": "Optimal triangulations for piecewise linear approximations of non-convex variable products",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2604.04026",
+  "module": "OMAStatements.S_arxiv_2604_04026",
+  "file": "statements/arxiv-2604.04026.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2604.04026.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This conjecture was refuted in 2018 by Atariah et al., who allowed a constant deviation at the vertices of the triangles and decreased the triangle density by roughly 3%, though they left open whether their construction was optimal. We conjecture that this optimality extends to all continuous triangulations, not just those based on parallelograms.\n\nWe show optimal triangulations for piecewise linear (PWL) approximations of indefinite quadratic functions over the plane. Optimal triangulations have minimum triangle density while allowing a PWL approximation that fulfills a prescribed error bound measured in the L-infinity norm. In 2000, Pottmann et al. proved optimal triangulations for PWL interpolations and conjectured that these are also optimal for general PWL approximations. This conjecture was refuted in 2018 by Atariah et al., who allowed a constant deviation at the vertices of the triangles and decreased the triangle density by roughly 3%, though they left open whether their construction was optimal. In this paper, we resolve this open question: allowing varying deviations at vertices reduces the optimal triangle density by 25% compared to Atariah et al., and we prove this is globally optimal. We thus show that the potential of general PWL approximations is significantly lower for indefinite than for definite quadratic …",
+  "lean": "theorem main : ∀ σ : ℝ, 0 < σ → ∀ a₁ a₂ a₃ k₁ k₂ k₃ : ℝ,\n    a₁ ∈ Set.Icc 0 √σ → a₂ ∈ Set.Icc 0 √σ → a₃ ∈ Set.Icc 0 √σ →\n    k₁ ∈ Set.Icc 0 ((a₁ + a₂) ^ 2) →\n    k₂ ∈ Set.Icc 0 ((a₁ + a₃) ^ 2) →\n    k₃ ∈ Set.Icc (-((√(σ - a₂ ^ 2) + √(σ - a₃ ^ 2)) ^ 2)) ((a₂ + a₃) ^ 2) →\n    0 ≤ 1024 * σ ^ 2 / 27 - ((k₁ + k₂ - k₃) ^ 2 - 4 * k₁ * k₂)",
+  "solution": {
+    "problem_id": "arxiv-2604.04026",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2604.04026.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T23:06:22.18011+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:37Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-275738",
+  "title": "Counting cosets in the Quotient of Weyl groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/275738",
+  "module": "OMAStatements.S_mo_275738",
+  "file": "statements/mo-275738.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275738.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Sigma=G/P$ be a flag variety of type $A$,i.e. $G=SL_{n+1}$ and is a stabilizer of the partial flag $0 \\subset V_{d_1}\\subset \\cdots\\subset V_{d_r}\\subset V_{n+1}$ of length $r$. Let $W$ be its Weyl group which is the symmetric group $S_n$. Then $W_P=<\\sigma_i: i \\notin \\{d_1,\\cdots,d_r\\}> $ the subgroup of $W$ corresponding to $P$. Let $W^P=W/W_P$ be the set of minimal coset representatives. It is know that the set $W^P$ parametrizes the Schubert varieties in $\\Sigma$. \n\nAlso recall, that if $\\omega_k=\\sum_{i=1}^k e_i$ denote the dominant fundamental weights of the weight lattice of $G$ then $\\Sigma$ is a projective subvariety of $\\mathbb P V_\\lambda$. Here $V_\\lambda$ is the highest weight representation with of $G$ with highest weight $$\\lambda=\\sum_{i=j}^r\\omega_{d_j}$$. \n\n$\\textbf{Question}$: Does there exist a formula to calculate the number of elements in $W^P$ in terms of the above data or in terms of some kind of tableau associated to the highest weight representation $V_\\lambda$. \n\nTo make the question more clear, we know that for the Grassmannian $Gr(k,n)$ the number of cosets $W^P$ are $n\\choose{k}$. Moreover they are the number of partitions $\\mu$ in $k \\times …",
+  "lean": "theorem main :\n    ∀ (n r : ℕ) (d : Fin (r + 2) → ℕ), StrictMono d → d 0 = 0 → d (Fin.last (r + 1)) = n + 1 →\n      (Nat.card (Equiv.Perm (Fin (n + 1)) ⧸ WP n r d) : ℚ) =\n        ((n + 1).factorial : ℚ) /\n          ∏ j : Fin (r + 1), ((d j.succ - d j.castSucc).factorial : ℚ)",
+  "solution": {
+    "problem_id": "mo-275738",
+    "handle": "Aryan-Poonacha",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77777",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-04T23:41:24.544076+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:37Z"
+}

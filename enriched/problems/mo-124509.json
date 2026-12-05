@@ -1,0 +1,36 @@
+{
+  "id": "mo-124509",
+  "title": "Sufficiency of stationary policy for negative stochastic dynamic programming",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/124509",
+  "module": "OMAStatements.S_mo_124509",
+  "file": "statements/mo-124509.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-124509.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a Markov Decision Process with Borel state space $X$ and Borel action space $U$, like the one defined in the book \"Stochastic Optimal Control: Discrete-time case\" by Bertsekas and Shreve. All the references below to definitions and results are for this book.\n\nI am interested in the case when the cost is \n$$\n J^\\pi(x):=\\mathsf E^\\pi_x\\left[\\sum_{k=0}^\\infty g(x_k)\\right].\n$$\nwhere $\\pi$ is a policy - in general it a sequence of randomized, history-dependent and universally measurable stochastic kernels. The correspondent minimization problem is\n$$\n J^*(x):=\\inf_{\\pi}J^\\pi(x).\n$$\nA policy $\\hat\\pi$ is called optimal if $J^{\\hat\\pi} = J^*$.\n\nThe Chapter 9 of the book distinguishes two important cases: a positive case $g\\geq 0$ [P] and a negative case $g\\leq 0$ [N]. Under certain continuity assumptions known as \"lower semicontinuous model\", Definition 8.7, it holds that an optimal policy can be taken to be stationary and Borel measurable in case of [P].\n\nI wonder, whether under perhaps stronger condition one can obtain existence of optimal (or just $\\varepsilon$-optimal) Borel measurable stationary policies for the case [N]. For example, in my case I can assure that $J^*$ is …",
+  "lean": "theorem main :\n    (∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (A : Ω → ℝ), AEMeasurable A μ → (∀ᵐ ω ∂μ, A ω ∈ Set.Icc 0 (1 / 2)) →\n      Admissible (fun _ => ∫ ω, A ω ∂μ) (fun _ => ∫ ω, A ω ^ 2 ∂μ)) ∧\n    (∀ p q : ℕ → ℝ, Admissible p q → Summable (goodMass p q) ∧ success p q < 1) ∧\n    (∀ a : ℝ, 0 ≤ a → a ≤ 1 / 2 → Admissible (fun _ => a) (fun _ => a ^ 2)) ∧\n    (∀ a : ℝ, 0 < a → a ≤ 1 / 2 → stationarySuccess a = 1 / (1 + a)) ∧\n    (∀ ε : ℝ, 0 < ε → ∃ a : ℝ, 0 < a ∧ a ≤ 1 / 2 ∧ 1 - ε < stationarySuccess a) ∧\n    IsLUB {s : ℝ | ∃ p q : ℕ → ℝ, Admissible p q ∧ success p q = s} 1 ∧\n    stationarySuccess 0 = 0 ∧\n    (∀ a : ℝ, bellmanAtOptimum a ≤ 1 ∧ (bellmanAtOptimum a = 1 ↔ a = 0))",
+  "solution": {
+    "problem_id": "mo-124509",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175547#proofs/mo-124509.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:23:56.653795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:50Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2302.12644",
+  "title": "Synchronous deautoconvolution algorithm for discrete-time positive signals via I-divergence approximation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2302.12644",
+  "module": "OMAStatements.S_arxiv_2302_12644",
+  "file": "statements/arxiv-2302.12644.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2302.12644.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We pose the problem of the optimal approximation of a given nonnegative signal $y_t$ with the scalar autoconvolution $(x*x)_t$ of a nonnegative signal $x_t$, where $x_t$ and $y_t$ are signals of equal length.\n\nWe pose the problem of the optimal approximation of a given nonnegative signal $y_t$ with the scalar autoconvolution $(x*x)_t$ of a nonnegative signal $x_t$, where $x_t$ and $y_t$ are signals of equal length. The $\\mathcal{I}$-divergence has been adopted as optimality criterion, being well suited to incorporate nonnegativity constraints. To find a minimizer we derive an iterative descent algorithm of the alternating minimization type. The algorithm is based on the lifting of the original problem to a larger space, a relaxation technique developed by Csiszár and Tusnády in [Statistics \\& Decisions (S1) (1984), 205--237] which, in the present context, requires the solution of a hard partial minimization problem. We study the asymptotic behavior of the algorithm exploiting the optimality properties of the partial minimization problems and prove, among other results, that its limit points are Kuhn-Tucker points of the original minimization problem. Numerical experiments illustrate the results.",
+  "lean": "theorem main : ∀ (n : ℕ) (y : Fin (n + 1) → ℝ), (∀ i, 0 ≤ y i) → 0 < y 0 →\n    (minimizers y).Subsingleton",
+  "solution": {
+    "problem_id": "arxiv-2302.12644",
+    "handle": "pankajarm",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/10751#proofs/arxiv-2302.12644.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T03:08:22.223243+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:43Z"
+}

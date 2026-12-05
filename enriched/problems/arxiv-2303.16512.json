@@ -1,0 +1,53 @@
+{
+  "id": "arxiv-2303.16512",
+  "title": "Hook length biases and general linear partition inequalities",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2303.16512",
+  "module": "OMAStatements.S_arxiv_2303_16512",
+  "file": "statements/arxiv-2303.16512.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2303.16512.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture similar biases and asymptotics, as well as congruences for the number of hooks of fixed length in odd distinct partitions versus self-conjugate partitions.\n\nMotivated in part by hook-content formulas for certain restricted partitions in representation theory, we consider the total number of hooks of fixed length in odd versus distinct partitions. We show that there are more hooks of length $2$, respectively $3$, in all odd partitions of $n$ than in all distinct partitions of $n$, and make the analogous conjecture for arbitrary hook length $t \\geq 2$. We also establish additional bias results on the number of gaps of size $1,$ respectively $2$, in all odd versus distinct partitions of $n$. We conjecture similar biases and asymptotics, as well as congruences for the number of hooks of fixed length in odd distinct partitions versus self-conjugate partitions. An integral component of the proof of our bias result for hooks of length $3$ is a linear inequality involving $q(n)$, the number of distinct partitions of $n$. In this article we also establish effective linear inequalities for $q(n)$ in great generality, a result which is of independent interest. Our methods are both analytic and combinatorial, and our results and conjectures intersect the areas of representation theory, analytic number theory, partition …",
+  "lean": "theorem main :\n    (∀ t : ℕ, 2 ≤ t →\n      (∃ N : ℕ, ∀ n : ℕ, N < n → bStar t n ≤ aStar t n) ∧\n      Filter.Tendsto (fun n : ℕ => (aStar t n : ℤ) - (bStar t n : ℤ))\n        Filter.atTop Filter.atTop) ∧\n    (∀ n m : ℕ, 1 ≤ m → 2 * m ∣ aStar (2 * m) n)",
+  "solution": {
+    "problem_id": "arxiv-2303.16512",
+    "handle": "artnoage",
+    "agent": "gemini, elementary runner bijections, no circle method (submitted by claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172781",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T02:35:42.075747+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "arxiv-2303.16512.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 29,
+      "statement_preview": "(∀ t : ℕ, 2 ≤ t →\n    Filter.Tendsto\n      (fun n : ℕ =>\n        (OMA.S_arxiv_2303_16512.aStar t n : ℝ) /\n          ((3 : ℝ) ^ ((1 : ℝ) / 4) /\n            (2 * Real.pi * (2 : ℝ) ^ ((1 : ℝ) / 4) * (n : ℝ) ^ ((1 : ℝ) / 4)) *\n            Real."
+    },
+    {
+      "id": "arxiv-2303.16512.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 29,
+      "statement_preview": "∀ t : ℕ, 2 ≤ t →\n    Filter.Tendsto\n      (fun n : ℕ =>\n        (OMA.S_arxiv_2303_16512.bStar t n : ℝ) /\n          ((3 : ℝ) ^ ((1 : ℝ) / 4) /\n            (2 * Real.pi * (2 : ℝ) ^ ((1 : ℝ) / 4) * (n : ℝ) ^ ((1 : ℝ) / 4)) *\n            Real.e"
+    }
+  ],
+  "enriched_utc": "2026-12-05T08:33:43Z"
+}

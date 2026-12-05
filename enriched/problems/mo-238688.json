@@ -1,0 +1,36 @@
+{
+  "id": "mo-238688",
+  "title": "Hessian of distance function from a Jordan curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/238688",
+  "module": "OMAStatements.S_mo_238688",
+  "file": "statements/mo-238688.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238688.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $\\gamma$ is $C^2$ Jordan curve in $\\mathbf{R}^3$ and let $f(x)=d^2(x,\\gamma)$. Is there any known formula for the hessian of $f$ near $\\gamma$?",
+  "lean": "theorem main :\n    ∀ (γ : ℝ → EuclideanSpace ℝ (Fin 3)) (T : ℝ),\n      0 < T →\n      ContDiff ℝ 3 γ →\n      Function.Periodic γ T →\n      Set.InjOn γ (Set.Ico 0 T) →\n      (∀ t : ℝ, deriv γ t ≠ 0) →\n      ∃ (U : Set (EuclideanSpace ℝ (Fin 3)))\n        (π : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)),\n        IsOpen U ∧\n        Set.range γ ⊆ U ∧\n        (∀ x ∈ U,\n          π x ∈ Set.range γ ∧\n          dist x (π x) = Metric.infDist x (Set.range γ) ∧\n          ∀ y ∈ Set.range γ, dist x y = Metric.infDist x (Set.range γ) → y = π x) ∧\n        ContDiffOn ℝ 2 π U ∧\n        ContDiffOn ℝ 2 (fun y => Metric.infDist y (Set.range γ) ^ 2) U ∧\n        ∀ x ∈ U, ∀ v w : EuclideanSpace ℝ (Fin 3),\n          fderiv ℝ (fderiv ℝ (fun y => Metric.infDist y (Set.range γ) ^ 2)) x v w =\n            -2 * inner ℝ (fderiv ℝ (fderiv ℝ π) x v w) (x - π x)\n              + 2 * inner ℝ (w - fderiv ℝ π x w) (v - fderiv ℝ π x v)",
+  "solution": {
+    "problem_id": "mo-238688",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-238688.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:16.228804+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:42Z"
+}

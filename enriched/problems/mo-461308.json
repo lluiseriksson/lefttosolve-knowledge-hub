@@ -1,0 +1,36 @@
+{
+  "id": "mo-461308",
+  "title": "Geometry in $\\mathbb{R}^n$: angle between projections of a rectangle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/461308",
+  "module": "OMAStatements.S_mo_461308",
+  "file": "statements/mo-461308.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461308.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a hyper rectangle $R$ in $\\mathbb{R}^n$ defined by $|x_i|\\leq M_i$ for all $i\\leq n$.\nConsider a linear affine subspace $L$ of dimension $1\\leq k <n$ such that $L\\cap R\\neq \\emptyset$.\nFor all $x \\in R\\setminus L$, we define the point $x'\\in L\\cap R$ that minimizes the euclidian distance of $x$ to $L\\cap R$. We also denote by $x_{\\perp}$ the orthogonal projection of $x$ on $L$. If $\\alpha_x$ is the angle between the vectors $x'-x$ and $x_{\\perp}-x$, I would like to prove that $\\inf_{x\\in R\\setminus L} |\\cos(\\alpha_x)|>0$. Looking at dimension 2, it seems to me that this is a reasonable conjecture but I was not able to prove it. Can someone give a help please?",
+  "lean": "theorem main : ∀ (n k : ℕ), 1 ≤ k → k < n →\n    ∀ (M : Fin n → ℝ) (L : AffineSubspace ℝ (EuclideanSpace ℝ (Fin n))),\n    Module.finrank ℝ L.direction = k →\n    (rectangle M ∩ (L : Set (EuclideanSpace ℝ (Fin n)))).Nonempty →\n    ∃ ε : ℝ, 0 < ε ∧ ∀ x ∈ rectangle M, x ∉ L →\n      ∀ y ∈ rectangle M, y ∈ L → (∀ z ∈ rectangle M, z ∈ L → dist x y ≤ dist x z) →\n      ∀ p ∈ L, x-p ∈ L.directionᗮ →\n      ε ≤ |Real.cos (InnerProductGeometry.angle (y-x) (p-x))|",
+  "solution": {
+    "problem_id": "mo-461308",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-461308.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:12.291178+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:42Z"
+}

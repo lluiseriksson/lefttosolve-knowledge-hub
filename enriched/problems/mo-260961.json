@@ -1,0 +1,36 @@
+{
+  "id": "mo-260961",
+  "title": "Conformal Transformations that are Ricci Positive Invariant",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/260961",
+  "module": "OMAStatements.S_mo_260961",
+  "file": "statements/mo-260961.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260961.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there any known class of conformal transformations $\\phi : M \\to M$ of a riemannian/semi-riemanian manifold $(M,g)$ that have the property: $g$ is ricci-positive iff $\\phi^* g$ ricci positive?\n\nThere trivial answer is when $\\phi^* g = cg$ for a constant c. Do we know something more than that? It seems that there are some results for maps that preserve the ricci curvature at each point (e.g. http://www.sciencedirect.com/science/article/pii/S0021782407000839 ) \n\nIf we allow for not-conformal transformation is there something more we can say?",
+  "lean": "theorem main : ∀ (_ : 0 < n) [IsManifold 𝓘(ℝ,E n) ∞ M] (g : Tensor n M) (_ : ∀ p, (g p).IsSymm ∧ (g p).Nondegenerate) (_ : ∀ (s : E n → M), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E n) ∞ s → ∀ i j, ContDiff ℝ ∞ (fun x => coeff g s x i j)) (F : Diffeomorph 𝓘(ℝ,E n) 𝓘(ℝ,E n) M M ∞), positive g ↔ positive (pb F g)",
+  "solution": {
+    "problem_id": "mo-260961",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175585#proofs/mo-260961.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:27:02.46999+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:47Z"
+}

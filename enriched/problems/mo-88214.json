@@ -1,0 +1,37 @@
+{
+  "id": "mo-88214",
+  "title": "Quantum dynamics on varieties: asymptotic quantum trace distance on SHL varieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/88214",
+  "module": "OMAStatements.S_mo_88214",
+  "file": "statements/mo-88214.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-88214.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Question Asked\n\n Definition: the Second-Hand Lion trace distance $D_k$\n\n Let $\\mathcal{M}^{(kk)}_r$ be the set of $k\\times k$ complex matrices of rank $\\le r$ having unit trace norm. Then the Second-Hand Lion trace distance $D_k$ is by definition\n $$D_k = \n \\max_{M_1\\in \\mathcal{M}^{(kk)}_k}\\ \\,\n \\min_{M_2\\in \\mathcal{M}^{(kk)}_{k{-}1}}\\ \\,\\tfrac{1}{2} \\text{tr}\\,|M_1-M_2|$$\n\nThe question asked is, what is the asymptotic behavior of $D_k$ for $k\\gg1$?\n\nPhysics and Engineering Motivation\n\nThe set $\\mathcal{M}^{(kk)}_k$ is isomorphic to the quantum Hilbert space $\\mathbb{C}^{k^2}$, and the set $\\mathcal{M}^{(kk)}_{k{-}1}$ is an determinantal variety that we shall call the SHL variety of order $k-1$; and the SHL variety has a natural embedding in the larger Hilbert space.\n\nMoreover the Second-Hand Lion Theorem assures us:\n\n• The SHL variety of order $k-1$ has dimension $k^2-1$, that is, the SHL variety lacks precisely one dimension with respect to the embedding Hilbert space $\\mathbb{C}^{k^2}$.\n\n• The SHL variety of order $k-1$ is naturally equipped with algebraic coordinates that are well-suited to the efficient numerical integration of trajectories (both metric and symplectic) …",
+  "lean": "theorem main : ∀ k : ℕ, 2 ≤ k → ( (∀ (U V : Matrix.unitaryGroup (Fin k) ℂ) (d : Fin k → ℝ),\n    (∀ i, 0 ≤ d i) → (∑ i, d i) = 1 →\n    ∃ (b e : Fin k → ℂ), (∃ i, b i = 0) ∧ mass b = 1 ∧\n    rep U V (fun i => (d i : ℂ)) - rep U V b = rep U V e ∧ mass e / 2 ≤ 1 / (k : ℝ)) ∧\n    ∀ (B : M k) (U V : Matrix.unitaryGroup (Fin k) ℂ) (e : Fin k → ℂ), B.det = 0 →\n      (k : ℂ)⁻¹ • (1 : M k) - B = rep U V e → 1 / (2 * (k : ℝ)) ≤ mass e / 2)",
+  "solution": {
+    "problem_id": "mo-88214",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-88214.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:08:50.506123+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:33:28Z"
+}
