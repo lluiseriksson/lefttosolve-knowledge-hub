@@ -1,0 +1,36 @@
+{
+  "id": "mo-263791",
+  "title": "Concentration of sums of random matrices around the mean, in the Loewner order",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/263791",
+  "module": "OMAStatements.S_mo_263791",
+  "file": "statements/mo-263791.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-263791.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently, I have found myself interested in concentration properties of random matrices.\n\nSpecifically I would like to answer questions of the following sort\n\n Let $\\{X_i\\}_{i=1}^n$ be i.i.d. copies of a random symmetric positive definite matrix (with real entries), can we upper bound the quantity $\\mathbb{P}\\left(\\frac{1}{n}\\sum_{i=1}^nX_i \\ngeq \\frac{1}{2}\\mathbb{E}[X_1]\\right)$?.\n\nIn the above, we take refer to the Loewner order on matrices, that is,for two matrices $A,B$ we say that $A \\geq B$ if $A-B$ is a positive definite matrix.\n\nHowever, most of the literature deals with concentration of the eigenvalues of random matrices.\n\nSeveral relevant results can be found in Section 2.2.4.2 here. Specifically, Theorem 2.2.15 gives such a bound on the condition that $\\mathbb{E}[X_1] \\geq \\mu\\mathrm{I}$ for some $\\mu > 0$ \n\nIt seems to me that such a requirement is an artifact of the proof. It stands to reason that we could relax it.\n\nMy main inquiry is then, are there other such analogues for classic scalar inequalities (such as Bernstein's inequality) in the matrix setting? Ones which do not require that the relevant matrices be 'big' in a sense.\n\nSince the exponent function is not …",
+  "lean": "theorem main :\n    (∀ n : ℕ, 0 < n → ∀ b : ℝ, 0 ≤ b → b < 1 →\n    ∃ p lo hi : ℝ, 0 < p ∧ p < 1 ∧ 0 < lo ∧ lo < hi ∧\n      (1 - p) * lo + p * hi = 1 ∧ b < lowerTail n p lo hi) ∧\n    (∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (d : ℕ) [Nonempty (Fin d)] (X : Ω → Matrix (Fin d) (Fin d) ℝ),\n      (∀ i j, Integrable (fun ω => X ω i j) μ) → (∀ᵐ ω ∂μ, (X ω).PosDef) →\n      ∃ c : ℝ, 0 < c ∧ (entryMean μ X - c • 1).PosSemidef) ∧\n    (∀ (d n m : ℕ), 0 < n → 0 < m → ∀ (p : Fin m → ℝ),\n      (∀ a, 0 ≤ p a) → (∑ a, p a) = 1 →\n      ∀ A : Fin m → Matrix (Fin d) (Fin d) ℝ, (∀ a, (A a).PosDef) →\n      finiteFailure n p A ≤ ∑ a, Real.exp (-(n : ℝ) * p a / 8))",
+  "solution": {
+    "problem_id": "mo-263791",
+    "handle": "rhys-3",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174477#proofs/mo-263791.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:40:38.332811+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:51:00Z"
+}

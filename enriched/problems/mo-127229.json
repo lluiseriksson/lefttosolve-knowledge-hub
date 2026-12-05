@@ -1,0 +1,37 @@
+{
+  "id": "mo-127229",
+  "title": "Separation of Anti-Hole Inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/127229",
+  "module": "OMAStatements.S_mo_127229",
+  "file": "statements/mo-127229.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-127229.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given an undirected graph $G=(V,E)$ with no loops or multiple edges, a stable set is a set of vertices for which no two vertices are adjacent.\n\nAn induced subgraph $H$ of $G$ is called an odd-antihole when its complement is isomorphic to a cycle with odd length $\\geq 5$. \n\nBy using polyhedral approaches in order to search for a maximum stable set (which belongs to $NP$), one stumbles upon the anti-hole inequality:\n\nIdentifying any stable set with its characteristic 0/1-vector, all such vectors $x$ satisfy the anti hole inequality $x(H)\\leq 2$ for each antihole $H$.\n\nThe separation of the anti-hole inequality consists of determining whether a given node weight $x\\in [0,1]^{|V|}$ violates any antihole-inequalities and asks for a certificate if it does. \n\nSo far I've found that as in 2007, the question whether this separation belongs to $P$ was an open problem.\n\nI want to know if there has been any advances with this problem or whether there are any papers related to why it is difficult to prove either way. I can't seem to find any sources on the separation, my source from 2007 mentions this only briefly and sounds like it is common knowledge that this is an open problem, which …",
+  "lean": "theorem main : ∀ (V : Type) [DecidableEq V] (G : SimpleGraph V) (k : ℕ) (c : Fin k → V),\n    5 ≤ k → Odd k → Function.Injective c →\n    (∀ i j : Fin k, i ≠ j → (G.Adj (c i) (c j) ↔ ¬ CycAdj k i j)) →\n    ∀ S : Finset V, (∀ a ∈ S, ∀ b ∈ S, ¬ G.Adj a b) →\n      (Finset.univ.filter fun i : Fin k => c i ∈ S).card ≤ 2",
+  "solution": {
+    "problem_id": "mo-127229",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175891",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:42:40.735653+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:50:57Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-18372",
+  "title": "Algebraic Kneser conjecture?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/18372",
+  "module": "OMAStatements.S_mo_18372",
+  "file": "statements/mo-18372.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-18372.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that Kneser conjecture (now Lovasz theorem) claims that if the family of $k$-subsets (subsets of cardinality $k$) of given $(2k+d)$-set $M$, $d\\geq 1$ are colored into $d+1$ colors, then there are two disjoint $k$-subsets of the same color (easy to see that for $d+2$ colors it does not hold, say, if $M=\\{1,2,\\dots,2k+d\\}$, then color $K\\subset M$ to color $i\\in \\{1,2,\\dots,d+1\\}$ if $\\min K=i$ and color $K$ to color $d+2$ if $\\min K>d+1$).\n\nThis may be reformulated as follows (mad on first glance) way. Consider the (say, complex) non-commutative algebra $A$ with generators $g_1$, $g_2$, $\\dots$, $g_{2k+d}$ and relations $g_ixg_i=0$ for each $i=1,2,\\dots,2k+d$ and each $x\\in A$. This algebra is naturally graded by degree of monomials in $g_i$'s. Denote by $A_k$ homogeneous component of degree $k$. Note that if $A_k\\ni x=\\sum_{K} c(K)g(K)$ (here $K$ runs over $k$-subsets of index set $\\{1,2,\\dots,2k+d\\}$, $g(K):=g_{a}g_{b}g_{c}\\dots $ for $K=\\{ a < b < c\\dots \\} $, $C(K)$ are some complex coefficients), then $x^2=0$ iff no two $K$'s with $c(K)\\ne 0$ are disjoint. So, the Kneser conjecture is equivalent to the following statement:\n\nnot any element $A_k$ is a some of $d+1$ …",
+  "lean": "theorem main : ∀ k d : ℕ, 1 ≤ d → ∀ A B : Finset (Fin (2 * k + d)),\n    A.card = k → B.card = k → Disjoint A B → A ≠ B → col A ≠ col B",
+  "solution": {
+    "problem_id": "mo-18372",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175937",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:46:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:50:39Z"
+}

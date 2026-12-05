@@ -1,0 +1,36 @@
+{
+  "id": "mo-482514",
+  "title": "Tighter Freedman's inequality for a special martingale difference sequence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/482514",
+  "module": "OMAStatements.S_mo_482514",
+  "file": "statements/mo-482514.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482514.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_{1}, \\ldots, X_{T} \\in \\{0, 1\\}$ be a sequence of Boolean random variables with\n$$\n\\mathbb{E}[X_{t} | X_{1}, \\dots, X_{t - 1}] = p_{t}.\n$$\nConsider the sequence $Y_{t} := X_{t} - p_{t}$ (which can be written as a Martingale Difference sequence since $\\mathbb{E}[Y_{t} | X_{1}, \\dots, X_{t - 1}] = 0$). An application of Freedman's inequality yields that for a fixed $\\delta \\in [0, 1]$,\n$$\n\\bigg|\\sum_{t = 1} ^ {T} Y_{t}\\bigg| \\le \\mu V_{Y} + \\frac{1}{\\mu} \\log \\frac{2}{\\delta}\n$$ with probability $\\ge 1 - \\delta$, for any $\\mu \\in [0, 1]$ (referencing Theorem 1 in this paper; the proof is correct), where\n$$\nV_{Y} := \\sum_{t = 1} ^ T \\mathbb{E}[Y_{t}^2 | X_{1}, \\dots, X_{t - 1}] = \\sum_{t = 1} ^ {T} p_{t}(1-p_{t}).\n$$ However, clearly, this is not tight by simply considering the following construction: for a fixed large $N \\in \\mathbb{N}$, let\n$$\np_t =\n\\begin{cases}\n\\frac{1}{N}, &t=1\\\\\n0 & t \\ge 2,\n\\end{cases}\n$$\nso that $Y_{1} = 1 - \\frac{1}{N}$ with probability $\\frac{1}{N}$ and $\\frac{-1}{N}$ with probability $1 - \\frac{1}{N}$, and $Y_{t} = 0$ for all $t \\ge 2$.\n\nFor this sequence, Freedman's inequality above yields that\n$$\n\\bigg|\\sum_{t = 1} ^ {T} Y_{t}\\bigg| \\le \\mu \\cdot …",
+  "lean": "theorem main : (∀ (T : Tree) (r : ℝ) (k : ℕ), 0≤r →\n    prob T (fun w => rareMass T w≤r ∧ r+k< |centered T w|) ≤ min 1 (bound r (k+1)) ∧\n    prob T (fun w => variance T w≤r ∧ 2*r+k< |centered T w|) ≤ min 1 (bound (2*r) (k+1))) ∧\n    ∀ N : ℕ, 3≤N → ∃ q : Icc (0:ℝ) (1/2), q.1=1/(N:ℝ) ∧\n      prob (singleTrial q) (fun w => |centered (singleTrial q) w|≤1/(N:ℝ))=1-1/(N:ℝ) ∧\n      prob (singleTrial q) (fun w => 1/(N:ℝ)< |centered (singleTrial q) w|)=1/(N:ℝ)",
+  "solution": {
+    "problem_id": "mo-482514",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174778#proofs/mo-482514.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:43:57.901637+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:50:43Z"
+}

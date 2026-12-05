@@ -1,0 +1,37 @@
+{
+  "id": "mo-60191",
+  "title": "Maximum of a function on $d-$dimensional convex compact sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/60191",
+  "module": "OMAStatements.S_mo_60191",
+  "file": "statements/mo-60191.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-60191.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal C_d$ denote the set of all $d-$dimensional convex compact subsets with \nbarycenter at the origin of the $d$-dimensional Euclidean space $\\mathbb E^d$. Given an\nelement $C\\in\\mathcal C_d$ with boundary $\\partial C$, define $\\Sigma_0\\subset\n\\partial C$ by $\\Sigma_0=\\partial C\\cap(-\\partial C)$. The complement $\\partial C\\setminus\n\\Sigma_0$ is open and can be partitioned into two open subsets \n$\\Sigma_\\pm$ defined by \n$$\\Sigma_-=\\lbrace P\\in\\partial C\\vert -P\\in\\mathrm{Int}(C)\\rbrace$$\nand \n$$\\Sigma_+=\\lbrace P\\in \\partial C\\vert -P\\not\\in C\\rbrace\\ .$$\nSet $\\rho(C)=\\mathrm{Area}(\\Sigma_+)/\\mathrm{Area}(\\Sigma_-)$\n(using the convention $\\rho(C)=1$ if $\\Sigma_+=\\Sigma_-=\\emptyset$ which happens exactly if\n$C$ is centrally symmetric) where $\\mathrm{Area}(\\Sigma_\\pm)$ is the $(d-1)$ dimensional \narea.\n\nThe function $\\rho:\\mathcal C_d\\longrightarrow [1,\\infty)$ \nis invariant under the action of the linear group on $\\mathcal C_d$ and is bounded.\nWhat is its maximal value (and on which convex sets is it achieved)?\n\nAdded: My argument for the invariance under the linear group is flawed. I am also no longer\nsure that $\\rho$ is bounded (my proof used invariance under the linear …",
+  "lean": "theorem main : (∀ (k : ℕ) (r : ℝ), ∃ C : Set (E k),\n    IsCompact C ∧ Convex ℝ C ∧ (0 : E k) ∈ interior C ∧\n    (∫ x in C, x) = 0 ∧\n    0 < (μH[(k : ℝ)+2] {p ∈ frontier C | -p ∈ interior C}).toReal ∧\n    r < (μH[(k : ℝ)+2] {p ∈ frontier C | -p ∉ C}).toReal /\n      (μH[(k : ℝ)+2] {p ∈ frontier C | -p ∈ interior C}).toReal) ∧\n    (∀ r : ℝ, r < 3 → ∃ C : Set (EuclideanSpace ℝ (Fin 2)),\n    IsCompact C ∧ Convex ℝ C ∧ (0 : EuclideanSpace ℝ (Fin 2)) ∈ interior C ∧ (∫ x in C, x) = 0 ∧\n    0 < (μH[1] {p ∈ frontier C | -p ∈ interior C}).toReal ∧\n    r < (μH[1] {p ∈ frontier C | -p ∉ C}).toReal /\n      (μH[1] {p ∈ frontier C | -p ∈ interior C}).toReal) ∧\n    (∀ K : Set (EuclideanSpace ℝ (Fin 2)), IsCompact K → Convex ℝ K → (interior K).Nonempty →\n    (∫z in K,z)=0 → (∃n : ℕ, ∃a b : Fin n→(EuclideanSpace ℝ (Fin 2)), frontier K=⋃i,segment ℝ (a i) (b i)) →\n    K≠ -K → 0<(μH[1] {z∈frontier K | -z∈interior K}).toReal ∧\n    (μH[1] {z∈frontier K | -z∉K}).toReal / (μH[1] {z∈frontier K | -z∈interior K}).toReal < 3)",
+  "solution": {
+    "problem_id": "mo-60191",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174778#proofs/mo-60191.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:43:59.643491+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:50:57Z"
+}

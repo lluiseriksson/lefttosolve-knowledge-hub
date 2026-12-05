@@ -1,0 +1,37 @@
+{
+  "id": "mo-139960",
+  "title": "Row subset selection of matrix to optimize condition number",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/139960",
+  "module": "OMAStatements.S_mo_139960",
+  "file": "statements/mo-139960.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-139960.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a matrix $\\mathbf{A} \\in \\mathbb{C}^{N\\times M}$ with $N \\gg M$. This matrix results from a linear equation system and has a certain structure (however, I do not think that details provide any advantages).\n\nThis matrix should be solved via LS using $L \\gt M \\ll N$ rows. Choosing a consecutive set of rows results in a terribly defined matrix (huge condition nr.) but selecting the rows at random seems to give good results. Is there a way to figure out the best possible rows for minimum condition nr without $\\mathcal{O}(N^M)$?\n\nI found the same question regarding columns and the reference to Tropp's paper here: Optimizing the condition number. Is there something similar for the case of rows? Does the same apply if I just transpose $\\mathbf{A}$ or is this misleading?",
+  "lean": "theorem main :\n    (∀ {L M : ℕ} (A : Matrix (Fin L) (Fin M) ℂ) (K : ℝ),\n      window (A.conjTranspose*A) K ↔ window (A.transpose*A.transpose.conjTranspose) K) ∧\n    (∀ {n : ℕ}, 0 < n → ∀ (a : Fin n → ℕ),\n      (∃ P : Finset (Fin n), 2*(∑ i ∈ P, a i) = ∑ i, a i) ↔\n      ∃ S : Finset (Rows n), S.card = 3*n ∧ window (selectedComplexGram (encoded a) S) 1) ∧\n    (∀ {n : ℕ} (a : Fin n → ℕ) (i : Rows n) (j : Fin 2),\n      |encoded a i j| ≤ 2*(radix a:ℤ)^(2*n))",
+  "solution": {
+    "problem_id": "mo-139960",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174778#proofs/mo-139960.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:43:54.285643+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:50:44Z"
+}

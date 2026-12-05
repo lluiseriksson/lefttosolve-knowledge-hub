@@ -1,0 +1,37 @@
+{
+  "id": "mo-227865",
+  "title": "Characterizing subgroups of R^n with dense factors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/227865",
+  "module": "OMAStatements.S_mo_227865",
+  "file": "statements/mo-227865.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-227865.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that (additive) subgroups of $\\mathbb{R}^n$ are products of discrete subgroups (lattices) by dense subgroups in subspaces. My question is the following: given a generator set of $p$ vectors (obviously $p>n$), can one tell (i) whether there will be dense factors, if so (ii) what their dimensions will be (i.e. the dimension of the subspace it is dense in) and (iii) give a basis of these subsets in terms of the generator set. \nThis answer is probably more algorithmic than explicit, but I am looking at specific examples in $\\mathbb{R}^3$ (where the generators are two orthonormal frames), so hopefully one might say something conclusive there.\n\nTo clarify what I mean by an algorithm (thanks @Ycor), let me quote the (trivial) example of $n=1$, $p=2$. My \"algorithm\" would go as follows: are the two generators commensurable? If not, the subgroup is dense. Similarly, if all vectors in the generator set have rationals coordinates, then I know that the subgroup is a lattice. I do not wish for a computer automated procedure (otherwise, one would go into the problems of representing numbers, etc. which is not my goal). I want either a direct criterion, or a deciding procedure, …",
+  "lean": "theorem main :\n    (∀ a b : ℝ, Irrational (a / b) →\n      Dense (AddSubgroup.closure ({a, b} : Set ℝ) : Set ℝ)) ∧\n    (∀ (n : ℕ) (S : Finset (Fin n → ℚ)),\n      DiscreteTopology (AddSubgroup.closure\n        ((fun v : Fin n → ℚ => fun i => (v i : ℝ)) '' (S : Set (Fin n → ℚ)))))",
+  "solution": {
+    "problem_id": "mo-227865",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175855",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:42:38.616148+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:50:59Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-302535",
+  "title": "Closed form for integer series from enumerative geometry problem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/302535",
+  "module": "OMAStatements.S_mo_302535",
+  "file": "statements/mo-302535.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302535.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a closed form for the following integer sequence:\n\n$$\n1,6,145,8806,830622,100317140,14342519633,2325250316950,...\n$$\n\nThis is the degree of the $2n$-th power of the Schubert class $\\sigma_{2,2}$ for a $2\\times 2$-box on the Grassmannian $Gr(4,2n+4)$, for $n=1,2,....$ Alternatively, it is the number of projective 3-planes intersecting $2n$ general projective $(2n-1)$-dimensional subspaces in $\\mathbb{P}^{2n+3}$ in a line. The enumerative problem was discussed in a paper of Finashin and Kharlamov: \n\n• S. Finashin and V. Kharlamov. Abundance of 3-planes in real projective hypersurfaces. Arnold Math. J. 1 (2015), Page 171-199. (link to paper on arXiv)\n\nThere are some integral formulas and growth estimates in that paper, but not really a closed formula (sorry, but integral expressions don't count for me). I also checked, but OEIS doesn't seem to know the series (or slight variations of it).\n\nI would also be interested in combinatorial interpretations of the numbers. For reasons discussed in the paper of Finashin and Kharlamov, there are some (though weak) relations to Catalan numbers.",
+  "lean": "theorem main : ∀ n : ℕ, degree n =\n    ∑ p : Equiv.Perm (Fin 4), (Equiv.Perm.sign p : ℤ) * (count n p : ℤ)",
+  "solution": {
+    "problem_id": "mo-302535",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175941",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:46:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:50:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-342016",
+  "title": "Algorithm to check a conjectural value for the rank of a large matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/342016",
+  "module": "OMAStatements.S_mo_342016",
+  "file": "statements/mo-342016.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342016.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Feel free to suggest a different title, I'm not sure how to phrase this. I'm in the following somewhat specific situation: \n\nI'm checking a conjecture which at the end of the day boils down to the computation of the rank of a large but very very sparse matrix with integer coefficients. The matrix is rectangular, of size roughly $n\\times 2n$ for a somewhat scary value of $n$. Crucially, I know an upper bound $r$ for that rank, and crucially again the conjecture I'm trying to verify state that the rank is, in fact, exactly $r$. The bad news is that the conjectural $r$ is pretty close to $n$ (ie $n$ is more than a million, while $n-r$ is expected to be 34...)\n\n What is the cleverest algorithm to check this ?\n\nA fairly usual trick is to work modulo some small prime $p$ since it can only decreases the rank (so that if I do find exactly $r$ I know I'm done). Another idea is that it would be enough to find, maybe randomly, $r$ linearly independent rows or columns, and if $r$ was much smaller than $n$ I think it would indeed be much more efficient than actually computing the rank, but in my situation I'm not entirely sure it would. In particular, I'm wondering if there's a known way to …",
+  "lean": "theorem main : ∀ {n m r : ℕ} (A : Matrix (Fin n) (Fin m) ℤ),\n    r ≤ n → (A.map (Int.castRingHom ℚ)).rank ≤ r →\n    ((A.map (Int.castRingHom ℚ)).rank = r ↔\n      ∃ (U : Matrix (Fin n) (Fin (n-r)) ℤ) (d : Fin m → ℤ) (p : ℕ),\n        p.Prime ∧ ((completion A d U).det : ZMod p) ≠ 0) ∧\n    (∀ (U : Matrix (Fin n) (Fin (n-r)) ℤ) (d : Fin m → ℤ)\n       (p : ℕ) [Fact p.Prime] (T : Matrix (Fin n) (Fin n) (ZMod p)) (u v : Fin n → ZMod p),\n      (shiftedHankel (T * ((completion A d U).map (Int.castRingHom (ZMod p)))) u v).det ≠ 0 →\n        (A.map (Int.castRingHom ℚ)).rank = r)",
+  "solution": {
+    "problem_id": "mo-342016",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174778#proofs/mo-342016.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:43:56.387913+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:50:43Z"
+}

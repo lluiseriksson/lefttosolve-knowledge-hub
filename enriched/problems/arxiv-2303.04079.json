@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2303.04079",
+  "title": "An extension theorem for signotopes",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2303.04079",
+  "module": "OMAStatements.S_arxiv_2303_04079",
+  "file": "statements/arxiv-2303.04079.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2303.04079.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Moreover, we conjecture that in all even ranks $r \\geq 4$ there exist signotopes which are not extendable for two prescribed points.\n\nIn 1926, Levi showed that, for every pseudoline arrangement $\\mathcal{A}$ and two points in the plane, $\\mathcal{A}$ can be extended by a pseudoline which contains the two prescribed points. Later extendability was studied for arrangements of pseudohyperplanes in higher dimensions. While the extendability of an arrangement of proper hyperplanes in $\\mathbb{R}^d$ with a hyperplane containing $d$ prescribed points is trivial, Richter-Gebert found an arrangement of pseudoplanes in $\\mathbb{R}^3$ which cannot be extended with a pseudoplane containing two particular prescribed points. In this article, we investigate the extendability of signotopes, which are a combinatorial structure encoding a rich subclass of pseudohyperplane arrangements. Our main result is that signotopes of odd rank are extendable in the sense that for two prescribed crossing points we can add an element containing them. Moreover, we conjecture that in all even ranks $r \\geq 4$ there exist signotopes which are not extendable for two prescribed points. Our conjecture is supported by examples in ranks 4, 6, 8, 10, and 12 that were found with a SAT based approach.",
+  "lean": "theorem main :\n    ∀ r : ℕ, 4 ≤ r → Even r →\n      ∃ (n : ℕ) (s : Signs n), IsSignotope r s ∧\n        ∃ A B : Finset (Fin n), A.card = r - 1 ∧ B.card = r - 1 ∧\n          Disjoint A B ∧ ¬ ExtendsAt r s A B",
+  "solution": {
+    "problem_id": "arxiv-2303.04079",
+    "handle": "Goodideax",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175954",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T04:46:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:50:51Z"
+}

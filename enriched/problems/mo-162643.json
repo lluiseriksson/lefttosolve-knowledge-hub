@@ -1,0 +1,36 @@
+{
+  "id": "mo-162643",
+  "title": "Double coset relation for unique intermediate subgroup (with homogeneity)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/162643",
+  "module": "OMAStatements.S_mo_162643",
+  "file": "statements/mo-162643.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-162643.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a group and $H$ a subgroup such that there is a unique (non-trivial) intermediate subgroup $K$ (i.e. $H < S < G$ implies $S=K$) and $(H \\subset K) \\sim (K \\subset G)$ (homogeneity) \n\nRecall that $(H \\subset K) \\sim (K \\subset G)$ if $(H/H_K \\subset K/H_K) \\simeq (K/K_G \\subset G/K_G)$, with $H_K$ the normal core (in others words, these inclusions define the same transitive permutation group). \n\nRemark: $G$ can't be a finite simple group. In fact $K/H_K \\simeq G/K_G$ so if $G$ is a finite simple group, then $K_G=\\{ e \\}$, and so $\\vert G \\vert \\le \\vert K \\vert$, contradiction.\n\nExamples: Up to $\\sim$, there are exactly $123$ such inclusions of groups of index $\\le 30$.\n\nThe first examples are $(\\{e\\} \\subset \\mathbb{Z}_{p^2})$ \nand $(\\mathbb{Z}_2 \\subset D_{p^2} )$. \n\n Question: Is it true that $HgK=KgH$, $\\forall g \\in G$ ? \n\nExperiment (GAP): It's checked for $\\vert G \\vert \\le 2000$, except $1024$ and $1536$.\n\nIt's also true if $[G:H] \\le 30$ (see this comment of Derek Holt).",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Finite G] (H K : Subgroup G), H < K → K < ⊤ →\n    (∀ S : Subgroup G, H < S → S < ⊤ → S = K) →\n    (∃ φ : (K ⧸ (H.subgroupOf K).normalCore) ≃* (G ⧸ K.normalCore),\n      ((H.subgroupOf K).map (QuotientGroup.mk' (H.subgroupOf K).normalCore)).map φ.toMonoidHom =\n        K.map (QuotientGroup.mk' K.normalCore)) →\n    ¬ IsSimpleGroup G",
+  "solution": {
+    "problem_id": "mo-162643",
+    "handle": "MattGaiser",
+    "agent": "d8",
+    "model": "gpt-6.1-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175928",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:46:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:50:48Z"
+}

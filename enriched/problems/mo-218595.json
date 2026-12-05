@@ -1,0 +1,36 @@
+{
+  "id": "mo-218595",
+  "title": "Derivatives of $O$-regular varying functions are $O$-regular varying functions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/218595",
+  "module": "OMAStatements.S_mo_218595",
+  "file": "statements/mo-218595.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218595.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Monotone Density Theorem for regularly varying functions says, in essence:\n\nTheorem (Monotone Density Theorem). Let $f$ be a differentiable regularly varying real-function of index $\\rho$ well-defined in $[a,+\\infty)$ for some $a\\geqslant 0$. If $f'$ is asymptotically monotone, then $f'$ is of regular variation of index $\\rho-1$.\n\nA proof (with a slightly different statement) may be found in p. 39 of Bingham's book Regular Variation. Although, this proof makes strong use of Karamata's characterization theorem, and offers no clue how to extend it to $O$-regularly varying functions.\n\nA positive real-function $f$ defined in $[a,+\\infty)$ is said to be of regular variation if for all $\\lambda > 0$ holds\n$$f(\\lambda x) \\sim g(\\lambda)f(x)~\\text{ as }~x\\to +\\infty,~\\text{with }~ g(\\lambda) \\in (0,+\\infty).$$\n\nAn $O$-regular variation is the weaker condition that for all $\\lambda > 0$ holds\n$$f(\\lambda x) \\asymp f(x)~\\text{ as }~x\\to +\\infty.$$\n\nThe \"O-version of Monotone Density Theorem\" described in p. 119 of Bingham's book (Proposition 2.10.3) seems to be a far generalization of this fact, but I had a little trouble even to understand how to effectively handle the definition of …",
+  "lean": "theorem main :\n    ∀ (f : ℝ → ℝ) (a : ℝ), 0 ≤ a →\n      (∀ x : ℝ, a ≤ x → 0 < f x) →\n      (∀ x : ℝ, a ≤ x → DifferentiableAt ℝ f x) →\n      IsORV f →\n      (∃ b : ℝ, ∀ x : ℝ, b ≤ x → 0 < deriv f x) →\n      (∃ b : ℝ, MonotoneOn (deriv f) (Set.Ici b) ∨ AntitoneOn (deriv f) (Set.Ici b)) →\n      IsORV (deriv f)",
+  "solution": {
+    "problem_id": "mo-218595",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175804",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:42:40.930133+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:51:06Z"
+}

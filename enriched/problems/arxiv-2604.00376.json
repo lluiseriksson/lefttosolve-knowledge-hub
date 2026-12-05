@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2604.00376",
+  "title": "Integral conditions for overdetermined free boundary problems: necessity, insufficiency, and range-corrected radial equivalence",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2604.00376",
+  "module": "OMAStatements.S_arxiv_2604_00376",
+  "file": "statements/arxiv-2604.00376.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2604.00376.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The positive results are all radial or model-explicit; the natural integral conditions fail to be sufficient for radial existence, and the question of their sharpness in the non-radial class remains open.\n\nWe separate rigorously what is necessary, what is sufficient, and what is neither for the integral conditions associated with the overdetermined free boundary problems $QS(f,g)$ (Laplacian, quadrature surfaces) and $B(f,g)$ (bi-Laplacian, Kirchhoff--Love plates) with non-constant boundary data $g$. The integral conditions are the natural extension of the constant-datum criteria of \\cite{Barkatou2010,Barkatou2020}. The positive results are all radial or model-explicit; the natural integral conditions fail to be sufficient for radial existence, and the question of their sharpness in the non-radial class remains open. Every quantitative statement below is established either in the radially parametrized class $\\mathcal{O}_C^{\\rm rad}$ or in an explicit radial model.",
+  "lean": "theorem main :\n    ∀ a : ℝ, 0 < a → a < 1 / 3 →\n      4 * Real.pi * a <\n        (MeasureTheory.volume (Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1)).toReal ∧\n      ∀ radius : ℝ, 1 < radius → ¬ ∃ profile, IsRadialSolution a radius profile",
+  "solution": {
+    "problem_id": "arxiv-2604.00376",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175858",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T04:42:41.404+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:50:52Z"
+}

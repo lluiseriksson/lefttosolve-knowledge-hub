@@ -1,0 +1,37 @@
+{
+  "id": "mo-381907",
+  "title": "Equitable 4-colorings of planar triangulations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/381907",
+  "module": "OMAStatements.S_mo_381907",
+  "file": "statements/mo-381907.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381907.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In an\nequitable coloring\nof a graph $G$, the number of vertices in each color class differ\nby at most $1$.\nFor example, left below is not an equitable coloring, while the\nright graph is equitably colored.\n\n(I don't know if there is an equitable coloring for the left graph.\nChanging the topmost 3 to a 4 makes it more balanced but still\nnot equitable.)\n\nQ. Are there structural properties for planar\ntrianguations that guarantee the existence of an equitable\n$4$-coloring?\n\nBy a triangulation I mean all faces, but possibly not the outer face,\nare triangles (as in the above examples).\n[As per @GordonRoyle's comment, these are known in the literature as\n\"near triangulations.\"]\nIt is relatively easy to identify classes of triangulations\nthat cannot be equitably colored, e.g., wheel graphs:\n\nBut I am finding it more difficult to identify classes that can be\nequitably $4$-colored.\nThere is literature on equitable coloring of planar graphs,\nbut often triangulations are excluded.1\nMy sense is that it should be easier for triangulations.\n\n1\nNakprasit, Keaitsuda, and Kittikorn Nakprasit.\n\"Equitable colorings of planar graphs without short cycles.\"\nTheoretical Computer Science 465 (2012): …",
+  "lean": "theorem main : ∀ n : ℕ, 7 ≤ n → ¬ ∃ c : Fin (n + 1) → Fin 4, IsEquitable4 n c",
+  "solution": {
+    "problem_id": "mo-381907",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175806",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:39:16.94493+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:50:50Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-236328",
+  "title": "Average nastiness of a Newton polytope",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/236328",
+  "module": "OMAStatements.S_mo_236328",
+  "file": "statements/mo-236328.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236328.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a Newton polytope $P$ inside the $d$-scaled simplex ( i.e $\\alpha \\in P \\implies | \\alpha |=d $ ), then we define the following quantity:\n\n$$ P(x)= \\left( \\sum_{\\alpha \\in P} \\binom{d}{\\alpha} x^{2\\alpha} \\right)^{\\frac{1}{2}}$$\n\nhere we use multi-index notation $\\binom{d}{\\alpha}=\\frac{d!}{\\alpha_1! \\alpha_2!\\ldots \\alpha_n!}$ and $x^{2\\alpha}=x_1^{2\\alpha_1} x_2^{2\\alpha_2} \\ldots x_n^{2\\alpha_n}$. \n\nFor instance if $P$ is the full simplex then $P(x)^2=(x_1^2+x_2^2+\\ldots+x_n^2)^d$. Now assume we impose mild assumptions on $P$ that guarantees $P(x) > 0$ for all $x \\in S^{n-1}$. We define \n\n$$ A_p= \\int_{S^{n-1}} \\frac{1}{P(x)^{n-1}} \\sigma(x) $$\n\nwhere $\\sigma$ is the rotation invariant measure on $S^{n-1}$ with $\\sigma(S^{n-1})=1$. \nI need an idea to bound $A_P$ from up. I even appreciate concrete examples that you can suggest in which case we can bound $A_P$ from up. \nThis quantity $A_P$ helps to control computationwise how nasty can a polynomial system created out of $n-1$ polynomials with support $P$ be.",
+  "lean": "theorem main : ∀ (n d : ℕ), 2 ≤ n → 1 ≤ d → ∀ P : Set (Fin n → ℝ), Convex ℝ P → (∀ a ∈ P, (∀ i, 0 ≤ a i) ∧ ∑ i, a i = d) → (∀ x : Sphere n, 0 < value d P x.val) → ∀ μ : Measure (Sphere n), IsProbabilityMeasure μ → (∫ x, 1 / (value d P x.val) ^ (n-1) ∂μ) = 1",
+  "solution": {
+    "problem_id": "mo-236328",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174470#proofs/mo-236328.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:40:16.34081+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:51:02Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-486349",
+  "title": "Invariant measures with uniform projection in hyperbolic toral automorphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/486349",
+  "module": "OMAStatements.S_mo_486349",
+  "file": "statements/mo-486349.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486349.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mu$ be an invariant probability measure of a hyperbolic toral automorphism (i.e., cat map) $M$ on the two-dimensional torus $\\Bbb T^2$. Suppose that the projection of $\\mu$ onto the $x$-axis coincides with the Lebesgue measure. Then must $\\mu$ be the Lebesgue measure on $\\Bbb T^2$?",
+  "lean": "theorem main :\n    ¬ (∀ (a b c d : ℤ),\n      ((a*d-b*c = 1 ∧ 2 < |a+d|) ∨ (a*d-b*c = -1 ∧ a+d ≠ 0)) →\n      ∀ μ : Measure (UnitAddCircle × UnitAddCircle), IsProbabilityMeasure μ →\n        Measure.map (fun x : UnitAddCircle × UnitAddCircle =>\n          (a • x.1 + b • x.2, c • x.1 + d • x.2)) μ = μ →\n        Measure.map Prod.fst μ = AddCircle.haarAddCircle →\n        μ = AddCircle.haarAddCircle.prod AddCircle.haarAddCircle)",
+  "solution": {
+    "problem_id": "mo-486349",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175906",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:42:40.585037+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:51:06Z"
+}

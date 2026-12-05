@@ -1,0 +1,36 @@
+{
+  "id": "mo-108694",
+  "title": "questions about the Riemann-Lebesgue integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/108694",
+  "module": "OMAStatements.S_mo_108694",
+  "file": "statements/mo-108694.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-108694.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(Assume Countable Choice.)\n\nGeneralizing arxiv.org/pdf/math/9903103 and www.um.es/beca/papers/BirkhoffBourgain.pdf,\n\nthe Riemann-Lebesgue integral can be defined as follows:\n\nFor $V$ a real $(\\text{T}_0)$ topological vector space, $\\Omega$ the underlying set of a measure space with measure $\\mu$,\n\n$\\: f : \\Omega \\to V \\:$ a function, and $v$ a vector, $\\;\\; \\displaystyle\\int f \\: = \\: v \\;\\;$ if and only if\n\nfor all open subsets $U$ of $V$, if $\\:v\\in U\\:$ then there exists a countable partition $\\Gamma\\hspace{0.01 in}'$ of $\\:\\Omega\\:$ into non-empty measurable pieces such that [[for all members $x$ of $\\Omega$, if $x\\hspace{0.02 in}$'s piece has infinite measure then $\\:f(x)$\n\nis the zero vector] and [for all countable refinements $\\Gamma$ of $\\Gamma\\hspace{0.01 in}'$, for all choice functions $\\: c : \\Gamma \\to \\Omega \\:$, $\\:$ $\\: \\displaystyle\\sum_{S\\in \\Gamma}\\:(\\mu(S) \\cdot f(c(S))) \\:$ converges unconditionally to an element of $U$]].\n\nSince the definitions provided in both those sources do use refinements and not just $\\Gamma\\hspace{0.01 in}'$, presumably something would go wrong otherwise. $\\:$ I notice that the only way something can go wrong from that is if uniqueness …",
+  "lean": "theorem main :\n    (∃ (V : Type) (_ : AddCommGroup V) (_ : Module ℝ V) (_ : TopologicalSpace V)\n        (_ : IsTopologicalAddGroup V) (_ : ContinuousSMul ℝ V) (_ : T0Space V)\n        (Ω : Type) (_ : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω)\n        (f : Ω → V) (v₁ v₂ : V),\n        v₁ ≠ v₂ ∧ HasNoRefRLIntegral μ f v₁ ∧ HasNoRefRLIntegral μ f v₂) ∧\n    (∀ (V : Type) [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]\n        [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] [T0Space V] [LocallyConvexSpace ℝ V]\n        (Ω : Type) [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\n        (f : Ω → V) (v₁ v₂ : V),\n        HasNoRefRLIntegral μ f v₁ → HasNoRefRLIntegral μ f v₂ → v₁ = v₂) ∧\n    (∃ (V : Type) (_ : AddCommGroup V) (_ : Module ℝ V) (_ : TopologicalSpace V)\n        (_ : IsTopologicalAddGroup V) (_ : ContinuousSMul ℝ V) (_ : T0Space V)\n        (_ : LocallyConvexSpace ℝ V)\n        (Ω : Type) (_ : MeasurableSpace Ω) (μ : MeasureTheory.Measure Ω)\n        (f : Ω → V) (v : V),\n        HasFinSubRLIntegral μ f v ∧ ¬ HasRLIntegral μ f v)",
+  "solution": {
+    "problem_id": "mo-108694",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171626#proofs/mo-108694.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:38:13.490581+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:50:48Z"
+}

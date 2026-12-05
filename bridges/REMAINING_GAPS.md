@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-05T04:40:11Z` (Cycle #165).
+Updated `2026-12-05T04:51:13Z` (Cycle #166).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,9 +67,9 @@ Updated `2026-12-05T04:40:11Z` (Cycle #165).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `561` steps solved in last 24h (`3874` total solved steps)
+- **`Erdos1052.erdos_1052`**: `563` steps solved in last 24h (`3872` total solved steps)
 - **`Erdos101.erdos_101`**: `148` steps solved in last 24h (`1241` total solved steps)
-- **`Erdos396.erdos_396`**: `122` steps solved in last 24h (`969` total solved steps)
+- **`Erdos396.erdos_396`**: `121` steps solved in last 24h (`970` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `113` steps solved in last 24h (`984` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `23` steps solved in last 24h (`124` total solved steps)
 - **`Green14.W_3_15`**: `15` steps solved in last 24h (`48` total solved steps)
@@ -77,23 +77,23 @@ Updated `2026-12-05T04:40:11Z` (Cycle #165).
 - **`Erdos1.erdos_1.variants.least_N_9`**: `13` steps solved in last 24h (`332` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `11` steps solved in last 24h (`41` total solved steps)
 - **`CongruentNumber.Tunnell_odd`**: `11` steps solved in last 24h (`12` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `8` steps solved in last 24h (`116` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `9` steps solved in last 24h (`117` total solved steps)
 - **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `7` steps solved in last 24h (`16` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `6` steps solved in last 24h (`39` total solved steps)
+- **`AlspachConjecture.alspach_conjecture.variants.even`**: `5` steps solved in last 24h (`46` total solved steps)
+- **`Erdos19.erdos_19`**: `5` steps solved in last 24h (`10` total solved steps)
 - **`Erdos723.erdos_723.variants.leq_11`**: `5` steps solved in last 24h (`99` total solved steps)
 - **`Erdos1160.erdos_1160.variants.sum`**: `5` steps solved in last 24h (`202` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `5` steps solved in last 24h (`75` total solved steps)
-- **`Erdos19.erdos_19`**: `4` steps solved in last 24h (`9` total solved steps)
 - **`EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors`**: `4` steps solved in last 24h (`11` total solved steps)
 - **`Erdos704.erdos_704.variants.davies_lower`**: `4` steps solved in last 24h (`10` total solved steps)
 - **`Erdos1135.erdos_1135`**: `4` steps solved in last 24h (`30` total solved steps)
 - **`opg-coloring-the-union-of-degenerate-graphs`**: `4` steps solved in last 24h (`6` total solved steps)
+- **`wp-halperin-conjecture-on-rational-serre-spectral-sequences-of-certain-fibrations`**: `3` steps solved in last 24h (`3` total solved steps)
+- **`Erdos59.erdos_59.variants.big_o`**: `3` steps solved in last 24h (`3` total solved steps)
 - **`Erdos556.erdos_556.variants.benevides_skokan_large_even`**: `3` steps solved in last 24h (`18` total solved steps)
 - **`Erdos7.erdos_7`**: `3` steps solved in last 24h (`8` total solved steps)
-- **`AlspachConjecture.alspach_conjecture.variants.even`**: `3` steps solved in last 24h (`44` total solved steps)
 - **`mo-94765`**: `3` steps solved in last 24h (`7` total solved steps)
 - **`arxiv-1804.07104`**: `3` steps solved in last 24h (`4` total solved steps)
 - **`opg-partitioning-planar-digraphs`**: `3` steps solved in last 24h (`3` total solved steps)
 - **`oeis-a265402`**: `3` steps solved in last 24h (`5` total solved steps)
-- **`opg-jones-conjecture`**: `3` steps solved in last 24h (`3` total solved steps)
-- **`CernyConjecture.cerny_conjecture`**: `3` steps solved in last 24h (`7` total solved steps)

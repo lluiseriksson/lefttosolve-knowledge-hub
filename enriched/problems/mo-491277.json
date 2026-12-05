@@ -1,0 +1,36 @@
+{
+  "id": "mo-491277",
+  "title": "Negligibility of $\\partial A$ implies Jordan measurability of $A$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/491277",
+  "module": "OMAStatements.S_mo_491277",
+  "file": "statements/mo-491277.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491277.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definition 1. We say that some function $f$ is integrable over a bounded $A$ if the function $1_Af$, which is zero outside $A$ and thus we can construct a closed rectangle $B$ such that $$1_A f(x) = 0, x \\notin\n B.$$\nNow, if we continue to assume that $1_A f$ is integrable in such $B$'s, then we can show that no matter what $B$ we choose, the integral has the same value. Thus,\n$$\n\\int_{A} f := \n\\int_{B} 1_A(x)f.$$\n\nDefinition 2. We say that $A$ is Jordan measurable if the function $1$ is integrable over $A$. Also, let us define\n$$\n\\operatorname{Vol}_n(A) := \\int_{A} 1_{A}(x),\n$$ which exists only if $A$ is Jordan measurable.\n\nLet $A$ be a bounded set and $\\partial A$ be the boundary of $A$. Moreover assume that $\\operatorname{Vol}_{n} (\\partial A) = 0$ or $\\partial A$ is negligible. We'd like to show that $A$ is Jordan measurable, namely,\n$$\\int_{A} 1_A(x)$$\nexists. I find it hard to follow the proof in my textbook. In fact, I don't even see where the fact that $\\operatorname{Vol}_{n}(\\partial A) = 0$ is used. Firstly, we start with the following statement:\n\nWe can find a partition $\\{B_i\\}$ of $B$ such that\n$$\n\\partial A \\subset \\bigcup_{i} \\operatorname{int}(B_i);\\quad \\sum_{i …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (A : Set (Fin n → ℝ)), Bornology.IsBounded A →\n      MeasureTheory.volume (frontier A) = 0 →\n      ∀ B : BoxIntegral.Box (Fin n), A ⊆ BoxIntegral.Box.Icc B →\n        BoxIntegral.Integrable B BoxIntegral.IntegrationParams.Riemann\n          (A.indicator (fun _ => (1 : ℝ))) BoxIntegral.BoxAdditiveMap.volume",
+  "solution": {
+    "problem_id": "mo-491277",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175893",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:42:39.856795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:50:58Z"
+}

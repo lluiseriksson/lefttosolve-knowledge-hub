@@ -1,0 +1,37 @@
+{
+  "id": "mo-395075",
+  "title": "Additivity of squared Schatten $p$-norm with respect to spatial partition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/395075",
+  "module": "OMAStatements.S_mo_395075",
+  "file": "statements/mo-395075.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-395075.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a Hilbert-Schmidt operator $A$ on $L^2(\\mathbb R^d)$ with integral kernel $A(x,y)$. Let $\\Omega\\subset \\mathbb R^d$ and $1_{\\Omega}(x)$ denote its characteristic function as well as the corresponding multiplication operator. Note that by the triangle inequality\n$$\\lVert A\\rVert_2 \\leq \\lVert 1_{\\Omega} A \\rVert_2 + \\lVert 1_{\\Omega^c} A \\rVert_2,$$\nwhere $\\lVert \\cdot \\rVert_2$ is the Hilbert-Schmidt norm. By the nice property that we can express $\\lVert A \\rVert_2$ as the $L^2 \\times L^2$ norm of its kernel we also have the (in-)equality\n$$\\begin{align} \\lVert A \\rVert_2^2 & = \\int_{\\mathbb R^d} \\int_{\\mathbb R^d} \\lvert A(x,y)\\rvert^2 \\, dx \\, dy \\\\ & = \\int_{\\Omega} \\int_{\\mathbb R^d} \\lvert A(x,y)\\rvert^2 \\, dx \\, dy + \\int_{\\Omega^c} \\int_{\\mathbb R^d} \\lvert A(x,y)\\rvert^2 \\, dx \\, dy \\\\ & = \\lVert 1_\\Omega A \\rVert_2^2 + \\lVert 1_{\\Omega^c} A \\rVert_2^2 \\end{align}$$\nwith squares on both sides. My question: Does this generalize to higher Schatten $p$-norms, $p>2$? That is, does\n$$\\lVert A \\rVert_p^2 \\leq \\lVert 1_\\Omega A\\rVert_p^2 + \\lVert 1_{\\Omega^c} A\\rVert_p^2$$ hold? If not, does anyone have a good counterexample? Thanks in advance!",
+  "lean": "theorem main : ∀ (d : ℕ), 0 < d → ∀ (A : H d →L[ℂ] H d), IsHS A → ∀ (p : ℝ), 2 < p →\n    ∀ (s : Set (Space d)), MeasurableSet s →\n      schattenSq p A Set.univ ≤ schattenSq p A s + schattenSq p A sᶜ",
+  "solution": {
+    "problem_id": "mo-395075",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174470#proofs/mo-395075.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:40:21.168785+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:51:01Z"
+}

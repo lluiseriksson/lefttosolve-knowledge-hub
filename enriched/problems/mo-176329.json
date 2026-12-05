@@ -1,0 +1,36 @@
+{
+  "id": "mo-176329",
+  "title": "Embedding probability spaces in the completion of $[0,1]^K$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/176329",
+  "module": "OMAStatements.S_mo_176329",
+  "file": "statements/mo-176329.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-176329.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question: Can every probability space $(X,\\scr F,\\mu)$ be $\\sigma$-embedded in the completion of the space $[0,1]^K$ (equipped with a product of Lebesgue measure) for some set $K$?\n\nHere, $f:\\scr F\\to \\scr G$ is a $\\sigma$-embedding of the measure space $(X,\\scr F,\\mu)$ into $(Y,\\scr G,\\nu)$ iff $f$ is one-to-one, and preserves measure, complements and countable unions.\n\nHere's what I have so far:\n\nMaharam's Theorem implies the measure (or probability) algebra of $X$ is $\\sigma$-isomorphic to the measure (or probability) algebra of a disjoint union of countably many copies of $[0,1]^{K_n}$ (if $X$ has atoms, some of the $K_n$ will be empty), and of course the disjoint union $\\sigma$-embeds in the measure algebra of $[0,1]^K$ for large enough $K$. Combining this with a lifting, we get a map from $\\scr F$ to ${\\scr L}^K$, the measurable sets of the completion of $[0,1]^K$, that preserves measure, complements and finite unions and is almost one-to-one (i.e., $f(A)=f(B)$ implies $\\mu(A\\Delta B)=0$). \n\nWe can make the embedding be one-to-one by ensuring $K$ is large enough that there is a null subset $N$ of $[0,1]^K$ of the same cardinality as $X$ and replacing our almost one-to-one …",
+  "lean": "theorem main :\n    ∀ (X : Type) [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ],\n      ∃ (K : Type v) (f : {s : Set X // MeasurableSet s} → Set (K → unitInterval)),\n        let ν := Measure.infinitePi (fun _ : K => (volume : Measure unitInterval))\n        Function.Injective f ∧\n        (∀ s : {s : Set X // MeasurableSet s},\n          NullMeasurableSet (f s) ν ∧ ν (f s) = μ s.1) ∧\n        (∀ s : {s : Set X // MeasurableSet s},\n          f ⟨(s.1)ᶜ, s.2.compl⟩ = (f s)ᶜ) ∧\n        (∀ s : ℕ → {t : Set X // MeasurableSet t},\n          f ⟨⋃ j, (s j).1, MeasurableSet.iUnion (fun j => (s j).2)⟩ = ⋃ j, f (s j))",
+  "solution": {
+    "problem_id": "mo-176329",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175821",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:42:41.849427+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:51:06Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-300651",
+  "title": "An upper bound for the solution of an integro-differential equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/300651",
+  "module": "OMAStatements.S_mo_300651",
+  "file": "statements/mo-300651.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300651.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For those who are interested in \"motivations\" this has something to do with modeling flames in turbulent jets. However the question itself is irritatingly elementary and requires no mathematical or applied background whatsoever. Here is the simplest possible version:\n\nAssume that $f$ is a non-negative increasing convex function on $\\mathbb R$ that grows faster than any linear function at $+\\infty$.\n\nSuppose that there exists a positive differentiable on $[0,1]$ solution of the IVP $u(0)=u_0\\in \\mathbb(0,+\\infty)$, $u'(x)=-\\frac 1x\\int_0^x f(u(s))\\,ds$ (at $x=0$ the RHS is understood as $-f(u_0)$). Can we show that $u_0$ cannot be arbitrarily large (the exact bound may depend on $f$, of course)?\n\nNote that the finiteness of $u_0$ is assumed a priori and is essential. There exist examples where the solution stays finite positive on $(0,1]$ but blows up at $0$.",
+  "lean": "theorem main :\n    ∀ f : ℝ → ℝ, (∀ t, 0 ≤ f t) → Monotone f → ConvexOn ℝ Set.univ f →\n      Filter.Tendsto (fun t => f t / t) Filter.atTop Filter.atTop →\n      ∃ M : ℝ, ∀ u : ℝ → ℝ,\n        (∀ x ∈ Set.Icc (0 : ℝ) 1, 0 < u x) →\n        DifferentiableOn ℝ u (Set.Icc 0 1) →\n        derivWithin u (Set.Icc 0 1) 0 = -f (u 0) →\n        (∀ x ∈ Set.Ioc (0 : ℝ) 1,\n          derivWithin u (Set.Icc 0 1) x = -(1 / x) * ∫ s in (0 : ℝ)..x, f (u s)) →\n        u 0 ≤ M",
+  "solution": {
+    "problem_id": "mo-300651",
+    "handle": "bdolan02",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175828",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:42:40.280794+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:51:07Z"
+}

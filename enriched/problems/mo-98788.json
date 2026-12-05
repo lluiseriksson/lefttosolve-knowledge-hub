@@ -1,0 +1,37 @@
+{
+  "id": "mo-98788",
+  "title": "The spectrum of a Markov Operator and Invariant Measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/98788",
+  "module": "OMAStatements.S_mo_98788",
+  "file": "statements/mo-98788.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-98788.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a discrete-time Markov Chain (in an infinite dimensional state space $\\Omega$) with Markov operator $P$, a linear operator on the space of bounded measurable functions on $\\Omega$. (Or possibly some Banach space of functions, like Lipschitz functions)\n\nAnd suppose an invariant measure $\\mu$ exists on $\\Omega$, i.e., a measure such that for any bounded measurable function $g$ on $\\Omega$, we have \n$$\n\\int_\\Omega Pg \\; \\mathrm d \\mu = \\int_\\Omega g \\; \\mathrm d \\mu.\n$$\n\nMy general question is the following: \n\n What can knowledge about the spectrum of the generator $P$ reveal about the invariant measure $\\mu$?\n\nIt's well known that information about the spectrum of $P$ can give information about convergence of the chain to $\\mu$ (namely via the spectral gap and Markov mixing times), but what about the structure of $\\mu$ itself? \n\nFor example, if I know that $P$ can be written as a small $\\epsilon$ perturbation of another operator, i.e., $P = P(\\epsilon) = P_0 + \\epsilon P_1$ with invariant measure $\\mu(\\epsilon)$, and I know that for all $\\epsilon$ small enough, I know something about the spectrum of $P(\\epsilon)$ (like perhaps that its essential spectrum is bounded …",
+  "lean": "theorem main : ∀ {S : Type*} [MeasurableSpace S]\n    (P Q R : Observables S →L[ℝ] Observables S) (μ : ℝ → ProbabilityMeasure S)\n    (hR : ∀ g x, value (R g) x = ∫ y, value g y ∂(μ 0 : Measure S))\n    (hgap : (1:ℝ) ∉ spectrum ℝ (P-R))\n    (hstat : ∀ᶠ z in 𝓝 (0:ℝ), ∀ g : Observables S,\n      (∫ x, value ((P+z • Q) g) x ∂(μ z : Measure S))=∫ x, value g x ∂(μ z : Measure S)),\n    let D := Q * Ring.inverse (1-P+R)\n    ∀ g : Observables S, AnalyticAt ℝ (fun z => ∫ x, value g x ∂(μ z : Measure S)) 0 ∧\n      ∀ᶠ z in 𝓝 (0:ℝ),\n        HasSum (fun n : ℕ => z^n*(∫ x, value ((D^n) g) x ∂(μ 0 : Measure S)))\n          (∫ x, value g x ∂(μ z : Measure S))",
+  "solution": {
+    "problem_id": "mo-98788",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174778#proofs/mo-98788.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:44:00.511798+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:50:42Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-409273",
+  "title": "Birkhoff ergodic theorem for ergodic Markov processes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/409273",
+  "module": "OMAStatements.S_mo_409273",
+  "file": "statements/mo-409273.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409273.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question was previously posted on MSE.\n\nThis question might be easy but I am really stuck on it.\n\nLet $M$ be compact metric space and $\\mathcal B(M)$ the Borel $\\sigma$-algebra of M. Consider the discrete-time Markov process,\n$$\\mathbf{X} =\\left(\\Omega,\\{\\mathcal F_n\\}_{n\\in\\mathbb N}, \\{X_n\\}_{n\\in\\mathbb N}, \\{P_n\\}_{n\\in\\mathbb N} , \\{\\mathbb P_x\\}_{x\\in M}\\right), $$\nwith state space $(M,\\mathcal B(M)$ (I am considering that $0\\in\\mathbb N$) i.e.\n\n• $(\\Omega,\\mathcal F_n),$ is a filtered measurable space,\n\n• $X_n:\\Omega\\to M$ is $\\mathcal F_n$ measurable,\n\n• $\\mathbb P_x [X_0 = x] =1,$ for every $x\\in M,$\n\n• For every $0 \\leq n \\leq m \\in \\mathbb N,$ $f:M\\to\\mathbb R$ bounded measurable function, and $x\\in M$\n$$\\mathbb E_x [f(X_{n+m}) \\mid \\mathcal F_n] = (P_m f)(X_n), \\ \\mathbb P_x\\ \\mathrm{a.s.}, $$\nwhere $P_n$ is a transition function on $(M,\\mathcal B(M)),$ i.e. a family of probability maps $P_n : M\\times \\mathcal B(M) \\to [0,1],$ such that\n\n• $P_0(x,\\mathrm{d} y) = \\delta_x(\\mathrm{d}y),$\n\n• $P_n(x,\\cdot)$ is a Borel probability measure for every $x\\in M.$\n\n• For every $n,m \\in \\mathbb N$ and $A\\in\\mathcal B(M),$\n$$P_{n+m}(x, A) = \\int_{M} P_n(y,A) P_m(x,\\mathrm{d} …",
+  "lean": "theorem main : ∀ {M Ω : Type*} [MetricSpace M] [CompactSpace M] [Nonempty M]\n    [MeasurableSpace M] [BorelSpace M] [MeasurableSpace Ω]\n    (μ : Measure M) [IsProbabilityMeasure μ] (K : Kernel M M) [IsMarkovKernel K]\n    (_stationary : μ.bind K = μ)\n    (_ergodic : ∀ A : Set M, MeasurableSet A → (∀ᵐ x ∂μ, x ∈ A → K x A = 1) → μ A = 0 ∨ μ A = 1)\n    (L : Kernel M Ω) [IsMarkovKernel L] (F : Filtration ℕ ‹MeasurableSpace Ω›)\n    (X : ℕ → Ω → M) (_adapted : ∀ n, Measurable[F n] (X n))\n    (_start : ∀ x, ∀ᵐ w ∂L x, X 0 w = x)\n    (_markov : ∀ x n (B : Set Ω), MeasurableSet[F n] B → ∀ g : M → ℝ≥0∞, Measurable g →\n      (∫⁻ w in B, g (X (n+1) w) ∂L x) = ∫⁻ w in B, (∫⁻ y, g y ∂K (X n w)) ∂L x)\n    (Q : Measure (ℕ → M)) [IsProbabilityMeasure Q]\n    (_canonical : ∀ ν : Measure (ℕ → M), IsProbabilityMeasure ν →\n      (∀ (A : ℕ → Set M), (∀ i, MeasurableSet (A i)) → ∀ n,\n        ν (past (fun i (p : ℕ → M) => p i) A n) = ∫⁻ x, backward K A n (fun _ => 1) x ∂μ) → ν = Q)\n    (f : M → ℝ) (_hf : Integrable f μ),\n    (∀ᵐ p ∂Q, Tendsto (fun n : ℕ => (∑ i ∈ Finset.range n, f (p i)) / n) atTop (𝓝 (∫ x, f x ∂μ))) →\n    ∀ᵐ w ∂μ.bind L, Tendsto (fun n : ℕ => (∑ i ∈ Finset.range n, f (X i w)) / n) atTop (𝓝 (∫ x, f x ∂μ))",
+  "solution": {
+    "problem_id": "mo-409273",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174470#proofs/mo-409273.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:40:24.504701+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:50:47Z"
+}

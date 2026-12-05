@@ -1,0 +1,36 @@
+{
+  "id": "mo-426940",
+  "title": "Rowmotion of matroids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/426940",
+  "module": "OMAStatements.S_mo_426940",
+  "file": "statements/mo-426940.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426940.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $Z$ is a finite poset, then we say that a collection $\\mathcal{A}$ is an antichain if whenever $y,z\\in\\mathcal{A}$, if $y\\leq z$, then $y=z$. If $R\\subseteq Z$, then let $L(R)$ be the set of all $x\\in Z$ where there is some $y\\in R$ with $x\\leq y$. If $\\mathcal{A}$ is an antichain, then let $\\mathcal{A}^+$ be the collection of all minimal elements in $Z\\setminus L(\\mathcal{A})$. The mapping $\\mathcal{A}\\mapsto\\mathcal{A}^{+}$ is a bijection from the collection of all anti-chains in $Z$ to the collection of all anti-chains in $Z$. If $\\mathcal{A}$ is an anti-chain, then define an anti-chain $\\mathcal{A}^{[n]}$ for all integers $n$ by setting $\\mathcal{A}^{[0]}=\\mathcal{A},\\mathcal{A}^{[n+1]}=(\\mathcal{A}^{[n]})^{+}$. Sam Hopkins reminded us that this operation $\\mathcal{A}\\mapsto\\mathcal{A}^{+}$ is called rowmotion.\n\nIf $X$ is a finite set, then we say that a non-empty subset $\\mathcal{A}\\subseteq P(X)$ is a matroid (for this post, we are using the basis definition of a matroid) if whenever $R,S\\in\\mathcal{A},R\\neq S$ and $r\\in R\\setminus S$, there is some $s\\in S\\setminus R$ where $(R\\setminus\\{r\\})\\cup\\{s\\}\\in\\mathcal{A}$.\n\nFor this post, if $n$ is an integer, then we say that …",
+  "lean": "theorem main : ∀ r k : ℕ, k ≤ r → ∀ n : ℕ,\n    plus^[n] (layer r k) = layer r ((k + n) % (r + 2))",
+  "solution": {
+    "problem_id": "mo-426940",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175975",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:46:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:50:56Z"
+}
