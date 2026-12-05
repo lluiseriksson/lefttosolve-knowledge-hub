@@ -1,0 +1,36 @@
+{
+  "id": "mo-281211",
+  "title": "Singular hypersurface containing subvariety of the same degree",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/281211",
+  "module": "OMAStatements.S_mo_281211",
+  "file": "statements/mo-281211.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281211.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When $X$ is a singular hypersurface of prime degree $p$, can it have a subavariety $Y$ of codimension 1 in $X$, i.e., $\\dim Y=\\dim X-1$ of the same degree $p$ and such that $Y$ is not a linear section of $X$?",
+  "lean": "theorem main : ∃ (p : ℕ) (F : R) (g : ℂ → ℂ → ℂ) (a : Fin 4 → ℕ),\n  p.Prime ∧ F.IsHomogeneous p ∧\n  (∀ x y z : ℂ, eval ![1,x,y,z] F = z - g x y) ∧\n  (∃ v : Fin 4 → ℂ, v 0 = 0 ∧ eval v F ≠ 0) ∧\n  (∃ v : Fin 4 → ℂ, v ≠ 0 ∧ eval v F = 0 ∧ ∀ i, eval v (pderiv i F) = 0) ∧\n  a 0 = 0 ∧ (∀ t, eval (pt a t) F = 0) ∧\n  (∀ n, (weights a n).card = p*n+1) ∧\n  (∀ c : Fin 4 → ℂ, (∀ t, ∑ i, c i * pt a t i = 0) → c = 0)",
+  "solution": {
+    "problem_id": "mo-281211",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-281211.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:44:01.279032+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:40:20Z"
+}

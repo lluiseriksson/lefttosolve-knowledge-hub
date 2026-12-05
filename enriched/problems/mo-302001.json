@@ -1,0 +1,36 @@
+{
+  "id": "mo-302001",
+  "title": "Is the closure $\\overline{ \\{X \\in \\mathbb{R}^{m \\times n} : \\rho(M-NX) < 1\\} }$ equal to $ \\{X \\in \\mathbb{R}^{m \\times n} : \\rho(M-NX) \\le 1\\}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/302001",
+  "module": "OMAStatements.S_mo_302001",
+  "file": "statements/mo-302001.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302001.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am not sure whether this question fits this forum (I will delete it if not appropriate here). But I asked this on MSE over a week ago with no answer and then put a bounty still got no answer. Here is the link on MSE and a copy the question:\n\nSuppose $M \\in \\mathcal M(n \\times n; \\mathbb R)$ and $N \\in \\mathcal M(n \\times m; \\mathbb R)$ are fixed with $N\\neq 0$. Let\n\\begin{align*}\n E = \\{X \\in \\mathcal{M}(m \\times n; \\mathbb R) : \\rho(M-NX) < 1\\},\n\\end{align*}\nwhere $\\rho(\\cdot)$ denotes the spectral radius of a matrix.\nI want to know whether the closure $\\bar{E}$ of $E$ is equal to\n\n$$F = \\{X \\in \\mathcal{M}(m \\times n; \\mathbb R) : \\rho(M-NX) \\le 1\\}.$$\nWe will assume $E$ is not empty.\n\nIf we define following composition of continuous maps\n\\begin{align*}\nf: X \\mapsto M-NX \\mapsto (\\lambda_1(M-NX), \\dots, \\lambda_n(M-NX)) \\mapsto (|\\lambda_1(M-NX)|, \\dots, |\\lambda_n(M-NX)|) \\\\\n\\mapsto \\max( |\\lambda_1(M-NX)|, \\dots, |\\lambda_n(M-NX)|).\n\\end{align*}\nThen $f$ is continuous into $[0, \\infty)$. We note $E = \\{X: f^{-1}([0,1)\\}$ and $F = \\{X: f^{-1}([0,1])\\}$. So $E$ is open and $F$ is closed. Clearly $\\bar{E} \\subset F$. But I could not determine the other direction: is it true or …",
+  "lean": "theorem main :\n    ∀ (n m : ℕ) (M : Matrix (Fin n) (Fin n) ℝ) (N : Matrix (Fin n) (Fin m) ℝ), N ≠ 0 →\n      {X : Matrix (Fin m) (Fin n) ℝ | rho (M - N * X) < 1}.Nonempty →\n      closure {X : Matrix (Fin m) (Fin n) ℝ | rho (M - N * X) < 1} =\n        {X : Matrix (Fin m) (Fin n) ℝ | rho (M - N * X) ≤ 1}",
+  "solution": {
+    "problem_id": "mo-302001",
+    "handle": "grantfacktor",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169861",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:39:04.026945+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:40:24Z"
+}

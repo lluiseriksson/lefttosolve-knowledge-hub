@@ -1,0 +1,37 @@
+{
+  "id": "mo-150688",
+  "title": "Odds of projections of a point not on the hyperplane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/150688",
+  "module": "OMAStatements.S_mo_150688",
+  "file": "statements/mo-150688.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-150688.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{L}=\\{\\Bbb x\\in\\Bbb R^n:x_1+x_2+\\dots+x_n=0\\}$ be a specific hyperplane.\n\nLet a projection of $c\\in\\Bbb R^n$ be $p(c)=[p_1,p_2,\\dots,p_n]$ where $p_i\\neq c_i\\implies p_i=0$. \n\nLet $\\mathcal{P}(c)$ be set of all projections of $c=[c_1,c_2,\\dots,c_n]\\in {\\Bbb Z^n}$.\n\nWhat is the probability that $\\mathcal{L}\\cap\\mathcal{P}(c)=\\emptyset$ where $c$ is picked uniformly from ${\\Bbb Z^n}$ with each $|c_i|\\leq T$?\n\nIs there an expression in terms of $T$ and $n$?\n\nThis will give probability that a given sequence of integers does not have a subset that sums to $0$.",
+  "lean": "theorem main : ∀ (n : ℕ) (c : Fin n → ℤ), ∃ p : Fin n → ℤ,\n    (∀ i, p i ≠ c i → p i = 0) ∧ (∑ i : Fin n, p i) = 0",
+  "solution": {
+    "problem_id": "mo-150688",
+    "handle": "nickmontag",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169704",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:33:18.554744+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:40:27Z"
+}

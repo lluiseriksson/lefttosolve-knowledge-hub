@@ -1,0 +1,36 @@
+{
+  "id": "mo-215832",
+  "title": "Changing the sign in the definition of the cocommutator of a coboundary Lie bialgebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/215832",
+  "module": "OMAStatements.S_mo_215832",
+  "file": "statements/mo-215832.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-215832.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A Lie bialgebra is a Lie algebra additionally equipped with a 1-cocycle $\\delta: {\\mathfrak g}\\to \\Lambda^2 {\\mathfrak g}$ that satisfies the co-Jacobi identity. Non-trivial Lie bialgebras can be obtained from trivial ones (with zero cocommutator $\\delta$) by twisting with a classical $r$-matrix. Thus, considering for simplicity the case of an anti-symmetric $r$-matrix $r\\in \\Lambda^2 {\\mathfrak g}$, define $\\delta = \\partial r$, where $\\partial$ is the standard coboundary operator, i.e. $$\\delta(x)=[x\\otimes 1+1\\otimes x,r].$$ It is then easy to check that the cocommutator defined this way is compatible with the Lie algebra structure (i.e. $\\delta$ is a 1-cocycle), and the co-Jacobi identity is satisfied in particular when $r$ satisfies the classical Yang-Baxter equation. \n\nMy question is whether anyone has ever studied a somewhat analogous but different setup, in which the sign in the above formula for the cocommutator is changed. Thus, I would like to twist by a symmetric \"$r$\"-matrix $s\\in S^2{\\mathfrak g}$, and define the cocommutator via $$\\delta(x)=[x\\otimes 1-1\\otimes x,s].$$ The sign is changed as compared to the one in the previous paragraph so that the cocommutator …",
+  "lean": "theorem main : ∀ (k L : Type*) [Field k] [LieRing L] [LieAlgebra k L] (a : L),\n    (∃ x : L, (((LieAlgebra.ad k L x).rTensor L) + ((LieAlgebra.ad k L x).lTensor L)) (a ⊗ₜ[k] a) ≠ 0) →\n    (∀ f g : Dual k L, ∀ x : L, dualBr a f g x = pairT f g (delta (a ⊗ₜ[k] a) x)) ∧\n    (∀ p q r : L × Dual k L, cot p (cot q r) = cot (cot p q) r + cot q (cot p r)) ∧\n    (∀ p : L × Dual k L, cot p p = 0) ∧\n    (∀ p q r : L × Dual k L, cot (p+q) r = cot p r + cot q r ∧ cot p (q+r) = cot p q + cot p r) ∧\n    (∀ (c : k) (p q : L × Dual k L), cot (c • p) q = c • cot p q ∧ cot p (c • q) = c • cot p q) ∧\n    (∀ x y : L, cot (x, (0 : Dual k L)) (y, 0) = (⁅x,y⁆,0)) ∧\n    (∀ f g : Dual k L, cot (graph a f) (graph a g) = graph a (dualBr a f g)) ∧\n    (∀ p : L × Dual k L, ∃! z : L × Dual k L, p = (z.1,0) + graph a z.2)",
+  "solution": {
+    "problem_id": "mo-215832",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-215832.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:43:41.560016+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:40:22Z"
+}

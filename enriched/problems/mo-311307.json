@@ -1,0 +1,37 @@
+{
+  "id": "mo-311307",
+  "title": "Renyi's theorem on mixing",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/311307",
+  "module": "OMAStatements.S_mo_311307",
+  "file": "statements/mo-311307.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311307.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been trying to understand the proof of Renyi's characterization of (strongly) mixing transformations:\n\nA measure preserving transformation $T \\text{ is strongly mixing iff for every measurable } A, \\lim_{n\\rightarrow\\infty} \\mu(A \\cap T^{-n}A) \\rightarrow \\mu(A)^{2}.$\n\nThe only proof (sketched at the bottom) I've found uses the unitary operator $U_T$, and isn't especially enlightening (for me at least). I was wondering if someone could answer some questions about this for me?\n\n1) Is there a proof of this characterization without mentioning $U_T$? Right now I am not even seeing a way to convert the proof using $U_T$ into a proof just involving sets. The main obstacle in this conversion seems to be the analog of decomposing an $L^2$ function $f$ into $f_1 + f_2$, where $f_1 \\in M$ and $f_2 \\in M^{\\perp}$.\n\n2) Are there many theorems which do not specifically mention the operator $U_T$, but whose proofs involve $U_T$ in ergodic theory? Is there any clear intuition on why the operator formulation is helpful? I suppose what I'm really asking is if there any sort of mechanical method of turning such a proof into one just involving sets, which (presumably) causes some large blowup …",
+  "lean": "theorem main : ∀ (X : Type*) [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]\n    (T : X → X), MeasurePreserving T μ μ →\n    ((∀ A, MeasurableSet A → ∀ B, MeasurableSet B →\n      Tendsto (fun n : ℕ => μ.real (B ∩ T^[n] ⁻¹' A)) atTop (𝓝 (μ.real B * μ.real A))) ↔\n    (∀ A, MeasurableSet A → Tendsto (fun n : ℕ => μ.real (A ∩ T^[n] ⁻¹' A)) atTop (𝓝 (μ.real A ^ 2))))",
+  "solution": {
+    "problem_id": "mo-311307",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-311307.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:44:38.998916+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:40:19Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-208013",
+  "title": "Connection and reduction of the structure group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/208013",
+  "module": "OMAStatements.S_mo_208013",
+  "file": "statements/mo-208013.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208013.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I apologize for this question which is not really research-level, but I don't get any answer on mathStackExchange, and I asked a professor in my university... which couldn't find the solution. \n\nI am writing a memoir about gauge theory, and on my way I have trouble with a small proof which should be simple and have the feeling that I am missing something obvious. I want to show that the set of connections on a vector bundle $E \\to M$ of rank $p$ with a reduction of the the structure group to $H$ (a closed subset of $GL_p(\\mathbb{R})$) is non-empty.\n\nObviously, I want to glue via a partition of unity local trivial connections $\\nabla^{i}$ over $U_i \\subset M$ an open trivializing set. But I need first to prove that a trivial local connection $d$ for the trivialization $\\Phi_i$, whose connection matrix is null in this trivialization, is compatible with the reduction of the structure group to $H$, which means its matrix is a 1-form with matrix values in $\\mathfrak{h} = Lie(H)$ for any compatible trivialization.\n\nBut if $\\Phi_j$ is such a trivialization, with the transition fonctions $\\phi_{ji,x} \\in H$, the connection matrix in $\\Phi_j$ is\n\n$\\Gamma^{\\nabla^i}_{\\Phi_j}(x) = - (d_x …",
+  "lean": "theorem main : ∀ (p : ℕ) (_ : 0 < p) (H : Subgroup (Op p)ˣ) (_ : IsClosed (H : Set (Op p)ˣ))\n    (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X] (U : Set X) (_ : IsOpen U)\n    (φ : X → Op p) (_ : ∀ y ∈ U, inGroup H (φ y)) (x : X) (_ : x ∈ U)\n    (dφ : X →L[ℝ] Op p) (_ : HasFDerivAt φ dφ x) (g : (Op p)ˣ) (_ : (g : Op p) = φ x),\n    ∀ v : X, -((dφ v) * (↑(g⁻¹) : Op p)) ∈ lieSpace H",
+  "solution": {
+    "problem_id": "mo-208013",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-208013.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:43:34.645796+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:40:23Z"
+}

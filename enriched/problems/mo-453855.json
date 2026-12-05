@@ -1,0 +1,36 @@
+{
+  "id": "mo-453855",
+  "title": "Expected number of steps until a queue of $n$ people has passed all $n$ ordered tests consecutively",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/453855",
+  "module": "OMAStatements.S_mo_453855",
+  "file": "statements/mo-453855.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453855.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We are given a queue of $n$ people $\\{p_1, \\ldots, p_n\\}$. They each have to pass $n$ exams $\\{t_1, \\ldots, t_n\\}$. For simplicity we can \"draw\" the setting in the following way:\n$$[t_n,t_{n-1}, \\ldots, t_1, p_1, p_2, \\ldots, p_{n} ]$$\nOn the left we have the $n$ tests each person standing in a queue on the right has to pass.\n\nThe rules are as follows:\n\na) Each person can only write one exam at a time and one has to pass exam $t_i$ in order to write exam $t_{i+1}$.\n\nb) Each exam $t_j$ can only be taken by maximally one person $p_l$ in the same step.\n\nc) The probability that a person $p_k$ passes a test $t_i$ is $0.5$. In case of failure, the person $p_k$ has to take test $t_i$ again in the next step. In case of a pass, there are two possible cases in the next step. If someone in front of $p_k$ is taking the test $t_{i+1}$, then person $p_k$ has to wait (=does nothing). If the test $t_{i+1}$ is available, it moves on to test $t_{i+1}$ and takes it.\n\nd) In each step, each person either takes a test or waits. A person waits $ \\Leftrightarrow$ a person is infront of it. A person takes a test $\\Leftrightarrow$ an available test is in front of it. In each step every person will perform …",
+  "lean": "theorem main : ∀ n : ℕ, HasSum (fun t => survival t (Finset.univ : Tasks n))\n    (meanSteps (n * n) (Finset.univ : Tasks n))",
+  "solution": {
+    "problem_id": "mo-453855",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177995#proofs/mo-453855.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:32:36.064003+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:40:28Z"
+}

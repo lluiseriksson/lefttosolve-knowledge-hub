@@ -1,0 +1,37 @@
+{
+  "id": "mo-309667",
+  "title": "a compact set with nonempty convex sections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/309667",
+  "module": "OMAStatements.S_mo_309667",
+  "file": "statements/mo-309667.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309667.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X = [0,1]^d$ be the unit cube in the $d$-dimensional Euclidean space.\nFor every $x \\in X$ and every coordinate $i=1,2,\\ldots,d$ denote by $x_{-i} := (x_j)_{j \\neq i}$.\nGiven a set $Y \\subseteq X$ and a vector $x_{-i} \\in [0,1]^{d-1}$ denote by $Y_{x_{-i}} := \\{(x_i,x_{-i}) \\in Y \\colon x_i \\in [0,1]\\}$ the $x_{-i}$-section of $Y$.\nLet $Y \\subseteq X$ be a compact set that satisfies the following condition: for every $x \\in X$ and every coordinate $i=1,2,\\ldots,d$, the $x_{-i}$-section $Y_{x_{-i}}$ is nonempty and convex.\nIs it true that the set $Y$ is contractible?",
+  "lean": "theorem main : ∀ (n : ℕ) (Y : Set (Fin (n + 1) → ℝ)),\n    Y ⊆ Set.Icc 0 1 → IsCompact Y →\n    (∀ x ∈ Set.Icc (0 : Fin (n + 1) → ℝ) 1,\n      ∀ i : Fin (n + 1),\n        let S := {t : ℝ | Function.update x i t ∈ Y}\n        S.Nonempty ∧ Convex ℝ S) →\n    ContractibleSpace Y",
+  "solution": {
+    "problem_id": "mo-309667",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/169759",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T00:35:59.523903+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:40:25Z"
+}

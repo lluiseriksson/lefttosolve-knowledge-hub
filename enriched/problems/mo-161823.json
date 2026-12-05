@@ -1,0 +1,36 @@
+{
+  "id": "mo-161823",
+  "title": "Analytic version of the Cartan lemma",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/161823",
+  "module": "OMAStatements.S_mo_161823",
+  "file": "statements/mo-161823.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-161823.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $\\beta$ is a real analytic 2-form on an analytic manifold $M$ and $\\alpha$ is an analytic non vanishing 1-form on $M$. Assume that $\\beta \\wedge \\alpha=0$. Is there an analytic 1-form $\\gamma$ on $M$ with $\\alpha \\wedge \\gamma=\\beta$? \n\nThis is needed in the following question:\n\nA cohomology associated to a 1- form",
+  "lean": "theorem main : ∀ (n : ℕ) (M : Set (Amb n)), Embedded M →\n    ∀ (a : Fin n → Amb n → ℝ) (b : Fin n → Fin n → Amb n → ℝ),\n    One M a → Two M b → (∀ x ∈ M, ∃ i, a i x ≠ 0) →\n    (∀ x ∈ M, ∀ i j k, a i x * b j k x - a j x * b i k x + a k x * b i j x = 0) →\n    ∃ g : Fin n → Amb n → ℝ, One M g ∧\n      ∀ x ∈ M, ∀ i j, a i x * g j x - a j x * g i x = b i j x",
+  "solution": {
+    "problem_id": "mo-161823",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-161823.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:43:03.201223+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:40:23Z"
+}

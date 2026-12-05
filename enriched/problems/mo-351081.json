@@ -1,0 +1,37 @@
+{
+  "id": "mo-351081",
+  "title": "Pointwise vs. local homotopy equivalences of continuous and smooth complexes of real vector bundles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/351081",
+  "module": "OMAStatements.S_mo_351081",
+  "file": "statements/mo-351081.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351081.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(E^\\bullet,d_E)$ and $(F^\\bullet,d_F)$ be two complexes of real vector bundles on a topological manifold $X$, and let $f^\\bullet\\colon E^\\bullet\\to F^\\bullet$ be a morphism of complexes, i.e. a collection of degreewise morphism of vector bundles $f^n\\colon E^n\\to F^n$ compatible with the differentials. Then at every point $x$ of $X$ we have a morphism $f^\\bullet_x\\colon E_x^\\bullet\\to F_x^\\bullet$ of chain complexes of finite dimensional real vector spaces, and we say that $f^\\bullet$ is a pointwise homotopy equivalence at $x$ if there exist a morphism of chain complexes of vector spaces $g_x^\\bullet\\colon F_x^\\bullet \\to E_x^\\bullet$ and morphisms of graded vector spaces $H_x^\\bullet\\colon E_x^\\bullet\\to E_x^{\\bullet-1}$ and $K_x^\\bullet\\colon F_x^\\bullet\\to F_x^{\\bullet-1}$ such that $g_x^\\bullet\\circ f_x^\\bullet= Id-[d,H_x^\\bullet]$ and $f_x^\\bullet\\circ g_x^\\bullet= Id-[d,K_x^\\bullet]$. \n\nSimilarly, we say that $f^\\bullet$ is a homotopy equivalence on an open subset $U$ of $X$ if in the above one can choose $g,H,K$ to be morphisms of chain complexes of vector bundles and of graded vector bundles over $U$, respectively. In other words, if we restrict our attention to a …",
+  "lean": "theorem main : ∃ f : ℤ → ℝ → ℝ, (∀ n, ContDiff ℝ ⊤ (f n)) ∧\n    FiberEquiv f 0 ∧ ∀ U : Set ℝ, IsOpen U → 0 ∈ U → ¬ EquivOn f U",
+  "solution": {
+    "problem_id": "mo-351081",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-351081.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:44:45.282141+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:40:17Z"
+}
