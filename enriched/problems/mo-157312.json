@@ -1,0 +1,37 @@
+{
+  "id": "mo-157312",
+  "title": "Generating random weak k-bounded reverse plane partitions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/157312",
+  "module": "OMAStatements.S_mo_157312",
+  "file": "statements/mo-157312.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-157312.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix a partition $\\lambda$. A weak reverse plane partition of shape $\\lambda$ is a filling $0\\leq \\pi_{ij}$ of $\\lambda$ with $\\pi_{ij}\\leq \\pi_{kl}$ whenever $i\\leq k$ or $j\\leq l$. Note that $\\pi_{ij}=0$ is allowed. We say a plane partition is $k$-bounded if $\\pi_{ij}\\leq k$ for all $i,j$. \n\n Question: What are some ways of generating uniformly random $k$-bounded weak reverse plane partitions of fixed shape $\\lambda$?\n\nI was thinking that the Hillman-Grassl correspondence would be useful here: every such partition bijects to a function $f:\\lambda\\rightarrow\\mathbb{N}$. However, there are two things that are unclear to me here. First, is there an obvious restriction on $f$ to give $k$-bounded weak reverse partitions? Second, the bijective aspect of the correspondence gives two relations: \n\n$$|\\pi|=\\sum_{v\\in\\lambda}f(v)h(v),$$ \n\nwhere $|\\pi|=\\sum_{ij}\\pi_{ij}$ and $h(v)$ is the hook-number of the cell $v$. Equivalently, summing over all partitions, \n\n$$\\sum_{\\pi}q^{|\\pi|}=\\prod_{v\\in\\lambda}\\frac{1}{[h(v)]_q},$$ \n\nwhere $[\\cdot]$ is the $q$-analogue. In both of these equations, I fail to see how one would obtain a uniform measure on the all such partitions. Is there maybe a …",
+  "lean": "theorem main : ∀ (D : YoungDiagram) (k : ℕ) (R : Cell → Cell → Prop) [DecidableRel R],\n    0 < ways R k D.cells ∧\n    (∀ i : Fin (ways R k D.cells), ∃ f, draw R k D.cells i = some f ∧ valid R D.cells k f) ∧\n    ∀ f, valid R D.cells k f ↔ ∃! i : Fin (ways R k D.cells), draw R k D.cells i = some f",
+  "solution": {
+    "problem_id": "mo-157312",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175399#proofs/mo-157312.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T20:06:50.564145+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:16:33Z"
+}

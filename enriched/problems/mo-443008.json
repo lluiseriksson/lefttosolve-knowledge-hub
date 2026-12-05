@@ -1,0 +1,37 @@
+{
+  "id": "mo-443008",
+  "title": "Are \"very conservative\" connectives already definable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/443008",
+  "module": "OMAStatements.S_mo_443008",
+  "file": "statements/mo-443008.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-443008.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm sadly an outsider to nonclassical propositional logics. All terminology below comes from Humberstone's book The Connectives, specifically section 4.2.\n\nA new connective - a bit more precisely, a set of rules in some appropriate form for said connective - is conservative over a deductive system $\\mathcal{L}$ if adjoining it does not result in any new valid sequents in the original language of $\\mathcal{L}$ itself. The standard non-example of this with $\\mathcal{L}$ = classical propositional logic is Prior's $\\mathsf{tonk}$, with rule set $$A\\vee B\\vdash A\\mathsf{\\,tonk\\,}B\\quad\\mbox{and}\\quad A\\mathsf{\\,tonk\\,}B\\vdash A\\wedge B.$$\n\nInterestingly, two individually-conservative connectives may not be jointly conservative. Elaborating on C.G. McKay 1985, Humberstone observes that the connectives $O$ and $\\perp$ described by the schemes$$(A\\rightarrow OA)\\rightarrow A\\quad\\mbox{and}\\quad \\perp\\rightarrow A$$ are separately-but-not-jointly conservative over positive logic (= the fragment of propositional intuitionistic logic using only $\\wedge,\\vee,\\rightarrow$).\n\nThis suggests the following. Say that a connective $\\star$ (or more accurately again, a set of appropriate rules for …",
+  "lean": "theorem main : ∃ (m : ℕ) (R : Rules (solo m)), Hereditary R ∧ ¬ Definable R",
+  "solution": {
+    "problem_id": "mo-443008",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175399#proofs/mo-443008.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:07:01.46454+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:16:37Z"
+}

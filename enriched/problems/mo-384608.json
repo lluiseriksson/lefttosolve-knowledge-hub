@@ -1,0 +1,37 @@
+{
+  "id": "mo-384608",
+  "title": "Random Fourier series in Hilbert space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/384608",
+  "module": "OMAStatements.S_mo_384608",
+  "file": "statements/mo-384608.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384608.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be a Hilbert space, and $X_n$,\n$ n\\in \\mathbb {Z}$, be a sequence of independent Bernoulli random variables\n$P(X_n = \\pm 1) = \\frac 12$. Is there a characterization of the sequences\n$a_n$, $ n\\in \\mathbb{Z}$, in $H$ such that the series\n$$\n \\sum_n a_n X_n e^{int}, \\quad t \\in [0,2\\pi],\n$$\nis almost surely uniformly convergent in $H$?",
+  "lean": "theorem main : ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (a : ℤ → H) (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℤ → Ω → Bool), (∀ i, Measurable (X i)) → iIndepFun X μ →\n    (∀ (i : ℤ) (b : Bool), μ ((X i) ⁻¹' {b}) = 1/2) →\n    ((∀ᵐ ω ∂μ, ∃ F : C(Time,H), Tendsto (sums a (fun i => X i ω)) atTop (𝓝 F)) ↔\n      ∀ k : ℕ, (⨅ N : ℕ, ⨆ M : ℕ, ⨆ D : Finset ℚ, terminalFraction a N M D (1/(k+1:ℝ))) = 0)",
+  "solution": {
+    "problem_id": "mo-384608",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175399#proofs/mo-384608.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T20:06:53.677206+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:16:30Z"
+}

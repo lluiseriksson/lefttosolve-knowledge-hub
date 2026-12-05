@@ -1,0 +1,37 @@
+{
+  "id": "mo-452549",
+  "title": "Holomorphic extension of the Fourier transform of a measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/452549",
+  "module": "OMAStatements.S_mo_452549",
+  "file": "statements/mo-452549.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452549.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If an entire holomorphic function $f(z)$ is given by the analytic continuation of $f(x)=\\int_\\mathbb{R}e^{-ix\\xi}\\,d\\mu(\\xi)$ with a finite Borel measure $\\mu$ on $\\mathbb{R}$, then $g(x):=\\int_\\mathbb{R_{\\geq 0 }}e^{-ix\\xi}\\,d\\mu(\\xi)$ extends holomorphically to an entire function?",
+  "lean": "theorem main : ∀ (μ : Measure ℝ), IsFiniteMeasure μ →\n    ∀ f : ℂ → ℂ, Differentiable ℂ f →\n      (∀ x : ℝ, f x = ∫ ξ, Complex.exp (-Complex.I * x * ξ) ∂μ) →\n      ∃ G : ℂ → ℂ, Differentiable ℂ G ∧\n        ∀ x : ℝ, G x = ∫ ξ in Set.Ici (0:ℝ), Complex.exp (-Complex.I * x * ξ) ∂μ",
+  "solution": {
+    "problem_id": "mo-452549",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with claude-opus-5-5 subagents",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83756",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-05T20:05:33.95818+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:16:32Z"
+}

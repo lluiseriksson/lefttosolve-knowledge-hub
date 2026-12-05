@@ -1,0 +1,37 @@
+{
+  "id": "mo-324016",
+  "title": "Estimation of the Gromov–Wasserstein distance of spheres",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/324016",
+  "module": "OMAStatements.S_mo_324016",
+  "file": "statements/mo-324016.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324016.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,d_X,\\mu_X)$ and $(Y,d_Y,\\mu_Y)$ be two metric measure spaces. A probability measure $\\mu$ over $X\\times Y$ is called a coupling if $(\\pi_1)_\\sharp \\mu=\\mu_X$ and $(\\pi_2)_\\sharp \\mu=\\mu_Y$. We define the Gromov–Wasserstein distance $d_{\\mathcal GW}(X,Y)$ $^{[1]}$ by \n\n$$\\frac{1}{2}\\inf_\\mu(\\int \\int |d_X(x,x')-d_Y(y,y')|^p\\mu(dx\\times dy)\\mu(dx' \\times dy'))^{1/p}$$\n\nwhere the infimum is taken over all the couplings of $\\mu_X$ and $\\mu_Y$. \n\nI wonder if there are any computations/estimate for $d_{\\mathcal GW}(S^m,S^n)$, where the distances are geodesic distances and measures are uniform measures on spheres.\n\nReference:\n[1] Mémoli, F. Found Comput Math (2011) 11: 417. https://doi.org/10.1007/s10208-011-9093-5",
+  "lean": "theorem main : ∀ (m n : ℕ) (μ : Measure (Sphere m)) (ν : Measure (Sphere n)),\n    Uniform μ → Uniform ν → ∀ p : ℝ≥0, 1 ≤ p →\n    |1/((m:ℝ)+1)-1/((n:ℝ)+1)|/4 ≤ gw p μ ν ∧\n    gw p μ ν ≤ Real.pi/2 *\n      ((Real.sqrt (1/((m:ℝ)+1))+Real.sqrt (1/((n:ℝ)+1)))/2)^((p:ℝ)⁻¹)",
+  "solution": {
+    "problem_id": "mo-324016",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175399#proofs/mo-324016.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T20:06:52.176065+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:16:36Z"
+}

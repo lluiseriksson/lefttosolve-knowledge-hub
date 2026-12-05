@@ -1,8 +1,425 @@
 {
-  "updated_utc": "2026-12-05T20:06:14Z",
-  "cycle": 250,
-  "count": 5870,
+  "updated_utc": "2026-12-05T20:17:36Z",
+  "cycle": 251,
+  "count": 5883,
   "items": [
+    {
+      "problem_id": "mo-120115",
+      "title": "Counting square-free numbers smoothly",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:11:56.830127+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191856",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_120115",
+      "proofFile": "proofs/mo-120115.lean",
+      "lean_preview": "theorem main :\n    (∫ _ : ℝ in Ioc (0:ℝ) 1, (1:ℝ)) = 1 ∧\n    (∫ t : ℝ in Ioi (1:ℝ), 1/t^2) = 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "zeta"
+      ],
+      "matched_repos": [
+        "heisenberg-large-davenport",
+        "aqft-split-inclusion-series",
+        "envy-free-cake5-certificates",
+        "envy-free-five-agent-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "finite-free-heatflow-geometry"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 96
+    },
+    {
+      "problem_id": "oeis-a309268.R1.H1",
+      "title": "Step H1 of A309268: Carmichael numbers m such that A309132(m) < m.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:11:47.642196+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/192328",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a309268_R1",
+      "proofFile": "proofs/oeis-a309268.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "Erdos830.erdos_830.parts.i.R2.H3",
+      "title": "Step H3 of Erdos Problem 830, Part 1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:11:36.455398+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193696",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos830_erdos_830_parts_i_R2",
+      "proofFile": "proofs/Erdos830.erdos_830.parts.i.R2.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-396-kummer-carry-divisibility",
+        "erdos-86-hypercube-c4"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-512823",
+      "title": "When does a quartic dihedral field have a relative integal basis over its quadratic subfield?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:07:04.66692+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175399#proofs/mo-512823.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_512823",
+      "proofFile": "proofs/mo-512823.lean",
+      "lean_preview": "theorem main : ∀ (K : Type) [Field K] [NumberField K],\n    Module.finrank ℚ K = 4 →\n    ¬ IsGalois ℚ K →\n    Nonempty (((IntermediateField.normalClosure ℚ K (AlgebraicClosure ℚ)) ≃ₐ[ℚ]\n      (IntermediateField.normalClosure ℚ K (AlgebraicClosure ℚ))) ≃* DihedralGroup 4) →\n    ∀ (F : IntermediateFiel",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "galois",
+        "group"
+      ],
+      "matched_repos": [
+        "radical-turnpike-galois-barriers-and-sdp",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "respaldo-lean-gaussian-field",
+        "respaldo-rooted-tree-catalan-closure"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-500326",
+      "title": "Analytic continuation of algebraic functions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:07:03.07174+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175399#proofs/mo-500326.lean",
+      "fields": [
+        "Harmonic Analysis",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_500326",
+      "proofFile": "proofs/mo-500326.lean",
+      "lean_preview": "theorem main : ∀ (e : ℕ) (P : ℝ[X]), (∀ i, 0 ≤ P.coeff i) → 0 < P.coeff 0 → P.eval 1 ≤ 1 →\n    let Q := coefficients P\n    (RegularRoots e Q ↔ ∀ t ∈ Ioo (0:ℝ) 1, ∀ u, ‖u‖ < 1 → Equation e Q t u →\n      ∃ b, b t = u ∧ Sheet e Q b) ∧\n    (RegularRoots e Q → ∀ δ : ℝ, 0 < δ → ∀ f : ℝ → ℂ, ContinuousOn f",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "complex-polynomial-szego-mahler-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "openai-fft-logarithmic-exponent-certificates",
+        "openai-strongly-polynomial-lp-certificates",
+        "polynomial-master-equations-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-443008",
+      "title": "Are \"very conservative\" connectives already definable?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:07:01.46454+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175399#proofs/mo-443008.lean",
+      "fields": [
+        "Logic & Foundations",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_443008",
+      "proofFile": "proofs/mo-443008.lean",
+      "lean_preview": "theorem main : ∃ (m : ℕ) (R : Rules (solo m)), Hereditary R ∧ ¬ Definable R",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "vinogradov-two-source-extractors-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "classical-lie-gauge-matching-chasm",
+        "nfce-extensive-form-sharp-gap-and-support",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-420463",
+      "title": "Approximation of zonoids",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:06:59.976425+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175399#proofs/mo-420463.lean",
+      "fields": [
+        "Operator Theory",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_420463",
+      "proofFile": "proofs/mo-420463.lean",
+      "lean_preview": "theorem main : ∀ d : ℕ, 0 < d → ∃ c : ℝ, 0 < c ∧\n    ∀ (μ : Measure (Sphere d)) (_ : IsProbabilityMeasure μ),\n      (∀ x : Vec d, x ≠ 0 → 0 < support μ x) →\n      ∃ A : Mat d, A.det ≠ 0 ∧ 0 < mass μ A ∧ ∀ x : Sphere d, c ≤ normalized μ A x",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "functional-operator-fredholm-geometry",
+        "zonotope-intrinsic-spectral-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-414813",
+      "title": "Divergence for Bhattacharya Information matrix",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:06:58.515477+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175399#proofs/mo-414813.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_414813",
+      "proofFile": "proofs/mo-414813.lean",
+      "lean_preview": "theorem main : ∀ (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (r : ℝ → Lp ℝ 2 μ) (θ : ℝ) (K : ℕ),\n    r θ = Lp.const 2 μ (1 : ℝ) →\n    (∀ᶠ t in nhds θ, (∀ᵐ x ∂μ, 0 ≤ r t x) ∧ (∫ x, r t x ∂μ) = 1) →\n    ContDiffAt ℝ K r θ → ∀ i j : ℕ, 0 < i → i ≤ K → 0 < j → j ≤ K →\n  ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "information",
+        "matrix"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "orth-matrix-rep-phase-transition"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-411887",
+      "title": "Condition on the support of $f$ which ensure that $\\widehat{f}$ has a zero-measure nodal region",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:06:55.943541+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175399#proofs/mo-411887.lean",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_411887",
+      "proofFile": "proofs/mo-411887.lean",
+      "lean_preview": "theorem main :\n    (∀ (S : Set ℝ), IsCompact S → ∀ a : ℝ, IntegrableOn (fun x => (weight a x)^2) S) ∧\n    (∃ S : Set ℝ, IsOpen S ∧ (∀ n : ℕ, (n:ℝ) ∈ S) ∧ IntegrableOn (fun x => (weight 1 x)^2) S) ∧\n    ∀ (S : Set ℝ), MeasurableSet S → ∀ a : ℝ, 0 < a →\n      IntegrableOn (fun x => (weight a x)^2) S →",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier",
+        "ring"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "fourier-sqrtlog-certificates",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "boolean-fourier-arrow-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "analytic-slice-partition-rank-separations-finite-fields"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-384608",
+      "title": "Random Fourier series in Hilbert space",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:06:53.677206+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175399#proofs/mo-384608.lean",
+      "fields": [
+        "Probability",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_384608",
+      "proofFile": "proofs/mo-384608.lean",
+      "lean_preview": "theorem main : ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (a : ℤ → H) (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (X : ℤ → Ω → Bool), (∀ i, Measurable (X i)) → iIndepFun X μ →\n    (∀ (i : ℤ) (b : Bool), μ ((X i) ⁻¹' {b}) = 1/2)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "bernoulli",
+        "fourier",
+        "group",
+        "hilbert"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "boolean-fourier-arrow-geometry",
+        "fourier-sqrtlog-certificates",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "aqft-split-inclusion-series",
+        "erdos-1033-triangle-degree-sum"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 135
+    },
+    {
+      "problem_id": "mo-324016",
+      "title": "Estimation of the Gromov–Wasserstein distance of spheres",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:06:52.176065+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175399#proofs/mo-324016.lean",
+      "fields": [
+        "Harmonic Analysis",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_324016",
+      "proofFile": "proofs/mo-324016.lean",
+      "lean_preview": "theorem main : ∀ (m n : ℕ) (μ : Measure (Sphere m)) (ν : Measure (Sphere n)),\n    Uniform μ → Uniform ν → ∀ p : ℝ≥0, 1 ≤ p →\n    |1/((m:ℝ)+1)-1/((n:ℝ)+1)|/4 ≤ gw p μ ν ∧\n    gw p μ ν ≤ Real.pi/2 *\n      ((Real.sqrt (1/((m:ℝ)+1))+Real.sqrt (1/((n:ℝ)+1)))/2)^((p:ℝ)⁻¹)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "wasserstein"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-entropic-metric-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "tropical-kleene-spectral-geometry"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-157312",
+      "title": "Generating random weak k-bounded reverse plane partitions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:06:50.564145+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175399#proofs/mo-157312.lean",
+      "fields": [
+        "Combinatorics",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_157312",
+      "proofFile": "proofs/mo-157312.lean",
+      "lean_preview": "theorem main : ∀ (D : YoungDiagram) (k : ℕ) (R : Cell → Cell → Prop) [DecidableRel R],\n    0 < ways R k D.cells ∧\n    (∀ i : Fin (ways R k D.cells), ∃ f, draw R k D.cells i = some f ∧ valid R D.cells k f) ∧\n    ∀ f, valid R D.cells k f ↔ ∃! i : Fin (ways R k D.cells), draw R k D.cells i = some f",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "paper150-higher-dim-partitions",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "erdos-128-one-fortieth",
+        "mathlib-plane-tree-catalan",
+        "polynomial-master-equations-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-452549",
+      "title": "Holomorphic extension of the Fourier transform of a measure",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-05T20:05:33.95818+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83756",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_452549",
+      "proofFile": "proofs/mo-452549.lean",
+      "lean_preview": "theorem main : ∀ (μ : Measure ℝ), IsFiniteMeasure μ →\n    ∀ f : ℂ → ℂ, Differentiable ℂ f →\n      (∀ x : ℝ, f x = ∫ ξ, Complex.exp (-Complex.I * x * ξ) ∂μ) →\n      ∃ G : ℂ → ℂ, Differentiable ℂ G ∧\n        ∀ x : ℝ, G x = ∫ ξ in Set.Ici (0:ℝ), Complex.exp (-Complex.I * x * ξ) ∂μ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier",
+        "operator"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "extension-complexity-nonadditivity-certificates",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "quantum-hedetniemi-operator-calculus",
+        "boolean-fourier-arrow-geometry",
+        "extension-complexity-cartesian-certificates"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
     {
       "problem_id": "oeis-a351899",
       "title": "A351899: Integers k for which there exist two distinct prime nondivisors p, q < k such that, for all i, j >= 0, p^i*q^j mod k is either 1 o",

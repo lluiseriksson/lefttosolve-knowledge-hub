@@ -1,0 +1,37 @@
+{
+  "id": "mo-420463",
+  "title": "Approximation of zonoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/420463",
+  "module": "OMAStatements.S_mo_420463",
+  "file": "statements/mo-420463.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420463.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question regarding the papers on approximating zonoids with zonotopes. I'll first write down the approximation problem and then state what my question is.\n\nProblem of Approximating Zonoids. Suppose that $Z\\subseteq \\mathbb{R}^d$ is a given zonoid, having the origin as an interior point and center. What is the minimum number $N$ of summands of a zonotope needed to approximate $Z$ such that $Z\\subseteq A\\subseteq (1+\\epsilon)Z$, where $A$ is the approximating zonotope?\n\nThe Approach. The approach taken by Bourgain and Lindenstrauss in Distribution of points on spheres and approximation by zonotopes and Matoušek in Improved upper bounds for approximation by zonotopes starts with the following dual formulation: Let $\\tau$ be a probability measure on $S^{d-1}$ (the unit sphere in $\\mathbb{R}^d$), find $N$ points $\\{z_j\\}_{j=1}^N$ on $S^{d-1}$ and nonnegative scalars $\\{\\alpha_j\\}_{j=1}^N$ such that\n$$\n\\left\\lvert \\sum_{j=1}^N \\alpha_j \\lvert\\langle z_i, x\\rangle\\rvert - \\int_{S^{d-1}} \\lvert\\langle z,x\\rangle\\rvert d\\tau(z) \\right\\rvert < \\epsilon, \\quad \\forall x\\in S^{d-1}. \\tag{$\\ast$}\\label{star}\n$$\nExactly the same formulation was also recorded in the Handbook of the …",
+  "lean": "theorem main : ∀ d : ℕ, 0 < d → ∃ c : ℝ, 0 < c ∧\n    ∀ (μ : Measure (Sphere d)) (_ : IsProbabilityMeasure μ),\n      (∀ x : Vec d, x ≠ 0 → 0 < support μ x) →\n      ∃ A : Mat d, A.det ≠ 0 ∧ 0 < mass μ A ∧ ∀ x : Sphere d, c ≤ normalized μ A x",
+  "solution": {
+    "problem_id": "mo-420463",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175399#proofs/mo-420463.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:06:59.976425+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:16:38Z"
+}

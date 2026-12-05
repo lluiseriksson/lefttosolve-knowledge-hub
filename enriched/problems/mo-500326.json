@@ -1,0 +1,37 @@
+{
+  "id": "mo-500326",
+  "title": "Analytic continuation of algebraic functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/500326",
+  "module": "OMAStatements.S_mo_500326",
+  "file": "statements/mo-500326.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500326.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the polynomial $K(z,u)= u^e- z (p_0+p_1 u+...+p_k u^k)$, where: $k,e$ are nonnegative integers and the coefficients $p_i$ are nonnegative reals such that $0< \\sum_i p_i \\leq 1$ with $p_0>0$.\nWe say $u_s(z)$ is a small root of $K(z,u)$ if $K(z,u_s(z))=0$ identically, and $|u_s(z)|$ is bounded near $z=0$ (in other words, the Puiseux expansion at $z=0$ of $u_s(z)$ has no negative exponent).\n\nQuestion: under what conditions (on $k,e,p_i,...$) every small root $u_s(z)$ of $K$ can be analytically continued along the interval $[0,1)$ and $\\lim_{z\\rightarrow 1^-} u_s(z)$ exists finite ($\\lim$ taken along $[0,1)$)?\n\nContext. The polynomial $K(z,u)$ arises in connection with a counting problem of random walks. Cf. directed lattice paths in Flajolet's Analytic Combinatorics; the \"small root\" terminology comes from there.\n\nAn elementary proof / reference would be particularly appreciated.",
+  "lean": "theorem main : ∀ (e : ℕ) (P : ℝ[X]), (∀ i, 0 ≤ P.coeff i) → 0 < P.coeff 0 → P.eval 1 ≤ 1 →\n    let Q := coefficients P\n    (RegularRoots e Q ↔ ∀ t ∈ Ioo (0:ℝ) 1, ∀ u, ‖u‖ < 1 → Equation e Q t u →\n      ∃ b, b t = u ∧ Sheet e Q b) ∧\n    (RegularRoots e Q → ∀ δ : ℝ, 0 < δ → ∀ f : ℝ → ℂ, ContinuousOn f (Ioo 0 δ) →\n      (∀ t ∈ Ioo 0 δ, Equation e Q t (f t)) →\n      (∃ M : ℝ, ∀ᶠ t in 𝓝[>] (0:ℝ), ‖f t‖ ≤ M) →\n      ∃ b, Sheet e Q b ∧ f =ᶠ[𝓝[>] (0:ℝ)] b)",
+  "solution": {
+    "problem_id": "mo-500326",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175399#proofs/mo-500326.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:07:03.07174+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:16:35Z"
+}

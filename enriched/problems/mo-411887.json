@@ -1,0 +1,36 @@
+{
+  "id": "mo-411887",
+  "title": "Condition on the support of $f$ which ensure that $\\widehat{f}$ has a zero-measure nodal region",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/411887",
+  "module": "OMAStatements.S_mo_411887",
+  "file": "statements/mo-411887.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-411887.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $f\\in L^2(\\mathbb{R})$ is non-zero and compactly supported. Then its Fourier transform $\\widehat{f}\\neq 0$ is analytic, and in particular the nodal set $\\{\\xi\\in\\mathbb{R}\\,s.t.\\,\\widehat{f}(\\xi)=0\\}$ has Lebesgue measure zero. I'm wondering whether the same conclusion can be obtained by slightly relaxing the compactly supported condition. So my (a bit vague) question is the following:\n\nAre there some sufficient conditions (weaker than compactness) on the support of $f$ which guarantee that $\\{\\xi\\in\\mathbb{R}\\,s.t.\\,\\widehat{f}(\\xi)=0\\}$ has Lebesgue measure zero?",
+  "lean": "theorem main :\n    (∀ (S : Set ℝ), IsCompact S → ∀ a : ℝ, IntegrableOn (fun x => (weight a x)^2) S) ∧\n    (∃ S : Set ℝ, IsOpen S ∧ (∀ n : ℕ, (n:ℝ) ∈ S) ∧ IntegrableOn (fun x => (weight 1 x)^2) S) ∧\n    ∀ (S : Set ℝ), MeasurableSet S → ∀ a : ℝ, 0 < a →\n      IntegrableOn (fun x => (weight a x)^2) S →\n      ∀ f : ℝ → ℂ, MemLp f 2 volume →\n      (∀ᵐ x ∂volume, x ∉ S → f x = 0) → (¬ (∀ᵐ x ∂volume, f x = 0)) →\n      Integrable f ∧ AnalyticOnNhd ℝ (𝓕 f) univ ∧ volume {ξ : ℝ | 𝓕 f ξ = 0} = 0",
+  "solution": {
+    "problem_id": "mo-411887",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175399#proofs/mo-411887.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T20:06:55.943541+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:16:36Z"
+}

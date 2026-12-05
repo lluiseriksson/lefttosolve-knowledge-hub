@@ -1,0 +1,36 @@
+{
+  "id": "mo-414813",
+  "title": "Divergence for Bhattacharya Information matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/414813",
+  "module": "OMAStatements.S_mo_414813",
+  "file": "statements/mo-414813.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414813.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Fisher information matrix (in the scalar parameter case) can be obtained from the Kullback-Leibler divergence by\n\n$$g(\\theta) = -\\frac{\\partial}{\\partial \\theta}\\frac{\\partial}{\\partial \\theta'}D(p_\\theta\\|p_{\\theta'})\\Bigg|_{\\theta'=\\theta},$$\nwhere\n$$D(p_\\theta\\|p_\\theta') = \\int p_\\theta(x)\\log\\frac{p_\\theta(x)}{p_{\\theta'}(x)}.$$\n\nI would like to know if the analogous information matrix in the Bhattacharya bound (the matrix $V_K$) can also be obtained from a divergent function. Any help in this connection is greatly appreciated.",
+  "lean": "theorem main : ∀ (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (r : ℝ → Lp ℝ 2 μ) (θ : ℝ) (K : ℕ),\n    r θ = Lp.const 2 μ (1 : ℝ) →\n    (∀ᶠ t in nhds θ, (∀ᵐ x ∂μ, 0 ≤ r t x) ∧ (∫ x, r t x ∂μ) = 1) →\n    ContDiffAt ℝ K r θ → ∀ i j : ℕ, 0 < i → i ≤ K → 0 < j → j ≤ K →\n    (∫ x, (iteratedDeriv i r θ) x * (iteratedDeriv j r θ) x ∂μ) =\n      iteratedDeriv i (fun a => iteratedDeriv j (fun b => polarized μ (r a) (r b)) θ) θ",
+  "solution": {
+    "problem_id": "mo-414813",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175399#proofs/mo-414813.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T20:06:58.515477+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:16:29Z"
+}

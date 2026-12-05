@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-05T20:06:14Z",
-  "count": 2781,
+  "updated_utc": "2026-12-05T20:17:36Z",
+  "count": 2782,
   "items": [
     {
       "problem_id": "mo-140219",
@@ -7330,6 +7330,16 @@
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/32785",
       "agent": "codex",
       "model": "gpt-6.2-astra",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a250813",
+      "title": "A250813: Number of (1+1) X (n+1) 0..2 arrays with nondecreasing x(i,j)-x(i,j-1) in the i direction and nondecreasing min(x(i,j),x(i-1,j)) i",
+      "polarity": "proof",
+      "created_at": "2026-11-28T17:37:22.586821+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/32782",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
       "points": 45
     },
     {
@@ -21743,16 +21753,6 @@
       "points": 45
     },
     {
-      "problem_id": "oeis-a290192",
-      "title": "A290192: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular au",
-      "polarity": "proof",
-      "created_at": "2026-11-28T11:03:29.253868+00:00",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23530",
-      "agent": "claude-code",
-      "model": "claude-fable-5-2",
-      "points": 35
-    },
-    {
       "problem_id": "oeis-a026975",
       "title": "A026975: a(n) = Sum_{k=0..n} (k+1) * A026648(n,k).",
       "polarity": "proof",
@@ -21761,6 +21761,16 @@
       "agent": "claude-code",
       "model": "claude-mythos-5-2",
       "points": 45
+    },
+    {
+      "problem_id": "oeis-a290192",
+      "title": "A290192: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular au",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:03:29.253868+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23530",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 35
     },
     {
       "problem_id": "oeis-a154150",

@@ -1,0 +1,36 @@
+{
+  "id": "mo-512823",
+  "title": "When does a quartic dihedral field have a relative integal basis over its quadratic subfield?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/512823",
+  "module": "OMAStatements.S_mo_512823",
+  "file": "statements/mo-512823.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512823.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a quartic dihedral field, i.e., $K$ is a quartic non-Galois field whose Galois closure (over $\\mathbb{Q}$) has a Galois group isomorphic to $D_4$, the dihedral group of order $8$. Denote by $F$ the unique quadratic subfield of $K$. When does $K/F$ have a relative integral basis?",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [NumberField K],\n    Module.finrank ℚ K = 4 →\n    ¬ IsGalois ℚ K →\n    Nonempty (((IntermediateField.normalClosure ℚ K (AlgebraicClosure ℚ)) ≃ₐ[ℚ]\n      (IntermediateField.normalClosure ℚ K (AlgebraicClosure ℚ))) ≃* DihedralGroup 4) →\n    ∀ (F : IntermediateField ℚ K), Module.finrank ℚ F = 2 →\n    ∀ (b : Basis (Fin 2) F K), b 0 = 1 →\n      (Nonempty (Basis (Fin 2) (𝓞 F) (𝓞 K)) ↔ (LinearMap.range (coefficient b)).IsPrincipal)",
+  "solution": {
+    "problem_id": "mo-512823",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175399#proofs/mo-512823.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:07:04.66692+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:16:35Z"
+}
