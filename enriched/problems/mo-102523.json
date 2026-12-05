@@ -1,0 +1,37 @@
+{
+  "id": "mo-102523",
+  "title": "Closure of an orbit under the action of an algebraic group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/102523",
+  "module": "OMAStatements.S_mo_102523",
+  "file": "statements/mo-102523.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-102523.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Setting:\n\nFix some field $k$. I am not very prudent about the field - although I'd prefer to assume as little as possible, you may assume as much as you want, the case of primary interest being $k=\\mathbb{C}$. \n\nLet $G\\subseteq\\mathrm{Gl}_n(k)$ be a closed, reductive subgroup and $X\\subseteq\\mathbb{A}_k^m$ an affine $G$-variety. Assume that both $G$ and $X$ are cones, i.e. cut out by homogeneous equations. Note that $\\mathrm{Gl}_n(k)$ is the open affine subset of $\\mathbb{A}^{n\\times n}_k$ where the determinant (a homogeneous polynomial) does not vanish. This yields an action of $k^\\times$ on both $G$ and $X$. Under this action, assume that the action map \n$$\\begin{align*}\\alpha_x:G&\\longrightarrow X \\\\\ng&\\longmapsto g.x\\end{align*} $$\nis a morphism of $k^\\times$-varieties for each $x\\in X$, i.e. $\\lambda g.x=g.\\lambda x$ for $g\\in G$ and $\\lambda\\in k^\\times$.\n\nQuestion:\n\nI have a point $x\\in X$ such that $H:=G_x$ is reductive. Let $U:= G.x$ be the orbit of $x$. Now in this very friendly setting, I have some questions about the closure $Z:=\\overline U$. \n\n• How does the coordinate ring $k[Z]$ of $Z$ look like? It is known that $U$ itself is affine, and its coordinate ring can be …",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] (m : ℕ) (G : Type*) [Group G] (X : Set (Fin m → k)) [MulAction G X] (x : X), Nonempty ((MvPolynomial (Fin m) k ⧸ van (zcl (Set.range (fun g : G => (↑(g • x) : Fin m → k))))) ≃ₐ[k] Algebra.adjoin k (Set.range (fun i : Fin m => fun g : G => (g • x).val i)))",
+  "solution": {
+    "problem_id": "mo-102523",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200722",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T22:27:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:30:39Z"
+}

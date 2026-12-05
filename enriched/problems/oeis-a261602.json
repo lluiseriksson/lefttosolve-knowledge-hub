@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a261602",
+  "title": "A261602: Triangular array of A(n,k) for n>=1 and 0<=k<=n^2 equal the number of permutations of the set {1,2,...,n}^2 such that first coordi",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A261602",
+  "module": "OMAStatements.S_oeis_a261602",
+  "file": "statements/oeis-a261602.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a261602.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is conjectured that A(n,k)>A(n,k-1) for k<=floor(n^2/2) (see Mathoverflow link).",
+  "lean": "theorem main :\n    ∀ n k : ℕ, 0 < n → 0 < k → 2 * k ≤ n * n → count n (k - 1) < count n k",
+  "solution": {
+    "problem_id": "oeis-a261602",
+    "handle": "JinhyeokYun",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/132803",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T08:57:11.234041+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a261602.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n j : ℕ, 0<j → j<n*n →\n  let A := fun t : ℕ => ∑ S ∈ (Finset.univ : Finset (Fin n × Fin n)).powersetCard t,\n      (∏ i : Fin n, (S.filter fun x => x.1=i).card.factorial) *\n      (∏ j : Fin n, (Sᶜ.filter fun x => x.2=j).card.factorial)\n  A"
+    },
+    {
+      "id": "oeis-a261602.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 2≤n →\n  let A := fun t : ℕ => ∑ S ∈ (Finset.univ : Finset (Fin n × Fin n)).powersetCard t,\n      (∏ i : Fin n, (S.filter fun x => x.1=i).card.factorial) *\n      (∏ j : Fin n, (Sᶜ.filter fun x => x.2=j).card.factorial)\n  let m:=n*n/"
+    }
+  ],
+  "enriched_utc": "2026-12-05T22:30:54Z"
+}

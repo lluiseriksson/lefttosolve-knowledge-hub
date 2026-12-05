@@ -1,0 +1,36 @@
+{
+  "id": "mo-277361",
+  "title": "Torsion in number field modulo rationals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/277361",
+  "module": "OMAStatements.S_mo_277361",
+  "file": "statements/mo-277361.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277361.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be a quadratic number field. Is there a nice description of the torsion subgroup of $E^\\times/{\\mathbb Q}^\\times$? Is it finite? How does it change when varying the field $E$?",
+  "lean": "theorem main :\n    ∀ (E : Type) [Field E] [NumberField E], Module.finrank ℚ E = 2 →\n      Finite (CommGroup.torsion (Eˣ ⧸ (Units.map (algebraMap ℚ E).toMonoidHom).range))",
+  "solution": {
+    "problem_id": "mo-277361",
+    "handle": "marcusbuffett",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84596",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-05T21:36:01.008823+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:31:04Z"
+}

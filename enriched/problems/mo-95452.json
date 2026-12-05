@@ -1,0 +1,36 @@
+{
+  "id": "mo-95452",
+  "title": "uniqueness of $f$-localization",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/95452",
+  "module": "OMAStatements.S_mo_95452",
+  "file": "statements/mo-95452.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-95452.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The $f$-localization I mean is the one described and studied in detail in the book by E. D. Farjoun; $L_f$ is a homotopy idempotent functor which associates to each space $X$\nan $f$-equivalence $X\\to L_f(X)$ where $L_f(X)$ is $f$-local. \n\n$f$-localization\n has a kind of uniqueness: if $F$ is some other coaugmented functor with the \nproperty that $F(X)$ is $f$-local for every $X$ (I'm happy to assume that $F = L_g$\nfor some map $g$), then there is a commutative square of \nfunctors and natural transformations, which I don't know how to draw here. The square\nwould show that the composites\n$$\nid \\xrightarrow{\\iota} \nL_f \\xrightarrow{L_f(j)}\nL_f\\circ F \n\\qquad \\mathrm{and}\n\\qquad\nid \n\\xrightarrow{j}\nF \n\\xrightarrow{\\iota_F}\nL_f \\circ F\n$$\nare equal. And $\\iota_F$ is a weak equivalence for every space $X$; thus\n$F$ factors through $L_f$ `up to weak equivalence'.\n\nMy Question: Suppose $X\\to Y$ is an $f$-equivalence; then $L_f(X) \\to L_f(Y)$\nis a weak equivalence; does it follow that $(L_f\\circ F)(X) \\to (L_f\\circ F)(Y)$ is a \nweak equivalence?",
+  "lean": "theorem main : ∀ {C : Type u} [Category.{v} C] (localF : C → Prop) (L F : C ⥤ C)\n    (i : 𝟭 C ⟶ L) (j : 𝟭 C ⟶ F)\n    (hL : ∀ X Z, localF Z → Function.Bijective (fun k : L.obj X ⟶ Z => i.app X ≫ k))\n    (lL : ∀ X, localF (L.obj X)) (lF : ∀ X, localF (F.obj X))\n    (hF : ∀ X T, Function.Bijective (fun k : F.obj X ⟶ F.obj T => j.app X ≫ k)) ,\n    (∃! t : L ⟶ F, ∀ X, i.app X ≫ t.app X = j.app X) ∧\n    (∀ X, i.app X ≫ L.map (j.app X) = j.app X ≫ i.app (F.obj X)) ∧\n    (∀ X, IsIso (i.app (F.obj X))) ∧\n    (∀ {X Y} (a : X ⟶ Y), (∀ Z, localF Z → Function.Bijective (fun k : Y ⟶ Z => a ≫ k)) → IsIso (L.map (F.map a)))",
+  "solution": {
+    "problem_id": "mo-95452",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200715",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T22:27:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:30:57Z"
+}

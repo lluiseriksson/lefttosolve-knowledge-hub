@@ -1,0 +1,36 @@
+{
+  "id": "mo-296443",
+  "title": "The splitting in the decomposition theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/296443",
+  "module": "OMAStatements.S_mo_296443",
+  "file": "statements/mo-296443.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-296443.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A special case, which I think is much older, of the Decomposition Theorem states that, for a projective smooth morphism $f: X \\to Y$ of complex algebraic varieties, the higher direct image $Rf_* \\mathbb{C}$ factors as a direct sum of its cohomology sheaf: \n\n$$Rf_* \\mathbb{C} = \\oplus_i R^if_* \\mathbb{C} [-i].$$ \nAs far as I understand there are several proofs of this fact: one can either use Hodge theory to show this, or one can reduce mod a big enough prime $p$ and use the weights of Frobenious to show this. \n\nIn other words, if i'm not wrong here, there is a canonical family of isomorphisms \n$\\phi_p$ between the left and the right hand sides of this equation, one for each prime $p$ such that the reduction map is an isomorphism. \nAre the $\\phi_p$ different from one another? and if they do, how is the choice of splitting depends on $p$?",
+  "lean": "theorem main : ¬ ∃ e : H (L × L) ≃ H L × H L, ∀ χ, e (χ.comp shear) = e χ",
+  "solution": {
+    "problem_id": "mo-296443",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200626",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T22:26:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:30:41Z"
+}

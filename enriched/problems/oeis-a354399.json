@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a354399",
+  "title": "A354399: List of k such that sign(A009273(k)) = sign(A009273(k+1)).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A354399",
+  "module": "OMAStatements.S_oeis_a354399",
+  "file": "statements/oeis-a354399.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a354399.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: lim_{n->oo} a(n)/n^2 = Pi^2/8 = A111003 = 1.2337...",
+  "lean": "theorem main :\n    Filter.Tendsto (fun n : ℕ => (a n : ℝ) / (n : ℝ) ^ 2) Filter.atTop\n      (nhds (Real.pi ^ 2 / 8))",
+  "solution": {
+    "problem_id": "oeis-a354399",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172986#proofs/oeis-a354399.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-02T08:57:17.054972+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a354399.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ n, A009273 n ≠ 0"
+    },
+    {
+      "id": "oeis-a354399.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "let coeff (n : ℕ) : ℝ := (-1)^n*(A009273 n:ℝ)*((π/2)^(2*n)/((2*n).factorial:ℝ))\n  let angle (n : ℕ) : ℝ := √(8*(n:ℝ))+π/4\n  ∃ c d : ℝ, 0 < c ∧ 0 < d ∧\n  Tendsto (fun n:ℕ => (n:ℝ)^(3/4:ℝ)*coeff n-c*cos (angle n)) atTop (𝓝 0) ∧\n  Tendsto (fun"
+    }
+  ],
+  "enriched_utc": "2026-12-05T22:30:52Z"
+}

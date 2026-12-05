@@ -1,0 +1,36 @@
+{
+  "id": "mo-281895",
+  "title": "The idempotent monad of $\\mu$-accessible functors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/281895",
+  "module": "OMAStatements.S_mo_281895",
+  "file": "statements/mo-281895.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281895.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Freyd and Kelly's paper \n\n Freyd, Peter J., and G. Max Kelly. \"Categories of continuous functors, I.\" Journal of pure and applied algebra 2.3 (1972): 169-191.\n\nshows that given a certain class of shapes $\\Gamma\\subset\\bf Cat$ the subcategory $[C,D]^\\Gamma$ of functors $C \\to D$ that commute with $G$-shaped colimits of diagrams $G\\to C$, for $G\\in\\Gamma$ is reflective in $[C,D]$ (am I right?).\n\nWhat is known about the idempotent monad associated to this reflection, in the special case $\\Gamma$ is the class $\\mu\\text{-}{\\sf Filt}$ of $\\mu$-filtered categories, for $\\mu$ a fixed regular cardinal?\n\nOf course this monad is the inclusion of the reflected functor $rP$ into $[C,D]$, if $r\\dashv$ inclusion. But Freyd and Kelly do not build much intuition for this reflector. So, more explicitly, my question is \n\n What is the action on objects and morphisms of the monad $T_{\\mu\\text{-}{\\sf Filt}} : [C,D]\\to [C,D]$ associated to the reflection $[C,D]^\\Gamma \\hookrightarrow [C,D]$?\n\nYou are free to assume that (for example) $D=Set$.",
+  "lean": "theorem main : ∀ (C D : Type) [PartialOrder C] [PartialOrder D] (f : C →o D),\n    ∃ r : C →o D, Pres r ∧ f ≤ r ∧ ∀ g : C →o D, Pres g → f ≤ g → r ≤ g",
+  "solution": {
+    "problem_id": "mo-281895",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200649",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T22:15:57.21487+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:31:03Z"
+}

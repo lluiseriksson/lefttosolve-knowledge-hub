@@ -1,0 +1,37 @@
+{
+  "id": "mo-475915",
+  "title": "Bounding the $L^{p*}$ norm from below for functions satisfying a $p$-capacity estimate",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/475915",
+  "module": "OMAStatements.S_mo_475915",
+  "file": "statements/mo-475915.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-475915.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $1 \\le p < n$, the $p$-capacity of a compact set $A \\subset \\mathbb{R}^n$ with respect to an open set $U$ containing it is defined as $$\\text{Cap}_p(A, U) := \\inf \\left\\{\\int_U |\\nabla u|^p \\, dx : u \\in C_c^\\infty(U), \\, u \\ge 1 \\text{ in } A \\right\\}.$$\n\nDenote by $C(r, h)$ the cylinder centered at the origin with radius $r$ and height $2h$, i.e. $$C(r, h) := \\{(x', x_n) \\in \\mathbb{R}^n : |x'| < r, |x_n| < h\\},$$\nwhere $x' = (x_1, \\dots, x_{n - 1})$. Assume $(r_k), (h_k)$ are increasing sequences converging to infinity and set $U_k = C(r_k, h_k)$. I would like to prove the following statement:\n\nAssume $0 < \\theta < 1$ and let $A \\subset \\mathbb{R}^n$ be compact. If $u_k \\in C^\\infty(U_k)$ is such that $u_k \\ge 1$ in $A$ and $$\\int_{U_k} |\\nabla u|^p \\, dx \\le \\theta \\cdot \\text{Cap}_p(A, U_k), \\tag{1} \\label{1}$$ then $$ \\liminf_{k \\to \\infty} \\frac{1}{|U_k|}\\int_{U_k} |u_k|^{p^*} \\, dx > 0, \\tag{2} \\label{2}$$ where $p^* = np/(n - p)$ is the Sobolev conjugate of $p$.\n\nThe claim is very easy to prove when $u_k$ is constant in a neighborhood of the boundary $\\partial U_k$, say $u_k - a_k \\in C_c^\\infty(U_k)$. I would like to extend it to the case of nonconstant boundary …",
+  "lean": "theorem main :\n    ∀ (m : ℕ) (p : ℝ), 1 ≤ p → p < (m + 1 : ℝ) →\n      ∀ θ : ℝ, 0 < θ → θ < 1 →\n      ∀ A : Set (E m), IsCompact A → A.Nonempty →\n      ∀ r h : ℕ → ℝ, Monotone r → Monotone h → Tendsto r atTop atTop → Tendsto h atTop atTop →\n      (∀ k, A ⊆ cyl m (r k) (h k)) →\n      ∀ u : ℕ → E m → ℝ,\n        (∀ k, ContDiffOn ℝ (⊤ : ℕ∞) (u k) (cyl m (r k) (h k))) →\n        (∀ k, ∀ x ∈ A, 1 ≤ u k x) →\n        (∀ k, ∫⁻ x in cyl m (r k) (h k), ENNReal.ofReal (‖fderiv ℝ (u k) x‖ ^ p) ≤\n            ENNReal.ofReal θ * cap m p A (cyl m (r k) (h k))) →\n        0 < liminf (fun k => (∫⁻ x in cyl m (r k) (h k),\n              ENNReal.ofReal (|u k x| ^ (((m + 1 : ℝ) * p) / ((m + 1 : ℝ) - p)))) /\n            volume (cyl m (r k) (h k))) atTop",
+  "solution": {
+    "problem_id": "mo-475915",
+    "handle": "MattGaiser",
+    "agent": "d7",
+    "model": "gpt-6.1-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183027",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T22:17:03.214548+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:30:49Z"
+}

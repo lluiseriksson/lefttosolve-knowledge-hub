@@ -1,0 +1,36 @@
+{
+  "id": "mo-427293",
+  "title": "Are the morphisms of a star-autonomous category superfluous?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/427293",
+  "module": "OMAStatements.S_mo_427293",
+  "file": "statements/mo-427293.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427293.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(C,\\otimes,I,\\ast)$ be a (symmetric, say) star-autonomous category. Then $C$ comes equipped with a lax symmetric monoidal functor $|-|_C := Hom_C(I,-) : C \\to Set$. The general hom-sets of $C$ can be deduced from $|-|_C$ as $Hom_C(x,y) = |[x,y]| = |(x \\otimes y^\\ast)^\\ast|_C$. This suggest that perhaps the category structure on $C$ is a bit redundant.\n\nSo define a pre-star-autonomous category to comprise the following data:\n\n• a symmetric monoidal groupoid $(C_0, \\otimes, I)$;\n\n• a strong monoidal (2,1)-equivalence $(-)^\\ast : C_0^{rev} \\to C_0$ such that the composite $(-)^\\ast \\circ ((-)^\\ast)^{rev}$ is coherently symmetric monoidally isomorphic to the identity $C_0 \\to C_0$;\n\n• a lax symmetric monoidal (2,1)-functor $|-|_C : C_0 \\to (Grpd,\\times,1)$\n\nHere $C_0^{rev}$ is $C_0$ with the reverse monoidal structure, where $a \\otimes^{rev} b = b \\otimes a$.\n\nThen, I'm wondering about the following\n\nQuestion 1: Is the forgetful functor from star autonomous categories to pre-star-autonomous categories faithful? Faithful and locally fully faithful? Conservative?\n\nQuestion 2: How can one reconstruct a star-autonomous category from the underlying pre-star-autonomous category …",
+  "lean": "theorem main : ∃ (P : Type) (_ : PartialOrder P) (C : StarPoset P),\n    C.internalHom C.unit C.dualizing ≠ C.unit ∧\n    ∃ x y, C.internalHom (C.tensor y x) C.dualizing ≠\n      C.tensor (C.internalHom x C.dualizing) (C.internalHom y C.dualizing)",
+  "solution": {
+    "problem_id": "mo-427293",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195119",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T22:21:02.506431+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:30:58Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-230947",
+  "title": "Bott-Samelson theorem for simplicial sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/230947",
+  "module": "OMAStatements.S_mo_230947",
+  "file": "statements/mo-230947.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-230947.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X\\in \\mathrm{sSet}$ and $FX$ be the Milnor's construction (model for $\\Omega\\Sigma |X|$) - in each dimension $n$ this is the free group on $X_n$ with one relation $*=1$. I'm interested in $\\mathbb Z FX$ - the level-wise group ring on this construction - which homotopy groups gives the integral homology of $FX$. From the classical Bott-Samelson theorem we know that (over the field) homology of $\\Omega\\Sigma |X|$ as Hopf algebra is isomorphic to the tensor algebra on reduced homology of $X$ (as far as I understand, restriction to field here is given only to ensure Hopf algebra structure on homology). I'm trying to trace this fact back to simplicial level. Note that $\\mathbb Z FX$ is also a Hopf algebra (comultiplication is given by diagonal) and homotopy groups of the abelianization of Milnor's construction are exactly reduced homology of $X$. So my question here: is there a (canonical!) morphism of simplicial Hopf algebras $T(FX_{ab}) \\to \\mathbb Z FX$ (or in another direction) which is homotopy equivalence on the underlying simplicial sets?\n\nFew observations here:\n\n• By Magnus-Witt, associated graded $\\bigoplus I^k/I^{k+1}$ of $\\mathbb Z FX$ is isomorphic to the tensor …",
+  "lean": "theorem main : ¬ Nonempty (TensorAlgebra ℤ ℤ ≃+* AddMonoidAlgebra ℤ ℤ)",
+  "solution": {
+    "problem_id": "mo-230947",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200652",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T22:19:04.413137+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:30:48Z"
+}
