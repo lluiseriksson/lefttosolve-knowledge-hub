@@ -1,0 +1,36 @@
+{
+  "id": "mo-223312",
+  "title": "Capacity of a channel with random phase rotation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/223312",
+  "module": "OMAStatements.S_mo_223312",
+  "file": "statements/mo-223312.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-223312.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a wireless channel $h=e^{j\\theta}$, where $\\theta$ is a uniform random variable in $[0,2\\pi]$ independent of the input messages and the independent of the noise. The channel randomly rotates the phase of the signal. For each new symbol (channel use), we have independent realization of $\\theta$. Let average signal power be $S$ and noise power be $N$. Assuming that $\\theta$ is not known at the transmitter and receiver, and remains unchanged during one symbol transmission, what is the capacity of this channel? \n\nNote that we have an i.i.d. zero-mean complex Gaussian noise.",
+  "lean": "theorem main :\n    (∀ A : ℝ, Tendsto (fun u : ℝ => detectionBound A u / u ^ 4) atTop (𝓝 1)) ∧\n    (∀ p q : ℝ, 0 < q → q < 1 →\n      Tendsto (fun η : ℝ => binaryMutualInformation p q η / η) (𝓝[>] 0)\n        (𝓝 (binaryDivergence p q))) ∧\n    (∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (noise phase reference : Ω → ℂ) (A : ℝ),\n      Measurable noise → (∀ w, ‖phase w‖ = 1) → (∀ w, ‖reference w‖ ≤ A) →\n      0 ≤ A → (∀ r : ℝ, 0 ≤ r → μ.real {w | r ≤ ‖noise w‖} = Real.exp (-(r ^ 2))) →\n      (∀ u : ℝ, 0 < u → A < u ^ 2 - u →\n        let p := detector μ (fun w => u ^ 2 • phase w) noise (u ^ 2 - u)\n        let q := detector μ reference noise (u ^ 2 - u)\n        1 - Real.exp (-(u ^ 2)) ≤ p ∧\n        Real.exp (-((u ^ 2 - u + A) ^ 2)) ≤ q ∧\n        q ≤ Real.exp (-((u ^ 2 - u - A) ^ 2)) ∧\n        0 < q ∧ q < 1 ∧ detectionBound A u ≤ binaryDivergence p q) ∧\n      (∀ ε : ℝ, 0 < ε → ∀ᶠ u : ℝ in atTop,\n        let p := detector μ (fun w => u ^ 2 • phase w) noise (u ^ 2 - u)\n        let q := detector μ reference noise (u ^ 2 - u)\n        1 - ε < binaryDivergence p q / u ^ 4) ∧\n      (∀ ε : ℝ, 0 < ε → ∃ u : ℝ, 0 < u ∧ ∀ᶠ η : ℝ in 𝓝[>] 0,\n        let p := detector μ (fun w => u ^ 2 • phase w) noise (u ^ 2 - u)\n        let q := detector μ reference noise (u ^ 2 - u)\n        1 - ε < binaryMutualInformation p q η / (η * u ^ 4)))",
+  "solution": {
+    "problem_id": "mo-223312",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177271#proofs/mo-223312.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T16:48:35.241336+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:41Z"
+}

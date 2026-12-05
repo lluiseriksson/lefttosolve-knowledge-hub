@@ -1,0 +1,36 @@
+{
+  "id": "mo-365853",
+  "title": "Representing a continuous time-inhomogeneous Markov chain by a stochastic integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/365853",
+  "module": "OMAStatements.S_mo_365853",
+  "file": "statements/mo-365853.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365853.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in the following mean-field model introduced in the reference below:\n\nThere are $N$ particles. At each instant of time, a particle's state is a particular value taken from the finite state space $Z = \\{0, 1, . . . , r − 1\\}$. The transition rate for a particle from state $i$ to state $j$ is governed by mean field dynamics: the transition rate is $λ_{i,j}(\\mu_N (t))$ where $\\mu_N (t)$ is the empirical distribution of the states of particles at time t:\n\n\\begin{align}\n\\mu_N(t)=\\sum_{i=1}^N\\delta_{x_i} \n\\end{align}\nThe particles interact only through the dependence of their transition rates on the current empirical measure $\\mu_N (t)$ and therefore each particle $X_n^N(t)$ is a continuous inhomogeneous-time Markov chain with state-space $Z$. My question is:\n\nIs it possible to represent the Markov chains $X_n^N(t)$ by a Sde? If so, how can we prove that? I know in the case of homogeneous Markov chain this is possible and we obtain a Sde with respect to Poisson random measure. However, since the inhomogeneity, I don't know if it is possible to adapt the proof.\n\nReference: Vivek S. Borkar, Rajesh Sundaresan (2012) Asymptotics of the Invariant Measure in Mean Field Models …",
+  "lean": "theorem main :\n    (∀ (ι Z : Type*) [Fintype ι] [DecidableEq ι] [DecidableEq Z]\n      (rates : Rates Z) (encode : Z → ℝ) (x : ι → Z) (ms : List (Mark ι Z)) (i : ι),\n      encode (ms.foldl (step rates) x i) = encode (x i) + jumpSum rates encode i x ms) ∧\n    (∀ (ι Z : Type*) [Fintype ι] [DecidableEq ι] [DecidableEq Z]\n      (rates : Rates Z) (encode : Z → ℝ), Function.Injective encode →\n      ∀ (x y : ι → Z) (ms : List (Mark ι Z)),\n        follows rates encode ms x y ↔ ms.foldl (step rates) x = y) ∧\n    (∀ (ι Z : Type*) [Fintype ι] [DecidableEq ι] [DecidableEq Z]\n      (rates : Rates Z) (x : ι → Z) (f : (ι → Z) → ℝ) (t M : ℝ) (i : ι) (j : Z),\n      0 ≤ rates t (x i) j (empirical x) → rates t (x i) j (empirical x) ≤ M →\n      (∫ u in Ico 0 M, (f (step rates x ⟨t, i, j, u⟩) - f x)) =\n        rates t (x i) j (empirical x) * (f (Function.update x i j) - f x)) ∧\n    (∀ (ι Z : Type*) [Fintype ι] [Fintype Z] [DecidableEq ι] [DecidableEq Z]\n      (rates : Rates Z) (x : ι → Z) (f : (ι → Z) → ℝ) (t M : ℝ),\n      (∀ i j, 0 ≤ rates t (x i) j (empirical x)) →\n      (∀ i j, rates t (x i) j (empirical x) ≤ M) →\n      (∑ i, ∑ j, ∫ u in Ico 0 M, (f (step rates x ⟨t, i, j, u⟩) - f x)) =\n        ∑ i, ∑ j, rates t (x i) j (empirical x) * (f (Function.update x i j) - f x)) ∧\n    (∀ r : ℝ, evenPoissonMass r = (1 + Real.exp (-2 * r)) / 2) ∧\n    (∀ (x : Bool → Fin 4) (ms : List (Mark Bool (Fin 4))),\n      empirical (ms.foldl (step exampleRates) x) 3 = empirical x 3) ∧\n    (∀ (t : ℝ) (state fast : Bool),\n      exampleRates t (exampleConfiguration state fast false) (exampleConfiguration (!state) fast false)\n        (empirical (exampleConfiguration state fast)) = latentRate fast ∧\n      (∀ j, exampleRates t (exampleConfiguration state fast true) j\n        (empirical (exampleConfiguration state fast)) = 0)) ∧\n    (∀ b : Bool, 0 < twoStepMass b) ∧\n    (conditionalExit false = 499 / 1740 ∧ conditionalExit true = 91 / 300 ∧\n      conditionalExit false ≠ conditionalExit true) ∧\n    (¬ ∃ p : ℝ, ∀ b : Bool, threeStepMass b = twoStepMass b * p) ∧\n    (∀ δ : ℝ, 0 < δ → ∀ (t : ℝ) (i j : Fin 4), i ≠ j →\n      ∀ h : Fin 4 → ℕ, 0 < perturbedRates δ t i j h) ∧\n    (∀ (two three : ℝ → Bool → ℝ),\n      (∀ b, ContinuousAt (fun ε => two ε b) 0) →\n      (∀ b, ContinuousAt (fun ε => three ε b) 0) →\n      two 0 = twoStepMass → three 0 = threeStepMass →\n      ∃ δ > 0, ∀ ε ∈ Ioo 0 δ,\n        (∀ b, 0 < two ε b) ∧ (¬ ∃ p : ℝ, ∀ b, three ε b = two ε b * p))",
+  "solution": {
+    "problem_id": "mo-365853",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177271#proofs/mo-365853.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:48:42.506485+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:40Z"
+}

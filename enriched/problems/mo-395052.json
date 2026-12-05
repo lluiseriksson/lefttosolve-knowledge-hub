@@ -1,0 +1,37 @@
+{
+  "id": "mo-395052",
+  "title": "Unobstructed deformations of Hamiltonian manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/395052",
+  "module": "OMAStatements.S_mo_395052",
+  "file": "statements/mo-395052.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-395052.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that compact complex manifolds with $H^2(X,T_X)=0$ and compact Kähler manifolds with trivial canonical bundle have unobstructed deformations, but besides them, are there other examples of complex manifolds with unobstructed deformations? I find Hamiltonian manifolds may have the possibility of satisfying this condition which is decribed in Bogomolov's and Tian's paper. In Tian's paper 《Smoothness of the universal deformation space of compact Calabi-Yau manifolds and its Peterson-Weil metric》 page 636, there is a statement that:\n\nIf $X$ is a compact Hamiltonian manifold. We can define an isomorphism between $\\Gamma(X,\\Omega^{0,q}(T_X))$ and $\\Gamma(X,\\Omega^{1,q})$ by the nondegenerate holomorphic $(2,0)$-form defining the Hamiltonian structure over $X$. One can prove that the local universal deformation space of $X$ is isomorphic to $H^{1,1}(X,\\mathbb C)$ by repeating the above arguments except that we use the fact that $\\partial H^{0,2}(X,\\mathbb C)=0$ instead of Hodge theory for Kähler manifold. Thus, one can drop the Kähler condition in this case.\n\nAnd my question is:\n\n• a nondegenerate holomorphic $(2,0)$ form defines an isomorphism between …",
+  "lean": "theorem main : ∀ (n k : ℕ), 0 < n → 0 < k → k + 1 ≤ n →\n    ∀ (ω : (Fin n → ℂ) [⋀^Fin (k+1)]→ₗ[ℂ] ℂ),\n    Function.Injective ω.curryLeft → Function.Surjective ω.curryLeft",
+  "solution": {
+    "problem_id": "mo-395052",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-395052.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:37:21.965401+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:46Z"
+}

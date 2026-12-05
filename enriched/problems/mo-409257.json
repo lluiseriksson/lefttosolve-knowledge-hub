@@ -1,0 +1,36 @@
+{
+  "id": "mo-409257",
+  "title": "Poset of automorphism groups of variants of a structure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/409257",
+  "module": "OMAStatements.S_mo_409257",
+  "file": "statements/mo-409257.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409257.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Say that two structures $\\mathfrak{A},\\mathfrak{B}$ in possibly different finite languages are parametrically equivalent - and write \"$\\mathfrak{A}\\approx\\mathfrak{B}$\" - iff they have the same underlying set and the same set of definable-with-parameters relations. I'm curious about the \"automorphism group spectrum\" of a parametric equivalence class. Specifically, for a structure $\\mathfrak{A}$ let $$\\mathsf{AGS}(\\mathfrak{A})=\\{\\operatorname{Aut}(\\mathfrak{B}):\\mathfrak{B}\\approx\\mathfrak{A}\\}.$$\n\nThis family of groups is a poset with respect to inclusion. Here the \"same underlying set\" condition is crucial: $\\mathsf{AGS}(\\mathfrak{A})$ is a family of subgroups of the full permutation group of that underlying set, and I am not identifying isomorphic elements of $\\mathsf{AGS}(\\mathfrak{A})$ or requiring the $\\mathfrak{B}$s considered in forming $\\mathsf{AGS}(\\mathfrak{A})$ to be in the same signature as $\\mathfrak{A}$ itself.\n\nThere is a lot of potential flexibility here. First of all, even if $\\mathfrak{A}$ is pointwise-definable (so that $\\operatorname{Aut}(\\mathfrak{A})$ is trivial a fortiori) the set $\\mathsf{AGS}(\\mathfrak{A})$ may be quite rich: in particular, Matt F. showed …",
+  "lean": "theorem main : ∀ G ∈ AGS, ∃ F : Finset ℚ, ∀ g ∈ G, (∀ a ∈ F, g a = a) → g = 1",
+  "solution": {
+    "problem_id": "mo-409257",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-409257.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T16:37:37.07478+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:44Z"
+}

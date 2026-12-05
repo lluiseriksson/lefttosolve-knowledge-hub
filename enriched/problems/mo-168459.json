@@ -1,0 +1,37 @@
+{
+  "id": "mo-168459",
+  "title": "Generators of the symplectic subgroup $\\Gamma^g(1,2)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/168459",
+  "module": "OMAStatements.S_mo_168459",
+  "file": "statements/mo-168459.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-168459.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{A}^{m\\times n}$ denote the set of all $m \\times n$ matrices with entries in the set $\\mathbb{A}$. For a matrix $M$ we let ${^tM}$ denote its transpose, and $M^{-1}$ its inverse, if it is invertible. We denote the $r \\times r$ identity matrix by $I_r$. \n\nWe define the symplectic modular group of degree $g$ by\n$$\\Gamma^g:=\\text{Sp}_{2g}(\\mathbb{Z})= \\left\\{ M \\in \\mathbb{Z}^{2g \\times 2g} \\mid {^tM}JM = J \\right\\} ,\nJ = \\left(\\begin{smallmatrix}\n{0} & {I_g}\\\\\n{-I_g} & {0}\n\\end{smallmatrix}\n\\right).\n$$\n\nWe define the following subgroup\n$$\\Gamma^g(1,2):= \\left\\{ M =\n \\left(\\begin{smallmatrix}\n{A} & {B}\\\\\n{C} & {D}\n\\end{smallmatrix}\n\\right)\n\\in \\Gamma^g \\mid {^tA}C, {^tB}D \\text{ have even diagonals} \\right\\}.$$\n\nMumford (see Appendix to Chapter 2 Section 5 of Tata Lectures on Theta I) gives the following generators for $\\Gamma^g(1,2)$:\n$$J, \\quad\n\\left\\{ \n \\left(\\begin{smallmatrix}\n{A} & {0}\\\\\n{0} & {^tA^{-1}}\n\\end{smallmatrix}\n\\right)\n\\mid A \\in \\text{GL}(g, \\mathbb{Z}) \\right\\},\n\\quad\n\\left\\{ \n \\left(\\begin{smallmatrix}\n{I_g} & {B}\\\\\n{0} & {I_g}\n\\end{smallmatrix}\n\\right)\n\\mid B \\text{ is symmetric, integral and has even diagonal} \\right\\}.$$\n\nConsider the matrix\n$$E=\n …",
+  "lean": "theorem main : Claim",
+  "solution": {
+    "problem_id": "mo-168459",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177139#proofs/mo-168459.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:46:26.302488+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:39Z"
+}

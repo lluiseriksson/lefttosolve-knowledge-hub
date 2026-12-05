@@ -1,0 +1,37 @@
+{
+  "id": "mo-321764",
+  "title": "Extension of alg closed fields = limit of smooth algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/321764",
+  "module": "OMAStatements.S_mo_321764",
+  "file": "statements/mo-321764.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321764.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the proof of https://stacks.math.columbia.edu/tag/0F0B, it is a claim that if $K/k$ is an extension of algebraically closed fields, then $K$ is a limit of smooth $k$-algebras. This is justified with https://stacks.math.columbia.edu/tag/07BV. However, this one is only valid if $K/k$ is separable. For our case this means $K=k$ so the Lemma has no content. Probably, it's a mistake, right?",
+  "lean": "theorem main : ∀ (k : Type u) (K : Type v) [Field k] [Field K] [Algebra k K]\n    [IsAlgClosed k] [IsAlgClosed K] (E : Finset K),\n    ∃ A : Subalgebra k K, (E : Set K) ⊆ (A : Set K) ∧ Algebra.Smooth k A",
+  "solution": {
+    "problem_id": "mo-321764",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118162",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-05T11:39:56.244172+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:53Z"
+}

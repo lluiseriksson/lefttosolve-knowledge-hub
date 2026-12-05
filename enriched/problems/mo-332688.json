@@ -1,0 +1,36 @@
+{
+  "id": "mo-332688",
+  "title": "Strong stability of the wave equation with time depending potential",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/332688",
+  "module": "OMAStatements.S_mo_332688",
+  "file": "statements/mo-332688.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332688.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that the wave equation with frictional damping \n$$\\eqalign{\n & {y_{tt}} = {y_{xx}} - a(t,x){y_t}{\\text{ }}{\\text{,(t}}{\\text{,x)}} \\in {\\text{ }}(0,\\infty ) \\times (0,1) \\cr \n & y(t,0) = y(t,1) = 0 \\cr} $$ \nis strongly stable in the energy space $H^1_0 \\times L^2$ norm in the case $a(t,x)=a(x)$ if it is non zero everywhere ($a$ is in $L^\\infty$).\n\nWhat can we say about the case $a(t,x)$ ?. Clearly, we can not use the spectral theory here because of the time dpending of $a$. Is there any references or suggestions ?\nThank you.",
+  "lean": "theorem main : ∀ (a y v w : ℝ → ℝ → ℝ), Continuous (Function.uncurry a) →\n  (∃ M : ℝ, ∀ t ≥ 0, ∀ x ∈ Set.Ioo (0:ℝ) 1, 0 < a t x ∧ a t x ≤ M) →\n  Continuous (Function.uncurry y) → Continuous (Function.uncurry v) → Continuous (Function.uncurry w) →\n  (∀ t ≥ 0, y t 0 = 0 ∧ y t 1 = 0) →\n  (∀ t ≥ 0, ∀ x ∈ Set.Icc (0:ℝ) 1, HasDerivAt (fun s => y s x) (v t x) t ∧ HasDerivAt (y t) (w t x) x) →\n  (∀ t > 0, ∀ x ∈ Set.Ioo (0:ℝ) 1, ∃ z : ℝ, HasDerivAt (w t) z x ∧ HasDerivAt (fun s => v s x) (z - a t x * v t x) t) →\n  Filter.Tendsto (energy v w) Filter.atTop (nhds 0)",
+  "solution": {
+    "problem_id": "mo-332688",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-332688.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:35:55.71658+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:49Z"
+}

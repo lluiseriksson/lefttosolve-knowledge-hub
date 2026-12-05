@@ -1,0 +1,37 @@
+{
+  "id": "mo-303344",
+  "title": "Are spin Hurwitz numbers $r$-spin Hurwitz numbers?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/303344",
+  "module": "OMAStatements.S_mo_303344",
+  "file": "statements/mo-303344.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303344.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(I think the answer is no, but I'm not sure.)\n\nIn Hurwitz theory, one counts $n$-fold branched covers $\\Sigma'\\to\\Sigma$ of a Riemann surface $\\Sigma$ with fixed\nramification data around each branch point. There are many variants of this definition, including\n\n• spin Hurwitz numbers, where $\\Sigma$ and $\\Sigma'$ are given spin structures and the count is weighted by the\nArf invariant of $\\Sigma'$ (for more details see §1.3 of Gunningham, \"Spin Hurwitz numbers and topological\nquantum field theory\"); and\n\n• $r$-spin Hurwitz numbers or Hurwitz numbers with completed cycles depending on an $r\\in\\mathbb N$, where the\nramification data involves completed cycles in $\\mathbb C[S_n]$ (for more details see §2 of\nShadrin-Spitz-Zvonkine, \"Equivalence of ELSV and Bouchard-Mariño conjectures for $r$-spin Hurwitz\nnumbers\").\n\nThe reason for the name \"$r$-spin Hurwitz numbers\" comes from their use in studying a moduli space of $r$-spin\nstructures on Riemann surfaces. An $r$-spin structure is a generalization of a spin structure: instead of reducing\nthe structure group of the tangent bundle across the double cover $\\mathrm{Spin}_2\\to\\mathrm{SO}_2$, one lifts it\nacross the $r$-fold connected cover …",
+  "lean": "theorem main : ∀ odd : G → G → Bool, spinCount odd ≠ completedCount",
+  "solution": {
+    "problem_id": "mo-303344",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-303344.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:35:16.825789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:50Z"
+}

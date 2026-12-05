@@ -1,0 +1,36 @@
+{
+  "id": "mo-339422",
+  "title": "Rough classification of Peano Curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/339422",
+  "module": "OMAStatements.S_mo_339422",
+  "file": "statements/mo-339422.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339422.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By Peano curve I mean a continuous map from the unit interval that fills the unit square in $\\mathbb R^2$.\n\nIn the paper:\n\nShchepin, E. V.; Bauman, K. E., Minimal Peano curve, Proc. Steklov Inst. Math. 263, 236-256 (2008); translation from Tr. Mat. Inst. Steklova 263, 251-271 (2008). ZBL1201.37061.\n\nthe authors mention the square to linear ratio, defined for a Peano curve $p:[0,1]\\rightarrow[0,1]\\times [0,1]$, as: $$\\sup_{t_1,t_1\\in[0,1]} \\frac{|p(t_1)-p(t_2)|^2}{|t_1-t_2|}.$$\n\nThey prove that there exists a unique, up to isometry, regular diagonal Peano curve of fractal genus 9 that maps a unit interval onto a unit square and whose square-to-linear ratio is less than 6.\n\nMy question is:\nAre there properties such as the square-to-linear ratio that can be used to classify Peano curves up to isometry or some weaker class of transformations?\n\nDiscrete properties that separate Peano curves into disjoint categories like whether they are self-crossing or not would also interesting.",
+  "lean": "theorem main : ∀ p q : C(unitInterval, Square), Function.Surjective p → Function.Surjective q →\n    ((∀ s t, p s = p t ↔ q s = q t) ↔ ∃ h : Square ≃ₜ Square, ∀ t, h (p t) = q t)",
+  "solution": {
+    "problem_id": "mo-339422",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-339422.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:35:59.801651+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:49Z"
+}

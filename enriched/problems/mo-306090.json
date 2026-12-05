@@ -1,0 +1,36 @@
+{
+  "id": "mo-306090",
+  "title": "Restriction of discrete series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/306090",
+  "module": "OMAStatements.S_mo_306090",
+  "file": "statements/mo-306090.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306090.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "QUESTION\n\nLet $G$ be a simple Lie group with equal rank; namely, the rank of $G$ equals the rank of its maximal compact subgroup. Suppose that $G'$ is a reductive subgroup of $G$ with equal rank. If $\\pi$ is a discrete series representation of $G$, is its restriction $\\pi|_{G'}$ a discrete series representation of $G'$? In particular, what if $(G,G')$ is a symmetric pair?\n\nIDEA\n\nThere are many papers studying the decrete decomposability of the restriction of discrete series (or $A_\\mathfrak{q}(\\lambda)$ as $(\\mathfrak{g},K)$-module) for symmetric pairs. However, there seems no explicit statement for the question above. Actually, the question is whether $L^2(G)\\subseteq L^2(G')$ holds. If $M'$ is a closed submanifold of $M$, a smooth function $f\\in L^2(M)$ does not imply $f\\in L^2(M')$ in general. However, I am not sure for the case for reductive Lie groups, especially for symmetric pairs.",
+  "lean": "theorem main : irreducibleOn special → irreducibleOn (fun a b => special a b ∧ b = 0)",
+  "solution": {
+    "problem_id": "mo-306090",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-306090.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:35:22.274434+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:50Z"
+}

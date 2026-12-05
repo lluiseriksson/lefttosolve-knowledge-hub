@@ -1,0 +1,37 @@
+{
+  "id": "mo-363801",
+  "title": "Factorizing vector fields near manifolds of singularities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/363801",
+  "module": "OMAStatements.S_mo_363801",
+  "file": "statements/mo-363801.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363801.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V: \\mathbb{R}^n \\to \\mathbb{R}^n$ be a smooth vector field containing a smooth $k$-dimensional manifold $M$ (with $1\\leq k < n$) of singularities: $V(M)=0$.\n\nSuppose furthermore that at every point $x\\in M$, the derivative $D_x V$ has $(n-k)$ nonzero eigenvalues, and thus $T_x\\mathbb{R}^n = T_x M \\oplus F_x$, where $\\ker D_x V$ coincides with $T_x S$ and $F_x$ denotes some realization of the quotient space $T_x \\mathbb{R}^n / T_x M$.\n\nI am interested in knowing when this geometric splitting induces a corresponding factorization of the vector field. Specifically, I would like to know when I can write $V = W_1 X_1 + \\cdots + W_{n-k} X_{n-k} := WX$, so that\n\n• $W = (W_1 \\,\\cdots\\, W_{n-k})$, considered as an $n \\times (n-k)$ matrix, has full rank and $\\text{Im}\\,W(x)=F_x$ for each $x \\in M$, and\n\n• $X(M) = 0$ and $\\ker D_xX = T_x M$ for each $x \\in M$.\n\nIn other words, $V$ is factored so that $X$ encodes the information about the manifold $M$ and $W$ encodes the information about the transverse fiber bundle.\n\nWhat are the results in this direction? I imagine that it's impossible to ask for such a factorization for general smooth vector fields, especially globally, but I am …",
+  "lean": "theorem main : ∀ (n k : ℕ), 1 ≤ k → k < n → ∀ (M : Set (E n)) (T F : E n → Submodule ℝ (E n))\n  (V : E n → E n), Regular M T (n-k) → ContDiff ℝ ⊤ V → (∀ p ∈ M, V p = 0) →\n  (∀ p ∈ M, (fderiv ℝ V p).ker = T p ∧ IsCompl (T p) (fderiv ℝ V p).range ∧ IsCompl (T p) (F p)) →\n  ∀ p ∈ M, F p ≠ (fderiv ℝ V p).range → ¬ ∃ (U : Set (E n)) (W : E n → E (n-k) →L[ℝ] E n) (X : E n → E (n-k)),\n    IsOpen U ∧ p ∈ U ∧ ContDiffOn ℝ ⊤ W U ∧ ContDiffOn ℝ ⊤ X U ∧\n    (∀ q ∈ U, V q = W q (X q) ∧ Function.Injective (W q)) ∧\n    (∀ q ∈ M ∩ U, X q = 0 ∧ (fderiv ℝ X q).ker = T q ∧ (W q).range = F q)",
+  "solution": {
+    "problem_id": "mo-363801",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-363801.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:36:42.888796+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:48Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-216353",
+  "title": "Bound for the generalised Rényi dimension of a measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/216353",
+  "module": "OMAStatements.S_mo_216353",
+  "file": "statements/mo-216353.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-216353.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $\\mu$ is a measure on $\\mathbb{R}^d$, and for each $r>0$ we let $\\mathcal{M}_r$ denote the set of all ``cubes'' of the form $[j_1r,(j_1+1)r) \\times \\cdots \\times [j_dr,(j_d+1)r)$ for $j_1,\\ldots,j_d \\in \\mathbb{Z}$, then for each $q>1$ the generalised q-dimension, or generalised R\\'enyi dimension of $\\mu$ is defined to be the quantity\n$$d_q(\\mu):=\\lim_{r \\to 0} \\frac{\\log \\sum_{C \\in \\mathcal{M}_r} \\mu(C)^q}{(q-1)\\log r}$$\nwhen this limit exists. I would like to know if $d_q(\\mu)$ admits any simple upper bounds in terms of the dimension of the support of $\\mu$. I have worked out some simple examples which suggest to me that the box dimension of the support might be such a bound, but it is not obvious to me how to prove this (perhaps because I do not have any intuition for the role of the factor $q-1$). Can anyone provide me with a reference or counterexample?\n\nThanks!",
+  "lean": "theorem main : ∀ (d : ℕ) (μ : Measure (Fin d → ℝ)) [IsFiniteMeasure μ] (q D B : ℝ), 1 < q →\n    Bornology.IsBounded μ.support → μ.support.Nonempty →\n    Tendsto (fun r => Real.log (cubeMomentSum d μ q r) / ((q - 1) * Real.log r))\n      (𝓝[>] 0) (𝓝 D) →\n    Tendsto (fun r => Real.log (meshCount d μ.support r) / (-Real.log r)) (𝓝[>] 0) (𝓝 B) →\n    D ≤ B",
+  "solution": {
+    "problem_id": "mo-216353",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with claude-opus-5-5 subagents",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/79918",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-05T05:30:09.439408+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:55Z"
+}

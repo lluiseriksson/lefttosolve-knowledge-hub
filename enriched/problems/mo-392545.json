@@ -1,0 +1,36 @@
+{
+  "id": "mo-392545",
+  "title": "Choice of almost complex structure in Seidel's Symplectic Floer Homology of a Dehn twist",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/392545",
+  "module": "OMAStatements.S_mo_392545",
+  "file": "statements/mo-392545.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392545.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking for a clarification of a construction done in Seidel's Symplectic Floer Homology of a Dehn twist: I don't get why his choice of almost complex structure on $\\Sigma$ is a valid one for writing the equations for fixed points Floer homology.\n\nLet $\\phi : \\Sigma \\to \\Sigma$ be a symplectomorphism with non-degenerated fixed points. To define $HF_*(\\phi)$, among many other things, we need to equip $\\Sigma$ with a family of almost complex structures $J_t$ such that $J_{t+1}=\\phi^*J_t$.\n\nIn the aforementioned paper, this is done in steps and the one that I don't understand is the following:\n\nat page 832 the author claims that on the neighbourhood of the Lagrangian sphere $[-R,R]\\times S^1$ there are standard almost complex structures $\\{J_t^R\\}$ that can be extended to the entire $\\Sigma$\n\nThe problem that I have is that I don't see why $(T_0^R)^*J_t^R=J_{t+1}^R$ on the cylinder. For me the standard almost complex structure on $[-R,R]\\times S^1$ is the (constant family) that in the canonical coordinates looks like $$\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$$\nbut in this case it's immediate to verify by hand that $$(T_0^R)^*J_t^R \\neq J_{t+1}^R$$\nIt's very likely that I'm …",
+  "lean": "theorem main : ∀ (R : ℝ), 0 < R → ∀ (f : ℝ → ℝ), ContDiff ℝ ∞ f →\n    ∃ J : ℝ → ℝ → Mat, (∀ i j : Fin 2, ContDiff ℝ ∞ (fun p : ℝ × ℝ => J p.1 p.2 i j)) ∧\n    ∀ r ∈ Set.Icc (-R) R, J 0 r = std ∧ ∀ t : ℝ,\n    J t r * J t r = -1 ∧ (∀ v : Fin 2 → ℝ, v ≠ 0 → 0 < area v ((J t r).mulVec v)) ∧\n    J (t+1) r = shear (-deriv f r) * J t r * shear (deriv f r)",
+  "solution": {
+    "problem_id": "mo-392545",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-392545.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:37:10.59371+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:47Z"
+}

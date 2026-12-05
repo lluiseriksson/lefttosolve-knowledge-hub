@@ -1,0 +1,37 @@
+{
+  "id": "mo-403602",
+  "title": "Does Stokes theorem have anything to do with adjoint functors?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/403602",
+  "module": "OMAStatements.S_mo_403602",
+  "file": "statements/mo-403602.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403602.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I notice some similarity between Stokes theorem in differential geometry and the definition of adjoint functors:\nin both cases, there is a 2-placed function (the $\\operatorname{hom}$ functor, or the integral as a function of a submanifold and a form), a function that may apply to the left argument (the left adjoint or the boundary), and a function \"in the other direction\" that may equivalently apply to the right argument (right adjoint, or differential).\n\nIs there a known connection between the two subjects?\n\nEdit: I found this discussion at stack exchange:\nIs Stokes' Theorem natural in the sense of category theory?.\n\nWhile not referring to adjoint functors specifically, there are ideas there that feel like a good connection to category theory (specifically, extranaturality and coends). The most helpful answer is close to what described here:\nEverything is Stokes'; everything is coend.\n\nI would like to read more work in similar directions. And if there is also a categorical reason for why Stokes theorem holds — that would be best.",
+  "lean": "theorem main : (∀ (C B : Type*) [AddCommGroup C] [AddCommGroup B] [Module R C] [Module R B]\n    (b : C →ₗ[R] B), (ev B).comp (TensorProduct.map LinearMap.id b) =\n      (ev C).comp (TensorProduct.map b.dualMap LinearMap.id)) ∧\n    (∀ (f g : ℝ → ℝ), (∀ x, HasDerivAt f (g x) x) → Continuous g →\n      I₁ g = bd.dualMap (I₀ f))",
+  "solution": {
+    "problem_id": "mo-403602",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-403602.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:37:29.925664+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:45Z"
+}

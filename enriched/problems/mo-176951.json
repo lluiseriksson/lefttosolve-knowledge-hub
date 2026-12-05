@@ -1,0 +1,36 @@
+{
+  "id": "mo-176951",
+  "title": "Number of Matrices with bounded determinant",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/176951",
+  "module": "OMAStatements.S_mo_176951",
+  "file": "statements/mo-176951.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-176951.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here's my question:\n\nLet $k,B,C$ be positive integers such that $B<C$. Can you give an upper bound for the number of $k\\times k$ integer matrices having entries bounded in modulus by $B$ having determinant greater than C? \n\nThanks for helping!\n\nG.",
+  "lean": "theorem main : Claim",
+  "solution": {
+    "problem_id": "mo-176951",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177139#proofs/mo-176951.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:46:33.898425+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:51Z"
+}

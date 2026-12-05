@@ -1,0 +1,36 @@
+{
+  "id": "mo-195070",
+  "title": "How many points does 'the-most-point-contained-circle' contain at least?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/195070",
+  "module": "OMAStatements.S_mo_195070",
+  "file": "statements/mo-195070.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-195070.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question : Given any $n$ distinct points $S$, consider the $\\binom n2$ discs $D_{pq}$ formed by picking a pair of points $p,q$ from $S$ and using them as a diameter. For each disc $D_{pq}$, let $N_{pq}$ be the number of points of $S$ on or inside $D_{pq}$. Let $N_S(n)$ be the largest $N_{pq}$, i.e. \n $$N_S(n)=\\max\\{N_{pq} :p,q\\in S,p\\not=q\\}.$$\n Let $f(n)$ be the minimum value of $N_S(n)$ when $S$ varies over the set of $n$ points. Then, how can we represent $f(n)$ by $n$ ?\n\nRemark : This question has been asked previously on math.SE with receiving only a partial answer.\n\nOn math.SE, a user achille hui got the following bounds for $n\\gt 3$ : \n$$\\left\\lceil \\frac{n}{3}\\right\\rceil + 1 \\le f(n) \\le \\left\\lceil\\frac{2n}{3}\\right\\rceil.$$\n\nThis fixes $f(4)$ to $3$. (We have $f(3)=2,f(5)=3$, but I don't know $f(6),f(7),\\cdots$.)\n\nHowever, no more answers have been received.\n\nThe question comes from that I changed 'rectangle' to 'circle' in the following question.\n\n\"When we place $n$ distinct points on the $xy$-plane, prove that there exists a rectangle, whose diagonal is closed by two of the $n$ points and whose edges are parallel to either $x$-axis or $y$-axis, has at least …",
+  "lean": "theorem main : Claim",
+  "solution": {
+    "problem_id": "mo-195070",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177139#proofs/mo-195070.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:46:52.896613+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:42Z"
+}

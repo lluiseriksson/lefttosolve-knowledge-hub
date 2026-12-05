@@ -1,0 +1,36 @@
+{
+  "id": "mo-420673",
+  "title": "Running maximum/supremum of Brownian motion: add information to make it a Markov process?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/420673",
+  "module": "OMAStatements.S_mo_420673",
+  "file": "statements/mo-420673.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420673.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $B_t$ be standard Brownian motion, and let $M_t = \\sup_{0 \\leq s \\leq t} B_s$ be its running maximum. $M_t$ is not a Markov process, but we can augment it with additional information to make it Markov. For instance, $(M_t, B_t)$ and $(M_t, M_t - B_t)$ are Markov processes.\n\nThis prompts the question: what else can we augment $M_t$ with to get a Markov process? In particular, consider\n$$\n\\begin{aligned}\nX_t &:= (M_t, t - \\sup\\{s \\leq t \\mid B_s = M_t\\}) \\\\\n& = (M_t, \\text{\"time since running maximum was last attained\"}).\n\\end{aligned}\n$$\nI'm wondering:\n\n• Is $X_t$ a Markov process?\n\n• Is there a standard name and/or reference for $X_t$?\n\n• Does the conclusion change if instead of $B_t$, we use a different diffusion process?",
+  "lean": "theorem main :\n    (∀ (a s : ℝ) (ha : 0 < a) (hs : 0 ≤ s),\n      lifetimeTail (a+s) / lifetimeTail a = survival a s) ∧\n    (∀ (a s t : ℝ) (ha : 0 < a) (hs : 0 ≤ s),\n      survival a (s+t) = survival a s * survival (a+s) t) ∧\n    (∀ (a s : ℝ) (has : 0 < a+s),\n      HasDerivAt (survival a) (-survival a s / (2*(a+s))) s) ∧\n    (∀ (a b s : ℝ) (ha : 0 < a) (hab : a < b) (hs : 0 < s),\n      survival a s < survival b s) ∧\n    (∀ (a s t : ℝ) (ha : 0 < a) (hs : 0 < s) (ht : 0 < t),\n      survival a s * survival a t < survival a (s+t)) ∧\n    (∀ (a : ℝ) (ha : 0 < a) (stay continuation : ℝ → ℝ)\n    (d atReset : ℝ) (hStay : HasDerivAt stay d a)\n    (hRestart : Tendsto continuation (𝓝[>] (0:ℝ)) (𝓝 atReset)),\n      Tendsto (fun s => (oneStep a stay continuation s - stay a) / s) (𝓝[>] (0:ℝ))\n      (𝓝 (d + (atReset-stay a)/(2*a))))",
+  "solution": {
+    "problem_id": "mo-420673",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177271#proofs/mo-420673.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:48:45.351287+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:38Z"
+}

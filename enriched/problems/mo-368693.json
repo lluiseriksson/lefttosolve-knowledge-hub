@@ -1,0 +1,36 @@
+{
+  "id": "mo-368693",
+  "title": "Entire function which modulus grows only along the real axis",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/368693",
+  "module": "OMAStatements.S_mo_368693",
+  "file": "statements/mo-368693.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368693.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My research in theoretical physics led to the necessity of constructing an entire function with modulus decaying in the significant part of the complex plane. I wonder whether this is possible because all my attempts to combine known examples of entire functions show that the result is decaying at most for the half of the complex plane.\n\nLet me put the sharp version of the question. Can the modulus of entire function decay for all directions in the complex plane except the positive real axis? I don't see the obvious contradiction of such a behaviour with Picard's little theorem and Liouville's theorem. However, I failed to construct an example. I would be grateful for references about stronger results constraining the behaviour of entire functions.\n\nFor my research I seek an entire function with somewhat weaker condition which decays everywhere except the arguments of complex numbers $z$ satisfying the condition $\\Re z > a (\\Im z)^2$ with some real positive $a$.",
+  "lean": "theorem main : ∃ f : ℂ → ℂ, Differentiable ℂ f ∧\n    (∀ w : ℂ, ‖w‖ = 1 → w ≠ 1 → Tendsto (fun r : ℝ => f ((r : ℂ) * w)) atTop (𝓝 0)) ∧\n    Tendsto (fun r : ℝ => ‖f (r : ℂ)‖) atTop atTop",
+  "solution": {
+    "problem_id": "mo-368693",
+    "handle": "isaiahadams7",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177283#proofs/mo-368693.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:49:50.562499+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:51Z"
+}

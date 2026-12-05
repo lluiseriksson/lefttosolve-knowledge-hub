@@ -1,0 +1,37 @@
+{
+  "id": "mo-316721",
+  "title": "Interior gradient estimate of mean curvature equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/316721",
+  "module": "OMAStatements.S_mo_316721",
+  "file": "statements/mo-316721.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316721.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm studying by myself Mean Curvature Flow and I'm reading the paper \"Interior estimates for hypersurfaces moving by mean curvature\" by Klaus Ecker and Gerhard Huisken. I'm stuck in the theorem $2.3$.\n\nSome definitions that are importants for the theorem are the height of $M_t$ with respect to the hyperplane orthogonal to $\\omega$ by $u = \\langle x, \\omega \\rangle$ and the height function $w(y, t)$ which is defined to be the height at time $t$ over a fixed point $y$ in this hyperplane.\n\n$\\textbf{Theorem 2.3}$ The gradient of the height function $w$ satisfies the estimate\n\n$$\\sqrt{1 + |Dw(y_0,t)|^2} \\leq C_1(n) \\sup_{B_R(y_0)} \\sqrt{1 + |Dw_0|^2} \\cdot \\exp \\left[ C_2(n) \\ R^{-2} \\ \\sup_{[0,T]} \\left( \\sup_{B_R(y_0) \\times [0,T]} w - w(y_0,t) \\right)^2 \\right],$$\n\nwhere $0 \\leq t \\leq T$, $B_R(y_0)$ is a ball in the hyperplane orthogonal to $\\omega$ and $w_0$ denotes the initial height function over this hyperplane.\n\nI'm stuck on the final of the proof in two points:\n\n$\\textbf{Point 1.}$ The authors found\n\n$$(15) \\ v \\eta \\leq \\sup_{\\overline{M}_0} v \\eta + (4 + 16 \\beta) e^{64n\\beta^2}.$$\n\nThe definitions and conditions necessary to understand the inequality above are $v := \\left( …",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → ∃ C₁ C₂ : ℝ, 0 < C₁ ∧ 0 < C₂ ∧ ∀ (T : ℝ) (w : ℝ → E n → ℝ), 0 < T → (∀ t ∈ Icc 0 T, ContDiff ℝ 2 (w t)) → (∀ y, Continuous (fun t => w t y)) → (∀ t ∈ Icc 0 T, ∀ y : E n, ‖y‖ ≤ 1 → w t y < 0) → BddAbove (range (fun y : Metric.ball (0 : E n) 1 => slope w 0 y)) → (∀ b > 0, ∀ t ∈ Icc 0 T, ∀ y : E n, ‖y‖ ≤ 1 → eta w b t y * slope w t y ≤ (⨆ z : Metric.closedBall (0 : E n) 1, eta w b 0 z * slope w 0 z) + (4+16*b)*Real.exp (64*n*b^2)) → (∀ b > 0, ∀ t ∈ Icc 0 T, (Real.exp (64*n*b^2 * max (w t 0 / (2*b)+1) 0)-1)*slope w t 0 ≤ Real.exp (64*n*b^2)*(A w+4+16*b)) ∧ ∀ t ∈ Icc 0 T, slope w t 0 ≤ C₁ * A w * Real.exp (C₂ * (B w T)^2)",
+  "solution": {
+    "problem_id": "mo-316721",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176465#proofs/mo-316721.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:35:31.117855+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:49Z"
+}

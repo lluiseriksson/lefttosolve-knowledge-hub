@@ -1,0 +1,36 @@
+{
+  "id": "mo-219703",
+  "title": "maximize non-convex composite function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/219703",
+  "module": "OMAStatements.S_mo_219703",
+  "file": "statements/mo-219703.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219703.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to maximize a composite function over a convex set\n\\begin{equation}\n\\begin{aligned}\n& \\underset{\\mathbf{p}}{\\text{maximize}}\n& & f(\\mathbf{p})-g(\\mathbf{p})\\\\\n& \\text{subject to}\n& & \\mathbf{p}^T\\mathbf{C}_{m}\\mathbf{p}\\leq\\beta_{m}, \\; \\forall m.\n\\end{aligned}\n\\end{equation}\nwhere\n\\begin{align}\nf(\\mathbf{p})=\\log\\sum_{k=1}^{N}\\exp\\Big[-\\sum_{i}\\log\\Big(1+a_{i}\\mathbf{p}^{T}\\mathbf{A}_{k}\\mathbf{p}\\Big)\\Big]\\\\\ng(\\mathbf{p})=\\log\\sum_{k=1}^{N}\\exp\\Big[-\\sum_{i}\\log\\Big(1+a_{i}\\mathbf{p}^{T}\\mathbf{B}_{k}\\mathbf{p}\\Big)\\Big].\n\\end{align}\nAll $\\mathbf{A}_k, \\mathbf{B}_k$ and $\\mathbf{C}_m$ are positive semi-definite matrices; $a_i>0,b_i>0$ for all $i$. The main challenge of this problem is that $\\mathbf{p}^{T}\\mathbf{A}_{k}\\mathbf{p}$ is a convex function, $\\log(1+x)$ is a concave function and $\\log\\sum_{k=1}^{N}\\exp(x_k)$ is a convex function. Clearly, both $f(\\mathbf{p})$ and $g(\\mathbf{p})$ are non-convex. How to maximize an objective function like this? Any suggestions will be highly appreciated, thank you.",
+  "lean": "theorem main :\n    (∀ (V E : Type*) [DecidableEq V] [Fintype V] (G : EdgeData V E) (k : ℝ), 0 ≤ k →\n      (laplacian G).PosSemidef ∧ (∀ i : V, (coordinateMatrix i).PosSemidef) ∧\n      ((∃ x : V → ℝ, (∀ i, quadratic (coordinateMatrix i) x ≤ 1) ∧\n          Real.log (1+4*k) ≤ oneTerm (0 : Matrix V V ℝ) x - oneTerm (laplacian G) x) ↔\n        ∃ b, k ≤ cut G b)) ∧\n    (∀ (V E : Type*) (G : EdgeData V E) (x : V → ℝ),\n      liftedEnergy G (fun i j => x i * x j) = energy G x) ∧\n    (triangleCertificate.PosSemidef ∧ (∀ i, triangleCertificate i i = 1) ∧\n      liftedEnergy triangle triangleCertificate = 9) ∧\n    ((∀ x, inBox x → energy triangle x ≤ 8) ∧\n      (∃ x, inBox x ∧ energy triangle x = 8))",
+  "solution": {
+    "problem_id": "mo-219703",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177271#proofs/mo-219703.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T16:48:11.787493+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:42Z"
+}

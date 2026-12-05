@@ -1,0 +1,36 @@
+{
+  "id": "mo-307910",
+  "title": "A variant of the optimal transport",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/307910",
+  "module": "OMAStatements.S_mo_307910",
+  "file": "statements/mo-307910.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-307910.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mu$, $\\nu$ and $\\gamma$ be three probability measures on $\\mathbb R$. Consider the optimisation problem as follows:\n\n$$\\inf_{(X,Y,Z)}~ \\mathbb E\\big[|Y-Z|^2\\big],$$\n\nwhere the inf is taken overall $(X,Y,Z)$ such that $X\\sim\\mu$, $Y\\sim\\nu$, $Z\\sim\\gamma$ and $\\mathbb E[Y|X]=X$, $\\mathbb E[Z|X]=X$ (Or namely, $(X,Y)$ and $(X,Z)$ are martingales). It follows by Strassen's theorem, the necessary and sufficient condition for the existence of such triplet $(X,Y,Z)$ is that $\\mu\\preceq \\gamma$ and $\\mu\\preceq \\nu$, i.e.\n\n$$\\int f d\\mu \\le \\int f d\\nu \\mbox{ and } \\int f d\\mu \\le \\int f d\\gamma, \\quad \\mbox{ for all convex functions } f:\\mathbb R\\to\\mathbb R.$$\n\nI am very interested in the optimiser of this problem. Any answer or comment will be highly appreciated!",
+  "lean": "theorem main :\n    (∀ (a b c d x : ℝ), a < b → c < d → x ∈ Icc a b → x ∈ Icc c d →\n      feasible a b c d x (comonotone a b c d x) ∧\n      ∀ r : Row, feasible a b c d x r →\n        loss a b c d (comonotone a b c d x) ≤ loss a b c d r ∧\n        (loss a b c d r = loss a b c d (comonotone a b c d x) ↔ r = comonotone a b c d x)) ∧\n    (∀ (μ : Measure ℝ) [IsProbabilityMeasure μ] (a b c d : ℝ),\n      a < b → c < d → (∀ᵐ x ∂μ, x ∈ Icc a b ∧ x ∈ Icc c d) →\n      ∀ r : ℝ → Row, Measurable (fun x => (r x).ll) → Measurable (fun x => (r x).lh) →\n        Measurable (fun x => (r x).hl) → Measurable (fun x => (r x).hh) →\n        (∀ᵐ x ∂μ, feasible a b c d x (r x)) →\n        (∫ x, loss a b c d (comonotone a b c d x) ∂μ) ≤ ∫ x, loss a b c d (r x) ∂μ) ∧\n    (∀ (A B x : ℝ), 0 < A → A ≤ B →\n      loss (-A) A (-B) B (comonotone (-A) A (-B) B x) =\n        (B-A)^2 + 2*(B-A)*|x|) ∧\n    (∀ {Ω : Type*} (m : MeasurableSpace Ω) [m₀ : MeasurableSpace Ω]\n      (μ : Measure Ω) [IsFiniteMeasure μ] (X Y Z : Ω → ℝ),\n      m ≤ m₀ → AEStronglyMeasurable[m] X μ → MemLp X 2 μ → MemLp Y 2 μ → MemLp Z 2 μ →\n      μ[Y | m] =ᵐ[μ] X → μ[Z | m] =ᵐ[μ] X →\n      varianceBound μ X Y Z ≤ second μ (Y-Z) ∧\n      (∀ (W : Ω → ℝ) (a b : ℝ), MemLp W 2 μ → 0 ≤ a → 0 ≤ b →\n        (Y-X) =ᵐ[μ] (a • W) → (Z-X) =ᵐ[μ] (b • W) →\n        second μ (Y-Z) = varianceBound μ X Y Z))",
+  "solution": {
+    "problem_id": "mo-307910",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177271#proofs/mo-307910.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T16:48:37.739182+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:06:37Z"
+}
