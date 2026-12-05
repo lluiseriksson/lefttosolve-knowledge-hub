@@ -1,0 +1,37 @@
+{
+  "id": "mo-314655",
+  "title": "Delay equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/314655",
+  "module": "OMAStatements.S_mo_314655",
+  "file": "statements/mo-314655.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314655.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In an effort to solve a delay partial differential equation\n$$\\partial_t f(t,x)= \\Phi(x) f(t,x)+\\Psi(x) f(t,x-\\alpha),$$\nwith\n$$f(0,x)=1,\\hspace{0.3cm} f(t,0)=1$$\nWhere $\\alpha$ is the delay ( a real number) and in particular I have $\\Phi(x)=e^{-x}+e^{x}-2$ and $\\Psi(x)=1-e^{-x}$, \n\nI used Laplace transform $$ L(f)=\\int_{0}^{t} e^{-st} f(x,t) dt: =U(s,t) $$\nand I got a delay equation with no derivatives involved :\n$$s\\hspace{0.1cm}U(s,x)-1 = \\Phi(x) U(s,x)+\\Psi(x) U(s,x-\\alpha)$$\n\nThis is where I stopped. Does anyone know how I can find an explicit formula for $U(s,x)$ from the last equation? Or is there any other way to solve the delay PDE expressed on top? Obviously the separation of variables method doesn't work here because it doesn't satisfy initial and boundary conditions.",
+  "lean": "theorem main :\n    ∀ (α s : ℝ) (Φ Ψ U : ℝ → ℝ),\n      (∀ x : ℝ, s - Φ x ≠ 0) →\n      (∀ x : ℝ, U x = 1 / (s - Φ x) + (Ψ x / (s - Φ x)) * U (x - α)) →\n      ∀ (n : ℕ) (x : ℝ),\n        U x =\n          (Finset.sum (Finset.range n) (fun k : ℕ =>\n            (Finset.prod (Finset.range k) (fun j : ℕ =>\n              Ψ (x - (j : ℝ) * α) / (s - Φ (x - (j : ℝ) * α)))) *\n            (1 / (s - Φ (x - (k : ℝ) * α))))) +\n          (Finset.prod (Finset.range n) (fun j : ℕ =>\n            Ψ (x - (j : ℝ) * α) / (s - Φ (x - (j : ℝ) * α)))) *\n          U (x - (n : ℝ) * α)",
+  "solution": {
+    "problem_id": "mo-314655",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186930",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T17:39:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:49:40Z"
+}

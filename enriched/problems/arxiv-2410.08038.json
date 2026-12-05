@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2410.08038",
+  "title": "Double orthodontia formulas and Lascoux positivity",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2410.08038",
+  "module": "OMAStatements.S_arxiv_2410_08038",
+  "file": "statements/arxiv-2410.08038.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2410.08038.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that this positivity result holds for all $w\\in S_n$.\n\nWe give a new formula for double Grothendieck polynomials based on Magyar's orthodontia algorithm for diagrams. Our formula implies a similar formula for double Schubert polynomials $\\mathfrak S_w(\\mathbf x;\\mathbf y)$. We also prove a curious positivity result: for vexillary permutations $w\\in S_n$, the polynomial $x_1^n\\dots x_n^n \\mathfrak S_w(x_n^{-1}, \\dots, x_1^{-1}; 1,\\dots,1)$ is a graded nonnegative sum of Lascoux polynomials. We conjecture that this positivity result holds for all $w\\in S_n$. This conjecture would follow from a problem of independent interest regarding Lascoux positivity of certain products of Lascoux polynomials.",
+  "lean": "theorem main : ∀ (n : ℕ) (L : Composition n → Poly n), IsLascoux L →\n    ∀ (α : Composition n) (i : ℕ), 1 ≤ i → i ≤ n →\n      ∃ (support : Finset (Composition n)) (c : Composition n → ℕ),\n        initialProduct i * L α =\n          ∑ β ∈ support, MvPolynomial.C ((-1 : ℤ) ^ (weight β + weight α + i) * c β) * L β",
+  "solution": {
+    "problem_id": "arxiv-2410.08038",
+    "handle": "aliuyar1234",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184693",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T17:42:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:49:35Z"
+}

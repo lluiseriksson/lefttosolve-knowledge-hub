@@ -1,8 +1,241 @@
 {
-  "updated_utc": "2026-12-05T17:39:08Z",
-  "cycle": 236,
-  "count": 5842,
+  "updated_utc": "2026-12-05T17:49:56Z",
+  "cycle": 237,
+  "count": 5850,
   "items": [
+    {
+      "problem_id": "arxiv-2011.02611",
+      "title": "On the Space of Slow Growing Weak Jacobi Forms",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:42:13.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186635",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2011_02611",
+      "proofFile": "proofs/arxiv-2011.02611.lean",
+      "lean_preview": "theorem main :\n    ∀ m : ℕ, 0 < m → ∃ (a b : ℕ) (φ : ℂ × ℂ → ℂ) (c : ℤ → ℤ → ℂ),\n      IsWeakJacobiForm m φ c ∧ (∃ n l : ℤ, c n l ≠ 0) ∧ SlowGrowing m a b c",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier",
+        "modular form",
+        "siegel"
+      ],
+      "matched_repos": [
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "boolean-fourier-arrow-geometry",
+        "fourier-sqrtlog-certificates",
+        "hitting-time-index-certificates",
+        "weak-bsd-elliptic-descent-selmer"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 118
+    },
+    {
+      "problem_id": "arxiv-2410.08038",
+      "title": "Double orthodontia formulas and Lascoux positivity",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:42:13.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184693",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2410_08038",
+      "proofFile": "proofs/arxiv-2410.08038.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (L : Composition n → Poly n), IsLascoux L →\n    ∀ (α : Composition n) (i : ℕ), 1 ≤ i → i ≤ n →\n      ∃ (support : Finset (Composition n)) (c : Composition n → ℕ),\n        initialProduct i * L α =\n          ∑ β ∈ support, MvPolynomial.C ((-1 : ℤ) ^ (weight β + weight α + i) *",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "polynomial-master-equations-certificates",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "openai-strongly-polynomial-lp-certificates",
+        "strongly-poly-lp-certificates",
+        "complex-polynomial-szego-mahler-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 106
+    },
+    {
+      "problem_id": "Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R3.H3.R3.H1",
+      "title": "Step H1 of Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R3.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:42:13.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156755",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R2_H1_R3_H2_R2_H1_R3_H3_R3",
+      "proofFile": "proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R3.H3.R3.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-396-kummer-carry-divisibility",
+        "erdos-86-hypercube-c4"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "Erdos470.erdos_470.parts.i.R2.H2.R3.H1",
+      "title": "Step H1 of Erdos470.erdos_470.parts.i.R2.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:42:13.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183275",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos470_erdos_470_parts_i_R2_H2_R3",
+      "proofFile": "proofs/Erdos470.erdos_470.parts.i.R2.H2.R3.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-128-one-fortieth",
+        "erdos-128-sparse-halves",
+        "erdos-36-minimum-overlap",
+        "erdos-396-kummer-carry-divisibility",
+        "erdos-86-hypercube-c4"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "arxiv-2408.12441.R1.H1",
+      "title": "Step H1 of Automorphism Groups of Finite Extensions of Fields and the Minimal Ramification Problem",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:42:13.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182544",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_arxiv_2408_12441_R1",
+      "proofFile": "proofs/arxiv-2408.12441.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "analytic-slice-partition-rank-separations-finite-fields"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 40
+    },
+    {
+      "problem_id": "oeis-a217494.R2.H1",
+      "title": "Step H1 of A217494: Primes of the form 2*n^2 + 34*n + 15.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:42:13.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181437",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a217494_R2",
+      "proofFile": "proofs/oeis-a217494.R2.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 40
+    },
+    {
+      "problem_id": "mo-314655",
+      "title": "Delay equations",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:39:23.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186930",
+      "fields": [
+        "Harmonic Analysis",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_314655",
+      "proofFile": "proofs/mo-314655.lean",
+      "lean_preview": "theorem main :\n    ∀ (α s : ℝ) (Φ Ψ U : ℝ → ℝ),\n      (∀ x : ℝ, s - Φ x ≠ 0) →\n      (∀ x : ℝ, U x = 1 / (s - Φ x) + (Ψ x / (s - Φ x)) * U (x - α)) →\n      ∀ (n : ℕ) (x : ℝ),\n        U x =\n          (Finset.sum (Finset.range n) (fun k : ℕ =>\n            (Finset.prod (Finset.range k) (fun j : ℕ =>\n  ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "local-certification-phase-boundary",
+        "mito-polariton-resource-boundary-certificates",
+        "openai-tape-int-mult-certificates",
+        "openai-vp-vnp-separation-certificates"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "oeis-a218754.R1.H1",
+      "title": "Step H1 of A218754: Number of ways to write n=p+q(3+(-1)^n)/2 with q<=n/2 and p, q, p^2+3pq+q^2 all prime.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:39:23.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185718",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a218754_R1",
+      "proofFile": "proofs/oeis-a218754.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
     {
       "problem_id": "mo-366424",
       "title": "Convex hull of prefix sum of $n$ ordered random points",
