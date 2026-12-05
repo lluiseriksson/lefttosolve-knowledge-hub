@@ -1,0 +1,37 @@
+{
+  "id": "mo-360297",
+  "title": "On norms of Boolean functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/360297",
+  "module": "OMAStatements.S_mo_360297",
+  "file": "statements/mo-360297.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360297.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f: \\mathbb{F}_2^n \\rightarrow \\{-1,1\\}$ be a Boolean function, represented by a $N=2^n$ dimensional vector, $f \\in \\{-1,+1\\}^N$.\n\nDefine the Fourier transform of $f$ to be $\\hat{f}$, where $$\\hat{f}(x) = \\frac{1}{N} \\sum_{y \\in \\{0,1\\}^n} (-1)^{x^T.y} f(y).$$ \n\nAnd lastly, define a function $W: \\{-1,+1\\}^N \\rightarrow \\mathbb{R}$, such that $W(f)=\\sum_i |\\hat{f}(i)|$. (See $W$ is the 1-norm of $\\hat{f}$) \n\nNow the question is \n\n Given a vector $f \\in \\{-1,1\\}^N$ such that $W(f) = \\delta \\sqrt{N}$, does there always exists a vector $h \\in \\{-1,1\\}^N$, that differs from $f$ on atmost $\\epsilon N$ coordinates and $W(h) \\geq W(f)+ \\Omega(\\epsilon) \\sqrt{N}$, for all $\\epsilon \\leq 1 - \\delta$?\n\n(This is asking can I always increase $W(f)$ (when $W(f)$ is not already the maximum) by changing any constant fraction of coordinates of $f$?)\nI can already prove that there exists such $h$ with $W(h) \\geq \\Omega(\\epsilon) \\sqrt{N}$. I conjecture the stronger version is also true. \n\nEquivalently, \n\n Let B being the Boolean hypercube, where each vertex $u \\in \\{-1,1\\}^N$. And $u$ be a vertex with $W(u)=\\delta \\sqrt{N}$. For all vertices $u$, does there always exist a path of length …",
+  "lean": "theorem main : ∃ c : ℝ, 0 < c ∧\n    ∀ (n : ℕ) (f : Fin (2 ^ n) → Bool) (δ ε : ℝ),\n      walshNorm f = δ * Real.sqrt (2 ^ n : ℕ) →\n      0 < ε → ε ≤ 1 - δ →\n      ∃ g : Fin (2 ^ n) → Bool,\n        (hamming f g : ℝ) ≤ ε * (2 ^ n : ℕ) ∧\n        walshNorm f + c * ε * Real.sqrt (2 ^ n : ℕ) ≤ walshNorm g",
+  "solution": {
+    "problem_id": "mo-360297",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-360297.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:26:20.975363+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:40:02Z"
+}

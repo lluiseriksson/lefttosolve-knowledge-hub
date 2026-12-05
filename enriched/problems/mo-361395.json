@@ -1,0 +1,37 @@
+{
+  "id": "mo-361395",
+  "title": "Number of solutions to linear diophantine equations, with natural coefficients in a box",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/361395",
+  "module": "OMAStatements.S_mo_361395",
+  "file": "statements/mo-361395.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361395.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let c, k, d $ \\in \\mathbb{N} $, let a, x $ \\in \\mathbb{N}^k $ suppose for all i $ \\leq $ k, $ x_i \\leq d $, $ a_i \\in \\mathcal{O}(d2^i) $ and $ \\sum{a_ix_i} = c $ my question is for the value of c that maximizes the number of solutions to this equation, what is a tight bound for the number of solutions to this equation for said c. I know that in the related problem of the number of solutions for a given c, when the $x_i's$ are unrestrained as c -> $ \\infty $ the number of solutions is roughly $ \\mathcal{O}(c^k) $.\n\nHowever, my intuition tells me that constraining the $x_i$'s should reduce the maximal number of solutions to roughly $ \\mathcal{O}(2^k) $ for any c, since the bounds for the $ x_i's $ guarantees zero solutions after a certain point, and the bound the $a_i's$ spreads the solution over a relatively wide range.\n\nI know this question has some relation to work done by Richard Stanley, and I'm wondering if its actually a special case of the work of him, or someone else.\n\nI'm kind of an abstract math noob so please ask clarifying questions if part of my question seems confusing. Also please go easy on me if this is actually a really easy problem, or related to a well known …",
+  "lean": "theorem main :\n    ∀ (k d c : ℕ) (a : Fin k → ℕ), (∀ i, 1 ≤ a i) →\n      (({x : Fin k → ℕ | (∀ i, x i ≤ d) ∧ ∑ i, a i * x i = c}.ncard : ℕ) : ℤ) =\n        ∑ A ∈ (Finset.univ : Finset (Fin k)).powerset,\n          (-1) ^ A.card * (f a ((c : ℤ) - (d + 1) * ∑ i ∈ A, (a i : ℤ)) : ℤ)",
+  "solution": {
+    "problem_id": "mo-361395",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-361395.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:26:24.785789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:40:02Z"
+}

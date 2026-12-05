@@ -1,0 +1,36 @@
+{
+  "id": "mo-365235",
+  "title": "Subalgebras of a polynomial ring carved out by (families of) coefficient equalities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/365235",
+  "module": "OMAStatements.S_mo_365235",
+  "file": "statements/mo-365235.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365235.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbf{k}$ be a field, and let $P=\\mathbf{k}\\left[ x_{1},x_{2}\n,\\ldots,x_{n}\\right] $ be a polynomial ring over $\\mathbf{k}$ in $n$\nvariables $x_{1},x_{2},\\ldots,x_{n}$. Alternatively, $P$ can be a power series\nring, or $n$ can be $\\infty$.\n\nA \"monomial\" shall mean a monomial in $x_{1},x_{2},\\ldots,x_{n}$. For each\nmonomial $\\mathfrak{m}$ and each $f\\in P$, we let $\\left[ \\mathfrak{m}\n\\right] \\left( f\\right) $ denote the coefficient of $\\mathfrak{m}$ in $f$.\n\nFix a scalar $c_{\\mathfrak{m}}\\in\\mathbf{k}$ for each monomial $\\mathfrak{m}$.\n\nLet $S$ be a set of pairs of monomials. Let $M$ be the subset\n\\begin{align}\n\\left\\{ f\\in P\\ \\mid\\ c_{\\mathfrak{m}}\\cdot\\left[ \\mathfrak{m}\\right]\n\\left( f\\right) =c_{\\mathfrak{n}}\\cdot\\left[ \\mathfrak{n}\\right] \\left(\nf\\right) \\text{ for all }\\left( \\mathfrak{m},\\mathfrak{n}\\right) \\in\nS\\right\\}\n\\end{align}\nof $P$. It is clear that $M$ is a $\\mathbf{k}$-vector subspace of $P$.\n\nQuestion. What are examples of choices of $c_{\\mathfrak{m}}$ and $S$ for\nwhich $M$ is a $\\mathbf{k}$-subalgebra of $P$ ?\n\nHere are three examples where this is satisfied:\n\nExample 1. Let $c_{\\mathfrak{m}}=1$ for each monomial $\\mathfrak{m}$. Let\n$S$ be the set of all …",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] (ι : Type*)\n    (c : Multiplicative (ι →₀ ℕ) →* k)\n    (E : Set ((ι →₀ ℕ) ≃+ (ι →₀ ℕ))),\n    (∃ A : Subalgebra k (MvPolynomial ι k), ∀ f : MvPolynomial ι k,\n      f ∈ A ↔ ∀ e ∈ E, ∀ a : ι →₀ ℕ,\n        c (Multiplicative.ofAdd a) * MvPolynomial.coeff a f =\n          c (Multiplicative.ofAdd (e a)) * MvPolynomial.coeff (e a) f) ∧\n    (∃ A : Subalgebra k (MvPowerSeries ι k), ∀ f : MvPowerSeries ι k,\n      f ∈ A ↔ ∀ e ∈ E, ∀ a : ι →₀ ℕ,\n        c (Multiplicative.ofAdd a) * MvPowerSeries.coeff a f =\n          c (Multiplicative.ofAdd (e a)) * MvPowerSeries.coeff (e a) f)",
+  "solution": {
+    "problem_id": "mo-365235",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-365235.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:26:32.204278+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:39:55Z"
+}

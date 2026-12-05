@@ -1,0 +1,36 @@
+{
+  "id": "mo-342421",
+  "title": "Riemann mapping theorem, boundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/342421",
+  "module": "OMAStatements.S_mo_342421",
+  "file": "statements/mo-342421.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342421.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Riemann mapping theorem states that for every non-empty, simply connected, open set $\\Omega \\subset \\mathbb{C}$, which is not all of $\\mathbb{C}$ there exists a function $f$ that maps $\\Omega$ onto the open unit disc $D := \\{ z \\in \\mathbb{C} : | z | < 1 \\}$ and is biholomorphic.\n\nI am currently reading a proof (about the construction of the Faber polynomials) that seems to assume that in the case that the complement of $\\Omega$ is compact, the map $f$ fulfills the following property. For every open set $A \\subseteq \\mathbb{C}$ that contains the boundary of $\\Omega$ there exists $\\varepsilon > 0$ such that the set $S_\\varepsilon := \\{ z \\in \\mathbb{C} : | z | = 1 - \\varepsilon \\}$ fulfills $f^{-1}(S_\\varepsilon) \\subseteq A$.\n\nIn other words, $f^{-1}$ maps curves that are close to the boundary of $D$ to curves that are close to the boundary of $\\Omega$.\n\nIf you prove the theorem by constructing a harmonic function that maps the boundary of $\\Omega$ onto the boundary of $D$ (which requires that the boundary of $\\Omega$ can be given by a smooth curve), the statement above is clear. Is the statement, however, also true in general? Is there a simple proof that shows that a …",
+  "lean": "theorem main : ∀ {X : Type} [TopologicalSpace X] (Ω A : Set X),\n    IsOpen Ω → IsCompact (closure Ω) → IsOpen A → frontier Ω ⊆ A →\n    ∀ f : Ω ≃ₜ Metric.ball (0 : ℂ) 1,\n      ∃ ε : ℝ, 0 < ε ∧ ε < 1 ∧\n        ∀ z : Ω, 1 - ε ≤ ‖(f z : ℂ)‖ → (z : X) ∈ A",
+  "solution": {
+    "problem_id": "mo-342421",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-342421.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:25:45.486876+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:39:58Z"
+}

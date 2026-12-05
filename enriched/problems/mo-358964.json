@@ -1,0 +1,37 @@
+{
+  "id": "mo-358964",
+  "title": "Can a polynomial family of curves be identified by a polynomial satisfied by its derivatives?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/358964",
+  "module": "OMAStatements.S_mo_358964",
+  "file": "statements/mo-358964.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358964.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a 1-parameter family of curves that foliate a subset of the plane, defined by a function that is a polynomial in the coordinates $(x,y)$ and a parameter that identifies the individual curves.\n\nFor example, the family of curves defined by:\n\n$$P(x,y,a) = 16 a^2 \\left(x^2+y^2-a^2\\right)-\\left(2 x_f x +y_f\\left(2 y-y_f\\right) -x_f^2\\right) \\left(8 a^2+2 x_f x+2 y_f y-x_f^2-y_f^2\\right) = 0$$\n\nis the set of confocal ellipses with foci at $(0,0)$ and $\\left(x_f,y_f\\right)$, with the parameter $a$ giving the semi-major axis of each ellipse.\n\nAssociated with this family of curves is a field of tangents to the curves: at each point $(x,y)$ a unique curve passes through the point, and if we choose an orientation we can assign a unit vector to each point that is tangent to that curve.\n\nWe can derive a polynomial equation satisfied by the components of these tangent vectors, $(x',y')$ along with the coordinates $(x,y)$, by supposing we have parameterised each curve as $\\left(x_a(t),y_a(t)\\right)$ then taking the derivative of $P(x_a(t),y_a(t),a)$ with respect to $t$, to produce a polynomial $D(x,y,x',y',a)$. In our example, we have:\n\n$$D(x,y,x',y',a)=16 a^2 \\left(2 x x'+2 y …",
+  "lean": "theorem main : ∀ xf yf a : ℝ, 0 < a → xf ^ 2 + yf ^ 2 < 4 * a ^ 2 → ∀ x y : ℝ,\n    (P xf yf x y a = 0 ↔\n      Real.sqrt (x ^ 2 + y ^ 2) + Real.sqrt ((x - xf) ^ 2 + (y - yf) ^ 2) = 2 * a)",
+  "solution": {
+    "problem_id": "mo-358964",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-358964.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:26:16.621162+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:39:56Z"
+}

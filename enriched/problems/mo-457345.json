@@ -1,0 +1,36 @@
+{
+  "id": "mo-457345",
+  "title": "Lipschitz extension of a flow can still be a flow?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/457345",
+  "module": "OMAStatements.S_mo_457345",
+  "file": "statements/mo-457345.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457345.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a map $\\Phi: [0,T] \\times \\mathbb{R}^d \\to \\mathbb{R}^d$, and assume that there exists a set $U \\subset \\mathbb{R}^d$ such that $\\Phi\\rvert_{[0,T] \\times U}$ is $L$-Lipschitz. It is well known that, in general, there exists a $L$-Lipschitz extension $\\tilde{\\Phi}$ to the whole space with the same Lipschitz constant, this is the Kirszbraum theorem. What I wonder is the following: assume $\\Phi$ is not a general map, but the flow of some regular vector field $b$, and let's say that the above condition on $\\operatorname{Lip}(\\Phi\\rvert_{[0,T] \\times U})$ holds. The question is: is there an extension $\\tilde{\\Phi}$ such that $\\tilde{\\Phi}|_{[0,T] \\times U} = \\Phi_{[0,T] \\times U}$ and $\\tilde{\\Phi}$ is still the flow of some other velocity field $\\tilde{b}$? Or is there a counterexample/simple reason why this cannot be in general? I'd be ok with less (I guess it's less, maybe it's not). In fact, what I'd need is an extension $\\tilde{\\Phi}$ such that it admits an inverse $\\tilde{\\Phi} ^{-1}$ and $\\tilde{\\Phi}$ has the semigroup property, i.e. $\\tilde{\\Phi} (s+ t , x)= \\tilde{\\Phi}(s, \\tilde{\\Phi} (t,x))$.\n\nP.S. I would be happy even if the Lipshitz constant does not stay the …",
+  "lean": "theorem main : ∃ C : ℝ≥0, ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (T : ℝ) (U : Set E) (L : ℝ≥0) (F : ℝ × E → E),\n      0 < T → RegularFlow F → LipschitzOnWith L F (Icc 0 T ×ˢ U) →\n      ∃ G : ℝ × E → E, EqOn G F (Icc 0 T ×ˢ U) ∧ IsSemigroupOn T G ∧\n        LipschitzOnWith (C * L) G (Icc 0 T ×ˢ (univ : Set E))",
+  "solution": {
+    "problem_id": "mo-457345",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-457345.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:27:12.579962+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:39:49Z"
+}

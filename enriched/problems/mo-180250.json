@@ -1,0 +1,36 @@
+{
+  "id": "mo-180250",
+  "title": "Local cross sections in infinite dimensional groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/180250",
+  "module": "OMAStatements.S_mo_180250",
+  "file": "statements/mo-180250.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180250.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be an (infinite dimensional) compact connected abelian group and $H$ be a closed subgroup of $G$. The quotient morphism $G\\to G/H$ may not possess a local cross section, there are examples with $H$ totally disconnected. My question is the following. Assuming that $H$ is connected (in fact, the case when $H$ is the $\\aleph_0$-dimensional torus is sufficient for me), does there exist a local cross section in this case? If not in general, are there any useful sufficient conditions? (Note: the group $G/H$ is also assumed infinite dimensional and the local cross section is required continuous.)",
+  "lean": "theorem main :\n    ∀ (G : Type) [AddCommGroup G] [TopologicalSpace G] [T2Space G]\n      [IsTopologicalAddGroup G] [CompactSpace G] [ConnectedSpace G]\n      (H : AddSubgroup G),\n      IsClosed (H : Set G) →\n      IsConnected (H : Set G) →\n      IsInfiniteDimensionalGroup G →\n      IsInfiniteDimensionalGroup (G ⧸ H) →\n      ∃ (U : Set (G ⧸ H)), IsOpen U ∧ U.Nonempty ∧\n        ∃ (s : U → G), Continuous s ∧\n          ∀ u : U, QuotientAddGroup.mk (s u) = u.1",
+  "solution": {
+    "problem_id": "mo-180250",
+    "handle": "parker-spec",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175625",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:35:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:40:03Z"
+}

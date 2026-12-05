@@ -1,0 +1,36 @@
+{
+  "id": "mo-358502",
+  "title": "Some statistics related to the abc conjecture",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/358502",
+  "module": "OMAStatements.S_mo_358502",
+  "file": "statements/mo-358502.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358502.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We did some statistics about the 14 million good abc triples below 10^18\ntaken from Bart de Smith site.\n\nThis was examining just the top of the iceberg, since the\ninteresting triples grow very likely well above 10^18.\n\nWe were interested in $\\#\\{(a,b,c) :a \\le c^\\alpha\\}$ for real $\\alpha$,\nas $a,b,c$ are taken from the good triples, assuming $a < b$.\n\nHere are the numbers:\n\n [code] \n\nThe arithmetic mean of $\\log{a}/\\log{c}$ is 75.894%,\nwhich is very close to $3/4$.\n\nWe did the same computation for the 234 (give or take few)\nhigh quality triples (quality > 1.4) and the data is:\n\n [code] \n\nThe arithmetic mean of $\\log{a}/\\log{c}$ is 58%.\n\nCan we get some heuristic arguments about the distribution\nof good abc triples?",
+  "lean": "theorem main : ∀ (k : Type) [Field k] [DecidableEq k] (a b c : Polynomial k), a ≠ 0 → b ≠ 0 → c ≠ 0 →\n    IsCoprime a b → a + b + c = 0 →\n    (a.natDegree + 1 ≤ (radical (a * b * c)).natDegree ∧\n      b.natDegree + 1 ≤ (radical (a * b * c)).natDegree ∧\n      c.natDegree + 1 ≤ (radical (a * b * c)).natDegree) ∨\n      (derivative a = 0 ∧ derivative b = 0 ∧ derivative c = 0)",
+  "solution": {
+    "problem_id": "mo-358502",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-358502.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:26:15.958841+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:40:05Z"
+}

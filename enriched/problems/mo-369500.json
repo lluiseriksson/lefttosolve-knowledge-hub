@@ -1,0 +1,37 @@
+{
+  "id": "mo-369500",
+  "title": "Computing the number of elementary abelian p-subgroups of rank 2 in $GL_{n}(\\mathbb{F}_{p})$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/369500",
+  "module": "OMAStatements.S_mo_369500",
+  "file": "statements/mo-369500.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369500.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be a prime number, and let $\\mathbb{F}_{p}$ be a finite\nfield of order $p$. Let $GL_{n}(\\mathbb{F}_{p})$ denote the general linear\ngroup and $U_{n}$ denote the unitriangular group of $n\\times n$ upper\ntriangular matrices with ones on the diagonal, over the finite field $%\n\\mathbb{F}_{p}$. In fact $U_{n}$ is a Sylow $p$-subgroup of $GL_{n}(\\mathbb{F}_{p})$ of order $p^{\\frac{n(n-1)}{2}}$. Given $n_{p^{2}}$ be the number of elementary abelian p-subgroups of rank $2$ in $U_{n}$. How can we deduce the number of elementary abelian p-subgroups of rank $2$ in the whole linear group $GL_{n}(\\mathbb{F}_{p})$?.\n\nConversely, given $N_{p^{2}}$ be the number of elementary abelian p-subgroups of rank $2$ in $GL_{n}(\\mathbb{F}_{p})$. Is there a criterion deduces the number of elementary abelian p-subgroups of rank $2$ in $U_{n}$?.\n\nIn other words, what is the relationship between $N_{p^{2}}$ and $n_{p^{2}}$?.\n\nAny help would be appreciated so much. Thank you all.",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (G : Type) [Group G] [Finite G] (P : Sylow p G),\n      letI : Fintype (Elementary p G) := Fintype.ofFinite _\n      Nat.card (Sylow p G) * Nat.card (Elementary p P) =\n        ∑ A : Elementary p G, Nat.card {Q : Sylow p G // A.1 ≤ (Q : Subgroup G)}",
+  "solution": {
+    "problem_id": "mo-369500",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-369500.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:26:41.752646+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:40:04Z"
+}

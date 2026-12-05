@@ -1,0 +1,36 @@
+{
+  "id": "mo-325004",
+  "title": "Factoring Finite Morphisms through Open Immersions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/325004",
+  "module": "OMAStatements.S_mo_325004",
+  "file": "statements/mo-325004.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325004.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a somewhat silly question, but I was wondering the following. Assume X, Y, and Z are schemes and consider the composition\n$X \\xrightarrow{f} Y \\xrightarrow{g} Z $ and assume $g\\circ f $ is a finite morphism. Say for simplicity Z is affine and that $f$ is an open immersion of an affine open subscheme of Y. Assume further the example where Y and Z are irreducible varieties, then the question is whether X being finite over Z forces X to be equal to Y in order to have a well defined morphism from Y to Z. Is it true that in most cases $f$ is necessarily an isomorphism? It seems intuitively true in the case of irreducible varieties from the fact that $g\\circ f$ is proper.\n\nPerhaps it comes from the fact that quasi-finiteness + properness $\\implies$ finiteness and tracking down where you get affineness of the morphism in the argument from these two hypotheses? More precisely, how you get from the inverse image of an affine open being covered by affines along with the other assumptions of quasi-finiteness to the inverse image actually being an affine open as per the finiteness definition?",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] (X Y Z : Scheme.{u})\n      (sY : Y ⟶ Spec (CommRingCat.of k)) (sZ : Z ⟶ Spec (CommRingCat.of k))\n      [IsIntegral Y] [IsSeparated sY] [LocallyOfFiniteType sY] [QuasiCompact sY]\n      [IsIntegral Z] [IsSeparated sZ] [LocallyOfFiniteType sZ] [QuasiCompact sZ] [IsAffine Z]\n      (g : Y ⟶ Z), g ≫ sZ = sY →\n      ∀ (f : X ⟶ Y) [IsOpenImmersion f] [IsAffine X] [Nonempty X],\n        IsFinite (f ≫ g) → IsIso f",
+  "solution": {
+    "problem_id": "mo-325004",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-325004.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:25:00.660173+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:40:00Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-386903",
+  "title": "Does there exist a type of discriminant not only for irreducible polynomials but also for exponential functions, logarithm functions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/386903",
+  "module": "OMAStatements.S_mo_386903",
+  "file": "statements/mo-386903.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386903.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I think discriminant is the strongest tool that I've used_ https://math.stackexchange.com/q/4035405/822157, however, does there exist a type of discriminant not only for irreducible polynomials but also for exponential functions, logarithm functions ?",
+  "lean": "theorem main :\n    (∀ p : ℝ[X],\n      ((∃ x : ℝ, MultipleZero (fun t => p.eval (Real.exp t)) x) ↔\n        ∃ y : ℝ, 0 < y ∧ p.eval y = 0 ∧ p.derivative.eval y = 0) ∧\n      ((∃ x : ℝ, 0 < x ∧ MultipleZero (fun t => p.eval (Real.log t)) x) ↔\n        ∃ y : ℝ, p.eval y = 0 ∧ p.derivative.eval y = 0)) ∧\n    (∀ a b c : ℝ, a ≠ 0 →\n      ((∃ x : ℝ, MultipleZero (fun t => a * Real.exp t ^ 2 + b * Real.exp t + c) x) ↔\n        discrim a b c = 0 ∧ 0 < -b / (2 * a)) ∧\n      ((∃ x : ℝ, 0 < x ∧ MultipleZero (fun t => a * Real.log t ^ 2 + b * Real.log t + c) x) ↔\n        discrim a b c = 0))",
+  "solution": {
+    "problem_id": "mo-386903",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-386903.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:26:58.681128+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:40:04Z"
+}

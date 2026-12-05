@@ -1,0 +1,36 @@
+{
+  "id": "mo-334047",
+  "title": "On the singular value distribution of Vandermonde matrix with nodes on the unit circle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/334047",
+  "module": "OMAStatements.S_mo_334047",
+  "file": "statements/mo-334047.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334047.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to know about the spectral property of the following Vandermonde matrix,\n\n\\begin{align}\n\\begin{bmatrix}\nz^{0\\times 0} & z^{0\\times 1} & \\cdots & z^{0\\times (N-1)}\\\\\nz^{1\\times 0} & z^{1\\times 1} & \\cdots & z^{1\\times (N-1)}\\\\\n\\vdots & \\vdots & \\ddots & \\vdots\\\\\nz^{(N-1)\\times 0} & z^{(N-1)\\times 1} & \\cdots & z^{(N-1)\\times (N-1)}\\\\\n\\end{bmatrix}\n\\end{align}\n\nwhere $z$ is a complex number on the unit circle. Two obvious extreme cases, $z=1$ and $z=e^{-2\\pi i/N}$, give rank-1 and scaled-unitary matrix, respectively. Hence, the first case offers the single nonzero singular value of $N$ and the second case offers $N$ equal singular values of $\\sqrt{N}$. I found that, for general $z$ on the unit circle, most of singular values are clustered at both ends, almost zero or very big for large $N$. Is there any literature explaining this asymptotic result?\n\nThanks.",
+  "lean": "theorem main : ∀ {K : Type*} [Field K] (n : ℕ),\n    (∀ x : Fin (n+1) → K, ∃ c : K,\n      (Matrix.of (fun i j : Fin (n+1) => (1 : K)^(i.val*j.val))).mulVec x = fun _ => c) ∧\n    (∀ c : K, ∃ x : Fin (n+1) → K,\n      (Matrix.of (fun i j : Fin (n+1) => (1 : K)^(i.val*j.val))).mulVec x = fun _ => c)",
+  "solution": {
+    "problem_id": "mo-334047",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-334047.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:25:22.046226+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:39:59Z"
+}

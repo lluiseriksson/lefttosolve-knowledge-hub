@@ -1,0 +1,36 @@
+{
+  "id": "mo-145218",
+  "title": "Rank of the smallest rank-reducing perturbation of a general matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/145218",
+  "module": "OMAStatements.S_mo_145218",
+  "file": "statements/mo-145218.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-145218.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a general $m \\times n$ matrix (not necessarily square, and not necessarily of full rank). Let $\\| \\cdot \\|$ be a norm for $m \\times n$ matrices that is induced from a norm for $m$ vectors and from another norm for $n$ vectors. (I am writing all this out to emphasize that the matrix norm may be a completely arbitrary induced norm, and is not necessarily a standard Holder norm.) Let $E$ be an $m \\times n$ matrix of smallest norm such that $\\mbox {rank} (A+E) < \\mbox {rank} (A)$. Can $E$ always be chosen to have $\\mbox {rank}(E)=1$?",
+  "lean": "theorem main : ∀ (m n : ℕ) (Nm : (Fin m → ℝ) → ℝ) (Nn : (Fin n → ℝ) → ℝ),\n    IsNorm Nm → IsNorm Nn →\n    ∀ A E : Matrix (Fin m) (Fin n) ℝ, (A + E).rank < A.rank →\n      ∃ E' : Matrix (Fin m) (Fin n) ℝ,\n        E'.rank = 1 ∧ (A + E').rank < A.rank ∧ opNorm Nm Nn E' ≤ opNorm Nm Nn E",
+  "solution": {
+    "problem_id": "mo-145218",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175475",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:28:51.615146+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:39:51Z"
+}

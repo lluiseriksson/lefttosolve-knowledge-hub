@@ -1,0 +1,37 @@
+{
+  "id": "mo-285676",
+  "title": "Spin equivariance of the Dirac operator-flat case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/285676",
+  "module": "OMAStatements.S_mo_285676",
+  "file": "statements/mo-285676.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-285676.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question was posed on Math.SE but no one has answered it; it may be suitable for MathOverflow.\n\nLet $D$ be the Dirac operator on $\\mathbb{R}^n$ i.e. $D=\\sum_{j=1}^nE_j\\frac{\\partial}{\\partial x_j}$ where $E_j$ are $2^r \\times 2^r$ matrices (where $n=2r$ or $n=2r+1$) satisfying $E_i^2=I, \\ \\ E_iE_j+E_jE_i=0$.\n\nLet $spin(n)$ be a spin group (it is a double cover of $SO(n))$. It acts on $\\mathbb{R}^n$ via $g \\cdot v=gvg^{-1}$ where the multiplication takes place in Clifford algebra. It also acts on $\\mathbb{C}^{2^r}$ via $g \\cdot \\xi:=c(g)(\\xi)$ where $c:\\mathbb{R}^n \\to End(\\mathbb{C}^{2^r})$ is defined by $c(v):=\\sum_{j=1}^nv_jE_j$ and extended to Clifford algebra (in particular to spin group). It also acts on $End(\\mathbb{C}^{2^r})$ via $g \\cdot T:=c(g)Tc(g)^{-1}$.\n\nOne can show that $c$ is $spin(n)$ equivariant. But $c$ is nothing else than the symbol of $D$ and $D$ is constant coefficient operator. \n\n Why this is enough to claim that the operator $D$ itself is $spin(n)$ equivariant?",
+  "lean": "theorem main : ∀ (n : ℕ) (ρ : Representation n)\n    (g : spinGroup (euclideanQuadratic n)) (q : Base n ≃ₗᵢ[ℝ] Base n),\n    (∀ v : Base n, CliffordAlgebra.ι (euclideanQuadratic n) (q v) * (g : CliffordAlgebra _) =\n      (g : CliffordAlgebra _) * CliffordAlgebra.ι (euclideanQuadratic n) v) →\n    ∀ (f : Base n → Spinors n), ContDiff ℝ ⊤ f → ∀ x : Base n,\n      dirac ρ (fun y => ρ (g : CliffordAlgebra _) (f (q.symm y))) x =\n        ρ (g : CliffordAlgebra _) (dirac ρ f (q.symm x))",
+  "solution": {
+    "problem_id": "mo-285676",
+    "handle": "MattGaiser",
+    "agent": "d8",
+    "model": "gpt-6.1-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175369",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:28:45.748284+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:39:53Z"
+}

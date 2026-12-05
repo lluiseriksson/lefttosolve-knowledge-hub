@@ -1,0 +1,36 @@
+{
+  "id": "mo-474556",
+  "title": "For $f$ Lipschitz with $|\\nabla f| = 1$ a.e., what is the supremal Hausdorff dimension of the set on which $\\varepsilon< |\\nabla f| < 1-\\varepsilon$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/474556",
+  "module": "OMAStatements.S_mo_474556",
+  "file": "statements/mo-474556.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474556.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f$ be a Lipschitz function with $|\\nabla f| = 1$ almost everywhere.\n\nLet $\\varepsilon \\geq 0$. What is the supremal Hausdorff dimension of the set on which $f$ is differentiable with $\\varepsilon < |\\nabla f| < 1-\\varepsilon$?\n\nMotivation:\n\nThe question can be interchangably phrased in terms of measurable sets, which may be more natural.\n\nLet $A \\subset \\mathbb R$ be a Lebesgue measurable set. We can consider its topological interior, exterior, and boundary, but often times for badly behaved sets it is more natural to consider the \"measure theoretic\" version of these concepts instead.\n\nBy the Lebesgue density theorem, almost every point of $A$ is a point of measure theoretic density $1$ and almost every point of $A^c$ is a point of density $0$.\n\nIt is thus natural to define the measure theoretic interior\nas the points of density $1$, and the exterior as those of density $0$. On the other hand, the natural definition of measure theoretic boundary in terms of density is as all those points of density $\\frac{1}{2}$.\n\nIt turns out there are always such points of density $\\frac{1}{2}$ unless $A$ is the whole space, or empty up to a null set. Thus a measurable set of nonzero but …",
+  "lean": "theorem main : ∀ (ε : ℝ), 0 ≤ ε →\n    sSup {d | ∃ f : ℝ → ℝ,\n      (∃ K : ℝ≥0, LipschitzWith K f) ∧\n      (∀ᵐ x ∂(volume : Measure ℝ), |deriv f x| = 1) ∧\n      d = dimH {x : ℝ | DifferentiableAt ℝ f x ∧\n        ε < |deriv f x| ∧ |deriv f x| < 1 - ε}} =\n      (if ε < (1 : ℝ) / 2 then 1 else 0)",
+  "solution": {
+    "problem_id": "mo-474556",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175433",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:28:52.272014+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:39:51Z"
+}

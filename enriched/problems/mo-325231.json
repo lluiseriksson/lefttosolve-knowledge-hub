@@ -1,0 +1,36 @@
+{
+  "id": "mo-325231",
+  "title": "Definition of a Dirac operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/325231",
+  "module": "OMAStatements.S_mo_325231",
+  "file": "statements/mo-325231.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325231.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "So it seems that a Dirac operator acting on spinors on $\\psi=\\psi(\\mathfrak{su}(2),\\mathbb{C}^2)$ can be written in this case simply as:\n\n$D=\\sum_{i,j} E_{ij}\\otimes e_{ji}$, where $E_{ij}$ are elements of $U(\\mathfrak{g})$ and $e_{ji}$ are elements of a Clifford algebra.\n\nIn the easiest form, \n$D=\\sigma_x\\partial_x+\\sigma_y\\partial_y+\\sigma_z\\partial_z$, where sigmas are the Pauli matrices for $su(2)$ on Euclidean space.\n\nThere's a cubic Dirac operator by Kostant, it reads something like\n$D=\\sum_{i,j} E_{ij}\\otimes e_{ji}+\\sum_{ijkl}^{(2)}\\otimes (e_{ij}\\wedge e_{kl})$ but I am a bit unsure of what's $E_{ijkl}$ in this case, and how it is constructed.\nCould anyone write it \"in the easiest form\" as I did for $su(2)$?\n\nFor higher order, I'm guessing it is written in the exterior algebra of $\\mathbb{C}^n$. Do you have any clue of matrices are these and how they are constructed?\n\nThank you!",
+  "lean": "theorem main : ∀ (x y z : ℂ),\n    (!![z, x - Complex.I*y; x + Complex.I*y, -z] : Matrix (Fin 2) (Fin 2) ℂ) *\n    (!![z, x - Complex.I*y; x + Complex.I*y, -z] : Matrix (Fin 2) (Fin 2) ℂ) =\n    (x^2+y^2+z^2) • (1 : Matrix (Fin 2) (Fin 2) ℂ)",
+  "solution": {
+    "problem_id": "mo-325231",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-325231.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:25:01.79558+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:40:00Z"
+}

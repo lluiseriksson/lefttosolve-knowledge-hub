@@ -1,0 +1,36 @@
+{
+  "id": "mo-167669",
+  "title": "Regular graphs with unimodal subdegrees that are not distance-regular",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/167669",
+  "module": "OMAStatements.S_mo_167669",
+  "file": "statements/mo-167669.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-167669.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Distance regular graphs are known to exhibit the following property: starting from an arbitrary vertex $\\alpha$, let $k_i$ denote the number of vertices at distance $i$ from $\\alpha$ (in terms of shortest path lengths). Then the sequence $\\{k_i\\}_{0\\leq i\\leq d}$, where $d$ is the diameter of the graph, is unimodal (see e.g. Taylor and Levingston's paper for details).\n\nAre there other classes of regular graphs with that property?",
+  "lean": "theorem main :\n    ∀ N : ℕ, ∃ (V : Type) (_ : Finite V) (G : SimpleGraph V),\n      N ≤ Nat.card V ∧ G.Connected ∧\n      (∃ d : ℕ, ∀ x, layerSize G x 1 = d) ∧\n      HasUnimodalSubdegrees G ∧ ¬ IsDistanceRegular G",
+  "solution": {
+    "problem_id": "mo-167669",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175481",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:28:51.545608+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:40:03Z"
+}

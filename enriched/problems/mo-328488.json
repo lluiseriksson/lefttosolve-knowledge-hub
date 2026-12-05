@@ -1,0 +1,37 @@
+{
+  "id": "mo-328488",
+  "title": "Weyl theorem - possible corollary - alternative characterization of projective representation of $Z_N\\times Z_N$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/328488",
+  "module": "OMAStatements.S_mo_328488",
+  "file": "statements/mo-328488.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-328488.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For an integer $N$, let $\\omega=e^{2i\\pi/N}$ and $A$, $B$ be the clock and shift operators:\n\n$A=\\left(\\begin{matrix}\n1 & 0 & \\cdots & 0 \\\\\n0 & \\omega & \\cdots & 0 \\\\\n\\vdots & \\vdots & \\ddots & \\vdots \\\\\n0 & 0 & \\cdots & \\omega^{p-1} \\\\\n\\end{matrix}\\right)$ and \n$B=\\left(\\begin{matrix}\n0 & 1 & \\cdots & 0 & 0 \\\\\n\\vdots & \\vdots & \\ddots & \\vdots & \\vdots \\\\\n0 & 0 & \\cdots & 1 & 0 \\\\\n0 & 0 & \\cdots & 0 & 1 \\\\\n1 & 0 & \\cdots & 0 & 0 \\\\\n\\end{matrix}\\right)$ \n. We have \n\n• $AB=\\omega BA, A^N=B^N=I$ \n\n• $(k,l)\\mapsto A^kB^l$ is a irreducible projective representation of ${Z}_N\\times Z_N$\n\nWeyl theorems says that converesly, if two matrices $U,V$ satisfy either 1. or 2., then they must be unitarely equivalent to $A,B$.\n\nI think I have a third characterization but I cannot find a way to prove it.\n\nAssume that we have $N$ matrices $U_1, U_2, ..., U_N$ such that:\n\n• $U_k^N=I$ for $k=1...N$\n\n• defining $$V_l=\\frac{e^{i\\pi/r}}{\\sqrt{N}}\\sum_{k=1}^N \\omega^{kl}U_k,$$ for an appropriate $r$, we find $V_l^N=I$ for all $l=1...N$.\n\nThen $U_1,U_2$ are unitarely equivalent to $A,B$.\n\nPS: for $N=3$, $r=18$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (hn : 2 ≤ n) (r : ℝ) (U : Fin n → Square n),\n      0 < r →\n      (∀ k, U k ^ n = 1) →\n      (∀ l : Fin n, ((exp ((Real.pi : ℂ) / r * I) /\n        (Real.sqrt n : ℂ)) • (∑ k : Fin n, phase n ^ (k.val * l.val) • U k)) ^ n = 1) →\n      ∃ P : Square n, Pᴴ * P = 1 ∧ P * Pᴴ = 1 ∧\n        U ⟨1, by omega⟩ = P * diagonal (fun j => phase n ^ j.val) * Pᴴ ∧\n        U ⟨2 % n, Nat.mod_lt _ (by omega)⟩ =\n          P * of (fun i j => if j.val = (i.val + 1) % n then 1 else 0) * Pᴴ",
+  "solution": {
+    "problem_id": "mo-328488",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-328488.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:25:13.222097+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:40:00Z"
+}

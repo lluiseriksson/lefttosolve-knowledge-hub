@@ -1,0 +1,36 @@
+{
+  "id": "mo-259965",
+  "title": "Relationship between the eigenvalues of a matrix and its symmetric or antisymmetric part",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/259965",
+  "module": "OMAStatements.S_mo_259965",
+  "file": "statements/mo-259965.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259965.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First, we have a real matrix $N$ $(m \\times m)$, and we don't have much constrains on N.\nFor simplicity, we can normalize $N$ as \n$$\n\\frac N{\\sqrt{Tr(N^T N)}}\n$$ \nLater on we are always using the normalized $N$. Normalized $N$ has a good property:\n$$\n\\sum_{i,j} N_{i,j}^2 = 1\n$$ \nor in the form of trace:\n$$\nTr(N^T N) = 1\n$$\n\nWe can always separate the matrix $N$ by its symmetric part and its antisymmetric part:\n$$\nN = \\frac 1 2 (N+N^T) + \\frac 1 2 (N - N^T) = N^s + N^a\n$$\n\nThen\n$$\nTr(N^T N) = Tr((N^s)^2 + [N^s,N^a] - (N^a)^2) = 1\n$$\n$[N^s,N^a]$ is traceless, so that\n$$\nTr((N^s)^2) - Tr((N^a)^2) =1 \n$$\nWe can set $Tr((N^a)^2) $ as $- \\omega$, and it is obvious that $0\\le \\omega \\le 1$, so that $Tr((N^s)^2) = 1- \\omega$\n\nThen we can set the eigenvalues of $\\sqrt{N^T N}$ as $\\lambda_0^1, \\dots \\lambda_0^m$ (the singular values of $N$); the eigenvalues of $N^s$ as $\\lambda_s^1, \\dots, \\lambda_s^m$. \n\nThe question is what is the relationship between $\\lambda_0^1, \\dots, \\lambda_0^m$ and $\\lambda_s^1, \\dots, \\lambda_s^m$ and $\\omega$?\n\nfor example, when $\\omega = 0$, $\\lambda_0^1, \\dots \\lambda_0^m$ and $\\lambda_s^1 \\dots \\lambda_s^m$ must be the same, because when $\\omega =0$, $N^a$ is …",
+  "lean": "theorem main : ∀ (n : ℕ) (N : Matrix (Fin n) (Fin n) ℝ),\n    (Nᵀ * N).trace = 1 →\n    let S := (1 / 2 : ℝ) • (N + Nᵀ)\n    let T := (1 / 2 : ℝ) • (N - Nᵀ)\n    let ω := -(T * T).trace\n    ‖S‖ ≤ ‖N‖ ∧ ‖N‖ ≤ ‖S‖ + Real.sqrt ω",
+  "solution": {
+    "problem_id": "mo-259965",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-259965.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:23:55.772806+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:40:01Z"
+}

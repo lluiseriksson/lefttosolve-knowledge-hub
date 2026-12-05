@@ -1,0 +1,37 @@
+{
+  "id": "mo-317368",
+  "title": "Hensel lemma and rational points in complete noetherian local ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/317368",
+  "module": "OMAStatements.S_mo_317368",
+  "file": "statements/mo-317368.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-317368.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a complete noetherian local ring and $\\mathfrak{m}$ be its maximal ideal.\n\nIf we have several polynomials $f_i \\in A[X_1, \\dots, X_m]$ which have a common zero $x_n$ in $A/\\mathfrak{m}^n$ for any $n$, then must they have a common zero in $A$? In other words, if we have a scheme $X$ finite type over $A$, does $X(A/\\mathfrak{m}^n) \\not= \\varnothing \\ \\forall n$ imply $X(A) \\not= \\varnothing $?\n\nThis seems an easy question, but the main problem is compatibility for $x_n$. If $X$ is smooth we conclude by Hensel lemma.\n\n• If $k=A/\\mathfrak{m}$ is finite then it's true because inverse limit of non-empty finite sets is non-empty.\n\n• If $A$ is a DVR then we know from a general Hensel lemma from \"RATIONAL POINTS IN HENSELIAN DISCRETE VALUATION RINGS\" by MARVIN J. GREENBERG. \n\n• If $k=A/\\mathfrak{m}$ is algebraically closed and uncountable, it is also true by considering constructible topology and the inverse limit of non-empty compact Hausdorff spaces is non-empty.\n\nWhat about general case? Here we assume that $A$ is a complete noetherian local ring, but this also covers the excellent Henselian local ring case because of Artin approximation.",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (F : Polynomial ℤ_[p]) (a : ℤ_[p]),\n    ‖F.aeval a‖ < ‖F.derivative.aeval a‖ ^ 2 →\n      ∃ z : ℤ_[p], F.aeval z = 0 ∧ ‖z - a‖ < ‖F.derivative.aeval a‖",
+  "solution": {
+    "problem_id": "mo-317368",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-317368.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:24:16.693338+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:39:45Z"
+}

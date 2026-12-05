@@ -1,0 +1,36 @@
+{
+  "id": "mo-351785",
+  "title": "Naive generalization of determinant from matrices to higher rank tensors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/351785",
+  "module": "OMAStatements.S_mo_351785",
+  "file": "statements/mo-351785.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351785.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that using the Levi-Cevita symbol the determinant can be written as\n$$\\operatorname{det} A=\\frac{1}{n!}\\epsilon_{i_1\\dots i_n}\\epsilon_{j_1\\dots j_n}A_{i_1j_1}\\dots A_{i_nj_n}$$\nSome computations that I do recently turned out to produce objects of the type\n\n$$\\epsilon_{i_1\\dots i_n}\\epsilon_{j_1\\dots j_n}\\epsilon_{k_1\\dots k_n}\\epsilon_{l_1\\dots l_n}T_{i_1j_1k_1l_1}\\dots T_{i_nj_nk_nl_n}$$\nwhich look like a freshmen-style generalization of determinant to tensors. In my computations only even-rank tensors appear.\n\nIs there a name for such things? Do they have any interesting properties?",
+  "lean": "theorem main :\n    (∀ (n r : ℕ) (T : (Fin r → Fin n) → ℝ) (τ : Fin r → Equiv.Perm (Fin n)),\n      cayley n r (fun x => T (fun j => τ j (x j))) =\n        (∏ j, sign (τ j)) * cayley n r T) ∧\n    (∀ (n r : ℕ) (T : (Fin r → Fin n) → ℝ), 2 ≤ n → Odd r →\n      cayley n r T = 0)",
+  "solution": {
+    "problem_id": "mo-351785",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-351785.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:26:03.215844+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:39:56Z"
+}

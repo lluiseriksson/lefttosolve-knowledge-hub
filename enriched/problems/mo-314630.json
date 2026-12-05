@@ -1,0 +1,37 @@
+{
+  "id": "mo-314630",
+  "title": "Is there a rigid analytic geometry proof of the functional equation for the Riemann zeta function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 42,
+  "points": 53,
+  "ref": "https://mathoverflow.net/questions/314630",
+  "module": "OMAStatements.S_mo_314630",
+  "file": "statements/mo-314630.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314630.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The adèles $\\mathbb A$ arise naturally when considering the Berkovich space $\\mathcal M(\\mathbb Z)$ of the integers. Namely, they are the stalk $\\mathbb A = (j_\\ast j^{-1} \\mathcal O_\\mathbb Z)_p$ where $p \\in \\mathcal M(\\mathbb Z)$ is the trivial norm, $j: U \\to \\mathcal M(\\mathbb Z)$ is the inclusion of its complement, and $\\mathcal O_\\mathbb Z$ is the structure sheaf of analytic functions on $\\mathcal M(\\mathbb Z)$.\n\n(Of course, rigid analytic geometry seems to mostly be done locally at a prime $p$, but I think there is some work that proceeds globally with spaces like $\\mathcal M(\\mathbb Z)$.)\n\nNow, this is my ignorance speaking, but the coolest thing I know about the adèles is that taking them seriously is the starting point for proving the functional equation for $\\zeta(s)$ à la Tate's thesis. So if the adèles have a natural rigid-analytic interpretation, it seems natural to want to interpret the rest of Tate's thesis in this framework.\n\nQuestions:\n\n• Do the main concepts of Tate's thesis have natural interpretations in rigid-analytic geometry? I have in mind the following:\n\n• Haar measure on the additive and unit groups of a Banach algebra.\n\n• The Fourier transform on the …",
+  "lean": "theorem main : ∀ s : ℂ, completedRiemannZeta (1 - s) = completedRiemannZeta s",
+  "solution": {
+    "problem_id": "mo-314630",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-314630.lean",
+    "points": 53,
+    "contributors": null,
+    "created_at": "2026-12-05T04:24:07.185071+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:39:49Z"
+}

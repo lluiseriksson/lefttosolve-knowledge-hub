@@ -1,0 +1,37 @@
+{
+  "id": "mo-160194",
+  "title": "Do cyclic product vectors generatating irreducible representation of a Lie group come from a unique orbit?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/160194",
+  "module": "OMAStatements.S_mo_160194",
+  "file": "statements/mo-160194.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-160194.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a Hilbert space $\\mathcal{H}$ which is a carrier space of a unitary, irreducible and strongly continuous representation $\\Pi$ of a Lie group $G$. Let $\\Pi\\otimes \\Pi$ denote the corresponding representation of $G$ in $\\mathcal{H}\\otimes \\mathcal{H}$.\n\nAssume that $\\phi\\in\\mathcal{H}$ is such that $\\phi\\otimes \\phi$ is a cyclic vector of some irreducible representation $\\tilde{\\Pi}$ (with a carrier space $\\tilde{\\mathcal{H}}\\subset \\mathcal{H}\\otimes\\mathcal{H}$) of the group $G$. Let $\\psi\\in\\mathcal{H}$ be another vector with this property. \n\nQuestion: Are vectors $\\phi$ and $\\psi$ related by the action of $G$? More precisely, do we have \n\n$\\Pi(g)\\mathbb{P}_\\phi\\Pi(g)^\\dagger=\\mathbb{P}_\\psi$,\n\nwhere $g\\in G$ and $\\mathbb{P}_\\phi$, $\\mathbb{P}_\\psi$ are projectors onto one dimensional subspaces spanned by $\\phi$ and $\\psi$ respectively. (In order to disregard the trivial problem of the \"global phase\" I passed to the projective space).\n\nMotivation I am interested in this problem because it gives the possibility of characterising (in some cases) particular orbits of $G$ in the projective space via single homogenous polynomial condition. In the compact case the situation is …",
+  "lean": "theorem main :\n    ¬ (∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n        (G : Type) [Group G] [TopologicalSpace G] [T2Space G] [SecondCountableTopology G]\n        [ChartedSpace E G] [IsManifold 𝓘(ℝ, E) ∞ G] [LieGroup 𝓘(ℝ, E) ∞ G]\n        (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n        (K : Type) [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]\n        (ρ : Representation ℂ G H) (τ : Representation ℂ G K) (P : H →ₗ[ℂ] H →ₗ[ℂ] K),\n      (∀ g x, ‖ρ g x‖ = ‖x‖) → (∀ x : H, Continuous (fun g : G => ρ g x)) →\n      (∀ x : H, x ≠ 0 → cyclicSpace ρ x = ⊤) →\n      (∀ x y u v, inner ℂ (P x y) (P u v) = inner ℂ x u * inner ℂ y v) →\n      (Submodule.span ℂ (Set.range (fun p : H × H => P p.1 p.2))).topologicalClosure = ⊤ →\n      (∀ g w, ‖τ g w‖ = ‖w‖) → (∀ g x y, τ g (P x y) = P (ρ g x) (ρ g y)) →\n      ∀ φ ψ : H, cyclicIrreducible τ (P φ φ) → cyclicIrreducible τ (P ψ ψ) →\n        ∃ (g : G) (c : ℂ), c ≠ 0 ∧ ρ g φ = c • ψ)",
+  "solution": {
+    "problem_id": "mo-160194",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175493",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:31:39.505031+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:39:43Z"
+}
