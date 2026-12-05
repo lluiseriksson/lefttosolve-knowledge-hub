@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a358132",
+  "title": "A358132: Numbers k such that there exists a pair of primes (p,q) with p+q = k such that p*q + k, p*q - k, p*q + A001414(k) and p*q - A00141",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A358132",
+  "module": "OMAStatements.S_oeis_a358132",
+  "file": "statements/oeis-a358132.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a358132.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: the sequence includes all sufficiently large k such that both k and A001414(k) are divisible by 6.",
+  "lean": "theorem main : ∃ N : ℕ, ∀ k : ℕ, N ≤ k → 6 ∣ k → 6 ∣ sopfr k → InSeq k",
+  "solution": {
+    "problem_id": "oeis-a358132",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/78508",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T00:45:27.566122+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:19:00Z"
+}

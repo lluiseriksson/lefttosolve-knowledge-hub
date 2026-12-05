@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a305312",
+  "title": "A305312: Discriminant a(n) of the indefinite binary quadratic Markoff form m(n)*F_{m(n)}(x, y) with m(n) = A002559(n), for n >= 1.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A305312",
+  "module": "OMAStatements.S_oeis_a305312",
+  "file": "statements/oeis-a305312.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a305312.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "a(n) is also the discriminant D(n) = a(n) of the indefinite binary quadratic form determining the Markoff triple MT(n) = (x(n), y(n), m(n)) if the largest member is m(n) = A002559(n) and x(n) <= y(n) <= m(n). This is the form x^2 - 3*m*x*y + y^2 = -m^2 (with dropped argument n), or in reduced version X^2 + b*X*Y - b*Y^2 = -m^2, with b = b(n) = 3*m(n) - 2, where X = X(n) = y(n) - x(n) and Y = Y(n) = y(n). The uniqueness of such Markoff triples MT(n) with given largest members m(n) is a conjecture. · If the forms for a Markoff triple with largest member m are numerated with n giving m as m(n) = A002559(n)as in the present entry then the uniqueness conjecture is assumed to be true. Otherwise certain m(n) will lead to several different forms.",
+  "lean": "theorem main : ∀ x y m : ℤ, 0 < x → x ≤ y → y ≤ m →\n    x^2 + y^2 + m^2 = 3*x*y*m →\n    let b := 3*m - 2\n    form 1 (-(3*m)) 1 x y = -(m^2) ∧\n    form 1 b (-b) (y-x) y = -(m^2) ∧\n    disc 1 (-(3*m)) 1 = 9*m^2 - 4 ∧\n    disc 1 b (-b) = 9*m^2 - 4 ∧\n    (∀ u v : ℤ, m*v = u^2 + 1 → disc m (3*m-2*u) (v-3*u) = 9*m^2 - 4)",
+  "solution": {
+    "problem_id": "oeis-a305312",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/oeis-a305312.lean",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-05T00:46:49.901345+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:18:56Z"
+}

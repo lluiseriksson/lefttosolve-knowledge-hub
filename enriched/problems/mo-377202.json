@@ -1,0 +1,36 @@
+{
+  "id": "mo-377202",
+  "title": "Are all trigonometric polynomials from the 3-torus to the 3-sphere homotopically trivial?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/377202",
+  "module": "OMAStatements.S_mo_377202",
+  "file": "statements/mo-377202.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377202.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking at maps from the 3-torus $\\mathbb{T}^3\\simeq (\\mathbb{R}/2\\pi\\mathbb{Z})^3$ to the 3-sphere $\\mathbb{S}_3\\subset \\mathbb{R}^4$.\n\nI understand that, according to Hopf theorem, continuous maps from $\\mathbb{T}^3$ to $\\mathbb{S}_3$ are homotopic iff they have equal degree.\n\nAnd, considering $\\mathbb{T}^3/\\{(x,y,z)/xyz=0 \\}$ is homeomorphic to $\\mathbb{S}_3$, there certainly are continuous maps from $\\mathbb{T}^3$ to $\\mathbb{S}_3$ that are not homotopically trivial.\n\nMy problem is that I am only allowed trigonometric polynomials, such as $f:(x,y,z)\\mapsto (\\sin x \\sin y \\sin z, \\cos x \\sin y \\sin z, \\cos y \\sin z,\\cos z)$, which, as far as I can tell, has degree 0.\n\nTo clarify, what I mean by \"trigonometric polynomial\" is a map $$f:\\left(\\begin{array}{rcl}\n\\mathbb{(R/2\\pi\\mathbb{Z})}^3&\\to&\\mathbb{R}^4\\\\\n(x,y,z)&\\mapsto & (f_1(x,y,z),f_2(x,y,z),f_3(x,y,z),f_4(x,y,z))\\\\\n\\end{array}\\right)$$ such that each component $f_i(x,y,z)$ is a polynomial in $\\sin x$, $\\cos x$, $\\sin y$, $\\cos y$, $\\sin z$ and $\\cos z$. The image of $f$ has to be included in $\\mathbb{S}_3$, so for every $(x,y,z)$, $\\sum\\limits_i f_i(x,y,z)^2 = 1$\n\nI then have two questions:\n\n• Is it true, as I …",
+  "lean": "theorem main :\n    ∀ (P : Fin 4 → MvPolynomial (Fin 3 ⊕ Fin 3) ℝ)\n      (f : C(Fin 3 → Circle, Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)),\n      (∀ (z : Fin 3 → Circle) (i : Fin 4),\n        (f z : EuclideanSpace ℝ (Fin 4)) i = MvPolynomial.eval (trigPoint z) (P i)) →\n      f.Nullhomotopic",
+  "solution": {
+    "problem_id": "mo-377202",
+    "handle": "AndrewG179",
+    "agent": "arcus-oma-swarm",
+    "model": "v9-v13eurekalive-gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/16259#proofs/mo-377202.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T15:10:13.85207+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:18:40Z"
+}

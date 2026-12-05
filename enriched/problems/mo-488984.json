@@ -1,0 +1,37 @@
+{
+  "id": "mo-488984",
+  "title": "Alternating sign in a formula for the Euler class",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/488984",
+  "module": "OMAStatements.S_mo_488984",
+  "file": "statements/mo-488984.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488984.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been reading Peter Gilkey's Invariance Theory, the Heat Equation, and the\nAtiyah-Singer Index Theorem (a pdf is available on the author's website). Overall it has been very clear so far, however now I am confused about a formula written there for the Euler class of a vector bundle in Section 2.2 (page 101).\n\nLet $\\{v_i\\}$ be an oriented orthonormal basis of $\\mathbb{R}^k$, where $k$ is even dimensional, so that $k = 2\\bar{k}$. Also let $A: \\mathbb{R}^k \\to \\mathbb{R}^k$ be a skew-symmetric linear map such that $Av_i = \\sum_j A_{ij} v_j$. Then one defines $\\omega(A)$ by\n\n\\begin{equation*}\n \\omega(A) = \\frac{1}{2\\pi} \\sum_{i < j} A_{ij}v_i \\wedge v_j \\in \\Lambda^2(\\mathbb{R}^k)\n\\end{equation*}\n\nThen the author defines $e(A)$ by\n\\begin{equation*}\ne(A) = (w(A)^{\\bar{k}},v_1 \\wedge \\ldots \\wedge v_k)/k!,\n\\end{equation*}\nwhere $(\\;,\\;)$ is the standard inner product on $\\Lambda^k\\mathbb{R}^k$. (Given what the author writes later, I am convinced the $k!$ is a typo that should read $\\bar{k}!$)\n\nFrom a Riemannian connection on a vector bundle $V$ of dimension $k$ over a manifold $M$, we have curvature $\\Omega$ and, using a local orthonormal frame, the curvature may be viewed as a …",
+  "lean": "theorem main : ∀ {R : Type*} [CommRing R] [Algebra ℝ R] (n : ℕ) (_ : 0 < n)\n    (Ω : Matrix (Fin (2*n)) (Fin (2*n)) R), Ω.transpose = -Ω →\n    pairedSum Ω.transpose = (-1 : R)^n * pairedSum Ω ∧\n    rowEuler Ω.transpose = (((-4 * Real.pi)⁻¹ ^ n / n.factorial : ℝ)) • pairedSum Ω",
+  "solution": {
+    "problem_id": "mo-488984",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-488984.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T00:45:57.151949+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:18:58Z"
+}

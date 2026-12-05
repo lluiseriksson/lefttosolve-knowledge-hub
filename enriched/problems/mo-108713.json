@@ -1,0 +1,37 @@
+{
+  "id": "mo-108713",
+  "title": "Nash inequality on a compact domain?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/108713",
+  "module": "OMAStatements.S_mo_108713",
+  "file": "statements/mo-108713.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-108713.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have come across a few papers that make use of the Nash inequality for functions on a compact domain. Unfortunately, nobody cites a reference for the proof of this result. Is going from the classical Nash inequality on $\\mathbb{R}^n$ to that on compact domains so trivial? \n\nI'd really appreciate any references you know of.\n\nEDIT: This is the statement I am looking for \n\nLet $\\mathcal{D} = \\mathbb{T}^n$ be the unit square in $\\mathbb{R}^n$ with periodic boundary conditions. There exist constants $C_1$ and $C_2$ such that such that for $f \\in H^1(\\mathcal{D})$ then\n$$||f||_{2}^{1 + \\frac{n}{2}} \\leq ||f||_1 \\left(C_1||f||_{2}^2 + C_2||\\nabla f||_2^2\\right)^{\\frac{n}{4}}$$",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 1 ≤ n →\n      ∃ (C₁ C₂ : ℝ), 0 < C₁ ∧ 0 < C₂ ∧\n        ∀ (f : MeasureTheory.Lp ℂ 2 (torusMeasure n))\n          (g : Fin n → MeasureTheory.Lp ℂ 2 (torusMeasure n)),\n          (∀ (j : Fin n) (ξ : Fin n → ℤ),\n            UnitAddTorus.mFourierCoeff (g j) ξ =\n              (2 * Real.pi * Complex.I * (ξ j : ℂ)) * UnitAddTorus.mFourierCoeff f ξ) →\n          (Real.sqrt (∫ t, ‖f t‖ ^ 2 ∂(torusMeasure n))) ^ (1 + (n : ℝ) / 2) ≤\n            (∫ t, ‖f t‖ ∂(torusMeasure n)) *\n              (C₁ * (∫ t, ‖f t‖ ^ 2 ∂(torusMeasure n)) +\n                C₂ * ∑ j : Fin n, ∫ t, ‖g j t‖ ^ 2 ∂(torusMeasure n)) ^ ((n : ℝ) / 4)",
+  "solution": {
+    "problem_id": "mo-108713",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-108713.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:19.028113+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:18:45Z"
+}

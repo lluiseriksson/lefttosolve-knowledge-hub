@@ -1,0 +1,36 @@
+{
+  "id": "mo-396281",
+  "title": "A simplicial analogue of a Hurewicz fibration",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/396281",
+  "module": "OMAStatements.S_mo_396281",
+  "file": "statements/mo-396281.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396281.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f: X \\to Y$ be a map of simplicial sets. Then there is an obvious simplicial version of demanding that $f$ be a ``Hurewicz'' fibration. Whether for every simplicial set $S$, $f$ has the lifting property with respect to the inclusion of $S$ into $S \\times \\Delta^1$, say via the 0th vertex or the 1st vertex of $\\Delta^1$.\n\nI suspect this definition does not have very good properties, and in my context, I am only interested in the case where it is a priori known that $X$ and $Y$ are already Kan complexes. (Note: Because $X$ and $Y$ are both assumed Kan complexes, it does not matter which vertex we include into.)\n\nQuestion: Is it automatic that any map of Kan complexes which is a ``Hurewicz'' fibration in the above sense is also a Kan fibration? In other words, if a map of Kan complexes satisfies the right lifting property with respect to all maps of the form $i: S \\to S \\times \\Delta^1$ (where $i$ is the inclusion of $S$ into, say the part of $S \\times \\Delta^1$ above the 0th vertex of $\\Delta^1$), is it automatically a Kan fibration?\n\nI am not an expert in simplicial or model-category-theoretic techniques. I would love a statement along the lines of how the class of inclusions …",
+  "lean": "theorem main : ∀ (X Y : SSet.{0}) (f : X ⟶ Y), SSet.KanComplex X → SSet.KanComplex Y →\n    (∀ S : SSet.{0}, HasLiftingProperty (SSet.ι₀ : S ⟶ S ⊗ Δ[1]) f) → Fibration f",
+  "solution": {
+    "problem_id": "mo-396281",
+    "handle": "jacklarmer",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174395#proofs/mo-396281.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:50:25.440012+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:18:54Z"
+}

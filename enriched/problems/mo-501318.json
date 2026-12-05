@@ -1,0 +1,36 @@
+{
+  "id": "mo-501318",
+  "title": "Multiplicity of an irrep $V$ in $\\Lambda^2 V$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/501318",
+  "module": "OMAStatements.S_mo_501318",
+  "file": "statements/mo-501318.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-501318.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a simple looking representation theory question I have been struggling with recently.\n\nLet $V$ be a real Hilbert space and $\\mathfrak g\\subseteq\\mathfrak so(V)$ a Lie algebra so that the action of $\\mathfrak g$ on $V$ is irreducible and of real type (meaning the commutant $\\mathfrak g'$ in $Lin(V)$ is $\\Bbb R\\cdot1$).\n\nQuestion. Can the multiplicity of $V$ in the induced representation of $\\mathfrak g$ on $\\Lambda^2 V$ be larger than $1$?\n\nThe only examples I can think of where the multiplicity is not zero is if $\\mathfrak g$ is simple and $V=\\mathfrak g$ is the adjoint representation. Then the Lie bracket $[,]:\\Lambda^2 \\mathfrak g\\to\\mathfrak g$ is $\\mathfrak g$-equivariant and shows that the multiplicity is not zero, but in all concrete examples of this type I looked at the multiplicity is $1$.\n\nSecondary question. Can the cases in which the multiplicity is non-zero be classified?",
+  "lean": "theorem main :\n    ∃ (V : Type) (_ : NormedAddCommGroup V) (_ : InnerProductSpace ℝ V)\n      (_ : FiniteDimensional ℝ V) (g : Submodule ℝ (Module.End ℝ V)),\n      IsLieSubalgebra V g ∧ IsSkew V g ∧ IsIrreducible V g ∧ IsRealType V g ∧\n        1 < multiplicity V g",
+  "solution": {
+    "problem_id": "mo-501318",
+    "handle": "jacklarmer",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174574#proofs/mo-501318.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:52:48.150035+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:18:49Z"
+}

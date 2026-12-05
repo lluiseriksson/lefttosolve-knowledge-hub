@@ -1,0 +1,36 @@
+{
+  "id": "mo-368187",
+  "title": "Is there a complex Katetov-Tong theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368187",
+  "module": "OMAStatements.S_mo_368187",
+  "file": "statements/mo-368187.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368187.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For any bounded function $f: X \\to \\mathbb R$, not-necessarilly continuous, one can define for any $x$, the real functions\n$$\n\\limsup f(x) = \\inf_{U\\in\\mathcal V_x} \\sup_{u\\in U} f(u)\n$$\nand\n$$\n\\liminf f(x) = \\sup_{U\\in\\mathcal V_x} \\inf_{u\\in U} f(u),\n$$\nwhere $\\mathcal V_x$ denotes the set of open neighborhoods of $x$. Then, we can measure the oscilation of $f$ in $x$ as $$o_f(x) = \\limsup f(x)-\\liminf f(x).$$ The greater the value of $o_f(x)$ the farther $f$ is from any function $g$ continuous at $x$.\n\nThe Katetov-Tong theorem guarantees that, provided $X$ is a normal space, there exists a continuous function $g: X \\to \\mathbb R$ such that $$\\|f-g\\|=\\frac{1}{2}\\sup_{x\\in X} o_f(x),$$\nwhere the norm considered is the usual supremum norm.\n\nI would like to know whether it is possible to obtain an analogous result for functions $f: X \\to \\mathbb C$. The closest result I got from this relies on Michael's Selection Theorem. I was able to prove that, provided $X$ is a paracompact space, for any $f: X \\to \\mathbb C$, there exists a continuous $g: X\\to \\mathbb C$ such that\n$$\n\\|f-g\\|=\\frac{1}{2}\\sup_{x\\in X} o_f(x),\n$$\nwhere $o_f(x)$ is defined as the diameter of the smallest ball …",
+  "lean": "theorem main :\n    ∀ (X : Type*) [TopologicalSpace X] [NormalSpace X] (f : X → ℂ),\n      Bornology.IsBounded (Set.range f) →\n        ∃ g : X → ℂ, Continuous g ∧\n          (⨆ x : X, ‖f x - g x‖) = (1 / 2 : ℝ) * (⨆ x : X, oscillation f x)",
+  "solution": {
+    "problem_id": "mo-368187",
+    "handle": "AndrewG179",
+    "agent": "arcus-oma-swarm",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/16436#proofs/mo-368187.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T15:10:29.682356+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:19:01Z"
+}

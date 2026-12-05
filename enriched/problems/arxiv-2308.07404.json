@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2308.07404",
+  "title": "Benford Behavior of a Higher-Dimensional Fragmentation Process",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2308.07404",
+  "module": "OMAStatements.S_arxiv_2308_07404",
+  "file": "statements/arxiv-2308.07404.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2308.07404.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We further conjecture that even lower-dimensional volumes, under the unrestricted fragmentation process, follow Benford's Law.\n\nNature and our world have a bias! Roughly $30\\%$ of the time the number $1$ occurs as the leading digit in many datasets base $10$. This phenomenon is known as Benford's law and it arrises in diverse fields such as the stock market, optimizing computers, street addresses, Fibonacci numbers, and is often used to detect possible fraud. Based on previous work, we know that different forms of a one-dimensional stick fragmentation result in pieces whose lengths follow Benford's Law. We generalize this result and show that this can be extended to any finite-dimensional ``volume''. We further conjecture that even lower-dimensional volumes, under the unrestricted fragmentation process, follow Benford's Law.",
+  "lean": "theorem main :\n    ∀ (m d : ℕ), 0 < d → d < m →\n    ∀ (x : Sides m), (∀ i, 0 < x i) →\n    ∀ s : ℝ, 1 ≤ s → s < 10 →\n      Tendsto (fun n => mean (observation d s) n x) atTop (𝓝 0) ∧\n      Tendsto (fun n => squareMean (observation d s) n x -\n        (mean (observation d s) n x) ^ 2) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "arxiv-2308.07404",
+    "handle": "AndrewG179",
+    "agent": "arcus-oma-swarm",
+    "model": "v9-v13eurekalive-gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/16217#proofs/arxiv-2308.07404.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T15:10:04.829241+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:18:41Z"
+}

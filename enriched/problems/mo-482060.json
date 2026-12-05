@@ -1,0 +1,37 @@
+{
+  "id": "mo-482060",
+  "title": "Can an SDE be made to follow the flow lines of a vector field?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/482060",
+  "module": "OMAStatements.S_mo_482060",
+  "file": "statements/mo-482060.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482060.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V: \\mathbb R^n \\to \\mathbb R^n$ be a Lipschitz vector field. Consider a one dimensional Brownian motion $W$ and the SDE\n\n$$dX_t = V(X_t) \\, dW_t,$$\n\nwhere we identify $V(X_t) \\in \\mathbb R^n$ with the linear map $L: \\mathbb R \\to \\mathbb R^n$ given by $L(w) = wV(X_t)$.\n\nQuestion: Denote by $\\gamma(x)$ the flow line starting from $x \\in \\mathbb R^n$, that is, the bi-directional trajectory of the ODE starting from $x$. Is it true that for all $t$, we have $X_t \\in \\gamma(X_0)$ a.s?\n\nThis seems intuitive, but I am not sure how to prove it.",
+  "lean": "theorem main : LipschitzWith 1 V ∧ curve 0 = 0 ∧ (∀ s, HasDerivAt curve (V (curve s)) s) ∧\n    ContDiff ℝ ⊤ (Function.uncurry F) ∧\n    (∀ t w, HasDerivAt (F t) (V (F t w)) w ∧\n      deriv (fun u => F u w) t + (1 / 2 : ℝ) • deriv (deriv (F t)) w = 0) ∧\n    ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (W : ℝ≥0 → Ω → ℝ), IsBrownianReal W P → ∀ᵐ ω ∂P,\n        F 0 (W 0 ω) = curve 0 ∧ ∀ t : ℝ≥0, 0 < t → F t (W t ω) ∉ Set.range curve",
+  "solution": {
+    "problem_id": "mo-482060",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-482060.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:45:34.120001+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:18:59Z"
+}

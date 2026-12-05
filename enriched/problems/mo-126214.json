@@ -1,0 +1,36 @@
+{
+  "id": "mo-126214",
+  "title": "Non-clean fiber products",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/126214",
+  "module": "OMAStatements.S_mo_126214",
+  "file": "statements/mo-126214.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-126214.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Usually, the most general condition for fiber product of manifolds (or vector bundles) to exist is that we require the images cleanly intersects. See e.g.\nWhen do fibre products of smooth manifolds exist?\n\nWhat happens when the intersection is not clean, say, of constant rank almost everywhere?",
+  "lean": "theorem main : ¬ ∃ (n : ℕ) (U : Set (Fin n → ℝ)) (p : Fin n → ℝ)\n    (f g : (Fin n → ℝ) → ℝ) (a b : ℝ → (Fin n → ℝ)),\n    IsOpen U ∧ p ∈ U ∧ ContDiffOn ℝ 1 f U ∧ ContDiffOn ℝ 1 g U ∧\n    (∀ x ∈ U, f x * g x = 0) ∧ a 0 = p ∧ b 0 = p ∧\n    ContinuousAt a 0 ∧ DifferentiableAt ℝ b 0 ∧\n    (∀ᶠ t in 𝓝 (0 : ℝ), f (a t) = t) ∧ (∀ᶠ t in 𝓝 (0 : ℝ), g (b t) = t)",
+  "solution": {
+    "problem_id": "mo-126214",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-126214.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:20.01398+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:18:44Z"
+}

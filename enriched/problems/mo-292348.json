@@ -1,0 +1,36 @@
+{
+  "id": "mo-292348",
+  "title": "Entry-wise interpolation of operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/292348",
+  "module": "OMAStatements.S_mo_292348",
+  "file": "statements/mo-292348.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292348.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $A$ and $B$ are two bounded linear operators on $\\ell^2(\\mathbb{N})$ such that with respect to the standard orthonormal basis, the matrices $A=(a_{mn})_{m,n}$ and $B=(b_{mn})_{m,n}$ consist of non-negative entries. It is not difficult to show that for any $\\lambda\\in [0,1]$, the matrix $(a_{mn}^{\\lambda}b_{mn}^{1-\\lambda})_{m,n}$ gives rise to a bounded operator $C_{\\lambda}$ on $\\ell^2(\\mathbb{N})$ and\n$$\\|C_{\\lambda}\\| \\leq \\|A\\|^{\\lambda}\\cdot\\|B\\|^{1-\\lambda},$$\nwhere $\\|\\cdot\\|$ denotes the operator norm. \n\nSuch an estimate seems to be closely related with interpolation of operators. However the usual interpolation theorems that I know are for ''the same'' operator acting on different spaces. Is there a version of interpolations that could directly prove the above statement (and perhaps in a more general setting)?\n\nAnother related question: which functions $\\varphi(x,y)$ on two variables that give rise to the norm inequality\n$$\\Big\\|\\Big(\\varphi(a_{mn}, b_{mn})\\Big)_{m,n}\\Big\\| \\leq \\varphi(\\|A\\|,\\|B\\|),$$ where $A=(a_{mn})$ and $B=(b_{mn})$ are two bounded operators on $\\ell^2(\\mathbb{N})$ whose entries are non-negative? We see above that …",
+  "lean": "theorem main :\n    ∀ (A B : L2 →L[ℂ] L2) (a b : ℕ → ℕ → ℝ),\n      (∀ m n, 0 ≤ a m n) → (∀ m n, 0 ≤ b m n) →\n      (∀ m n, entry A m n = (a m n : ℂ)) →\n      (∀ m n, entry B m n = (b m n : ℂ)) →\n      ∀ t : ℝ, 0 ≤ t → t ≤ 1 →\n        ∃ C : L2 →L[ℂ] L2,\n          (∀ m n, entry C m n = ((a m n ^ t * b m n ^ (1 - t) : ℝ) : ℂ)) ∧\n          ‖C‖ ≤ ‖A‖ ^ t * ‖B‖ ^ (1 - t)",
+  "solution": {
+    "problem_id": "mo-292348",
+    "handle": "jacklarmer",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174574#proofs/mo-292348.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:52:46.575133+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:18:51Z"
+}

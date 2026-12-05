@@ -1,0 +1,36 @@
+{
+  "id": "mo-441982",
+  "title": "Which coefficient of a chromatic polynomial is the largest?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/441982",
+  "module": "OMAStatements.S_mo_441982",
+  "file": "statements/mo-441982.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-441982.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\chi_G(q)$ be the chromatic polynomial of a graph $G$ with $n$\nvertices. (More generally, $\\chi_{\\mathcal{A}}(q)$ can be the\ncharacteristic polynomial of a finite hyperplane arrangement\n$\\mathcal{A}$.) Write $\\widetilde{\\chi}_G(q)=(-1)^n\\chi_G(-q)=\\sum\na_kq^k$, which is obtained by replacing each coefficient of\n$\\chi_G(q)$ by its absolute value. We can think of\n$\\widetilde{\\chi}_G(q)$ as defining a probability distribution $p$ on\n$\\{1,\\dots,n\\}$, with $p(k)=a_k/\\widetilde{\\chi}_G(1)$. (We always\nhave $a_0=0$, except for the empty graph.) The mean $\\mu$ of $p$ is\ngiven by $\\mu=\\widetilde{\\chi}_G^\\prime(1)/\\widetilde{\\chi}_G(1)$, and\nthe mode $m$ by $a_m = \\max_k a_k$. (Possibly $m$ is multivalued.)\n\nI am wondering whether anything can be said in general about $m$. If\nall the zeros of $\\widetilde{\\chi}_G(q)$ are real, then by a theorem\nof Darroch (see for instance Exercise 1.48(a) of Enumerative\nCombinatorics, vol. 1, second ed.) $|\\mu-m|<1$. To what extent does\nthis result hold \"in general\"? Is it approximately true (where we need\nto define \"approximately\" precisely) for all graphs, or at least for\n\"generic\" graphs?",
+  "lean": "theorem main :\n    (∀ d j : ℕ, coeff d j = if j ≤ d then (2*d).choose (d-j) else 0) ∧\n    (∀ d j : ℕ, 0 < j → coeff d j < coeff d 0) ∧\n    (∀ d : ℕ, arrangementMean d = (d : ℝ)*d.centralBinom / (4^d + (d.centralBinom : ℝ))) ∧\n    Tendsto arrangementMean atTop atTop ∧\n    Tendsto (fun d : ℕ => arrangementMean d / Real.sqrt ((d : ℝ)/Real.pi)) atTop (𝓝 1) ∧\n    ∀ (P : ℤ[X]), P ≠ 0 → ∀ m ≤ P.natDegree,\n      (∀ i < m, coeffLaw P i ≤ coeffLaw P (i+1)) →\n      (∀ i, m ≤ i → i < P.natDegree → coeffLaw P (i+1) ≤ coeffLaw P i) →\n      let D := |mean (coeffLaw P) P.natDegree - m|\n      D*(D+1) ≤ 3 * variance (coeffLaw P) P.natDegree",
+  "solution": {
+    "problem_id": "mo-441982",
+    "handle": "pankajarm",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/16441#proofs/mo-441982.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T15:10:33.61302+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:18:38Z"
+}

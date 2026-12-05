@@ -1,0 +1,36 @@
+{
+  "id": "mo-463756",
+  "title": "What does the computation of irrationality and transcendentality via a fancy implementation of analytic Markov's property look like?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/463756",
+  "module": "OMAStatements.S_mo_463756",
+  "file": "statements/mo-463756.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463756.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Proofs that various real numbers are not rational or not algebraic tend to be constructively valid as is. Examples include the proofs that $\\sqrt 2$ and $\\log_2(3)$ are not rational and that $e$ is not algebraic.\n\nHowever, constructively we have better notions. A real number $r$ is irrational when $\\forall q \\in \\mathbb Q. r < q \\lor r > q$. A real number $r$ is transcendental when $\\forall p \\in \\mathbb Z[x]. p \\neq 0 \\implies (p(r) < 0 \\lor p(r) > 0)$. The three examples above also satisfy these definitions, but the original proofs no longer work.\n\nUnless we add an axiom known as analytic Markov's principle, which is equivalent to $$\\forall x, y \\in \\mathbb R. x ≠ y \\implies (x < y \\lor y < x)$$\n\nThis axiom is computable. Here is the boring way to compute it. Given $x$ and $y$, start producing rational approximations to $x - y$. Since this is nonzero, the approximations don't converge to 0, so you'll eventually be able to determine the sign.\n\nHowever, there are more interesting ways to compute Markov's principle (such as \"static exceptions\") that actually analyze the proof of $x ≠ y$.\n\nFirst, here's a slightly stronger version of Markov's principle that implies analytic Markov's …",
+  "lean": "theorem main : ∀ q : ℚ,\n    ((q : ℝ) < Real.sqrt 2 ∨ Real.sqrt 2 < (q : ℝ)) ∧\n    (if below q then (q : ℝ) + 1 / (2 : ℝ) ^ precision q ≤ Real.sqrt 2\n     else Real.sqrt 2 + 1 / (2 : ℝ) ^ precision q ≤ (q : ℝ))",
+  "solution": {
+    "problem_id": "mo-463756",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-463756.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:45:28.08998+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:19:00Z"
+}

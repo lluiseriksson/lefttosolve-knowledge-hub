@@ -1,0 +1,36 @@
+{
+  "id": "mo-79859",
+  "title": "Showing that every satisfiable sentence with at most two variables has a finite model",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/79859",
+  "module": "OMAStatements.S_mo_79859",
+  "file": "statements/mo-79859.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-79859.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have tried to prove, in first order logic, that every satisfiable sentence (without function symbols) with at most two variables has a finite model. My attempts were unsuccessful.\n\nThis is an exercise from the (wider) model theory book written by Hodges (Encyclopedia of Mathematics and its Applications, Volume 42 - Model Theory, page 111). It follows an exercise about Immerman's pebble game, probably as an application.\n\nIt's easy to see that proving the following will suffice: (*) given a structure A, prove that for every number n, there is a finite structure B such that player II has a winning strategy in immerman's pebble game of length n with 2 pebbles (between A and B).\n\nthanks for the help!",
+  "lean": "theorem main : ∀ (L : FirstOrder.Language.{u, v}), (∀ n : ℕ, IsEmpty (L.Functions (n + 1))) →\n    ∀ φ : Formula2 L, φ.freeVars = ∅ →\n    (∃ (M : Type w) (_ : L.Structure M) (_ : Nonempty M),\n      ∀ x : Fin 2 → M, φ.Realize x) →\n    ∃ (N : Type w) (_ : L.Structure N) (_ : Nonempty N) (_ : Finite N),\n      ∀ x : Fin 2 → N, φ.Realize x",
+  "solution": {
+    "problem_id": "mo-79859",
+    "handle": "jacklarmer",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174395#proofs/mo-79859.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:50:29.904772+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:18:52Z"
+}

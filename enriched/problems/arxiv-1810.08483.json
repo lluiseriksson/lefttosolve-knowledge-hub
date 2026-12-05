@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1810.08483",
+  "title": "Uniqueness and stability of the saddle-shaped solution to the fractional Allen-Cahn equation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1810.08483",
+  "module": "OMAStatements.S_arxiv_1810_08483",
+  "file": "statements/arxiv-1810.08483.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1810.08483.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Thus, after our result, the stability remains an open problem only in dimensions $8$, $10$, and $12$.\n\nIn this paper we prove the uniqueness of the saddle-shaped solution to the semilinear nonlocal elliptic equation $(-Δ)^γu = f(u)$ in $\\mathbb R^{2m}$, where $γ\\in (0,1)$ and $f$ is of Allen-Cahn type. Moreover, we prove that this solution is stable whenever $2m\\geq 14$. As a consequence of this result and the connection of the problem with nonlocal minimal surfaces, we show that the Simons cone $\\{(x', x'') \\in \\mathbb R^{m}\\times \\mathbb R^m \\ : \\ |x'| = |x''|\\}$ is a stable nonlocal $(2γ)$-minimal surface in dimensions $2m\\geq 14$. Saddle-shaped solutions of the fractional Allen-Cahn equation are doubly radial, odd with respect to the Simons cone, and vanish only in this set. It was known that these solutions exist in all even dimensions and are unstable in dimensions $2$, $4$ and $6$. Thus, after our result, the stability remains an open problem only in dimensions $8$, $10$, and $12$. The importance of studying this type of solution is due to its relation with the fractional version of a conjecture by De Giorgi. Saddle-shaped solutions are the simplest non 1D candidates to be global minimizers in high dimensions, a property not yet established in any dimension.",
+  "lean": "theorem main :\n    ∀ m : ℕ, (m = 4 ∨ m = 5 ∨ m = 6) →\n      ∀ s : ℝ, 0 < s → s < 1 → ∀ f : ℝ → ℝ, Bistable f →\n        ∀ u : Space m → ℝ, ContDiff ℝ 2 u → (∀ x, |u x| < 1) →\n          IsSaddle u → (∀ x, fractionalLaplacian s u x = f (u x)) →\n          ∀ φ : Space m → ℝ, ContDiff ℝ ⊤ φ → HasCompactSupport φ →\n            (∫ x, deriv f (u x) * φ x ^ 2) ≤ energy s φ",
+  "solution": {
+    "problem_id": "arxiv-1810.08483",
+    "handle": "AndrewG179",
+    "agent": "arcus-oma-swarm",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/16497#proofs/arxiv-1810.08483.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-05T15:10:42.127111+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:18:43Z"
+}

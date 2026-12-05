@@ -1,0 +1,37 @@
+{
+  "id": "mo-263299",
+  "title": "Completeness of an exponential family",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/263299",
+  "module": "OMAStatements.S_mo_263299",
+  "file": "statements/mo-263299.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-263299.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question is this: Does there exist an integrable function $f\\colon\\mathbb R\\to\\mathbb R$ such that $f$ differs from $0$ on a set of nonzero Lebesgue measure and \n\\begin{equation}\n \\int_{\\mathbb R}g_\\theta(x)f(x)\\,dx=0 \\tag{1}\n\\end{equation}\nfor all real $\\theta$, where $g_\\theta(x):=e^{-(\\theta x-1)^2/2}$? \n\nMore generally, one may ask this: Does there exist a nonzero tempered distribution $F$ on $\\mathbb R$ such that $\\langle g_\\theta,F\\rangle=0$ for all real $\\theta$? The latter question can of course be restated as follows: Does there exist a nonzero tempered distribution $\\hat F$ on $\\mathbb R$ such that $\\langle h_\\tau,\\hat F\\rangle=0$ for all real $\\tau$, where $h_\\tau(t):=e^{i\\tau t-\\tau^2 t^2/2}$? \n\nOne may note that $(1)$ will hold for all $\\theta>0$ if $f=I_{(0,\\infty)}-c$, where $I_{(0,\\infty)}$ is the indicator function of the set $(0,\\infty)$ and $c=\\frac1{\\sqrt{2\\pi}}\\int_0^\\infty e^{-(u-1)^2/2}\\,du$. However, the question is whether $(1)$ can hold for (an essentially nonzero $f$ and) all real $\\theta$.",
+  "lean": "theorem main :\n    ∃ f : ℝ → ℝ, Integrable f ∧ volume {x : ℝ | f x ≠ 0} ≠ 0 ∧\n      ∀ θ : ℝ, (∫ x : ℝ, Real.exp (-((θ * x - 1) ^ 2) / 2) * f x) = 0",
+  "solution": {
+    "problem_id": "mo-263299",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170099",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T00:53:04.350398+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:18:46Z"
+}

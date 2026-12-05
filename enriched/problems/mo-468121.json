@@ -1,0 +1,36 @@
+{
+  "id": "mo-468121",
+  "title": "Looking for a nice characterisation of functors $F$ whose precomposition functor $F^*$ is full",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/468121",
+  "module": "OMAStatements.S_mo_468121",
+  "file": "statements/mo-468121.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468121.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\Obj}{\\mathrm{Obj}}$Adámek–Bashir–Sobral–Velebil's On Functors Which Are Lax Epimorphisms proves the following result:\n\nLet $F\\colon\\mathcal{C}\\to\\mathcal{D}$ be a functor. The following conditions are equivalent:\n\n• For each category $\\mathcal{X}$, the precomposition by $F$ functor\n$$F^{*}\\colon\\mathsf{Fun}(\\mathcal{D},\\mathcal{X})\\to\\mathsf{Fun}(\\mathcal{C},\\mathcal{X})$$\nis full.\n\n• The components\n$$\\epsilon_G\\colon\\mathrm{Lan}_F(G\\circ F)\\to G$$\nof the counit\n$$\\epsilon\\colon\\mathrm{Lan}_F(-\\circ F)\\Rightarrow\\mathrm{id}_{\\mathsf{Fun}(\\mathcal{D},\\mathcal{X})}$$\nof the adjunction $\\mathrm{Lan}\\dashv F^*$ are all split monomorphisms.\n\n• For each $B\\in\\Obj(\\mathcal{D})$, there exist:\n\n• An object $A_{B}$ of $\\mathcal{C}$\n\n• A morphism $r_{B}\\colon F(A_{B})\\to B$ of $\\mathcal{D}$\n\n• A morphism $s_{B}\\colon B\\to F(A_{B})$ of $\\mathcal{D}$;\n\nsatisfying the following condition:\n\n• $(\\star)$ For each $A\\in\\Obj(\\mathcal{C})$ and each pair of morphisms\n\\begin{align*}\n r &\\colon F(A) \\to B,\\\\\n s &\\colon B \\to F(A)\n \\end{align*}\nof $\\mathcal{D}$, we have an equality of equivalence classes\n$$[(A_{B},s_{B},r_{B})]=[(A,s,r\\circ s_{B}\\circ r_{B})]$$\nin …",
+  "lean": "theorem main : ∀ {C D : Type u} [Category.{u} C] [Category.{u} D] (F : C ⥤ D),\n    (∀ (X : Type u) [Category.{u} X], ((Functor.whiskeringLeft C D X).obj F).Full) ↔\n    ∃ t : face F false ⟶ face F true, ∀ a : C, t.app (F.obj a) = (π F).map (bridge F a)",
+  "solution": {
+    "problem_id": "mo-468121",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173576#proofs/mo-468121.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:45:31.254791+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T15:18:59Z"
+}
