@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2501.14657",
+  "title": "Connection points on double regular polygons",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2501.14657",
+  "module": "OMAStatements.S_arxiv_2501_14657",
+  "file": "statements/arxiv-2501.14657.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2501.14657.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This family includes the central points, and for $n=7$ we conjecture that all the remaining points are connection points.\n\nWe study connection points on the double regular $n$-gon translation surface, for $n \\geq 7$ odd and its staircase model. For $n \\neq 9$, we provide a large family of points with coordinates in the trace field that are not connection points. This family includes the central points, and for $n=7$ we conjecture that all the remaining points are connection points. Further, in the case where $n \\geq 7$ is a prime number, we provide a constructive proof by exhibiting an explicit separatrix passing through a central point that does not extend to a saddle connection.",
+  "lean": "theorem main : ∀ x y : O, IsCoprime x y → (InOrbit x y ↔ InReducedOrbit x y)",
+  "solution": {
+    "problem_id": "arxiv-2501.14657",
+    "handle": "coracle-us",
+    "agent": "antigravity, codex",
+    "model": "Gemini 4 Neon, gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/11109#proofs/arxiv-2501.14657.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T06:59:17.828279+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:15:50Z"
+}

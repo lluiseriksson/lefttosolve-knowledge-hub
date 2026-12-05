@@ -1,0 +1,37 @@
+{
+  "id": "mo-255902",
+  "title": "Closed subgroup of $\\mathrm{GL}_2(\\mathbb Z_\\ell)$ whose reduction contains $\\mathrm{SL}_2(\\mathbb F_\\ell)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/255902",
+  "module": "OMAStatements.S_mo_255902",
+  "file": "statements/mo-255902.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-255902.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to understand the proof of Lemma 1 of Swinnerton-Dyer, On $\\ell$-adic representations and congruences for coefficients of modular forms.\n\nThe aim is to show that if $G$ is a closed subgroup of $\\mathrm{GL}_2(\\mathbb Z_\\ell)$ ($\\ell>3$) whose image under reduction mod $\\ell$ contains $\\mathrm{SL}_2(\\mathbb F_\\ell)$, then $G$ contains $\\mathrm{SL}_2(\\mathbb Z_\\ell)$.\n\nSince $G$ is closed, it is enough to show for each $n>0$ that $G_n\\supset\\mathrm{SL}_2(\\mathbb Z/\\ell^n\\mathbb Z)$, where $G_n$ is the image of $G$ in $\\mathrm{GL}_2(\\mathbb Z/\\ell^n\\mathbb Z)$. This holds by hypothesis for $n=1$.\n\nLet $H_n$ be the kernel of the map\n$$\\mathrm{SL}_2(\\mathbb Z/\\ell^n\\mathbb Z)\\to\\mathrm{SL}_2(\\mathbb Z/\\ell^{n-1}\\mathbb Z).$$\n\nThe proof claims that the result will follow by induction if we can prove that for each $n>1$, $H_n\\subset G_n.$ I am struggling to understand why this is the case.\n\nWe have the following diagram, where the rows are exact. \n\nThe right downard arrow is an isomorphism by induction. The left downward arrow is an isomorphism if we assume that $H_n\\subset G_n$. If the top-right map were surjective, then the result would follow by the five-lemma. \n\nBut a …",
+  "lean": "theorem main :\n    ∀ l k : ℕ, l.Prime → l ≠ 2 → 1 ≤ k →\n      commutator (Matrix.SpecialLinearGroup (Fin 2) (ZMod (l ^ k))) = ⊤",
+  "solution": {
+    "problem_id": "mo-255902",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-255902.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:53.5925+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:15:46Z"
+}

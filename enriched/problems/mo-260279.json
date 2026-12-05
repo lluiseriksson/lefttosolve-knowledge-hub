@@ -1,0 +1,37 @@
+{
+  "id": "mo-260279",
+  "title": "Link of a power series by the Bernoullis for a Riccati equation to zonotopes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/260279",
+  "module": "OMAStatements.S_mo_260279",
+  "file": "statements/mo-260279.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260279.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On pg. 85 of The Rise and Development of Theory of Series up to the Early 1820s by Ferraro is a series soln. of\n\n$$ d^2z/z = -x^2dx^2 $$\n\nrelated to the reputed first appearance of a Riccati-type eqn., addressed by the Bernoulli brothers,\n\n$$dy = y^2dx+x^2dx $$\n\nwhere $y=-\\frac{dz}{zdx}$, an early appearance of the so-called Cole-Hopf transformation.\n\nThe series is \n\n$$z= 1-x^4/(3 \\cdot 4)+x^8/(3 \\cdot 4 \\cdot 7 \\cdot 8) - x^{12}/(3 \\cdot 4 \\cdot 7 \\cdot 8 \\cdot 11 \\cdot 12) + .... $$\n\nand the denominators are $d_n \\rightarrow (1,12,672,88704...)$.\n\nLooking for connections to enumerative combinatorics, I found the first three terms of the series in the 5th row of the square table rep of OEIS A060638, related to the combinatorics of zonotopes.\n\nDoes this relationship to the OEIS entry persist, at least empirically, for higher order terms?\n\n(Related: A214916 and a cross-posting as an MSE-Q with a Bessel fct. rep for z.)",
+  "lean": "theorem main :\n    d⁄dX ℚ (d⁄dX ℚ z) = -(X ^ 2 * z) ∧\n      d⁄dX ℚ (-(d⁄dX ℚ z) * z⁻¹) = (-(d⁄dX ℚ z) * z⁻¹) ^ 2 + X ^ 2 ∧\n      coeff 4 z = -1 / 12 ∧ coeff 8 z = 1 / 672 ∧ coeff 12 z = -1 / 88704",
+  "solution": {
+    "problem_id": "mo-260279",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-260279.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:55.59285+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:15:44Z"
+}

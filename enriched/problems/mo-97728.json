@@ -1,0 +1,36 @@
+{
+  "id": "mo-97728",
+  "title": "Can a non-amenable group have a 'centrally invariant mean'?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/97728",
+  "module": "OMAStatements.S_mo_97728",
+  "file": "statements/mo-97728.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-97728.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a countable, discrete group, and $f\\in\\ell^\\infty(G)$. Let me say that $f$ has a centrally invariant mean if there is a finitely additive probability measure $\\mu$ on $G\\times G$ such that $\\int f(xgy)d\\mu(x,y)=\\int f(xy)d\\mu(x,y)$, for all $g\\in G$.\n\n Question 1: Assume that every $f$ has a centrally invariant mean. Must $G$ be amenable?\n\nSince the centrally invariant mean may depend on $f$, this may seem a too weak condition to imply amenability (and maybe it is). However, let's consider the following apparently more plausible\n\n Question 2: Assume $f$ has a centrally invariant mean. Does there exist another measure $\\sigma$ on $G\\times G$ such that $\\int f(xyg)d\\sigma(x,y)$ does not depend on $g$?\n\nRemark. Positive answer to Q2 implies positive answer to Q1.\n\nProof. Let $\\sigma$ as in Q2 and let $\\sigma_\\alpha$ be a net of countably additive probability measures on $G\\times G$ which converges to $\\sigma$ in the weak* topology. Define a net of countably additive probability measures on $G$ by setting $\\mu_\\alpha(x)=\\sum_y\\sigma_\\alpha(xy^{-1},y)$. Let $\\mu$ be a weak* limit of the net $\\mu_\\alpha$. A straightforward computation shows that $\\int f(xg)d\\mu(x)$ does not …",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Countable G],\n    (∀ f : G → ℝ, Bdd f → ∃ μ : (G × G → ℝ) → ℝ, IsMean μ ∧\n      ∀ g : G, μ (fun p => f (p.1 * g * p.2)) = μ (fun p => f (p.1 * p.2))) →\n    Folner G",
+  "solution": {
+    "problem_id": "mo-97728",
+    "handle": "shalunov",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172280",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T02:29:18.887572+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:15:36Z"
+}

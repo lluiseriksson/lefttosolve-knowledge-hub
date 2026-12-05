@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a336992",
+  "title": "A336992: The number of gaps in the sets A(n), where A(0) is the empty set and A(n+1) is the union of A(n) and the Collatz orbit of the smal",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A336992",
+  "module": "OMAStatements.S_oeis_a336992",
+  "file": "statements/oeis-a336992.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a336992.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The number of gaps would be relevant for sparse representations of the sets A(n), which may be of use for a numerical verification of the Collatz conjecture up to a given number.",
+  "lean": "theorem main : a 0 = 0 ∧ a 1 = 0 ∧ a 2 = 1",
+  "solution": {
+    "problem_id": "oeis-a336992",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/oeis-a336992.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:50.476676+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:15:39Z"
+}

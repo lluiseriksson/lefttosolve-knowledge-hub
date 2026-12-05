@@ -1,0 +1,36 @@
+{
+  "id": "mo-352173",
+  "title": "Characters of sets of representations closed under tensor product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/352173",
+  "module": "OMAStatements.S_mo_352173",
+  "file": "statements/mo-352173.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352173.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ denote the set of all irreducible representations of a group $G$ over a complex vector space. Let $U \\subset R$ denote a subset of representations which is closed under tensor product (i.e., if $\\rho$, $\\mu \\in U$, then $\\rho \\otimes \\mu = \\oplus_{i} \\nu_i$ with each $\\nu_i \\in U$). For $g \\in G$, let $\\chi_\\rho(g) =$ Tr$\\rho(g)$ denote the character given by the trace of $g$ in the $\\rho$ representation.\n\nIs the following statement true: $U$ is a proper subset of $R$ if and only if there exists some $g \\neq 1 \\in G$ such that $\\chi_{\\rho}(g) = \\chi_\\rho(1)$ for all $\\rho \\in U$? Here $\\chi_\\rho(1):=$ Tr$\\rho(1)$ is the trace of the identity element $1 \\in G$ in the $\\rho$ representation.\n\nI am quite sure this statement is true for $G$ a finite group, and I am especially interested to know if it also holds true for $G$ a Lie group.",
+  "lean": "theorem main : ∀ (G : Type) [Group G] (U : Set (CRep G)),\n    U.Nonempty →\n    (∀ π ∈ U, IsIrrep π) →\n    (∀ π ∈ U, ∀ μ ∈ U, ∃ (m : ℕ) (ν : Fin m → CRep G),\n      (∀ i, ν i ∈ U) ∧ Iso (tensor π μ) (dsum ν)) →\n    ((∃ π : CRep G, IsIrrep π ∧ ∀ σ ∈ U, ¬ Iso π σ) ↔\n      ∃ g : G, g ≠ 1 ∧ ∀ π ∈ U, χ π g = χ π 1)",
+  "solution": {
+    "problem_id": "mo-352173",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178201",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:10:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:15:32Z"
+}

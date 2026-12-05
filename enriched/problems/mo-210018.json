@@ -1,0 +1,36 @@
+{
+  "id": "mo-210018",
+  "title": "Lower bound on the probability of guessing the mode in a small multinomial sample",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/210018",
+  "module": "OMAStatements.S_mo_210018",
+  "file": "statements/mo-210018.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-210018.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X=\\left(X_{1},...,X_{k}\\right)$ be a random variable that follows\na multinomial distribution with $n$ trials and $k$ categories, with\nprobabilities $p_{1},...,p_{k}$ such that $p_{1}-\\delta\\geq p_{2}\\geq...\\geq p_{k}$\nfor some $\\delta> 0$.\n\nLet $\\mathrm{mode}(X):=\\left\\{ i\\ |\\ \\forall j\\ X_{i}\\geq X_{j}\\right\\} $\nand $\\mathrm{maj}(X)$ be the r.v. such that\n$$\n\\Pr(\\mathrm{maj}(X)=i)=\\frac{1\\!\\!1_{\\left\\{ i\\in\\mathrm{mode}(X)\\right\\} }}{\\left|\\mathrm{mode}(X)\\right|}\n$$\ni.e. $\\mathrm{maj}(X)$ is the most frequent value in the realization of $X$\n(breaking ties uniformly at random). \n\nI'm interested in lower bounding $\\Pr(\\mathrm{maj}(X)=1)-\\Pr(\\mathrm{maj}(X)=2)$. \nFor $n\\in \\Omega(\\delta^{-2})$ we can use the Chernoff bound and for $n\\in \\Theta(\\delta^{-2})$ we can use the Berry-Esseen inequality. \nBut what can be said when $n\\in o(\\delta^{-2})$? \n\nSome people told me I should find such estimates somewhere, but nobody could point out a reference. This is what I got so far.\n\nUsing the fact that the cumulative distribution of the binomial can be expressed in terms of the regularized incomplete beta function, I'm able to prove the following. \n\nLemma.\nFor $k=2$ it holds …",
+  "lean": "theorem main : ∃ c : ℝ, 0 < c ∧ ∀ k n : ℕ, ∀ hk : 2 ≤ k, 1 ≤ n →\n    ∀ p : Fin k → ℝ, (∀ j, 0 ≤ p j) → (∑ j, p j) = 1 → Antitone p →\n    let i : Fin k := ⟨0, by omega⟩\n    let j : Fin k := ⟨1, by omega⟩\n    ∀ δ : ℝ, 0 < δ → δ ≤ p i - p j →\n      c * min 1 (max δ (max (δ * Real.sqrt (n * p i)) (n * δ^2))) ≤\n        win (n := n) p i - win (n := n) p j",
+  "solution": {
+    "problem_id": "mo-210018",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178109",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:06:33.079879+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:15:48Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a282317",
+  "title": "A282317: Lexicographically earliest infinite cubefree word over alphabet {0,1}.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 32,
+  "points": 36,
+  "ref": "https://oeis.org/A282317",
+  "module": "OMAStatements.S_oeis_a282317",
+  "file": "statements/oeis-a282317.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a282317.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, at present it is only a conjecture that the terms from 1000 to 10000 are correct.",
+  "lean": "theorem main : (List.range 30).map a282317 =\n    [0,0,1,0,0,1,0,1,0,0,1,0,0,1,1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,1]",
+  "solution": {
+    "problem_id": "oeis-a282317",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/oeis-a282317.lean",
+    "points": 36,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:49.428007+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:15:40Z"
+}

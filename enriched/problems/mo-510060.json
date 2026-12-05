@@ -1,0 +1,36 @@
+{
+  "id": "mo-510060",
+  "title": "The geometric meaning of the maximal compact subgroup of the group of isometries",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/510060",
+  "module": "OMAStatements.S_mo_510060",
+  "file": "statements/mo-510060.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510060.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $M$ is a Riemannian manifold, then its group of isometries $\\operatorname{Iso} (M)$ is a Lie group. It follows that the connected component that contains the identity map admits a maximal compact subgroup.\n\nDoes this maximal compact subgroup have any geometrical meaning? Can its elements be described as \"the isometries of $M$ with the property that ... [and here comes the defining property]\"?\n\nIf $M$ is a homogeneous space, it seems to me that the maximal compact subgroup coincides with the isotropy group at any point. The interesting case, then, is when $M$ is not homogeneous.",
+  "lean": "theorem main : ∀ (G X : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    [ConnectedSpace G] [T2Space G] [TopologicalSpace X] [T2Space X]\n    [MulAction G X] [ContinuousSMul G X] [ProperSMul G X]\n    (K : Subgroup G), IsCompact (K : Set G) →\n    (∀ L : Subgroup G, K ≤ L → IsCompact (L : Set G) → L = K) →\n    ∀ x : X, ∃ C : Set X, IsCompact C ∧ x ∈ C ∧\n      C = (fun g : G => g • x) '' (K : Set G) ∧\n      ∀ g : G, g ∈ K ↔ (fun y : X => g • y) '' C = C",
+  "solution": {
+    "problem_id": "mo-510060",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-510060.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:19.322423+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:15:42Z"
+}

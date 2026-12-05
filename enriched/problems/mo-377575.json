@@ -1,0 +1,36 @@
+{
+  "id": "mo-377575",
+  "title": "Has a complex-orthogonal analog of the Schur decomposition ever been studied?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/377575",
+  "module": "OMAStatements.S_mo_377575",
+  "file": "statements/mo-377575.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377575.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've looked around for a study of the following matrix decomposition: $A = QUQ^T$ where $A$ is a complex matrix, $QQ^T = I$, and $U$ is an upper triangular matrix.\n\nIt can be shown that not all matrices have such a factorization. To wit, consider any matrix $A$ such that $A = A^T$. If $A$ has an orthogonal Schur decomposition then $U^T = (Q^T A Q)^T = Q^T A Q = U$, so $U$ is diagonal. Now consider $A = \\begin{pmatrix}2i & 1 \\\\ 1 & 0 \\end{pmatrix}$. This matrix is symmetric but not diagonalizable, hence it doesn't admit an orthogonal Schur decomposition.",
+  "lean": "theorem main :\n    ¬ ∃ Q U : Matrix (Fin 2) (Fin 2) ℂ, Q * Q.transpose = 1 ∧ (∀ i j, j < i → U i j = 0) ∧\n      !![2 * Complex.I, 1; 1, 0] = Q * U * Q.transpose",
+  "solution": {
+    "problem_id": "mo-377575",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178182",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T07:10:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:15:34Z"
+}

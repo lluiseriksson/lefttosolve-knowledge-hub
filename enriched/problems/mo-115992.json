@@ -1,0 +1,36 @@
+{
+  "id": "mo-115992",
+  "title": "Upper bound on integrals of Legendre polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/115992",
+  "module": "OMAStatements.S_mo_115992",
+  "file": "statements/mo-115992.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-115992.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi, \nIf $P_n(x) $ is unnormalized shifted Legendre polynomial, and $g_{n,m}(x) = \\int_0^x P_n(x_1)x_1^m dx_1, n>m $ then what is the upper bound $ |g_{n,m} (x)|_{max} , x\\in (0,1) $ as a function of $m$ and $n$ ? A loose upper bound is of course $ \\frac{1}{m+1}$, but i am looking for a tighter bound as a function of $n$. \nThank you for your answers.",
+  "lean": "theorem main : (∀ x : ℝ, (∫ t in (0:ℝ)..x, (2*t-1)) = x^2-x) ∧\n    (∀ x : ℝ, 0 ≤ x → x ≤ 1 → |x^2-x| ≤ 1/4) ∧\n    |((1:ℝ)/2)^2-1/2| = 1/4",
+  "solution": {
+    "problem_id": "mo-115992",
+    "handle": "brandontomlin2",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170811",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T01:30:49.278275+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:15:39Z"
+}

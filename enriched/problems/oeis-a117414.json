@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a117414",
+  "title": "A117414: An Euler triangle.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A117414",
+  "module": "OMAStatements.S_oeis_a117414",
+  "file": "statements/oeis-a117414.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a117414.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: row sums are the Euler numbers A000364. Second column is A024255. Third column is A117415. · Here, w = w1,w2,...,w(2n) is an alternating permutation if w1 < w2 > w3 < ... > w(2n-1) < w2n. An alternating permutation is cyclically alternating if w1 < w(2n). Define the cyclically alternating decomposition of w in the following manner: From the set {w2,w4,w6,...,w(2n)} find the largest i such that w(2i) > w1. Then w1,w2,...,w(2i) is the first component in the cyclically alternating decomposition of w. Repeat the process with the set {w(2i+1),w(2i+2),...,w(2n)} to find the successive components. Conjecture: T(n,k) is the number of alternating permutations of [2n] with exactly k cyclically alternating components.",
+  "lean": "theorem main :\n    (∃ T : ℕ → ℕ → ℚ, IsInverse T) ∧\n      ∀ T : ℕ → ℕ → ℚ, IsInverse T →\n        (∀ n : ℕ, ∑ k ∈ Finset.range (n + 1), T n k = A000364 n) ∧\n        (∀ n : ℕ, T n 1 = A024255 n) ∧\n        (∀ n : ℕ, T n 2 = A117415 n)",
+  "solution": {
+    "problem_id": "oeis-a117414",
+    "handle": "7fff-zip",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171620",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-05T02:14:37.514636+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:15:38Z"
+}

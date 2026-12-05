@@ -1,0 +1,36 @@
+{
+  "id": "mo-378115",
+  "title": "Central extensions of orthogonal group by $C_2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/378115",
+  "module": "OMAStatements.S_mo_378115",
+  "file": "statements/mo-378115.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378115.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $(V,Q)$ is a quadratic space for definite quadratic form $Q$. It is stated in Pin groups that there are two central extensions of the orthogonal group $O(V)$ by the cyclic group $C_2$, corresponding to the Pin groups (denoted $\\text{Pin}_{\\pm}$) of the quadratic spaces $(V,Q)$ and $(V,-Q)$ respectively.\n\nAre these the only possible central extensions (up to isomorphism)? I know central extensions are in 1-1 correspondence with the elements of the second cohomology group $H^2(O(V),C_2)$, so I'd be happy is someone could provide a reference showing what this cohomology group is. Does $\\text{Pin}_+$ correspond to the identity element of $H^2(O(V),C_2)$, so $\\text{Pin}_+\\cong O(V)\\times C_2$? Thanks in advance.",
+  "lean": "theorem main : ¬ ∀ (V : Type) [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]\n    (Q : QuadraticForm ℝ V), (Q.PosDef ∨ (-Q).PosDef) →\n    ∀ (E : Type) [Group E] (S : GroupExtension ℤˣ E (orthogonal Q)),\n      S.inl.range ≤ Subgroup.center E →\n      ∃ q : QuadraticForm ℝ V, (q = Q ∨ q = -Q) ∧\n        ∃ j : E →* CliffordAlgebra q, Function.Injective j ∧\n          j (S.inl (-1)) = -1 ∧ Set.range j = (pinElements q : Set (CliffordAlgebra q)) ∧\n          ∀ a v, CliffordAlgebra.ι q ((S.rightHom a).1 v) * j a =\n            (CliffordAlgebra.involute (j a)) * CliffordAlgebra.ι q v",
+  "solution": {
+    "problem_id": "mo-378115",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172162",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:25:43.122598+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:15:37Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-258440",
+  "title": "Non-uniform Ray-Chaudhuri-Wilson (generalized Fisher's inequality)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/258440",
+  "module": "OMAStatements.S_mo_258440",
+  "file": "statements/mo-258440.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-258440.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A $t$-design on $v$ points with block size and index $\\lambda$ is a collection $\\mathcal{B}$ of subsets of a set $V$ with $v$ elements satisfying the following properties:\n\n(a) every $B\\in\\mathcal{B}$ has $k$ elements,\n\n(b) for every subset $T$ of $V$ with $t$ elements, there are exactly $\\lambda$ sets $B\\in \\mathcal{B}$ such that $T\\subset B$.\n\nThe Ray-Chaudhuri-Wilson inequality states that, for any $s\\leq \\min(t/2,v-k)$, $$b\\geq \\binom{v}{s},$$\nwhere $b=|\\mathcal{B}|$, the number of elements of $\\mathcal{B}$.\n\nQuestion: what happens if you drop the assumption that all sets in $\\mathcal{B}$ have the same number of elements? Can you still give a lower bound on $b$ similar to the above?\n\nFeel free to assume that every $B\\in\\mathcal{B}$ satisfies $|B|\\leq 2 |V|/3$, say.\n\n(Notes: 1) the case $t=2$ is known (\"nonuniform Fisher's inequality\");\n2) there are papers by Frankl-Wilson and Babai on \"the nonuniform Ray-Chaudhuri-Wilson inequality\", but they generalize something else from the same paper.)",
+  "lean": "theorem main :\n    ∀ (V : Type) [Fintype V] [DecidableEq V] (𝓑 : Finset (Finset V)) (t k l : ℕ),\n      (∀ B ∈ 𝓑, B.card = k) →\n      (∀ T : Finset V, T.card = t → (𝓑.filter (fun B => T ⊆ B)).card = l) →\n        l * (Fintype.card V).choose t = 𝓑.card * k.choose t",
+  "solution": {
+    "problem_id": "mo-258440",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-258440.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:55.007037+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T07:15:45Z"
+}
