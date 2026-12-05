@@ -1,0 +1,36 @@
+{
+  "id": "mo-414036",
+  "title": "An algebraic foliation of $\\mathbb{C}^2$ with real coefficients whose all complex limit cycles intersect the real plane $\\mathbb{R}^2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/414036",
+  "module": "OMAStatements.S_mo_414036",
+  "file": "statements/mo-414036.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414036.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a polynomial vector field $X$ on $\\mathbb{R}^2$ such that every complex limit cycle\nof the corresponding foliation of $\\mathbb{C}^2$ must necessarily intersect the real plane $\\mathbb{R}^2$.\n\nRemark 1: We exclude the case that there is no any comlex limit cycle at all. So to avoid triviality we assume that we have at least one complex limit cycle. Namely we assume that there exist at least one non singular leaf with non trivial holonomy group.\n\nRemark 2: The motivation for this question is introduced here:\n\nhttps://maco.lu.ac.ir/article-1-86-en.html",
+  "lean": "theorem main :\n    ∃ P Q : MvPolynomial (Fin 2) ℝ,\n      IsRelPrime P Q ∧\n      (∃ p₀ : ℂ × ℂ, IsComplexLimitCycle (evalVec P Q) p₀) ∧\n      (∀ p₀ : ℂ × ℂ, IsComplexLimitCycle (evalVec P Q) p₀ →\n        ∃ x y : ℝ, ((x : ℂ), (y : ℂ)) ∈ Leaf (evalVec P Q) p₀)",
+  "solution": {
+    "problem_id": "mo-414036",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/192435",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:51:06.730787+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:03:04Z"
+}

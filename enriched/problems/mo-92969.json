@@ -1,0 +1,36 @@
+{
+  "id": "mo-92969",
+  "title": "harmonic function and MVP",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/92969",
+  "module": "OMAStatements.S_mo_92969",
+  "file": "statements/mo-92969.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-92969.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A function $f$ on $\\mathbb R^n$ is called harmonic if $\\Delta f=0$ where $\\Delta$ is the Laplacian. A function $f$ is harmonic if and only if $f$ satisfies mean value property (MVP), i.e. averaging of $f$ on any sphere is the value of $f$ at the centre. Can there be a non-harmonic function $f$ which satisfies MVP for spheres of some radii? In other words, to conclude that a function is harmonic do I have to test MVP for spheres of all positive radii (or at least on a dense set of radii)?",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ f : Space n → ℝ, ContDiff ℝ 2 f ∧\n      (∃ x : Space n, (∑ i : Fin n, deriv (deriv (fun t : ℝ =>\n        f (x + t • EuclideanSpace.single i (1 : ℝ)))) 0) ≠ 0) ∧\n      ∃ r : ℝ, 0 < r ∧ ∀ c : Space n,\n        (⨍ u : sphere (0 : Space n) 1,\n           f (c + r • (u : Space n)) ∂(volume : Measure (Space n)).toSphere) = f c",
+  "solution": {
+    "problem_id": "mo-92969",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173567",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:57:23.421427+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:03:06Z"
+}

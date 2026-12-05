@@ -1,0 +1,36 @@
+{
+  "id": "mo-37782",
+  "title": "How much must deleting a spanning tree reduce edge-connectivity?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/37782",
+  "module": "OMAStatements.S_mo_37782",
+  "file": "statements/mo-37782.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-37782.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose you have a 100-edge connected graph (e.g. an infrastructure network). You want to delete the edges of a spanning tree, any spanning tree you choose (e.g. to sell a connected subnetwork). What is the most edge-connectivity you can guarantee in the remaining graph?\n\nFormally: let $r(k)$ be $$\\min_{G: k \\textrm{ edge-connected}} ~~ \\max_{T} ~~ \\textrm{edge-connectivity}(G \\backslash E(T))$$ where $T$ ranges over spanning trees of $G$, then what is $r(k)$?\n\nI feel that in general, starting from a $k$-edge-connected graph, one should be able to leave edge-connectivity $k-o(k)$. However, the only useful bound I see so far is that \"Every $2t$-edge-connected graph has $t$ spanning trees\" implies $r(k) \\ge \\lfloor k/2 \\rfloor - 1$. This is far from tight with respect to the best upper bound I can prove, $r(k) \\le k-3$.",
+  "lean": "theorem main :\n    ∀ ε : ℝ, 0 < ε → ∃ k₀ : ℕ, 0 < k₀ ∧\n      ∀ (k n : ℕ), k₀ ≤ k → 2 ≤ n →\n      ∀ G : SimpleGraph (Fin n), G.IsEdgeConnected k →\n      ∃ T : SimpleGraph (Fin n), T ≤ G ∧ T.IsTree ∧\n        ∃ retained : ℕ,\n          (1 - ε) * (k : ℝ) ≤ (retained : ℝ) ∧\n          (G.deleteEdges T.edgeSet).IsEdgeConnected retained",
+  "solution": {
+    "problem_id": "mo-37782",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173223",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T02:46:02.730245+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:03:11Z"
+}

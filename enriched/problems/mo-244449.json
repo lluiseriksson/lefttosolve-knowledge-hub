@@ -1,0 +1,37 @@
+{
+  "id": "mo-244449",
+  "title": "Conditions for convergence to non-isolated fixed points",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/244449",
+  "module": "OMAStatements.S_mo_244449",
+  "file": "statements/mo-244449.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244449.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a dynamical system of the form\n$$\n\\dot{x}=f(x), \\quad x\\in X,\n$$\nand assume that the system possesses a set of non-isolated fixed points. Suppose moreover that there exists a Lyapunov $V(x)$ function whose derivative is non-decreasing along the trajectories of the system. By virtue of the LaSalle invariance principle we know that the system will converge to the largest invariance set of fixed points $\\{x\\in X\\,:\\, \\dot{V}(x)=0\\}$. Now, I know that there exist counter-examples showing that the system can converge to some trajectories in the invariant set without necessarily approaching to a point (see for instance this post). My question is whether there exist additional conditions (different from the fact that the set of fixed points is isolated) on the system and/or Lyapunov function $V(x)$ which guarantee asymptotic converge to fixed points and not to \"moving\" trajectories. \n\nThank you in advance.",
+  "lean": "theorem main :\n    ∃ (F : Space → Space) (V : Space → ℝ)\n      (x y : ℝ → Space) (fixed : ℝ → Space),\n      (∀ a : ℝ, F (fixed a) = 0) ∧\n      (∀ a ε : ℝ, 0 < ε →\n        ∃ b : ℝ, b ≠ a ∧ dist (fixed b) (fixed a) < ε) ∧\n      (∀ p : Space, 0 ≤ V p) ∧\n      (∀ (p : Space) (h : ℝ), 0 ≤ h → h ≤ 1 →\n        V (p + h • F p) ≤ V p) ∧\n      (∀ t : ℝ, HasDerivAt x (F (x t)) t) ∧\n      (∀ t : ℝ, HasDerivAt y (F (y t)) t) ∧\n      (∀ t : ℝ, V (y t) = 0) ∧\n      (∀ t : ℝ, 0 < V (x t)) ∧\n      Filter.Tendsto (fun t : ℝ => dist (x t) (y t))\n        Filter.atTop (nhds 0) ∧\n      ¬ (∃ p : Space, Filter.Tendsto x Filter.atTop (nhds p)) ∧\n      (∃ s t : ℝ, y s ≠ y t)",
+  "solution": {
+    "problem_id": "mo-244449",
+    "handle": "Solfanbtc",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173299",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T02:49:43.375589+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:03:09Z"
+}

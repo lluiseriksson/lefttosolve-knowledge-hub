@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a198016",
+  "title": "A198016: Number of isomorphism classes of nanocones with 4 pentagons and a nearsymmetric boundary of length n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 8,
+  "points": 24,
+  "ref": "https://oeis.org/A198016",
+  "module": "OMAStatements.S_oeis_a198016",
+  "file": "statements/oeis-a198016.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a198016.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectured g.f.: x^2*(-2*x^8 + 5*x^7 + x^6 + 13*x^5 + 8*x^4 + 13*x^3 + 9*x^2 + 3*x + 2)/(x^12 - 3*x^11 + 2*x^10 + x^9 - x^8 + 2*x^7 - 4*x^6 + 2*x^5 - x^4 + x^3 + 2*x^2 - 3*x + 1). [D. S. McNeil, Oct 20 2011]",
+  "lean": "theorem main : (∀ n : ℕ, 0 < n → Finite (Classes (boundary n))) ∧\n    series * (X^12 - 3*X^11 + 2*X^10 + X^9 - X^8 + 2*X^7 - 4*X^6 + 2*X^5 - X^4\n        + X^3 + 2*X^2 - 3*X + 1) =\n      (-2*X^8 + 5*X^7 + X^6 + 13*X^5 + 8*X^4 + 13*X^3 + 9*X^2 + 3*X + 2) * X^2",
+  "solution": {
+    "problem_id": "oeis-a198016",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173587",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-05T02:57:23.27215+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:03:08Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-10783",
+  "title": "Generalizations of generators / hyperplanes descriptions for cones to partially-ordered fields?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/10783",
+  "module": "OMAStatements.S_mo_10783",
+  "file": "statements/mo-10783.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-10783.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background: given a finite-dimensional real vector space V of dimension d, I can define a pointed cone in two ways: either as a set of the form $\\{r_1v_1 + \\cdots + r_nv_n \\mid r_1, \\dots, r_n \\in R_{\\ge 0}\\}$ (here R is the real numbers, I can't seem to use mathbf?) where $v_1, \\dots, v_n$ are some choice of generators, or as the intersection of finitely many half-spaces which doesn't contain any lines.\n\nIn particular, if I start with the generator description, one can define supporting hyperplanes as those with defining equation $a_1x_1 + \\cdots + a_dx_d = b$ such that the cone lives in one of the two spaces $a_1x_1 + \\cdots + a_dx_d \\le b$ or $a_1x_1 + \\cdots + a_dx_d \\ge b$. A facet can be defined as the positive real span of a collection of d-1 vectors for which there exists a supporting hyperplane that vanishes on it. The relevant theorem here is that if I take the collection of supporting hyperplanes of facets, then the cone is the intersection of the appropriate half-spaces. All proofs of this that I have seen use the fact somewhere that R is an ordered field.\n\n My question is whether one can generalize this situation to partially-ordered fields.\n\nIn particular, I am only …",
+  "lean": "theorem main :\n    P 0 ∧ P 1 ∧\n    (∀ x y : K, P x → P y → P (x + y)) ∧\n    (∀ x y : K, P x → P y → P (x * y)) ∧\n    (∀ x : K, P x → P (-x) → x = 0) ∧\n    (∃ v1 v2 v3 : K × K,\n      C = {v : K × K | ∃ r1 r2 r3 : K, P r1 ∧ P r2 ∧ P r3 ∧ v = r1 • v1 + r2 • v2 + r3 • v3}) ∧\n    (∀ v : K × K, v ∈ C → -v ∈ C → v = 0) ∧\n    w ∉ C ∧\n    (∀ f : (K × K) →ₗ[K] K,\n      (∀ c : K × K, c ∈ C → P (f c)) → P (f w)) ∧\n    C ≠ {v : K × K |\n      ∀ f : (K × K) →ₗ[K] K,\n        (∀ c : K × K, c ∈ C → P (f c)) → P (f v)}",
+  "solution": {
+    "problem_id": "mo-10783",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/192949",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T11:51:07.076798+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:03:03Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-282404",
+  "title": "Is there a reasonable way to check intersection of these set of vectors?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/282404",
+  "module": "OMAStatements.S_mo_282404",
+  "file": "statements/mo-282404.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282404.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given $a,m,n,t\\in\\Bbb Z$, with $n=m^t$ and $a$ arbitrary, and given $\\mathbb{Z}$-linearly independent vectors $v_1,\\dots,v_n\\in\\Bbb Z^n$, and an arbitrary vector $w\\in\\Bbb Z^n$, such that $$\\langle v_i-v_j,w\\rangle=0$$ for all $1\\leq i<j\\leq n$, are there technical terms for the set of vectors\n\n• $$\\mathcal T_a=\\{v\\in\\Bbb Q^n:\\langle(\\langle v_1,v\\rangle,\\langle v_2,v\\rangle,\\dots,\\langle v_n,v\\rangle),w\\rangle=a\\}?$$\n\n• $$\\mathcal U_t=\\{v\\in\\Bbb Q^n:\\forall\\ 1\\leq i\\leq t \\exists u_i\\in\\Bbb Z^{m}\\mbox{ with }(\\langle v_1,v\\rangle,\\dots,\\langle v_n,v\\rangle)=u_1\\otimes \\dots\\otimes u_t\\}?$$\n\nMoreover: is there a reasonable way to check if $\\mathcal T_a\\cap\\mathcal U_t\\neq\\emptyset$?",
+  "lean": "theorem main : ∀ (n : ℕ) (V : Fin n → Fin n → ℚ) (w v : Fin n → ℚ),\n    (∑ i : Fin n, (∑ j : Fin n, V i j * v j) * w i) =\n    ∑ j : Fin n, (∑ i : Fin n, w i * V i j) * v j",
+  "solution": {
+    "problem_id": "mo-282404",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173640",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:57:23.570201+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:03:06Z"
+}

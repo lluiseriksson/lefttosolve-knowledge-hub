@@ -1,0 +1,37 @@
+{
+  "id": "mo-373000",
+  "title": "Groups with trivial outer automorphism group and prescribed center?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/373000",
+  "module": "OMAStatements.S_mo_373000",
+  "file": "statements/mo-373000.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373000.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given an arbitrary abelian group $A$, can we find a group $G$ such that\n\n• $\\mathrm{Out}(G)=\\mathrm{Aut}(G)/\\mathrm{Inn}(G)=1$, and\n\n• $Z(G)\\simeq A$?\n\nWhy is this interesting? Given a group $G$, we have its classifying space $BG$, which in turn has a topological monoid $h\\mathrm{Aut}(BG)$ of self-homotopy equivalences. It is straightforward to show that\n\n• $\\pi_0(h\\mathrm{Aut}(BG)) = \\mathrm{Out}(G)$,\n\n• $\\pi_1(h\\mathrm{Aut}(BG))= Z(G)$, and\n\n• $\\pi_n(h\\mathrm{Aut}(BG)) =0$ for $n\\geq 2$.\n\nThus, I am asking: for which $A$ is $BA$ equivalent to the space of self-homotopy equivalences of some $BG$?\n\nHere are the examples I think I know:\n\n• $A=1$, from $G=1$. (Or more generally, from any \"complete\" group.)\n\n• $A=Z/2$, from $G=Z/2$.\n\n[I had more, but they weren't correct, as pointed out by Ben Wieland in comments.]\n\nI think you could construct more by the following procedure: every such $G$ is a central extension of some $K=G/A$ with $Z(K)=1$. So given $A$, we can (I think) produce such a $G$ if we can find: a group $K$ with $Z(K)=1$ and $H^1(K,A)=0$, and an element $\\kappa\\in H^2(K,A)$ which is not fixed by any non-identity element of $\\mathrm{Out}(K)\\times \\mathrm{Aut}(A)$. (Is …",
+  "lean": "theorem main : ∀ (A : Type) [CommGroup A], ∃ (G : Type) (_ : Group G),\n    (∀ φ : G ≃* G, ∃ g : G, ∀ x : G, φ x = g * x * g⁻¹) ∧\n    Nonempty (Subgroup.center G ≃* A)",
+  "solution": {
+    "problem_id": "mo-373000",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173035",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T02:42:47.608795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:03:13Z"
+}

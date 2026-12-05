@@ -1,0 +1,36 @@
+{
+  "id": "mo-511722",
+  "title": "Does large additive structure imply rectifiability?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/511722",
+  "module": "OMAStatements.S_mo_511722",
+  "file": "statements/mo-511722.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511722.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Note: Here $\\mathcal H^k$ denotes the $k$-dimensional Hausdorff measure.\n\nThis question is a natural continuation of the ideas in Can fractal sets be almost closed under addition?.\n\nLet $0 < k < n$ be integers, and $E$ a $\\mathcal H^k$-measurable subset of $\\mathbb R^n$ with nonzero, finite measure under $\\mathcal H^k$. Equip $E$ with its natural uniform probability measure\n\n$$\\mu_E := \\frac{\\mathcal H^k_{|E}}{\\mathcal H^k (E)},$$\n\nwhich is just $k$ dimensional Hausdorff measure restricted to $E$ and normalised to have unit mass.\n\nQuestion: Let $X$ and $Y$ be drawn independently from $E$ according to $\\mu_E$. Suppose that\n\n$$\\mathbb P(X + Y \\in E) > 0.$$\n\nIs it true that $E$ admits a $k$-rectifiable component? That is, a subset of $E$ with nonzero $\\mathcal H^k$ measure\nthat can be covered by the image of countably many Lipschitz maps from $\\mathbb R^k$ to $\\mathbb R^n$.\n\nRemarks:\n\n• There is a suggestive analogy with Freiman’s theorem from additive combinatorics, which says that a subset $A$ of $\\mathbb Z^d$ with large additive structure, as measured by the smallness of $\\frac{|A+A|}{|A|}$ is contained within a generalised arithmetic progression, which is a highly linear …",
+  "lean": "theorem main :\n    ∀ k n : ℕ, 0 < k → k < n →\n    ∀ E : Set (Euclidean n),\n      let H : Measure (Euclidean n) := Measure.hausdorffMeasure (k : ℝ)\n      let μ := normalizedRestriction H E\n      NullMeasurableSet E H → 0 < H E → H E < ⊤ →\n      0 < ((μ.prod μ).map (fun p : Euclidean n × Euclidean n => p.1 + p.2)) E →\n      ∃ f : ℕ → Euclidean k → Euclidean n,\n        (∀ i, ∃ L : NNReal, LipschitzWith L (f i)) ∧\n        0 < H (E ∩ ⋃ i, Set.range (f i))",
+  "solution": {
+    "problem_id": "mo-511722",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172995",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:42:43.51966+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:03:13Z"
+}

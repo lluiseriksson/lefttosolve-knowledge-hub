@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2001.08315",
+  "title": "Weight bounds for $(3,γ)$-hyperelliptic curves",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2001.08315",
+  "module": "OMAStatements.S_arxiv_2001_08315",
+  "file": "statements/arxiv-2001.08315.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2001.08315.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here we do the same for $(3,γ)$-hyperelliptic semigroups, and we formulate a conjecture about the general case whenever $N \\geq 3$ is prime.\n\n{\\it $(N,γ)$-hyperelliptic} semigroups were introduced by Fernando Torres to encapsulate the most salient properties of Weierstrass semigroups associated to totally-ramified points of $N$-fold covers of curves of genus $γ$. Torres characterized $(2,γ)$-hyperelliptic semigroups of maximal weight whenever their genus is large relative to $γ$. Here we do the same for $(3,γ)$-hyperelliptic semigroups, and we formulate a conjecture about the general case whenever $N \\geq 3$ is prime.",
+  "lean": "theorem main :\n    ∀ N γ : ℕ, N.Prime → 3 ≤ N → ∃ g₀ ≥ γ, ∀ g ≥ g₀,\n      (N - 1) / 2 ∣ g - γ → (2 * (g - γ) / (N - 1)) % N ≠ N - 1 →\n      hasGenus (candidate N γ g) g ∧ hyperelliptic (candidate N γ g) N γ ∧\n      ∀ S : AddSubmonoid ℕ, hasGenus S g → hyperelliptic S N γ →\n        S ≠ candidate N γ g → weight S g < weight (candidate N γ g) g",
+  "solution": {
+    "problem_id": "arxiv-2001.08315",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173328",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T02:49:43.075671+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:03:11Z"
+}

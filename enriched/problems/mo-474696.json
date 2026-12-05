@@ -1,0 +1,36 @@
+{
+  "id": "mo-474696",
+  "title": "Sharp approximation to expectation of a ratio of a Gaussian vector",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/474696",
+  "module": "OMAStatements.S_mo_474696",
+  "file": "statements/mo-474696.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474696.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $g =(g_1, ..., g_n)$ denote a sequence of standard Gaussian variables. Let $p = (p_1, ..., p_n)$ denote a vector in the simplex $\\mathcal{P}_n$, given by\n$$\n\\mathcal{P}_n = \\{p \\in \\mathbb{R}^n : p_i \\geq 0, \\sum_{i=1}^n p_i = 1\\}.\n$$\nWe can define the vector-valued function $\\psi \\colon \\mathcal{P}_n \\to \\mathcal{P}_n$ with coordinates $\\psi(p) = (\\psi_1(p), .., \\psi_n(p))$, such that\n$$\n\\psi_i(p) = \\mathbb{E}_{g} \\bigg[\\frac{p_i g_i^2}{\\sum_{j=1}^n p_j g_j^2}\\bigg]\n$$\nQuestion: What is a good explicit approximation of $\\psi$ (e.g., in terms of elementary functions)?\nIn particular, I am hoping for a function $\\Psi \\colon \\mathcal{P}_n \\to \\mathbb{R}^n$ that provides a multiplicative approximation in the following sense:\nthere exist $0 < c \\leq C < \\infty$ such that if $p \\in \\mathcal{P_n}$ then\n$$\nc\\, \\Psi_i(p) \\leq \\psi_i(p) \\leq C\\, \\Psi_i(p) \\quad \\mbox{for all}~i.$$\nIdeally the constants $c, C$ could be made independent of $n$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (p : Fin n → ℝ) (i : Fin n), (∀ j, 0 ≤ p j) → (∑ j, p j) = 1 →\n      (p i = 0 → share p i = 0) ∧\n      (0 < p i → ∃ K : ℕ, 1 ≤ p i * (2:ℝ)^K) ∧\n      ∀ K : ℕ, 1 ≤ p i * (2:ℝ)^K →\n        approximate p i K / 2 ≤ share p i ∧\n        share p i ≤ (Real.exp 3 + 7) * approximate p i K",
+  "solution": {
+    "problem_id": "mo-474696",
+    "handle": "Air-crypto",
+    "agent": "codex",
+    "model": "gpt-6.2-astra + gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175406#proofs/mo-474696.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T02:40:31.14632+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:03:15Z"
+}

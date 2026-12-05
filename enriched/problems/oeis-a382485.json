@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a382485",
+  "title": "A382485: a(n) = ceiling(n/d^2) where d is the largest divisor of n which is not greater than the square root of n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A382485",
+  "module": "OMAStatements.S_oeis_a382485",
+  "file": "statements/oeis-a382485.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a382485.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: There exists some constant, k, approximately equal to 1.2, such that a(n) is of average order k*n/log(n). See Tooth Link for evidence.",
+  "lean": "theorem main :\n    ∃ k : ℝ, 0 < k ∧\n      (fun N : ℕ => (∑ n ∈ Finset.Icc 1 N, (a n : ℝ)) / (N : ℝ)) ~[atTop]\n        fun N : ℕ => k * (N : ℝ) / Real.log (N : ℝ)",
+  "solution": {
+    "problem_id": "oeis-a382485",
+    "handle": "JohannesDav",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173129",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T02:46:01.678143+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:03:12Z"
+}

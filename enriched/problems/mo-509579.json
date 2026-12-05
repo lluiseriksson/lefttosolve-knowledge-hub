@@ -1,0 +1,36 @@
+{
+  "id": "mo-509579",
+  "title": "Concentration inequalities for a specific type of random variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/509579",
+  "module": "OMAStatements.S_mo_509579",
+  "file": "statements/mo-509579.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509579.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider dynamics on the time interval $[0, n]$, $n \\in \\mathbb{N}$, where we events (a birth) happen after independent and unit-exponentially distributed waiting times. Every time $t$ such a event happens, we also independently assign an unit-exponentially distributed waiting time (a lifespan) $r$, which determines that an additional event (a death) happens at time $t+r$.\nNow we consider the number $M_{n, \\epsilon}$ of events of the first kind (births) which are such that in a time interval of length $\\epsilon$ before, some event of the second kind (a death) happened.\n\nMore formally, let $\\mathcal{N}$ be a Poisson point process on $[0, \\infty) \\times (0, \\infty)$ with intensity measure $\\mathrm{d} t \\otimes \\mathrm{e}^{-r} \\mathrm{d}r$ and $$M_{n, \\epsilon} := \\sum_{(t, r) \\in \\mathcal{N}_{[0, n] \\times (0, \\infty)}} \\mathbb{1}_{\\exists (t', r') \\in \\mathcal{N} \\colon t-\\epsilon < t' + r' \\leq t}.$$\n\nIn my research, I recently needed the fact that $\\limsup_{\\epsilon \\to 0} \\limsup_{n \\to \\infty} \\frac{1}{n}\\log \\mathbb{P}(M_{n, \\epsilon} > \\delta n) = -\\infty$ for every fixed $\\delta > 0$ and for that I thought of a short proof for the slightly stronger statement like …",
+  "lean": "theorem main :\n    limsup (fun ε : ℝ => limsup (fun n : ℕ =>\n      ENNReal.log (tailProbability n ε ((n : ℝ) / Real.log (1 / ε))) / (n : EReal))\n      atTop) (𝓝[>] (0 : ℝ)) = (⊥ : EReal)",
+  "solution": {
+    "problem_id": "mo-509579",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/192896",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:51:06.527155+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:03:04Z"
+}

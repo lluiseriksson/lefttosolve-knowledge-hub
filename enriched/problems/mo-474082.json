@@ -1,0 +1,36 @@
+{
+  "id": "mo-474082",
+  "title": "Constructively, when do functions that agree on $[a, b] \\cup [b, c]$ also agree on $[a,c]$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/474082",
+  "module": "OMAStatements.S_mo_474082",
+  "file": "statements/mo-474082.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474082.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $a, b, c \\in \\mathbb R$ such that $a \\le b \\le c$. Let $S$ be some set and $f, g : [a, c] \\to S$ be functions. As a follow up to When can a function defined on $[a, b] \\cup [b, c]$ be constructively extended to a function defined on $[a, c]$?, when does $$\\forall x \\in [a,b] \\cup [b,c]. f(x) = g(x)$$ imply that $f = g$?\n\nIf $S = \\mathbb R$, it is true.\n\nProof: Let $x \\in [a,c]$. Assume that $f(x)$ does not equal $g(x)$. Assume $x < b$. Thus $x \\in [a,b]$, implying $f(x) = g(x)$, a contradiction. Thus $b \\le x$, implying $x \\in [b,c]$, implying $f(x) = g(x)$, a contradiction. Thus $f(x)$ does not not equal $g(x)$. Since $\\mathbb R$ has stable equality, $f(x)$ equals $g(x)$. $\\square$\n\nThis of course applies for any $S \\subseteq \\mathbb R$ as well. In fact, this proof works for any $S$ with stable equality.\n\nOn the other hand, there are examples where the property is constructively unprovable.\n\nProof: Let $o$ be any object, and consider\n$$S = \\{\\{o : y \\in [a, b] \\cup [b, c]\\} : y \\in [a,c]\\}$$\n$$f(x) = \\{o : x \\in [a,b] \\cup [b,c]\\}$$\n$$g(x) = \\{o : b \\in [a,b] \\cup [b,c]\\} = \\{o\\}$$\n\nThen for all $x \\in [a,b] \\cup [b,c]$, we have $f(x) = \\{o\\} = g(x)$. But $f = g$ implies that …",
+  "lean": "theorem main : ∀ a b c : ℝ, a ≤ b → b ≤ c →\n  (∀ (S : Type), (∀ u v : S, (¬ ¬ u = v) → u = v) →\n    RestrictionInjective a b c S) ∧\n  ((∀ S : Type, RestrictionInjective a b c S) ↔ (∀ x, Covered a b c x))",
+  "solution": {
+    "problem_id": "mo-474082",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/192950",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T11:51:11.660461+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:03:15Z"
+}

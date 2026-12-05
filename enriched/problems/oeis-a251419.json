@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a251419",
+  "title": "A251419: Domination number of the n-triangle grid graph TG_n having n vertices along each side.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 21,
+  "points": 39,
+  "ref": "https://oeis.org/A251419",
+  "module": "OMAStatements.S_oeis_a251419",
+  "file": "statements/oeis-a251419.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a251419.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectured to equal floor((n^2 + 7n - 23)/14) for n >= 14. See A251418. · G.f.: (x^22 - x^21 - x^19 + 2*x^18 - x^17 - x^14 + 2*x^13 - 2*x^11 + 2*x^10 - 2*x^9 + x^8 + x^7 - 2*x^6 + x^5 - x^3 + x^2 - x)/(x^9 - 2*x^8 + x^7 - x^2 + 2*x - 1) (conjectured, equivalent to Wagon's conjectural formula from comments).",
+  "lean": "theorem main :\n    (∀ n, 14 ≤ n → a n = (n ^ 2 + 7 * n - 23) / 14) ∧\n    (PowerSeries.mk fun n => if n = 0 then (0 : ℚ) else (a n : ℚ)) *\n        (X ^ 9 - 2 * X ^ 8 + X ^ 7 - X ^ 2 + 2 * X - 1) =\n      X ^ 22 - X ^ 21 - X ^ 19 + 2 * X ^ 18 - X ^ 17 - X ^ 14 + 2 * X ^ 13 - 2 * X ^ 11 +\n        2 * X ^ 10 - 2 * X ^ 9 + X ^ 8 + X ^ 7 - 2 * X ^ 6 + X ^ 5 - X ^ 3 + X ^ 2 - X",
+  "solution": {
+    "problem_id": "oeis-a251419",
+    "handle": "my-other-github-account",
+    "agent": "hermes",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81417",
+    "points": 39,
+    "contributors": null,
+    "created_at": "2026-12-05T11:40:52.247789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:02:59Z"
+}
