@@ -1,0 +1,37 @@
+{
+  "id": "mo-287511",
+  "title": "Polynomial maps over $\\mathbb{Z}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/287511",
+  "module": "OMAStatements.S_mo_287511",
+  "file": "statements/mo-287511.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287511.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is know that an injective polynomial map $f:\\overline{\\mathbb{Q}}^{n} \\longrightarrow \\overline{\\mathbb{Q}}^{n}$ is an bijection with inverse regular (Cynk-Rusek theorem). My question is following:\n\nTake $\\mathcal{O}$ the integral closure $\\mathbb{Z}$ in $\\overline{\\mathbb{Q}}$. Let $F: \\mathcal{O}^{n} \\longrightarrow \n \\mathcal{O}^{n}$ an injective polynomial map with $\\det J_{f} =1$ (jacobian condition) and coefficients in $\\mathbb{Z}$ . Is $F$ an invertible map?",
+  "lean": "theorem main : ∀ (n : ℕ) (F : Fin n → MvPolynomial (Fin n) ℤ),\n    (Matrix.of fun i j => MvPolynomial.pderiv j (F i)).det = 1 →\n    Function.Injective (fun x : Fin n → O => fun i => MvPolynomial.aeval x (F i)) →\n    Function.Bijective (fun x : Fin n → O => fun i => MvPolynomial.aeval x (F i))",
+  "solution": {
+    "problem_id": "mo-287511",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180401",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T10:27:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:34:45Z"
+}

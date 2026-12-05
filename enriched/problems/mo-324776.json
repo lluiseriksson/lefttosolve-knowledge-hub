@@ -1,0 +1,36 @@
+{
+  "id": "mo-324776",
+  "title": "Measures on formal power series over a finite field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/324776",
+  "module": "OMAStatements.S_mo_324776",
+  "file": "statements/mo-324776.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324776.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For various reasons not important for this question, I'd like to show that certain subsets of $F_p[[t]]$, the ring of formal powers over the finite (prime) field $F_p$ in the variable t, are \"small\", i.e., that their elements are \"rare\" and if you pick a \"random\" one, you are unlikely to hit one of these. To make that precise, I feel that I should have a measure on this ring. \n\nFirst question: Are any such measures \"well-known\", e.g. have been discussed in books or at least papers? Any references?\n\nMy naive idea was to attempt to define a \"measure\" as follows: for $d\\in\\mathbb{N}$, let\n$$ \\pi_d:F_p[[t]] \\to F_p[t],\\ \\sum_{n=0}^{\\infty} a_n t^n \\mapsto \\sum_{n=0}^{d-1} a_n t^n, $$\ni.e., we keep the first $d$ terms and \"cut off\" the rest. Then the image of $\\pi_d$ has size $p^d$. Now we can define a map $\\mu$ on subsets of $F_p[[t]]$ as follows: for $X\\subset F_p[[t]]$, let\n$$ \\mu(X) := \\lim_{d\\to\\infty} \\frac{|\\pi_d(X)|}{p^d}. $$\n\nThis should be well-defined, as $|\\pi_{d+1}(X)|\\leq p\\cdot |\\pi_d(X)|$. Also $0\\leq \\mu(X)\\leq 1$ (which fits, as our ring is compact). But is it countably additive (with respect to which $\\sigma$-algebra)? Unfortunately it's been a long time I learned …",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime →\n    (∀ x : PowerSeries (ZMod p), HasMu p {x} 0) ∧\n    ∃ S : Set (PowerSeries (ZMod p)), S.Countable ∧ HasMu p S 1",
+  "solution": {
+    "problem_id": "mo-324776",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-324776.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:24:58.575913+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:34:54Z"
+}

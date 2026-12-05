@@ -1,0 +1,37 @@
+{
+  "id": "mo-325603",
+  "title": "Functional characterization of local correlation matrices?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/325603",
+  "module": "OMAStatements.S_mo_325603",
+  "file": "statements/mo-325603.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325603.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definition: A matrix $C\\in\\mathbb R^{m\\times n}$ is local correlation matrix iff there exists real random variables $x_1,\\dots,x_m,y_1,\\dots,y_n$ defined on a common probability space which takes values in $[-1,+1]$ such that $$C_{ij}=\\mathbb E[x_iy_j]$$ holds at every $(i,j)\\in\\{1,\\dots,m\\}\\times\\{1,\\dots,n\\}$.\n\n• What are some of non-trivial geometric or functional characterization of set of all $m\\times n$ local correlation matrices?\n\n• Is there a simple polynomial, randomized polynomial or quantum polynomial test to determine if a given $m\\times n$ matrix is local correlation matrix?",
+  "lean": "theorem main : ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (C : ι × κ → ℝ),\n    (∃ (Ω : Type) (m : MeasurableSpace Ω) (μ : Measure Ω) (_ : IsProbabilityMeasure μ)\n        (X : ι → Ω → ℝ) (Y : κ → Ω → ℝ),\n      (∀ i, Measurable (X i)) ∧ (∀ j, Measurable (Y j)) ∧\n      (∀ i ω, |X i ω| ≤ 1) ∧ (∀ j ω, |Y j ω| ≤ 1) ∧\n      ∀ i j, C (i, j) = ∫ ω, X i ω * Y j ω ∂μ) ↔\n    C ∈ convexHull ℝ (signProducts ι κ)",
+  "solution": {
+    "problem_id": "mo-325603",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-325603.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:25:03.100841+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:34:53Z"
+}

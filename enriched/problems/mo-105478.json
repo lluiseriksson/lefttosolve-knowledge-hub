@@ -1,0 +1,37 @@
+{
+  "id": "mo-105478",
+  "title": "Finite dimensional real division algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/105478",
+  "module": "OMAStatements.S_mo_105478",
+  "file": "statements/mo-105478.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-105478.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A celebrated theorem of Milnor and Kervaire asserts that any finite dimensional (not necessarily associative, unital) division algebra over the real numbers has dimension 1,2,4 or 8. This result is established using methods from algebraic topology, such as K-Theory.\n\nNow for any given natural number $n$ the existence of such an algebra of dimension $n$ is expressible as an assertion $\\phi_n$ in the first-order language of field theory. Since the theory $RCF$ of real closed fields is complete, it follows from the theorem above that $RCF \\vdash \\neg \\phi_n$ for all $n\\not\\in$ {1,2,4,8}. Here the universal quantifier on $n$ is in the meta-theory: we might say that for each $n$ there is an elementary proof of $\\phi_n$.\n\nGiven such a theorem scheme, one might wonder whether there might be a uniform elementary proof. Informally this could mean a proof by induction on the relevant complexity parameter: for example, $$RCF \\vdash \\mbox{ any degree } d \\mbox{ polynomial has at most } d \\mbox{ roots}.$$\nI would like to imagine that there is some first order-theory which suitably contains both RCF and Peano Arithmetic (in particular, so as to enable discussion of finite sequences of field …",
+  "lean": "theorem main : ∀ (n : ℕ) (m : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ)),\n    (∀ x y, m x y = m y x) →\n    (∀ x y, m x y = 0 → x = 0 ∨ y = 0) →\n    (∀ x y z, m (m x y) z = m x (m y z)) ∧ (∃ e, ∀ x, m e x = x ∧ m x e = x)",
+  "solution": {
+    "problem_id": "mo-105478",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180380",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T10:27:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:35:04Z"
+}

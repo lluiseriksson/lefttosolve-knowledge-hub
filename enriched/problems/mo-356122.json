@@ -1,0 +1,36 @@
+{
+  "id": "mo-356122",
+  "title": "On automorphism group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/356122",
+  "module": "OMAStatements.S_mo_356122",
+  "file": "statements/mo-356122.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-356122.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be a prime number, and let $\\mathbb{F}_{p}$ be a finite\nfield of order $p$. Let $U_{n}$ denote the unitriangular group of $n\\times n$ upper\ntriangular matrices with ones on the diagonal, over $\\mathbb{F}_{p}$. Are there groups such as their automorphism group is $U_{n}$?. \n\nAny example or reference will be helpful. Thank you all.",
+  "lean": "theorem main : (∃ (G : Type) (_ : Group G), Nonempty (MulAut G ≃* U 2 2)) ∧\n    ∀ p : ℕ, p.Prime → p ≠ 2 → ¬ ∃ (G : Type) (_ : Group G), Nonempty (MulAut G ≃* U 2 p)",
+  "solution": {
+    "problem_id": "mo-356122",
+    "handle": "brandonbodily",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175246",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:24:41.15808+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:34:57Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-143392",
+  "title": "Partition of $\\mathbb{F}_2^n$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/143392",
+  "module": "OMAStatements.S_mo_143392",
+  "file": "statements/mo-143392.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-143392.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider an undirected graph $G$ with $n$ nodes denoted by $i$, $i \\in [n] = \\{1,2,...,n\\}$. Denote the set of neighbours of node $i$ in the graph by $N(i)$.\n\nGiven that there exists a set $\\mathcal{I} \\subset \\{0,1\\}^n$, $|\\mathcal{I}|=2^k$, that has the following property. For any $x,y \\in \\mathcal{I}$, $x \\ne y$ and $z=x+y$ we must have, \n$$z_i=1 \\implies wt(z[N(i)]) \\geq 1, \\forall i \\in [n]$$\nShow that there exists a partition $\\mathcal{I}_1, \\mathcal{I}_2, ..., \\mathcal{I}_{2^{n-k}}$ of $\\mathbb{F}_2^n$ . Such that each set has the above property.\n\nNotation:\n\naddition is considered modulo-2\n\n$x_i$ denotes $i^{th}$ component of vector $x$.\n\n$x[\\mathcal{A}]$ for any set $\\mathcal{A} \\subset [n]$ denotes the $|\\mathcal{A}|$ size vector consisting of the corresponding bits of $x$.\n\n$wt(x)$ denotes the number of $1$'s in vector $x$.\n\nObervation:\n\nIf the set $\\mathcal{I}$ has the above property then the set $\\{x+v | x \\in \\mathcal{I} \\}$ for any fixed $v \\in \\mathbb{F}_2^n$ also has the above property.",
+  "lean": "theorem main : ∀ (n k : ℕ) (G : SimpleGraph (Fin n)),\n    (∃ I : Finset (Fin n → ZMod 2), Good G I ∧ I.card = 2 ^ k) →\n    ∃ P : Fin (2 ^ (n - k)) → Finset (Fin n → ZMod 2),\n      (∀ j, Good G (P j) ∧ (P j).card = 2 ^ k) ∧\n      Pairwise fun a b => Disjoint (P a) (P b)",
+  "solution": {
+    "problem_id": "mo-143392",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180474",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T10:27:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:34:51Z"
+}

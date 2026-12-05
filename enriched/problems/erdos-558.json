@@ -1,0 +1,91 @@
+{
+  "id": "erdos-558",
+  "title": "Erdős Problem 558",
+  "source": "Erdős Problems (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 58,
+  "points": 71,
+  "ref": "https://www.erdosproblems.com/558",
+  "module": "OMAStatements.S_erdos_558",
+  "file": "statements/erdos-558.lean",
+  "line": 0,
+  "proofFile": "proofs/erdos-558.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    (∀ k s t : ℕ, 1 ≤ k → 1 ≤ s → 1 ≤ t → Forces k s t (R k s t)) ∧\n    ((fun k : ℕ => (R k 2 2 : ℝ)) ~[atTop] (fun k : ℕ => (k : ℝ) ^ 2)) ∧\n    ((fun k : ℕ => (R k 3 3 : ℝ)) ~[atTop] (fun k : ℕ => (k : ℝ) ^ 3)) ∧\n    (∀ s t : ℕ, 1 ≤ t → (t - 1).factorial + 1 ≤ s →\n      (fun k : ℕ => (R k s t : ℝ)) =Θ[atTop] (fun k : ℕ => (k : ℝ) ^ t))",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "erdos-558.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "(∀ k s t : ℕ, 1 ≤ k → 1 ≤ s → 1 ≤ t → Forces k s t (R k s t)) ∧\n  (∀ s t : ℕ, 1 ≤ s → 1 ≤ t →\n    (fun k : ℕ => (R k s t : ℝ)) =O[atTop] (fun k : ℕ => (k : ℝ) ^ t))"
+    },
+    {
+      "id": "erdos-558.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "(fun k : ℕ => (R k 2 2 : ℝ)) ~[atTop] (fun k : ℕ => (k : ℝ) ^ 2)"
+    },
+    {
+      "id": "erdos-558.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "(fun k : ℕ => (R k 3 3 : ℝ)) ~[atTop] (fun k : ℕ => (k : ℝ) ^ 3)"
+    },
+    {
+      "id": "erdos-558.R2.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ s t : ℕ, 1 ≤ t → (t - 1).factorial + 1 ≤ s →\n    (fun k : ℕ => (k : ℝ) ^ t) =O[atTop] (fun k : ℕ => (R k s t : ℝ))"
+    },
+    {
+      "id": "erdos-558.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ k s t : ℕ, 1 ≤ k → 1 ≤ s → 1 ≤ t → Forces k s t (R k s t)"
+    },
+    {
+      "id": "erdos-558.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "(fun k : ℕ => (R k 2 2 : ℝ)) ~[atTop] (fun k : ℕ => (k : ℝ) ^ 2)"
+    },
+    {
+      "id": "erdos-558.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "(fun k : ℕ => (R k 3 3 : ℝ)) ~[atTop] (fun k : ℕ => (k : ℝ) ^ 3)"
+    },
+    {
+      "id": "erdos-558.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ s t : ℕ, 1 ≤ t → (t - 1).factorial + 1 ≤ s →\n    (fun k : ℕ => (R k s t : ℝ)) =Θ[atTop] (fun k : ℕ => (k : ℝ) ^ t)"
+    }
+  ],
+  "enriched_utc": "2026-12-05T10:35:17Z"
+}

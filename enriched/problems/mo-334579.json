@@ -1,0 +1,37 @@
+{
+  "id": "mo-334579",
+  "title": "Intersection of sphere with triangle containing moving vertices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/334579",
+  "module": "OMAStatements.S_mo_334579",
+  "file": "statements/mo-334579.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334579.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First off, apologies if I cannot properly articulate my question in the most formal way. However, I believe my question should be simple enough to grasp anyhow.\n\nIn $\\mathbb{R}^3$, I would like to determine the time of contact, if any, between:\n\n• An unmoving unit sphere, whose center is at the origin\n\n• A triangle, each of whose vertices follow independent, linear motion from $t = 0$ to $t = 1$. In other words, each triangle vertex has a start and end position, which are linearly interpolated by $t$.\n\nThe sphere may touch the triangle on a vertex, an edge, or on the triangle's surface. Vertex testing is simple enough as it's analogous to static line segment-sphere intersection.\n\nFor edge testing, parameterizing a line-sphere intersection test by $t$ appears to lead to solving a degree 4-polynomial, which isn't ideal. I believe that doing the same for triangle surface testing (parameterizing a sphere-plane intersection with $t$) would lead to solving a 6-degree polynomial.\n\nWould there be any applicable non-analytical methods to approximate the intersection (other than directly approximating the polynomial roots)? Or maybe there is an analytical method that I'm not thinking of. In …",
+  "lean": "theorem main :\n    ∀ (a0 a1 b0 b1 c0 c1 : E) (N : ℕ), 0 < N →\n      (∀ (t u v : ℝ), 0 ≤ t → t ≤ 1 → 0 ≤ u → 0 ≤ v → u+v ≤ 1 →\n         ‖triangle a0 a1 b0 b1 c0 c1 t u v‖ = 1 →\n         ∃ k : ℕ, k ≤ N ∧\n           |(k:ℝ)/(N:ℝ)-t| ≤ 1/(N:ℝ) ∧\n           residual a0 a1 b0 b1 c0 c1 ((k:ℝ)/(N:ℝ)) u v ≤\n              budget a0 a1 b0 b1 c0 c1 /(N:ℝ)) ∧\n      ((∀ k : ℕ, k ≤ N → ∀ u v : ℝ, 0 ≤ u → 0 ≤ v → u+v ≤ 1 →\n            budget a0 a1 b0 b1 c0 c1 /(N:ℝ) <\n              residual a0 a1 b0 b1 c0 c1 ((k:ℝ)/(N:ℝ)) u v) →\n        ¬ HasContact a0 a1 b0 b1 c0 c1)",
+  "solution": {
+    "problem_id": "mo-334579",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175272",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:24:41.691065+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:34:57Z"
+}

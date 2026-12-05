@@ -1,0 +1,36 @@
+{
+  "id": "mo-472616",
+  "title": "Incomplete integral of confluent hypergeometric function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/472616",
+  "module": "OMAStatements.S_mo_472616",
+  "file": "statements/mo-472616.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472616.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to prove the following: if $a,b,c > 0$, $0<x<1$, $y>0$, then,\n$$\n\\frac{1}{\\Gamma(b)}\\int_0^{\\infty} s^{b-1} e^{-s} \\,\\mbox{$ {}_1\\mathrm{F}_1 (a\\,; c\\,; x s + y\\hspace{1pt})$}\\hspace{1pt}ds = \\mbox{$\\mathrm{\\Phi}_1\\big(a,b,c,x,y\\hspace{1pt}) $}\n$$\nwhere $\\Phi_1$ is the first Humbert series function, or confluent hypergeometric function of two variables (https://en.wikipedia.org/wiki/Humbert_series). I am particularly interested in the case $c < a$.\n\nIf $c > a$, we can evaluate this integral by first representing ${}_1\\textrm{F}_1$ as an integral,\n$$\n\\mbox{$ {}_1\\mathrm{F}_1 (a\\,; c\\,;x s+y\\hspace{1pt})$}\\hspace{1pt} = \\frac{1}{B(a,c-a)}\\int_{0}^1 t^{a-1}(1-t)^{c-a-1} e^{(xs+y)\\hspace{0.5pt}t} dt\n$$\nThen, switching the order of integrals, we evaluate,\n$$\n\\frac{1}{\\Gamma(b)}\\int_0^{\\infty} s^{b-1} e^{-s} e^{x\\hspace{1pt} t s}\\,ds= (1-x\\hspace{1pt}t)^{-b}\n$$\nand then,\n$$\n\\frac{1}{B(a,c-a)}\\int_{0}^1 t^{a-1}(1-t)^{c-a-1} (1-x\\hspace{1pt}t)^{-b} e^{y\\hspace{0.5pt}t} dt = \\mbox{$\\mathrm{\\Phi}_1\\big(a,b,c,x,y \\hspace{1pt}\\big) $}\n$$\nThis integral arises in the context of linear mixed effects models in statistics. In the relevant case, $c < a$, so the integral representation …",
+  "lean": "theorem main :\n    ∀ a b c x y : ℝ, 0 < a → 0 < b → 0 < c → 0 < x → x < 1 → 0 < y →\n      (1 / Real.Gamma b) *\n          ∫ s in Set.Ioi (0 : ℝ), s ^ (b - 1) * Real.exp (-s) * hyp1F1 a c (x * s + y) =\n        humbertPhi1 a b c x y",
+  "solution": {
+    "problem_id": "mo-472616",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180470",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T10:27:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:35:05Z"
+}

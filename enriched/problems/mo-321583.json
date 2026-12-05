@@ -1,0 +1,36 @@
+{
+  "id": "mo-321583",
+  "title": "What partial sum formulae exist for this basic hypergeometric series?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/321583",
+  "module": "OMAStatements.S_mo_321583",
+  "file": "statements/mo-321583.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321583.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've run into:\n\n$$\\sum_{x=1}^{\\infty} {x^a\\over 1-q^{x}}, \\ s.t.\\ q\\in \\mathbb N>1 \\ or \\ q\\in (0, 1),\\ a \\in \\mathbb N$$\n\nI am interested mostly in the cases where $a = 1$ or $ a = 2$\n\nThings I've done so far: reference a few places on basic hypergeometric series, not limited to something that looks remotely like what I'm interested in:\nTake a look at the \"Simple Series\" section, the first example\n\nI'm looking for formulae that are \"short and simple\", ideally. Of course, if that cannot be done, I'll settle for computationally efficient with a static number of terms regardless of input. \n\nEDIT: I've made some progress, please see: JJacquelin's answer to this question, can someone help get their attention (I cannot comment yet). If we cannot, should not, or do not wish to get their attention through contact, perhaps explaining some of the manipulations in their answer might help us here. For example, pulling out the $1 \\over m$ from the sum in the second to last line to obtain the integral shown, why was that done? What technique would apply if it were $1 \\over m!$ instead? \n\nSecondly, I've found that theta functions may be involved somehow:See GEdgar's answer here as well as …",
+  "lean": "theorem main : ∀ (a : ℕ) (q : ℝ),\n    (1 < q →\n      Summable (fun n : ℕ+ => (n : ℝ) ^ a / (1 - q ^ (n : ℕ))) ∧\n      (∑' n : ℕ+, (n : ℝ) ^ a / (1 - q ^ (n : ℕ))) =\n        -(∑' n : ℕ+, (ArithmeticFunction.sigma a n : ℝ) * q⁻¹ ^ (n : ℕ))) ∧\n    (0 < q → q < 1 →\n      ¬ Summable (fun n : ℕ+ => (n : ℝ) ^ a / (1 - q ^ (n : ℕ))) ∧\n      (∀ N : ℕ, (∑ n ∈ Finset.Icc 1 N, (n : ℝ) ^ a / (1 - q ^ n)) =\n        (∑ n ∈ Finset.Icc 1 N, (n : ℝ) ^ a) +\n          (∑ n ∈ Finset.Icc 1 N, (n : ℝ) ^ a * q ^ n / (1 - q ^ n))) ∧\n      Summable (fun n : ℕ+ => (n : ℝ) ^ a * q ^ (n : ℕ) / (1 - q ^ (n : ℕ))) ∧\n      (∑' n : ℕ+, (n : ℝ) ^ a * q ^ (n : ℕ) / (1 - q ^ (n : ℕ))) =\n        ∑' n : ℕ+, (ArithmeticFunction.sigma a n : ℝ) * q ^ (n : ℕ))",
+  "solution": {
+    "problem_id": "mo-321583",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-321583.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:24:34.470973+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:35:00Z"
+}

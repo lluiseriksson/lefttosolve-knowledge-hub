@@ -1,0 +1,36 @@
+{
+  "id": "mo-320049",
+  "title": "How to formulate supercommutativity in a characteristic free way?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/320049",
+  "module": "OMAStatements.S_mo_320049",
+  "file": "statements/mo-320049.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320049.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would never dare posting this here, but the question https://math.stackexchange.com/q/3019853/214353 on math.SE did not receive any feedback (except for 13 views and one upvote) since November 30, so...\n\nI believe I've seen an answer to this somewhere (some Deligne notes?) but cannot recover it.\n\nIn the $\\mathbb Z/2$-graded formulation, supercommutativity means that two odd degree elements anticommute while all other kinds of homogeneous elements commute.\n\nIf 2 is invertible, to name a $\\mathbb Z/2$-grading is the same as to name an involution: for $\\tau:A\\to A$ with $\\tau^2$ equal to identity, even elements are those with $\\tau e=e$ and the odd ones those with $\\tau o=-o$. Then every $a$ is uniquely the sum of the even element $(a+\\tau a)/2$ and the odd element $(a-\\tau a)/2$.\n\nNow suppose 2 is not invertible, and we still want to formulate supercommutativity in terms of $\\tau$ alone, in such a way that it becomes precisely supercommutativity as soon as 2 becomes invertible. How to do it?\n\nMy attempts produced ugly and inconclusive things like\n$$\n2yx=xy+x\\tau(y)+\\tau(x)y-\\tau(x)\\tau(y)\n$$\nor\n$$\nyx-\\tau(y)x-y\\tau(x)+\\tau(y)\\tau(x)=-xy+x\\tau(y)+\\tau(x)y-\\tau(x)\\tau(y).\n$$\n\nThere …",
+  "lean": "theorem main : ∀ (R : Type) [Ring R] (τ : R ≃+* R),\n    (∀ x, τ (τ x) = x) →\n    Function.Injective (fun a : R => a + a) →\n    (EigenspacesSupercommute τ ↔\n      ∀ x y, (x * y - y * x) + (x * y - y * x) = (x - τ x) * (y - τ y))",
+  "solution": {
+    "problem_id": "mo-320049",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-320049.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:24:22.400382+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:35:01Z"
+}

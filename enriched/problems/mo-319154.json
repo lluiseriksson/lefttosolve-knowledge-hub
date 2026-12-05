@@ -1,0 +1,36 @@
+{
+  "id": "mo-319154",
+  "title": "The use of dissipation in parabolic equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/319154",
+  "module": "OMAStatements.S_mo_319154",
+  "file": "statements/mo-319154.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-319154.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm considering an equation in Sobolev spaces and stuck at a dissipation term. After constructing my desired Sobolev norm $W^{s,q}$, on the left hand side of the equation, I have $$\\Vert \\nabla (|\\Lambda^s u|)^{q/2} \\Vert_{L^{2}(\\mathbb R^2)}^{2}$$ from the dissipation, while I want to use this term to absorb the term $$\\Vert \\nabla (\\Lambda^s u)\\Vert_{L^{2}(\\mathbb R^2)}^{2}$$ on the RHS, where $\\Lambda^s$ is the fractional derivative with $s>1$. It works when $q=2$, i.e., in $H^s$, but I don't know how to extend this $q$ to any $q>2$, i.e., to consider in $W^{s,q}$.",
+  "lean": "theorem main : ∀ (C A B : ℝ), 0 ≤ C → 0 < A → 0 < B →\n    ∃ e : ℝ, 0 < e ∧ C*A*e^4 < B*e^2",
+  "solution": {
+    "problem_id": "mo-319154",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-319154.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:24:18.002506+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:35:02Z"
+}

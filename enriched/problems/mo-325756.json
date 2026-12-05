@@ -1,0 +1,37 @@
+{
+  "id": "mo-325756",
+  "title": "How many algebraic closures can a field have?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 57,
+  "fame": 47,
+  "points": 59,
+  "ref": "https://mathoverflow.net/questions/325756",
+  "module": "OMAStatements.S_mo_325756",
+  "file": "statements/mo-325756.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325756.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assuming the axiom of choice given a field $F$, there is an algebraic extension $\\overline F$ of $F$ which is algebraically closed. Moreover, if $K$ is a different algebraic extension of $F$ which is algebraically closed, then $K\\cong\\overline F$ via an isomorphism which fixes $F$. We can therefore say that $\\overline F$ is the algebraic closure of $F$.\n\n(In fact, much less than the axiom of choice is necessary.)\n\nWithout the axiom of choice, it is consistent that some fields do not have an algebraic closure. It is consistent that $\\Bbb Q$ has two non-isomorphic algebraically closed algebraic extensions.\n\nIt therefore makes sense to ask: Suppose there are two non-isomorphic algebraically closed algebraic extensions. Is there a third? Are there infinitely many? Are there Dedekind-infinitely many?\n\n What is provable from $\\sf ZF$ about the spectrum of algebraically closed algebraic extensions of an arbitrary field? What about the rational numbers?",
+  "lean": "theorem main : ∀ (K L M : Type) [Field K] [Field L] [Field M] [Algebra K L] [Algebra K M],\n    IsAlgClosure K L → IsAlgClosure K M → Nonempty (L ≃ₐ[K] M)",
+  "solution": {
+    "problem_id": "mo-325756",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-325756.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T04:25:04.540665+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:34:53Z"
+}

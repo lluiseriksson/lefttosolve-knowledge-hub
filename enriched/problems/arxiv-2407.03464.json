@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2407.03464",
+  "title": "Semiclassical limit of a non-polynomial $q$-Askey scheme",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2407.03464",
+  "module": "OMAStatements.S_arxiv_2407_03464",
+  "file": "statements/arxiv-2407.03464.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2407.03464.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the other members of the non-polynomial hyperbolic $q$-Askey scheme yield generating functions associated to the other Painlevé equations in the semiclassical limit.\n\nWe prove a semiclassical asymptotic formula for the two elements $\\mathcal M$ and $\\mathcal Q$ lying at the bottom of the recently constructed non-polynomial hyperbolic $q$-Askey scheme. We also prove that the corresponding exponent is a generating function of the canonical transformation between pairs of Darboux coordinates on the monodromy manifold of the Painlevé I and $\\textrm{III}_3$ equations, respectively. Such pairs of coordinates characterize the asymptotics of the tau function of the corresponding Painlevé equation. We conjecture that the other members of the non-polynomial hyperbolic $q$-Askey scheme yield generating functions associated to the other Painlevé equations in the semiclassical limit.",
+  "lean": "theorem main :\n    (∀ (ζ : ℝ) (t : ℂ), -1 / 2 < t.im → t.im < 0 →\n      (fppM ζ t).re < 0 ∧ Complex.arg (-fppM ζ t) ∈ Set.Ioo (-(Real.pi / 2)) (Real.pi / 2)) ∧\n    (∀ (σ : ℝ) (t : ℂ), -1 / 2 < t.im → t.im < -1 / 4 →\n      (fppQ σ t).re < 0 ∧ Complex.arg (-fppQ σ t) ∈ Set.Ioo (-(Real.pi / 2)) (Real.pi / 2))",
+  "solution": {
+    "problem_id": "arxiv-2407.03464",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180411",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T10:27:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:34:48Z"
+}

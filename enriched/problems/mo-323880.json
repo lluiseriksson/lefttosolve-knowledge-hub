@@ -1,0 +1,36 @@
+{
+  "id": "mo-323880",
+  "title": "Wave equation regularity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/323880",
+  "module": "OMAStatements.S_mo_323880",
+  "file": "statements/mo-323880.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323880.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have an equation of the type\n\n$$\\hat{\\rho} u_{tt}-\\hat{E}u_{xx}=f(x,t)$$\n\nfor $x\\in (0,1)$ and $t>0$, where $\\hat{\\rho}$ and $\\hat{E}$ are constants, $u(0,t)=u(1,t)=0$, $u(x,0)=p(x)$, $u_t(x,0)=q(x)$, $p,q,f\\in C^\\infty([0,1]\\times[0,T])$ and $p(0)=p(1)=0$.\n\nUnder which conditions can I assure that $u(\\cdot,t)\\in C^3([0,1]\\times[0,T])$ at least?\n\nThanks in advance.",
+  "lean": "theorem main : ∀ (u : ℝ → ℝ → ℝ) (p q f : ℝ → ℝ) (rho E : ℝ),\n    (∀ t, u t 0 = 0 ∧ u t 1 = 0) →\n    (∀ x, u 0 x = p x) →\n    (∀ x, deriv (fun t => u t x) 0 = q x) →\n    (∀ x, rho * deriv (deriv (fun t => u t x)) 0 -\n      E * deriv (deriv (u 0)) x = f x) →\n    q 0 = 0 ∧ q 1 = 0 ∧\n    f 0 = -E * deriv (deriv p) 0 ∧ f 1 = -E * deriv (deriv p) 1",
+  "solution": {
+    "problem_id": "mo-323880",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-323880.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:24:50.811903+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:34:55Z"
+}

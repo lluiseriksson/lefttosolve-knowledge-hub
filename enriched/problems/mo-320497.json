@@ -1,0 +1,37 @@
+{
+  "id": "mo-320497",
+  "title": "Metrics on finite groups and generalizations of central limit theorems for balls volumes (à la Diaconis-Graham)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/320497",
+  "module": "OMAStatements.S_mo_320497",
+  "file": "statements/mo-320497.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320497.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In wonderful lectures by P. Diaconis \"Group representations in probability and statistics, Chapter 6. Metrics on Groups, and Their Statistical Use\" metrics on permutation groups are considered and central limit theorems for kind of balls volumes are discussed. Some of these theorems go back to classical results in statistics by Kendall, Mann-Whitney etc.. and some are completely new.\n\nQuestion in brief: Are there any generalizations of such results and constructions to other finite groups ? One may expect kinds of classes/examples of pairs: (group, metric on group) such that these kind of central limit theorems for balls volumes hold true. \n\nLet me give more details:\n\nSimple Motivational Example: Consider the finite abelian group $(\\mathbf{Z}/2\\mathbf{Z})^n$ i.e. just sequences of zeros and ones. We can put a metric on it: $d(x,y)=|x-y|_{L_1} = \\sum_i |x_i-y_i|$ i.e. just count all \"1\" in the vector $x-y$. \nThe volume of the ball of radius $k$, is the same as the probability of the sum $\\sum_{i<=n} \\xi_i$ to be less or equal than $k$ (and multiply by $2^n$), where independent variables $\\xi_i = 0,1$ with $1/2$-probability.\nThat is exactly the setup of the most classical central …",
+  "lean": "theorem main :\n    ∀ (n k : ℕ) (x : Fin n → ZMod 2),\n      (Finset.univ.filter fun y : Fin n → ZMod 2 => hammingDist x y ≤ k).card =\n        ∑ i ∈ Finset.range (k + 1), n.choose i",
+  "solution": {
+    "problem_id": "mo-320497",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-320497.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:24:23.951089+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:35:00Z"
+}

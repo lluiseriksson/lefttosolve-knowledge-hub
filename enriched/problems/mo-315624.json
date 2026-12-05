@@ -1,0 +1,36 @@
+{
+  "id": "mo-315624",
+  "title": "Geometric interpretation for the Lebesgue-Radon-Nikodym Theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/315624",
+  "module": "OMAStatements.S_mo_315624",
+  "file": "statements/mo-315624.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-315624.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Discussing with some friends, the following question arose:\n\nIf $\\nu$ is a signed measure, $\\mu$ is a positive measure, and they're both $\\sigma$-finite, then we may write $\\nu = \\lambda+\\rho$, where $\\lambda \\perp \\mu$ and $\\rho = f\\,{\\rm d}\\mu \\ll \\mu$.\n\nThe set ${\\rm Meas}(X,{\\cal M})$ of all signed measures in a fixed measurable space $(X,{\\cal M})$ is not a vector space, but it behaves almost like one. And identifying $\\mu$ with ${\\rm d}\\mu$ given by ${\\rm d}\\mu(E) = \\int_E {\\rm d}\\mu$, we can think of \"tangent spaces\" $T_\\mu({\\rm Meas}(X,{\\cal M}))$. And even if $L^1_{\\rm ext}(\\mu)$ denotes the set of all $\\mu$-extended integrable functions, this is not a ring, but nevertheless we'd like to say that each of these \"tangent spaces\" behaves like a $L^1_{\\rm ext}(\\mu)$-module. And the Lebesgue decomposition ends up being a decomposition of each \"tangent space\" as the (\"$\\mu$-a.e.\") orthogonal direct sum of the sets of singular signed measures w.r.t. $\\mu$ and the absolutely continuous measures w.r.t. $\\mu$, in the sense that we can draw a $\\mu$-plane and see ${\\rm d}\\nu = {\\rm d}\\lambda + f\\,{\\rm d}\\mu$ as an equality of \"tangent vectors\".\n\nWe understand that there should be …",
+  "lean": "theorem main : ∀ (μ ν : Measure ℝ) [IsFiniteMeasure μ] [SigmaFinite ν], μ ≪ ν →\n    ν.withDensity (μ.rnDeriv ν) = μ",
+  "solution": {
+    "problem_id": "mo-315624",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178773#proofs/mo-315624.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:24:08.431122+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:35:04Z"
+}
