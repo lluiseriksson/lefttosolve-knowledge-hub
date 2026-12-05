@@ -1,0 +1,36 @@
+{
+  "id": "mo-481491",
+  "title": "The problem of linear elimination of perfect matchings products of a certain multivariate quadratic polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/481491",
+  "module": "OMAStatements.S_mo_481491",
+  "file": "statements/mo-481491.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481491.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the polynomial set:\n$$\nf_{ij} = (t_i - t_j)x_i x_j + x_i - x_j, \\quad (1 \\leq j < i \\leq 2n)\n$$\nwhere $ t_1, t_2, \\dots, t_{2n} $ are pairwise distinct.\nLet's look at the perfect matching product combinations of these polynomials:\n$$\nA_n = \\{ f_{i_1 i_2} f_{i_3 i_4} \\dots f_{i_{2n-1} i_{2n}} \\mid i_1, i_2, \\dots, i_{2n} \\text{ are pairwise distinct} \\}.\n$$\nFor example, when $n = 2 $, we have $$ A_2 = \\{ f_{43} f_{21}, f_{42} f_{31}, f_{41} f_{32} \\}. $$ It can be seen that the number of elements in set $ A_n $ is $\\#A_n = (2n - 1)!! $.\n\nWe define the term order of the polynomials as deglex (degree lexicographic,\n$x_{2n}>x_{2n-1}>\\dots>x_1$). Notice that the degree of each polynomial in\n$ A_n $ is $ 2n $, with the leading term $ x_{2n} x_{2n-1} \\dots x_2 x_1 $. I found that by taking a linear combination of the polynomials in $ A_n $, we can obtain a unique polynomial of degree $ n+1 $:\n$$\n\\exists g(x_{2n}, x_{2n-1}, \\dots, x_1), \\quad \\text{such that } \\deg(g) = n + 1 \\quad \\text{(} \\text{Lt}(g) = x_{2n} x_{2n-1} \\dots x_n \\text{)}\n$$\nwhere\n$$\ng(x_{2n}, x_{2n-1}, \\dots, x_1) = \\sum k_{(i_1 i_2)(i_3 i_4) \\dots (i_{2n-1} i_{2n})} f_{i_1 i_2} f_{i_3 i_4} \\dots f_{i_{2n-1} …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 1 ≤ n → ∀ t : Fin (2 * n) → ℝ, Function.Injective t →\n      let f : Fin (2 * n) → Fin (2 * n) → MvPolynomial (Fin (2 * n)) ℝ := fun i j =>\n        C (t i - t j) * X i * X j + X i - X j;\n      let A : Set (MvPolynomial (Fin (2 * n)) ℝ) :=\n        {p | ∃ σ : Equiv.Perm (Fin (2 * n)),\n          p = ∏ k : Fin n, f (σ ⟨2 * k.val, by omega⟩) (σ ⟨2 * k.val + 1, by omega⟩)};\n      let lead : Fin (2 * n) →₀ ℕ :=\n        ∑ i ∈ Finset.univ.filter (fun i : Fin (2 * n) => n - 1 ≤ i.val), Finsupp.single i 1;\n      ∃ g ∈ Submodule.span ℝ A, g.totalDegree = n + 1 ∧ g.coeff lead ≠ 0 ∧\n        ∀ h ∈ Submodule.span ℝ A, h.totalDegree ≤ n + 1 → ∃ c : ℝ, h = c • g",
+  "solution": {
+    "problem_id": "mo-481491",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-481491.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:28.600122+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:43Z"
+}

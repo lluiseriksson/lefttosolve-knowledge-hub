@@ -1,0 +1,37 @@
+{
+  "id": "mo-293159",
+  "title": "Eigenvalues of a specific Hankel matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/293159",
+  "module": "OMAStatements.S_mo_293159",
+  "file": "statements/mo-293159.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293159.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have an $\\frac{N}{2} \\times \\frac{N}{2}$ matrix $G$ with entries given by\n\n\\begin{equation}\nG_{ij} = \\frac{1}{\\sin(\\frac{\\pi}{N}(i+j-\\frac{3}{2}))}, \\;\\;\\;\\;\\;\\;\\;\\; 1 \\le i,j \\le \\frac{N}{2},\n\\end{equation}\n\nwhere $N$ is an even integer. By the Fourier transformation the matrix elements can be expressed as\n\n\\begin{equation}\n\\begin{split}\nG_{ij} &= \\mathrm{Im} \\left[\\sum_{n=0}^{N-1} \\exp\\left(\\mathrm{i}\\frac{\\pi(2n+1)}{N}\\left(i+j-\\frac{3}{2}\\right)\\right) \\right]\\\\ &= \\sum_{n=0}^{N-1} \\sin\\left[\\frac{\\pi(2n+1)}{N}\\left(i+j-\\frac{3}{2}\\right)\\right].\n\\end{split}\n\\end{equation}\n\nAnother way to write the entries is as an integral:\n\n\\begin{equation}\nG_{ij} = \\frac{1}{\\pi} \\int_0^\\infty \\frac{x^{\\frac{i+j-3/2}{N}-1}}{1+x} \\mathrm{d}x.\n\\end{equation}\n\nIs it possible to find a closed-form expression for the following quantities:\n\n(i) the eigenvalues of $G$ or even its full eigendecomposition?\n\n(ii) $\\mathrm{Tr}(G^k)$, for $k \\in \\mathbb{N}$ (in order to determine, e.g., $\\mathrm{Tr}(\\log(G))$)?",
+  "lean": "theorem main : ∀ m : ℕ, 0 < m →\n    (G m).PosDef ∧\n    ((G m)^0).trace = (m : ℝ) ∧\n    (∀ k : ℕ, ((G m)^(k+1)).trace =\n      -PowerSeries.coeff k (PowerSeries.derivative ℝ (Q m) * (Q m)⁻¹)) ∧\n    (CFC.log (G m)).trace = Real.log (weight (Finset.univ : Finset (Fin m)))",
+  "solution": {
+    "problem_id": "mo-293159",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-293159.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:42.936069+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:29:01Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-470456",
+  "title": "Weird graph product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470456",
+  "module": "OMAStatements.S_mo_470456",
+  "file": "statements/mo-470456.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470456.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G = (V,E_G)$ and $H=(V,E_H)$ be two graphs on the same set of nodes. Let $H = (V \\times V, E_H)$, where $E_H = \\{\\{(a,b),(c,d)\\} | \\{a,d\\} \\in E_G \\vee \\{b,c\\} \\in E_H \\}$.\n\nSo it is almost like a Cartesian sum of graphs but has this weird order swap.\nHas anyone seen something like it? I'm mostly interested in understanding chromatic number of such products.",
+  "lean": "theorem main :\n    ∀ (V : Type) [Fintype V] (G H : SimpleGraph V),\n      ((∃ x, rawAdjacent G H x x) ↔ ∃ a b, (G ⊔ H).Adj a b) ∧\n      ((∃ (k : ℕ) (f : V × V → Fin k),\n        ∀ x y, rawAdjacent G H x y → f x ≠ f y) ↔ ¬ ∃ a b, (G ⊔ H).Adj a b) ∧\n      (G ⊔ H).chromaticNumber ≤ (crossed G H).chromaticNumber ∧\n      (∀ (k : ℕ) (c : V → Fin k),\n        (∀ x y, (G ⊔ H).Adj x y → c x ≠ c y) →\n        (crossed G H).chromaticNumber ≤ colorBound k c) ∧\n      ∀ (k : ℕ) (c : V → Fin k), Function.Surjective c →\n        (∀ x y, (G ⊔ H).Adj x y ↔ c x ≠ c y) →\n        (crossed G H).chromaticNumber = colorBound k c",
+  "solution": {
+    "problem_id": "mo-470456",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-470456.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:17.446519+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:54Z"
+}

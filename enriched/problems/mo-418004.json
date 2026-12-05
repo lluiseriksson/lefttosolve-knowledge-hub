@@ -1,0 +1,36 @@
+{
+  "id": "mo-418004",
+  "title": "Approximating a uniformly elliptic function of bounded variation by Lipschitz functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/418004",
+  "module": "OMAStatements.S_mo_418004",
+  "file": "statements/mo-418004.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418004.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\sigma: \\mathbb R^d \\to \\mathbb R^{d \\times d}$ be of bounded variation.\n\nSuppose $\\sigma$ is uniformly elliptic, in the sense that there exists some constant $C > 0$ such that $\\xi^{T} \\sigma(x) \\sigma(x)^{T} \\xi \\geq C |\\xi|^2$ for all $x, \\xi \\in \\mathbb R^d$.\n\nIt is known (see eg, Evans and Gariepy, Measure Theory and Fine Properties of Functions, Theorem 6.12) that since $\\sigma$ is of bounded variation, there exists a sequence $\\sigma_n$ of (locally) Lipschitz continuous functions such that $\\mu(\\{x| \\sigma_n (x) \\neq \\sigma(x)\\})\\to 0$, where $\\mu$ denotes the Lebesgue measure.\n\nQuestion: Can $\\sigma_n$ always be taken to be uniformly elliptic, with a possibly smaller ellipticity constant? I require that the constant hold for all $\\sigma_n$ at once.",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 1 ≤ d →\n    ∀ (σ : (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ),\n      (∀ i j : Fin d, HasBoundedVariation d (fun x => σ x i j)) →\n      (∃ C : ℝ, UniformlyElliptic d C σ) →\n      ∃ (c : ℝ) (σn : ℕ → (Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ),\n        (∀ n, IsLocallyLipschitz d (σn n)) ∧\n        (∀ n, UniformlyElliptic d c (σn n)) ∧\n        Filter.Tendsto\n          (fun n => MeasureTheory.volume {x : Fin d → ℝ | σn n x ≠ σ x})\n          Filter.atTop (nhds 0)",
+  "solution": {
+    "problem_id": "mo-418004",
+    "handle": "parker-spec",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174829",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:11:04.783441+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:39Z"
+}

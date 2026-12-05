@@ -1,0 +1,37 @@
+{
+  "id": "mo-470722",
+  "title": "Larger possible chain of closed subspaces in the dual of a Banach space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/470722",
+  "module": "OMAStatements.S_mo_470722",
+  "file": "statements/mo-470722.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470722.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this question, is demonstrated that a separable space can have a chain (ordered by inclusion) of closed subspaces with uncountable many subspaces.\n\nMy question is the following. If $X$ is an infinite dimensional Banach space and $\\mathrm{dens}(X)=\\alpha$ (where $\\alpha$ is an infinite cardinal and $\\mathrm{dens}(X)$ is the smallest cardinality of a dense subset of $X$), is there a chain $L$ with $\\alpha$ closed subspaces of $X'$ endowed with the weak*-topology (where $X'$ is the dual of $X$)? I'm also interested to know if, for every $x\\in L$, the set $\\{y\\in L\\mid x<y\\}$ has $\\alpha$ elements (or at least there are \"many\" $x$ with that property. Analogously, I would be interested in the case that $\\{y\\in L\\mid y<x\\}$ has $\\alpha$ elements for all (or many) $x$.\n\nNotice that the density character of $X'$ in the weak-* topology can be smaller than $\\mathrm{dens}(X)$.\n\nA second and much more general question is: If $X$ is a topological vector space and $\\dim(X)=\\alpha$ (where $\\alpha$ is an infinite cardinal), is there a chain $L$ with $\\alpha$ closed subspaces of $X$?\n\nA positive answer to the second question settles the whole question, but the first seems much more accessible …",
+  "lean": "theorem main : ∀ (𝕜 : Type) [RCLike 𝕜] (X : Type) [NormedAddCommGroup X] [NormedSpace 𝕜 X]\n    [CompleteSpace X], ¬ FiniteDimensional 𝕜 X →\n    ∃ L : Set (Submodule 𝕜 (WeakDual 𝕜 X)), IsChain (· ≤ ·) L ∧\n      (∀ S ∈ L, IsClosed (S : Set (WeakDual 𝕜 X))) ∧ Cardinal.mk L = dens X",
+  "solution": {
+    "problem_id": "mo-470722",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-470722.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:18.650642+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:53Z"
+}

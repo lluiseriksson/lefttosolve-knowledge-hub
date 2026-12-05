@@ -1,0 +1,36 @@
+{
+  "id": "mo-272639",
+  "title": "Does it make sense to regard the graph of any function as being a \"sort-of-null set\"?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/272639",
+  "module": "OMAStatements.S_mo_272639",
+  "file": "statements/mo-272639.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272639.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Following the nice answer to Do the Lebesgue-null sets cover \"all the sets can naturally be regarded as sort-of-null sets\"?, the particular situation that I am especially interested in (which is a kind of \"advanced version\" of https://math.stackexchange.com/questions/35606/lebesgue-measure-of-the-graph-of-a-function) is:\n\nLet $F$ be the set of bijective Borel-measurable functions $f \\colon [0,1] \\times [0,1] \\to [0,1] \\times [0,1]$ that preserve the Lebesgue measure.\n\n • Is it the case that for any sequence $(K_n)_{n \\in \\mathbb{N}}$ of functions $K_n \\colon [0,1] \\to [0,1]$ and any sequence $(f_n)_{n \\in \\mathbb{N}}$ in $F$, the set\n $$ B \\ := \\ \\bigcup_{n \\in \\mathbb{N}} f_n(\\mathrm{graph}\\,K_n) $$\n does not contain a set of positive Lebesgue measure?\n\n • If the answer to the above is yes: what if we allow the functions $K_n$ to be set-valued functions, with $K_n(x)$ being a Lebesgue-null subset of $[0,1]$ for all $x \\in [0,1]$?\n\n[Intuitive motivation: Under suitable conditions, the \"disintegration theorem\" allows one to regard a measure on a product space $X \\times Y$ as an $X$-based random measure on $Y$. From this point of view, one might wish to regard a set whose …",
+  "lean": "theorem main :\n    let J := Set.Icc (0 : ℝ) 1\n    let m : Measure J := Measure.comap (fun x : J => (x : ℝ)) (volume : Measure ℝ)\n    let μ := m.prod m\n    ¬ (∀ (K : ℕ → J → J) (f : ℕ → (J × J) → J × J),\n        (∀ n, Function.Bijective (f n) ∧ MeasurePreserving (f n) μ μ) →\n        ∀ S : Set (J × J), NullMeasurableSet S μ →\n          S ⊆ (⋃ n : ℕ, (f n) '' (Set.range (fun x : J => (x, K n x)))) →\n          μ S = 0)",
+  "solution": {
+    "problem_id": "mo-272639",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-272639.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:35.518582+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:29:03Z"
+}

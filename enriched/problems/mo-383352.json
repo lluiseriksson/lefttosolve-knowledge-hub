@@ -1,0 +1,36 @@
+{
+  "id": "mo-383352",
+  "title": "Does this subset of $\\mathbb{Z}$ form a subgroup?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/383352",
+  "module": "OMAStatements.S_mo_383352",
+  "file": "statements/mo-383352.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383352.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a finite dimensional vector space over $\\mathbb{Q}$ with basis $e_1,\\ldots,e_n$. Consider the abelian group $N = \\mathbb{Z}e_1\\oplus\\ldots\\oplus\\mathbb{Z}e_n$.\n\nAssume that $A$ is any nilpotent linear operator acting on $V$ with $Ae_1 = 0$. Also let $G\\subseteq \\mathrm{GL}_n(V)$ is an (algebraic) group acting on $V$ with fixed point $e_1$. For each $g\\in G$ let $t_g\\in\\mathbb{Q}$ be not zero number with minimal absolute value such that $t_gg^{-1}Ag(N)\\subseteq N$.\n\nIs it true that $$\\mathbb{Z}e_1\\cap\\bigcup_{g\\in G}t_gg^{-1}Ag(N)$$ is additive subgroup of $N$ if\n\na) $G\\cong(\\mathbb{Q},+)$\n\nb) $G\\cong(\\mathbb{Q}^*,*)$?\n\nRemark. In the case a) we have that $G = \\{\\exp(tB) | t\\in\\mathbb{Q}\\}$ for some nilpotent matrix $B$ with $Be_1 = 0$.",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℚ)\n       (G : Subgroup (Matrix.GeneralLinearGroup (Fin (n + 1)) ℚ)),\n       IsNilpotent A → A ≠ 0 → A.mulVec (Pi.single 0 1) = 0 →\n       IsAlgebraicSubgroup G →\n       (∀ g ∈ G, g.val.mulVec (Pi.single 0 1) = Pi.single 0 1) →\n       Nonempty (G ≃* Multiplicative ℚ) →\n       IsAddSubgroupSet (TargetSet A G)) ∧\n    (∀ (n : ℕ) (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℚ)\n       (G : Subgroup (Matrix.GeneralLinearGroup (Fin (n + 1)) ℚ)),\n       IsNilpotent A → A ≠ 0 → A.mulVec (Pi.single 0 1) = 0 →\n       IsAlgebraicSubgroup G →\n       (∀ g ∈ G, g.val.mulVec (Pi.single 0 1) = Pi.single 0 1) →\n       Nonempty (G ≃* ℚˣ) →\n       IsAddSubgroupSet (TargetSet A G))",
+  "solution": {
+    "problem_id": "mo-383352",
+    "handle": "parker-spec",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175277",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:24:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:46Z"
+}

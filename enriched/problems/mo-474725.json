@@ -1,0 +1,36 @@
+{
+  "id": "mo-474725",
+  "title": "Skew Jack polynomial when the Jack parameter is zero",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/474725",
+  "module": "OMAStatements.S_mo_474725",
+  "file": "statements/mo-474725.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474725.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "According to Macdonald's book, when the Jack parameter $\\alpha$ is $0$,then the Jack $P$-polynomial $P_\\lambda(\\alpha)$ is the elementary symmetric polynomial $e_{\\lambda'}$ where $\\lambda'$ is the dual integer partition of $\\lambda$. What about the skew Jack $P$-polynomial $P_{\\lambda/\\mu}(\\alpha)$ when $\\alpha=0$? I experimented a little with my implementation of these polynomials and it seems that it is proportional to some elementary symmetric polynomial, but I have not been able to derive a precise conjecture.\n\nEDIT\n\nThis observation is wrong:\n\nit seems that it is proportional to some elementary symmetric polynomial\n\nNow I observed that $P_{\\lambda/\\mu}(0)$ is a linear combination of some elementary symmetric polynomials $e_{\\nu'}$, and the integer partitions $\\nu'$ are the dual partitions of some integer partitions $\\nu$ such that the Littlewood-Richardson coefficient $c^{\\lambda}_{\\mu,\\nu}$ is not zero.",
+  "lean": "theorem main : ∀ (m : ℕ) (h : Fin m → ℕ) (μ ν : ℕ → ℕ),\n    jackZeroCoeff h μ ν ≠ 0 → Certificate (heightSum h) μ ν",
+  "solution": {
+    "problem_id": "mo-474725",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-474725.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:22.222527+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:51Z"
+}

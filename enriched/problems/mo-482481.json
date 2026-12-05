@@ -1,0 +1,36 @@
+{
+  "id": "mo-482481",
+  "title": "Relationship between characteristic polynomials of a matrix and its adjoint representation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/482481",
+  "module": "OMAStatements.S_mo_482481",
+  "file": "statements/mo-482481.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482481.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A \\in \\mathrm{M}_n(F)$ be a matrix over a field $F$. Consider its adjoint representation $\\mathrm{ad}_A \\in \\mathrm{End}(\\mathrm{M}_n(F))$, defined by\n$$\n\\mathrm{ad}_A(X) = [A, X] = AX - XA.\n$$\nI am interested in understanding if there is a clear relationship between the characteristic polynomials of $A$ and $\\mathrm{ad}_A$.\n\nFor example, in the $2 \\times 2$ case, the characteristic polynomial of $\\mathrm{ad}_A$ is\n$$\nx^2 \\left(x^2 - \\mathrm{tr}(A)^2 + 4 \\det(A)\\right).\n$$\nNote that the coefficients here involve $\\mathrm{tr}(A)$ and $\\det(A)$, which are also coefficients of the characteristic polynomial of $A$.\n\nIn general, if the characteristic polynomial of $A$ is given by $\\prod_i (x - \\lambda_i)$, then the characteristic polynomial of $\\mathrm{ad}_A$ is of the form $\\prod_{i,j} (x - (\\lambda_i - \\lambda_j))$. However, I’m curious if there is a more direct or intuitive relationship between the characteristic polynomials of $A$ and $\\mathrm{ad}_A$, particularly one that resembles the connection observed in the $2 \\times 2$ case.",
+  "lean": "theorem main : ∀ (F K : Type) [Field F] [Field K] [Algebra F K] (n : ℕ)\n    (A : Matrix (Fin n) (Fin n) F) (ev : Fin n → K),\n    A.charpoly.map (algebraMap F K) = ∏ i, (Polynomial.X - Polynomial.C (ev i)) →\n    (LinearMap.mulLeft F A - LinearMap.mulRight F A).charpoly.map (algebraMap F K)\n      = ∏ i, ∏ j, (Polynomial.X - Polynomial.C (ev i - ev j))",
+  "solution": {
+    "problem_id": "mo-482481",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-482481.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:33.309798+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:29Z"
+}

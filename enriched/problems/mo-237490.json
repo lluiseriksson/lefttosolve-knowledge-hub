@@ -1,0 +1,36 @@
+{
+  "id": "mo-237490",
+  "title": "Eigenvalues of the imaginary part of the Symplectic action on Siegel upper half plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/237490",
+  "module": "OMAStatements.S_mo_237490",
+  "file": "statements/mo-237490.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-237490.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A,B\\in M_n(\\mathbb{R})$ and $U=A+iB$ unitary. $R=diag(r_1,r_2,…,r_n)$ is a diagonal matrix with $r_i>0, \\forall i $. I need to calculate $\\det(Ae^{-R}A^T+Be^{R}B^T)$. This matrix $Ae^{-R}A^T+Be^{R}B^T$ can be written as $XX^*$ where $X=Ae^{-R}+iBe^{R}$ and $X^*$ denotes the conjugate transpose of X. Is there a way to express the eigenvalues of $X$ in terms of eigenvalues of $U$? \n\n(Is there a better way of calculating $\\det(Im(\\gamma Z))$ where $\\gamma=\\big(\\begin{smallmatrix}A&B\\\\-B&A\\end{smallmatrix}\\big)\\in Sp_{2n}(\\mathbb{R})\\bigcap SO_{2n}(\\mathbb{R})$ ,and $Z=\\big(\\begin{smallmatrix}e^R&0\\\\0&e^{-R}\\end{smallmatrix}\\big)\\cdot i \\in \\mathbb{H}_n$, the Siegel Upper Half Plane of degree $n$.)",
+  "lean": "theorem main : ∀ (n : ℕ) (d : Fin n → ℝ), (∀ j, 1 < d j) →\n    ∀ U V : Matrix (Fin n) (Fin n) ℂ,\n    U * U.conjTranspose = 1 → V * V.conjTranspose = 1 →\n    U.charpoly = V.charpoly → (weighted d U).charpoly = (weighted d V).charpoly",
+  "solution": {
+    "problem_id": "mo-237490",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-237490.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:15.065302+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:31Z"
+}

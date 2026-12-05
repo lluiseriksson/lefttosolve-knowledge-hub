@@ -1,0 +1,37 @@
+{
+  "id": "mo-30976",
+  "title": "Condition number for Ellipsoid method matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/30976",
+  "module": "OMAStatements.S_mo_30976",
+  "file": "statements/mo-30976.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-30976.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello,\n\nWhen using the ellipsoid method (for solving a linear program for example), the volume of the ellipsoid at each iteration is proven to decrease, and do so by at least a factor of $e^{1/2n}$.\n\nWhat can you say about the condition number of the ellipsoid? Specifically, a good result would guarantee a slow increase in the condition number (maybe depending on volume decrease).\n\nThanks,\n\nDaniel",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n →\n    (∀ S₀ : Matrix (Fin n) (Fin n) ℝ, S₀.PosDef → ∀ a : ℕ → Fin n → ℝ, (∀ k, a k ≠ 0) →\n      ∀ k : ℕ, condNum (shape S₀ a k) ≤ (((n : ℝ) + 1) / ((n : ℝ) - 1)) ^ k * condNum S₀) ∧\n    (∀ a₀ : Fin n → ℝ, a₀ ≠ 0 →\n      ∀ k : ℕ, condNum (shape 1 (fun _ => a₀) k) = (((n : ℝ) + 1) / ((n : ℝ) - 1)) ^ k)",
+  "solution": {
+    "problem_id": "mo-30976",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-30976.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:45.495172+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:59Z"
+}

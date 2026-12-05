@@ -1,0 +1,56 @@
+{
+  "id": "oeis-a306631",
+  "title": "A306631: Inverse of the Hardy-Ramanujan asymptotic partition function.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A306631",
+  "module": "OMAStatements.S_oeis_a306631",
+  "file": "statements/oeis-a306631.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a306631.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(A000041(n)) = n for all n > 9.",
+  "lean": "theorem main : ∀ n : ℕ, 9 < n → a (Fintype.card (Nat.Partition n)) = (n : ℤ)",
+  "solution": {
+    "problem_id": "oeis-a306631",
+    "handle": "Mapika",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/78364#closed",
+    "points": 4,
+    "contributors": [
+      "artnoage",
+      "Kay0k1"
+    ],
+    "created_at": "2026-12-05T04:14:09.143497+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a306631.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ n : ℕ, 1≤n →\n  f n*(1-1/(2*Real.sqrt n)) < (Fintype.card (Nat.Partition n):ℝ) ∧\n  (Fintype.card (Nat.Partition n):ℝ) < f n*(1-1/(3*Real.sqrt n))"
+    },
+    {
+      "id": "oeis-a306631.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ n : ℕ, 10≤n → n<121 →\n  f ((n:ℝ)-1/2) < (Fintype.card (Nat.Partition n):ℝ) ∧\n  (Fintype.card (Nat.Partition n):ℝ) < f ((n:ℝ)+1/2)"
+    }
+  ],
+  "enriched_utc": "2026-12-05T04:28:36Z"
+}

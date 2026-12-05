@@ -1,0 +1,37 @@
+{
+  "id": "mo-56670",
+  "title": "Local complementation group of simple graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/56670",
+  "module": "OMAStatements.S_mo_56670",
+  "file": "statements/mo-56670.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-56670.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is my first time posting a question, so please excuse me for any incomplete or confusing descriptions. \n\nLet's assume we start with one simple graph(no multi-edges and no loops of a vertex to itself), call this $g_1$, on $v$ vertices.\n\nThere are exactly $v$ local complementation operations ($lc$) for such a graph. \nNow let us obtain all possible graphs, by repeated action of the $lc$'s, on $g_1$. This set, by definition is an orbit. Let's assume this results in $k$ graphs (which must be finite). \nIf we number these graphs, $1,\\cdots,k$, we see that we can write the associated $lc$'s as permutations. Ex/ $lc_1 =(1,5)(3,8)\\cdots$.\nThese $lc$'s therefore form the set of generators for the local complementation group that acts on the $k$ graphs. \n\nThe question is, what is this group?\n\nWe've done some numerical work on graphs up to and including 6 vertices. Amazingly (unless if there is a trivial reason for this) we always find either $S_k$ (the permutation group) or $A_k$ (the alternating group). We know what causes the distinction; namely whenever all the $lc$ generators are of even length we get $A_k$. In this sense we always get the maximal group on $k$ elements. \n\nThanks in …",
+  "lean": "theorem main : ∀ (v : ℕ) (g : SimpleGraph (Fin v)) (π : Equiv.Perm (Orbit g)),\n    Equiv.Perm.sign π = 1 → ∃ l : List (Fin v), ∀ H : Orbit g, word l H.1 = (π H).1",
+  "solution": {
+    "problem_id": "mo-56670",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-56670.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:06:02.678788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:27Z"
+}

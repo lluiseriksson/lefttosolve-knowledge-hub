@@ -1,0 +1,37 @@
+{
+  "id": "mo-488582",
+  "title": "Corestriction/trace map on group ring elements along a cyclotomic $\\mathbb{Z}_p$ extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/488582",
+  "module": "OMAStatements.S_mo_488582",
+  "file": "statements/mo-488582.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488582.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Setup: An imaginary quadratic extension $K/\\mathbb{Q}$ and an odd prime $p$ such that $p$ is inert in $K$. Let $K_\\infty$ be the compositum of all $\\mathbb{Z}_p$-extensions over $K$, so $K_\\infty/K$ is a $\\mathbb{Z}_p^2$-extension. The ray class field $K(p^\\infty)$ contains $K_\\infty$. Let $K_{c}$ be the cyclotomic $\\mathbb{Z}_p$-extension over $K$. At the finite layers, $K(p^n)$ contains $(K_{c})_n$ for $n\\geq 1$. Let $K(p^n)'$ denote the largest subfield of $K(p^n)$ with the order of $\\text{Gal}(K(p^n)'/K)$ being a power of $p$. Let $A_n:=\\text{Gal}(K(p^n)'/K)$ and $G_n:=\\text{Gal}((K_c)_n/K)$.\n\nConsider the group rings $\\mathbb{Z}_p[A_n]$ and $\\mathbb{Z}_p[G_n]$. On these group rings, one can define projections (denoted by $\\pi$, coming from the restriction map on the respective Galois groups) from $\\mathbb{Z}_p[A_n] \\to \\mathbb{Z}_p[A_{n-1}]$ (similarly for $G_n$). One can also define a map $\\mathbb{Z}_p[A_{n-1}] \\to \\mathbb{Z}_p[A_{n}]$ as follows:\nFor $\\sigma \\in A_{n-1}$, let $$\\text{cor}_{A_{n-1}}^{A_n}(\\sigma):= \\sum_{\\pi(\\tau)=\\sigma, \\tau \\in A_n}\\tau \\in \\mathbb{Z}_p[A_n].$$\nWe can similarly define $\\text{cor}_{G_{n-1}}^{G_{n}}$ and extend this definition to maps on …",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (n : ℕ) (x : AddMonoidAlgebra ℤ_[p] (An p n)),\n    proj p (res p (n + 1)) (cor p (redA p n) x) =\n      (p : ℤ_[p]) • cor p (redG p n) (proj p (res p n) x)",
+  "solution": {
+    "problem_id": "mo-488582",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-488582.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:44.361217+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:19Z"
+}

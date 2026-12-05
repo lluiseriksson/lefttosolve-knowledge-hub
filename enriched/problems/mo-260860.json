@@ -1,0 +1,36 @@
+{
+  "id": "mo-260860",
+  "title": "discrete spectrum of Schrödinger operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/260860",
+  "module": "OMAStatements.S_mo_260860",
+  "file": "statements/mo-260860.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260860.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $u \\in C^{\\infty}_c(\\mathbb{R})$ and consider the Schrödinger operator $$ L = - \\frac{\\partial^2}{\\partial x^2} + u(x).$$ I am looking for bound state solutions to $L \\psi = - \\kappa^2 \\psi$ as explained below. Since $u(x)$ has compact support, for large $|x|$ the eigenvalue equation looks like $$ - \\frac{\\partial^2 \\psi}{\\partial x^2} + \\kappa^2 \\psi = 0,$$ the solutions to which are linear combinations of $\\mathrm{e}^{\\pm \\kappa x}$. I am interested in the specific solution which is asymptotic to $ \\mathrm{e}^{-\\kappa x}$ as $x \\to +\\infty$. Now, at the other end of the real line, such a solution should be asymptotic to $$ \\alpha(\\kappa) \\mathrm{e}^{\\kappa x} + \\beta(\\kappa) \\mathrm{e}^{-\\kappa x}, \\qquad x \\to -\\infty, $$ and I wish to require that $\\beta(\\kappa) = 0$. I have a feeling that there should only be finitely many values of $\\kappa$ for which this is satisfied, but I don't really have a clue how to prove it. Krein-Rutmann Theorem-like arguments I think may give you that there are only countably many such eigenvalues, but that's a general theorem and I don't see how it should say anything about the particular solutions I am considering.",
+  "lean": "theorem main :\n    ∀ u : ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) u → HasCompactSupport u →\n      {κ : ℝ | Admissible u κ}.Finite",
+  "solution": {
+    "problem_id": "mo-260860",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-260860.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:26.828722+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:29:08Z"
+}

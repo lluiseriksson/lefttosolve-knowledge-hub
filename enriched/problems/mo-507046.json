@@ -1,0 +1,37 @@
+{
+  "id": "mo-507046",
+  "title": "Comparison principle between different elliptic operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/507046",
+  "module": "OMAStatements.S_mo_507046",
+  "file": "statements/mo-507046.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507046.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega$ be a sufficiently smooth bounded domain in $\\mathbb{R}^n$. Let $u_i$ be non-negative functions defined in $\\overline{\\Omega}$ and consider elliptic linear operators in divergence form $L := -\\mathrm{div}(A(x) \\nabla )$, with $A$ uniformly positive.\n\nThe classical comparison principle states that if $L u_1 \\geq L u_2$ in $\\Omega$ and $u_1 \\geq u_2$ on $\\partial \\Omega$, then $u_1 \\geq u_2$ in $\\Omega$. Under what conditions can we get the same conclusion if we compare different operators in our hypothesis, i.e., if $L_1 u_1 \\geq L_2 u_2$?\n\nI initially took an algebraic approach considering $L_i$ as a multiplication operator and ignoring boundary behavior, which points towards a condition like $L_2\\geq L_1$ in some sense. I tried considering the case where $L_2-L_1$ is an elliptic operator and see if a usual maximum/minimum principle argument applies to $(L_2-L_1)(u_2-u_1)$, but this leaves some mixed terms that I'm not really sure how to handle.\n\nAny reference or counterexample would also be greatly appreciated.",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ a b : ℝ, 0 < a → a < b →\n    ∃ u v : Point n → ℝ,\n      ContDiff ℝ ∞ u ∧ ContDiff ℝ ∞ v ∧\n      (∀ x, radiusSq x ≤ 1 → 0 ≤ u x ∧ 0 ≤ v x) ∧\n      (∀ x, radiusSq x = 1 → v x ≤ u x) ∧\n      (∀ x, radiusSq x < 1 → ellipticOp b v x ≤ ellipticOp a u x) ∧\n      ∃ x, radiusSq x < 1 ∧ u x < v x",
+  "solution": {
+    "problem_id": "mo-507046",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-507046.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:53.634115+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:42Z"
+}

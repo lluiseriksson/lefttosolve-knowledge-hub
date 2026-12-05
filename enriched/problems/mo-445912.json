@@ -1,0 +1,37 @@
+{
+  "id": "mo-445912",
+  "title": "Spectrum of 'complexified' Laplace operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/445912",
+  "module": "OMAStatements.S_mo_445912",
+  "file": "statements/mo-445912.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-445912.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M^n,g)$ be a closed Riemannian manifold. Let $\\Delta$ be the Laplace–Beltrami operator acting on scalar functions defined on $M$, and let\n$\\lambda_1 < \\lambda_2 \\leq \\cdots$ be its spectrum.\n\nSay we are now instead looking at complex-valued scalar functions defined on $M$. It seems like for such a function $u: M \\to \\mathbf{C}$, a natural extension of $\\Delta$ would act on $u$ as\n\\begin{equation}\n\\Delta u := \\Delta \\operatorname{Re} u + \\mathrm{i} \\Delta \\operatorname{Im} u.\n\\end{equation}\nIts real eigenvalues exactly coincide with the set $\\{ \\lambda_i \\mid i \\geq 1 \\}$. However for a complex eigenvalue $\\lambda = a + \\mathrm{i} b$ with eigenfunction $u = u_1 + \\mathrm{i} u_2$ the equation becomes the less transparent\n\\begin{equation}\n\\Delta u_1 + (au_1 - bu_2) = 0 \\quad \\text{and} \\quad \n\\Delta u_2 + (a u_2 + b u_1) = 0.\n\\end{equation}\n\nWhat is the (complex) spectrum of this operator? Can it be expressed in terms of $(\\lambda_i \\mid i \\geq 1)$?\n\n• I suspect the answer is well-known (or directly follows from, say, Fourier analysis), but I haven't been able to find it on the web.\n\n• I am ultimately interested in the same question for Schrodinger-type operators like $L = …",
+  "lean": "theorem main :\n    ∀ {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n      (T : V →ₗ[ℝ] V),\n      (∀ x y : V, ⟪T x, y⟫_ℝ = ⟪x, T y⟫_ℝ) →\n      (∀ (a b : ℝ) (x y : V),\n          T x = a • x - b • y →\n          T y = a • y + b • x →\n          (x, y) ≠ (0, 0) →\n          b = 0) ∧\n      (∀ (a b : ℝ),\n          (∃ x y : V,\n            (x, y) ≠ (0, 0) ∧\n            T x = a • x - b • y ∧\n            T y = a • y + b • x) ↔\n          (b = 0 ∧ ∃ v : V, v ≠ 0 ∧ T v = a • v))",
+  "solution": {
+    "problem_id": "mo-445912",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-445912.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:06.001606+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:57Z"
+}

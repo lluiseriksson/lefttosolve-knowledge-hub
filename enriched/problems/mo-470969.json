@@ -1,0 +1,37 @@
+{
+  "id": "mo-470969",
+  "title": "Nilpotent polynomial matrices over $F_q$ - polynomial count variety ? ( Nilpotent cone for Hitchin-Gaudin like integrable system)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470969",
+  "module": "OMAStatements.S_mo_470969",
+  "file": "statements/mo-470969.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470969.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Context: Number of nilpotent $n\\times n $ matrices over $F_q$ is $q^{n(n-1)}$ classical result due to Ph.Hall, M.Gerstenhaber (see very nice exposition by T.Leinster at n-cat-cafe/arxiv) which have been generalized in 70-ies to other Lie algebras and rank restricted cases by R.Steinberg, T.Springer, G.Lusztig and more recently to (anti)symmetric matrices.\n\nSetup: Consider $L(t) = \\sum_{i=0,...,k} L_it^i $ polynomial with $n\\times n$ matrix coefficients, impose condition condition $L(t)$ is nilpotent.\n\nQuestion 1: Is the number of such $L(t)$ polynomial in $q$ ? What can be generating function over $n$ (sizes of matrices) generalizing q-exponential counting formula ? Is the generating function over $k$ (degree of polynom) - rational function (generalizing Peter's Taylor finding on tuples of matrices ) ?\n\nMotivation: We can look on such matrices as Lax matrices of integrable systems. That means $det(L(t)-z) = \\sum_{i,j} H_{i,j}z^i t^j$ functions $H_{i,j}$ Poisson commute with respect to natural Poisson structure $(gl[t]/t^k)^{*}$. Thus by classical theory joint level set $H_{i,j}=C_{i,j}$ is (almost) Jacobian of the \"spectral curve\" ( $\\sum_{i,j} C_{i,j}z^i t^j = 0 $).\n\nSo the case …",
+  "lean": "theorem main : ∀ P : Polynomial ℚ, ∃ (p : ℕ) (hp : p.Prime),\n    P.eval (p : ℚ) ≠ (@count p ⟨hp⟩ : ℚ)",
+  "solution": {
+    "problem_id": "mo-470969",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-470969.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:19.778994+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:52Z"
+}

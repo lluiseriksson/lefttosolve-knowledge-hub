@@ -1,0 +1,36 @@
+{
+  "id": "mo-251794",
+  "title": "Question about norm of projective tensor product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/251794",
+  "module": "OMAStatements.S_mo_251794",
+  "file": "statements/mo-251794.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-251794.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A,B$ be two Banach algebra and $A\\hat{\\otimes} B$ be their projective tensor product. We know that every element $m$ of $A\\hat{\\otimes} B$ has the following representation:\n$$m=\\sum_{n=1}^\\infty x_n\\otimes y_n$$\nfor some $\\{x_n\\}\\subset A,\\{y_n\\}\\subset B$ (which are not unique essentially). Also norm for elements of $A\\hat{\\otimes} B$ is defined by \n$$\\|m\\|=\\inf\\left\\{\\sum_{n=1}^\\infty \\|a_n\\|\\|b_n\\|: m=\\sum_{n=1}^\\infty a_n\\otimes b_n,\\qquad \\{a_n\\}\\subset A,\\{b_n\\}\\subset B\\right\\}.$$\nDefine \n$$am=\\sum_{n=1}^\\infty (ax_n)\\otimes y_n,\\qquad a\\in A.$$\nBy definition we know\n$$\\|am\\|=\\inf\\left\\{\\sum_{n=1}^\\infty \\|a_n\\|\\|b_n\\|: am=\\sum_{n=1}^\\infty a_n\\otimes b_n,\\qquad \\{a_n\\}\\subset A,\\{b_n\\}\\subset B\\right\\}.$$\nNow could we conclude the following statement?\n$$\\|am\\|=\\inf\\left\\{\\sum_{n=1}^\\infty \\|aa_n\\|\\|b_n\\|: m=\\sum_{n=1}^\\infty a_n\\otimes b_n,\\qquad \\{a_n\\}\\subset A,\\{b_n\\}\\subset B\\right\\}.$$\nIf we couldn't, under which condition it is possible?\n\nFor definition of projective tensor product see the following from \"Complete normed algebras\" of Bonsall and Duncan.---Definition 9 to Proposition 12",
+  "lean": "theorem main : ∀ (A B : Type) [NonUnitalNormedRing A] [NormedSpace ℂ A] [IsScalarTower ℂ A A]\n    [SMulCommClass ℂ A A] [CompleteSpace A] [NonUnitalNormedRing B] [NormedSpace ℂ B]\n    [IsScalarTower ℂ B B] [SMulCommClass ℂ B B] [CompleteSpace B]\n    (a : A) (x : ℕ → A) (y : ℕ → B), IsRep x y →\n    projNorm (fun n => a * x n) y = twisted a x y",
+  "solution": {
+    "problem_id": "mo-251794",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-251794.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:24.128146+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:29:11Z"
+}

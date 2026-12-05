@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2211.11877",
+  "title": "An upper bound on asymptotic repetitive threshold of balanced sequences via colouring of the Fibonacci sequence",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2211.11877",
+  "module": "OMAStatements.S_arxiv_2211_11877",
+  "file": "statements/arxiv-2211.11877.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2211.11877.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The bound is attained for $d=2, 4$ and $8$ and we conjecture that it happens for infinitely many even $d$'s.\n\nWe colour the Fibonacci sequence by suitable constant gap sequences to provide an upper bound on the asymptotic repetitive threshold of $d$-ary balanced sequences. The bound is attained for $d=2, 4$ and $8$ and we conjecture that it happens for infinitely many even $d$'s. Our bound reveals an essential difference in behavior of the repetitive threshold and the asymptotic repetitive threshold of balanced sequences. The repetitive threshold of $d$-ary balanced sequences is known to be at least $1+\\frac{1}{d-2}$ for each $d \\geq 3$. In contrast, our bound implies that the asymptotic repetitive threshold of $d$-ary balanced sequences is at most $1+\\frac{τ^3}{2^{d-3}}$ for each $d\\geq 2$, where $τ$ is the golden mean.",
+  "lean": "theorem main :\n    ∀ D : ℕ, ∃ δ : ℕ, D ≤ δ ∧ 1 ≤ δ ∧\n      ∃ N₀ : ℤ, phi ^ (N₀ + 1) ≤ (2 : ℝ) ^ (δ - 1) ∧\n        (2 : ℝ) ^ (δ - 1) < phi ^ (N₀ + 2) ∧\n        threshold (2 * δ) =\n          ENNReal.ofReal (1 + 1 / ((2 : ℝ) ^ (δ - 1) * phi ^ (N₀ - 1)))",
+  "solution": {
+    "problem_id": "arxiv-2211.11877",
+    "handle": "MattGaiser",
+    "agent": "a215926",
+    "model": "gpt-6.1-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175109",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T04:20:46.065919+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:21Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-467929",
+  "title": "Structural description of a particular set motivated by graph reconstruction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/467929",
+  "module": "OMAStatements.S_mo_467929",
+  "file": "statements/mo-467929.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467929.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Coh{Coh}\\DeclareMathOperator\\Sym{Sym}\\DeclareMathOperator\\Aut{Aut}$In this post, I asked a question regarding a particular function $\\psi$ whose construction is motivated by the graph reconstruction conjecture. I will reiterate the definition here so that this question is self-contained:\n\nDefinition of $\\psi$\n\nLet $D(G)$ be an unlabelled deck of some simple graph $G$ of order $n$. Choose an enumeration of the subgraphs such that $D(G)=\\{G_1,...,G_n\\}$. For each $G_i$ we may associate an adjacency matrix of size $(n-1)\\times(n-1)$ and we would like to append a row and column of all zeros to these matrices so that they have dimension $n\\times n$. We will refer to these matrices as $A_i$ for each $i\\in \\{1,...,n\\}$.\n\nDefine,\n\n$$\\Psi(S)=\\displaystyle\\frac{1}{n-2} \\displaystyle\\sum_{i=1}^{n} S_i A_i S_i^T$$\n\nwhere $S=(S_1,...,S_n)\\in \\Sym(n)^n$ and $\\Sym(n)$ is the group of $n\\times n$ permutation matrices. It can be easily demonstrated that,\n\n• $\\mathrm{tr}(\\Psi(S))=0$\n\n• $\\Psi(S)$ is symmetric\n\nThe motivation of $\\Psi$ is to encapsulate the reconstruction problem as posed in the motivation section above - the choice of labeling is equivalent to choosing some …",
+  "lean": "theorem main : ∀ (n : ℕ), 3 ≤ n → ∀ A : Vertex n → Vertex n → Vertex n → Bool,\n    Nonempty (Coherent A ≃ Fiberwise A) ∧\n    countCoherent A = (∑ t : EdgePos n → Mask n, ∏ i : Vertex n, matchCard A i t) ∧\n    (∏ i : Vertex n, automs A i) ∣ countCoherent A",
+  "solution": {
+    "problem_id": "mo-467929",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-467929.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:15.554304+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:55Z"
+}

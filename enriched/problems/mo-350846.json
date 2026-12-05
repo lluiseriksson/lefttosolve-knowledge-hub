@@ -1,0 +1,36 @@
+{
+  "id": "mo-350846",
+  "title": "Global functions on a product of schemes over artinian ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/350846",
+  "module": "OMAStatements.S_mo_350846",
+  "file": "statements/mo-350846.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350846.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a morphism of schemes $f:X\\to S$ with $S=\\text{Spec}(R)$ affine, let's write $A(X)=H^0(X,\\mathcal{O}_X)$. I'm interested in the morphism of $R$-algebras\n$$\nc:A(X)\\otimes_R A(Y)\\to A(X\\times_SY)\n$$\nfor some $X,Y$ over $S$ which I don't want to assume affine or proper. With no affineness condition, the classical case where $c$ is shown to be an isomorphism is when $X\\to S$ is flat and $A(Y)$ is flat (SGA3 I, Lemme 11.1).\n\n I want to prove that $c$ is an isomorphism in the following case: $R$ is an artinian ring with algebraically closed residue field and $X$ and $Y$ are smooth, of finite type, connected if that helps, over $R$.\n\nIn fact in my intended application I have $X=Y=G$ a smooth connected group scheme. Over the residue field, by Chevalley we know $G$ is an extension of an abelian variety by a an affine group scheme, or by the 'dual' Chevalley also an extension of an affine by an anti-affine. But I'm not sure this is relevant in any way.\n\nMy attempts to prove this so far were as follows. If $X,Y$ are both affine, or both proper, then the claim is true. I tried dévissage, that is, $X\\to S$ factors as an affine morphism $X\\to Z$ followed by a proper morphism $Z\\to S$ (for …",
+  "lean": "theorem main :\n    ∀ (R : CommRingCat.{0}) [IsArtinianRing R] [IsLocalRing R]\n      [IsAlgClosed (IsLocalRing.ResidueField R)] (X Y : Scheme.{0})\n      (f : X ⟶ Spec R) (g : Y ⟶ Spec R) [Smooth f] [Smooth g]\n      [QuasiCompact f] [QuasiCompact g] [ConnectedSpace X] [ConnectedSpace Y],\n      IsPushout f.appTop g.appTop (pullback.fst f g).appTop\n        (pullback.snd f g).appTop",
+  "solution": {
+    "problem_id": "mo-350846",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175161",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:20:44.011439+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:23Z"
+}

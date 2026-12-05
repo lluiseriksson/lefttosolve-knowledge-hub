@@ -1,0 +1,36 @@
+{
+  "id": "mo-272552",
+  "title": "Constraint involving a stochastic matrix and its inverse",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/272552",
+  "module": "OMAStatements.S_mo_272552",
+  "file": "statements/mo-272552.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272552.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following feasibility problem:\n\nFind an $n \\times n$ stochastic matrix $L$ such that $L^{-1} M L x$ is a non-negative vector, where $M$ is a known $n \\times n$ positive matrix and $x$ is an $n$-dimensional probability vector (i.e., elements of $x$ add to $1$ and are non-negative).\n\n(By stochastic matrix $L$, I mean each row of $L$ sums to $1$ and each element is non-negative).\n\nCan the above problem be formulated as a convex feasibility problem using Schur complements? To make the problem more tractable, one can add a constraint that $L$ is symmetric positive definite, if required.",
+  "lean": "theorem main : ∃ (n : ℕ) (M : Mat n) (x : Fin n → ℝ),\n    (∀ i j, 0 < M i j) ∧ M.PosDef ∧ (∀ i, 0 ≤ x i) ∧ (∑ i, x i) = 1 ∧\n    ∀ (spd : Bool) (E : Type) [AddCommGroup E] [Module ℝ E]\n      (C : Set E) (f : E →ᵃ[ℝ] Mat n),\n      Convex ℝ C → f '' C ≠ feasible M x spd",
+  "solution": {
+    "problem_id": "mo-272552",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-272552.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:35.092656+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:29:04Z"
+}

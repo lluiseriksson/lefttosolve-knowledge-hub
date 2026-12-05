@@ -1,0 +1,36 @@
+{
+  "id": "mo-71471",
+  "title": "More multinomial type integrals over the hypercube",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/71471",
+  "module": "OMAStatements.S_mo_71471",
+  "file": "statements/mo-71471.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-71471.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question is related to my previous question about integrating the multinomial over the hypercube and the motivation for this question is the same, but the integral is a bit different. Here it is,\n\n$$\\int_{b}^{a}\\cdots\\int_{b}^{a} \\left( \\sum_{i=1}^{n}x_i^2\\right)^k \\left( \\sum_{i=1}^{n}x_i\\right)^m dx_1d x_2\\dots dx_n.$$\n\nRichard Stanley deftly solved the last integral, but this one does not appear to accept the same approach (the $x_i^2$ gets in the way).\n\nI think I might be able to solve it using the partition function, but the solution is going to be terribly ugly. I am hoping that someone knows a tidy solution, or knows good references for solving integrals of this type.",
+  "lean": "theorem main : ∀ (b a : ℝ) (n k m : ℕ),\n    orientedBoxMoment b a n k m = boxTable b a n k m ∧\n    orientedBoxMoment b a n k m =\n      ∑ p ∈ piAntidiag (univ : Finset (Fin n)) k,\n        ∑ q ∈ piAntidiag (univ : Finset (Fin n)) m,\n          (Nat.multinomial univ p : ℝ) * (Nat.multinomial univ q : ℝ) *\n            ∏ i, moment b a (2 * p i + q i)",
+  "solution": {
+    "problem_id": "mo-71471",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-71471.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:06:09.521789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:50Z"
+}

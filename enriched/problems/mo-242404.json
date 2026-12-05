@@ -1,0 +1,36 @@
+{
+  "id": "mo-242404",
+  "title": "The Mahler measure of a binary form and the natural action of a matrix ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/242404",
+  "module": "OMAStatements.S_mo_242404",
+  "file": "statements/mo-242404.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-242404.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F(x,y) = a_0 \\prod_{i=1}^d(x-\\alpha_iy)$ be a binary form of degree $d \\geq 2$ and nonzero discriminant $D(F)$. Define the Mahler measure $M(F)$ of $F$ by\n\n$$M(F) = \\left|a_0\\right| \\prod\\limits_{i=1}^d\\max\\{1,|\\alpha_i|\\}.$$\n\nFurther, for any matrix\n\n$$A = \\left(\\begin{matrix}a & b\\\\c & d\\end{matrix}\\right),$$\n\nwhose entries are integers, define\n\n$$F_A(x,y) = F(ax + by, cx + dy)$$\n\nand let\n\n$$\nM_0(F) = \\inf\\limits_{A \\in \\operatorname{GL}_2(\\mathbb Z)}\\{M(F_A)\\}.\n$$\n\nLet $B$ be a matrix with integer entries such that $|\\det(B)| > 1$. I wonder if there exist a good upper bound or a lower bound on\n\n$$M_0(F_B) = \\inf\\limits_{A \\in \\operatorname{GL}_2(\\mathbb Z)}\\{M(F_{BA})\\},$$\n\nwhich possibly involve $\\det(B), M_0(F)$ or $D(F)$.",
+  "lean": "theorem main : ∀ (d : ℕ), 2 ≤ d → ∀ a : ℂ, a ≠ 0 → ∀ z : Fin d → ℂ,\n    Function.Injective z → ∀ B : Mat, 1 < |B.det| →\n    reduced a z B ≤ ((|B.det| : ℤ) : ℝ) ^ d * reduced a z 1",
+  "solution": {
+    "problem_id": "mo-242404",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-242404.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:19.721659+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:25Z"
+}

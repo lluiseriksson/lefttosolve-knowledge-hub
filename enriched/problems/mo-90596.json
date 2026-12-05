@@ -1,0 +1,37 @@
+{
+  "id": "mo-90596",
+  "title": "finding rank-3 tensors compatible with a rank-2 tensor projection",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/90596",
+  "module": "OMAStatements.S_mo_90596",
+  "file": "statements/mo-90596.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-90596.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in the following problem: Consider a rank-3 symmetric tensor $\\boldsymbol{\\sigma}$ with $\\sigma_{ijk}$ where $\\sigma_{ijk}$ can be 0 or 1, and the symmetry is with respect to any permutation of the indices, so $\\sigma_{ijk}=\\sigma_{jik}=\\sigma_{ikj}=\\sigma_{kij}=\\sigma_{jki}=\\sigma_{kji}$. The tensor is cubic in size, with indices $i,j,k$ all running from 1 to $N$.\n\nNow, define a rank-2 tensor $\\boldsymbol{\\Omega}$ (of size $N\\times N$) with the following rule $\\Omega_{ij}=\\sum_k\\sigma_{ijk}$. Assume one knows all the values $\\Omega_{ij}$ for all $i,j$, but not those of $\\sigma_{ijk}$.\n\nBroadly speaking, how much can one know about $\\boldsymbol{\\sigma}$ on the basis of having complete knowledge of $\\boldsymbol{\\Omega}$, provided one knows that $\\sigma_{ijk}$ can be 0 or 1, as well as the rule $\\Omega_{ij}=\\sum_k\\sigma_{ijk}$? In other words, I think there are multiple tensors $\\boldsymbol{\\sigma}$ producing the same $\\boldsymbol{\\Omega}$, but I would like to find a way to narrow those down. \n\nWhat is the relevant literature on this kind of problem? Does it relate to copulas and Frechet classes?\n\nThanks",
+  "lean": "theorem main : ∀ (I : Type) [Fintype I] (Ω : Option I → Option I → ℤ) (a : Arr I),\n    (((∀ i j, Ω i j = Ω j i) ∧ Sym a ∧ (∀ i j k, Bit (a i j k)) ∧\n      (∀ i j, Bit (u Ω a i j)) ∧ (∀ i, Bit (v Ω a i)) ∧ Bit (w Ω a)) ↔\n      ∃ b, Extends Ω a b) ∧ (∀ b c, Extends Ω a b → Extends Ω a c → b = c)",
+  "solution": {
+    "problem_id": "mo-90596",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-90596.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:06:22.339942+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:49Z"
+}

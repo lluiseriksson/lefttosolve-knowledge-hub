@@ -1,0 +1,37 @@
+{
+  "id": "mo-430389",
+  "title": "Complexity of modulus of convergence of Baire 1 function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/430389",
+  "module": "OMAStatements.S_mo_430389",
+  "file": "statements/mo-430389.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430389.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A Baire 1 function on the reals is the pointwise limit of a sequence of continuous functions. Assuming a bounded Baire 1 function on the unit interval, can we say anything about the modulus of convergence? In particular does such a modulus always belong to a certain (nice) space?\n\n(PS: to be absolutely clear, let $f:[0,1]\\rightarrow [0,1]$ be a given Baire 1 function, i.e. there is a sequence $(f_n)_{n \\in \\mathbb{N}}$ of continuous function $f_n:[0,1]\\rightarrow [0,1]$ such that for all $x\\in [0,1]$, we have\n$$\n(\\forall x \\in [0,1], \\epsilon>0)(\\exists n)(\\forall m\\geq n)(|f_m(x)-f(x)|<\\epsilon).\n$$\nA modulus of convergence is any function $\\Psi:[0,1]^2 \\rightarrow \\mathbb{N}$ sich that $\\Psi(x,\\epsilon)$ is a number $n$ as in the above formula.",
+  "lean": "theorem main : ∀ (u : ℕ → I → I) (f : I → I), (∀ n, Continuous (u n)) →\n    (∀ x, Filter.Tendsto (fun n => u n x) Filter.atTop (nhds (f x))) →\n    ∃ Ψ : I × I → ℕ, LowerSemicontinuous Ψ ∧\n      ∀ x ε : I, 0 < ε.val → ∀ m ≥ Ψ (x, ε), dist (u m x) (f x) < ε.val",
+  "solution": {
+    "problem_id": "mo-430389",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-430389.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:04:58.229057+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:58Z"
+}

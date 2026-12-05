@@ -1,0 +1,36 @@
+{
+  "id": "mo-460930",
+  "title": "Has anyone studied factoring as a CO-product?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/460930",
+  "module": "OMAStatements.S_mo_460930",
+  "file": "statements/mo-460930.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460930.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In factorization, like integer factorization, you start with an integer and end up with a kind-of list of pairs of other elements, namely the factors.\n\nI want to explore the \"Co-ness\" of this.\n\nMy first thoughts were that you can define a comultiplication and hence, perhaps, a comonoid on the natural numbers.\n\nThoughts came to mind, like \"Every commutative monoid admits a comonoid structure.\". I think that's surely false, it's probably not even true on naturals or integers. But then I see here that comonoid is defined in every monoidal category, but it just doesn't match the idea of factoring.\n\nMy mind then wondered about a comonad: \"the factor-list functor admits a comonad structure.\". Where the functor takes a set to the set of all factor lists of the elements. Again probably false, a good definition of the functor probably doesn't exist. It's tantalizing.\n\nSince the EM category of the multiset monad on Set is commutative monoids, I want to see what I can do with the \"co\" of this. This starts with a conjecture: \"The multiset functor on Set admits a comonad structure\". We want to see this as factoring. Given a set of multisets as factors, $\\mu: M \\rightarrow M \\cdot M$, is given …",
+  "lean": "theorem main : ∃ G : Comonad (Type), Nonempty (G.toFunctor ≅ ofTypeFunctor Multiset)",
+  "solution": {
+    "problem_id": "mo-460930",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-460930.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:10.185122+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T04:28:56Z"
+}
