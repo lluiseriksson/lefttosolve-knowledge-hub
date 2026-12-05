@@ -1,0 +1,37 @@
+{
+  "id": "mo-339470",
+  "title": "Lusztig's $q$-analog of weight multiplicity with product formula",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/339470",
+  "module": "OMAStatements.S_mo_339470",
+  "file": "statements/mo-339470.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339470.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For partitions $\\lambda, \\mu \\vdash n$, the Kostka-Foulkes polynomial $K_{\\lambda,\\mu}(q)$, a $q$-analog of the Kostka coefficient $K_{\\lambda,\\mu}$, has a combinatorial description, due to Lascoux and Schützenberger, as\n$$ K_{\\lambda,\\mu}(q) = \\sum_{T} q^{\\mathrm{charge}(T)},$$\nwhere the sum is over semistandard Young tableaux of shape $\\lambda$ and content $\\mu$. In the case of standard tableaux, charge is basically the same as major index (maybe we need to consider cocharge instead); at any rate, what is true is that if $\\mu=(1,1,\\ldots,1)$, then we have the $q$-hook length formula (due to Stanley) which gives a product formula for $K_{\\lambda,\\mu}(q)$:\n$$ K_{\\lambda,\\mu}(q) = \\sum_{\\textrm{$T$ a SYT of shape $\\lambda$}} q^{\\mathrm{maj}(T)}= \\frac{[n]!_q}{\\prod_{u\\in\\lambda} [h(u)]_q}.$$\n\nThe Kostka-Foulkes polynomials are the Type A version of Lusztig's $q$-analog of weight multiplicity (see papers of Lusztig and Joseph-Letzter-Zelikson cited below for the definition of these). As I understand it, giving a combinatorial description of these in other types as a statistical generating function over tableaux analogous to the charge formula is a pretty difficult problem. This …",
+  "lean": "theorem main : ∀ L a b : ℕ, 0 < b → b ≤ a → 2*a ≤ L →\n    mult L a b = X ^ a * qint (b+1) ∧ (mult L a b).eval 1 = (b:ℤ)+1",
+  "solution": {
+    "problem_id": "mo-339470",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-339470.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T12:08:30.258625+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:46:41Z"
+}

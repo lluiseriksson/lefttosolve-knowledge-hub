@@ -1,0 +1,36 @@
+{
+  "id": "mo-350956",
+  "title": "Computations of Bredon homology of $S(1+\\sigma)$ with Universal Coefficient S.S",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/350956",
+  "module": "OMAStatements.S_mo_350956",
+  "file": "statements/mo-350956.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350956.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What I am trying to do is to compute $\\mathbb{Z}$-graded Bredon homology of $S(1+\\sigma)$ over $Q\\times\\Sigma_2$, where\n\n• $Q$ is a cyclic group of order 2\n\n• $\\sigma$ is its real sign representation\n\n• $\\Sigma_2$ is acting on $S(1+\\sigma)$ by antipodal action.\n\nIn particular, different notation for a cyclic group of order 2 is used to emphasize different actions. To make notation more legible, let's put $S:=S(1+\\sigma)$. Its Bredon homology with $\\underline{\\mathbb{F}}_2$ coefficients is given by $H^{Q\\times\\Sigma_2}_0(S;\\underline{\\mathbb{F}}_2)=\\mathbb{F}_2\\oplus\\mathbb{F}_2$ and $H^{Q\\times\\Sigma_2}_1(S;\\underline{\\mathbb{F}}_2)=\\mathbb{F}_2$.\n\nI may compute this homology also by the Universal Coefficient Spectral Sequence, which is given by \n$$\nE^2_{p,q}=Tor^{\\mathcal{O}_{Q\\times\\Sigma_2}}_p\\left(H_q(S^\\bullet),\\underline{\\mathbb{F}}_2\\right)\\Rightarrow H^{Q\\times\\Sigma_2}_{p+q}(S;\\underline{\\mathbb{F}}_2)\n$$\n\nSingular homology here is taken with integral coefficients. (Using this method is a little bit of overkill, but this is supposed to be a toy example for further calculations).\n\nI have inputs of the $E^2$ page computed - they are given …",
+  "lean": "theorem main : ∀ (d : (p : ℕ) → V (rowZero (p+2)) →ₗ[F] V (p+1)),\n    (∀ p, Module.finrank F (LinearMap.ker (d p)) +\n      Module.finrank F (V (p+2) ⧸ LinearMap.range (d (p+1))) = abutment (p+2)) →\n    ∀ p, Function.Bijective (d p)",
+  "solution": {
+    "problem_id": "mo-350956",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-350956.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:08:46.26161+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:46:40Z"
+}

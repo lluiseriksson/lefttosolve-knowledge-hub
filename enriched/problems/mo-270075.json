@@ -1,0 +1,37 @@
+{
+  "id": "mo-270075",
+  "title": "Littlewood-Richardson sequences and Littlewood-Richardson coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/270075",
+  "module": "OMAStatements.S_mo_270075",
+  "file": "statements/mo-270075.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-270075.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking for a proof or a reference for the following statement, I give the definitions below:\n\n There exists a Littlewood-Richardson sequence of type $(\\alpha, \\beta, \\lambda)$ if and only if $c_{\\alpha, \\beta}^{\\lambda}\\not = 0$.\n\nLet $A = [\\alpha^0, \\alpha^1, \\cdots, \\alpha^r]$ be a sequence of partitions. $A$ is Littlewood-Richardson (or a L-R sequence) if\n\n1) for $h=1,2,\\cdots , r$ we have $0 \\leq \\alpha_i^h - \\alpha_i^{h-1} \\leq 1$ for every $i$.\n\n2) for $h=2, \\cdots, r$ we have $\\sum_{i \\geq k} (\\alpha_i^h - \\alpha_i^{h-1}) \\leq \\sum_{i \\geq k} (\\alpha_i^{h-1} - \\alpha_i^{h-2})$ for every $k$. \n\nif $\\alpha = \\alpha^0$, $\\alpha^r = \\lambda$, $|\\alpha^h| - |\\alpha^{h-1}| = m_h$, and $\\overline{\\beta} = (m_1, m_2, \\cdots, m_r, 0, \\cdots)$ we call $A$ a L-R sequence of type $(\\alpha, \\beta, \\lambda)$. \n\n($\\overline{\\beta}$ being the conjugate partition to $\\beta$).\n\nThanks!",
+  "lean": "theorem main : ∀ {n r} (a b l : Shape n), Antitone a → Antitone b → Antitone l → (∀ i, b i ≤ r) → (seq a b l r ↔ coeff a b l r ≠ 0)",
+  "solution": {
+    "problem_id": "mo-270075",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-270075.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:06:57.732379+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:46:46Z"
+}

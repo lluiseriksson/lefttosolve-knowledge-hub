@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 208,
-  "last_cycle_utc": "2026-12-05T12:36:00Z",
-  "last_total_solved": 38772,
+  "cycles_run": 209,
+  "last_cycle_utc": "2026-12-05T12:46:59Z",
+  "last_total_solved": 38784,
   "last_by_outcome": {
     "open": 2693,
-    "pending": 10140,
+    "pending": 10144,
     "misstated": 1918,
     "known": 7952,
     "warmup": 82,
-    "step": 15987
+    "step": 15995
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -8962,6 +8962,7 @@
     "Erdos208.erdos_208.parts.i.R1.H2.R2.H1",
     "Erdos208.erdos_208.parts.ii.R1.H1",
     "Erdos208.erdos_208.variants.log_bound.R1.H1",
+    "Erdos208.erdos_208.variants.log_bound.R1.H2.R1.H1",
     "Erdos208.erdos_208.variants.log_bound.R2.H1",
     "Erdos21.erdos_21.variants.lower",
     "Erdos21.erdos_21.variants.small_values",
@@ -17028,6 +17029,7 @@
     "arxiv-2611.19589",
     "arxiv-2611.19659",
     "arxiv-2611.20784",
+    "arxiv-2611.22414.R1.H3",
     "arxiv-2611.22656",
     "arxiv-2611.25447",
     "arxiv-2611.26644",
@@ -17707,6 +17709,7 @@
     "mo-140078",
     "mo-140084",
     "mo-140151",
+    "mo-140162",
     "mo-140219",
     "mo-140259",
     "mo-140292",
@@ -17887,6 +17890,7 @@
     "mo-155630",
     "mo-155708",
     "mo-155757",
+    "mo-155778",
     "mo-155837",
     "mo-155841",
     "mo-156106",
@@ -22139,6 +22143,7 @@
     "mo-396143",
     "mo-396178",
     "mo-396186",
+    "mo-396219",
     "mo-396229",
     "mo-396281",
     "mo-396309",
@@ -22199,6 +22204,7 @@
     "mo-401148",
     "mo-401156",
     "mo-40121",
+    "mo-401213",
     "mo-401217",
     "mo-401222",
     "mo-401707",
@@ -28130,6 +28136,8 @@
     "oeis-a128746",
     "oeis-a128750",
     "oeis-a128760",
+    "oeis-a128760.R1.H1",
+    "oeis-a128760.R1.H2",
     "oeis-a128828",
     "oeis-a128939",
     "oeis-a128957",
@@ -35149,6 +35157,7 @@
     "oeis-a308324.R1.H1",
     "oeis-a308355",
     "oeis-a308359",
+    "oeis-a308403.R1.H1",
     "oeis-a308471",
     "oeis-a308566.R1.H1",
     "oeis-a308584.R1.H1",
@@ -36243,6 +36252,7 @@
     "oeis-a337856",
     "oeis-a337868",
     "oeis-a337912",
+    "oeis-a337924.R1.H2",
     "oeis-a337945",
     "oeis-a337948",
     "oeis-a337949",
@@ -37098,6 +37108,7 @@
     "oeis-a362866",
     "oeis-a362884",
     "oeis-a362946",
+    "oeis-a363011.R1.H2",
     "oeis-a363082",
     "oeis-a363104",
     "oeis-a363151",
@@ -37221,6 +37232,7 @@
     "oeis-a364919",
     "oeis-a364933",
     "oeis-a364969.R1.H1",
+    "oeis-a365020.R2.H2",
     "oeis-a365025",
     "oeis-a365026",
     "oeis-a365027",
@@ -38914,21 +38926,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 109,
-      "utc": "2026-12-04T14:05:34Z",
-      "total_solved": 34259,
-      "new_absorbed": 6,
-      "enriched_now": 22,
-      "by_outcome": {
-        "open": 2693,
-        "pending": 7729,
-        "misstated": 1918,
-        "known": 7816,
-        "warmup": 82,
-        "step": 14021
-      }
-    },
-    {
       "cycle": 110,
       "utc": "2026-12-04T14:16:17Z",
       "total_solved": 34260,
@@ -40411,6 +40408,21 @@
         "known": 7952,
         "warmup": 82,
         "step": 15987
+      }
+    },
+    {
+      "cycle": 209,
+      "utc": "2026-12-05T12:46:59Z",
+      "total_solved": 38784,
+      "new_absorbed": 12,
+      "enriched_now": 27,
+      "by_outcome": {
+        "open": 2693,
+        "pending": 10144,
+        "misstated": 1918,
+        "known": 7952,
+        "warmup": 82,
+        "step": 15995
       }
     }
   ]

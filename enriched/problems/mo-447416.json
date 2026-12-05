@@ -1,0 +1,37 @@
+{
+  "id": "mo-447416",
+  "title": "Persistence of KAM tori as a function of dimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/447416",
+  "module": "OMAStatements.S_mo_447416",
+  "file": "statements/mo-447416.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447416.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have tried posting this question in MSE, but I think it might be too technical so I'm trying again here.\n\nIn KAM theory one tries to describe the persistence of quasi-periodic motion when an integrable system is perturbed in a non-integrable way. Most physicists thought integrability would be instantaneously destroyed by any infinitesimal perturbation, a result that turned out to be theoretically wrong but, practically, is hard to argue against. The precise and deep statements of KAM theory were valuable for dealing with systems with only a few degrees of freedom, and played an important role in understanding both the classical and the quantum structures of the helium atom. However, in the context in which most physicists before Kolmogoroff's proof were referring to, namely the realm of systems with a huge number of degrees of freedom, the KAM theorem remains a result to be ignored: perturbations are indeed assumed to create ergodicity, which is wrong due to the measure of regular regions being non-zero for any perturbation strength. (this troubles some mathematicians, but physicists categorically don't care at all)\n\nWhat I would like to do is to justify this approach by showing …",
+  "lean": "theorem main : ∀ γ : ℝ, 0 < γ → γ < 1 →\n    (∀ n : ℕ, volume (good n γ) ≤ (ENNReal.ofReal (1-γ))^n) ∧\n    Tendsto (fun n => volume (good n γ)) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-447416",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-447416.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:10:06.498399+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:46:33Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-429172",
+  "title": "On the zero-dimensional strata of the Fulton-MacPherson conpactification",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/429172",
+  "module": "OMAStatements.S_mo_429172",
+  "file": "statements/mo-429172.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429172.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\operatorname{Conf}_n(\\mathbb{R})$ be the configuration space of $n$ marked points on the real line. What is the difference between $\\operatorname{Conf}_n(\\mathbb{R})$ and the locus of zero-dimensional strata $\\overline{\\operatorname{Conf}}_n^0(\\mathbb{R})$ of the Fulton-MacPherson compactification $\\overline{\\operatorname{Conf}}_n(\\mathbb{R})$?",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → (conf n).Nonempty ∧\n    ∀ (p : Pos n × Screen n) (hp : p ∈ fm n),\n      ¬ IsOpen ({(⟨p, hp, by simp, rfl, by simp⟩ : stratum p)} : Set (stratum p))",
+  "solution": {
+    "problem_id": "mo-429172",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-429172.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:09:39.902786+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:46:33Z"
+}

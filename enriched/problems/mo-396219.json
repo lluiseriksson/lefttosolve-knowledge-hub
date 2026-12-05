@@ -1,0 +1,36 @@
+{
+  "id": "mo-396219",
+  "title": "Finite-dimensional irreducible representations of 2-loop quiver",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/396219",
+  "module": "OMAStatements.S_mo_396219",
+  "file": "statements/mo-396219.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396219.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What are the finite-dimensional irreducible representations of the quiver with one vertex and two loops?",
+  "lean": "theorem main :\n    ∀ (K : Type*) (V : Type*) (W : Type*) [Field K]\n      [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]\n      [FiniteDimensional K V] [FiniteDimensional K W]\n      (p : LoopPair K V) (q : LoopPair K W),\n      (PairSimple p ↔ Passes p) ∧\n      (PairSimple p → ∃ c : LoopPair K (Fin (Module.finrank K V) → K),\n        Passes c ∧ PairIso p c) ∧\n      (Passes p → Passes q →\n        (PairIso p q ↔ ∃ f : V →ₗ[K] W, f ≠ 0 ∧ Intertwines p q f))",
+  "solution": {
+    "problem_id": "mo-396219",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193629",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:37:20.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:46:47Z"
+}

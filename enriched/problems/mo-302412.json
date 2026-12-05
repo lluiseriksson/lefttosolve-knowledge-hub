@@ -1,0 +1,37 @@
+{
+  "id": "mo-302412",
+  "title": "Fixed point set with non-empty interior",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/302412",
+  "module": "OMAStatements.S_mo_302412",
+  "file": "statements/mo-302412.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302412.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be an infinite compact separable Hausdorff metric group, and $H\\subset G$ a closed subgroup, such that the left $G$-action on $G/H$ is effective (i.e., $H$ doesn't contain a non-trivial closed normal subgroup of $G$). For every closed subgroup $K\\subset G$ let $G/H^K\\subset G/H$ be the fixed point set of $K$ in $G/H$, which is a closed subset.\n\nQuestion:\n\nUnder which circumstances can $G/H^K$ have a non-empty interior for $K\\neq\\{1\\}$? We may assume $G/H$ to be connected, although I am not sure that this is critical.\n\nDiscussion:\n\nIf $G$ is Lie then its action on $G/H$ is by analytic diffeomorphisms. An analytic map that is identity in a neighbourhood would be such on the entire connected component, I think. Thus $G/H^K$ either contains no neighbourhoods or occupies an entire connected component.\n\nIn the general case above, $G/H^K$ with non-empty interior still sounds pathological to me, but I haven't found a good description of that pathology so far.\n\nThank you.",
+  "lean": "theorem main : ∀ (G : Type*) [Group G] [MetricSpace G] [IsTopologicalGroup G]\n    [Infinite G] [CompactSpace G] [TopologicalSpace.SeparableSpace G] (H K : Subgroup G),\n    IsClosed (H : Set G) → FaithfulSMul G (G ⧸ H) → IsClosed (K : Set G) → K ≠ ⊥ →\n    ((interior {x : G ⧸ H | ∀ k ∈ K, k • x = x}).Nonempty ↔\n      ∃ U : Set G, IsOpen U ∧ U.Nonempty ∧ ∀ g ∈ U, ∀ k ∈ K, g⁻¹ * k * g ∈ H)",
+  "solution": {
+    "problem_id": "mo-302412",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-302412.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:07:36.556632+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:46:45Z"
+}

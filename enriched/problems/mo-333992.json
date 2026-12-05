@@ -1,0 +1,36 @@
+{
+  "id": "mo-333992",
+  "title": "Why not replace reflection by bounded reflection in Muller's approach?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/333992",
+  "module": "OMAStatements.S_mo_333992",
+  "file": "statements/mo-333992.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333992.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Bounded Reflection: If $\\phi$ is a formula in the language of set theory [i.e.; $\\small \\sf FOL(=,\\in)$], in which all and only symbols $``x,x_1,..,x_n\"$ occur free, and $\\phi^V$ is the formula obtained by merely bounding all quantifiers in $\\phi$ by $V$, then all closures of: $$x_1,..,x_n \\in V \\land \\exists x (\\phi) \\to \\exists x \\in V (\\phi^V) $$; are axioms.\n\nNow if we add this principle to the axioms of Extensionality and $\\subset$-Closure, that is: $V$ is closed under subclass relation $\\subset$; and Separation [using any formula], and Regularity, both over all classes. Then it appears to me that $V \\models ZF$\n\n My question here is: does this theory prove that $V$ is inaccessible?\n\nI personally suspect that it does not. My point here is that if my suspicion turns to be true, then this theory would have been the one that most capture Muller's principles about a foundational theory for mathematics, rather than just extending Ackermann's class theory with a class separation schema as he did. Since in that case we won't have $V$ being a model of $ZF$, thus lacking a very desirable thing to have if our class theoretic based category theory is to be sufficient [in Muller's sense] …",
+  "lean": "theorem main : ∃ o : Ordinal.{0}, let V := ZFSet.vonNeumann o\n  (∀ {n} (p : F (n+1)) (a : Fin n → ZFSet.{0}), (∀ i, a i ∈ V) →\n    (∃ x, Sat (fun _ => True) p (Fin.cons x a)) →\n    ∃ x ∈ V, Sat (fun y => y ∈ V) p (Fin.cons x a)) ∧\n  ¬ ∃ k : Cardinal.{0}, k.IsInaccessible ∧ k.ord = o",
+  "solution": {
+    "problem_id": "mo-333992",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-333992.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:08:12.363703+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:46:43Z"
+}

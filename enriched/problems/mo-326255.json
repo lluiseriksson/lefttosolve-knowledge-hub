@@ -1,0 +1,36 @@
+{
+  "id": "mo-326255",
+  "title": "About Pogorelov-Nadirashvili-Yuan's local isometric embedding counterexample",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/326255",
+  "module": "OMAStatements.S_mo_326255",
+  "file": "statements/mo-326255.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326255.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Pogorelov's paper \"An example of a two-dimensional Riemannian metric admitting no local realization in E3. Dokl. Akad. Nauk SSSR Tom 198(1), 42–43 (1971); English translation in Soviet Math. Dokl. 12, 729–730 (1971) 123\" and Nadirashvili-Yuan's paper \"Improving Pogorelov's isometric embedding counterexample. Calc. Var. Partial Differential Equations 32 (2008), no. 3, 319–323. 53C45\", there is one local isometric embedding counterexample for $C^{2,1}$ Riemannian metric. As far as I know, those two papers are the only source for such counterexample for local isometric embedding.\n\nThere is a crucial estimate about graph's second derivatives: $\\min_{-c\\leq t_1\\leq c} h_{11}(t_1, b)\\leq (M- m)\\frac{b^2}{c^2}$ (see page 322 of Nadirashvili-Yuan's paper). I can not verify this estimate. \n\nDid anyone verify the above counterexample in details or know how to get the above estimate?",
+  "lean": "theorem main : ∀ (h : ℝ → ℝ → ℝ) (c b m M : ℝ), 0 < c → 0 < b →\n  (∀ x ∈ Icc (-c) c, h x 0 = 0 ∧ deriv (h x) 0 = 0) →\n  (∀ x ∈ Icc (-c) c, ∀ y ∈ Icc 0 b, DifferentiableAt ℝ (h x) y ∧\n    DifferentiableAt ℝ (deriv (h x)) y ∧ m ≤ deriv (deriv (h x)) y ∧ deriv (deriv (h x)) y ≤ M) →\n  (∀ x ∈ Icc (-c) c, DifferentiableAt ℝ (fun z => h z b) x ∧ DifferentiableAt ℝ (deriv (fun z => h z b)) x) →\n  ∃ x ∈ Icc (-c) c, deriv (deriv (fun z => h z b)) x ≤ (M-m)*b^2/c^2",
+  "solution": {
+    "problem_id": "mo-326255",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-326255.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T12:08:09.983203+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:46:43Z"
+}

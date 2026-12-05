@@ -1,0 +1,37 @@
+{
+  "id": "mo-368429",
+  "title": "When does a group and its pro-algebraic completion have equivalent categories of arbitrary representations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/368429",
+  "module": "OMAStatements.S_mo_368429",
+  "file": "statements/mo-368429.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368429.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the following everything is over some field $k$.\n\nLet $G$ be a discrete group. We write $G^{\\text{alg}}$ for its pro-algebraic completion. The latter is a pro-affine pro-algebraic group which arises as the Tannakian dual to the category $\\mathrm{Rep}_{\\text{fd}}(G)$ of finite-dimensional $G$-representations. By definition there is an equivalence of categories\n$$\n\\mathrm{Rep}_{\\text{fd}}(G)\\simeq \\mathrm{Rep}_{\\text{fd}}(G^\\text{alg}).\n$$\nUnder what conditions does this lift to an equivalence of categories of possibly-infinite dimensional representations?",
+  "lean": "theorem main : (rational k G).ι.IsEquivalence ↔ Finite G",
+  "solution": {
+    "problem_id": "mo-368429",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-368429.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:08:59.607983+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:46:39Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-401213",
+  "title": "Irreducible dimensions generating function for Lie algebra $\\mathfrak{sl}_n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/401213",
+  "module": "OMAStatements.S_mo_401213",
+  "file": "statements/mo-401213.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401213.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\lambda = \\sum_{i = 1}^{n - 1} m_i \\omega_i$ be the highest weight of irreducible representation $V(\\lambda)$ of Lie algebra $\\mathfrak{sl}_n$. As we know from the Weyl formula,\n$$\\dim V(\\lambda) = \\prod\\limits_{i \\leq j} \\frac{m_i + ... + m_j + j - i + 1}{j - i + 1}.$$\nConsider the multivariate generating function in variables $z_1, ..., z_{n - 1}$\n$$g_n(z) = \\sum\\limits_{\\lambda} \\dim V(\\lambda)z^{\\lambda}.$$\nFor example,\n$$g_2(z_1) = \\frac{1}{1 - z_1},\\hspace{1cm} g_3(z_1, z_2) = \\frac{1 - z_1z_2}{(1 - z_1)^2(1 - z_2)^2},$$\n$g_4(z_1, z_2, z_3)$ is less compact, but i can provide it.\n\nThe denomenator is always given by $\\prod_{i=1}^{n - 1} (1 - z_i)^{i(n - i - 1) + 1}$. I computed the number of terms in the numerator (weighted by coefficients), it is given by the sequence $1, 2, 36, 9836, ...$ which does not appear on OEIS.\n\nQuestion: Is there a combinatorial interpretation for numerator of this generating function? Even if someone presents combinatorial objects counted by the sequence $1, 2, 36, 9836, ...$, then it would already be interesting.\n\nMotivation: If we restrict to representations of the form $V(m_i\\omega_i)$ (corresponding to rectangular diagrams), or …",
+  "lean": "theorem main :\n    (∀ (r : ℕ) (m : Fin r → ℕ), (Nat.card (FlagChains.Multichain\n      (supports (r+1)) color m) : ℚ) = FlagWeyl.weyl m) ∧\n    (∀ (r : ℕ) (d : Fin r →₀ ℕ), (FlagAnswer.cleared r).coeff d =\n      ∑ C ∈ supports (r+1),\n        ∑ A : (i : Fin r) → Finset (Fin (FlagAnswer.power i - FlagChains.profile color C i)),\n          if (∀ i, d i = FlagChains.profile color C i + (A i).card) then\n            (-1:ℤ)^(∑ i, (A i).card) else 0)",
+  "solution": {
+    "problem_id": "mo-401213",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12896#proofs/mo-401213.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:29:20.040726+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:46:28Z"
+}
