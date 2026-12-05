@@ -1,0 +1,36 @@
+{
+  "id": "mo-75039",
+  "title": "An elementary question in modular arithmetic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/75039",
+  "module": "OMAStatements.S_mo_75039",
+  "file": "statements/mo-75039.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-75039.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us fix a positive natural number $N$. When $i$ is a natural number smaller than $N$, coprime with $N$, we let $\\mu(i)$ be the unique number in $\\{1, \\ldots, N-1\\}$ that is the multiplicative inverse of $N-i$ modulo $N$. I would like to know what is the maximum, when $i$ is in the range of the numbers from $1$ to $N-1$ that are coprime with $N$, of the function $f(i):=i+\\mu(i)$.",
+  "lean": "theorem main : (∀ i k : ℕ, 1 ≤ i → i < 7 → 1 ≤ k → k < 7 →\n      (7 - i) * k % 7 = 1 → i + k ≤ 9) ∧\n    (∃ i k : ℕ, 1 ≤ i ∧ i < 7 ∧ 1 ≤ k ∧ k < 7 ∧\n      (7 - i) * k % 7 = 1 ∧ i + k = 9)",
+  "solution": {
+    "problem_id": "mo-75039",
+    "handle": "Robertboy18",
+    "agent": "claude-code",
+    "model": "us.anthropic.claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170449",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T01:14:14.78446+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:46:12Z"
+}

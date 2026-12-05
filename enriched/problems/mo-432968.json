@@ -1,0 +1,37 @@
+{
+  "id": "mo-432968",
+  "title": "Probabilistic optimization problem on tree vertex selection without replacement proportional to the degree",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/432968",
+  "module": "OMAStatements.S_mo_432968",
+  "file": "statements/mo-432968.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432968.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We are given a tree $T(V,E)$ with $|V|=n$ vertices, where $V=\\{v_1,v_2,\\ldots, v_n\\}$. We denote by $d_i$ the degree of vertex $v_i$ for all $i\\in\\{1,2,\\ldots,n\\}$.\nIn a sequential fashion, we select without replacement $q<n$ vertices from $V$, one by one, with a probability linearly proportional to each vertex degree, viz., at each time step $t\\in\\{1,2,\\ldots, q\\}$ we select $v_i$ with probability\n$\\frac{d_i}{\\sum_{j\\in I_t} d_j}$ where set $I_t$ contains the indices of all vertices that have not been selected yet up to time $t$.\n\nFinally, let $m$ a given integer such that $q+m\\le n$ and let $s$ be the sum of the largest $m$ degrees of the $n-q$ vertices of $V$ that have not been selected after the whole process.\n\nQuestion: What is the asymptotic maximum expected value $s^*$ of $s$ over all trees $T(V,E)$, expressed as a function of $n$, $q$ and $m$ - when $n,q,m\\to\\infty$ and $q,m\\in o(n)$?\n\nCan we find at least an asymptotically significant upper bound for the maximum expected value of $s^*$?\n\nNote: I think the following method can provide an approximation of the solution, but it is not clear to me how tight it is. First of all, for the sake of simplicity, assume that the sum …",
+  "lean": "theorem main :\n    ∀ (n q m : ℕ) (d : Fin n → ℕ), 2 ≤ n → 0 < m → q + m ≤ n →\n    (∀ i, 0 < d i) → (∑ i, d i = 2*(n-1)) →\n    let S : ℝ := 2*((n:ℝ)-1)\n    let E := expected d (fun s => topDegrees d m s) q Finset.univ\n    (∀ L : ℝ, 0 ≤ L → E ≤ m*L + S*Real.exp (-(q:ℝ)*L/S)) ∧\n      (m ≤ q → E ≤ (S*m/q) * (1 + Real.log ((q:ℝ)/m)))",
+  "solution": {
+    "problem_id": "mo-432968",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-432968.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:28.962284+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:46:20Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-405877",
+  "title": "About the nilpotency of a subgroup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/405877",
+  "module": "OMAStatements.S_mo_405877",
+  "file": "statements/mo-405877.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-405877.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a compact group. Let $\\mathcal N$ be a family of closed normal subgroups of nilpotency class at most $k$. Assume that $\\mathcal N$ is closed under finite intersections and $\\bigcap_{N\\in\\mathcal N}N=\\{1\\}$. Let $H$ be a closed abelian normal subgroup of $G$. Is $HN$ nilpotent of class at most $k$ for an $N\\in\\mathcal N$?\n\n(Additional hypothesis: In the problem I worked on, $H$ and all $N$'s are of (Haar) measure zero and $H$ is the connected component of $G$.)",
+  "lean": "theorem main : ¬ ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    [CompactSpace G] (k : ℕ) (𝒩 : Set (Subgroup G)) (H : Subgroup G),\n    (∀ N ∈ 𝒩, IsClosed (N : Set G) ∧ N.Normal ∧ N.lowerCentralSeries k = ⊥) →\n    (∀ N ∈ 𝒩, ∀ M ∈ 𝒩, N ⊓ M ∈ 𝒩) →\n    (⨅ N ∈ 𝒩, N) = ⊥ →\n    IsClosed (H : Set G) → H.Normal → (∀ x ∈ H, ∀ y ∈ H, x * y = y * x) →\n    ∃ N ∈ 𝒩, (H ⊔ N).lowerCentralSeries k = ⊥",
+  "solution": {
+    "problem_id": "mo-405877",
+    "handle": "marcusbuffett",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/78771",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T01:24:46.254458+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:46:11Z"
+}

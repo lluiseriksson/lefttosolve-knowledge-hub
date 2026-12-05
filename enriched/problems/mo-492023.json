@@ -1,0 +1,36 @@
+{
+  "id": "mo-492023",
+  "title": "Use of left-continuous with right-limits processes in singular stochastic control",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/492023",
+  "module": "OMAStatements.S_mo_492023",
+  "file": "statements/mo-492023.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492023.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to wrap my head around some features of singular stochastic control, and one of the things that has been bothering me is that authors sometimes take the singular control to be left-continuous with right-limits (see, for example, [1]). Is there a particular reason for that? For me it seems more natural to consider RCLL processes, specially because the theory of stochastic integration (as far as my knowledge goes) is developed for integrators which are RCLL.\n\nOf course, in most papers on singular stochastic control the singular control is also restricted to be non-decreasing, so stochastic integrals where it is the integrator become regular path-wise Lebesgue-Stieltjes integrals. But the question still remains.\n\nI have a hunch that maybe if one defines the singular control to be RCLL, then its left limit at the starting time should become part of the \"data\" of the problem, thus adding an argument to the value function, but this is only based on some intuition and might be wrong.\n\nI appreciate any insights/references on this matter.\n\nOn a similar note, but also of independent interest, is there a general theory of stochastic integration with LCRL processes as …",
+  "lean": "theorem main :\n    (∀ (f : ℝ → ℝ) (hf : Monotone f),\n      (∀ t, ContinuousWithinAt f (Iic t) t) →\n      Function.leftLim (through f hf) = f ∧\n      (∀ s t : ℝ, s ≤ t →\n        ((through f hf).measure (Ico s t)).toReal = f t - f s ∧\n        ((through f hf).measure (Icc s t)).toReal = through f hf t - f s) ∧\n      (∀ s : ℝ, ((through f hf).measure {s}).toReal = through f hf s - f s)) ∧\n    (∀ g : StieltjesFunction ℝ,\n      (∀ t : ℝ, ContinuousWithinAt (Function.leftLim g) (Iic t) t) ∧\n      through (Function.leftLim g) g.mono.leftLim = g) ∧\n    (∀ (g : StieltjesFunction ℝ) (baseline : ℝ),\n      (g + StieltjesFunction.const ℝ baseline).measure = g.measure) ∧\n    (∀ {Ω : Type*} {m : MeasurableSpace Ω} (𝓕 : Filtration ℝ m) (X : ℝ → Ω → ℝ),\n      Adapted 𝓕 X → (∀ ω, Monotone fun t => X t ω) →\n      Adapted 𝓕 (fun t ω => Function.leftLim (fun u => X u ω) t)) ∧\n    (∀ {Ω : Type*} {m : MeasurableSpace Ω} (𝓕 : Filtration ℝ m) [𝓕.IsRightContinuous]\n      (X : ℝ → Ω → ℝ), Adapted 𝓕 X → (∀ ω, Monotone fun t => X t ω) →\n      Adapted 𝓕 (fun t ω => Function.rightLim (fun u => X u ω) t)) ∧\n    (∃ (𝓕 : Filtration ℝ (⊤ : MeasurableSpace Bool)) (X : ℝ → Bool → ℝ),\n      Adapted 𝓕 X ∧ (∀ ω, Monotone fun t => X t ω) ∧\n      (∀ ω t, ContinuousWithinAt (fun u => X u ω) (Iic t) t) ∧\n      ¬ Adapted 𝓕 (fun t ω => Function.rightLim (fun u => X u ω) t))",
+  "solution": {
+    "problem_id": "mo-492023",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175648#proofs/mo-492023.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T14:36:24.603448+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:46:08Z"
+}

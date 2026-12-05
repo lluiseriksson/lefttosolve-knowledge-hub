@@ -1,0 +1,37 @@
+{
+  "id": "mo-88382",
+  "title": "Another generalized coupon collector's problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/88382",
+  "module": "OMAStatements.S_mo_88382",
+  "file": "statements/mo-88382.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-88382.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose there are $L$ types of coupons, the probabilities that they appear are $a_1,a_2,\\ldots,a_L$ respectively, $\\sum_i^La_i=1$. Each of them is associated with a constrain number $d_i,i=1,\\ldots,L$. We assume that $d_1\\leq d_2\\leq\\ldots\\leq d_L$. We require that, when collecting coupons, only the first $d_i$ coupons of type $i$ collected are considered valid. For example, the $(d_i-1)$th, $d_i$th collected coupons of type $i$ are both valid, but the $(d_i+1)$th collected coupon of type $i$ is invalid, invalid coupons are just discarded.\n\nWe stop after $M$ coupons when we have collected $N$ valid coupons of all types, $d_L\\leq N\\leq \\sum_i^Ld_i$. Then the question is, what is the expected number of trials we need to do, i.e. $\\mathrm{E}[M]$?\n\nHope I have make it clear. Any comments, suggestions, or references are highly appreciated. Thanks sincerely.",
+  "lean": "theorem main :\n    ∀ (L : ℕ) (p : Fin L → ℝ≥0∞) (d : Fin L → ℕ) (N : ℕ),\n      (∑ i, p i) = 1 → Monotone d → (∀ i, d i ≤ N) → N ≤ ∑ i, d i →\n      drawMean p N d = value p N d ∧\n      (drawMean p N d ≠ ∞ ↔ N ≤ capacity p d)",
+  "solution": {
+    "problem_id": "mo-88382",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-88382.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:40.830824+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:46:14Z"
+}

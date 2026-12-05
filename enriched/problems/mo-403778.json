@@ -1,0 +1,36 @@
+{
+  "id": "mo-403778",
+  "title": "Polyhedrons and their centers of mass",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/403778",
+  "module": "OMAStatements.S_mo_403778",
+  "file": "statements/mo-403778.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403778.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a convex polyhedron, one considers 3 possibilities:\n\n• wireframe - only the edges of the polyhedron have mass which is uniformly distributed.\n\n• surface - only the surface is massive with uniform distribution.\n\n• solid - the interior has a uniform mass distribution.\n\nIn each case, we can define a center of mass (CM) - which will obviously lie somewhere in the interior. We shall call them the wireframe CM, surface CM, solid CM. If a polyhedron has a large number of small faces in one corner, its wireframe CM can get pulled very close there but the other CMs are more 'robust'.\n\nQuestions: Which tetrahedron of unit diameter maximizes the distance between a given pair of CMs? Which tetrahedron maximizes the area of the triangle formed by the 3 CMS?\n\nWhich is the closed convex surface (not necessarily polyhedral) with unit diameter for which the surface CM and the solid CM are farthest apart.\n\nNote: In 2D, it is known that the wireframe CM of a triangle T is the incenter of its medial triangle (the triangle with mid points of the sides of T as vertices) - and the surface CM of T is of course, its centroid. I do not know which planar convex figure of diameter 1 maximizes the …",
+  "lean": "theorem main :\n    (∀ v : Vertices, unitTetrahedron v → dist (wireCenter v) (solidCenter v) < 1/4) ∧\n    ∀ ε : ℝ, 0 < ε → ∃ v : Vertices, unitTetrahedron v ∧\n      1/4 - ε < dist (wireCenter v) (solidCenter v)",
+  "solution": {
+    "problem_id": "mo-403778",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-403778.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:25.253131+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:46:23Z"
+}

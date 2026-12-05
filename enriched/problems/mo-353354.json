@@ -1,0 +1,36 @@
+{
+  "id": "mo-353354",
+  "title": "Bounding an expectation involving i.i.d. standard Gaussians and Rademacher",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/353354",
+  "module": "OMAStatements.S_mo_353354",
+  "file": "statements/mo-353354.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353354.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have tried to bound the following quantity, but cannot get the \"right\" (conjectured) bound:\n$$\n\\phi(\\gamma,d,n) = -1+e^{\\frac{1}{2}n\\gamma^2 d}\n \\mathbb{E}_{X}\\left[\\frac{\\mathbb{E}_Z[\\prod_{j=1}^n(1+\\gamma\\langle X^{(j)},Z\\rangle)]^2}{\\prod_{i=1}^d \\cosh(\\gamma\\sum _{j=1}^nX^{(j)}_i)}\\right]\\tag{1}$$\nwhere $\\gamma\\in(0,1]$, $d\\gg 1$, $X=(X^{(j)})_{1\\leq j\\leq n}$ is a collection of i.i.d. standard $d$-dimensional Gaussian r.v.'s, and $Z$ is uniform on $\\{-1,1\\}^d$ (Rademacher) independent of the $X^{(j)}$'s.\n\n Conjecture. Assuming $\\gamma^2 d \\leq 1$, as long as $n\\gamma^4 d \\ll 1$ we have\n $$\\phi(\\gamma,d,n)\\ll 1\\tag{2}$$\n\nI haven't been able to show it, even for $n=2$; there seems to be a delicate balancing act for things to exactly cancel the $e^{\\frac{1}{2}n\\gamma^2 d}$ factor...\n\nUpdate: For (1) in the case $n=2$, my numerical experiments (a bit noisier than I had hoped) seem to be consistent with the conjecture:\n\n• $\\gamma$ fixed, varying $d$\n\n• $d=5$ fixed, varying $\\gamma$ (fit made with SciPy, in Python)\n\nUpdate 2: For $d=1$ and $n\\in\\{1,2,3\\}$, Mathematica could compute explicitly the expectation (though already it takes some time for $n=3$. The behavior on these few …",
+  "lean": "theorem main :\n∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧\n    ∃ D : ℕ, ∀ (d n : ℕ) (g : ℝ),\n      D ≤ d → 0 < n → 0 < g → g ≤ 1 →\n      g^2 * d ≤ 1 → (n : ℝ) * g^4 * d < δ → |phi g d n| < ε",
+  "solution": {
+    "problem_id": "mo-353354",
+    "handle": "follperson",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/11348#proofs/mo-353354.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T14:38:20.55378+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:46:24Z"
+}

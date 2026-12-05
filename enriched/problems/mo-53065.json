@@ -1,0 +1,36 @@
+{
+  "id": "mo-53065",
+  "title": "A question about how polynomials simplify under substitution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/53065",
+  "module": "OMAStatements.S_mo_53065",
+  "file": "statements/mo-53065.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-53065.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a revised and more sensible version of the original question, thanks to the kind help of Anthony Quas and J. C. Ottem.\n\nFix polynomials $f_{1},\\ldots, f_{n} \\in \\mathbb{C}[t]$. \nLet $M_{k}$ be the set of polynomials $h\\in \\mathbb{Z}[x_{1},\\ldots,x_{n}]$ such that the $t$-degree of $h(f_{1}(t),\\ldots f_{n}(t))$ does not exceed $k$. \nUnder addition $M_{k}$ is an abelian group. \nQuestions:\n\n• Suppose that $M_0$ contains only constant polynomials. Must $M_k$ be finitely generated for all $k$? \n\n• If the answer to Question 1 is YES (which is my guess) then can anyone explain how to calculate, given $k$ and the $f_i$, an upper bound on the total degrees of the polynomials in $M_k$? \n\nRemark: The requirement that $M_0$ contain only constant polynomials is clearly necessary if $M_k$ is to be finitely generated for all $k$, since if $h$ is a non-constant polynomial in $M_0$ then $h^2$, $h^3$, etc. are all in $M_0$.\n\nRemark: The word GIVEN in Question 2 may seem troublesome since the $f_i$ have arbitrary complex coefficients, but actually this is not a problem. If $c_1, c_2,\\ldots$ are all the coefficients of all the polynomials $f_i$, then all we need to know to calculate the …",
+  "lean": "theorem main :\n    ∀ (r : ℂ), Transcendental ℚ r → ∀ k : ℕ, (M_k r k).FG",
+  "solution": {
+    "problem_id": "mo-53065",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-53065.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:40.04613+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:46:17Z"
+}

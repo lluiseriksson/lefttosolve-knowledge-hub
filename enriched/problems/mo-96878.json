@@ -1,0 +1,36 @@
+{
+  "id": "mo-96878",
+  "title": "Modelling a GI/G/1 queue with exceptional first vacation and multiple vacations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/96878",
+  "module": "OMAStatements.S_mo_96878",
+  "file": "statements/mo-96878.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-96878.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently working on a stochastic modelling problem in networks. I have a G/G/1 queue where \n\n• the interarrival and inter-service times are iid\n\n• the arrival and service time distributions are independent of one another\n\n• whenever the server is idle, it starts a vacation. When it returns from a vacation and finds the system empty, it commences another vacation and so on.\n\n• there is an exceptional first random variable wrt the vacation process, i.e., at the end of every busy period, $V_1$, the RV for which the server goes on vacation differs in distribution from $V_2$, $V_3,\\ldots$\n\nI work towards getting basic system quantities like average waiting time of a customer and expected number of customers at any instant of time.\n\nI came across this paper by [Doshi] (www.jstor.org/stable/10.2307/3213784), which provides a stochastic decomposition for the equilibrium waiting time. But this is only for provides a way to compute delay for iid $V_i$s and I am interested in its extensions and alternate solutions. I checked its citations but could not zero in on any paper for the same problem.\n\nNon-stationary arrivals and exceptional first vacation time\n\nSpecifically I aim for the …",
+  "lean": "theorem main :\n    (∀ (h r : ℝ) (vacations : List ℝ), r ≤ firstService h vacations r) ∧\n    (∀ (h r : ℝ) (vacations after : List ℝ), 0 < r →\n      r ≤ (vacations.map (fun v => v+h)).sum →\n      firstService h (vacations ++ after) r = firstService h vacations r) ∧\n    (∀ (h r B : ℝ) (vacations : List ℝ), 0 ≤ r → 0 ≤ B →\n      (∀ v ∈ vacations, v ≤ B) → firstService h vacations r - r ≤ B) ∧\n    (∀ (a z : ℝ), (∑' n : ℕ, Real.exp (-a) * (a^n/(n.factorial : ℝ)) * z^n) =\n      Real.exp (-a*(1-z))) ∧\n    (∀ (rate v : ℝ), 0 < rate →\n      (∫ r in (0:ℝ)..v, (v-r)*(rate*Real.exp (-rate*r))) = phaseWait rate v) ∧\n    (∀ (rate h v : ℝ), 0 < rate →\n      v + (∫ t in v..(v+h), Real.exp (-rate*t)) = phaseIdle rate h v) ∧\n    (∀ (a₀ b₀ a b : ℝ), 0 ≤ b → b < 1 →\n      departureCycle a₀ b₀ a b = a₀ + b₀*a/(1-b)) ∧\n    (∀ {F R : Type*} [Fintype F] [Fintype R],\n      ∀ (p₀ : F → ℝ) (p : R → ℝ) (v₀ : F → ℝ) (v : R → ℝ),\n      (∑ f, p₀ f = 1) → (∑ r, p r = 1) → ∀ (rate h : ℝ),\n      0 ≤ meanFor p (fun r => miss rate h (v r)) →\n      meanFor p (fun r => miss rate h (v r)) < 1 →\n      departureCycle (meanFor p₀ (fun f => phasePgf rate h (v₀ f) 1))\n        (meanFor p₀ (fun f => miss rate h (v₀ f)))\n        (meanFor p (fun r => phasePgf rate h (v r) 1))\n        (meanFor p (fun r => miss rate h (v r))) = 1) ∧\n    (∀ (rate serviceSecond load idle cycle squaredVacation workload wait : ℝ),\n      load < 1 → 0 < idle → cycle = idle/(1-load) →\n      (1-load)*workload = rate*serviceSecond/2 + load*squaredVacation/(2*cycle) →\n      wait = workload + squaredVacation/(2*cycle) →\n      wait = rate*serviceSecond/(2*(1-load)) + squaredVacation/(2*idle)) ∧\n    (∀ (rate firstMean firstSecond regularMean regularSecond firstQuiet regularQuiet y : ℝ),\n      0 ≤ y*regularQuiet → y*regularQuiet < 1 → 0 < rate →\n      departureCycle firstSecond (y*firstQuiet) regularSecond (y*regularQuiet) /\n        (2 * departureCycle (firstMean + firstQuiet*(1-y)/rate) (y*firstQuiet)\n          (regularMean + regularQuiet*(1-y)/rate) (y*regularQuiet)) =\n      penalty rate firstMean firstSecond regularMean regularSecond firstQuiet regularQuiet y) ∧\n    (∀ (n₀ n₁ d₀ d₁ x y : ℝ), 0 < d₀+d₁*x → 0 < d₀+d₁*y →\n      ((n₀+n₁*x)/(d₀+d₁*x) < (n₀+n₁*y)/(d₀+d₁*y) ↔ 0 < (y-x)*(n₁*d₀-n₀*d₁))) ∧\n    (∀ h₁ h₂ : ℝ, 0 ≤ h₁ → h₁ < h₂ →\n      penalty 1 10 100 1 1 (Real.exp (-10)) (Real.exp (-1)) (Real.exp (-h₁)) <\n        penalty 1 10 100 1 1 (Real.exp (-10)) (Real.exp (-1)) (Real.exp (-h₂)))",
+  "solution": {
+    "problem_id": "mo-96878",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175648#proofs/mo-96878.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T14:36:27.812006+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:46:25Z"
+}

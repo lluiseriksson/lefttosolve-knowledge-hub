@@ -1,0 +1,37 @@
+{
+  "id": "mo-467259",
+  "title": "Estimating the cardinality of the set of conjugacy classes of subgroups in a finite group of given order",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/467259",
+  "module": "OMAStatements.S_mo_467259",
+  "file": "statements/mo-467259.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467259.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "1. Let $G$ be a finite group of order $n$. I need an estimate for the number $c$ of conjugacy classes of subgroups $D\\subseteq G$.\n\nNote that any subgroup of $G$ contains $1_G$, and so the set of all subgroups of $G$ is contained in the set of all subsets of $G$ containing $1_G$;\nthis set of subsets has cardinality $2^{n-1}$. We obtain that\n$$ c\\le 2^{n-1}.$$\n\nQuestion 1. What are better estimates of $c$ in terms of $n$?\n\nIn Question 1, when counting the conjugacy classes of subgroups,\nI don't want to count the conjugacy class of a cyclic subgroup\nthat is contained in a strictly larger cyclic subgroup.\nThis is related to the Chebotarev density theorem; see Question 2.\n\n2.\nIn my application, $G={\\rm Gal}(L/K)$, the Galois group of a finite Galois extension of global fields $L/K$.\nThen $G$ acts on $L$ and on the set of places of $L$.\nFor any place $w$ of $L$, consider the decomposition group $D_w$, that is, the stabilizer of $w$ in $G$.\nWe say that $D_w$ is a maximal decomposition group if it is not contained in a strictly larger decomposition group.\nLet $m$ denote the cardinality of the set of conjugacy classes of maximal decomposition groups.\nClearly, we have\n$$m\\le c\\le …",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Fintype G],\n    Nat.card (MulAction.orbitRel.Quotient (ConjAct G) (Subgroup G)) ≤ 2 ^ (Fintype.card G - 1)",
+  "solution": {
+    "problem_id": "mo-467259",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-467259.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:35.54445+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:46:19Z"
+}

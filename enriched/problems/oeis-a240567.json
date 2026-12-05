@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a240567",
+  "title": "A240567: a(n) = optimal number of tricks to throw in the game of One Round War (with n cards) in order to maximize the expected number of t",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A240567",
+  "module": "OMAStatements.S_oeis_a240567",
+  "file": "statements/oeis-a240567.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a240567.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The formula is conjectured to hold for all n between 60 and 10 million, as well.",
+  "lean": "theorem main : ∀ n : ℕ, 60 ≤ n → a n = Nat.sqrt (2 * n + 11) - 3",
+  "solution": {
+    "problem_id": "oeis-a240567",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/oeis-a240567.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:48.17797+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:46:14Z"
+}

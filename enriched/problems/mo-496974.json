@@ -1,0 +1,36 @@
+{
+  "id": "mo-496974",
+  "title": "Are all characteristic classes of $G$-bundles captured by finite subgroups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/496974",
+  "module": "OMAStatements.S_mo_496974",
+  "file": "statements/mo-496974.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496974.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a connected Lie group. As a general broad question I'm interested in understanding if all characteristic classes of $G$-bundles are captured by flat bundles, or some of them need curved bundles to be detected. E.g. for $G=U(1)$ the first Chern-class is $\\frac{F}{2\\pi}$ (with $F=dA$ the curvature of the connection $A$) for a non-flat bundle, but it's still captured in flat bundle as $c_1(P)=\\beta(A)$, with $\\beta : H^1(X,U(1))\\rightarrow H^2(X,\\mathbb{Z})$ the Bockstein map associated with the sequence $1\\rightarrow \\mathbb{Z}\\rightarrow \\mathbb{R}\\rightarrow U(1)\\rightarrow 1$.\n\nFor somebody it might be of interest knowing that this question is motivated by physics, to understand whether all \"group-cohomology\" anomalies (including the non-perturbative ones) of continuous symmetries are captured by coupling with flat background. A similar question has been asked in Is Lie group cohomology determined by restriction to finite subgroups?, but it is not completely clear to me if the answer to that question also answers mine. Anyway I'd like to ask some more concrete example too to develop an intuition.\n\nA concrete example I'd like to understand is …",
+  "lean": "theorem main :\n    ∀ A : Matrix (Fin 2) (Fin 2) ℂ, A ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ → A * A = 1 →\n      A = 1 ∨ A = -1",
+  "solution": {
+    "problem_id": "mo-496974",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-496974.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:37.784302+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:46:18Z"
+}

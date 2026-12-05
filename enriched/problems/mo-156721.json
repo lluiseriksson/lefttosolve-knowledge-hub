@@ -1,0 +1,36 @@
+{
+  "id": "mo-156721",
+  "title": "Convex subsets of infinite dimensional spaces up homeomorphism",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/156721",
+  "module": "OMAStatements.S_mo_156721",
+  "file": "statements/mo-156721.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-156721.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a convex, infinite-dimensional, non-locally-compact subset of a separable Frechet space. \n\nIf $C$ is a closed subset (or more generally, if $C$ is completely metrizable), then it is known that $C$ is homeomorphic to $\\ell^2$, the separable Hilbert space. This is proved in Separable complete ANR's admitting a group structure are Hilbert manifolds by Dobrowolski and Toruńczyk.\n\nIn the non-completely-metrizable case, a topological classification of such $C$'s is (apparently) wide-open. I wish to have more examples of such $C$'s.\nDo they belong to infinitely many homeomorphism types?",
+  "lean": "theorem main :\n    ∃ X : ℕ → TopCat.{0},\n      (∀ n : ℕ, ∃ (E : Type) (u : UniformSpace E) (g : AddCommGroup E),\n        letI : UniformSpace E := u\n        letI : AddCommGroup E := g\n        ∃ m : Module ℝ E,\n          letI : Module ℝ E := m\n          IsUniformAddGroup E ∧ ContinuousSMul ℝ E ∧\n            LocallyConvexSpace ℝ E ∧ MetrizableSpace E ∧\n            CompleteSpace E ∧ SeparableSpace E ∧\n            ∃ C : Set E, Convex ℝ C ∧\n              ¬ FiniteDimensional ℝ (Submodule.span ℝ C) ∧\n              ¬ LocallyCompactSpace C ∧ ¬ PolishSpace C ∧\n              Nonempty ((X n) ≃ₜ C)) ∧\n      Pairwise (fun i j : ℕ => ¬ Nonempty ((X i) ≃ₜ (X j)))",
+  "solution": {
+    "problem_id": "mo-156721",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170201",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:39.388425+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:46:17Z"
+}

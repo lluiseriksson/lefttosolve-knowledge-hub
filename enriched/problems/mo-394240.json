@@ -1,0 +1,37 @@
+{
+  "id": "mo-394240",
+  "title": "Sum of all primes below $n$ without listing all primes below $n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/394240",
+  "module": "OMAStatements.S_mo_394240",
+  "file": "statements/mo-394240.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394240.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Asymptotically there is around $\\frac{n}{\\ln n}$ primes below a given integer $n$. Thus $\\frac{n}{\\ln n}$ is a lower bound for the time complexity of any algorithm that at some point finds each prime below $n$.\n\nSome algorithms find the number of primes below $n$ without listing all the primes below $n$. Time complexity around $O(n^{\\frac{2}{3}})$ is attainable see https://github.com/kimwalisch/primecount\n\nIs there a way to find the sum of all primes below $n$ without listing them all?",
+  "lean": "theorem main : ∀ N : ℕ,\n    let small := (range ((N - 1).sqrt + 1)).filter Nat.Prime\n    (∑ p ∈ (range N).filter Nat.Prime, p) =\n      (∑ p ∈ small, p) + (roughSum (small.sort (· ≤ ·)) (N - 1) - 1)",
+  "solution": {
+    "problem_id": "mo-394240",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-394240.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:23.553469+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:46:23Z"
+}

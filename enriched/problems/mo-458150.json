@@ -1,0 +1,36 @@
+{
+  "id": "mo-458150",
+  "title": "Maximal p-extension and pro-p extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/458150",
+  "module": "OMAStatements.S_mo_458150",
+  "file": "statements/mo-458150.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458150.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I’m studying Iwasawa theory and I meet some questions Thanks a lot for your help.\n\nQ_1: About terminology $p$-extension.\nI find many reference use maximal $p$-extension or maximal abelian p-extension of a cyclotomic $\\mathbb{Z}_p$ extension $F_\\infty/F$. I know actually it is the inverse limit of p-part of class group, so it is a pro-$p$ group, isn’t it? Does it means in many cases our maximal $p$-extension, actually which may be not an exactly $p$-extension, is a pro-$p$ extension? And also, is it very common in many reference pro-p extension and $p$-extension are used chaos?\n\nBy the way, Let cyclotomic tower $F_n$ of $F$, $L_n$ $p$-Hilbert field of $F_n$, is the union of $L_n$=$L_\\infty$ maximal abelian unramified pro-$p$ extension of $F_\\infty$？\n\nQ_2: I also notice maximal pro-$p$ extension occurring in many non-commutative Iwasawa theory cases. If we fix a number field $F$, I think maximal pro-$p$ and maximal $p$-extension are different? Also, how could we know the existence of the maximal pro-$p$ extension?\n\nAnother question: On Iwasawa algebra of $\\mathbb{Z}_p$, here it has coefficients in $\\mathbb{Z}_p$, we know there could be three topology, $p,T,m=（p,T)$-adic resp. It …",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime],\n    (Ideal.span {((p : ℕ) : PowerSeries ℤ_[p])}).adicTopology ≠\n        (Ideal.span {(PowerSeries.X : PowerSeries ℤ_[p])}).adicTopology ∧\n    (Ideal.span {((p : ℕ) : PowerSeries ℤ_[p])}).adicTopology ≠\n        (Ideal.span {((p : ℕ) : PowerSeries ℤ_[p]), PowerSeries.X}).adicTopology ∧\n    (Ideal.span {(PowerSeries.X : PowerSeries ℤ_[p])}).adicTopology ≠\n        (Ideal.span {((p : ℕ) : PowerSeries ℤ_[p]), PowerSeries.X}).adicTopology",
+  "solution": {
+    "problem_id": "mo-458150",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-458150.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:33.725767+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:46:19Z"
+}
