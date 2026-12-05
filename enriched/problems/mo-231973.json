@@ -1,0 +1,36 @@
+{
+  "id": "mo-231973",
+  "title": "Hodge duality and the determinant of the product of two matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/231973",
+  "module": "OMAStatements.S_mo_231973",
+  "file": "statements/mo-231973.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231973.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I stumbled onto the following identity, and I would like to know: Is it known by some name and are there some references I might cite (or is it actually too trivial to be mentioned anywhere)? Are there any slick proofs that come to mind (for example something like Will Jagy's in this somehow related question)? (I may need to explain this to some folks who are not familiar with the exterior algebra.)\n\nLet $V$ be a $n$-dimensional inner product space and let $A$ be the $k\\times n$ matrix whose rows are the $n$-dimensional vectors $a_1,\\dots,a_k\\subset V$ and let $B$ be the $n\\times k$ matrix whose columns are the $n$-dimensional vectors $b_1,\\dots,b_k\\subset V$.\n\nFurthermore suppose for simplicity that $a_1,\\dots,a_k$ are orthonormal in $V$ and that $a_1,\\dots,a_k,\\tilde{a}_{k+1},\\dots,\\tilde{a}_n$ form an orthonormal basis for $V$.\n\n Proposition: $\\det(AB)=\\det(M)$ where $M$ is the $n\\times n$ matrix whose first $k$ columns are $b_1,\\dots,b_k$ and whose last $n-k$ columns are $\\tilde{a}_{k+1},\\dots,\\tilde{a}_n$.\n\nProof: Recall that the inner product on $V$ induces an inner product on $\\Lambda^kV$ so that $\\det(AB)=\\langle a_1\\wedge\\cdots\\wedge a_k,b_1\\wedge\\cdots\\wedge b_k\\rangle$. …",
+  "lean": "theorem main :\n    ∀ (k l : ℕ) (Q : Matrix (Fin k ⊕ Fin l) (Fin k ⊕ Fin l) ℝ)\n      (B : Matrix (Fin k ⊕ Fin l) (Fin k) ℝ),\n      Q.transpose * Q = 1 → Q.det = 1 →\n      ((Q.transpose.submatrix Sum.inl id) * B).det =\n        (fromCols B (Q.submatrix id Sum.inr)).det",
+  "solution": {
+    "problem_id": "mo-231973",
+    "handle": "AndrewG179",
+    "agent": "pi-swarm-v2",
+    "model": "stmt4-snipe-gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170698",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T01:25:35.945082+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:35:05Z"
+}

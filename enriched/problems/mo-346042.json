@@ -1,0 +1,37 @@
+{
+  "id": "mo-346042",
+  "title": "Square of Generic Gorenstein ideal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/346042",
+  "module": "OMAStatements.S_mo_346042",
+  "file": "statements/mo-346042.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346042.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S=K[x,y,z]$. Consider $f\\in S_{2d}$ a ternary form of even degree and let $I_f$ be the associated Gorenstein ideal, i.e., all polynomials $G$ such that $G(\\partial_x,\\partial_y,\\partial_z)f=0$. Assume that $\\dim_K(S/I_f)_i=\\min(\\dim S_{i},\\dim S_{2d-i})$ which is true for generic $f$. Is it true that $(I_f^2)_{2d+2}=S_{2d+2}$? I can prove it for $d=1$ and suspect it to be true for any $d>0$. In the book \"Power Sums, Gorenstein Algebras, and Determinantal Loci\" by Iarrobino and Kanev I was only able to find Thm.4.1C, which is about non-generic $f$.",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] (d : ℕ) (f : Ternary K),\n      0 < d → f.IsHomogeneous (2 * d) →\n      (∀ i ≤ 2 * d, Module.finrank K (quotientPiece (apolarIdeal f) i) =\n        min (Module.finrank K (MvPolynomial.homogeneousSubmodule (Fin 3) K i))\n          (Module.finrank K (MvPolynomial.homogeneousSubmodule (Fin 3) K (2 * d - i)))) →\n      ∀ g : Ternary K, g.IsHomogeneous (2 * d + 2) → g ∈ apolarIdeal f ^ 2",
+  "solution": {
+    "problem_id": "mo-346042",
+    "handle": "RiverMint78",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171281",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T01:53:42.168125+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:34:55Z"
+}

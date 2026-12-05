@@ -1,0 +1,37 @@
+{
+  "id": "mo-394331",
+  "title": "$\\int_{\\mathbb{R}^{N}\\setminus\\Omega}\\vert x-z\\vert^{-N-\\alpha} dz = c \\ \\forall x\\in\\partial U$ implies $dist(x,\\partial\\Omega)=c, x \\in \\partial U$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/394331",
+  "module": "OMAStatements.S_mo_394331",
+  "file": "statements/mo-394331.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394331.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\alpha \\in \\mathbb R_+$, $\\Omega \\subset \\mathbb R^N$ and $U \\subset \\Omega$. Is it true that if\n$$\\int_{\\mathbb R^N \\setminus \\Omega} |x - z|^{-N-\\alpha} dz = \\text{constant} \\quad \\text{for all $x \\in \\partial U$}$$\nthen $\\mathrm{dist}(x, \\partial \\Omega) = \\text{constant}$ for all $x \\in \\partial U$?\n\nI have a guess that the statement is true if $\\Omega $ is a ball, but I don't know how to prove it or how to address the general case.\n\nNote that this integral was estimated in the related question Prove $\\int_{\\mathbb R^N \\setminus \\Omega} |x - z|^{-N-s} dz \\approx dist(x,\\partial \\Omega)^{-s}$, $s \\in (0,2)$",
+  "lean": "theorem main : ∀ (N : ℕ) [NeZero N] (α : ℝ) (_ : 0 < α)\n    (Ω U : Set (EuclideanSpace ℝ (Fin N))) (c : ℝ),\n    IsOpen Ω → IsOpen U → U.Nonempty → U ⊆ Ω →\n    (∀ x ∈ frontier U, MeasureTheory.IntegrableOn (fun z => ‖x - z‖ ^ (-(N : ℝ) - α)) Ωᶜ) →\n    (∀ x ∈ frontier U, (∫ z in Ωᶜ, ‖x - z‖ ^ (-(N : ℝ) - α)) = c) →\n    ∃ d : ℝ, ∀ x ∈ frontier U, Metric.infDist x (frontier Ω) = d",
+  "solution": {
+    "problem_id": "mo-394331",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170697",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T01:25:35.867196+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:35:06Z"
+}

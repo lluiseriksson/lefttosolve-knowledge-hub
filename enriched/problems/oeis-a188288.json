@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a188288",
+  "title": "A188288: In lunar arithmetic in base 2, the number of divisors of the number 11...1101 (n digits, the binary expansion of 2^n-3).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 8,
+  "points": 24,
+  "ref": "https://oeis.org/A188288",
+  "module": "OMAStatements.S_oeis_a188288",
+  "file": "statements/oeis-a188288.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a188288.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "a(1)=1 by convention. The g.f. is only a conjecture.",
+  "lean": "theorem main :\n    PowerSeries.mk (fun n => (count n:ℚ))=X+X^3*(1-X)⁻¹+contributions",
+  "solution": {
+    "problem_id": "oeis-a188288",
+    "handle": "NOELOO6",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170921",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-05T01:34:56.394406+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:35:04Z"
+}

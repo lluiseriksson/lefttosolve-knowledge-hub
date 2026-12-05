@@ -1,0 +1,36 @@
+{
+  "id": "mo-463508",
+  "title": "Length of dual module",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/463508",
+  "module": "OMAStatements.S_mo_463508",
+  "file": "statements/mo-463508.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463508.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that, given a commutative ring $R$ and an $R$-module $M$, the dual module $M^\\vee = \\operatorname{Hom}_R(M, R)$ does not always satisfy $M^\\vee \\cong M \\ (1)$, and not even $M^{\\vee \\vee} \\cong M$ (the latter is satisfied, for example, when $M$ is finitely generated projective).\nMy question is, are there any known conditions for $(1)$ to be satisfied? I am primarily investigating finitely generated $M$ over a commutative finite principal ideal ring (not necessarily local or a domain), but would welcome a more general result, if it exists. In the case that conditions for an isomorphism are nonexistent or too deep, is there a known way to at least compare the lengths of $M^\\vee$ and $M$ as $R$-modules? In the case that mainly interests me (finitely generated over a finite PIR), I am thinking that they should have equal length, but could not find a proper proof.",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] [Finite R] [IsPrincipalIdealRing R]\n      (M : Type) [AddCommGroup M] [Module R M] [Module.Finite R M],\n      Module.length R (M →ₗ[R] R) = Module.length R M",
+  "solution": {
+    "problem_id": "mo-463508",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170685",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T01:25:43.591275+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:35:05Z"
+}

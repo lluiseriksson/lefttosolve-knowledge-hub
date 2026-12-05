@@ -1,0 +1,69 @@
+{
+  "id": "arxiv-2502.17274",
+  "title": "On the Conjecture of Stability Preservation in Arbitrary-Order Adams-Bashforth-Type Integrators",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2502.17274",
+  "module": "OMAStatements.S_arxiv_2502_17274",
+  "file": "statements/arxiv-2502.17274.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2502.17274.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A conjecture that is supported by several numerical phenomena in \\cite[Figure 2.5]{Buvoli2018}, the method appears to remain stable when the accuracy approaches infinity, although it is not yet proven.\n\nThis paper presents stability and accuracy analysis of a high-order explicit time stepping scheme introduced by \\cite[Section 2.2]{Buvoli2019}, which exhibits superior stability compared to classical Adams-Bashforth. A conjecture that is supported by several numerical phenomena in \\cite[Figure 2.5]{Buvoli2018}, the method appears to remain stable when the accuracy approaches infinity, although it is not yet proven. We have disproven this conjecture from the perspective of harmonic analysis in this work. Notwithstanding the aforementioned, this method displays considerably enhanced stability in comparison to conventional explicit schemes. Furthermore, we present a criterion for ascertaining the maximum permissible accuracy for a given specific parabolic stability radius. Conversely, the original method will lose one order associated with the expected accuracy, which can be explored theoretically. Consequently, a unified analysis strategy for the \\( L^2 \\)-stability will be presented for extensional PDEs under the CFL condition. Finally, a selection of representative numerical examples will be shown in order to substantiate the theoretical analysis.",
+  "lean": "theorem main :\n    (∀ n : ℕ, 1 ≤ n → ∀ z : ℂ, (negativeUnitPolynomial n).IsRoot z →\n        z.im = 0 ∧ z.re < 0 ∧ (negativeUnitPolynomial n).derivative.eval z ≠ 0) ∧\n    (∀ N : ℕ, ∃ r : ℝ, 0 < r ∧\n      ∀ n : ℕ, 1 ≤ n → n < N → ∀ x : ℝ, -r < x → x ≤ 0 →\n        ¬ (negativeUnitPolynomial n).IsRoot (x : ℂ))",
+  "solution": {
+    "problem_id": "arxiv-2502.17274",
+    "handle": "xor2k",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171329",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T01:53:42.628836+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "arxiv-2502.17274.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ n : ℕ, 1 ≤ n → ∃ r : ℕ → ℝ,\n  (∀ i j : ℕ, i < j → j < n - 1 → r i < r j) ∧\n  ∀ i : ℕ, i < n - 1 → r i < 0 ∧\n    (∑ j ∈ Finset.range n, scaledPower (n - 1 - j) ((j : ℂ) + 1)).IsRoot (r i : ℂ)"
+    },
+    {
+      "id": "arxiv-2502.17274.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ n : ℕ, 1 ≤ n → ∀ r : ℕ → ℝ,\n  (∀ i j : ℕ, i < j → j < n - 1 → r i < r j) →\n  (∀ i : ℕ, i < n - 1 →\n    (∑ j ∈ Finset.range n, scaledPower (n - 1 - j) ((j : ℂ) + 1)).IsRoot (r i : ℂ)) →\n  ∀ i : ℕ, i < n - 1 →\n    0 < (-1 : ℝ) ^ (n - 1 - i)"
+    },
+    {
+      "id": "arxiv-2502.17274.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ n : ℕ, 1 ≤ n → ∀ z : ℂ, (negativeUnitPolynomial n).IsRoot z →\n  z.im = 0"
+    },
+    {
+      "id": "arxiv-2502.17274.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ n : ℕ, 1 ≤ n → ∀ z : ℂ, (negativeUnitPolynomial n).IsRoot z →\n  (negativeUnitPolynomial n).derivative.eval z ≠ 0"
+    }
+  ],
+  "enriched_utc": "2026-12-05T14:34:54Z"
+}

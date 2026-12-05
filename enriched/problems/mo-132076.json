@@ -1,0 +1,37 @@
+{
+  "id": "mo-132076",
+  "title": "Uniqueness of classical solution with degenerate boundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/132076",
+  "module": "OMAStatements.S_mo_132076",
+  "file": "statements/mo-132076.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-132076.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider heat equation on the domain $\\Omega = (0,1)\\times (0,1)$\nin the form of\n$$ \\partial_{t} u = \\frac 1 2 x^{3} (1-x) \\partial_{xx} u, \\quad\n(x,t) \\in \\Omega$$\nwith initial data\n$u(x,0) = x$ for all $x\\in (0,1)$ and\nboundary data $u(0,t) = 0$ for all $t\\in (0,1)$.\n\nNote that, $u(x,t) = x$ is a trivial classical solution of the above PDE,\nwhich implies solvability in $C^{2,1}(\\Omega) \\cap C(\\bar \\Omega)$.\n\n[Q1.] Is there different classical solution in $C^{2,1}(\\Omega) \\cap C(\\bar \\Omega)$\nother than the trivial one?\n\nIn general, let's consider above PDE with $x^{3} (1-x)$ being replaced\nby a function $a(x)$, which satisfying\n$a(0) = 0$ and $0< \\inf_{x\\in [l,r]} a(x) \\le \\sup_{x\\in [l,r]}a(x) <\\infty$ \nfor all $0< l < r <\\infty.$\n\n[Q2.] For the above general problem, what is the necessary and sufficient condition to have uniqueness of the classical solution?\n\nNote that uniqueness holds if $a(x) = x^{2}(1-x)^{2}$, while does not hold\nif $a(x) = x^{4}$.",
+  "lean": "theorem main :\n    let Ω : Set (ℝ × ℝ) := (Set.Ioo 0 1).prod (Set.Ioo 0 1)\n    ∃ u ux uxx ut : ℝ × ℝ → ℝ,\n      ContinuousOn u ((Set.Icc 0 1).prod (Set.Icc 0 1)) ∧\n      ContinuousOn ux Ω ∧ ContinuousOn uxx Ω ∧ ContinuousOn ut Ω ∧\n      (∀ p ∈ Ω,\n        HasDerivAt (fun x => u (x, p.2)) (ux p) p.1 ∧\n        HasDerivAt (fun x => ux (x, p.2)) (uxx p) p.1 ∧\n        HasDerivAt (fun t => u (p.1, t)) (ut p) p.2 ∧\n        ut p = (1 / 2 : ℝ) * p.1 ^ 3 * (1 - p.1) * uxx p) ∧\n      (∀ x ∈ Set.Ioo (0 : ℝ) 1, u (x, 0) = x) ∧\n      (∀ t ∈ Set.Ioo (0 : ℝ) 1, u (0, t) = 0) ∧\n      ∃ p ∈ Ω, u p ≠ p.1",
+  "solution": {
+    "problem_id": "mo-132076",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171145",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T01:42:42.566002+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:35:02Z"
+}

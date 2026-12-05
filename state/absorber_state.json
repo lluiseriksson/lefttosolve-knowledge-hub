@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 218,
-  "last_cycle_utc": "2026-12-05T14:24:24Z",
-  "last_total_solved": 39104,
+  "cycles_run": 219,
+  "last_cycle_utc": "2026-12-05T14:35:29Z",
+  "last_total_solved": 39106,
   "last_by_outcome": {
     "open": 2693,
-    "pending": 10411,
+    "pending": 10412,
     "misstated": 1918,
     "known": 7953,
     "warmup": 82,
-    "step": 16047
+    "step": 16048
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -13871,6 +13871,7 @@
     "Kaplansky.direct_finiteness_conjecture.variants.char_zero",
     "Kaplansky.idempotent_conjecture.R1.H1",
     "Kaplansky.idempotent_conjecture.R1.H2.R1.H1.R1.H3",
+    "Kaplansky.idempotent_conjecture.R2.H2.R1.H1",
     "Kaplansky.promislow_group_is_torsionfree",
     "KaplanskyUInvariant.u_invariant_values.variants.even",
     "KaplanskyUInvariant.u_invariant_values.variants.kaplansky_conjecture",
@@ -24138,6 +24139,7 @@
     "mo-485133",
     "mo-485160",
     "mo-485162",
+    "mo-485163",
     "mo-485166",
     "mo-485273",
     "mo-485351",
@@ -39244,21 +39246,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 119,
-      "utc": "2026-12-04T15:55:42Z",
-      "total_solved": 34439,
-      "new_absorbed": 12,
-      "enriched_now": 29,
-      "by_outcome": {
-        "open": 2693,
-        "pending": 7793,
-        "misstated": 1918,
-        "known": 7816,
-        "warmup": 82,
-        "step": 14137
-      }
-    },
-    {
       "cycle": 120,
       "utc": "2026-12-04T16:06:30Z",
       "total_solved": 34443,
@@ -40741,6 +40728,21 @@
         "known": 7953,
         "warmup": 82,
         "step": 16047
+      }
+    },
+    {
+      "cycle": 219,
+      "utc": "2026-12-05T14:35:29Z",
+      "total_solved": 39106,
+      "new_absorbed": 2,
+      "enriched_now": 17,
+      "by_outcome": {
+        "open": 2693,
+        "pending": 10412,
+        "misstated": 1918,
+        "known": 7953,
+        "warmup": 82,
+        "step": 16048
       }
     }
   ]

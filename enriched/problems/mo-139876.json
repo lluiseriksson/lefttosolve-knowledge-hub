@@ -1,0 +1,36 @@
+{
+  "id": "mo-139876",
+  "title": "Do the interiors of curves of constant width admit \"linear\" measures?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/139876",
+  "module": "OMAStatements.S_mo_139876",
+  "file": "statements/mo-139876.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-139876.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Concise question: In two dimensions, do all shapes of constant width admit a measure over their interior such that for any two parallel lines intersecting the shape, the area between them under the measure is proportional to their distance?\n\nClarification: If you're not sure what I mean by \"shapes of constant diameter\", what I mean is the interior of one of these curves: http://en.wikipedia.org/wiki/Curve_of_constant_width.\n\nI've probably slightly misstated my question, so allow me to give some motivating context.\n\nFirst, a puzzle someone asked me: Given a disc of diameter n, what's the minimum number of rectangles of length n and width 1 that can cover the disc?\n\nAnswer: Obviously, n such rectangles suffice. To prove that n are necessary, create a measure of the disc proportional to the area of a sphere with the same center and width, and observe that any such rectangle can contain at most 1/n of the total area of that sphere. (The area of a sphere in between two parallel planes intersecting the sphere is proportional to the distance between the planes.)\n\nHow this motivates the question:\n\nThis caused me to wonder for what set of shapes in the plane is their such a measure, i.e. a …",
+  "lean": "theorem main :\n    ∀ (K : Set (ℝ × ℝ)) (w : ℝ) (m : (ℝ × ℝ) → ℝ),\n      IsCompact K → Convex ℝ K → (interior K).Nonempty → 0 < w →\n      (∀ u : ℝ × ℝ, u.1 ^ 2 + u.2 ^ 2 = 1 →\n        IsLeast (proj u '' K) (m u - w / 2) ∧ IsGreatest (proj u '' K) (m u + w / 2)) →\n      ∃ (μ : Measure (ℝ × ℝ)) (c : ℝ≥0), 0 < c ∧ μ (interior K)ᶜ = 0 ∧\n        ∀ u : ℝ × ℝ, u.1 ^ 2 + u.2 ^ 2 = 1 → ∀ a b : ℝ,\n          μ (proj u ⁻¹' Ioc a b) = (c : ℝ≥0∞) * volume (Ioc a b ∩ Icc (m u - w/2) (m u + w/2))",
+  "solution": {
+    "problem_id": "mo-139876",
+    "handle": "xor2k",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171250",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T01:50:39.935962+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:34:55Z"
+}

@@ -1,9 +1,11 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-05T14:24:24Z` (Cycle #218). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-05T14:35:29Z` (Cycle #219). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (2574 enriched items)
+## Domain: `algebra_complexity_coding_info` (2581 enriched items)
 
+- **`Kaplansky.idempotent_conjecture.R2.H2.R1.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of Kaplansky.idempotent_conjecture.R2.H2
+  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `nfce-extensive-form-sharp-gap-and-support`, `respaldo-lean-gaussian-field` | Detail: `enriched/problems/Kaplansky.idempotent_conjecture.R2.H2.R1.H1.json`
 - **`mo-478996`** (`pending` / `proof`, 2026-12-05) — Combinatorial structure of the entanglement spectrum and quantum error correction in finite vector spaces
   - Repos: `npt-bound-entanglement-sharp-dimension-family`, `bound-entanglement-quantum-ricci-curvature`, `paper146-quantum-texture-barriers`, `asymptotic-spectrum-sharp-spanning-and-poly-mult` | Detail: `enriched/problems/mo-478996.json`
   - Lean: `theorem main :     ∃ weak strong : Code, WellFormed weak ∧ WellFormed strong ∧       HasDistance weak 1 ∧ HasDistance strong 2 ∧       (∀ (q : Site) (a b : Fin 2),         marginal`
@@ -61,12 +63,14 @@ Updated `2026-12-05T14:24:24Z` (Cycle #218). Each entry includes the Lean 4 theo
 - **`mo-355999`** (`pending` / `disproof`, 2026-12-05) — Fourier dimension of radial set
   - Repos: `harmonic-uncertainty-frame-geometry`, `npt-bound-entanglement-sharp-dimension-family`, `vinogradov-two-source-extractors-certificates`, `boolean-fourier-arrow-geometry` | Detail: `enriched/problems/mo-355999.json`
   - Lean: `theorem main : ∀ (n : ℕ), 1 ≤ n → ∀ A : Set ℝ, A ⊆ Set.Icc 0 1 →   fdim n {x : EuclideanSpace ℝ (Fin n) | ‖x‖ ∈ A} = (n : ℝ) - 1 + fdim 1 A`
-- **`mo-144057`** (`pending` / `proof`, 2026-12-05) — The associated graded of a mixed Hodge module
-  - Repos: `extension-complexity-nonadditivity-certificates`, `coherent-css-dichotomy`, `extension-complexity-cartesian-certificates`, `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/mo-144057.json`
-  - Lean: `theorem main : ¬ Function.Surjective     (fun f : ℚ →ₗ[ℚ] ℚ => (f 1 : ℂ) • (LinearMap.id : ℂ →ₗ[ℂ] ℂ))`
 
-## Domain: `analytic_number_theory_arithmetic` (1630 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (1634 enriched items)
 
+- **`mo-485163`** (`pending` / `proof`, 2026-12-05) — When are such double maze puzzles solvable?
+  - Repos: `harmonic-uncertainty-frame-geometry`, `ac0-not-in-bqac0-qpoly-certificates`, `curve-isoperimetric-csf-geometry`, `erdos128-matching-intersection` | Detail: `enriched/problems/mo-485163.json`
+  - Lean: `theorem main :     (∀ (p q : ℂ) (A B : Set ℂ) (a b : Pair), p ∉ B → q ∉ A →       a ∈ matching p q A B → b ∈ matching p q A B →       (JoinedIn (legal p q A B) (pose p q a) (pose p`
+- **`Kaplansky.idempotent_conjecture.R2.H2.R1.H1`** (`step` / `proof`, 2026-12-05) — Step H1 of Kaplansky.idempotent_conjecture.R2.H2
+  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent`, `nfce-extensive-form-sharp-gap-and-support`, `respaldo-lean-gaussian-field` | Detail: `enriched/problems/Kaplansky.idempotent_conjecture.R2.H2.R1.H1.json`
 - **`oeis-a400277.R1.H2`** (`step` / `proof`, 2026-12-05) — Step H2 of A400277: a(n) = phi(n)^2 mod (n+1), where phi is Euler's totient function (A000010).
   - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a400277.R1.H2.json`
 - **`oeis-a395746.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-05) — Step H2 of oeis-a395746.R1.H2
@@ -119,12 +123,6 @@ Updated `2026-12-05T14:24:24Z` (Cycle #218). Each entry includes the Lean 4 theo
 - **`mo-158677`** (`pending` / `proof`, 2026-12-05) — Invariant theory of $SL_2$ over a field of positive characteristic
   - Repos: `det-matrix-product-verification-certificates`, `erdos-1033-triangle-degree-sum`, `lean-transfer-matrix`, `matrix-logdet-means-resolvent-perron` | Detail: `enriched/problems/mo-158677.json`
   - Lean: `theorem main : ∀ (k : Type) [Field k] [IsAlgClosed k] (p : ℕ) [Fact p.Prime] [CharP k p],   ∀ f : MvPolynomial (Fin 2) k,   (∀ A : Matrix (Fin 2) (Fin 2) k, A.det = 1 → ∀ v : Fin 2`
-- **`oeis-a108317`** (`pending` / `proof`, 2026-12-05) — A108317: Smallest a(n) such that a(n) n's plus a(n) is prime, or 0 if no such a(n) exists.
-  - Repos: `respaldo-riemann-prime-resolvent`, `riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a108317.json`
-  - Lean: `theorem main :     ∀ n ∈ ({5, 8, 11, 14, 17, 20, 21, 23, 26, 29, 32, 35, 38, 41, 43, 44, 47, 50, 53, 54, 56,         59, 62, 65, 68, 71, 74, 76, 77} : Finset ℕ),       ∀ k : ℕ, 0 <`
-- **`mo-288028`** (`pending` / `proof`, 2026-12-05) — Spin structures and bitangents
-  - Repos: `coding-theory-delsarte-ml-geometry`, `bound-magic-exact-threshold-arf-dichotomy`, `coding-discrete-information-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-288028.json`
-  - Lean: `theorem main : ∀ {P L G S : Type*} [AddCommGroup G]     (cl : (P →₀ ℕ) →+ G) (k : G) (restriction : L → (P →₀ ℕ))     (h0 : G → ℕ) (arf : S → ZMod 2)     (spinTheta : S ≃ {a : G //`
 
 ## Domain: `erdos_combinatorics_graphs` (1231 enriched items)
 
@@ -187,7 +185,7 @@ Updated `2026-12-05T14:24:24Z` (Cycle #218). Each entry includes the Lean 4 theo
   - Repos: `spectral-graph-extremal-geometry`, `erdos-1033-triangle-degree-sum`, `extension-complexity-cartesian-certificates`, `extension-complexity-nonadditivity-certificates` | Detail: `enriched/problems/arxiv-2103.05618.json`
   - Lean: `theorem main : ∀ (K : Type) [Field K], ∀ (n r d : ℕ) (V : Set (Fin n → K)),     V.Finite → ∀ (f : MvPolynomial (Fin (r + 1) × Fin n) K),     f.totalDegree ≤ d → ∀ i : Fin (r + 1), `
 
-## Domain: `general` (919 enriched items)
+## Domain: `general` (922 enriched items)
 
 - **`oeis-a245769.R1.H2`** (`step` / `proof`, 2026-12-05) — Step H2 of A245769: a(n) = Sum_{k=0..n} C(n, k)*C(n+k, k)/(2k-1), where C(n, k) denotes the binomial coefficient n!/(k!*(n-k)!).
   - Repos: `bessel-ratio-riccati-hierarchy-v3` | Detail: `enriched/problems/oeis-a245769.R1.H2.json`
@@ -249,7 +247,7 @@ Updated `2026-12-05T14:24:24Z` (Cycle #218). Each entry includes the Lean 4 theo
   - Repos: `dynamical-contraction-symplectic-geometry`, `symplectic-shadow-energy-geometry`, `differential-spectral-isoperimetric-geometry`, `harmonic-uncertainty-frame-geometry` | Detail: `enriched/problems/mo-317257.json`
   - Lean: `theorem main :     L*Λ-Λ*L=H ∧ L*H-H*L=2 • L ∧ Λ*H-H*Λ=-(2 • Λ)`
 
-## Domain: `spectral_matrix_operator_pde` (1490 enriched items)
+## Domain: `spectral_matrix_operator_pde` (1495 enriched items)
 
 - **`mo-478996`** (`pending` / `proof`, 2026-12-05) — Combinatorial structure of the entanglement spectrum and quantum error correction in finite vector spaces
   - Repos: `npt-bound-entanglement-sharp-dimension-family`, `bound-entanglement-quantum-ricci-curvature`, `paper146-quantum-texture-barriers`, `asymptotic-spectrum-sharp-spanning-and-poly-mult` | Detail: `enriched/problems/mo-478996.json`

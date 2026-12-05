@@ -1,0 +1,37 @@
+{
+  "id": "mo-330255",
+  "title": "On projectively countable sets in the Hilbert cube",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/330255",
+  "module": "OMAStatements.S_mo_330255",
+  "file": "statements/mo-330255.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330255.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A subset $A$ of a topological space $X$ is called projectively countable if for any continuous map $f:X\\to\\mathbb R$ the image $f(A)$ is countable.\nIt is easy to see that each projectively countable set in a finite-dimensional cube $[0,1]^n$ is countable.\n\n Problem. Is each projectively countable set in the Hilbert cube $[0,1]^\\omega$ countable?\n\nAdded in Edit. The answer is affirmative under $\\omega_1<\\mathfrak c$ as shown by the following \n\n Theorem 1. For any subset $X\\subset K$ of cardinality $|X|<\\mathfrak c$ in a compact metrizable space $K$ there exists a continuous function $f:K\\to\\mathbb R$ such that $f{\\restriction}X$ is injective.\n\nProof. Consider the family $\\mathcal H=\\{H_{x,y}:x,y\\in X,\\;x\\ne y\\}$ of hyperplanes $H_{x,y}=\\{f\\in C(K):f(x)=f(y)\\}$ in the Banach space $C(K)$. By the comment of @fedja to this question, the Banach space $C(K)$ cannot be covered by $<\\mathfrak c$ hyperplanes. Consequently, there exists a function $f\\in C(K)\\setminus \\bigcup \\mathcal H$. This function has injective restriction $f{\\restriction}X$. $\\quad\\square$\n\nBy a similar argument one can prove a linear version of the above theorem.\n\n Theorem 2. For any subset $A\\subset X$ of cardinality …",
+  "lean": "theorem main :\n    ∀ A : Set (ℕ → unitInterval), ProjectivelyCountable A → A.Countable",
+  "solution": {
+    "problem_id": "mo-330255",
+    "handle": "shalunov",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171322",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T01:50:38.112889+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:34:59Z"
+}
