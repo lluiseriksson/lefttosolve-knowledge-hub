@@ -1,0 +1,37 @@
+{
+  "id": "mo-154721",
+  "title": "Efficient algorithms to determine the roots of: $p(x) = r^x $ in the finite field $GF(q)$, where $r$ a primitive root of the field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/154721",
+  "module": "OMAStatements.S_mo_154721",
+  "file": "statements/mo-154721.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154721.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I need to make sure that no efficient (i.e., polynomial time) algorithm exists for the following problem:\n\nExponentiating Polynomial Root Problem (EPRP)\n\nLet $p(x)$ be a polynomial with $\\deg(p) \\geq 0$ with coefficients drawn from a finite field $GF(q)$ with $q$ prime, and $r$ a primitive root for that field. Determine the solutions of:\n$$p(x) = r^x $$\nwhere $x\\in\\{0,\\dots,q-1\\}$.\n\nNote that, when $\\deg(p)=0$ (the polynomial is a constant), this problem reverts to the Discrete Logarithm Problem, which is believed to be NP-Intermediate, i.e. it is in NP but neither in P nor NP-complete.\n\nTo the best of my knowledge, efficient (polynomial) algorithms to solve this problem do not exist (Berlekamp and Cantor–Zassenhaus algorithms require exponential time to solve this particular problem, see below). Finding roots to such equation can be done in two ways:\n\n• Try all possible items $x$ in the field, and check whether they\nsatisfy the equation or not. Clearly, this requires exponential time in the bitsize of the field\nmodulus;\n\n• The exponential $r^x$ can be rewritten in polynomial form, by using\nLagrange interpolation to interpolate the …",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (r : ZMod p), r ≠ 1 → ∀ f : Polynomial (ZMod p),\n      f.natDegree < p → (∀ x : ZMod p, f.eval x = r ^ x.val) → f.natDegree = p - 1",
+  "solution": {
+    "problem_id": "mo-154721",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-154721.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T23:08:30.511242+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:55:35Z"
+}

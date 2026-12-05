@@ -1,0 +1,37 @@
+{
+  "id": "mo-423926",
+  "title": "Simplicial basis in iterated bar construction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/423926",
+  "module": "OMAStatements.S_mo_423926",
+  "file": "statements/mo-423926.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423926.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be an abelian group and set $A:=\\mathbb{Z}G$. We can define a commutative dga Hopf algebra\n$$B(A):=\\bigoplus_{k \\in \\mathbb{Z}}\\,B_k,$$\nwhere $B_k:=A^{\\otimes(k+1)}$. I like to think of the basis elements $(a_0,\\dots,a_k) \\in B_k \\; (a_i \\in G)$ as labelled $k$-simplices, so I call this the simplicial notation. The product and differential on $B(A)$ are then very intuitive to understand geometrically. However, we can write this basis differently $B(A)$ by setting\n$$b_0.[b_1|\\dots |b_k]:=(b_0,b_0b_1,\\dots,b_0b_1 \\dots b_k).$$ People call this the bar notation. Obviously we have $(a_0,\\dots,a_k)=a_0.[a_0^{-1}a_1|a_1^{-1}a_2|\\dots|a_{k-1}^{-1}a_k]$. So far the basics.\n\nNow, we can iterate this construction, so that we obtain another commutative dga Hopf algebra $B^k(A)$ with basis elements in bar notation $\\beta_0.[\\beta_1|\\dots|\\beta_k]$, where the $\\beta_i$ are basis elements in $B^{k-1}(A)$ (up to normalization) and so on. The formula for multiplication and differential in $B^k(A)$ are known explicitly but I have only seen them for the bar notation. I would like to again understand the construction geometrically. It should be possible to write the basis elements in …",
+  "lean": "theorem main : ∀ (H : C) [g : ∀ R : C, Group (H ⟶ R)],\n    (∀ {R S : C} (f : R ⟶ S) (a b : H ⟶ R), (a*b) ≫ f = (a ≫ f)*(b ≫ f)) →\n    ∀ (n : ℕ) (T : C) (i : Fin (n+1) → (H ⟶ T)),\n    (∀ (R : C) (a : Fin (n+1) → (H ⟶ R)), ∃! f : T ⟶ R, ∀ j, i j ≫ f = a j) →\n    ∃ e : T ≅ T, ∀ (R : C) (f : T ⟶ R) (a : ℕ → (H ⟶ R)),\n      (∀ j : Fin (n+1), i j.rev ≫ f = a j.val) → ∀ j : Fin (n+1), (i j.rev ≫ e.hom ≫ f = cum a j.val) ∧\n        (i j.rev ≫ e.inv ≫ f = diff a j.val)",
+  "solution": {
+    "problem_id": "mo-423926",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-423926.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:06:12.185785+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:55:41Z"
+}

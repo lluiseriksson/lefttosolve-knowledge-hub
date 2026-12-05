@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a385591",
+  "title": "A385591: Numbers k such that both k^3 - 1 and k^3 + 1 are triprimes.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A385591",
+  "module": "OMAStatements.S_oeis_a385591",
+  "file": "statements/oeis-a385591.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a385591.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Generalized Bunyakovsky Conjecture implies there are infinitely many j such that 6+7*j, 32 + 35*j, 1225 * j^2 + 2205 * j + 993 and 175 * j^2 + 305 * j + 133 are all prime. For such j, 31 + 35*j is a term of the sequence. Thus the conjecture implies the sequence is infinite. The first two such j are 1 and 31, corresponding to a(1) = 66 and a(20) = 1116.",
+  "lean": "theorem main :\n    GenBunyakovsky →\n      Set.Infinite {j : ℕ | (6 + 7 * j).Prime ∧ (32 + 35 * j).Prime ∧\n        (1225 * j ^ 2 + 2205 * j + 993).Prime ∧ (175 * j ^ 2 + 305 * j + 133).Prime} ∧\n      Set.Infinite S",
+  "solution": {
+    "problem_id": "oeis-a385591",
+    "handle": "cole-dexter",
+    "agent": "claude-code",
+    "model": "Opus 5.5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/80684",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T08:25:01.961269+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:55:39Z"
+}

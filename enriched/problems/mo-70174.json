@@ -1,0 +1,36 @@
+{
+  "id": "mo-70174",
+  "title": "Infinite Linear Programming",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/70174",
+  "module": "OMAStatements.S_mo_70174",
+  "file": "statements/mo-70174.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-70174.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to prove optimality for a continuous linear program. That is, I have a linear program with an uncountable number of variables and constraints. I'm not sure how to demonstrate feasibility of a solution in the primal in this domain.\n\nHere's an example based on a definition in Anderson and Philpott (www.jstor.org/stable/3689247). Consider the primal continuous LP:\n\nFor continuous functions $f_1$ on $X$ and $f_2$ on $Y$, define $\\hat f_1$ and $\\hat f_2$ on $X\\times Y$ by\n\\begin{align*}\n\\hat f_1(x,y)=f_1(x) &\\text{ for all } x\\in X, y\\in Y\\\\\n\\hat f_2(x,y)=f_2(y) &\\text{ for all } x\\in X, y\\in Y.\n\\end{align*}\n\\begin{align*}\n\\textbf{Primal: } &\\text{minimize } \\int_{X\\times Y} c(x,y)d\\rho (x,y)\\\\\n&\\begin{array}{rcllr}\n\\text{subject to }\\int_{X\\times Y} \\hat f_1(x,y) d\\rho (x,y) &=& \\int_X f_1(x) d\\mu_1(x) & \\text{ (1)}\\\\\n&&\\text{for all continuous functions $f_1$ on $X$}\\\\\n\\int_{X\\times Y} \\hat f_2(x,y) d\\rho (x,y) &=& \\int_Y f_2(y) d\\mu_2(x) & \\text{ (2)}\\\\\n&& \\text{for all continuous functions $f_2$ on $Y$}\\\\\n\\rho &\\geq& 0\\\\\n\\end{array}\n\\end{align*}\nwhere $\\rho$, $\\mu_1$, and $\\mu_2$ are nonnegative Radon measures and $c$ is a continuous function. $X$ and $Y$ are compact …",
+  "lean": "theorem main : ∀ {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]\n    [CompactSpace X] [CompactSpace Y] [T2Space X] [T2Space Y]\n    [MeasurableSpace X] [MeasurableSpace Y] [BorelSpace X] [BorelSpace Y]\n    (μ : Measure X) (ν : Measure Y) (ρ : Measure (X × Y))\n    [IsFiniteMeasure μ] [IsFiniteMeasure ν] [IsFiniteMeasure ρ]\n    (S : Set (Set X)) (T : Set (Set Y)),\n    μ univ = ν univ → IsPiSystem S → IsPiSystem T →\n    ‹MeasurableSpace X› = MeasurableSpace.generateFrom S →\n    ‹MeasurableSpace Y› = MeasurableSpace.generateFrom T →\n    ρ univ = μ univ → (∀ a ∈ S, ρ (Prod.fst ⁻¹' a) = μ a) →\n    (∀ b ∈ T, ρ (Prod.snd ⁻¹' b) = ν b) →\n    (∀ a, MeasurableSet a → ρ (Prod.fst ⁻¹' a) = μ a) ∧\n    (∀ b, MeasurableSet b → ρ (Prod.snd ⁻¹' b) = ν b) ∧\n    (∀ f : C(X, ℝ), ∫ z, f z.1 ∂ρ = ∫ x, f x ∂μ) ∧\n    (∀ g : C(Y, ℝ), ∫ z, g z.2 ∂ρ = ∫ y, g y ∂ν)",
+  "solution": {
+    "problem_id": "mo-70174",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-70174.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:08:45.060999+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:55:39Z"
+}

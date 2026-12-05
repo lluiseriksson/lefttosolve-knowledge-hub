@@ -1,0 +1,37 @@
+{
+  "id": "mo-255880",
+  "title": "Birthday Inequality for non uniform distribution with specific collision entropy",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/255880",
+  "module": "OMAStatements.S_mo_255880",
+  "file": "statements/mo-255880.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-255880.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $D$ be a distribution with collision-entropy $k$, i.e., $H_2(D) = k$. \nLet $n$ samples are chosen independently according to the distribution $D$. Let $E_n$ be the event that there is no collision among the $n$ samples. We are interested in a non trivial upper bound for the probability of the event $E_n$. i.e., $Pr[E_n] \\le ?$ or how many samples are needed so that the chance of one collision is at least 1/2?",
+  "lean": "theorem main :\n    ∀ (α : Type) [Fintype α] [DecidableEq α] (p : α → ℝ), (∀ i, 0 ≤ p i) → ∑ i, p i = 1 →\n      ∀ (k : ℝ), ∑ i, p i ^ 2 = (2 : ℝ) ^ (-k) →\n      ∀ (m M : ℕ), (2 : ℝ) ^ (k / 2) ≤ (M : ℝ) →\n        (∑ f : Fin (m + M) → α, if Function.Injective f then ∏ j, p (f j) else 0) ≤\n          Real.exp (-((m : ℝ) * (2 : ℝ) ^ (-k / 2)) / 2)",
+  "solution": {
+    "problem_id": "mo-255880",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-255880.lean",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-04T23:10:52.504194+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:55:33Z"
+}

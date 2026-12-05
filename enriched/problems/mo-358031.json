@@ -1,0 +1,37 @@
+{
+  "id": "mo-358031",
+  "title": "Diffeomorphisms of a \"matrix type\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/358031",
+  "module": "OMAStatements.S_mo_358031",
+  "file": "statements/mo-358031.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358031.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\exp$ denote the matrix exponential map, let $Y\\subset C^{\\infty}(\\mathbb{R}^d,\\mathbb{R}^d)$ be defined the collection of all functions of the form\n$$\nf(x) = \\exp\\left(\n\\sum_{i=1}^n f_i(x) A_i\n\\right)x,\n\\qquad f_i \\in C_c(\\mathbb{R}^d,[0,1]), A_i \\in \\mathfrak{gl}_d(\\mathbb{R})\n.\n$$\nEdit:\nWhat additional constrains do I need on $f_i$ so that $f$ is a diffeomorphism and $Y$ is dense in the subset of $C^{\\infty}(\\mathbb{R}^d,\\mathbb{R}^d)$ of diffeomorphisms fixing $0$? Or is it just dense in some space of embeddings?",
+  "lean": "theorem main : ∀ (d : ℕ) (φ ψ : (Fin d → ℝ) → (Fin d → ℝ)),\n    ContDiff ℝ ∞ φ → ContDiff ℝ ∞ ψ →\n    Function.LeftInverse ψ φ → Function.RightInverse ψ φ → φ 0 = 0 →\n    ∀ (K : Set (Fin d → ℝ)), IsCompact K → ∀ (k : ℕ) (ε : ℝ), 0 < ε →\n    ∃ f : (Fin d → ℝ) → (Fin d → ℝ), ContDiff ℝ ∞ f ∧ MatrixType f ∧\n      ∀ x ∈ K, ∀ j ≤ k,\n        ‖iteratedFDeriv ℝ j f x - iteratedFDeriv ℝ j φ x‖ < ε",
+  "solution": {
+    "problem_id": "mo-358031",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178223#proofs/mo-358031.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:44:49.868617+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:55:29Z"
+}

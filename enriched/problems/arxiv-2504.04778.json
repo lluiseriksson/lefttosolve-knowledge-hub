@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2504.04778",
+  "title": "Abundance of weird quasiperiodic attractors in piecewise linear discontinuous maps",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2504.04778",
+  "module": "OMAStatements.S_arxiv_2504_04778",
+  "file": "statements/arxiv-2504.04778.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2504.04778.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Several properties of this new type of attractor remain open for further investigation.\n\nIn this work, we consider a class of $n$-dimensional, $n\\geq2$, piecewise linear discontinuous maps that can exhibit a new type of attractor, called a weird quasiperiodic attractor. While the dynamics associated with these attractors may appear chaotic, we prove that chaos cannot occur. The considered class of $n$-dimensional maps allows for any finite number of partitions, separated by various types of discontinuity sets. The key characteristic, beyond discontinuity, is that all functions defining the map have the same real fixed point. These maps cannot have hyperbolic cycles other than the fixed point itself. We consider the two-dimensional case in detail. We prove that in nongeneric cases, the restriction, or the first return, of the map to a segment of straight line is reducible to a piecewise linear circle map. The generic attractor, different from the fixed point, is a weird quasiperiodic attractor, which may coexist with other attractors or attracting sets. We illustrate the existence of these attractors through numerous examples, using functions with different types of Jacobian matrices, as well as with different types of discontinuity sets. In some cases, we describe possible mechanisms leading to the appearance of these …",
+  "lean": "theorem main : ∃ (T : Phase → Phase) (a : Phase),\n    Admissible T ∧ HyperbolicSink T ∧\n    Bornology.IsBounded (Omega T a) ∧ (0 : Phase) ∉ Omega T a ∧\n    T '' Omega T a = Omega T a ∧ ¬ DenseCycles T (Omega T a) ∧\n    ¬ Sensitive T (Omega T a)",
+  "solution": {
+    "problem_id": "arxiv-2504.04778",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2504.04778.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T23:06:06.583416+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:55:35Z"
+}

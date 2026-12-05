@@ -1,0 +1,36 @@
+{
+  "id": "mo-53488",
+  "title": "algebraic local charts",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/53488",
+  "module": "OMAStatements.S_mo_53488",
+  "file": "statements/mo-53488.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-53488.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi,\nin differential geometry or in complex geometry one of basic stuff to prove something is to do it on the local charts and then to check that the construction glues with the others charts. Which is the anologous of local charts (ball in $C^n$) in algebraic geometry (not only complex algebraic geometry) which are \"more small\" or more local then the affine schemes?\n\nThe question arise from the fact that many time I see that something is proved assuming that these local charts are Spec of some complete ring.\n\nThank you in advice",
+  "lean": "theorem main : ∀ (R : Type*) [CommRing R] (p : PrimeSpectrum R),\n    (∀ U : Set (PrimeSpectrum R), IsOpen U → p ∈ U → ∃ f : R,\n      p ∈ PrimeSpectrum.basicOpen f ∧ (PrimeSpectrum.basicOpen f : Set _) ⊆ U ∧\n      Set.range (PrimeSpectrum.comap (algebraMap R (Localization.Away f))) = PrimeSpectrum.basicOpen f) ∧\n    (Set.range (PrimeSpectrum.comap (algebraMap R (Localization.AtPrime p.asIdeal))) =\n      {q | ∀ U : Set (PrimeSpectrum R), IsOpen U → p ∈ U → q ∈ U}) ∧\n    (let A := Localization.AtPrime p.asIdeal; let m := IsLocalRing.maximalIdeal A;\n     m.FG → IsAdicComplete m (AdicCompletion m A))",
+  "solution": {
+    "problem_id": "mo-53488",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-53488.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:08:38.36579+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:55:40Z"
+}

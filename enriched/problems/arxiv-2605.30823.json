@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2605.30823",
+  "title": "Regularity for convex viscosity solutions of $σ_2$ Equation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2605.30823",
+  "module": "OMAStatements.S_arxiv_2605_30823",
+  "file": "statements/arxiv-2605.30823.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2605.30823.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When $f\\in C^α$ for some $α\\in (0,1)$, the corresponding interior regularity remains open.\n\nWe prove interior $C^{2}$ regularity result for convex viscosity solutions of the quadratic Hessian equation $σ_2(D^2u) = f(x)$, under the assumption that $f\\in C^{0,1}$ with $\\inf f>0$. The result is almost sharp: if $f$ are merely continuous, there exist convex viscosity solutions that fail to be $C^{1,1}$. When $f\\in C^α$ for some $α\\in (0,1)$, the corresponding interior regularity remains open.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ), A.PosDef → ∀ (b d : Fin n → ℝ), d ≠ 0 →\n    ∀ (c : ℝ),\n    let α : ℝ := b ⬝ᵥ A⁻¹ *ᵥ b\n    let β : ℝ := b ⬝ᵥ A⁻¹ *ᵥ d\n    let γ : ℝ := d ⬝ᵥ A⁻¹ *ᵥ d\n    let η : ℝ := 1 - α + β ^ 2 / γ\n    0 < γ ∧\n    (BddBelow (values A b d c) ↔ (0 < η ∨ (η = 0 ∧ β * c = 0))) ∧\n    (0 < η → IsLeast (values A b d c) (c ^ 2 * (1 - α) / (γ * (1 - α) + β ^ 2))) ∧\n    (η = 0 ∧ β * c = 0 → IsLeast (values A b d c) (c ^ 2 / γ))",
+  "solution": {
+    "problem_id": "arxiv-2605.30823",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/138754",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-04T23:28:26.587551+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:55:31Z"
+}

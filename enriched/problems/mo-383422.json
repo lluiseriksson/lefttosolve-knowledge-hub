@@ -1,0 +1,36 @@
+{
+  "id": "mo-383422",
+  "title": "Can non-reduced fibers appear over a subset of codimension $\\geq 2$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/383422",
+  "module": "OMAStatements.S_mo_383422",
+  "file": "statements/mo-383422.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383422.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I already asked this on math.stackexchange.com, but didn't receive an answer.\n\nSuppose $f: X \\to Y$ is a (possibly proper) morphism of complex manifolds (resp. smooth varieties) such that all fibers of $f$ are of constant dimension $n = \\dim X - \\dim Y$. We may also suppose that $f$ has connected fibers, I don't know if this is relevant. Also suppose that $Z \\subset Y$ is an analytic subset of codimension $\\operatorname{codim}(Z, Y) \\geq 2$, such that $f$ is smooth over $f^{-1}(Y \\setminus Z)$.\n\nQuestion: Is it true that the fibers of $f$ are generically reduced?\n\nContext: I encountered this problem when reading the paper Characteristic Foliation on the Discriminant Hypersurface of a Holomorphic Lagrangian Fibration by J.-M. Hwang and K. Oguiso. There one has $\\dim X = 2n = 2 \\dim Y$, and they argue as follows:\nSuppose $z \\in Z$, and let $x \\in f^{-1}(z)$ be a point which is a smooth point in the reduction $f^{-1}(z)_{\\text{red}}$. Let $W \\subset X$ be a smooth $n$-dimensional submanifold, which is meets $f^{-1}(z)_{\\text{red}}$ at $x$ transversally. Then they claim that (possibly after shrinking $Y$), the restricted map $f|_W: W \\to Y$ is unramified over $Y \\setminus Z$ (I don't …",
+  "lean": "theorem main : (∀ a b : ℂ, (fib a b).Nonempty ∧ ∃ p : V, F a p ≠ b) ∧\n (∀ a b : ℂ, (a,b) ≠ (0,0) → ∀ p ∈ fib a b,\n (2*p.1*p.2.1 ≠ 0 ∨ p.1^2 ≠ 0 ∨ a ≠ 0)) ∧\n (∀ a b : ℂ, IsPathConnected (fib a b)) ∧\n ((∃ p ∈ fib 0 0, p.2.1 ≠ 0) ∧ ∀ p : V, p.2.1 ≠ 0 →\n F 0 p = p.2.1*p.1^2 ∧ (p ∈ fib 0 0 ↔ p.1 = 0))",
+  "solution": {
+    "problem_id": "mo-383422",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-383422.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T08:05:08.762786+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:55:42Z"
+}

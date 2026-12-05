@@ -1,0 +1,36 @@
+{
+  "id": "mo-375913",
+  "title": "A number theoretic unlikely intersection phenomenon",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/375913",
+  "module": "OMAStatements.S_mo_375913",
+  "file": "statements/mo-375913.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375913.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $h_1, \\cdots, h_k$ be co-prime integers, $k \\geq 3$. Let $n$ be a square-free positive integer, understood to be extremely large compared to the $h_i$'s, and such that $\\omega(n)$, the number of prime divisors of $n$, is much larger than $k$.\n\nLet $T_k(n)$ be the set of pairs of integers $(u,v)$ such that $\\max\\{|u|, |v|\\} \\leq n^{1/k}$ and $\\gcd(u,n) = \\gcd(v,n) = 1$. For each $(u,v) \\in T_k(n)$ let $x(u,v)$ be the unique integer in $[1,n)$ such that $x(u,v) \\equiv uv^{-1} \\pmod{n}$.\n\nHow many pairs $(u,v) \\in T_k(n)$ are there with the property that there exists a tuple $(n_1, \\cdots, n_k) \\in \\mathbb{N}^k$ such that $n = n_1 \\cdots n_k$ for which $x(u,v) \\equiv h_j \\pmod{n_j}$ for $1 \\leq j \\leq k$?\n\nI suspect that there should be a uniform bound to the above question, namely a bound which is independent of $n$ and the $h_j$'s (but possibly dependent on $k$).\n\nTo justify the title of the question, one can think of this as two conditions both giving rare lattices colliding. There are exactly $k^{\\omega(n)}$ tuples $(n_1, \\cdots, n_k)$ such that $n = n_1 \\cdots n_k$, and for each such tuple one can produce an integer $s$ with the property that $s \\equiv h_j \\pmod{n_j}$ for $1 …",
+  "lean": "theorem main : ∀ (k n : ℕ), 3 ≤ k → 0 < n → Squarefree n →\n    Set.ncard {f : Fin k → ℕ | ∏ i, f i = n} = k ^ n.primeFactors.card",
+  "solution": {
+    "problem_id": "mo-375913",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178851",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:45:37.174527+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:55:37Z"
+}

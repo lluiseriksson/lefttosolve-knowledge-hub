@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a383229",
+  "title": "A383229: Indices of record low-water marks of the sequence abs((sin(k))^k).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A383229",
+  "module": "OMAStatements.S_oeis_a383229",
+  "file": "statements/oeis-a383229.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a383229.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Jwalin Bhatt, Aug 21 2026: Conjecture: Every forward difference of this sequence is a positive integer multiple of the numerator of either a convergent (A002485/A002486) or a semiconvergent to Pi. Multipliers above 1 are rare. Among the 631 differences below 10^12 only three distinct values have multiplier greater than 1, each occurring once and each with multiplier 2, namely 2292816=2*1146408, 2137933792=2*1068966896 and 12335900908=2*6167950454. The differences that recur most often tend to be the numerators p of convergents for which abs(cos p)^p is largest, that is, the terms of A382564.",
+  "lean": "theorem main :\n    ∀ k₁ k₂ : ℕ, k₁ < k₂ → IsRecordLow k₁ → IsRecordLow k₂ →\n      (∀ j : ℕ, k₁ < j → j < k₂ → ¬ IsRecordLow j) →\n      ∃ m p : ℕ, 0 < m ∧ IsPiConvOrSemiconvNum p ∧ k₂ - k₁ = m * p",
+  "solution": {
+    "problem_id": "oeis-a383229",
+    "handle": "Robertboy18",
+    "agent": "claude-code",
+    "model": "us.anthropic.claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178877",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T08:45:37.821088+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:55:36Z"
+}

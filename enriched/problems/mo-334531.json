@@ -1,0 +1,37 @@
+{
+  "id": "mo-334531",
+  "title": "Homeomorphism between $L^p$-spaces on metric spaces and $L^p$-spaces on Euclidean space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/334531",
+  "module": "OMAStatements.S_mo_334531",
+  "file": "statements/mo-334531.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334531.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Setup:\n\nFix $p \\in [1,\\infty)$.\n\nLet $(X,d_X,x_0)$ and $(Y,d_Y,y_0)$ be complete pointed metric spaces and $\\mu$ be Borel. Let $E^n,E^D$ be Euclidean spaces of respetive dimensions $n$ and $D$ and suppose that $f_1:(X,d_X)\\rightarrow E^D$ and $f_2:E^n\\rightarrow (Y,d_Y)$ are homeomorphisms satisfying\n$$\nf_1(x_0)=0 \\mbox{ and } f_2(0)=y_0\n.\n$$\n\nLet $\\mu$ be a $\\sigma$-finite Borel measure on $(X,d_X)$ Define the $L^p$-like space $L^p_{loc}(X,Y;\\mu)$ as being the set of all measurable functions $f$ for which\n$$\n\\int_{x \\in K} d^p_Y(f(x),f(x_0)) \\mu(dx)<\\infty,\n$$\nfor every compact subset $K\\subseteq X$. \n\nSuppose that $X$ admits a countable cover of compact sets $\\{K_n\\}_{n \\in \\mathbb{N}}$. Then this can be made into a complete metric space (standard result) when endowed with the metric\n$$\nd(f,g)= \\sum_{n=1}^{\\infty} \\frac1{2^n}\\sqrt[p]{\\int_{x \\in K_n} d^p_Y(f(x),g(x)) \\mu(dx)}\n.\n$$\nLet $L^p(E^D;E^n;\\nu)$ denote the Bochner-space of all $\\nu$-measurable functions from $E^D$ to $E^n$. Denote by $f^{\\star}(\\mu)$ the push-forward measure on $E^D$. \n\nQuestion:\n\n1) Is the map $F$, defined by:\n$$\n\\begin{aligned}\nF: L^p_{loc}(X,Y;\\mu)&\\rightarrow L^p_{loc}(E^D;E^n;f^{\\star}(\\mu))\\\\\n f …",
+  "lean": "theorem main : ∀ (X Y : Type) [MetricSpace X] [CompleteSpace X] [MeasurableSpace X] [BorelSpace X] [MetricSpace Y] [CompleteSpace Y] [MeasurableSpace Y] [BorelSpace Y] (D n : ℕ), 0 < D → 0 < n → ∀ (o : X) (v : Y) (a : X ≃ₜ E D) (b : E n ≃ₜ Y), a o = 0 → b 0 = v → ∀ (μ : Measure X) [SigmaFinite μ] (K : ℕ → Set X), (∀ i, IsCompact (K i)) → (⋃ i, K i) = univ → ∀ p : ℝ, 1 ≤ p →\n  ∃ (m : MetricSpace (Space (Y := Y) μ o p)) (m' : MetricSpace (Space (Y := E n) (μ.map a) 0 p)), Realizes μ o K p m ∧ Realizes (μ.map a) 0 (fun i => a '' K i) p m' ∧ CompleteSpace (Space (Y := Y) μ o p) ∧ CompleteSpace (Space (Y := E n) (μ.map a) 0 p) ∧ (∃ H : Space (Y := Y) μ o p ≃ₜ Space (Y := E n) (μ.map a) 0 p, ∀ f : Rep (Y := Y) μ o p, ∃ h : Local (μ.map a) 0 p (b.symm ∘ f.val ∘ a.symm), H (Quotient.mk _ f) = Quotient.mk _ ⟨_, h⟩) ∧ Dense {z : Space (Y := Y) μ o p | ∃ f : Rep (Y := Y) μ o p, Continuous f.val ∧ Quotient.mk _ f = z}",
+  "solution": {
+    "problem_id": "mo-334531",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-334531.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:04:34.227651+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:55:43Z"
+}

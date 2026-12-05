@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1902.00071",
+  "title": "Optimal mini-batch and step sizes for SAGA",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1902.00071",
+  "module": "OMAStatements.S_arxiv_1902_00071",
+  "file": "statements/arxiv-1902.00071.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1902.00071.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally we conjecture that this is the case for many other stochastic variance reduced methods and that our bounds and analysis of the expected smoothness constant is key to extending these results.\n\nRecently it has been shown that the step sizes of a family of variance reduced gradient methods called the JacSketch methods depend on the expected smoothness constant. In particular, if this expected smoothness constant could be calculated a priori, then one could safely set much larger step sizes which would result in a much faster convergence rate. We fill in this gap, and provide simple closed form expressions for the expected smoothness constant and careful numerical experiments verifying these bounds. Using these bounds, and since the SAGA algorithm is part of this JacSketch family, we suggest a new standard practice for setting the step sizes and mini-batch size for SAGA that are competitive with a numerical grid search. Furthermore, we can now show that the total complexity of the SAGA algorithm decreases linearly in the mini-batch size up to a pre-defined value: the optimal mini-batch size. This is a rare result in the stochastic variance reduced literature, only previously shown for the Katyusha algorithm. Finally we conjecture that this is the case for many other stochastic variance reduced methods and that our bounds …",
+  "lean": "theorem main : ∀ (n b : ℕ), 2 ≤ n → 1 ≤ b → b ≤ n → ∀ (L : Fin n → ℝ)\n    (LB : Finset (Fin n) → ℝ),\n    (∀ B : Finset (Fin n), B.card = b → LB B ≤ (1 / (b : ℝ)) * ∑ j ∈ B, L j) →\n    expectedSmoothness n b LB ≤ simpleBound n b L",
+  "solution": {
+    "problem_id": "arxiv-1902.00071",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168848",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T23:50:30.574814+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:55:30Z"
+}

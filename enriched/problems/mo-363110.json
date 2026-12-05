@@ -1,0 +1,37 @@
+{
+  "id": "mo-363110",
+  "title": "Ideals of a $C^{\\infty}$-ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/363110",
+  "module": "OMAStatements.S_mo_363110",
+  "file": "statements/mo-363110.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363110.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a $n$-dimensional smooth manifold and $F:M\\rightarrow\\mathbb{R}^{k}$ a smooth map.\nIf $0\\in\\mathbb{R}^{k}$ is a regular value of $F$, then the level set $N:=F^{-1}(0)$ is a smooth submanifold in $M$ with dimension $n-k$. Moreover, a standard result in differential geometry states that the tangent space $T_{p}N$ ($p\\in N$) is equal to the kernel of the tangent map at $p$, i.e.\n$$T_{p}N=\\ker\\,(dF_{p}:T_{p}M\\rightarrow T_{0}\\mathbb{R}^{k}\\cong\\mathbb{R}^{k}).$$\n\nIf we drop the regular condition, then the level set $N=F^{-1}(0)$ is not a manifold. However, we can define a \"smooth structure\" on $N$ as follows. Given an open subset $U$ in $M$, then $U\\cap N$ is open in $N$. We say that a function $h:U\\cap N\\rightarrow\\mathbb{R}$ is smooth, if $h=H|_{U\\cap N}$ for some smooth function $H$ on $U$. Denote by $C^{\\infty}_{N}$ the sheaf of smooth function on $N$. We get a ringed space $(N,C^{\\infty}_{N})$. In fact, the stalks of $C^{\\infty}_{N}$ are locally $C^{\\infty}$-rings and therefore $(N,C^{\\infty}_{N})$ is a locally $C^{\\infty}$-ringed space(cf. Definition 4.8 in \"Algebraic Geometry over $C^{\\infty}$-Rings\" by D. Joyce). Given a point $p$ in $N$, let $\\mathfrak{m}_{p}$ be …",
+  "lean": "theorem main : ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M] [ChartedSpace E M] [IsManifold 𝓘(ℝ,E) ∞ M]\n    (K : Type) [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]\n    (F : M → K) (p : M) (v : TangentSpace 𝓘(ℝ,E) p), ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,K) ∞ F → F p = 0 →\n    mfderiv 𝓘(ℝ,E) 𝓘(ℝ,K) F p v = 0 → ∀ h : M → ℝ, ContMDiffAt 𝓘(ℝ,E) 𝓘(ℝ,ℝ) ∞ h p →\n    (∀ᶠ x in 𝓝 p, F x = 0 → h x = 0) → mfderiv 𝓘(ℝ,E) 𝓘(ℝ,K) F p v = 0 ∧ mfderiv 𝓘(ℝ,E) 𝓘(ℝ,ℝ) h p v = 0",
+  "solution": {
+    "problem_id": "mo-363110",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-363110.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:04:54.210462+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:55:42Z"
+}

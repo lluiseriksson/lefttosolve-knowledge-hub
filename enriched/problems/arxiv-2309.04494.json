@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.04494",
+  "title": "On the Existence of Steady-State Solutions to the Equations Governing Fluid Flow in Networks",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.04494",
+  "module": "OMAStatements.S_arxiv_2309_04494",
+  "file": "statements/arxiv-2309.04494.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.04494.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, for gases following the CNGA equation of state, while the question of existence remains open, we construct an alternative system that always has a unique solution and show that the solution to this system is a good approximant of the true solution.\n\nThe steady-state solution of fluid flow in pipeline infrastructure networks driven by junction/node potentials is a crucial ingredient in various decision-support tools for system design and operation. While the nonlinear system is known to have a unique solution (when one exists), the absence of a definite result on the existence of solutions hobbles the development of computational algorithms, for it is not possible to distinguish between algorithm failure and non-existence of a solution. In this letter, we show that for any fluid whose equation of state is a scaled monomial, a unique solution exists for such nonlinear systems if the term solution is interpreted in terms of potentials and flows rather than pressures and flows. However, for gases following the CNGA equation of state, while the question of existence remains open, we construct an alternative system that always has a unique solution and show that the solution to this system is a good approximant of the true solution. The existence result for flow of natural gas in networks also applies to other fluid flow …",
+  "lean": "theorem main :\n    ∀ {V P C K : ℕ} (net : Network V P C K),\n      ∃ (pressure : Fin V → ℝ) (pipeFlow : Fin P → ℝ) (compressorFlow : Fin C → ℝ),\n        (∀ e, cngaPotential (1003 / 1000) (371 / 12500) (pressure (net.pipeSource e)) -\n          cngaPotential (1003 / 1000) (371 / 12500) (pressure (net.pipeTarget e)) =\n            net.resistance e * (pipeFlow e * |pipeFlow e|)) ∧\n        (∀ e, pressure (net.compressorTarget e) =\n          net.boost e * pressure (net.compressorSource e)) ∧\n        (∀ v, ¬ IsSlack net v →\n          -(outflow net.pipeSource net.pipeTarget pipeFlow v +\n            outflow net.compressorSource net.compressorTarget compressorFlow v) =\n              net.injection v) ∧\n        (∀ v, IsSlack net v → pressure v = net.fixedPressure (net.part v))",
+  "solution": {
+    "problem_id": "arxiv-2309.04494",
+    "handle": "pankajarm",
+    "agent": "maha2",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/14882#proofs/arxiv-2309.04494.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T23:27:43.007031+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T08:55:32Z"
+}
