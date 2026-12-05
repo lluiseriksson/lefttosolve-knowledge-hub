@@ -1,0 +1,37 @@
+{
+  "id": "mo-256555",
+  "title": "Fourier basis for sub-Gaussian spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/256555",
+  "module": "OMAStatements.S_mo_256555",
+  "file": "statements/mo-256555.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-256555.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\mathcal{X}, \\pi)$ be a probability space such that $\\pi$ has full support. Consider $L^2(\\mathcal{X},\\pi)$ to be the inner product space of function $f: \\mathcal{X}^n \\to \\mathbb{R}$, with inner product $\\langle f,g\\rangle = \\mathbf{E}_{x \\sim \\pi^{\\otimes n}} [f(x) g(x)]$ (here $\\pi^{\\otimes n}$ is the product probability distribution on $\\mathcal{X}^n$). A Fourier basis for this space is a set of orthonormal basis $\\phi_0, \\phi_1, \\ldots$ such that every function could be uniquely represented as a linear combination of the basis functions (and the Fourier coefficients could be calculated explicitly). \n\nFor example, it is known that parity functions form an orthonormal basis for the set of Boolean functions $f: \\{0,1 \\}^n \\to \\{0,1\\}$ denoted as $L^2(\\{0,1\\}^n, \\pi^{\\otimes n}_p)$ (where $\\pi_p$ is the Bernoulli distribution with probability $p$. Similarly Hermite polynomials form orthonormal basis for $L^2(\\mathbb{R}^n, \\pi^{\\otimes n}_g)$ where $\\pi_g$ is the Gaussian distribution. \n\nAre there other known cases where one could compute the basis functions explicitly ? Existence could be shown and Gram-schmidt could be done to get them on a case by case basis. Are there …",
+  "lean": "theorem main :\n    ∀ p : ℝ, 0 < p → p < 1 → ∀ (n : ℕ) (S T : Finset (Fin n)),\n      inner p (parity S) (parity T) = if S = T then 1 else 0",
+  "solution": {
+    "problem_id": "mo-256555",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180269",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T10:12:25.147+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:23:55Z"
+}

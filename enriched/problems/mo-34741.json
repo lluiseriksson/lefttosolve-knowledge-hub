@@ -1,0 +1,37 @@
+{
+  "id": "mo-34741",
+  "title": "Defining a topology by means of closed subsets in a topos",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/34741",
+  "module": "OMAStatements.S_mo_34741",
+  "file": "statements/mo-34741.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-34741.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the following we fix a topos. I'll speak of sets instead of objects and of subsets instead of subobjects.\n\nLet $X$ be a set and assume $F$ is a set of subsets of $X$ that contains $\\emptyset, X$, is closed under finite unions and arbitrary intersections. Thus you have a sort of topology given by closed sets. So let's define $U \\subseteq X$ open if its complement is closed in $X$, i.e. is contained in $F$. Now clearly $\\emptyset,X$ are open and since we have\n\n$X \\setminus \\cup_{i \\in I} U_i = \\cap_{i \\in I} X \\setminus U_i$,\n\nthe open subsets are closed under unions. But we only have\n\n$X \\setminus U \\cup X \\setminus V \\subseteq X \\setminus (U \\cap V)$,\n\nright? In intuitionistic logic, we only have $(\\neg \\phi \\vee \\neg \\psi) \\rightarrow \\neg (\\phi \\wedge \\psi)$ and the converse does not hold in general. So it seems that we cannot prove that the intersection of two open subsets is open again. Wah!\n\nIs it possible to correct this? Is there a construction or an assumption on the closure operator, which is, say, automatic in the topos of sets, and yields a honest topology?",
+  "lean": "theorem main :\n    ¬ ∀ (H : Type) [HeytingAlgebra H] (a b : H), (a ⊓ b)ᶜ ⇨ aᶜ ⊔ bᶜ = ⊤",
+  "solution": {
+    "problem_id": "mo-34741",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180232",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T10:09:23.023605+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:24:04Z"
+}

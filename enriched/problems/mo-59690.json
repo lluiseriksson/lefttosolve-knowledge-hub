@@ -1,0 +1,36 @@
+{
+  "id": "mo-59690",
+  "title": "Does there exist a global solution in L^2 for reaction diffusion equation with focusing nonlinearity?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/59690",
+  "module": "OMAStatements.S_mo_59690",
+  "file": "statements/mo-59690.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-59690.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that the solution of equation\n$$\nu_t - \\triangle u = \\kappa|u|^{\\sigma}u, u(0) = u_0\n$$\nblow up in finite times if $\\sigma > 0$. That is, the $L^{\\infty}$ norm of solution $u$ will goes to $\\infty$ as $t$ goes to $t_0$ for some finite time $t_0$. My question is what happens if we consider $L^2$ norm instead of $L^\\infty$? Dose the $L^2$ norm of solution also blows up in finite time?\n\nIn my opinion, it may be exist a global solution in $L^2$. We consider $\\sigma = \\frac{4}{N}$ for brief. It is known that the above problem is local well posed in $L^2$ under this growing condition. On the other hand, multiplying the equation by $u$ and integrating on $R^N$ we find\n$$\n\\frac{1}{2}\\frac{d}{dt} \\|u\\|^2 + \\|\\nabla u\\|^2 = \\int |u|^{2 + \\frac{4}{N}}\n$$\nwhere $\\|\\cdot\\|$ denotes the norm of $L^2$. And since the Lieb-Thirring inequality $\\int |u|^{2 + \\frac{4}{N}} \\leq C \\|\\nabla u\\|^2$, which implies that $\\|u\\| \\leq \\|u_0\\|$ for $t \\leq T$ if we choose $\\kappa$ small enough. That is , the $L^2$ norm of solution $u$ is finite for any given initial data $u_0$.\n\nIs my conclusion correct?",
+  "lean": "theorem main : ∀ (N : ℕ), 1 ≤ N →\n    ¬ ∃ C : ℝ, ∀ u : EuclideanSpace ℝ (Fin N) → ℝ,\n        ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) u → HasCompactSupport u →\n          ∫ x, |u x| ^ (2 + 4 / (N : ℝ)) ≤ C * ∫ x, ‖fderiv ℝ u x‖ ^ 2",
+  "solution": {
+    "problem_id": "mo-59690",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180178",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T10:09:21.186705+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:24:11Z"
+}

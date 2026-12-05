@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a262395",
+  "title": "A262395: Difference between the numbers of trees on n vertices with an even number and an odd number of leaves.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A262395",
+  "module": "OMAStatements.S_oeis_a262395",
+  "file": "statements/oeis-a262395.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a262395.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The sequence could be prepended with a(0)=1 and a(1)=-1. However, it is conjectured that for all n>=2, we have a(n)>=0 (cf. MathOverflow link).",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → count n false ≤ count n true",
+  "solution": {
+    "problem_id": "oeis-a262395",
+    "handle": "Lavi246",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21149#proofs/oeis-a262395.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T10:07:11.449895+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:24:06Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-293457",
+  "title": "Expectation of a function evaluated on a random walk in a group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/293457",
+  "module": "OMAStatements.S_mo_293457",
+  "file": "statements/mo-293457.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293457.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group, and let $Q$ be a probability measure on $G$. Suppose that $Q$, as a function on $G$, is a class function. We denote by $Q^{*k}$ the $k$-fold convolution of $Q$ with itself - again a class function. We denote by $U$ the uniform probability measure on $G$. \n\nOne is often interested in bounds on the L1-norm $||Q^{*k}-U||=\\sum_{g \\in G} |Q^{*k}(g)-U(g)|$. A famous bound of Diaconis and Shahshahani, 'the upper bound lemma', is useful in this case.\n\nSuppose instead that we have a class function $f:G\\to \\mathbb{C}$, and suppose that we know how to explicitly write $f$ as a linear combination of characters. Is there a general upper bound for\n$$\\sum_{g \\in G}|f(g) (Q^{*k}(g)-U(g) )| = |E_{Q^{*k}}(f) - E_{U}(f)|?$$\n\nOne approach is to use Cauchy-Schawrz and reduce the problem to an estimate on $||Q^{*k}-U||_2$ (which may be estimated by following the proof of the upper bound lemma) and on $||f||_2$. This feels too naive. Are there any other useful bounds?",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Fintype G],\n      (∀ (Q : G → ℝ), IsProbMeasure Q → IsClassFunction Q →\n        ∀ (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]\n          (ρ : G →* (V →ₗ[ℂ] V)), IsIrreducible ρ →\n          fourierOp ρ Q = fourierEigenvalue ρ Q • LinearMap.id ∧\n          (∀ k : ℕ, fourierOp ρ (convPow Q k) = (fourierEigenvalue ρ Q) ^ k • LinearMap.id) ∧\n          (∀ k : ℕ, ∑ g : G, character ρ g * (convPow Q k g : ℂ) =\n            (fourierEigenvalue ρ Q) ^ k * (Module.finrank ℂ V : ℂ)) ∧\n          (IsTrivialRep ρ → ∀ k : ℕ,\n            ∑ g : G, character ρ g * ((convPow Q k g - uniformMeasure G g : ℝ) : ℂ) = 0) ∧\n          (¬ IsTrivialRep ρ →\n            ∑ g : G, character ρ g * (uniformMeasure G g : ℂ) = 0) ∧\n          ‖fourierEigenvalue ρ Q‖ ≤ 1) ∧\n      (∀ (Q : G → ℝ), IsProbMeasure Q → IsClassFunction Q →\n        ∀ (I : Type) [Fintype I]\n          (V : I → Type) [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)]\n          [∀ i, FiniteDimensional ℂ (V i)]\n          (ρ : ∀ i, G →* (V i →ₗ[ℂ] V i)), (∀ i, IsIrreducible (ρ i)) →\n        ∀ (a : I → ℂ) (f : G → ℂ),\n          (∀ g : G, f g = ∑ i : I, a i * character (ρ i) g) →\n        ∀ k : ℕ,\n          (∑ g : G, f g * ((convPow Q k g - uniformMeasure G g : ℝ) : ℂ) =\n            ∑ i ∈ Finset.univ.filter (fun i => ¬ IsTrivialRep (ρ i)),\n              a i * (fourierEigenvalue (ρ i) Q) ^ k * (Module.finrank ℂ (V i) : ℂ)) ∧\n          (‖∑ g : G, f g * ((convPow Q k g - uniformMeasure G g : ℝ) : ℂ)‖ ≤\n            ∑ i ∈ Finset.univ.filter (fun i => ¬ IsTrivialRep (ρ i)),\n              ‖a i‖ * ‖fourierEigenvalue (ρ i) Q‖ ^ k * (Module.finrank ℂ (V i) : ℝ))) ∧\n      (∀ (c : G) (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]\n          (ρ : G →* (V →ₗ[ℂ] V)), IsIrreducible ρ →\n          IsProbMeasure (conjClassMeasure c) ∧\n          IsClassFunction (conjClassMeasure c) ∧\n          fourierEigenvalue ρ (conjClassMeasure c) =\n            character ρ c / (Module.finrank ℂ V : ℂ))",
+  "solution": {
+    "problem_id": "mo-293457",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180207",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T10:09:20.401248+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:24:05Z"
+}

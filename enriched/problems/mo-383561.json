@@ -1,0 +1,36 @@
+{
+  "id": "mo-383561",
+  "title": "Pushforward of measures with Fourier decay",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/383561",
+  "module": "OMAStatements.S_mo_383561",
+  "file": "statements/mo-383561.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383561.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\gamma: [0,1]^d \\to \\mathbf{R}^{d+1}$ is a smooth map with nonvanishing Gaussian curvature, and $\\mu$ is a probability measure compactly supported on $(0,1)^d$ such that $|\\widehat{\\mu}(\\xi)| \\lesssim |\\xi|^{-\\alpha/2}$. Can one use this bound to obtain some decay of the form\n$$ \\int_{[0,1]^d} e^{-2 \\pi i \\eta \\cdot \\gamma(x)} d\\mu(x) \\lesssim |\\eta|^{-\\beta/2}$$\nfor $|\\eta| \\in \\mathbf{R}^{d+1}$, as $|\\eta| \\to \\infty$, which one can view as the Fourier coefficients of the probability measure $\\gamma_* \\mu$ in $\\mathbf{R}^{d+1}$? Are there papers in the literature studying this type of situation?",
+  "lean": "theorem main :\n    ∃ (μ : Measure (Space 3)) (f : Space 3 → ℝ), IsProbabilityMeasure μ ∧\n      (∃ K : Set (Space 3), IsCompact K ∧ (∀ x ∈ K, ∀ i, 0 < x i ∧ x i < 1) ∧ μ Kᶜ = 0) ∧\n      ContDiff ℝ ⊤ f ∧\n      (∀ x : Space 3, (∀ i, 0 ≤ x i ∧ x i ≤ 1) → (hess f x).det ≠ 0) ∧\n      (∃ C : ℝ, 0 < C ∧ ∀ ξ : Space 3, 1 ≤ ‖ξ‖ →\n        ‖transform μ ξ‖ ≤ C / Real.sqrt ‖ξ‖) ∧\n      (∀ t : ℝ, ‖transform (μ.map (graph f)) (Pi.single (3 : Fin 4) t)‖ = 1)",
+  "solution": {
+    "problem_id": "mo-383561",
+    "handle": "FelixGraeber",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174405#proofs/mo-383561.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T10:12:57.04281+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:23:57Z"
+}

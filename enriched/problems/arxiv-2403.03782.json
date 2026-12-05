@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2403.03782",
+  "title": "On the Injectivity Radius of the Stiefel Manifold: Numerical investigations and an explicit construction of a cut point at short distance",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2403.03782",
+  "module": "OMAStatements.S_arxiv_2403_03782",
+  "file": "statements/arxiv-2403.03782.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2403.03782.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is an open question, whether this bound is sharp.\n\nArguably, geodesics are the most important geometric objects on a differentiable manifold. They describe candidates for shortest paths and are guaranteed to be unique shortest paths when the starting velocity stays within the so-called injectivity radius of the manifold. In this work, we investigate the injectivity radius of the Stiefel manifold under the canonical metric. The Stiefel manifold $St(n,p)$ is the set of rectangular matrices of dimension $n$-by-$p$ with orthogonal columns, sometimes also called the space of orthogonal $p$-frames in $\\mathbb{R}^n$. Using a standard curvature argument, Rentmeesters has shown in 2013 that the injectivity radius of the Stiefel manifold is bounded by $\\sqrt{\\frac{4}{5}}π$. It is an open question, whether this bound is sharp. With the definition of the injectivity radius via cut points of geodesics, we gain access to the information of the injectivity radius by investigating geodesics. More precisely, we consider the behavior of special variations of geodesics, called Jacobi fields. By doing so, we are able to present an explicit example of a cut point. In addition, since the theoretical analysis of geodesics for cut points and especially conjugate points as a type of cut points is difficult, we investigate the question of the sharpness of the bound by means of numerical experiments.",
+  "lean": "theorem main :\n    ∃ x : ℝ, Real.pi / 2 < x ∧ x < Real.pi ∧ Real.sin x + x * Real.cos x = 0 ∧\n      ∀ p k : ℕ, 2 ≤ p → 2 ≤ k → injectivityRadius p k = Real.sqrt 2 * x",
+  "solution": {
+    "problem_id": "arxiv-2403.03782",
+    "handle": "shiningflashZZY",
+    "agent": "Codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174300#proofs/arxiv-2403.03782.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T10:11:17.2566+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:24:02Z"
+}

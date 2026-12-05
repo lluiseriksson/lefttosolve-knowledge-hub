@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2310.02603",
+  "title": "Detecting a late changepoint in the preferential attachment model",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2310.02603",
+  "module": "OMAStatements.S_arxiv_2310_02603",
+  "file": "statements/arxiv-2310.02603.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2310.02603.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that there is no powerful test based on the final network snapshot when $γ< \\tfrac{1}{2}$.\n\nMotivated by the problem of detecting a change in the evolution of a network, we consider the preferential attachment random graph model with a time-dependent attachment function. Our goal is to detect whether the attachment mechanism changed over time, based on a single snapshot of the network and without directly observable information about the dynamics. We cast this question as a hypothesis testing problem, where the null hypothesis is a preferential attachment model with a constant affine attachment parameter $δ_0$, and the alternative hypothesis is a preferential attachment model where the affine attachment parameter changes from $δ_0$ to $δ_1$ at an unknown changepoint time $τ_n$. For our analysis we focus on the regime where $δ_0$ and $δ_1$ are fixed, and the changepoint occurs close to the observation time of the network (i.e., $τ_n = n - c n^γ$ with $c>0$ and $γ\\in (0, 1)$). This corresponds to the relevant scenario where we aim to detect the changepoint shortly after it has happened. We present two tests based on the number of vertices with minimal degree, and show that these are asymptotically powerful when $\\tfrac{1}{2}<γ<1$. We conjecture that there is no powerful test based on the final network snapshot when …",
+  "lean": "theorem main : ∀ m : ℕ, 1 ≤ m → ∀ δ : ℝ, -(m : ℝ) < δ →\n    p m δ m = (2 + δ / m) / (m + δ + 2 + δ / m) ∧\n    (∀ k : ℕ, m < k →\n      p m δ k = ((k : ℝ) - 1 + δ) / (2 + δ / m) * p m δ (k - 1) -\n        ((k : ℝ) + δ) / (2 + δ / m) * p m δ k) ∧\n    HasSum (fun j : ℕ => p m δ (m + j)) 1",
+  "solution": {
+    "problem_id": "arxiv-2310.02603",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180358",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T10:16:08.37553+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:24:07Z"
+}

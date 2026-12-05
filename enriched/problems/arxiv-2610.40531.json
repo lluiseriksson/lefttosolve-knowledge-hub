@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.40531",
+  "title": "Rate-Optimal Spectral Likelihood-Ratio Clustering in Stochastic Block Models",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.40531",
+  "module": "OMAStatements.S_arxiv_2610_40531",
+  "file": "statements/arxiv-2610.40531.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.40531.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We ask whether sharp community-recovery accuracy can be retained when the refinement no longer accesses individual edges.\n\nSpectral clustering commonly assigns communities by clustering a low-dimensional representation, whereas likelihood refinement can improve an initial assignment using the observed edges. We ask whether sharp community-recovery accuracy can be retained when the refinement no longer accesses individual edges. We develop spectral likelihood-ratio clustering for stochastic block models using one regularized adjacency eigensystem and the original vertex degrees. The method estimates connection probabilities and updates each vertex's label by a likelihood-ratio classifier on reconstructed rows. The refinement accepts any sufficiently accurate initialization, including one computed from the same graph. Its expected misclassification proportion is bounded by a constant times the error of a raw-edge oracle classifier, plus the probability that initialization misses the required accuracy. Repeated k-means++ on the retained spectral coordinates supplies one complete procedure with a constant-factor oracle guarantee. The oracle knows the model parameters and the other labels. The guarantee holds for a fixed number of communities, comparable positive block probabilities and community sizes, and a nondegenerate …",
+  "lean": "theorem main : ∀ (n K : ℕ), 2 ≤ n → ∀ (Ahat : Matrix (Fin n) (Fin n) ℝ) (D : Fin n → ℝ)\n    (z : Fin n → Fin K),\n    (∀ i, corr Ahat D i i = 0) ∧\n    (∀ i, ∑ j, corr Ahat D i j = D i) ∧\n    (∀ i l, blockCount (corr Ahat D) z i l - blockCount Ahat z i l =\n      (((Finset.univ.filter (fun j => z j = l)).card : ℝ) - (if z i = l then 1 else 0)) /\n        ((n : ℝ) - 1) * (D i - ∑ j ∈ Finset.univ.erase i, Ahat i j)) ∧\n    (∀ i, ∑ l, blockCount (corr Ahat D) z i l = D i) ∧\n    (∀ (w : Fin n → ℝ) (i : Fin n),\n      (corr Ahat D).mulVec w i =\n        Ahat.mulVec (fun j => w j - (∑ j' ∈ Finset.univ.erase i, w j') / ((n : ℝ) - 1)) i\n        + D i * ((∑ j' ∈ Finset.univ.erase i, w j') / ((n : ℝ) - 1))\n        - Ahat i i * (w i - (∑ j' ∈ Finset.univ.erase i, w j') / ((n : ℝ) - 1))) ∧\n    (∀ i j, corr Ahat D i j =\n      (Ahat i j + (D i - Ahat.mulVec (fun _ => 1) i) / n)\n      + (Ahat i i + (D i - Ahat.mulVec (fun _ => 1) i) / n) / ((n : ℝ) - 1)\n      - (n : ℝ) / ((n : ℝ) - 1) * (if i = j then Ahat i i + (D i - Ahat.mulVec (fun _ => 1) i) / n\n          else 0))",
+  "solution": {
+    "problem_id": "arxiv-2610.40531",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180296",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T10:16:05.652228+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:23:51Z"
+}

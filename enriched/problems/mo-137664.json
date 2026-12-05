@@ -1,0 +1,36 @@
+{
+  "id": "mo-137664",
+  "title": "Can the series $\\sum\\limits_{n=0}^\\infty q^{F_n}$ be expressed in terms of theta functions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/137664",
+  "module": "OMAStatements.S_mo_137664",
+  "file": "statements/mo-137664.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-137664.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F_0=0,F_1=1,...$ be the Fibonacci numbers. Is there a known closed form for the sum $\\sum\\limits_{n=0}^\\infty q^{F_n}$? By closed form, I mean in terms of well-known functions, the first ones to think of would probably be theta functions. \n\nThe fact that $\\sum\\limits_{n=-\\infty}^\\infty q^{F_n}$ diverges everywhere makes me rather pessimistic, but maybe this series has been studied somewhere?",
+  "lean": "theorem main : ∀ m n : ℕ, Nat.fib (Nat.gcd m n) = Nat.gcd (Nat.fib m) (Nat.fib n)",
+  "solution": {
+    "problem_id": "mo-137664",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180337",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T10:16:01.896236+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:24:01Z"
+}

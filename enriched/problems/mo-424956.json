@@ -1,0 +1,37 @@
+{
+  "id": "mo-424956",
+  "title": "Covering/Bracketing number of monotone functions on $\\mathbb{R}$ with uniformly bounded derivatives",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/424956",
+  "module": "OMAStatements.S_mo_424956",
+  "file": "statements/mo-424956.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424956.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in the $\\| \\cdot \\|_{\\infty}$-norm bracketing number or covering number of some collection of distribution functions on $\\mathbb{R}$.\n\nLet $\\mathcal{F}$ consist of all distribution functions on $\\mathbb{R}$. There is an existing result (Thm 2.7.5, van der Vaart and Wellner, 1996) on the $L_r(Q)$-norm bracketing number: For any $1 \\leq r<\\infty$ and any probability measure $Q$, there exists a constant $K$ depending only on $r$ that\n$$\n\\log N_{[]}(\\varepsilon, \\mathcal{F}, L_r(Q) ) \\leq K \\frac{1}{\\varepsilon}.\n$$\nHowever, using $\\|\\cdot\\|_{\\infty}$-norm, the result does not hold. In fact, $N_{[]}(\\varepsilon, \\mathcal{F}, \\|\\cdot\\|_{\\infty}) = \\infty$ for $\\varepsilon<1/2$.\n\nTo have a nontrivial upper bound, if possible, I consider\n$$\n\\mathcal{F}_s = \\{ F \\in \\mathcal{F} : f \\text{ is $m$-times continuously differentible, } \\|f\\|_{C^m} \\leq 1 \\}\n$$\nwhere $\\|f\\|_{C^m} := \\sum_{j=0}^m \\|f^{(j)} \\|_{\\infty} $.\n\nMy questions is, what do we know about the covering number or bracketing number, under $\\|\\cdot\\|_{\\infty}$ norm, of such $\\mathcal{F}_s$? Are they finite? If finite, is there any nontrivial upper bound?\n\nI am aware of the results in Chapter 2.7 of van der Vaart …",
+  "lean": "theorem main :\n    ∀ ε : ℝ, 0 < ε → ε < 1 / 2 →\n      ∀ (n : ℕ) (l u : Fin n → ℝ → ℝ), (∀ k x, |u k x - l k x| ≤ ε) →\n        ¬ ∀ F : ℝ → ℝ, Monotone F → (∀ x, ContinuousWithinAt F (Set.Ici x) x) →\n          Tendsto F atBot (𝓝 0) → Tendsto F atTop (𝓝 1) →\n            ∃ k, ∀ x, l k x ≤ F x ∧ F x ≤ u k x",
+  "solution": {
+    "problem_id": "mo-424956",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180351",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T10:16:05.922401+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:23:54Z"
+}

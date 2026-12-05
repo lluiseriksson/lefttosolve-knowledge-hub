@@ -1,0 +1,36 @@
+{
+  "id": "mo-355513",
+  "title": "What is a geometric construction corresponding to elliptic curve addition for Poncelet's Porism?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/355513",
+  "module": "OMAStatements.S_mo_355513",
+  "file": "statements/mo-355513.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355513.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background\n\nAt least since Griffiths and Harris [1] we know that the geometric construction \"draw the next tangent\" appearing in Poncelet's Porism corresponds to addition of a constant in the elliptic curve group. See here for some animations.\n\nThe question\n\nA natural follow-up question seems to be that of the question title. More precisely, as highlighted here, because of the dependence of choice of identity, we should probably study the natural ternary operation. Specifically, given a general pair conics $C, D \\subset \\mathbb{P}^2$, together with points $x_1, x_2, x_3$ in:\n$$X = \\{(p, l) \\in C\\times D^* ~|~ p \\in l\\},$$\nis there a natural geometric construction corresponding to $x_1 - x_2 + x_3$? I'd even settle for some useful special case, e.g., when $x_2$ corresponds to one of the four points of $C \\cap D$.\n\nFurther waffle\n\nThinking about this yesterday I decided that it might be worth looking for natural morphisms from $X$ to $\\mathbb{P}^1$ since the divisors of such maps will give identities in the group operation. In a slightly-ridiculous thought experiment, I tried to put myself in the position of somebody with the data of a cubic in $\\mathbb{P}^2$ who didn't know the …",
+  "lean": "theorem main : ∀ (q : Coeff) [q.cubic.IsElliptic], q.a ≠ 0 → q.e ≠ 0 →\n    (∀ s, q.L s = 0 → q.N s = 0 → q.M s ≠ 0) →\n    ∃ E : {z : Coeff.FlagCoord // q.incident z} ≃ q.cubic.toAffine.Point,\n      (∀ z, q.coords (E z) = q.encode z.1) ∧\n      (∀ P, (E.symm P).1 = q.decode P) ∧\n      ∀ z₁ z₂ z₃,\n        let P := E z₁ - E z₂ + E z₃\n        let out := q.decode (third q (third q (E z₁) (E z₃)) (E z₂))\n        q.incident out ∧ q.encode out = q.coords P ∧\n          ∀ z, q.incident z → q.encode z = q.coords P → z = out",
+  "solution": {
+    "problem_id": "mo-355513",
+    "handle": "FelixGraeber",
+    "agent": "OpenAI Codex",
+    "model": "GPT-6.2 Astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171909#proofs/mo-355513.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T10:10:09.689718+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:23:57Z"
+}

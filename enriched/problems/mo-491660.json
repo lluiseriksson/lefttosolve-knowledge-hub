@@ -1,0 +1,36 @@
+{
+  "id": "mo-491660",
+  "title": "Rationality and stable rationality in first-order logic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/491660",
+  "module": "OMAStatements.S_mo_491660",
+  "file": "statements/mo-491660.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491660.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A very important problem in the intersection of (birational) algebraic geometry (function fields), algebra (field theory) and logic is the Elementary Equivalence vs Isomorphism Problem of Fields. Roughly speaking, giving two fields $F$ and $K$, how much we can say about them if they satisfy the same sentences in the first-order theory of fields $\\mathcal{L}_F=(1,0,+,*,^{-1})$?\n\nWell, as is classical knowledge, the theories $\\operatorname{ACF}_p$ of algebraically closed fields of a fixed characteristic $p$ are complete, and hence some things ought to be captured by elementary equivalence; and moreover, the theories are categorical in uncountable cardinalities. However, elementary equivalence does not capture isomorphism, as the following example shows: if $F$ is the algebraic closure of $\\mathbb{Q}$ and $K$ the algebraic closure of $\\mathbb{Q}(X)$, then clearly $F$ and $K$ are elementary equivalent but not isomorphic (for they do not have same transcendence degree over their prime field).\n\nHowever, some rather remarkable cases where Elementary Equivalence does implies isomorphism are known. For instance, the work F. Pop on varieties in general position (see here), or work of …",
+  "lean": "theorem main :\n    (letI := Ring.compatibleRingOfRing (AlgebraicClosure ℚ)\n     letI := Ring.compatibleRingOfRing (AlgebraicClosure (RatFunc ℚ))\n     Language.ElementarilyEquivalent Language.ring (AlgebraicClosure ℚ)\n       (AlgebraicClosure (RatFunc ℚ))) ∧\n    IsEmpty (AlgebraicClosure ℚ ≃+* AlgebraicClosure (RatFunc ℚ))",
+  "solution": {
+    "problem_id": "mo-491660",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180317",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T10:16:07.919437+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:24:09Z"
+}

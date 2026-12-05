@@ -1,0 +1,37 @@
+{
+  "id": "mo-379086",
+  "title": "Random process on a sequence of rolls of an $n$-sided die",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/379086",
+  "module": "OMAStatements.S_mo_379086",
+  "file": "statements/mo-379086.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379086.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\ X:=X_{k\\,n}\\ $ be a random variable of a $n$-sided die where $\\Pr(X=i)=\\frac{1}{n}$ for each $i\\in\\{1,2,\\ldots,n\\},\\ $ where $\\ k\\in\\{1, 2, \\ldots,n\\}\\ $ and $\\ n\\ $ are fixed. Let $t$ be a parameter that varies according to the outcome of each roll. Initially $t=1$ and we stop rolling the die when $t=0$.\n\nEach time when the value $x$ taken by $X$ is less than or equal to $\\ k\\ $ we win $x$ dollars and we decrease $t$ by $1$. Each time when $x$ is larger than $k$, we lose $x$ dollars and we increase $t$ by adding $x-1$ to its current value. We have an unlimited amount of money.\n\nQuestion: What is the minimum value of $\\ k:= k(n)\\ $ such that the expected number of dollars obtained (i.e., the difference between the total number of dollars won and the total number of dollars lost) is strictly larger than $0$?",
+  "lean": "theorem main :\n    (∀ n k : ℕ, 1≤k → k≤n →\n      (finitePositive n k ↔ k=n) ∧\n      ((law n).real (terminates k 1) = DieExtinction.q n k) ∧\n      ((law n).real (terminates k 1) = 1 ↔ n-1 ≤ k) ∧\n      (∀ N : ℕ, 0 < (∫ ω, pay k (gain k) (N+1) 1 ω ∂law n) ↔ threshold n ≤ k) ∧\n      (k<n → (∫⁻ ω, lifetime k 1 ω ∂law n)=⊤) ∧\n      (k<n → ∀ sgn : ℝ, 0 < sgn*drift n k →\n        (∫⁻ ω, terminalPart (n:=n) k (-sgn) 0 ω ∂law n)<⊤ ∧\n        (∫⁻ ω, terminalPart (n:=n) k sgn ⊤ ω ∂law n)=⊤) ∧\n      (drift n k=0 → ∀ᵐ ω ∂law n,\n        let S := fun N => (DieDriftLaw.partialSum (score k) N ω : EReal)\n        limsup S atTop = ⊤ ∧ liminf S atTop = ⊥ ∧ ¬∃ y : EReal, Tendsto S atTop (𝓝 y))) ∧\n    (∀ n : ℕ, 0<n → 1≤threshold n ∧ threshold n≤n ∧\n      ∀ N : ℕ, (∫ ω, pay n (gain n) (N+1) 1 ω ∂law n)=((n:ℝ)+1)/2) ∧\n    (∀ z : ℤ, (law 3).real {ω | cash (n:=3) 2 ω=(z:ℝ)} =\n      6*Real.sqrt 3/(Real.pi*(9*(2*(z:ℝ)-3)^2-1))) ∧\n    ((∫⁻ ω, ENNReal.ofReal (cash (n:=3) 2 ω) ∂law 3)=⊤ ∧\n      (∫⁻ ω, ENNReal.ofReal (-(cash (n:=3) 2 ω)) ∂law 3)=⊤)",
+  "solution": {
+    "problem_id": "mo-379086",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12895#proofs/mo-379086.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T10:20:43.472786+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:24:07Z"
+}

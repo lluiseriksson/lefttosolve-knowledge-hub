@@ -1,0 +1,36 @@
+{
+  "id": "mo-402411",
+  "title": "A Variant of the Malfatti Problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/402411",
+  "module": "OMAStatements.S_mo_402411",
+  "file": "statements/mo-402411.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402411.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "See the Wikipedia entry on Malfatti circles for an introduction to Malfatti's problem.\n\nThe above page also states that for $n >3$, the question of whether a greedy method (at each step, the method cuts the biggest possible circular disc out of what remains of the triangle) yields $n$ discs within any triangle such that the discs together cover max portion of the triangle is unsolved.\n\nQuestion: For the case of cutting regular polygons all with a specified number $m$ of sides from any given triangle, and with $n = 3$, does a greedy approach result in $n$ regular $m$-gons that together cover the highest fraction of the triangle? If not, will greedy work only for regular polygons with say, even number of sides?\n\nNote: For cutting even 3 discs of max total area from convex polygons other than triangles, greedy can fail. An example is given in the \" On cutting disks from planar regions \"\nQ&A. But I don't know the situation for say, cutting 3 discs of max total area from a convex quadrilateral.\n\nA further question, probably a slight variant on the open problem on the above Wiki page (October 2023): for a given $n$, finding a layout of $n$ disks of suitable radii such that the least …",
+  "lean": "theorem main :\n    ∀ m : ℕ, 3 ≤ m → ∀ a b c : ℂ,\n      let T := convexHull ℝ ({a, b, c} : Set ℂ)\n      (interior T).Nonempty →\n      ∀ P : Fin 3 → Set ℂ, IsGreedy m T P →\n        ∀ Q : Fin 3 → Set ℂ, IsPacking m T Q →\n          (∑ i, volume (Q i)) ≤ ∑ i, volume (P i)",
+  "solution": {
+    "problem_id": "mo-402411",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/12897#proofs/mo-402411.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T10:20:46.770319+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:24:06Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-421637",
+  "title": "A distribution $\\pi \\propto \\exp(-f)$ satisfies log-Sobolev inequality, does $\\exp(-af)$ also satisfy LSI?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/421637",
+  "module": "OMAStatements.S_mo_421637",
+  "file": "statements/mo-421637.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421637.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume a distribution $\\pi \\propto e^{-f}$ satisfies log-Sobolev inequality (LSI)\n$$\\forall \\rho \\in P(\\mathbb{R}^n), \\quad KL(\\rho\\| \\pi) \\le \\frac{1}{2\\lambda} I(\\rho \\| \\pi)$$\nwith LSI constant $\\lambda$. $KL(\\rho\\| \\pi)$ is the KL-divergence, and $I (\\rho\\| \\pi)$ is the relative Fisher information.\n\nIf $a>0$, does $\\bar\\pi \\propto e^{-af}$ also satisfy LSI?\n\nIf yes, what would be the new LSI constant?\n\nAs far as I know, if $Hessian(f) \\ge \\lambda I_n$, i.e. $f$ is strongly concave, then $\\bar\\pi \\propto e^{-af}$ satisfies LSI with constant $a\\lambda$. But how about other more genearal cases?",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (V : Space n → ℝ) (a rate : ℝ),\n    Measurable V → 0 < a → 0 < rate →\n    Integrable (fun x => Real.exp (-V x)) volume →\n    Integrable (fun x => Real.exp (-a * V x)) volume →\n    logSobolev (gibbs V 1) rate → ∃ newRate : ℝ, 0 < newRate ∧ logSobolev (gibbs V a) newRate",
+  "solution": {
+    "problem_id": "mo-421637",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/12898#proofs/mo-421637.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T10:20:48.540373+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:23:58Z"
+}

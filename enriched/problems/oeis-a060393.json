@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a060393",
+  "title": "A060393: Values of k associated with A060380.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A060393",
+  "module": "OMAStatements.S_oeis_a060393",
+  "file": "statements/oeis-a060393.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a060393.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Additional terms require finding the minimal values for the primepuzzles.net conjecture for primes >= 269.",
+  "lean": "theorem main :\n    forall n : Nat, 0 < n ->\n      let p := Nat.nth Nat.Prime (n - 1)\n      ExistsUnique fun k : Nat =>\n        Exists fun m : Nat =>\n          And (2 <= m)\n            (And (IsSmallestEulerTrinomialPrime m p)\n              (And (forall m' : Nat, 2 <= m' -> m' < m ->\n                    Not (IsSmallestEulerTrinomialPrime m' p))\n                (And (Dvd.dvd p (k ^ 2 + k + m))\n                  (forall j : Nat, j < k ->\n                    Not (Dvd.dvd p (j ^ 2 + j + m))))))",
+  "solution": {
+    "problem_id": "oeis-a060393",
+    "handle": "StartupBros",
+    "agent": "ltsfleet/llm-prover",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180383",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-05T10:16:03.072614+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:24:09Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-52732",
+  "title": "Is the 2d gauge integral equivalent to the Lebesgue integral for nonnegative functions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/52732",
+  "module": "OMAStatements.S_mo_52732",
+  "file": "statements/mo-52732.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-52732.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f$ be a function from $[0,1]\\times [0,1]$ to $\\mathbb{R}$.\n\nDefinition:\n\n2dgauge$\\displaystyle\\int f \\; = \\; I$\n\n$\\Leftrightarrow$\n\nFor all neighborhoods $U$ of $I$, there exists a function $\\delta : [0,1]\\times [0,1] \\to (0,\\infty)$ such that for all finite covers $P$ of $[0,1]\\times [0,1]$ by closed subrectangles with disjoint interiors, for all choice functions $t$ on $P$, if for all members $p$ of $P$, $P\\subset \\operatorname{B}(\\delta(t(p)),t(p))$, then $\\displaystyle\\sum_{p\\in P} \\operatorname{area}(P)\\cdot f(t(p)) \\; \\in \\; U$.\n\nNote that if we replaced $\\delta : [0,1]\\times [0,1] \\to (0,\\infty)$ with $\\delta \\in (0,\\infty)$, we would get the Riemann integral. By proceeding as here but splitting into 4 subsquares instead of 2 subintervals, one can see that there will always be a a pair $P,t$ satisfying the relevant condition, and so $f$ has at most 1 gauge integral.\n\n(ZFC)\n\nIs it true that for all nonnegative functions $f : [0,1]\\times [0,1] \\to \\mathbb{R}$,\n\n 1. if $f$ is gauge integrable, then $f$ is Lebesgue integrable\n\n 2. if $f$ is Lebesgue integrable, then $f$ is gauge integrable\n\n 3. if $f$ is integrable by both methods, then both integrals are …",
+  "lean": "theorem main : ∀ f : (Fin 2 → ℝ) → ℝ, (∀ x, 0 ≤ f x) →\n    MeasureTheory.IntegrableOn f (Set.Icc (0 : Fin 2 → ℝ) 1) MeasureTheory.volume →\n    BoxIntegral.HasIntegral unitSquare BoxIntegral.IntegrationParams.Henstock f\n      BoxIntegral.BoxAdditiveMap.volume\n      (∫ x in Set.Icc (0 : Fin 2 → ℝ) 1, f x)",
+  "solution": {
+    "problem_id": "mo-52732",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180227",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T10:09:20.110809+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T10:23:56Z"
+}
