@@ -1,0 +1,36 @@
+{
+  "id": "mo-180419",
+  "title": "When is $CAC^{-1}$ bounded for $C$ Hilbert-Schmidt?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/180419",
+  "module": "OMAStatements.S_mo_180419",
+  "file": "statements/mo-180419.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180419.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I came across the following question:\nGiven a self-adjoint, positive definite Hilbert-Schmidt operator $C$ and a self-adjoint, bounded and positive operator $A$ - both acting on a separable Hilbert space $\\mathcal H$ - is then\n$$\nB = CAC^{-1}\n$$\na bounded operator on $\\mathcal H$, too? If not, which requirements on $A$ would guarantee the boundedness of $B$ (except $A$ being the identity)?",
+  "lean": "theorem main :\n    ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      [TopologicalSpace.SeparableSpace H] (C A : H →L[ℂ] H),\n      IsSelfAdjoint C → (∀ x : H, x ≠ 0 → 0 < RCLike.re ⟪C x, x⟫_ℂ) → IsHilbertSchmidt C →\n      IsSelfAdjoint A → (∀ x : H, 0 ≤ RCLike.re ⟪A x, x⟫_ℂ) →\n      ∃ M : ℝ, ∀ x : H, ‖C (A x)‖ ≤ M * ‖C x‖",
+  "solution": {
+    "problem_id": "mo-180419",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/80113",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:28:53.409376+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:28:55Z"
+}

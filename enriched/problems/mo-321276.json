@@ -1,0 +1,36 @@
+{
+  "id": "mo-321276",
+  "title": "Is the quotient presheaf $\\mathbb{G}_m/\\mu_p$ an étale sheaf?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/321276",
+  "module": "OMAStatements.S_mo_321276",
+  "file": "statements/mo-321276.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321276.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I apologize if the question is bit trivial for mathoverflow, but I asked on stack exchange a while ago and haven't got any answer.\n\nLet $k$ be a field of characteristic $p > 0$. Consider the multiplicative group scheme $\\mathbb{G}_m$ and its subgroup $\\mu_p$, the $p$-th roots of unity. It is well known that the quotient presheaf $\\mathbb{G}_m / \\mu_p$ is not a sheaf in fppf topology, and its sheafification in fppf topology is representable by $\\mathbb{G}_m$ via the morphism $\\mathbb{G}_m \\xrightarrow{\\cdot \\mapsto \\cdot^p} \\mathbb{G}_m$. However, is the quotient presheaf $\\mathbb{G}_m / \\mu_p$ an étale sheaf on the category of $k$-schemes?\n\nIf $U \\rightarrow X$ is an étale cover, I can prove the equalizer sequence $\\mathbb{G}_m / \\mu_p(X) \\rightarrow \\mathbb{G}_m / \\mu_p (U) \\rightarrow \\mathbb{G}_m / \\mu_p(U\\times_X U)$ is exact when X is reduced. In fact, if $s \\in \\mathcal{O}_X(U)^\\times$ and $(\\frac{s\\otimes 1}{1\\otimes s})^p = 1$, since $U\\times_X U$ is again reduced we can deduce $s\\otimes 1 = 1\\otimes s$ hence $s\\in \\mathcal{O}_X(X)^\\times$. However I don't know to prove the general case when $X$ is not reduced. I tried several ways to formulate an induction, but couldn't …",
+  "lean": "theorem main : ∀ (k : Type) [Field k] (p : ℕ) [Fact p.Prime] [CharP k p],\n    Presieve.IsSheaf ((Scheme.etaleTopology.{0}).over (Spec (CommRingCat.of k))) (GmModMu k p)",
+  "solution": {
+    "problem_id": "mo-321276",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179410",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T09:16:08.235693+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:28:59Z"
+}

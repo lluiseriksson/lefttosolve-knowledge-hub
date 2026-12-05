@@ -1,0 +1,37 @@
+{
+  "id": "mo-437050",
+  "title": "Closed form for the number of permutations with a given excedance set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/437050",
+  "module": "OMAStatements.S_mo_437050",
+  "file": "statements/mo-437050.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437050.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $q(n)$ be A007814, i.e., number of trailing zeros in the binary representation of $n$. Here\n$$q(2n+1)=0, q(2n)=q(n)+1$$\n\nLet $\\operatorname{wt}(n)$ be A000120, i.e., number of $1$'s in binary expansion of $n$ (or the binary weight of $n$). Here\n$$\\operatorname{wt}(2n+1)=\\operatorname{wt}(n)+1,\\operatorname{wt}(2n)=\\operatorname{wt}(n),\\operatorname{wt}(0)=0$$\n\nLet $a(n)$ be A329369. Here\n$$a(2n+1)=a(n), a(2n)=a(n)+a(n-2^{q(n)})+a(2n-2^{q(n)}), a(0)=1$$\n\nLet\n$$T(0,1)=T(0,2)=1$$\n$$T(0,k)=0, k>2$$\n$$T(n,1)=1, n>0$$\n$$T(2n+1,k)=kT(n,k)+T(n,k-1)$$\n$$T(2n,k)=kT(n,k)+T(n,k-1)-\\frac{1}{k-1}(T(2n,k-1)+T(n,k-1))$$\n\nI conjecture that\n$$a(n)=\\sum\\limits_{k=1}^{\\operatorname{wt}(n)+2}k!T(n,k)(-1)^{\\operatorname{wt}(n)-k+2}$$\n\nIs there a way to prove it?",
+  "lean": "theorem main : ∀ n : ℕ, (a n : ℚ) =\n    ∑ k ∈ Finset.Icc 1 (wt n + 2), ((k.factorial : ℚ) * T n k * (-1) ^ (wt n + 2 - k))",
+  "solution": {
+    "problem_id": "mo-437050",
+    "handle": "nijv",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/80179",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:41:12.055465+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:28:53Z"
+}

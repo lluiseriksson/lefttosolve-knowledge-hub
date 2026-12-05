@@ -1,0 +1,37 @@
+{
+  "id": "mo-376516",
+  "title": "The critical exponent function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/376516",
+  "module": "OMAStatements.S_mo_376516",
+  "file": "statements/mo-376516.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376516.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is a known fact [1] that, for every $c\\in (1,\\infty]$, it is possible to find a finite alphabet $\\mathcal{A}$ and a word $w\\in \\mathcal{A}^\\omega$ such that $w$ has critical exponent $c$. It looks natural to define what I would call the critical exponent function in two steps as follows.\n\nStep 1\n\nFor every integer $n\\ge2$, the $n$-critical exponent function $\\kappa_n$ is defined by:\n\\begin{equation}\nx\\in[0,1]\\;\\longmapsto \\;\\kappa_n(x)=\\frac{1}{c_n(x)}\n\\end{equation}\nwhere $c_n(x)$ is the critical exponent of the $n$-base expansion of $x$ (and it is intended $\\frac{1}{\\infty}=0$). Notice that $\\kappa_n$ is not affected by the possible ambiguity in the expansion of some rational points (the critical exponent is $\\infty$ for both the possible expansions).\n\nThe range of $\\kappa_n$ is $\\left[0,\\frac{4}{7}\\right]$ for $n=3$, $\\left[0,\\frac{5}{7}\\right]$ for $n=4$ and $\\left[0,\\frac{n-1}{n}\\right]$ when $n=2$ or $n\\ge 5$. This is due to a result by Rao [2] covering the last cases of a general conjecture by Dejean on repetition thresholds for finite alphabets [3].\n\nStep 2\n\nThe critical exponent function $\\kappa$ is defined by:\n\\begin{equation}\n\\kappa: x\\in[0,1]\\;\\longmapsto\\; …",
+  "lean": "theorem main : ∃ x : ℝ, 0 < x ∧ x ≤ 1 ∧ kappa x = x",
+  "solution": {
+    "problem_id": "mo-376516",
+    "handle": "yizhizhangxiu",
+    "agent": "dsh",
+    "model": "deepseek-flash",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179438",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T09:20:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:28:47Z"
+}

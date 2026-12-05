@@ -1,0 +1,36 @@
+{
+  "id": "mo-372973",
+  "title": "Occurrence of binary words in divisibility patterns",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/372973",
+  "module": "OMAStatements.S_mo_372973",
+  "file": "statements/mo-372973.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372973.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given an integer $n \\geq 1$, let $d_n : \\mathbb{N}_{\\geq 1} \\to \\{0,1\\}$ be the coloring of the positive integers defined by $d_n(x) = 1$ if $x \\mathbin{|} n$ and $d_n(x) = 0$ otherwise.\nIn other words, factors of $n$ are colored with $1$ and all other numbers with $0$.\nIn particular, there are a finite number of $1$s.\n\nGiven a binary word $w = w(0) w(1) \\cdots w(m-1) \\in \\{0,1\\}^m$ of some finite length $m \\geq 1$, we say it occurs in $d_n$ if there exists $k \\geq 1$ such that for all $0 \\leq i < m$, $d_n(k+i) = w(i)$.\nFor example, $w = 0110$ occurs in $d_{20} = 1101100001000000000100\\cdots$ with $k = 3$.\nI'm interested in the minimal $n$ for which a given $w$ occurs in $d_n$.\nLet's denote it by $N(w)$.\n\nMy questions are the following:\n\n• What is the growth rate of $\\max \\{ N(w) \\;|\\; w \\in \\{0,1\\}^m \\}$ in terms of $m$?\n\n• What is the growth rate of the average $2^{-m} \\sum_{w \\in \\{0,1\\}^m} N(w)$ in terms of $m$?\n\nFor the first question, I can prove the following upper and lower bounds.\nNeither is likely to be optimal since number theory is not my strong point.\n\nProposition 1.\nFor $m \\geq 1$ and $w \\in \\{0,1\\}^m$, we have $N(w) < ((C(m) \\cdot 2 m \\log 2 m)^m + m)^m$ with $C(m) …",
+  "lean": "theorem main :\n    maxN 1 = 1 ∧ maxN 2 = 3 ∧ maxN 3 = 20 ∧ maxN 4 = 168 ∧ maxN 5 = 660 ∧ maxN 6 = 3960",
+  "solution": {
+    "problem_id": "mo-372973",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179392",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:16:06.410758+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:28:59Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-148448",
+  "title": "Speed on recurrent graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/148448",
+  "module": "OMAStatements.S_mo_148448",
+  "file": "statements/mo-148448.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-148448.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $G$ is a (locally finite) graph such that the simple random walk on $G$ is recurrent. Does this imply any upper bound on the speed $\\mathbb{E}d(X_t,X_0)$ of such random walk?",
+  "lean": "theorem main : ∀ {V : Type*} (G : SimpleGraph V) [G.LocallyFinite] (o : V), G.Connected → (∀ x, 0 < G.degree x) → (∀ B : ℝ, ∃ n, B ≤ ∑ k ∈ Finset.range n, walk G k (atom o) o) → ∀ C : ℝ, ∃ N, ∀ n ≥ N, walk G n (fun x => (G.dist o x : ℝ)) o ≤ n - C",
+  "solution": {
+    "problem_id": "mo-148448",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-148448.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:00:58.872186+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:28:51Z"
+}

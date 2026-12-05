@@ -1,0 +1,36 @@
+{
+  "id": "mo-158437",
+  "title": "How to write this result (successive Schur complements compose nicely)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/158437",
+  "module": "OMAStatements.S_mo_158437",
+  "file": "statements/mo-158437.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158437.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is an easy theorem in linear algebra that \"successive Schur complementations compose nicely\": for instance, let's say I have a matrix\n$$\nM_0=\n\\begin{bmatrix}\nA & B & C \\\\ D & E & F\\\\ G & H & I\n\\end{bmatrix},\n$$\nwith all blocks $n\\times n$ in this and all the following formulas. I take the Schur complement of the leading diagonal submatrix $A$, to get\n$$\nM_1=\n\\begin{bmatrix}\n\\hat{E} & \\hat{F}\\\\ \\hat{H} & \\hat{I}\n\\end{bmatrix},\n$$\nand then again the Schur complement of $\\hat{I}$ in $M_1$, to get a matrix $\\tilde{E}$. Then $\\tilde{E}$ is the same as the Schur complement of $\\begin{bmatrix}A & C\\\\ G & I\\end{bmatrix}$ in $M_0$.\n\nMore in general, if I remove two sets of (disjoint) entries consecutively, then the result is the same as removing their union from the original matrix.\n\nThis result is difficult to write down properly in a more general version (\"let $S$ and $T$ be two disjoint subsets of $\\{1,2,\\dots,n\\}$...\"), because after the first complement the numbering of the remaining rows and columns changes. I do need the general version where $S$ and $T$ are arbitrary subsets, so I can't get away with a statement like \"without loss of generality, $S$ contains the first/last …",
+  "lean": "theorem main :\n    ∀ (K U V W : Type) [Field K] [Fintype U] [DecidableEq U] [Fintype V]\n      [Fintype W] [DecidableEq W]\n      (A : Matrix U U K) (B : Matrix U V K) (C : Matrix U W K)\n      (D : Matrix V U K) (E : Matrix V V K) (F : Matrix V W K)\n      (G : Matrix W U K) (H : Matrix W V K) (I : Matrix W W K),\n      IsUnit A.det → IsUnit (I - G * A⁻¹ * C).det →\n      IsUnit (fromBlocks A C G I).det ∧\n      (E - D * A⁻¹ * B) -\n          (F - D * A⁻¹ * C) * (I - G * A⁻¹ * C)⁻¹ * (H - G * A⁻¹ * B) =\n        E - fromCols D F * (fromBlocks A C G I)⁻¹ * fromRows B H",
+  "solution": {
+    "problem_id": "mo-158437",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-158437.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:29.306365+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:28:44Z"
+}

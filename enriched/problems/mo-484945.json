@@ -1,0 +1,37 @@
+{
+  "id": "mo-484945",
+  "title": "Convolution with a weakly singular kernel",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/484945",
+  "module": "OMAStatements.S_mo_484945",
+  "file": "statements/mo-484945.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-484945.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A classical result in harmonic analysis (that can be proved using Calderón-Zygmund decompositions and related arguments) states that for every $f \\in \\mathbf L^1(\\mathbb R^d)$ and $j \\in \\{1, \\ldots, n\\}$, the limit\n$$\nT_j f(x):= \\lim_{r \\to 0} \\int_{|y-x|>r} f(y) \\frac{(y_j-x_j)}{|x-y|^{d+1}} d y\n$$\nexists finite for $\\mathcal L^d$-almost every $x \\in \\mathbb R^d$ (here $\\mathcal L^d$ is the $d$ dimensional Lebesgue measure).\n\nMy question is: consider instead the convolution with an integrable kernel:\n$$\n{S}_j f(x):= \\lim_{r \\to 0} \\int_{|y-x|>r} f(y) \\frac{(y_j-x_j)}{|x-y|^{d}} dy.\n$$\nIt seems reasonable to conjecture that $S_jf(x)$ is finite for $\\mathscr H^{d-1}$-almost every $x$ (here $\\mathscr H^{d-1}$ is the $d-1$ dimensional Hausdorff measure), whenever $f \\in \\mathbf L^1(\\mathbb R^d)$, so that as a consequence, for example, $S_j f$ can be meaningfully restricted to hypersurfaces. Although it seems a natural question to ask, I cannot find any result about this. Does anybody know if this is true, or of any related problem?",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (j : Fin (d + 1)) (f : Space d → ℝ), Integrable f →\n      ∀ᵐ x ∂(Measure.hausdorffMeasure (d : ℝ)),\n        ∃ l : ℝ, Tendsto (truncated j f x) (𝓝[>] (0 : ℝ)) (𝓝 l)",
+  "solution": {
+    "problem_id": "mo-484945",
+    "handle": "yohann-bearzi",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168745",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:24:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:28:45Z"
+}

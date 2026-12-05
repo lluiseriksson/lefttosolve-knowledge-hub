@@ -1,0 +1,36 @@
+{
+  "id": "mo-105715",
+  "title": "Functions with null derivative",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/105715",
+  "module": "OMAStatements.S_mo_105715",
+  "file": "statements/mo-105715.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-105715.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am not here referring to the devil staircase, but to the question mark function. This is a strictly increasing function from $\\mathbb{Q}$ to $\\mathbb{Q}$, with derivative always $0$. I have two questions: \n\n• Is this a surprising result (in the same way that continuous functions nowhere differentiable were thought surprising when discovered)? \n\n• What are the properties preventing this (obviously, we need a topological field to speak of derivative; are there exemples of connected topological fields with non constant functions having everywhere a null derivative?)",
+  "lean": "theorem main : ∀ (K : Type*) [NontriviallyNormedField K] [NormedAlgebra ℝ K]\n    (f : K → K), (∀ x, HasDerivAt f 0 x) → ∀ x y, f x = f y",
+  "solution": {
+    "problem_id": "mo-105715",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-105715.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T08:00:00.899841+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:28:52Z"
+}

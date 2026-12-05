@@ -1,0 +1,37 @@
+{
+  "id": "mo-488458",
+  "title": "About the operator $(x\\mathrm{I})^n$ where $\\mathrm{I}$ is integration",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/488458",
+  "module": "OMAStatements.S_mo_488458",
+  "file": "statements/mo-488458.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488458.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the framework of operational calculus, Scherk's formula (1823) expresses powers of the operator $xD$ as:\n$$\n(xD)^{n} = \\sum_{k=0}^{n} S(n,k) \\, x^{k} D^{k} \\tag{1}\n$$\nwhere $S(n, k)$ are the Stirling numbers of the second kind, and $D = \\frac{d}{dx}$ denotes the derivative operator.\n\nThis naturally leads to the following question: What happens if we replace differentiation with integration? What analogous formula arises?\n\nAfter some exploration, I obtained the following expression:\n$$\n(x\\mathrm{I})^n[f(x)] = \\sum_{k=0}^{n-1} (-1)^{k} a(n-1, k) \\, x^{n - k - 1} F_{n+k}[f(x)] \n+ \\sum_{k=0}^{n-1} c_k \\frac{x^{2k+1}}{(2k)!!} \\tag{2}\n$$\nwhere:\nwhere:\n\n• $ \\mathrm{I} = \\int \\cdot \\, dx $ is the integration operator;\n\n• the $ c_k $ are constants of integration;\n\n• $ F_n[f(x)] $ denotes the primitive of order $ n $ of $f(x) $, i.e., the $ n $-fold integral of $ f(x) $, assuming constants of integration equal zero;\n\n• and $ a(n,k) $ are the coefficients of $ x^k $ in the Bessel polynomials $ y_n(x) $ (see OEIS A001498).\n\nThe operator $F_n$ can be computed via:\n$$\nF_n[f(x)](x) = \\frac{x^{n-1}}{(n-1)!} \\sum_{k=0}^{n-1} \\binom{n-1}{k} \\frac{F[x^k f(x)](x)}{(-x)^k}\n$$\nwhere $F$ is …",
+  "lean": "theorem main : ∀ (f : ℝ → ℝ), ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f → ∀ (n : ℕ) (x : ℝ),\n    ((fun g : ℝ → ℝ => fun t : ℝ => t * deriv g t)^[n] f) x =\n      ∑ k ∈ Finset.range (n + 1),\n        (Nat.stirlingSecond n k : ℝ) * x ^ k * iteratedDeriv k f x",
+  "solution": {
+    "problem_id": "mo-488458",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179472",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T09:20:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:28:43Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2307.03144",
+  "title": "Shifted convolution sums motivated by string theory",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2307.03144",
+  "module": "OMAStatements.S_arxiv_2307_03144",
+  "file": "statements/arxiv-2307.03144.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2307.03144.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In doing so, we derive exact identities for these sums and conjecture that particular sums similar to but different from the one found in \\cite{CGPWW2021} will also vanish.\n\nIn \\cite{CGPWW2021}, it was conjectured that a particular shifted sum of even divisor sums vanishes, and in \\cite{SDK}, a formal argument was given for this vanishing. Shifted convolution sums of this form appear when computing the Fourier expansion of coefficients for the low energy scattering amplitudes in type IIB string theory \\cite{GMV2015} and have applications to subconvexity bounds of $L$-functions. In this article, we generalize the argument from~\\cite{SDK} and rigorously evaluate shifted convolution of the divisor functions of the form $\\displaystyle \\sum_{\\stackrel{n_1+n_2=n}{n_1, n_2 \\in \\mathbb{Z} \\setminus \\{0\\}}} σ_{k}(n_1) σ_{\\ell}(n_2) |n_1|^R $ and $\\displaystyle \\sum_{\\stackrel{n_1+n_2=n}{n_1, n_2 \\in \\mathbb{Z} \\setminus \\{0\\} }} σ_{k}(n_1) σ_{\\ell}(n_2) |n_1|^Q\\log|n_1| $ where $σ_ν(n) = \\sum_{d \\divides n} d^ν$. In doing so, we derive exact identities for these sums and conjecture that particular sums similar to but different from the one found in \\cite{CGPWW2021} will also vanish.",
+  "lean": "theorem main :\n    (∀ a : ℝ, 0 < a → a < 1 → ∀ k : ℕ,\n      hurwitzZeta ((1 - a : ℝ) : UnitAddCircle) (-(k : ℂ)) =\n        (-1) ^ (k + 1) * hurwitzZeta (a : UnitAddCircle) (-(k : ℂ))) ∧\n    (∀ a : ℂ, (∀ n : ℤ, a ≠ n) → ∀ κ : ℤ, 2 ≤ κ →\n      ∑' m : ℤ, ((m : ℂ) + a) ^ (-κ) = (-1) ^ κ * ∑' m : ℤ, ((m : ℂ) - a) ^ (-κ)) ∧\n    (∀ a : ℂ, (∀ n : ℤ, a ≠ n) → ∀ κ : ℤ, 2 ≤ κ →\n      ∑' m : ℤ, ((m : ℂ) + a) ^ (-κ) * Real.log ‖(m : ℂ) + a‖ =\n        (-1) ^ κ * ∑' m : ℤ, ((m : ℂ) - a) ^ (-κ) * Real.log ‖(m : ℂ) - a‖) ∧\n    (∀ a : ℝ, 0 < a → a < 1 → ∀ k : ℕ,\n      hurwitzZeta (a : UnitAddCircle) (-(k : ℂ)) +\n        Complex.exp (Real.pi * I * (-(k : ℂ))) *\n          hurwitzZeta ((1 - a : ℝ) : UnitAddCircle) (-(k : ℂ)) = 0)",
+  "solution": {
+    "problem_id": "arxiv-2307.03144",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2307.03144.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T23:04:52.933193+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:28:45Z"
+}

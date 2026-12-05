@@ -1,0 +1,37 @@
+{
+  "id": "mo-212246",
+  "title": "Dimension reduction for low-order moments of Rademacher-weighted sums of vectors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/212246",
+  "module": "OMAStatements.S_mo_212246",
+  "file": "statements/mo-212246.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-212246.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $x_1,\\dots,x_n$ be vectors in a Euclidean space $H$. Let $\\varepsilon_1,\\dots,\\varepsilon_n$ be independent Rademacher random variables (r.v.'s), so that $P(\\varepsilon_i=\\pm1)=1/2$ for all $i$. \nDoes the inequality \n$$(1)\\qquad E f\\Big(\\Big\\|\\sum_{i=1}^n\\varepsilon_i x_i\\Big\\|\\Big)\n\\le E f\\Big(\\sum_{i=1}^n\\varepsilon_i \\|x_i\\|\\Big)\n$$\nalways hold if $f(x)=f_p(x):=|x|^p$ for some real $p\\ge2$ and all real $x$? For $f=f_p$ with $p\\ge3$, this inequality is due to Utev [1]. \n\nAs noted in [2], it is enough to prove $(1)$ for $f=g_a$, where $a\\ge0$ and $g_a(x):=\\max(0,|x|-a)^2$ for all real $x$. It is also shown in [2] (where more context can be found) that one may assume without loss of generality that the dimension of the Euclidean space $H$ is no greater than $\\left\\lfloor(\\sqrt{1+8n}-1)/2\\right\\rfloor\\sim\\sqrt{2n}$.\n\nOne corollary of (1) would be the extension of known exact Rosenthal-type bounds [1,3,4] for independent symmetric real-valued r.v.'s to independent symmetric random vectors. Indeed, let now $H$ be a separable Hilbert space, and let $X_1,\\dots,X_n$ be independent symmetric random vectors in $H$. Conditioning on the random sets $\\{X_i,-X_i\\}$ and using Theorem 5.2 …",
+  "lean": "theorem main : ∀ (p : ℝ) (n m : ℕ) (x : Fin n → EuclideanSpace ℝ (Fin m)), 2 < p → p < 3 →\n    ∑ ε : Fin n → Bool, ‖∑ i, (if ε i then (1 : ℝ) else -1) • x i‖ ^ p ≤\n      ∑ ε : Fin n → Bool, |∑ i, (if ε i then (1 : ℝ) else -1) * ‖x i‖| ^ p",
+  "solution": {
+    "problem_id": "mo-212246",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179381",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:16:11.772639+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:28:48Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-418417",
+  "title": "Non-associative algebras and determinant over 3 by 3 matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/418417",
+  "module": "OMAStatements.S_mo_418417",
+  "file": "statements/mo-418417.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418417.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a non associative algebra $A$ that is not unital. And I have three by three matrices $X$ with coefficients over $A$ with a matrix product $*$. I'd like to define something like the determinant of the matrix. Do you know any definition that goes in that direction?",
+  "lean": "theorem main :\n    (∀ (A : Type*) [NonUnitalNonAssocRing A] (M : Matrix (Fin 3) (Fin 3) A) (p : P),\n      detLike (fun i j => M (p i) j) = Equiv.Perm.sign p • detLike M ∧\n      detLike (fun i j => M i (p j)) = Equiv.Perm.sign p • detLike M) ∧\n    (∀ (R : Type*) [CommRing R] (M : Matrix (Fin 3) (Fin 3) R),\n      detLike M = 12 • M.det)",
+  "solution": {
+    "problem_id": "mo-418417",
+    "handle": "MattGaiser",
+    "agent": "d8",
+    "model": "gpt-6.1-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176741",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T05:36:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:28:58Z"
+}

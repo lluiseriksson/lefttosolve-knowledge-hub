@@ -1,0 +1,36 @@
+{
+  "id": "mo-125303",
+  "title": "Hopf Algebra Pairings and Module-Comodule-Equivalences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/125303",
+  "module": "OMAStatements.S_mo_125303",
+  "file": "statements/mo-125303.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-125303.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\left< , \\right> : G \\times H \\to {\\bf C}$ be a dually pairing for two complex Hopf algebras $G$ and $H$. For any (left)-$G$-comodule $(V,\\Delta_R)$, we can give $V$ the structure of a left $H$-module by defining\n$$\nG \\times V \\to V, ~~~~~~~~~ (h,v) \\mapsto v_{(0)} \\left< v_{(1)},S(h) \\right> . \n$$\nNow it is not clear to me how to go the other way, ie how to produce a $G$-comodule from a $H$-module. \n\nFor the case of $U_q[\\frak{sl}_2]$, and the coordinate algebra $SL_p(2)$, we have such a correspondence between comodules, but the pairing between these two Hopf algebras is non-degenerate. \n\nThis, causes me to propose the conjecture: A dual pairing, for $G$ and $H$ two (complex) Hopf algebras, induces an equivalence of modules of $G$ and comodules of $H$, and vice-versa if, and only if, the pairing is non-degenerate.",
+  "lean": "theorem main :\n  ((∀ i j, pair (e i) (e j) = b i j) ∧\n   (∀ i j k, b (i+j) k = b i k * b j k ∧ b i (j+k) = b i j * b i k) ∧\n   (∀ i, b 0 i = 1 ∧ b i 0 = 1) ∧\n   (∀ x, (∀ y, pair x y = 0) → x = 0) ∧\n   (∀ y, (∀ x, pair x y = 0) → y = 0)) ∧\n  ¬ ∃ z : TensorProduct ℂ A A, ∀ i, contract i z = e i",
+  "solution": {
+    "problem_id": "mo-125303",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175279#proofs/mo-125303.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T08:00:12.339821+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:28:52Z"
+}
