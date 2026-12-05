@@ -1,0 +1,36 @@
+{
+  "id": "mo-215361",
+  "title": "Existence of a block design",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/215361",
+  "module": "OMAStatements.S_mo_215361",
+  "file": "statements/mo-215361.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-215361.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\ell$ be an integer parameter. I want to ask the existence of the following design: There is a universal constant $\\beta < 1$ such that for all sufficiently large $\\ell$, the following holds:\n\n• The universe size $d = O(\\ell)$.\n\n• There are $\\ell^2$ sets in the design, $S_1, \\dots, S_{\\ell^2} \\subseteq [d]$.\n\n• $(\\forall i \\in [\\ell^2])\\ |S_i| = \\ell$.\n\n• For every $t+1 \\in [\\ell^2]$, there exist $2$ disjoint subsets of $S_{t+1}$: $F_1, F_2$ (these are \"forbidden\" subsets), such that:\n\n• $|F_1|, |F_2| \\ge \\beta \\cdot \\ell$.\n\n• $S_1, \\dots, S_t$ can be divided into $2$ consecutive chunks, $S_1, \\dots, S_{i}$; $S_{i+1}, \\dots, S_t$ such that for chunk $j \\in [2]$, its intersection with $F_j$ is empty. In other words, for the first chunk,\n$\\left( \\bigcup_{j=1}^{i} S_j \\right) \\cap F_1 = \\emptyset$, and so on.\n\nbtw. do we have a name for such block designs?\n\nSome motivations. If we do not insist on the size of each set, then one could choose all the $2$-subsets of $[d]$, and then order them in, for example, reverse lexicographic order. Then for $S_{t+1} = \\{b_1 < b_2\\}$, all the sets that are lexicographically larger than it can be divided into two chunks, one that does not have …",
+  "lean": "theorem main :\n    ∃ β : ℝ, 0 < β ∧ β < 1 ∧ ∃ C L : ℕ, ∀ ℓ ≥ L,\n      ∃ d : ℕ, d ≤ C * ℓ ∧ HasTwoChunkDesign d (ℓ ^ 2) ℓ β",
+  "solution": {
+    "problem_id": "mo-215361",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174852",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:11:04.659294+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:19:10Z"
+}

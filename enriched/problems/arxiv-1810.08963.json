@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1810.08963",
+  "title": "Semigroup-valued metric spaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1810.08963",
+  "module": "OMAStatements.S_arxiv_1810_08963",
+  "file": "statements/arxiv-1810.08963.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1810.08963.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Our framework seems to be universal enough that we conjecture that every primitive strong amalgamation class of complete edge-labelled graphs with finitely many labels is in fact a class of semigroup-valued metric spaces.\n\nThe structural Ramsey theory is a field on the boundary of combinatorics and model theory with deep connections to topological dynamics. Most of the known Ramsey classes in finite binary symmetric relational language can be shown to be Ramsey by utilizing a variant of the shortest path completion (e.g. Sauer's $S$-metric spaces, Conant's generalised metric spaces, Braunfeld's $Λ$-ultrametric spaces or Cherlin's metrically homogeneous graphs). In this thesis we explore the limits of the shortest path completion. We offer a unifying framework --- semigroup-valued metric spaces --- for all the aforementioned Ramsey classes and study their Ramsey expansions and EPPA (the extension property for partial automorphisms). Our results can be seen as evidence for the importance of studying the completion problem for amalgamation classes and have some further applications (such as the stationary independence relation). As a corollary of our general theorems, we reprove results of Hubička and Nešetřil on Sauer's $S$-metric spaces, results of Hubčka, Nešetřil and the author on Conant's generalised metric spaces, …",
+  "lean": "theorem main :\n    (∀ a ∈ S, ∀ b ∈ S, op a b ∈ S) ∧\n    (∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, op (op a b) c = op a (op b c)) ∧\n    (∀ B : Finset ℕ, IsBlock B ↔ (B = {1} ∨ B = {3, 4, 6, 7})) ∧\n    (∀ (A : Type) (d : A → A → ℕ), IsSMetric d → ∀ u0 v0 : A, ball d u0 ≠ ball d v0 →\n      (∀ u ∈ ball d u0, ∀ v ∈ ball d v0, d u v = 3 ∨ d u v = 4) ∨\n      (∀ u ∈ ball d u0, ∀ v ∈ ball d v0, d u v = 6 ∨ d u v = 7))",
+  "solution": {
+    "problem_id": "arxiv-1810.08963",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-1810.08963.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T23:03:19.381193+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:19:07Z"
+}

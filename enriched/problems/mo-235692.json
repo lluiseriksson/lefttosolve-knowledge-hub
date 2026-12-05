@@ -1,0 +1,37 @@
+{
+  "id": "mo-235692",
+  "title": "Uniqueness from orthogonality relation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/235692",
+  "module": "OMAStatements.S_mo_235692",
+  "file": "statements/mo-235692.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235692.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question was posted yesterday on MathOverflow by Michael Smith and received a number of upvotes. I too think the question was interesting. However, for some unknown to me reasons, it has been deleted by the author. Perhaps, the answer to the question was found to be \"no\". Even then, it would be interesting to know more about the matter. \nSo, I am re-posting the question (slightly re-phrased), along with the suggested approach to it that I posted earlier. \n\nSuppose that functions $f$ and $g$ in $C^1[-\\pi,\\pi]$ are such that \n\\begin{equation}\n \\int_{-\\pi}^\\pi\\int_{-\\pi}^\\pi dy\\,dz\\, \\cos(ky)\\sin(k|y-z|)f(y)g(z)=0 \n\\end{equation}\nand\n\\begin{equation} \n \\int_{-\\pi}^\\pi\\int_{-\\pi}^\\pi dy\\,dz\\, \\sin(ky)\\sin(k|y-z|)f(y)g(z)=0\n\\end{equation}\nfor all real $k$. Does it follow then that either $f$ or $g$ is the zero function?",
+  "lean": "theorem main :\n    ∀ (f g : ℝ → ℝ),\n      ContDiffOn ℝ 1 f (Set.Icc (-Real.pi) Real.pi) →\n      ContDiffOn ℝ 1 g (Set.Icc (-Real.pi) Real.pi) →\n      (∀ k : ℝ,\n        ∫ y in (-Real.pi)..Real.pi,\n          ∫ z in (-Real.pi)..Real.pi,\n            Real.cos (k * y) * Real.sin (k * |y - z|) * f y * g z = 0) →\n      (∀ k : ℝ,\n        ∫ y in (-Real.pi)..Real.pi,\n          ∫ z in (-Real.pi)..Real.pi,\n            Real.sin (k * y) * Real.sin (k * |y - z|) * f y * g z = 0) →\n      (∀ y ∈ Set.Icc (-Real.pi) Real.pi, f y = 0) ∨\n        (∀ z ∈ Set.Icc (-Real.pi) Real.pi, g z = 0)",
+  "solution": {
+    "problem_id": "mo-235692",
+    "handle": "parker-spec",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177354",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T06:13:20.088244+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:19:16Z"
+}

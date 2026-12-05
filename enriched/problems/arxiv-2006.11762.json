@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2006.11762",
+  "title": "Hermite spectral projection operator",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2006.11762",
+  "module": "OMAStatements.S_arxiv_2006_11762",
+  "file": "statements/arxiv-2006.11762.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2006.11762.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Secondly, for $d\\ge5$, we prove the endpoint $L^2$--$L^{2(d+3)/(d+1)}$ estimate for $Π_λ$ which has been left open since the work of Koch and Tataru.\n\nWe study $L^p$-$L^q$ estimate for the spectral projection operator $Π_λ$ associated to the Hermite operator $H=|x|^2-Δ$ in $\\mathbb R^d$. Here $Π_λ$ denotes the projection to the subspace spanned by the Hermite functions which are the eigenfunctions of $H$ with eigenvalue $λ$. Such estimates were previously available only for $q=p'$, equivalently with $p=2$ or $q=2$ (by $TT^*$ argument) except for the estimates which are straightforward consequences of interpolation between those estimates. As shown in the works of Karadzhov, Thangavelu, and Koch and Tataru, the local and global estimates for $Π_λ$ are of different nature. Especially, $Π_λ$ exhibits complicated behaviors near the set $\\sqrtλ\\mathbb S^{d-1}$. Compared with the spectral projection operator associated to the Laplacian, $L^p$-$L^q$ estimate for $Π_λ$ is not so well understood up to now for general $p,q$. In this paper we consider $L^p$--$L^q$ estimate for $Π_λ$ in a general framework including the local and global estimates with $1\\le p\\le 2\\le q\\le \\infty$ and undertake the work of characterizing the sharp bounds on $Π_λ$. We establish various new sharp estimates in extended ranges of $p,q$. First of all, we provide …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (x y : EuclideanSpace ℝ (Fin d)), x ≠ y → x ≠ -y →\n      (inner ℝ x y ≠ 0 →\n        tauMinus x y = (‖x‖ ^ 2 + ‖y‖ ^ 2 - ‖x + y‖ * ‖x - y‖) / (2 * inner ℝ x y) ∧\n        calR x y (tauMinus x y) = 0) ∧\n      (-1 < tauMinus x y ∧ tauMinus x y < 1) ∧\n      1 - tauMinus x y = 2 * ‖x - y‖ / (‖x + y‖ + ‖x - y‖) ∧\n      1 + tauMinus x y = 2 * ‖x + y‖ / (‖x + y‖ + ‖x - y‖) ∧\n      calQ x y (tauMinus x y) * (‖x - y‖ * ‖x + y‖ + ‖x‖ ^ 2 + ‖y‖ ^ 2 - 2 * inner ℝ x y ^ 2) =\n        -(2 * ‖x - y‖ * ‖x + y‖) * calD x y ∧\n      (‖x - y‖ * ‖x + y‖ + ‖x‖ ^ 2 + ‖y‖ ^ 2 - 2 * inner ℝ x y ^ 2 ≠ 0 →\n        calQ x y (tauMinus x y) = -(2 * ‖x - y‖ * ‖x + y‖) /\n          (‖x - y‖ * ‖x + y‖ + ‖x‖ ^ 2 + ‖y‖ ^ 2 - 2 * inner ℝ x y ^ 2) * calD x y)",
+  "solution": {
+    "problem_id": "arxiv-2006.11762",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2006.11762.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-04T23:03:57.801569+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:19:05Z"
+}

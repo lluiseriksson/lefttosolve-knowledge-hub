@@ -1,0 +1,37 @@
+{
+  "id": "mo-390737",
+  "title": "When is the submonoid preserving a subspace finitely generated?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/390737",
+  "module": "OMAStatements.S_mo_390737",
+  "file": "statements/mo-390737.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390737.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T$ be a topological space with at least one open set whose closure is not open.\n\nLet $G$ be a finitely generated group acting by homeomorphisms on $T$. Let $S\\subset T$ be a subspace.\n\nUnder what conditions is the monoid of elements of $G$ mapping $S$ to $S$ finitely generated?",
+  "lean": "theorem main :\n    (∀ (G : Type) [Group G] [Group.FG G] (M : Set G),\n      (∃ (T : Type) (_ : TopologicalSpace T) (_ : MulAction G T),\n        Admissible G T ∧ ∃ S : Set T, mapsInto (G := G) S = M) ↔\n      ((1 : G) ∈ M ∧ ∀ a ∈ M, ∀ b ∈ M, a * b ∈ M)) ∧\n    Group.FG (Multiplicative (ℤ × ℤ)) ∧\n    ∃ (T : Type) (_ : TopologicalSpace T) (_ : MulAction (Multiplicative (ℤ × ℤ)) T),\n      Admissible (Multiplicative (ℤ × ℤ)) T ∧\n      ∃ S : Set T, ¬ ∃ F : Finset (Multiplicative (ℤ × ℤ)),\n        (Submonoid.closure (F : Set (Multiplicative (ℤ × ℤ))) :\n          Set (Multiplicative (ℤ × ℤ))) = mapsInto (G := Multiplicative (ℤ × ℤ)) S",
+  "solution": {
+    "problem_id": "mo-390737",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177338",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:06:52.139137+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:19:14Z"
+}

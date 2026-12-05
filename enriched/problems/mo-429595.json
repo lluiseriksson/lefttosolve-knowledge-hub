@@ -1,0 +1,36 @@
+{
+  "id": "mo-429595",
+  "title": "A seemingly trivial property of continuous functions differentiable at the origin (PART 2)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/429595",
+  "module": "OMAStatements.S_mo_429595",
+  "file": "statements/mo-429595.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429595.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F:\\mathbb{R}^n\\to\\mathbb{R}^n$ be a continuous function such that $F(0)=0$, $F$ is differentiable at $0$ and $DF(0)$ is invertible. Is there an elementary way to show that for all $\\epsilon>0$ there is $\\delta>0$ such that\n$$\nDF(0)(B_{(1-\\epsilon)\\delta})\\subset F(B_\\delta)\\subset DF(0)(B_{(1+\\epsilon)\\delta}),\n$$\nwhere $B_r$ is the ball of radius $r$ centered in $0$?\n\nTwo observations:\n\n• The second inclusion $F(B_\\delta)\\subset DF(0)(B_{(1+\\epsilon)\\delta})$ is obvious.\n\n• The first inclusion is also true but the proof I came up with is non-trivial and relies on an application of Brouwer's fixed point theorem.\n\nNOTE: I previously asked almost the same question here A seemingly trivial property of differentiable functions but I forgot to mention that $F$ is continuous. In that case, as the accepted answer shows, there is a simple counterexample. For continuous functions however the result is true, I just want to know whether there is an easy proof that avoids Brouwer.",
+  "lean": "theorem main : ∀ (n : ℕ) (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)),\n    Continuous F → F 0 = 0 → DifferentiableAt ℝ F 0 → Function.Bijective (fderiv ℝ F 0) →\n    ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧\n      fderiv ℝ F 0 '' Metric.ball 0 ((1 - ε) * δ) ⊆ F '' Metric.ball 0 δ ∧\n      F '' Metric.ball 0 δ ⊆ fderiv ℝ F 0 '' Metric.ball 0 ((1 + ε) * δ)",
+  "solution": {
+    "problem_id": "mo-429595",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177331",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:06:54.733276+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:19:17Z"
+}

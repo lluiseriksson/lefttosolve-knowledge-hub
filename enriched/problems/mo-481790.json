@@ -1,0 +1,37 @@
+{
+  "id": "mo-481790",
+  "title": "Asymptotic mixing time and Euclidean probability distance for path graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/481790",
+  "module": "OMAStatements.S_mo_481790",
+  "file": "statements/mo-481790.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481790.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We are given a simple path graph $P(V,E)$ with vertex set $V$ and edge set $E$, having $n=|V|$ nodes. Given an initial distribution $\\mathbf{\\mu}$ over $V$, let $d_t(\\mathbf{\\mu},\\pi)$ be defined as $\\|\\mathbf{\\mu}P^t-\\mathbf{\\pi}\\|_2$, where $\\pi$ is the stationary distribution and $P$ is the random walk transition matrix $D^{-1}A$, being $D$ the diagonal matrix with $D_{i,i}$ equal to the degree of node $i$ in $P$, and $A$ the adjacency matrix of $P$. Let $t_{\\min}(\\varepsilon)$ be the minimum integer value $t$ such that $d_t(\\mathbf{\\mu},\\pi)<\\varepsilon$ holds for any initial distribution $\\mathbf{\\mu}$.\n\nQuestion: How can be prove that, for $n\\to\\infty$, both $t_{\\min}(\\epsilon)$ and the mixing time $t_{\\mathrm{mix}}(\\varepsilon)$ are equal to $\\Theta\\left(n^2\\log\\left(\\frac{1}{\\varepsilon}\\right)\\right)$ ?",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (hn : 2 ≤ n) (t : ℕ),\n      1 ≤ ∑ j, |((transition n)^t) ⟨0, by omega⟩ j - stationary n j|) ∧\n    ∀ (n : ℕ), 21 ≤ n → ∀ μ : Fin n → ℝ, probVec μ →\n      ∑ j, ((μ ᵥ* (transition n)^2) j - stationary n j)^2 < (9 / 10 : ℝ)^2",
+  "solution": {
+    "problem_id": "mo-481790",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-481790.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:30.0226+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:19:11Z"
+}

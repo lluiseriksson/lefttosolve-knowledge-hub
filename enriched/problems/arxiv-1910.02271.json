@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1910.02271",
+  "title": "The asymptotic zero distribution of Lommel polynomials as polynomials of the order with a variable complex argument",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1910.02271",
+  "module": "OMAStatements.S_arxiv_1910_02271",
+  "file": "statements/arxiv-1910.02271.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1910.02271.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The obtained result represents a solvable example of a more general problem which is still open.\n\nWe study the asymptotic distribution of roots of Lommel polynomials as polynomials of the order with a variable and purely imaginary argument. The roots are complex and accumulate on certain curves in the complex plane. We prove existence of the weak limit of corresponding root-counting measures and deduce formulas for the supporting curves and density. The obtained result represents a solvable example of a more general problem which is still open. Numerical illustrations of the main result are also involved.",
+  "lean": "theorem main :\n    ∀ n : ℕ,\n      (∀ (ν x : ℂ), x ≠ 0 →\n        R n ν (-x) = (-1) ^ n * R n ν x ∧ (-1) ^ n * R n ν x = R n (1 - n - ν) x) ∧\n      (∀ (α : ℝ), α ≠ 0 → ∀ z : ℂ, Q n α (-z) = (-1) ^ n * Q n α z)",
+  "solution": {
+    "problem_id": "arxiv-1910.02271",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-1910.02271.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-04T23:03:51.552627+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:19:07Z"
+}

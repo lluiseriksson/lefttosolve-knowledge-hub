@@ -1,0 +1,36 @@
+{
+  "id": "mo-253989",
+  "title": "Inverse and implicit function theorems with domain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/253989",
+  "module": "OMAStatements.S_mo_253989",
+  "file": "statements/mo-253989.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253989.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have seen an author use the Implicit Function Theorem for a map whose second partial derivative has a bounded inverse, but is unbounded. The map itself is not defined on an open set, but only on a domain. I failed to find a convincing reference, so I ask here.\n\nTo be more precise, assume $X$ is a Banach space, $D$ a linear subspace (dense if needed) and $A$ an unbounded closed linear operator of $X$, with domain $D$. Let $b:U\\subset X\\to X$ be an analytic map where $U$ is an open set. Consider the map $\\Phi:U\\cap D\\to X$ defined by $\\Phi(x)=Ax+b(x)$.\n\n Assume that at some point $x_0\\in U\\cap D$, the linear unbounded operator $A+Db_{x_0}:D\\to X$ is injective and has a bounded right inverse (which thus takes its values in $D$). Is it true that there is an analytic map $\\Psi:V\\to X$, defined in a neighborhood $V$ of $\\Phi(x_0)$, taking its values in $D\\cap U$, such that for all $x\\in V$ it holds $\\Phi(\\Psi(x))=x$?\n\nAny similar statement, pointers to literature, Implicit Function Theorem variants would be helpful. Maybe the usual proof only needs some slight adaptation, but right know I don't see it.\n\nEdit: the question is basically answered by Michael Renardy comment.\n\nI also …",
+  "lean": "theorem main :\n    ∀ (𝕜 : Type) [RCLike 𝕜] (X : Type) [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X]\n      (A : X →ₗ.[𝕜] X) (U : Set X) (b : X → X) (x₀ : A.domain),\n      A.IsClosed → IsOpen U → AnalyticOnNhd 𝕜 b U → (x₀ : X) ∈ U →\n      Function.Injective (fun x : A.domain => A x + fderiv 𝕜 b (x₀ : X) (x : X)) →\n      (∃ S : X →L[𝕜] X, ∀ y : X, ∃ h : S y ∈ A.domain,\n        A ⟨S y, h⟩ + fderiv 𝕜 b (x₀ : X) (S y) = y) →\n      ∃ (V : Set X) (Ψ : X → X), IsOpen V ∧ A x₀ + b (x₀ : X) ∈ V ∧ AnalyticOnNhd 𝕜 Ψ V ∧\n        ∀ z ∈ V, ∃ h : Ψ z ∈ A.domain, Ψ z ∈ U ∧ A ⟨Ψ z, h⟩ + b (Ψ z) = z",
+  "solution": {
+    "problem_id": "mo-253989",
+    "handle": "YevhenDiachenko0",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177345",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T06:06:55.359273+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:19:16Z"
+}

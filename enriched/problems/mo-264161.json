@@ -1,0 +1,36 @@
+{
+  "id": "mo-264161",
+  "title": "Covering the units of Z/nZ with small multiples of elements from a certain subset",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/264161",
+  "module": "OMAStatements.S_mo_264161",
+  "file": "statements/mo-264161.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264161.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is the last question in the series of questions about the ability to cover $\\mathbb Z/n\\mathbb Z$ with arithmetic progressions (see previous discussions here and here).\n\nThe problem is as follows. Let $n \\geq 13$ be a fixed positive integer and let $t_0$ be an integer such that $1 \\leq t_0 \\leq n / 2$. Let $A$ be a subset of the group of units $(\\mathbb Z/n \\mathbb Z)^*$ with the following three properties:\n\n(1) $1 \\in A$;\n\n(2) for every $a_1, a_2 \\in A$ it is the case that $a_1 \\not \\equiv ta_2 \\pmod n$ for all $t \\in \\{2, 3, \\ldots, t_0\\}$;\n\n(3) for every $m \\in (\\mathbb Z/n\\mathbb Z)^* \\setminus A$, there exist $t \\in \\{2, 3, \\ldots, t_0\\}$ and $a \\in A$ such that either $m \\equiv ta \\pmod n$ or $tm \\equiv a \\pmod n$ hold.\n\nIn $(\\mathbb Z/n\\mathbb Z)^*$, there might exist several subsets with such properties. I am interested in a non-trivial upper bound on their cardinality, which depends solely on $n$ and $t_0$. In my case, $t_0 = \\varphi(n)/2 - 2$, but I am curious to see any kind of analysis for $t_0$ \"not too far away\" from $\\varphi(n)/2$.\n\nAn alternative formulation for this problem would be the following: for a subset $B$ of $(\\mathbb Z/n\\mathbb Z)^*$, let $B\\cdot …",
+  "lean": "theorem main :\n    (∀ n t : ℕ, 13 ≤ n → 1 ≤ t → t ≤ n / 2 → ∀ B : Finset (ZMod n)ˣ,\n      Avoids n t B → ∀ q L : ℕ, 2 ≤ q → q.Coprime n → q ^ L ≤ t →\n        (L + 1) * B.card ≤ n.totient) ∧\n    (∀ K : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 13 ≤ n → ∀ B : Finset (ZMod n)ˣ,\n      1 ≤ n.totient / 2 - 2 → Avoids n (n.totient / 2 - 2) B → K * B.card ≤ n)",
+  "solution": {
+    "problem_id": "mo-264161",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-264161.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:28.032788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:19:12Z"
+}

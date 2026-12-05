@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.04310",
+  "title": "On polynomial completeness properties of finite Mal'cev algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Associative Rings"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.04310",
+  "module": "OMAStatements.S_arxiv_2309_04310",
+  "file": "statements/arxiv-2309.04310.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.04310.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The problem of characterizing strictly 1-affine complete finite Mal'cev algebras is still open.\n\nPolynomial completeness results aim at characterizing those functions that are induced by polynomials. Each polynomial function is congruence preserving, but the opposite need not be true. A finite algebraic structure $\\mathbf{A}$ is called strictly 1-affine complete if every unary partial function from a subset of $A$ to $A$ that preserves the congruences of $\\mathbf{A}$ can be interpolated by a polynomial function of $\\mathbf{A}$. The problem of characterizing strictly 1-affine complete finite Mal'cev algebras is still open. In this paper we extend the characterization by E. Aichinger and P. Idziak of strictly 1-affine complete expanded groups to finite congruence regular Mal'cev algebras.",
+  "lean": "theorem main : ∀ (A : Type) [Fintype A] (ops : Operations A),\n    HasMalcevPolynomial ops →\n    (StrictUnary ops ↔ ∀ x u v, TripleTest ops x u v)",
+  "solution": {
+    "problem_id": "arxiv-2309.04310",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2309.04310.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T23:05:12.465035+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:19:03Z"
+}

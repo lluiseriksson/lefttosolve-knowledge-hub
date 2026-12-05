@@ -1,0 +1,36 @@
+{
+  "id": "mo-338826",
+  "title": "Generalizing Ramanujan's and the Chudnovskys' 1/pi formula (Part 1)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/338826",
+  "module": "OMAStatements.S_mo_338826",
+  "file": "statements/mo-338826.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338826.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Some years ago, I asked in MSE a question about the Chudnovsky brothers pi formula. Later, I asked in MO a related question. The former was unanswered until a few days ago when L. Miller gave me a clue to find a missing piece of the puzzle. (It seems it may take years for a question to be resolved. Part 2 is here.)\n\n I. Question\n\nGiven binomial $\\binom{n}{k}$ and any $A,B,C$. If the series converges, is it true that,\n\n$$\\frac{1}{C^{3/2}}\\sum_{k=0}^\\infty\\tbinom{2k}{k} \\tbinom{pk}{k}\\tbinom{2pk}{pk} \\frac{\\color{blue}pA\\,k+B}{C^{\\color{blue}p\\,k}}=\\\\ \\frac{1}{(C+4r)^{3/2}}\\sum_{k=0}^\\infty\\tbinom{2k}{k}\\sum_{j=0}^k r^{k-pj}\\tbinom{k}{pj}\\tbinom{2j}{j}\\tbinom{pj}{j} \\frac{A\\,k+B-Dr}{(C+4r)^k}$$\n\nwhere $D = \\frac{2A-4B}C$, and any $r$ such that $C(C+4r)>0$? \n\n(Thus, if the LHS is a formula for a well-known constant like $1/\\pi$, then the RHS guarantees infinitely many such formulas.)\n\n II. Ramanujan \n\nRamanujan's formula and others are examples for the case $p=2$,\n\n$$\\frac{1}{\\pi} =\\frac{192 \\sqrt 2}{(396^2)^{3/2}} \\sum_{k=0}^\\infty …",
+  "lean": "theorem main : ∀ (p : ℕ), 1 ≤ p → ∀ (A B C r : ℝ), 0 < C * (C + 4 * r) →\n    ∀ L R : ℝ,\n      Tendsto (fun n => ∑ k ∈ Finset.range n, lhsTerm p A B C k) atTop (𝓝 L) →\n      Tendsto (fun n => ∑ k ∈ Finset.range n, rhsTerm p A B C r k) atTop (𝓝 R) →\n      L * ((C + 4 * r) / C) ^ ((3 : ℝ) / 2) = R",
+  "solution": {
+    "problem_id": "mo-338826",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175292",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:24:38.420976+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:19:09Z"
+}

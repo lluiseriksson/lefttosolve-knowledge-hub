@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2307.15248",
+  "title": "On Swan exponents of symmetric and exterior square Galois representations",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2307.15248",
+  "module": "OMAStatements.S_arxiv_2307_15248",
+  "file": "statements/arxiv-2307.15248.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2307.15248.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In that case where $p$ is $2$ we conjecture stronger bounds, for which we provide evidence.\n\nLet $F$ be a local non-Archimedean field and $E$ a finite Galois extension of $F$, with Galois group $G$. If $ρ$ is a representation of $G$ on a complex vector space $V$, we may compose it with any tensor operation $R$ on $V$, and get another representation $R\\circρ$. We study the relation between the Swan exponents $\\mathrm{Sw}(ρ)$ and $\\mathrm{Sw}(R\\circρ)$, with a particular attention to the cases where $R$ is symmetric square or exterior square. Indeed those cases intervene in the local Langlands correspondence for split classical groups over $F$, via the formal degree conjecture, and we present some applications of our work to the explicit description of the Langlands parameter of simple cuspidal representations. For irreducible $ρ$ our main results determine $\\mathrm{Sw}(\\mathrm{Sym}^{2}ρ)$ and $\\mathrm{Sw}(\\wedge^{2}ρ)$ from $\\mathrm{Sw}(ρ)$ when the residue characteristic $p$ of $F$ is odd, and bound them in terms of $\\mathrm{Sw}(ρ)$ when $p$ is $2$. In that case where $p$ is $2$ we conjecture stronger bounds, for which we provide evidence.",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (G : Type) [Group G] [Finite G] [Nontrivial G]\n    (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]\n    (ρ : Representation ℂ G V),\n    IsPGroup p G → ρ.IsIrreducible → Function.Injective ρ →\n      Nontrivial (Subgroup.center G) ∧ IsCyclic (Subgroup.center G)",
+  "solution": {
+    "problem_id": "arxiv-2307.15248",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2307.15248.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T23:04:56.818528+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:19:04Z"
+}

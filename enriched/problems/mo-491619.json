@@ -1,0 +1,36 @@
+{
+  "id": "mo-491619",
+  "title": "Locally compact, second countable, Hausdorff topology refining the right order topology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/491619",
+  "module": "OMAStatements.S_mo_491619",
+  "file": "statements/mo-491619.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491619.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A\\subseteq \\mathbb R$ be Borel. Is there a second countable, locally compact, Hausdorff topology on $A$ that is finer than the right order topology (i.e. the topology with base $\\{x\\in A:a< x\\}$ for $a\\in A$)?\n\nThe condition that $A$ be Borel is a necessary condition. Indeed, for $\\tau$ a second countable, locally compact, Hausdorff topology refining the right order topology, the embedding map $\\iota:(A,\\tau) \\to (\\mathbb R,|\\cdot|)$ is lower semi-continuous. It is, in particular, Borel measurable and is trivially injective. The conditions on $\\tau$ guarantee that $(A,\\tau)$ is a Polish space, so $\\iota(A)=A$ must be Borel.\n\nWhen $A$ is $F_\\sigma$, there is a topology with the required properties refining the Euclidean topology. The idea is to write\n$$A = \\bigcup_{n=1}^\\infty C_n = \\bigcup_{n=1}^\\infty C_n\\setminus \\bigcup_{j=1}^{n-1} C_j$$\nwhere each $C_n$ is closed.\nEach $C_n \\setminus \\bigcup_{j=1}^{n-1} C_j$ is locally compact in the Euclidean topology, so you can topologize $A$ by making the topology on each $C_n \\setminus \\bigcup_{j=1}^{n-1} C_j$ not \"talk to\" the topology on the other $C_m \\setminus \\bigcup_{j=1}^{m-1} C_j$.\n\n$F_\\sigma$ is the best you can do when …",
+  "lean": "theorem main :\n    ∀ A : Set ℝ, MeasurableSet A →\n      ∃ t : TopologicalSpace A, t ≤ rightOrderTop A ∧\n        @SecondCountableTopology A t ∧ @LocallyCompactSpace A t ∧ @T2Space A t",
+  "solution": {
+    "problem_id": "mo-491619",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177355",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:06:50.877481+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:19:15Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-262295",
+  "title": "Density in the Space of absolutely convergent Fourier series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/262295",
+  "module": "OMAStatements.S_mo_262295",
+  "file": "statements/mo-262295.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262295.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is possible to approximate a function $f$ on $[0,2\\pi]$ by a continuous function whose derivative is zero almost everywhere (as can be seen here : https://math.stackexchange.com/questions/67334/approximating-a-continuous-function-by-one-with-zero-derivative).\n\nMy question is as follows: knowing that $\\|\\cdot\\|_\\infty \\leq \\|\\cdot\\|_{A(\\mathbb{T})}$, is it possible to strenghten this result ? i.e. is it possible to approximate $f$ in the $\\|\\cdot\\|_{A(\\mathbb{T})}$ norm by a continuous function whose derivative is zero almost everywhere ?\n\nHere $\\widehat{h}(n)$ denotes the $n$-th Fourier coefficient of $h$ and\n$$ \\|h\\|_{A(\\mathbb{T})} :=~ \\sum\\limits_{n \\in \\mathbb{Z}}|\\widehat{h}(n)|.$$",
+  "lean": "theorem main : ∀ (f : AddCircle (2 * Real.pi) → ℂ), Continuous f →\n    Summable (fun n : ℤ => ‖fourierCoeff f n‖) →\n    ∀ ε : ℝ, 0 < ε →\n      ∃ g : AddCircle (2 * Real.pi) → ℂ, Continuous g ∧\n        Summable (fun n : ℤ => ‖fourierCoeff g n‖) ∧\n        (∀ᵐ t : ℝ ∂(volume.restrict (Set.Icc 0 (2 * Real.pi))),\n          HasDerivAt (fun x : ℝ => g (x : AddCircle (2 * Real.pi))) 0 t) ∧\n        (∑' n : ℤ, ‖fourierCoeff (fun x : AddCircle (2 * Real.pi) => f x - g x) n‖) < ε",
+  "solution": {
+    "problem_id": "mo-262295",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175045",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:17:35.901468+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:19:09Z"
+}

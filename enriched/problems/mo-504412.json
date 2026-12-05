@@ -1,0 +1,36 @@
+{
+  "id": "mo-504412",
+  "title": "Nontrivial solutions of an elliptic pde",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/504412",
+  "module": "OMAStatements.S_mo_504412",
+  "file": "statements/mo-504412.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504412.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following PDE:\n$$\n-\\Delta u + \\alpha u + \\beta (x \\cdot \\nabla) u = 0.\n$$\nIs there any nonzero weak solution of this equation on $\\Bbb R^n$, in $H^1$ or other function spaces, for some positive $\\alpha < \\beta$?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (α β : ℝ) (hα : 0 < α) (hβ : 0 < β) (u : EuclideanSpace ℝ (Fin n) → ℝ) (hu : ContDiff ℝ 2 u) (hL2 : MemLp u 2) (hpde : ∀ x, -(Laplacian.laplacian u x) + α * u x + β * fderiv ℝ u x x = 0),\n     \n    u = 0",
+  "solution": {
+    "problem_id": "mo-504412",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-504412.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:05:50.520783+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:19:11Z"
+}
