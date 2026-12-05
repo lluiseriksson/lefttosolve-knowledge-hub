@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-05T18:00:33Z` (Cycle #238). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-05T18:11:05Z` (Cycle #239). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (2749 enriched items)
+## Domain: `algebra_complexity_coding_info` (2750 enriched items)
 
+- **`mo-434049`** (`pending` / `proof`, 2026-12-05) — The spectrum of the Banach algebra of certain arithmetic functions under Dirichlet convolution
+  - Repos: `functional-numradius-mercer-banach-lp`, `functional-operator-fredholm-geometry`, `quantum-hedetniemi-operator-calculus`, `ym-d4-strip-banach-1e5-hk014485-symchair-2loop` | Detail: `enriched/problems/mo-434049.json`
+  - Lean: `theorem main : ∀ s : ℂ,     (∃ e : Polydisk ≃ₜ WeakDual.characterSpace ℂ (D s),       ∀ z f, e z f = ∑' n : ℕ+, (coordinates s f n) * monomial z n) ∧     Function.Injective (WeakDu`
 - **`mo-311559`** (`pending` / `proof`, 2026-12-05) — About the existence of a particular kind of "splitting" function on atomless complete Boolean algebras
   - Repos: `monotone-splitting-cayley-geometry`, `exact-complete-carlen-maas-depolarizing`, `paper152-monotone-crossing-extremality-rydberg`, `qst-resolvent-monotones-complete-convertibility` | Detail: `enriched/problems/mo-311559.json`
   - Lean: `theorem main :     ∀ (B : Type u) [CompleteBooleanAlgebra B], (∀ a : B, ¬ IsAtom a) →       ∃ f : {b : B // b ≠ ⊤} → B × B,         IsSplittingFunction f ∧ IsMonotoneSplitting f ∧ `
@@ -60,12 +63,12 @@ Updated `2026-12-05T18:00:33Z` (Cycle #238). Each entry includes the Lean 4 theo
 - **`mo-165461`** (`pending` / `proof`, 2026-12-05) — Limit of a hypergeometric integral
   - Repos: `harmonic-uncertainty-frame-geometry`, `openai-strongly-polynomial-lp-certificates`, `polynomial-master-equations-certificates`, `complex-polynomial-szego-mahler-geometry` | Detail: `enriched/problems/mo-165461.json`
   - Lean: `theorem main : Claim`
-- **`mo-140324`** (`pending` / `disproof`, 2026-12-05) — Generalization of "Hadamard quotient theorem" to higher genus and positive equicharacteristic?
-  - Repos: `aqft-split-inclusion-series`, `respaldo-aqft-split-inclusion-series`, `heisenberg-large-davenport`, `choi-tensor-power-positivity-and-indecomposability` | Detail: `enriched/problems/mo-140324.json`
-  - Lean: `theorem main : Claim`
 
-## Domain: `analytic_number_theory_arithmetic` (1716 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (1717 enriched items)
 
+- **`mo-434049`** (`pending` / `proof`, 2026-12-05) — The spectrum of the Banach algebra of certain arithmetic functions under Dirichlet convolution
+  - Repos: `functional-numradius-mercer-banach-lp`, `functional-operator-fredholm-geometry`, `quantum-hedetniemi-operator-calculus`, `ym-d4-strip-banach-1e5-hk014485-symchair-2loop` | Detail: `enriched/problems/mo-434049.json`
+  - Lean: `theorem main : ∀ s : ℂ,     (∃ e : Polydisk ≃ₜ WeakDual.characterSpace ℂ (D s),       ∀ z f, e z f = ∑' n : ℕ+, (coordinates s f n) * monomial z n) ∧     Function.Injective (WeakDu`
 - **`arxiv-2011.02611`** (`pending` / `proof`, 2026-12-05) — On the Space of Slow Growing Weak Jacobi Forms
   - Repos: `analytic-multiplicative-sieve-diophantine-geometry`, `gaussian-steering-analytic-saturation-and-chsh`, `boolean-fourier-arrow-geometry`, `fourier-sqrtlog-certificates` | Detail: `enriched/problems/arxiv-2011.02611.json`
   - Lean: `theorem main :     ∀ m : ℕ, 0 < m → ∃ (a b : ℕ) (φ : ℂ × ℂ → ℂ) (c : ℤ → ℤ → ℂ),       IsWeakJacobiForm m φ c ∧ (∃ n l : ℤ, c n l ≠ 0) ∧ SlowGrowing m a b c`
@@ -118,9 +121,6 @@ Updated `2026-12-05T18:00:33Z` (Cycle #238). Each entry includes the Lean 4 theo
 - **`mo-478309`** (`pending` / `proof`, 2026-12-05) — Property of parallel translation in Green and Wu, "On the subharmonicity and plurisubharmonicity of geodesically convex functions"
   - Repos: `curve-isoperimetric-csf-geometry`, `quantum-entropic-metric-geometry`, `convex-variational-ball-geometry`, `point-span-tangent-absorption` | Detail: `enriched/problems/mo-478309.json`
   - Lean: `theorem main : ∀ {A B P : Type*} [TopologicalSpace A] [CompactSpace A]     [TopologicalSpace B] [CompactSpace B] [PseudoMetricSpace P]     (F : A × B × ℝ → P) (g : A → P), Continuo`
-- **`mo-438171`** (`pending` / `proof`, 2026-12-05) — When is a smooth point of a projective, simplicial, toric variety $ X_{\Sigma} $ compatibly $ F $-split?
-  - Repos: `monotone-splitting-cayley-geometry`, `coding-theory-delsarte-ml-geometry`, `ising-hubbard-spectral-geometry`, `optimization-splitting-geometry` | Detail: `enriched/problems/mo-438171.json`
-  - Lean: `theorem main : ∀ (n p : ℕ), 0 < n → p.Prime → ∀ (k : Type*) [Field k] [CharP k p] [PerfectRing k p] (fan : Set (Set (M n →+ ℤ))),     compatible (p := p) fan k ↔ ∀ m : M n, ∃ b : M`
 
 ## Domain: `erdos_combinatorics_graphs` (1261 enriched items)
 
@@ -239,8 +239,11 @@ Updated `2026-12-05T18:00:33Z` (Cycle #238). Each entry includes the Lean 4 theo
   - Repos: `bound-entanglement-quantum-ricci-curvature`, `condexp-curvature-jump-popa`, `critical-steering-certificates`, `heisenberg-su3-ricci-curvature-chasms` | Detail: `enriched/problems/mo-396056.json`
   - Lean: `theorem main : ∀ ε : ℝ, 0 < ε → ∃ ε₁ : ℝ, 0 < ε₁ ∧ ε₁ < ε ∧   ∀ x : ℝ, ε₁ < |x| → |x| < ε → deriv (fun y : ℝ => |y|) x ≠ 0`
 
-## Domain: `spectral_matrix_operator_pde` (1598 enriched items)
+## Domain: `spectral_matrix_operator_pde` (1599 enriched items)
 
+- **`mo-434049`** (`pending` / `proof`, 2026-12-05) — The spectrum of the Banach algebra of certain arithmetic functions under Dirichlet convolution
+  - Repos: `functional-numradius-mercer-banach-lp`, `functional-operator-fredholm-geometry`, `quantum-hedetniemi-operator-calculus`, `ym-d4-strip-banach-1e5-hk014485-symchair-2loop` | Detail: `enriched/problems/mo-434049.json`
+  - Lean: `theorem main : ∀ s : ℂ,     (∃ e : Polydisk ≃ₜ WeakDual.characterSpace ℂ (D s),       ∀ z f, e z f = ∑' n : ℕ+, (coordinates s f n) * monomial z n) ∧     Function.Injective (WeakDu`
 - **`mo-395499`** (`pending` / `disproof`, 2026-12-05) — Is the Cayley distance on permutation (matrices) equivalent to the Riemannian metric on $O(n)$?
   - Repos: `monotone-splitting-cayley-geometry`, `quantum-entropic-metric-geometry`, `zonotope-intrinsic-spectral-geometry`, `differential-spectral-isoperimetric-geometry` | Detail: `enriched/problems/mo-395499.json`
   - Lean: `theorem main : ∃ c : ℝ≥0, ∀ (n : ℕ) (σ τ : Equiv.Perm (Fin n)),     intrinsic (σ.permMatrix ℝ) (τ.permMatrix ℝ) ≤ (cayley σ τ : ℝ≥0∞) ∧       (cayley σ τ : ℝ≥0∞) ≤ (c : ℝ≥0∞) * int`
@@ -298,9 +301,6 @@ Updated `2026-12-05T18:00:33Z` (Cycle #238). Each entry includes the Lean 4 theo
 - **`mo-488767`** (`pending` / `proof`, 2026-12-05) — Bracket map on image of Johnson homomorphisms
   - Repos: `lie-algebra-trainability-certificates`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `classical-lie-gauge-matching-chasm`, `openai-simple-polytope-diameter-certificates` | Detail: `enriched/problems/mo-488767.json`
   - Lean: `theorem main : ∀ {G : Type u} [Group G] (D : Filtration G) (k l : ℕ) (hk : 2 ≤ k) (hl : 2 ≤ l),   ∃! B : image D k → image D l → image D (k+l-1), ∀ (x : D.F k) (y : D.F l),     B (`
-- **`mo-483269`** (`pending` / `proof`, 2026-12-05) — Projection behavior under the automorphism $\Phi$ on a diffuse semi-finite von Neumann algebra
-  - Repos: `quantum-hedetniemi-operator-calculus`, `ternary-cap-set-growth-certificates`, `equiangular-lines-sharp-fixed-angle-families`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-483269.json`
-  - Lean: `theorem main : ∃ a : C, let T := fun x : C => a + x     MeasurePreserving T volume volume ∧     (∀ s : Set C, NullMeasurableSet s volume → volume s ≠ 0 → T ⁻¹' s =ᵐ[volume] s → vol`
 
 ## Domain: `yang_mills_lattice_qft` (193 enriched items)
 

@@ -1,8 +1,46 @@
 {
-  "updated_utc": "2026-12-05T18:00:33Z",
-  "cycle": 238,
-  "count": 5852,
+  "updated_utc": "2026-12-05T18:11:04Z",
+  "cycle": 239,
+  "count": 5853,
   "items": [
+    {
+      "problem_id": "mo-434049",
+      "title": "The spectrum of the Banach algebra of certain arithmetic functions under Dirichlet convolution",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T18:06:09.636439+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83019",
+      "fields": [
+        "Number Theory",
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_434049",
+      "proofFile": "proofs/mo-434049.lean",
+      "lean_preview": "theorem main : ∀ s : ℂ,\n    (∃ e : Polydisk ≃ₜ WeakDual.characterSpace ℂ (D s),\n      ∀ z f, e z f = ∑' n : ℕ+, (coordinates s f n) * monomial z n) ∧\n    Function.Injective (WeakDual.gelfandTransform ℂ (D s)) ∧\n    ∃ χ : WeakDual.characterSpace ℂ (D s),\n      (¬ ∀ f : D s, χ f = f.val 1) ∧\n      ∀ t",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "dirichlet",
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "functional-numradius-mercer-banach-lp",
+        "functional-operator-fredholm-geometry",
+        "quantum-hedetniemi-operator-calculus",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 138
+    },
     {
       "problem_id": "mo-311559",
       "title": "About the existence of a particular kind of \"splitting\" function on atomless complete Boolean algebras",

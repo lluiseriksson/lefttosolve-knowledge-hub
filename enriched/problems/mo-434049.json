@@ -1,0 +1,37 @@
+{
+  "id": "mo-434049",
+  "title": "The spectrum of the Banach algebra of certain arithmetic functions under Dirichlet convolution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/434049",
+  "module": "OMAStatements.S_mo_434049",
+  "file": "statements/mo-434049.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434049.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was thinking about using the tools of functional analysis to study some subring of arithmetic functions under Dirichlet convolution. If I let $D_s$ be the ring of arithmetic functions with finite norm where\n$$\\|f\\|_{s} =\\sum_{n\\geq 1} \\dfrac{|f(n)|}{|n^s|},$$\nthen this should be a Banach algebra. Now there is the Gelfand transform on this, for which I want to understand $\\operatorname{Spec}(D_s)$.\n\nI can already tell you that there should be a copy of $\\{t: \\Re(t)\\geq \\Re(s)\\}\\cup \\{\\infty\\}$ should be in the Spec. Why? The following are characters:\n$$f\\mapsto \\sum_{n\\geq 1} \\dfrac{f(n)}{n^t} ,\\quad f\\mapsto f(1).$$\n\nSo my question is this: are these all the characters? Is the Gelfand transform useful in anyway to analyzing this ring?",
+  "lean": "theorem main : ∀ s : ℂ,\n    (∃ e : Polydisk ≃ₜ WeakDual.characterSpace ℂ (D s),\n      ∀ z f, e z f = ∑' n : ℕ+, (coordinates s f n) * monomial z n) ∧\n    Function.Injective (WeakDual.gelfandTransform ℂ (D s)) ∧\n    ∃ χ : WeakDual.characterSpace ℂ (D s),\n      (¬ ∀ f : D s, χ f = f.val 1) ∧\n      ∀ t : ℂ, s.re ≤ t.re → ¬ ∀ f : D s, χ f = LSeries (f.val : ℕ → ℂ) t",
+  "solution": {
+    "problem_id": "mo-434049",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83019",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T18:06:09.636439+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T18:10:56Z"
+}
