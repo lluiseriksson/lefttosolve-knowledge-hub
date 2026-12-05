@@ -1,0 +1,37 @@
+{
+  "id": "mo-342071",
+  "title": "Is well-pointedness the reason that the internal/external distinction seems not to apply to $\\mathbf{Set}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/342071",
+  "module": "OMAStatements.S_mo_342071",
+  "file": "statements/mo-342071.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342071.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When reasoning about the category of sets, we usually don't have to worry about the internal/external distinction. For example, if $f : X \\rightarrow Y$ is a morphism of sets, then $f$ is either surjective, or not. We don't have to distinguish between being point-surjective, versus being surjective in the internal language. And, maybe this is just because I don't do independence proofs, but personally, I've never been in a situation where I've had to say: \"$\\mathbf{Set}$ internally satisfies foo. But note that this does not hold from an external point of view.\" Or vice versa. My question is basically, is this equivalence between perspectives due to well-pointedness, or something deeper going on? Also can we formalize this idea that both internal and external perspectives are equivalent, or does it have to remain a vague metaprinciple?",
+  "lean": "theorem main :\n    (∀ {C : Type u} [Category.{v} C] (c : Subobject.Classifier C),\n      (∀ {X Y : C} (f g : X ⟶ Y),\n        (∀ p : c.Ω₀ ⟶ X, p ≫ f = p ≫ g) → f = g) →\n      ∀ {A B X : C} (m : A ⟶ X) (n : B ⟶ X) [Mono m] [Mono n],\n        (∃ k : A ⟶ B, k ≫ n = m) ↔\n        (∀ p : c.Ω₀ ⟶ X, (∃ a : c.Ω₀ ⟶ A, a ≫ m = p) →\n          ∃ b : c.Ω₀ ⟶ B, b ≫ n = p)) ∧\n    (∀ {X Y : Type u} (f g : X ⟶ Y),\n      (∀ p : PUnit ⟶ X, p ≫ f = p ≫ g) → f = g) ∧\n    (∀ {X Y : Type u} (f : X ⟶ Y),\n      (Epi f ↔ Function.Surjective (ConcreteCategory.hom f)) ∧\n      (Function.Surjective (ConcreteCategory.hom f) ↔\n        Function.Surjective (fun p : PUnit ⟶ X => p ≫ f)))",
+  "solution": {
+    "problem_id": "mo-342071",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194742",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:15:29.940096+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:41:00Z"
+}

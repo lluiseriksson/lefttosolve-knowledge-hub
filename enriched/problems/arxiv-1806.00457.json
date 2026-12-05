@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1806.00457",
+  "title": "Castelnuovo-Mumford regularity up to symmetry",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1806.00457",
+  "module": "OMAStatements.S_arxiv_1806_00457",
+  "file": "statements/arxiv-1806.00457.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1806.00457.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that their regularity grows eventually precisely linearly.\n\nWe study the asymptotic behavior of the Castelnuovo-Mumford regularity along chains of graded ideals in increasingly larger polynomial rings that are invariant under the action of symmetric groups. A linear upper bound for the regularity of such ideals is established. We conjecture that their regularity grows eventually precisely linearly. We establish this conjecture in several cases, most notably when the ideals are Artinian or squarefree monomial.",
+  "lean": "theorem main : ∀ (c n i : ℕ) (G : Finset (Exponents c n))\n    (H : Finset (Exponents c (n + 1))),\n    G.Nonempty →\n    (∀ u ∈ G, ∀ v ∈ G, u ≤ v → u = v) →\n    (∀ u ∈ H, ∀ v ∈ H, u ≤ v → u = v) →\n    (∀ v, (∃ w ∈ H, w ≤ v) ↔\n      ∃ u ∈ G, ∃ f : Fin n ↪o Fin (n + 1),\n        (∀ j : Fin n, j.val < i → (f j).val = j.val) ∧ rename f u ≤ v) →\n    (∀ k, H.sup (rowWeight i k) ≤ G.sup (rowWeight i k)) ∧\n      omegaWeight i H ≤ omegaWeight i G",
+  "solution": {
+    "problem_id": "arxiv-1806.00457",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-1806.00457.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-05T13:07:21.229267+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:40:44Z"
+}

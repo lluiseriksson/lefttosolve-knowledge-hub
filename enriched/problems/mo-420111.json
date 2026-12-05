@@ -1,0 +1,37 @@
+{
+  "id": "mo-420111",
+  "title": "Hodge theory in higher eigen-spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/420111",
+  "module": "OMAStatements.S_mo_420111",
+  "file": "statements/mo-420111.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420111.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hodge theory for elliptic complexes $E$ identifies the space of harmonic sections with cohomology\n\n$$\\mathcal{H}(E) \\simeq H(E).$$\n\nA classical example with differential forms ($E = (\\Omega,d)$) identifies the space of harmonic forms with de Rham cohomology. This shows that the operator $(\\Delta -0)$ is able to recover topological information of the space.\n\nQuestion How about other eigenspaces? Namely, can $(\\Delta -\\lambda)$ tell us anything interesting (preferably in the topological aspect)?",
+  "lean": "theorem main :\n    ∀ {𝕜 V : Type*} [Field 𝕜] [AddCommGroup V] [Module 𝕜 V]\n      (d δ : Module.End 𝕜 V),\n      (∀ x, d (d x) = 0) → (∀ x, δ (δ x) = 0) →\n      ∀ (μ : 𝕜), μ ≠ 0 →\n      let E := Module.End.eigenspace (d * δ + δ * d) μ\n      (∀ x ∈ E, d x ∈ E) ∧\n      (∀ x ∈ E, μ⁻¹ • δ x ∈ E) ∧\n      (∀ x ∈ E, d (μ⁻¹ • δ x) + μ⁻¹ • δ (d x) = x) ∧\n      (∀ x ∈ E, d x = 0 ↔ ∃ y ∈ E, d y = x)",
+  "solution": {
+    "problem_id": "mo-420111",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195127",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:28:20.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:40:48Z"
+}

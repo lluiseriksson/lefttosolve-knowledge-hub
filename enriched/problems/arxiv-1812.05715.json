@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1812.05715",
+  "title": "Optimal error estimates for analytic continuation in the upper half-plane",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1812.05715",
+  "module": "OMAStatements.S_arxiv_1812_05715",
+  "file": "statements/arxiv-1812.05715.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1812.05715.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture and give evidence that this bound also behaves like $ε^γ$ for some $γ=γ(z) \\in (0,1)$.\n\nAnalytic functions in the Hardy class $H^2$ over the upper half-plane $\\mathbb{H}_+$ are uniquely determined by their values on any curve $Γ$ lying in the interior or on the boundary of $\\mathbb{H}_+$. The goal of this paper is to provide a quantitative version of this statement. Given that $f$ from a unit ball in $H^2$ is small on $Γ$ (say, its $L^2$ norm is of order $ε$), how does this affect the magnitude of $f$ at a point $z$ away from the curve? When $Γ\\subset \\partial \\mathbb{H}_+$, we give a sharp upper bound on $|f(z)|$ of the form $ε^γ$, with an explicit exponent $γ=γ(z) \\in (0,1)$ and describe the maximizer function attaining the upper bound. When $Γ\\subset \\mathbb{H}_+$ we give an implicit sharp upper bound in terms of a solution of an integral equation on $Γ$. We conjecture and give evidence that this bound also behaves like $ε^γ$ for some $γ=γ(z) \\in (0,1)$. These results can also be transplanted to other domains conformally equivalent to the upper half-plane.",
+  "lean": "theorem main :\n    ∀ (γ : ℝ → ℂ), IsInteriorCurve γ →\n      ∀ z ∈ upperHalfPlane, z ∉ γ '' Icc 0 1 →\n        ∃ a ∈ Ioo (0 : ℝ) 1,\n          Tendsto (fun ε : ℝ => Real.log (optimalValue γ z ε) / Real.log ε)\n            (𝓝[>] (0 : ℝ)) (𝓝 a)",
+  "solution": {
+    "problem_id": "arxiv-1812.05715",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-1812.05715.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-05T13:07:26.28387+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:40:42Z"
+}

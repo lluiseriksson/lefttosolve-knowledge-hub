@@ -1,0 +1,36 @@
+{
+  "id": "mo-384166",
+  "title": "Closed form for the inverse of a special transition matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/384166",
+  "module": "OMAStatements.S_mo_384166",
+  "file": "statements/mo-384166.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384166.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $b\\in\\mathbf{R}^n$ be fixed, and let $A\\in\\mathcal{M}_{n\\times n}(\\mathbf{R})$ be given but otherwise arbitrary. Let $a_1,\\ldots,a_n$ denote the coefficients of the characteristic polynomial of $A$\n\\begin{equation}\n\\chi_A(x) = x^n + a_1 x^{n-1} + \\ldots + a_{n-1} x + a_n.\n\\end{equation}\nWe shall assume that $\\text{span}\\big\\{b, Ab, \\ldots, A^{n-1}b\\big\\}=\\mathbf{R}^n$, and let us consider the invertible matrix\n\\begin{equation}\nP = [f_1 \\,\\, \\ldots \\,\\, f_n]\n\\end{equation}\nwhere the columns $f_k$ are of the form\n\\begin{equation}\nf_n = b \\quad \\text{ and } \\quad f_k = \\left(A^{n-k}+\\sum_{j=1}^{n-k}a_j A^{n-k-j}\\right)b \\quad \\text{ for } 1 \\leqslant k \\leqslant n-1.\n\\end{equation}\nMy question is:\n\nIs there a closed form for $P^{-1}$ where the dependence on $b$ is explicitly seen/tracked?\n\nWhen $A$ is nilpotent, then we can write the inverse as a finite Neumann series, so I would like to avoid this case and consider more general matrices $A$, possibly invertible as well (e.g. tridiagonal Toeplitz, and so on).\n\nNote that $P=P(b)$ can be rewritten as the product of the two rectangular matrices\n\\begin{equation}\nP = [p_1(A) \\,\\, \\ldots\\,\\, p_n(A)] \\begin{bmatrix} b& & \\\\ & \\ddots & …",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Square (n + 1)) (b : Fin (n + 1) → ℝ),\n    Submodule.span ℝ (Set.range (fun j : Fin (n + 1) => (A ^ j.val) *ᵥ b)) = ⊤ →\n    (transition A b)⁻¹ = inverseFormula A b",
+  "solution": {
+    "problem_id": "mo-384166",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81652",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-05T12:48:36.832566+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:40:38Z"
+}

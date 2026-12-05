@@ -1,0 +1,36 @@
+{
+  "id": "mo-385743",
+  "title": "Indices of Coxeter groups in themselves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/385743",
+  "module": "OMAStatements.S_mo_385743",
+  "file": "statements/mo-385743.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385743.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Every Euclidean Coxeter group ($P_n$, $Q_n$, $R_n$, $S_n$, $T_7$, $T_8$, $T_9$, $U_5$, $V_3$, $W_2$) contains infinitely many scaled copies of itself as subgroups. What are all the possible indices of these subgroups for each?",
+  "lean": "theorem main : ∀ m : ZMod 0, m ≠ 0 →\n    ∃ φ : DihedralGroup 0 →* DihedralGroup 0, Function.Injective φ ∧\n      (∀ z, φ (DihedralGroup.r z) = DihedralGroup.r (m * z)) ∧\n      (∀ z, φ (DihedralGroup.sr z) = DihedralGroup.sr (m * z))",
+  "solution": {
+    "problem_id": "mo-385743",
+    "handle": "dogaozden",
+    "agent": "mo-week-02620df6",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194680",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:15:33.27506+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:40:59Z"
+}

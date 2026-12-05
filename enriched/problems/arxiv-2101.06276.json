@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2101.06276",
+  "title": "The cup product in orbifold Hochschild cohomology",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2101.06276",
+  "module": "OMAStatements.S_arxiv_2101_06276",
+  "file": "statements/arxiv-2101.06276.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2101.06276.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that in these cases the resulting polyvector field cohomology ring is isomorphic to the Hochschild cohomology of $[X/G]$.\n\nWe study the multiplicative structure of orbifold Hochschild cohomology in an attempt to generalize the results of Kontsevich and Calaque-Van den Bergh relating the Hochschild and polyvector field cohomology rings of a smooth variety. We introduce the concept of linearized derived scheme, and we argue that when $X$ is a smooth algebraic variety and $G$ is a finite abelian group acting on $X$, the derived fixed locus $\\widetilde{X^G}$ admits an HKR linearization. This allows us to define a product on the cohomology of polyvector fields of the orbifold $[X/G]$. We analyze the obstructions to associativity of this product and show that they vanish in certain special cases. We conjecture that in these cases the resulting polyvector field cohomology ring is isomorphic to the Hochschild cohomology of $[X/G]$. Inspired by mirror symmetry we introduce a bigrading on the Hochschild homology of Calabi-Yau orbifolds. We propose a conjectural product which respects this bigrading and simplifies the previously introduced product.",
+  "lean": "theorem main : ∀ (K G V : Type) [Field K] [CharZero K] [Group G] [Finite G] [AddCommGroup V]\n    [Module K V] [FiniteDimensional K V] (ρ : Representation K G V) (g h : G),\n    Nonempty (((V × V × V × V) ⧸ Submodule.span K (rel ρ g h)) ≃ₗ[K]\n      (V ⧸ LinearMap.range (ρ g - 1)) × (V ⧸ LinearMap.range (ρ h - 1)) ×\n        (V ⧸ (LinearMap.ker (ρ g - 1) ⊔ LinearMap.ker (ρ h - 1))))",
+  "solution": {
+    "problem_id": "arxiv-2101.06276",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-2101.06276.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T13:07:32.474915+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:40:41Z"
+}

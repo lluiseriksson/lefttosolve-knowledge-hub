@@ -1,0 +1,36 @@
+{
+  "id": "mo-295359",
+  "title": "Connections in terms of tangent ($\\infty$-)categories?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/295359",
+  "module": "OMAStatements.S_mo_295359",
+  "file": "statements/mo-295359.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-295359.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a commutative ring $k$ and a commutative $k$-algebra $A$, we know that the Kähler differential $\\Omega_{A/k}^1$ could be described through machineries of tangent categories (see, for example, the nLab page), which could be adapted to $\\infty$-categorical settings: there is a rich theory of the cotangent complex formalism in Lurie's Higher Algebra, section 7.3.\n\nMy question is that, whether we have an analogue for connections. Given a commutative ring $k$, a commutative $k$-algebra $A$ and a right $A$-module $M$, we define a connection $\\nabla$ to be a $k$-linear map $M\\to M\\otimes_A\\Omega_{A/k}^1$ satisfying the Leibniz rule: $\\nabla(ma)=(\\nabla m)a+m\\otimes da$ for $m\\in M$ and $a\\in A$. I wonder whether we can also describe this through category theory and imagine a link between this and the deformation theory, so that we can generalize the connection into $\\infty$-categorical setting?\n\nEDIT: Following Jason Starr's comment, we can find a description of connections in Illusie's Complexe Cotangent et Déformations, Remarque 2.3.7.5: A connection $\\nabla\\colon M\\to M\\otimes_A\\Omega_{A/k}^1$ one-to-one corresponds to a splitting $A$-linear map $M\\to M\\otimes_AP_{A/k}^1$ of the …",
+  "lean": "theorem main : ∃ e : Conn k A M ≃ Split k A M, ∀ d x, ((e d).1 x).2 = d.1 x",
+  "solution": {
+    "problem_id": "mo-295359",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194787",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T13:29:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:40:47Z"
+}

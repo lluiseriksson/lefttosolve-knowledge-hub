@@ -1,0 +1,37 @@
+{
+  "id": "mo-170341",
+  "title": "A generalization of the Weil reciprocity law in a case of any two sections of line bundles on a curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/170341",
+  "module": "OMAStatements.S_mo_170341",
+  "file": "statements/mo-170341.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-170341.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It seems to me that there should exist a generalization of the Weil reciprocity law on curves, where instead of functions one takes arbitrary sections of two line bundles.\nMore precisely, it might look like\n\n\"For any two line bundles $L$ and $K$ on a curve $C$ and for any two their sections $l$ and $k$ one has\n\n$$\\frac{k(\\operatorname{div}(L))}{l(\\operatorname{div}(K))}=\\exp{i\\pi E(L,K)}.\"$$\n\nHere $E(L,K)$ should be some bilinear antisymmetric form on the Jacobian, possibly, a Kahler form. For a function $f$ and a bundle $L$ such that $\\operatorname{div}{L}=\\sum n_i P_i$ we put\n$$f(\\operatorname{div}(L))=\\prod f(P_i)^{n_i}.$$\nIf $L$ and $K$ are trivial, we get the Weil reciprocity law. \nThe question is how to define $k(\\operatorname{div}(L))$ in general so that some generalization of Weil reciprocity will hold true.",
+  "lean": "theorem main :\n    ∃ (ev : ℕ → ℂ[X] → ℕ → ℂ) (rhs : ℕ → ℕ → ℂ),\n      (∀ (c : ℂ) (m : ℕ), c ≠ 0 → ev 0 (C c) m = c ^ m) ∧\n      ∀ (n m : ℕ) (l k : ℂ[X]),\n        l ≠ 0 → l.natDegree ≤ n → k ≠ 0 → k.natDegree ≤ m →\n        ev m k n = rhs n m * ev n l m",
+  "solution": {
+    "problem_id": "mo-170341",
+    "handle": "Robertboy18",
+    "agent": "claude-code",
+    "model": "us.anthropic.claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194846",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:25:20.011684+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:40:51Z"
+}

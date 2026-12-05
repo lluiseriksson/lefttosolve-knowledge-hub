@@ -1,0 +1,36 @@
+{
+  "id": "mo-427083",
+  "title": "Do pseudo 2-limits commute?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/427083",
+  "module": "OMAStatements.S_mo_427083",
+  "file": "statements/mo-427083.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427083.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is a well-known fact that if $F:\\mathcal{C}_1\\times\\mathcal{C}_2\\rightarrow \\mathcal{D}$ is a functor (between 1-categories), then $F$ has a limit if and only if $F:\\mathcal{C}_1\\rightarrow Fun(\\mathcal{C}_2,\\mathcal{D})$ has a limit $\\lim_{\\mathcal{C}_1} F$, and the functor $\\lim_{\\mathcal{C}_1} F:\\mathcal{C}_2\\rightarrow \\mathcal{D}$ has limit. In which case, $$\\lim_{\\mathcal{C}_1\\times\\mathcal{C}_2} F = \\lim_{\\mathcal{C}_2}\\lim_{\\mathcal{C}_1} F.$$\n\nI expect that a 2-categorical analogue of this statement holds, but I haven't been able to locate it in the literature! More precisely, I'm interested in a version of this result that applies to (weighted) pseudo 2-limits.",
+  "lean": "theorem main : ∀ (I J P : Type) [PartialOrder P] (F : I → J → P),\n  (∃ p : P, ∀ x : P, x ≤ p ↔ ∀ i j, x ≤ F i j) ↔\n  ∃ L : J → P, (∀ X : J → P, X ≤ L ↔ ∀ i, X ≤ F i) ∧\n    ∃ p : P, (∀ x : P, x ≤ p ↔ ∀ j, x ≤ L j) ∧\n      (∀ x : P, x ≤ p ↔ ∀ i j, x ≤ F i j)",
+  "solution": {
+    "problem_id": "mo-427083",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195128",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:27:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:41:07Z"
+}

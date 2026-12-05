@@ -1,0 +1,36 @@
+{
+  "id": "mo-292194",
+  "title": "Is finiteness of automorphism groups a birational question?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/292194",
+  "module": "OMAStatements.S_mo_292194",
+  "file": "statements/mo-292194.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292194.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a proper variety over $\\mathbb{C}$ and let $Y\\to X$ be a proper birational surjective morphism.\n\nIs $Aut(X)$ finite if and only if $Aut(Y)$ is finite?\n\nThe answer is no. Indeed, $\\mathbb{P}^2$ has infinite automorphism group, but $\\mathbb{P}^2$ blown up in six points in general position has finite automorphism group.\n\nSo my real question is:\n\n Assume $Aut(Y)$ is finite. Under what additional assumptions is $Aut(X)$ finite?",
+  "lean": "theorem main :\n    ∀ (X Y : Over (Scheme.Spec.obj (op (CommRingCat.of ℂ))))\n      (f : Y ⟶ X),\n      IsIntegral X.left → IsIntegral Y.left →\n      IsProper X.hom → IsProper f.left → Surjective f.left →\n      (∃ (U : Scheme) (i : U ⟶ X.left) (j : U ⟶ Y.left),\n        IsOpenImmersion i ∧ IsOpenImmersion j ∧ IsDominant i ∧\n        IsDominant j ∧ j ≫ f.left = i) →\n      Finite (Aut Y) →\n      (∃ t : Finset (Aut X), ∀ a : Aut X, ∃ b ∈ t,\n        Nonempty (Over.mk (f ≫ a.hom) ≅ Over.mk (f ≫ b.hom))) →\n      Finite (Aut X)",
+  "solution": {
+    "problem_id": "mo-292194",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195063",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:15:28.56558+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:41:02Z"
+}

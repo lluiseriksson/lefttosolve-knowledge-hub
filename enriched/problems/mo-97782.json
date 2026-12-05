@@ -1,0 +1,36 @@
+{
+  "id": "mo-97782",
+  "title": "Probability of a topologically non-trivial random walk on a finte torus",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/97782",
+  "module": "OMAStatements.S_mo_97782",
+  "file": "statements/mo-97782.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-97782.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi: this question is regarding the topological properties of random walks on a finite torus.\n\nConsider an unbiased random walk on finite square lattice on a torus of linear dimension $L$. Place a trap at the origin, such that the random walk ends as soon as the walker lands in the trap. \n\nIf the walker begins at the origin, what is the probability that the path of the random walker will form a topologically trivial (contractible) loop on the torus after it has returned to the origin for the first time and is trapped?\n\nMore generally, I am interested in the probabilities the path having an arbitrary topological winding number at the first-return of the walker, and how this depends (or does not depend) on $L$.\n\nthanks,\n\nChris",
+  "lean": "theorem main : ∀ (L : ℕ), 0 < L → ∀ (w : Site) (j : ℕ),\n    average (value L (target L w) (j * (2*L))) (0,0) ≤ windingProbability L w ∧\n    windingProbability L w ≤ average (value L (target L w) (j * (2*L))) (0,0) +\n      (1 - (1/4 : ℝ)^(2*L))^j",
+  "solution": {
+    "problem_id": "mo-97782",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194695",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T13:35:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:40:46Z"
+}

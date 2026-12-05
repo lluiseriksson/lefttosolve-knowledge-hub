@@ -1,0 +1,36 @@
+{
+  "id": "mo-291758",
+  "title": "When does a Cartier divisor a pull-back of a Cartier divisor?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/291758",
+  "module": "OMAStatements.S_mo_291758",
+  "file": "statements/mo-291758.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291758.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $f: Y \\to X$ is a projective birational morphism between two varieties with mild singularities. For example, we can assume $X$ is normal and kawamata log terminal, $Y$ is $\\mathbb Q$-factorial. If needed, we can even assume $Y$ is smooth. \n\nMy problem is, suppose $L$ is a Cartier divisor on $Y$, which is $\\mathbb Q$-linearly equivalent to a pullback of $\\mathbb Q$-Cartier divisor (i.e. $mL = f^*D$ for $m \\in \\mathbb N$, $D$ Cartier on $X$), then when does $L$ a pullback of Cartier divisor? \n\nThe case I am aware of is related to the cone theorem. For example, let's consider a normal surface $X$ with minimal resolution $Y \\to X$. Suppose $K_Y=f^*K_X$, then in order to show $K_X$ is Cartier, the way I can think of is to evoke the argument for the cone theorem: show $|nK_Y|$ is $f$-globally generated for any $n>m \\gg 1$. Then $nK_Y=f^*D_1, (n+1)K_Y=f^*D_2$ with $D_i$ Cartier, thus $K_Y=f^*(D_2-D_1)$ and $K_X=D_2-D_1$ is also Cartier. My feeling is there should be some simple argument in this case!\n\nAre there other criteria (besides the cone theorem) guarantee that $L$ is a pullback of a Cartier divisor? Or what are examples that this property false? (examples in the weaker …",
+  "lean": "theorem main :\n    ∀ (X₁ Y₁ : Type) (CX : AddSubgroup (X₁ →₀ ℤ))\n      (CY : AddSubgroup (Y₁ →₀ ℤ))\n      (pull : CX →+ CY) (push : (Y₁ →₀ ℤ) →+ (X₁ →₀ ℤ)),\n    (∀ E : CX, push (pull E : Y₁ →₀ ℤ) = (E : X₁ →₀ ℤ)) →\n    ∀ (m : ℕ), 0 < m → ∀ (L : CY) (D : CX), m • L = pull D →\n      ((∃ E : CX, pull E = L) ↔ push (L : Y₁ →₀ ℤ) ∈ CX)",
+  "solution": {
+    "problem_id": "mo-291758",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194945",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:15:29.182139+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T13:41:01Z"
+}
