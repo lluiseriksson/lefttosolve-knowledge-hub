@@ -1,0 +1,36 @@
+{
+  "id": "mo-515131",
+  "title": "Covering the reals via $\\bf F_\\sigma$-sets in second-order arithmetic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/515131",
+  "module": "OMAStatements.S_mo_515131",
+  "file": "statements/mo-515131.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-515131.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We work in the language of second-order arithmetic, i.e. closed sets are given via the usual codes and an $\\bf F_\\sigma$-set is given by a union over $\\mathbb{N}$ of such coded closed sets. Now consider the following result from real analysis.\n\nLet $X_i$ for $i=0,..., n$ be $\\bf F_\\sigma$ and suppose $\\bigcup_{i\\leq n} X_i$ covers $\\mathbb{R}$. Then there exist pairwise disjoint $\\bf F_\\sigma$-sets $Y_i$ for $i=0,...,n$ such that $\\cup_{i\\leq n} Y_i$ covers $\\mathbb{R}$ and $Y_i\\subseteq X_i$ for $i\\leq n$.\n\nDoes ATR$_0$ prove this statement? Computability-theoretic insights are also welcome!\n\nEDIT: the standard proof using the underlying representation goes through (thanks Dan!). Does anyone know an elementary proof when the representations are not available, i.e. the sets are \"just closed\"?",
+  "lean": "theorem main : ∀ (n : ℕ) (X : Fin (n+1) → FC), (∀ x : ℝ, ∃ i, Mem (X i) x) →\n    (∀ i x, Mem (refineCode X i) x → Mem (X i) x) ∧\n    (∀ x : ℝ, ∃! i, Mem (refineCode X i) x)",
+  "solution": {
+    "problem_id": "mo-515131",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-515131.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:20.947793+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:29:59Z"
+}

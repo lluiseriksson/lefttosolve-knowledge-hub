@@ -1,0 +1,36 @@
+{
+  "id": "mo-396178",
+  "title": "Torsors for nonabelian groups and maps to contracted products",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/396178",
+  "module": "OMAStatements.S_mo_396178",
+  "file": "statements/mo-396178.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396178.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand\\op{\\mathrm{op}}$My question concerns torsors for a sheaf of groups $G$ that is not commutative, and left/right are messing me up. A left $G$-torsor is equivalent to a right $G^{\\op}$-torsor, and vice versa, where $G^{\\op}$ multiplies things backwards: $g \\star h := h \\cdot g$. I'm happy with an answer in full topos generality or for finite groups acting on schemes in the etale topology or anything in between, as long as the groups don't have to be abelian.\n\nLet $P$ be a left $G$-torsor and let $G$ act on $X$ on the right. One can form the contracted product $X \\wedge^G P = X \\times P/(-\\Delta, G)$ by modding out by the left antidiagonal action of $G$: $g . (x, p) := (x . g^{-1}, g . p)$.\n\nThe quotient $X \\times P \\to X \\wedge^G P$ by the free antidiagonal action is a torsor. So a map from anything $T \\to X \\wedge^G P$ entails a $G$-torsor $Q \\to T$ and an equivariant map $Q \\to X \\times P$. This equivariance entails an equivariant map $Q \\to P$ and an antiequivariant map $\\varphi: Q \\to X$. That means\n$$\\varphi(g.q) = \\varphi(q).g^{-1}.$$\nOr, thinking of $X$ as a left $G^{\\op}$-object, the map $Q \\to X$ is equivariant for the inverse map $i : G \\to G^{\\op}$ sending $g …",
+  "lean": "theorem main : ∀ (H G X P T : Type u) [Group H] [Group G] [MulAction H X]\n    [MulAction H P] [MulAction G P] [MulAction H T] (c : Context H G X P),\n    (∀ d : Datum c T, ∃! f : T → Twist c, (∀ (h : H) t, f (h • t) = shift c h (f t)) ∧ Represents d f) ∧\n    (∀ f : T → Twist c, (∀ (h : H) t, f (h • t) = shift c h (f t)) → ∃ d : Datum c T, Represents d f) ∧\n    (∀ (a b : Datum c T) (f : T → Twist c), Represents a f → Represents b f → Isomorphic a b)",
+  "solution": {
+    "problem_id": "mo-396178",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174907#proofs/mo-396178.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:56:01.690313+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:30:01Z"
+}

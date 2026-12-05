@@ -1,0 +1,36 @@
+{
+  "id": "mo-227711",
+  "title": "Finding discrete entropy via differential entropy",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/227711",
+  "module": "OMAStatements.S_mo_227711",
+  "file": "statements/mo-227711.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-227711.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a recent math.se question the following was asked which I have slightly edited.\n\n\"\nConsider a fixed and given $n$ by $n$ matrix $M$ whose elements are chosen from $\\{-1,1\\}$. Consider also a random vector $v$ whose elements are chosen from $\\{-1,1\\}$.\n\nWe know that $H(Mv) = n$ if and only if $M$ is non-singular. Here $H$ is the Shannon entropy of a discrete random variable (in bits).\n\n[..]\n\nThe differential entropy of a multivariate Gaussian is known to be $\\frac{1}{2}\\log((2\\pi e)^n \\det(MM^T)$ bits. \n\nThere is a correction factor one has to apply when going from discrete to continuous entropy (see Theorem 9.3.1 from Cover and Thomas). However, we would need this correction term to somehow deal with the fact that the entropy is constant as long as $\\det(M)>0$. That is it makes no difference to the entropy how small or large the determinant is as long as it is not zero.\n\n What is the correction term that deals with this seeming\n contradiction?\n\n\"\n\nA user called leonbloy gave an answer that he/she admitted was not rigorous. I copy it below very slightly edited.\n\n\"\n\nWe get that the entropy of a discrete (lattice) distribution with \"cell size\" $\\Delta$ is related to the …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (M : Matrix (Fin n) (Fin n) ℤ), IsSign M → M.det ≠ 0 → entropy M = n) ∧\n    ∃ M : Matrix (Fin 5) (Fin 5) ℤ, IsSign M ∧ M.det = 0 ∧ entropy M = 5",
+  "solution": {
+    "problem_id": "mo-227711",
+    "handle": "IvanWest33",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178043#proofs/mo-227711.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T04:03:05.618481+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:29:54Z"
+}

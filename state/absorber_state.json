@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 174,
-  "last_cycle_utc": "2026-12-05T06:19:26Z",
-  "last_total_solved": 37507,
+  "cycles_run": 175,
+  "last_cycle_utc": "2026-12-05T06:30:17Z",
+  "last_total_solved": 37511,
   "last_by_outcome": {
     "open": 2693,
-    "pending": 9357,
+    "pending": 9359,
     "misstated": 1918,
     "known": 7944,
     "warmup": 82,
-    "step": 15513
+    "step": 15515
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -592,6 +592,7 @@
     "BusyBeaver.BB_4.R2.H3",
     "BusyBeaver.sanity_check",
     "ButsonHadamardMatrix.butson_hadamard_fourth_roots_conjecture.R1.H1",
+    "ButsonHadamardMatrix.butson_hadamard_fourth_roots_conjecture.R2.H1",
     "ButsonHadamardMatrix.butson_prime_divisibility",
     "ButsonHadamardMatrix.not_forall_odd_prime_mul_exists",
     "CarmichaelTotient.charmichaelTotient.R1.H1",
@@ -15783,6 +15784,7 @@
     "arxiv-2004.01950",
     "arxiv-2004.02750",
     "arxiv-2004.06204.R1.H1",
+    "arxiv-2004.06204.R1.H2",
     "arxiv-2004.06232",
     "arxiv-2004.07457",
     "arxiv-2004.12048",
@@ -17510,6 +17512,7 @@
     "mo-153628",
     "mo-153690",
     "mo-153803",
+    "mo-153852",
     "mo-153865",
     "mo-154025",
     "mo-154025.R1.H1",
@@ -20386,6 +20389,7 @@
     "mo-339618",
     "mo-339713",
     "mo-339727",
+    "mo-339730",
     "mo-339798",
     "mo-339849",
     "mo-339875",
@@ -31586,6 +31590,7 @@
     "oeis-a267812",
     "oeis-a267815",
     "oeis-a267816",
+    "oeis-a267826.R1.H1",
     "oeis-a267840",
     "oeis-a267846",
     "oeis-a267847",
@@ -37638,21 +37643,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 75,
-      "utc": "2026-12-04T05:37:08Z",
-      "total_solved": 33862,
-      "new_absorbed": 3,
-      "enriched_now": 19,
-      "by_outcome": {
-        "open": 2691,
-        "pending": 7595,
-        "misstated": 1901,
-        "known": 7734,
-        "warmup": 82,
-        "step": 13859
-      }
-    },
-    {
       "cycle": 76,
       "utc": "2026-12-04T05:47:10Z",
       "total_solved": 33869,
@@ -39135,6 +39125,21 @@
         "known": 7944,
         "warmup": 82,
         "step": 15513
+      }
+    },
+    {
+      "cycle": 175,
+      "utc": "2026-12-05T06:30:17Z",
+      "total_solved": 37511,
+      "new_absorbed": 5,
+      "enriched_now": 20,
+      "by_outcome": {
+        "open": 2693,
+        "pending": 9359,
+        "misstated": 1918,
+        "known": 7944,
+        "warmup": 82,
+        "step": 15515
       }
     }
   ]

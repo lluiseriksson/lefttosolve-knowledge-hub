@@ -1,0 +1,36 @@
+{
+  "id": "mo-339730",
+  "title": "Complementability of finite dimensional subspaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/339730",
+  "module": "OMAStatements.S_mo_339730",
+  "file": "statements/mo-339730.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339730.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $X$ is a separable infinite dimensional Banach space, $E$ a finite dimensional subspace which is $c$-complemented in $X$. Is the following true?\n\nFor any $\\varepsilon>0$, one can find $x\\notin E$ such that $\\mathrm{span}\\{E,x\\}$ is $(c+\\varepsilon)$-complemented in $X$. \n\nThis is obviously true in Hilbert spaces, but not sure in general Banach spaces. Would reflexivity make a difference?",
+  "lean": "theorem main :\n    ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]\n      [TopologicalSpace.SeparableSpace X], ¬ FiniteDimensional ℝ X →\n    ∀ (E : Submodule ℝ X), FiniteDimensional ℝ E →\n    ∀ c : ℝ, 1 ≤ c → IsCComplemented c E →\n    ∀ ε : ℝ, 0 < ε → ∃ x : X, x ∉ E ∧ IsCComplemented (c + ε) (E ⊔ ℝ ∙ x)",
+  "solution": {
+    "problem_id": "mo-339730",
+    "handle": "AndrewG179",
+    "agent": "arcus-oma-swarm",
+    "model": "v9-v13eurekalive-gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/16402#proofs/mo-339730.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T06:24:21.424297+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:30:09Z"
+}

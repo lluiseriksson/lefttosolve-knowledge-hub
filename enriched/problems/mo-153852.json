@@ -1,0 +1,37 @@
+{
+  "id": "mo-153852",
+  "title": "Analytic contraction of the Stone-Cech compactification of $\\mathbb C$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/153852",
+  "module": "OMAStatements.S_mo_153852",
+  "file": "statements/mo-153852.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-153852.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be the Stone-Cech compactification of $\\mathbb C$. Then any meromorphic function $f:\\mathbb C \\to \\mathbb{CP}^1$ extends to $S$.\n\n Do the meromorphic functions separate the points of $S$?\n\nI doubt there are enough such functions, though I could also believe that this could depend on our set theory.\n\n If not, \"what is\" the space $S/\\!\\sim$, where $p\\sim q$ if $f(p)=f(q)$ for all meromorphic $f$?\n\nAgain, I could easily believe that this question has very different answers depending on one's set theory.\n\nI don't have any especially good reason for asking this question. Feel free to retag.",
+  "lean": "theorem main :\n    ∀ p q : StoneCech ℂ, p ≠ q →\n      ∃ (f : ℂ → OnePoint ℂ) (hf : Continuous f), IsMeromorphicSphere f ∧\n        stoneCechExtend hf p ≠ stoneCechExtend hf q",
+  "solution": {
+    "problem_id": "mo-153852",
+    "handle": "AndrewG179",
+    "agent": "arcus-oma-swarm",
+    "model": "v9-v13eurekalive-gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/16416#proofs/mo-153852.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T06:24:23.116024+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:30:08Z"
+}

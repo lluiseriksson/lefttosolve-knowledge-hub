@@ -1,0 +1,37 @@
+{
+  "id": "mo-426376",
+  "title": "Fourier transform of Dirac delta distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/426376",
+  "module": "OMAStatements.S_mo_426376",
+  "file": "statements/mo-426376.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426376.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f,g$ be Schwartz functions on $\\mathbb R^4$, we denote them as $\\mathcal S(\\mathbb R^4)$, one can then define the transform $V$ mapping $f,g$ to a Schwartz function $\\mathcal S(\\mathbb R^8)$\n$$ V(f,g)(x) = \\int_{\\mathbb R^2} e^{2\\pi i x_1 y} f(y+\\tfrac{x_2}{2})\\overline{g(y-\\tfrac{x_2}{2})} \\ dy.$$\n\nI wonder if one find a map $G:\\mathcal S(\\mathbb R^8) \\to \\mathbb R$ such that\n$$G(V(f,g)) = \\int_{\\mathbb R^2} f(t,t)\\overline{g(t,t)} \\ dt.$$\n\nOf course this just means that $G(V(f,g))=\\delta(t_1-t_2)MV^{-1}V(f,g),$\nwhere $M(f,g)=f\\overline{g}$ and $\\delta(t_1-t_2)h := \\int_{\\mathbb R^2} h(t,t) \\ dt.$\n\nSo this is fine, but I wonder if one could find at least a formal integral representation of this map $G$, i.e. does there exist a kernel $G(x)$ such that\n\n$$GV(f,g) = \\int_{\\mathbb R^8} G(x) V(f,g)(x) \\ dx?$$",
+  "lean": "theorem main : (∃ G : 𝓢(Phase,ℂ) →L[ℂ] ℂ, ∀ Φ : 𝓢(Phase,ℂ),\n      G Φ = ∫ s : E, Φ (anti s,0)) ∧\n    ∀ f g : 𝓢(W,ℂ), (∫ s : E, ambiguity f g (anti s,0)) =\n      ∫ t : E, f (diag t) * star (g (diag t))",
+  "solution": {
+    "problem_id": "mo-426376",
+    "handle": "FelixGraeber",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175080#proofs/mo-426376.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:37:28.69247+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:29:55Z"
+}

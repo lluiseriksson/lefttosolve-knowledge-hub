@@ -1,0 +1,37 @@
+{
+  "id": "mo-282451",
+  "title": "Dividing a finite arithmetic progression into two sets of same sum: always the same asymptotics?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282451",
+  "module": "OMAStatements.S_mo_282451",
+  "file": "statements/mo-282451.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282451.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is inspired by the recent question How many solutions $\\pm1\\pm2\\pm3…\\pm n=0$. \n\nThe oeis entries A063865 linked to this question and A292476/A156700 for the related one \"How many solutions $\\pm1\\pm3\\pm5…\\pm n=0$\" give the asymptotics as $n\\to\\infty$, respectively\n\n$$\\sqrt{\\frac6 \\pi}\\frac{2^n}{n^{3/2}}\\quad \\text{ and }\\quad 2\\sqrt{\\frac6\\pi}\\frac{2^{n/2}}{n^{3/2}} $$ (the first one only applies for $n \\equiv 0$ or $3 \\pmod 4$, the second one only for $n \\equiv 3 \\pmod 4$, as otherwise there are no solutions). \n\nNote that in the second one, I have replaced $4n-1$ by $n$, with the outcome that both asymptotic formulae become very similar. This naturally raises the question for the asymptotics of the number of solutions in other arithmetic progressions: \n\n Fix coprime $d>r$. For $m\\in\\mathbb N$, consider the set $\\{d-r,2d-r,\\dots, md-r \\} $ and ask about the number $f_{d,r}(m)$ of partitions into two sets with the same sum, more precisely its asymptotics for $m\\to\\infty$, as formulae for the exact number seem out of reach even for the two \"simplest\" cases corresponding to $f_{1,0}$ and $f_{2,1}$ above.\n\nOf course we only consider those $n$ where solutions are possible, i.e. …",
+  "lean": "theorem main : ∀ d r : ℕ, r < d → Nat.Coprime d r →\n    Tendsto (fun m : ℕ => (f d r m : ℝ) /\n        (Real.sqrt (6 / Real.pi) * (1 / (d : ℝ)) * 2 ^ m / (m : ℝ) ^ ((3 : ℝ) / 2)))\n      (atTop ⊓ 𝓟 {m | Even (total d r m)}) (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-282451",
+    "handle": "RiverMint78",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170927",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T01:34:55.546418+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:29:58Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-459060",
+  "title": "Max-cut from Laplacian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/459060",
+  "module": "OMAStatements.S_mo_459060",
+  "file": "statements/mo-459060.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459060.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(This question seems like very standard material for those well-versed in the subject. I thought I would get a quick answer from Math stackexchange, but to no avail.)\n\nGiven a weighted graph with $n$ vertices and weights $w_{ij}\\geq 0$, the max-cut problem is equivalent to\n\n$$\n\\max_{x \\in \\mathbb{R}^n} \\sum_{i,j} w_{ij} (1-x_i x_j) \\quad \\mbox{s.t.} \\quad x_i \\in \\{-1,1\\}, \\ i=1,\\ldots,n.\n$$\n\nIt is well-known that this problem is equivalent to either\n\n(A) $\\max_{x \\in \\mathbb{R}^n} x^T L x$ with $x_i \\in \\{-1,1\\}$, $i=1,\\ldots,n$, with $L$ being the graph Laplacian (see https://math.stackexchange.com/questions/3005676/max-cut-form-of-graph-laplacian)\n\nOR\n\n(B) $\\min_{X \\in \\mathbb{R}^{n\\times n}} W \\cdot X$ s.t. $X_{ii} = 1$ for all $i$, $X \\succeq 0$, and ${\\rm rank}(X)=1$, with $W = [w_{ij}]$.\n\nFrom these, we have two relaxed problems:\n\n(A') $\\max_{x \\in \\mathbb{R}^n} x^T L x/ x^T x$ (i.e. dropping the +1/-1 constraint in (A))\n\n(B') $\\min_{X \\in \\mathbb{R}^{n\\times n}} W \\cdot X$ s.t. $X_{ii} = 1$, for all $i$ and $X \\succeq 0$ (i.e. dropping the rank 1 constraint in (B))\n\nIf I am not mistaken, (B') is the famous Goemans-William SDP of which a suitably rounded solution achieves …",
+  "lean": "theorem main : Question1 ∧ ¬ Question2",
+  "solution": {
+    "problem_id": "mo-459060",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177953#proofs/mo-459060.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T00:31:51.842693+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:30:03Z"
+}

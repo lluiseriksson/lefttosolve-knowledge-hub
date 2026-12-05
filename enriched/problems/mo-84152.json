@@ -1,0 +1,36 @@
+{
+  "id": "mo-84152",
+  "title": "Elliptic curve with no points in a number field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/84152",
+  "module": "OMAStatements.S_mo_84152",
+  "file": "statements/mo-84152.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-84152.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following is probably well-known (I'd appreciate a link): \n\nfor a field $K$ that is a finite extension of the field of rational numbers, give a polynomial $f(x,y) ∈ Q[x,y]$ of the form $y^2 − x^3 − Ax − B$, s.t. $4A^3 + 27B^2 ≠ 0$ and $f(x,y)$ has no zero in $K^2$.\n\nThank you -\nAlbertas",
+  "lean": "theorem main :\n    ∀ (q : ℕ) (a : ℤ), q.Prime → (¬ ∃ t : ZMod q, t ^ 2 = (a : ZMod q)) →\n      (¬ ∃ x y : ℚ, y ^ 2 = q * x ^ 2 + a) ∧ (¬ ∃ x y : ℚ, y ^ 2 = q * x ^ 4 + a)",
+  "solution": {
+    "problem_id": "mo-84152",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-84152.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-04T23:11:50.609922+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:30:07Z"
+}

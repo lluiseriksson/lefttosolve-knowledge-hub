@@ -1,0 +1,36 @@
+{
+  "id": "mo-13701",
+  "title": "Finding unknown integer-valued polynomials using inequalities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/13701",
+  "module": "OMAStatements.S_mo_13701",
+  "file": "statements/mo-13701.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-13701.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've come across this interesting inequalities problem recently, which seemed straight-forward at first glance but has proven interesting enough to ask about it here. \n\nSuppose you are given the degree of an unknown polynomial, and are told that all the coefficients are integers and are all within $min \\le a\\_k \\le max$. Also, you have access to an oracle who will evaluate p(q), the unknown polynomial, and compare it to your guess $g\\_q$, where q is the number of previous guesses you have made, and determine if your guess was less, greater than, or exactly equal to the unknown polynomial.\n\nWhat is the optimal method of choosing guesses, given previous results, in order to make a correct guess as soon as possible in the worst case? \n\nIf the degree is d and the coefficients are bounded by [min, max] then it would seem the best possible method would require slightly less than $ \\frac {d \\log (max - min + 1)}{\\log 2}$ by binary search. Its slightly less because with an answer of > from the oracle, you exclude both the values less than and those equal to the guess, which could be more than 50% of possibilities.\n\nIf the median of the evaluated values at q of all of the remaining …",
+  "lean": "theorem main :\n    ∀ (d q n : ℕ) (s : Finset (Fin (d + 1) → ℤ)),\n      let value := fun (p : Fin (d + 1) → ℤ) (j : ℕ) =>\n        ∑ i : Fin (d + 1), p i * (j : ℤ) ^ (i : ℕ)\n      (searchWin value q s n = true ↔ CanWin value q s n) ∧\n      searchWin value q s s.card = true",
+  "solution": {
+    "problem_id": "mo-13701",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180751#proofs/mo-13701.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T00:55:25.349236+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:30:01Z"
+}

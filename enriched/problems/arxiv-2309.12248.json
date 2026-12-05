@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.12248",
+  "title": "Enumerating combinatorial resultant decompositions of 2-connected rigidity circuits",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.12248",
+  "module": "OMAStatements.S_arxiv_2309_12248",
+  "file": "statements/arxiv-2309.12248.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.12248.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is an open problem to establish criteria for optimal CR-trees, or at least to characterize those CR-trees that lead to good elimination strategies.\n\nA rigidity circuit (in 2D) is a minimal dependent set in the rigidity matroid, i.e. a minimal graph supporting a non-trivial stress in any generic placement of its vertices in $\\mathbb R^2$. Any rigidity circuit on $n\\geq 5$ vertices can be obtained from rigidity circuits on a fewer number of vertices by applying the combinatorial resultant (CR) operation. The inverse operation is called a combinatorial resultant decomposition (CR-decomp). Any rigidity circuit on $n\\geq 5$ vertices can be successively decomposed into smaller circuits, until the complete graphs $K_4$ are reached. This sequence of CR-decomps has the structure of a rooted binary tree called the combinatorial resultant tree (CR-tree). A CR-tree encodes an elimination strategy for computing circuit polynomials via Sylvester resultants. Different CR-trees lead to elimination strategies that can vary greatly in time and memory consumption. It is an open problem to establish criteria for optimal CR-trees, or at least to characterize those CR-trees that lead to good elimination strategies. In [12] we presented an algorithm for enumerating CR-trees where we give the algorithms for decomposing 3-connected rigidity circuits …",
+  "lean": "theorem main : TwoSplitsMinimizePeak",
+  "solution": {
+    "problem_id": "arxiv-2309.12248",
+    "handle": "pankajarm",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/14718#proofs/arxiv-2309.12248.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-04T23:27:36.898715+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:30:04Z"
+}

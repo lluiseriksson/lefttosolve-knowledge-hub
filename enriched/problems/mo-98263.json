@@ -1,0 +1,37 @@
+{
+  "id": "mo-98263",
+  "title": "Max of Fourier transform?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/98263",
+  "module": "OMAStatements.S_mo_98263",
+  "file": "statements/mo-98263.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-98263.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let f be a real-valued function (or distribution) on $\\mathbb{R}$. (You can assume it is nice in one way or another.) What would be some practical ways to bound\n$\\max_{\\alpha \\in \\mathbb{R}} |\\widehat{f}(\\alpha)|$?\n\nObviously $\\max_{\\alpha \\in \\mathbb{R}} |\\widehat{f}(\\alpha)| \\leq |f|_1$, but I am looking for something a bit better. Either a numerical method or a bag of tricks is fine, as long as the answer is rigorous.",
+  "lean": "theorem main : ∀ (f : ℝ → ℂ), Integrable f → Differentiable ℝ f →\n    Integrable (deriv f) → Integrable (fun x : ℝ => x • f x) →\n    ∀ (R δ M : ℝ) (samples : Finset ℝ), 0 < R →\n      (∀ y : ℝ, |y| ≤ R → ∃ s ∈ samples, |y - s| ≤ δ) →\n      (∀ s ∈ samples, ‖𝓕 f s‖ ≤ M) →\n      ∀ y : ℝ, ‖𝓕 f y‖ ≤ max\n        (M + (2 * Real.pi * ∫ x : ℝ, ‖x • f x‖) * δ)\n        ((∫ x : ℝ, ‖deriv f x‖) / (2 * Real.pi * R))",
+  "solution": {
+    "problem_id": "mo-98263",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/mo-98263.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-04T23:12:15.815127+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T06:30:06Z"
+}
