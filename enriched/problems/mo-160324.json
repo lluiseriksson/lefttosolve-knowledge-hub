@@ -1,0 +1,37 @@
+{
+  "id": "mo-160324",
+  "title": "$f,g , |f|f, |g|g \\in A(\\mathbb R) \\ \\text{(Banach algebra)} \\implies \\left\\|f|f|- g|g|\\right\\|\\leq C \\left \\|f-g\\right \\|$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/160324",
+  "module": "OMAStatements.S_mo_160324",
+  "file": "statements/mo-160324.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-160324.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f\\in L^{1}(\\mathbb R)$ and it Fourier transform, $\\hat{f} (y) : = \\int _ {\\mathbb R} f(x) e^{-2\\pi i x\\cdot y} dx ; y \\in \\mathbb R ;$ and consider Fourier algebra\n$$A(\\mathbb R):= \\{f\\in L^{1}(\\mathbb R): \\hat{f}\\in L^{1}(\\mathbb R) \\}$$\n$A(\\mathbb R)$ is normed by:\n$$\\left\\|f\\right\\|:= \\left\\|\\hat{f}\\right\\|_{L^{1}(\\mathbb R)}=\\int_{\\mathbb R}|\\hat{f}(\\xi)| d\\xi; \\ (f\\in A(\\mathbb R)).$$\nWe note that $A(\\mathbb R)$ is a Banach algebra under point wise addition and multiplication.\n\nLet $M>0$ and fix it; and consider $B_{M}= \\{f\\in A(\\mathbb R): f|f|\\in A(\\mathbb R) \\ \\text{and} \\ ||f||\\leq M \\}.$\n\n My Question: Can we expect, $\\left\\|f|f|- g|g|\\right\\|\\leq C \\left \\|f-g\\right \\|$; for $f,g \\in B_{M}$ , where $C$ is some Constant ? If yes, what can we say about $C$ ? If not, can we produce counter example ?\n\nThanks,",
+  "lean": "theorem main : ∀ (A : Type*) [NormedRing A] (f g : A) (M : ℝ),\n    ‖f‖ ≤ M → ‖g‖ ≤ M → ‖f * f - g * g‖ ≤ 2 * M * ‖f - g‖",
+  "solution": {
+    "problem_id": "mo-160324",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200753",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T22:32:54.059799+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:41:41Z"
+}

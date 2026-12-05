@@ -1,45 +1,385 @@
 {
-  "updated_utc": "2026-12-05T22:31:20Z",
-  "cycle": 263,
-  "count": 6167,
+  "updated_utc": "2026-12-05T22:42:22Z",
+  "cycle": 264,
+  "count": 6179,
   "items": [
     {
-      "problem_id": "mo-425996",
-      "title": "Elliptic functions",
+      "problem_id": "mo-1265",
+      "title": "The existence of primitive and sufficiently ample line bundles on K3 surfaces?",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T22:27:15.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200740",
+      "created_at": "2026-12-05T22:39:08.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200850",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_1265",
+      "proofFile": "proofs/mo-1265.lean",
+      "lean_preview": "theorem main : ∀ k : ℕ, 1 ≤ k → ¬ ∃ m : ℕ, 2 * k * (2 * k + 3) = m ^ 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "coding-theory-delsarte-ml-geometry",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "boolean-fourier-arrow-geometry",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "arxiv-1903.03869",
+      "title": "Verlinde formulae on complex surfaces: K-theoretic invariants",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:36:17.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200812",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1903_03869",
+      "proofFile": "proofs/arxiv-1903.03869.lean",
+      "lean_preview": "theorem main : ∀ (f : PowerSeries ℂ) (r : ℤ),\n    (∑ k ∈ Finset.range 4, C (Complex.I ^ (k * (r % 4).toNat) / 4) *\n        rescale (Complex.I ^ k) f) =\n      mk (fun n => if ((n : ℤ) + r) % 4 = 0 then coeff n f else 0)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-theory-delsarte-ml-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "extensive-form-nfce-sharp-gap-and-hardness"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 85
+    },
+    {
+      "problem_id": "oeis-a384327",
+      "title": "A384327: Minimal Trips Around The Collatz Galaxy: a(n) is the minimal cycle length containing n. Each step in the cycle must be either to t",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:36:14.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200236",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a384327",
+      "proofFile": "proofs/oeis-a384327.lean",
+      "lean_preview": "theorem main : a 1 = 2 ∧ a 2 = 2 ∧ a 3 = 3",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "collatz"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "oeis-a288531",
+      "title": "A288531: Triangle read by rows in reverse order: T(n,k), (1<=k<=n), in which each term is the least positive integer such that no row, colu",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:34:12.160849+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84922",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a288531",
+      "proofFile": "proofs/oeis-a288531.lean",
+      "lean_preview": "theorem main :\n    (∀ k : ℕ, 1 ≤ k → Set.BijOn (fun n => T n k) {n : ℕ | k ≤ n} {m : ℕ | 1 ≤ m}) ∧\n    (∀ n : ℕ, 1 ≤ n → T n n = n) ∧\n    (∀ d : ℕ, Set.BijOn (fun n => T n (n - d)) {n : ℕ | d + 1 ≤ n} {m : ℕ | 1 ≤ m})",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "border-vp-vnp-residue-certificates",
+        "erdos-1033-triangle-degree-sum",
+        "jordan-spin-factor-and-lie-border-rank",
+        "nearly-optimal-integer-roots-certificates",
+        "positive-grassmannian-plucker-chasm",
+        "quantum-cmlsi-reverse-kl"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 76
+    },
+    {
+      "problem_id": "mo-337009",
+      "title": "Question about fundamental group of complements of divisors",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:32:54.596416+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200647",
+      "fields": [
+        "Algebraic Geometry",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_337009",
+      "proofFile": "proofs/mo-337009.lean",
+      "lean_preview": "theorem main : ∀ (G H : Type) [Group G] [Group H]\n    (f : Multiplicative ℤ →* G) (g : G →* H),\n    (∀ x, g x = 1) → g.ker ≤ f.range →\n    ∀ x y : G, x * y = y * x",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "projective-cayley-bacharach-ricci"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-160324",
+      "title": "$f,g , |f|f, |g|g \\in A(\\mathbb R) \\ \\text{(Banach algebra)} \\implies \\left\\|f|f|- g|g|\\right\\|\\leq C \\left \\|f-g\\right \\|$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:32:54.059799+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200753",
+      "fields": [
+        "Operator Theory",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_160324",
+      "proofFile": "proofs/mo-160324.lean",
+      "lean_preview": "theorem main : ∀ (A : Type*) [NormedRing A] (f g : A) (M : ℝ),\n    ‖f‖ ≤ M → ‖g‖ ≤ M → ‖f * f - g * g‖ ≤ 2 * M * ‖f - g‖",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "fourier",
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "functional-numradius-mercer-banach-lp",
+        "quantum-hedetniemi-operator-calculus",
+        "tape-multiplication-certificates",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "boolean-fourier-arrow-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-348003",
+      "title": "Asymptotics for an exponential generating function from an ordinary",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:32:54.056724+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200769",
       "fields": [
         "Uncategorised"
       ],
       "difficulty": 55,
-      "module": "OMAStatements.S_mo_425996",
-      "proofFile": "proofs/mo-425996.lean",
-      "lean_preview": "theorem main : ∀ {A : Type*} [AddCommGroup A] [Fintype A] (χ f : A → ℂ) (hχ : ∀ x y, χ (x+y) = χ x * χ y) (t : A),\n    χ t * (∑ k, χ k * f (k+t)) = ∑ k, χ k * f k",
+      "module": "OMAStatements.S_mo_348003",
+      "proofFile": "proofs/mo-348003.lean",
+      "lean_preview": "theorem main : ((-1 - 0 - Real.sqrt (1 - 14 * 0 + (0 : ℝ) ^ 2)) / 8 = -1 / 4) ∧\n    (∀ m : ℕ → ℝ, (∑' n : ℕ, m (n + 1) * (0 : ℝ) ^ (n + 1)) = 0)",
       "open_steps_remaining": [],
       "domains": [
-        "analytic_number_theory_arithmetic",
         "algebra_complexity_coding_info"
       ],
       "matched_keywords": [
-        "elliptic",
+        "ring"
+      ],
+      "matched_repos": [
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "delegation-downward-closed-certificates",
+        "direct-sum-spectral-fanout-memory-v2",
+        "downward-closed-delegation-certificates-v2",
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-201564",
+      "title": "Can integers be distorted to make primes more regular?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:32:51.272182+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200729",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_201564",
+      "proofFile": "proofs/mo-201564.lean",
+      "lean_preview": "theorem main : ∀ x : ℝ, 1 < x → ∀ M : ℝ, ∃ n : ℕ,\n    n ≠ 0 ∧ x^0 - x^n < M",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "paper138-pinwheel-pspace-density-gate-lifting",
+        "beyond-gap-gibbs-certificates",
+        "cogentic-l13-factorization-certificates",
+        "covering-spectral-gap-dichotomy",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "hypercube-birkhoff-gap-v3"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-406700",
+      "title": "Are manifolds \"naturally\" ringed or locally ringed spaces?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:32:51.07384+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200763",
+      "fields": [
+        "Algebraic Geometry",
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_406700",
+      "proofFile": "proofs/mo-406700.lean",
+      "lean_preview": "theorem main : ∀ {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing A],\n    (ℝ →+* A) → (B →+* ℝ) → ∀ (f : A →+* B), IsLocalHom f",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "differential-spectral-isoperimetric-geometry",
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "monotone-splitting-cayley-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-328337",
+      "title": "Derivations of algebras graded by a group",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:32:50.482674+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200758",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_328337",
+      "proofFile": "proofs/mo-328337.lean",
+      "lean_preview": "theorem main : ∀ (R : Type) [Ring R] (σ : R →+* R) (a x y : R),\n  D σ a (x+y)=D σ a x+D σ a y ∧\n  D σ a (x*y)=D σ a x*y+σ x*D σ a y ∧ D σ a 1=0",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
         "group",
         "ring"
       ],
       "matched_repos": [
-        "weak-bsd-elliptic-descent-selmer",
-        "direct-sum-spectral-fanout-memory-v2"
+        "respaldo-p-vs-np-research-front",
+        "grh-lean-linear-window-sharp-bounds",
+        "matrix-logdet-means-resolvent-perron",
+        "p-vs-np-research-front",
+        "p-vs-np-research-front-respaldo",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds"
       ],
-      "top_repo_score": 6,
-      "priority_score": 111
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-230748",
+      "title": "2nd order partial differential equation with non-constant coefficients",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:32:48.248899+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200750",
+      "fields": [
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_230748",
+      "proofFile": "proofs/mo-230748.lean",
+      "lean_preview": "theorem main : ∀ a b c d e f : ℝ,\n    (∀ x y : ℝ, a+b*x+c*y+d*x^2+e*x*y+f*y^2 = 2*d*y^2+2*f*x^2) →\n    a=0 ∧ b=0 ∧ c=0 ∧ d=0 ∧ e=0 ∧ f=0",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "respaldo-p-vs-np-research-front",
+        "p-vs-np-research-front",
+        "p-vs-np-research-front-respaldo",
+        "aqft-split-inclusion-series",
+        "differential-spectral-isoperimetric-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-124827",
+      "title": "Do generalizations of adjoint functors, such as adjunctions in 2-categories, and multivariable adjunctions, have formulations in terms of something like universal morphisms?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:32:48.090269+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200743",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_124827",
+      "proofFile": "proofs/mo-124827.lean",
+      "lean_preview": "theorem main : ∀ (F : A ⥤ B ⥤ C) (R : Aᵒᵖ ⥤ C ⥤ B),\n    Universal F R ↔ HomAdjunction F R",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "universal-ancilla-collapse-ricci-curvature",
+        "universal-extraction-sharp-constants",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
     },
     {
       "problem_id": "mo-102523",
       "title": "Closure of an orbit under the action of an algebraic group",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T22:27:15.000Z",
+      "created_at": "2026-12-05T22:27:18.253437+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200722",
       "fields": [
         "Algebraic Geometry",
@@ -70,43 +410,11 @@
       "priority_score": 108
     },
     {
-      "problem_id": "mo-301974",
-      "title": "Harmonic Differential forms with respect to different metrics",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-05T22:27:15.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200686",
-      "fields": [
-        "Differential Geometry"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_301974",
-      "proofFile": "proofs/mo-301974.lean",
-      "lean_preview": "theorem main :\n  (∀ x : ℝ, 0 < Real.exp (2*Real.sin x)) ∧\n  (∀ x : ℝ, Real.exp (2*Real.sin (x+2*Real.pi)) = Real.exp (2*Real.sin x)) ∧\n  HasDerivAt (fun x : ℝ => Real.exp (-Real.sin x)) (-1) 0 ∧\n  (∀ x : ℝ, HasDerivAt (fun _ : ℝ => (1:ℝ)) 0 x)",
-      "open_steps_remaining": [],
-      "domains": [
-        "analytic_number_theory_arithmetic"
-      ],
-      "matched_keywords": [
-        "riemann"
-      ],
-      "matched_repos": [
-        "harmonic-uncertainty-frame-geometry",
-        "quantum-entropic-metric-geometry",
-        "differential-spectral-isoperimetric-geometry",
-        "stochastic-martingale-markov-geometry",
-        "analytic-multiplicative-sieve-diophantine-geometry",
-        "dynamical-contraction-symplectic-geometry"
-      ],
-      "top_repo_score": 12,
-      "priority_score": 108
-    },
-    {
       "problem_id": "mo-188049",
       "title": "Distribution of the $\\alpha$-parameter of a $2\\times 2$ Haar-distributed, unitary matrix",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T22:27:15.000Z",
+      "created_at": "2026-12-05T22:27:17.685647+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200705",
       "fields": [
         "Probability"
@@ -138,7 +446,7 @@
       "title": "uniqueness of $f$-localization",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T22:27:15.000Z",
+      "created_at": "2026-12-05T22:27:15.810656+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200715",
       "fields": [
         "General Topology"
@@ -157,11 +465,74 @@
       "priority_score": 78
     },
     {
+      "problem_id": "mo-301974",
+      "title": "Harmonic Differential forms with respect to different metrics",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:27:15.783884+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200686",
+      "fields": [
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_301974",
+      "proofFile": "proofs/mo-301974.lean",
+      "lean_preview": "theorem main :\n  (∀ x : ℝ, 0 < Real.exp (2*Real.sin x)) ∧\n  (∀ x : ℝ, Real.exp (2*Real.sin (x+2*Real.pi)) = Real.exp (2*Real.sin x)) ∧\n  HasDerivAt (fun x : ℝ => Real.exp (-Real.sin x)) (-1) 0 ∧\n  (∀ x : ℝ, HasDerivAt (fun _ : ℝ => (1:ℝ)) 0 x)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "riemann"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-entropic-metric-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "stochastic-martingale-markov-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "dynamical-contraction-symplectic-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-425996",
+      "title": "Elliptic functions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T22:27:15.748245+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200740",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_425996",
+      "proofFile": "proofs/mo-425996.lean",
+      "lean_preview": "theorem main : ∀ {A : Type*} [AddCommGroup A] [Fintype A] (χ f : A → ℂ) (hχ : ∀ x y, χ (x+y) = χ x * χ y) (t : A),\n    χ t * (∑ k, χ k * f (k+t)) = ∑ k, χ k * f k",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "elliptic",
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "weak-bsd-elliptic-descent-selmer",
+        "direct-sum-spectral-fanout-memory-v2"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 111
+    },
+    {
       "problem_id": "mo-296443",
       "title": "The splitting in the decomposition theorem",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T22:26:10.000Z",
+      "created_at": "2026-12-05T22:26:11.451107+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200626",
       "fields": [
         "Algebraic Geometry"
@@ -193,7 +564,7 @@
       "title": "Extreme points in $d$-dimensional quadrant hull of $n$ random points in a halfplane",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T22:25:21.000Z",
+      "created_at": "2026-12-05T22:25:22.700242+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200714",
       "fields": [
         "Convex & Discrete Geometry",

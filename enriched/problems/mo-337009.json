@@ -1,0 +1,37 @@
+{
+  "id": "mo-337009",
+  "title": "Question about fundamental group of complements of divisors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/337009",
+  "module": "OMAStatements.S_mo_337009",
+  "file": "statements/mo-337009.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337009.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a quasi-projective smooth algebraic variety (over $\\mathbb{C}$) and $D$ an irreducible divisor, such that $(X,D)$ is log smooth. \n\nIs it true that there is an exact sequence $\\mathbb{Z}\\rightarrow \\pi_1(X\\setminus D)\\rightarrow \\pi_1(X)\\rightarrow 1$? \nHere, $\\mathbb{Z}$ is represents loop around $D$.\n\nI think this should follow by taking a tubular neighborhood and applying Van-Kampen. But on the other hand, this should imply that $\\pi_1(\\mathbb{P}^2\\setminus C)$ is abelian when $C$ is irreducible (after deleting the points from $\\mathbb{P}^2$ where $C$ is not snc).\nI think this fact is not always true.",
+  "lean": "theorem main : ∀ (G H : Type) [Group G] [Group H]\n    (f : Multiplicative ℤ →* G) (g : G →* H),\n    (∀ x, g x = 1) → g.ker ≤ f.range →\n    ∀ x y : G, x * y = y * x",
+  "solution": {
+    "problem_id": "mo-337009",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200647",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T22:32:54.596416+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:41:47Z"
+}

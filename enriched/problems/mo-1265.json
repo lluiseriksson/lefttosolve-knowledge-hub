@@ -1,0 +1,37 @@
+{
+  "id": "mo-1265",
+  "title": "The existence of primitive and sufficiently ample line bundles on K3 surfaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/1265",
+  "module": "OMAStatements.S_mo_1265",
+  "file": "statements/mo-1265.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-1265.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let S be a surface and L be a line bundle on S. For any zero-dimensional closed subschemes x of S, there is natural map from global sections of L to the global sections of L restricting to x (which is a (r+1)-dimension vector space. ). For any positive integers r, the line bundle L on a surface S is called r-very ample if for any length r+1 zero-dimensional closed subschemes x of S, this map is surjective. For example, very ampleness implies 1-very ampleness. If L and K are both very ample then tensoring l copies of L and k copies of K is (k+l)-very ample. \n\nMy question is, for every positive integer r, can you find an algebraic K3 surface with Picard number 1 such that the primitive ample line bundle is r-very ample? Moreover, can you find infinitely many line bundles of this kind whose self-intersection numbers are all different?",
+  "lean": "theorem main : ∀ k : ℕ, 1 ≤ k → ¬ ∃ m : ℕ, 2 * k * (2 * k + 3) = m ^ 2",
+  "solution": {
+    "problem_id": "mo-1265",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200850",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T22:39:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:41:55Z"
+}

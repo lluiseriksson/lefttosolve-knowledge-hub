@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1903.03869",
+  "title": "Verlinde formulae on complex surfaces: K-theoretic invariants",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1903.03869",
+  "module": "OMAStatements.S_arxiv_1903_03869",
+  "file": "statements/arxiv-1903.03869.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1903.03869.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture a Verlinde type formula for the moduli space of Higgs sheaves on a surface with a holomorphic 2-form.\n\nWe conjecture a Verlinde type formula for the moduli space of Higgs sheaves on a surface with a holomorphic 2-form. The conjecture specializes to a Verlinde formula for the moduli space of sheaves. Our formula interpolates between $K$-theoretic Donaldson invariants studied by the first named author and Nakajima-Yoshioka and $K$-theoretic Vafa-Witten invariants introduced by Thomas and also studied by the first and second named authors. We verify our conjectures in many examples (e.g. on K3 surfaces).",
+  "lean": "theorem main : ∀ (f : PowerSeries ℂ) (r : ℤ),\n    (∑ k ∈ Finset.range 4, C (Complex.I ^ (k * (r % 4).toNat) / 4) *\n        rescale (Complex.I ^ k) f) =\n      mk (fun n => if ((n : ℤ) + r) % 4 = 0 then coeff n f else 0)",
+  "solution": {
+    "problem_id": "arxiv-1903.03869",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/200812",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-05T22:36:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:41:57Z"
+}

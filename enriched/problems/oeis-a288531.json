@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a288531",
+  "title": "A288531: Triangle read by rows in reverse order: T(n,k), (1<=k<=n), in which each term is the least positive integer such that no row, colu",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A288531",
+  "module": "OMAStatements.S_oeis_a288531",
+  "file": "statements/oeis-a288531.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a288531.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture 3: every column is a permutation of the positive integers. · Conjecture 4: every diagonal is a permutation of the right border which gives the positive integers.",
+  "lean": "theorem main :\n    (∀ k : ℕ, 1 ≤ k → Set.BijOn (fun n => T n k) {n : ℕ | k ≤ n} {m : ℕ | 1 ≤ m}) ∧\n    (∀ n : ℕ, 1 ≤ n → T n n = n) ∧\n    (∀ d : ℕ, Set.BijOn (fun n => T n (n - d)) {n : ℕ | d + 1 ≤ n} {m : ℕ | 1 ≤ m})",
+  "solution": {
+    "problem_id": "oeis-a288531",
+    "handle": "npnelson",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84922",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-05T22:34:12.160849+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T22:41:45Z"
+}
