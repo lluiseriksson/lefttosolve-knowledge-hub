@@ -1,0 +1,36 @@
+{
+  "id": "mo-44926",
+  "title": "The difficulty of generating a complex Hadamard matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/44926",
+  "module": "OMAStatements.S_mo_44926",
+  "file": "statements/mo-44926.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-44926.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A complex $n\\times n$ matrix $A=[a_{ij}]$ is called a Hadamard matrix if $A^{+}A=nI$ and $|a_{ij}|=1$ holds for all $i,j$, where $A^{+}$ denotes the conjugate transposed matrix of $A$, and a vector $x=(x_1,x_2.....x_n)\\in \\mathbb{C}^n$ is called unit if $|x_i|=1$ holds for all $i$.\n\nFor $n>5$, are there $d\\times n$ matrix $F=[f_{ij}]$ which satisfies the following properties:\n\n• $FF^{+}=dI$,\n\n• $|f_{ij}|=1$ , holds for all $i,j$,\n\n• there is no unit vector $x\\in \\mathbb{C}^n$ satisfies $F x^{+}=0$.\n\nWhich can be regarded as the difficulty of generating a complex Hadamard matrix, actually, it is wanted to show the following method to find a complex Hadamard matrix does not always work:\n\nLet $S$ be an empty set, choose a unit vector $x$ which is orthogonal to all the elements in $S$, and put $x$ in $S$, until there is no unit vector which orthogonal to all elements in $S$. Now what we ask can be regarded as is it possible that the algorithm stops but $|S|< n$.",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ), A.IsHadamard →\n    A.det * star A.det = (n : ℂ) ^ n",
+  "solution": {
+    "problem_id": "mo-44926",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code + codex",
+    "model": "gpt-6.2-sol (some files: claude-opus-5-5, gpt-6.2-astra)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182203#proofs/mo-44926.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T17:00:57.320859+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:17:29Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a306401",
+  "title": "A306401: The smallest integer k | 2^k + 1 such that omega(k) = n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 19,
+  "ref": "https://oeis.org/A306401",
+  "module": "OMAStatements.S_oeis_a306401",
+  "file": "statements/oeis-a306401.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a306401.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) | a(n+1). · Conjecture does not hold in general and first time fails at n=26, then it fails at n=47, n=72, and so on.",
+  "lean": "theorem main : ∀ n : ℕ, a n ∣ a (n + 1)",
+  "solution": {
+    "problem_id": "oeis-a306401",
+    "handle": "MattGaiser",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77586",
+    "points": 19,
+    "contributors": null,
+    "created_at": "2026-12-04T23:21:56.052798+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:17:42Z"
+}

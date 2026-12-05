@@ -1,0 +1,36 @@
+{
+  "id": "mo-264812",
+  "title": "Locally compact vector space over a finite field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/264812",
+  "module": "OMAStatements.S_mo_264812",
+  "file": "statements/mo-264812.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264812.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the wikipedia article titled \"topological vector space\", there is a line saying the following.\n\n\"Let $K$ be a locally compact topological field, for example to real or complex numbers. A topological vector space over $K$ is locally compact if and only if it is finite-dimensional, that is, isomorphic to $K^n$ for some natural number $n$.\"\n\nI am fine with the real or complex numbers. However, on the one hand if we take a finite field, say $\\mathbb{F}_p$ for a prime number $p$, with the discrete topology, it seems to me that $\\mathbb{F}_p$ satisfies all conditions of being a locally compact topological field. On the other hand it is well-known that the field $\\mathbb{F}_p((t))$ is locally compact as well, and it is obviously not a finite dimensional vector space over $\\mathbb{F}_p$. What am I missing? (Maybe one needs to add the condition that $K$ has to be non-discrete as well?) Thanks a lot.\n\nEDIT: As Denis pointed out in the comment, $\\mathbb{F}_p((t))$ is not equipped with the vector space topology corresponding to $\\mathbb{F}_p$ (i.e., the product topology). This answers my question above, but it raises a new question. Note that the quoted wikipedia statement is used in a …",
+  "lean": "theorem main :\n    (∀ (𝕜 : Type) [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] (E : Type) [AddCommGroup E]\n      [Module 𝕜 E] [TopologicalSpace E], T2Space E → IsTopologicalAddGroup E →\n      ContinuousSMul 𝕜 E → LocallyCompactSpace E → FiniteDimensional 𝕜 E) ∧\n    (∃ (E : Type) (_ : AddCommGroup E) (_ : Module (ZMod 2) E) (_ : TopologicalSpace E),\n      T2Space E ∧ IsTopologicalAddGroup E ∧ ContinuousSMul (ZMod 2) E ∧\n        LocallyCompactSpace E ∧ ¬ FiniteDimensional (ZMod 2) E)",
+  "solution": {
+    "problem_id": "mo-264812",
+    "handle": "marcusbuffett",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/79205",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-05T02:44:11.313473+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:17:39Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-338758",
+  "title": "Reflection reverses a root string",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/338758",
+  "module": "OMAStatements.S_mo_338758",
+  "file": "statements/mo-338758.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338758.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand the part of the proof In Fulton's and Harris's Represantation Theory book where he shows that the length of the root string is at most 4:\n\nTheorem If $\\alpha,\\beta$ are roots with $\\beta \\neq \\pm \\alpha$, then the $\\alpha$ string through $\\beta$, i.e. the roots of the form \n\\begin{equation*}\n\\beta - p\\alpha, \\beta -(p-1)\\alpha, \\dots, \\beta - \\alpha, \\beta, \\beta + \\alpha, \\beta + 2\\alpha, \\dots, \\beta + q\\alpha \n\\end{equation*}\nhas at most four in a string, i.e. $p+q \\leq 3$; in addition, $p-q=n_{\\beta\\alpha}$\n\nwhere $n_{\\beta \\alpha}= 2\\frac{(\\beta,\\alpha)}{(\\alpha,\\alpha)}$ (positive definite form on a vector space $V$) and then the reflection of a root $\\beta$ in the hyperplane orthogonal to a root $\\alpha$ is given by \n\\begin{equation*}\nW_{\\alpha}(\\beta) = \\beta - n_{\\beta \\alpha}\\alpha\n\\end{equation*} \n\nThe part of the proof I don't understand is when they write that\n\\begin{equation} \nW_{\\alpha}(\\beta + q\\alpha) = \\beta - p\\alpha \\quad (1)\n\\end{equation}\nmeaning that the reflection (in the hyperplane orthogonal to $\\alpha$) reverses a root string. I read somewhere else that this is geometrically an obvious fact but I can't see how. I get that by …",
+  "lean": "theorem main :\n    ∀ {ι V W : Type} [Finite ι] [AddCommGroup V] [Module ℝ V]\n      [AddCommGroup W] [Module ℝ W] (P : RootPairing ι ℝ V W)\n      [P.IsRootSystem] [P.IsCrystallographic] [P.IsReduced] (i j : ι),\n      i ≠ j → P.root i ≠ -P.root j →\n      P.reflection i (P.root j + P.chainTopCoeff i j • P.root i) =\n        P.root j - P.chainBotCoeff i j • P.root i",
+  "solution": {
+    "problem_id": "mo-338758",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/78311",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-05T00:32:12.827531+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:17:40Z"
+}

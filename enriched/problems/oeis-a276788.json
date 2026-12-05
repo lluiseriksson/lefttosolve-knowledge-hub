@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a276788",
+  "title": "A276788: First differences of A003144.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 15,
+  "ref": "https://oeis.org/A276788",
+  "module": "OMAStatements.S_oeis_a276788",
+  "file": "statements/oeis-a276788.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a276788.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This relation between A003144 and A140101 is a conjecture - Michel Dekking, Mar 18 2019 [It has been a theorem since Mar 22 2019. - N. J. A. Sloane, Jun 25 2019. (See the Dekking et al. paper)]",
+  "lean": "theorem main : ∀ X Y, IsGreedyPair X Y → ∀ n ≥ 1,\n    A003144 (n + 1) - A003144 n = Y (n + 1) - Y n - 1",
+  "solution": {
+    "problem_id": "oeis-a276788",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/oeis-a276788.lean",
+    "points": 15,
+    "contributors": null,
+    "created_at": "2026-12-03T19:43:03.9707+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:17:44Z"
+}

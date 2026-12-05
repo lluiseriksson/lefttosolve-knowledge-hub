@@ -1,0 +1,36 @@
+{
+  "id": "mo-483166",
+  "title": "What axioms are needed to show that the range of a finitely additive diffuse measure on $\\mathbb N$ is not closed?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483166",
+  "module": "OMAStatements.S_mo_483166",
+  "file": "statements/mo-483166.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483166.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The other day I learned of a small error in the book Theory of Charges: A Study of Finitely Additive Measures. Example 11.4.1 goes as follows.\n\nLet $\\mu_0$ be a finitely additive probability measure defined on the powerset of $\\mathbb N$ such that $\\mu_0(A)=0$ if $A$ is finite (let us call such $\\mu_0$ a diffuse measure). For $n \\geq 1$, let $\\mu_n(\\{n\\})=1$. Let\n$$\\mu = \\sum_{n=0}^\\infty \\frac{1}{2^{n+1}} \\mu_n.$$\n\nThe book claims that $\\mu$ does not take the value $1/2$, but this is not true in general. Using the Hahn-Banach theorem, one can find a diffuse measure $\\mu_0$ and a set $A$ such that $\\mu(A)=1/2$.\n\nMoreover, I have been unable to see that it is possible to find a $\\mu$ with range $[0,1/2) \\cup (1/2, 1]$ without stronger assumptions.\n\nFor instance, if we assume that $\\mu_0$ is a non-principal ultrafilter (that is, a 0-1 valued diffuse measure), then the claim in the example holds: $\\mu$ does not take the value $1/2$. The existence of a non-principal ultrafilter is stronger in ZF+DC than the Hahn-Banach theorem, which in turn is stronger than the following \"weak choice axiom\":\n\nPM$_\\omega$: A diffuse measure exists.\n\nSo, this has me wondering: Is it consistent with …",
+  "lean": "theorem main :\n    ∀ μ₀ : Set ℕ → ℝ,\n      (∀ A B, Disjoint A B → μ₀ (A ∪ B) = μ₀ A + μ₀ B) → μ₀ Set.univ = 1 →\n      (∀ A, A.Finite → μ₀ A = 0) → (∀ A, μ₀ A = 0 ∨ μ₀ A = 1) →\n        ∀ A, mu μ₀ A ≠ 1 / 2",
+  "solution": {
+    "problem_id": "mo-483166",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code + codex",
+    "model": "gpt-6.2-sol (some files: claude-opus-5-5, gpt-6.2-astra)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182203#proofs/mo-483166.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T17:01:00.711932+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:17:32Z"
+}

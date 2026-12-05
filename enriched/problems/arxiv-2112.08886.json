@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2112.08886",
+  "title": "Dualities for non-Euclidean smoothness and strong convexity under the light of generalized conjugacy",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2112.08886",
+  "module": "OMAStatements.S_arxiv_2112_08886",
+  "file": "statements/arxiv-2112.08886.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2112.08886.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, conjugate dualities for non-Euclidean relative smoothness and strong convexity remain an open problem as noted earlier by Lu, Freund and Nesterov [SIAM J.\n\nRelative smoothness and strong convexity have recently gained considerable attention in optimization. These notions are generalizations of the classical Euclidean notions of smoothness and strong convexity that are known to be dual to each other. However, conjugate dualities for non-Euclidean relative smoothness and strong convexity remain an open problem as noted earlier by Lu, Freund and Nesterov [SIAM J. Optim., 28 (2018), pp. 333-354]. In this paper we address this question by introducing the notions of anisotropic strong convexity and smoothness as the respective dual counterparts. The dualities are developed under the light of generalized conjugacy which leads us embed the anticipated dual notions within the superclasses of certain upper and lower envelopes. In contrast to the Euclidean case these inclusions are proper in general as showcased by means of counterexamples.",
+  "lean": "theorem main :\n    ∀ {X Y : Type} [Nonempty X] [Nonempty Y] (Φ : X → Y → ℝ) (f : X → EReal),\n      (leftConvex Φ f ↔ rightConj Φ (leftConj Φ f) = f) ∧\n        (rightConj Φ (leftConj Φ f) = f ↔ ∃ g : Y → EReal, f = rightConj Φ g)",
+  "solution": {
+    "problem_id": "arxiv-2112.08886",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-2112.08886.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-05T17:03:50.659616+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:17:32Z"
+}

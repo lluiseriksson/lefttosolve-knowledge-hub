@@ -1,0 +1,36 @@
+{
+  "id": "mo-209080",
+  "title": "Nonlinear least square with quadratic equality constraint",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/209080",
+  "module": "OMAStatements.S_mo_209080",
+  "file": "statements/mo-209080.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209080.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for an appropriate method or hint to solve the following constrained nonlinear least square problem: \n\n$\\operatorname{argmin}_X \\sum_{i\\in I} \\|\\mathbf{X}_i - \\mathbf{X}_{i+1}\\|_2^2 + \\sum_{i\\in I} \\|\\mathbf{X}_i - \\mathbf{Z}_i \\|_2^2$\n$\\text{s.t.}\\quad \\forall i,j \\quad (\\mathbf{X}_{i,0} - \\mathbf{X}_{i,1})^2 = (\\mathbf{X}_{j,0} - \\mathbf{X}_{j,1})^2, (\\mathbf{X}_{i,3} - \\mathbf{X}_{i,4})^2 = (\\mathbf{X}_{j,3} - \\mathbf{X}_{j,4})^2$\n\nwhere $\\mathbf{X}_i, \\mathbf{Z}_i \\in\\mathbb{R}^d$, and $I$ is a set of samples. The number of variables in $\\mathbf{X}$ is about 1 million ($d\\approx 100$). $\\mathbf{Z}$ is a constant, full-rank matrix.\n\nThanks for suggestions!",
+  "lean": "theorem main :\n    ∀ (m d : ℕ) (Z : Fin (m + 1) → Fin (d + 5) → ℝ) (X : Samples m d),\n      (feasible X ∧ ∀ Y, feasible Y → objective Z X ≤ objective Z Y) ↔\n      (∃ σ τ, signPiece σ τ X) ∧\n        ∀ σ τ Y, signPiece σ τ Y → objective Z X ≤ objective Z Y",
+  "solution": {
+    "problem_id": "mo-209080",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code + codex",
+    "model": "gpt-6.2-sol (some files: claude-opus-5-5, gpt-6.2-astra)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182203#proofs/mo-209080.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T17:00:47.076296+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:17:38Z"
+}

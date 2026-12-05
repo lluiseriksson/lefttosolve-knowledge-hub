@@ -1,0 +1,37 @@
+{
+  "id": "mo-260690",
+  "title": "Given a primitive finite set $A\\subseteq\\bf N$ with $0\\in A$, find two more primitive sets $B,C\\subseteq\\bf N$ with $B\\ne C$ and $A+B=A+C$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/260690",
+  "module": "OMAStatements.S_mo_260690",
+  "file": "statements/mo-260690.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260690.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal P_{{\\rm fin},0}(\\mathbf N)$ be the monoid of all finite subsets of $\\mathbf N$ containing $0$ with the operation of set addition\n$$\n(X, Y) \\mapsto X + Y := \\{x+y: x \\in X \\text{ and }y \\in Y\\}.\n$$\nWe call $\\mathcal P_{{\\rm fin},0}(\\mathbf N)$ the restricted power monoid of $(\\mathbf N, +)$, and denote by $\\mathcal A(\\mathcal P_{{\\rm fin},0}(\\mathbf N))$ the set of all $X \\in \\mathcal P_{{\\rm fin},0}(\\mathbf N) \\setminus \\bigl\\{\\{0\\}\\bigr\\}$ for which there do not exist $A, B \\in \\mathcal P_{{\\rm fin},0}(\\mathbf N)$ with $|A|,|B| \\ge 2$ and $X = A+B$. In arithmetic combinatorics, the elements of $\\mathcal A(\\mathcal P_{{\\rm fin},0}(\\mathbf N))$ are usually called primitive (or irreducible) sets, and they are just the atoms (or irreducible elements) of the monoid $\\mathcal P_{{\\rm fin},0}(\\mathbf N)$ in the sense of factorization theory. There are deep conjectures related to primitive sets in finite fields. However, my question here is much more basic:\n\n Q. Is it true that for every $A \\in \\mathcal A(\\mathcal P_{{\\rm fin},0}(\\mathbf N))$ there exist $B, C \\in \\mathcal A(\\mathcal P_{{\\rm fin},0}(\\mathbf N))$ such that $B \\ne C$, but $A+B = A+C$ (resp., $A \\ne B$ and …",
+  "lean": "theorem main :\n    (∀ A : Finset ℕ, IsPrimitive A →\n        ∃ B C : Finset ℕ, IsPrimitive B ∧ IsPrimitive C ∧ B ≠ C ∧ A + B = A + C) ∧\n      ¬ (∀ A : Finset ℕ, IsPrimitive A →\n        ∃ B C : Finset ℕ, IsPrimitive B ∧ IsPrimitive C ∧ A ≠ B ∧ A + C = B + C)",
+  "solution": {
+    "problem_id": "mo-260690",
+    "handle": "marcusbuffett",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82700",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T17:04:28.059238+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:17:31Z"
+}

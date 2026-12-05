@@ -1,8 +1,412 @@
 {
-  "updated_utc": "2026-12-05T17:07:02Z",
-  "cycle": 233,
-  "count": 5809,
+  "updated_utc": "2026-12-05T17:17:54Z",
+  "cycle": 234,
+  "count": 5832,
   "items": [
+    {
+      "problem_id": "mo-260690",
+      "title": "Given a primitive finite set $A\\subseteq\\bf N$ with $0\\in A$, find two more primitive sets $B,C\\subseteq\\bf N$ with $B\\ne C$ and $A+B=A+C$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:04:28.059238+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82700",
+      "fields": [
+        "Number Theory",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_260690",
+      "proofFile": "proofs/mo-260690.lean",
+      "lean_preview": "theorem main :\n    (∀ A : Finset ℕ, IsPrimitive A →\n        ∃ B C : Finset ℕ, IsPrimitive B ∧ IsPrimitive C ∧ B ≠ C ∧ A + B = A + C) ∧\n      ¬ (∀ A : Finset ℕ, IsPrimitive A →\n        ∃ B C : Finset ℕ, IsPrimitive B ∧ IsPrimitive C ∧ A ≠ B ∧ A + C = B + C)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "monoid",
+        "primitive set"
+      ],
+      "matched_repos": [
+        "choi-tensor-power-positivity-and-indecomposability",
+        "vinogradov-two-source-extractors-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "cogentic-l13-factorization-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "arxiv-2112.08886",
+      "title": "Dualities for non-Euclidean smoothness and strong convexity under the light of generalized conjugacy",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:03:50.659616+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-2112.08886.lean",
+      "fields": [
+        "Approximation"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2112_08886",
+      "proofFile": "proofs/arxiv-2112.08886.lean",
+      "lean_preview": "theorem main :\n    ∀ {X Y : Type} [Nonempty X] [Nonempty Y] (Φ : X → Y → ℝ) (f : X → EReal),\n      (leftConvex Φ f ↔ rightConj Φ (leftConj Φ f) = f) ∧\n        (rightConj Φ (leftConj Φ f) = f ↔ ∃ g : Y → EReal, f = rightConj Φ g)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "euclidean-diameter-streaming-certificates",
+        "number-theory-explicit-envelopes",
+        "primal-dual-2ecss-certificates",
+        "torus-acc0-approximation-certificates",
+        "unary-tracker-t-count-lower-bounds",
+        "classical-lie-gauge-matching-chasm"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 85
+    },
+    {
+      "problem_id": "wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron",
+      "title": "What is the lowest number of faces possible for a holyhedron?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T17:01:40.912526+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182329#proofs/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron.lean",
+      "fields": [
+        "Geometry"
+      ],
+      "difficulty": 60,
+      "module": "OMAStatements.S_wp_what_is_the_lowest_number_of_faces_possible_for_a_holyhedron",
+      "proofFile": "proofs/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron.lean",
+      "lean_preview": "theorem main :\n    ∃! (k : ℕ),\n      (∀ P : Holyhedron, k ≤ P.faces.card) ∧ (∃ P : Holyhedron, P.faces.card = k)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "frame-erasure-grassmannian-geometry",
+        "functional-operator-fredholm-geometry",
+        "game-equilibrium-offset-oscillation-geometry"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 80
+    },
+    {
+      "problem_id": "oeis-a202056",
+      "title": "A202056: Smallest d such that Mordell's elliptic curve x^3-y^2=d (for positive d) has an integral point in the quadratic extension sqrt(A20",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:01:38.864101+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182329#proofs/oeis-a202056.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_oeis_a202056",
+      "proofFile": "proofs/oeis-a202056.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 1 ≤ n → n ≤ 8 → 648 ≤ a202056 n",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "elliptic"
+      ],
+      "matched_repos": [
+        "weak-bsd-elliptic-descent-selmer",
+        "curve-isoperimetric-csf-geometry",
+        "extension-complexity-nonadditivity-certificates",
+        "point-span-tangent-absorption",
+        "positive-grassmannian-plucker-chasm",
+        "respaldo-point-span-tangent-absorption"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 96
+    },
+    {
+      "problem_id": "mo-489023",
+      "title": "Finite groups acting on meromorphic functions on a Riemann surface",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:01:04.284658+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182203#proofs/mo-489023.lean",
+      "fields": [
+        "Algebraic Geometry",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_489023",
+      "proofFile": "proofs/mo-489023.lean",
+      "lean_preview": "theorem main :\n    ∀ p q : ℂ[X], p ≠ 0 → q ≠ 0 →\n      ((∀ a : ℂ, (p.rootMultiplicity a : ℤ) - q.rootMultiplicity a =\n          (p.rootMultiplicity (-a) : ℤ) - q.rootMultiplicity (-a)) ↔\n        (p.comp (-X) * q = p * q.comp (-X) ∨ p.comp (-X) * q = -(p * q.comp (-X))))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "operator",
+        "riemann"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-entropic-metric-geometry",
+        "coding-discrete-information-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "differential-spectral-isoperimetric-geometry"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 138
+    },
+    {
+      "problem_id": "mo-483166",
+      "title": "What axioms are needed to show that the range of a finitely additive diffuse measure on $\\mathbb N$ is not closed?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:01:00.711932+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182203#proofs/mo-483166.lean",
+      "fields": [
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_483166",
+      "proofFile": "proofs/mo-483166.lean",
+      "lean_preview": "theorem main :\n    ∀ μ₀ : Set ℕ → ℝ,\n      (∀ A B, Disjoint A B → μ₀ (A ∪ B) = μ₀ A + μ₀ B) → μ₀ Set.univ = 1 →\n      (∀ A, A.Finite → μ₀ A = 0) → (∀ A, μ₀ A = 0 ∨ μ₀ A = 1) →\n        ∀ A, mu μ₀ A ≠ 1 / 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "ring"
+      ],
+      "matched_repos": [
+        "ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ",
+        "functional-numradius-mercer-banach-lp",
+        "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-44926",
+      "title": "The difficulty of generating a complex Hadamard matrix",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:00:57.320859+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182203#proofs/mo-44926.lean",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_44926",
+      "proofFile": "proofs/mo-44926.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ), A.IsHadamard →\n    A.det * star A.det = (n : ℂ) ^ n",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "hadamard",
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "orth-matrix-rep-phase-transition",
+        "orthogonal-minimax-coherence-and-conference-rigidity",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "respaldo-lean-transfer-matrix"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-416719",
+      "title": "Has anyone met this \"$q$-character\" table for $S_4$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:00:53.917138+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182203#proofs/mo-416719.lean",
+      "fields": [
+        "Combinatorics",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_416719",
+      "proofFile": "proofs/mo-416719.lean",
+      "lean_preview": "theorem main :\n    ∀ (R : Type) [CommRing R] (q : R) (i j : Fin 5), i ≠ j →\n      ∑ k, a q k * T q i k * T q j k = 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "nearly-optimal-integer-roots-certificates",
+        "orth-matrix-rep-phase-transition",
+        "orthogonal-minimax-coherence-and-conference-rigidity",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-414650",
+      "title": "How many orthogonal matrices (not orthonormal) are there with entries in $\\{0,1,−1\\}$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:00:52.742129+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182203#proofs/mo-414650.lean",
+      "fields": [
+        "Combinatorics",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_414650",
+      "proofFile": "proofs/mo-414650.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ),\n    Nat.card (Quot (@SignedPermutation (n + 1))) ≤\n      2 ^ (n + 1) * 3 ^ (n * (n + 1))",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "orth-matrix-rep-phase-transition",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "orthogonal-minimax-coherence-and-conference-rigidity",
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-319418",
+      "title": "Integer points avoiding three on a line, four on a circle",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:00:50.491191+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182203#proofs/mo-319418.lean",
+      "fields": [
+        "Number Theory",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_319418",
+      "proofFile": "proofs/mo-319418.lean",
+      "lean_preview": "theorem main :\n    ∃ S : Finset (ℤ × ℤ), S.card = 10 ∧ (∀ p ∈ S, InGrid 6 p) ∧\n      (∀ p ∈ S, ∀ q ∈ S, ∀ r ∈ S, p ≠ q → p ≠ r → q ≠ r → ¬ Collinear3 p q r) ∧\n      (∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, ∀ d ∈ S,\n        a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d → incircle a b c d ≠ 0)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "curve-isoperimetric-csf-geometry",
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "boolean-fourier-arrow-geometry",
+        "erdos-1033-triangle-degree-sum"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-209080",
+      "title": "Nonlinear least square with quadratic equality constraint",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-05T17:00:47.076296+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182203#proofs/mo-209080.lean",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_209080",
+      "proofFile": "proofs/mo-209080.lean",
+      "lean_preview": "theorem main :\n    ∀ (m d : ℕ) (Z : Fin (m + 1) → Fin (d + 5) → ℝ) (X : Samples m d),\n      (feasible X ∧ ∀ Y, feasible Y → objective Z X ≤ objective Z Y) ↔\n      (∃ σ τ, signPiece σ τ X) ∧\n        ∀ σ τ Y, signPiece σ τ Y → objective Z X ≤ objective Z Y",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "np",
+        "operator"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "entropic-games-qre-geometry",
+        "permanent-determinant-tensor-rank-chasm"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "wp-hadwiger-conjecture.R1.H1",
+      "title": "Step H1 of Hadwiger conjecture",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T16:58:37.963607+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178985#proofs/wp-hadwiger-conjecture.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_wp_hadwiger_conjecture_R1",
+      "proofFile": "proofs/wp-hadwiger-conjecture.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "convex-variational-ball-geometry",
+        "hadwiger-3d-quantitative-stability-and-sharp-regimes",
+        "paper133-hadwiger-4d-polytopes-and-shadow-peeling"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "oeis-a108518.R1.H1",
+      "title": "Step H1 of A108518: a(n) is the smallest natural number m such that (10^n)! + m is prime.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-05T16:57:42.431353+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178913#proofs/oeis-a108518.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a108518_R1",
+      "proofFile": "proofs/oeis-a108518.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
     {
       "problem_id": "mo-368693",
       "title": "Entire function which modulus grows only along the real axis",
@@ -47779,6 +48183,40 @@
       "priority_score": 138
     },
     {
+      "problem_id": "mo-427616",
+      "title": "Natural bijection between join- and meet-irreducibles in modular lattices?",
+      "outcome": "known",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T04:29:34.898305+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/79643",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_427616",
+      "proofFile": "proofs/mo-427616.lean",
+      "lean_preview": "theorem main : ∀ (L : Type) [Lattice L] [IsModularLattice L] [Finite L],\n    ∃ f : {a : L // SupIrred a} ≃ {a : L // InfIrred a},\n      ∀ (σ : L ≃o L) (j j' : {a : L // SupIrred a}),\n        (j' : L) = σ j → (f j' : L) = σ (f j)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "möbius",
+        "ring"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "constructive-approximation-extremals",
+        "covering-spectral-gap-dichotomy",
+        "number-theory-explicit-envelopes",
+        "control-papers"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
       "problem_id": "mo-393711",
       "title": "Free vector space on a filtered limit",
       "outcome": "pending",
@@ -57279,6 +57717,34 @@
       "priority_score": 95
     },
     {
+      "problem_id": "wp-how-many-unit-distances-can-be-determined-by-a-set-of-points-in-the-euclidean-pl",
+      "title": "How many unit distances can be determined by a set of points in the Euclidean plane?",
+      "outcome": "known",
+      "polarity": "disproof",
+      "created_at": "2026-12-05T03:11:23.104778+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174003",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 60,
+      "module": "OMAStatements.S_wp_how_many_unit_distances_can_be_determined_by_a_set_of_points_in_the_euclidean_pl",
+      "proofFile": "proofs/wp-how-many-unit-distances-can-be-determined-by-a-set-of-points-in-the-euclidean-pl.lean",
+      "lean_preview": "theorem main : ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ n : ℕ, (g n : ℝ) ≤ C * (n : ℝ) ^ (1 + ε)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-variational-ball-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "quantum-entropic-metric-geometry",
+        "asymptotic-spectrum-geometry-certificates",
+        "euclidean-diameter-streaming-certificates"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 80
+    },
+    {
       "problem_id": "arxiv-2302.12644",
       "title": "Synchronous deautoconvolution algorithm for discrete-time positive signals via I-divergence approximation",
       "outcome": "pending",
@@ -58620,6 +59086,40 @@
       ],
       "top_repo_score": 7,
       "priority_score": 97
+    },
+    {
+      "problem_id": "mo-264812",
+      "title": "Locally compact vector space over a finite field",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-05T02:44:11.313473+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/79205",
+      "fields": [
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_264812",
+      "proofFile": "proofs/mo-264812.lean",
+      "lean_preview": "theorem main :\n    (∀ (𝕜 : Type) [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] (E : Type) [AddCommGroup E]\n      [Module 𝕜 E] [TopologicalSpace E], T2Space E → IsTopologicalAddGroup E →\n      ContinuousSMul 𝕜 E → LocallyCompactSpace E → FiniteDimensional 𝕜 E) ∧\n    (∃ (E : Type) (_ : AddCommGroup E)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "det-matrix-product-verification-certificates",
+        "respaldo-riemann-prime-resolvent",
+        "riemann-prime-resolvent",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "q-deformed-discrete-ricci-curvature"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
     },
     {
       "problem_id": "mo-373000",
@@ -66059,6 +66559,38 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-457167",
+      "title": "Continuous version of the union-closed sets conjecture",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:45:01.079709+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/78468",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_457167",
+      "proofFile": "proofs/mo-457167.lean",
+      "lean_preview": "theorem main : ¬ StartingPoint",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "artin"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "delegation-downward-closed-certificates",
+        "downward-closed-delegation-certificates-v2",
+        "erdos-36-minimum-overlap",
+        "higher-dim-sparse-rulers",
+        "paper150-higher-dim-partitions"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
       "problem_id": "mo-385349",
       "title": "Maximum weight matching with classes of edges in a multi-edge bipartite graph",
       "outcome": "pending",
@@ -66766,6 +67298,41 @@
       "priority_score": 78
     },
     {
+      "problem_id": "mo-338758",
+      "title": "Reflection reverses a root string",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:32:12.827531+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/78311",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_338758",
+      "proofFile": "proofs/mo-338758.lean",
+      "lean_preview": "theorem main :\n    ∀ {ι V W : Type} [Finite ι] [AddCommGroup V] [Module ℝ V]\n      [AddCommGroup W] [Module ℝ W] (P : RootPairing ι ℝ V W)\n      [P.IsRootSystem] [P.IsCrystallographic] [P.IsReduced] (i j : ι),\n      i ≠ j → P.root i ≠ -P.root j →\n      P.reflection i (P.root j + P.chainTopCoeff i j ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "erdos-101-four-collinear-barriers",
+        "nearly-optimal-integer-roots-certificates",
+        "positive-curvature-clique-exclusion-certificates",
+        "alphabeta-monadic-continuations-certificates-v2",
+        "hyperplane-arrangement-traversal-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "oeis-a335082",
       "title": "A335082: First elements of maximal isospectral chains of length 3.",
       "outcome": "pending",
@@ -67240,6 +67807,29 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-315664",
+      "title": "For what sets does the Lebesgue Differentiation Theorem hold in one dimension?",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:23:50.602716+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/78249",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_315664",
+      "proofFile": "proofs/mo-315664.lean",
+      "lean_preview": "theorem main :\n    ¬ Differentiates FiniteIntervals ∧\n    ¬ Differentiates (fun s => Bornology.IsBounded s ∧ MeasurableSet s) ∧\n    ¬ Differentiates (fun s => Bornology.IsBounded s ∧ NullMeasurableSet s volume)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "npt-bound-entanglement-sharp-dimension-family"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 63
+    },
+    {
       "problem_id": "oeis-a217696",
       "title": "A217696: Let p = A002145(n) be the n-th prime of the form 4k+3, then a(n) is the smallest number such that p is the smallest prime of the f",
       "outcome": "pending",
@@ -67384,6 +67974,42 @@
       ],
       "top_repo_score": 7,
       "priority_score": 114
+    },
+    {
+      "problem_id": "mo-116176",
+      "title": "Groups whose all normal subgroups are principal",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-05T00:07:36.101247+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/78031",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_116176",
+      "proofFile": "proofs/mo-116176.lean",
+      "lean_preview": "theorem main : ∀ (G : Type) [Group G] [Finite G] [Group.IsNilpotent G],\n    IsPrincipalGroup G ↔ IsCyclic G",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ideal",
+        "lie algebra",
+        "ring"
+      ],
+      "matched_repos": [
+        "paper134-walled-brauer-classification-npt-bound-entanglement",
+        "lie-algebra-trainability-certificates",
+        "classical-lie-gauge-matching-chasm",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "universal-ancilla-collapse-ricci-curvature",
+        "jordan-spin-factor-and-lie-border-rank"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
     },
     {
       "problem_id": "arxiv-1902.00612",
@@ -69034,6 +69660,33 @@
       ],
       "top_repo_score": 5,
       "priority_score": 91
+    },
+    {
+      "problem_id": "oeis-a306401",
+      "title": "A306401: The smallest integer k | 2^k + 1 such that omega(k) = n.",
+      "outcome": "known",
+      "polarity": "disproof",
+      "created_at": "2026-12-04T23:21:56.052798+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77586",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a306401",
+      "proofFile": "proofs/oeis-a306401.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, a n ∣ a (n + 1)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "hitting-time-index-certificates",
+        "nearly-optimal-integer-roots-certificates",
+        "openai-omega-nine-fourths-lower-bound-certificates",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 61
     },
     {
       "problem_id": "oeis-a063909",
@@ -81825,6 +82478,30 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "oeis-a359264",
+      "title": "A359264: First differences of A359263.",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-04T21:01:08.469192+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76645",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a359264",
+      "proofFile": "proofs/oeis-a359264.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 0 < a n",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "positive-grassmannian-plucker-chasm",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 61
     },
     {
       "problem_id": "mo-338256",
@@ -129032,6 +129709,29 @@
       ],
       "top_repo_score": 8,
       "priority_score": 106
+    },
+    {
+      "problem_id": "oeis-a276788",
+      "title": "A276788: First differences of A003144.",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-03T19:43:03.9707+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170320#proofs/oeis-a276788.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a276788",
+      "proofFile": "proofs/oeis-a276788.lean",
+      "lean_preview": "theorem main : ∀ X Y, IsGreedyPair X Y → ∀ n ≥ 1,\n    A003144 (n + 1) - A003144 n = Y (n + 1) - Y n - 1",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 59
     },
     {
       "problem_id": "mo-9551",

@@ -1,0 +1,37 @@
+{
+  "id": "mo-489023",
+  "title": "Finite groups acting on meromorphic functions on a Riemann surface",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/489023",
+  "module": "OMAStatements.S_mo_489023",
+  "file": "statements/mo-489023.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489023.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a compact connected Riemann surface, with field of meromorphic functions $\\mathcal{M}(X)$. Let $G$ be a finite subgroup of $\\operatorname{Aut}(X)$. Consider the following problem.\n\nLet $f \\in \\mathcal{M}(X)$ having the property that the divisor of $f$ is $G$-invariant, in other words $\\mathrm{ord}_{gx}(f) = \\mathrm{ord}_x(f)$. Is it true that $f$ is $G$-invariant?\n\nIn general $f$ is not $G$-invariant, and it is easy to provide counter-examples. Let $G = \\mathbf{Z}/2\\mathbf{Z}$ acting on the Riemann sphere $X = \\mathbf{P}^1(\\mathbf{C})$ by the involution $\\sigma(z) = -z$. Then every odd rational function $f(z)$ has the property above. In fact, if the divisor of a rational function $f$ is $G$-invariant, then $f$ is even or odd (and conversely).\n\nReturning to the general case, consider the exact sequence of $G$-modules\n\\begin{equation*}\n0 \\to \\mathbf{C}^\\times \\to \\mathcal{M}(X)^\\times \\to \\mathrm{Pr}(X) \\to 0,\n\\end{equation*}\nwhere $\\mathrm{Pr}(X)$ is the group of principal divisors of $X$. Taking the long exact cohomology sequence, we get\n\\begin{equation*}\n0 \\to \\mathbf{C}^\\times \\to (\\mathcal{M}(X)^\\times)^G \\to (\\mathrm{Pr}(X))^G \\xrightarrow{\\delta} …",
+  "lean": "theorem main :\n    ∀ p q : ℂ[X], p ≠ 0 → q ≠ 0 →\n      ((∀ a : ℂ, (p.rootMultiplicity a : ℤ) - q.rootMultiplicity a =\n          (p.rootMultiplicity (-a) : ℤ) - q.rootMultiplicity (-a)) ↔\n        (p.comp (-X) * q = p * q.comp (-X) ∨ p.comp (-X) * q = -(p * q.comp (-X))))",
+  "solution": {
+    "problem_id": "mo-489023",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code + codex",
+    "model": "gpt-6.2-sol (some files: claude-opus-5-5, gpt-6.2-astra)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182203#proofs/mo-489023.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T17:01:04.284658+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T17:17:27Z"
+}
