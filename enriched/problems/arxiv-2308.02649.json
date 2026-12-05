@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2308.02649",
+  "title": "On $p$-refined Friedberg-Jacquet integrals and the classical symplectic locus in the $\\mathrm{GL}_{2n}$ eigenvariety",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2308.02649",
+  "module": "OMAStatements.S_arxiv_2308_02649",
+  "file": "statements/arxiv-2308.02649.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2308.02649.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture a $p$-refined analogue: that any $P$-parahoric $p$-refinement $\\tildeπ^P$ is a functorial transfer from $\\mathrm{GSpin}_{2n+1}$ if and only if a $P$-twisted version of $Z_H$ is non-vanishing on the $\\tildeπ^P$-eigenspace in $π$.\n\nFriedberg--Jacquet proved that if $π$ is a cuspidal automorphic representation of $\\mathrm{GL}_{2n}(\\mathbb{A})$, then $π$ is a functorial transfer from $\\mathrm{GSpin}_{2n+1}$ if and only if a global zeta integral $Z_H$ over $H = \\mathrm{GL}_n \\times \\mathrm{GL}_n$ is non-vanishing on $π$. We conjecture a $p$-refined analogue: that any $P$-parahoric $p$-refinement $\\tildeπ^P$ is a functorial transfer from $\\mathrm{GSpin}_{2n+1}$ if and only if a $P$-twisted version of $Z_H$ is non-vanishing on the $\\tildeπ^P$-eigenspace in $π$. This twisted $Z_H$ appears in all constructions of $p$-adic $L$-functions via Shalika models. We connect our conjecture to the study of classical symplectic families in the $\\mathrm{GL}_{2n}$ eigenvariety, and -- by proving upper bounds on the dimensions of such families -- obtain various results towards the conjecture.",
+  "lean": "theorem main : ∀ (n : ℕ) (σ : Equiv.Perm (Fin (2 * n))), σ ∈ W0 n →\n    ∀ i : Fin (2 * n), (i : ℕ) < n →\n      ((σ i : ℕ) + 1) + ((σ (Fin.rev i) : ℕ) + 1) = 2 * n + 1",
+  "solution": {
+    "problem_id": "arxiv-2308.02649",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-2308.02649.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T13:07:53.373078+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:02:30Z"
+}

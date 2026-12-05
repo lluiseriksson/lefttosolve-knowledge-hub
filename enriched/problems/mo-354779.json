@@ -1,0 +1,36 @@
+{
+  "id": "mo-354779",
+  "title": "Generalization of positive definiteness for a non-smooth quadratic form",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/354779",
+  "module": "OMAStatements.S_mo_354779",
+  "file": "statements/mo-354779.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354779.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a \"quadratic form\" defined as follows:\n\n$$f(\\vec x) = \\sum_{i<j} c_{ij} x_i x_j + \\sum_i a_i(x_i) x_i^2$$\n\nwhere the coefficients $c_{ij}$ are fixed constants, but the coefficients $a_i(x_i)$ can depend on the sign of $x_i$:\n\n$$a_i(x_i) = \\cases{\n a_i^+ & $x_i \\ge 0$ \\\\\n a_i^- & $x_i < 0$}$$\n\nI assume that both $a_i^+, a_i^-$ are positive. I also assume all the quantities here are real for simplicity.\n\nI need to determine whether $f(\\vec x)$ is \"positive definite\", that is, $f(\\vec x)\\ge 0$ for all $\\vec x$.\n\nIf $a_i^+ = a_i^-$ for all $i$, then this question reduces to computing the eigenvalues of a matrix with entries $(a_i; c_{ij})$ and checking whether they are all positive.\n\nIn my case, where $a_i^+$ can be different from $a_i^-$, it seems that I have to compute an eigenvalue decomposition for each possible matrix (one for each quadrant, so exponentially many), and if the eigenvector points in the direction of the quadrant, check the sign of the corresponding eigenvalue. But this approach is combinatorially intractable.\n\nIs there a better way of characterizing when $f(\\vec x) \\ge 0$ for all $\\vec x$?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (aPlus aMinus : Fin n → ℝ) (c : Fin n → Fin n → ℝ),\n      (∀ i, 0 < aPlus i ∧ 0 < aMinus i) →\n      ((∀ x : Fin n → ℝ, 0 ≤ offDiagonal c x +\n        ∑ i, (if 0 ≤ x i then aPlus i else aMinus i) * (x i) ^ 2) ↔\n      (∀ u v : Fin n → ℝ, (∀ i, 0 ≤ u i) → (∀ i, 0 ≤ v i) →\n        0 ≤ offDiagonal c (u - v) + ∑ i, (aPlus i * (u i) ^ 2 + aMinus i * (v i) ^ 2)))",
+  "solution": {
+    "problem_id": "mo-354779",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-354779.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:08:36.56502+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:02:25Z"
+}

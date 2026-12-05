@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a117729",
+  "title": "A117729: Orders k of cyclic groups Ck such that the map \"G -> Automorphism group of G\" eventually reaches the trivial group when started at",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A117729",
+  "module": "OMAStatements.S_oeis_a117729",
+  "file": "statements/oeis-a117729.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a117729.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Peter Schorn, Apr 06 2021: Since the values of a(n) have a simple formula it is easy to confirm by direct calculation for all cases that A003434(a(n)) = A185816(a(n)); i.e., the number of iterations to reach 1 via the Euler phi function is the same as the number of iterations to reach 1 via the Carmichael lambda function. Conjecture: If A003434(k) = A185816(k), then k is a term of this sequence. The conjecture is verified for k <= 10^8. · The conjecture is verified for k <= 10^9.",
+  "lean": "theorem main : ∀ k : ℕ, 1 ≤ k → phiSteps k = lambdaSteps k → InSeq k",
+  "solution": {
+    "problem_id": "oeis-a117729",
+    "handle": "npnelson",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81916",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-05T13:48:35.646791+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:02:20Z"
+}

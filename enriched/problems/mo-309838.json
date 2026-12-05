@@ -1,0 +1,36 @@
+{
+  "id": "mo-309838",
+  "title": "Can these two generalizations of Polya Enumeration be combined?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/309838",
+  "module": "OMAStatements.S_mo_309838",
+  "file": "statements/mo-309838.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309838.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$, $Y$ be sets, let $G$ be a group which acts on $X$ and let $H$, $K$ be groups which act on $Y$. Denote the set of functions from $X$ to $Y$ by $X^Y$. I will use $f$ for functions in $X^Y$ and $g, h, k$ for elements of $G$, $H$, $K$ - respectively.\n\nAs I understand it, the Polya Enumeration Theorem allows us to count the number of orbits of functions in $X^Y$ up to equivalence via the action of $G$ by:\n\n$ g \\cdot f(x) = f(x ^ g)$ for all $x \\in X$.\n\nThere is also a generalization of Polya Enumeration Theorem (Frank Harary and Ed Palmer call it the Power Group Enumeration Theorem) which allows us to count functions in $X^Y$ up to equivalence via the following action of the direct product $G \\times H$:\n\n$(g, h) \\cdot f(x) = h \\cdot f(x ^ g)$ for all $x \\in X$.\n\nThe orbits of the wreath product $G \\wr K = G \\ltimes K^d$ (where $d = |X|$ is the degree of $G$) can be counted with respect to the following action\n\n$(g, (k_1, \\dots, k_d)) \\cdot (y_1, \\dots, y_d) = (k_1 \\cdot y_{1^{g^{-1}}}, \\dots, k_d \\cdot y_{d^{g^{-1}}})$\n\nsee Enumeration under two representations of the wreath product by Palmer and Robinson. (Thanks to Max Alekseyev for pointing this out for me in a previous …",
+  "lean": "theorem main : ∀ (G X : Type) [Group G] [MulAction G X] [Fintype G]\n    [∀ g : G, Fintype (MulAction.fixedBy X g)] [Fintype (Quotient (MulAction.orbitRel G X))],\n    ∑ g : G, Fintype.card (MulAction.fixedBy X g) =\n      Fintype.card (Quotient (MulAction.orbitRel G X)) * Fintype.card G",
+  "solution": {
+    "problem_id": "mo-309838",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-309838.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:08:20.2465+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:02:27Z"
+}

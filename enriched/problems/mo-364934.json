@@ -1,0 +1,37 @@
+{
+  "id": "mo-364934",
+  "title": "Ultralimit of metric spaces vs. inductive limits of underlying topological spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/364934",
+  "module": "OMAStatements.S_mo_364934",
+  "file": "statements/mo-364934.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364934.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\{(X_n,d_n)\\}_{n =1}^{\\infty}$ be a sequence of bounded metric spaces such that:\n\n• $X_n \\subseteq X_{n+1}$ is a metric subspace of $X_n$.\n\nLet $\\omega$ denote a non-principal ultrafilter (i.e.: complements of finite subsets of $\\mathbb{N}$ are always in $\\omega$) and let $X_{\\omega}$ denote the corresponding ultralimit metric space.\n\nLet $F:\\mathit{Met} \\rightarrow \\mathit{Top}$ be the forgetful functor. Then the inclusions of $F(X_n)$ into $F(X_{n+1})$ are continuous and thus $(F(X_n),(\\mathbb{N},\\leq))$ form an inductive system; hence, we can take the inductive limit in $\\mathit{Top}$. Denote this inductive limit by $\\varinjlim F(X_n)$.\n\nHow are $X_{\\omega}$ and $\\varinjlim F(X_n)$ related? I expect that $\\varinjlim F(X_n)$ can be identified with a dense subset of $X_{\\omega}$ but maybe I'm mistaken...",
+  "lean": "theorem main :\n    ∀ u : Ultrafilter ℕ, (u : Filter ℕ) ≤ cofinite →\n      (∀ x y : ℕ → ℕ, Tendsto (fun n => discreteDist (x n) (y n)) (u : Filter ℕ)\n        (𝓝 (discreteDist (point u x) (point u y)))) ∧\n      (∀ a b : ℕ, discreteDist (point u (fun _ => a)) (point u (fun _ => b)) =\n        discreteDist a b) ∧\n      (∃ z : Limit u, ∀ a : ℕ, discreteDist z (point u (fun _ => a)) = 1)",
+  "solution": {
+    "problem_id": "mo-364934",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-364934.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:08:40.825308+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:02:25Z"
+}

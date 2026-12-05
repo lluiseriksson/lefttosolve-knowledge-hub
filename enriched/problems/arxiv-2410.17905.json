@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2410.17905",
+  "title": "Key subgroups in the Polish group of all automorphisms of the rational circle",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2410.17905",
+  "module": "OMAStatements.S_arxiv_2410_17905",
+  "file": "statements/arxiv-2410.17905.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2410.17905.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It remains an open problem to study Pestov's question in its full generality.\n\nExtending some results of a joint work with E. Glasner, we continue to study the Polish group $G:=\\mathrm{Aut}(\\mathbb{Q}_0)$ of all circular order preserving permutations of the rational circle $\\mathbb Q_0=\\mathbb Q/\\mathbb Z$, endowed with the pointwise topology. We show that the point stabilizers $H=G_q$ are extremely amenable inj-key subgroups of $G$ (that is, they distinguish coarser Hausdorff group topologies on $G$), but are not co-minimal in $G$. These examples answer a question posed in a joint work with M. Shlossberg and are inspired by a question of V. Pestov concerning Polish groups with metrizable universal minimal flow. It remains an open problem to study Pestov's question in its full generality.",
+  "lean": "theorem main :\n    (∀ (X : Type*) [LinearOrder X], IsCircularOrder (circOfLt (fun x y : X => x < y))) ∧\n    (∀ (X : Type*) (R : X → X → X → Prop), IsCircularOrder R → ∀ z : X,\n      ((∀ a, ¬ cutLt R z a a) ∧\n        (∀ a b c, cutLt R z a b → cutLt R z b c → cutLt R z a c) ∧\n        (∀ a b, cutLt R z a b ∨ a = b ∨ cutLt R z b a)) ∧\n      (∀ x, x ≠ z → cutLt R z z x) ∧\n      (∀ x y w, circOfLt (cutLt R z) x y w ↔ R x y w) ∧\n      (∀ c d, d ≠ z → ¬ R c z d → ∀ x, (cutLt R z c x ∧ cutLt R z x d ↔ R c x d)))",
+  "solution": {
+    "problem_id": "arxiv-2410.17905",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-2410.17905.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T13:08:00.749637+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:02:29Z"
+}

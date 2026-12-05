@@ -1,0 +1,36 @@
+{
+  "id": "mo-238590",
+  "title": "Eigenvalues of approximations to product-convolution operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/238590",
+  "module": "OMAStatements.S_mo_238590",
+  "file": "statements/mo-238590.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238590.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider an operator $T: L^2 \\mapsto L^2$ of the form $TA = g (h \\ast A)$ where $g$ is and $h$ are bounded $C^\\infty$ functions.\n\nThis operator $T$ can be shown to be Hilbert-Schmidt, hence compact. The function $h$ is given by a series $$h(x, y) = \\sum_m h_m(x, y).$$ As a first step in solving the eigenvalue problem associated to $A$, we approximate the operator $T$ by $T_n$ where we replace $h$ by a truncated series up to $n$. That is, $$h_n(x, y) = \\sum_{m \\leq n} h_m(x, y).$$\n\nSo, a question we now might ask is: if we approximate the eigenvalue problem associated to $T$, namely -$TA = \\lambda A$- by $T_n A_n = \\lambda_n A_n$ can anything be said about the difference between the maximal eigenvalues $\\lambda^*$ and $\\lambda_n^*$?\n\nFor instance, is there a relationship between $|\\lambda^* - \\lambda_n^*|$ and $\\|T - T_n\\|$ as the latter can be bound above by the $L^2$ norm of $h - h_n$.",
+  "lean": "theorem main : ∀ C : ℝ, 0 < C → ∃ t : ℝ, 0 < t ∧ t < 1 ∧ C*t^2 < t ∧\n    Matrix.det (A t - t • 1) = 0 ∧ A 0 * A 0 = 0 ∧\n    (∀ i j, |A t i j - A 0 i j| ≤ t^2/2)",
+  "solution": {
+    "problem_id": "mo-238590",
+    "handle": "xor2k",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185861",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:45:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:02:20Z"
+}

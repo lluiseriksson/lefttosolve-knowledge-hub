@@ -1,0 +1,37 @@
+{
+  "id": "mo-376942",
+  "title": "Infinite tridiagonal matrices and a special class of totally positive sequences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/376942",
+  "module": "OMAStatements.S_mo_376942",
+  "file": "statements/mo-376942.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376942.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Bbb{y} = \\big(y_1, y_2, y_3, \\dots \\big)$ be an infinite sequence of positive real numbers such that following $\\Bbb{N} \\times \\Bbb{N}$ tridiagonal matrix\n\n\\begin{equation}\nT(\\Bbb{y}) := \\,\n\\begin{pmatrix}\n1 & y_1 & 0 & 0 & \\\\\n1 & 1 & y_2 & 0 & \\\\\n0 & 1 & 1 & y_3 & \\\\\n0 & 0 & 1 & 1 & \\\\\n& & & & \\ddots \n\\end{pmatrix}\n\\end{equation}\n\nis totally positive in the sense that all of its leading principal minors $[1, \\dots,n]$ for $n \\geq 1$ are positive; here $[j_1, \\dots, j_n]$ denotes the principal minor of $T$ whose row and columns sets are indexed by an (ordered) subset $\\{j_1 < \\dots < j_n\\} \\subset \\Bbb{N}$. The terminology totally positive is justified\nsince the positivity of $[1, \\dots,n]$ for all $n \\geq 1$ is in fact equivalent to the positivity of all principal minors of the form $[m,\\dots,n]$ with $m \\leq n$. I refer the reader to the article of Shih-Wei Yang and Andrei Zelevinsky \"Cluster algebras of finite type via coxeter elements and principal minors\" as a reference/guide.\n\nFor the purposes of this post we'll say that a sequence $\\Bbb{y}$ of postive real numbers is totally positive if the corresponding tridiagonal matrix $T(\\Bbb{y})$ is totally positive. I should …",
+  "lean": "theorem main :\n    ∀ y : ℕ → ℝ, (∀ i, 1 ≤ i → 0 < y i) →\n      ((∀ n, 1 ≤ n → 0 < minor y 1 n) ↔\n        ∀ m n, 1 ≤ m → m ≤ n → 0 < minor y m (n - m + 1))",
+  "solution": {
+    "problem_id": "mo-376942",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-376942.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:08:43.037499+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:02:24Z"
+}

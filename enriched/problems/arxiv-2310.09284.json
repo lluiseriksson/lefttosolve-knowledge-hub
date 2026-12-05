@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2310.09284",
+  "title": "Scaling limit of multi-type invariant measures via the directed landscape",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2310.09284",
+  "module": "OMAStatements.S_arxiv_2310_09284",
+  "file": "statements/arxiv-2310.09284.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2310.09284.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "These results are consistent with the conjecture that the SH is the universal scaling limit of multi-type invariant measures in the KPZ class.\n\nThis paper studies the large scale limits of multi-type invariant distributions and Busemann functions of planar stochastic growth models in the Kardar-Parisi-Zhang (KPZ) class. We identify a set of sufficient hypotheses for convergence of multi-type invariant measures of last-passage percolation (LPP) models to the stationary horizon (SH), which is the unique multi-type stationary measure of the KPZ fixed point. Our limit theorem utilizes conditions that are expected to hold broadly in the Kardar-Parisi-Zhang class, including convergence of the scaled last-passage process to the directed landscape. We verify these conditions for the six exactly solvable models whose scaled bulk versions converge to the directed landscape, as shown by Dauvergne and Virág. We also present a second, more general, convergence theorem with potential future applications to polymer models and particle systems. Our paper is the first to show convergence to the SH without relying on information about the structure of the multi-type invariant measures of the prelimit models. These results are consistent with the conjecture that the SH is the universal scaling limit of multi-type invariant measures in the KPZ class.",
+  "lean": "theorem main : ∀ (m : ℕ) (u w : ℝ), 0 < u → u < 1 → 0 < w → w < 1 →\n    P m w = (P m u).withDensity (fun x => ENNReal.ofReal (dens m u w x)) ∧\n    P m w ≪ P m u ∧ P m u ≪ P m w",
+  "solution": {
+    "problem_id": "arxiv-2310.09284",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-2310.09284.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T13:07:56.67343+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:02:30Z"
+}

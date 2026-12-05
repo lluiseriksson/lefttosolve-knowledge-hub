@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2509.24252",
+  "title": "Representation Theoretic Bases for the $Δ$-Springer Module",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2509.24252",
+  "module": "OMAStatements.S_arxiv_2509_24252",
+  "file": "statements/arxiv-2509.24252.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2509.24252.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also conjecture a higher Specht basis of $R_{n,λ,s}$, generalizing the higher Specht basis of the coinvariant ring defined in Ariki-Terasoma-Yamada.\n\nWe give a descent monomial basis of $Δ$-Springer modules $R_{n,λ,s}$, first defined by Griffin. Our construction simultaneously generalizes the descent basis for the Garsia-Procesi module $R_λ$ studied by Carlsson-Chou and Hanada, as well as the descent basis for the generalized coinvariant algebras $R_{n,k}$ studied by Haglund-Rhoades-Shimozono. This basis is deeply connected with a combinatorial object called battery-powered tableaux, introduced by Gillespie-Griffin. We highlight the representation theoretic properties of this monomial basis by using it to give a direct combinatorial proof of the graded Frobenius character of $R_{n,λ,s}$ in terms of battery-powered tableaux, a fact which has only the geometric proof of Gillespie-Griffin. We also conjecture a higher Specht basis of $R_{n,λ,s}$, generalizing the higher Specht basis of the coinvariant ring defined in Ariki-Terasoma-Yamada. This construction coincides with the Gillespie-Rhoades higher Specht basis for $R_{n,k}$. We give a proof for when $λ= (λ_1,λ_2)$ is a partition of two rows.",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Finset (Fin n)) (α β : Fin n → ℕ),\n    desLE (restr α A) (restr β A) → desLE (restr α Aᶜ) (restr β Aᶜ) →\n    desLE (List.ofFn α) (List.ofFn β)",
+  "solution": {
+    "problem_id": "arxiv-2509.24252",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-2509.24252.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T13:08:08.101379+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:02:29Z"
+}

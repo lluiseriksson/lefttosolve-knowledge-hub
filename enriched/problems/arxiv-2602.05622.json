@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2602.05622",
+  "title": "Nonsmooth Nonconvex Optimization from Noisy Comparisons: Unbiased Gap Estimation and the Price of Preference Feedback",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2602.05622",
+  "module": "OMAStatements.S_arxiv_2602_05622",
+  "file": "statements/arxiv-2602.05622.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2602.05622.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We prove that any comparison-based method needs $Ω(d^2τ^2/(ε^2δ^2))$ comparisons on a smooth convex subclass once $d\\gtrsim(εδ/τ)^2$: in the comparison-noise-dominated regime the bounds agree in $d$ and $τ$, and a factor $Δ_f/(δε)$ remains open.\n\nWe study the minimization of $L$-Lipschitz, possibly nonsmooth and nonconvex $f:R^d\\to R$ from noisy pairwise comparisons: comparing $x$ and $y$ returns a bit equal to $1$ with probability $σ((f(y)-f(x))/τ)$, for a known link $σ$ and temperature $τ$, and the goal is a $(δ,ε)$-Goldstein stationary point. We give an exactly unbiased estimator of the gap $f(y)-f(x)$ whenever $σ^{-1}$ is analytic on a lens in the complex plane, as for the logistic, probit and cauchit links: compare the pair until the outcome changes and return $\\pmτ$ times a partial sum of the expansion coefficients of the inverse link, the harmonic number of the run length for the logistic link. It uses at most $1+1/(1-α)$ comparisons in expectation, $α$ the largest queried success probability, and has second moment of order the gap squared plus $τ^2$. With randomized smoothing and the online-to-nonconvex conversion this gives $O\\big(d\\,(1+d\\,C_{link}/κ^2)\\,L^2Δ_f/(δε^3)\\big)$ comparisons when $Δ_f\\ge Lδ$, where $κ$ is the ratio of the largest queried gap to $τ$, which the smoothing radius caps at a constant; relative to …",
+  "lean": "theorem main : ∀ (p α τ : ℝ), 0 < p → p < 1 → 1 - α ≤ p → p ≤ α → α < 1 → 0 < τ →\n    HasSum (fun n : ℕ =>\n      τ * (p ^ (n + 1) * (1 - p) - (1 - p) ^ (n + 1) * p) * (harmonic (n + 1) : ℝ))\n      (τ * Real.log (p / (1 - p))) ∧\n    HasSum (fun n : ℕ => p ^ (n + 1) + (1 - p) ^ (n + 1))\n      (p / (1 - p) + (1 - p) / p) ∧\n    1 + (p / (1 - p) + (1 - p) / p) ≤ 1 + 1 / (1 - α)",
+  "solution": {
+    "problem_id": "arxiv-2602.05622",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-2602.05622.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T13:08:08.990499+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:02:28Z"
+}

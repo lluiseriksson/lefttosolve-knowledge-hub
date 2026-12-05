@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2608.24702",
+  "title": "On the equivalence of Sobolev norms in infinite dimensions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Functional Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2608.24702",
+  "module": "OMAStatements.S_arxiv_2608_24702",
+  "file": "statements/arxiv-2608.24702.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2608.24702.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also prove the Malliavin--Sobolev norm equivalence for all $p\\in[1,\\infty)$ and $k\\ge2$, including the case $p=1$, $k\\ge3$ left open by Addona--Muratori--Rossi in \\cite{AddonaMuratoriRossi}.\n\nWe prove dimension-free higher-order Sobolev norm estimates on open convex subsets of $\\mathbb{R}^n$ with respect to Gaussian measure and use them to obtain norm equivalence on nonempty open convex subsets of $\\ell^2$ endowed with a nondegenerate Gaussian measure. To the best of our knowledge, this is the first such equivalence theorem on a proper open subset of an infinite-dimensional Hilbert space, beyond the earlier whole-space results. We also prove the Malliavin--Sobolev norm equivalence for all $p\\in[1,\\infty)$ and $k\\ge2$, including the case $p=1$, $k\\ge3$ left open by Addona--Muratori--Rossi in \\cite{AddonaMuratoriRossi}.",
+  "lean": "theorem main : ∀ (n k : ℕ), 0 < n → 0 < k →\n    ∀ (f : E n → ℝ), ContDiff ℝ (k + 1 : ℕ) f →\n    ∀ x : E n,\n      Real.sqrt (hilbertSchmidtSq (iteratedFDeriv ℝ (k + 1) f x)) =\n        Real.sqrt (∑ i : Fin n,\n          hilbertSchmidtSq (fderiv ℝ (iteratedFDeriv ℝ k f) x (PiLp.single 2 i 1)))",
+  "solution": {
+    "problem_id": "arxiv-2608.24702",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/arxiv-2608.24702.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-05T13:08:15.635788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:02:28Z"
+}

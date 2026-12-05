@@ -1,0 +1,36 @@
+{
+  "id": "mo-323390",
+  "title": "$n$-point map $S$ from $k$-manifold $X$ to $\\mathbb{R}^k$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/323390",
+  "module": "OMAStatements.S_mo_323390",
+  "file": "statements/mo-323390.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323390.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that for every continuous map $M:S^1\\to \\mathbb{R}$ there are infinitely many double points. Also by the Borsuk-Ulam theorem, this is true for each continuous map $N:S^n\\to \\mathbb{R}^n$, $n\\in \\mathbb{N}$.\nA question arising here concerns finding a (connected, metrizable) $k$-manifold $X$ for which each continuous map $S:X \\to \\mathbb{R}^k$ has a $n$-point, $2<n\\in \\mathbb{N}$.\n\nA: Does there exist such $X$? and if yes then how it would be figured out?\n\nB: Does there exist a minimal $X$? (means the number of $n$-points of a map $S:X \\to \\mathbb{R}^k$ be minimum among all $S$ and all $X$.)\n\nNote: a function $f:X\\to Y$ has a $n$-point if for some point $p\\in Y$ the preimage $f^{-1}(\\{p\\})$ consists of at least $n$ -points in $X$; a $2$-point is also called a double point.",
+  "lean": "theorem main :\n    ∀ M : Circle → ℝ, Continuous M → (∃ u v : Circle, M u ≠ M v) →\n      {p : ℝ | IsDoublePoint M p}.Infinite",
+  "solution": {
+    "problem_id": "mo-323390",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-323390.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T13:08:25.364518+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:02:26Z"
+}

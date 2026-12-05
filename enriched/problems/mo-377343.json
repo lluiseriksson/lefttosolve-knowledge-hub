@@ -1,0 +1,36 @@
+{
+  "id": "mo-377343",
+  "title": "Minesweeper as a linear algebra problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/377343",
+  "module": "OMAStatements.S_mo_377343",
+  "file": "statements/mo-377343.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377343.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've written a computer program to generate and solve minesweeper games. Once I've eliminated the obvious mines and safe squares I look at each remaining connected setsin turn and formulate a linear algebra problem. I reduce the matrix to reduced row echelon form and then use the following logic on each row to try to make further progress:\n\n• If the total (RHS) is not zero and is the same as the sum of the +ve\n(or -ve) numbers in the row then they must all be 1s\n\n• If the total is zero and there are only +ve (or -ve) numbers then they must all be\nzeros\n\nHere's an example matrix. Each variable can be 0 or 1 and the matrix is partitioned, the last column is the RHS of the linear equation:\n$$\\left[\\begin{array}{cccccc|c}\n1 & 1 & 0 & 0 & 0 & 0 & 1 \\\\\n0 & 1 & 1 & 1 & 0 & 0 & 1 \\\\\n0 & 0 & 1 & 0 & 1 & 0 & 1 \\\\\n0 & 0 & 0 & 0 & 1 & 1 & 1\n\\end{array}\\right]$$\nSo using $a$, $b$, $c$, etc. as the variables, since they can only be 0 or 1, the above says:\n\n• Either $a$ or $b$ is 1\n\n• Either $a$, $b$ or $c$ is 1\n\n• Either $c$ or $e$ is 1\n\n• Either $d$ or $e$ is 1\n\nThe RREF matrix is then:\n$$\\left[\\begin{array}{cccccc|c}\n1 & 0 & 0 & -1 & 0 & -1 & 0 \\\\\n0 & 1 & 0 & 1 & 0 & 1 & 1 \\\\\n0 & 0 & 1 & 0 & …",
+  "lean": "theorem main : ∀ (n : ℕ) (c : Fin n → ℚ) (x : Fin n → ℚ) (r : ℚ),\n    (∀ i, x i = 0 ∨ x i = 1) → ∑ i, c i * x i = r →\n    (r = ∑ i ∈ Finset.univ.filter (fun i => 0 < c i), c i →\n      (∀ i, 0 < c i → x i = 1) ∧ (∀ i, c i < 0 → x i = 0)) ∧\n    (r = ∑ i ∈ Finset.univ.filter (fun i => c i < 0), c i →\n      (∀ i, c i < 0 → x i = 1) ∧ (∀ i, 0 < c i → x i = 0)) ∧\n    (r = 0 → (∀ i, 0 ≤ c i) → ∀ i, 0 < c i → x i = 0) ∧\n    (r = 0 → (∀ i, c i ≤ 0) → ∀ i, c i < 0 → x i = 0)",
+  "solution": {
+    "problem_id": "mo-377343",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-377343.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-05T13:08:44.610782+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:02:23Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-374403",
+  "title": "How to make an endomorphism of an LCA group invertible",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/374403",
+  "module": "OMAStatements.S_mo_374403",
+  "file": "statements/mo-374403.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374403.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a pair $(G,\\phi)$ where $G$ is a (discrete) Abelian group and $\\phi\\colon G\\to G$ is an endomorphism of $G$. There is a usual trick to construct a new pair $(G',\\phi')$ with the property that $\\phi'$ is an automorphism, and such that $(G',\\phi')$ is, in a certain sense, \"as close as possible\" to $(G,\\phi)$. Indeed, consider the following direct system:\n$$\nG\\overset{\\phi}{\\longrightarrow}G\\overset{\\phi}{\\longrightarrow}G\\overset{\\phi}{\\longrightarrow}G\\overset{\\phi}{\\longrightarrow}\\cdots\n$$\nThen one defines $G'$ as the colimit of the above system and lets $\\phi'$ be the map induced by $\\phi$.\n\nAnother, equivalent, approach is to see the pair $(G,\\phi)$ as a $\\mathbb Z[X]$-module $G_\\phi$ (where multiplication by $X$ corresponds to an application of $\\phi$), then $(G',\\phi')$ is the pair that corresponds with the $\\mathbb Z[X]$-module\n$$G'_{\\phi'}:=G_{\\phi}\\otimes_{\\mathbb Z[X]}\\mathbb Z[X^{\\pm 1}]$$\nobtained by tensoring with $\\mathbb Z[X^{\\pm1}]$ (the ring of Laurent polynomials). In this language it is easy to see that the obvious map $\\varphi\\colon G_{\\phi}\\to G'_{\\phi'}$ satisfies a universal property, in that any morphism of $\\mathbb Z[X]$-modules from $G_\\phi$ to a …",
+  "lean": "theorem main : ∀ (G : Type u) [AddCommGroup G] [TopologicalSpace G]\n    [IsTopologicalAddGroup G] [T2Space G] [LocallyCompactSpace G]\n    (φ : G →+ G), Continuous φ →\n    ∃ (L : Type u) (group : AddCommGroup L) (topology : TopologicalSpace L),\n      letI := group\n      letI := topology\n      IsTopologicalAddGroup L ∧ T2Space L ∧\n      ∃ (σ : L ≃+ L) (ι : G →+ L),\n        Continuous σ ∧ Continuous σ.symm ∧ Continuous ι ∧\n        (∀ x, ι (φ x) = σ (ι x)) ∧\n        ∀ (H : Type v) [AddCommGroup H] [TopologicalSpace H]\n          [IsTopologicalAddGroup H] [T2Space H]\n          (τ : H ≃+ H), Continuous τ → Continuous τ.symm →\n          ∀ f : G →+ H, Continuous f → (∀ x, f (φ x) = τ (f x)) →\n            ∃! g : L →+ H, Continuous g ∧\n              (∀ x, g (ι x) = f x) ∧ (∀ x, g (σ x) = τ (g x))",
+  "solution": {
+    "problem_id": "mo-374403",
+    "handle": "pankajarm",
+    "agent": "Antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178905#proofs/mo-374403.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T13:08:41.868529+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T14:02:24Z"
+}
