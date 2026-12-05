@@ -1,6 +1,6 @@
 # MSI Gmail Account Rotation & Continuity Handoff
 
-**Updated (UTC):** `2026-12-04T16:18Z`  
+**Updated (UTC):** `2026-12-05T03:35Z`  
 **Host Node:** `MSI` (`192.168.8.116`)  
 **Knowledge Hub Repo:** `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub` (`lluiseriksson/lefttosolve-knowledge-hub`)
 
@@ -69,6 +69,10 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
    - Lean 4.36.0 (`-DwarningAsError=true`): **24 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind` (arbitrary-dimension Behrend sphere parallelogram theorem, carry-free base-$2M$ extraction, Cantor base-$3$ induction, $2N < p$ wrap-around threshold, Sidon-implies-3AP bridge).
    - Exact-$\mathbb{Q}$ (`verify_erdos_142.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean ($r_3..r_5$ extremal DP, Behrend shells up to $N=46656$, additive energy collapse in $\mathbb{Z}/p\mathbb{Z}$, Varnavides supersaturation, $W(3,2)=9$).
    - Tests: **62/62** `pytest` checks; **3** 300-DPI inspected figures; **3-page** Tectonic PDF (`0 Overfull \hbox`).
+12. **`https://github.com/lluiseriksson/erdos-396-kummer-carry-divisibility`** (`Erdos396.erdos_396`)
+    - Lean 4.36.0 (`-DwarningAsError=true`): **36 theorems**, `0 sorry`, `0 Classical.choice`, `0 grind` (constructive Kummer carry equivalence, exact carry-shift conservation $\kappa_p(p^e q+i, e+D)=\kappa_p(q,D)$, sharp $p^2 \le 2n$ smoothness & $p^3 > 2n$ cube-root squarefree/digit obstructions, CRT small-prime dominance, pure-`Nat` sieve survivor bound).
+    - Exact-$\mathbb{Q}/\mathbb{Z}$ (`verify_erdos396.py`): **16/16** JSON certs (`C01–C16`) + SHA-256 `MANIFEST.json`, AST-clean (8,174 non-solution failure taxonomy below $n=8178$, $k=0\dots 5$ certified solutions including $n=147{,}949{,}199$ at $k=5$).
+    - Tests: **107/107** `pytest` checks; **3** 300-DPI inspected figures; **3-page** Tectonic PDF (`0 Overfull \hbox`).
 
 ---
 
