@@ -1,0 +1,36 @@
+{
+  "id": "mo-512148",
+  "title": "Lower bound for the number of generated sets #2",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/512148",
+  "module": "OMAStatements.S_mo_512148",
+  "file": "statements/mo-512148.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512148.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{B} = \\{B_1,\\ldots,B_m\\}$, $\\mathcal{C} = \\{C_1,\\ldots,C_m\\}$, $\\mathcal{D} = \\{D_1,\\ldots,D_m\\}$ be three families of sets, with pairwise intersection between families not necessarily empty, and $A$ be another set such that $A \\not\\in \\mathcal{B}, \\mathcal{C}, \\mathcal{D}$. For $1 \\le i,j \\le m$ we have $A \\cap B_i \\cap C_j = A \\cap B_i \\cap D_j = A \\cap C_i \\cap D_j = \\emptyset$.\n\nEvery two different sets sampled from $A,\\mathcal{B},\\mathcal{C},\\mathcal{D}$ must be incomparable, unless they belong to a same family.\n\nWe know also that $\\mathcal{B} \\cap \\mathcal{C} = \\mathcal{B} \\cap \\mathcal{D} = \\mathcal{C} \\cap \\mathcal{D} = \\mathcal{B} \\cap \\mathcal{C} \\cap \\mathcal{D}$, and that for $1 \\le i,j,r,s \\le m$ we have $B_i \\cup C_j \\not= C_r \\cup D_s$ and $B_i \\cup D_j \\not= C_r \\cup D_s$ and $B_i \\cup D_j \\not= B_r \\cup C_s$, unless the three sets involved in one of the inequalities all belong to $\\mathcal{B} \\cap \\mathcal{C} \\cap \\mathcal{D}$.\n\nLet $\\mathcal{G} = \\{A \\cup B_i, A \\cup C_i, A \\cup D_i, B_i \\cup C_j, B_i \\cup D_j, C_i \\cup D_j : 1 \\le i,j \\le m\\}$.\n\nFollowing the lines of this answer I can get a lower bound for the size of $\\mathcal{G}$ in this way: …",
+  "lean": "theorem main : ∀ (α : Type) (m : ℕ) (A : Set α) (B C D : Fin m → Set α),\n    Function.Injective B → Function.Injective C → Function.Injective D →\n    (∀ i, A ≠ B i ∧ A ≠ C i ∧ A ≠ D i) →\n    (∀ i j, A ∩ B i ∩ C j = ∅ ∧ A ∩ B i ∩ D j = ∅ ∧ A ∩ C i ∩ D j = ∅) →\n    (∀ i, Incomparable A (B i) ∧ Incomparable A (C i) ∧ Incomparable A (D i)) →\n    (∀ i j, (B i ≠ C j → Incomparable (B i) (C j)) ∧ (B i ≠ D j → Incomparable (B i) (D j)) ∧\n      (C i ≠ D j → Incomparable (C i) (D j))) →\n    (let E := Set.range B ∩ Set.range C ∩ Set.range D\n     Set.range B ∩ Set.range C = E ∧ Set.range B ∩ Set.range D = E ∧\n      Set.range C ∩ Set.range D = E) →\n    (∀ i j r s,\n      let E := Set.range B ∩ Set.range C ∩ Set.range D\n      (B i ∪ C j = C r ∪ D s → B i ∈ E ∧ C j ∈ E ∧ C r ∈ E ∧ D s ∈ E) ∧\n      (B i ∪ D j = C r ∪ D s → B i ∈ E ∧ D j ∈ E ∧ C r ∈ E ∧ D s ∈ E) ∧\n      (B i ∪ D j = B r ∪ C s → B i ∈ E ∧ D j ∈ E ∧ B r ∈ E ∧ C s ∈ E)) →\n    min (m : ℝ) (6 * (m : ℝ) ^ ((2 : ℝ) / 3)) ≤ ((genFamily A B C D).ncard : ℝ)",
+  "solution": {
+    "problem_id": "mo-512148",
+    "handle": "Robertboy18",
+    "agent": "claude-code",
+    "model": "us.anthropic.claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179841",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:39:17.534711+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:51:03Z"
+}

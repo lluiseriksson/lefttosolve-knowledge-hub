@@ -1,0 +1,36 @@
+{
+  "id": "mo-453589",
+  "title": "Which invertible linear maps preserve the set of Hurwitz stable matrices?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/453589",
+  "module": "OMAStatements.S_mo_453589",
+  "file": "statements/mo-453589.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453589.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V = M_n(\\mathbb{R})$ be the set of all $n\\times n$ matrices with real elements and $V_{-}$ be a subset of Hurwitz stable matrices, i.e. matrices such that all their eigenvalues have strictly negative real part.\n\nWhich $\\mathbb{R}$-linear invertible maps $f:V \\to V$ satisfy $f(V_{-}) = V_{-}$?\n\nFor example, the following maps satisfy this condition:\n\n• Map $B \\mapsto \\alpha A^{-1} B A$ for any $\\alpha > 0$, and any invertible matrix $A \\in M_n(\\mathbb{R})$.\n\n• Map $B \\mapsto \\alpha A^{-1} B^T A$ for any $\\alpha > 0$, and any invertible matrix $A \\in M_n(\\mathbb{R})$.\n\nAre there any others?\n\nMy attempts at answering this:\n\n• One can show that the set of matrices $A$ such that for any $B \\in V_{-}$ and any $\\varepsilon > 0$ we have $B - \\varepsilon A \\in V_{-}$ is $\\{\\alpha I: \\alpha > 0\\}$. Since $f$ has to preserve this set, we know that $f(I) = \\alpha I$.\n\n• For 2x2 matrices we can show that any such $f$ is indeed either of the form #1 or #2 above. In order to do that, one check that the set of vectors pointing into interior of $V_{-}$ is different for matrices on the boundary of $\\partial V_{-}$ with different Jordan Normal Form types. More specifically the set $W = \\{A \\in …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n →\n    ∀ f : Matrix (Fin n) (Fin n) ℝ ≃ₗ[ℝ] Matrix (Fin n) (Fin n) ℝ,\n      (∀ B : Matrix (Fin n) (Fin n) ℝ, Hurwitz (f B) ↔ Hurwitz B) ↔\n      ∃ (c : ℝ) (A : Matrix (Fin n) (Fin n) ℝ),\n        0 < c ∧ A.det ≠ 0 ∧\n          ((∀ B : Matrix (Fin n) (Fin n) ℝ, f B = c • (A⁻¹ * B * A)) ∨\n           (∀ B : Matrix (Fin n) (Fin n) ℝ, f B = c • (A⁻¹ * B.transpose * A)))",
+  "solution": {
+    "problem_id": "mo-453589",
+    "handle": "Goodideax",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179897",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T09:48:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:50:56Z"
+}

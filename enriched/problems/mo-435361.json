@@ -1,0 +1,36 @@
+{
+  "id": "mo-435361",
+  "title": "On moments of inertia of planar and 3D convex bodies",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/435361",
+  "module": "OMAStatements.S_mo_435361",
+  "file": "statements/mo-435361.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-435361.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following observation can be readily proved using the perpendicular axes theorem and intermediate value theorem: \"Given any planar figure C, through any point on it, there is at least one pair of mutually perpendicular lines lying on the same plane such that the moments of inertia of C about the two lines are equal.\"\n\n• For a general planar convex figure C, what can one say about points on C with more than one such pair of mutually perpendicular lines? For example, is there only exactly one point with more than one pair of such mutually perpendicular lines through it (for a circular disk, its center obviously has infinitely many such line pairs)? Or is it that such a point can only be the center of symmetry if C is centrally symmetric?\n\n• Are there non-trivial variants of the above observation in 3D? For example, could one say: \"for any convex 3D body C, there is at least one point P in it such that there is at least one set of 3 mutually perpendicular lines passing through P with moments of inertia of C about the 3 lines are equal.\"?\n\nAside: The perpendicular axes theorem (for that matter, even the parallel axes theorem!) seems to depend on the geometry being Euclidean. I …",
+  "lean": "theorem main :\n    ∀ C : Set (ℝ × ℝ), MeasurableSet C → Bornology.IsBounded C → ∀ p ∈ C,\n      ∃ θ : ℝ,\n        ∫ x in C, ((x.2 - p.2) * cos θ - (x.1 - p.1) * sin θ) ^ 2 =\n          ∫ x in C, ((x.2 - p.2) * cos (θ + π / 2) - (x.1 - p.1) * sin (θ + π / 2)) ^ 2",
+  "solution": {
+    "problem_id": "mo-435361",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179812",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:39:17.87904+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:51:01Z"
+}

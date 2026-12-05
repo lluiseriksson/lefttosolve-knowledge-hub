@@ -1,0 +1,37 @@
+{
+  "id": "mo-458204",
+  "title": "Lower & upper bound on the maximal component given the system of power sums",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/458204",
+  "module": "OMAStatements.S_mo_458204",
+  "file": "statements/mo-458204.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458204.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a non-negative vector $x=(x_1,x_2,\\dots,x_n)\\in\\mathbb{R_{>0}^n}$ and $m\\in\\mathbb{N}$, construct a system of power sum symmetric polynomials (or norms, if you like)\n$$\n\\begin{cases}\nx_1+x_2+\\dots+x_n=a_1,\\\\\nx_1^2+x_2^2+\\dots+x_n^2=a_2,\\\\\n\\dots\\\\\nx_1^m+x_2^m+\\dots+x_n^m=a_m.\n\\end{cases}\n$$\nKnowing only the values of $n,a_1,a_2,...,a_m$, what are the bounds on the maximal component $\\max\\limits_i \\{x_i\\}$?\n\nFor example, in the cases\n\n• $m=1$, we have the sharp bounds $\\frac{a_1}{n} \\leq \\max\\limits_i \\{x_i\\} \\leq a_1$.\n\n• $m=2$, using usual optimization methods, we can obtain the sharp upper bound\n$$\n\\max\\limits_i \\{x_i\\} \\leq \\frac{a_1 + \\sqrt{(n-1)(na_2-a_1^2)}}{n}\n$$\nand using some geometric arguments, we can obtain the sharp1 lower bound\n$$\n\\frac{a_1 + \\sqrt{\\frac{(na_2-a_1^2)}{n-1}}}{n} \\leq \\max\\limits_i \\{x_i\\}.\n$$\n\nQuestions:\n\n• Is there a closed-form expression for the sharp bounds?\n\n• Are there closed-form expressions for not necessarily sharp bounds that improve with higher values of $m$?\n\nMotivation\n\nThese bounds are useful for branch and bound algorithm. If the $n$ is very large, then simply finding the maximal $x_i$ by iterating through $i$ is not feasible. Yet, …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (hn : 0 < n) (x : Fin n → ℝ), (∀ i, 0 < x i) →\n    (∑ i, x i) / n ≤ univ.sup' ⟨⟨0, hn⟩, mem_univ _⟩ x ∧\n    univ.sup' ⟨⟨0, hn⟩, mem_univ _⟩ x ≤ ∑ i, x i ∧\n    univ.sup' ⟨⟨0, hn⟩, mem_univ _⟩ x ≤\n      ((∑ i, x i) + √(((n : ℝ) - 1) * (n * ∑ i, x i ^ 2 - (∑ i, x i) ^ 2))) / n ∧\n    ((∑ i, x i) + √((n * ∑ i, x i ^ 2 - (∑ i, x i) ^ 2) / ((n : ℝ) - 1))) / n ≤\n      univ.sup' ⟨⟨0, hn⟩, mem_univ _⟩ x",
+  "solution": {
+    "problem_id": "mo-458204",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179816",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T09:39:16.672598+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:51:06Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-342879",
+  "title": "sigma-algebras as family of functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/342879",
+  "module": "OMAStatements.S_mo_342879",
+  "file": "statements/mo-342879.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342879.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In textbooks the $\\sigma$-algebra is always defined as a family of sets, and so for $\\lambda$-system, $\\pi$-system. But I just got a functional version of $\\lambda$-system as:\n\nThe set $\\mathcal L$ of bounded functions defined on a set $X$ is said to be a $\\lambda$-system if:\n\n• $1\\in \\mathcal L$\n\n• $\\mathcal L$ is a vector space\n\n• if $0\\le f_n \\uparrow f$, $f_n\\in \\mathcal L$ and $f$ is bounded then $f\\in \\mathcal L$\n\nSo I am wondering if $\\sigma$-algebrad can also be defined in terms of functions. \n\nAlso I am wondering if there is a way to argue that the above definition is consistent with the version of $\\lambda$-system defined in terms of sets.",
+  "lean": "theorem main :\n    (∀ (X : Type) (L : Set (X → ℝ)), IsFunLambda L →\n      (∅ ∈ indSets L ∧ (∀ A ∈ indSets L, Aᶜ ∈ indSets L) ∧\n        ∀ A : ℕ → Set X, (∀ n, A n ∈ indSets L) → Pairwise (fun i j => Disjoint (A i) (A j)) →\n          (⋃ n, A n) ∈ indSets L) ∧\n      ((∀ f ∈ L, ∀ g ∈ L, f * g ∈ L) →\n        ∃ M : MeasurableSpace X, (∀ A, @MeasurableSet X M A ↔ A ∈ indSets L) ∧\n          ∀ f : X → ℝ, f ∈ L ↔ IsBdd f ∧ @Measurable X ℝ M _ f)) ∧\n    ∀ (X : Type) (M : MeasurableSpace X),\n      let L : Set (X → ℝ) := {f | IsBdd f ∧ @Measurable X ℝ M _ f}\n      IsFunLambda L ∧ (∀ f ∈ L, ∀ g ∈ L, f * g ∈ L) ∧\n        ∀ A, A ∈ indSets L ↔ @MeasurableSet X M A",
+  "solution": {
+    "problem_id": "mo-342879",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179849",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:39:16.221624+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:51:06Z"
+}

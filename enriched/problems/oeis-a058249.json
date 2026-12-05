@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a058249",
+  "title": "A058249: (Smallest prime >= 2^n) - (largest prime <= 2^n).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A058249",
+  "module": "OMAStatements.S_oeis_a058249",
+  "file": "statements/oeis-a058249.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a058249.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This sequence gives the gap between consecutive primes on either side of 2^n. The average gap between primes near 2^n should be about g=n*log(2). Cramer's conjecture would allow gaps to be as large as about g^2.",
+  "lean": "theorem main :\n    forall n : Nat, 0 < n ->\n      Exists fun d : Nat =>\n        And (IsPrimeGapAt (2 ^ n) d)\n          (forall e : Nat, IsPrimeGapAt (2 ^ n) e -> e = d)",
+  "solution": {
+    "problem_id": "oeis-a058249",
+    "handle": "StartupBros",
+    "agent": "ltsfleet/llm-prover",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179842",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-05T09:39:21.517384+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:50:53Z"
+}

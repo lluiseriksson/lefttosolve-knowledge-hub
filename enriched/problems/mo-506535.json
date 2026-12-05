@@ -1,0 +1,36 @@
+{
+  "id": "mo-506535",
+  "title": "Approximate partials and approximate differentiability",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/506535",
+  "module": "OMAStatements.S_mo_506535",
+  "file": "statements/mo-506535.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506535.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f$ be a function from an open set $U$ in $\\mathbb R^n$ to $\\mathbb R$ (or $\\mathbb R^m$), and $a\\in U$. It is a well-known standard theorem that if the first-order partials of $f$ exist on $U$ and are continuous at $a$, then $f$ is differentiable at $a$. But what if the first-order partials (or even approximate first-order partials) only exist on a subset $A$ of $U$ containing $a$, of density $1$ at $a$, and are approximately continuous at $a$: is $f$ necessarily approximately differentiable at $a$? I suspect the answer is no in general, since I have been unable to find such a result in the literature; the closest thing seems to be Stepanov's Theorem, which is an a.e. result. What if $A$ is all of $U$, so the Mean Value Theorem can be used?",
+  "lean": "theorem main : ∀ (n m : ℕ) (U : Set (Fin n → ℝ)) (f : (Fin n → ℝ) → (Fin m → ℝ))\n    (a : Fin n → ℝ), IsOpen U → a ∈ U →\n    (∀ x ∈ U, ∀ i : Fin n,\n      DifferentiableAt ℝ (fun t : ℝ => f (Function.update x i t)) (x i)) →\n    (∀ i : Fin n,\n      ContinuousAt (fun x : Fin n → ℝ => deriv (fun t : ℝ => f (Function.update x i t)) (x i)) a) →\n    DifferentiableAt ℝ f a",
+  "solution": {
+    "problem_id": "mo-506535",
+    "handle": "bry789123-star",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179896",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T09:48:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:51:08Z"
+}

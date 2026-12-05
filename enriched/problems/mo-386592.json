@@ -1,0 +1,36 @@
+{
+  "id": "mo-386592",
+  "title": "Prime ideals in $R \\subseteq \\mathbb{C}[x,y]$, $\\dim(R)=2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/386592",
+  "module": "OMAStatements.S_mo_386592",
+  "file": "statements/mo-386592.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386592.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Prime ideals in $\\mathbb{C}[x,y]$ were listed here; they are:\n\n(i) $(0)$.\n\n(ii) $(f)$, where $f$ is an irreducible polynomial.\n\n(iii) $(x-\\lambda,y-\\mu)$, where $\\lambda,\\mu \\in \\mathbb{C}$.\n\nNow let $R \\subseteq \\mathbb{C}[x,y]$, with $\\dim(R)=2$.\n\nQuestion. Is it possible to find a somewhat similar list for the prime ideals in $R$?\n\nIf this question is too general, then let us concentrate on the following three special cases:\n\nLet $a,b,c,d \\in \\mathbb{C}[x,y]$, with each two of $\\{a,b,c,d\\}$ algebraically independent over $\\mathbb{C}$; for example: $a=x^2,b=y^2,c=xy,d=x-y$.\n\n(1) $R=\\mathbb{C}[a,b]$.\nIn this case, if I am not wrong, $R$ is isomorphic to $\\mathbb{C}[x,y]$,\nso the same result holds with $x,y$ replaced by $a,b$.\n\n(2) $R=\\mathbb{C}[a,b,c]$.\n\n(3) $R=\\mathbb{C}[a,b,c,d]$.\n\nAny hints and comments are welcome! Thank you.\n\nI have asked the above question in MSE.\n\nEdit: Special cases answers are also welcome.",
+  "lean": "theorem main :\n    ∀ a b : MvPolynomial (Fin 2) ℂ, AlgebraicIndependent ℂ ![a, b] →\n      Nonempty (Algebra.adjoin ℂ ({a, b} : Set (MvPolynomial (Fin 2) ℂ)) ≃ₐ[ℂ]\n        MvPolynomial (Fin 2) ℂ)",
+  "solution": {
+    "problem_id": "mo-386592",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179835",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T09:39:17.580895+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:50:47Z"
+}

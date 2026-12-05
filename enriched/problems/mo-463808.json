@@ -1,0 +1,37 @@
+{
+  "id": "mo-463808",
+  "title": "Spectrum of an almost Hamiltonian matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/463808",
+  "module": "OMAStatements.S_mo_463808",
+  "file": "statements/mo-463808.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463808.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a complex-valued block matrix $N=\\begin{bmatrix}\nA & B \\\\\nC & -A^*\n\\end{bmatrix}$, where $A$ is diagonal, $B=B^*$, and $C$ is rank-1 but not Hermitian.\nIf $C$ were Hermitian, $N$ would be a complex-Hamiltonian matrix and have the property that $\\lambda \\in \\sigma(H) \\implies -\\bar\\lambda \\in \\sigma(H)$, i.e., its eigenvalues will be symmetric about the imaginary axis.\n\nNow it turns out, numerically I found for the specific $N$ I have, $N$ has same eigenvalues as the Hamiltonian matrix $H=\\begin{bmatrix}\nA & B \\\\\n(C+C^*)/2 & -A^*\n\\end{bmatrix}$. Hence, $N$ also has eigenvalues symmetric w.r.t imaginary axis.\n\nI am looking to ascertain under what additional conditions (on various blocks of $N$) will this be the case ? In other words, under what conditions is the spectrum of $N$ only dependent on the symmetric part of $C$ ?\n\nI was able to prove that without any additional hypothesis, $\\lambda \\in \\sigma(N) \\implies -\\bar\\lambda \\in \\sigma(M)$, where $M=\\begin{bmatrix}\nA & B \\\\\nC^* & -A^*\n\\end{bmatrix}$, but not the above result regarding equivalence of spectrum of $H$ and $N$.\n\n**Some more details\n\nIf $H$ is a Hamiltonian, it satisfies $JHJ-H^*=0$, where $J=\\begin{bmatrix}\n0 & …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (d : Fin n → ℂ) (B C : Matrix (Fin n) (Fin n) ℂ),\n      B.conjTranspose = B → C.rank = 1 → C.conjTranspose ≠ C →\n      ∀ μ : ℂ,\n        μ ∈ spectrum ℂ (fromBlocks (diagonal d) B C (-(diagonal d).conjTranspose)) →\n        -(starRingEnd ℂ μ) ∈\n          spectrum ℂ (fromBlocks (diagonal d) B C.conjTranspose (-(diagonal d).conjTranspose))",
+  "solution": {
+    "problem_id": "mo-463808",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179939",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T09:48:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:50:48Z"
+}

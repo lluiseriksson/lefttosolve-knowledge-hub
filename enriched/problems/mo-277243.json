@@ -1,0 +1,37 @@
+{
+  "id": "mo-277243",
+  "title": "Does each weakly feathered topological group admit an injective homomorphism into a feathered topological group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/277243",
+  "module": "OMAStatements.S_mo_277243",
+  "file": "statements/mo-277243.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277243.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A topological group $G$ is called \n\n• $\\omega$-$\\mathit{narrow}$ if for each non-empty open set $U\\subset G$ there exists a countable subset $C\\subset G$ such that $G=CU=UC$;\n• $\\mathit{feathered}$ if $G$ contains a compact subset $K\\subset G$ having countable neighborhood base in $G$;\n• $\\mathit{weakly\\ feathered}$ if $G$ contains a compact $G_\\delta$-set.\n\nIt can be shown that a topological group $G$ is (weakly) feathered if and only if $G$ contains a compact subgroup $K$ such that the quotient space $G/K$ is (sub)metrizable. \n\nProblem. Does each weakly feathered $\\omega$-narrow topological group admit a continuous injective homomorphism to a feathered topological group?\n\nRemark. It can be shown that each $\\omega$-narrow topological group of countable pseudocharacter admits a bijective continuous homomorphism onto a metrizable separable topological group.",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G],\n    IsOmegaNarrow G → IsWeaklyFeathered G →\n    ∃ (H : Type) (_ : Group H) (_ : TopologicalSpace H) (_ : IsTopologicalGroup H)\n      (_ : T2Space H), IsFeathered H ∧ ∃ f : G →* H, Continuous f ∧ Function.Injective f",
+  "solution": {
+    "problem_id": "mo-277243",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179926",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T09:48:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:50:57Z"
+}

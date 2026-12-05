@@ -1,0 +1,36 @@
+{
+  "id": "mo-327176",
+  "title": "A version of weak approximation with S-integers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/327176",
+  "module": "OMAStatements.S_mo_327176",
+  "file": "statements/mo-327176.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327176.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a finite field. Let $K$ a finite extension of $k(t)$. Let $S$ be a finite set of places of $K$. Let\n$$K_S = \\prod_{v\\in S} K_v$$\nwhere $K_v$ is the completion of $K$ at $v$. For $v\\in S$, let $\\mathfrak{m}_v\\subset\\mathcal{O}_{K_v}$ be the maximal ideal of the valuation ring $\\mathcal{O}_{K_v}$ of $K_v$. Let\n$$\\mathcal{O}_{K,S} = \\{\\alpha\\in K : v(\\alpha)\\geq 0, \\forall v\\not\\in S\\}\\subset K$$\nbe the $S$-integers and embed $\\mathcal{O}_{K,S}$ into $K_S$ diagonally. Let $\\mathfrak{m}_S = \\prod_{v\\in S}\\mathfrak{m}_v$. By the product formula, $\\mathcal{O}_{K,S}\\cap \\mathfrak{m}_S = \\{0\\}$, so we get an embedding\n$$\\mathfrak{m}_S\\hookrightarrow \\frac{K_S}{\\mathcal{O}_{K,S}}.$$\nMy question is, is this embedding surjective?\n\nThe reason why I stated weak approximation in the title is because this question can be restated as follows: Given $\\alpha = (\\alpha_v)_{v\\in S}\\in K_S$, does there exists $\\beta\\in \\mathcal{O}_{K,S}$ such that for all $v\\in S$, $\\alpha_v - \\beta\\in \\mathfrak{m}_v$? If $\\mathcal{O}_{K,S}$ is replaced by $K$ in this question, then the answer is yes by weak approximation (and we can replace the $\\mathfrak{m}_v$'s by any power of the …",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] [Finite k] [DecidableEq (RatFunc k)],\n      ¬ ∃ β : RatFunc k,\n        (∀ v : IsDedekindDomain.HeightOneSpectrum (Polynomial k),\n            v ≠ Polynomial.idealX k → v.valuation (RatFunc k) β ≤ 1) ∧\n        (Polynomial.idealX k).valuation (RatFunc k) (0 - β) < 1 ∧\n        RatFunc.inftyValuation k (1 - β) < 1",
+  "solution": {
+    "problem_id": "mo-327176",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179957",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T09:48:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:51:07Z"
+}

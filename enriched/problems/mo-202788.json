@@ -1,0 +1,37 @@
+{
+  "id": "mo-202788",
+  "title": "Are all these K3 surfaces supersingular?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/202788",
+  "module": "OMAStatements.S_mo_202788",
+  "file": "statements/mo-202788.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-202788.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider all the smooth K3 surfaces given by $X^4+W^2X^2+XW^3 = f(Y,Z,W)$ or $X^4+XW^3 = g(Y,Z,W)$ over $\\mathbb F_{2}$ with $f$ or $g$ homogenous of degree 4. There are a lot of choices for $f$ and $g$ which give smooth K3 surfaces, for example $f(Y,Z,W) = Y^4 + Y^3Z + YZ^3 + Y^2ZW + YZW^2$.\n\nI've computed several examples and for all of them the traces are either $0$ or a power of two (up to sign). Moreover, the characteristic polynomial of the Frobenius over $\\mathbb F_2$ decomposes as a product of cyclotomic polynomials. Hence if the Tate conjecture is true for characteristic 2, then these K3 surfaces are all supersingular.\n\nSo the question is, how does one show that they are supersingular? I suppose it comes from the fact that all supersingular K3 surfaces are double covers of the projective plane.\n\nComment about the computation, if one considers $\\mathbb F_{2^q}$ as a linear space over $\\mathbb F_2$ then $X \\mapsto X^4+X^2+X$ is $\\mathbb F_2$ linear and this allows to speed up the computations. Moreover, if $3\\nmid q$ then this map is invertible so the number of points over $\\mathbb F_{2^q}$ is precisely $|\\mathbb{P}^2(\\mathbb F_{2^q})|$.",
+  "lean": "theorem main : ∀ (F : Type) [Field F] [Fintype F] (q : ℕ), Fintype.card F = 2 ^ q →\n    (∀ x y : F, (x + y) ^ 4 + (x + y) ^ 2 + (x + y)\n      = (x ^ 4 + x ^ 2 + x) + (y ^ 4 + y ^ 2 + y)) ∧\n    (¬ 3 ∣ q → Function.Bijective (fun x : F => x ^ 4 + x ^ 2 + x))",
+  "solution": {
+    "problem_id": "mo-202788",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179938",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:48:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:51:09Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-355990",
+  "title": "Locally finite groups with finite exponent",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/355990",
+  "module": "OMAStatements.S_mo_355990",
+  "file": "statements/mo-355990.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355990.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in infinite groups that are locally finite (finitely-generated subgroups are finite) with finite exponent (there exists integer $m$ such that $g^{m}=1$ for every element $g$).\n\nI can think of only one method for constructing examples: an infinite direct product $G = \\prod_{i\\in I} H_{i}$, where $I$ is an infinite index set, and each $H_{i}$ is a finite group of size at most $n$ (for some $n$).\n\nQuestion 1: Are there other methods for constructing infinite locally finite groups of finite exponent?\n\nQuestion 2: Are there infinite locally finite groups of finite exponent that are not direct products?\n\nQuestion 3: Are there infinite locally finite groups of finite exponent that are simple?",
+  "lean": "theorem main :\n    ∃ (G : Type) (_ : Group G), Infinite G ∧\n      (∀ H : Subgroup G, H.FG → Finite H) ∧\n      (∃ m : ℕ, 0 < m ∧ ∀ g : G, g ^ m = 1) ∧\n      (∀ (A B : Type) [Group A] [Group B],\n        Nonempty (G ≃* A × B) → Subsingleton A ∨ Subsingleton B)",
+  "solution": {
+    "problem_id": "mo-355990",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179825",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T09:39:19.277393+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:50:53Z"
+}

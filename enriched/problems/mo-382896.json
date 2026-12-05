@@ -1,0 +1,36 @@
+{
+  "id": "mo-382896",
+  "title": "On the stabilizer in $\\mathrm{GL}(2,\\mathbb{Z})$ of a real quadratic irrationality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/382896",
+  "module": "OMAStatements.S_mo_382896",
+  "file": "statements/mo-382896.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-382896.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\GL{GL}$Let $\\theta$ be a real quadratic irrationality with discriminant $\\Delta$; let $\\mathcal{O}_\\Delta$ denote the resulting quadratic order of discriminant $\\Delta$ in $\\mathbb{Q}[\\theta]$; let $\\GL(2,\\mathbb{Z})_\\theta$ denote the stabilizer subgroup of $\\theta$ with respect to the action of $\\GL(2,\\mathbb{Z})$ on $\\mathbb{R} \\setminus \\mathbb{Q}$ by fractional linear transformations. It turns out (see, e.g., F. Halter-Koch, Quadratic Irrationals, Theorem 5.2.10) that the map\n$$\n \\GL(2,\\mathbb{Z})_\\theta \\to \\mathcal{O}_\\Delta^\\times, \\quad \\begin{bmatrix}k&l\\\\m&n\\end{bmatrix} \\mapsto m\\theta + n\n$$\nis an isomorphism with explicit inverse given by\n$$\n \\frac{u + v\\sqrt{\\Delta}}{2} \\mapsto \\begin{bmatrix} \\frac{u+bv}{2} & -cv \\\\ av & \\frac{u-bv}{2}\\end{bmatrix},\n$$\nwhere $(a,b,c)$ is the type of $\\theta$, i.e., the unique $(a,b,c) \\in \\mathbb{Z}^3$ such that $a \\neq 0$, $b^2-4ac$ is not a square, and $\\theta = \\frac{b+\\sqrt{b^2-4ac}}{2a}$, so that $\\Delta = b^2-4ac$. Is there a traditional attribution for this result?\n\nMy apologies if this is well-known—I’m afraid I’m not a number theorist, so even googling this has been an uphill climb for me.\n\n[By way of …",
+  "lean": "theorem main :\n    ∀ a b c : ℤ, a ≠ 0 → Int.gcd a (Int.gcd b c) = 1 → 0 < b ^ 2 - 4 * a * c →\n      ¬ IsSquare (b ^ 2 - 4 * a * c) →\n      let D : ℤ := b ^ 2 - 4 * a * c\n      let θ : ℝ := ((b : ℝ) + Real.sqrt (D : ℝ)) / (2 * (a : ℝ))\n      let S : Set (Matrix (Fin 2) (Fin 2) ℤ) :=\n        {g | IsUnit g.det ∧ (g 0 0 : ℝ) * θ + (g 0 1 : ℝ) = θ * ((g 1 0 : ℝ) * θ + (g 1 1 : ℝ))}\n      let U : Set ℝ :=\n        {x | ∃ u v : ℤ, (u ^ 2 - D * v ^ 2 = 4 ∨ u ^ 2 - D * v ^ 2 = -4) ∧\n          x = ((u : ℝ) + (v : ℝ) * Real.sqrt (D : ℝ)) / 2}\n      let φ : Matrix (Fin 2) (Fin 2) ℤ → ℝ := fun g => (g 1 0 : ℝ) * θ + (g 1 1 : ℝ)\n      (∀ g ∈ S, φ g ∈ U) ∧\n        (∀ g ∈ S, ∀ h ∈ S, g * h ∈ S ∧ φ (g * h) = φ g * φ h) ∧\n        Set.InjOn φ S ∧\n        ∀ u v : ℤ, (u ^ 2 - D * v ^ 2 = 4 ∨ u ^ 2 - D * v ^ 2 = -4) →\n          ∃ g ∈ S, φ g = ((u : ℝ) + (v : ℝ) * Real.sqrt (D : ℝ)) / 2 ∧\n            2 * g 0 0 = u + b * v ∧ g 0 1 = -(c * v) ∧ g 1 0 = a * v ∧\n            2 * g 1 1 = u - b * v",
+  "solution": {
+    "problem_id": "mo-382896",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179764",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T09:39:16.546603+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:51:09Z"
+}

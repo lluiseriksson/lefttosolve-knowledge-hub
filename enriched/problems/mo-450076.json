@@ -1,0 +1,36 @@
+{
+  "id": "mo-450076",
+  "title": "Topology of level sets for meromorphic function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/450076",
+  "module": "OMAStatements.S_mo_450076",
+  "file": "statements/mo-450076.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450076.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a meromorphic function on $\\mathbb{C}$.\n\nI consider the \"level set\" $$E_\\varepsilon=\\{z:|F(z)|\\leq\\varepsilon\\}.$$ My objective is to find conditions under which $E_\\varepsilon$ does not percolate for $\\varepsilon$ sufficiently small, i.e. it has only bounded connected components. My function $F$ is not periodic nor a polynomial and has infinitely many zeros and poles.\n\nAny idea of a helpful tool?\n\nMore specifically, I actually want to prove that \"gradient lines\" do not percolate in $E_\\varepsilon$, where a gradient line is just a function $y(t)\\in\\mathbb{C},t\\geq 0$ such that $y'(t)=F(y(t))$.\n\nSo for those who want a binary question: Are there non-periodic non-polynomial meromorphic functions such that there exists $\\varepsilon>0$ such that $F$ does not have unbounded gradient lines lying in $E_\\varepsilon$?\n\nThanks!",
+  "lean": "theorem main :\n    ∃ g h : ℂ → ℂ,\n      Differentiable ℂ g ∧ Differentiable ℂ h ∧ (∀ z : ℂ, ¬ (g z = 0 ∧ h z = 0)) ∧\n      {z : ℂ | g z = 0}.Infinite ∧ {z : ℂ | h z = 0}.Infinite ∧\n      (¬ ∃ p : Polynomial ℂ, ∀ z : ℂ, h z ≠ 0 → g z / h z = p.eval z) ∧\n      (∀ c : ℂ, c ≠ 0 →\n        ∃ z : ℂ, h z ≠ 0 ∧ h (z + c) ≠ 0 ∧ g (z + c) / h (z + c) ≠ g z / h z) ∧\n      ∃ ε : ℝ, 0 < ε ∧\n        ∀ y : ℝ → ℂ,\n          (∀ t : ℝ, 0 ≤ t →\n            h (y t) ≠ 0 ∧\n            HasDerivWithinAt y (g (y t) / h (y t)) (Set.Ici 0) t ∧\n            ‖g (y t) / h (y t)‖ ≤ ε) →\n          ∃ C : ℝ, ∀ t : ℝ, 0 ≤ t → ‖y t‖ ≤ C",
+  "solution": {
+    "problem_id": "mo-450076",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179937",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T09:48:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T09:51:07Z"
+}
