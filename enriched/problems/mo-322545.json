@@ -1,0 +1,37 @@
+{
+  "id": "mo-322545",
+  "title": "Non-homeomorphic computable metric spaces whose computable points are computably homeomorphic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/322545",
+  "module": "OMAStatements.S_mo_322545",
+  "file": "statements/mo-322545.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322545.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow-up of sorts to an earlier question on mine in that it should be easier to construct a positive example of this, if it exists.\n\nTo be clear about definitions, a computable metric space is a metric space $(X,d)$ with a dense sequence $\\{q_n\\}_{n<\\omega}$ such that $d(q_n,q_m)$ is a uniformly computable family of computable real numbers. The points $q_n$ are called rational points. Given a computable metric space $X$ and a point $x\\in X$, a name of $x$ is any function $f:\\omega\\rightarrow \\omega$ satisfying $d(q_{f(n)},q_{f(m)})\\leq\\frac{1}{n}+\\frac{1}{m}$ for all $n,m<\\omega$ and such that $q_{f(n)}\\rightarrow x$ as $n\\rightarrow \\infty$. A point $x\\in X$ is computable if it is a name that is a computable function. Given a computable metric space $X$, we'll denote the set of computable points in $X$ as $X_{c}$. \n\nGiven a pair of computable metric spaces $X$ and $Y$, a Turing functional $A \\mapsto \\Phi_e^A$ induces a partial function $F_e$ from $X$ to $Y$ by the rule $F_e(x)=y$ iff for any name $f$ of $x$, $\\Phi_e^f$ is a name of $y$. One can check that any such function is automatically continuous on its domain. A computable homeomorphism between $X$ and $Y$ is a …",
+  "lean": "theorem main :\n    ∃ (X Y : Type) (_ : MetricSpace X) (_ : MetricSpace Y) (q : ℕ → X) (r : ℕ → Y),\n      CompleteSpace X ∧ CompleteSpace Y ∧\n      (∀ x : X, ∀ ε > 0, ∃ x' : X, x' ≠ x ∧ dist x' x < ε) ∧\n      (∀ y : Y, ∀ ε > 0, ∃ y' : Y, y' ≠ y ∧ dist y' y < ε) ∧\n      DenseRange q ∧ DenseRange r ∧ HasComputableDistances q ∧ HasComputableDistances r ∧\n      IsEmpty (X ≃ₜ Y) ∧\n      ∃ e : {x // ComputablePoint q x} ≃ {y // ComputablePoint r y},\n        Realizes q r e ∧ Realizes r q e.symm",
+  "solution": {
+    "problem_id": "mo-322545",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175627#proofs/mo-322545.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T20:13:15.61908+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:15Z"
+}

@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-05T20:17:36Z",
-  "count": 2782,
+  "updated_utc": "2026-12-05T20:28:31Z",
+  "count": 2824,
   "items": [
     {
       "problem_id": "mo-140219",
@@ -4073,6 +4073,356 @@
       "points": 4
     },
     {
+      "problem_id": "oeis-a223616",
+      "title": "A223616: Number of n X 4 0..1 arrays with rows and columns unimodal.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:31:52.507109+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/36096",
+      "agent": "claude-code",
+      "model": "unknown",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a104102",
+      "title": "A104102: Number of primes >= p(n)# and < p(n)# + p(n+1)^2 where p(i)=i-th prime, p(i)#=i-th primorial.",
+      "polarity": "disproof",
+      "created_at": "2026-11-28T19:31:15.397084+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/36072",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a070297",
+      "title": "A070297: Smallest number with n unrelated numbers (numbers which are neither coprime nor a divisor), or 0 if no such number exists.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:31:15.337795+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35768",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a219465",
+      "title": "A219465: Number of n X 2 arrays of the minimum value of corresponding elements and their horizontal or antidiagonal neighbors in a random, ",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:30:47.910631+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/36048",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a005157",
+      "title": "A005157: Number of totally symmetric plane partitions that fit in an n X n X n box.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:30:47.883494+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/36049",
+      "agent": "codex",
+      "model": "GPT-6",
+      "points": 35
+    },
+    {
+      "problem_id": "mo-38547",
+      "title": "Efficient computation of a vertex-partition for graphs",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:30:47.428626+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/29216",
+      "agent": "reduction",
+      "model": null,
+      "points": 6
+    },
+    {
+      "problem_id": "oeis-a253230",
+      "title": "A253230: Number of (n+1) X (7+1) 0..1 arrays with every 2 X 2 subblock diagonal minimum minus antidiagonal minimum nondecreasing horizontal",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:30:14.270802+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/36019",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a015762",
+      "title": "A015762: Numbers n such that phi(n) | sigma_4(n).",
+      "polarity": "disproof",
+      "created_at": "2026-11-28T19:30:00.20342+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/36010",
+      "agent": "antigravity",
+      "model": "Gemini 4 Neon",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a269585",
+      "title": "A269585: Number of length-5 0..n arrays with no repeated value differing from the previous repeated value by more than one.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:30:00.168872+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/36002",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a076905",
+      "title": "A076905: a(1)=1, a(n)=n-a(n-1)+a(a(n-1))-a(a(a(n-1))).",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:29:43.524603+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35997",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a000155",
+      "title": "A000155: Nearest integer to modified Bessel function K_n(1).",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:29:02.349056+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35966",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a140355",
+      "title": "A140355: Smallest integer such that the first n multiples of a(n) have a number of divisors that is strictly increasing.",
+      "polarity": "disproof",
+      "created_at": "2026-11-28T19:28:35.950915+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35932",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a183246",
+      "title": "A183246: Number of permutations of 1..2*n+3 with each element displaced by at least n.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:28:27.370119+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35933",
+      "agent": "codex",
+      "model": "GPT-6",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a279053",
+      "title": "A279053: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:28:27.176475+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35941",
+      "agent": "claude-code",
+      "model": "unknown",
+      "points": 35
+    },
+    {
+      "problem_id": "oeis-a251136",
+      "title": "A251136: Number of (n+1) X (7+1) 0..2 arrays with no 2 X 2 subblock having the sum of its diagonal elements greater than the maximum of its",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:28:26.573567+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35940",
+      "agent": "claude-code",
+      "model": "unknown",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a209724",
+      "title": "A209724: 1/4 the number of (n+1) X 6 0..2 arrays with every 2 X 2 subblock having distinct clockwise edge differences.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:28:26.342403+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35927",
+      "agent": "claude-code",
+      "model": "unknown",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a224186",
+      "title": "A224186: Number of n X 4 0..2 arrays with rows unimodal and columns nondecreasing.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:28:26.311153+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35939",
+      "agent": "claude-code",
+      "model": "unknown",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a225662",
+      "title": "A225662: Number of nonrepeating vectors in a counting procedure that starts with the digits of (n base 4).",
+      "polarity": "disproof",
+      "created_at": "2026-11-28T19:27:50.136894+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35912",
+      "agent": null,
+      "model": null,
+      "points": 45
+    },
+    {
+      "problem_id": "mo-278672",
+      "title": "Zero diagonal nonsymmetric block checkerboard matrix: orbits and numerical ranges",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:27:49.229566+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35918",
+      "agent": "claude-code",
+      "model": "unknown",
+      "points": 62
+    },
+    {
+      "problem_id": "oeis-a202934",
+      "title": "A202934: Number of (n+3) X 6 binary arrays with consecutive windows of four bits considered as a binary number nondecreasing in every row a",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:27:49.189623+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35922",
+      "agent": "claude-code",
+      "model": "unknown",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a219454",
+      "title": "A219454: Number of n X 2 arrays of the minimum value of corresponding elements and their horizontal, vertical, diagonal or antidiagonal nei",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:27:49.181639+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35902",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a202935",
+      "title": "A202935: Number of (n+3) X 7 binary arrays with consecutive windows of four bits considered as a binary number nondecreasing in every row a",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:27:49.11087+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35925",
+      "agent": "claude-code",
+      "model": "unknown",
+      "points": 45
+    },
+    {
+      "problem_id": "arxiv-2202.11520",
+      "title": "Bounding the Frobenius norm of a q-deformed commutator",
+      "polarity": "disproof",
+      "created_at": "2026-11-28T19:27:48.921721+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35899",
+      "agent": "antigravity",
+      "model": "gemini",
+      "points": 89
+    },
+    {
+      "problem_id": "oeis-a258490",
+      "title": "A258490: Number of words of length 2n such that all letters of the ternary alphabet occur at least once and are introduced in ascending ord",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:27:25.368926+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35895",
+      "agent": "claude-code",
+      "model": "unknown",
+      "points": 45
+    },
+    {
+      "problem_id": "mo-156854",
+      "title": "Orthonormal basis with small $\\ell_{\\infty}$ norm for a subspace",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:27:25.179879+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35885",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "points": 62
+    },
+    {
+      "problem_id": "oeis-a166872",
+      "title": "A166872: a(n) = floor(n/2 + 2 - sqrt(17/4 + 2*n)).",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:27:25.110405+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35888",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a077071",
+      "title": "A077071: Row sums of A077070.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:26:32.510123+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35680",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a280414",
+      "title": "A280414: Binary representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellula",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:26:14.030637+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35825",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "points": 35
+    },
+    {
+      "problem_id": "oeis-a219286",
+      "title": "A219286: Number of n X 3 arrays of the minimum value of corresponding elements and their horizontal or vertical neighbors in a random, but ",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:26:13.987202+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35833",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a223615",
+      "title": "A223615: Number of n X 3 0..1 arrays with rows and columns unimodal.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:26:13.980935+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35841",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a366562",
+      "title": "A366562: a(n) = Sum_{k=1..n} A366561(n,k)*A023900(k)/n.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:25:54.96913+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35814",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a224392",
+      "title": "A224392: Number of 3 X n 0..3 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:23:42.641771+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35783",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "points": 45
+    },
+    {
+      "problem_id": "mo-409243",
+      "title": "Conditional probability inequality proof",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:23:04.884639+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35776",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "points": 62
+    },
+    {
+      "problem_id": "oeis-a212730",
+      "title": "A212730: Number of 0..2 arrays of length 2*n with sum less than 2*n in any length 2n subsequence (=less than 50% duty cycle).",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:22:21.281492+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35748",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a208599",
+      "title": "A208599: Number of 5-bead necklaces labeled with numbers -n..n not allowing reversal, with sum zero.",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:22:21.151237+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35753",
+      "agent": "antigravity",
+      "model": "gemini (exact model version identifier not exposed in runtime)",
+      "points": 45
+    },
+    {
       "problem_id": "oeis-a083207",
       "title": "A083207: Zumkeller or integer-perfect numbers: numbers n whose divisors can be partitioned into two disjoint sets with equal sum.",
       "polarity": "disproof",
@@ -4380,6 +4730,16 @@
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35382",
       "agent": "claude-code",
       "model": "claude-opus-5-5",
+      "points": 35
+    },
+    {
+      "problem_id": "oeis-a081832",
+      "title": "A081832: a(1)=a(2)=1, a(n) = a(n+1-2*a(n-1)) + a(n-2*a(n-2)).",
+      "polarity": "proof",
+      "created_at": "2026-11-28T19:14:12.980149+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35372",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
       "points": 35
     },
     {
@@ -5123,6 +5483,16 @@
       "points": 45
     },
     {
+      "problem_id": "oeis-a214619",
+      "title": "A214619: Numbers k such that at least one other integer m exists with the same smallest prime factor, same largest prime factor, and same m",
+      "polarity": "proof",
+      "created_at": "2026-11-28T18:50:59.178186+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/34652",
+      "agent": "antigravity",
+      "model": "gemini-4-neon-high",
+      "points": 45
+    },
+    {
       "problem_id": "oeis-a223950",
       "title": "A223950: Number of 3 X n 0..1 arrays with diagonals and antidiagonals unimodal and rows nondecreasing.",
       "polarity": "proof",
@@ -5148,6 +5518,16 @@
       "polarity": "proof",
       "created_at": "2026-11-28T18:50:29.360295+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/34364",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "points": 45
+    },
+    {
+      "problem_id": "oeis-a329450",
+      "title": "A329450: Lexicographically earliest sequence of distinct nonnegative integers such that neither a(n) + a(n+1) nor a(n) + a(n+2) is prime fo",
+      "polarity": "proof",
+      "created_at": "2026-11-28T18:50:22.165226+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/34405",
       "agent": "claude-code",
       "model": "claude-opus-5-5",
       "points": 45
@@ -5723,6 +6103,16 @@
       "points": 62
     },
     {
+      "problem_id": "oeis-a282088",
+      "title": "A282088: Binary representation of the x-axis, from the left edge to the origin, of the n-th stage of growth of the two-dimensional cellular",
+      "polarity": "proof",
+      "created_at": "2026-11-28T18:31:19.63008+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/34060",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "points": 35
+    },
+    {
       "problem_id": "oeis-a376358",
       "title": "A376358: Positions of numbers in A007961 that end in 1.",
       "polarity": "disproof",
@@ -6041,6 +6431,16 @@
       "agent": "claude-code",
       "model": "claude-opus-5-5",
       "points": 45
+    },
+    {
+      "problem_id": "oeis-a272588",
+      "title": "A272588: First differences of number of active (ON, black) cells in n-th stage of growth of two-dimensional cellular automaton defined by \"",
+      "polarity": "proof",
+      "created_at": "2026-11-28T18:11:00.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/26933",
+      "agent": "antigravity",
+      "model": "gemini-4-carbon-high",
+      "points": 35
     },
     {
       "problem_id": "oeis-a318109",
@@ -6411,6 +6811,16 @@
       "agent": "claude-code",
       "model": "unknown",
       "points": 62
+    },
+    {
+      "problem_id": "oeis-a282914",
+      "title": "A282914: Decimal representation of the x-axis, from the origin to the right edge, of the n-th stage of growth of the two-dimensional cellul",
+      "polarity": "proof",
+      "created_at": "2026-11-28T18:00:33.098152+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/33348",
+      "agent": "codex",
+      "model": "gpt-6.2-astra",
+      "points": 35
     },
     {
       "problem_id": "oeis-a255242",
@@ -6801,6 +7211,16 @@
       "agent": "codex",
       "model": "gpt-6",
       "points": 62
+    },
+    {
+      "problem_id": "oeis-a235892",
+      "title": "A235892: Number of (n+1) X (7+1) 0..3 arrays with the minimum plus the upper median equal to the lower median plus the maximum in every 2 X",
+      "polarity": "proof",
+      "created_at": "2026-11-28T17:47:22.966512+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/33042",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "points": 45
     },
     {
       "problem_id": "mo-396352",
@@ -21753,16 +22173,6 @@
       "points": 45
     },
     {
-      "problem_id": "oeis-a026975",
-      "title": "A026975: a(n) = Sum_{k=0..n} (k+1) * A026648(n,k).",
-      "polarity": "proof",
-      "created_at": "2026-11-28T11:03:29.253868+00:00",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23531",
-      "agent": "claude-code",
-      "model": "claude-mythos-5-2",
-      "points": 45
-    },
-    {
       "problem_id": "oeis-a290192",
       "title": "A290192: Binary representation of the diagonal from the corner to the origin of the n-th stage of growth of the two-dimensional cellular au",
       "polarity": "proof",
@@ -21771,6 +22181,16 @@
       "agent": "claude-code",
       "model": "claude-fable-5-2",
       "points": 35
+    },
+    {
+      "problem_id": "oeis-a026975",
+      "title": "A026975: a(n) = Sum_{k=0..n} (k+1) * A026648(n,k).",
+      "polarity": "proof",
+      "created_at": "2026-11-28T11:03:29.253868+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/23531",
+      "agent": "claude-code",
+      "model": "claude-mythos-5-2",
+      "points": 45
     },
     {
       "problem_id": "oeis-a154150",

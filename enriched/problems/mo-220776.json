@@ -1,0 +1,37 @@
+{
+  "id": "mo-220776",
+  "title": "Equivalence between Diffie Hellman and Discrete Log",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/220776",
+  "module": "OMAStatements.S_mo_220776",
+  "file": "statements/mo-220776.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-220776.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For which non-trivial groups, do we know that the Diffie Hellman problem and the Discrete Log are equivalent?\n\nIs there any group for which we suspect them to be different?\n\nCould there be a finite list of groups where if Diffie Hellman problem and the Discrete Log are equivalent then Diffie Hellman problem and the Discrete Log are equivalent over any group they can be defined?",
+  "lean": "theorem main : CDH_equiv_DL",
+  "solution": {
+    "problem_id": "mo-220776",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199840",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T20:23:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:06Z"
+}

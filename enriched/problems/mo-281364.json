@@ -1,0 +1,36 @@
+{
+  "id": "mo-281364",
+  "title": "Verifying if Markov process's dependency on time is not random",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/281364",
+  "module": "OMAStatements.S_mo_281364",
+  "file": "statements/mo-281364.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281364.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am simulating two objects on a grid, and checking how long they can run until the two objects meet. The two objects move randomly, and choose any block (up, down, left, right) randomly. If the side the objects randomly selects does not have a block, then the objects goes the other way. I'm generating the probability of the two objects not meeting after some time $t$.\n\nThis is a Markov process, and the states are $[1..n*n]$, where $n*n$ is the grid coordinate $(n,n)$. For grid of size two and three, here are the tables:\n\n$\\mathbf{Mat} = \\begin{bmatrix}0&0.5&0.5&0\\\\0.5&0&0&0.5\\\\0.5&0&0&0.5\\\\0&0.5&0.5&0\\end{bmatrix}$\n\n$\\mathbf{Mat} = \\begin{bmatrix} 0 & 1/2 & 0 & 1/2 & 0 & 0 & 0 & 0 & 0 \\\\ 1/4 & 0 & 1/4 & 0 & 1/2 & 0 & 0 & 0 & 0 \\\\ 0 & 1/2 & 0 & 0 & 0 & 1/2 & 0 & 0 & 0 \\\\ 1/4 & 0 & 0 & 0 & 1/2 & 0 & 1/4 & 0 & 0 \\\\ 0 & 1/4 & 0 & 1/4 & 0 & 1/4 & 0 & 1/4 & 0 \\\\ 0 & 0 & 1/4 & 0 & 1/2 & 0 & 0 & 0 & 1/4 \\\\ 0 & 0 & 0 & 1/2 & 0 & 0 & 0 & 1/2 & 0 \\\\ 0 & 0 & 0 & 0 & 1/2 & 0 & 1/4 & 0 & 1/4 \\\\ 0 & 0 & 0 & 0 & 0 & 1/2 & 0 & 1/2 & 0 \\end{bmatrix}$\n\nSo if an object is initially at $(0,0)$, then it's probability at $t$ of being at any position in the grid can be gotten from\n$$\\mathbf{u} = [1,0,0 …",
+  "lean": "theorem main : ∀ n t (s : Live n), survive t s.val.1 s.val.2 = ((Q n ^ t).mulVec (fun _ => 1)) s",
+  "solution": {
+    "problem_id": "mo-281364",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194076",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:12:07.670169+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:16Z"
+}

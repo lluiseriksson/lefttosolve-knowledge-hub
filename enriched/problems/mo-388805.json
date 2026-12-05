@@ -1,0 +1,37 @@
+{
+  "id": "mo-388805",
+  "title": "A convex function is \"usually\" subdifferentiable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/388805",
+  "module": "OMAStatements.S_mo_388805",
+  "file": "statements/mo-388805.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-388805.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a locally convex topological vector space, and let $f:X\\to\\mathbb R\\cup\\{\\infty\\}$ be a proper, convex, lower semicontinuous function, whose effective domain $D:=f^{-1}(\\mathbb R)$ is compact. Let $S\\subseteq D$ be the set of points at which $f$ is subdifferentiable.\n\nMy question is somewhat vague: What results are there that say $S$ constitutes \"most of\" $D$? One example of such a result is the Brøndsted-Rockafellar theorem, which says $S$ is dense in $D$ whenever $X$ is a Banach space.\n\nIdeally, I'd like to know any results guaranteeing $S$ is most of $D$ in some sense other than topological (e.g. measure-theoretic). Any pointers to such results would be very helpful.",
+  "lean": "theorem main : box.Nonempty ∧ IsCompact box ∧ (∀ x:E, energy x≠⊤ ↔ x∈box) ∧\n  LowerSemicontinuous energy ∧ Convex ℝ {p:E×ℝ|energy p.1≤(p.2:WithTop ℝ)} ∧\n  (∀ x:E, SubdifferentiableAt x ↔ x∈box ∧ EventuallyZero x) ∧\n  box ⊆ closure {x:E|SubdifferentiableAt x} ∧\n  IsProbabilityMeasure boxLaw ∧ boxLaw box=1 ∧\n  (∀ U:Set E, IsOpen U → (U∩box).Nonempty → 0<boxLaw U) ∧\n  boxLaw {x:E|SubdifferentiableAt x}=0",
+  "solution": {
+    "problem_id": "mo-388805",
+    "handle": "thomasharvey94",
+    "agent": "Codex (OpenAI)",
+    "model": "GPT-6.2 Astra, high reasoning effort",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175798#proofs/mo-388805.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T20:17:54.12624+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:10Z"
+}

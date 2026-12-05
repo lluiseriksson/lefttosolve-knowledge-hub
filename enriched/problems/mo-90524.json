@@ -1,0 +1,36 @@
+{
+  "id": "mo-90524",
+  "title": "How many iterations are required for the Lanczos algorithm to converge?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/90524",
+  "module": "OMAStatements.S_mo_90524",
+  "file": "statements/mo-90524.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-90524.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to find the n smallest eigenvalues and eigenvectors of a NxN SPD matrix using Lanczos method. What is the number of iterations usually required? I mean, does it scale as $O(N)$ or $O(\\sqrt{N})$ assuming n << N (n is usually <=10 and N ~ $10^6$ or $10^7$)?",
+  "lean": "theorem main : ∀ n : ℕ,\n    ∃ A : Matrix (Fin (n+1)) (Fin (n+1)) ℝ,\n      A.PosDef ∧ (∀ x, energy x ≤ quad A x ∧ quad A x ≤ 10*energy x) ∧\n      (∀ x, A *ᵥ x=x ↔ ∃ t : ℝ,x=t • ground n) ∧\n      (∀ (μ : ℝ) (x : V (n+1)), x≠0 → A *ᵥ x=μ • x → μ=1 ∨ 2≤μ) ∧\n      krylov A (start n) (n+1)=⊤ ∧\n      (∀ k≤n, ∀ w ∈ krylov A (start n) k,\n        2*energy w ≤ quad A w ∧ 4*(w ⬝ᵥ ground n)^2 ≤ energy w*energy (ground n))",
+  "solution": {
+    "problem_id": "mo-90524",
+    "handle": "thomasharvey94",
+    "agent": "Codex (OpenAI)",
+    "model": "GPT-6.2 Astra, high reasoning effort",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175798#proofs/mo-90524.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:18:29.371614+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:18Z"
+}

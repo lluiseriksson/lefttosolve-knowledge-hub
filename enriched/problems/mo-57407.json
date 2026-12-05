@@ -1,0 +1,36 @@
+{
+  "id": "mo-57407",
+  "title": "Testing for a change in mean in a time series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/57407",
+  "module": "OMAStatements.S_mo_57407",
+  "file": "statements/mo-57407.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-57407.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have m observations from a time series before some specified date, and n additional observations after that date. The mean of the time series is expected to change on that date by an unknown amount, without further changes to the time series. Given the m + n observations and the date of the expected change, how does one test for a change in mean?\n\nAs an example, think about new traffic rules, that are expected to decrease the number of accidents in some country. We have the daily number of accidents in the country for, say, the 60 days before the new rules change, and for 40 days after the rules change, and want to know if the change did any good, i.e., lowered the number of accidents. Importantly, the observations may not be assumed to be independent, so a simple two-sample t test or Wilcoxon test aren't appropriate; any reasonable correlation structure - say, AR(1) - may be assumed. In my specific application, both m and n are around 10.\n\nAny help will be greatly appreciated.",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (m n : ℕ) (_ : 0 < m) (_ : 0 < n) (X : Ω → Obs m n → ℝ)\n    (_ : HasGaussianLaw X P) (b d : ℝ) (K : Obs m n → Obs m n → ℝ)\n    (_ : ∀ i : Fin m, (∫ ω, X ω (.inl i) ∂P) = b)\n    (_ : ∀ j : Fin n, (∫ ω, X ω (.inr j) ∂P) = b + d)\n    (_ : ∀ i j, covariance (fun ω => X ω i) (fun ω => X ω j) P = K i j)\n    (R : Set ℝ) (_ : MeasurableSet R),\n    P {ω | (∑ i, w i * X ω i) ∈ R} =\n      gaussianReal d (∑ i, ∑ j, w i * (w j * K i j)).toNNReal R",
+  "solution": {
+    "problem_id": "mo-57407",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194128",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T20:13:37.114932+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:13Z"
+}

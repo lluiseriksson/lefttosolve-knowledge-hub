@@ -1,0 +1,36 @@
+{
+  "id": "mo-372293",
+  "title": "Entropy of flow and time-1 map",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/372293",
+  "module": "OMAStatements.S_mo_372293",
+  "file": "statements/mo-372293.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372293.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Phi=(\\phi_t)_{t\\in \\mathbb{R}}$ be a continuous flow on a compact metric space $X$. Let $\\mu$ be a $\\phi_1$-invariant measure. Then it is not hard to verify tht $\\int_{0}^{1} \\phi_t\\mu dt$ is $\\Phi$-invariant measure. I would like to whether it is possible to compare the value of entropies $h(\\mu)$ and $h(\\int_{0}^{1} \\phi_t\\mu dt)$. Are they equal? Thanks.",
+  "lean": "theorem main :\n    ∀ {X : Type} [MetricSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]\n      (φ : ℝ → X → X),\n      Continuous (fun p : ℝ × X => φ p.1 p.2) →\n      (∀ x, φ 0 x = x) →\n      (∀ s t x, φ (s + t) x = φ s (φ t x)) →\n      ∀ (μ : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ],\n      MeasureTheory.MeasurePreserving (φ 1) μ μ →\n      ksEntropy (φ 1) μ = ksEntropy (φ 1) (flowAverage φ μ)",
+  "solution": {
+    "problem_id": "mo-372293",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193325",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:12:46.944808+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:00Z"
+}

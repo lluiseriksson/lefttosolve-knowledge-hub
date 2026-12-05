@@ -1,0 +1,37 @@
+{
+  "id": "mo-291705",
+  "title": "Bounds on degrees of minors obtained by edge contractions of regular graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/291705",
+  "module": "OMAStatements.S_mo_291705",
+  "file": "statements/mo-291705.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291705.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a connected $d$-regular graph $G=(V,E)$, generate a sequence of minors by performing only edge contractions and loop deletions (as, e.g., in Karger's algorithm) until the graph collapses to a single vertex. I am interested in protocols for which one can obtain (asymptotic) upper bounds on the maximum degree across all minors generated as a function of $|V|$.\n\nA naive contraction sequence and bound: pick a vertex and keep contracting its incident edges. Then the maximum degree encountered during the process will scale as $|V|$, unless $G$ is a cycle.\n\nIntuition (and some numerical experiments) suggest that there must be algorithms and / or other subclasses of graphs (i.e., planar, small $d$, or others) for which the scaling is slower (possibly sublinear in $|V|$). For example, choosing an edge contraction sequence according to the minimum cut of $G$ and each subsequent minor seems to always be scaling better than the naive scheme.\n\nIt seems to me that this problem must have been studied before. Are there any examples in the literature?",
+  "lean": "theorem main : ∀ k : ℕ × ℕ,\r\n    Fintype.card (Vertex k) = height k * side k + side k ∧\r\n    (k.2 = 0 → (side k + 2)^2 = 2 * Fintype.card (Vertex k) + 4) ∧\r\n    (∀ e, (graph k).src e ≠ (graph k).dst e) ∧\r\n    (∀ e f, (graph k).joins e ((graph k).src f) ((graph k).dst f) → e = f) ∧\r\n    (∀ v, (graph k).valence v = 4) ∧\r\n    Function.Surjective (project (k := k)) ∧\r\n    (∀ x y : GridVertex k, project x = project y → x = y ∨ ∃ e, (cylinder k).joins e x y) ∧\r\n    (∀ e : Edge k, ∃ f, project ((cylinder k).src f) = (graph k).src e ∧\r\n      project ((cylinder k).dst f) = (graph k).dst e) ∧\r\n    (∀ W : ℕ, (∃ hist, (graph k).Trace (Network.starting _) hist {univ} ∧\r\n      ∀ P ∈ hist, ∀ A ∈ P, ((graph k).cut A).card ≤ W) ↔ side k + 2 ≤ W)",
+  "solution": {
+    "problem_id": "mo-291705",
+    "handle": "thomasharvey94",
+    "agent": "Codex (OpenAI)",
+    "model": "GPT-6.2 Astra, high reasoning effort",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175798#proofs/mo-291705.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T20:17:50.606912+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:27:59Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-308563",
+  "title": "Internal hom as 2-Kan lift of pseudofunctor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/308563",
+  "module": "OMAStatements.S_mo_308563",
+  "file": "statements/mo-308563.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-308563.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a situation where there is a pseudofunctor from some category $C$.\n Due to it's geometrical properties, it might induce some sort of an internal hom on the original category (making it a closed category) and then this functor becomes $C$-enriched.\n\nNow, to describe the construction of the internal hom there is no need for any property of the pseudofunctor.\n\nTherefore we can understand exactly what geometrical properties of the pseudofunctor determine this internal hom structure.\n\nThis is the construction:\n\nLet $C$ be a category equipped with a pseudofunctor $P:C^{op}\\to Cat$\n\nThen it induces another pseudofunctor:\n$$P^*:[C^{op}\\times C, C] \\to [C^{op} \\times C, Cat]$$\nThere is also the pseudofunctor $$[P-, P-] : C^{op}\\times C \\to Cat$$\nAs an object in the 2-category $[C^{op}\\times C, Cat]$ it can be uniquely identified as a 2-functor from the initial 2-category: $$i_{[P-, P-]}:I\\to [C^{op}\\times C, Cat]$$\n\nThe unique object in the image of the right 2-Kan lift of $i_{[P-, P-]}$ through $P^*$ is the internal hom of $C$ through $P$\n\nExamples: \n\n• If $C=Poset$ and $P$ is the interpretation of an ordered set as a category then we get the usual hom of order preserving …",
+  "lean": "theorem main : ∀ (C : Type) [SmallCategory C] (P : Cᵒᵖ ⥤ Cat.{0,0})\n    (H : Cᵒᵖ × C ⥤ C) (X Y : Cᵒᵖ × C),\n    (X ⟶ Y) → Nonempty (P.obj (Opposite.op (H.obj X)) ⥤ P.obj (Opposite.op (H.obj Y)))",
+  "solution": {
+    "problem_id": "mo-308563",
+    "handle": "Robertboy18",
+    "agent": "claude-code",
+    "model": "us.anthropic.claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195522",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T20:12:34.994144+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:19Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-393270",
+  "title": "On a question relating integral equation:",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/393270",
+  "module": "OMAStatements.S_mo_393270",
+  "file": "statements/mo-393270.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393270.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I don't know if the following question qualifies as research level. If it isn't, sorry.\n\nSet the following terminology:\n\n$ \\alpha_1 =\\alpha_1(t,x)=t(\\tan^{-1}(x)+c)$\n\n$\\alpha_2=\\alpha_2(s,x)=s(\\tan^{-1}(x)+c)$\n\n$\\beta=\\beta(t,x)=t(\\ln(x))/2$\n\n$\\gamma=\\gamma(s,x)=e^{-s\\ln(x)/2}$\n\n$c$ is constant.\n\nNow consider the following integral equation:\n\n$$\\int_0^\\infty \\frac{\\gamma\\sinh(\\alpha_1)\\cos(\\beta)\\cos(\\alpha_2)}{\\sinh(πx)}dx=\\int_0^\\infty \\frac{\\gamma\\cosh(\\alpha_1)\\sin(\\beta)\\sin(\\alpha_2)}{\\sinh(πx)}dx$$\n\nI want to find the dependancy of $t$ on $s$ explicitly i.e. I want to ask $t=f(s)$ (if possible)\n\nHow to achieve this?",
+  "lean": "theorem main : ∀ (s c : ℝ),\n    (∫ x in Ioi (0 : ℝ),\n      Real.exp (-s * Real.log x / 2) * Real.sinh (0 * (Real.arctan x + c)) *\n      Real.cos (0 * Real.log x / 2) * Real.cos (s * (Real.arctan x + c)) /\n      Real.sinh (Real.pi*x)) =\n    (∫ x in Ioi (0 : ℝ),\n      Real.exp (-s * Real.log x / 2) * Real.cosh (0 * (Real.arctan x + c)) *\n      Real.sin (0 * Real.log x / 2) * Real.sin (s * (Real.arctan x + c)) /\n      Real.sinh (Real.pi*x))",
+  "solution": {
+    "problem_id": "mo-393270",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199741",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:23:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:17Z"
+}

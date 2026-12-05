@@ -1,0 +1,36 @@
+{
+  "id": "mo-42696",
+  "title": "Connection between Bernoulli polynomials and polygamma function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/42696",
+  "module": "OMAStatements.S_mo_42696",
+  "file": "statements/mo-42696.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-42696.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is an intricate connection between Hurwitz Zeta and the (traditional) polygamma function: \n\n$$\\psi_n(z)=(-1)^{n+1}n!\\zeta(n+1,z)$$\n\nIf to use a generalization for Bernoulli numbers, this can be considered a formula, connecting polygamma and Bernoulli polynomials of negative order:\n\n$$\\psi_n(z)=(-1)^{n+1}n!\\frac{B_{-n}(x)}n$$ (1)\n\nAs much as this equality is impressing, it is limited as it only holds for natural n.\n\nAfter a couple of unsuccessful attempts to find a more general formula, I encountered a more natural, \"balanced\" generalization of polygamma function explained in this paper. It turned out that while the old formula still holds for natural n (since the old polygamma and balanced polygamma coincide in integer positive orders), a completely new formula connecting this balanced polygamma with Zeta and Bernoulli numbers can be derived which holds for any z:\n\n$$\\zeta(z,q)=\\frac{\\Gamma (1-z) \\left(2^{-z} \\left(\\psi \\left(z-1,\\frac{q}{2}+\\frac{1}{2}\\right)+\\psi \\left(z-1,\\frac{q}{2}\\right)\\right)-\\psi(z-1,q)\\right)}{\\ln(2)}$$\n\n$$B_z(q) = -\\frac{\\Gamma (z+1) \\left(2^{z-1} …",
+  "lean": "theorem main : ∀ (n : ℕ) (x : ℚ),\n    (Polynomial.bernoulli n).eval (1 + x) = (Polynomial.bernoulli n).eval x + n * x ^ (n - 1)",
+  "solution": {
+    "problem_id": "mo-42696",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/199721",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T20:23:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:04Z"
+}

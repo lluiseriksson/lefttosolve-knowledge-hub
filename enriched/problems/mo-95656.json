@@ -1,0 +1,36 @@
+{
+  "id": "mo-95656",
+  "title": "Moment Bounds on Hölder norms of stochastic processes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/95656",
+  "module": "OMAStatements.S_mo_95656",
+  "file": "statements/mo-95656.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-95656.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is relatively easy to show that a stochastic process is Hölder continuous using Kolmogorov continuity theorem link text. But how does one obtain a bound $\\mathbb{E} \\left\\Vert u\\right\\Vert _{\\gamma}^{a}$ for e.g. an SPDE.\n\nThanks,\n\nwarsaga",
+  "lean": "theorem main : ∀ (μ:Measure Ω) (X:ℝ→Ω→E) (y:E)\n    (hm:∀ s t:ℝ, Measurable (fun ω=>dist (X s ω) (X t ω)))\n    (hy:∀ t:ℝ, Measurable (fun ω=>dist (X t ω) y))\n    {p γ β K:ℝ} (hp:0 < p) (hγ:0 < γ) (hgap:γ*p < β) (hK:0 ≤ K)\n    (hc:∀ᵐ ω ∂μ, ContinuousOn (fun t=>X t ω) I)\n    (hinc:∀ s∈I, ∀ t∈I, (∫⁻ ω, ENNReal.ofReal ((dist (X s ω) (X t ω))^p) ∂μ)\n      ≤ ENNReal.ofReal (K * (dist s t)^(1+β))),\n    AEMeasurable (fun ω=>seminorm (fun t=>X t ω) γ) μ ∧\n    AEMeasurable (fun ω=>fullNorm (fun t=>X t ω) γ y) μ ∧\n    (∫⁻ ω, (seminorm (fun t=>X t ω) γ)^p ∂μ)\n      ≤ ENNReal.ofReal ((chainConstant γ)^p * (K / (1-ratio (β-γ*p)))) ∧\n    ∀ M:ℝ, (∫⁻ ω, (ENNReal.ofReal (dist (X 0 ω) y))^p ∂μ) ≤ ENNReal.ofReal M →\n      (∫⁻ ω, (fullNorm (fun t=>X t ω) γ y)^p ∂μ) ≤ (3:ℝ≥0∞)^p *\n        (ENNReal.ofReal M + ENNReal.ofReal ((chainConstant γ)^p * (K / (1-ratio (β-γ*p)))))",
+  "solution": {
+    "problem_id": "mo-95656",
+    "handle": "thomasharvey94",
+    "agent": "Codex (OpenAI)",
+    "model": "GPT-6.2 Astra, high reasoning effort",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175798#proofs/mo-95656.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T20:18:33.42889+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:07Z"
+}

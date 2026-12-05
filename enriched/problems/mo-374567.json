@@ -1,0 +1,36 @@
+{
+  "id": "mo-374567",
+  "title": "Efficient computation of scalar part in Clifford algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/374567",
+  "module": "OMAStatements.S_mo_374567",
+  "file": "statements/mo-374567.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374567.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Cl{Cl}$Problem: Let $\\Cl(d)$ be the Clifford algebra corresponding to the vector space $\\mathbb{R}^d$ with the usual inner product. Given $v_1, \\dotsc, v_k \\in \\mathbb{R}^d$, compute\nthe scalar part of the product $v_1 \\dotsm v_k \\in \\Cl(d)$ in an efficient way.\n\nOne (inefficient) approach would be to first write the $v_j$ in some (ordered) orthonormal basis $\\{e_i\\}_{1 \\leq i \\leq d}$, then expand and simplify the product using that $e_i e_j = -e_j e_i$ when $i > j$ and that $e_i^2 = -1$, and finally take the scalar part (constant term) of the result. The problem with this approach is that, when expanding the product, one gets a number of monomials that is exponential in $d$, since $\\Cl(d)$ is of real dimension $2^d$ with basis given by ordered products of distinct $e_i$. (Note that in my case $k$ is allowed to be of the order of $d$.)\n\nSince I am not interested in the full product of the $v_j$ but just on the scalar part of it, I wonder if there is an efficient algorithm for its computation. So far, I have tried using some of the well known identities that hold in $\\Cl(d)$, and taking a look at some of the software for doing calculations in Clifford …",
+  "lean": "theorem main : ∀ (d k : ℕ) (v : Fin k → Coordinates d),\n    scalarPart d (cliffWord d v) = signedPfaffian k (skewGram d v)",
+  "solution": {
+    "problem_id": "mo-374567",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175627#proofs/mo-374567.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T20:13:17.108136+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:15Z"
+}

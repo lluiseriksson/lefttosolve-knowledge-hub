@@ -1,0 +1,37 @@
+{
+  "id": "mo-414814",
+  "title": "Degree $8$ cyclic extension over $\\mathbb{Q}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/414814",
+  "module": "OMAStatements.S_mo_414814",
+  "file": "statements/mo-414814.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414814.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Actually I am interested in degree $ 8 $ cyclic extension over $ \\mathbb{Q} $. Let $ L $ be such extension. At first I was thinking to take basis as normal basis, as we can determine the galois group and how the group acted on $ L $ but we don't know how the multiplication can be defined. Next to make easy calculation in multiplication I take primitive element as this is simple extension but we dont know how the Galois group will act on $ L $. Then I consider a particular cyclic extension, $ \\mathbb Q(\\eta) $ where $ \\eta $ be $ 17^{\\text{th}} $ primitive roots of unity. Then by galois fundamental theorem we have an extension(cyclic Galois) $ L $ over $ \\mathbb{Q} $ of degree $ 8 $. Now in this extension we can determine the multiplication rule and the action of galois group also, but multiplication between two elements like $b $ and $\\sigma(b)$ are so much calculative. So does there any cyclic extension $ L $ over $ \\mathbb{Q} $ where we know the multiplication rule and also the galois group action and also the calculation is easier. I.e we can calculate the term $ b\\sigma(b) $ easily where $ b \\in L $.",
+  "lean": "theorem main : ∃ L : IntermediateField ℚ Ambient, IsGalois ℚ L ∧ Module.finrank ℚ L = 8 ∧\n    ∃ (σ : L ≃ₐ[ℚ] L) (e : ZMod 17 → L) (B : Module.Basis (Fin 8) ℚ L),\n      (∀ τ : L ≃ₐ[ℚ] L, ∃ k : ℕ, τ = σ^k) ∧ (∀ i, B i = e (index i)) ∧\n      e 0 = 2 ∧ ((∑ i, B i) = -1) ∧ (∀ i, e (-i) = e i) ∧\n      (∀ i j, e i*e j = e (i+j)+e (i-j)) ∧ (∀ i, σ (e i) = e (3*i)) ∧\n      ∀ b : Fin 8 → ℚ, let x := ∑ i, b i • B i\n        x*σ x = ∑ i, ∑ j, (b i*b j) • (e (index i+3*index j)+e (index i-3*index j))",
+  "solution": {
+    "problem_id": "mo-414814",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175654#proofs/mo-414814.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:13:39.725345+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:12Z"
+}

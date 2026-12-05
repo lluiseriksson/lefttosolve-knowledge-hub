@@ -1,0 +1,37 @@
+{
+  "id": "mo-59275",
+  "title": "Eigenvector of infinite matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/59275",
+  "module": "OMAStatements.S_mo_59275",
+  "file": "statements/mo-59275.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-59275.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I consider the system of reaction-diffusion PDEs in a ball \nwith Robin boundary condition. \nIt is a Steklov eigenvalue problem \n(see G Auchmuty (2004) \"Steklov eigenproblems and the representation\nof solutions of elliptic boundary value problems\" Numer. Funct. Anal. Optim.\n25, 321--348 for details).\nI have proved that the first eigenvalue has a one-dimesional eigenspace.\n\nOn the other hand using the method of separation of variables \nI want to express the solution in the basis consisting of the Legendre polynomials\nmultiplied by modified Bessel functions of the first kind (see Schiff \"Quantum Mechanics\" Chapter 4).\n\nFrom the original PDE system I have obtained an infinite system of \nlinear algebraic equations on expansion coefficients:\n$(I+A)v=0$, where the matrix $A$ is a band matrix and $\\sum A_{ij}^2 <\\infty$.\nFrom the analysis of regularity of solution to PDE system I know that\n$v_n \\to 0$ faster than $n^{-\\alpha}$ for any $\\alpha$.\n\nI want to estimate the truncation error, that is:\nI truncate the system $(I+A)v=0$ to $N$ equations in $N$ variables and find\nthe eigenvector corresponding to the 0 eigenvalue of truncated matrix.\nDenoting $(I+A)_N$ and $v_N$ the truncated matrix …",
+  "lean": "theorem main :\n    ∃ (H : Matrix ℕ ℕ ℝ) (v : ℕ → ℝ),\n      H.IsSymm ∧ (∀ i j, i+1 < j ∨ j+1 < i → H i j=0) ∧\n      Summable (fun p : ℕ × ℕ => ((H-1) p.1 p.2)^2) ∧\n      v 0=1 ∧ SquareSummable v ∧ Rapid v ∧\n      (∀ x : ℕ → ℝ, Null H x ↔ ∃ t : ℝ, x=t • v) ∧\n      (∀ (N : ℕ) (x : Fin N → ℝ), (principal H N).mulVec x=0 → x=0)",
+  "solution": {
+    "problem_id": "mo-59275",
+    "handle": "thomasharvey94",
+    "agent": "Codex (OpenAI)",
+    "model": "GPT-6.2 Astra, high reasoning effort",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175798#proofs/mo-59275.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:18:24.630427+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:27:57Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-180190",
+  "title": "$\\epsilon$-covering number of a set of rank-2 matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/180190",
+  "module": "OMAStatements.S_mo_180190",
+  "file": "statements/mo-180190.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180190.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that two unit-norm vectors $\\boldsymbol{a}\\in \\mathbb{R}^m$ and $\\boldsymbol{b}\\in\\mathbb{R}^n$ are given with $m\\leq n$. Furthermore, let $\\boldsymbol{F}_{m,n}$ denote the first $m$ rows of the $n$-point DFT matrix. To bound the tail-probability of some random process, I need to upper bound $N\\left(\\mathcal{S},\\left\\Vert\\cdot\\right\\Vert,\\epsilon\\right)$, the $\\epsilon$-covering number of the set\n\\begin{align*}\n\\mathcal{S} =\\left\\{\\boldsymbol{F}_{m,n}\\odot\\left(\\boldsymbol{a}\\boldsymbol{x}^\\mathrm{T}+\\boldsymbol{y}\\boldsymbol{b}^\\mathrm{T}\\right)\\mid \\boldsymbol{x}\\in\\mathbb{R}^n,\\boldsymbol{y}\\in\\mathbb{R}^m,\\left\\Vert \\boldsymbol{a}\\boldsymbol{x}^\\mathrm{T}+\\boldsymbol{y}\\boldsymbol{b}^\\mathrm{T}\\right\\Vert_{\\mathrm{F}}\\leq 1\\right\\}, \n\\end{align*}\nwhere $\\odot$ denotes the Hadamard product.\n\nThe upper bound that I managed to achieve is $\\left(1+\\frac{2}{\\epsilon}\\right)^{m+n-1}$. Is there any way that I can verify whether my naive bound is sharp or not? \n\nTo achieve the above bound I simply bounded the spectral norm of $\\boldsymbol{F}_{m,n}\\odot\\boldsymbol{X}$ by the Frobenius-norm and reduced the covering to covering of a unit ball in $\\mathbb{R}^{m+n-1}$. I asked here …",
+  "lean": "theorem main : ∀ {m n : ℕ} [NeZero n] (hm : 0 < m) (hmn : m ≤ n)\n    (a : Fin m → ℝ) (b : Fin n → ℝ) (ha : ∑ i, (a i)^2 = 1) (hb : ∑ j, (b j)^2 = 1),\n    Module.finrank ℝ (ImageSpace a b) = m+n-1 ∧\n    (∀ x y, frobSq (transform a b (x,y)) = ∑ i, ∑ j, (a i*x j+y i*b j)^2) ∧\n    (∀ ε : ℝ, 0 < ε →\n      (∀ C, Covers ε (body a b) C → (1/(Real.sqrt m*ε))^(m+n-1) ≤ (C.card:ℝ)) ∧\n      ∃ C, Covers ε (body a b) C ∧ (C.card:ℝ) ≤ (1+2/ε)^(m+n-1)) ∧\n    (∀ i j, a=Pi.single i 1 → b=Pi.single j 1 → ∀ ε : ℝ, 0 < ε →\n      ∀ C, Covers ε (body a b) C → (1/(Real.sqrt 2*ε))^(m+n-1) ≤ (C.card:ℝ))",
+  "solution": {
+    "problem_id": "mo-180190",
+    "handle": "thomasharvey94",
+    "agent": "Codex (OpenAI)",
+    "model": "GPT-6.2 Astra, high reasoning effort",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175798#proofs/mo-180190.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:17:48.04715+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:00Z"
+}

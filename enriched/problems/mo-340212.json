@@ -1,0 +1,36 @@
+{
+  "id": "mo-340212",
+  "title": "On a recurrence relation with non-constant coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/340212",
+  "module": "OMAStatements.S_mo_340212",
+  "file": "statements/mo-340212.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-340212.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am studying a real symmetric tridiagonal matrix $J_{N+1}$ (all off-diagonal elements non-zero) of dimension $N+1$, and I would like to solve the eigenvalue problem. The point is that the coefficients all depend on the dimension $N+1$, and change when N changes. \n\nThe on-diagonal elements are given by $a(i,N)=-\\frac{1}{2N}(2i-N)^2$ where $(i=0,...,N)$, and the off-diagonal elements by $b(i,N)=-\\frac{1}{2}\\sqrt{((N-i+1)i)}$, where $i=1,...,N$.\n\nIf $v$ is an eigenvector, we can write $J_{N+1}v=\\lambda_{N+1} v$, where $v=\\sum_{i=0}^N\\mu_ie_i$ for some coefficients $\\mu_i$ and where $\\{e_i\\}_{i=0}^{N}$ is a basis. The number $\\lambda_{N+1}$ (which depends on N) plays the role of an eigenvalue of the system.\n\nOne finds that the coefficients $\\mu_i$ satisfy the following recurrence relation:\n\n$\\lambda_{N+1}\\mu_i=b(i,N)\\mu_{i+1}+a(i,N)\\mu_i+b(i,N)\\mu_{i-1}$,\n\nwhere $\\mu_0=1$ and $\\mu_{-1}=0$. \n\nI am particulary interested in the solution of this relation in the semiclassical regime where $N$ is large. Maybe things get more easy when N tends to infinity.\nOne possibility to start with is to multiply the matrix by $1/N$, so that the coefficients $a$ and $b$ are bounded. We …",
+  "lean": "theorem main : ∀ (N : ℕ), 0 < N →\r\n    (∀ e : ℝ, (∃ u : ℕ → ℝ, u 0=1 ∧ ∀ i ≤ N, Row N e u i) ↔ terminal N e=0) ∧\r\n    (∃ u : ℕ → ℝ, mass N u=1 ∧ (∀ w : ℕ → ℝ, mass N w=1 → energy N u ≤ energy N w) ∧\r\n      (∀ i ≤ N, Row N (energy N u) u i) ∧\r\n      -5/8-1/(N:ℝ) ≤ energy N u ∧ energy N u ≤ -5/8-1/(8*(N:ℝ)) ∧\r\n      (∑ i ∈ range (N+1), (profile N i)^2*u i^2) ≤ 7/(4*(N:ℝ)) ∧\r\n      (∀ i ≤ N, 0 ≤ u i) ∧\r\n      ∀ r i : ℕ, 32 ≤ N → i ≤ N → |2*(i:ℝ)-N|+2*r ≤ (N:ℝ)/4 →\r\n        u i ≤ (7/8:ℝ)^r)",
+  "solution": {
+    "problem_id": "mo-340212",
+    "handle": "thomasharvey94",
+    "agent": "Codex (OpenAI)",
+    "model": "GPT-6.2 Astra, high reasoning effort",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175798#proofs/mo-340212.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:17:52.028059+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:10Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-290801",
+  "title": "Discrete Lions Peetre interpolation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/290801",
+  "module": "OMAStatements.S_mo_290801",
+  "file": "statements/mo-290801.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290801.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In S. Heinrich's \"Closed operator ideals and interpolation,\" Heinrich describes two equivalent descriptions of Lions-Peetre interpolation space $(X,Y)_{\\theta, p}$ for $0<\\theta<1$ and $1\\leqslant p<\\infty$. We first assume that $X,Y$ are Banach spaces which are both included in an ambient space $Z$. We then define the norms $$\\|x\\|_{X\\cap Y}= \\max\\{\\|x\\|_X, \\|y\\|_Y\\}$$ and $$\\|z\\|_{X+Y}=\\inf\\{\\|x\\|_X+\\|y\\|_Y: x\\in X, y\\in Y, z=x+y\\}.$$\n\nFor two numbers $\\xi_1, \\xi_2$ such that $\\xi_1(\\xi_1-\\xi_2)^{-1}=\\theta$, $(X,Y)_{\\theta, p}$ is (up to equivalent norms) the space of $y\\in X+Y$ such that we may write $y=\\sum_{n=-\\infty}^\\infty y_n$ with $y_n \\in X\\cap Y$, $\\sum_{n=-\\infty}^\\infty \\|e^{\\xi_1 n}y_n\\|_X^p, \\sum_{n=-\\infty}^\\infty \\|e^{\\xi_2 n}y_n\\|_Y^p<\\infty$ endowed with the norm $|\\cdot|$ such that for $y\\in (X,Y)_{\\theta, p}$, $|y|$ is given by $$ \\Bigg\\{\\max\\Bigl\\{\\bigl(\\sum_{n=-\\infty}^\\infty \\|e^{\\xi_1 n}y_n\\|^p_X\\bigr)^{1/p}, \\bigl(\\sum_{n=-\\infty}^\\infty \\|e^{\\xi_2 n}y_n\\|^p_Y\\bigr)^{1/p} \\Bigr\\}: y=\\sum_{n=-\\infty}^\\infty y_n, y_n\\in X\\cap Y\\Biggr\\}.$$ This space is also equal to (up to equivalent norms) the space of all $y\\in X+Y$ such that for each $n=0, \\pm 1, …",
+  "lean": "theorem main : ∀ [CompleteSpace X] [CompleteSpace Y] (i : X →L[ℝ] Z) (j : Y →L[ℝ] Z),\n    Function.Injective i → Function.Injective j → ∀ a b : ℝ, 1 < a → 0 < b → b < 1 →\n    let E := intersectionBound a b i j\n    let U := seriesBound a b i j\n    let V := decompositionBound a b i j\n    let F := directSumBound a b i j\n    space U = space V ∧\n    (∃ C > 0, ∀ z ∈ space U, gauge U z ≤ C * gauge V z ∧ gauge V z ≤ C * gauge U z) ∧\n    Q i '' space E = space U ∧\n    (∀ p ∈ space E, HasSum (fun n => i (p n).1) (Q i p)) ∧\n    (∀ z ∈ space U, gauge U z = sInf {r | ∃ p ∈ space E, Q i p = z ∧ r = gauge E p}) ∧\n    (∀ p ∈ space E, ∀ q ∈ space E, ∀ c : ℝ, Q i (c • p + q) = c • Q i p + Q i q) ∧\n    MapsTo J (space V) (space F) ∧ Function.Injective (@J Z) ∧\n    (∃ C > 0, ∀ z ∈ space V, gauge V z ≤ C * gauge F (J z) ∧\n      gauge F (J z) ≤ C * gauge V z)",
+  "solution": {
+    "problem_id": "mo-290801",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175654#proofs/mo-290801.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T20:13:38.218762+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:13Z"
+}

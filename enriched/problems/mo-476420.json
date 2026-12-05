@@ -1,0 +1,37 @@
+{
+  "id": "mo-476420",
+  "title": "Convolution of a bounded function and measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/476420",
+  "module": "OMAStatements.S_mo_476420",
+  "file": "statements/mo-476420.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476420.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a function $f\\in L^\\infty(\\mathbb{R}^n)$ and a family of Radon measure $\\mu_\\alpha$, under what condition do we have $f*\\mu_\\alpha$ equi-continuous?\n\nOne condition I know is if $\\mu_\\alpha$ has a density $g_\\alpha$, where $|g_\\alpha| \\leq g$ and $g\\in L^1$, then this property holds. This is a result of Lemma 4.1 in Luis Caffarelli and Luis Silvestre, Regularity theory for fully nonlinear integrodifferential\nequations (https://arxiv.org/pdf/0709.4681).\n\nMy question is what is the equivalent condition one can impose without using the existence of such densities?\n\nA related post is Convolution of a continuous function and a finitely additive measure.",
+  "lean": "theorem main : ∀ (n:ℕ) {ι:Type*} (μ:ι→Measure (E n)) [∀ i, IsFiniteMeasure (μ i)]\n    {M:ℝ}, 0 ≤ M → (∀ i, (μ i).real univ ≤ M) →\n    (BoundedBorelTests μ ↔ SetTests μ) ∧ (SetTests μ → ∀ i, μ i ≪ volume)",
+  "solution": {
+    "problem_id": "mo-476420",
+    "handle": "thomasharvey94",
+    "agent": "Codex (OpenAI)",
+    "model": "GPT-6.2 Astra, high reasoning effort",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175798#proofs/mo-476420.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T20:17:55.598788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:09Z"
+}

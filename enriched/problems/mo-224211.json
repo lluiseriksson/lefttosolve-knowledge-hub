@@ -1,0 +1,36 @@
+{
+  "id": "mo-224211",
+  "title": "Comparison of Constrained Optimization Methods",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/224211",
+  "module": "OMAStatements.S_mo_224211",
+  "file": "statements/mo-224211.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-224211.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to solve a constrained optimization problem using filter methods and came across two papers on the topic that I am having some problems with. The original filter method paper is the following: Fletcher & Leyffer (2002) and the paper I am trying to compare it against is Pericaro, et al (2013).\n\nNow, where I am struggling is with convincing myself that the two algorithms outlined are the same thing (I think they are not, but I was told that is not the case). \n\nMore specifically, I want to know if the Algorithm 1 in both papers produce the same filter result. I am completely comfortable with the Fletcher and Leyffer idea of the filter, but when I read the Pericaro paper I have no idea how they are keeping track of the points. \n\nFor example, Fletcher and Leyffer say that we add a point $x^{k+1}$ to the filter if it belongs to the set of all non-dominated points. That's easy to check but (in my mind) requires looking at both $f$ and $h$.\n\nHowever, in the Pericaro paper, their filter update step in Algorithm 1 only checks that $f(x^{k+1})<f(x^k)$. Don't we need to also check some condition on $h$ as well?\n\nThis is where I am confused more so, is understanding Pericaro's …",
+  "lean": "theorem main :\n    (∀ d ∈ Set.Icc (-1 : ℝ) 1, d ≠ 1 → model 1 < model d) ∧\n    ∀ r : Rule, ∃ x₁ z : ℝ,\n      x₁ = 1 ∧ allowed ∅ (values x₁) ∧\n      generalAllowed r (1/2) ∅ (values 0) (values x₁) ∧\n      basicUpdate ∅ (values x₁) ≠\n        generalUpdate values r (1/2) ∅ (values 0) (values x₁) ∧\n      allowed (basicUpdate ∅ (values x₁)) (values z) ∧\n      ¬ generalAllowed r (1/2)\n        (generalUpdate values r (1/2) ∅ (values 0) (values x₁)) (values x₁) (values z)",
+  "solution": {
+    "problem_id": "mo-224211",
+    "handle": "pq321",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175696#proofs/mo-224211.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T20:16:59.267324+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:19Z"
+}

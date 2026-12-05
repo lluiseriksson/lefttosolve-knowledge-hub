@@ -1,0 +1,36 @@
+{
+  "id": "mo-119023",
+  "title": "Families of triangulations of polygons in the plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/119023",
+  "module": "OMAStatements.S_mo_119023",
+  "file": "statements/mo-119023.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-119023.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P$ be a polygon in the plane. An \"efficient\" triangulation of $P$ is one that introduces no new vertices. We require that all introduced edges be straight and inside $P$. Every polygon in the plane has at least one efficient triangulation.\n\nLet $R$ be a regular polygon with $n$ sides and think of it as the archetypical polygon with $n$ sides. Let $F$ be a family of efficient triangulations of $R$. We call $F$ \"realizable\" if there is a polygon $P$ with $n$ sides and an isomorphism of $R$ to $P$ as polygons so that the family $F$ is carried exactly to the set of efficient triangulations of $P$.\n\nIs there a reasonable characterization of realizable families?",
+  "lean": "theorem main : ∀ (n : ℕ) (F : Finset Tri), Realizable n F ↔\r\n    ∃ (p : ℕ → Point) (C : ℕ → ℕ → ℕ), SimpleCCW n p ∧ Counts n p C ∧\r\n      (∀ t ∈ F, Fits p 0 (n-1) t) ∧ C 0 (n-1) = F.card",
+  "solution": {
+    "problem_id": "mo-119023",
+    "handle": "thomasharvey94",
+    "agent": "Codex (OpenAI)",
+    "model": "GPT-6.2 Astra, high reasoning effort",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175798#proofs/mo-119023.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T20:17:46.040192+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:11Z"
+}

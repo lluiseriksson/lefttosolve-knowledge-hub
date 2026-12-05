@@ -1,0 +1,36 @@
+{
+  "id": "mo-306100",
+  "title": "Elliptic-type integral with nested radical",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/306100",
+  "module": "OMAStatements.S_mo_306100",
+  "file": "statements/mo-306100.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306100.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let:\n\n$$Q(A,Y) = Y^4-2 Y^2+2 A Y \\sqrt{1-Y^2}-A^2+1$$\n\nI’m curious as to whether it’s possible to find a closed-form solution for:\n\n$$I(A)=\\int_{Y_1(A)}^{Y_2(A)} \\frac{1}{\\sqrt{\\left(1-Y^2\\right) Q(A,Y)}}\\,dY\\\\\n= \\int_{\\sin^{-1}(Y_1(A))}^{\\sin^{-1}(Y_2(A))}\\frac{2 \\sqrt{2}}{\\sqrt{3-8 A^2+8 A \\sin (2 \\theta )+4 \\cos (2 \\theta )+\\cos (4 \\theta )}}\\,d\\theta$$\n\nwhere $0 \\le A \\le \\frac{3 \\sqrt{3}}{4}$ and $-1\\le Y_1(A), Y_2(A) \\le 1$ are the real zeroes of $Q(A,Y)$.\n\nI know a re-parameterisation that makes the zeroes a bit less messy than they would be in terms of $A$. If we set:\n\n$$A(a) = \\frac{\\sqrt{a^3 (a+2)^3}}{2 (a+1)}$$\n\nwith $0 \\le a \\le 1$ then we have:\n\n$$Y_{1,2}(a) = \\frac{a^2+a\\mp (a+2) \\sqrt{1-a^2}}{2 (a+1)}$$\n\nI’m not sure if there is any way to explicitly introduce these known zeroes into the integrand, as one could do if $Q(A,Y)$ were a polynomial. I do have the following relation:\n\n$$Q(A,Y)\\,Q(-A,Y)\\\\\n = Q(A,Y)\\,Q(A,-Y)\\\\\n=\\left(Y^4-2 Y^2+2 A Y \\sqrt{1-Y^2}-A^2+1\\right)\\left(Y^4-2 Y^2-2 A Y \\sqrt{1-Y^2}-A^2+1\\right)\\\\\n= P(A,Y)\\,P(A,-Y)$$\nwhere:\n$$P(A,Y) = Y^4+2Y^3-2Y+A^2-1\\\\\nP(A(a),Y)= (Y-Y_1(a))\\,(Y-Y_2(a))\\,\\left(Y^2+(a+2)Y+\\frac{a (a+2)^2+2}{2 …",
+  "lean": "theorem main :\n    (∀ A : ℝ, 0 ≤ A → A ≤ 3 * Real.sqrt 3 / 4 →\n      ∃ a ∈ Set.Icc (0 : ℝ) 1, parameter a = A) ∧\n    (∀ a : ℝ, 0 < a → a < 1 →\n      IntervalIntegrable (integrand a) volume (zLeft a) (zRight a) ∧\n      (∫ y in zLeft a..zRight a, integrand a y) = closedForm a) ∧\n    (¬ IntervalIntegrable (integrand 0) volume (zLeft 0) (zRight 0)) ∧\n    ((∫ y in zLeft 1..zRight 1, integrand 1 y) = 0) ∧\n    Tendsto (fun a : ℝ => ∫ y in zLeft a..zRight a, integrand a y)\n      (𝓝[<] (1 : ℝ)) (𝓝 (2 * Real.pi / 3))",
+  "solution": {
+    "problem_id": "mo-306100",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175627#proofs/mo-306100.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T20:13:14.069196+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:02Z"
+}

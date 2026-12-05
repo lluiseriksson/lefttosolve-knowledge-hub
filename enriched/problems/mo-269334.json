@@ -1,0 +1,36 @@
+{
+  "id": "mo-269334",
+  "title": "Minimum number of edges to add in order to have a biclique cover",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/269334",
+  "module": "OMAStatements.S_mo_269334",
+  "file": "statements/mo-269334.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269334.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a bipartite graph G and a number N, what's the minimum number of edges I have to add to G in order to be able to cover the resulting graph with no more than N complete bipartite subgraphs?\n\nFor example, consider the bipartite graph A1 - B1, A1 - B2, A1 - B3, A2 - B1, A2 - B3, A3 - B1, A3 - B2, A3 - B3, A4 - B4, A4 - B5, A5 - B4, and N = 2. The answer would be 2, because by adding A2 - B2 and A5 - B5, I can cover the graph with the biclique (A1 A2 A3 x B1 B2 B3) and (A4 A5 x B4 B5).\n\nI can't seem to find the class of problems this is called - everything I find is about covering with subgraphs, but I actually want an over-cover while creating few extra edges. Anybody enlighten me? :)",
+  "lean": "theorem main : ∀ (m n N : ℕ) (E : Finset (Fin m × Fin n)) (k : ℕ),\n    minimumAdded E N ≤ (k : WithTop ℕ) ↔\n      ∃ (F : Finset (Fin m × Fin n))\n        (A : Fin N → Finset (Fin m)) (B : Fin N → Finset (Fin n)),\n        E ⊆ F ∧ (F \\ E).card ≤ k ∧\n          F = univ.biUnion fun i => A i ×ˢ B i",
+  "solution": {
+    "problem_id": "mo-269334",
+    "handle": "JaviSoto",
+    "agent": "claude-code",
+    "model": "Opus 5.5 High",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/192008",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T20:12:20.7162+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T20:28:01Z"
+}
