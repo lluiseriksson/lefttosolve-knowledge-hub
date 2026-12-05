@@ -1,0 +1,36 @@
+{
+  "id": "mo-308418",
+  "title": "Invariance of simple functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/308418",
+  "module": "OMAStatements.S_mo_308418",
+  "file": "statements/mo-308418.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-308418.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(A(s),D(A(s)))_{s\\in\\mathbb{R}}$ be a family of unbounded operators on a Banach space $X$ and $g:\\mathbb{R}\\rightarrow X$ be a simple function, i.e.,\n\\begin{align*}\ng=\\sum_{i=1}^n{x_i\\textbf{1}_{B_i}},\n\\end{align*}\nwhere $n\\in\\mathbb{N}$ and $x_i\\in\\bigcap_{s\\in\\mathbb{R}}{D(A(s))}$ (say the intersection is \"large\" in some sense), $B_i\\in\\mathcal{B}(\\mathbb{R})$ for each $1\\leq i\\leq n$ and $\\mathcal{B}(\\mathbb{R})$ the Borel $\\sigma$-algebra. When now applying the family $(A(s),D(A(s)))_{s\\in\\mathbb{R}}$ to $g$ pointwise, i.e.,\n$$h(s):=A(s)g(s)=\\sum_{i=1}^n{A(s)x_i\\textbf{1}_{B_i}(s)},$$\nthen $h$ has not to be a simple function anymore, has it? Is there any simple criterion which can decide whether such a family of unbounded operators leaves the simple functions invariant?\n\nThank you in advance.",
+  "lean": "theorem main :\n    ∀ (𝕜 E : Type) [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]\n        [CompleteSpace E] (D : ℝ → Submodule 𝕜 E)\n        (A : (s : ℝ) → D s →ₗ[𝕜] E),\n        (∀ s : ℝ, ¬ ∃ C : ℝ, ∀ v : D s, ‖A s v‖ ≤ C * ‖(v : E)‖) →\n        ∀ (n : ℕ) (x : Fin n → E) (B : Fin n → Set ℝ)\n          (hx : ∀ (i : Fin n) (s : ℝ), x i ∈ D s),\n          (∀ i, MeasurableSet (B i)) →\n          ∃ h : MeasureTheory.SimpleFunc ℝ E, ∀ s : ℝ,\n            h s = ∑ i : Fin n, (B i).indicator (fun t => A t ⟨x i, hx i t⟩) s",
+  "solution": {
+    "problem_id": "mo-308418",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172907",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:39:16.748972+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:57:20Z"
+}

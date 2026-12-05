@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2403.19237",
+  "title": "Extreme change-point detection",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2403.19237",
+  "module": "OMAStatements.S_arxiv_2403_19237",
+  "file": "statements/arxiv-2403.19237.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2403.19237.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that this result holds for general probability distributions and, furthermore, that the nearest-neighbor rule is optimal in this setting, i.e., no other rule can do better than it if we do not know the distributions or do not know their parameters, or both.\n\nWe examine rules for predicting whether a point in $\\mathbb{R}$ generated from a 50-50 mixture of two different probability distributions came from one distribution or the other, given limited (or no) information on the two distributions, and, as clues, one point generated randomly from each of the two distributions. We prove that nearest-neighbor prediction does better than chance when we know the two distributions are Gaussian densities without knowing their parameter values. We conjecture that this result holds for general probability distributions and, furthermore, that the nearest-neighbor rule is optimal in this setting, i.e., no other rule can do better than it if we do not know the distributions or do not know their parameters, or both.",
+  "lean": "theorem main : ∀ (P Q : Measure ℝ), IsProbabilityMeasure P → IsProbabilityMeasure Q →\n    P ≠ Q → 1/2 < accuracy P Q nearest ∧\n      ∀ ψ : Rule, Measurable ψ → (∀ t, ψ t ∈ Set.Icc 0 1) → accuracy P Q ψ ≤ accuracy P Q nearest",
+  "solution": {
+    "problem_id": "arxiv-2403.19237",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172563",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-05T02:35:41.997217+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:57:24Z"
+}

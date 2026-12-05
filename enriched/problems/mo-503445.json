@@ -1,0 +1,36 @@
+{
+  "id": "mo-503445",
+  "title": "The Nash equilibrium of an attack-defense game with infinite energy levels",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/503445",
+  "module": "OMAStatements.S_mo_503445",
+  "file": "statements/mo-503445.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503445.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is not hard to find the Nash-equilibrium of an attack-defense game with finite energy levels by solving a finite number of equations, but how to solve an infinite number of equations?\n\nIn this game, both players have an energy system, and they both start with 2 energy points. Each player has three strategies: Gather (which can be initiated without requiring any energy), Attack (which requires at least 2 energy points to initiate), and Defend (which requires at least 1 energy point to initiate). In each round, players make their moves simultaneously. If both players choose to Gather, they each gain 1 energy point. If both players choose to Attack, they each lose 2 energy points. If both players choose to Defend, they each lose 1 energy point. If one player chooses to Gather and the other chooses to Attack, the attacking player wins the game. If one player chooses to Gather and the other chooses to Defend, the gathering player gains 1 energy point, while the defending player loses 1 energy point. If one player chooses to Attack and the other chooses to Defend, the attacking player loses 2 energy points, and the defending player loses 1 energy point.\n\nNumerical method shows that …",
+  "lean": "theorem main :\n    (∃ (v : State → ℝ) (σ τ : State → Move → ℝ), IsSolution v σ τ) ∧\n      ∀ (v : State → ℝ) (σ τ : State → Move → ℝ), IsSolution v σ τ →\n        ∀ N : ℕ, (∃ t, Reach σ τ t ∧ N ≤ t.1) ∧ (∃ t, Reach σ τ t ∧ N ≤ t.2)",
+  "solution": {
+    "problem_id": "mo-503445",
+    "handle": "TeranUpchurch",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon (High)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193789",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:43:06.111712+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:57:13Z"
+}

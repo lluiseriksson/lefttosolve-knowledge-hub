@@ -1,0 +1,36 @@
+{
+  "id": "mo-299915",
+  "title": "Hunting for holomorphic functions part 2: this time with non-local boundary condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/299915",
+  "module": "OMAStatements.S_mo_299915",
+  "file": "statements/mo-299915.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-299915.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow-up to Looking for holomorphic function on a sector with specified boundary behavior. There I was looking for a holomorphic function on a sector with real boundary condition on one boundary ray and a condition on its norm on the other boundary ray. Alexandre Eremenko gave a complete and very nice answer to that question. This time, I'm looking for a similar function but where there is now a non-local boundary condition on its norm.\n\nFix $h \\in (0,\\pi/2)$. I am trying to explicitly exhibit a nonconstant \nholomorphic function $f: \\Sigma \\to \\mathbb{C}$, where $\\Sigma$ is the punctured first quadrant\n\n$$\\Sigma := \\{z \\in \\mathbb{C} \\:|\\: z \\neq 0, 0 \\leq \\arg z \\leq \\pi/2\\},$$\n\nand where we require f to satisfy the following conditions on $\\partial\\Sigma$:\n\n• $f(x) \\in \\mathbb{R}$ for $x \\in \\mathbb{R}_+$.\n\n• $2|f(ix)|^2 = |f(e^{ih}x)|^2+1$ for $x \\in \\mathbb{R}_+$.\n\nIn the linked question, any two satisfactory functions were related by multiplication by a Blaschke product; in this case, there does not seem to be a similar way to go from knowing one satisfactory function to knowing all of them.",
+  "lean": "theorem main :\n    ∀ h : ℝ, 0 < h → h < Real.pi / 2 →\n      let f := exhibitedFunction h\n      (∃ (U : Set ℂ) (g : ℂ → ℂ),\n        IsOpen U ∧ puncturedQuadrant ⊆ U ∧ DifferentiableOn ℂ g U ∧\n          Set.EqOn g f puncturedQuadrant) ∧\n      (∃ z ∈ puncturedQuadrant, ∃ w ∈ puncturedQuadrant, f z ≠ f w) ∧\n      (∀ x : ℝ, 0 < x → (f (x : ℂ)).im = 0) ∧\n      (∀ x : ℝ, 0 < x →\n        2 * ‖f (Complex.I * (x : ℂ))‖ ^ 2 =\n          ‖f (Complex.exp (Complex.I * (h : ℂ)) * (x : ℂ))‖ ^ 2 + 1)",
+  "solution": {
+    "problem_id": "mo-299915",
+    "handle": "CoyStan",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13078#proofs/mo-299915.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:42:29.632097+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:57:13Z"
+}

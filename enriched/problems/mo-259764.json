@@ -1,0 +1,37 @@
+{
+  "id": "mo-259764",
+  "title": "A relation between ideals and annihilators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/259764",
+  "module": "OMAStatements.S_mo_259764",
+  "file": "statements/mo-259764.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259764.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a commutative reduced ring with identity with the property that if $I$ and $J$ are two ideals of $R $ such that if $I+J$ is not contained in any minimal prime ideal, then there exist ideals $I'$ and $J'$ of $R$ such that $I'J'=0$ and the ideals $I+I'$ and $J+J'$ are not contained in any minimal prime ideal. \n\nIs there any characterization for such a ring? Or\n\nIs there a reduced ring that dose not have this property?\n\nNote that clearly Noetherian rings have this property.",
+  "lean": "theorem main : ∀ (R : Type*) [CommRing R] [IsReduced R],\n    (∀ I J : Ideal R, avoids (I ⊔ J) → ∃ A B : Ideal R, A * B = ⊥ ∧ avoids (I ⊔ A) ∧ avoids (J ⊔ B)) ↔ NormalSpace (MinSpec R)",
+  "solution": {
+    "problem_id": "mo-259764",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-259764.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:06:38.297502+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:57:18Z"
+}

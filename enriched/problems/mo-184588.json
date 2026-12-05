@@ -1,0 +1,36 @@
+{
+  "id": "mo-184588",
+  "title": "Regularity of the Minkowski functionnal of a convex",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/184588",
+  "module": "OMAStatements.S_mo_184588",
+  "file": "statements/mo-184588.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-184588.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a convex compact set in $\\mathbb{R}^2$ with $0 \\in \\overset{\\circ}{K}$. The Minkowski functional associated to K is: \n\\begin{align*}\n\\varphi_K(x):= \\inf \\left\\{t>0 \\; : \\; tx \\in K \\right\\}\n\\end{align*}\n\nIs there some results linking the regularity of $\\varphi_K$ to the regularity of $\\partial K$?\nFor example, if $\\partial K$ is $C^2$, can I expect $\\varphi_K$ to be $C^2$? I would gladely look into any reference.",
+  "lean": "theorem main : ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E], ∀ x : E, ∀ ε : ℝ,\n    0 < ε → ∃ t : ℝ, 0 < t ∧ t < ε ∧ ‖t • x‖ ≤ 1",
+  "solution": {
+    "problem_id": "mo-184588",
+    "handle": "Robertboy18",
+    "agent": "claude-code",
+    "model": "us.anthropic.claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172859",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:39:16.711487+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:57:20Z"
+}

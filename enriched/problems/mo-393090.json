@@ -1,0 +1,36 @@
+{
+  "id": "mo-393090",
+  "title": "Does an interior point necessarily pass through the boundary under a homotopy?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/393090",
+  "module": "OMAStatements.S_mo_393090",
+  "file": "statements/mo-393090.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393090.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It's a straightforward exercise to show that if a point moves continuously from the inside of a set to the outside, it necessarily passes through the topological boundary of the set. This question is about what happens if the point stays fixed and the set moves under a homotopy.\n\nTo make this precise, let $M$ be a contractible manifold (without boundary). Let $K\\subseteq M$ be compact. Let $x_0\\in K$. Let $F\\colon [0,1]\\times M\\rightarrow M$ be a homotopy such that $F(0,\\cdot)$ is identity, and $x_0\\notin F(1,K)$. Does there exist $t$ such that $x_0\\in F(t,\\partial K)$, where $\\partial K$ is the topological boundary of $K$?\n\nWhat makes this difficult is I am interested in the image of the boundary, not the boundary of the image. Perhaps another way of phrasing this problem is: If we remove the point $x_0$, does $\\partial K$ necessarily become non-nullhomotopic?",
+  "lean": "theorem main : ∀ (f : ℝ → ℝ) (a b x : ℝ),\n    ContinuousOn f (Set.Icc 0 1) → f 0 = 0 → a ≤ x → x ≤ b →\n    (x < a+f 1 ∨ b+f 1 < x) →\n    ∃ t ∈ Set.Icc 0 1, x = a+f t ∨ x = b+f t",
+  "solution": {
+    "problem_id": "mo-393090",
+    "handle": "drdedge",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172726",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T02:35:42.355248+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:57:23Z"
+}

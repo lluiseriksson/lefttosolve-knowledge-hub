@@ -1,0 +1,36 @@
+{
+  "id": "mo-428725",
+  "title": "How many equilaterals have vertices intersections of angle trisectors of a triangle?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/428725",
+  "module": "OMAStatements.S_mo_428725",
+  "file": "statements/mo-428725.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-428725.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The celebrated Morley’s theorem ensures that the interior trisectors, proximal to sides respectively, meet at vertices of an equilateral.\n\nIn the paper Trisectors like Bisectors with Equilaterals instead of Points it is shown that, among all triangles with vertices intersections of interior trisectors, only the Morley’ s theorem triangle is equilateral.\n\nBut each angle has 6 trisectors, as there are two more angles outside it. Thus, for the 6 trisectors of each angle of the triangle there are 18 Morley’s theorem valid variants, providing 18 equilaterals as Alain Connes remarks. These equilaterals are depicted in the following figure with the Morley’ s theorem triangle in colour green.\n\nLikely there no more equilaterals with vertices intersections of trisectors of all angles. Otherwise, Morley’s theorem wouldn’t be an extreme case leading to the formation of equilaterals.\n\nRichard Guy has pointed out that 3 equilaterals have vertices the intersections of trisectors proximal to sides of two angles. In total 9 such equilaterals for the 3 pairs of angles in triangle. Conway suggested to be named Guy Faux triangles. In the figure 27 equilaterals are seen, 18 Morley and 9 Guy Faux.\n\nThe …",
+  "lean": "theorem main :\n    (∃ good : Set Point, IsOpen good ∧ good ⊆ shapes ∧ shapes ⊆ closure good ∧\n      ∀ z ∈ good, numEquilateral z = 54) ∧\n    numEquilateral (Real.pi/6, Real.pi/3) = 92 ∧\n    numEquilateral (Real.pi/3, Real.pi/3) = 188",
+  "solution": {
+    "problem_id": "mo-428725",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13055#proofs/mo-428725.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:43:12.547498+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:57:16Z"
+}

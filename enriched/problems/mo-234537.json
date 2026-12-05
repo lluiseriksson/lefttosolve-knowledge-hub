@@ -1,0 +1,37 @@
+{
+  "id": "mo-234537",
+  "title": "Every convex sequentially closed set is closed",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/234537",
+  "module": "OMAStatements.S_mo_234537",
+  "file": "statements/mo-234537.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-234537.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a vector space. A vector (not necessarily Hausdorff) topology on $X$ will be called convex sequential if every convex sequentially closed subset of $X$ is closed.\n\nIs there some description of class of convex sequential topologies?\n\nThere is a description of C-sequential topologies (i.e. every convex sequentially open subset is open; for example, http://gdz.sub.uni-goettingen.de/dms/load/img/?PID=GDZPPN002307847&physid=PHYS_0280), but I can't find anything about convex sequential topologies.\n\nIn particular,\n\n1) Is there a convex sequential, but not sequential topology?\n\n2) Let $X$ bу a topological vector space such that all linear functionals on $X$ are continious. Can the topology on $X$ be convex sequential, but not sequential?\n\nEDIT: I found an answer to questions 1 and 2. Let $X$ be an infinite-countable dinensional vector space, $X^\\#$ its algebraic dual space. Then the weak topology relative to the duality $X \\leftrightarrow X^\\#$ is convex sequential, but not sequential. However, the main question is not solved.",
+  "lean": "theorem main : ∀ (E : Type*) [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]\n    [ContinuousAdd E] [ContinuousSMul ℝ E],\n    (∀ s : Set E, Convex ℝ s → IsSeqClosed s → IsClosed s) ↔\n    ∀ s : Set E, ∀ x ∈ closure (convexHull ℝ s), LimitTree (convexHull ℝ s) x",
+  "solution": {
+    "problem_id": "mo-234537",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-234537.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T12:06:27.035843+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:57:19Z"
+}

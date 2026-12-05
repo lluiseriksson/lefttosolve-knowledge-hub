@@ -1,0 +1,37 @@
+{
+  "id": "mo-260413",
+  "title": "$F$ symbols for finite groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/260413",
+  "module": "OMAStatements.S_mo_260413",
+  "file": "statements/mo-260413.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260413.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there any reference that discuss the $F$ symbols for finite groups?.\nMaybe they are known by other name in this context. I'm looking for a discussion (and actually a table if it exist), of the matrices that relate two different tensor decompositions of representations. \nIn the case of the representation of $SU(2)$ Lie algebra, these objects are also known as the 6j symbols.\n\nDoes it make sense to talk about such object for finite groups?",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Fintype G] (A B C D : Rep ℂ G)\n    [FiniteDimensional ℂ A] [FiniteDimensional ℂ B] [FiniteDimensional ℂ C]\n    [FiniteDimensional ℂ D] [Simple D] (I J : Type) [Fintype I] [Fintype J]\n    (L : Splitting (A ⊗ B) I) (R : Splitting (B ⊗ C) J)\n    (K : I → Type) (N : J → Type) [∀ i, Fintype (K i)] [∀ j, Fintype (N j)]\n    (l : ∀ i, Module.Basis (K i) ℂ (D ⟶ L.obj i ⊗ C))\n    (r : ∀ j, Module.Basis (N j) ℂ (D ⟶ A ⊗ R.obj j)),\n    ∃! F : Matrix (Σ j, N j) (Σ i, K i) ℂ, ∀ i k,\n      ∑ j, ∑ n, F ⟨j,n⟩ ⟨i,k⟩ • (r j n ≫ (A ◁ R.inc j)) =\n        l i k ≫ (L.inc i ▷ C) ≫ (α_ A B C).hom",
+  "solution": {
+    "problem_id": "mo-260413",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176114#proofs/mo-260413.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:06:55.392757+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:57:17Z"
+}

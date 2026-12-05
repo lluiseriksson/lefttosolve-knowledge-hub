@@ -1,0 +1,36 @@
+{
+  "id": "mo-168464",
+  "title": "Does this kind of non-noetherian bimodule exist?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/168464",
+  "module": "OMAStatements.S_mo_168464",
+  "file": "statements/mo-168464.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-168464.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question: Do there exist simple rings $R$ and $S$ (i.e., rings with no proper nonzero ideals) and an $(R,S)$-bimodule $M$ such that\n $M$ is finitely generated both as a left $R$-module and a right\n $S$-module, but $M$ has a sub-bimodule that is not finitely generated\n (i.e., $M$ does not satisfy the ACC on sub-bimodules)? \n\nOf course, for this to work $R$ cannot be left noetherian and $S$ cannot be right noetherian, for then $M$ would satisfy ACC on one-sided submodules. Kudos if we can also take $R = S$.\n\nMotivation: A well-known result of I.S. Cohen in commutative algebra states that if every prime ideal of a commutative ring is finitely generated, then all ideals of that ring are finitely generated. \n\nI am interested in constructing counterexamples to this statement when commutativity of the ring in question is dropped. Suppose that $R$ and $S$ are simple rings and $M$ is an $(R,S)$-bimodule. Then the \"triangular matrix\" ring $$T = \\begin{pmatrix} R & M \\\\ 0 & S\\end{pmatrix}$$ has exactly two prime ideals: $$P_1 = \\begin{pmatrix} 0 & M \\\\ 0 & S\\end{pmatrix} \\quad \\mbox{and} \\quad P_2 = \\begin{pmatrix} R & M \\\\ 0 & 0\\end{pmatrix}.$$ \n\nIf $M$ is finitely generated as a bimodule …",
+  "lean": "theorem main : ∃ (R S M : Type) (_ : Ring R) (_ : Ring S) (_ : IsSimpleRing R)\n    (_ : IsSimpleRing S) (_ : AddCommGroup M) (_ : Module R M) (_ : Module Sᵐᵒᵖ M)\n    (_ : SMulCommClass R Sᵐᵒᵖ M),\n    Module.Finite R M ∧ Module.Finite Sᵐᵒᵖ M ∧\n    ∃ N : Submodule R M, (∀ s : Sᵐᵒᵖ, ∀ x ∈ N, s • x ∈ N) ∧\n      ∀ T : Finset M, bimodSpan (S := S) T ≠ N",
+  "solution": {
+    "problem_id": "mo-168464",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172913",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-05T02:39:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:57:21Z"
+}

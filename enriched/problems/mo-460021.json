@@ -1,0 +1,36 @@
+{
+  "id": "mo-460021",
+  "title": "To find the longest circular arc that can lie inside a given convex polygon",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/460021",
+  "module": "OMAStatements.S_mo_460021",
+  "file": "statements/mo-460021.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460021.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question: Given a convex polygonal region P, to find the longest connected subset of a circle that can lie entirely in P.\nFor some P, the optimal subset will be a full circle; otherwise, a single arc from a circle.\n\nAn O(n) algorithm where n is the number of vertices of P would be nice - indeed, an O(n) algorithm is well-known for finding the longest line segment contained in P (its diameter). I don't know if (say) the longest arc that can lie in P (if not a full circle) has at least one of its end points as a vertex of P.\n\nNote: This doc: https://arxiv.org/ftp/arxiv/papers/2005/2005.10245.pdf attempts to find the smallest circular segment containing a given convex polygon. Turning the question inside out (in the spirit of say, https://nandacumar.blogspot.com/2021/03/more-on-oriented-containers-and.html), gives the question of finding the largest area circular segment contained inside the convex polygon. The present question appears closely related.\n\nFurther thought: Although we don't have a closed formula for the perimeter of an ellipse, it might be meaningful to ask for the longest arc of an ellipse contained in a given P. I am not sure if there is a convex region that contains …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (p : Fin n → Halfplane), SolidBounded (region p) →\n      (∃ A, Longest (region p) A) ∧\n      (∀ A, Longest (region p) A → A.a ≤ Real.pi/2 ∨ A.a = Real.pi) ∧\n      ∀ (m : ℕ), 2 ≤ m → ∃ B : ChordData,\n        admissible (region p) m B ∧\n        (∀ C : ChordData, admissible (region p) m C → score m C ≤ score m B) ∧\n        ∃ A : CircularArc, Fits (region p) A ∧ A.center = B.center ∧\n          A.middle = B.middle ∧ A.r = B.r ∧ Real.cos (A.a/m) = B.t ∧\n          Real.sin (A.a/m) = B.s ∧ score m B ≤ length A ∧\n          ∀ C : CircularArc, Fits (region p) C →\n            (1 - (Real.pi / m)^2/6) * length C ≤ score m B) ∧\n    (∃ A, Longest thinTriangle A) ∧\n    (∀ A, Longest thinTriangle A → A.a < Real.pi ∧\n      ¬corner (endpoints A 1) ∧ ¬corner (endpoints A (-1)))",
+  "solution": {
+    "problem_id": "mo-460021",
+    "handle": "parton69",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/15046#proofs/mo-460021.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:42:33.871387+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:57:16Z"
+}

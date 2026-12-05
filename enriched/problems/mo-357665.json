@@ -1,0 +1,36 @@
+{
+  "id": "mo-357665",
+  "title": "Open embedding of non-separable infinite dimensional manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/357665",
+  "module": "OMAStatements.S_mo_357665",
+  "file": "statements/mo-357665.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-357665.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well-known (see here) that separable infinite-dimensional topological Hilbert manifolds can be embedded as open sets of the modeling separable Hilbert space. Using that separable Fréchet (in particular Banach) spaces are homeomorphic to separable Hilbert spaces we conclude that topological Fréchet manifolds can also be embedded. The same holds in the smooth setting.\n\nMy questions are:\n\n• there are some partial generalization to the non-separable case?\n\n• If not, what are the main obstructions?\n\nAny help is welcome.",
+  "lean": "theorem main :\n    ∀ (H : Type u) [TopologicalSpace H] [Nonempty H]\n      (κ : Cardinal.{u}),\n      (∃ D : Set H, Dense D ∧ Cardinal.mk D = κ) →\n      ∀ (ι : Type u) [TopologicalSpace ι] [DiscreteTopology ι],\n      κ < Cardinal.mk ι →\n      IsManifoldModeledOn H (ι × H) ∧\n        ¬ ∃ U : Set H, IsOpen U ∧ Nonempty ((ι × H) ≃ₜ U)",
+  "solution": {
+    "problem_id": "mo-357665",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193652",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:46:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:57:16Z"
+}

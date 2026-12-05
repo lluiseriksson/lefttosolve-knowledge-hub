@@ -1,0 +1,37 @@
+{
+  "id": "mo-489980",
+  "title": "Proving a bound on $\\Re(s')$ using Lemma 2 from \"Explicit estimates for the Riemann zeta function close to the 1-line\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/489980",
+  "module": "OMAStatements.S_mo_489980",
+  "file": "statements/mo-489980.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489980.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading the paper Explicit estimates for the Riemann zeta function close to the 1-line (arXiv:2312.09412), and I want to justify the following bound on the real part of $s'$:\n\n$\n1 - (\\beta c_1 - d(1 - \\beta)) \\frac{\\log \\log t'}{\\log t'} \\leq \\Re(s') \\leq 1 + (\\beta c_1 + d(1 + \\beta)) \\frac{\\log \\log t'}{\\log t'}.\n$\n\nContext\n\nAt the end of page 4 of the paper, we impose the constraint that the left-most point of the region $ |s - s'| \\leq \\alpha \\beta r $ should remain within the zero-free region and not exceed the 1-line. This condition translates to the inequality:\n\n$\n\\Re(s') - \\alpha \\beta r \\leq 1.\n$\n\nFrom this, we obtain the requirement on $ \\beta $:\n\n$\n1 > \\beta \\geq \\frac{\\delta_t'}{\\alpha r} = \\frac{d}{c_1 + d}.\n$\n\nApplication of Lemma 2\n\nThe paper provides Lemma 2 (which also appears as Lemma 6), stated as follows:\n\nLemma 2\n\nLet $ s $ and $ s_0 $ be complex numbers with real parts $ \\sigma $ and $ \\sigma_0 $, respectively. Let $ r, \\alpha, \\beta, A_1 $, and $ A_2 $ be positive numbers (possibly depending on $ s_0 $), such that $ \\alpha < \\frac{1}{2} $ and $ \\beta < 1 $. Suppose that the function $ f(s) $ satisfies the conditions of Lemma 1 with parameters $ r, …",
+  "lean": "theorem main :\n    ∀ (t' c₁ d α β r : ℝ) (s₀ s' : ℂ),\n    Real.exp 1 < t' →\n    0 < c₁ → 0 < d →\n    0 < α → α < 1 / 2 →\n    0 < β → β < 1 → d / (c₁ + d) ≤ β →\n    r = (c₁ + d) / α * (Real.log (Real.log t') / Real.log t') →\n    s₀.re = 1 + d * (Real.log (Real.log t') / Real.log t') →\n    s₀.im = t' →\n    ‖s' - s₀‖ ≤ α * β * r →\n    1 - (β * c₁ - d * (1 - β)) *\n        (Real.log (Real.log t') / Real.log t') ≤ s'.re ∧\n    s'.re ≤ 1 + (β * c₁ + d * (1 + β)) *\n        (Real.log (Real.log t') / Real.log t')",
+  "solution": {
+    "problem_id": "mo-489980",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193799",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:48:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:57:09Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-107828",
+  "title": "Elements whose conjugates are of the same absolute value in cyclotomic fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/107828",
+  "module": "OMAStatements.S_mo_107828",
+  "file": "statements/mo-107828.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-107828.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be an odd rational integer, $p$ a rational prime and $\\zeta_p$ a primitive $p$th root of unity. Let $\\sigma$ a generator of $Gal(\\mathbb{Q}(\\zeta_p)/\\mathbb{Q})$, i.e., $\\sigma(\\zeta_p)=\\zeta_p^g$ for some primitive root $g$ modolo $p$. What are the elements $z$ in $\\mathbb{Q}(\\zeta_p)$ with $|z|=|\\sigma(z)|=\\cdots=|\\sigma^{p-2}(z)|$? In particular, I want to find those $z$ such that $|\\sigma^r(z)|^2=kp+1$ for $r=0,1,\\ldots,p-2$.",
+  "lean": "theorem main : ∀ (p : ℕ) (hp : p.Prime) (ζ : ℂ) (hζ : IsPrimitiveRoot ζ p)\n    (k : ℤ) (hk : Odd k),\n    (∀ z : K ζ, (∀ σ : K ζ →ₐ[ℚ] ℂ, ‖σ z‖ = ‖(z : ℂ)‖) ↔\n      ∃ b : ℚ, ‖(z : ℂ)‖ ^ 2 = (b : ℝ)) ∧\n    ((∃ z : K ζ, atRadius (k * (p : ℤ) + 1) z) ↔\n      admissible p (k * (p : ℤ) + 1)) ∧\n    (∀ z₀ : K ζ, atRadius (k * (p : ℤ) + 1) z₀ → ∀ z : K ζ,\n      atRadius (k * (p : ℤ) + 1) z ↔\n        if p = 2 then z = z₀ ∨ z = -z₀\n        else ∃ u : K ζ, u ≠ 0 ∧\n          (z : ℂ) = (z₀ : ℂ) * (u : ℂ) / star (u : ℂ))",
+  "solution": {
+    "problem_id": "mo-107828",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193661",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T12:43:59.592792+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:57:11Z"
+}

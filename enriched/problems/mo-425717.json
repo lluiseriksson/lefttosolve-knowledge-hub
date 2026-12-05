@@ -1,0 +1,37 @@
+{
+  "id": "mo-425717",
+  "title": "Ramsey-theoretic properties of Erdős cardinals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/425717",
+  "module": "OMAStatements.S_mo_425717",
+  "file": "statements/mo-425717.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425717.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The $\\beta$-Erdős cardinal is defined as the least ordinal $\\eta$ such that $\\eta \\to (\\beta)^{\\lt \\omega}_2$, that is for every function $f: [\\eta]^{\\lt \\omega} \\to 2$, there is an $f$-homogeneous set of order type $\\beta$. Since that definition only works for one ordinal $\\eta$ for each $\\beta$, it seems desirable to generalize that definition. Another definition is (equivalent to) the following: $\\eta$ is $\\beta$-Erdős if, for every club $C \\subseteq \\eta$ and every regressive function $f: [\\eta]^{\\lt \\omega} \\to \\eta$ (regressive means that $f(a) \\lt min(a)$ for every $a \\in dom(f)$) there is an $f$-homogeneous set of order type $\\beta$. Let's call the latter definition $\\beta$-club Erdős. I can prove that $\\zeta \\to (\\beta)^{\\lt \\beta}_2$ for any $\\zeta$ greater than or equal to the $\\beta$-Erdős cardinal for every $\\beta$. Conversely, according to this paper, the least $\\omega$-club Erdős is the $\\omega$-Erdős cardinal. This follows from the following stronger claim in that paper:\n\nif $\\alpha \\ge 2$ is a cardinal and there is a cardinal $\\eta$ such that $\\eta \\to (\\omega)^{\\lt \\omega}_\\alpha$, then the least such cardinal $\\eta$ is an $\\omega$-Erdős cardinal (and is greater …",
+  "lean": "theorem main :\n    (∀ α η : Cardinal.{u}, 2 ≤ α →\n      IsLeast {κ : Cardinal.{u} | Arrow κ.ord Ordinal.omega0 α} η →\n      α < η ∧ ClubErdos η Ordinal.omega0) ∧\n    ((∃ κ : Cardinal.{u}, Arrow κ.ord Ordinal.omega0 2) →\n      ∃ ζ : Ordinal.{u}, Arrow ζ (Ordinal.omega0 + 1) 2 ∧\n        ¬ ∃ η : Cardinal.{u}, 2 < η ∧ η.ord ≤ ζ ∧ ClubErdos η (Ordinal.omega0 + 1))",
+  "solution": {
+    "problem_id": "mo-425717",
+    "handle": "ihor-sokoliuk",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193770",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T12:44:26.894144+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:57:11Z"
+}

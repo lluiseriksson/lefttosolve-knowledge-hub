@@ -1,0 +1,36 @@
+{
+  "id": "mo-356564",
+  "title": "Minimizing $\\int\\lambda({\\rm d}y)\\frac{\\left|g(y)-\\frac{p(y)}c\\lambda g\\right|^2}{r((i,x),y)}$ with respect to discrete parameter $i$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/356564",
+  "module": "OMAStatements.S_mo_356564",
+  "file": "statements/mo-356564.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-356564.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $I\\subseteq\\mathbb N$ be finite and nonempty, $(E,\\mathcal E,\\lambda)$ be a $\\sigma$-finite measure space, $$\\lambda f:=\\int f\\:{\\rm d}\\lambda$$ for $\\lambda$-integrable $f:E\\to\\mathbb R$, $p:E\\to(0,\\infty)$ be $\\mathcal E$-measurable with $c:=\\lambda p\\in(0,\\infty)$, $r:(I\\times E)\\times E\\to[0,\\infty)$ be $(2^I\\otimes\\mathcal E)\\otimes\\mathcal E$-measurable with $\\lambda r((i,x),\\;\\cdot\\;)=1$ for all $(i,x)\\in I\\times E$ and $g:E\\to[0,\\infty)$ be $\\mathcal E$-measurable.\n\n Given $x\\in E$, how can we compute for which $i\\in I$ the quantity $$\\sigma_i:=\\int\\lambda({\\rm d}y)\\frac{\\displaystyle\\left|g(y)-\\frac{p(y)}c\\lambda g\\right|^2}{r((i,x),y)}$$ is minimal (if there is more than one minimal $i$, I want to pick the smallest)? I'm not interested in the value of $\\sigma_i$.\n\nFor the moment, I'm estimating each $\\sigma_i$ using Monte Carlo integration (sampling from $r((i,x),\\;\\cdot\\;)\\lambda$ is possible) and then computing the smallest index $i$ whose corresponding estimate of $\\sigma_i$ is minimal. However, this is error prone (since the estimate of $\\sigma_i$ might be not close enough to $\\sigma_i$) and extremely slow. The latter is my actual problem, since I need to solve …",
+  "lean": "theorem main :\n    (∀ {E : Type*} [MeasurableSpace E] (μ : Measure E) {d : ℕ}\n      (p r : E → ℝ) (φ : Fin d → E → ℝ) (θ : Fin d → ℝ)\n      (_hp : Integrable p μ) (_hc : 0 < ∫ z, p z ∂μ) (_hr : ∀ᵐ z ∂μ, 0 < r z)\n      (_hφ : ∀ j, Integrable (φ j) μ)\n      (_hQ : ∀ j k, Integrable (fun z ↦ centered μ p (φ j) z * centered μ p (φ k) z / r z) μ),\n      score μ p (fun z ↦ ∑ j, θ j * φ j z) r =\n        ∑ j, ∑ k, (θ j * θ k) *\n          ∫ z, centered μ p (φ j) z * centered μ p (φ k) z / r z ∂μ) ∧\n    (∀ (m : ℕ) (_hm : 2 ≤ m),\n      (∀ i, @average m (fun v ↦ density i v.1) = 1) ∧\n      ∀ Q : Finset (Bool × Fin m), Q.card < m →\n        ∃ u v : Bool × Fin m, u ∉ Q ∧ v ∉ Q ∧\n          singletonScore u false < singletonScore u true ∧\n          singletonScore v true < singletonScore v false)",
+  "solution": {
+    "problem_id": "mo-356564",
+    "handle": "pq321",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175056#proofs/mo-356564.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-05T02:37:00.662203+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:57:23Z"
+}

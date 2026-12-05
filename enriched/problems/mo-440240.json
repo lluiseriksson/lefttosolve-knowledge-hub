@@ -1,0 +1,36 @@
+{
+  "id": "mo-440240",
+  "title": "A (bi)alternant formula for Wronskian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/440240",
+  "module": "OMAStatements.S_mo_440240",
+  "file": "statements/mo-440240.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-440240.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We know that there exists similarities between power functions and derivative of a function (in particular, Newton binomial formula and Leibniz rule for derivation of a product can be deduced from each other). Thanks to the alternant formula, we can express the determinant of a Vandermonde matrix with a missing power (e.g. see Computing an almost Vandermonde matrix) via a power function of its coefficients.\n\nQuestion: Does there exist a similar formula for the Wronskian of arbitrary functions :\n\n$$\nW_k(f_1,\\dotsc, f_{n}) = \n\\begin{vmatrix}\nf_1&\\cdots&f_1^{(k-1)}&f_1^{(k+1)}&\\cdots &f_1^{(n)}\\\\\n\\vdots & \\ddots & \\vdots & \\vdots & \\ddots & \\vdots \\\\ \nf_n&\\cdots&f_n^{(k-1)}&f_n^{(k+1)}&\\cdots &f_n^{(n)}\n\\end{vmatrix}?\n$$",
+  "lean": "theorem main : ∀ (f g : ℝ → ℝ) (x f1 f2 g1 g2 : ℝ),\n    HasDerivAt f f1 x → HasDerivAt (deriv f) f2 x →\n    HasDerivAt g g1 x → HasDerivAt (deriv g) g2 x →\n    HasDerivAt (fun t => f t * deriv g t - g t * deriv f t)\n      (f x * g2 - g x * f2) x",
+  "solution": {
+    "problem_id": "mo-440240",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/172886",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-05T02:39:14.232725+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-05T12:57:21Z"
+}
